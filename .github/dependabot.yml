@@ -23,12 +23,14 @@ updates:
       - Microsoft.NET.Test.Sdk
       - Microsoft.Testing.Extensions.*
       - NuGet.*
+  open-pull-requests-limit: 0 # Paused. Remove this line to resume version updates.
   package-ecosystem: nuget
   schedule:
     interval: daily
 - directory: /
   ignore:
   - dependency-name: "github/gh-aw-actions" # Managed by gh aw compile. Version-locked to the gh-aw compiler; do not bump.
+  open-pull-requests-limit: 0 # Paused. Remove this line to resume version updates.
   package-ecosystem: github-actions
   schedule:
     interval: daily
