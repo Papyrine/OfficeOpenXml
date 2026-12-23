@@ -28,44 +28,30 @@ jobs:
         name: Event File
         path: ${{ github.event_path }}
 
-  validate_gen:
-    name: "Validate generated files"
-    runs-on: ubuntu-latest
-    steps:
-    - name: Checkout
-      uses: actions/checkout@v7
-      with:
-        fetch-depth: 0
-    - name: Install .NET
-      uses: actions/setup-dotnet@v6
-    - name: Remove generated files for baseline
-      run: Remove-Item generated/ -Include *.g.cs -Recurse
-      shell: pwsh
-    - name: Restore
-      run: dotnet restore --verbosity normal          
-    - name: Build
-      run: dotnet build --no-restore --verbosity normal    
-    - name: Validate generated files
-      run: |
-        if [ "$(git diff --ignore-space-at-eol generated/ | wc -l)" -gt "0" ]; then
-          echo "Detected uncommitted changes after build.  See status below:"
-          git diff
-          exit 1
-        fi
-
   build_and_test:
-    name: Build and Test
+    name: Build and Test (${{ matrix.configuration }}, ${{ matrix.projectloadstyle }}, ${{ matrix.os }})
     strategy:
       fail-fast: false
       matrix:
-        configuration: [ debug, release ]
-        projectloadstyle: [ net35, net40, All ]
-        os: [ windows-latest, ubuntu-latest ]
-        exclude: 
-          - projectloadstyle: net35
+        include:
+          - configuration: release
+            projectloadstyle: All
+            os: windows-latest
+          - configuration: release
+            projectloadstyle: net35
+            os: windows-latest
+          - configuration: release
+            projectloadstyle: net40
+            os: windows-latest
+          # Also checks that the committed generated files are up to date
+          - configuration: release
+            projectloadstyle: All
             os: ubuntu-latest
-          - projectloadstyle: net40
-            os: ubuntu-latest
+            validate_generated: true
+          # The library's assertions only run in Debug
+          - configuration: debug
+            projectloadstyle: All
+            os: windows-latest
 
     env:
       RunPeVerify: true 
@@ -74,7 +60,7 @@ jobs:
       ProjectLoadStyle: ${{ matrix.projectloadstyle }}
           
     runs-on: ${{ matrix.os }}
-    
+
     steps:
     - name: Checkout
       uses: actions/checkout@v7
@@ -89,10 +75,22 @@ jobs:
           8.0.x
     - name: Install global.json .NET
       uses: actions/setup-dotnet@v6
+    - name: Remove generated files for baseline
+      if: matrix.validate_generated
+      run: Remove-Item generated/ -Include *.g.cs -Recurse
+      shell: pwsh
     - name: Restore
-      run: dotnet restore --verbosity normal          
+      run: dotnet restore --verbosity normal
     - name: Build
       run: dotnet build --no-restore --configuration ${{ matrix.configuration }} --verbosity normal
+    - name: Validate generated files
+      if: matrix.validate_generated
+      run: |
+        if [ "$(git diff --ignore-space-at-eol generated/ | wc -l)" -gt "0" ]; then
+          echo "Detected uncommitted changes after build.  See status below:"
+          git diff
+          exit 1
+        fi
     - name: Test
       run: dotnet test --no-restore --configuration ${{ matrix.configuration }} -- --results-directory ${{ github.workspace }}/test-results/ --report-xunit-trx
     - name: Upload Test Results

@@ -80,6 +80,8 @@ Opening a document runs a middleware-style pipeline of `Use(...)` steps that set
 
 ## CI
 
-- Upstream's signing, NuGet release and agentic workflows are removed, and Dependabot is paused in `.github/dependabot.yml`.
+- Upstream's signing, NuGet release, code coverage and agentic workflows are removed, and Dependabot is paused in `.github/dependabot.yml`.
+- Build tests Release on Windows (all frameworks, net35, net40) and Ubuntu, plus one Debug job because the library's assertions only run in Debug. The Ubuntu job also checks `generated/`.
+- Benchmarks only run when started by hand: `gh workflow run benchmarks.yml`.
 - Pushes that only touch `docs/` or markdown files don't start a run.
 - The AOT workflow sets `SamplesPublishAot`, not `PublishAot`, because the netstandard2.0 generator projects can't be AOT compiled.
