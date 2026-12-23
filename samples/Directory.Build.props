@@ -6,6 +6,7 @@
 		<OutputType>Exe</OutputType>
 		<TargetFrameworks>$(SamplesFrameworks)</TargetFrameworks>
 		<IsPackable>false</IsPackable>
+		<PublishAot Condition=" '$(SamplesPublishAot)' == 'true' And '$(TargetFramework)' != 'net472' ">true</PublishAot>
 	</PropertyGroup>
 
 </Project>
