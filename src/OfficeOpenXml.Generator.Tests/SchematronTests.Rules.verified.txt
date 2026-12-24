@@ -1,0 +1,62 @@
+﻿@s:id
+    builder.AddConstraint(new AttributeCannotOmitConstraint(builder.CreateQName("@s:id")));
+
+matches(@s:val, ".{1}")
+    builder.AddConstraint(new AttributeValuePatternConstraint(builder.CreateQName("s:val"), @".{1}"));
+
+@s:x >= 0
+    builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("s:x"), true, 0, true, double.PositiveInfinity, true));
+
+@s:x >= 1 and @s:x <= 5
+    builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("s:x"), true, 1, true, 5, true));
+
+@s:id = 1
+    builder.AddConstraint(new AttributeValueSetConstraint(builder.CreateQName("s:id"), true, new string[] { "1" }));
+
+@s:id = 1 or @s:id = 2
+    builder.AddConstraint(new AttributeValueSetConstraint(builder.CreateQName("s:id"), true, new string[] { "1", "2" }));
+
+@s:val != 0
+    builder.AddConstraint(new AttributeValueSetConstraint(builder.CreateQName("s:val"), false, new string[] { "0" }));
+
+string-length(@s:url) >= 1
+    builder.AddConstraint(new AttributeValueLengthConstraint(builder.CreateQName("s:url"), 1, int.MaxValue));
+
+string-length(@s:url) <= 255
+    builder.AddConstraint(new AttributeValueLengthConstraint(builder.CreateQName("s:url"), 0, 255));
+
+@s:parent and @s:set = 1
+    builder.AddConstraint(new AttributeAbsentConditionToValue(builder.CreateQName("s:parent"), builder.CreateQName("s:set"), "1"));
+
+@s:percent and @s:type != top10
+    builder.AddConstraint(new AttributeAbsentConditionToNonValue(builder.CreateQName("s:percent"), builder.CreateQName("s:type"), "top10"));
+
+@s:l and @s:s
+    builder.AddConstraint(new AttributeMutualExclusive(builder.CreateQName("s:l"), builder.CreateQName("s:s")));
+
+@s:start < @s:end
+    builder.AddConstraint(new AttributeValueLessEqualToAnother(builder.CreateQName("s:start"), builder.CreateQName("s:end"), false));
+
+@s:start <= @s:end
+    builder.AddConstraint(new AttributeValueLessEqualToAnother(builder.CreateQName("s:start"), builder.CreateQName("s:end"), true));
+
+(@s:x and @s:t = data) or @s:t != data
+    builder.AddConstraint(new AttributeRequiredConditionToValue(builder.CreateQName("s:x"), builder.CreateQName("s:t") , "data"));
+
+(@s:ref3D = false and @s:nf = true) or @s:nf != true
+    builder.AddConstraint(new AttributeValueConditionToAnother(builder.CreateQName("s:ref3D"), builder.CreateQName("s:nf"), new string[] { "false" }, new string[] { "true" }));
+
+document(rels)//r:Relationship[@Id = current()/@r:id]
+    builder.AddConstraint(new RelationshipExistConstraint(builder.CreateQName("r:id")));
+
+document(rels)//r:Relationship[@Id = current()/@r:id]/@Type = 'http://sample.org/relationships/image'
+    builder.AddConstraint(new RelationshipTypeConstraint(builder.CreateQName("r:id"), "http://sample.org/relationships/image"));
+
+count(distinct-values(//s:document/@s:id)) = count(//s:document/@s:id)
+    builder.AddConstraint(new UniqueAttributeValueConstraint(builder.CreateQName("s:id"), true, null));
+
+Index-of(document('Part:.')//s:shape/@s:id, @s:shapeId)
+    builder.AddConstraint(new ReferenceExistConstraint(builder.CreateQName("s:shapeId"), ".", builder.CreateQName("s:shape"), "s:shape", builder.CreateQName("s:id")));
+
+@s:i < count(document('Part:.')//s:field) + 0
+    builder.AddConstraint(new IndexReferenceConstraint(builder.CreateQName("s:i"), ".", null, builder.CreateQName("s:field"), "s:field", 0));

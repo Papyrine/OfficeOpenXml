@@ -188,7 +188,8 @@ project.lock.json
 
 msbuild.binlog
 
-/.idea/
+.idea/
+*.received.*
 
 BenchmarkDotNet.Artifacts/
 .github/aw/logs

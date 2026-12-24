@@ -26,6 +26,10 @@
 *.gitattributes  text
 *.gitignore  text
 
+# Verify only accepts \n
+*.verified.txt text eol=lf working-tree-encoding=UTF-8
+*.verified.cs  text eol=lf working-tree-encoding=UTF-8
+
 # Images should be treated as binary
 # (binary is a macro for -text -diff)
 *.png     binary

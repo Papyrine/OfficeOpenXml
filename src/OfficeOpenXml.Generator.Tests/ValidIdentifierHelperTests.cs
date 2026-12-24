@@ -1,9 +1,7 @@
 // Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using DocumentFormat.OpenXml.Generator;
-
-namespace DocumentFormat.OpenXml.Generator.Models.Tests;
+namespace DocumentFormat.OpenXml.Generator.Tests;
 
 public class ValidIdentifierHelperTests
 {

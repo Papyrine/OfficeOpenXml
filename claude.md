@@ -36,6 +36,7 @@ dotnet run --project src/OfficeOpenXml.Benchmarks -c Release -f net10.0 -- --fil
 - Tests are TUnit on Microsoft.Testing.Platform, so narrow with `--treenode-filter "/assembly/namespace/class/method"`, not VSTest's `--filter`.
 - TUnit assertions only run when awaited. In callbacks that can't be async, such as event handlers, use `SyncAssert`.
 - TUnit runs all tests in parallel. Mark tests that change shared state with `[NotInParallel]`.
+- `src/OfficeOpenXml.Generator.Tests` covers both generator projects. It runs the generator on the small made-up schema in `SampleData.cs` and compares the output with `*.verified.*` files using [Verify](https://github.com/VerifyTests/Verify). When a change to the output is intended, review the `*.received.*` files and rename them over the verified ones. The `.DotNet10_0` part of the received name is dropped, because both frameworks share one verified file.
 - Building needs the .NET 11 SDK, because the MarkdownSnippets build task only runs on it.
 - The solution has to stay in `src`: ProjectDefaults writes `.editorconfig` to the folder above the solution.
 - Tests run on net10.0, plus net472 on Windows. Packages that .NET already includes must only be referenced for net472, or restore fails on Ubuntu (NU1510) but not on Windows. To check locally, restore a separate copy with `-p:TestTargetFrameworks=net10.0 -p:Configuration=Release`.
