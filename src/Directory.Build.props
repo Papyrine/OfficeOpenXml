@@ -16,17 +16,17 @@
   </PropertyGroup>
 
   <PropertyGroup>
-    <Authors>Microsoft</Authors>
+    <Authors>https://github.com/Papyrine/OfficeOpenXml/graphs/contributors</Authors>
     <PackageRequireLicenseAcceptance>false</PackageRequireLicenseAcceptance>
     <Copyright>© Microsoft Corporation. All rights reserved.</Copyright>
     <PackageTags>openxml office</PackageTags>
     <ChangelogFile>$(MSBuildThisFileDirectory)..\CHANGELOG.md</ChangelogFile>
     <PackageReleaseNotes>$([System.IO.File]::ReadAllText($(ChangelogFile)))</PackageReleaseNotes>
-    <PackageProjectUrl>https://github.com/dotnet/Open-XML-SDK</PackageProjectUrl>
+    <PackageProjectUrl>https://github.com/Papyrine/OfficeOpenXml</PackageProjectUrl>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageIcon>icon.png</PackageIcon>
     <!-- For backwards compatibility. See https://aka.ms/deprecateIconUrl -->
-    <PackageIconUrl>https://raw.githubusercontent.com/dotnet/Open-XML-SDK/master/icon.png</PackageIconUrl>
+    <PackageIconUrl>https://raw.githubusercontent.com/Papyrine/OfficeOpenXml/main/icon.png</PackageIconUrl>
     <PackageReadmeFile>README.md</PackageReadmeFile>
   </PropertyGroup>
 

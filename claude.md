@@ -4,7 +4,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-A fork of [dotnet/Open-XML-SDK](https://github.com/dotnet/Open-XML-SDK) (the `upstream` remote): strongly-typed .NET classes for reading, writing and validating Word, Excel and PowerPoint files. The `DocumentFormat.OpenXml` namespaces are kept for now.
+A fork of [dotnet/Open-XML-SDK](https://github.com/dotnet/Open-XML-SDK) (the `upstream` remote): strongly-typed .NET classes for reading, writing and validating Word, Excel and PowerPoint files.
+
+The packages and assemblies are named `OfficeOpenXml`, set by `AssemblyName` in each `src` project. The `DocumentFormat.OpenXml` namespaces are kept for now, and so are the project and folder names, to keep merges from upstream simple.
 
 ## Differences from upstream
 
@@ -32,7 +34,7 @@ dotnet run --project test/DocumentFormat.OpenXml.Benchmarks -c Release -f net10.
 ```
 
 - Tests are xunit v3 on Microsoft.Testing.Platform, so narrow with `--filter-method` or `--filter-class`, not VSTest's `--filter`.
-- Tests run on net8.0 and net10.0, plus net472 on Windows. To test the net35 or net40 builds of the library, set the environment variable `ProjectLoadStyle` to `net35` or `net40` for restore, build and test. The tests then run on net472 against that build.
+- Tests run on net10.0, plus net472 on Windows.
 - Only Release treats warnings as errors. That includes StyleCop, the API analyzers and NuGet vulnerability warnings, so a newly reported vulnerable package fails restore.
 - All build output goes to `artifacts/`.
 
@@ -51,10 +53,12 @@ Never edit `generated/`. After changing `gen/` or `data/`, build and commit the 
 
 ### Assemblies
 
-- **DocumentFormat.OpenXml.Framework**: everything not tied to a schema, including `OpenXmlElement`, packages and parts, readers and writers, simple types, features and validation.
-- **DocumentFormat.OpenXml**: the generated elements and parts, plus `WordprocessingDocument`, `SpreadsheetDocument` and `PresentationDocument`. It uses Framework's internals.
-- **DocumentFormat.OpenXml.Features**: optional features built on the public API, such as paragraph IDs and element events.
-- **DocumentFormat.OpenXml.Linq**: generated `XName` constants for use with LINQ to XML.
+Each is built by the matching `src/DocumentFormat.OpenXml*` project.
+
+- **OfficeOpenXml.Framework**: everything not tied to a schema, including `OpenXmlElement`, packages and parts, readers and writers, simple types, features and validation.
+- **OfficeOpenXml**: the generated elements and parts, plus `WordprocessingDocument`, `SpreadsheetDocument` and `PresentationDocument`. It uses Framework's internals.
+- **OfficeOpenXml.Features**: optional features built on the public API, such as paragraph IDs and element events.
+- **OfficeOpenXml.Linq**: generated `XName` constants for use with LINQ to XML.
 
 ### Element metadata
 
@@ -72,16 +76,18 @@ Opening a document runs a middleware-style pipeline of `Use(...)` steps that set
 
 ## Constraints
 
-- Library code has to compile for net35 up to net10.0. Polyfills for older frameworks are in `src/common`.
-- Public API changes in Framework and Features must be recorded in their `PublicAPI.Unshipped.txt` files. Framework also has one folder per target framework.
-- `dotnet pack` compares every package with the published `DocumentFormat.OpenXml` 3.3.0 packages and fails on breaking changes. The baseline is set in `src/Directory.Build.targets`, and it is looked up by package ID, so renaming a package affects it too.
+- The library targets net472 and net10.0, set in `Directory.Build.props`. For code that differs between them, use `#if NET` or `#if NETFRAMEWORK`.
+- Polyfills are in `src/common`. The generator uses some of them too, and it has to stay on netstandard2.0 because the compiler loads it.
+- Public API changes in Framework and Features must be recorded in their `PublicAPI.Unshipped.txt` files. API that Framework only has on net10.0 goes in `PublicAPI/net10.0`.
+- These will ship as new packages starting at 1.0.0, so nothing checks them for breaking changes against upstream's packages. Once 1.0.0 is published, set `PackageValidationBaselineVersion` in `src/Directory.Build.targets`.
+- CI gets the version from `next-version` in `GitVersion.yml`. Don't push upstream's tags to `origin`: GitVersion would pick up `v3.5.1` instead.
 - Schema changes also affect the expected data in `ElementChildren.json`, `Particles.json` and `PartConstraintData.json` under `test/`.
 - Experimental APIs are marked with `OOXML000x` diagnostics ([docs/Diagnostics.md](docs/Diagnostics.md)).
 
 ## CI
 
 - Upstream's signing, NuGet release, code coverage and agentic workflows are removed, and Dependabot is paused in `.github/dependabot.yml`.
-- Build tests Release on Windows (all frameworks, net35, net40) and Ubuntu, plus one Debug job because the library's assertions only run in Debug. The Ubuntu job also checks `generated/`.
+- Build tests Release on Windows (net472 and net10.0) and Ubuntu (net10.0), plus one Debug job on Windows because the library's assertions only run in Debug. The Ubuntu job also checks `generated/`.
 - Benchmarks only run when started by hand: `gh workflow run benchmarks.yml`.
 - Pushes that only touch `docs/` or markdown files don't start a run.
 - The AOT workflow sets `SamplesPublishAot`, not `PublishAot`, because the netstandard2.0 generator projects can't be AOT compiled.

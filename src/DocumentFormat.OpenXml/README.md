@@ -1,6 +1,8 @@
-# DocumentFormat.OpenXml
+# OfficeOpenXml
 
-The core Open XML SDK library for working with Office Word, Excel, and PowerPoint documents using strongly-typed .NET APIs.
+Work with Office Word, Excel, and PowerPoint documents using strongly-typed .NET APIs.
+
+This is a fork of Microsoft's [Open XML SDK](https://github.com/dotnet/Open-XML-SDK). The types are still in the `DocumentFormat.OpenXml` namespaces.
 
 ## Getting started
 
@@ -17,6 +19,6 @@ using (var doc = WordprocessingDocument.Create("example.docx", WordprocessingDoc
 ## Documentation and feedback
 
 - Official SDK docs: https://learn.microsoft.com/en-us/office/open-xml/open-xml-sdk
-- Source: https://github.com/dotnet/Open-XML-SDK
-- Samples: https://github.com/dotnet/Open-XML-SDK/tree/main/samples
-- Issues and feature requests: https://github.com/dotnet/Open-XML-SDK/issues
+- Source: https://github.com/Papyrine/OfficeOpenXml
+- Samples: https://github.com/Papyrine/OfficeOpenXml/tree/main/samples
+- Issues and feature requests: https://github.com/Papyrine/OfficeOpenXml/issues

@@ -1,6 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
+    <AssemblyName>OfficeOpenXml.Features</AssemblyName>
     <IncludeFrameworkShims>true</IncludeFrameworkShims>
     <TargetFrameworks>$(ProductTargetFrameworks)</TargetFrameworks>
   </PropertyGroup>

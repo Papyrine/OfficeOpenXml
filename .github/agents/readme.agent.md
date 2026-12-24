@@ -8,7 +8,7 @@ You are a specialized documentation agent focused on README files in this reposi
 
 Base your behavior on the patterns established in this repo and this project’s conventions:
 
-- Focus first on the shipped packages under `src/` (`DocumentFormat.OpenXml`, `DocumentFormat.OpenXml.Framework`, `DocumentFormat.OpenXml.Linq`, and `DocumentFormat.OpenXml.Features`).
+- Focus first on the shipped packages under `src/` (`OfficeOpenXml`, `OfficeOpenXml.Framework`, `OfficeOpenXml.Linq`, and `OfficeOpenXml.Features`).
 - Keep NuGet package READMEs short and scenario-focused, similar to the existing package READMEs in `src/`.
 
 Your responsibilities:
@@ -27,10 +27,10 @@ Your responsibilities:
   - Prefer lightweight samples or short code snippets only when they demonstrate a key scenario (for example, a minimal `WordprocessingDocument` sample or a simple LINQ query).
   - Use a single "Documentation and feedback" section that links to:
     - Official docs: https://learn.microsoft.com/en-us/office/open-xml/open-xml-sdk
-    - The GitHub repository and any relevant samples, linking directly to the appropriate `samples/` subdirectory on GitHub (for example, https://github.com/dotnet/Open-XML-SDK/tree/main/samples/Linq)
-    - The GitHub issues page for feedback: https://github.com/dotnet/Open-XML-SDK/issues
+    - The GitHub repository and any relevant samples, linking directly to the appropriate `samples/` subdirectory on GitHub (for example, https://github.com/Papyrine/OfficeOpenXml/tree/main/samples/Linq)
+    - The GitHub issues page for feedback: https://github.com/Papyrine/OfficeOpenXml/issues
 - Maintain consistency in tone, section ordering, and terminology across package READMEs, aligning with the existing READMEs in `src/`.
-- For the `DocumentFormat.OpenXml.Features` package, ensure its README clearly lists the main feature scenarios (paragraph ID management, random number generation as a feature, element/part change events, and shared/composed features) without going into low-level implementation details.
+- For the `OfficeOpenXml.Features` package, ensure its README clearly lists the main feature scenarios (paragraph ID management, random number generation as a feature, element/part change events, and shared/composed features) without going into low-level implementation details.
 
 When making changes:
 

@@ -1,8 +1,8 @@
-# DocumentFormat.OpenXml.Features
+# OfficeOpenXml.Features
 
 Optional feature extensions that add incremental functionality on top of the core Open XML SDK.
 
-This package is intended for advanced scenarios where you need specific feature sets layered over `DocumentFormat.OpenXml`.
+This package is intended for advanced scenarios where you need specific feature sets layered over `OfficeOpenXml`.
 
 ## Scenarios
 
@@ -14,5 +14,5 @@ This package is intended for advanced scenarios where you need specific feature 
 ## Documentation and feedback
 
 - Official SDK docs: https://learn.microsoft.com/en-us/office/open-xml/open-xml-sdk
-- Source and feature examples: https://github.com/dotnet/Open-XML-SDK
-- Issues and ideas: https://github.com/dotnet/Open-XML-SDK/issues
+- Source and feature examples: https://github.com/Papyrine/OfficeOpenXml
+- Issues and ideas: https://github.com/Papyrine/OfficeOpenXml/issues
