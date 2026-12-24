@@ -578,7 +578,7 @@ namespace OfficeOpenXml.Tests
                 await Assert.That(clonedUnknown.OuterXml).IsEqualTo(unknown.OuterXml);
 
                 // Clone the OpenXmlMiscNode
-                var miscNode = new OpenXmlMiscNode(System.Xml.XmlNodeType.Comment, "<!-- my comment -->");
+                var miscNode = new OpenXmlMiscNode(XmlNodeType.Comment, "<!-- my comment -->");
                 var clonedMiscNode = miscNode.CloneNode(true) as OpenXmlMiscNode;
                 await Assert.That(clonedMiscNode).IsNotNull();
                 await Assert.That(clonedMiscNode.XmlNodeType).IsEqualTo(miscNode.XmlNodeType);
@@ -610,17 +610,17 @@ namespace OfficeOpenXml.Tests
         {
             // Check bug #484153.
             var outerXmlWithXmlDecl = "<?xml version=\"1.0\" encoding=\"utf-8\"?><customUI  xmlns=\"http://schemas.microsoft.com/office/2006/01/customui\"></customUI>";
-            var ex1 = Assert.ThrowsExactly<ArgumentException>(() => new OfficeOpenXml.Office.CustomUI.CustomUI(outerXmlWithXmlDecl));
+            var ex1 = Assert.ThrowsExactly<ArgumentException>(() => new Office.CustomUI.CustomUI(outerXmlWithXmlDecl));
             await Assert.That(ex1.Message).StartsWith(ExceptionMessages.InvalidOuterXml);
 
             // Valid outer xml
             var validOuterXml = "<customUI  xmlns=\"http://schemas.microsoft.com/office/2006/01/customui\"></customUI>";
-            var cUi2 = new OfficeOpenXml.Office.CustomUI.CustomUI(validOuterXml);
+            var cUi2 = new Office.CustomUI.CustomUI(validOuterXml);
             await Assert.That(cUi2.OuterXml).IsEqualTo(validOuterXml);
 
             // Valid outer xml but starting with whitespace.
             var validOuterXmlWithWhitespaces = "     <customUI  xmlns=\"http://schemas.microsoft.com/office/2006/01/customui\"></customUI>";
-            var cUi3 = new OfficeOpenXml.Office.CustomUI.CustomUI(validOuterXmlWithWhitespaces);
+            var cUi3 = new Office.CustomUI.CustomUI(validOuterXmlWithWhitespaces);
 
             // The whitespace should be trimmed when getting OuterXml.
             await Assert.That(cUi2.OuterXml).IsEqualTo(validOuterXml);
@@ -649,7 +649,7 @@ namespace OfficeOpenXml.Tests
             var t = r.AppendChild(new Text("Text"));
             var unknown1 = p.AppendChild(new OpenXmlUnknownElement("tmp:node", "http://temp"));
             var unknown2 = unknown1.AppendChild(new OpenXmlUnknownElement("tmp:node2", "http://temp"));
-            var miscNode = p.AppendChild(new OpenXmlMiscNode(System.Xml.XmlNodeType.Comment, "<!-- comment -->"));
+            var miscNode = p.AppendChild(new OpenXmlMiscNode(XmlNodeType.Comment, "<!-- comment -->"));
 
             await Assert.That(p.ChildElements.Count).IsEqualTo(4);
 

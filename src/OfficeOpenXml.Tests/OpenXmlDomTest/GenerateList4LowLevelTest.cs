@@ -250,7 +250,7 @@ namespace OfficeOpenXml.Tests
                 + "</w:p>\n";
 
             Console.WriteLine(rawxml);
-            var para = new OfficeOpenXml.Wordprocessing.Paragraph(rawxml);
+            var para = new Wordprocessing.Paragraph(rawxml);
             await Assert.That(para.NamespaceDeclarations.Count()).IsEqualTo(2);
             var run = para.FirstChild;
             await Assert.That(run.NamespaceDeclarations).HasSingleItem();

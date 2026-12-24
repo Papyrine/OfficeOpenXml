@@ -15,7 +15,7 @@ static class OpenXmlPackageBuilderExtensions
     /// <summary>
     /// Opens the <paramref name="stream"/> with the given <paramref name="mode"/>.
     /// </summary>
-    [System.Diagnostics.CodeAnalysis.SuppressMessage("Reliability", "CA2000:Dispose objects before losing scope", Justification = "Disposable is registered with package")]
+    [SuppressMessage("Reliability", "CA2000:Dispose objects before losing scope", Justification = "Disposable is registered with package")]
     public static TPackage Open<TPackage>(this IPackageFactory<TPackage> builder, Stream stream, PackageOpenMode mode)
         where TPackage : OpenXmlPackage
     {
@@ -27,7 +27,7 @@ static class OpenXmlPackageBuilderExtensions
     /// <summary>
     /// Opens the <paramref name="file"/> with the given <paramref name="mode"/>.
     /// </summary>
-    [System.Diagnostics.CodeAnalysis.SuppressMessage("Reliability", "CA2000:Dispose objects before losing scope", Justification = "Disposable is registered with package")]
+    [SuppressMessage("Reliability", "CA2000:Dispose objects before losing scope", Justification = "Disposable is registered with package")]
     public static TPackage Open<TPackage>(this IPackageFactory<TPackage> builder, string file, PackageOpenMode mode)
         where TPackage : OpenXmlPackage
     {
@@ -55,7 +55,7 @@ static class OpenXmlPackageBuilderExtensions
         where TPackage : OpenXmlPackage
         => builder.Open(stream, isEditing ? PackageOpenMode.ReadWrite : PackageOpenMode.Read);
 
-    [System.Diagnostics.CodeAnalysis.SuppressMessage("Reliability", "CA2000:Dispose objects before losing scope", Justification = "Disposable is registered with package")]
+    [SuppressMessage("Reliability", "CA2000:Dispose objects before losing scope", Justification = "Disposable is registered with package")]
     internal static TPackage Open<TPackage>(this IPackageFactory<TPackage> builder)
         where TPackage : OpenXmlPackage
         => builder.Create(new StreamPackageFeature(new MemoryStream(), PackageOpenMode.Create));

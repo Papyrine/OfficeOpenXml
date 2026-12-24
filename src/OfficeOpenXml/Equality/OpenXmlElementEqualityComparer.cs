@@ -46,7 +46,7 @@ sealed class OpenXmlElementEqualityComparer : IEqualityComparer<OpenXmlElement>
             return false;
         }
 
-        if (!OpenXmlElementEqualityComparer.PrefixAndQNameEqual(x, y, Options))
+        if (!PrefixAndQNameEqual(x, y, Options))
         {
             return false;
         }
@@ -68,7 +68,7 @@ sealed class OpenXmlElementEqualityComparer : IEqualityComparer<OpenXmlElement>
             var oChilds = y.ChildElements.GetEnumerator();
 
             int e1 = 0, e2 = 0;
-            while (OpenXmlElementEqualityComparer.MoveNextAndTrackCount(ref tChilds, ref oChilds, ref e1, ref e2))
+            while (MoveNextAndTrackCount(ref tChilds, ref oChilds, ref e1, ref e2))
             {
                 if (!Equals(tChilds.Current, oChilds.Current))
                 {

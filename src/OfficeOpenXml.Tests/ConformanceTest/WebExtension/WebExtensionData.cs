@@ -1059,7 +1059,7 @@ namespace OfficeOpenXml.Tests.WebExtensionClass
         // Generates content of imagePart1.
         static void GenerateImagePart1Content(ImagePart imagePart1)
         {
-            using (System.IO.Stream data = GetBinaryDataStream(imagePart1Data))
+            using (Stream data = GetBinaryDataStream(imagePart1Data))
             {
                 imagePart1.FeedData(data);
             }
@@ -1068,7 +1068,7 @@ namespace OfficeOpenXml.Tests.WebExtensionClass
         // Generates content of imagePart2.
         static void GenerateImagePart2Content(ImagePart imagePart2)
         {
-            using (System.IO.Stream data = GetBinaryDataStream(imagePart2Data))
+            using (Stream data = GetBinaryDataStream(imagePart2Data))
             {
                 imagePart2.FeedData(data);
             }
@@ -1267,7 +1267,7 @@ namespace OfficeOpenXml.Tests.WebExtensionClass
         // Generates content of imagePart3.
         static void GenerateImagePart3Content(ImagePart imagePart3)
         {
-            using (System.IO.Stream data = GetBinaryDataStream(imagePart3Data))
+            using (Stream data = GetBinaryDataStream(imagePart3Data))
             {
                 imagePart3.FeedData(data);
             }
@@ -1485,7 +1485,7 @@ namespace OfficeOpenXml.Tests.WebExtensionClass
 
         static Stream GetBinaryDataStream(string base64String)
         {
-            return new MemoryStream(System.Convert.FromBase64String(base64String));
+            return new MemoryStream(Convert.FromBase64String(base64String));
         }
 
         #endregion

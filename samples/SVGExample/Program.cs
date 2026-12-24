@@ -10,122 +10,121 @@ using OfficeOpenXml.Presentation;
 using Svg;
 using Extension = OfficeOpenXml.Drawing.Extension;
 
-namespace SVGExample
+namespace SVGExample;
+
+public class Program
 {
-    public class Program
+    public static void Main(string[] args)
     {
-        public static void Main(string[] args)
+        if (args.Length < 2)
         {
-            if (args.Length < 2)
-            {
-                Common.ExampleUtilities.ShowHelp(
-                [
-                    "SVGExample: ",
-                    "Usage: SVGExample <filename> <svg>",
-                    "Where: <filename> is the path to the file in which to add the svg.",
-                    "Where: <svg> is the path to the svg file to add.",
-                ]);
-            }
-            else if (Common.ExampleUtilities.CheckIfFilesExist(args))
-            {
-                AddSvg(args[0], args[1]);
-            }
+            Common.ExampleUtilities.ShowHelp(
+            [
+                "SVGExample: ",
+                "Usage: SVGExample <filename> <svg>",
+                "Where: <filename> is the path to the file in which to add the svg.",
+                "Where: <svg> is the path to the svg file to add.",
+            ]);
+        }
+        else if (Common.ExampleUtilities.CheckIfFilesExist(args))
+        {
+            AddSvg(args[0], args[1]);
+        }
+    }
+
+    public static void AddSvg(string docPath, string svgPath)
+    {
+        if (docPath == null)
+        {
+            throw new ArgumentNullException(nameof(docPath));
         }
 
-        public static void AddSvg(string docPath, string svgPath)
+        if (svgPath == null)
         {
-            if (docPath == null)
-            {
-                throw new ArgumentNullException(nameof(docPath));
-            }
+            throw new ArgumentNullException(nameof(svgPath));
+        }
 
-            if (svgPath == null)
-            {
-                throw new ArgumentNullException(nameof(svgPath));
-            }
+        using (var presentationDocument = PresentationDocument.Open(docPath, true))
+        {
+            // Get the relationship ID of the first slide.
+            var presentationPart = presentationDocument.PresentationPart;
 
-            using (var presentationDocument = PresentationDocument.Open(docPath, true))
+            // Verify that the presentation part and presentation exist.
+            if (presentationPart is {Presentation: not null})
             {
-                // Get the relationship ID of the first slide.
-                var presentationPart = presentationDocument.PresentationPart;
+                var slideIds = presentationPart.Presentation.SlideIdList.ChildElements;
 
-                // Verify that the presentation part and presentation exist.
-                if (presentationPart != null && presentationPart.Presentation != null)
+                if (slideIds.Count > 0)
                 {
-                    var slideIds = presentationPart.Presentation.SlideIdList.ChildElements;
+                    string relId = (slideIds[0] as SlideId).RelationshipId;
+                    var slidePart = (SlidePart)presentationPart.GetPartById(relId);
 
-                    if (slideIds.Count > 0)
-                    {
-                        string relId = (slideIds[0] as SlideId).RelationshipId;
-                        var slidePart = (SlidePart)presentationPart.GetPartById(relId);
+                    // Get count of relationships and increment by one to make next unique id
+                    var partsCount = slidePart.Parts.Count();
+                    var pngId = $"rId{++partsCount}";
+                    var svgId = $"rId{++partsCount}";
 
-                        // Get count of relationships and increment by one to make next unique id
-                        var partsCount = slidePart.Parts.Count();
-                        var pngId = $"rId{++partsCount}";
-                        var svgId = $"rId{++partsCount}";
+                    var creationId = new OfficeOpenXml.Office2016.Drawing.CreationId();
+                    creationId.AddNamespaceDeclaration("a16", "http://schemas.microsoft.com/office/drawing/2014/main");
+                    creationId.Id = "{E36DC281-2F17-44E3-80EA-AB5BFA90E4D7}";
 
-                        var creationId = new OfficeOpenXml.Office2016.Drawing.CreationId();
-                        creationId.AddNamespaceDeclaration("a16", "http://schemas.microsoft.com/office/drawing/2014/main");
-                        creationId.Id = "{E36DC281-2F17-44E3-80EA-AB5BFA90E4D7}";
+                    var picture = new OfficeOpenXml.Presentation.Picture();
 
-                        var picture = new OfficeOpenXml.Presentation.Picture();
+                    // add non visual properties to picture
+                    picture.NonVisualPictureProperties = new OfficeOpenXml.Presentation.NonVisualPictureProperties();
+                    picture.NonVisualPictureProperties.NonVisualDrawingProperties = new OfficeOpenXml.Presentation.NonVisualDrawingProperties() { Id = new UInt32Value((uint)++partsCount), Name = "Picture 1" };
+                    picture.NonVisualPictureProperties.NonVisualDrawingProperties.AppendChild(new OfficeOpenXml.Drawing.ExtensionList(
+                        new Extension(
+                                creationId)
+                            { Uri = "{FF2B5EF4-FFF2-40B4-BE49-F238E27FC236}" }));
+                    picture.NonVisualPictureProperties.NonVisualPictureDrawingProperties = new OfficeOpenXml.Presentation.NonVisualPictureDrawingProperties();
+                    picture.NonVisualPictureProperties.ApplicationNonVisualDrawingProperties = new ApplicationNonVisualDrawingProperties();
+                    picture.NonVisualPictureProperties.NonVisualPictureDrawingProperties.PictureLocks = new PictureLocks() { NoChangeAspect = true };
 
-                        // add non visual properties to picture
-                        picture.NonVisualPictureProperties = new OfficeOpenXml.Presentation.NonVisualPictureProperties();
-                        picture.NonVisualPictureProperties.NonVisualDrawingProperties = new OfficeOpenXml.Presentation.NonVisualDrawingProperties() { Id = new UInt32Value((uint)++partsCount), Name = "Picture 1" };
-                        picture.NonVisualPictureProperties.NonVisualDrawingProperties.AppendChild(new OfficeOpenXml.Drawing.ExtensionList(
-                                    new Extension(
-                                        creationId)
-                                    { Uri = "{FF2B5EF4-FFF2-40B4-BE49-F238E27FC236}" }));
-                        picture.NonVisualPictureProperties.NonVisualPictureDrawingProperties = new OfficeOpenXml.Presentation.NonVisualPictureDrawingProperties();
-                        picture.NonVisualPictureProperties.ApplicationNonVisualDrawingProperties = new ApplicationNonVisualDrawingProperties();
-                        picture.NonVisualPictureProperties.NonVisualPictureDrawingProperties.PictureLocks = new PictureLocks() { NoChangeAspect = true };
-
-                        // add blipfill
-                        picture.BlipFill = new OfficeOpenXml.Presentation.BlipFill();
-                        picture.BlipFill.Blip = new Blip() { Embed = svgId };
-                        picture.BlipFill.AppendChild(new Stretch(
-                                new FillRectangle()));
-                        var blipExtensionList = new BlipExtensionList();
-                        var ext = blipExtensionList.AppendChild(new Extension());
-                        ext.Uri = string.Empty;
-                        ext.AppendChild(new SVGBlip());
-                        picture.BlipFill.Blip.AppendChild(blipExtensionList);
-                        picture.ShapeProperties = new OfficeOpenXml.Presentation.ShapeProperties();
-                        picture.ShapeProperties.Transform2D = new Transform2D();
-                        picture.ShapeProperties.Transform2D.Offset = new Offset();
-                        picture.ShapeProperties.Transform2D.Offset.X = new Int64Value(5638800L);
-                        picture.ShapeProperties.Transform2D.Offset.Y = new Int64Value(2971800L);
-                        picture.ShapeProperties.Transform2D.Extents = new Extents();
-                        picture.ShapeProperties.Transform2D.Extents.Cx = new Int64Value(914400L);
-                        picture.ShapeProperties.Transform2D.Extents.Cy = new Int64Value(914400L);
-                        picture.ShapeProperties.AppendChild(new PresetGeometry(
+                    // add blipfill
+                    picture.BlipFill = new OfficeOpenXml.Presentation.BlipFill();
+                    picture.BlipFill.Blip = new Blip() { Embed = svgId };
+                    picture.BlipFill.AppendChild(new Stretch(
+                        new FillRectangle()));
+                    var blipExtensionList = new BlipExtensionList();
+                    var ext = blipExtensionList.AppendChild(new Extension());
+                    ext.Uri = string.Empty;
+                    ext.AppendChild(new SVGBlip());
+                    picture.BlipFill.Blip.AppendChild(blipExtensionList);
+                    picture.ShapeProperties = new OfficeOpenXml.Presentation.ShapeProperties();
+                    picture.ShapeProperties.Transform2D = new Transform2D();
+                    picture.ShapeProperties.Transform2D.Offset = new Offset();
+                    picture.ShapeProperties.Transform2D.Offset.X = new Int64Value(5638800L);
+                    picture.ShapeProperties.Transform2D.Offset.Y = new Int64Value(2971800L);
+                    picture.ShapeProperties.Transform2D.Extents = new Extents();
+                    picture.ShapeProperties.Transform2D.Extents.Cx = new Int64Value(914400L);
+                    picture.ShapeProperties.Transform2D.Extents.Cy = new Int64Value(914400L);
+                    picture.ShapeProperties.AppendChild(new PresetGeometry(
                             new AdjustValueList())
                         { Preset = ShapeTypeValues.Rectangle });
 
-                        // Create a temporary in memory png file from the svg (inserting svg requires a png copy to be visible)
-                        // Using https://www.nuget.org/packages/Svg/ to convert svg to png
-                        var svgDocument = SvgDocument.Open(svgPath);
-                        using var bitmap = svgDocument.Draw();
-                        var fileName = System.IO.Path.GetTempPath() + Guid.NewGuid().ToString() + ".png";
-                        bitmap.Save(fileName, ImageFormat.Png);
+                    // Create a temporary in memory png file from the svg (inserting svg requires a png copy to be visible)
+                    // Using https://www.nuget.org/packages/Svg/ to convert svg to png
+                    var svgDocument = SvgDocument.Open(svgPath);
+                    using var bitmap = svgDocument.Draw();
+                    var fileName = System.IO.Path.GetTempPath() + Guid.NewGuid() + ".png";
+                    bitmap.Save(fileName, ImageFormat.Png);
 
-                        // Add png to slidePart
-                        using var pngFileStream = new FileStream(fileName, FileMode.Open, FileAccess.Read);
-                        pngFileStream.Seek(0, SeekOrigin.Begin);
-                        var pngImagePart = slidePart.AddImagePart(ImagePartType.Png, pngId);
-                        pngImagePart.FeedData(pngFileStream);
-                        picture.BlipFill.Blip.Embed = pngId;
+                    // Add png to slidePart
+                    using var pngFileStream = new FileStream(fileName, FileMode.Open, FileAccess.Read);
+                    pngFileStream.Seek(0, SeekOrigin.Begin);
+                    var pngImagePart = slidePart.AddImagePart(ImagePartType.Png, pngId);
+                    pngImagePart.FeedData(pngFileStream);
+                    picture.BlipFill.Blip.Embed = pngId;
 
-                        // Add image part with new svg id
-                        using var svgFileStream = new FileStream(svgPath, FileMode.Open, FileAccess.Read);
-                        svgFileStream.Seek(0, SeekOrigin.Begin);
-                        var svgImgPart = slidePart.AddImagePart(ImagePartType.Svg, svgId);
-                        svgImgPart.FeedData(svgFileStream);
-                        var sVGBlips = blipExtensionList.Descendants<SVGBlip>();
-                        sVGBlips.First().Embed = svgId;
-                        slidePart.Slide.CommonSlideData.ShapeTree.AppendChild(picture);
-                    }
+                    // Add image part with new svg id
+                    using var svgFileStream = new FileStream(svgPath, FileMode.Open, FileAccess.Read);
+                    svgFileStream.Seek(0, SeekOrigin.Begin);
+                    var svgImgPart = slidePart.AddImagePart(ImagePartType.Svg, svgId);
+                    svgImgPart.FeedData(svgFileStream);
+                    var sVGBlips = blipExtensionList.Descendants<SVGBlip>();
+                    sVGBlips.First().Embed = svgId;
+                    slidePart.Slide.CommonSlideData.ShapeTree.AppendChild(picture);
                 }
             }
         }

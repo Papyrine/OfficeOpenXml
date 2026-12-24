@@ -79,12 +79,12 @@ namespace OfficeOpenXml.Tests
 
                 var rid15 = mainPart.GetReferenceRelationship("rId15");
                 await Assert.That(rid15.Id).IsEqualTo("rId15");
-                await Assert.That(rid15.Uri).IsEqualTo(new System.Uri("#_THIS_WEEK_IN", System.UriKind.Relative));
+                await Assert.That(rid15.Uri).IsEqualTo(new Uri("#_THIS_WEEK_IN", UriKind.Relative));
                 await Assert.That(rid15.IsExternal).IsFalse();
 
                 var rid18 = mainPart.GetReferenceRelationship("rId18");
                 await Assert.That(rid18.Id).IsEqualTo("rId18");
-                await Assert.That(rid18.Uri).IsEqualTo(new System.Uri("http://www.iaswresearch.org/"));
+                await Assert.That(rid18.Uri).IsEqualTo(new Uri("http://www.iaswresearch.org/"));
                 await Assert.That(rid18.IsExternal).IsTrue();
             }
         }
@@ -97,11 +97,11 @@ namespace OfficeOpenXml.Tests
                 using (var testDocument = WordprocessingDocument.Create(stream, WordprocessingDocumentType.Document))
                 {
                     var mainPart = testDocument.AddMainDocumentPart();
-                    var paragraph = new OfficeOpenXml.Wordprocessing.Paragraph(new Body());
+                    var paragraph = new Paragraph(new Body());
                     mainPart.Document = new Document(new Body(paragraph));
                     mainPart.Document.Save();
 
-                    var newUri = new System.Uri("#New", System.UriKind.Relative);
+                    var newUri = new Uri("#New", UriKind.Relative);
                     var ridnew = mainPart.AddHyperlinkRelationship(newUri, false);
                     var newRel = mainPart.PackagePart.Relationships[ridnew.Id];
                     await Assert.That(newRel.TargetMode).IsEqualTo(System.IO.Packaging.TargetMode.Internal);
@@ -112,7 +112,7 @@ namespace OfficeOpenXml.Tests
                     mainPart.DeleteReferenceRelationship(ridnew);
                     await Assert.That(mainPart.HyperlinkRelationships).IsEmpty();
 
-                    newUri = new System.Uri("http://microsoft.com", System.UriKind.Absolute);
+                    newUri = new Uri("http://microsoft.com", UriKind.Absolute);
                     ridnew = mainPart.AddHyperlinkRelationship(newUri, true, ridnew.Id);
                     newRel = mainPart.PackagePart.Relationships[ridnew.Id];
                     await Assert.That(newRel.TargetMode).IsEqualTo(System.IO.Packaging.TargetMode.External);
@@ -128,7 +128,7 @@ namespace OfficeOpenXml.Tests
                 using (var sourcestream = GetStream(TestFiles.May_12_04))
                 using (var sourceDocument = WordprocessingDocument.Open(sourcestream, false))
                 {
-                    var parts = new System.Collections.Generic.Dictionary<OpenXmlPart, bool>();
+                    var parts = new Dictionary<OpenXmlPart, bool>();
                     sourceDocument.MainDocumentPart.FindAllReachableParts(parts);
                     var partCounts = parts.Count;
 
@@ -171,7 +171,7 @@ namespace OfficeOpenXml.Tests
                     mainPart.Document = new Document();
                     var body = mainPart.Document.AppendChild(new Body());
 
-                    var link = mainPart.AddHyperlinkRelationship(new System.Uri(string.Empty, System.UriKind.RelativeOrAbsolute), true);
+                    var link = mainPart.AddHyperlinkRelationship(new Uri(string.Empty, UriKind.RelativeOrAbsolute), true);
                     body.AppendChild(new Paragraph(new Hyperlink(new Run(new Text("empty URI link"))) { Id = link.Id }));
 
                     var validator = new OpenXmlValidator();

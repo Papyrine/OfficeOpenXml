@@ -75,7 +75,7 @@ namespace OfficeOpenXml.Tests
                 target.WriteStartElement(new Run());
 
                 target.WriteStartElement(new RunProperties());
-                Assert.ThrowsExactly<System.InvalidOperationException>(() =>
+                Assert.ThrowsExactly<InvalidOperationException>(() =>
                     {
                         target.WriteString(text); // exception
                     });
@@ -98,7 +98,7 @@ namespace OfficeOpenXml.Tests
                 var textElement = new Text();
                 textElement.Space = SpaceProcessingModeValues.Preserve;
                 target.WriteStartElement(new RunProperties(), textElement.GetAttributes());
-                Assert.ThrowsExactly<System.InvalidOperationException>(() =>
+                Assert.ThrowsExactly<InvalidOperationException>(() =>
                     {
                         target.WriteString(text); // exception
                     });
@@ -123,7 +123,7 @@ namespace OfficeOpenXml.Tests
                 target.WriteStartElement(new Text());
                 target.WriteString(text);
                 target.WriteEndElement();
-                Assert.ThrowsExactly<System.InvalidOperationException>(() =>
+                Assert.ThrowsExactly<InvalidOperationException>(() =>
                     {
                         target.WriteString(text); // exception
                     });
@@ -152,7 +152,7 @@ namespace OfficeOpenXml.Tests
                     target.WriteString(reader.GetText());
                     reader.Read();
                     target.WriteEndElement();
-                    Assert.ThrowsExactly<System.InvalidOperationException>(() =>
+                    Assert.ThrowsExactly<InvalidOperationException>(() =>
                         {
                             target.WriteString(text);  // exception
                         });
@@ -181,7 +181,7 @@ namespace OfficeOpenXml.Tests
                     reader.Read();
                     reader.Read();
                     target.WriteStartElement(reader);
-                    Assert.ThrowsExactly<System.InvalidOperationException>(() =>
+                    Assert.ThrowsExactly<InvalidOperationException>(() =>
                         {
                             target.WriteString(text); // exception
                         });
@@ -209,7 +209,7 @@ namespace OfficeOpenXml.Tests
                 target.WriteStartElement(new RunProperties(), textElement.GetAttributes());
                 target.WriteEndElement();
                 target.Close();
-                Assert.ThrowsExactly<System.InvalidOperationException>(() =>
+                Assert.ThrowsExactly<InvalidOperationException>(() =>
                 {
                     target.WriteString(text); // exception
                 });
@@ -228,7 +228,7 @@ namespace OfficeOpenXml.Tests
                 var text = "abc";
                 target.WriteStartDocument();
 
-                Assert.ThrowsExactly<System.InvalidOperationException>(() =>
+                Assert.ThrowsExactly<InvalidOperationException>(() =>
                 {
                     target.WriteString(text); // exception
                 });

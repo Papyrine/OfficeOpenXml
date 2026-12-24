@@ -108,7 +108,7 @@ namespace OfficeOpenXml.Features.Tests
         [Test]
         public async Task EnumeratesFeaturesOfContainers()
         {
-            using var document = OfficeOpenXml.Packaging.WordprocessingDocument.Create(new MemoryStream(), WordprocessingDocumentType.Document);
+            using var document = Packaging.WordprocessingDocument.Create(new MemoryStream(), WordprocessingDocumentType.Document);
             var part = document.AddMainDocumentPart();
             part.Document = new Wordprocessing.Document();
             document.Features.Set("package");

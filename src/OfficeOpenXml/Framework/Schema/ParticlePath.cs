@@ -119,7 +119,7 @@ class ParticlePath : IComparable<ParticlePath>, IEquatable<ParticlePath>
             return false;
         }
 
-        length = System.Math.Min(other._values.Length, length);
+        length = Math.Min(other._values.Length, length);
 
         for (var i = 0; i < length; i++)
         {

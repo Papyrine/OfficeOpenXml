@@ -631,7 +631,7 @@ namespace OfficeOpenXml
 
                     // Process the element according to the MC behavior
                     var action = ElementAction.Normal;
-                    if (OpenXmlElementContext is not null && OpenXmlElementContext.MCSettings.ProcessMode != OfficeOpenXml.Packaging.MarkupCompatibilityProcessMode.NoProcess)
+                    if (OpenXmlElementContext is not null && OpenXmlElementContext.MCSettings.ProcessMode != Packaging.MarkupCompatibilityProcessMode.NoProcess)
                     {
                         action = OpenXmlElementContext.MCContext.GetElementAction(element, OpenXmlElementContext.MCSettings.TargetFileFormatVersions);
                     }

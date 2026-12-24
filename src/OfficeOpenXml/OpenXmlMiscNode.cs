@@ -217,7 +217,7 @@ namespace OfficeOpenXml
         /// </summary>
         /// <param name="xmlReader"></param>
         /// <remarks>The XmlReader not be moved.</remarks>
-        internal void LoadOuterXml(System.Xml.XmlReader xmlReader)
+        internal void LoadOuterXml(XmlReader xmlReader)
         {
             LoadedValue = xmlReader.Value;
 

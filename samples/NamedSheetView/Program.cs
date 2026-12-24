@@ -37,7 +37,7 @@ namespace AddNamedSheetView
                 var namedSheetViewsPart = worksheetPart.AddNewPart<NamedSheetViewsPart>();
 
                 var namedSheetView = new NamedSheetView();
-                namedSheetView.Id = "{" + System.Guid.NewGuid().ToString().ToUpper() + "}";
+                namedSheetView.Id = "{" + Guid.NewGuid().ToString().ToUpper() + "}";
                 namedSheetView.Name = "testview";
 
                 namedSheetViewsPart.NamedSheetViews = new NamedSheetViews(

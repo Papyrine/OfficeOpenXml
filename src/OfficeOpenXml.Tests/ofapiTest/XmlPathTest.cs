@@ -89,7 +89,7 @@ namespace OfficeOpenXml.Tests
             var r = p.LastChild;
             var unknown1 = p.PrependChild(new OpenXmlUnknownElement("my:test", "http://my"));
             var unknown2 = p.AppendChild(new OpenXmlUnknownElement("my:test", "http://my"));
-            var miscNode = p.AppendChild(new OpenXmlMiscNode(System.Xml.XmlNodeType.Comment, "<!-- comment -->"));
+            var miscNode = p.AppendChild(new OpenXmlMiscNode(XmlNodeType.Comment, "<!-- comment -->"));
 
             await AssertNamespace(XmlPath.GetXPath(miscNode), @"/w:body[1]/w:p[2]/<!-- comment -->",
                 new NS("w", "http://schemas.openxmlformats.org/wordprocessingml/2006/main"));

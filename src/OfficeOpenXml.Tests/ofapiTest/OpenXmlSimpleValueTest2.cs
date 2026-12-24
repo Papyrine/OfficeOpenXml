@@ -606,7 +606,7 @@ namespace OfficeOpenXml.Tests
             sd.BeFilled.InnerText = "f";
             await Assert.That((bool)sd.BeFilled).IsFalse();
 
-            var h = new OfficeOpenXml.Vml.ShapeHandle();
+            var h = new Vml.ShapeHandle();
             h.Switch = true;
             await Assert.That((bool)h.Switch).IsTrue();
             h.Switch.InnerText = string.Empty;

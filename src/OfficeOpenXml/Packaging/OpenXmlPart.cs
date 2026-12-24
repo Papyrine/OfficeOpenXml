@@ -433,7 +433,7 @@ namespace OfficeOpenXml.Packaging
 
         internal override bool IsEmptyPart()
         {
-            if (!Uri.ToString().EndsWith(".xml", System.StringComparison.InvariantCultureIgnoreCase))
+            if (!Uri.ToString().EndsWith(".xml", StringComparison.InvariantCultureIgnoreCase))
             {
                 return false;
             }
@@ -650,7 +650,7 @@ namespace OfficeOpenXml.Packaging
                 base.Write(buffer, offset, count);
             }
 
-            public override System.Threading.Tasks.Task WriteAsync(byte[] buffer, int offset, int count, CancellationToken cancellationToken)
+            public override Task WriteAsync(byte[] buffer, int offset, int count, CancellationToken cancellationToken)
             {
                 NotifyOfWrite();
                 return base.WriteAsync(buffer, offset, count, cancellationToken);
@@ -663,7 +663,7 @@ namespace OfficeOpenXml.Packaging
                 base.Write(buffer);
             }
 
-            public override System.Threading.Tasks.ValueTask WriteAsync(ReadOnlyMemory<byte> buffer, CancellationToken cancellationToken = default)
+            public override ValueTask WriteAsync(ReadOnlyMemory<byte> buffer, CancellationToken cancellationToken = default)
             {
                 NotifyOfWrite();
                 return base.WriteAsync(buffer, cancellationToken);

@@ -65,7 +65,7 @@ namespace OfficeOpenXml.Tests
             Value.Number => CellValues.Number,
             Value.Boolean => CellValues.Boolean,
             Value.Date => CellValues.Date,
-            _ => throw new System.NotImplementedException(),
+            _ => throw new NotImplementedException(),
         };
 
         // Boolean

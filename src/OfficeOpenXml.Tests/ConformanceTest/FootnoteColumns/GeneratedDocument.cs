@@ -2281,7 +2281,7 @@ namespace OfficeOpenXml.Tests.FootnoteColumnsClass
         // Generates content of customXmlPart1.
         void GenerateCustomXmlPart1Content(CustomXmlPart customXmlPart1)
         {
-            using (XmlWriter writer = XmlWriter.Create(customXmlPart1.GetStream(System.IO.FileMode.Create)))
+            using (XmlWriter writer = XmlWriter.Create(customXmlPart1.GetStream(FileMode.Create)))
             {
                 writer.WriteRaw("<b:Sources SelectedStyle=\"\" StyleName=\"\" Version=\"0\" xmlns:b=\"http://schemas.openxmlformats.org/officeDocument/2006/bibliography\" xmlns=\"http://schemas.openxmlformats.org/officeDocument/2006/bibliography\"></b:Sources>\r\n");
             }
@@ -2571,8 +2571,8 @@ namespace OfficeOpenXml.Tests.FootnoteColumnsClass
         {
             document.PackageProperties.Creator = "Dan Ito";
             document.PackageProperties.Revision = "7";
-            document.PackageProperties.Created = System.Xml.XmlConvert.ToDateTime("2012-05-23T11:37:00Z", System.Xml.XmlDateTimeSerializationMode.RoundtripKind);
-            document.PackageProperties.Modified = System.Xml.XmlConvert.ToDateTime("2012-05-23T11:44:00Z", System.Xml.XmlDateTimeSerializationMode.RoundtripKind);
+            document.PackageProperties.Created = XmlConvert.ToDateTime("2012-05-23T11:37:00Z", XmlDateTimeSerializationMode.RoundtripKind);
+            document.PackageProperties.Modified = XmlConvert.ToDateTime("2012-05-23T11:44:00Z", XmlDateTimeSerializationMode.RoundtripKind);
             document.PackageProperties.LastModifiedBy = "Dan Ito";
         }
     }

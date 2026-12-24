@@ -99,11 +99,11 @@ namespace OfficeOpenXml.Tests
             var drawing = new W.Drawing(outerXml);
 
             await Assert.That(drawing.FirstChild).IsTypeOf<OfficeOpenXml.Drawing.Wordprocessing.Inline>();
-            await Assert.That(drawing.FirstChild.FirstChild).IsTypeOf<OfficeOpenXml.Drawing.Graphic>();
-            await Assert.That(drawing.FirstChild.FirstChild.FirstChild).IsTypeOf<OfficeOpenXml.Drawing.GraphicData>();
-            await Assert.That(drawing.FirstChild.FirstChild.FirstChild.FirstChild).IsTypeOf<OfficeOpenXml.Drawing.LockedCanvas.LockedCanvas>();
+            await Assert.That(drawing.FirstChild.FirstChild).IsTypeOf<Drawing.Graphic>();
+            await Assert.That(drawing.FirstChild.FirstChild.FirstChild).IsTypeOf<Drawing.GraphicData>();
+            await Assert.That(drawing.FirstChild.FirstChild.FirstChild.FirstChild).IsTypeOf<Drawing.LockedCanvas.LockedCanvas>();
 
-            var lockedCanvas = drawing.FirstChild.FirstChild.FirstChild.FirstChild as OfficeOpenXml.Drawing.LockedCanvas.LockedCanvas;
+            var lockedCanvas = drawing.FirstChild.FirstChild.FirstChild.FirstChild as Drawing.LockedCanvas.LockedCanvas;
 
             await Assert.That(lockedCanvas.FirstChild.FirstChild.FirstChild.FirstChild.FirstChild).IsTypeOf<OfficeOpenXml.Drawing.Run>();
 
@@ -119,7 +119,7 @@ namespace OfficeOpenXml.Tests
         /// Test the exception case for OpenXmlCompositeElement.ReplaceChild().
         /// </summary>
         [Test]
-        public void ReplaceChildExceptionTest() => Assert.ThrowsExactly<System.InvalidOperationException>(() =>
+        public void ReplaceChildExceptionTest() => Assert.ThrowsExactly<InvalidOperationException>(() =>
                                                                 {
                                                                     var p = new Paragraph();
                                                                     var ppr = p.AppendChild(new ParagraphProperties());
@@ -135,7 +135,7 @@ namespace OfficeOpenXml.Tests
         /// Test the exception case for OpenXmlCompositeElement.RemoveChild().
         /// </summary>
         [Test]
-        public void RemoveChildExceptionTest() => Assert.ThrowsExactly<System.InvalidOperationException>(() =>
+        public void RemoveChildExceptionTest() => Assert.ThrowsExactly<InvalidOperationException>(() =>
                                                            {
                                                                var p = new Paragraph();
                                                                var ppr = p.AppendChild(new ParagraphProperties());
@@ -151,7 +151,7 @@ namespace OfficeOpenXml.Tests
         [Test]
         public void Bug242463Test()
         {
-            var tempFile = System.IO.Path.GetTempFileName();
+            var tempFile = Path.GetTempFileName();
 
             using (var myDoc = WordprocessingDocument.Create(tempFile, WordprocessingDocumentType.Document))
             {
@@ -165,7 +165,7 @@ namespace OfficeOpenXml.Tests
                 mainPart.Document.Save();
             }
 
-            System.IO.File.Delete(tempFile);
+            File.Delete(tempFile);
         }
 
         /// <summary>
@@ -182,12 +182,12 @@ namespace OfficeOpenXml.Tests
                                         "</ap:TitlesOfParts>" +
                                     "</ap:Properties>";
 
-            var properties = new OfficeOpenXml.ExtendedProperties.Properties();
-            var property = properties.AppendChild(new OfficeOpenXml.ExtendedProperties.TitlesOfParts());
-            property.VTVector = new OfficeOpenXml.VariantTypes.VTVector();
-            property.VTVector.BaseType = OfficeOpenXml.VariantTypes.VectorBaseValues.Lpstr;
+            var properties = new ExtendedProperties.Properties();
+            var property = properties.AppendChild(new ExtendedProperties.TitlesOfParts());
+            property.VTVector = new VariantTypes.VTVector();
+            property.VTVector.BaseType = VariantTypes.VectorBaseValues.Lpstr;
             property.VTVector.Size = 1;
-            property.VTVector.AppendChild(new OfficeOpenXml.VariantTypes.VTLPSTR());
+            property.VTVector.AppendChild(new VariantTypes.VTLPSTR());
 
             await Assert.That(properties.OuterXml).IsEqualTo(propertiesXml);
 
@@ -197,8 +197,8 @@ namespace OfficeOpenXml.Tests
                             "</op:property>" +
                             "</op:Properties>";
 
-            var customProperties = new OfficeOpenXml.CustomProperties.Properties();
-            var foo = new OfficeOpenXml.CustomProperties.CustomDocumentProperty();
+            var customProperties = new CustomProperties.Properties();
+            var foo = new CustomProperties.CustomDocumentProperty();
             foo.Name = "crap";
 
             // format id is required, i copied this from a Word document.
@@ -206,7 +206,7 @@ namespace OfficeOpenXml.Tests
 
             // property id is required.
             foo.PropertyId = 2;
-            foo.VTBool = new OfficeOpenXml.VariantTypes.VTBool("true");
+            foo.VTBool = new VariantTypes.VTBool("true");
             customProperties.AppendChild(foo);
 
             await Assert.That(customProperties.OuterXml).IsEqualTo(propertiesXml);

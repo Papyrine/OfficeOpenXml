@@ -10,8 +10,8 @@ namespace OfficeOpenXml.Wordprocessing
         /// </summary>
         public TableProperties? TableProperties
         {
-            get => GetElement(Wordprocessing.TableProperties.ElementType) as TableProperties;
-            set => SetElement(value, Wordprocessing.TableProperties.ElementType);
+            get => GetElement(TableProperties.ElementType) as TableProperties;
+            set => SetElement(value, TableProperties.ElementType);
         }
 
         /// <summary>
@@ -19,8 +19,8 @@ namespace OfficeOpenXml.Wordprocessing
         /// </summary>
         public TableGrid? TableGrid
         {
-            get => GetElement(Wordprocessing.TableGrid.ElementType) as TableGrid;
-            set => SetElement(value, Wordprocessing.TableGrid.ElementType);
+            get => GetElement(TableGrid.ElementType) as TableGrid;
+            set => SetElement(value, TableGrid.ElementType);
         }
 
         /// <summary>

@@ -2621,7 +2621,7 @@ namespace OfficeOpenXml.Tests
         // Generates content of customXmlPart1.
         void GenerateCustomXmlPart1Content(CustomXmlPart customXmlPart1)
         {
-            using (XmlWriter writer = XmlWriter.Create(customXmlPart1.GetStream(System.IO.FileMode.Create)))
+            using (XmlWriter writer = XmlWriter.Create(customXmlPart1.GetStream(FileMode.Create)))
             {
                 writer.WriteRaw("<?xml version=\"1.0\" encoding=\"utf-8\"?><Root><Name>Eric White</Name><Company>Microsoft Corporation</Company><Address>One Microsoft Way</Address><City>Redmond</City><State>WA</State><Country>USA</Country><PostalCode>98052</PostalCode></Root>");
             }
@@ -2643,8 +2643,8 @@ namespace OfficeOpenXml.Tests
         {
             document.PackageProperties.Creator = "Eric White (DPE)";
             document.PackageProperties.Revision = "3";
-            document.PackageProperties.Created = System.Xml.XmlConvert.ToDateTime("2008-10-19T16:45:00Z", System.Xml.XmlDateTimeSerializationMode.RoundtripKind);
-            document.PackageProperties.Modified = System.Xml.XmlConvert.ToDateTime("2008-10-19T16:59:00Z", System.Xml.XmlDateTimeSerializationMode.RoundtripKind);
+            document.PackageProperties.Created = XmlConvert.ToDateTime("2008-10-19T16:45:00Z", XmlDateTimeSerializationMode.RoundtripKind);
+            document.PackageProperties.Modified = XmlConvert.ToDateTime("2008-10-19T16:59:00Z", XmlDateTimeSerializationMode.RoundtripKind);
             document.PackageProperties.LastModifiedBy = "Eric White (DPE)";
         }
     }

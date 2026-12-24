@@ -140,7 +140,7 @@ namespace OfficeOpenXml.Tests
                 var cfpp = doc.AddCoreFilePropertiesPart();
 
                 var xml = "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><coreProperties><title>hello</title></coreProperties>";
-                var corePropsByteArray = System.Text.Encoding.UTF8.GetBytes(xml);
+                var corePropsByteArray = Encoding.UTF8.GetBytes(xml);
                 using (var stream1 = new MemoryStream(corePropsByteArray))
                 {
                     cfpp.FeedData(stream1);

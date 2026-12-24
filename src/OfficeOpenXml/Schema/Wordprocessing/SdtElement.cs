@@ -12,7 +12,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// Initializes a new instance of the SdtElement class.
         /// </summary>
         /// <param name="childElements">Specifies the child elements.</param>
-        protected SdtElement(System.Collections.Generic.IEnumerable<OpenXmlElement> childElements)
+        protected SdtElement(IEnumerable<OpenXmlElement> childElements)
             : base(childElements)
         {
         }
@@ -40,8 +40,8 @@ namespace OfficeOpenXml.Wordprocessing
         /// </summary>
         public SdtProperties? SdtProperties
         {
-            get => GetElement(Wordprocessing.SdtProperties.ElementType) as SdtProperties;
-            set => SetElement(value, Wordprocessing.SdtProperties.ElementType);
+            get => GetElement(SdtProperties.ElementType) as SdtProperties;
+            set => SetElement(value, SdtProperties.ElementType);
         }
 
         /// <summary>
@@ -49,8 +49,8 @@ namespace OfficeOpenXml.Wordprocessing
         /// </summary>
         public SdtEndCharProperties? SdtEndCharProperties
         {
-            get => GetElement(Wordprocessing.SdtEndCharProperties.ElementType) as SdtEndCharProperties;
-            set => SetElement(value, Wordprocessing.SdtEndCharProperties.ElementType);
+            get => GetElement(SdtEndCharProperties.ElementType) as SdtEndCharProperties;
+            set => SetElement(value, SdtEndCharProperties.ElementType);
         }
     }
 }

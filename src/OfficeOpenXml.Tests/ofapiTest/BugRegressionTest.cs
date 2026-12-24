@@ -24,7 +24,7 @@ namespace OfficeOpenXml.Tests
             //    <xsd:element name="color" type="x:CT_Color" minOccurs="2" maxOccurs="unbounded">
             //  </xsd:sequence>
             // </xsd:complexType>
-            var colorScale = new OfficeOpenXml.Spreadsheet.ColorScale(
+            var colorScale = new Spreadsheet.ColorScale(
 "<x:colorScale xmlns:x=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\">" +
 "    <x:cfvo type=\"min\" val=\"0\" />" +
 "    <x:color theme=\"4\" />" +
@@ -36,11 +36,11 @@ namespace OfficeOpenXml.Tests
             await Assert.That(results.First().Id).IsEqualTo("Sch_UnexpectedElementContentExpectingComplex");
             await Assert.That(results.First().Description).EndsWith(":cfvo>.");
 
-            colorScale.PrependChild(new OfficeOpenXml.Spreadsheet.ConditionalFormatValueObject() { Type = OfficeOpenXml.Spreadsheet.ConditionalFormatValueObjectValues.Min });
+            colorScale.PrependChild(new Spreadsheet.ConditionalFormatValueObject() { Type = Spreadsheet.ConditionalFormatValueObjectValues.Min });
             results = validator.Validate(colorScale);
             await Assert.That(results).IsEmpty();
 
-            colorScale.PrependChild(new OfficeOpenXml.Spreadsheet.ConditionalFormatValueObject() { Type = OfficeOpenXml.Spreadsheet.ConditionalFormatValueObjectValues.Max });
+            colorScale.PrependChild(new Spreadsheet.ConditionalFormatValueObject() { Type = Spreadsheet.ConditionalFormatValueObjectValues.Max });
             results = validator.Validate(colorScale);
             await Assert.That(results).IsEmpty();
 
@@ -77,7 +77,7 @@ namespace OfficeOpenXml.Tests
 
             // one error, w:rPr should before the w:t
             p.AppendChild(new Run(
-                new OfficeOpenXml.Wordprocessing.Text() { Text = "Acb" },
+                new Wordprocessing.Text() { Text = "Acb" },
                 new RunProperties(new RunFonts() { Hint = FontTypeHintValues.EastAsia })));
 
             // an empty "AlternateContent"
@@ -112,7 +112,7 @@ namespace OfficeOpenXml.Tests
         {
             var validator = new OpenXmlValidator(version);
 
-            var element = new OfficeOpenXml.Presentation.ModificationVerifier();
+            var element = new ModificationVerifier();
             element.SaltData = "8fkqu/A/6B1OQrRX1Vb3oQ";
 
             var errors = validator.Validate(element);
@@ -133,7 +133,7 @@ namespace OfficeOpenXml.Tests
         {
             var validator = new OpenXmlValidator(version);
 
-            var element = new OfficeOpenXml.Presentation.ModificationVerifier();
+            var element = new ModificationVerifier();
             element.SaltData = "8fkqu/A/6B1OQrRX1Vb3oQ";
 
             var errors = validator.Validate(element);
@@ -227,7 +227,7 @@ namespace OfficeOpenXml.Tests
         {
             var validator = new OpenXmlValidator(version);
 
-            var cn = new OfficeOpenXml.Office2010.Ink.ContextNode() { Type = "root" };
+            var cn = new Office2010.Ink.ContextNode() { Type = "root" };
 
             cn.RotatedBoundingBox = new ListValue<StringValue>();
             cn.RotatedBoundingBox.Items.Add("aaa");
@@ -297,12 +297,12 @@ namespace OfficeOpenXml.Tests
         {
             var validator = new OpenXmlValidator(version);
 
-            var fp = new OfficeOpenXml.Office2010.Excel.FormControlProperties();
+            var fp = new Office2010.Excel.FormControlProperties();
 
             var errors = validator.Validate(fp);
             await Assert.That(errors).IsEmpty();
 
-            fp.AppendChild(new OfficeOpenXml.Office2010.Excel.BorderColor());
+            fp.AppendChild(new Office2010.Excel.BorderColor());
             errors = validator.Validate(fp);
             await Assert.That(errors).HasSingleItem();
             await Assert.That(errors.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
@@ -318,7 +318,7 @@ namespace OfficeOpenXml.Tests
             var element = new OfficeOpenXml.Spreadsheet.OleObject() { ShapeId = 1 };
 
             // the EmbeddedObjectProperties is only valid in Office2010.
-            element.EmbeddedObjectProperties = new OfficeOpenXml.Spreadsheet.EmbeddedObjectProperties();
+            element.EmbeddedObjectProperties = new Spreadsheet.EmbeddedObjectProperties();
 
             // In Office2007, the OleObject has no children.
             var errors = validator.Validate(element);
@@ -344,7 +344,7 @@ namespace OfficeOpenXml.Tests
 
             var element = new OfficeOpenXml.Drawing.Wordprocessing.WrapSquare();
 
-            element.WrapText = OfficeOpenXml.Drawing.Wordprocessing.WrapTextValues.Left;
+            element.WrapText = Drawing.Wordprocessing.WrapTextValues.Left;
             element.DistanceFromLeft = new UInt32Value();
             element.DistanceFromLeft.InnerText = "Foo";
 
@@ -423,7 +423,7 @@ namespace OfficeOpenXml.Tests
         {
             var validator = new OpenXmlValidator(version);
 
-            var docsecurity = new OfficeOpenXml.ExtendedProperties.DocumentSecurity();
+            var docsecurity = new ExtendedProperties.DocumentSecurity();
 
             var errors = validator.Validate(docsecurity);
 
@@ -462,7 +462,7 @@ namespace OfficeOpenXml.Tests
         {
             var validator = new OpenXmlValidator(version);
 
-            var tl = new OfficeOpenXml.Drawing.Charts.Trendline();
+            var tl = new Drawing.Charts.Trendline();
             tl.AppendChild(new OfficeOpenXml.Drawing.Diagrams.ShapeProperties());
             var errors = validator.Validate(tl);
             await Assert.That(errors).HasSingleItem();
@@ -475,7 +475,7 @@ namespace OfficeOpenXml.Tests
         {
             var validator = new OpenXmlValidator(version);
 
-            var p = new Paragraph(new OfficeOpenXml.Wordprocessing.SectionProperties());
+            var p = new Paragraph(new SectionProperties());
             var errors = validator.Validate(p);
             await Assert.That(errors).HasSingleItem();
             await Assert.That(errors.First().Node).IsSameReferenceAs(p);
@@ -508,7 +508,7 @@ namespace OfficeOpenXml.Tests
             await Assert.That(errors).IsEmpty();
 
             // CT_Extension in PPT, <xsd:any > without minOccurs
-            var pext = new OfficeOpenXml.Presentation.Extension();
+            var pext = new Extension();
             pext.Uri = "http://www.live.com";
             errors = validator.Validate(pext);
             await Assert.That(errors).HasSingleItem();
@@ -554,14 +554,14 @@ namespace OfficeOpenXml.Tests
         [Test]
         public async Task Bug448241()
         {
-            var tablecellmar = new OfficeOpenXml.Wordprocessing.TableCellMarginDefault();
-            var wrongChild = tablecellmar.AppendChild(new OfficeOpenXml.Wordprocessing.LeftMargin());
+            var tablecellmar = new TableCellMarginDefault();
+            var wrongChild = tablecellmar.AppendChild(new LeftMargin());
             var leftmar = tablecellmar.TableCellLeftMargin;
 
             // should be null, as the correct child should be TableCellLeftMargin
             await Assert.That(leftmar).IsNull();
 
-            tablecellmar.AppendChild(new OfficeOpenXml.Wordprocessing.BottomMargin());
+            tablecellmar.AppendChild(new BottomMargin());
             await Assert.That(leftmar).IsNull();
 
             // **** Set a correct left.
@@ -591,13 +591,13 @@ namespace OfficeOpenXml.Tests
             await Assert.That(tablecellmar.FirstChild.NextSibling()).IsSameReferenceAs(wrongChild);
 
             // =========== case for xsd:choice ==============
-            var shapeTaget = new OfficeOpenXml.Presentation.ShapeTarget();
-            var wrongBg = shapeTaget.AppendChild(new OfficeOpenXml.Presentation.Background());
+            var shapeTaget = new ShapeTarget();
+            var wrongBg = shapeTaget.AppendChild(new Background());
 
             await Assert.That(shapeTaget.BackgroundAnimation).IsNull();
 
             // **** set a correct one.
-            var correctBg = shapeTaget.BackgroundAnimation = new OfficeOpenXml.Presentation.BackgroundAnimation();
+            var correctBg = shapeTaget.BackgroundAnimation = new BackgroundAnimation();
 
             await Assert.That(shapeTaget.ChildElements.Count).IsEqualTo(2);
             await Assert.That(shapeTaget.BackgroundAnimation).IsSameReferenceAs(correctBg);
@@ -644,7 +644,7 @@ namespace OfficeOpenXml.Tests
         [Test]
         public async Task Bug544244()
         {
-            var pageMargins = new OfficeOpenXml.Spreadsheet.PageMargins();
+            var pageMargins = new Spreadsheet.PageMargins();
             pageMargins.Header = new DoubleValue();
             pageMargins.Header.InnerText = "0.51200000000000001";
             pageMargins.Top = 1;
@@ -658,7 +658,7 @@ namespace OfficeOpenXml.Tests
         [Test]
         public async Task Bug665268()
         {
-            var comment = new OfficeOpenXml.Wordprocessing.Comment();
+            var comment = new Wordprocessing.Comment();
             comment.Date = new DateTimeValue();
             comment.Date.InnerText = "2007-04-24T15:42:11.037";
             await Assert.That(comment.Date.HasValue).IsTrue();

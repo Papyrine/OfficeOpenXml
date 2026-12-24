@@ -48,7 +48,7 @@ namespace OfficeOpenXml.Tests
             {
                 MarkupCompatibilityProcessSettings = new MarkupCompatibilityProcessSettings(
                         MarkupCompatibilityProcessMode.ProcessAllParts,
-                        OfficeOpenXml.FileFormatVersions.Office2013),
+                        FileFormatVersions.Office2013),
             };
 
             if (typeof(TPackage) == typeof(WordprocessingDocument))

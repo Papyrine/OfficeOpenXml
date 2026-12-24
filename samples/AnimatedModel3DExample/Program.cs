@@ -87,7 +87,7 @@ class Program
                 var alternateContentFallback = alternateContent.AppendChild(new AlternateContentFallback());
 
                 // Create a creationId with the correct namespace
-                var guidId = "{" + System.Guid.NewGuid().ToString().ToUpper() + "}";
+                var guidId = "{" + Guid.NewGuid().ToString().ToUpper() + "}";
                 var creationId = new OfficeOpenXml.Office2016.Drawing.CreationId();
                 creationId.AddNamespaceDeclaration("a16", "http://schemas.microsoft.com/office/drawing/2014/main");
                 creationId.Id = guidId;
@@ -211,7 +211,7 @@ class Program
 
                 // Add children to mc:Fallback
                 alternateContentFallback.AppendChild(
-                    new OfficeOpenXml.Presentation.Picture(
+                    new Picture(
                        new NonVisualPictureProperties(
                            new NonVisualDrawingProperties(
                                 new OfficeOpenXml.Drawing.NonVisualDrawingPropertiesExtensionList(
@@ -219,14 +219,14 @@ class Program
                                         creationId2)
                                     { Uri = "{FF2B5EF4-FFF2-40B4-BE49-F238E27FC236}" }))
                            { Id = threeDModelId, Name = "3D Model 1", Description = "Flying bee" },
-                           new OfficeOpenXml.Presentation.NonVisualPictureDrawingProperties(
+                           new NonVisualPictureDrawingProperties(
                                 new OfficeOpenXml.Drawing.PictureLocks() { NoGrouping = true, NoRotation = true, NoChangeAspect = true, NoMove = true, NoResize = true, NoEditPoints = true, NoAdjustHandles = true, NoChangeArrowheads = true, NoChangeShapeType = true, NoCrop = true }),
-                           new OfficeOpenXml.Presentation.ApplicationNonVisualDrawingProperties()),
-                       new OfficeOpenXml.Presentation.BlipFill(
+                           new ApplicationNonVisualDrawingProperties()),
+                       new BlipFill(
                             new OfficeOpenXml.Drawing.Blip() { Embed = pngId },
                             new OfficeOpenXml.Drawing.Stretch(
                                 new OfficeOpenXml.Drawing.FillRectangle())),
-                       new OfficeOpenXml.Presentation.ShapeProperties(
+                       new ShapeProperties(
                             new OfficeOpenXml.Drawing.Transform2D(
                                 offset2,
                                 aExtension3),
@@ -239,65 +239,65 @@ class Program
 
                 // Append the p:timing to the p:sld
                 slidePart.RootElement.AppendChild(
-                    new OfficeOpenXml.Presentation.Timing(
-                        new OfficeOpenXml.Presentation.TimeNodeList(
-                            new OfficeOpenXml.Presentation.ParallelTimeNode(
-                                new OfficeOpenXml.Presentation.CommonTimeNode(
-                                    new OfficeOpenXml.Presentation.ChildTimeNodeList(
-                                        new OfficeOpenXml.Presentation.SequenceTimeNode(
-                                            new OfficeOpenXml.Presentation.CommonTimeNode(
-                                                new OfficeOpenXml.Presentation.ChildTimeNodeList(
-                                                    new OfficeOpenXml.Presentation.ParallelTimeNode(
-                                                        new OfficeOpenXml.Presentation.CommonTimeNode(
-                                                            new OfficeOpenXml.Presentation.StartConditionList(
-                                                                new OfficeOpenXml.Presentation.Condition() { Delay = "indefinite" },
-                                                                new OfficeOpenXml.Presentation.Condition(
-                                                                    new OfficeOpenXml.Presentation.TimeNode() { Val = 2 })
-                                                                { Event = OfficeOpenXml.Presentation.TriggerEventValues.OnBegin, Delay = "0" }),
-                                                            new OfficeOpenXml.Presentation.ChildTimeNodeList(
-                                                                new OfficeOpenXml.Presentation.ParallelTimeNode(
-                                                                    new OfficeOpenXml.Presentation.CommonTimeNode(
-                                                                        new OfficeOpenXml.Presentation.StartConditionList(
-                                                                                new OfficeOpenXml.Presentation.Condition() { Delay = "0" }),
-                                                                        new OfficeOpenXml.Presentation.ChildTimeNodeList(
-                                                                            new OfficeOpenXml.Presentation.ParallelTimeNode(
-                                                                                new OfficeOpenXml.Presentation.CommonTimeNode(
-                                                                                    new OfficeOpenXml.Presentation.StartConditionList(
-                                                                                        new OfficeOpenXml.Presentation.Condition() { Delay = "0" }),
-                                                                                    new OfficeOpenXml.Presentation.ChildTimeNodeList(
-                                                                                        new OfficeOpenXml.Presentation.Animate(
-                                                                                            new OfficeOpenXml.Presentation.CommonBehavior(
-                                                                                                new OfficeOpenXml.Presentation.CommonTimeNode() { Id = 6, Duration = "1900", Fill = OfficeOpenXml.Presentation.TimeNodeFillValues.Hold },
-                                                                                                new OfficeOpenXml.Presentation.TargetElement(
-                                                                                                    new OfficeOpenXml.Presentation.ShapeTarget() { ShapeId = "2" }),
-                                                                                                new OfficeOpenXml.Presentation.AttributeNameList(
-                                                                                                    new OfficeOpenXml.Presentation.AttributeName("embedded1"))),
-                                                                                            new OfficeOpenXml.Presentation.TimeAnimateValueList(
-                                                                                                new OfficeOpenXml.Presentation.TimeAnimateValue(
-                                                                                                    new OfficeOpenXml.Presentation.VariantValue(
-                                                                                                        new OfficeOpenXml.Presentation.FloatVariantValue() { Val = OfficeOpenXml.SingleValue.FromSingle(0) }))
+                    new Timing(
+                        new TimeNodeList(
+                            new ParallelTimeNode(
+                                new CommonTimeNode(
+                                    new ChildTimeNodeList(
+                                        new SequenceTimeNode(
+                                            new CommonTimeNode(
+                                                new ChildTimeNodeList(
+                                                    new ParallelTimeNode(
+                                                        new CommonTimeNode(
+                                                            new StartConditionList(
+                                                                new Condition() { Delay = "indefinite" },
+                                                                new Condition(
+                                                                    new TimeNode() { Val = 2 })
+                                                                { Event = TriggerEventValues.OnBegin, Delay = "0" }),
+                                                            new ChildTimeNodeList(
+                                                                new ParallelTimeNode(
+                                                                    new CommonTimeNode(
+                                                                        new StartConditionList(
+                                                                                new Condition() { Delay = "0" }),
+                                                                        new ChildTimeNodeList(
+                                                                            new ParallelTimeNode(
+                                                                                new CommonTimeNode(
+                                                                                    new StartConditionList(
+                                                                                        new Condition() { Delay = "0" }),
+                                                                                    new ChildTimeNodeList(
+                                                                                        new Animate(
+                                                                                            new CommonBehavior(
+                                                                                                new CommonTimeNode() { Id = 6, Duration = "1900", Fill = TimeNodeFillValues.Hold },
+                                                                                                new TargetElement(
+                                                                                                    new ShapeTarget() { ShapeId = "2" }),
+                                                                                                new AttributeNameList(
+                                                                                                    new AttributeName("embedded1"))),
+                                                                                            new TimeAnimateValueList(
+                                                                                                new TimeAnimateValue(
+                                                                                                    new VariantValue(
+                                                                                                        new FloatVariantValue() { Val = SingleValue.FromSingle(0) }))
                                                                                                 { Time = "0" },
-                                                                                                new OfficeOpenXml.Presentation.TimeAnimateValue(
-                                                                                                    new OfficeOpenXml.Presentation.VariantValue(
-                                                                                                        new OfficeOpenXml.Presentation.FloatVariantValue() { Val = OfficeOpenXml.SingleValue.FromSingle(1) }))
+                                                                                                new TimeAnimateValue(
+                                                                                                    new VariantValue(
+                                                                                                        new FloatVariantValue() { Val = SingleValue.FromSingle(1) }))
                                                                                                 { Time = "100000" }))
-                                                                                        { CalculationMode = OfficeOpenXml.Presentation.AnimateBehaviorCalculateModeValues.Linear, ValueType = OfficeOpenXml.Presentation.AnimateBehaviorValues.Number }))
-                                                                                { Id = 5, PresetId = 100, PresetClass = OfficeOpenXml.Presentation.TimeNodePresetClassValues.Emphasis, PresetSubtype = 1, RepeatCount = "indefinite", Fill = OfficeOpenXml.Presentation.TimeNodeFillValues.Hold, NodeType = OfficeOpenXml.Presentation.TimeNodeValues.WithEffect })))
-                                                                    { Id = 4, Fill = OfficeOpenXml.Presentation.TimeNodeFillValues.Hold })))
-                                                        { Id = 3, Fill = OfficeOpenXml.Presentation.TimeNodeFillValues.Hold })))
-                                            { Id = 2, Duration = "indefinite", NodeType = OfficeOpenXml.Presentation.TimeNodeValues.MainSequence },
-                                            new OfficeOpenXml.Presentation.PreviousConditionList(
-                                                new OfficeOpenXml.Presentation.Condition(
-                                                    new OfficeOpenXml.Presentation.TargetElement(
-                                                        new OfficeOpenXml.Presentation.SlideTarget()))
-                                                { Event = OfficeOpenXml.Presentation.TriggerEventValues.OnPrevious, Delay = "0" }),
-                                            new OfficeOpenXml.Presentation.NextConditionList(
-                                                new OfficeOpenXml.Presentation.Condition(
-                                                    new OfficeOpenXml.Presentation.TargetElement(
-                                                        new OfficeOpenXml.Presentation.SlideTarget()))
-                                                { Event = OfficeOpenXml.Presentation.TriggerEventValues.OnNext, Delay = "0" }))
-                                        { Concurrent = true, NextAction = OfficeOpenXml.Presentation.NextActionValues.Seek }))
-                                { Id = 1, Duration = "indefinite", Restart = OfficeOpenXml.Presentation.TimeNodeRestartValues.Never, NodeType = OfficeOpenXml.Presentation.TimeNodeValues.TmingRoot }))));
+                                                                                        { CalculationMode = AnimateBehaviorCalculateModeValues.Linear, ValueType = AnimateBehaviorValues.Number }))
+                                                                                { Id = 5, PresetId = 100, PresetClass = TimeNodePresetClassValues.Emphasis, PresetSubtype = 1, RepeatCount = "indefinite", Fill = TimeNodeFillValues.Hold, NodeType = TimeNodeValues.WithEffect })))
+                                                                    { Id = 4, Fill = TimeNodeFillValues.Hold })))
+                                                        { Id = 3, Fill = TimeNodeFillValues.Hold })))
+                                            { Id = 2, Duration = "indefinite", NodeType = TimeNodeValues.MainSequence },
+                                            new PreviousConditionList(
+                                                new Condition(
+                                                    new TargetElement(
+                                                        new SlideTarget()))
+                                                { Event = TriggerEventValues.OnPrevious, Delay = "0" }),
+                                            new NextConditionList(
+                                                new Condition(
+                                                    new TargetElement(
+                                                        new SlideTarget()))
+                                                { Event = TriggerEventValues.OnNext, Delay = "0" }))
+                                        { Concurrent = true, NextAction = NextActionValues.Seek }))
+                                { Id = 1, Duration = "indefinite", Restart = TimeNodeRestartValues.Never, NodeType = TimeNodeValues.TmingRoot }))));
             }
         }
     }

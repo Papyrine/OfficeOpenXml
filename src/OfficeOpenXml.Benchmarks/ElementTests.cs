@@ -19,12 +19,12 @@ public class ElementTests
 
     class TestElement : OpenXmlElement
     {
-        public override bool HasChildren => throw new System.NotImplementedException();
+        public override bool HasChildren => throw new NotImplementedException();
 
-        public override void RemoveAllChildren() => throw new System.NotImplementedException();
+        public override void RemoveAllChildren() => throw new NotImplementedException();
 
-        internal override void WriteContentTo(XmlWriter w) => throw new System.NotImplementedException();
+        internal override void WriteContentTo(XmlWriter w) => throw new NotImplementedException();
 
-        private protected override void Populate(XmlReader xmlReader, OpenXmlLoadMode loadMode) => throw new System.NotImplementedException();
+        private protected override void Populate(XmlReader xmlReader, OpenXmlLoadMode loadMode) => throw new NotImplementedException();
     }
 }

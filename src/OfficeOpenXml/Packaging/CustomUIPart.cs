@@ -8,7 +8,7 @@ namespace OfficeOpenXml.Packaging
     /// </summary>
     public abstract partial class CustomUIPart : OpenXmlPart
     {
-        [System.Diagnostics.DebuggerBrowsable(System.Diagnostics.DebuggerBrowsableState.Never)]
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         Office.CustomUI.CustomUI? _rootEle;
 
         /// <inheritdoc/>

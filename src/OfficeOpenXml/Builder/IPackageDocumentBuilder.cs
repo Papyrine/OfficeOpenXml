@@ -9,7 +9,7 @@ using OfficeOpenXml.Packaging;
 /// An interface that exposes ability to create a builder for <typeparamref name="TPackage"/>.
 /// </summary>
 /// <typeparam name="TPackage">Type of <see cref="OpenXmlPackage"/>.</typeparam>
-[System.Diagnostics.CodeAnalysis.SuppressMessage("Design", "CA1000:Do not declare static members on generic types", Justification = "Static abstract interface types")]
+[SuppressMessage("Design", "CA1000:Do not declare static members on generic types", Justification = "Static abstract interface types")]
 [Experimental(ExperimentalApis.PackageBuilder, UrlFormat = ExperimentalApis.UrlFormat)]
 interface IPackageDocumentBuilder<TPackage> where TPackage : OpenXmlPackage, IPackageDocumentBuilder<TPackage>
 {

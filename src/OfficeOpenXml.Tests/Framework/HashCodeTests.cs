@@ -64,7 +64,7 @@ namespace OfficeOpenXml.Framework.Tests
         [Test]
         public async Task Comparer()
         {
-            var comparer = System.StringComparer.Ordinal;
+            var comparer = StringComparer.Ordinal;
             var input = "OfficeOpenXml";
 
             var expected = (Seed * Combinator) + comparer.GetHashCode(input);

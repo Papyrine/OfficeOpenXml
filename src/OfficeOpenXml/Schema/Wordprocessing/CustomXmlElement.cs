@@ -12,7 +12,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// Initializes a new instance of the CustomXmlElement class with the specified child elements.
         /// </summary>
         /// <param name="childElements">Specifies the child elements.</param>
-        protected CustomXmlElement(System.Collections.Generic.IEnumerable<OpenXmlElement> childElements)
+        protected CustomXmlElement(IEnumerable<OpenXmlElement> childElements)
             : base(childElements)
         {
         }

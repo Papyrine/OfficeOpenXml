@@ -10,7 +10,7 @@ namespace OfficeOpenXml.Packaging
     /// <summary>
     /// Defines SpreadsheetDocument - an OpenXmlPackage represents a Spreadsheet document.
     /// </summary>
-    [System.Diagnostics.CodeAnalysis.SuppressMessage("Reliability", "CA2000:Dispose objects before losing scope", Justification = "Disposable is returned")]
+    [SuppressMessage("Reliability", "CA2000:Dispose objects before losing scope", Justification = "Disposable is returned")]
     public partial class SpreadsheetDocument : OpenXmlPackage
     {
         internal SpreadsheetDocument()
@@ -246,7 +246,7 @@ namespace OfficeOpenXml.Packaging
         /// <exception cref="ArgumentNullException">Thrown when "stream" is null reference.</exception>
         /// <exception cref="IOException">Thrown when "stream" is not opened with Read (ReadWrite) access.</exception>
         /// <exception cref="OpenXmlPackageException">Thrown when the package is not valid Open XML SpreadsheetDocument.</exception>
-        public static SpreadsheetDocument Open(System.IO.Stream stream, bool isEditable)
+        public static SpreadsheetDocument Open(Stream stream, bool isEditable)
             => Open(stream, isEditable, new OpenSettings());
 
         /// <summary>
@@ -257,7 +257,7 @@ namespace OfficeOpenXml.Packaging
         /// <exception cref="ArgumentNullException">Thrown when "package" is null reference.</exception>
         /// <exception cref="IOException">Thrown when "package" is not opened with Read (ReadWrite) access.</exception>
         /// <exception cref="OpenXmlPackageException">Thrown when the package is not valid Open XML SpreadsheetDocument.</exception>
-        public static SpreadsheetDocument Open(System.IO.Packaging.Package package)
+        public static SpreadsheetDocument Open(Package package)
             => Open(package, new OpenSettings());
 
         /// <summary>

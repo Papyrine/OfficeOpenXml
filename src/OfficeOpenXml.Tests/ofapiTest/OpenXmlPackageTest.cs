@@ -120,7 +120,7 @@ namespace OfficeOpenXml.Tests
         public async Task AutoSaveTestCreate()
         {
             // Create with a memory stream
-            using (var document = WordprocessingDocument.Create(new MemoryStream(), OfficeOpenXml.WordprocessingDocumentType.Document))
+            using (var document = WordprocessingDocument.Create(new MemoryStream(), WordprocessingDocumentType.Document))
             {
                 document.AddMainDocumentPart();
                 document.MainDocumentPart.Document = new Document();

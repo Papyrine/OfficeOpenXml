@@ -397,7 +397,7 @@ namespace OfficeOpenXml.Tests
 
                 var coreFPP = doc.AddCoreFilePropertiesPart();
                 var coreFPPStream = coreFPP.GetStream();
-                using (var writer = new System.Xml.XmlTextWriter(coreFPPStream, System.Text.Encoding.UTF8))
+                using (var writer = new System.Xml.XmlTextWriter(coreFPPStream, Encoding.UTF8))
                 {
                     writer.WriteRaw("""
                         <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
@@ -415,7 +415,7 @@ namespace OfficeOpenXml.Tests
 
                 var appFPP = doc.AddExtendedFilePropertiesPart();
                 var appFPPStream = appFPP.GetStream();
-                using (var writer = new System.Xml.XmlTextWriter(appFPPStream, System.Text.Encoding.UTF8))
+                using (var writer = new System.Xml.XmlTextWriter(appFPPStream, Encoding.UTF8))
                 {
                     writer.WriteRaw("""
                         <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
@@ -472,7 +472,7 @@ namespace OfficeOpenXml.Tests
 
                 var custFPP = doc.AddCustomFilePropertiesPart();
                 var custFPPStream = custFPP.GetStream();
-                using (var writer = new System.Xml.XmlTextWriter(custFPPStream, System.Text.Encoding.UTF8))
+                using (var writer = new System.Xml.XmlTextWriter(custFPPStream, Encoding.UTF8))
                 {
                     writer.WriteRaw("""
                         <?xml version="1.0" encoding="UTF-8" standalone="yes"?>

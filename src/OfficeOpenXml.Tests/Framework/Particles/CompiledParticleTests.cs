@@ -512,11 +512,11 @@ namespace OfficeOpenXml.Framework.Tests
         {
             public override bool HasChildren => false;
 
-            public override void RemoveAllChildren() => throw new System.NotImplementedException();
+            public override void RemoveAllChildren() => throw new NotImplementedException();
 
-            internal override void WriteContentTo(XmlWriter w) => throw new System.NotImplementedException();
+            internal override void WriteContentTo(XmlWriter w) => throw new NotImplementedException();
 
-            private protected override void Populate(XmlReader xmlReader, OpenXmlLoadMode loadMode) => throw new System.NotImplementedException();
+            private protected override void Populate(XmlReader xmlReader, OpenXmlLoadMode loadMode) => throw new NotImplementedException();
 
             internal override void ConfigureMetadata(ElementMetadata.Builder builder) => builder.SetSchema(type);
         }

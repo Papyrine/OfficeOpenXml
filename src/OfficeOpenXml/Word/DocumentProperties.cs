@@ -156,7 +156,7 @@ public class DocumentProperties
 
         properties.AppendChild(
             new CustomDocumentProperty(
-                new OfficeOpenXml.VariantTypes.VTLPWSTR(value))
+                new VariantTypes.VTLPWSTR(value))
             {
                 Name = name,
                 // The format id is fixed for user-defined properties.

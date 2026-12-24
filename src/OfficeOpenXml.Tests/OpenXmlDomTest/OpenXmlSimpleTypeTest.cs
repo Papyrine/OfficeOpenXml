@@ -19,8 +19,8 @@ namespace OfficeOpenXml.Tests
         [Test]
         public async Task EnumValueTest()
         {
-            var tablecellmar = new OfficeOpenXml.Wordprocessing.TableCellMarginDefault();
-            tablecellmar.AppendChild(new OfficeOpenXml.Wordprocessing.LeftMargin());
+            var tablecellmar = new TableCellMarginDefault();
+            tablecellmar.AppendChild(new LeftMargin());
             var leftmar = tablecellmar.TableCellLeftMargin;
 
             var defaultValue = default(HeaderFooterValues);
@@ -93,8 +93,8 @@ namespace OfficeOpenXml.Tests
 
             objA = new EnumValue<HeaderFooterValues>(validValue);
             objB = objA;
-            await Assert.That(object.ReferenceEquals(objA, objB)).IsTrue().Because("Assigned instance is NOT reference equal to original one.");
-            await Assert.That(object.Equals(objA, objB)).IsTrue().Because("Assigned instance is NOT equal to original one.");
+            await Assert.That(ReferenceEquals(objA, objB)).IsTrue().Because("Assigned instance is NOT reference equal to original one.");
+            await Assert.That(Equals(objA, objB)).IsTrue().Because("Assigned instance is NOT equal to original one.");
 
             Console.WriteLine("ErrorHandling: Constructing with invalid value {0} and testing...", invalidValue3i);
             try
@@ -102,7 +102,7 @@ namespace OfficeOpenXml.Tests
                 objA = new EnumValue<HeaderFooterValues>(invalidValue3i);
                 await InvalidOperation(objA, invalidValue3i, (a, expectedValue) => ActionOfCompare(a, expectedValue));  // O14: 253876
             }
-            catch (System.ArgumentOutOfRangeException)
+            catch (ArgumentOutOfRangeException)
             {
                 Console.WriteLine("Expected exception caught when constructing an EunumValue with invalid value.");
             }
@@ -114,7 +114,7 @@ namespace OfficeOpenXml.Tests
                 objA.Value = invalidValue3i;
                 await InvalidOperation(objA, invalidValue3i, (a, expectedValue) => ActionOfCompare(a, expectedValue));  // O14: 253876
             }
-            catch (System.ArgumentOutOfRangeException)
+            catch (ArgumentOutOfRangeException)
             {
                 Console.WriteLine("Expected exception caught when assigning Value with invalid value.");
             }
@@ -261,11 +261,11 @@ namespace OfficeOpenXml.Tests
             Console.WriteLine("Verifying reference type behavior...");
             objA = new ListValue<StringValue>(validValue);
             objB = new ListValue<StringValue>(validValue);
-            await Assert.That(object.Equals(objA, objB)).IsFalse().Because("Two instances with same value but constructed separated are Equal.");
+            await Assert.That(Equals(objA, objB)).IsFalse().Because("Two instances with same value but constructed separated are Equal.");
             objA = new ListValue<StringValue>(validValue);
             objB = objA;
-            await Assert.That(object.ReferenceEquals(objA, objB)).IsTrue().Because("Assigned instance is NOT reference equal to original one.");
-            await Assert.That(object.Equals(objA, objB)).IsTrue().Because("Assigned instance is NOT equal to original one.");
+            await Assert.That(ReferenceEquals(objA, objB)).IsTrue().Because("Assigned instance is NOT reference equal to original one.");
+            await Assert.That(Equals(objA, objB)).IsTrue().Because("Assigned instance is NOT equal to original one.");
 
             Console.WriteLine("ErrorHandling: Constructing with another instance of null...");
             objA = null;
@@ -401,8 +401,8 @@ namespace OfficeOpenXml.Tests
 
             objA = new StringValue(validValue);
             objB = objA;
-            await Assert.That(object.ReferenceEquals(objA, objB)).IsTrue().Because("Assigned instance is NOT reference equal to original one.");
-            await Assert.That(object.Equals(objA, objB)).IsTrue().Because("Assigned instance is NOT equal to original one.");
+            await Assert.That(ReferenceEquals(objA, objB)).IsTrue().Because("Assigned instance is NOT reference equal to original one.");
+            await Assert.That(Equals(objA, objB)).IsTrue().Because("Assigned instance is NOT equal to original one.");
 
             Console.WriteLine("ErrorHandling: Implicit string operator on null reference...");
             objA = null;
@@ -527,8 +527,8 @@ namespace OfficeOpenXml.Tests
 
             objA = new Base64BinaryValue(validValue);
             objB = objA;
-            await Assert.That(object.ReferenceEquals(objA, objB)).IsTrue().Because("Assigned instance is NOT reference equal to original one.");
-            await Assert.That(object.Equals(objA, objB)).IsTrue().Because("Assigned instance is NOT equal to original one.");
+            await Assert.That(ReferenceEquals(objA, objB)).IsTrue().Because("Assigned instance is NOT reference equal to original one.");
+            await Assert.That(Equals(objA, objB)).IsTrue().Because("Assigned instance is NOT equal to original one.");
 
             Console.WriteLine("ErrorHandling: Constructing with another instance of null...");
             objA = null;
@@ -645,8 +645,8 @@ namespace OfficeOpenXml.Tests
 
             objA = new HexBinaryValue(validValue);
             objB = objA;
-            await Assert.That(object.ReferenceEquals(objA, objB)).IsTrue().Because("Assigned instance is NOT reference equal to original one.");
-            await Assert.That(object.Equals(objA, objB)).IsTrue().Because("Assigned instance is NOT equal to original one.");
+            await Assert.That(ReferenceEquals(objA, objB)).IsTrue().Because("Assigned instance is NOT reference equal to original one.");
+            await Assert.That(Equals(objA, objB)).IsTrue().Because("Assigned instance is NOT equal to original one.");
 
             Console.WriteLine("ErrorHandling: Constructing with another instance of null...");
             objA = null;
@@ -747,8 +747,8 @@ namespace OfficeOpenXml.Tests
 
             objA = new OnOffValue(validValue);
             objB = objA;
-            await Assert.That(object.ReferenceEquals(objA, objB)).IsTrue().Because("Assigned instance is NOT reference equal to original one.");
-            await Assert.That(object.Equals(objA, objB)).IsTrue().Because("Assigned instance is NOT equal to original one.");
+            await Assert.That(ReferenceEquals(objA, objB)).IsTrue().Because("Assigned instance is NOT reference equal to original one.");
+            await Assert.That(Equals(objA, objB)).IsTrue().Because("Assigned instance is NOT equal to original one.");
 
             Console.WriteLine("Setting InnerText as special value and testing...");
             objA = new OnOffValue();
@@ -861,8 +861,8 @@ namespace OfficeOpenXml.Tests
 
             objA = new TrueFalseBlankValue(validValue);
             objB = objA;
-            await Assert.That(object.ReferenceEquals(objA, objB)).IsTrue().Because("Assigned instance is NOT reference equal to original one.");
-            await Assert.That(object.Equals(objA, objB)).IsTrue().Because("Assigned instance is NOT equal to original one.");
+            await Assert.That(ReferenceEquals(objA, objB)).IsTrue().Because("Assigned instance is NOT reference equal to original one.");
+            await Assert.That(Equals(objA, objB)).IsTrue().Because("Assigned instance is NOT equal to original one.");
 
             Console.WriteLine("Setting InnerText as special value and testing...");
             objA = new TrueFalseBlankValue();

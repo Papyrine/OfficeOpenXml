@@ -1072,7 +1072,7 @@ namespace OfficeOpenXml.Tests
 
                 if (reader is not null && reader.EOF == false)
                 {
-                    System.Diagnostics.Debug.WriteLine("O: [{0}] {1}", reader.ElementType, reader.LocalName);
+                    Debug.WriteLine("O: [{0}] {1}", reader.ElementType, reader.LocalName);
                 }
             }
 
@@ -1094,7 +1094,7 @@ namespace OfficeOpenXml.Tests
 
                 if (reader is not null && reader.EOF == false)
                 {
-                    System.Diagnostics.Debug.WriteLine("X: [{0}] {1}", reader.NodeType, reader.LocalName);
+                    Debug.WriteLine("X: [{0}] {1}", reader.NodeType, reader.LocalName);
                 }
             }
 

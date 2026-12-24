@@ -2155,7 +2155,7 @@ namespace OfficeOpenXml.Tests
                 "<mc:Fallback><w:pict><v:textbox/></w:pict></mc:Fallback>" +
                 "</mc:AlternateContent></w:r>" +
                 "</w:p>";
-                var p = new OfficeOpenXml.Wordprocessing.Paragraph(xml);
+                var p = new Paragraph(xml);
                 Console.WriteLine("Constructed Paragraph without issues.");
 
                 Console.WriteLine("Accessing first child of Paragraph...");
@@ -2250,7 +2250,7 @@ namespace OfficeOpenXml.Tests
                 + "xmlns:w14=\"http://schemas.microsoft.com/office/word/2007/5/30/wordml\" "
                 + "xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\" "
                 + "w14:paraId=\"017B6C57\" w14:editId=\"32F17AD3\" w:rsidR=\"00A35C47\"  />";
-            var p = new OfficeOpenXml.Wordprocessing.Paragraph(paragraphXml);
+            var p = new Paragraph(paragraphXml);
             await Assert.That(p.MCAttributes).IsNotNull();
             await Assert.That(p.NamespaceDeclarations.Count()).IsEqualTo(3);    // mc, w14, w
             await Assert.That(p.GetAttributes().Count).IsEqualTo(4);        // w:rsidR, w14:paraId, w14:editId, mc:Ignorable

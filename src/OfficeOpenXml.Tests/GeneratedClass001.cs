@@ -171,7 +171,7 @@ namespace OfficeOpenXml.Tests
             DiagramLayoutDefinitionPart diagramLayoutDefinitionPart1 = mainDocumentPart1.AddNewPart<DiagramLayoutDefinitionPart>("rId35");
             GenerateDiagramLayoutDefinitionPart1Content(diagramLayoutDefinitionPart1);
 
-            mainDocumentPart1.AddHyperlinkRelationship(new System.Uri("http://www.ericwhite.com", System.UriKind.Absolute), true, "rId33");
+            mainDocumentPart1.AddHyperlinkRelationship(new Uri("http://www.ericwhite.com", UriKind.Absolute), true, "rId33");
             SetPackageProperties(document);
         }
 
@@ -7829,7 +7829,7 @@ namespace OfficeOpenXml.Tests
 
             run203.Append(text150);
 
-            DeletedRun deletedRun1 = new DeletedRun() { Author = "Eric White", Date = System.Xml.XmlConvert.ToDateTime("2014-10-28T20:44:00Z", System.Xml.XmlDateTimeSerializationMode.RoundtripKind), Id = "8" };
+            DeletedRun deletedRun1 = new DeletedRun() { Author = "Eric White", Date = XmlConvert.ToDateTime("2014-10-28T20:44:00Z", XmlDateTimeSerializationMode.RoundtripKind), Id = "8" };
 
             Run run204 = new Run() { RsidRunDeletion = "00D350BA" };
             DeletedText deletedText1 = new DeletedText() { Space = SpaceProcessingModeValues.Preserve };
@@ -7984,7 +7984,7 @@ namespace OfficeOpenXml.Tests
 
             TableRowProperties tableRowProperties6 = new TableRowProperties();
             ConditionalFormatStyle conditionalFormatStyle27 = new ConditionalFormatStyle() { Val = "000000100000" };
-            Deleted deleted1 = new Deleted() { Author = "Eric White", Date = System.Xml.XmlConvert.ToDateTime("2014-10-28T20:44:00Z", System.Xml.XmlDateTimeSerializationMode.RoundtripKind), Id = "9" };
+            Deleted deleted1 = new Deleted() { Author = "Eric White", Date = XmlConvert.ToDateTime("2014-10-28T20:44:00Z", XmlDateTimeSerializationMode.RoundtripKind), Id = "9" };
 
             tableRowProperties6.Append(conditionalFormatStyle27);
             tableRowProperties6.Append(deleted1);
@@ -8003,13 +8003,13 @@ namespace OfficeOpenXml.Tests
             ParagraphProperties paragraphProperties82 = new ParagraphProperties();
 
             ParagraphMarkRunProperties paragraphMarkRunProperties26 = new ParagraphMarkRunProperties();
-            Deleted deleted2 = new Deleted() { Author = "Eric White", Date = System.Xml.XmlConvert.ToDateTime("2014-10-28T20:44:00Z", System.Xml.XmlDateTimeSerializationMode.RoundtripKind), Id = "10" };
+            Deleted deleted2 = new Deleted() { Author = "Eric White", Date = XmlConvert.ToDateTime("2014-10-28T20:44:00Z", XmlDateTimeSerializationMode.RoundtripKind), Id = "10" };
 
             paragraphMarkRunProperties26.Append(deleted2);
 
             paragraphProperties82.Append(paragraphMarkRunProperties26);
 
-            DeletedRun deletedRun2 = new DeletedRun() { Author = "Eric White", Date = System.Xml.XmlConvert.ToDateTime("2014-10-28T20:44:00Z", System.Xml.XmlDateTimeSerializationMode.RoundtripKind), Id = "11" };
+            DeletedRun deletedRun2 = new DeletedRun() { Author = "Eric White", Date = XmlConvert.ToDateTime("2014-10-28T20:44:00Z", XmlDateTimeSerializationMode.RoundtripKind), Id = "11" };
 
             Run run209 = new Run() { RsidRunDeletion = "00D350BA" };
             DeletedText deletedText2 = new DeletedText();
@@ -8038,14 +8038,14 @@ namespace OfficeOpenXml.Tests
             ConditionalFormatStyle conditionalFormatStyle29 = new ConditionalFormatStyle() { Val = "000000100000" };
 
             ParagraphMarkRunProperties paragraphMarkRunProperties27 = new ParagraphMarkRunProperties();
-            Deleted deleted3 = new Deleted() { Author = "Eric White", Date = System.Xml.XmlConvert.ToDateTime("2014-10-28T20:44:00Z", System.Xml.XmlDateTimeSerializationMode.RoundtripKind), Id = "12" };
+            Deleted deleted3 = new Deleted() { Author = "Eric White", Date = XmlConvert.ToDateTime("2014-10-28T20:44:00Z", XmlDateTimeSerializationMode.RoundtripKind), Id = "12" };
 
             paragraphMarkRunProperties27.Append(deleted3);
 
             paragraphProperties83.Append(conditionalFormatStyle29);
             paragraphProperties83.Append(paragraphMarkRunProperties27);
 
-            DeletedRun deletedRun3 = new DeletedRun() { Author = "Eric White", Date = System.Xml.XmlConvert.ToDateTime("2014-10-28T20:44:00Z", System.Xml.XmlDateTimeSerializationMode.RoundtripKind), Id = "13" };
+            DeletedRun deletedRun3 = new DeletedRun() { Author = "Eric White", Date = XmlConvert.ToDateTime("2014-10-28T20:44:00Z", XmlDateTimeSerializationMode.RoundtripKind), Id = "13" };
 
             Run run210 = new Run() { RsidRunDeletion = "00D350BA" };
             DeletedText deletedText3 = new DeletedText();
@@ -8074,14 +8074,14 @@ namespace OfficeOpenXml.Tests
             ConditionalFormatStyle conditionalFormatStyle30 = new ConditionalFormatStyle() { Val = "000000100000" };
 
             ParagraphMarkRunProperties paragraphMarkRunProperties28 = new ParagraphMarkRunProperties();
-            Deleted deleted4 = new Deleted() { Author = "Eric White", Date = System.Xml.XmlConvert.ToDateTime("2014-10-28T20:44:00Z", System.Xml.XmlDateTimeSerializationMode.RoundtripKind), Id = "14" };
+            Deleted deleted4 = new Deleted() { Author = "Eric White", Date = XmlConvert.ToDateTime("2014-10-28T20:44:00Z", XmlDateTimeSerializationMode.RoundtripKind), Id = "14" };
 
             paragraphMarkRunProperties28.Append(deleted4);
 
             paragraphProperties84.Append(conditionalFormatStyle30);
             paragraphProperties84.Append(paragraphMarkRunProperties28);
 
-            DeletedRun deletedRun4 = new DeletedRun() { Author = "Eric White", Date = System.Xml.XmlConvert.ToDateTime("2014-10-28T20:44:00Z", System.Xml.XmlDateTimeSerializationMode.RoundtripKind), Id = "15" };
+            DeletedRun deletedRun4 = new DeletedRun() { Author = "Eric White", Date = XmlConvert.ToDateTime("2014-10-28T20:44:00Z", XmlDateTimeSerializationMode.RoundtripKind), Id = "15" };
 
             Run run211 = new Run() { RsidRunDeletion = "00D350BA" };
             DeletedText deletedText4 = new DeletedText();
@@ -9382,7 +9382,7 @@ namespace OfficeOpenXml.Tests
         // Generates content of embeddedPackagePart1.
         void GenerateEmbeddedPackagePart1Content(EmbeddedPackagePart embeddedPackagePart1)
         {
-            using (System.IO.Stream data = GetBinaryDataStream(embeddedPackagePart1Data))
+            using (Stream data = GetBinaryDataStream(embeddedPackagePart1Data))
             {
                 embeddedPackagePart1.FeedData(data);
             }
@@ -9522,7 +9522,7 @@ namespace OfficeOpenXml.Tests
         // Generates content of imagePart1.
         void GenerateImagePart1Content(ImagePart imagePart1)
         {
-            using (System.IO.Stream data = GetBinaryDataStream(imagePart1Data))
+            using (Stream data = GetBinaryDataStream(imagePart1Data))
             {
                 imagePart1.FeedData(data);
             }
@@ -14991,7 +14991,7 @@ namespace OfficeOpenXml.Tests
         // Generates content of imagePart2.
         void GenerateImagePart2Content(ImagePart imagePart2)
         {
-            using (System.IO.Stream data = GetBinaryDataStream(imagePart2Data))
+            using (Stream data = GetBinaryDataStream(imagePart2Data))
             {
                 imagePart2.FeedData(data);
             }
@@ -15035,7 +15035,7 @@ namespace OfficeOpenXml.Tests
         // Generates content of customXmlPart1.
         void GenerateCustomXmlPart1Content(CustomXmlPart customXmlPart1)
         {
-            using (XmlWriter writer = XmlWriter.Create(customXmlPart1.GetStream(System.IO.FileMode.Create)))
+            using (XmlWriter writer = XmlWriter.Create(customXmlPart1.GetStream(FileMode.Create)))
             {
                 writer.WriteRaw("<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?><CoverPageProperties xmlns=\"http://schemas.microsoft.com/office/2006/coverPageProps\"><PublishDate/><Abstract>This is my interesting abstract</Abstract><CompanyAddress/><CompanyPhone/><CompanyFax/><CompanyEmail/></CoverPageProperties>");
             }
@@ -15158,7 +15158,7 @@ namespace OfficeOpenXml.Tests
         // Generates content of imagePart3.
         void GenerateImagePart3Content(ImagePart imagePart3)
         {
-            using (System.IO.Stream data = GetBinaryDataStream(imagePart3Data))
+            using (Stream data = GetBinaryDataStream(imagePart3Data))
             {
                 imagePart3.FeedData(data);
             }
@@ -19475,7 +19475,7 @@ namespace OfficeOpenXml.Tests
         // Generates content of embeddedPackagePart2.
         void GenerateEmbeddedPackagePart2Content(EmbeddedPackagePart embeddedPackagePart2)
         {
-            using (System.IO.Stream data = GetBinaryDataStream(embeddedPackagePart2Data))
+            using (Stream data = GetBinaryDataStream(embeddedPackagePart2Data))
             {
                 embeddedPackagePart2.FeedData(data);
             }
@@ -19684,7 +19684,7 @@ namespace OfficeOpenXml.Tests
             comments1.AddNamespaceDeclaration("wne", "http://schemas.microsoft.com/office/word/2006/wordml");
             comments1.AddNamespaceDeclaration("wps", "http://schemas.microsoft.com/office/word/2010/wordprocessingShape");
 
-            Comment comment1 = new Comment() { Initials = "EW", Author = "Eric White", Date = System.Xml.XmlConvert.ToDateTime("2014-10-28T20:22:00Z", System.Xml.XmlDateTimeSerializationMode.RoundtripKind), Id = "1" };
+            Comment comment1 = new Comment() { Initials = "EW", Author = "Eric White", Date = XmlConvert.ToDateTime("2014-10-28T20:22:00Z", XmlDateTimeSerializationMode.RoundtripKind), Id = "1" };
 
             Paragraph paragraph207 = new Paragraph() { RsidParagraphAddition = "006A1A5D", RsidRunAdditionDefault = "007E6509", ParagraphId = "4E5C8309", TextId = "77777777" };
 
@@ -20087,7 +20087,7 @@ namespace OfficeOpenXml.Tests
 
             ruleList1.Append(rule1);
 
-            Dgm.ForEach forEach1 = new Dgm.ForEach() { Name = "Name3", Axis = new ListValue<EnumValue<OfficeOpenXml.Drawing.Diagrams.AxisValues>> { InnerText = "ch" }, PointType = new ListValue<EnumValue<OfficeOpenXml.Drawing.Diagrams.ElementValues>> { InnerText = "node" } };
+            Dgm.ForEach forEach1 = new Dgm.ForEach() { Name = "Name3", Axis = new ListValue<EnumValue<Drawing.Diagrams.AxisValues>> { InnerText = "ch" }, PointType = new ListValue<EnumValue<Drawing.Diagrams.ElementValues>> { InnerText = "node" } };
 
             Dgm.LayoutNode layoutNode2 = new Dgm.LayoutNode() { Name = "parentLin" };
 
@@ -20139,7 +20139,7 @@ namespace OfficeOpenXml.Tests
             Dgm.AdjustList adjustList3 = new Dgm.AdjustList();
 
             shape17.Append(adjustList3);
-            Dgm.PresentationOf presentationOf3 = new Dgm.PresentationOf() { Axis = new ListValue<EnumValue<OfficeOpenXml.Drawing.Diagrams.AxisValues>> { InnerText = "self" } };
+            Dgm.PresentationOf presentationOf3 = new Dgm.PresentationOf() { Axis = new ListValue<EnumValue<Drawing.Diagrams.AxisValues>> { InnerText = "self" } };
 
             Dgm.Constraints constraints3 = new Dgm.Constraints();
             Dgm.Constraint constraint21 = new Dgm.Constraint() { Type = Dgm.ConstraintValues.Height };
@@ -20194,7 +20194,7 @@ namespace OfficeOpenXml.Tests
             Dgm.AdjustList adjustList4 = new Dgm.AdjustList();
 
             shape18.Append(adjustList4);
-            Dgm.PresentationOf presentationOf4 = new Dgm.PresentationOf() { Axis = new ListValue<EnumValue<OfficeOpenXml.Drawing.Diagrams.AxisValues>> { InnerText = "self" }, PointType = new ListValue<EnumValue<OfficeOpenXml.Drawing.Diagrams.ElementValues>> { InnerText = "node" } };
+            Dgm.PresentationOf presentationOf4 = new Dgm.PresentationOf() { Axis = new ListValue<EnumValue<Drawing.Diagrams.AxisValues>> { InnerText = "self" }, PointType = new ListValue<EnumValue<Drawing.Diagrams.ElementValues>> { InnerText = "node" } };
 
             Dgm.Constraints constraints4 = new Dgm.Constraints();
             Dgm.Constraint constraint22 = new Dgm.Constraint() { Type = Dgm.ConstraintValues.TopMargin };
@@ -20254,7 +20254,7 @@ namespace OfficeOpenXml.Tests
             Dgm.AdjustList adjustList6 = new Dgm.AdjustList();
 
             shape20.Append(adjustList6);
-            Dgm.PresentationOf presentationOf6 = new Dgm.PresentationOf() { Axis = new ListValue<EnumValue<OfficeOpenXml.Drawing.Diagrams.AxisValues>> { InnerText = "des" }, PointType = new ListValue<EnumValue<OfficeOpenXml.Drawing.Diagrams.ElementValues>> { InnerText = "node" } };
+            Dgm.PresentationOf presentationOf6 = new Dgm.PresentationOf() { Axis = new ListValue<EnumValue<Drawing.Diagrams.AxisValues>> { InnerText = "des" }, PointType = new ListValue<EnumValue<Drawing.Diagrams.ElementValues>> { InnerText = "node" } };
 
             Dgm.Constraints constraints6 = new Dgm.Constraints();
             Dgm.Constraint constraint24 = new Dgm.Constraint() { Type = Dgm.ConstraintValues.SecondaryFontSize, ReferenceType = Dgm.ConstraintValues.PrimaryFontSize };
@@ -20273,7 +20273,7 @@ namespace OfficeOpenXml.Tests
             layoutNode6.Append(constraints6);
             layoutNode6.Append(ruleList6);
 
-            Dgm.ForEach forEach2 = new Dgm.ForEach() { Name = "Name10", Axis = new ListValue<EnumValue<OfficeOpenXml.Drawing.Diagrams.AxisValues>> { InnerText = "followSib" }, PointType = new ListValue<EnumValue<OfficeOpenXml.Drawing.Diagrams.ElementValues>> { InnerText = "sibTrans" }, Count = new ListValue<UInt32Value>() { InnerText = "1" } };
+            Dgm.ForEach forEach2 = new Dgm.ForEach() { Name = "Name10", Axis = new ListValue<EnumValue<Drawing.Diagrams.AxisValues>> { InnerText = "followSib" }, PointType = new ListValue<EnumValue<Drawing.Diagrams.ElementValues>> { InnerText = "sibTrans" }, Count = new ListValue<UInt32Value>() { InnerText = "1" } };
 
             Dgm.LayoutNode layoutNode7 = new Dgm.LayoutNode() { Name = "spaceBetweenRectangles" };
             Dgm.Algorithm algorithm10 = new Dgm.Algorithm() { Type = Dgm.AlgorithmValues.Space };
@@ -20327,8 +20327,8 @@ namespace OfficeOpenXml.Tests
             document.PackageProperties.Keywords = string.Empty;
             document.PackageProperties.Description = string.Empty;
             document.PackageProperties.Revision = "2";
-            document.PackageProperties.Created = System.Xml.XmlConvert.ToDateTime("2015-11-18T04:59:00Z", System.Xml.XmlDateTimeSerializationMode.RoundtripKind);
-            document.PackageProperties.Modified = System.Xml.XmlConvert.ToDateTime("2015-11-18T04:59:00Z", System.Xml.XmlDateTimeSerializationMode.RoundtripKind);
+            document.PackageProperties.Created = XmlConvert.ToDateTime("2015-11-18T04:59:00Z", XmlDateTimeSerializationMode.RoundtripKind);
+            document.PackageProperties.Modified = XmlConvert.ToDateTime("2015-11-18T04:59:00Z", XmlDateTimeSerializationMode.RoundtripKind);
             document.PackageProperties.LastModifiedBy = "Eric White";
         }
 
@@ -20343,9 +20343,9 @@ namespace OfficeOpenXml.Tests
 
         string embeddedPackagePart2Data = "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";
 
-        System.IO.Stream GetBinaryDataStream(string base64String)
+        Stream GetBinaryDataStream(string base64String)
         {
-            return new System.IO.MemoryStream(System.Convert.FromBase64String(base64String));
+            return new MemoryStream(Convert.FromBase64String(base64String));
         }
 
         #endregion

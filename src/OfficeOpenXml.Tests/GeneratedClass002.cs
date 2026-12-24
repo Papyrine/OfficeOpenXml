@@ -97,7 +97,7 @@ namespace OfficeOpenXml.Tests
             VmlDrawingPart vmlDrawingPart1 = worksheetPart2.AddNewPart<VmlDrawingPart>("rId4");
             GenerateVmlDrawingPart1Content(vmlDrawingPart1);
 
-            worksheetPart2.AddHyperlinkRelationship(new System.Uri("http://www.ericwhite.com/", System.UriKind.Absolute), true, "rId1");
+            worksheetPart2.AddHyperlinkRelationship(new Uri("http://www.ericwhite.com/", UriKind.Absolute), true, "rId1");
             CalculationChainPart calculationChainPart1 = workbookPart1.AddNewPart<CalculationChainPart>("rId6");
             GenerateCalculationChainPart1Content(calculationChainPart1);
 
@@ -3372,7 +3372,7 @@ namespace OfficeOpenXml.Tests
         // Generates content of extendedPart1.
         void GenerateExtendedPart1Content(ExtendedPart extendedPart1)
         {
-            using (System.IO.Stream data = GetBinaryDataStream(extendedPart1Data))
+            using (Stream data = GetBinaryDataStream(extendedPart1Data))
             {
                 extendedPart1.FeedData(data);
             }
@@ -3592,7 +3592,7 @@ namespace OfficeOpenXml.Tests
             constraints1.Append(constraint5);
             Dgm.RuleList ruleList1 = new Dgm.RuleList();
 
-            Dgm.ForEach forEach1 = new Dgm.ForEach() { Name = "Name3", Axis = new ListValue<EnumValue<OfficeOpenXml.Drawing.Diagrams.AxisValues>> { InnerText = "ch" }, PointType = new ListValue<EnumValue<OfficeOpenXml.Drawing.Diagrams.ElementValues>> { InnerText = "node" } };
+            Dgm.ForEach forEach1 = new Dgm.ForEach() { Name = "Name3", Axis = new ListValue<EnumValue<Drawing.Diagrams.AxisValues>> { InnerText = "ch" }, PointType = new ListValue<EnumValue<Drawing.Diagrams.ElementValues>> { InnerText = "node" } };
 
             Dgm.LayoutNode layoutNode2 = new Dgm.LayoutNode() { Name = "node" };
 
@@ -3607,7 +3607,7 @@ namespace OfficeOpenXml.Tests
             Dgm.AdjustList adjustList2 = new Dgm.AdjustList();
 
             shape4.Append(adjustList2);
-            Dgm.PresentationOf presentationOf2 = new Dgm.PresentationOf() { Axis = new ListValue<EnumValue<OfficeOpenXml.Drawing.Diagrams.AxisValues>> { InnerText = "desOrSelf" }, PointType = new ListValue<EnumValue<OfficeOpenXml.Drawing.Diagrams.ElementValues>> { InnerText = "node" } };
+            Dgm.PresentationOf presentationOf2 = new Dgm.PresentationOf() { Axis = new ListValue<EnumValue<Drawing.Diagrams.AxisValues>> { InnerText = "desOrSelf" }, PointType = new ListValue<EnumValue<Drawing.Diagrams.ElementValues>> { InnerText = "node" } };
 
             Dgm.Constraints constraints2 = new Dgm.Constraints();
             Dgm.Constraint constraint6 = new Dgm.Constraint() { Type = Dgm.ConstraintValues.LeftMargin, ReferenceType = Dgm.ConstraintValues.PrimaryFontSize, Fact = 0.3D };
@@ -3632,7 +3632,7 @@ namespace OfficeOpenXml.Tests
             layoutNode2.Append(constraints2);
             layoutNode2.Append(ruleList2);
 
-            Dgm.ForEach forEach2 = new Dgm.ForEach() { Name = "Name4", Axis = new ListValue<EnumValue<OfficeOpenXml.Drawing.Diagrams.AxisValues>> { InnerText = "followSib" }, PointType = new ListValue<EnumValue<OfficeOpenXml.Drawing.Diagrams.ElementValues>> { InnerText = "sibTrans" }, Count = new ListValue<UInt32Value>() { InnerText = "1" } };
+            Dgm.ForEach forEach2 = new Dgm.ForEach() { Name = "Name4", Axis = new ListValue<EnumValue<Drawing.Diagrams.AxisValues>> { InnerText = "followSib" }, PointType = new ListValue<EnumValue<Drawing.Diagrams.ElementValues>> { InnerText = "sibTrans" }, Count = new ListValue<UInt32Value>() { InnerText = "1" } };
 
             Dgm.LayoutNode layoutNode3 = new Dgm.LayoutNode() { Name = "sibTrans" };
             Dgm.Algorithm algorithm4 = new Dgm.Algorithm() { Type = Dgm.AlgorithmValues.Space };
@@ -4271,7 +4271,7 @@ namespace OfficeOpenXml.Tests
         // Generates content of imagePart1.
         void GenerateImagePart1Content(ImagePart imagePart1)
         {
-            using (System.IO.Stream data = GetBinaryDataStream(imagePart1Data))
+            using (Stream data = GetBinaryDataStream(imagePart1Data))
             {
                 imagePart1.FeedData(data);
             }
@@ -8710,7 +8710,7 @@ namespace OfficeOpenXml.Tests
         // Generates content of spreadsheetPrinterSettingsPart1.
         void GenerateSpreadsheetPrinterSettingsPart1Content(SpreadsheetPrinterSettingsPart spreadsheetPrinterSettingsPart1)
         {
-            using (System.IO.Stream data = GetBinaryDataStream(spreadsheetPrinterSettingsPart1Data))
+            using (Stream data = GetBinaryDataStream(spreadsheetPrinterSettingsPart1Data))
             {
                 spreadsheetPrinterSettingsPart1.FeedData(data);
             }
@@ -8810,7 +8810,7 @@ namespace OfficeOpenXml.Tests
         // Generates content of vmlDrawingPart1.
         void GenerateVmlDrawingPart1Content(VmlDrawingPart vmlDrawingPart1)
         {
-            using (XmlWriter writer = XmlWriter.Create(vmlDrawingPart1.GetStream(System.IO.FileMode.Create)))
+            using (XmlWriter writer = XmlWriter.Create(vmlDrawingPart1.GetStream(FileMode.Create)))
             {
                 writer.WriteRaw("<xml xmlns:v=\"urn:schemas-microsoft-com:vml\"\r\n xmlns:o=\"urn:schemas-microsoft-com:office:office\"\r\n xmlns:x=\"urn:schemas-microsoft-com:office:excel\">\r\n <o:shapelayout v:ext=\"edit\">\r\n  <o:idmap v:ext=\"edit\" data=\"1\"/>\r\n </o:shapelayout><v:shapetype id=\"_x0000_t202\" coordsize=\"21600,21600\" o:spt=\"202\"\r\n  path=\"m,l,21600r21600,l21600,xe\">\r\n  <v:stroke joinstyle=\"miter\"/>\r\n  <v:path gradientshapeok=\"t\" o:connecttype=\"rect\"/>\r\n </v:shapetype><v:shape id=\"_x0000_s1025\" type=\"#_x0000_t202\" style=\'position:absolute;\r\n  margin-left:1067.25pt;margin-top:247.5pt;width:108pt;height:59.25pt;\r\n  z-index:1;visibility:visible\' fillcolor=\"#ffffe1\" o:insetmode=\"auto\">\r\n  <v:fill color2=\"#ffffe1\"/>\r\n  <v:shadow color=\"black\" obscured=\"t\"/>\r\n  <v:path o:connecttype=\"none\"/>\r\n  <v:textbox style=\'mso-direction-alt:auto\'>\r\n   <div style=\'text-align:left\'></div>\r\n  </v:textbox>\r\n  <x:ClientData ObjectType=\"Note\">\r\n   <x:MoveWithCells/>\r\n   <x:SizeWithCells/>\r\n   <x:Anchor>\r\n    22, 15, 8, 10, 24, 31, 12, 9</x:Anchor>\r\n   <x:AutoFill>False</x:AutoFill>\r\n   <x:Row>9</x:Row>\r\n   <x:Column>21</x:Column>\r\n   <x:Visible/>\r\n  </x:ClientData>\r\n </v:shape></xml>");
             }
@@ -9065,8 +9065,8 @@ namespace OfficeOpenXml.Tests
         void SetPackageProperties(OpenXmlPackage document)
         {
             document.PackageProperties.Creator = string.Empty;
-            document.PackageProperties.Created = System.Xml.XmlConvert.ToDateTime("2006-09-16T00:00:00Z", System.Xml.XmlDateTimeSerializationMode.RoundtripKind);
-            document.PackageProperties.Modified = System.Xml.XmlConvert.ToDateTime("2015-11-18T07:26:45Z", System.Xml.XmlDateTimeSerializationMode.RoundtripKind);
+            document.PackageProperties.Created = XmlConvert.ToDateTime("2006-09-16T00:00:00Z", XmlDateTimeSerializationMode.RoundtripKind);
+            document.PackageProperties.Modified = XmlConvert.ToDateTime("2015-11-18T07:26:45Z", XmlDateTimeSerializationMode.RoundtripKind);
             document.PackageProperties.LastModifiedBy = string.Empty;
         }
 
@@ -9077,9 +9077,9 @@ namespace OfficeOpenXml.Tests
 
         string spreadsheetPrinterSettingsPart1Data = "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEECAzcAAAAA9+BAwIAAQDqCm8IZAABABYB/f8CAAEAAAABAAEATABlAHQAdABlAHIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAgAAAAEAAAABAAAAAAAAAAAAAAAAAAAAAAAAAA==";
 
-        System.IO.Stream GetBinaryDataStream(string base64String)
+        Stream GetBinaryDataStream(string base64String)
         {
-            return new System.IO.MemoryStream(System.Convert.FromBase64String(base64String));
+            return new MemoryStream(Convert.FromBase64String(base64String));
         }
 
         #endregion

@@ -61,7 +61,7 @@ abstract class AttributeMetadata
             {
                 return EnumValidator.Instance;
             }
-            else if (instance is System.Collections.IEnumerable)
+            else if (instance is IEnumerable)
             {
                 return ListValidator.Instance;
             }

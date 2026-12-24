@@ -37,7 +37,7 @@ namespace OfficeOpenXml.Tests
             // <xsd:complexType name="CT_Boolean">
             //  <xsd:attribute name="val" type="xsd:boolean" use="optional" default="true">
             // </xsd:complexType>
-            var element = new OfficeOpenXml.Drawing.Charts.Overlay();
+            var element = new Drawing.Charts.Overlay();
 
             // ***** good case ******
             element.Val = true;
@@ -92,7 +92,7 @@ namespace OfficeOpenXml.Tests
             // <xsd:complexType name="CT_RotX">
             //  <xsd:attribute name="val" type="ST_RotX" default="0">
             // </xsd:complexType>
-            var element = new OfficeOpenXml.Drawing.Charts.RotateX();
+            var element = new Drawing.Charts.RotateX();
 
             // ***** good case ******
             element.Val = 0;
@@ -146,7 +146,7 @@ namespace OfficeOpenXml.Tests
             // <xsd:complexType name="CT_HoleSize">
             //  <xsd:attribute name="val" type="ST_HoleSize" default="10">
             // </xsd:complexType>
-            var element = new OfficeOpenXml.Drawing.Charts.HoleSize();
+            var element = new Drawing.Charts.HoleSize();
 
             // ***** good case ******
             element.Val = 2;
@@ -195,7 +195,7 @@ namespace OfficeOpenXml.Tests
 
             // no such attribute in Ecma376
             // only one in element
-            var element = new OfficeOpenXml.VariantTypes.VTShort();
+            var element = new VariantTypes.VTShort();
 
             // ***** good case ******
             element.Text = "20";
@@ -245,7 +245,7 @@ namespace OfficeOpenXml.Tests
             // <xsd:complexType name="CT_HPercent">
             //  <xsd:attribute name="val" type="ST_HPercent" default="100">
             // </xsd:complexType>
-            var element = new OfficeOpenXml.Drawing.Charts.HeightPercent();
+            var element = new Drawing.Charts.HeightPercent();
 
             // ***** good case ******
             element.Val = 20;
@@ -510,7 +510,7 @@ namespace OfficeOpenXml.Tests
             // <xsd:complexType name="CT_BubbleScale">
             //  <xsd:attribute name="val" type="ST_BubbleScale" default="100">
             // </xsd:complexType>
-            var element = new OfficeOpenXml.Drawing.Charts.BubbleScale();
+            var element = new Drawing.Charts.BubbleScale();
 
             // ***** good case ******
             element.Val = 0;
@@ -566,7 +566,7 @@ namespace OfficeOpenXml.Tests
             //  <xsd:attribute name="cy" type="ST_SlideSizeCoordinate" use="required">
             //  <xsd:attribute name="type" type="ST_SlideSizeType" use="optional" default="custom">
             // </xsd:complexType>
-            var element = new OfficeOpenXml.Presentation.SlideSize();
+            var element = new Presentation.SlideSize();
             element.Cy = 914400;
 
             // ***** good case ******
@@ -643,7 +643,7 @@ namespace OfficeOpenXml.Tests
             //   <xs:attribute name="cx" type="ST_PositiveCoordinate" use="required">
             //   <xs:attribute name="cy" type="ST_PositiveCoordinate" use="required">
             // </xs:complexType>
-            var element = new OfficeOpenXml.Drawing.ChildExtents();
+            var element = new ChildExtents();
             element.Cy = 914400;
 
             // ***** good case ******
@@ -695,7 +695,7 @@ namespace OfficeOpenXml.Tests
             var log = new ValidationLog();
 
             // only one in element
-            var element = new OfficeOpenXml.VariantTypes.VTUnsignedInt64();
+            var element = new VariantTypes.VTUnsignedInt64();
 
             // ***** good case ******
             element.Text = "20";
@@ -740,7 +740,7 @@ namespace OfficeOpenXml.Tests
             // <xsd:complexType name="CT_TLAnimVariantFloatVal">
             //  <xsd:attribute name="val" type="xsd:float" use="required">
             // </xsd:complexType>
-            var element = new OfficeOpenXml.Presentation.FloatVariantValue();
+            var element = new Presentation.FloatVariantValue();
 
             // ***** good case ******
             element.Val = float.MinValue;
@@ -802,7 +802,7 @@ namespace OfficeOpenXml.Tests
             // <xsd:complexType name="CT_AxisUnit">
             //  <xsd:attribute name="val" type="ST_AxisUnit" use="required">
             // </xsd:complexType>
-            var element = new OfficeOpenXml.Drawing.Charts.MajorUnit();
+            var element = new Drawing.Charts.MajorUnit();
 
             // ***** good case ******
             element.Val = 10000.001;
@@ -856,7 +856,7 @@ namespace OfficeOpenXml.Tests
             // <xsd:complexType name="CT_LogBase">
             //  <xsd:attribute name="val" type="ST_LogBase" use="required">
             // </xsd:complexType>
-            var logBase = new OfficeOpenXml.Drawing.Charts.LogBase();
+            var logBase = new Drawing.Charts.LogBase();
 
             // ***** good case ******
             logBase.Val = 2.0;
@@ -902,7 +902,7 @@ namespace OfficeOpenXml.Tests
             //  <xsd:attribute name="startAngle" type="xsd:decimal" use="optional">
             //  <xsd:attribute name="endAngle" type="xsd:decimal" use="optional">
             // </xsd:complexType>
-            var element = new OfficeOpenXml.Vml.Arc();
+            var element = new Vml.Arc();
 
             // ***** good case ******
             element.StartAngle = decimal.MaxValue;
@@ -961,7 +961,7 @@ namespace OfficeOpenXml.Tests
             // <xsd:complexType name="CT_Integer2">
             //  <xsd:attribute name="val" type="ST_Integer2" use="required">
             // </xsd:complexType>
-            var element = new OfficeOpenXml.Math.ArgumentSize();
+            var element = new Math.ArgumentSize();
 
             // ***** good case ******
             element.Val = -2;
@@ -1077,7 +1077,7 @@ namespace OfficeOpenXml.Tests
             //  </xsd:annotation>
             //  <xsd:restriction base="xsd:dateTime" />
             // </xsd:simpleType>
-            var element = new OfficeOpenXml.Wordprocessing.SdtContentDate();
+            var element = new SdtContentDate();
 
             // ***** good case ******
             element.FullDate = DateTime.MinValue;
@@ -1199,7 +1199,7 @@ namespace OfficeOpenXml.Tests
             //    <xsd:enumeration value="Misc">
             //  </xsd:restriction>
             // </xsd:simpleType>
-            var element = new OfficeOpenXml.Bibliography.SourceType();
+            var element = new Bibliography.SourceType();
 
             // ***** good case ******
             element.Text = "ArticleInAPeriodical";
@@ -1334,7 +1334,7 @@ namespace OfficeOpenXml.Tests
             //    <xsd:pattern value="\s*[0-9]*\.[0-9]{4}\s*" />
             //  </xsd:restriction>
             // </xsd:simpleType>
-            var element = new OfficeOpenXml.VariantTypes.VTCurrency();
+            var element = new VariantTypes.VTCurrency();
 
             // ***** good case ******
             element.Text = ".1234";
@@ -1413,7 +1413,7 @@ namespace OfficeOpenXml.Tests
             element.Element = "a:b";
             log.Validate(O12Validator, element);
 
-            var strBuilder = new System.Text.StringBuilder(256);
+            var strBuilder = new StringBuilder(256);
             for (var i = 0; i < 256; i++)
             {
                 strBuilder.Append('A');
@@ -1666,7 +1666,7 @@ namespace OfficeOpenXml.Tests
             // </xsd:complexType>
 
             // ***** good case ******
-            var element = new OfficeOpenXml.Office.CustomUI.Item();
+            var element = new Office.CustomUI.Item();
 
             element.Id = "A";
             log.Validate(O12Validator, element);
@@ -1732,7 +1732,7 @@ namespace OfficeOpenXml.Tests
             // </xsd:complexType>
 
             // ***** good case ******
-            var element = new OfficeOpenXml.Office.CustomUI.QuickAccessToolbarControlClone();
+            var element = new Office.CustomUI.QuickAccessToolbarControlClone();
             element.AddNamespaceDeclaration("A", "http://test");
 
             element.IdQ = "A";
@@ -1794,7 +1794,7 @@ namespace OfficeOpenXml.Tests
             //  </xsd:annotation>
             //  <xsd:list itemType="ST_AxisType" />
             // </xsd:simpleType>
-            var element = new OfficeOpenXml.Drawing.Diagrams.PresentationOf();
+            var element = new Drawing.Diagrams.PresentationOf();
 
             // <xsd:simpleType name="ST_CellSpan">
             //  <xsd:restriction base="xsd:string" />
@@ -1803,7 +1803,7 @@ namespace OfficeOpenXml.Tests
             // <xsd:simpleType name="ST_CellSpans">
             //  <xsd:list itemType="ST_CellSpan" />
             // </xsd:simpleType>
-            var row = new OfficeOpenXml.Spreadsheet.Row();
+            var row = new Spreadsheet.Row();
 
             // ***** good case ******
             row.Spans = new ListValue<StringValue>();
@@ -1896,7 +1896,7 @@ namespace OfficeOpenXml.Tests
             //    <xsd:attribute name="themeTint" type="ST_UcharHexNumber" use="optional">
             //    <xsd:attribute name="themeShade" type="ST_UcharHexNumber" use="optional">
             //  </xsd:complexType>
-            var element = new OfficeOpenXml.Wordprocessing.Color();
+            var element = new Color();
             element.Val = new StringValue();
 
             // ***** good case ******
@@ -1949,7 +1949,7 @@ namespace OfficeOpenXml.Tests
             //    <xsd:maxInclusive value="-1" />
             //  </xsd:restriction>
             // </xsd:simpleType>
-            var element = new OfficeOpenXml.Wordprocessing.DivId();
+            var element = new DivId();
             element.Val = new StringValue();
 
             // ***** good case ******
@@ -2058,7 +2058,7 @@ namespace OfficeOpenXml.Tests
             //    </xsd:enumeration>
             //  </xsd:restriction>
             // </xsd:simpleType>
-            var element = new OfficeOpenXml.Vml.ShapeHandle();
+            var element = new Vml.ShapeHandle();
 
             // ***** good case ******
             log.Validate(O12Validator, element);
@@ -2329,7 +2329,7 @@ namespace OfficeOpenXml.Tests
                 using (var testDocument = WordprocessingDocument.Create(stream, WordprocessingDocumentType.Document))
                 {
                     var mainDocPart = testDocument.AddMainDocumentPart();
-                    var paragraph = new OfficeOpenXml.Wordprocessing.Paragraph(new Body());
+                    var paragraph = new Wordprocessing.Paragraph(new Body());
                     var document = new Document(new Body(paragraph));
 
                     IEnumerable<ValidationErrorInfo> actual;
@@ -2368,7 +2368,7 @@ namespace OfficeOpenXml.Tests
                     mainPart.Document.Save();
 
                     var commentsPart = mainPart.AddNewPart<WordprocessingCommentsPart>();
-                    commentsPart.Comments = new OfficeOpenXml.Wordprocessing.Comments();
+                    commentsPart.Comments = new Comments();
                     commentsPart.Comments.Save();
 
                     var commentsPart2 = mainPart.AddExtendedPart(commentsPart.RelationshipType, commentsPart.ContentType, "xml");
@@ -2436,7 +2436,7 @@ namespace OfficeOpenXml.Tests
                     mainPart.Document.Save();
 
                     var commentsPart = mainPart.AddNewPart<WordprocessingCommentsPart>();
-                    var comments = new OfficeOpenXml.Wordprocessing.Comments();
+                    var comments = new Comments();
 
                     using (var sw = new StreamWriter(commentsPart.GetStream()))
                     {
@@ -2527,7 +2527,7 @@ namespace OfficeOpenXml.Tests
         /// ExpectedExceptionOnValidate1Test.
         /// </summary>
         [Test]
-        public void ExpectedExceptionOnValidate1Test() => Assert.ThrowsExactly<System.InvalidOperationException>(() =>
+        public void ExpectedExceptionOnValidate1Test() => Assert.ThrowsExactly<InvalidOperationException>(() =>
                                                                    {
                                                                        using (var stream = new MemoryStream())
                                                                        {
@@ -2545,9 +2545,9 @@ namespace OfficeOpenXml.Tests
         /// ExpectedExceptionOnValidate2Test.
         /// </summary>
         [Test]
-        public void ExpectedExceptionOnValidate2Test() => Assert.ThrowsExactly<System.InvalidOperationException>(() =>
+        public void ExpectedExceptionOnValidate2Test() => Assert.ThrowsExactly<InvalidOperationException>(() =>
                                                                    {
-                                                                       var o14Element = new OfficeOpenXml.Wordprocessing.StartBorder();
+                                                                       var o14Element = new StartBorder();
                                                                        var actual = O12Validator.Validate(o14Element);
                                                                    });
 
@@ -2573,8 +2573,8 @@ namespace OfficeOpenXml.Tests
               </xs:complexType>
                *********************/
 
-            var borders = new OfficeOpenXml.Wordprocessing.TableBorders();
-            borders.TopBorder = new OfficeOpenXml.Wordprocessing.TopBorder() { Val = BorderValues.Apples };
+            var borders = new TableBorders();
+            borders.TopBorder = new Wordprocessing.TopBorder() { Val = BorderValues.Apples };
 
             log.Validate(O12Validator, borders);
 
@@ -2587,7 +2587,7 @@ namespace OfficeOpenXml.Tests
             // should not report error in O14
             log.Validate(O14Validator, borders);
 
-            borders.RightBorder = new OfficeOpenXml.Wordprocessing.RightBorder() { Val = BorderValues.BabyPacifier };
+            borders.RightBorder = new Wordprocessing.RightBorder() { Val = BorderValues.BabyPacifier };
 
             log.Validate(O12Validator, borders);
 
@@ -2621,7 +2621,7 @@ namespace OfficeOpenXml.Tests
         public async Task EnumValidationO14SupportTest()
         {
             var log = new ValidationLog();
-            var element = new OfficeOpenXml.Wordprocessing.LeftBorder();
+            var element = new Wordprocessing.LeftBorder();
 
             // ***** good case ******
 
@@ -2801,7 +2801,7 @@ namespace OfficeOpenXml.Tests
         {
             var log = new ValidationLog();
             var element = new TableLook();
-            var tblPr = new OfficeOpenXml.Wordprocessing.TableProperties(element);
+            var tblPr = new Wordprocessing.TableProperties(element);
 
             // ***** good case ******
 
@@ -2898,7 +2898,7 @@ namespace OfficeOpenXml.Tests
             "xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\" mc:Ignorable=\"w14\"><w:body><w:p w:rsidR=\"00A35C47\" w14:paraId=\"017B6C57\" w14:editId=\"32F17AD3\" /></w:body></w:document>";
 
             var element = new Document(xml);
-            var p = element.Body.FirstChild as OfficeOpenXml.Wordprocessing.Paragraph;
+            var p = element.Body.FirstChild as Wordprocessing.Paragraph;
             await Assert.That(p.ParagraphId).IsNull(); // the w14:paraId in the xml has different namespace than expected.
             await Assert.That(element.OuterXml).IsEqualTo(xml);
 
@@ -2921,7 +2921,7 @@ namespace OfficeOpenXml.Tests
 
             var outerxml = element.OuterXml;
             var newElement = new Document(outerxml);
-            p = element.Body.FirstChild as OfficeOpenXml.Wordprocessing.Paragraph;
+            p = element.Body.FirstChild as Wordprocessing.Paragraph;
             await Assert.That(p.TextId).IsNull();
             await Assert.That(p.ParagraphId).IsNotNull();
 
@@ -2952,7 +2952,7 @@ namespace OfficeOpenXml.Tests
                     await Assert.That(actual).HasSingleItem(); // The value 'actual' should contain one validation error for 'doNotEmbedSmartTags' in the test document.
 
                     // the following line should throw exception.
-                    Assert.ThrowsExactly<System.InvalidOperationException>(() =>
+                    Assert.ThrowsExactly<InvalidOperationException>(() =>
                     {
                         actual = O12Validator.Validate(wordTestDocument);
                     });
@@ -2972,7 +2972,7 @@ namespace OfficeOpenXml.Tests
                 var actual = O12Validator.Validate(wordTestDocument.MainDocumentPart);
                 await Assert.That(actual).IsEmpty();
 
-                Assert.ThrowsExactly<System.InvalidOperationException>(() => O14Validator.Validate(wordTestDocument.MainDocumentPart));
+                Assert.ThrowsExactly<InvalidOperationException>(() => O14Validator.Validate(wordTestDocument.MainDocumentPart));
             }
         }
 

@@ -266,9 +266,9 @@ namespace OfficeOpenXml.Tests
 
         /// <summary>Gets paragraph with text run only.</summary>
         internal GetTargetElement GetTextParagraph =>
-            e => e.Descendants<OfficeOpenXml.Wordprocessing.Paragraph>()
-                .Where(p => p.ChildElements.Count(c => !(c is OfficeOpenXml.Wordprocessing.ParagraphProperties)) == 1)
-                .Where(p => p.Descendants<OfficeOpenXml.Wordprocessing.Text>().Count() == 1)
+            e => e.Descendants<Paragraph>()
+                .Where(p => p.ChildElements.Count(c => !(c is ParagraphProperties)) == 1)
+                .Where(p => p.Descendants<Wordprocessing.Text>().Count() == 1)
                 .PickSecond();
 
         /// <summary>Gets descendant element of pass-in OpenXmlElement that has both leaf and composite child elements</summary>
@@ -346,11 +346,11 @@ namespace OfficeOpenXml.Tests
 
         /// <summary>Gets any TextBody of given slide.</summary>
         internal GetTargetElement GetSlideTextBody =>
-            e => e.Descendants<OfficeOpenXml.Presentation.TextBody>().PickSecond();
+            e => e.Descendants<Presentation.TextBody>().PickSecond();
 
         /// <summary>Gets any Paragraph of any TextBody.</summary>
         internal GetTargetElement GetSlideTextParagraph =>
-            e => e.Descendants<OfficeOpenXml.Presentation.TextBody>().PickSecond()
+            e => e.Descendants<Presentation.TextBody>().PickSecond()
             .Descendants<OfficeOpenXml.Drawing.Paragraph>().PickSecond();
 
         /// <summary>Gets any SheetData of given worksheet.</summary>
@@ -566,7 +566,7 @@ namespace OfficeOpenXml.Tests
             var result = pendOp(pendee);
 
             Console.WriteLine("Checking if returned element is reference equal to pass-in element...");
-            await Assert.That(object.ReferenceEquals(result, pendee)).IsTrue().Because("Returned element is NOT reference equal to pass-in one!");
+            await Assert.That(ReferenceEquals(result, pendee)).IsTrue().Because("Returned element is NOT reference equal to pass-in one!");
 
             return result;
         }
@@ -700,7 +700,7 @@ namespace OfficeOpenXml.Tests
             var result = insertOp(insertee, refChild);
 
             Console.WriteLine("Check if the element inserted is the same as the element inserted");
-            await Assert.That(object.ReferenceEquals(result, insertee)).IsTrue().Because("two elements are not the same");
+            await Assert.That(ReferenceEquals(result, insertee)).IsTrue().Because("two elements are not the same");
 
             return result;
         }

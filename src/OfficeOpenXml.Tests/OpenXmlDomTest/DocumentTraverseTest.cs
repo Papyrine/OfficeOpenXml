@@ -280,7 +280,7 @@ namespace OfficeOpenXml.Tests
                 await TestTraverseDown<Paragraph>(doc.MainDocumentPart, body);
 
                 Console.WriteLine("      <<<<<< traversing Paragraph >>>>>>");
-                await TestTraverseDown<OfficeOpenXml.Wordprocessing.Run>(doc.MainDocumentPart, body.GetFirstChild<Paragraph>());
+                await TestTraverseDown<Wordprocessing.Run>(doc.MainDocumentPart, body.GetFirstChild<Paragraph>());
 
                 Console.WriteLine("<<<<<<<<<<<< Traverse Up >>>>>>>>>>>>>>");
                 await TestTraverseUp<Paragraph>(doc.MainDocumentPart, body.LastChild);

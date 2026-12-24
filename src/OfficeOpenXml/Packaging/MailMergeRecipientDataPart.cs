@@ -93,7 +93,7 @@ namespace OfficeOpenXml.Packaging
                 {
                     LoadDomTree<Wordprocessing.Recipients>();
                 }
-                catch (System.IO.InvalidDataException)
+                catch (InvalidDataException)
                 {
                 }
 
