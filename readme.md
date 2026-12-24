@@ -133,7 +133,7 @@ For more, see the [samples](docs/Samples.md).
 
 ## Moving from OpenXmlKit
 
-[OpenXmlKit](https://github.com/Papyrine/OpenXmlKit) is part of this library now. What changes is listed for [`OpenXmlKit.Word`](docs/Word.md#moving-from-the-openxmlkit-package) and [`OpenXmlKit.Streaming`](docs/Streaming.md#moving-from-the-openxmlkit-or-openxmlstreaming-package).
+[OpenXmlKit](https://github.com/Papyrine/OpenXmlKit) is part of this library now. Most of the upgrade is replacing package references and namespaces. [Upgrading from OpenXmlKit](docs/UpgradeFromOpenXmlKit.md) has the steps, and what else to check.
 
 
 ## Moving from the Open XML SDK
