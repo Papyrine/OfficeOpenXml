@@ -17,16 +17,16 @@ partial class PackageFeatureCollection :
     IPartsFeature,
     ILockFeature
 {
-    Action<OpenXmlPartContainer>? _save;
-    Action? _disposable;
-    LinkedList<DataPart>? _dataParts;
-    Dictionary<Uri, OpenXmlPart>? _parts;
+    Action<OpenXmlPartContainer>? save;
+    Action? disposable;
+    LinkedList<DataPart>? dataParts;
+    Dictionary<Uri, OpenXmlPart>? parts;
 
-    IPartUriFeature? _partUriFeature;
-    AnnotationsFeature? _annotationFeature;
-    IPartExtensionFeature? _partExtensionFeature;
+    IPartUriFeature? partUriFeature;
+    AnnotationsFeature? annotationFeature;
+    IPartExtensionFeature? partExtensionFeature;
 
-    static readonly Type[] _known = [typeof(IPartUriFeature), typeof(AnnotationsFeature), typeof(IPartExtensionFeature)];
+    static readonly Type[] known = [typeof(IPartUriFeature), typeof(AnnotationsFeature), typeof(IPartExtensionFeature)];
 
     public PackageFeatureCollection(OpenXmlPackage package)
         : base(FeatureCollection.Default) => Package = package;
@@ -39,45 +39,45 @@ partial class PackageFeatureCollection :
     {
         if (key == typeof(IPartUriFeature))
         {
-            return _partUriFeature ??= new PackagePartUriHelper(this.GetRequired<IPackageFeature>().Package);
+            return partUriFeature ??= new PackagePartUriHelper(this.GetRequired<IPackageFeature>().Package);
         }
 
         if (key == typeof(AnnotationsFeature))
         {
-            return _annotationFeature ??= new();
+            return annotationFeature ??= new();
         }
 
         if (key == typeof(IPartExtensionFeature))
         {
-            return _partExtensionFeature ??= new PartExtensionProvider();
+            return partExtensionFeature ??= new PartExtensionProvider();
         }
 
         return null;
     }
 
-    protected override IEnumerable<Type> KnownTypes => _known;
+    protected override IEnumerable<Type> KnownTypes => known;
 
     OpenXmlPart? IPartFactoryFeature.Create(string relationshipType) => null;
 
-    void IDisposableFeature.Register(Action disposable) => _disposable = disposable + _disposable;
+    void IDisposableFeature.Register(Action disposable) => this.disposable = disposable + this.disposable;
 
     void IContainerDisposableFeature.Dispose()
     {
-        _disposable?.Invoke();
-        _disposable = null;
+        disposable?.Invoke();
+        disposable = null;
     }
 
     void ISaveFeature.Save(OpenXmlPartContainer container)
-        => _save?.Invoke(container);
+        => save?.Invoke(container);
 
     void ISaveFeature.Register(Action<OpenXmlPartContainer> container)
-        => _save += container;
+        => save += container;
 
     bool IDataPartsFeature.TryGetDataPart(Uri uri, [MaybeNullWhen(false)] out DataPart dataPart)
     {
-        if (_dataParts is not null)
+        if (dataParts is not null)
         {
-            foreach (var part in _dataParts)
+            foreach (var part in dataParts)
             {
                 if (part.Uri == uri)
                 {
@@ -91,39 +91,39 @@ partial class PackageFeatureCollection :
         return false;
     }
 
-    IEnumerable<DataPart> IDataPartsFeature.Parts => _dataParts ?? Enumerable.Empty<DataPart>();
+    IEnumerable<DataPart> IDataPartsFeature.Parts => dataParts ?? Enumerable.Empty<DataPart>();
 
-    int IDataPartsFeature.Count => _dataParts?.Count ?? 0;
+    int IDataPartsFeature.Count => dataParts?.Count ?? 0;
 
     Lock ILockFeature.SyncLock { get; } = new();
 
     void IDataPartsFeature.Add(DataPart dataPart)
-        => (_dataParts ??= new()).AddLast(dataPart);
+        => (dataParts ??= new()).AddLast(dataPart);
 
     bool IPartsFeature.TryGetPart(Uri uri, [MaybeNullWhen(false)] out OpenXmlPart part)
     {
-        if (_parts is null)
+        if (parts is null)
         {
             part = null;
             return false;
         }
 
-        return _parts.TryGetValue(uri, out part);
+        return parts.TryGetValue(uri, out part);
     }
 
     void IPartsFeature.Add(Uri uri, OpenXmlPart part)
-        => (_parts ??= []).Add(uri, part);
+        => (parts ??= []).Add(uri, part);
 
     bool IDataPartsFeature.Remove(DataPart dataPart)
     {
-        if (_dataParts is null)
+        if (dataParts is null)
         {
             return false;
         }
 
-        return _dataParts.Remove(dataPart);
+        return dataParts.Remove(dataPart);
     }
 
     bool IPartsFeature.Contains(Uri uri)
-        => _parts?.ContainsKey(uri) ?? false;
+        => parts?.ContainsKey(uri) ?? false;
 }

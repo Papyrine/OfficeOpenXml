@@ -5,40 +5,40 @@ using OfficeOpenXml;
 
 readonly struct AttributeCollection : IEnumerable<AttributeCollection.AttributeEntry>
 {
-    readonly OpenXmlSimpleType?[] _data;
-    readonly ReadOnlyArray<AttributeMetadata> _attributes;
+    readonly OpenXmlSimpleType?[] data;
+    readonly ReadOnlyArray<AttributeMetadata> attributes;
 
     public AttributeCollection(ReadOnlyArray<AttributeMetadata> tags)
     {
-        _attributes = tags;
+        attributes = tags;
 
         if (tags.Length == 0)
         {
-            _data = [];
+            data = [];
         }
         else
         {
-            _data = new OpenXmlSimpleType[tags.Length];
+            data = new OpenXmlSimpleType[tags.Length];
         }
     }
 
-    public bool IsEmpty => _data is null;
+    public bool IsEmpty => data is null;
 
     public bool Any() => Length > 0;
 
     public AttributeEntry GetProperty(string propertyName) => this[GetIndex(propertyName)];
 
-    public AttributeEntry this[int index] => new AttributeEntry(this, index);
+    public AttributeEntry this[int index] => new(this, index);
 
     public AttributeEntry this[in OpenXmlQualifiedName qname] => this[GetIndex(qname)];
 
-    public int Length => _attributes.Length;
+    public int Length => attributes.Length;
 
     int GetIndex(in OpenXmlQualifiedName qname)
     {
-        for (var i = 0; i < _attributes.Length; i++)
+        for (var i = 0; i < attributes.Length; i++)
         {
-            var tag = _attributes[i];
+            var tag = attributes[i];
 
             if (qname.Equals(tag.QName))
             {
@@ -51,9 +51,9 @@ readonly struct AttributeCollection : IEnumerable<AttributeCollection.AttributeE
 
     int GetIndex(string propertyName)
     {
-        for (var i = 0; i < _attributes.Length; i++)
+        for (var i = 0; i < attributes.Length; i++)
         {
-            var property = _attributes[i];
+            var property = attributes[i];
 
             if (property.PropertyName.Equals(propertyName, StringComparison.Ordinal))
             {
@@ -64,7 +64,7 @@ readonly struct AttributeCollection : IEnumerable<AttributeCollection.AttributeE
         return -1;
     }
 
-    public Enumerator GetEnumerator() => new Enumerator(in this);
+    public Enumerator GetEnumerator() => new(in this);
 
     IEnumerator<AttributeEntry> IEnumerable<AttributeEntry>.GetEnumerator() => GetEnumerator();
 
@@ -72,20 +72,20 @@ readonly struct AttributeCollection : IEnumerable<AttributeCollection.AttributeE
 
     public struct Enumerator : IEnumerator<AttributeEntry>
     {
-        readonly AttributeCollection _collection;
-        int _index;
+        readonly AttributeCollection collection;
+        int index;
 
         public Enumerator(in AttributeCollection collection)
         {
-            _collection = collection;
-            _index = -1;
+            this.collection = collection;
+            index = -1;
         }
 
-        public AttributeEntry Current => _collection[_index];
+        public AttributeEntry Current => collection[index];
 
         object IEnumerator.Current => Current;
 
-        public bool MoveNext() => ++_index < _collection.Length;
+        public bool MoveNext() => ++index < collection.Length;
 
         void IDisposable.Dispose()
         {
@@ -96,20 +96,20 @@ readonly struct AttributeCollection : IEnumerable<AttributeCollection.AttributeE
 
     public readonly struct AttributeEntry
     {
-        readonly AttributeCollection _collection;
+        readonly AttributeCollection collection;
 
-        readonly int _index;
+        readonly int index;
 
         public AttributeEntry(in AttributeCollection collection, int index)
         {
-            _collection = collection;
-            _index = index;
+            this.collection = collection;
+            this.index = index;
         }
 
-        public bool IsNil => _index == -1 || _collection._attributes.IsNull || _collection._data is null;
+        public bool IsNil => index == -1 || collection.attributes.IsNull || collection.data is null;
 
-        public ref readonly AttributeMetadata Property => ref _collection._attributes[_index];
+        public ref readonly AttributeMetadata Property => ref collection.attributes[index];
 
-        public ref OpenXmlSimpleType? Value => ref _collection._data[_index];
+        public ref OpenXmlSimpleType? Value => ref collection.data[index];
     }
 }

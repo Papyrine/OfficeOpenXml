@@ -5,11 +5,11 @@ using System.Xml;
 
 class XmlDOMTextWriter : XmlWriter
 {
-    readonly XmlWriter _writer;
+    readonly XmlWriter writer;
 
-    public XmlDOMTextWriter(Stream stream) => _writer = Create(stream);
+    public XmlDOMTextWriter(Stream stream) => writer = Create(stream);
 
-    public XmlDOMTextWriter(Stream stream, XmlWriterSettings settings) => _writer = Create(stream, settings);
+    public XmlDOMTextWriter(Stream stream, XmlWriterSettings settings) => writer = Create(stream, settings);
 
     public XmlDOMTextWriter(TextWriter w)
     {
@@ -20,42 +20,42 @@ class XmlDOMTextWriter : XmlWriter
             ConformanceLevel = ConformanceLevel.Fragment,
         };
 
-        _writer = Create(w, xwSettings);
+        writer = Create(w, xwSettings);
     }
 
-    public override WriteState WriteState => _writer.WriteState;
+    public override WriteState WriteState => writer.WriteState;
 
-    public override void Flush() => _writer.Flush();
+    public override void Flush() => writer.Flush();
 
-    public override string? LookupPrefix(string ns) => _writer.LookupPrefix(ns);
+    public override string? LookupPrefix(string ns) => writer.LookupPrefix(ns);
 
-    public override void WriteBase64(byte[] buffer, int index, int count) => _writer.WriteBase64(buffer, index, count);
+    public override void WriteBase64(byte[] buffer, int index, int count) => writer.WriteBase64(buffer, index, count);
 
-    public override void WriteCData(string? text) => _writer.WriteCData(text);
+    public override void WriteCData(string? text) => writer.WriteCData(text);
 
-    public override void WriteCharEntity(char ch) => _writer.WriteCharEntity(ch);
+    public override void WriteCharEntity(char ch) => writer.WriteCharEntity(ch);
 
-    public override void WriteChars(char[] buffer, int index, int count) => _writer.WriteChars(buffer, index, count);
+    public override void WriteChars(char[] buffer, int index, int count) => writer.WriteChars(buffer, index, count);
 
-    public override void WriteComment(string? text) => _writer.WriteComment(text);
+    public override void WriteComment(string? text) => writer.WriteComment(text);
 
-    public override void WriteDocType(string name, string? pubid, string? sysid, string? subset) => _writer.WriteDocType(name, pubid, sysid, subset);
+    public override void WriteDocType(string name, string? pubid, string? sysid, string? subset) => writer.WriteDocType(name, pubid, sysid, subset);
 
-    public override void WriteEndAttribute() => _writer.WriteEndAttribute();
+    public override void WriteEndAttribute() => writer.WriteEndAttribute();
 
-    public override void WriteEndDocument() => _writer.WriteEndDocument();
+    public override void WriteEndDocument() => writer.WriteEndDocument();
 
-    public override void WriteEndElement() => _writer.WriteEndElement();
+    public override void WriteEndElement() => writer.WriteEndElement();
 
-    public override void WriteEntityRef(string name) => _writer.WriteEntityRef(name);
+    public override void WriteEntityRef(string name) => writer.WriteEntityRef(name);
 
-    public override void WriteFullEndElement() => _writer.WriteFullEndElement();
+    public override void WriteFullEndElement() => writer.WriteFullEndElement();
 
-    public override void WriteProcessingInstruction(string name, string? text) => _writer.WriteProcessingInstruction(name, text);
+    public override void WriteProcessingInstruction(string name, string? text) => writer.WriteProcessingInstruction(name, text);
 
-    public override void WriteRaw(string data) => _writer.WriteRaw(data);
+    public override void WriteRaw(string data) => writer.WriteRaw(data);
 
-    public override void WriteRaw(char[] buffer, int index, int count) => _writer.WriteRaw(buffer, index, count);
+    public override void WriteRaw(char[] buffer, int index, int count) => writer.WriteRaw(buffer, index, count);
 
     public override void WriteStartAttribute(string? prefix, string localName, string? ns)
     {
@@ -73,12 +73,12 @@ class XmlDOMTextWriter : XmlWriter
             prefix = string.Empty;
         }
 
-        _writer.WriteStartAttribute(prefix, localName, ns);
+        writer.WriteStartAttribute(prefix, localName, ns);
     }
 
-    public override void WriteStartDocument() => _writer.WriteStartDocument();
+    public override void WriteStartDocument() => writer.WriteStartDocument();
 
-    public override void WriteStartDocument(bool standalone) => _writer.WriteStartDocument(standalone);
+    public override void WriteStartDocument(bool standalone) => writer.WriteStartDocument(standalone);
 
     public override void WriteStartElement(string? prefix, string localName, string? ns)
     {
@@ -96,28 +96,28 @@ class XmlDOMTextWriter : XmlWriter
             prefix = string.Empty;
         }
 
-        _writer.WriteStartElement(prefix, localName, ns);
+        writer.WriteStartElement(prefix, localName, ns);
     }
 
     public override void WriteString(string? text)
     {
         if (!string.IsNullOrEmpty(text))
         {
-            _writer.WriteString(text);
+            writer.WriteString(text);
         }
     }
 
-    public override void WriteSurrogateCharEntity(char lowChar, char highChar) => _writer.WriteSurrogateCharEntity(lowChar, highChar);
+    public override void WriteSurrogateCharEntity(char lowChar, char highChar) => writer.WriteSurrogateCharEntity(lowChar, highChar);
 
-    public override void WriteWhitespace(string? ws) => _writer.WriteWhitespace(ws);
+    public override void WriteWhitespace(string? ws) => writer.WriteWhitespace(ws);
 
-    public override XmlWriterSettings? Settings => _writer.Settings;
+    public override XmlWriterSettings? Settings => writer.Settings;
 
-    public override string? XmlLang => _writer.XmlLang;
+    public override string? XmlLang => writer.XmlLang;
 
-    public override XmlSpace XmlSpace => _writer.XmlSpace;
+    public override XmlSpace XmlSpace => writer.XmlSpace;
 
-    public override void Close() => _writer.Close();
+    public override void Close() => writer.Close();
 
     protected override void Dispose(bool disposing)
     {
@@ -125,7 +125,7 @@ class XmlDOMTextWriter : XmlWriter
 
         if (disposing)
         {
-            _writer.Dispose();
+            writer.Dispose();
         }
     }
 }

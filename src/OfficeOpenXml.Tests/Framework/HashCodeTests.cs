@@ -5,77 +5,75 @@
 
 #if NETFRAMEWORK
 
-namespace OfficeOpenXml.Framework.Tests
+namespace OfficeOpenXml.Framework.Tests;
+
+public class HashCodeTests
 {
-    public class HashCodeTests
+    const int Seed = 23;
+    const int Combinator = 37;
+
+    [Test]
+    public async Task NoValue() => await Assert.That(default(HashCode).ToHashCode()).IsEqualTo(0);
+
+    [Test]
+    public async Task SingleValue()
     {
-        const int Seed = 23;
-        const int Combinator = 37;
+        var input = 123456;
+        var expected = (Seed * Combinator) + input.GetHashCode();
 
-        [Test]
-        public async Task NoValue() => await Assert.That(default(HashCode).ToHashCode()).IsEqualTo(0);
+        var hashCode = default(HashCode);
+        hashCode.Add(input);
 
-        [Test]
-        public async Task SingleValue()
-        {
-            var input = 123456;
-            var expected = (Seed * Combinator) + input.GetHashCode();
+        await Assert.That(hashCode.ToHashCode()).IsEqualTo(expected);
+    }
 
-            var hashCode = default(HashCode);
-            hashCode.Add(input);
+    [Test]
+    public async Task DoubleValue()
+    {
+        var input1 = 123456;
+        var input2 = 123456.1234;
 
-            await Assert.That(hashCode.ToHashCode()).IsEqualTo(expected);
-        }
+        var hashCode = default(HashCode);
+        hashCode.Add(input1);
+        hashCode.Add(input2);
+        var result = hashCode.ToHashCode();
 
-        [Test]
-        public async Task DoubleValue()
-        {
-            var input1 = 123456;
-            var input2 = 123456.1234;
+        await Assert.That(result).IsNotEqualTo(0);
 
-            var hashCode = default(HashCode);
-            hashCode.Add(input1);
-            hashCode.Add(input2);
-            var result = hashCode.ToHashCode();
+        await Assert.That(HashCode.Combine(input1, input2)).IsEqualTo(result);
+    }
 
-            await Assert.That(result).IsNotEqualTo(0);
+    [Test]
+    public async Task TripleValue()
+    {
+        var input1 = 123456;
+        var input2 = 123456.1234;
+        var input3 = true;
 
-            await Assert.That(HashCode.Combine(input1, input2)).IsEqualTo(result);
-        }
+        var hashCode = default(HashCode);
+        hashCode.Add(input1);
+        hashCode.Add(input2);
+        hashCode.Add(input3);
+        var result = hashCode.ToHashCode();
 
-        [Test]
-        public async Task TripleValue()
-        {
-            var input1 = 123456;
-            var input2 = 123456.1234;
-            var input3 = true;
+        await Assert.That(result).IsNotEqualTo(0);
 
-            var hashCode = default(HashCode);
-            hashCode.Add(input1);
-            hashCode.Add(input2);
-            hashCode.Add(input3);
-            var result = hashCode.ToHashCode();
+        await Assert.That(HashCode.Combine(input1, input2, input3)).IsEqualTo(result);
+    }
 
-            await Assert.That(result).IsNotEqualTo(0);
+    [Test]
+    public async Task Comparer()
+    {
+        var comparer = StringComparer.Ordinal;
+        var input = "OfficeOpenXml";
 
-            await Assert.That(HashCode.Combine(input1, input2, input3)).IsEqualTo(result);
-        }
+        var expected = (Seed * Combinator) + comparer.GetHashCode(input);
 
-        [Test]
-        public async Task Comparer()
-        {
-            var comparer = StringComparer.Ordinal;
-            var input = "OfficeOpenXml";
+        var hashCode = default(HashCode);
+        hashCode.Add(input, comparer);
+        var result = hashCode.ToHashCode();
 
-            var expected = (Seed * Combinator) + comparer.GetHashCode(input);
-
-            var hashCode = default(HashCode);
-            hashCode.Add(input, comparer);
-            var result = hashCode.ToHashCode();
-
-            await Assert.That(result).IsEqualTo(expected);
-        }
+        await Assert.That(result).IsEqualTo(expected);
     }
 }
-
 #endif

@@ -11,7 +11,7 @@ namespace OfficeOpenXml.Generator;
 
 public record OpenXmlGeneratorDataSource
 {
-    static readonly JsonSerializerOptions _options = new()
+    static readonly JsonSerializerOptions options = new()
     {
         Converters =
         {
@@ -25,7 +25,7 @@ public record OpenXmlGeneratorDataSource
     /// Reads the JSON of a data file. This changes <paramref name="json"/>.
     /// </summary>
     public static T? Deserialize<T>(Span<char> json) =>
-        JsonSerializer.Deserialize<T>(RenameNamespaces(json), _options);
+        JsonSerializer.Deserialize<T>(RenameNamespaces(json), options);
 
     /// <remarks>
     /// The data files are kept the same as upstream's, so they use its namespaces.

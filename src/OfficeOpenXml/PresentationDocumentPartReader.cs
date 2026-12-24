@@ -11,7 +11,7 @@ namespace OfficeOpenXml;
 /// </summary>
 public sealed class PresentationDocumentPartReader : OpenXmlPartReader
 {
-    static readonly IFeatureCollection _features = new PresentationDocument().Features;
+    static readonly IFeatureCollection features = new PresentationDocument().Features;
 
     /// <summary>
     /// Initializes a new instance of the <see cref="PresentationDocumentPartReader"/> class.
@@ -19,7 +19,7 @@ public sealed class PresentationDocumentPartReader : OpenXmlPartReader
     /// <param name="partStream">The stream of the part contents.</param>
     /// <param name="options">Options for how to read the part stream.</param>
     public PresentationDocumentPartReader(Stream partStream, OpenXmlPartReaderOptions options = default)
-        : base(partStream, _features, options)
+        : base(partStream, features, options)
     {
     }
 }

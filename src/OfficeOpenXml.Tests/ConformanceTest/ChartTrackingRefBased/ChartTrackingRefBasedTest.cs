@@ -3,38 +3,37 @@
 
 using OfficeOpenXml.Tests.ChartTrackingRefBasedClass;
 
-namespace OfficeOpenXml.Tests.ChartTrackingRefBased
+namespace OfficeOpenXml.Tests.ChartTrackingRefBased;
+
+public class ChartTrackingRefBasedTest
 {
-    public class ChartTrackingRefBasedTest
+    [Test]
+    public async Task ChartTrackingRefBasedTest01()
     {
-        [Test]
-        public async Task ChartTrackingRefBasedTest01()
+        using (var stream = new MemoryStream())
         {
-            using (var stream = new MemoryStream())
-            {
-                GeneratedDocument.CreatePackage(stream);
+            GeneratedDocument.CreatePackage(stream);
 
-                var testEntities = new TestEntities(stream);
+            var testEntities = new TestEntities(stream);
 
-                testEntities.EditElements(stream);
-                await testEntities.VerifyElements(stream);
-            }
+            testEntities.EditElements(stream);
+            await testEntities.VerifyElements(stream);
         }
+    }
 
-        [Test]
-        public async Task ChartTrackingRefBasedTest03DeleteAddElement()
+    [Test]
+    public async Task ChartTrackingRefBasedTest03DeleteAddElement()
+    {
+        using (var stream = new MemoryStream())
         {
-            using (var stream = new MemoryStream())
-            {
-                GeneratedDocument.CreatePackage(stream);
+            GeneratedDocument.CreatePackage(stream);
 
-                var testEntities = new TestEntities(stream);
-                testEntities.DeleteElements(stream);
-                await testEntities.VerifyDeleteElements(stream);
+            var testEntities = new TestEntities(stream);
+            testEntities.DeleteElements(stream);
+            await testEntities.VerifyDeleteElements(stream);
 
-                testEntities.AddElements(stream);
-                await testEntities.VerifyAddElements(stream);
-            }
+            testEntities.AddElements(stream);
+            await testEntities.VerifyAddElements(stream);
         }
     }
 }

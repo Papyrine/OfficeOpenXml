@@ -5,32 +5,31 @@ using OfficeOpenXml.Packaging;
 
 #pragma warning disable CA1724
 
-namespace OfficeOpenXml.Bibliography
+namespace OfficeOpenXml.Bibliography;
+
+/// <summary>
+/// Defines Sources.
+/// </summary>
+public partial class Sources
 {
     /// <summary>
-    /// Defines Sources.
+    /// Sources constructor.
     /// </summary>
-    public partial class Sources
+    /// <param name="ownerPart">The owner part of the Sources.</param>
+    internal Sources(CustomXmlPart ownerPart)
+        : base(ownerPart)
     {
-        /// <summary>
-        /// Sources constructor.
-        /// </summary>
-        /// <param name="ownerPart">The owner part of the Sources.</param>
-        internal Sources(CustomXmlPart ownerPart)
-            : base(ownerPart)
-        {
-        }
-
-        /// <summary>
-        /// Loads the DOM from an OpenXML part.
-        /// </summary>
-        /// <param name="openXmlPart">The part to be loaded.</param>
-        public void Load(CustomXmlPart openXmlPart) => LoadFromPart(openXmlPart);
-
-        /// <summary>
-        /// Saves the DOM into the OpenXML part.
-        /// </summary>
-        /// <param name="openXmlPart">The part to be saved to.</param>
-        public void Save(CustomXmlPart openXmlPart) => SaveToPart(openXmlPart);
     }
+
+    /// <summary>
+    /// Loads the DOM from an OpenXML part.
+    /// </summary>
+    /// <param name="openXmlPart">The part to be loaded.</param>
+    public void Load(CustomXmlPart openXmlPart) => LoadFromPart(openXmlPart);
+
+    /// <summary>
+    /// Saves the DOM into the OpenXML part.
+    /// </summary>
+    /// <param name="openXmlPart">The part to be saved to.</param>
+    public void Save(CustomXmlPart openXmlPart) => SaveToPart(openXmlPart);
 }

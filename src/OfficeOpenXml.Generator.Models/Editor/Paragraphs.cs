@@ -3,7 +3,7 @@
 
 class Paragraphs : IEnumerable<object>
 {
-    readonly List<object> _paragraphs = [];
+    readonly List<object> paragraphs = [];
 
     public Paragraphs(bool includeTagOnFirstItem = true)
     {
@@ -16,7 +16,7 @@ class Paragraphs : IEnumerable<object>
     {
         if (!string.IsNullOrEmpty(paragraph))
         {
-            _paragraphs.Add(paragraph!);
+            paragraphs.Add(paragraph!);
         }
     }
 
@@ -24,15 +24,15 @@ class Paragraphs : IEnumerable<object>
     {
         if (list.Count > 0)
         {
-            _paragraphs.Add(list);
+            paragraphs.Add(list);
         }
     }
 
-    public int Count => _paragraphs.Count;
+    public int Count => paragraphs.Count;
 
-    public IEnumerator<object> GetEnumerator() => _paragraphs.GetEnumerator();
+    public IEnumerator<object> GetEnumerator() => paragraphs.GetEnumerator();
 
-    IEnumerator IEnumerable.GetEnumerator() => _paragraphs.GetEnumerator();
+    IEnumerator IEnumerable.GetEnumerator() => paragraphs.GetEnumerator();
 
     public static implicit operator Paragraphs(string? summary) => [summary];
 }

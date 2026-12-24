@@ -18,7 +18,7 @@ abstract partial class TypedPackageFeatureCollection<TDocumentType, TMainPart> :
     where TDocumentType : struct, Enum
     where TMainPart : OpenXmlPart
 {
-    TDocumentType? _documentType;
+    TDocumentType? documentType;
 
     protected TypedPackageFeatureCollection(OpenXmlPackage package)
         : base(package)
@@ -29,10 +29,10 @@ abstract partial class TypedPackageFeatureCollection<TDocumentType, TMainPart> :
 
     string IMainPartFeature.ContentType => GetContentType(EnsureDocumentType())!;
 
-    [MemberNotNull(nameof(_documentType))]
+    [MemberNotNull(nameof(documentType))]
     TDocumentType EnsureDocumentType()
     {
-        if (_documentType is { } existing)
+        if (documentType is { } existing)
         {
             return existing;
         }
@@ -46,24 +46,24 @@ abstract partial class TypedPackageFeatureCollection<TDocumentType, TMainPart> :
                 var uriTarget = PackUriHelper.ResolvePartUri(OpenXmlPackage.Uri, relationship.TargetUri);
                 var metroPart = package.GetPart(uriTarget);
 
-                _documentType = GetDocumentType(metroPart.ContentType);
+                documentType = GetDocumentType(metroPart.ContentType);
                 break;
             }
         }
 
         // If document type hasn't been set by content, start with the TDocumentType default value
-        if (!_documentType.HasValue)
+        if (!documentType.HasValue)
         {
-            _documentType = default(TDocumentType);
+            documentType = default(TDocumentType);
         }
 
-        return _documentType.Value;
+        return documentType.Value;
     }
 
     TDocumentType IDocumentTypeFeature<TDocumentType>.Current
     {
         get => EnsureDocumentType();
-        set => _documentType = value;
+        set => documentType = value;
     }
 
     protected TMainPart? MainPart => Package.GetSubPartOfType<TMainPart>();
@@ -72,7 +72,7 @@ abstract partial class TypedPackageFeatureCollection<TDocumentType, TMainPart> :
 
     void IDocumentTypeFeature<TDocumentType>.ChangeDocumentType(TDocumentType newType)
     {
-        if (newType.Equals(_documentType))
+        if (newType.Equals(documentType))
         {
             // same type, just return
             return;
@@ -83,8 +83,8 @@ abstract partial class TypedPackageFeatureCollection<TDocumentType, TMainPart> :
             throw new IOException(ExceptionMessages.PackageAccessModeIsReadonly);
         }
 
-        var oldType = _documentType;
-        _documentType = newType;
+        var oldType = documentType;
+        documentType = newType;
 
         if (MainPart is null)
         {
@@ -99,7 +99,7 @@ abstract partial class TypedPackageFeatureCollection<TDocumentType, TMainPart> :
         {
             if (e.Message == ExceptionMessages.CannotChangeDocumentType)
             {
-                _documentType = oldType;
+                documentType = oldType;
             }
 
             throw;

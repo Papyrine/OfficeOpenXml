@@ -10,24 +10,24 @@ using OfficeOpenXml.Validation;
 /// </summary>
 class AttributeValueRangeConstraint : SemanticConstraint
 {
-    readonly OpenXmlQualifiedName _attribute;
-    readonly bool _isValidRange; // "true" means attribute value must in range. And the meaning of "false" is opposite.
-    readonly double _minValue;
-    readonly double _maxValue;
-    readonly bool _minInclusive;
-    readonly bool _maxInclusive;
+    readonly OpenXmlQualifiedName attribute;
+    readonly bool isValidRange; // "true" means attribute value must in range. And the meaning of "false" is opposite.
+    readonly double minValue;
+    readonly double maxValue;
+    readonly bool minInclusive;
+    readonly bool maxInclusive;
 
     public AttributeValueRangeConstraint(OpenXmlQualifiedName attribute, bool isValid, double minValue, bool minInclusive, double maxValue, bool maxInclusive)
         : base(SemanticValidationLevel.Element)
     {
         Debug.Assert(minValue <= maxValue);
 
-        _attribute = attribute;
-        _isValidRange = isValid;
-        _minValue = minValue;
-        _maxValue = maxValue;
-        _minInclusive = minInclusive;
-        _maxInclusive = maxInclusive;
+        this.attribute = attribute;
+        isValidRange = isValid;
+        this.minValue = minValue;
+        this.maxValue = maxValue;
+        this.minInclusive = minInclusive;
+        this.maxInclusive = maxInclusive;
     }
 
     public override ValidationErrorInfo? ValidateCore(ValidationContext context)
@@ -39,7 +39,7 @@ class AttributeValueRangeConstraint : SemanticConstraint
             return null;
         }
 
-        if (!TryFindAttribute(element, _attribute, out var attribute))
+        if (!TryFindAttribute(element, this.attribute, out var attribute))
         {
             return null;
         }
@@ -61,42 +61,42 @@ class AttributeValueRangeConstraint : SemanticConstraint
 
         if (attribute.Value is HexBinaryValue)
         {
-            minValueString = SR.Format("{0:X}", (long)_minValue);
-            maxValueString = SR.Format("{0:X}", (long)_maxValue);
+            minValueString = SR.Format("{0:X}", (long)minValue);
+            maxValueString = SR.Format("{0:X}", (long)maxValue);
         }
         else
         {
-            minValueString = _minValue.ToString(System.Globalization.CultureInfo.CurrentCulture);
-            maxValueString = _maxValue.ToString(System.Globalization.CultureInfo.CurrentCulture);
+            minValueString = minValue.ToString(System.Globalization.CultureInfo.CurrentCulture);
+            maxValueString = maxValue.ToString(System.Globalization.CultureInfo.CurrentCulture);
         }
 
         var subMsg = default(string);
 
-        if (_minInclusive)
+        if (minInclusive)
         {
-            if (!(_minValue <= value))
+            if (!(minValue <= value))
             {
                 subMsg = SR.Format(ValidationResources.Sch_MinInclusiveConstraintFailed, minValueString);
             }
         }
         else
         {
-            if (!(_minValue < value))
+            if (!(minValue < value))
             {
                 subMsg = SR.Format(ValidationResources.Sch_MinExclusiveConstraintFailed, minValueString);
             }
         }
 
-        if (_maxInclusive)
+        if (maxInclusive)
         {
-            if (!(value <= _maxValue))
+            if (!(value <= maxValue))
             {
                 subMsg = SR.Format(ValidationResources.Sch_MaxInclusiveConstraintFailed, maxValueString);
             }
         }
         else
         {
-            if (!(value < _maxValue))
+            if (!(value < maxValue))
             {
                 subMsg = SR.Format(ValidationResources.Sch_MaxExclusiveConstraintFailed, maxValueString);
             }
@@ -108,7 +108,7 @@ class AttributeValueRangeConstraint : SemanticConstraint
         }
         else
         {
-            return new ValidationErrorInfo
+            return new()
             {
                 Id = "Sem_AttributeValueDataTypeDetailed",
                 ErrorType = ValidationErrorType.Schema,

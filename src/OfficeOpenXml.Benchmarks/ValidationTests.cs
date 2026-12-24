@@ -6,32 +6,31 @@ using OfficeOpenXml.Packaging;
 using OfficeOpenXml.Tests;
 using OfficeOpenXml.Validation;
 
-namespace OfficeOpenXml.Benchmarks
+namespace OfficeOpenXml.Benchmarks;
+
+public class ValidationTests
 {
-    public class ValidationTests
+    byte[] file;
+
+    [GlobalSetup]
+    public void SetupFile()
     {
-        byte[] _file;
-
-        [GlobalSetup]
-        public void SetupFile()
+        using (var stream = TestAssets.GetStream(TestAssets.TestFiles.Complex0docx))
+        using (var ms = new MemoryStream())
         {
-            using (var stream = TestAssets.GetStream(TestAssets.TestFiles.Complex0docx))
-            using (var ms = new MemoryStream())
-            {
-                stream.CopyTo(ms);
-                _file = ms.ToArray();
-            }
+            stream.CopyTo(ms);
+            file = ms.ToArray();
         }
+    }
 
-        [Benchmark]
-        public void Validation()
+    [Benchmark]
+    public void Validation()
+    {
+        using (var stream = new MemoryStream(file))
+        using (var doc = WordprocessingDocument.Open(stream, false))
         {
-            using (var stream = new MemoryStream(_file))
-            using (var doc = WordprocessingDocument.Open(stream, false))
-            {
-                var validator = new OpenXmlValidator();
-                validator.Validate(doc);
-            }
+            var validator = new OpenXmlValidator();
+            validator.Validate(doc);
         }
     }
 }

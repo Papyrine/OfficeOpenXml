@@ -9,7 +9,6 @@ using C = OfficeOpenXml.Drawing.Charts;
 using C16 = OfficeOpenXml.Office2016.Drawing.ChartDrawing;
 using Cs = OfficeOpenXml.Office2013.Drawing.ChartStyle;
 using P14 = OfficeOpenXml.Office2010.PowerPoint;
-using StringValue = OfficeOpenXml.StringValue;
 
 namespace Samples;
 
@@ -25,7 +24,7 @@ public static class SunburstChartSample
         // Create a presentation at a specified file path. The presentation document type is pptx, by default.
         using var presentationDoc = PresentationDocument.Create(filepath, PresentationDocumentType.Presentation);
         var presentationPart = presentationDoc.AddPresentationPart();
-        presentationPart.Presentation = new Presentation();
+        presentationPart.Presentation = new();
 
         CreatePresentationParts(presentationPart);
     }
@@ -589,7 +588,7 @@ public static class SunburstChartSample
 
         var chartArea1 = new Cs.ChartArea
         {
-            Modifiers = new ListValue<StringValue>
+            Modifiers = new()
             {
                 InnerText = "allowNoFillOverride allowNoLineOverride"
             }
@@ -1764,7 +1763,7 @@ public static class SunburstChartSample
 
         var plotArea2 = new Cs.PlotArea
         {
-            Modifiers = new ListValue<StringValue>
+            Modifiers = new()
             {
                 InnerText = "allowNoFillOverride allowNoLineOverride"
             }
@@ -1800,7 +1799,7 @@ public static class SunburstChartSample
 
         var plotArea3D1 = new Cs.PlotArea3D
         {
-            Modifiers = new ListValue<StringValue>
+            Modifiers = new()
             {
                 InnerText = "allowNoFillOverride allowNoLineOverride"
             }

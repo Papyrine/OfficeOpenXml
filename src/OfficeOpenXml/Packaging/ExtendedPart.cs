@@ -3,103 +3,102 @@
 
 using OfficeOpenXml.Features;
 
-namespace OfficeOpenXml.Packaging
+namespace OfficeOpenXml.Packaging;
+
+/// <summary>
+/// Defines a class for all extended parts (Application specific part).
+/// </summary>
+public class ExtendedPart : OpenXmlPart
 {
     /// <summary>
-    /// Defines a class for all extended parts (Application specific part).
+    /// Initialize a new instance of ExtendedPart.
     /// </summary>
-    public class ExtendedPart : OpenXmlPart
+    /// <param name="relationshipType"></param>
+    internal ExtendedPart(string relationshipType)
+        : base() => RelationshipType = relationshipType;
+
+    /// <inheritdoc/>
+    public override string RelationshipType { get; }
+
+    /// <summary>
+    /// Whether this part is available in a specific version of Office Application.
+    /// </summary>
+    /// <param name="version">The Office file format version.</param>
+    /// <returns>Always returns false.</returns>
+    internal override bool IsInVersion(FileFormatVersions version) => false;
+
+    /// <summary>
+    /// Adds a new part.
+    /// </summary>
+    /// <param name="subPart">The part to be added.</param>
+    /// <param name="rId">A unique relationship identifier. null to create new id.</param>
+    /// <returns>The added part. May diff with the passed in part.</returns>
+    /// <exception cref="ArgumentNullException">Thrown when "subPart" is null reference.</exception>
+    /// <exception cref="ArgumentOutOfRangeException">Thrown when the part is no allowed to be added.</exception>
+    /// <exception cref="OpenXmlPackageException">Thrown when one instance of same type part already exists and multiple instance of that type is not allowed.</exception>
+    internal override OpenXmlPart AddPartFrom(OpenXmlPart subPart, string? rId)
     {
-        /// <summary>
-        /// Initialize a new instance of ExtendedPart.
-        /// </summary>
-        /// <param name="relationshipType"></param>
-        internal ExtendedPart(string relationshipType)
-            : base() => RelationshipType = relationshipType;
+        ThrowIfObjectDisposed();
 
-        /// <inheritdoc/>
-        public override string RelationshipType { get; }
+        ArgumentNullException.ThrowIfNull(subPart);
 
-        /// <summary>
-        /// Whether this part is available in a specific version of Office Application.
-        /// </summary>
-        /// <param name="version">The Office file format version.</param>
-        /// <returns>Always returns false.</returns>
-        internal override bool IsInVersion(FileFormatVersions version) => false;
-
-        /// <summary>
-        /// Adds a new part.
-        /// </summary>
-        /// <param name="subPart">The part to be added.</param>
-        /// <param name="rId">A unique relationship identifier. null to create new id.</param>
-        /// <returns>The added part. May diff with the passed in part.</returns>
-        /// <exception cref="ArgumentNullException">Thrown when "subPart" is null reference.</exception>
-        /// <exception cref="ArgumentOutOfRangeException">Thrown when the part is no allowed to be added.</exception>
-        /// <exception cref="OpenXmlPackageException">Thrown when one instance of same type part already exists and multiple instance of that type is not allowed.</exception>
-        internal override OpenXmlPart AddPartFrom(OpenXmlPart subPart, string? rId)
+        if (subPart.OpenXmlPackage == InternalOpenXmlPackage)
         {
-            ThrowIfObjectDisposed();
-
-            ArgumentNullException.ThrowIfNull(subPart);
-
-            if (subPart.OpenXmlPackage == InternalOpenXmlPackage)
+            if (IsChildPart(subPart))
             {
-                if (IsChildPart(subPart))
+                if (rId is not null && rId != GetIdOfPart(subPart))
                 {
-                    if (rId is not null && rId != GetIdOfPart(subPart))
-                    {
-                        // Do NOT allow one sub part is referenced more than once.
-                        throw new InvalidOperationException(ExceptionMessages.PartExistsWithDifferentRelationshipId);
-                    }
-                    else
-                    {
-                        // just return it
-                        // an shared part
-                        return subPart;
-                    }
+                    // Do NOT allow one sub part is referenced more than once.
+                    throw new InvalidOperationException(ExceptionMessages.PartExistsWithDifferentRelationshipId);
+                }
+                else
+                {
+                    // just return it
+                    // an shared part
+                    return subPart;
                 }
             }
-
-            return AddSubPart(subPart, rId);
         }
 
-        /// <summary>
-        /// Initialize a new created part
-        /// </summary>
-        /// <param name="newPart">The part to be initialized.</param>
-        /// <param name="contentType">The content type of the part.</param>
-        /// <param name="id">The relationship id.</param>
-        internal override void InitPart(OpenXmlPart newPart, string contentType, string? id)
+        return AddSubPart(subPart, rId);
+    }
+
+    /// <summary>
+    /// Initialize a new created part
+    /// </summary>
+    /// <param name="newPart">The part to be initialized.</param>
+    /// <param name="contentType">The content type of the part.</param>
+    /// <param name="id">The relationship id.</param>
+    internal override void InitPart(OpenXmlPart newPart, string contentType, string? id)
+    {
+        ThrowIfObjectDisposed();
+
+        ArgumentNullException.ThrowIfNull(contentType);
+
+        if (contentType.Length == 0)
         {
-            ThrowIfObjectDisposed();
-
-            ArgumentNullException.ThrowIfNull(contentType);
-
-            if (contentType.Length == 0)
-            {
-                throw new ArgumentException(ExceptionMessages.StringArgumentEmptyException, nameof(contentType));
-            }
-
-            newPart.CreateInternal(InternalOpenXmlPackage, ThisOpenXmlPart, contentType, targetExt: null);
-
-            ChildrenRelationshipParts.Add(newPart, id);
+            throw new ArgumentException(ExceptionMessages.StringArgumentEmptyException, nameof(contentType));
         }
 
-        /// <inheritdoc/>
-        public override IFeatureCollection Features => _features ??= new ExtendPartFeatures(this);
+        newPart.CreateInternal(InternalOpenXmlPackage, ThisOpenXmlPart, contentType, targetExt: null);
 
-        sealed class ExtendPartFeatures : PartFeatureCollection, ITargetFeature
+        ChildrenRelationshipParts.Add(newPart, id);
+    }
+
+    /// <inheritdoc/>
+    public override IFeatureCollection Features => _features ??= new ExtendPartFeatures(this);
+
+    sealed class ExtendPartFeatures : PartFeatureCollection, ITargetFeature
+    {
+        public ExtendPartFeatures(OpenXmlPart part)
+            : base(part)
         {
-            public ExtendPartFeatures(OpenXmlPart part)
-                : base(part)
-            {
-            }
-
-            string ITargetFeature.Extension => ".dat";
-
-            string ITargetFeature.Path => "udata";
-
-            string ITargetFeature.Name => "data";
         }
+
+        string ITargetFeature.Extension => ".dat";
+
+        string ITargetFeature.Path => "udata";
+
+        string ITargetFeature.Name => "data";
     }
 }

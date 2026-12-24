@@ -98,7 +98,7 @@ public static class SvgLinqToXmlSample
         var offsetX = (sldCx / 2) - (extentSize / 2);
         var offsetY = (sldCy / 2) - (extentSize / 2);
 
-        return new XElement(P.spPr,
+        return new(P.spPr,
             new XElement(A.xfrm,
                 new XElement(A.off,
                     new XAttribute(NoNamespace.x, offsetX),

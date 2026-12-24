@@ -3,178 +3,177 @@
 
 using OfficeOpenXml.Wordprocessing;
 
-namespace OfficeOpenXml.Tests
+namespace OfficeOpenXml.Tests;
+
+public class OpenXmlElementFunctionalExtensionsTests
 {
-    public class OpenXmlElementFunctionalExtensionsTests
+    const string NamespaceUriW14 = "http://schemas.microsoft.com/office/word/2010/wordml";
+
+
+    static object[] GetElementArray()
+ =>
+        [
+            new Run(new Text("A")),
+            new Run(new Text("B")),
+        ];
+
+    static List<object> GetElementList() =>
+        [
+            new Run(new Text("C")),
+            new Run(new Text("D")),
+        ];
+
+    static List<object> GetNestedElementList() =>
+        [
+            GetElementArray(),
+            GetElementList(),
+        ];
+
+
+    static List<OpenXmlAttribute> GetParagraphAttributes()
+ =>
+        [
+            GetParagraphId(),
+            GetTextId(),
+        ];
+
+    static OpenXmlAttribute GetParagraphId() => new("w14", "paraId", NamespaceUriW14, "3BA40FC3");
+
+    static OpenXmlAttribute GetTextId() => new("w14", "textId", NamespaceUriW14, "2E22A1BE");
+
+    [Test]
+    public async Task With_AttributeList_Success()
     {
-        const string NamespaceUriW14 = "http://schemas.microsoft.com/office/word/2010/wordml";
+        var attributeList = GetParagraphAttributes();
 
+        var paragraph = new Paragraph().With(attributeList);
 
-        static object[] GetElementArray()
- =>
-            [
-                new Run(new Text("A")),
-                new Run(new Text("B")),
-            ];
+        await Assert.That((string)paragraph.ParagraphId).IsEqualTo(attributeList[0].Value);
+        await Assert.That((string)paragraph.TextId).IsEqualTo(attributeList[1].Value);
+        await Assert.That(paragraph.Elements<Run>()).IsEmpty();
+    }
 
-        static List<object> GetElementList() =>
-            [
-                new Run(new Text("C")),
-                new Run(new Text("D")),
-            ];
+    [Test]
+    public async Task With_Attribute_Success()
+    {
+        var attribute = GetParagraphId();
 
-        static List<object> GetNestedElementList() =>
-            [
-                GetElementArray(),
-                GetElementList(),
-            ];
+        var paragraph = new Paragraph().With(attribute);
 
+        await Assert.That((string)paragraph.ParagraphId).IsEqualTo(attribute.Value);
+        await Assert.That(paragraph.Elements<Run>()).IsEmpty();
+    }
 
-        static List<OpenXmlAttribute> GetParagraphAttributes()
- =>
-            [
-                GetParagraphId(),
-                GetTextId(),
-            ];
+    [Test]
+    public async Task With_ElementArray_Success()
+    {
+        var elementArray = GetElementArray();
 
-        static OpenXmlAttribute GetParagraphId() => new OpenXmlAttribute("w14", "paraId", NamespaceUriW14, "3BA40FC3");
+        var paragraph = new Paragraph().With(elementArray);
 
-        static OpenXmlAttribute GetTextId() => new OpenXmlAttribute("w14", "textId", NamespaceUriW14, "2E22A1BE");
+        await Assert.That(paragraph.InnerText).IsEqualTo("AB");
+        await Assert.That(paragraph.Elements<Run>().Count()).IsEqualTo(2);
+    }
 
-        [Test]
-        public async Task With_AttributeList_Success()
-        {
-            var attributeList = GetParagraphAttributes();
+    [Test]
+    public async Task With_ElementList_Success()
+    {
+        var elementList = GetElementList();
 
-            var paragraph = new Paragraph().With(attributeList);
+        var paragraph = new Paragraph().With(elementList);
 
-            await Assert.That((string)paragraph.ParagraphId).IsEqualTo(attributeList[0].Value);
-            await Assert.That((string)paragraph.TextId).IsEqualTo(attributeList[1].Value);
-            await Assert.That(paragraph.Elements<Run>()).IsEmpty();
-        }
+        await Assert.That(paragraph.InnerText).IsEqualTo("CD");
+        await Assert.That(paragraph.Elements<Run>().Count()).IsEqualTo(2);
+    }
 
-        [Test]
-        public async Task With_Attribute_Success()
-        {
-            var attribute = GetParagraphId();
+    [Test]
+    public async Task With_ElementToBeCloned_Success()
+    {
+        // Arrange, creating an element that is attached to a parent element.
+        var element = new Run(new Text("A"));
+        var parent = new Paragraph(element);
 
-            var paragraph = new Paragraph().With(attribute);
+        await Assert.That(parent.InnerText).IsEqualTo("A");
 
-            await Assert.That((string)paragraph.ParagraphId).IsEqualTo(attribute.Value);
-            await Assert.That(paragraph.Elements<Run>()).IsEmpty();
-        }
+        // Act, creating a Paragraph with the above element, which needs to
+        // be cloned.
+        var paragraph = new Paragraph().With(element);
 
-        [Test]
-        public async Task With_ElementArray_Success()
-        {
-            var elementArray = GetElementArray();
+        // Assert, demonstrating that the run was cloned and added to our
+        // newly created paragraph.
+        await Assert.That(paragraph.InnerText).IsEqualTo("A");
+        await Assert.That(paragraph.Elements<Run>()).HasSingleItem();
+    }
 
-            var paragraph = new Paragraph().With(elementArray);
+    [Test]
+    public async Task With_Element_Success()
+    {
+        var element = new Run(new Text("A"));
 
-            await Assert.That(paragraph.InnerText).IsEqualTo("AB");
-            await Assert.That(paragraph.Elements<Run>().Count()).IsEqualTo(2);
-        }
+        var paragraph = new Paragraph().With(element);
 
-        [Test]
-        public async Task With_ElementList_Success()
-        {
-            var elementList = GetElementList();
+        await Assert.That(paragraph.InnerText).IsEqualTo("A");
+        await Assert.That(paragraph.Elements<Run>()).HasSingleItem();
+    }
 
-            var paragraph = new Paragraph().With(elementList);
+    [Test]
+    public async Task With_Enumerable_Success()
+    {
+        var enumerable = GetElementArray().Concat(GetElementList());
 
-            await Assert.That(paragraph.InnerText).IsEqualTo("CD");
-            await Assert.That(paragraph.Elements<Run>().Count()).IsEqualTo(2);
-        }
+        var paragraph = new Paragraph().With(enumerable);
 
-        [Test]
-        public async Task With_ElementToBeCloned_Success()
-        {
-            // Arrange, creating an element that is attached to a parent element.
-            var element = new Run(new Text("A"));
-            var parent = new Paragraph(element);
+        await Assert.That(paragraph.InnerText).IsEqualTo("ABCD");
+        await Assert.That(paragraph.Elements<Run>().Count()).IsEqualTo(4);
+    }
 
-            await Assert.That(parent.InnerText).IsEqualTo("A");
+    [Test]
+    public async Task With_NestedElementList_Success()
+    {
+        var nestedElementList = GetNestedElementList();
 
-            // Act, creating a Paragraph with the above element, which needs to
-            // be cloned.
-            var paragraph = new Paragraph().With(element);
+        var paragraph = new Paragraph().With(nestedElementList);
 
-            // Assert, demonstrating that the run was cloned and added to our
-            // newly created paragraph.
-            await Assert.That(paragraph.InnerText).IsEqualTo("A");
-            await Assert.That(paragraph.Elements<Run>()).HasSingleItem();
-        }
+        await Assert.That(paragraph.InnerText).IsEqualTo("ABCD");
+        await Assert.That(paragraph.Elements<Run>().Count()).IsEqualTo(4);
+    }
 
-        [Test]
-        public async Task With_Element_Success()
-        {
-            var element = new Run(new Text("A"));
+    [Test]
+    public async Task With_NullContent_NothingAdded()
+    {
+        var paragraph = new Paragraph().With(null);
 
-            var paragraph = new Paragraph().With(element);
+        await Assert.That(paragraph.InnerText).IsEqualTo(string.Empty);
+        await Assert.That(paragraph.Elements<Run>()).IsEmpty();
+    }
 
-            await Assert.That(paragraph.InnerText).IsEqualTo("A");
-            await Assert.That(paragraph.Elements<Run>()).HasSingleItem();
-        }
+    [Test]
+    public void With_NullOpenXmlElement_ArgumentNullExceptionThrown()
+    {
+        Paragraph paragraph = null;
 
-        [Test]
-        public async Task With_Enumerable_Success()
-        {
-            var enumerable = GetElementArray().Concat(GetElementList());
+        Assert.ThrowsExactly<ArgumentNullException>(() => paragraph.With(new Run()));
+    }
 
-            var paragraph = new Paragraph().With(enumerable);
+    [Test]
+    public async Task With_WildMix_Success()
+    {
+        var attributeList = GetParagraphAttributes();
 
-            await Assert.That(paragraph.InnerText).IsEqualTo("ABCD");
-            await Assert.That(paragraph.Elements<Run>().Count()).IsEqualTo(4);
-        }
+        // Create paragraph with a w14:paraId attribute and 11 w:r elements.
+        var paragraph = new Paragraph().With(
+            attributeList,
+            new Run(new Text("1:")),    // 1 w:r
+            GetElementArray(),          // 2 w:r
+            new Run(new Text(",2:")),   // 1 w:r
+            GetElementList(),           // 2 w:r
+            new Run(new Text(",3:")),   // 1 w:r
+            GetNestedElementList());    // 4 w:r
 
-        [Test]
-        public async Task With_NestedElementList_Success()
-        {
-            var nestedElementList = GetNestedElementList();
+        await Assert.That((string)paragraph.ParagraphId).IsEqualTo(attributeList[0].Value);
+        await Assert.That((string)paragraph.TextId).IsEqualTo(attributeList[1].Value);
 
-            var paragraph = new Paragraph().With(nestedElementList);
-
-            await Assert.That(paragraph.InnerText).IsEqualTo("ABCD");
-            await Assert.That(paragraph.Elements<Run>().Count()).IsEqualTo(4);
-        }
-
-        [Test]
-        public async Task With_NullContent_NothingAdded()
-        {
-            var paragraph = new Paragraph().With(null);
-
-            await Assert.That(paragraph.InnerText).IsEqualTo(string.Empty);
-            await Assert.That(paragraph.Elements<Run>()).IsEmpty();
-        }
-
-        [Test]
-        public void With_NullOpenXmlElement_ArgumentNullExceptionThrown()
-        {
-            Paragraph paragraph = null;
-
-            Assert.ThrowsExactly<ArgumentNullException>(() => paragraph.With(new Run()));
-        }
-
-        [Test]
-        public async Task With_WildMix_Success()
-        {
-            var attributeList = GetParagraphAttributes();
-
-            // Create paragraph with a w14:paraId attribute and 11 w:r elements.
-            var paragraph = new Paragraph().With(
-                attributeList,
-                new Run(new Text("1:")),    // 1 w:r
-                GetElementArray(),          // 2 w:r
-                new Run(new Text(",2:")),   // 1 w:r
-                GetElementList(),           // 2 w:r
-                new Run(new Text(",3:")),   // 1 w:r
-                GetNestedElementList());    // 4 w:r
-
-            await Assert.That((string)paragraph.ParagraphId).IsEqualTo(attributeList[0].Value);
-            await Assert.That((string)paragraph.TextId).IsEqualTo(attributeList[1].Value);
-
-            await Assert.That(paragraph.InnerText).IsEqualTo("1:AB,2:CD,3:ABCD");
-            await Assert.That(paragraph.Elements<Run>().Count()).IsEqualTo(11);
-        }
+        await Assert.That(paragraph.InnerText).IsEqualTo("1:AB,2:CD,3:ABCD");
+        await Assert.That(paragraph.Elements<Run>().Count()).IsEqualTo(11);
     }
 }

@@ -3,44 +3,43 @@
 
 using OfficeOpenXml.Tests.CommentExPeopleClass;
 
-namespace OfficeOpenXml.Tests.CommentExPeople
+namespace OfficeOpenXml.Tests.CommentExPeople;
+
+/// <summary>
+/// Test for Comment People part.
+/// </summary>
+public class CommentExPeopleTest
 {
     /// <summary>
-    /// Test for Comment People part.
+    /// Element reading test for "Comment PeoplePart".
     /// </summary>
-    public class CommentExPeopleTest
+    [Test]
+    public async Task CommentExPeople01ReadElement()
     {
-        /// <summary>
-        /// Element reading test for "Comment PeoplePart".
-        /// </summary>
-        [Test]
-        public async Task CommentExPeople01ReadElement()
+        using (var stream = new MemoryStream())
         {
-            using (var stream = new MemoryStream())
-            {
-                var generatedDocument = new GeneratedDocument();
-                generatedDocument.CreatePackage(stream);
+            var generatedDocument = new GeneratedDocument();
+            generatedDocument.CreatePackage(stream);
 
-                var testEntities = new TestEntities();
-                await testEntities.ReadElements(stream);
-            }
+            var testEntities = new TestEntities();
+            await testEntities.ReadElements(stream);
         }
+    }
 
-        /// <summary>
-        /// Element editing test for "Comment PeoplePart".
-        /// </summary>
-        [Test]
-        public async Task CommentExPeople02EditElement()
+    /// <summary>
+    /// Element editing test for "Comment PeoplePart".
+    /// </summary>
+    [Test]
+    public async Task CommentExPeople02EditElement()
+    {
+        using (var stream = new MemoryStream())
         {
-            using (var stream = new MemoryStream())
-            {
-                var generatedDocument = new GeneratedDocument();
-                generatedDocument.CreatePackage(stream);
+            var generatedDocument = new GeneratedDocument();
+            generatedDocument.CreatePackage(stream);
 
-                var testEntities = new TestEntities();
-                testEntities.EditElements(stream);
-                await testEntities.VerifyElements(stream);
-            }
+            var testEntities = new TestEntities();
+            testEntities.EditElements(stream);
+            await testEntities.VerifyElements(stream);
         }
     }
 }

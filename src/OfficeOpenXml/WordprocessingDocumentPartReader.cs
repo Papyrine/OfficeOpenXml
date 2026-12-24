@@ -11,7 +11,7 @@ namespace OfficeOpenXml;
 /// </summary>
 public sealed class WordprocessingDocumentPartReader : OpenXmlPartReader
 {
-    static readonly IFeatureCollection _features = new WordprocessingDocument().Features;
+    static readonly IFeatureCollection features = new WordprocessingDocument().Features;
 
     /// <summary>
     /// Initializes a new instance of the <see cref="WordprocessingDocumentPartReader"/> class.
@@ -19,7 +19,7 @@ public sealed class WordprocessingDocumentPartReader : OpenXmlPartReader
     /// <param name="partStream">The stream of the part contents.</param>
     /// <param name="options">Options for how to read the part stream.</param>
     public WordprocessingDocumentPartReader(Stream partStream, OpenXmlPartReaderOptions options = default)
-        : base(partStream, _features, options)
+        : base(partStream, features, options)
     {
     }
 }

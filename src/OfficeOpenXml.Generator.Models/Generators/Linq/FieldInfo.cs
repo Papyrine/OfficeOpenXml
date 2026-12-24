@@ -11,16 +11,16 @@ class FieldInfo : IComparable<FieldInfo>, IEquatable<FieldInfo>
 {
     const string EmptyNamespace = "NoNamespace";
 
-    readonly OpenXmlGeneratorServices _services;
+    readonly OpenXmlGeneratorServices services;
 
-    readonly HashSet<SchemaType> _elementMetadata = [];
-    readonly HashSet<SchemaType> _parentMetadata = [];
-    readonly HashSet<SchemaType> _childMetadata = [];
+    readonly HashSet<SchemaType> elementMetadata = [];
+    readonly HashSet<SchemaType> parentMetadata = [];
+    readonly HashSet<SchemaType> childMetadata = [];
 
-    readonly HashSet<SchemaType> _attributeContainerMetadata = [];
-    readonly HashSet<SchemaAttribute> _attributeMetadata = [];
+    readonly HashSet<SchemaType> attributeContainerMetadata = [];
+    readonly HashSet<SchemaAttribute> attributeMetadata = [];
 
-    readonly SortedSet<string> _attributePropertyNames = [];
+    readonly SortedSet<string> attributePropertyNames = [];
 
     /// <summary>
     /// Initializes a new instance with the given <see cref="QName" />.
@@ -30,7 +30,7 @@ class FieldInfo : IComparable<FieldInfo>, IEquatable<FieldInfo>
     {
         QName = qName;
         FieldName = qName.Name;
-        _services = services;
+        this.services = services;
     }
 
     /// <summary>
@@ -59,7 +59,7 @@ class FieldInfo : IComparable<FieldInfo>, IEquatable<FieldInfo>
     /// <summary>
     /// Gets the XML namespace name, e.g., "http://schemas.openxmlformats.org/wordprocessingml/2006/main".
     /// </summary>
-    public string NamespaceName => _services.GetNamespaceInfo(QName.Prefix).Uri;
+    public string NamespaceName => services.GetNamespaceInfo(QName.Prefix).Uri;
 
     /// <summary>
     ///  Gets the XML local name, e.g., "document".
@@ -72,37 +72,37 @@ class FieldInfo : IComparable<FieldInfo>, IEquatable<FieldInfo>
     public string QualifiedName => string.IsNullOrEmpty(Prefix) ? LocalName : Prefix + ":" + LocalName;
 
     public IEnumerable<QName> ParentQualifiedNames =>
-        _parentMetadata
+        parentMetadata
             .OrderBy(GetQualifiedName)
             .Select(em => em.Name.QName)
             .Distinct();
 
     public IEnumerable<QName> ChildQualifiedNames =>
-        _childMetadata
+        childMetadata
             .OrderBy(GetQualifiedName)
             .Select(em => em.Name.QName)
             .Distinct();
 
     public IEnumerable<QName> AttributeContainerQualifiedNames =>
-        _attributeContainerMetadata
+        attributeContainerMetadata
             .OrderBy(GetQualifiedName)
             .Select(em => em.Name.QName)
             .Distinct();
 
     public IEnumerable<QName> ElementAttributeQualifiedNames =>
-        _elementMetadata
+        elementMetadata
             .SelectMany(em => em.Attributes)
             .OrderBy(GetQualifiedName)
             .Select(am => am.QName)
             .Distinct();
 
     public IEnumerable<string> ElementClassNames =>
-       _elementMetadata
-            .Select(e => _services.FindClassName(e.Name, fullyQualified: false))
+       elementMetadata
+            .Select(e => services.FindClassName(e.Name, fullyQualified: false))
             .Distinct()
             .Order();
 
-    public IEnumerable<string> AttributePropertyNames => _attributePropertyNames;
+    public IEnumerable<string> AttributePropertyNames => attributePropertyNames;
 
     static string GetQualifiedName(SchemaType metadata)
     {
@@ -119,29 +119,29 @@ class FieldInfo : IComparable<FieldInfo>, IEquatable<FieldInfo>
 
     public void AddElementMetadata(SchemaType element)
     {
-        _elementMetadata.Add(element);
+        elementMetadata.Add(element);
     }
 
     public void AddParentElementMetadata(SchemaType? parent)
     {
         if (parent is not null)
         {
-            _parentMetadata.Add(parent);
+            parentMetadata.Add(parent);
         }
     }
 
     public void AddChildElementMetadata(SchemaType child)
     {
-        _childMetadata.Add(child);
+        childMetadata.Add(child);
     }
 
     public void AddAttributeMetadata(SchemaType element, SchemaAttribute attribute)
     {
-        _attributeContainerMetadata.Add(element);
-        _attributeMetadata.Add(attribute);
+        attributeContainerMetadata.Add(element);
+        attributeMetadata.Add(attribute);
 
-        var className = _services.FindClassName(element.Name, fullyQualified: false);
-        _attributePropertyNames.Add(className + "." + attribute.PropertyName);
+        var className = services.FindClassName(element.Name, fullyQualified: false);
+        attributePropertyNames.Add(className + "." + attribute.PropertyName);
     }
 
     /// <inheritdoc />

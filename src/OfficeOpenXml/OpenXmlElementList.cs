@@ -10,13 +10,13 @@ public readonly record struct OpenXmlElementList :
     IReadOnlyList<OpenXmlElement>,
     IEnumerable<OpenXmlElement>
 {
-    readonly OpenXmlElement _container;
+    readonly OpenXmlElement container;
 
     /// <summary>
     /// Creates an instance of <see cref="OpenXmlElementList"/>.
     /// </summary>
     /// <param name="container"></param>
-    public OpenXmlElementList(OpenXmlElement container) => _container = container;
+    public OpenXmlElementList(OpenXmlElement container) => this.container = container;
 
     /// <summary>
     /// Gets a node at the specified index.
@@ -49,9 +49,9 @@ public readonly record struct OpenXmlElementList :
         get
         {
             var num = 0;
-            if (_container.HasChildren)
+            if (container.HasChildren)
             {
-                for (var element = _container.FirstChild; element is not null; element = element.NextSibling())
+                for (var element = container.FirstChild; element is not null; element = element.NextSibling())
                 {
                     num++;
                 }
@@ -65,7 +65,7 @@ public readonly record struct OpenXmlElementList :
     /// Gets an <see cref="Enumerator"/> for the collection.
     /// </summary>
     /// <returns>The enumerator.</returns>
-    public Enumerator GetEnumerator() => new(_container);
+    public Enumerator GetEnumerator() => new(container);
 
     /// <summary>
     /// Gets the first item of type <typeparamref name="T"/> in the children.
@@ -89,17 +89,17 @@ public readonly record struct OpenXmlElementList :
     /// <inheritdoc/>
     public bool Equals(OpenXmlElementList other)
     {
-        if (ReferenceEquals(other._container, _container))
+        if (ReferenceEquals(other.container, container))
         {
             return true;
         }
 
         // Lists are equal if both elements have no children
-        return !other._container.HasChildren && !_container.HasChildren;
+        return !other.container.HasChildren && !container.HasChildren;
     }
 
     /// <inheritdoc/>
-    public override int GetHashCode() => _container.HasChildren ? _container.GetHashCode() : Array.Empty<OpenXmlElement>().GetHashCode();
+    public override int GetHashCode() => container.HasChildren ? container.GetHashCode() : Array.Empty<OpenXmlElement>().GetHashCode();
 
     IEnumerator<OpenXmlElement> IEnumerable<OpenXmlElement>.GetEnumerator() => GetEnumerator();
 
@@ -110,19 +110,19 @@ public readonly record struct OpenXmlElementList :
     /// </summary>
     public struct Enumerator : IEnumerator<OpenXmlElement>
     {
-        OpenXmlElement? _element;
-        OpenXmlElement? _current;
+        OpenXmlElement? element;
+        OpenXmlElement? current;
 
         internal Enumerator(OpenXmlElement element)
         {
-            _element = element;
-            _current = null;
+            this.element = element;
+            current = null;
         }
 
         /// <summary>
         /// Gets the current <see cref="OpenXmlElement"/> for the enumerator.
         /// </summary>
-        public OpenXmlElement Current => _current!;
+        public OpenXmlElement Current => current!;
 
         object IEnumerator.Current => Current;
 
@@ -132,17 +132,17 @@ public readonly record struct OpenXmlElementList :
         /// <returns><c>true</c> if it was moved, <c>false</c> otherwise.</returns>
         public bool MoveNext()
         {
-            if (_current is not null)
+            if (current is not null)
             {
-                _current = _current.NextSibling();
+                current = current.NextSibling();
             }
-            else if (_element is not null)
+            else if (element is not null)
             {
-                _current = _element.FirstChild;
-                _element = null;
+                current = element.FirstChild;
+                element = null;
             }
 
-            return _current is not null;
+            return current is not null;
         }
 
         void IDisposable.Dispose()

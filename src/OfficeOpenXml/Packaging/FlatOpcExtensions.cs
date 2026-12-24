@@ -63,8 +63,8 @@ public static class FlatOpcExtensions
         // Create an XML document with a standalone declaration, processing
         // instruction (if not null), and a package root element with a
         // namespace declaration and one child element for each part.
-        return new XDocument(
-            new XDeclaration("1.0", "UTF-8", "yes"),
+        return new(
+            new("1.0", "UTF-8", "yes"),
             instruction!,
             new XElement(
                 Pkg + "package",
@@ -96,7 +96,7 @@ public static class FlatOpcExtensions
             // load the content as a document and then just extract the root node.
             var doc = XDocument.Load(xmlReader);
 
-            return new XElement(
+            return new(
                 Pkg + "part",
                 new XAttribute(Pkg + "name", part.Uri),
                 new XAttribute(Pkg + "contentType", part.ContentType),
@@ -106,7 +106,7 @@ public static class FlatOpcExtensions
         return GetBinaryPartContentsAsXml(part);
     }
 
-    static XElement GetBinaryPartContentsAsXml(IPackagePart part) => new XElement(
+    static XElement GetBinaryPartContentsAsXml(IPackagePart part) => new(
             Pkg + "part",
             new XAttribute(Pkg + "name", part.Uri),
             new XAttribute(Pkg + "contentType", part.ContentType),

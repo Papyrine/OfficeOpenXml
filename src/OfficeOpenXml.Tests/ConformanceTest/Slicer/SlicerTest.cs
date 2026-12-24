@@ -3,21 +3,20 @@
 
 using OfficeOpenXml.Tests.SlicerClass;
 
-namespace OfficeOpenXml.Tests.Slicer
-{
-    public class SlicerTest
-    {
-        [Test]
-        public async Task Slicer01EditElement()
-        {
-            using (var stream = new MemoryStream())
-            {
-                GeneratedDocument.CreatePackage(stream);
+namespace OfficeOpenXml.Tests.Slicer;
 
-                var testEntities = new TestEntities();
-                testEntities.EditElements(stream);
-                await testEntities.VerifyElements(stream);
-            }
+public class SlicerTest
+{
+    [Test]
+    public async Task Slicer01EditElement()
+    {
+        using (var stream = new MemoryStream())
+        {
+            GeneratedDocument.CreatePackage(stream);
+
+            var testEntities = new TestEntities();
+            testEntities.EditElements(stream);
+            await testEntities.VerifyElements(stream);
         }
     }
 }

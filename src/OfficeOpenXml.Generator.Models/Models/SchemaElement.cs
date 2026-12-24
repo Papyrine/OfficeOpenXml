@@ -5,7 +5,7 @@ namespace OfficeOpenXml.Generator.Models;
 
 public class SchemaElement
 {
-    string? _propertyComments;
+    string? propertyComments;
 
     public TypedQName Name { get; set; } = null!;
 
@@ -13,7 +13,7 @@ public class SchemaElement
 
     public string PropertyComments
     {
-        get => _propertyComments ?? PropertyName;
-        set => _propertyComments = value;
+        get => propertyComments ?? PropertyName;
+        set => propertyComments = value;
     }
 }

@@ -107,7 +107,7 @@ document.AddParagraphIdFeature();
 
 var part = document.AddMainDocumentPart();
 var body = new Body();
-part.Document = new Document(body);
+part.Document = new(body);
 
 var paragraph = new Paragraph();
 
@@ -128,13 +128,13 @@ var shared = document1
 
 var part1 = document1.AddMainDocumentPart();
 var body1 = new Body();
-part1.Document = new Document(body1);
+part1.Document = new(body1);
 var paragraph1 = new Paragraph();
 body1.AddChild(paragraph1);
 
 var part2 = document2.AddMainDocumentPart();
 var body2 = new Body();
-part2.Document = new Document(body2);
+part2.Document = new(body2);
 
 // The other document already uses this id, so adding the paragraph gives it a new one
 var paragraph2 = new Paragraph

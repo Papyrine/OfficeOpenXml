@@ -6,24 +6,24 @@ using OfficeOpenXml.Validation;
 
 class ValidationContext
 {
-    readonly CancellationToken _token;
+    readonly CancellationToken token;
 
     public ValidationContext(IOpenXmlNamespaceResolver resolver, FileFormatVersions version = FileFormatVersions.Office2007)
-        : this(resolver, new ValidationSettings(version), new ValidationCache(version), default)
+        : this(resolver, new(version), new(version), default)
     {
     }
 
     public ValidationContext(IOpenXmlNamespaceResolver resolver, ValidationSettings settings, ValidationCache cache, CancellationToken token)
     {
-        _token = token;
+        this.token = token;
 
         Cache = cache ?? throw new ArgumentNullException(nameof(cache));
         Settings = settings ?? throw new ArgumentNullException(nameof(settings));
         Errors = [];
-        McContext = new MCContext(resolver, false);
+        McContext = new(resolver, false);
 
-        Stack = new ValidationStack();
-        State = new StateManager(this);
+        Stack = new();
+        State = new(this);
 
         Stack.Push(Errors.Add);
     }
@@ -48,7 +48,7 @@ class ValidationContext
     /// <returns><c>true</c> if error count is too high.</returns>
     public bool CheckIfCancelled()
     {
-        _token.ThrowIfCancellationRequested();
+        token.ThrowIfCancellationRequested();
 
         return MaxNumberOfErrors > 0 && Errors.Count >= MaxNumberOfErrors;
     }

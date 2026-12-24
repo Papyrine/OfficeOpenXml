@@ -38,17 +38,17 @@ public class GeneratorBenchmarks
         }
         """;
 
-    static readonly CSharpParseOptions _parseOptions = new(LanguageVersion.Preview);
+    static readonly CSharpParseOptions parseOptions = new(LanguageVersion.Preview);
 
-    CSharpCompilation _compilation;
-    CSharpCompilation _changedCompilation;
-    GeneratorDriver _driver;
-    DataFile _dataFile;
-    DataFile _changedDataFile;
+    CSharpCompilation compilation;
+    CSharpCompilation changedCompilation;
+    GeneratorDriver driver;
+    DataFile dataFile;
+    DataFile changedDataFile;
 
     [GlobalSetup(Target = nameof(FirstRun))]
     public void SetupCompilation() =>
-        _compilation = CSharpCompilation.Create(
+        compilation = CSharpCompilation.Create(
             "Sample",
             [Parse(Code)],
             [MetadataReference.CreateFromFile(typeof(object).Assembly.Location)],
@@ -58,10 +58,10 @@ public class GeneratorBenchmarks
     public void SetupDriver()
     {
         SetupCompilation();
-        _driver = FirstRun();
-        _changedCompilation = _compilation.AddSyntaxTrees(Parse("class Unrelated;"));
-        _dataFile = GeneratorData.Files.First(_ => _.Type == "Schema");
-        _changedDataFile = new(_dataFile.Path, SourceText.From($"{_dataFile.GetText()}\n"));
+        driver = FirstRun();
+        changedCompilation = compilation.AddSyntaxTrees(Parse("class Unrelated;"));
+        dataFile = GeneratorData.Files.First(_ => _.Type == "Schema");
+        changedDataFile = new(dataFile.Path, SourceText.From($"{dataFile.GetText()}\n"));
     }
 
     /// <summary>
@@ -73,32 +73,32 @@ public class GeneratorBenchmarks
             .Create(
                 [new OpenXmlGenerator().AsSourceGenerator()],
                 GeneratorData.Files,
-                _parseOptions,
+                parseOptions,
                 new OptionsProvider())
-            .RunGenerators(_compilation);
+            .RunGenerators(compilation);
 
     /// <summary>
     /// What an edit to the code costs in an IDE, where nothing has to be generated again.
     /// </summary>
     [Benchmark]
     public GeneratorDriver CodeChange() =>
-        _driver.RunGenerators(_changedCompilation);
+        driver.RunGenerators(changedCompilation);
 
     /// <summary>
     /// What an edit to one schema file costs in an IDE, where everything is generated again.
     /// </summary>
     [Benchmark]
     public GeneratorDriver DataChange() =>
-        _driver
-            .ReplaceAdditionalText(_dataFile, _changedDataFile)
-            .RunGenerators(_compilation);
+        driver
+            .ReplaceAdditionalText(dataFile, changedDataFile)
+            .RunGenerators(compilation);
 
     static SyntaxTree Parse(string code) =>
-        CSharpSyntaxTree.ParseText(code, _parseOptions);
+        CSharpSyntaxTree.ParseText(code, parseOptions);
 
     sealed class OptionsProvider : AnalyzerConfigOptionsProvider
     {
-        static readonly Options _none = new([]);
+        static readonly Options none = new([]);
 
         public override AnalyzerConfigOptions GlobalOptions { get; } =
             new Options(
@@ -110,7 +110,7 @@ public class GeneratorBenchmarks
                     ["build_property.OfficeOpenXml_Generator_Linq"] = "true",
                 });
 
-        public override AnalyzerConfigOptions GetOptions(SyntaxTree tree) => _none;
+        public override AnalyzerConfigOptions GetOptions(SyntaxTree tree) => none;
 
         public override AnalyzerConfigOptions GetOptions(AdditionalText textFile) =>
             new Options(

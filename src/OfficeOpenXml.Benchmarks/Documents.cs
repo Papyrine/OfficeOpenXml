@@ -4,52 +4,50 @@
 using BenchmarkDotNet.Attributes;
 using OfficeOpenXml.Packaging;
 using OfficeOpenXml.Tests;
-using OfficeOpenXml.Wordprocessing;
 
-namespace OfficeOpenXml.Benchmarks
+namespace OfficeOpenXml.Benchmarks;
+
+public class Documents
 {
-    public class Documents
+    byte[] file;
+
+    [GlobalSetup]
+    public void SetupFile()
     {
-        byte[] _file;
-
-        [GlobalSetup]
-        public void SetupFile()
+        using (var stream = TestAssets.GetStream(TestAssets.TestFiles.Complex0docx))
+        using (var ms = new MemoryStream())
         {
-            using (var stream = TestAssets.GetStream(TestAssets.TestFiles.Complex0docx))
-            using (var ms = new MemoryStream())
-            {
-                stream.CopyTo(ms);
-                _file = ms.ToArray();
-            }
+            stream.CopyTo(ms);
+            file = ms.ToArray();
         }
+    }
 
-        [Benchmark]
-        public void Create()
+    [Benchmark]
+    public void Create()
+    {
+        using (var stream = new NonwritingStream())
+        using (var doc = WordprocessingDocument.Create(stream, WordprocessingDocumentType.Document))
         {
-            using (var stream = new NonwritingStream())
-            using (var doc = WordprocessingDocument.Create(stream, WordprocessingDocumentType.Document))
-            {
-                doc.AddMainDocumentPart().Document = new Document();
-            }
+            doc.AddMainDocumentPart().Document = new();
         }
+    }
 
-        [Benchmark]
-        public void CreateNoSave()
+    [Benchmark]
+    public void CreateNoSave()
+    {
+        using (var stream = new NonwritingStream())
+        using (var doc = WordprocessingDocument.Create(stream, WordprocessingDocumentType.Document))
         {
-            using (var stream = new NonwritingStream())
-            using (var doc = WordprocessingDocument.Create(stream, WordprocessingDocumentType.Document))
-            {
-                doc.AddMainDocumentPart().Document = new Document();
-            }
+            doc.AddMainDocumentPart().Document = new();
         }
+    }
 
-        [Benchmark]
-        public void ReadFile()
+    [Benchmark]
+    public void ReadFile()
+    {
+        using (var stream = new MemoryStream(file))
+        using (var doc = WordprocessingDocument.Open(stream, false))
         {
-            using (var stream = new MemoryStream(_file))
-            using (var doc = WordprocessingDocument.Open(stream, false))
-            {
-            }
         }
     }
 }

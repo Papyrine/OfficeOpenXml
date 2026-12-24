@@ -5,10 +5,10 @@ using OfficeOpenXml;
 
 class ElementMetadataFactoryFeature : IElementMetadataFactoryFeature
 {
-    readonly ConcurrentDictionary<Type, ElementMetadata> _lookup = new(
+    readonly ConcurrentDictionary<Type, ElementMetadata> lookup = new(
     [
-        new KeyValuePair<Type, ElementMetadata>(typeof(OpenXmlUnknownElement), new ElementMetadata()),
-        new KeyValuePair<Type, ElementMetadata>(typeof(OpenXmlMiscNode), new ElementMetadata()),
+        new(typeof(OpenXmlUnknownElement), new()),
+        new(typeof(OpenXmlMiscNode), new()),
     ]);
 
     public IElementMetadata GetMetadata(OpenXmlElement element)
@@ -16,7 +16,7 @@ class ElementMetadataFactoryFeature : IElementMetadataFactoryFeature
         var type = element.GetType();
 
         // Use TryGetValue first for the common case of already existing types to limit number of allocations
-        if (_lookup.TryGetValue(type, out var result))
+        if (lookup.TryGetValue(type, out var result))
         {
             return result;
         }
@@ -24,7 +24,7 @@ class ElementMetadataFactoryFeature : IElementMetadataFactoryFeature
         var metadata = CreateMetadata(element);
 
         // Another thread may have added it first. Validation compares constraint instances, so every element must use the same one.
-        return _lookup.GetOrAdd(type, metadata);
+        return lookup.GetOrAdd(type, metadata);
     }
 
     static ElementMetadata CreateMetadata(OpenXmlElement element)

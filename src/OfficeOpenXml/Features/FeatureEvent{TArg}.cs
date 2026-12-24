@@ -8,5 +8,5 @@ abstract class FeatureEvent<TArg> : IFeatureEvent<TArg>, IRaiseFeatureEvent<TArg
     public event Action<FeatureEventArgs<TArg>>? Change;
 
     public void OnChange(EventType type, TArg arg)
-        => Change?.Invoke(new FeatureEventArgs<TArg>(type, arg));
+        => Change?.Invoke(new(type, arg));
 }

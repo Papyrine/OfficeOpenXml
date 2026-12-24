@@ -3,37 +3,36 @@
 
 using OfficeOpenXml.Packaging;
 
-namespace OfficeOpenXml.Features
+namespace OfficeOpenXml.Features;
+
+/// <summary>
+/// Extensions to add events around parts.
+/// </summary>
+public static class PartEventFeatureExtensions
 {
     /// <summary>
-    /// Extensions to add events around parts.
+    /// Adds a feature to track eventing for a package creating or removing parts.
     /// </summary>
-    public static class PartEventFeatureExtensions
+    /// <param name="package">Package to add the feature to.</param>
+    public static void AddPartEventsFeature(this OpenXmlPackage package)
     {
-        /// <summary>
-        /// Adds a feature to track eventing for a package creating or removing parts.
-        /// </summary>
-        /// <param name="package">Package to add the feature to.</param>
-        public static void AddPartEventsFeature(this OpenXmlPackage package)
-        {
-            ArgumentNullException.ThrowIfNull(package);
+        ArgumentNullException.ThrowIfNull(package);
 
-            if (package.Features.Get<IPartEventsFeature>() is null)
-            {
-                package.Features.Set<IPartEventsFeature>(new PartEventsFeature());
-            }
-        }
-
-        internal static void OnChange(this IPartEventsFeature events, OpenXmlPart part, EventType type)
+        if (package.Features.Get<IPartEventsFeature>() is null)
         {
-            if (events is IRaiseFeatureEvent<OpenXmlPart> raise)
-            {
-                raise.OnChange(type, part);
-            }
+            package.Features.Set<IPartEventsFeature>(new PartEventsFeature());
         }
+    }
 
-        class PartEventsFeature : FeatureEvent<OpenXmlPart>, IPartEventsFeature
+    internal static void OnChange(this IPartEventsFeature events, OpenXmlPart part, EventType type)
+    {
+        if (events is IRaiseFeatureEvent<OpenXmlPart> raise)
         {
+            raise.OnChange(type, part);
         }
+    }
+
+    class PartEventsFeature : FeatureEvent<OpenXmlPart>, IPartEventsFeature
+    {
     }
 }

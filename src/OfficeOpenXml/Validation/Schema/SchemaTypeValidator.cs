@@ -240,11 +240,11 @@ class SchemaTypeValidator
     [DebuggerDisplay("{PropertyName,nq}")]
     class LeafAccessor : AttributeMetadata
     {
-        readonly OpenXmlLeafTextElement _element;
+        readonly OpenXmlLeafTextElement element;
 
         public LeafAccessor(OpenXmlLeafTextElement element)
         {
-            _element = element;
+            this.element = element;
             Value = element.InnerTextToValue(element.Text);
         }
 
@@ -252,9 +252,9 @@ class SchemaTypeValidator
 
         public override string PropertyName => "Value";
 
-        public override OpenXmlQualifiedName QName => _element.QName;
+        public override OpenXmlQualifiedName QName => element.QName;
 
-        public override ReadOnlyArray<IValidator> Validators => _element.ParsedState.Metadata.Validators;
+        public override ReadOnlyArray<IValidator> Validators => element.ParsedState.Metadata.Validators;
 
         public override Type Type => Value.GetType();
 

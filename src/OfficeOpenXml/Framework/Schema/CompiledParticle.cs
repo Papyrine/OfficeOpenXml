@@ -5,7 +5,7 @@ using OfficeOpenXml;
 
 class CompiledParticle : IComparer<OpenXmlElement>
 {
-    readonly Lazy<LookupItem[]> _lookup;
+    readonly Lazy<LookupItem[]> lookup;
 
     public CompiledParticle(ParticleConstraint? particle)
     {
@@ -13,15 +13,15 @@ class CompiledParticle : IComparer<OpenXmlElement>
 
         if (particle is null)
         {
-            _lookup = new Lazy<LookupItem[]>(() => [], true);
+            lookup = new(() => [], true);
         }
         else
         {
-            _lookup = new Lazy<LookupItem[]>(() => ParticleCompiler.Compile(particle), true);
+            lookup = new(() => ParticleCompiler.Compile(particle), true);
         }
     }
 
-    public ReadOnlyArray<LookupItem> Lookup => _lookup.Value;
+    public ReadOnlyArray<LookupItem> Lookup => lookup.Value;
 
     public ParticleConstraint? Particle { get; }
 

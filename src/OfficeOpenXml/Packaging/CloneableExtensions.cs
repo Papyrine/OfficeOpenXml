@@ -19,7 +19,7 @@ public static class CloneableExtensions
     /// <returns>The cloned OpenXml package.</returns>
     public static TPackage Clone<TPackage>(this TPackage openXmlPackage)
         where TPackage : OpenXmlPackage
-        => openXmlPackage.Clone(new MemoryStream(), true, new OpenSettings());
+        => openXmlPackage.Clone(new MemoryStream(), true, new());
 
     /// <summary>
     /// Creates a clone of this OpenXml package, opened on the given stream.
@@ -234,20 +234,20 @@ public static class CloneableExtensions
 
     sealed class CloningFeatures : IPartUriFeature
     {
-        readonly IPartUriFeature _other;
+        readonly IPartUriFeature other;
 
-        public CloningFeatures(IPartUriFeature other) => _other = other;
+        public CloningFeatures(IPartUriFeature other) => this.other = other;
 
         Uri IPartUriFeature.CreatePartUri(string contentType, Uri parentUri, string targetPath, string targetName, string targetExt, bool forceUnique)
-            => _other.CreatePartUri(contentType, parentUri, targetPath, targetName, targetExt, forceUnique: false);
+            => other.CreatePartUri(contentType, parentUri, targetPath, targetName, targetExt, forceUnique: false);
 
         Uri IPartUriFeature.EnsureUniquePartUri(string contentType, Uri parentUri, Uri targetUri)
         {
-            _other.ReserveUri(contentType, targetUri);
+            other.ReserveUri(contentType, targetUri);
             return targetUri;
         }
 
         void IPartUriFeature.ReserveUri(string contentType, Uri partUri)
-            => _other.ReserveUri(contentType, partUri);
+            => other.ReserveUri(contentType, partUri);
     }
 }

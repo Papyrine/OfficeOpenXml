@@ -1,16 +1,15 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-namespace OfficeOpenXml.Tests
+namespace OfficeOpenXml.Tests;
+
+public interface IFile : IDisposable
 {
-    public interface IFile : IDisposable
-    {
-        string Path { get; }
+    string Path { get; }
 
-        Stream Open();
+    Stream Open();
 
-        bool IsEditable { get; }
+    bool IsEditable { get; }
 
-        FileAccess Access { get; }
-    }
+    FileAccess Access { get; }
 }

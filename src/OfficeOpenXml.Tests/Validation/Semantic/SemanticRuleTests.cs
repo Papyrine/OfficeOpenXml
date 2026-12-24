@@ -15,8 +15,8 @@ namespace OfficeOpenXml.Tests.Validation.Semantic;
 /// </summary>
 public class SemanticRuleTests
 {
-    readonly OpenXmlValidator _validator = new(FileFormatVersions.Office2010);
-    readonly ValidationLog _log = new();
+    readonly OpenXmlValidator validator = new(FileFormatVersions.Office2010);
+    readonly ValidationLog log = new();
 
     [Test]
     public async Task AttributeOnlyAllowedWithValuesOfAnother()
@@ -62,7 +62,7 @@ public class SemanticRuleTests
             Text = "a"
         });
 
-        await Verify(_log.ToString());
+        await Verify(log.ToString());
     }
 
     [Test]
@@ -110,7 +110,7 @@ public class SemanticRuleTests
             SortBy = S.SortByValues.Value
         });
 
-        await Verify(_log.ToString());
+        await Verify(log.ToString());
     }
 
     [Test]
@@ -159,7 +159,7 @@ public class SemanticRuleTests
             }));
         Validate(Undo(true, true));
 
-        await Verify(_log.ToString());
+        await Verify(log.ToString());
     }
 
     [Test]
@@ -214,7 +214,7 @@ public class SemanticRuleTests
             EndNum = 1
         });
 
-        await Verify(_log.ToString());
+        await Verify(log.ToString());
     }
 
     [Test]
@@ -284,7 +284,7 @@ public class SemanticRuleTests
             }
         });
 
-        await Verify(_log.ToString());
+        await Verify(log.ToString());
     }
 
     [Test]
@@ -307,7 +307,7 @@ public class SemanticRuleTests
             Edge = "169094pt"
         });
 
-        await Verify(_log.ToString());
+        await Verify(log.ToString());
     }
 
     [Test]
@@ -330,7 +330,7 @@ public class SemanticRuleTests
             DefaultSlicerStyle = new string('a', 256)
         });
 
-        await Verify(_log.ToString());
+        await Verify(log.ToString());
     }
 
     [Test]
@@ -356,7 +356,7 @@ public class SemanticRuleTests
             Val = double.NaN
         });
 
-        await Verify(_log.ToString());
+        await Verify(log.ToString());
     }
 
     [Test]
@@ -384,7 +384,7 @@ public class SemanticRuleTests
             Tint = 0.5
         });
 
-        await Verify(_log.ToString());
+        await Verify(log.ToString());
     }
 
     [Test]
@@ -410,14 +410,14 @@ public class SemanticRuleTests
         using var document = SpreadsheetDocument.Create(new MemoryStream(), SpreadsheetDocumentType.Workbook);
         var workbook = document.AddWorkbookPart();
         var sheet = workbook.AddNewPart<WorksheetPart>("sheet");
-        workbook.Workbook = new S.Workbook(new S.Sheets(
+        workbook.Workbook = new(new S.Sheets(
             new S.Sheet
             {
                 Name = "Sheet",
                 SheetId = 1,
                 Id = "sheet"
             }));
-        sheet.Worksheet = new S.Worksheet(new S.SheetData(new S.Row(
+        sheet.Worksheet = new(new S.SheetData(new S.Row(
             new S.Cell
             {
                 CellReference = "A1",
@@ -435,9 +435,9 @@ public class SemanticRuleTests
             })));
 
         // No styles part
-        _log.Validate(_validator, document);
+        log.Validate(validator, document);
 
-        workbook.AddNewPart<WorkbookStylesPart>("styles").Stylesheet = new S.Stylesheet(
+        workbook.AddNewPart<WorkbookStylesPart>("styles").Stylesheet = new(
             new S.Fonts(new S.Font()),
             new S.Fills(new S.Fill()),
             new S.Borders(new S.Border()),
@@ -448,7 +448,7 @@ public class SemanticRuleTests
                     BorderId = 0
                 }));
 
-        _log.Validate(_validator, document);
+        log.Validate(validator, document);
 
         // Only borders count, although there are other elements in the part
         workbook.WorkbookStylesPart!.Stylesheet!.CellFormats!.AppendChild(new S.CellFormat
@@ -456,9 +456,9 @@ public class SemanticRuleTests
             BorderId = 1
         });
 
-        _log.Validate(_validator, document);
+        log.Validate(validator, document);
 
-        await Verify(_log.ToString());
+        await Verify(log.ToString());
     }
 
     /// <summary>
@@ -470,14 +470,14 @@ public class SemanticRuleTests
         using var document = SpreadsheetDocument.Create(new MemoryStream(), SpreadsheetDocumentType.Workbook);
         var workbook = document.AddWorkbookPart();
         var sheet = workbook.AddNewPart<WorksheetPart>("sheet");
-        workbook.Workbook = new S.Workbook(new S.Sheets(
+        workbook.Workbook = new(new S.Sheets(
             new S.Sheet
             {
                 Name = "Sheet",
                 SheetId = 1,
                 Id = "sheet"
             }));
-        workbook.AddNewPart<CellMetadataPart>("metadata").Metadata = new S.Metadata(
+        workbook.AddNewPart<CellMetadataPart>("metadata").Metadata = new(
             new S.CellMetadata(CreateBlock(), CreateBlock())
             {
                 Count = 2
@@ -486,10 +486,10 @@ public class SemanticRuleTests
             {
                 Count = 1
             });
-        workbook.AddNewPart<WorkbookStylesPart>("styles").Stylesheet = new S.Stylesheet(
+        workbook.AddNewPart<WorkbookStylesPart>("styles").Stylesheet = new(
             new S.CellFormats(new S.CellFormat(), new S.CellFormat()));
 
-        sheet.Worksheet = new S.Worksheet(new S.SheetData(new S.Row(
+        sheet.Worksheet = new(new S.SheetData(new S.Row(
             new S.Cell
             {
                 CellReference = "A1",
@@ -505,19 +505,19 @@ public class SemanticRuleTests
 
         // The old version of a cell, in the log of a shared workbook
         var headers = workbook.AddNewPart<WorkbookRevisionHeaderPart>("headers");
-        headers.Headers = new S.Headers
+        headers.Headers = new()
         {
             Guid = "{00000000-0000-0000-0000-000000000001}"
         };
-        headers.AddNewPart<WorkbookRevisionLogPart>("log").Revisions = new S.Revisions(
-            CreateChange(1, new S.OldCell
+        headers.AddNewPart<WorkbookRevisionLogPart>("log").Revisions = new(
+            CreateChange(1, new()
             {
                 CellReference = "A1",
                 StyleIndex = 1,
                 CellMetaIndex = 2,
                 ValueMetaIndex = 1
             }),
-            CreateChange(2, new S.OldCell
+            CreateChange(2, new()
             {
                 CellReference = "A1",
                 StyleIndex = 2,
@@ -525,9 +525,9 @@ public class SemanticRuleTests
                 ValueMetaIndex = 2
             }));
 
-        _log.Validate(_validator, document);
+        log.Validate(validator, document);
 
-        await Verify(_log.ToString());
+        await Verify(log.ToString());
 
         static S.MetadataBlock CreateBlock() =>
             new(
@@ -558,16 +558,16 @@ public class SemanticRuleTests
     {
         using var document = WordprocessingDocument.Create(new MemoryStream(), WordprocessingDocumentType.Document);
         var main = document.AddMainDocumentPart();
-        main.AddNewPart<WordprocessingCommentsPart>("comments").Comments = new W.Comments(
+        main.AddNewPart<WordprocessingCommentsPart>("comments").Comments = new(
             new W.Comment
             {
                 Id = "1",
                 Author = "a"
             });
-        main.AddNewPart<HeaderPart>("header").Header = new W.Header(new W.Paragraph());
-        main.AddNewPart<FooterPart>("footer").Footer = new W.Footer(new W.Paragraph());
-        main.AddExternalRelationship("urn:other", new Uri("http://localhost/"), "external");
-        main.Document = new W.Document(new W.Body(
+        main.AddNewPart<HeaderPart>("header").Header = new(new W.Paragraph());
+        main.AddNewPart<FooterPart>("footer").Footer = new(new W.Paragraph());
+        main.AddExternalRelationship("urn:other", new("http://localhost/"), "external");
+        main.Document = new(new W.Body(
             new W.Paragraph(
                 new W.CommentRangeStart
                 {
@@ -599,9 +599,9 @@ public class SemanticRuleTests
                     Id = "missing"
                 })));
 
-        _log.Validate(_validator, document);
+        log.Validate(validator, document);
 
-        await Verify(_log.ToString());
+        await Verify(log.ToString());
     }
 
     static S.ConditionalFormat PivotFormat(S.RuleValues type, S.ScopeValues scope) =>
@@ -622,5 +622,5 @@ public class SemanticRuleTests
             DefinedNameFormula = definedNameFormula
         };
 
-    void Validate(OpenXmlElement element) => _log.Validate(_validator, element);
+    void Validate(OpenXmlElement element) => log.Validate(validator, element);
 }

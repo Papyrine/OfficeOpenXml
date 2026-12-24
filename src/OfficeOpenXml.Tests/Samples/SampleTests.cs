@@ -1,6 +1,5 @@
 using OfficeOpenXml;
 using OfficeOpenXml.Packaging;
-using OfficeOpenXml.Tests;
 using OfficeOpenXml.Validation;
 using TUnit.Core.Enums;
 using static OfficeOpenXml.Tests.TestAssets;

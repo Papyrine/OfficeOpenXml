@@ -6,23 +6,23 @@ using OfficeOpenXml;
 [DebuggerDisplay("{QName,nq}")]
 sealed class ElementFactory
 {
-    readonly Func<OpenXmlElement> _factory;
+    readonly Func<OpenXmlElement> factory;
 
     public ElementFactory(in OpenXmlSchemaType type, Func<OpenXmlElement> factory)
     {
         Type = type;
-        _factory = factory;
+        this.factory = factory;
     }
 
     public OpenXmlSchemaType Type { get; }
 
-    public OpenXmlElement Create() => _factory();
+    public OpenXmlElement Create() => factory();
 
     public static ElementFactory Create<T>()
         where T : OpenXmlElement, new()
     {
         var instance = new T();
 
-        return new ElementFactory(instance.Metadata.Type, static () => new T());
+        return new(instance.Metadata.Type, static () => new T());
     }
 }

@@ -5,13 +5,13 @@ using OfficeOpenXml;
 
 class ParticleCompiler
 {
-    readonly Stack<ParticlePathItem> _values;
-    readonly List<LookupItem> _path;
+    readonly Stack<ParticlePathItem> values;
+    readonly List<LookupItem> path;
 
     ParticleCompiler()
     {
-        _path = [];
-        _values = new Stack<ParticlePathItem>(4);
+        path = [];
+        values = new(4);
     }
 
     public static LookupItem[] Compile(ParticleConstraint particle)
@@ -19,8 +19,8 @@ class ParticleCompiler
         var instance = new ParticleCompiler();
         instance.Visit(particle);
 
-        var result = new LookupItem[instance._path.Count];
-        instance._path.CopyTo(result);
+        var result = new LookupItem[instance.path.Count];
+        instance.path.CopyTo(result);
 
         return result;
     }
@@ -50,13 +50,13 @@ class ParticleCompiler
 
     void Visit(ElementParticle element)
     {
-        var newValues = new ParticlePathItem[_values.Count];
-        _values.CopyTo(newValues, 0);
+        var newValues = new ParticlePathItem[values.Count];
+        values.CopyTo(newValues, 0);
         Array.Reverse(newValues);
 
         var particlePath = ParticlePath.Create(newValues);
 
-        _path.Add(new LookupItem(element.Type, particlePath));
+        path.Add(new(element.Type, particlePath));
     }
 
     void VisitComposite(CompositeParticle seq)
@@ -77,10 +77,10 @@ class ParticleCompiler
             }
             else
             {
-                _values.Push(ParticlePathItem.Create(seq, count));
+                values.Push(ParticlePathItem.Create(seq, count));
                 count++;
                 Visit(item);
-                _values.Pop();
+                values.Pop();
             }
         }
     }

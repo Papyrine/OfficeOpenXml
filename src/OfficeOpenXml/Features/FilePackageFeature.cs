@@ -3,10 +3,10 @@
 
 sealed class FilePackageFeature : StreamPackageFeature, IPackageStreamFeature
 {
-    readonly string _path;
+    readonly string path;
 
     public FilePackageFeature(string path, PackageOpenMode mode)
-        : base(CreateStream(path, mode), mode, isOwned: true) => _path = path;
+        : base(CreateStream(path, mode), mode, isOwned: true) => this.path = path;
 
     static FileStream CreateStream(string path, PackageOpenMode openMode)
     {
@@ -25,7 +25,7 @@ sealed class FilePackageFeature : StreamPackageFeature, IPackageStreamFeature
 
     protected override Stream GetStream(FileMode mode, FileAccess access)
     {
-        if (_path is null)
+        if (path is null)
         {
             return Stream;
         }
@@ -39,6 +39,6 @@ sealed class FilePackageFeature : StreamPackageFeature, IPackageStreamFeature
 
         var share = access == FileAccess.ReadWrite ? FileShare.None : FileShare.Read;
 
-        return File.Open(_path, mode, access, share);
+        return File.Open(path, mode, access, share);
     }
 }

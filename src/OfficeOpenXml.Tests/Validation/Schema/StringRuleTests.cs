@@ -7,8 +7,8 @@ namespace OfficeOpenXml.Tests.Validation.Schema;
 /// </summary>
 public class StringRuleTests
 {
-    readonly OpenXmlValidator _validator = new();
-    readonly ValidationLog _log = new();
+    readonly OpenXmlValidator validator = new();
+    readonly ValidationLog log = new();
 
     [Test]
     public async Task SingleValues()
@@ -22,7 +22,7 @@ public class StringRuleTests
         Validate<Length>("ab", "abc", string.Empty);
         Validate<MinAndMaxLength>("ab", "abcd", "a", string.Empty);
 
-        await Verify(_log.ToString());
+        await Verify(log.ToString());
     }
 
     [Test]
@@ -34,7 +34,7 @@ public class StringRuleTests
         ValidateList<Length>("ab cd", "ab abc a");
         ValidateList<MinAndMaxLength>("ab abc", "ab a", "ab abcd");
 
-        await Verify(_log.ToString());
+        await Verify(log.ToString());
     }
 
     void Validate<T>(params string[] values)
@@ -42,7 +42,7 @@ public class StringRuleTests
     {
         foreach (var value in values)
         {
-            _log.Validate(_validator, new ValueElement<T>
+            log.Validate(validator, new ValueElement<T>
             {
                 Value = value
             });
@@ -54,7 +54,7 @@ public class StringRuleTests
     {
         foreach (var value in values)
         {
-            _log.Validate(_validator, new ListElement<T>
+            log.Validate(validator, new ListElement<T>
             {
                 Values = new()
                 {
@@ -141,7 +141,7 @@ public class StringRuleTests
         {
             base.ConfigureMetadata(builder);
             var name = new OpenXmlQualifiedName("http://schemas.openxmlformats.org/wordprocessingml/2006/main", typeof(T).Name);
-            builder.SetSchema(new OpenXmlSchemaType(name, name));
+            builder.SetSchema(new(name, name));
         }
     }
 

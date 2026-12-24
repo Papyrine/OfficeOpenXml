@@ -7,15 +7,15 @@ namespace OfficeOpenXml.Generator.Editor;
 
 public struct Delimiter
 {
-    readonly IndentedTextWriter _writer;
-    readonly int _newLineCount;
-    readonly string _separator;
+    readonly IndentedTextWriter writer;
+    readonly int newLineCount;
+    readonly string separator;
 
     public Delimiter(IndentedTextWriter writer, string separator, int newLineCount = 0)
     {
-        _writer = writer;
-        _newLineCount = newLineCount;
-        _separator = separator;
+        this.writer = writer;
+        this.newLineCount = newLineCount;
+        this.separator = separator;
         Count = 0;
     }
 
@@ -25,19 +25,19 @@ public struct Delimiter
     {
         if (Count > 0)
         {
-            _writer.Write(_separator);
-            if (_newLineCount > 0)
+            writer.Write(separator);
+            if (newLineCount > 0)
             {
-                for (int i = 0; i < _newLineCount - 1; i++)
+                for (int i = 0; i < newLineCount - 1; i++)
                 {
-                    _writer.WriteLineNoTabs();
+                    writer.WriteLineNoTabs();
                 }
 
-                _writer.WriteLine();
+                writer.WriteLine();
             }
             else
             {
-                _writer.Write(" ");
+                writer.Write(" ");
             }
         }
 

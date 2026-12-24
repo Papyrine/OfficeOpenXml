@@ -5,8 +5,8 @@ using OfficeOpenXml.Features;
 
 partial class DefaultFeatures : IFeatureCollection
 {
-    IOpenXmlNamespaceResolver? _openXmlNamespaceResolver;
-    IElementMetadataFactoryFeature? _elementMetadata;
+    IOpenXmlNamespaceResolver? openXmlNamespaceResolver;
+    IElementMetadataFactoryFeature? elementMetadata;
 
     public object? this[Type key]
     {
@@ -14,22 +14,22 @@ partial class DefaultFeatures : IFeatureCollection
         {
             if (key == typeof(IOpenXmlNamespaceResolver))
             {
-                if (_openXmlNamespaceResolver is null)
+                if (openXmlNamespaceResolver is null)
                 {
-                    Interlocked.CompareExchange(ref _openXmlNamespaceResolver, new OpenXmlNamespaceResolver(), null);
+                    Interlocked.CompareExchange(ref openXmlNamespaceResolver, new OpenXmlNamespaceResolver(), null);
                 }
 
-                return _openXmlNamespaceResolver;
+                return openXmlNamespaceResolver;
             }
 
             if (key == typeof(IElementMetadataFactoryFeature))
             {
-                if (_elementMetadata is null)
+                if (elementMetadata is null)
                 {
-                    Interlocked.CompareExchange(ref _elementMetadata, new ElementMetadataFactoryFeature(), null);
+                    Interlocked.CompareExchange(ref elementMetadata, new ElementMetadataFactoryFeature(), null);
                 }
 
-                return _elementMetadata;
+                return elementMetadata;
             }
 
             return null;

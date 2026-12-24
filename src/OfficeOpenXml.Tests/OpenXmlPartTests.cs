@@ -1,7 +1,6 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using OfficeOpenXml.Spreadsheet;
 
 namespace OfficeOpenXml.Packaging.Tests;
 
@@ -21,7 +20,7 @@ public class OpenXmlPartTests
 
             var part = wb.AddNewPart<SharedStringTablePart>();
 
-            part.SharedStringTable = new SharedStringTable();
+            part.SharedStringTable = new();
 
             using var partStream = part.GetStream(FileMode.Create, access);
 
@@ -51,7 +50,7 @@ public class OpenXmlPartTests
 
             var part = wb.AddNewPart<SharedStringTablePart>();
 
-            part.SharedStringTable = new SharedStringTable();
+            part.SharedStringTable = new();
 
             package.Save();
 

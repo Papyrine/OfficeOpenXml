@@ -10,52 +10,52 @@ class MCContext
 
     internal delegate string? LookupNamespace(string prefix);
 
-    readonly IOpenXmlNamespaceResolver _resolver;
-    readonly Stack<string> _currentIgnorable;
-    readonly Stack<XmlQualifiedName> _currentPreserveAttr;
-    readonly Stack<XmlQualifiedName> _currentPreserveEle;
-    readonly Stack<XmlQualifiedName> _currentProcessContent;
+    readonly IOpenXmlNamespaceResolver resolver;
+    readonly Stack<string> currentIgnorable;
+    readonly Stack<XmlQualifiedName> currentPreserveAttr;
+    readonly Stack<XmlQualifiedName> currentPreserveEle;
+    readonly Stack<XmlQualifiedName> currentProcessContent;
 
-    readonly Stack<int> _pushedIgnor;
-    readonly Stack<int> _pushedPA;
-    readonly Stack<int> _pushedPE;
-    readonly Stack<int> _pushedPC;
-    readonly bool _noExceptionOnError;
+    readonly Stack<int> pushedIgnor;
+    readonly Stack<int> pushedPA;
+    readonly Stack<int> pushedPE;
+    readonly Stack<int> pushedPC;
+    readonly bool noExceptionOnError;
 
     internal MCContext(IOpenXmlNamespaceResolver resolver)
     {
-        _resolver = resolver;
-        _currentIgnorable = new Stack<string>();
-        _currentPreserveAttr = new Stack<XmlQualifiedName>();
-        _currentPreserveEle = new Stack<XmlQualifiedName>();
-        _currentProcessContent = new Stack<XmlQualifiedName>();
+        this.resolver = resolver;
+        currentIgnorable = new();
+        currentPreserveAttr = new();
+        currentPreserveEle = new();
+        currentProcessContent = new();
 
-        _pushedIgnor = new Stack<int>();
-        _pushedPA = new Stack<int>();
-        _pushedPC = new Stack<int>();
-        _pushedPE = new Stack<int>();
+        pushedIgnor = new();
+        pushedPA = new();
+        pushedPC = new();
+        pushedPE = new();
     }
 
     internal MCContext(IOpenXmlNamespaceResolver resolver, bool exceptionOnError)
-        : this(resolver) => _noExceptionOnError = !exceptionOnError;
+        : this(resolver) => noExceptionOnError = !exceptionOnError;
 
     internal LookupNamespace? LookupNamespaceDelegate { get; set; }
 
     #region methods to maintain the MC Context
     internal void PushMCAttributes(MarkupCompatibilityAttributes attr)
     {
-        _pushedIgnor.Push(PushIgnorable(attr));
-        _pushedPA.Push(PushPreserveAttribute(attr));
-        _pushedPE.Push(PushPreserveElement(attr));
-        _pushedPC.Push(PushProcessContent(attr));
+        pushedIgnor.Push(PushIgnorable(attr));
+        pushedPA.Push(PushPreserveAttribute(attr));
+        pushedPE.Push(PushPreserveElement(attr));
+        pushedPC.Push(PushProcessContent(attr));
     }
 
     internal void PopMCAttributes()
     {
-        PopIgnorable(_pushedIgnor.Pop());
-        PopPreserveAttribute(_pushedPA.Pop());
-        PopPreserveElement(_pushedPE.Pop());
-        PopProcessContent(_pushedPC.Pop());
+        PopIgnorable(pushedIgnor.Pop());
+        PopPreserveAttribute(pushedPA.Pop());
+        PopPreserveElement(pushedPE.Pop());
+        PopProcessContent(pushedPC.Pop());
     }
 
     /// <summary>
@@ -67,8 +67,8 @@ class MCContext
     {
         LookupNamespaceDelegate = lookupNamespaceDelegate;
 
-        _pushedIgnor.Push(PushIgnorable(attr));
-        _pushedPC.Push(PushProcessContent(attr));
+        pushedIgnor.Push(PushIgnorable(attr));
+        pushedPC.Push(PushProcessContent(attr));
     }
 
     /// <summary>
@@ -76,8 +76,8 @@ class MCContext
     /// </summary>
     internal void PopMCAttributes2()
     {
-        PopIgnorable(_pushedIgnor.Pop());
-        PopProcessContent(_pushedPC.Pop());
+        PopIgnorable(pushedIgnor.Pop());
+        PopProcessContent(pushedPC.Pop());
     }
 
     /// <summary>
@@ -154,18 +154,18 @@ class MCContext
                 }
             }
 
-            yield return new XmlQualifiedName(items[1], ns);
+            yield return new(items[1], ns);
         }
     }
 
     #endregion
 
     #region Exposed functions
-    internal bool HasIgnorable() => _currentIgnorable.Count > 0;
+    internal bool HasIgnorable() => currentIgnorable.Count > 0;
 
     internal bool IsIgnorableNs(in OpenXmlNamespace ns)
     {
-        if (_currentIgnorable.Count == 0)
+        if (currentIgnorable.Count == 0)
         {
             return false;
         }
@@ -175,7 +175,7 @@ class MCContext
             return false;
         }
 
-        if (_currentIgnorable.Contains(ns.Uri))
+        if (currentIgnorable.Contains(ns.Uri))
         {
             return true;
         }
@@ -185,15 +185,15 @@ class MCContext
         }
     }
 
-    internal bool IsPreservedAttribute(in OpenXmlQualifiedName qname) => ContainsQName(qname, _currentPreserveAttr);
+    internal bool IsPreservedAttribute(in OpenXmlQualifiedName qname) => ContainsQName(qname, currentPreserveAttr);
 
-    internal bool IsPreservedElement(in OpenXmlQualifiedName qname) => ContainsQName(qname, _currentPreserveEle);
+    internal bool IsPreservedElement(in OpenXmlQualifiedName qname) => ContainsQName(qname, currentPreserveEle);
 
-    internal bool IsProcessContent(in OpenXmlQualifiedName qname) => ContainsQName(qname, _currentProcessContent);
+    internal bool IsProcessContent(in OpenXmlQualifiedName qname) => ContainsQName(qname, currentProcessContent);
 
     internal bool IsProcessContent(OpenXmlElement element) =>
         // TODO: performance tuning
-        ContainsQName(element.QName, _currentProcessContent);
+        ContainsQName(element.QName, currentProcessContent);
 
     internal AttributeAction GetAttributeAction(in OpenXmlQualifiedName qname, FileFormatVersions format)
     {
@@ -207,7 +207,7 @@ class MCContext
             return AttributeAction.Normal;
         }
 
-        if (_resolver.HasVersion(qname.Namespace, format))
+        if (resolver.HasVersion(qname.Namespace, format))
         {
             return AttributeAction.Normal;
         }
@@ -285,7 +285,7 @@ class MCContext
     /// <returns>True to stop parsing; False to continue.</returns>
     bool OnMcContextError(string value)
     {
-        if (_noExceptionOnError)
+        if (noExceptionOnError)
         {
             return false;
         }
@@ -302,7 +302,7 @@ class MCContext
         {
             foreach (var ns in ParsePrefixList(attr.Ignorable.Value, OnMcContextError))
             {
-                _currentIgnorable.Push(ns);
+                currentIgnorable.Push(ns);
                 ret++;
             }
         }
@@ -328,7 +328,7 @@ class MCContext
         var ret = 0;
         if (attr is not null && attr.PreserveAttributes is not null && !attr.PreserveAttributes.Value.IsNullOrEmpty())
         {
-            ret = PushQName(_currentPreserveAttr, attr.PreserveAttributes.Value);
+            ret = PushQName(currentPreserveAttr, attr.PreserveAttributes.Value);
         }
 
         return ret;
@@ -339,7 +339,7 @@ class MCContext
         var ret = 0;
         if (attr is not null && attr.PreserveElements is not null && !attr.PreserveElements.Value.IsNullOrEmpty())
         {
-            ret = PushQName(_currentPreserveEle, attr.PreserveElements.Value);
+            ret = PushQName(currentPreserveEle, attr.PreserveElements.Value);
         }
 
         return ret;
@@ -350,7 +350,7 @@ class MCContext
         var ret = 0;
         if (attr is not null && attr.ProcessContent is not null && !attr.ProcessContent.Value.IsNullOrEmpty())
         {
-            ret = PushQName(_currentProcessContent, attr.ProcessContent.Value);
+            ret = PushQName(currentProcessContent, attr.ProcessContent.Value);
         }
 
         return ret;
@@ -360,7 +360,7 @@ class MCContext
     {
         for (var i = 0; i < count; i++)
         {
-            _currentIgnorable.Pop();
+            currentIgnorable.Pop();
         }
     }
 
@@ -368,7 +368,7 @@ class MCContext
     {
         for (var i = 0; i < count; i++)
         {
-            _currentPreserveAttr.Pop();
+            currentPreserveAttr.Pop();
         }
     }
 
@@ -376,7 +376,7 @@ class MCContext
     {
         for (var i = 0; i < count; i++)
         {
-            _currentPreserveEle.Pop();
+            currentPreserveEle.Pop();
         }
     }
 
@@ -384,7 +384,7 @@ class MCContext
     {
         for (var i = 0; i < count; i++)
         {
-            _currentProcessContent.Pop();
+            currentProcessContent.Pop();
         }
     }
     #endregion
@@ -421,7 +421,7 @@ class MCContext
 
                 if (uri is null)
                 {
-                    if (_noExceptionOnError)
+                    if (noExceptionOnError)
                     {
                         chooce = false;
                         break;
@@ -434,7 +434,7 @@ class MCContext
 
                 var ns = new OpenXmlNamespace(uri);
 
-                if (!_resolver.HasVersion(ns, format))
+                if (!resolver.HasVersion(ns, format))
                 {
                     chooce = false;
                     break;

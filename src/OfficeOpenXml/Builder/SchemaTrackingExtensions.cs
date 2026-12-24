@@ -69,42 +69,42 @@ static class SchemaTrackingExtensions
 
     sealed class PerPackageSchemaTrackingFeature : IRootElementFeature, IPartFactoryFeature
     {
-        readonly IRootElementFeature _rootElementFeature;
-        readonly IPartFactoryFeature _partFactoryFeature;
-        readonly ISchemaTrackingFeature _info;
+        readonly IRootElementFeature rootElementFeature;
+        readonly IPartFactoryFeature partFactoryFeature;
+        readonly ISchemaTrackingFeature info;
 
         public PerPackageSchemaTrackingFeature(ISchemaTrackingFeature info, IRootElementFeature rootElementFeature, IPartFactoryFeature partFactoryFeature)
         {
-            _rootElementFeature = rootElementFeature;
-            _partFactoryFeature = partFactoryFeature;
-            _info = info;
+            this.rootElementFeature = rootElementFeature;
+            this.partFactoryFeature = partFactoryFeature;
+            this.info = info;
         }
 
         OpenXmlPart? IPartFactoryFeature.Create(string relationshipType)
         {
-            _info.Relationships.Add(relationshipType);
-            return _partFactoryFeature.Create(relationshipType);
+            info.Relationships.Add(relationshipType);
+            return partFactoryFeature.Create(relationshipType);
         }
 
         bool IRootElementFeature.TryCreate(in OpenXmlQualifiedName qName, [NotNullWhen(true)] out OpenXmlElement? element)
         {
-            _info.RootElements.Add(qName);
-            return _rootElementFeature.TryCreate(qName, out element);
+            info.RootElements.Add(qName);
+            return rootElementFeature.TryCreate(qName, out element);
         }
     }
 
     sealed class ThreadSafeSet<T> : ICollection<T>
     {
-        readonly Lock _lock = new();
-        readonly HashSet<T> _set = [];
+        readonly Lock @lock = new();
+        readonly HashSet<T> set = [];
 
         public int Count
         {
             get
             {
-                lock (_lock)
+                lock (@lock)
                 {
-                    return _set.Count;
+                    return set.Count;
                 }
             }
         }
@@ -113,49 +113,49 @@ static class SchemaTrackingExtensions
 
         public void Add(T item)
         {
-            lock (_lock)
+            lock (@lock)
             {
-                _set.Add(item);
+                set.Add(item);
             }
         }
 
         public void Clear()
         {
-            lock (_lock)
+            lock (@lock)
             {
-                _set.Clear();
+                set.Clear();
             }
         }
 
         public bool Contains(T item)
         {
-            lock (_lock)
+            lock (@lock)
             {
-                return _set.Contains(item);
+                return set.Contains(item);
             }
         }
 
         public void CopyTo(T[] array, int arrayIndex)
         {
-            lock (_lock)
+            lock (@lock)
             {
-                _set.CopyTo(array, arrayIndex);
+                set.CopyTo(array, arrayIndex);
             }
         }
 
         public IEnumerator<T> GetEnumerator()
         {
-            lock (_lock)
+            lock (@lock)
             {
-                return ((IEnumerable<T>)_set.ToArray()).GetEnumerator();
+                return ((IEnumerable<T>)set.ToArray()).GetEnumerator();
             }
         }
 
         public bool Remove(T item)
         {
-            lock (_lock)
+            lock (@lock)
             {
-                return _set.Remove(item);
+                return set.Remove(item);
             }
         }
 

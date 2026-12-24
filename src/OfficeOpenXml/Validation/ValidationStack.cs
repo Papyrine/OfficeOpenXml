@@ -9,19 +9,19 @@ using OfficeOpenXml.Validation;
 
 class ValidationStack
 {
-    readonly ValidationContextDisposable _popDisposable;
-    readonly Stack<ValidationElement> _elements;
-    readonly Stack<ValidationElement> _available;
+    readonly ValidationContextDisposable popDisposable;
+    readonly Stack<ValidationElement> elements;
+    readonly Stack<ValidationElement> available;
 
     public ValidationStack()
     {
         // Start off with a depth of 5
-        _elements = new Stack<ValidationElement>(5);
-        _available = new Stack<ValidationElement>(5);
-        _popDisposable = new ValidationContextDisposable(this);
+        elements = new(5);
+        available = new(5);
+        popDisposable = new(this);
     }
 
-    public ValidationElement? Current => _elements.Count > 0 ? _elements.Peek() : default;
+    public ValidationElement? Current => elements.Count > 0 ? elements.Peek() : default;
 
     public IDisposable Push(OpenXmlPackage? package = null, OpenXmlPart? part = null, OpenXmlElement? element = null)
     {
@@ -34,9 +34,9 @@ class ValidationStack
         updated.Part = part ?? current?.Part;
         updated.Element = element ?? current?.Element;
 
-        _elements.Push(updated);
+        elements.Push(updated);
 
-        return _popDisposable;
+        return popDisposable;
     }
 
     public IDisposable Push(OpenXmlSimpleType value)
@@ -48,9 +48,9 @@ class ValidationStack
 
         element.Value = value;
 
-        _elements.Push(element);
+        elements.Push(element);
 
-        return _popDisposable;
+        return popDisposable;
     }
 
     public IDisposable Push(OpenXmlSimpleType? value, AttributeMetadata property, bool isAttribute)
@@ -64,9 +64,9 @@ class ValidationStack
         element.Property = property;
         element.IsAttribute = isAttribute;
 
-        _elements.Push(element);
+        elements.Push(element);
 
-        return _popDisposable;
+        return popDisposable;
     }
 
     public IDisposable Push(Action<ValidationErrorInfo> addError)
@@ -78,34 +78,34 @@ class ValidationStack
 
         element.AddError = addError;
 
-        _elements.Push(element);
+        elements.Push(element);
 
-        return _popDisposable;
+        return popDisposable;
     }
 
     ValidationElement GetOrCreateElement()
     {
-        if (_available.Count > 0)
+        if (available.Count > 0)
         {
-            return _available.Pop();
+            return available.Pop();
         }
 
-        return new ValidationElement();
+        return new();
     }
 
     sealed class ValidationContextDisposable : IDisposable
     {
-        readonly ValidationStack _stack;
+        readonly ValidationStack stack;
 
-        public ValidationContextDisposable(ValidationStack stack) => _stack = stack;
+        public ValidationContextDisposable(ValidationStack stack) => this.stack = stack;
 
         public void Dispose()
         {
-            var available = _stack._elements.Pop();
+            var available = stack.elements.Pop();
 
             available.Clear();
 
-            _stack._available.Push(available);
+            stack.available.Push(available);
         }
     }
 }

@@ -6,33 +6,33 @@ using OfficeOpenXml;
 
 static class OpenXmlSimpleTypeExtensions
 {
-    static readonly Dictionary<Type, XmlQualifiedName> _simpleTypeMapping = new Dictionary<Type, XmlQualifiedName>
+    static readonly Dictionary<Type, XmlQualifiedName> simpleTypeMapping = new()
     {
-        { typeof(Base64BinaryValue), new XmlQualifiedName("base64Binary", "http://www.w3.org/2001/XMLSchema") },
-        { typeof(BooleanValue), new XmlQualifiedName("Boolean") },
-        { typeof(ByteValue), new XmlQualifiedName("Byte") },
-        { typeof(DateTimeValue), new XmlQualifiedName("DateTime") },
-        { typeof(DecimalValue), new XmlQualifiedName("Decimal") },
-        { typeof(DoubleValue), new XmlQualifiedName("Double") },
-        { typeof(HexBinaryValue), new XmlQualifiedName("hexBinary", "http://www.w3.org/2001/XMLSchema") },
-        { typeof(Int16Value), new XmlQualifiedName("Int16") },
-        { typeof(Int32Value), new XmlQualifiedName("Int32") },
-        { typeof(Int64Value), new XmlQualifiedName("Int64") },
-        { typeof(IntegerValue), new XmlQualifiedName("integer", "http://www.w3.org/2001/XMLSchema") },
-        { typeof(OnOffValue), new XmlQualifiedName("OnOff") },
-        { typeof(SByteValue), new XmlQualifiedName("SByte") },
-        { typeof(SingleValue), new XmlQualifiedName("Single") },
-        { typeof(StringValue), new XmlQualifiedName("string") },
-        { typeof(TrueFalseBlankValue), new XmlQualifiedName("TrueFalseBlank") },
-        { typeof(TrueFalseValue), new XmlQualifiedName("TrueFalse") },
-        { typeof(UInt16Value), new XmlQualifiedName("UInt16") },
-        { typeof(UInt32Value), new XmlQualifiedName("UInt32") },
-        { typeof(UInt64Value), new XmlQualifiedName("UInt64") },
+        { typeof(Base64BinaryValue), new("base64Binary", "http://www.w3.org/2001/XMLSchema") },
+        { typeof(BooleanValue), new("Boolean") },
+        { typeof(ByteValue), new("Byte") },
+        { typeof(DateTimeValue), new("DateTime") },
+        { typeof(DecimalValue), new("Decimal") },
+        { typeof(DoubleValue), new("Double") },
+        { typeof(HexBinaryValue), new("hexBinary", "http://www.w3.org/2001/XMLSchema") },
+        { typeof(Int16Value), new("Int16") },
+        { typeof(Int32Value), new("Int32") },
+        { typeof(Int64Value), new("Int64") },
+        { typeof(IntegerValue), new("integer", "http://www.w3.org/2001/XMLSchema") },
+        { typeof(OnOffValue), new("OnOff") },
+        { typeof(SByteValue), new("SByte") },
+        { typeof(SingleValue), new("Single") },
+        { typeof(StringValue), new("string") },
+        { typeof(TrueFalseBlankValue), new("TrueFalseBlank") },
+        { typeof(TrueFalseValue), new("TrueFalse") },
+        { typeof(UInt16Value), new("UInt16") },
+        { typeof(UInt32Value), new("UInt32") },
+        { typeof(UInt64Value), new("UInt64") },
     };
 
     public static XmlQualifiedName GetSimpleTypeQualifiedName(this Type type)
     {
-        if (type is not null && _simpleTypeMapping.TryGetValue(type, out var value))
+        if (type is not null && simpleTypeMapping.TryGetValue(type, out var value))
         {
             return value;
         }

@@ -10,9 +10,9 @@ using OfficeOpenXml.Packaging;
 /// </summary>
 struct PackageValidator
 {
-    readonly OpenXmlPackage _package;
+    readonly OpenXmlPackage package;
 
-    public PackageValidator(OpenXmlPackage package) => _package = package;
+    public PackageValidator(OpenXmlPackage package) => this.package = package;
 
     /// <summary>
     /// Validate against a given version
@@ -24,7 +24,7 @@ struct PackageValidator
         // for cycle defense
         var processedParts = new Dictionary<OpenXmlPart, bool>();
 
-        return ValidateInternal(_package, version, processedParts);
+        return ValidateInternal(package, version, processedParts);
     }
 
     /// <summary>
@@ -59,7 +59,7 @@ struct PackageValidator
 
             if (container is not ExtendedPart && !containerConstraints.TryGetRule(part.RelationshipType, out _) && part.IsInVersion(version))
             {
-                yield return new OpenXmlPackageValidationResult
+                yield return new()
                 {
                     MessageId = "PartIsNotAllowed",
                     RelationshipType = part.RelationshipType,
@@ -82,7 +82,7 @@ struct PackageValidator
                 // must have one
                 if (container.GetSubPart(constraintRule.RelationshipType) is null)
                 {
-                    yield return new OpenXmlPackageValidationResult
+                    yield return new()
                     {
                         MessageId = "RequiredPartDoNotExist",
                         RelationshipType = constraintRule.RelationshipType,
@@ -101,7 +101,7 @@ struct PackageValidator
                 {
                     if (occurs > 1)
                     {
-                        yield return new OpenXmlPackageValidationResult
+                        yield return new()
                         {
                             MessageId = "OnlyOnePartAllowed",
                             RelationshipType = constraintRule.RelationshipType,
@@ -130,7 +130,7 @@ struct PackageValidator
                             {
                                 var message = SR.Format(ExceptionMessages.InvalidContentTypePart, rule.ContentType);
 
-                                yield return new OpenXmlPackageValidationResult
+                                yield return new()
                                 {
                                     Message = message,
                                     MessageId = "InvalidContentTypePart",
@@ -151,7 +151,7 @@ struct PackageValidator
                     // check the relationship type
                     if (part.RelationshipType.StartsWith(@"http://schemas.openxmlformats.org", StringComparison.OrdinalIgnoreCase))
                     {
-                        yield return new OpenXmlPackageValidationResult
+                        yield return new()
                         {
                             MessageId = "ExtendedPartIsOpenXmlPart",
                             SubPart = part,
@@ -181,7 +181,7 @@ struct PackageValidator
         {
             if (!knownDataParts.IsKnown(dataPartReference.RelationshipType))
             {
-                yield return new OpenXmlPackageValidationResult
+                yield return new()
                 {
                     MessageId = "DataPartReferenceIsNotAllowed",
                     RelationshipType = dataPartReference.RelationshipType,

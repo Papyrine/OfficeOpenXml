@@ -16,7 +16,7 @@ public static class PartWriter
         "EmbeddedControlPersistenceBinaryDataPart",
     ];
 
-    static readonly string[] _usings =
+    static readonly string[] usings =
     [
         "OfficeOpenXml.Features",
         "System",
@@ -24,7 +24,7 @@ public static class PartWriter
         "System.Diagnostics.CodeAnalysis",
     ];
 
-    static readonly BlockOptions _options = new()
+    static readonly BlockOptions options = new()
     {
         IncludeTrailingNewline = false,
     };
@@ -46,7 +46,7 @@ public static class PartWriter
     {
         var items = new List<Item>();
 
-        foreach (var @using in _usings)
+        foreach (var @using in usings)
         {
             writer.Write("using ");
             writer.Write(@using);
@@ -56,7 +56,7 @@ public static class PartWriter
         writer.WriteLine();
 
         writer.WriteLine("namespace OfficeOpenXml.Packaging");
-        using (writer.AddBlock(_options with
+        using (writer.AddBlock(options with
                {
                    AddNewLineBeforeClosing = true
                }))
@@ -80,7 +80,7 @@ public static class PartWriter
 
             writer.WriteLine();
 
-            using (writer.AddBlock(_options with
+            using (writer.AddBlock(options with
                    {
                        AddNewLineBeforeClosing = true
                    }))
@@ -206,7 +206,7 @@ public static class PartWriter
     {
         writer.WriteLine("private static readonly PartConstraints _partConstraints = new ()");
 
-        using (writer.AddBlock(new BlockOptions
+        using (writer.AddBlock(new()
                {
                    IncludeSemiColon = true
                }))
@@ -389,9 +389,9 @@ public static class PartWriter
         yield return new(ItemType.Property, "InternalRootElement", writer =>
         {
             writer.WriteLine("private protected override OpenXmlPartRootElement? InternalRootElement");
-            using (writer.AddBlock(_options))
+            using (writer.AddBlock(options))
             {
-                using (writer.AddPropertyAccessor("get", _options))
+                using (writer.AddPropertyAccessor("get", options))
                 {
                     writer.WriteLine("return _rootElement;");
                 }
@@ -399,7 +399,7 @@ public static class PartWriter
                 writer.WriteLineNoTabs();
                 writer.WriteLine();
 
-                using (writer.AddPropertyAccessor("set", _options))
+                using (writer.AddPropertyAccessor("set", options))
                 {
                     writer.Write("_rootElement = value as ");
                     writer.Write(apiName);
@@ -425,13 +425,13 @@ public static class PartWriter
             writer.Write("? ");
             writer.WriteLine(api.Class);
 
-            using (writer.AddBlock(_options))
+            using (writer.AddBlock(options))
             {
-                using (writer.AddPropertyAccessor("get", _options))
+                using (writer.AddPropertyAccessor("get", options))
                 {
                     writer.WriteLine("if (_rootElement is null)");
 
-                    using (writer.AddBlock(_options))
+                    using (writer.AddBlock(options))
                     {
                         writer.Write("LoadDomTree<");
                         writer.Write(apiName);
@@ -446,7 +446,7 @@ public static class PartWriter
                 writer.WriteLineNoTabs();
                 writer.WriteLine();
 
-                using (writer.AddPropertyAccessor("set", _options))
+                using (writer.AddPropertyAccessor("set", options))
                 {
                     writer.WriteLine("ArgumentNullException.ThrowIfNull(value);");
                     writer.WriteLine("SetDomTree(value);");
@@ -468,7 +468,7 @@ public static class PartWriter
         {
             writer.WriteLine("internal override bool IsInVersion(FileFormatVersions version)");
 
-            using (writer.AddBlock(_options))
+            using (writer.AddBlock(options))
             {
                 writer.Write("return version.AtLeast(FileFormatVersions.");
                 writer.Write(type.Version);
@@ -517,8 +517,8 @@ public static class PartWriter
         {
             if (p.IsDataPartReference)
             {
-                yield return new Item(ItemType.Method, $"Add{p.Name}", writer => GenerateAddPartMethod(writer, type, p, AddPartParameter.MediaDataPart, false));
-                yield return new Item(ItemType.Method, $"Add{p.Name}", writer => GenerateAddPartMethod(writer, type, p, AddPartParameter.MediaDataPart, true));
+                yield return new(ItemType.Method, $"Add{p.Name}", writer => GenerateAddPartMethod(writer, type, p, AddPartParameter.MediaDataPart, false));
+                yield return new(ItemType.Method, $"Add{p.Name}", writer => GenerateAddPartMethod(writer, type, p, AddPartParameter.MediaDataPart, true));
             }
         }
 
@@ -604,7 +604,7 @@ public static class PartWriter
 
         writer.WriteLine(")");
 
-        using (writer.AddBlock(_options))
+        using (writer.AddBlock(options))
         {
             if (partParameter == AddPartParameter.ContentType)
             {

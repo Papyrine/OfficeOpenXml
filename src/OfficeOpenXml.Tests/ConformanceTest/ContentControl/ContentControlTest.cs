@@ -5,41 +5,40 @@ using OfficeOpenXml.Packaging;
 using OfficeOpenXml.Tests.ContentControlClass;
 using OfficeOpenXml.Wordprocessing;
 
-namespace OfficeOpenXml.Tests.ContentControl
+namespace OfficeOpenXml.Tests.ContentControl;
+
+public class ContentControlTest
 {
-    public class ContentControlTest
+    [Test]
+    public async Task ContentControl01EditElement()
     {
-        [Test]
-        public async Task ContentControl01EditElement()
+        using (var stream = new MemoryStream())
         {
-            using (var stream = new MemoryStream())
-            {
-                GeneratedDocument.CreatePackage(stream);
+            GeneratedDocument.CreatePackage(stream);
 
-                EditElement.EditContentControlElements(stream);
-                await VerifyElement.VerifyContentControlElement(stream);
-            }
+            EditElement.EditContentControlElements(stream);
+            await VerifyElement.VerifyContentControlElement(stream);
         }
+    }
 
-        [Test]
-        public async Task ContentControl03DeleteElement()
+    [Test]
+    public async Task ContentControl03DeleteElement()
+    {
+        using (var stream = new MemoryStream())
         {
-            using (var stream = new MemoryStream())
+            GeneratedDocument.CreatePackage(stream);
+
+            using (var package = WordprocessingDocument.Open(stream, true))
             {
-                GeneratedDocument.CreatePackage(stream);
-
-                using (var package = WordprocessingDocument.Open(stream, true))
+                foreach (var sdtElement in package.MainDocumentPart.Document.Descendants<SdtElement>().Reverse())
                 {
-                    foreach (var sdtElement in package.MainDocumentPart.Document.Descendants<SdtElement>().Reverse())
-                    {
-                        sdtElement.Remove();
-                    }
+                    sdtElement.Remove();
                 }
+            }
 
-                using (var package = WordprocessingDocument.Open(stream, false))
-                {
-                    await Assert.That(package.MainDocumentPart.Document.Descendants<SdtElement>()).IsEmpty();
-                }
+            using (var package = WordprocessingDocument.Open(stream, false))
+            {
+                await Assert.That(package.MainDocumentPart.Document.Descendants<SdtElement>()).IsEmpty();
             }
         }
     }

@@ -8,14 +8,14 @@ using OfficeOpenXml.Validation;
 /// </summary>
 class ParentTypeConstraint : SemanticConstraint
 {
-    readonly Type _parentType;
-    readonly bool _isValid;
+    readonly Type parentType;
+    readonly bool isValid;
 
     public ParentTypeConstraint(Type parent, bool valid)
         : base(SemanticValidationLevel.Element)
     {
-        _parentType = parent;
-        _isValid = valid;
+        parentType = parent;
+        isValid = valid;
     }
 
     public override ValidationErrorInfo? ValidateCore(ValidationContext context)
@@ -29,12 +29,12 @@ class ParentTypeConstraint : SemanticConstraint
         }
 
         // TODO: Need to take ac-block into account.
-        if (parent.GetType() == _parentType || !_isValid)
+        if (parent.GetType() == parentType || !isValid)
         {
             return null;
         }
 
-        return new ValidationErrorInfo
+        return new()
         {
             Id = string.Empty,
             ErrorType = ValidationErrorType.Semantic,

@@ -68,7 +68,7 @@ public class EnumValue<T> : OpenXmlSimpleValue<T>
     /// </summary>
     /// <param name="value">The specified value.</param>
     /// <returns>A new <see cref="EnumValue{T}"/> instance corresponding to the value.</returns>
-    public static implicit operator EnumValue<T>(T value) => new EnumValue<T>(value);
+    public static implicit operator EnumValue<T>(T value) => new(value);
 
     /// <summary>
     /// Implicitly converts the specified value to a String value.

@@ -3,50 +3,49 @@
 
 using OfficeOpenXml.Tests.PivotClass;
 
-namespace OfficeOpenXml.Tests.Pivot
+namespace OfficeOpenXml.Tests.Pivot;
+
+public class PivotTest
 {
-    public class PivotTest
+    [Test]
+    public async Task PivotConnection01EditElement()
     {
-        [Test]
-        public async Task PivotConnection01EditElement()
+        using (var stream = new MemoryStream())
         {
-            using (var stream = new MemoryStream())
-            {
-                ConnectionGeneratedDocument.CreatePackage(stream);
+            ConnectionGeneratedDocument.CreatePackage(stream);
 
-                var connectionTestEntities = new ConnectionTestEntities(stream);
+            var connectionTestEntities = new ConnectionTestEntities(stream);
 
-                connectionTestEntities.EditElement(stream);
-                await connectionTestEntities.VerifyElement(stream);
-            }
+            connectionTestEntities.EditElement(stream);
+            await connectionTestEntities.VerifyElement(stream);
         }
+    }
 
-        [Test]
-        public async Task PivotConnection03DeleteElement()
+    [Test]
+    public async Task PivotConnection03DeleteElement()
+    {
+        using (var stream = new MemoryStream())
         {
-            using (var stream = new MemoryStream())
-            {
-                ConnectionGeneratedDocument.CreatePackage(stream);
+            ConnectionGeneratedDocument.CreatePackage(stream);
 
-                var connectionTestEntities = new ConnectionTestEntities(stream);
+            var connectionTestEntities = new ConnectionTestEntities(stream);
 
-                connectionTestEntities.DeleteElement(stream);
-                await connectionTestEntities.VerifyDeletedElement(stream);
-            }
+            connectionTestEntities.DeleteElement(stream);
+            await connectionTestEntities.VerifyDeletedElement(stream);
         }
+    }
 
-        [Test]
-        public async Task PivotConnection03AddElement()
+    [Test]
+    public async Task PivotConnection03AddElement()
+    {
+        using (var stream = new MemoryStream())
         {
-            using (var stream = new MemoryStream())
-            {
-                ConnectionGeneratedDocument.CreatePackage(stream);
+            ConnectionGeneratedDocument.CreatePackage(stream);
 
-                var connectionTestEntities = new ConnectionTestEntities(stream);
+            var connectionTestEntities = new ConnectionTestEntities(stream);
 
-                connectionTestEntities.AddElement(stream);
-                await connectionTestEntities.VerifyAddedElement(stream);
-            }
+            connectionTestEntities.AddElement(stream);
+            await connectionTestEntities.VerifyAddedElement(stream);
         }
     }
 }

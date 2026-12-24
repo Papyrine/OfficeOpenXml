@@ -5,32 +5,31 @@ using OfficeOpenXml.Packaging;
 
 #pragma warning disable CA1724
 
-namespace OfficeOpenXml.InkML
+namespace OfficeOpenXml.InkML;
+
+/// <summary>
+/// Defines Ink.
+/// </summary>
+public partial class Ink
 {
     /// <summary>
-    /// Defines Ink.
+    /// Ink constructor.
     /// </summary>
-    public partial class Ink
+    /// <param name="ownerPart">The owner part of the Ink.</param>
+    internal Ink(CustomXmlPart ownerPart)
+        : base(ownerPart)
     {
-        /// <summary>
-        /// Ink constructor.
-        /// </summary>
-        /// <param name="ownerPart">The owner part of the Ink.</param>
-        internal Ink(CustomXmlPart ownerPart)
-            : base(ownerPart)
-        {
-        }
-
-        /// <summary>
-        /// Loads the DOM from an OpenXML part.
-        /// </summary>
-        /// <param name="openXmlPart">The part to be loaded.</param>
-        public void Load(CustomXmlPart openXmlPart) => LoadFromPart(openXmlPart);
-
-        /// <summary>
-        /// Saves the DOM into the OpenXML part.
-        /// </summary>
-        /// <param name="openXmlPart">The part to be saved to.</param>
-        public void Save(CustomXmlPart openXmlPart) => SaveToPart(openXmlPart);
     }
+
+    /// <summary>
+    /// Loads the DOM from an OpenXML part.
+    /// </summary>
+    /// <param name="openXmlPart">The part to be loaded.</param>
+    public void Load(CustomXmlPart openXmlPart) => LoadFromPart(openXmlPart);
+
+    /// <summary>
+    /// Saves the DOM into the OpenXML part.
+    /// </summary>
+    /// <param name="openXmlPart">The part to be saved to.</param>
+    public void Save(CustomXmlPart openXmlPart) => SaveToPart(openXmlPart);
 }

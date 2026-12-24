@@ -3,51 +3,51 @@
 
 struct FeatureContainer
 {
-    readonly int _initialCapacity = 2;
-    Dictionary<Type, object>? _features;
-    volatile int _containerRevision;
+    readonly int initialCapacity = 2;
+    Dictionary<Type, object>? features;
+    volatile int containerRevision;
 
     public FeatureContainer(int initialCapacity = 2)
     {
         ArgumentOutOfRangeException.ThrowIfNegative(initialCapacity);
 
-        _initialCapacity = initialCapacity;
-        _features = null;
-        _containerRevision = 0;
+        this.initialCapacity = initialCapacity;
+        features = null;
+        containerRevision = 0;
     }
 
-    public int Revision => _containerRevision;
+    public int Revision => containerRevision;
 
-    public IEnumerable<Type> Types => _features?.Keys ?? Enumerable.Empty<Type>();
+    public IEnumerable<Type> Types => features?.Keys ?? Enumerable.Empty<Type>();
 
     public object? this[Type key]
     {
         get
         {
-            if (_features is null)
+            if (features is null)
             {
                 return null;
             }
 
-            return _features.TryGetValue(key, out var value) ? value : null;
+            return features.TryGetValue(key, out var value) ? value : null;
         }
 
         set
         {
             if (value is null)
             {
-                if (_features is not null && _features.Remove(key))
+                if (features is not null && features.Remove(key))
                 {
-                    _containerRevision++;
+                    containerRevision++;
                 }
 
                 return;
             }
 
-            _features ??= [with(_initialCapacity)];
+            features ??= [with(initialCapacity)];
 
-            _features[key] = value;
-            _containerRevision++;
+            features[key] = value;
+            containerRevision++;
         }
     }
 

@@ -4,47 +4,46 @@
 using OfficeOpenXml.Packaging;
 using static OfficeOpenXml.Tests.TestAssets;
 
-namespace OfficeOpenXml.Tests
+namespace OfficeOpenXml.Tests;
+
+public class CreateFromTemplateTests
 {
-    public class CreateFromTemplateTests
+    [Test]
+    public void CanCreatePresentationFromTemplate()
     {
-        [Test]
-        public void CanCreatePresentationFromTemplate()
+        using (var stream = OpenFile(TestFiles.Templates.Presentation, FileAccess.ReadWrite))
+        using (var packageDocument = PresentationDocument.CreateFromTemplate(stream.Path))
         {
-            using (var stream = OpenFile(TestFiles.Templates.Presentation, FileAccess.ReadWrite))
-            using (var packageDocument = PresentationDocument.CreateFromTemplate(stream.Path))
-            {
-                var part = packageDocument.PresentationPart;
-                var root = part.Presentation;
+            var part = packageDocument.PresentationPart;
+            var root = part.Presentation;
 
-                _ = packageDocument.Clone(Path.GetTempFileName());
-            }
+            _ = packageDocument.Clone(Path.GetTempFileName());
         }
+    }
 
-        [Test]
-        public void CanCreateSpreadsheetFromTemplate()
+    [Test]
+    public void CanCreateSpreadsheetFromTemplate()
+    {
+        using (var stream = OpenFile(TestFiles.Templates.Spreadsheet, FileAccess.ReadWrite))
+        using (var packageDocument = SpreadsheetDocument.CreateFromTemplate(stream.Path))
         {
-            using (var stream = OpenFile(TestFiles.Templates.Spreadsheet, FileAccess.ReadWrite))
-            using (var packageDocument = SpreadsheetDocument.CreateFromTemplate(stream.Path))
-            {
-                var part = packageDocument.WorkbookPart;
-                var root = part.Workbook;
+            var part = packageDocument.WorkbookPart;
+            var root = part.Workbook;
 
-                _ = packageDocument.Clone(Path.GetTempFileName());
-            }
+            _ = packageDocument.Clone(Path.GetTempFileName());
         }
+    }
 
-        [Test]
-        public void CanCreateWordprocessingDocumentFromTemplate()
+    [Test]
+    public void CanCreateWordprocessingDocumentFromTemplate()
+    {
+        using (var stream = OpenFile(TestFiles.Templates.Document, FileAccess.ReadWrite))
+        using (var packageDocument = WordprocessingDocument.CreateFromTemplate(stream.Path))
         {
-            using (var stream = OpenFile(TestFiles.Templates.Document, FileAccess.ReadWrite))
-            using (var packageDocument = WordprocessingDocument.CreateFromTemplate(stream.Path))
-            {
-                var part = packageDocument.MainDocumentPart;
-                var root = part.Document;
+            var part = packageDocument.MainDocumentPart;
+            var root = part.Document;
 
-                _ = packageDocument.Clone(Path.GetTempFileName());
-            }
+            _ = packageDocument.Clone(Path.GetTempFileName());
         }
     }
 }

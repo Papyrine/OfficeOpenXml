@@ -1,48 +1,47 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-namespace OfficeOpenXml.Packaging
+namespace OfficeOpenXml.Packaging;
+
+/// <summary>
+/// Defines CustomUiPart. The CustomUiPart served as the base class of RibbonExtensibilityPart and QuickAccessToolbarCustomizationsPart.
+/// </summary>
+public abstract partial class CustomUIPart : OpenXmlPart
 {
-    /// <summary>
-    /// Defines CustomUiPart. The CustomUiPart served as the base class of RibbonExtensibilityPart and QuickAccessToolbarCustomizationsPart.
-    /// </summary>
-    public abstract partial class CustomUIPart : OpenXmlPart
+    [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+    Office.CustomUI.CustomUI? rootEle;
+
+    /// <inheritdoc/>
+    private protected override OpenXmlPartRootElement? InternalRootElement
     {
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        Office.CustomUI.CustomUI? _rootEle;
+        get => rootEle;
 
-        /// <inheritdoc/>
-        private protected override OpenXmlPartRootElement? InternalRootElement
+        set => rootEle = value as Office.CustomUI.CustomUI;
+    }
+
+    /// <inheritdoc/>
+    internal override OpenXmlPartRootElement? PartRootElement => CustomUI;
+
+    /// <summary>
+    /// Gets or sets the root element of this part.
+    /// </summary>
+    public Office.CustomUI.CustomUI? CustomUI
+    {
+        get
         {
-            get => _rootEle;
+            if (rootEle is null)
+            {
+                LoadDomTree<Office.CustomUI.CustomUI>();
+            }
 
-            set => _rootEle = value as Office.CustomUI.CustomUI;
+            return rootEle;
         }
 
-        /// <inheritdoc/>
-        internal override OpenXmlPartRootElement? PartRootElement => CustomUI;
-
-        /// <summary>
-        /// Gets or sets the root element of this part.
-        /// </summary>
-        public Office.CustomUI.CustomUI? CustomUI
+        set
         {
-            get
-            {
-                if (_rootEle is null)
-                {
-                    LoadDomTree<Office.CustomUI.CustomUI>();
-                }
+            ArgumentNullException.ThrowIfNull(value);
 
-                return _rootEle;
-            }
-
-            set
-            {
-                ArgumentNullException.ThrowIfNull(value);
-
-                SetDomTree(value);
-            }
+            SetDomTree(value);
         }
     }
 }

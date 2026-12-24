@@ -6,54 +6,53 @@ using OfficeOpenXml.Tests.CommentExClass;
 using OfficeOpenXml.Validation;
 using static OfficeOpenXml.Tests.TestAssets;
 
-namespace OfficeOpenXml.Tests.CommentEx
+namespace OfficeOpenXml.Tests.CommentEx;
+
+public class CommentExTest
 {
-    public class CommentExTest
+    /// <summary>
+    /// Office15TCM: xxxxx: OASys#283293: OOXML SDK : COMPS : Invalid format on CommentEx
+    /// </summary>
+    [Test]
+    public async Task CommentExInvalidFormat()
     {
-        /// <summary>
-        /// Office15TCM: xxxxx: OASys#283293: OOXML SDK : COMPS : Invalid format on CommentEx
-        /// </summary>
-        [Test]
-        public async Task CommentExInvalidFormat()
+        using (var stream = GetStream(TestDataStorage.O15Conformance.WD.CommentExTest.Invalid_Word15Comments))
+        using (var doc = WordprocessingDocument.Open(stream, false))
         {
-            using (var stream = GetStream(TestDataStorage.O15Conformance.WD.CommentExTest.Invalid_Word15Comments))
-            using (var doc = WordprocessingDocument.Open(stream, false))
-            {
-                var validator = new OpenXmlValidator(FileFormatVersions.Office2013);
-                var validateResults = validator.Validate(doc);
+            var validator = new OpenXmlValidator(FileFormatVersions.Office2013);
+            var validateResults = validator.Validate(doc);
 
-                await Assert.That(validateResults).IsEmpty();
-            }
+            await Assert.That(validateResults).IsEmpty();
         }
+    }
 
-        /// <summary>
-        /// Verifies the editing test correctly updates the elements
-        /// </summary>
-        [Test]
-        public async Task CommentEx02VerifyEdit()
+    /// <summary>
+    /// Verifies the editing test correctly updates the elements
+    /// </summary>
+    [Test]
+    public async Task CommentEx02VerifyEdit()
+    {
+        using (var stream = new MemoryStream())
         {
-            using (var stream = new MemoryStream())
-            {
-                GeneratedDocument.Generate(stream);
+            GeneratedDocument.Generate(stream);
 
-                TestEntities.EditElements(stream);
-                await TestEntities.VerifyElements(stream);
-            }
+            TestEntities.EditElements(stream);
+            await TestEntities.VerifyElements(stream);
         }
+    }
 
-        /// <summary>
-        /// Verifies deleted Content Control
-        /// </summary>
-        [Test]
-        public async Task CommentEx04VerifyDelete()
+    /// <summary>
+    /// Verifies deleted Content Control
+    /// </summary>
+    [Test]
+    public async Task CommentEx04VerifyDelete()
+    {
+        using (var stream = new MemoryStream())
         {
-            using (var stream = new MemoryStream())
-            {
-                GeneratedDocument.Generate(stream);
+            GeneratedDocument.Generate(stream);
 
-                TestEntities.DeleteElements(stream);
-                await TestEntities.VerifyDeletedElements(stream);
-            }
+            TestEntities.DeleteElements(stream);
+            await TestEntities.VerifyDeletedElements(stream);
         }
     }
 }

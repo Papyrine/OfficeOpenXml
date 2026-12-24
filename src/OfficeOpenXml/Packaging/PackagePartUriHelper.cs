@@ -5,13 +5,13 @@ using OfficeOpenXml.Packaging;
 
 sealed class PackagePartUriHelper : IPartUriFeature
 {
-    readonly PartUriHelper _other;
-    readonly IPackage _package;
+    readonly PartUriHelper other;
+    readonly IPackage package;
 
     public PackagePartUriHelper(IPackage package)
     {
-        _other = new PartUriHelper();
-        _package = package;
+        other = new();
+        this.package = package;
     }
 
     public Uri CreatePartUri(string contentType, Uri parentUri, string targetPath, string targetName, string targetExt, bool forceUnique = true)
@@ -20,9 +20,9 @@ sealed class PackagePartUriHelper : IPartUriFeature
 
         do
         {
-            partUri = _other.CreatePartUri(contentType, parentUri, targetPath, targetName, targetExt, forceUnique);
+            partUri = other.CreatePartUri(contentType, parentUri, targetPath, targetName, targetExt, forceUnique);
         }
-        while (_package.PartExists(partUri));
+        while (package.PartExists(partUri));
 
         return partUri;
     }
@@ -33,12 +33,12 @@ sealed class PackagePartUriHelper : IPartUriFeature
 
         do
         {
-            partUri = _other.EnsureUniquePartUri(contentType, parentUri, targetUri);
+            partUri = other.EnsureUniquePartUri(contentType, parentUri, targetUri);
         }
-        while (_package.PartExists(partUri));
+        while (package.PartExists(partUri));
 
         return partUri;
     }
 
-    public void ReserveUri(string contentType, Uri partUri) => _other.ReserveUri(contentType, partUri);
+    public void ReserveUri(string contentType, Uri partUri) => other.ReserveUri(contentType, partUri);
 }

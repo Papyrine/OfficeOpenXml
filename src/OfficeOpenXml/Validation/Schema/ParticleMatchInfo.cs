@@ -9,7 +9,7 @@ using OfficeOpenXml;
 [DebuggerDisplay("Match={Match}")]
 class ParticleMatchInfo
 {
-    ExpectedChildren? _expectedChildren;
+    ExpectedChildren? expectedChildren;
 
     /// <summary>
     /// Initializes a new instance of the ParticleMatchInfo.
@@ -61,9 +61,9 @@ class ParticleMatchInfo
     {
         get
         {
-            _expectedChildren ??= new ExpectedChildren();
+            expectedChildren ??= new();
 
-            return _expectedChildren;
+            return expectedChildren;
         }
     }
 

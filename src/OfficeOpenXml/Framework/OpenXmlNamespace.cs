@@ -10,17 +10,17 @@ using System.Diagnostics.CodeAnalysis;
 [Obsolete(ExperimentalApis.Message, DiagnosticId = ExperimentalApis.Framework, UrlFormat = ExperimentalApis.UrlFormat)]
 readonly partial struct OpenXmlNamespace : IComparable<OpenXmlNamespace>, IEquatable<OpenXmlNamespace>
 {
-    readonly string? _uri;
+    readonly string? uri;
 
     /// <summary>
     /// Initializes a new instance of the <see cref="OpenXmlNamespace"/> struct.
     /// </summary>
-    public OpenXmlNamespace(string nsUri) => _uri = nsUri;
+    public OpenXmlNamespace(string nsUri) => uri = nsUri;
 
     /// <summary>
     /// Gets the URI of the namespace
     /// </summary>
-    public string Uri => _uri ?? string.Empty;
+    public string Uri => uri ?? string.Empty;
 
     /// <summary>
     /// Gets a value indicating whether <see cref="Uri"/> is empty or not.

@@ -9,21 +9,21 @@ using OfficeOpenXml.Validation;
 /// </summary>
 class UniqueAttributeValueConstraint : SemanticConstraint
 {
-    readonly OpenXmlQualifiedName _attribute;
-    readonly OpenXmlQualifiedName? _parent;
-    readonly StringComparer _comparer;
+    readonly OpenXmlQualifiedName attribute;
+    readonly OpenXmlQualifiedName? parent;
+    readonly StringComparer comparer;
 
     public UniqueAttributeValueConstraint(OpenXmlQualifiedName attribute, bool caseSensitive, OpenXmlQualifiedName? parent)
         : base(SemanticValidationLevel.Part)
     {
-        _attribute = attribute;
-        _parent = parent;
-        _comparer = caseSensitive ? StringComparer.Ordinal : StringComparer.OrdinalIgnoreCase;
+        this.attribute = attribute;
+        this.parent = parent;
+        comparer = caseSensitive ? StringComparer.Ordinal : StringComparer.OrdinalIgnoreCase;
     }
 
     public override ValidationErrorInfo? ValidateCore(ValidationContext context)
     {
-        if (_parent is not null)
+        if (parent is not null)
         {
             return null;
         }
@@ -35,7 +35,7 @@ class UniqueAttributeValueConstraint : SemanticConstraint
             return null;
         }
 
-        if (!TryFindAttribute(element, _attribute, out var attribute))
+        if (!TryFindAttribute(element, this.attribute, out var attribute))
         {
             return null;
         }
@@ -56,13 +56,13 @@ class UniqueAttributeValueConstraint : SemanticConstraint
         var elementType = element.GetType();
         var textValues = context.State.GetOrCreate(new { elementType, root, constraint = this }, static (key, context) =>
         {
-            var set = new DuplicateFinder(key.constraint._comparer);
+            var set = new DuplicateFinder(key.constraint.comparer);
 
             foreach (var e in key.root.Descendants(context.FileFormat, TraversalOptions.SelectAlternateContent))
             {
                 if (e.GetType() == key.elementType)
                 {
-                    if (TryFindAttribute(e, key.constraint._attribute, out var eValue) && eValue.Value is not null)
+                    if (TryFindAttribute(e, key.constraint.attribute, out var eValue) && eValue.Value is not null)
                     {
                         set.Add(eValue.Value.InnerText);
                     }
@@ -81,7 +81,7 @@ class UniqueAttributeValueConstraint : SemanticConstraint
             return null;
         }
 
-        return new ValidationErrorInfo
+        return new()
         {
             Id = "Sem_UniqueAttributeValue",
             ErrorType = ValidationErrorType.Semantic,
@@ -95,12 +95,12 @@ class UniqueAttributeValueConstraint : SemanticConstraint
 
     OpenXmlElement? GetRoot(OpenXmlElement element)
     {
-        if (!_parent.HasValue)
+        if (!this.parent.HasValue)
         {
             return element.GetPart()?.RootElement;
         }
 
-        var parent = _parent.Value;
+        var parent = this.parent.Value;
 
         foreach (var ancestor in element.Ancestors())
         {
@@ -115,31 +115,31 @@ class UniqueAttributeValueConstraint : SemanticConstraint
 
     class DuplicateFinder
     {
-        readonly StringComparer _comparer;
+        readonly StringComparer comparer;
 
-        bool _isCompleted;
-        HashSet<string?>? _set;
-        HashSet<string?>? _duplicate;
+        bool isCompleted;
+        HashSet<string?>? set;
+        HashSet<string?>? duplicate;
 
-        public DuplicateFinder(StringComparer comparer) => _comparer = comparer;
+        public DuplicateFinder(StringComparer comparer) => this.comparer = comparer;
 
         /// <summary>
         /// Add a text value and track whether it has been seen before or not.
         /// </summary>
         public void Add(string? text)
         {
-            if (_isCompleted)
+            if (isCompleted)
             {
                 throw new InvalidOperationException();
             }
 
-            _set ??= [with(_comparer)];
+            set ??= [with(comparer)];
 
-            if (!_set.Add(text))
+            if (!set.Add(text))
             {
-                _duplicate ??= [with(_comparer)];
+                duplicate ??= [with(comparer)];
 
-                _duplicate.Add(text);
+                duplicate.Add(text);
             }
         }
 
@@ -148,8 +148,8 @@ class UniqueAttributeValueConstraint : SemanticConstraint
         /// </summary>
         public void Complete()
         {
-            _isCompleted = true;
-            _set = null;
+            isCompleted = true;
+            set = null;
         }
 
         /// <summary>
@@ -157,12 +157,12 @@ class UniqueAttributeValueConstraint : SemanticConstraint
         /// </summary>
         public bool IsDuplicate(string? text)
         {
-            if (_duplicate is null)
+            if (duplicate is null)
             {
                 return false;
             }
 
-            return _duplicate.Remove(text);
+            return duplicate.Remove(text);
         }
     }
 }

@@ -6,101 +6,100 @@
 using OfficeOpenXml.Packaging;
 using OfficeOpenXml.Wordprocessing;
 
-namespace OfficeOpenXml.Features
+namespace OfficeOpenXml.Features;
+
+public class SharedParagraphIdGeneratorTests
 {
-    public class SharedParagraphIdGeneratorTests
+    [Test]
+    public async Task SingleSharedDocument()
     {
-        [Test]
-        public async Task SingleSharedDocument()
+        using var ms = new MemoryStream();
+        using var doc = WordprocessingDocument.Create(ms, WordprocessingDocumentType.Document);
+
+        doc.AddSharedParagraphIdFeature();
+
+        var part = doc.AddMainDocumentPart();
+        var body = new Body();
+        part.Document = new(body);
+
+        var p = new Paragraph();
+
+        await Assert.That(p.ParagraphId).IsNull();
+        body.AddChild(p);
+        await Assert.That(p.ParagraphId).IsNotNull();
+    }
+
+    [Test]
+    public async Task DoubleSharedDocument()
+    {
+        using var ms1 = new MemoryStream();
+        using var doc1 = WordprocessingDocument.Create(ms1, WordprocessingDocumentType.Document);
+
+        using var ms2 = new MemoryStream();
+        using var doc2 = WordprocessingDocument.Create(ms2, WordprocessingDocumentType.Document);
+
+        var shared = doc1.AddSharedParagraphIdFeature()
+            .Add(doc2);
+
+        // Add item to doc1
+        var part1 = doc1.AddMainDocumentPart();
+        var body1 = new Body();
+        var p1 = new Paragraph();
+        part1.Document = new(body1);
+        body1.AddChild(p1);
+
+        // Add item with same ID to doc2
+        var part2 = doc2.AddMainDocumentPart();
+        var body2 = new Body();
+        var p2 = new Paragraph
         {
-            using var ms = new MemoryStream();
-            using var doc = WordprocessingDocument.Create(ms, WordprocessingDocumentType.Document);
+            ParagraphId = p1.ParagraphId
+        };
+        part2.Document = new(body2);
+        body2.AddChild(p2);
 
-            doc.AddSharedParagraphIdFeature();
+        // Assert
+        await Assert.That(p2.ParagraphId).IsNotEqualTo(p1.ParagraphId);
+        await Assert.That(shared.Count).IsEqualTo(2);
+    }
 
-            var part = doc.AddMainDocumentPart();
-            var body = new Body();
-            part.Document = new Document(body);
+    [Test]
+    public async Task DoubleSharedDocumentAfterDisposal()
+    {
+        using var ms2 = new MemoryStream();
+        using var doc2 = WordprocessingDocument.Create(ms2, WordprocessingDocumentType.Document);
 
-            var p = new Paragraph();
+        var shared = doc2.AddSharedParagraphIdFeature();
+        var previousValue = default(HexBinaryValue);
 
-            await Assert.That(p.ParagraphId).IsNull();
-            body.AddChild(p);
-            await Assert.That(p.ParagraphId).IsNotNull();
-        }
-
-        [Test]
-        public async Task DoubleSharedDocument()
+        using (var ms1 = new MemoryStream())
+        using (var doc1 = WordprocessingDocument.Create(ms1, WordprocessingDocumentType.Document))
         {
-            using var ms1 = new MemoryStream();
-            using var doc1 = WordprocessingDocument.Create(ms1, WordprocessingDocumentType.Document);
-
-            using var ms2 = new MemoryStream();
-            using var doc2 = WordprocessingDocument.Create(ms2, WordprocessingDocumentType.Document);
-
-            var shared = doc1.AddSharedParagraphIdFeature()
-                .Add(doc2);
+            shared.Add(doc1);
 
             // Add item to doc1
             var part1 = doc1.AddMainDocumentPart();
             var body1 = new Body();
             var p1 = new Paragraph();
-            part1.Document = new Document(body1);
+            part1.Document = new(body1);
             body1.AddChild(p1);
 
-            // Add item with same ID to doc2
-            var part2 = doc2.AddMainDocumentPart();
-            var body2 = new Body();
-            var p2 = new Paragraph
-            {
-                ParagraphId = p1.ParagraphId
-            };
-            part2.Document = new Document(body2);
-            body2.AddChild(p2);
-
-            // Assert
-            await Assert.That(p2.ParagraphId).IsNotEqualTo(p1.ParagraphId);
-            await Assert.That(shared.Count).IsEqualTo(2);
+            previousValue = p1.ParagraphId;
         }
 
-        [Test]
-        public async Task DoubleSharedDocumentAfterDisposal()
+        // Add item with same ID to doc2
+        var part2 = doc2.AddMainDocumentPart();
+        var body2 = new Body();
+        var p2 = new Paragraph
         {
-            using var ms2 = new MemoryStream();
-            using var doc2 = WordprocessingDocument.Create(ms2, WordprocessingDocumentType.Document);
+            ParagraphId = previousValue
+        };
+        part2.Document = new(body2);
+        body2.AddChild(p2);
 
-            var shared = doc2.AddSharedParagraphIdFeature();
-            var previousValue = default(HexBinaryValue);
-
-            using (var ms1 = new MemoryStream())
-            using (var doc1 = WordprocessingDocument.Create(ms1, WordprocessingDocumentType.Document))
-            {
-                shared.Add(doc1);
-
-                // Add item to doc1
-                var part1 = doc1.AddMainDocumentPart();
-                var body1 = new Body();
-                var p1 = new Paragraph();
-                part1.Document = new Document(body1);
-                body1.AddChild(p1);
-
-                previousValue = p1.ParagraphId;
-            }
-
-            // Add item with same ID to doc2
-            var part2 = doc2.AddMainDocumentPart();
-            var body2 = new Body();
-            var p2 = new Paragraph
-            {
-                ParagraphId = previousValue
-            };
-            part2.Document = new Document(body2);
-            body2.AddChild(p2);
-
-            // Assert
-            await Assert.That(previousValue).IsNotNull();
-            await Assert.That(p2.ParagraphId).IsNotEqualTo(previousValue);
-            await Assert.That(shared.Count).IsEqualTo(2);
-        }
+        // Assert
+        await Assert.That(previousValue).IsNotNull();
+        await Assert.That(p2.ParagraphId).IsNotEqualTo(previousValue);
+        await Assert.That(shared.Count).IsEqualTo(2);
     }
 }

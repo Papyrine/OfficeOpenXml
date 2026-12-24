@@ -5,10 +5,10 @@ using OfficeOpenXml.Validation;
 
 class RelationshipExistConstraint : SemanticConstraint
 {
-    readonly OpenXmlQualifiedName _attribute;
+    readonly OpenXmlQualifiedName attribute;
 
     public RelationshipExistConstraint(OpenXmlQualifiedName attribute)
-        : base(SemanticValidationLevel.Part) => _attribute = attribute;
+        : base(SemanticValidationLevel.Part) => this.attribute = attribute;
 
     public override ValidationErrorInfo? ValidateCore(ValidationContext context)
     {
@@ -26,7 +26,7 @@ class RelationshipExistConstraint : SemanticConstraint
             return null;
         }
 
-        if (!TryFindAttribute(element, _attribute, out var attribute))
+        if (!TryFindAttribute(element, this.attribute, out var attribute))
         {
             return null;
         }
@@ -48,7 +48,7 @@ class RelationshipExistConstraint : SemanticConstraint
         }
         else
         {
-            return new ValidationErrorInfo
+            return new()
             {
                 Id = "Sem_InvalidRelationshipId",
                 ErrorType = ValidationErrorType.Semantic,

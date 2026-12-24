@@ -3,63 +3,62 @@
 
 using OfficeOpenXml.Packaging;
 
-namespace OfficeOpenXml.Tests
+namespace OfficeOpenXml.Tests;
+
+public static class FileExtensions
 {
-    public static class FileExtensions
+    static readonly HashSet<string> wordprocessingExtension =
+    [
+        with(StringComparer.OrdinalIgnoreCase),
+        ".docx",
+        ".docm",
+        ".dotx",
+        ".dotm",
+    ];
+
+    static readonly HashSet<string> spreadsheetExtension =
+    [
+        with(StringComparer.OrdinalIgnoreCase),
+        ".xlam",
+        ".xltm",
+        ".xlsm",
+        ".xltx",
+        ".xlsx",
+    ];
+
+    static readonly HashSet<string> presentationExtension =
+    [
+        with(StringComparer.OrdinalIgnoreCase),
+        ".ppam",
+        ".pptm",
+        ".ppsm",
+        ".potm",
+        ".pptx",
+        ".ppsx",
+        ".potx",
+    ];
+
+    public static OpenXmlPackage Open(this IFile file, bool isEditable) => Open(file, isEditable, new());
+
+    public static OpenXmlPackage Open(this IFile file, bool isEditable, OpenSettings settings)
     {
-        static readonly HashSet<string> _wordprocessingExtension =
-        [
-            with(StringComparer.OrdinalIgnoreCase),
-            ".docx",
-            ".docm",
-            ".dotx",
-            ".dotm",
-        ];
+        var extension = Path.GetExtension(file.Path);
 
-        static readonly HashSet<string> _spreadsheetExtension =
-        [
-            with(StringComparer.OrdinalIgnoreCase),
-            ".xlam",
-            ".xltm",
-            ".xlsm",
-            ".xltx",
-            ".xlsx",
-        ];
-
-        static readonly HashSet<string> _presentationExtension =
-        [
-            with(StringComparer.OrdinalIgnoreCase),
-            ".ppam",
-            ".pptm",
-            ".ppsm",
-            ".potm",
-            ".pptx",
-            ".ppsx",
-            ".potx",
-        ];
-
-        public static OpenXmlPackage Open(this IFile file, bool isEditable) => Open(file, isEditable, new OpenSettings());
-
-        public static OpenXmlPackage Open(this IFile file, bool isEditable, OpenSettings settings)
+        if (wordprocessingExtension.Contains(extension))
         {
-            var extension = Path.GetExtension(file.Path);
-
-            if (_wordprocessingExtension.Contains(extension))
-            {
-                return WordprocessingDocument.Open(file.Open(), isEditable, settings);
-            }
-            else if (_spreadsheetExtension.Contains(extension))
-            {
-                return SpreadsheetDocument.Open(file.Open(), isEditable, settings);
-            }
-            else if (_presentationExtension.Contains(extension))
-            {
-                return PresentationDocument.Open(file.Open(), isEditable, settings);
-            }
-            else
-            {
-                throw new ArgumentException();
-            }
+            return WordprocessingDocument.Open(file.Open(), isEditable, settings);
+        }
+        else if (spreadsheetExtension.Contains(extension))
+        {
+            return SpreadsheetDocument.Open(file.Open(), isEditable, settings);
+        }
+        else if (presentationExtension.Contains(extension))
+        {
+            return PresentationDocument.Open(file.Open(), isEditable, settings);
+        }
+        else
+        {
+            throw new ArgumentException();
         }
     }
 }

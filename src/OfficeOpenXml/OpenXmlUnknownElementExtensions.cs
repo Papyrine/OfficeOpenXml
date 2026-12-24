@@ -40,7 +40,7 @@ public static class OpenXmlUnknownElementExtensions
         {
             if (xmlReader.Read() && xmlReader.NodeType == XmlNodeType.Element)
             {
-                return new OpenXmlUnknownElement(xmlReader.Prefix, xmlReader.LocalName, xmlReader.NamespaceURI)
+                return new(xmlReader.Prefix, xmlReader.LocalName, xmlReader.NamespaceURI)
                 {
                     OuterXml = outerXml,
                 };

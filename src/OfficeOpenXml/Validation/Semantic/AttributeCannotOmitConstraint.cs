@@ -5,10 +5,10 @@ using OfficeOpenXml.Validation;
 
 class AttributeCannotOmitConstraint : SemanticConstraint
 {
-    readonly OpenXmlQualifiedName _attribute;
+    readonly OpenXmlQualifiedName attribute;
 
     public AttributeCannotOmitConstraint(OpenXmlQualifiedName attribute)
-        : base(SemanticValidationLevel.Element) => _attribute = attribute;
+        : base(SemanticValidationLevel.Element) => this.attribute = attribute;
 
     public override ValidationErrorInfo? ValidateCore(ValidationContext context)
     {
@@ -19,7 +19,7 @@ class AttributeCannotOmitConstraint : SemanticConstraint
             return null;
         }
 
-        if (!TryFindAttribute(element, _attribute, out var attribute))
+        if (!TryFindAttribute(element, this.attribute, out var attribute))
         {
             return null;
         }
@@ -29,7 +29,7 @@ class AttributeCannotOmitConstraint : SemanticConstraint
             return null;
         }
 
-        return new ValidationErrorInfo
+        return new()
         {
             Id = "Sem_MissRequiredAttribute",
             ErrorType = ValidationErrorType.Schema,

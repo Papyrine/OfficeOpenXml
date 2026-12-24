@@ -6,9 +6,9 @@ using OfficeOpenXml.Generator.Models;
 
 class LinqVisitor(OpenXmlGeneratorServices services)
 {
-    readonly Dictionary<QName, FieldInfo> _fields = [];
-    readonly HashSet<SchemaType> _visitedTypes = [];
-    readonly HashSet<string> _classNames = [];
+    readonly Dictionary<QName, FieldInfo> fields = [];
+    readonly HashSet<SchemaType> visitedTypes = [];
+    readonly HashSet<string> classNames = [];
 
     public IReadOnlyDictionary<QName, FieldInfo> Visit()
     {
@@ -17,7 +17,7 @@ class LinqVisitor(OpenXmlGeneratorServices services)
             VisitNamespace(ns);
         }
 
-        return _fields;
+        return fields;
     }
 
     public void VisitNamespace(SchemaNamespace ns)
@@ -33,10 +33,10 @@ class LinqVisitor(OpenXmlGeneratorServices services)
 
     FieldInfo GetInfo(QName qname)
     {
-        if (!_fields.TryGetValue(qname, out var fieldInfo))
+        if (!fields.TryGetValue(qname, out var fieldInfo))
         {
-            fieldInfo = new FieldInfo(qname, services);
-            _fields.Add(qname, fieldInfo);
+            fieldInfo = new(qname, services);
+            fields.Add(qname, fieldInfo);
         }
 
         return fieldInfo;
@@ -48,7 +48,7 @@ class LinqVisitor(OpenXmlGeneratorServices services)
         typeField.AddElementMetadata(type);
         typeField.AddParentElementMetadata(parent);
 
-        if (_visitedTypes.Add(type))
+        if (visitedTypes.Add(type))
         {
             foreach (var attribute in type.Attributes)
             {
@@ -69,7 +69,7 @@ class LinqVisitor(OpenXmlGeneratorServices services)
 
             while (!string.IsNullOrEmpty(@base))
             {
-                if (_classNames.Add(@base!))
+                if (classNames.Add(@base!))
                 {
                     if (FindBaseClass(@base) is { } foundElements)
                     {
@@ -93,7 +93,7 @@ class LinqVisitor(OpenXmlGeneratorServices services)
         if (className is { })
         {
             // Fallback to known types implemented in the SDK
-            if (_knownBaseClasses.TryGetValue(className, out var known))
+            if (knownBaseClasses.TryGetValue(className, out var known))
             {
                 foreach (var typeName in known)
                 {
@@ -111,7 +111,7 @@ class LinqVisitor(OpenXmlGeneratorServices services)
     }
 
     // This is for custom base classes the SDK adds that are not fully in the dataset so that the LINQ generation can pick them up and include them in the output
-    static readonly Dictionary<string, IEnumerable<TypedQName>> _knownBaseClasses = new()
+    static readonly Dictionary<string, IEnumerable<TypedQName>> knownBaseClasses = new()
     {
         { "SdtElement", ["w:CT_SdtPr/w:sdtPr", "w:CT_SdtPr/w:sdtEndPr"] },
     };

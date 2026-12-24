@@ -7,9 +7,9 @@ using OfficeOpenXml;
 class SimpleTypeValidator<TSimpleType> : IValidator
     where TSimpleType : OpenXmlSimpleType, new()
 {
-    readonly IValidator _other;
+    readonly IValidator other;
 
-    public SimpleTypeValidator(IValidator other) => _other = other;
+    public SimpleTypeValidator(IValidator other) => this.other = other;
 
     public void Validate(ValidationContext context)
     {
@@ -22,12 +22,12 @@ class SimpleTypeValidator<TSimpleType> : IValidator
         {
             using (context.Stack.Push(updated))
             {
-                _other.Validate(context);
+                other.Validate(context);
             }
         }
         else
         {
-            _other.Validate(context);
+            other.Validate(context);
         }
     }
 

@@ -8,17 +8,17 @@ partial class OpenXmlNamespaceResolver : IOpenXmlNamespaceResolver
 {
     // The namespaces listed here are somewhat obsolete ones that we need to support. Before we try to get the index of a namespace,
     // we check if it's in this list to rename to the expected correct namespace.
-    readonly Dictionary<OpenXmlNamespace, OpenXmlNamespace> _extendedNamespaces;
+    readonly Dictionary<OpenXmlNamespace, OpenXmlNamespace> extendedNamespaces;
 
     // This dictionary contains the Strict and Transitional namespaces pairs to be interpreted equivalent.
-    readonly Dictionary<OpenXmlNamespace, OpenXmlNamespace> _strictTransitionalNamespaces;
+    readonly Dictionary<OpenXmlNamespace, OpenXmlNamespace> strictTransitionalNamespaces;
 
     // This dictionary contains the Strict and Transitional relationship pairs to be interpreted equivalent.
-    readonly Dictionary<OpenXmlNamespace, OpenXmlNamespace> _strictTransitionalRelationshipPairs;
+    readonly Dictionary<OpenXmlNamespace, OpenXmlNamespace> strictTransitionalRelationshipPairs;
 
     public OpenXmlNamespaceResolver()
     {
-        _extendedNamespaces = new()
+        extendedNamespaces = new()
         {
             { "http://schemas.openxmlformats.org/wordprocessingml/2006/3/main", "http://schemas.openxmlformats.org/wordprocessingml/2006/main" },
             { "http://schemas.openxmlformats.org/wordprocessingml/2006/5/main", "http://schemas.openxmlformats.org/wordprocessingml/2006/main" },
@@ -30,7 +30,7 @@ partial class OpenXmlNamespaceResolver : IOpenXmlNamespaceResolver
             { "http://schemas.microsoft.com/office/word/2010/11/wordml", "http://schemas.microsoft.com/office/word/2012/wordml" },
         };
 
-        _strictTransitionalNamespaces = new()
+        strictTransitionalNamespaces = new()
         {
             // Namespaces
             { "http://purl.oclc.org/ooxml/descriptions/base", "http://descriptions.openxmlformats.org/description/base" },
@@ -67,7 +67,7 @@ partial class OpenXmlNamespaceResolver : IOpenXmlNamespaceResolver
             { "http://purl.oclc.org/ooxml/officeDocument/relationships/customXml", "http://schemas.openxmlformats.org/officeDocument/2006/customXml" },
         };
 
-        _strictTransitionalRelationshipPairs = new()
+        strictTransitionalRelationshipPairs = new()
         {
             { "http://purl.oclc.org/ooxml/officeDocument/relationships/aFChunk", "http://schemas.openxmlformats.org/officeDocument/2006/relationships/aFChunk" },
             { "http://purl.oclc.org/ooxml/officeDocument/relationships/attachedTemplate", "http://schemas.openxmlformats.org/officeDocument/2006/relationships/attachedTemplate" },
@@ -169,15 +169,15 @@ partial class OpenXmlNamespaceResolver : IOpenXmlNamespaceResolver
 
     /// <inheritdoc />
     public bool TryGetTransitionalNamespace(OpenXmlNamespace ns, out OpenXmlNamespace transitionalNamespace)
-        => _strictTransitionalNamespaces.TryGetValue(ns, out transitionalNamespace);
+        => strictTransitionalNamespaces.TryGetValue(ns, out transitionalNamespace);
 
     /// <inheritdoc />
     public bool TryGetTransitionalRelationship(OpenXmlNamespace ns, out OpenXmlNamespace transitionalRelationship)
-        => _strictTransitionalRelationshipPairs.TryGetValue(ns, out transitionalRelationship);
+        => strictTransitionalRelationshipPairs.TryGetValue(ns, out transitionalRelationship);
 
     /// <inheritdoc />
     public bool TryGetExtendedNamespace(OpenXmlNamespace ns, out OpenXmlNamespace extNamespaceUri)
-        => _extendedNamespaces.TryGetValue(ns, out extNamespaceUri);
+        => extendedNamespaces.TryGetValue(ns, out extNamespaceUri);
 
     /// <inheritdoc />
     public FileFormatVersions GetVersion(OpenXmlNamespace ns)

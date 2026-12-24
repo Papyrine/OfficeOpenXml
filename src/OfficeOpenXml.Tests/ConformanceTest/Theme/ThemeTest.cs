@@ -4,43 +4,42 @@
 using OfficeOpenXml.Packaging;
 using OfficeOpenXml.Tests.ThemeClass;
 
-namespace OfficeOpenXml.Tests.Theme
+namespace OfficeOpenXml.Tests.Theme;
+
+public class ThemeTest
 {
-    public class ThemeTest
+    [Test]
+    public async Task Theme01EditAttribute()
     {
-        [Test]
-        public async Task Theme01EditAttribute()
+        using (var stream = new MemoryStream())
         {
-            using (var stream = new MemoryStream())
+            GeneratedDocument.CreatePackage(stream);
+
+            // Adding ThemeId
+            using (var doc = PresentationDocument.Open(stream, true))
             {
-                GeneratedDocument.CreatePackage(stream);
-
-                // Adding ThemeId
-                using (var doc = PresentationDocument.Open(stream, true))
-                {
-                    doc.PresentationPart.SlideMasterParts.First().ThemePart.Theme.ThemeId = new StringValue("TEST");
-                }
-
-                var testEntities = new TestEntities();
-                testEntities.EditAttribute(stream);
-                await testEntities.VerifyAttribute(stream);
+                doc.PresentationPart.SlideMasterParts.First().ThemePart.Theme.ThemeId = new("TEST");
             }
+
+            var testEntities = new TestEntities();
+            testEntities.EditAttribute(stream);
+            await testEntities.VerifyAttribute(stream);
         }
+    }
 
-        [Test]
-        public async Task Theme03DeleteAttribute()
+    [Test]
+    public async Task Theme03DeleteAttribute()
+    {
+        using (var stream = new MemoryStream())
         {
-            using (var stream = new MemoryStream())
-            {
-                GeneratedDocument.CreatePackage(stream);
+            GeneratedDocument.CreatePackage(stream);
 
-                var testEntities = new TestEntities();
-                testEntities.DeletAttribute(stream);
-                await testEntities.VerifyDeletedAttribute(stream);
+            var testEntities = new TestEntities();
+            testEntities.DeletAttribute(stream);
+            await testEntities.VerifyDeletedAttribute(stream);
 
-                testEntities.AddAttribute(stream);
-                await testEntities.VerifyAddedAttribute(stream);
-            }
+            testEntities.AddAttribute(stream);
+            await testEntities.VerifyAddedAttribute(stream);
         }
     }
 }

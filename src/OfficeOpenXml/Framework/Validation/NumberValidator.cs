@@ -9,36 +9,36 @@ sealed class NumberValidator : VersionedValidator, IValidator, INameProvider
 {
     public static IValidator Instance { get; } = new NumberValidator();
 
-    static readonly XmlQualifiedName _positiveQname = new XmlQualifiedName("positiveInteger", "http://www.w3.org/2001/XMLSchema");
-    static readonly XmlQualifiedName _nonNegativeQname = new XmlQualifiedName("nonNegativeInteger", "http://www.w3.org/2001/XMLSchema");
+    static readonly XmlQualifiedName positiveQname = new("positiveInteger", "http://www.w3.org/2001/XMLSchema");
+    static readonly XmlQualifiedName nonNegativeQname = new("nonNegativeInteger", "http://www.w3.org/2001/XMLSchema");
 
-    long? _minInclusive;
-    long? _maxInclusive;
-    long? _minExclusive;
-    long? _maxExclusive;
+    long? minInclusive;
+    long? maxInclusive;
+    long? minExclusive;
+    long? maxExclusive;
 
     public long MinInclusive
     {
-        get => _minInclusive.GetValueOrDefault();
-        set => _minInclusive = value;
+        get => minInclusive.GetValueOrDefault();
+        set => minInclusive = value;
     }
 
     public long MaxInclusive
     {
-        get => _maxInclusive.GetValueOrDefault();
-        set => _maxInclusive = value;
+        get => maxInclusive.GetValueOrDefault();
+        set => maxInclusive = value;
     }
 
     public long MinExclusive
     {
-        get => _minExclusive.GetValueOrDefault();
-        set => _minExclusive = value;
+        get => minExclusive.GetValueOrDefault();
+        set => minExclusive = value;
     }
 
     public long MaxExclusive
     {
-        get => _maxExclusive.GetValueOrDefault();
-        set => _maxExclusive = value;
+        get => maxExclusive.GetValueOrDefault();
+        set => maxExclusive = value;
     }
 
     public bool IsNonNegative { get; set; }
@@ -51,11 +51,11 @@ sealed class NumberValidator : VersionedValidator, IValidator, INameProvider
         {
             if (IsPositive)
             {
-                return _positiveQname;
+                return positiveQname;
             }
             else if (IsNonNegative)
             {
-                return _nonNegativeQname;
+                return nonNegativeQname;
             }
             else
             {
@@ -102,7 +102,7 @@ sealed class NumberValidator : VersionedValidator, IValidator, INameProvider
             {
                 context.CreateError(
                     id: id,
-                    description: SR.Format(description, current.Property.QName, current.Value, SR.Format(ValidationResources.Sch_StringIsNotValidValue, current.Value, _nonNegativeQname)),
+                    description: SR.Format(description, current.Property.QName, current.Value, SR.Format(ValidationResources.Sch_StringIsNotValidValue, current.Value, nonNegativeQname)),
                     errorType: ValidationErrorType.Schema);
             }
 
@@ -110,11 +110,11 @@ sealed class NumberValidator : VersionedValidator, IValidator, INameProvider
             {
                 context.CreateError(
                     id: id,
-                    description: SR.Format(description, current.Property.QName, current.Value, SR.Format(ValidationResources.Sch_StringIsNotValidValue, current.Value, _positiveQname)),
+                    description: SR.Format(description, current.Property.QName, current.Value, SR.Format(ValidationResources.Sch_StringIsNotValidValue, current.Value, positiveQname)),
                     errorType: ValidationErrorType.Schema);
             }
 
-            if (_maxExclusive.HasValue && (value >= _maxExclusive.Value || !IsValidNumber(value)))
+            if (maxExclusive.HasValue && (value >= maxExclusive.Value || !IsValidNumber(value)))
             {
                 context.CreateError(
                     id: id,
@@ -122,7 +122,7 @@ sealed class NumberValidator : VersionedValidator, IValidator, INameProvider
                     errorType: ValidationErrorType.Schema);
             }
 
-            if (_minExclusive.HasValue && (value <= _minExclusive.Value || !IsValidNumber(value)))
+            if (minExclusive.HasValue && (value <= minExclusive.Value || !IsValidNumber(value)))
             {
                 context.CreateError(
                     id: id,
@@ -130,7 +130,7 @@ sealed class NumberValidator : VersionedValidator, IValidator, INameProvider
                     errorType: ValidationErrorType.Schema);
             }
 
-            if (_minInclusive.HasValue && (value < _minInclusive.Value || !IsValidNumber(value)))
+            if (minInclusive.HasValue && (value < minInclusive.Value || !IsValidNumber(value)))
             {
                 context.CreateError(
                     id: id,
@@ -138,7 +138,7 @@ sealed class NumberValidator : VersionedValidator, IValidator, INameProvider
                     errorType: ValidationErrorType.Schema);
             }
 
-            if (_maxInclusive.HasValue && (value > _maxInclusive.Value || !IsValidNumber(value)))
+            if (maxInclusive.HasValue && (value > maxInclusive.Value || !IsValidNumber(value)))
             {
                 context.CreateError(
                     id: id,

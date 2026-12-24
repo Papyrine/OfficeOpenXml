@@ -8,16 +8,16 @@ using OfficeOpenXml.Validation;
 /// </summary>
 class AttributeAbsentConditionToValue : SemanticConstraint
 {
-    readonly OpenXmlQualifiedName _absentAttribute;
-    readonly OpenXmlQualifiedName _conditionAttribute;
-    readonly string[] _values;
+    readonly OpenXmlQualifiedName absentAttribute;
+    readonly OpenXmlQualifiedName conditionAttribute;
+    readonly string[] values;
 
     public AttributeAbsentConditionToValue(OpenXmlQualifiedName absentAttribute, OpenXmlQualifiedName conditionAttribute, params string[] values)
         : base(SemanticValidationLevel.Element)
     {
-        _absentAttribute = absentAttribute;
-        _conditionAttribute = conditionAttribute;
-        _values = values;
+        this.absentAttribute = absentAttribute;
+        this.conditionAttribute = conditionAttribute;
+        this.values = values;
     }
 
     public override ValidationErrorInfo? ValidateCore(ValidationContext context)
@@ -29,7 +29,7 @@ class AttributeAbsentConditionToValue : SemanticConstraint
             return null;
         }
 
-        if (!TryFindAttribute(element, _absentAttribute, out var absentAttribute))
+        if (!TryFindAttribute(element, this.absentAttribute, out var absentAttribute))
         {
             return null;
         }
@@ -39,7 +39,7 @@ class AttributeAbsentConditionToValue : SemanticConstraint
             return null;
         }
 
-        if (!TryFindAttribute(element, _conditionAttribute, out var conditionAttribute))
+        if (!TryFindAttribute(element, this.conditionAttribute, out var conditionAttribute))
         {
             return null;
         }
@@ -49,25 +49,25 @@ class AttributeAbsentConditionToValue : SemanticConstraint
             return null;
         }
 
-        foreach (var value in _values)
+        foreach (var value in values)
         {
             if (AttributeValueEquals(conditionAttribute.Value, value, false))
             {
                 var sb = new StringBuilder();
-                sb.Append('\'').Append(_values[0]).Append('\'');
-                if (_values.Length > 1)
+                sb.Append('\'').Append(values[0]).Append('\'');
+                if (values.Length > 1)
                 {
-                    for (var i = 1; i < _values.Length - 1; i++)
+                    for (var i = 1; i < values.Length - 1; i++)
                     {
-                        sb.Append(", '").Append(_values[i]).Append('\'');
+                        sb.Append(", '").Append(values[i]).Append('\'');
                     }
 
-                    sb.Append(" or '").Append(_values[^1]).Append('\'');
+                    sb.Append(" or '").Append(values[^1]).Append('\'');
                 }
 
                 var valueString = sb.ToString();
 
-                return new ValidationErrorInfo
+                return new()
                 {
                     Id = "Sem_AttributeAbsentConditionToValue",
                     ErrorType = ValidationErrorType.Semantic,

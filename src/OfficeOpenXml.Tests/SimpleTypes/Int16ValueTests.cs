@@ -1,20 +1,19 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-namespace OfficeOpenXml.Tests.SimpleTypes
+namespace OfficeOpenXml.Tests.SimpleTypes;
+
+[InheritsTests]
+public class Int16ValueTests : OpenXmlComparableSimpleValueTests<short>
 {
-    [InheritsTests]
-    public class Int16ValueTests : OpenXmlComparableSimpleValueTests<short>
+    protected override OpenXmlComparableSimpleValue<short> Create(short input) => new Int16Value(input);
+
+    protected override short[] Values => [short.MinValue, short.MinValue + 1, 0, short.MaxValue - 1, short.MaxValue];
+
+    public Int16ValueTests()
     {
-        protected override OpenXmlComparableSimpleValue<short> Create(short input) => new Int16Value(input);
-
-        protected override short[] Values => [short.MinValue, short.MinValue + 1, 0, short.MaxValue - 1, short.MaxValue];
-
-        public Int16ValueTests()
-        {
-            SmallValue1 = new Int16Value((short)10);
-            SmallValue2 = new Int16Value((short)10);
-            LargeValue = new Int16Value((short)20);
-        }
+        SmallValue1 = new Int16Value((short)10);
+        SmallValue2 = new Int16Value((short)10);
+        LargeValue = new Int16Value((short)20);
     }
 }

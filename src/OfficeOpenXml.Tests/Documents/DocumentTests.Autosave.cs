@@ -5,240 +5,239 @@ using System.IO.Packaging;
 using OfficeOpenXml.Packaging;
 using static OfficeOpenXml.Tests.TestAssets;
 
-namespace OfficeOpenXml.Tests
+namespace OfficeOpenXml.Tests;
+
+public abstract partial class DocumentTests<T>
+    where T : OpenXmlPackage
 {
-    public abstract partial class DocumentTests<T>
-        where T : OpenXmlPackage
+    [Arguments(true)]
+    [Arguments(false)]
+    [Test]
+    public async Task CreateWithAutoSaveTest(bool autosave)
     {
-        [Arguments(true)]
-        [Arguments(false)]
-        [Test]
-        public async Task CreateWithAutoSaveTest(bool autosave)
+        using (var file = GetStream(Path, false))
+        using (var sourcePackage = Open(file, false))
         {
-            using (var file = GetStream(Path, false))
-            using (var sourcePackage = Open(file, false))
+            using (var ms = new MemoryStream())
             {
-                using (var ms = new MemoryStream())
+                using (var createdPackage = Create(ms, autosave))
                 {
-                    using (var createdPackage = Create(ms, autosave))
-                    {
-                        DuplicateMainPart(sourcePackage, createdPackage);
-                        await Assert.That(createdPackage.MainPart().RootElement).IsNotNull();
-                    }
-
-                    using (var createdPackage = Open(ms, false))
-                    {
-                        if (autosave)
-                        {
-                            await Assert.That(createdPackage.MainPart().RootElement).IsNotNull();
-                        }
-                        else
-                        {
-                            await Assert.That(createdPackage.MainPart().RootElement).IsNull();
-                        }
-                    }
+                    DuplicateMainPart(sourcePackage, createdPackage);
+                    await Assert.That(createdPackage.MainPart().RootElement).IsNotNull();
                 }
-            }
-        }
 
-        [Test]
-        [Arguments(true)]
-        public async Task DefaultStreamReadWriteAutosave(bool autosave)
-        {
-            using (var stream = OpenFile(Path, true))
-            {
-                string expected;
-
-                using (var package = stream.Open(true, new OpenSettings
-                       {
-                           AutoSave = autosave
-                       }))
+                using (var createdPackage = Open(ms, false))
                 {
-                    expected = package.MainPart().RootElement.FirstChild?.InnerText;
-                    package.MainPart().RootElement.FirstChild.Remove();
-
                     if (autosave)
                     {
-                        expected = package.MainPart().RootElement.FirstChild?.InnerText;
-                    }
-                }
-
-                using (var package = stream.Open(true, new OpenSettings
-                       {
-                           AutoSave = false
-                       }))
-                {
-                    var actual = package.MainPart().RootElement.FirstChild?.InnerText;
-
-                    await Assert.That(actual).IsEqualTo(expected);
-                }
-            }
-        }
-
-        [Test]
-        public async Task CreateWithNoAutoSaveTest()
-        {
-            using (var file = GetStream(Path, false))
-            using (var sourcePackage = Open(file, false))
-            {
-                using (var ms = new MemoryStream())
-                {
-                    using (var createdPackage = Create(ms))
-                    {
-                        DuplicateMainPart(sourcePackage, createdPackage);
                         await Assert.That(createdPackage.MainPart().RootElement).IsNotNull();
                     }
-
-                    using (var createdPackage = Open(ms, false))
+                    else
                     {
-                        await Assert.That(createdPackage.MainPart().RootElement).IsNotNull();
+                        await Assert.That(createdPackage.MainPart().RootElement).IsNull();
                     }
                 }
             }
         }
+    }
 
-        [Test]
-        public async Task DefaultStreamReadOnly()
+    [Test]
+    [Arguments(true)]
+    public async Task DefaultStreamReadWriteAutosave(bool autosave)
+    {
+        using (var stream = OpenFile(Path, true))
         {
-            using (var file = OpenFile(Path, FileAccess.Read))
-            using (var stream = file.Open())
-            {
-                await Assert.That(stream.CanWrite).IsFalse();
+            string expected;
 
-                Assert.ThrowsExactly<OpenXmlPackageException>(() =>
+            using (var package = stream.Open(true, new()
+                   {
+                       AutoSave = autosave
+                   }))
+            {
+                expected = package.MainPart().RootElement.FirstChild?.InnerText;
+                package.MainPart().RootElement.FirstChild.Remove();
+
+                if (autosave)
                 {
-                    using (var package = Open(stream, true))
-                    {
-                    }
-                });
+                    expected = package.MainPart().RootElement.FirstChild?.InnerText;
+                }
+            }
+
+            using (var package = stream.Open(true, new()
+                   {
+                       AutoSave = false
+                   }))
+            {
+                var actual = package.MainPart().RootElement.FirstChild?.InnerText;
+
+                await Assert.That(actual).IsEqualTo(expected);
             }
         }
+    }
 
-        [Test]
-        public void DefaultStreamWrite()
+    [Test]
+    public async Task CreateWithNoAutoSaveTest()
+    {
+        using (var file = GetStream(Path, false))
+        using (var sourcePackage = Open(file, false))
         {
-            using (var file = OpenFile(Path, FileAccess.Write))
-            using (var stream = file.Open())
+            using (var ms = new MemoryStream())
             {
-                Assert.Throws<OpenXmlPackageException>(() =>
+                using (var createdPackage = Create(ms))
                 {
-                    using (var package = Open(stream, true))
-                    {
-                    }
-                });
+                    DuplicateMainPart(sourcePackage, createdPackage);
+                    await Assert.That(createdPackage.MainPart().RootElement).IsNotNull();
+                }
+
+                using (var createdPackage = Open(ms, false))
+                {
+                    await Assert.That(createdPackage.MainPart().RootElement).IsNotNull();
+                }
             }
         }
+    }
 
-        [Test]
-        [Arguments(true)]
-        [Arguments(false)]
-        public async Task DefaultWithFilePath(bool isEditable)
+    [Test]
+    public async Task DefaultStreamReadOnly()
+    {
+        using (var file = OpenFile(Path, FileAccess.Read))
+        using (var stream = file.Open())
         {
-            using (var file = OpenFile(Path, FileAccess.ReadWrite))
-            using (var package = Open(file.Path, isEditable))
+            await Assert.That(stream.CanWrite).IsFalse();
+
+            Assert.ThrowsExactly<OpenXmlPackageException>(() =>
+            {
+                using (var package = Open(stream, true))
+                {
+                }
+            });
+        }
+    }
+
+    [Test]
+    public void DefaultStreamWrite()
+    {
+        using (var file = OpenFile(Path, FileAccess.Write))
+        using (var stream = file.Open())
+        {
+            Assert.Throws<OpenXmlPackageException>(() =>
+            {
+                using (var package = Open(stream, true))
+                {
+                }
+            });
+        }
+    }
+
+    [Test]
+    [Arguments(true)]
+    [Arguments(false)]
+    public async Task DefaultWithFilePath(bool isEditable)
+    {
+        using (var file = OpenFile(Path, FileAccess.ReadWrite))
+        using (var package = Open(file.Path, isEditable))
+        {
+            await Assert.That(package).IsNotNull();
+        }
+    }
+
+    [Test]
+    [Arguments(FileAccess.Read)]
+    [Arguments(FileAccess.ReadWrite)]
+    public async Task OpenPackageWord(FileAccess access)
+    {
+        using (var file = OpenFile(Path, access))
+        {
+            using (var p = Package.Open(file.Path, FileMode.Open, access))
+            using (var package = Open(p))
             {
                 await Assert.That(package).IsNotNull();
             }
         }
+    }
 
-        [Test]
-        [Arguments(FileAccess.Read)]
-        [Arguments(FileAccess.ReadWrite)]
-        public async Task OpenPackageWord(FileAccess access)
+    [Test]
+    [Arguments(true, true)]
+    [Arguments(false, true)]
+    [Arguments(true, false)]
+    [Arguments(false, false)]
+    public async Task AutoSaveStream(bool edit, bool autosave)
+    {
+        using (var stream = OpenFile(Path, true))
         {
-            using (var file = OpenFile(Path, access))
-            {
-                using (var p = Package.Open(file.Path, FileMode.Open, access))
-                using (var package = Open(p))
-                {
-                    await Assert.That(package).IsNotNull();
-                }
-            }
-        }
+            string expected;
 
-        [Test]
-        [Arguments(true, true)]
-        [Arguments(false, true)]
-        [Arguments(true, false)]
-        [Arguments(false, false)]
-        public async Task AutoSaveStream(bool edit, bool autosave)
-        {
-            using (var stream = OpenFile(Path, true))
+            using (var package = stream.Open(edit, new()
+                   {
+                       AutoSave = autosave
+                   }))
             {
-                string expected;
+                expected = package.MainPart().RootElement.FirstChild?.InnerText;
+                package.MainPart().RootElement.FirstChild.Remove();
 
-                using (var package = stream.Open(edit, new OpenSettings
-                       {
-                           AutoSave = autosave
-                       }))
+                if (autosave && edit)
                 {
                     expected = package.MainPart().RootElement.FirstChild?.InnerText;
-                    package.MainPart().RootElement.FirstChild.Remove();
-
-                    if (autosave && edit)
-                    {
-                        expected = package.MainPart().RootElement.FirstChild?.InnerText;
-                    }
-                }
-
-                using (var package = stream.Open(false, new OpenSettings
-                       {
-                           AutoSave = false
-                       }))
-                {
-                    var actual = package.MainPart().RootElement.FirstChild?.InnerText;
-
-                    await Assert.That(actual).IsEqualTo(expected);
                 }
             }
-        }
 
-        [Test]
-        [Arguments(FileFormatVersions.Office2007, MarkupCompatibilityProcessMode.ProcessLoadedPartsOnly)]
-        [Arguments(FileFormatVersions.Office2007, MarkupCompatibilityProcessMode.ProcessAllParts)]
-        [Arguments(FileFormatVersions.Office2007, MarkupCompatibilityProcessMode.NoProcess)]
-        public async Task OpenMcPackage(FileFormatVersions format, MarkupCompatibilityProcessMode mcMode)
-        {
-            using (var file = OpenFile(Path, true))
+            using (var package = stream.Open(false, new()
+                   {
+                       AutoSave = false
+                   }))
             {
-                var settings = new OpenSettings
-                {
-                    MarkupCompatibilityProcessSettings = new MarkupCompatibilityProcessSettings(mcMode, format)
-                };
+                var actual = package.MainPart().RootElement.FirstChild?.InnerText;
 
-                using (var package = file.Open(true, settings))
-                {
-                    await Assert.That(package).IsNotNull();
-                }
+                await Assert.That(actual).IsEqualTo(expected);
             }
         }
+    }
 
-        [Test]
-        public async Task PartsShouldBeEncodedWithUTF8WithoutBOM()
+    [Test]
+    [Arguments(FileFormatVersions.Office2007, MarkupCompatibilityProcessMode.ProcessLoadedPartsOnly)]
+    [Arguments(FileFormatVersions.Office2007, MarkupCompatibilityProcessMode.ProcessAllParts)]
+    [Arguments(FileFormatVersions.Office2007, MarkupCompatibilityProcessMode.NoProcess)]
+    public async Task OpenMcPackage(FileFormatVersions format, MarkupCompatibilityProcessMode mcMode)
+    {
+        using (var file = OpenFile(Path, true))
         {
-            using (var ms = new MemoryStream())
+            var settings = new OpenSettings
             {
-                using (var package = Create(ms))
+                MarkupCompatibilityProcessSettings = new(mcMode, format)
+            };
+
+            using (var package = file.Open(true, settings))
+            {
+                await Assert.That(package).IsNotNull();
+            }
+        }
+    }
+
+    [Test]
+    public async Task PartsShouldBeEncodedWithUTF8WithoutBOM()
+    {
+        using (var ms = new MemoryStream())
+        {
+            using (var package = Create(ms))
+            {
+                AddMainPart(package);
+            }
+
+            using (var package = Open(ms, false))
+            {
+                var part = package.MainPart();
+
+                using (var stream = part.GetStream())
+                using (var msPart = new MemoryStream())
                 {
-                    AddMainPart(package);
-                }
+                    stream.CopyTo(msPart);
+                    var bytes = msPart.ToArray();
 
-                using (var package = Open(ms, false))
-                {
-                    var part = package.MainPart();
+                    await Assert.That(bytes).IsNotEmpty();
 
-                    using (var stream = part.GetStream())
-                    using (var msPart = new MemoryStream())
-                    {
-                        stream.CopyTo(msPart);
-                        var bytes = msPart.ToArray();
+                    var preamble = Encoding.UTF8.GetPreamble();
 
-                        await Assert.That(bytes).IsNotEmpty();
-
-                        var preamble = Encoding.UTF8.GetPreamble();
-
-                        await Assert.That(preamble.Where((b, i) => b == bytes[i])).IsEmpty();
-                    }
+                    await Assert.That(preamble.Where((b, i) => b == bytes[i])).IsEmpty();
                 }
             }
         }

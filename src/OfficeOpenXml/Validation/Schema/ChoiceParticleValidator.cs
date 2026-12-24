@@ -44,7 +44,7 @@ class ChoiceParticleValidator : CompositeParticleValidator
 
             childConstraint.ParticleValidator?.TryMatch(childMatchInfo, validationContext);
 
-            // if the _childMatchInfo.StartElement is changed, it means this method of this object is called more than once on the stack.
+            // if the childMatchInfo.StartElement is changed, it means this method of this object is called more than once on the stack.
             Debug.Assert(childMatchInfo.StartElement == next);
 
             switch (childMatchInfo.Match)

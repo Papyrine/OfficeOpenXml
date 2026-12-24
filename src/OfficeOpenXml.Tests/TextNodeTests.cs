@@ -62,7 +62,7 @@ public class TextNodeTests
             // Elements that aren't parsed are saved with the XML they were created from
             await Assert.That(paragraph.ChildElements.Count).IsEqualTo(2);
 
-            document.AddMainDocumentPart().Document = new Document(new Body(paragraph));
+            document.AddMainDocumentPart().Document = new(new Body(paragraph));
         }
 
         using (var document = WordprocessingDocument.Open(stream, false))

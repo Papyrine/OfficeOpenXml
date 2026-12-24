@@ -19,11 +19,11 @@ static class ExampleUtilities
 
         // Add a WorkbookPart to the document.
         var workbookpart = spreadsheetDocument.AddWorkbookPart();
-        workbookpart.Workbook = new Workbook();
+        workbookpart.Workbook = new();
 
         // Add a WorksheetPart to the WorkbookPart.
         var worksheetPart = workbookpart.AddNewPart<WorksheetPart>();
-        worksheetPart.Worksheet = new Worksheet(new SheetData());
+        worksheetPart.Worksheet = new(new SheetData());
 
         // Add Sheets to the Workbook.
         var sheets = spreadsheetDocument.WorkbookPart?.Workbook!.AppendChild(new Sheets());
@@ -84,8 +84,8 @@ static class ExampleUtilities
                     var cell = InsertCellInWorksheet(column, row, worksheetPart);
 
                     // Set the value of cell A1.
-                    cell.CellValue = new CellValue(index.ToString());
-                    cell.DataType = new EnumValue<CellValues>(CellValues.SharedString);
+                    cell.CellValue = new(index.ToString());
+                    cell.DataType = new(CellValues.SharedString);
 
                     if (worksheetPart.Worksheet == null)
                     {
@@ -150,7 +150,7 @@ static class ExampleUtilities
         // If the part does not contain a SharedStringTable, create one.
         if (shareStringPart is {SharedStringTable: null})
         {
-            shareStringPart.SharedStringTable = new SharedStringTable();
+            shareStringPart.SharedStringTable = new();
         }
 
         var i = 0;
@@ -195,7 +195,7 @@ static class ExampleUtilities
         {
             if (sheetData is null)
             {
-                sheetData = new SheetData();
+                sheetData = new();
                 worksheet.PrependChild(sheetData);
             }
 

@@ -1,48 +1,47 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-namespace OfficeOpenXml.Packaging
-{
-    /// <summary>
-    /// Defines StylesPart. The StylesPart served as the base class of StylesWithEffectsPart and StyleDefinitionsPart.
-    /// </summary>
-    public abstract partial class StylesPart : OpenXmlPart
-    {
-        Wordprocessing.Styles? _rootEle;
+namespace OfficeOpenXml.Packaging;
 
-        /// <inheritdoc/>
-        private protected override OpenXmlPartRootElement? InternalRootElement
+/// <summary>
+/// Defines StylesPart. The StylesPart served as the base class of StylesWithEffectsPart and StyleDefinitionsPart.
+/// </summary>
+public abstract partial class StylesPart : OpenXmlPart
+{
+    Wordprocessing.Styles? rootEle;
+
+    /// <inheritdoc/>
+    private protected override OpenXmlPartRootElement? InternalRootElement
+    {
+        get => rootEle;
+        set => rootEle = value as Wordprocessing.Styles;
+    }
+
+    /// <summary>
+    /// Gets the root element of this part. The DOM tree will be loaded on demand.
+    /// </summary>
+    internal override OpenXmlPartRootElement? PartRootElement => Styles;
+
+    /// <summary>
+    /// Gets or sets the root element of this part.
+    /// </summary>
+    public Wordprocessing.Styles? Styles
+    {
+        get
         {
-            get => _rootEle;
-            set => _rootEle = value as Wordprocessing.Styles;
+            if (rootEle is null)
+            {
+                LoadDomTree<Wordprocessing.Styles>();
+            }
+
+            return rootEle;
         }
 
-        /// <summary>
-        /// Gets the root element of this part. The DOM tree will be loaded on demand.
-        /// </summary>
-        internal override OpenXmlPartRootElement? PartRootElement => Styles;
-
-        /// <summary>
-        /// Gets or sets the root element of this part.
-        /// </summary>
-        public Wordprocessing.Styles? Styles
+        set
         {
-            get
-            {
-                if (_rootEle is null)
-                {
-                    LoadDomTree<Wordprocessing.Styles>();
-                }
+            ArgumentNullException.ThrowIfNull(value);
 
-                return _rootEle;
-            }
-
-            set
-            {
-                ArgumentNullException.ThrowIfNull(value);
-
-                SetDomTree(value);
-            }
+            SetDomTree(value);
         }
     }
 }

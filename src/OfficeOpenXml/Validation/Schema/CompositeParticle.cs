@@ -9,7 +9,7 @@ using OfficeOpenXml;
 [DebuggerDisplay("ParticleType={ParticleType}")]
 class CompositeParticle : ParticleConstraint
 {
-    IParticleValidator? _particleValidator;
+    IParticleValidator? particleValidator;
 
     /// <summary>
     /// Initializes a new instance of the CompositeParticle.
@@ -52,9 +52,9 @@ class CompositeParticle : ParticleConstraint
     {
         get
         {
-            _particleValidator ??= CreateParticleValidator();
+            particleValidator ??= CreateParticleValidator();
 
-            return _particleValidator;
+            return particleValidator;
         }
     }
 
@@ -105,25 +105,25 @@ class CompositeParticle : ParticleConstraint
 
     public struct Builder : IEnumerable<ParticleConstraint>
     {
-        readonly ParticleType _particleType;
-        readonly int _minOccurs;
-        readonly int _maxOccurs;
-        readonly bool _requireFilter;
-        readonly FileFormatVersions _version;
-        readonly bool _filterVersion;
+        readonly ParticleType particleType;
+        readonly int minOccurs;
+        readonly int maxOccurs;
+        readonly bool requireFilter;
+        readonly FileFormatVersions version;
+        readonly bool filterVersion;
 
-        List<ParticleConstraint>? _children;
+        List<ParticleConstraint>? children;
 
         public Builder(ParticleType particleType, int minOccurs, int maxOccurs, bool requireFilter = false, FileFormatVersions version = FileFormatVersions.Office2007, bool filterVersion = false)
         {
-            _particleType = particleType;
-            _minOccurs = minOccurs;
-            _maxOccurs = maxOccurs;
-            _requireFilter = requireFilter;
-            _version = version;
-            _filterVersion = filterVersion;
+            this.particleType = particleType;
+            this.minOccurs = minOccurs;
+            this.maxOccurs = maxOccurs;
+            this.requireFilter = requireFilter;
+            this.version = version;
+            this.filterVersion = filterVersion;
 
-            _children = null;
+            children = null;
         }
 
         public void Add(ParticleConstraint? constraint)
@@ -132,33 +132,33 @@ class CompositeParticle : ParticleConstraint
             {
                 return;
             }
-            else if (_children is null)
+            else if (children is null)
             {
-                _children = [];
+                children = [];
             }
-            else if (_filterVersion)
+            else if (filterVersion)
             {
-                for (var i = 0; i < _children.Count; i++)
+                for (var i = 0; i < children.Count; i++)
                 {
-                    var other = _children[i];
+                    var other = children[i];
 
                     if (Equals(other, constraint) && constraint.Version > other.Version)
                     {
-                        _children.RemoveAt(i);
+                        children.RemoveAt(i);
                         i--;
                     }
                 }
             }
 
-            _children.Add(constraint);
+            children.Add(constraint);
         }
 
-        public IEnumerator<ParticleConstraint> GetEnumerator() => _children?.GetEnumerator() ?? Enumerable.Empty<ParticleConstraint>().GetEnumerator();
+        public IEnumerator<ParticleConstraint> GetEnumerator() => children?.GetEnumerator() ?? Enumerable.Empty<ParticleConstraint>().GetEnumerator();
 
         IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
 
         public CompositeParticle Build()
-            => new CompositeParticle(_particleType, _minOccurs, _maxOccurs, _requireFilter, _version, _children?.ToArray());
+            => new(particleType, minOccurs, maxOccurs, requireFilter, version, children?.ToArray());
 
         public static implicit operator CompositeParticle(Builder builder)
             => builder.Build();
@@ -172,7 +172,7 @@ class CompositeParticle : ParticleConstraint
             {
                 return element1.Type == element2.Type;
             }
-            else if (_requireFilter && constraint1.ParticleType == ParticleType.Group && constraint2.ParticleType == ParticleType.Group)
+            else if (requireFilter && constraint1.ParticleType == ParticleType.Group && constraint2.ParticleType == ParticleType.Group)
             {
                 return true;
             }

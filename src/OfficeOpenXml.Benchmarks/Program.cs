@@ -8,39 +8,38 @@ using BenchmarkDotNet.Exporters.Json;
 using BenchmarkDotNet.Loggers;
 using BenchmarkDotNet.Running;
 
-namespace OfficeOpenXml.Benchmarks
+namespace OfficeOpenXml.Benchmarks;
+
+public static class Program
 {
-    public static class Program
+    public static void Main(string[] input)
     {
-        public static void Main(string[] input)
+        ArgumentNullException.ThrowIfNull(input);
+
+        var switcher = new BenchmarkSwitcher(typeof(Program).Assembly);
+        var config = new CustomConfig();
+
+        var args = input.Length == 0 ? ["--filter", "*"] : input;
+
+        switcher.Run(args, config);
+    }
+
+    class CustomConfig : ManualConfig
+    {
+        public CustomConfig()
         {
-            ArgumentNullException.ThrowIfNull(input);
+            // Diagnosers
+            AddDiagnoser(MemoryDiagnoser.Default);
 
-            var switcher = new BenchmarkSwitcher(typeof(Program).Assembly);
-            var config = new CustomConfig();
+            // Columns
+            AddColumnProvider(DefaultConfig.Instance.GetColumnProviders().ToArray());
 
-            var args = input.Length == 0 ? ["--filter", "*"] : input;
+            // Loggers
+            AddLogger(ConsoleLogger.Default);
 
-            switcher.Run(args, config);
-        }
-
-        class CustomConfig : ManualConfig
-        {
-            public CustomConfig()
-            {
-                // Diagnosers
-                AddDiagnoser(MemoryDiagnoser.Default);
-
-                // Columns
-                AddColumnProvider(DefaultConfig.Instance.GetColumnProviders().ToArray());
-
-                // Loggers
-                AddLogger(ConsoleLogger.Default);
-
-                // Exporters
-                AddExporter(JsonExporter.FullCompressed);
-                AddExporter(MarkdownExporter.GitHub);
-            }
+            // Exporters
+            AddExporter(JsonExporter.FullCompressed);
+            AddExporter(MarkdownExporter.GitHub);
         }
     }
 }

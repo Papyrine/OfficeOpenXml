@@ -10,9 +10,9 @@ namespace OfficeOpenXml.Features;
 [DebuggerTypeProxy(typeof(FeatureCollectionDebugView))]
 public class FeatureCollection : IFeatureCollection
 {
-    readonly IFeatureCollection? _defaults;
+    readonly IFeatureCollection? defaults;
 
-    FeatureContainer _container;
+    FeatureContainer container;
 
     /// <summary>
     /// Initializes a new instance of <see cref="FeatureCollection"/>.
@@ -26,7 +26,7 @@ public class FeatureCollection : IFeatureCollection
     /// </summary>
     /// <param name="initialCapacity">The initial number of elements that the collection can contain.</param>
     /// <exception cref="System.ArgumentOutOfRangeException"><paramref name="initialCapacity"/> is less than 0</exception>
-    public FeatureCollection(int initialCapacity) => _container = new FeatureContainer(initialCapacity);
+    public FeatureCollection(int initialCapacity) => container = new(initialCapacity);
 
     /// <summary>
     /// Initializes a new instance of <see cref="FeatureCollection"/> with the specified defaults.
@@ -35,12 +35,12 @@ public class FeatureCollection : IFeatureCollection
     /// <param name="isReadOnly">Marks the collection as readonly or not.</param>
     public FeatureCollection(IFeatureCollection defaults, bool isReadOnly = false)
     {
-        _defaults = defaults;
+        this.defaults = defaults;
         IsReadOnly = isReadOnly;
     }
 
     /// <inheritdoc/>
-    public virtual int Revision => _container.Revision + (_defaults?.Revision ?? 0);
+    public virtual int Revision => container.Revision + (defaults?.Revision ?? 0);
 
     /// <inheritdoc/>
     public bool IsReadOnly { get; }
@@ -48,13 +48,13 @@ public class FeatureCollection : IFeatureCollection
     /// <inheritdoc/>
     public TFeature? Get<TFeature>()
     {
-        if (_container.Get<TFeature>() is { } t)
+        if (container.Get<TFeature>() is { } t)
         {
             return t;
         }
-        else if (_defaults is not null)
+        else if (defaults is not null)
         {
-            return _defaults.Get<TFeature>();
+            return defaults.Get<TFeature>();
         }
 
         return default;
@@ -64,7 +64,7 @@ public class FeatureCollection : IFeatureCollection
     public void Set<TFeature>(TFeature? instance) => this[typeof(TFeature)] = instance;
 
     /// <inheritdoc/>
-    public IEnumerator<KeyValuePair<Type, object>> GetEnumerator() => CreateEnumerator(this, [], _container, _defaults);
+    public IEnumerator<KeyValuePair<Type, object>> GetEnumerator() => CreateEnumerator(this, [], container, defaults);
 
     int GetCount() => this.Count();
 
@@ -110,7 +110,7 @@ public class FeatureCollection : IFeatureCollection
     /// <inheritdoc/>
     public object? this[Type key]
     {
-        get => _container[key] ?? _defaults?[key];
+        get => container[key] ?? defaults?[key];
         set
         {
             if (IsReadOnly)
@@ -118,7 +118,7 @@ public class FeatureCollection : IFeatureCollection
                 throw new NotSupportedException();
             }
 
-            _container[key] = value;
+            container[key] = value;
         }
     }
 }

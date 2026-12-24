@@ -113,7 +113,7 @@ static class PackageUriHandlingExtensions
 
     sealed class MalformedUriHandlingPackage : DelegatingPackageFeature, IDisposable
     {
-        readonly Dictionary<Uri, RewrittenUriCollection?> _rewritten = [];
+        readonly Dictionary<Uri, RewrittenUriCollection?> rewritten = [];
 
         public override PackageCapabilities Capabilities => base.Capabilities | PackageCapabilities.MalformedUri;
 
@@ -129,7 +129,7 @@ static class PackageUriHandlingExtensions
         {
             var uriTarget = part.Uri;
 
-            if (_rewritten.ContainsKey(uriTarget))
+            if (rewritten.ContainsKey(uriTarget))
             {
                 return part;
             }
@@ -142,12 +142,12 @@ static class PackageUriHandlingExtensions
                 if (WalkRelationships(relationshipPart, known, isDisposing: false) is { } doc)
                 {
                     WriteStream(relationshipPart, doc);
-                    _rewritten[uriTarget] = known;
+                    rewritten[uriTarget] = known;
                     return part;
                 }
             }
 
-            _rewritten[uriTarget] = null;
+            rewritten[uriTarget] = null;
             return part;
         }
 
@@ -174,7 +174,7 @@ static class PackageUriHandlingExtensions
 
         public override void DeletePart(Uri uri)
         {
-            _rewritten.Remove(uri);
+            rewritten.Remove(uri);
             base.DeletePart(uri);
         }
 
@@ -193,7 +193,7 @@ static class PackageUriHandlingExtensions
                 return;
             }
 
-            foreach (var malformed in _rewritten)
+            foreach (var malformed in rewritten)
             {
                 if (malformed.Value is { } uris)
                 {
@@ -212,7 +212,7 @@ static class PackageUriHandlingExtensions
 
         internal void Filter(PackageRelationshipBuilder relationship)
         {
-            if (_rewritten.TryGetValue(relationship.PartUri, out var rewritten) && rewritten is not null && rewritten.TryGetValue(relationship.Id, out var known))
+            if (this.rewritten.TryGetValue(relationship.PartUri, out var rewritten) && rewritten is not null && rewritten.TryGetValue(relationship.Id, out var known))
             {
                 relationship.TargetUri = known;
             }

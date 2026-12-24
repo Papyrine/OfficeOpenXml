@@ -8,12 +8,12 @@ using OfficeOpenXml.Features;
 
 class TestFeatureCollection : IFeatureCollection
 {
-    readonly Dictionary<Type, object?> _types = [];
+    readonly Dictionary<Type, object?> types = [];
 
     public object? this[Type key]
     {
-        get => _types.TryGetValue(key, out var result) ? result : null;
-        set => _types[key] = value;
+        get => types.TryGetValue(key, out var result) ? result : null;
+        set => types[key] = value;
     }
 
     public bool IsReadOnly => false;
@@ -27,7 +27,7 @@ class TestFeatureCollection : IFeatureCollection
 
     public void Set<TFeature>(TFeature? instance) => this[typeof(TFeature)] = instance;
 
-    public IEnumerator<KeyValuePair<Type, object>> GetEnumerator() => _types.GetEnumerator();
+    public IEnumerator<KeyValuePair<Type, object>> GetEnumerator() => types.GetEnumerator();
 
     IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
 }

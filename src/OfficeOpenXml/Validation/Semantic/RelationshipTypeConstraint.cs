@@ -5,16 +5,16 @@ using OfficeOpenXml.Validation;
 
 class RelationshipTypeConstraint : SemanticConstraint
 {
-    readonly OpenXmlQualifiedName _attribute;
-    readonly string _type;
+    readonly OpenXmlQualifiedName attribute;
+    readonly string type;
 
     public RelationshipTypeConstraint(OpenXmlQualifiedName attribute, string type)
         : base(SemanticValidationLevel.Part)
     {
         Debug.Assert(!string.IsNullOrEmpty(type));
 
-        _attribute = attribute;
-        _type = type;
+        this.attribute = attribute;
+        this.type = type;
     }
 
     public override ValidationErrorInfo? ValidateCore(ValidationContext context)
@@ -33,7 +33,7 @@ class RelationshipTypeConstraint : SemanticConstraint
             return null;
         }
 
-        if (!TryFindAttribute(element, _attribute, out var attribute))
+        if (!TryFindAttribute(element, this.attribute, out var attribute))
         {
             return null;
         }
@@ -43,7 +43,7 @@ class RelationshipTypeConstraint : SemanticConstraint
             return null;
         }
 
-        var actualType = _type;
+        var actualType = type;
 
         if (current.Part is null)
         {
@@ -68,12 +68,12 @@ class RelationshipTypeConstraint : SemanticConstraint
             }
         }
 
-        if (actualType == _type)
+        if (actualType == type)
         {
             return null;
         }
 
-        return new ValidationErrorInfo
+        return new()
         {
             Id = "Sem_IncorrectRelationshipType",
             ErrorType = ValidationErrorType.Semantic,
@@ -82,7 +82,7 @@ class RelationshipTypeConstraint : SemanticConstraint
                 ValidationResources.Sem_IncorrectRelationshipType,
                 actualType,
                 attribute.Property.QName,
-                _type),
+                type),
         };
     }
 }

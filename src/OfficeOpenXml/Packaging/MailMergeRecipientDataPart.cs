@@ -3,104 +3,103 @@
 
 using OfficeOpenXml.Office.Word;
 
-namespace OfficeOpenXml.Packaging
+namespace OfficeOpenXml.Packaging;
+
+/// <summary>
+/// Defines MailMergeRecipientDataPart.
+/// </summary>
+public partial class MailMergeRecipientDataPart
 {
-    /// <summary>
-    /// Defines MailMergeRecipientDataPart.
-    /// </summary>
-    public partial class MailMergeRecipientDataPart
+    OpenXmlPartRootElement? rootEle;
+
+    /// <inheritdoc/>
+    private protected override OpenXmlPartRootElement? InternalRootElement
     {
-        OpenXmlPartRootElement? _rootEle;
+        get => rootEle;
+        set => rootEle = value;
+    }
 
-        /// <inheritdoc/>
-        private protected override OpenXmlPartRootElement? InternalRootElement
+    /// <inheritdoc/>
+    internal override OpenXmlPartRootElement? PartRootElement
+    {
+        get
         {
-            get => _rootEle;
-            set => _rootEle = value;
-        }
-
-        /// <inheritdoc/>
-        internal override OpenXmlPartRootElement? PartRootElement
-        {
-            get
+            if (Recipients is not null)
             {
-                if (Recipients is not null)
-                {
-                    return Recipients;
-                }
-                else
-                {
-                    return MailMergeRecipients;
-                }
+                return Recipients;
+            }
+            else
+            {
+                return MailMergeRecipients;
             }
         }
+    }
 
-        /// <summary>
-        /// Gets or sets the part's root element when the part's content type is MailMergeRecipientDataPartType.OpenXmlMailMergeRecipientData.
-        /// Setting this property will throw InvalidOperationException if the MailMergeRecipients property is not null.
-        /// </summary>
-        public Wordprocessing.Recipients? Recipients
+    /// <summary>
+    /// Gets or sets the part's root element when the part's content type is MailMergeRecipientDataPartType.OpenXmlMailMergeRecipientData.
+    /// Setting this property will throw InvalidOperationException if the MailMergeRecipients property is not null.
+    /// </summary>
+    public Wordprocessing.Recipients? Recipients
+    {
+        get
         {
-            get
-            {
-                TryLoadRootElement();
-                return _rootEle as Wordprocessing.Recipients;
-            }
-
-            set
-            {
-                ArgumentNullException.ThrowIfNull(value);
-
-                if (MailMergeRecipients is not null)
-                {
-                    throw new InvalidOperationException(SR.Format(ExceptionMessages.PropertyMutualExclusive, "Recipients", "MailMergeRecipients"));
-                }
-
-                SetDomTree(value);
-            }
+            TryLoadRootElement();
+            return rootEle as Wordprocessing.Recipients;
         }
 
-        /// <summary>
-        /// Gets or sets the part's root element when the part's content type is MailMergeRecipientDataPartType.MsWordMailMergeRecipientData.
-        /// Setting this property will throw InvalidOperationException if the Recipients property is not null.
-        /// </summary>
-        public MailMergeRecipients? MailMergeRecipients
+        set
         {
-            get
+            ArgumentNullException.ThrowIfNull(value);
+
+            if (MailMergeRecipients is not null)
             {
-                TryLoadRootElement();
-                return _rootEle as MailMergeRecipients;
+                throw new InvalidOperationException(SR.Format(ExceptionMessages.PropertyMutualExclusive, "Recipients", "MailMergeRecipients"));
             }
 
-            set
-            {
-                ArgumentNullException.ThrowIfNull(value);
+            SetDomTree(value);
+        }
+    }
 
-                if (Recipients is not null)
-                {
-                    throw new InvalidOperationException(SR.Format(ExceptionMessages.PropertyMutualExclusive, "MailMergeRecipients", "Recipients"));
-                }
-
-                SetDomTree(value);
-            }
+    /// <summary>
+    /// Gets or sets the part's root element when the part's content type is MailMergeRecipientDataPartType.MsWordMailMergeRecipientData.
+    /// Setting this property will throw InvalidOperationException if the Recipients property is not null.
+    /// </summary>
+    public MailMergeRecipients? MailMergeRecipients
+    {
+        get
+        {
+            TryLoadRootElement();
+            return rootEle as MailMergeRecipients;
         }
 
-        void TryLoadRootElement()
+        set
         {
-            if (_rootEle is null)
-            {
-                try
-                {
-                    LoadDomTree<Wordprocessing.Recipients>();
-                }
-                catch (InvalidDataException)
-                {
-                }
+            ArgumentNullException.ThrowIfNull(value);
 
-                if (_rootEle is null)
-                {
-                    LoadDomTree<MailMergeRecipients>();
-                }
+            if (Recipients is not null)
+            {
+                throw new InvalidOperationException(SR.Format(ExceptionMessages.PropertyMutualExclusive, "MailMergeRecipients", "Recipients"));
+            }
+
+            SetDomTree(value);
+        }
+    }
+
+    void TryLoadRootElement()
+    {
+        if (rootEle is null)
+        {
+            try
+            {
+                LoadDomTree<Wordprocessing.Recipients>();
+            }
+            catch (InvalidDataException)
+            {
+            }
+
+            if (rootEle is null)
+            {
+                LoadDomTree<MailMergeRecipients>();
             }
         }
     }

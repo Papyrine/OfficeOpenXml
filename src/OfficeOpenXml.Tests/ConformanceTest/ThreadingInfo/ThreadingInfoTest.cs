@@ -3,37 +3,36 @@
 
 using OfficeOpenXml.Tests.ChartTrackingRefBasedClass;
 
-namespace OfficeOpenXml.Tests.ThreadingInfo
+namespace OfficeOpenXml.Tests.ThreadingInfo;
+
+public class ThreadingInfoTest
 {
-    public class ThreadingInfoTest
+    [Test]
+    public async Task ThreadingInfo01EditElement()
     {
-        [Test]
-        public async Task ThreadingInfo01EditElement()
+        using (var stream = new MemoryStream())
         {
-            using (var stream = new MemoryStream())
-            {
-                GeneratedDocument.CreatePackage(stream);
+            GeneratedDocument.CreatePackage(stream);
 
-                var testEntities = new TestEntities(stream);
-                testEntities.EditElements(stream);
-                await testEntities.VerifyElements(stream);
-            }
+            var testEntities = new TestEntities(stream);
+            testEntities.EditElements(stream);
+            await testEntities.VerifyElements(stream);
         }
+    }
 
-        [Test]
-        public async Task ThreadingInfo03DeleteAddElement()
+    [Test]
+    public async Task ThreadingInfo03DeleteAddElement()
+    {
+        using (var stream = new MemoryStream())
         {
-            using (var stream = new MemoryStream())
-            {
-                GeneratedDocument.CreatePackage(stream);
+            GeneratedDocument.CreatePackage(stream);
 
-                var testEntities = new TestEntities(stream);
-                testEntities.DeleteElements(stream);
-                await testEntities.VerifyDeleteElements(stream);
+            var testEntities = new TestEntities(stream);
+            testEntities.DeleteElements(stream);
+            await testEntities.VerifyDeleteElements(stream);
 
-                testEntities.AddElements(stream);
-                await testEntities.VerifyAddElements(stream);
-            }
+            testEntities.AddElements(stream);
+            await testEntities.VerifyAddElements(stream);
         }
     }
 }

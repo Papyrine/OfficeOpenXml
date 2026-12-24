@@ -4,31 +4,30 @@
 using BenchmarkDotNet.Attributes;
 using OfficeOpenXml.Drawing;
 
-namespace OfficeOpenXml.Benchmarks
-{
-    public class OpenXmlElementDescendantsTests
-    {
-        [GlobalSetup]
-        public void Setup()
-        {
-            var textBody = new TextBody();
-            for (var i = 0; i < 1000; i++)
-            {
-                var paragraph = new Paragraph();
-                for (var j = 0; j < 1000; j++)
-                {
-                    paragraph.AppendChild(new Run());
-                }
+namespace OfficeOpenXml.Benchmarks;
 
-                textBody.AppendChild(paragraph);
+public class OpenXmlElementDescendantsTests
+{
+    [GlobalSetup]
+    public void Setup()
+    {
+        var textBody = new TextBody();
+        for (var i = 0; i < 1000; i++)
+        {
+            var paragraph = new Paragraph();
+            for (var j = 0; j < 1000; j++)
+            {
+                paragraph.AppendChild(new Run());
             }
 
-            _element = textBody;
+            textBody.AppendChild(paragraph);
         }
 
-        [Benchmark]
-        public List<OpenXmlElement> Descendants() => _element.Descendants().ToList();
-
-        OpenXmlElement _element;
+        element = textBody;
     }
+
+    [Benchmark]
+    public List<OpenXmlElement> Descendants() => element.Descendants().ToList();
+
+    OpenXmlElement element;
 }

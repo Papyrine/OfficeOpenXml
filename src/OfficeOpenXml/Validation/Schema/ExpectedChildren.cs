@@ -9,8 +9,8 @@ using OfficeOpenXml.Validation;
 /// </summary>
 class ExpectedChildren
 {
-    List<OpenXmlSchemaType>? _elements;
-    List<string>? _xsdanyNamespaces;
+    List<OpenXmlSchemaType>? elements;
+    List<string>? xsdanyNamespaces;
 
     /// <summary>
     /// Add a known element of the child.
@@ -19,9 +19,9 @@ class ExpectedChildren
     public void Add(OpenXmlSchemaType type)
     {
         // No lock, not safe for multi-thread
-        _elements ??= [];
+        elements ??= [];
 
-        _elements.Add(type);
+        elements.Add(type);
     }
 
     /// <summary>
@@ -31,9 +31,9 @@ class ExpectedChildren
     public void Add(string namesapceForXsdany)
     {
         // No lock, not safe for multi-thread
-        _xsdanyNamespaces ??= [];
+        xsdanyNamespaces ??= [];
 
-        _xsdanyNamespaces.Add(namesapceForXsdany);
+        xsdanyNamespaces.Add(namesapceForXsdany);
     }
 
     /// <summary>
@@ -42,27 +42,27 @@ class ExpectedChildren
     /// <param name="expectedChildren"></param>
     internal void Add(ExpectedChildren expectedChildren)
     {
-        if (expectedChildren._elements is not null &&
-            expectedChildren._elements.Count > 0)
+        if (expectedChildren.elements is not null &&
+            expectedChildren.elements.Count > 0)
         {
             // No lock, not safe for multi-thread
-            _elements ??= [];
+            elements ??= [];
 
-            foreach (var id in expectedChildren._elements)
+            foreach (var id in expectedChildren.elements)
             {
-                _elements.Add(id);
+                elements.Add(id);
             }
         }
 
-        if (expectedChildren._xsdanyNamespaces is not null &&
-            expectedChildren._xsdanyNamespaces.Count > 0)
+        if (expectedChildren.xsdanyNamespaces is not null &&
+            expectedChildren.xsdanyNamespaces.Count > 0)
         {
             // No lock, not safe for multi-thread
-            _xsdanyNamespaces ??= [];
+            xsdanyNamespaces ??= [];
 
-            foreach (var ns in expectedChildren._xsdanyNamespaces)
+            foreach (var ns in expectedChildren.xsdanyNamespaces)
             {
-                _xsdanyNamespaces.Add(ns);
+                xsdanyNamespaces.Add(ns);
             }
         }
     }
@@ -75,14 +75,14 @@ class ExpectedChildren
         get
         {
             var count = 0;
-            if (_elements is not null)
+            if (elements is not null)
             {
-                count = _elements.Count;
+                count = elements.Count;
             }
 
-            if (_xsdanyNamespaces is not null)
+            if (xsdanyNamespaces is not null)
             {
-                count += _xsdanyNamespaces.Count;
+                count += xsdanyNamespaces.Count;
             }
 
             return count;
@@ -97,17 +97,17 @@ class ExpectedChildren
     [System.Diagnostics.CodeAnalysis.SuppressMessage("Maintainability", "CA1508:Avoid dead conditional code", Justification = "Needs refactoring")]
     internal string GetExpectedChildrenMessage(OpenXmlElement parent)
     {
-        if (_elements is not null || _xsdanyNamespaces is not null)
+        if (elements is not null || xsdanyNamespaces is not null)
         {
-            Debug.Assert((_elements is not null && _elements.Count > 0) || (_xsdanyNamespaces is not null && _xsdanyNamespaces.Count > 0));
+            Debug.Assert((elements is not null && elements.Count > 0) || (xsdanyNamespaces is not null && xsdanyNamespaces.Count > 0));
 
             var childrenNames = new List<string>();
 
-            if (_elements is not null)
+            if (elements is not null)
             {
                 foreach (var child in parent.Metadata.Children.Elements)
                 {
-                    if (_elements.Contains(child.Type))
+                    if (elements.Contains(child.Type))
                     {
                         // <namespace:localname>, use InvariantCulture
                         childrenNames.Add(SR.Format(ValidationResources.Fmt_ElementName, child.Type.Name.Namespace.Uri, child.Type.Name.Name));
@@ -115,9 +115,9 @@ class ExpectedChildren
                 }
             }
 
-            if (_xsdanyNamespaces is not null)
+            if (xsdanyNamespaces is not null)
             {
-                foreach (var namespaceForXsdany in _xsdanyNamespaces)
+                foreach (var namespaceForXsdany in xsdanyNamespaces)
                 {
                     childrenNames.Add(SR.Format(ValidationResources.Fmt_AnyElementInNamespace, namespaceForXsdany));
                 }
@@ -131,8 +131,8 @@ class ExpectedChildren
 
     internal void Clear()
     {
-        _elements?.Clear();
+        elements?.Clear();
 
-        _xsdanyNamespaces?.Clear();
+        xsdanyNamespaces?.Clear();
     }
 }

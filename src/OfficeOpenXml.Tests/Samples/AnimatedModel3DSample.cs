@@ -96,8 +96,8 @@ public static class AnimatedModel3DSample
 
                 aExtension.SetAttributes(
                     [
-                        new OpenXmlAttribute("cx", string.Empty, "4158691"),
-                        new OpenXmlAttribute("cy", string.Empty, "3460830"),
+                        new("cx", string.Empty, "4158691"),
+                        new("cy", string.Empty, "3460830"),
                     ]);
 
                 // Create a clone of a:ext for am3d:spPr

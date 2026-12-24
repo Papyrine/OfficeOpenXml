@@ -8,20 +8,20 @@ using OfficeOpenXml.Validation;
 /// </summary>
 class IndexReferenceConstraint : SemanticConstraint
 {
-    readonly OpenXmlQualifiedName _attribute;
-    readonly string _refPartType;
-    readonly OpenXmlQualifiedName? _refElementParent;
-    readonly OpenXmlQualifiedName _refElement;
-    readonly int _indexBase;
+    readonly OpenXmlQualifiedName attribute;
+    readonly string refPartType;
+    readonly OpenXmlQualifiedName? refElementParent;
+    readonly OpenXmlQualifiedName refElement;
+    readonly int indexBase;
 
     public IndexReferenceConstraint(OpenXmlQualifiedName attribute, string referencedPart, OpenXmlQualifiedName? referencedElementParent, OpenXmlQualifiedName referencedElement, string referencedElementName, int indexBase)
         : base(SemanticValidationLevel.Package)
     {
-        _attribute = attribute;
-        _refPartType = referencedPart;
-        _refElement = referencedElement;
-        _refElementParent = referencedElementParent;
-        _indexBase = indexBase;
+        this.attribute = attribute;
+        refPartType = referencedPart;
+        refElement = referencedElement;
+        refElementParent = referencedElementParent;
+        this.indexBase = indexBase;
     }
 
     public override SemanticValidationLevel StateScope => SemanticValidationLevel.Part;
@@ -35,7 +35,7 @@ class IndexReferenceConstraint : SemanticConstraint
             return null;
         }
 
-        if (!TryFindAttribute(element, _attribute, out var attribute))
+        if (!TryFindAttribute(element, this.attribute, out var attribute))
         {
             return null;
         }
@@ -53,12 +53,12 @@ class IndexReferenceConstraint : SemanticConstraint
 
         var result = GetRefElementCount(context);
 
-        if (index < result.Item + _indexBase)
+        if (index < result.Item + indexBase)
         {
             return null;
         }
 
-        return new ValidationErrorInfo
+        return new()
         {
             Id = "Sem_MissingIndexedElement",
             ErrorType = ValidationErrorType.Semantic,
@@ -67,20 +67,20 @@ class IndexReferenceConstraint : SemanticConstraint
             RelatedNode = null,
             Description = SR.Format(
                 ValidationResources.Sem_MissingIndexedElement,
-                _refElement, element.LocalName,
-                _attribute,
-                result.Part is null ? _refPartType : result.Part.PackagePart.Uri.ToString(),
+                refElement, element.LocalName,
+                this.attribute,
+                result.Part is null ? refPartType : result.Part.PackagePart.Uri.ToString(),
                 index),
         };
     }
 
     PartHolder<int> GetRefElementCount(ValidationContext context)
     {
-        var part = GetReferencedPart(context, _refPartType);
+        var part = GetReferencedPart(context, refPartType);
 
         if (part?.RootElement is null)
         {
-            return new PartHolder<int>(0, null);
+            return new(0, null);
         }
 
         var result = context.State.GetOrCreate(new { part, constraint = this }, static (key, context) =>
@@ -89,8 +89,8 @@ class IndexReferenceConstraint : SemanticConstraint
 
             foreach (var element in key.part.RootElement.Descendants(context.FileFormat, TraversalOptions.SelectAlternateContent))
             {
-                if (key.constraint._refElement.Equals(element.QName) &&
-                    (!key.constraint._refElementParent.HasValue || key.constraint._refElementParent.Value.Equals(element.Parent?.QName)))
+                if (key.constraint.refElement.Equals(element.QName) &&
+                    (!key.constraint.refElementParent.HasValue || key.constraint.refElementParent.Value.Equals(element.Parent?.QName)))
                 {
                     count++;
                 }
@@ -99,6 +99,6 @@ class IndexReferenceConstraint : SemanticConstraint
             return count;
         });
 
-        return new PartHolder<int>(result, part);
+        return new(result, part);
     }
 }

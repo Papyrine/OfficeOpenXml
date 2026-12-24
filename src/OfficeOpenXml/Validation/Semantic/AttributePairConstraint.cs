@@ -8,18 +8,18 @@ using OfficeOpenXml.Validation;
 /// </summary>
 class AttributePairConstraint : SemanticConstraint
 {
-    readonly string _attribute1LocalName;
-    readonly string _attribute1Namespace;
-    readonly string _attribute2LocalName;
-    readonly string _attribute2Namespace;
+    readonly string attribute1LocalName;
+    readonly string attribute1Namespace;
+    readonly string attribute2LocalName;
+    readonly string attribute2Namespace;
 
     public AttributePairConstraint(string attribute1Namespace, string attribute1LocalName, string attribute2Namespace, string attribute2LocalName)
         : base(SemanticValidationLevel.Element)
     {
-        _attribute1Namespace = attribute1Namespace;
-        _attribute1LocalName = attribute1LocalName;
-        _attribute2Namespace = attribute2Namespace;
-        _attribute2LocalName = attribute2LocalName;
+        this.attribute1Namespace = attribute1Namespace;
+        this.attribute1LocalName = attribute1LocalName;
+        this.attribute2Namespace = attribute2Namespace;
+        this.attribute2LocalName = attribute2LocalName;
     }
 
     public override ValidationErrorInfo? ValidateCore(ValidationContext context)
@@ -31,15 +31,15 @@ class AttributePairConstraint : SemanticConstraint
             return null;
         }
 
-        var attribute1Exist = element.GetAttributeValueEx(_attribute1LocalName, _attribute1Namespace) is not null;
-        var attribute2Exist = element.GetAttributeValueEx(_attribute2LocalName, _attribute2Namespace) is not null;
+        var attribute1Exist = element.GetAttributeValueEx(attribute1LocalName, attribute1Namespace) is not null;
+        var attribute2Exist = element.GetAttributeValueEx(attribute2LocalName, attribute2Namespace) is not null;
 
         if (!(attribute1Exist ^ attribute2Exist))
         {
             return null;
         }
 
-        return new ValidationErrorInfo
+        return new()
         {
             Id = string.Empty,
             ErrorType = ValidationErrorType.Semantic,

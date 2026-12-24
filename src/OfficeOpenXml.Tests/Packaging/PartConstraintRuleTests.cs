@@ -10,65 +10,64 @@ using OfficeOpenXml.Features;
 using OfficeOpenXml.Packaging;
 using OfficeOpenXml.Packaging.Tests;
 
-namespace OfficeOpenXml.Tests
+namespace OfficeOpenXml.Tests;
+
+public class PartConstraintRuleTests
 {
-    public class PartConstraintRuleTests
+    static readonly HashSet<Type> abstractOpenXmlParts =
+    [
+        typeof(OpenXmlPart),
+        typeof(ExtendedPart),
+        typeof(StylesPart),
+        typeof(CustomUIPart),
+    ];
+
+    /// <summary>
+    /// The content type, relationship type, target and allowed children of every part.
+    /// </summary>
+    [Test]
+    public async Task PartConstraints()
     {
-        static readonly HashSet<Type> _abstractOpenXmlParts =
-        [
-            typeof(OpenXmlPart),
-            typeof(ExtendedPart),
-            typeof(StylesPart),
-            typeof(CustomUIPart),
-        ];
+        var result = GetParts()
+            .Select(InitializePart)
+            .Select(t =>
+            {
+                var targets = t.Features.GetRequired<ITargetFeature>();
 
-        /// <summary>
-        /// The content type, relationship type, target and allowed children of every part.
-        /// </summary>
-        [Test]
-        public async Task PartConstraints()
-        {
-            var result = GetParts()
-                .Select(InitializePart)
-                .Select(t =>
+                return new
                 {
-                    var targets = t.Features.GetRequired<ITargetFeature>();
+                    Name = t.GetType().FullName,
+                    ContentType = t.IsContentTypeFixed ? t.ContentType : null,
+                    IsContentTypeFixed = t.IsContentTypeFixed,
+                    RelationshipType = t.RelationshipType,
+                    TargetFileExtension = targets.Extension,
+                    TargetName = targets.Name,
+                    TargetPath = targets.Path,
+                    Parts = t.Features.GetRequired<IPartConstraintFeature>().Rules,
+                };
+            })
+            .OrderBy(d => d.Name, StringComparer.Ordinal);
 
-                    return new
-                    {
-                        Name = t.GetType().FullName,
-                        ContentType = t.IsContentTypeFixed ? t.ContentType : null,
-                        IsContentTypeFixed = t.IsContentTypeFixed,
-                        RelationshipType = t.RelationshipType,
-                        TargetFileExtension = targets.Extension,
-                        TargetName = targets.Name,
-                        TargetPath = targets.Path,
-                        Parts = t.Features.GetRequired<IPartConstraintFeature>().Rules,
-                    };
-                })
-                .OrderBy(d => d.Name, StringComparer.Ordinal);
+        await Verify(TestUtility.Serialize(result), "json");
+    }
 
-            await Verify(TestUtility.Serialize(result), "json");
-        }
+    static IEnumerable<Type> GetParts() => typeof(SpreadsheetDocument)
+        .GetTypeInfo()
+        .Assembly
+        .GetTypes()
+        .Where(t => !t.IsAbstract)
+        .Where(typeof(OpenXmlPart).IsAssignableFrom)
+        .Where(a => !abstractOpenXmlParts.Contains(a));
 
-        static IEnumerable<Type> GetParts() => typeof(SpreadsheetDocument)
-            .GetTypeInfo()
-            .Assembly
-            .GetTypes()
-            .Where(t => !t.IsAbstract)
-            .Where(typeof(OpenXmlPart).IsAssignableFrom)
-            .Where(a => !_abstractOpenXmlParts.Contains(a));
+    static OpenXmlPart InitializePart(Type type)
+    {
+        var part = (OpenXmlPart)Activator.CreateInstance(type, true)!;
 
-        static OpenXmlPart InitializePart(Type type)
-        {
-            var part = (OpenXmlPart)Activator.CreateInstance(type, true)!;
+        var appType = Substitute.For<IApplicationTypeFeature>();
+        appType.Type.Returns(ApplicationType.None);
 
-            var appType = Substitute.For<IApplicationTypeFeature>();
-            appType.Type.Returns(ApplicationType.None);
+        part!.Features.Set(appType);
 
-            part!.Features.Set(appType);
-
-            return part;
-        }
+        return part;
     }
 }

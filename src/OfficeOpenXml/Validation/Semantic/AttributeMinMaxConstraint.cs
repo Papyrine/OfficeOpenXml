@@ -9,18 +9,18 @@ using OfficeOpenXml.Validation;
 /// </summary>
 class AttributeMinMaxConstraint : SemanticConstraint
 {
-    readonly string _minAttributeLocalName;
-    readonly string _minAttributeNamesapce;
-    readonly string _maxAttributeLocalName;
-    readonly string _maxAttributeNamesapce;
+    readonly string minAttributeLocalName;
+    readonly string minAttributeNamesapce;
+    readonly string maxAttributeLocalName;
+    readonly string maxAttributeNamesapce;
 
     public AttributeMinMaxConstraint(string minAttributeNamespace, string minAttributeLocalName, string maxAttributeNamespace, string maxAttributeLocalName)
         : base(SemanticValidationLevel.Element) // TODO: add error message for this class
     {
-        _minAttributeNamesapce = minAttributeNamespace;
-        _minAttributeLocalName = minAttributeLocalName;
-        _maxAttributeNamesapce = maxAttributeNamespace;
-        _maxAttributeLocalName = maxAttributeLocalName;
+        minAttributeNamesapce = minAttributeNamespace;
+        this.minAttributeLocalName = minAttributeLocalName;
+        maxAttributeNamesapce = maxAttributeNamespace;
+        this.maxAttributeLocalName = maxAttributeLocalName;
     }
 
     public override ValidationErrorInfo? ValidateCore(ValidationContext context)
@@ -32,7 +32,7 @@ class AttributeMinMaxConstraint : SemanticConstraint
             return null;
         }
 
-        var minAttributeValue = element.GetAttributeValueEx(_minAttributeLocalName, _minAttributeNamesapce);
+        var minAttributeValue = element.GetAttributeValueEx(minAttributeLocalName, minAttributeNamesapce);
 
         // If value cannot be converted into double, that means attribute type is not correct.
         // That's the job of schema validation, semantic validation will do nothing to avoid throw duplicated error.
@@ -41,7 +41,7 @@ class AttributeMinMaxConstraint : SemanticConstraint
             return null;
         }
 
-        var maxAttributeValue = element.GetAttributeValueEx(_maxAttributeLocalName, _maxAttributeNamesapce);
+        var maxAttributeValue = element.GetAttributeValueEx(maxAttributeLocalName, maxAttributeNamesapce);
 
         // If value cannot be converted into double, that means attribute type is not correct.
         // That's the job of schema validation, semantic validation will do nothing to avoid throw duplicated error.
@@ -58,7 +58,7 @@ class AttributeMinMaxConstraint : SemanticConstraint
         var errorId = string.Empty; // TODO: add error id
         var errorMessage = string.Empty; // TODO: add error message
 
-        return new ValidationErrorInfo
+        return new()
         {
             Id = errorId,
             ErrorType = ValidationErrorType.Semantic,

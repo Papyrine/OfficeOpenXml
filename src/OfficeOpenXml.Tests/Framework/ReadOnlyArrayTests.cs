@@ -3,20 +3,19 @@
 
 #nullable enable
 
-namespace OfficeOpenXml.Framework.Tests
+namespace OfficeOpenXml.Framework.Tests;
+
+public class ReadOnlyArrayTests
 {
-    public class ReadOnlyArrayTests
+    [Test]
+    public async Task DefaultDoesntThrow()
     {
-        [Test]
-        public async Task DefaultDoesntThrow()
-        {
-            var array = default(ReadOnlyArray<object>);
+        var array = default(ReadOnlyArray<object>);
 
-            await Assert.That(array.IsNull).IsTrue();
-            await Assert.That(array.Length).IsEqualTo(0);
-            await Assert.That(array.Any()).IsFalse();
+        await Assert.That(array.IsNull).IsTrue();
+        await Assert.That(array.Length).IsEqualTo(0);
+        await Assert.That(array.Any()).IsFalse();
 
-            await Assert.That(array.GetEnumerator().MoveNext()).IsFalse();
-        }
+        await Assert.That(array.GetEnumerator().MoveNext()).IsFalse();
     }
 }

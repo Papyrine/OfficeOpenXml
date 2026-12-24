@@ -7,7 +7,7 @@ using OfficeOpenXml.Packaging;
 
 sealed class OpenXmlPackageValidationResult
 {
-    string? _message;
+    string? message;
 
     /// <summary>
     /// Gets or sets the message string of the event.
@@ -16,17 +16,17 @@ sealed class OpenXmlPackageValidationResult
     {
         get
         {
-            if (_message is null && MessageId is not null)
+            if (message is null && MessageId is not null)
             {
                 return ExceptionMessages.ResourceManager.GetString(MessageId, CultureInfo.CurrentCulture) ?? string.Empty;
             }
             else
             {
-                return _message ?? string.Empty;
+                return message ?? string.Empty;
             }
         }
 
-        set => _message = value;
+        set => message = value;
     }
 
     /// <summary>

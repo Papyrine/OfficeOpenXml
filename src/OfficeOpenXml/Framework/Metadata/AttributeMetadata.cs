@@ -21,7 +21,7 @@ abstract class AttributeMetadata
     public class Builder<TSimpleType> : ValidatorBuilder, IMetadataBuilder<AttributeMetadata>
         where TSimpleType : OpenXmlSimpleType, new()
     {
-        static readonly IValidator _defaultValidator = GetDefaultValidator();
+        static readonly IValidator defaultValidator = GetDefaultValidator();
 
         public Builder(in OpenXmlQualifiedName qname, string propertyName)
         {
@@ -44,7 +44,7 @@ abstract class AttributeMetadata
 
         AttributeMetadata IMetadataBuilder<AttributeMetadata>.Build()
         {
-            AddValidator(_defaultValidator);
+            AddValidator(defaultValidator);
 
             return new AttributeInfo(QName, PropertyName, GetValidators());
         }

@@ -3,250 +3,249 @@
 
 using System.Xml.Linq;
 
-namespace OfficeOpenXml.Tests
+namespace OfficeOpenXml.Tests;
+
+public static class OpenXmlElementExtensions
 {
-    public static class OpenXmlElementExtensions
+    /// <summary> Set event handler on pass-in element's OpenXmlElementContext.</summary>
+    /// <param name="e">current element</param>
+    /// <param name="handler">event handler to be hooked on</param>
+    /// <returns>current element with event handlers hooked</returns>
+    public static OpenXmlElement SetEventHandler(this OpenXmlElement e, Func<OpenXmlElement, OpenXmlElement> attachHandlerTo)
     {
-        /// <summary> Set event handler on pass-in element's OpenXmlElementContext.</summary>
-        /// <param name="e">current element</param>
-        /// <param name="handler">event handler to be hooked on</param>
-        /// <returns>current element with event handlers hooked</returns>
-        public static OpenXmlElement SetEventHandler(this OpenXmlElement e, Func<OpenXmlElement, OpenXmlElement> attachHandlerTo)
+        if (e is null)
         {
-            if (e is null)
-            {
-                return e;
-            }
-
-            return attachHandlerTo(e);
+            return e;
         }
 
-        /// <summary>
-        /// Get PartRootElement of current element
-        /// </summary>
-        /// <param name="element">current element</param>
-        /// <returns>Part root element of current element, null if root element is not of OpenXmlPartRootElement.</returns>
-        public static OpenXmlPartRootElement PartRootElement(this OpenXmlElement element)
+        return attachHandlerTo(e);
+    }
+
+    /// <summary>
+    /// Get PartRootElement of current element
+    /// </summary>
+    /// <param name="element">current element</param>
+    /// <returns>Part root element of current element, null if root element is not of OpenXmlPartRootElement.</returns>
+    public static OpenXmlPartRootElement PartRootElement(this OpenXmlElement element)
+    {
+        ArgumentNullException.ThrowIfNull(element);
+
+        if (element is OpenXmlPartRootElement)
         {
-            ArgumentNullException.ThrowIfNull(element);
-
-            if (element is OpenXmlPartRootElement)
-            {
-                return element as OpenXmlPartRootElement;
-            }
-
-            return element.Ancestors<OpenXmlPartRootElement>().FirstOrDefault();
+            return element as OpenXmlPartRootElement;
         }
 
-        /// <summary>
-        /// Get index of specified element in the ChildElement of parent element.
-        /// </summary>
-        /// <param name="element">element in question</param>
-        /// <returns>index of pass-in element, 0 for root/orphan element</returns>
-        public static int Index(this OpenXmlElement element)
+        return element.Ancestors<OpenXmlPartRootElement>().FirstOrDefault();
+    }
+
+    /// <summary>
+    /// Get index of specified element in the ChildElement of parent element.
+    /// </summary>
+    /// <param name="element">element in question</param>
+    /// <returns>index of pass-in element, 0 for root/orphan element</returns>
+    public static int Index(this OpenXmlElement element)
+    {
+        ArgumentNullException.ThrowIfNull(element);
+
+        // root/orphan element itself
+        if (element.Parent is null)
         {
-            ArgumentNullException.ThrowIfNull(element);
-
-            // root/orphan element itself
-            if (element.Parent is null)
-            {
-                return 0;
-            }
-
-            return element.Parent.ChildElements.TakeWhile(c => element != c).Count();
+            return 0;
         }
 
-        /// <summary>
-        /// Get path to specified element.
-        /// </summary>
-        /// <param name="element">element in question</param>
-        /// <returns>path to specified element</returns>
-        public static string Path(this OpenXmlElement element)
+        return element.Parent.ChildElements.TakeWhile(c => element != c).Count();
+    }
+
+    /// <summary>
+    /// Get path to specified element.
+    /// </summary>
+    /// <param name="element">element in question</param>
+    /// <returns>path to specified element</returns>
+    public static string Path(this OpenXmlElement element)
+    {
+        ArgumentNullException.ThrowIfNull(element);
+
+        var path = string.Format(@"/{0}@{1}", element.LocalName, element.Index());
+
+        return element.Ancestors().Aggregate(path, (s, a) => string.Format(@"/{0}@{1}", a.LocalName, a.Index()) + s);
+    }
+
+    /// <summary>
+    /// Get name of element in <w:p> fashion.
+    /// </summary>
+    /// <param name="element">element in question</param>
+    /// <returns>name of element in <w:p> format</returns>
+    public static string GetFullName(this OpenXmlElement element)
+    {
+        ArgumentNullException.ThrowIfNull(element);
+
+        if (string.IsNullOrEmpty(element.Prefix))
         {
-            ArgumentNullException.ThrowIfNull(element);
-
-            var path = string.Format(@"/{0}@{1}", element.LocalName, element.Index());
-
-            return element.Ancestors().Aggregate(path, (s, a) => string.Format(@"/{0}@{1}", a.LocalName, a.Index()) + s);
+            return element.LocalName;
         }
 
-        /// <summary>
-        /// Get name of element in <w:p> fashion.
-        /// </summary>
-        /// <param name="element">element in question</param>
-        /// <returns>name of element in <w:p> format</returns>
-        public static string GetFullName(this OpenXmlElement element)
+        return string.Format("{0}:{1}", element.Prefix, element.LocalName);
+    }
+
+    /// <summary>
+    /// Retrieve built-in OpenXmlAttributes of the type of pass-in OpenXmlElement
+    /// </summary>
+    /// <param name="e">OpenXmlElement or derived classes that has properties with SchemaAttrAttribute</param>
+    /// <returns>IEnumerable<OpenXmlAttribute> for fixed attributes of type of pass-in OpenXmlElement</returns>
+    public static IEnumerable<OpenXmlAttribute> GetFixedAttributes(this OpenXmlElement e)
+    {
+        if (e is null)
         {
-            ArgumentNullException.ThrowIfNull(element);
-
-            if (string.IsNullOrEmpty(element.Prefix))
-            {
-                return element.LocalName;
-            }
-
-            return string.Format("{0}:{1}", element.Prefix, element.LocalName);
+            yield break;
         }
 
-        /// <summary>
-        /// Retrieve built-in OpenXmlAttributes of the type of pass-in OpenXmlElement
-        /// </summary>
-        /// <param name="e">OpenXmlElement or derived classes that has properties with SchemaAttrAttribute</param>
-        /// <returns>IEnumerable<OpenXmlAttribute> for fixed attributes of type of pass-in OpenXmlElement</returns>
-        public static IEnumerable<OpenXmlAttribute> GetFixedAttributes(this OpenXmlElement e)
+        foreach (var attribute in e.ParsedState.Attributes)
         {
-            if (e is null)
-            {
-                yield break;
-            }
+            var qname = attribute.Property.QName;
+            var prefix = e.Features.GetNamespaceResolver().LookupPrefix(qname.Namespace.Uri) ?? string.Empty;
 
-            foreach (var attribute in e.ParsedState.Attributes)
-            {
-                var qname = attribute.Property.QName;
-                var prefix = e.Features.GetNamespaceResolver().LookupPrefix(qname.Namespace.Uri) ?? string.Empty;
+            yield return new(qname, prefix, attribute.Value?.InnerText);
+        }
+    }
 
-                yield return new OpenXmlAttribute(qname, prefix, attribute.Value?.InnerText);
-            }
+    /// <summary>
+    /// Get XName of pass-in OpenXmlElement.
+    /// </summary>
+    /// <param name="element">element in question</param>
+    /// <returns>XName of pass-in OpenXmlElement</returns>
+    public static XName GetXName(this OpenXmlElement element)
+    {
+        ArgumentNullException.ThrowIfNull(element);
+
+        XNamespace xns = element.NamespaceUri;
+        return xns + element.LocalName;
+    }
+
+    /// <summary>
+    /// Convert an OpenXmlElement to an XElement using its OuterXml
+    /// </summary>
+    /// <param name="element">OpenXml element to be converted</param>
+    /// <returns>XElement for specified OpenXmlElement</returns>
+    public static XElement ToXElement(this OpenXmlElement element)
+    {
+        ArgumentNullException.ThrowIfNull(element);
+
+        return XElement.Parse(element.OuterXml);
+    }
+
+    public static OpenXmlElement SetIgnorable(this OpenXmlElement element, string prefix)
+    {
+        ArgumentNullException.ThrowIfNull(element);
+
+        var mc = element.MCAttributes;
+        mc ??= new();
+
+        if (mc.Ignorable is null)
+        {
+            mc.Ignorable = prefix;
+        }
+        else
+        {
+            mc.Ignorable = string.Join(" ", [mc.Ignorable, prefix]);
         }
 
-        /// <summary>
-        /// Get XName of pass-in OpenXmlElement.
-        /// </summary>
-        /// <param name="element">element in question</param>
-        /// <returns>XName of pass-in OpenXmlElement</returns>
-        public static XName GetXName(this OpenXmlElement element)
-        {
-            ArgumentNullException.ThrowIfNull(element);
+        element.MCAttributes = mc;
+        return element;
+    }
 
-            XNamespace xns = element.NamespaceUri;
-            return xns + element.LocalName;
+    public static OpenXmlElement SetMustUnderstand(this OpenXmlElement element, string prefix)
+    {
+        ArgumentNullException.ThrowIfNull(element);
+
+        var mc = element.MCAttributes;
+        mc ??= new();
+
+        if (mc.MustUnderstand is null)
+        {
+            mc.MustUnderstand = prefix;
+        }
+        else
+        {
+            mc.MustUnderstand = string.Join(" ", [mc.MustUnderstand, prefix]);
         }
 
-        /// <summary>
-        /// Convert an OpenXmlElement to an XElement using its OuterXml
-        /// </summary>
-        /// <param name="element">OpenXml element to be converted</param>
-        /// <returns>XElement for specified OpenXmlElement</returns>
-        public static XElement ToXElement(this OpenXmlElement element)
-        {
-            ArgumentNullException.ThrowIfNull(element);
+        element.MCAttributes = mc;
+        return element;
+    }
 
-            return XElement.Parse(element.OuterXml);
+    public static OpenXmlElement SetPreserveAttributes(this OpenXmlElement element, string qualified)
+    {
+        ArgumentNullException.ThrowIfNull(element);
+
+        var mc = element.MCAttributes;
+        mc ??= new();
+
+        if (mc.PreserveAttributes is null)
+        {
+            mc.PreserveAttributes = qualified;
+        }
+        else
+        {
+            mc.PreserveAttributes = string.Join(" ", [mc.PreserveAttributes, qualified]);
         }
 
-        public static OpenXmlElement SetIgnorable(this OpenXmlElement element, string prefix)
+        element.MCAttributes = mc;
+        return element;
+    }
+
+    public static OpenXmlElement SetPreserveElements(this OpenXmlElement element, string qualified)
+    {
+        ArgumentNullException.ThrowIfNull(element);
+
+        var mc = element.MCAttributes;
+        mc ??= new();
+
+        if (mc.PreserveElements is null)
         {
-            ArgumentNullException.ThrowIfNull(element);
-
-            var mc = element.MCAttributes;
-            mc ??= new MarkupCompatibilityAttributes();
-
-            if (mc.Ignorable is null)
-            {
-                mc.Ignorable = prefix;
-            }
-            else
-            {
-                mc.Ignorable = string.Join(" ", [mc.Ignorable, prefix]);
-            }
-
-            element.MCAttributes = mc;
-            return element;
+            mc.PreserveElements = qualified;
+        }
+        else
+        {
+            mc.PreserveElements = string.Join(" ", [mc.PreserveElements, qualified]);
         }
 
-        public static OpenXmlElement SetMustUnderstand(this OpenXmlElement element, string prefix)
+        element.MCAttributes = mc;
+        return element;
+    }
+
+    public static OpenXmlElement SetProcessContent(this OpenXmlElement element, string qualified)
+    {
+        ArgumentNullException.ThrowIfNull(element);
+
+        var mc = element.MCAttributes;
+        mc ??= new();
+
+        if (mc.ProcessContent is null)
         {
-            ArgumentNullException.ThrowIfNull(element);
-
-            var mc = element.MCAttributes;
-            mc ??= new MarkupCompatibilityAttributes();
-
-            if (mc.MustUnderstand is null)
-            {
-                mc.MustUnderstand = prefix;
-            }
-            else
-            {
-                mc.MustUnderstand = string.Join(" ", [mc.MustUnderstand, prefix]);
-            }
-
-            element.MCAttributes = mc;
-            return element;
+            mc.ProcessContent = qualified;
+        }
+        else
+        {
+            mc.ProcessContent = string.Join(" ", [mc.ProcessContent, qualified]);
         }
 
-        public static OpenXmlElement SetPreserveAttributes(this OpenXmlElement element, string qualified)
+        element.MCAttributes = mc;
+        return element;
+    }
+
+    public static AlternateContentChoice SetRequires(this AlternateContentChoice choice, string prefix)
+    {
+        ArgumentNullException.ThrowIfNull(choice);
+
+        if (choice.Requires is null)
         {
-            ArgumentNullException.ThrowIfNull(element);
-
-            var mc = element.MCAttributes;
-            mc ??= new MarkupCompatibilityAttributes();
-
-            if (mc.PreserveAttributes is null)
-            {
-                mc.PreserveAttributes = qualified;
-            }
-            else
-            {
-                mc.PreserveAttributes = string.Join(" ", [mc.PreserveAttributes, qualified]);
-            }
-
-            element.MCAttributes = mc;
-            return element;
+            choice.Requires = prefix;
+        }
+        else
+        {
+            choice.Requires = string.Join(" ", [choice.Requires, prefix]);
         }
 
-        public static OpenXmlElement SetPreserveElements(this OpenXmlElement element, string qualified)
-        {
-            ArgumentNullException.ThrowIfNull(element);
-
-            var mc = element.MCAttributes;
-            mc ??= new MarkupCompatibilityAttributes();
-
-            if (mc.PreserveElements is null)
-            {
-                mc.PreserveElements = qualified;
-            }
-            else
-            {
-                mc.PreserveElements = string.Join(" ", [mc.PreserveElements, qualified]);
-            }
-
-            element.MCAttributes = mc;
-            return element;
-        }
-
-        public static OpenXmlElement SetProcessContent(this OpenXmlElement element, string qualified)
-        {
-            ArgumentNullException.ThrowIfNull(element);
-
-            var mc = element.MCAttributes;
-            mc ??= new MarkupCompatibilityAttributes();
-
-            if (mc.ProcessContent is null)
-            {
-                mc.ProcessContent = qualified;
-            }
-            else
-            {
-                mc.ProcessContent = string.Join(" ", [mc.ProcessContent, qualified]);
-            }
-
-            element.MCAttributes = mc;
-            return element;
-        }
-
-        public static AlternateContentChoice SetRequires(this AlternateContentChoice choice, string prefix)
-        {
-            ArgumentNullException.ThrowIfNull(choice);
-
-            if (choice.Requires is null)
-            {
-                choice.Requires = prefix;
-            }
-            else
-            {
-                choice.Requires = string.Join(" ", [choice.Requires, prefix]);
-            }
-
-            return choice;
-        }
+        return choice;
     }
 }

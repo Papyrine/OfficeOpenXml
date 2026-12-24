@@ -132,7 +132,7 @@ public static class SvgStronglyTypedSample
         var offsetX = (slideCx / 2) - (extentSize / 2);
         var offsetY = (slideCy / 2) - (extentSize / 2);
 
-        return new Presentation.ShapeProperties(
+        return new(
             new Drawing.Transform2D(
                 new Drawing.Offset
                 {

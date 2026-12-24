@@ -5,17 +5,17 @@ using OfficeOpenXml.Validation;
 
 class UnionValidator : IValidator
 {
-    readonly ReadOnlyArray<IValidator> _others;
+    readonly ReadOnlyArray<IValidator> others;
 
     public UnionValidator(ReadOnlyArray<IValidator> others, byte id)
     {
-        _others = others;
+        this.others = others;
         Id = id;
     }
 
     public byte Id { get; }
 
-    public IEnumerable<IValidator> Validators => _others;
+    public IEnumerable<IValidator> Validators => others;
 
     public void Validate(ValidationContext context)
     {
@@ -30,7 +30,7 @@ class UnionValidator : IValidator
 
         using (context.Stack.Push(_ => errorRaised = true))
         {
-            foreach (var other in _others)
+            foreach (var other in others)
             {
                 other.Validate(context);
 

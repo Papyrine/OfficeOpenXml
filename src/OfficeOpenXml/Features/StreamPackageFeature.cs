@@ -9,10 +9,10 @@ using OfficeOpenXml.Packaging;
 
 class StreamPackageFeature : PackageFeatureBase, IDisposable, IPackageStreamFeature
 {
-    Package _package;
-    Stream _stream;
-    bool _disposedValue;
-    bool _isOwned;
+    Package package;
+    Stream stream;
+    bool disposedValue;
+    bool isOwned;
 
     public StreamPackageFeature(Stream stream, PackageOpenMode openMode, bool isOwned = false)
     {
@@ -29,7 +29,7 @@ class StreamPackageFeature : PackageFeatureBase, IDisposable, IPackageStreamFeat
         }
 
         // Ensure the stream we're operating on is readonly if that is the requested mode
-        _stream = openMode == PackageOpenMode.Read && stream.CanWrite ? new ReadOnlyStream(stream) : stream;
+        this.stream = openMode == PackageOpenMode.Read && stream.CanWrite ? new ReadOnlyStream(stream) : stream;
 
         var initialMode = openMode switch
         {
@@ -49,17 +49,17 @@ class StreamPackageFeature : PackageFeatureBase, IDisposable, IPackageStreamFeat
         }
         catch when (isOwned)
         {
-            if (_stream is not null && OpenXmlPackage.IsEncryptedOfficeFile(_stream))
+            if (this.stream is not null && OpenXmlPackage.IsEncryptedOfficeFile(this.stream))
             {
-                _stream.Dispose();
+                this.stream.Dispose();
                 throw new OpenXmlPackageException(ExceptionMessages.EncryptedPackageNotSupported);
             }
 
-            _stream?.Dispose();
+            this.stream?.Dispose();
             throw;
         }
 
-        _isOwned = isOwned;
+        this.isOwned = isOwned;
     }
 
     protected FileAccess Access { get; }
@@ -68,60 +68,60 @@ class StreamPackageFeature : PackageFeatureBase, IDisposable, IPackageStreamFeat
 
     public Stream Stream
     {
-        get => _stream;
+        get => stream;
         set
         {
             if (SetStream(value))
             {
                 // Once we set a new stream, it will be owned by the package
-                _isOwned = true;
+                isOwned = true;
 
                 Reload();
             }
         }
     }
 
-    [MemberNotNull(nameof(_stream))]
+    [MemberNotNull(nameof(stream))]
     bool SetStream(Stream stream)
     {
-        if (ReferenceEquals(_stream, stream))
+        if (ReferenceEquals(this.stream, stream))
         {
             return false;
         }
 
         DisposeStreamIfOwned();
 
-        _stream = stream;
+        this.stream = stream;
         return true;
     }
 
     protected void DisposeStreamIfOwned()
     {
-        if (_isOwned && _stream is not null)
+        if (isOwned && stream is not null)
         {
-            _stream.Dispose();
-            _stream = null!;
+            stream.Dispose();
+            stream = null!;
         }
     }
 
     protected virtual Stream GetStream(FileMode mode, FileAccess access) => Stream;
 
-    [MemberNotNull(nameof(_package))]
+    [MemberNotNull(nameof(package))]
     void InitializePackage(FileMode? mode = default, FileAccess? access = default)
     {
         mode ??= Mode;
         access ??= Access;
 
-        _package?.Close();
+        package?.Close();
 
-        if (_stream is null || Mode != mode || Access != access)
+        if (stream is null || Mode != mode || Access != access)
         {
             SetStream(GetStream(mode.Value, access.Value));
         }
 
         try
         {
-            _package = Package.Open(_stream, mode.Value, access.Value);
+            package = Package.Open(stream, mode.Value, access.Value);
         }
         catch (ArgumentException ex)
         {
@@ -129,7 +129,7 @@ class StreamPackageFeature : PackageFeatureBase, IDisposable, IPackageStreamFeat
         }
     }
 
-    protected override Package Package => _package;
+    protected override Package Package => package;
 
     public override PackageCapabilities Capabilities => base.Capabilities | PackageCapabilities.Reload;
 
@@ -141,19 +141,19 @@ class StreamPackageFeature : PackageFeatureBase, IDisposable, IPackageStreamFeat
 
     protected virtual void Dispose(bool disposing)
     {
-        if (!_disposedValue)
+        if (!disposedValue)
         {
             if (disposing)
             {
-                _package.Close();
+                package.Close();
 
-                if (_isOwned)
+                if (isOwned)
                 {
-                    _stream.Dispose();
+                    stream.Dispose();
                 }
             }
 
-            _disposedValue = true;
+            disposedValue = true;
         }
     }
 

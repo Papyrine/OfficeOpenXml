@@ -3,88 +3,87 @@
 
 #nullable disable
 
-namespace OfficeOpenXml.Generator.Schematron
+namespace OfficeOpenXml.Generator.Schematron;
+
+/// <summary>
+/// Syntax tree node
+/// </summary>
+public class SyntaxTreeNode
 {
-    /// <summary>
-    /// Syntax tree node
-    /// </summary>
-    public class SyntaxTreeNode
+    readonly List<SyntaxTreeNode> children = [];
+
+    public SyntaxTreeNode Parent { get; set; }
+
+    public string Text { get; set; }
+
+    public int Weight { get; set; }
+
+    public SyntaxTreeNode()
     {
-        readonly List<SyntaxTreeNode> _children = [];
+        Weight = 0;
+    }
 
-        public SyntaxTreeNode Parent { get; set; }
+    public SyntaxTreeNode AppendChild(string text) => AppendChild(new SyntaxTreeNode
+    {
+        Text = text
+    });
 
-        public string Text { get; set; }
+    public SyntaxTreeNode ReplaceChild(SyntaxTreeNode oldNode, SyntaxTreeNode newNode)
+    {
+        var index = children.IndexOf(oldNode);
+        children.Insert(index, newNode);
+        newNode.Parent = this;
+        children.Remove(oldNode);
 
-        public int Weight { get; set; }
+        return newNode;
+    }
 
-        public SyntaxTreeNode()
+    public IEnumerable<SyntaxTreeNode> AppendChildren(IEnumerable<SyntaxTreeNode> nodes)
+    {
+        foreach (var node in nodes)
         {
-            Weight = 0;
+            AppendChild(node);
         }
 
-        public SyntaxTreeNode AppendChild(string text) => AppendChild(new SyntaxTreeNode
-        {
-            Text = text
-        });
+        return nodes;
+    }
 
-        public SyntaxTreeNode ReplaceChild(SyntaxTreeNode oldNode, SyntaxTreeNode newNode)
-        {
-            var index = _children.IndexOf(oldNode);
-            _children.Insert(index, newNode);
-            newNode.Parent = this;
-            _children.Remove(oldNode);
+    public IEnumerable<SyntaxTreeNode> RemoveAll()
+    {
+        var result = new SyntaxTreeNode[children.Count];
 
-            return newNode;
+        foreach (var child in children)
+        {
+            child.Parent = null;
         }
 
-        public IEnumerable<SyntaxTreeNode> AppendChildren(IEnumerable<SyntaxTreeNode> nodes)
+        children.CopyTo(result);
+        children.Clear();
+
+        return result;
+    }
+
+    public SyntaxTreeNode AppendChild(SyntaxTreeNode node)
+    {
+        children.Add(node);
+        node.Parent = this;
+        return node;
+    }
+
+    public SyntaxTreeNode RemoveChild(SyntaxTreeNode node)
+    {
+        children.Remove(node);
+        node.Parent = null;
+        return node;
+    }
+
+    public IEnumerable<SyntaxTreeNode> Children
+    {
+        get
         {
-            foreach (var node in nodes)
+            foreach (var node in children)
             {
-                AppendChild(node);
-            }
-
-            return nodes;
-        }
-
-        public IEnumerable<SyntaxTreeNode> RemoveAll()
-        {
-            var result = new SyntaxTreeNode[_children.Count];
-
-            foreach (var child in _children)
-            {
-                child.Parent = null;
-            }
-
-            _children.CopyTo(result);
-            _children.Clear();
-
-            return result;
-        }
-
-        public SyntaxTreeNode AppendChild(SyntaxTreeNode node)
-        {
-            _children.Add(node);
-            node.Parent = this;
-            return node;
-        }
-
-        public SyntaxTreeNode RemoveChild(SyntaxTreeNode node)
-        {
-            _children.Remove(node);
-            node.Parent = null;
-            return node;
-        }
-
-        public IEnumerable<SyntaxTreeNode> Children
-        {
-            get
-            {
-                foreach (var node in _children)
-                {
-                    yield return node;
-                }
+                yield return node;
             }
         }
     }

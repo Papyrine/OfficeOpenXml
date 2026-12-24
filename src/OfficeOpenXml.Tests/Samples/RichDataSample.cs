@@ -1,7 +1,6 @@
 // Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using OfficeOpenXml;
 using OfficeOpenXml.Office2019.Excel.RichData;
 using OfficeOpenXml.Office2019.Excel.RichData2;
 using OfficeOpenXml.Office2021.Excel.RichDataWebImage;
@@ -60,11 +59,11 @@ public static class RichDataSample
         var rdRichValueWebImagePart = workbookPart.RdRichValueWebImagePart ?? workbookPart.AddNewPart<RdRichValueWebImagePart>();
 
         // Add the HyperlinkRelationship for RdRichValueWebImagePart
-        var hyperLinkRel1 = rdRichValueWebImagePart.AddHyperlinkRelationship(new Uri("https://www.bing.com/images/search?form=xlimg&amp;q=seattle"), true);
-        var hyperLinkRel2 = rdRichValueWebImagePart.AddHyperlinkRelationship(new Uri("https://www.bing.com/th?id=AMMS_348b88a346e44ffe38a8fd278b585309&amp;qlt=95"), true);
+        var hyperLinkRel1 = rdRichValueWebImagePart.AddHyperlinkRelationship(new("https://www.bing.com/images/search?form=xlimg&amp;q=seattle"), true);
+        var hyperLinkRel2 = rdRichValueWebImagePart.AddHyperlinkRelationship(new("https://www.bing.com/th?id=AMMS_348b88a346e44ffe38a8fd278b585309&amp;qlt=95"), true);
 
         // add the elements for the RdRichValueWebImagePart
-        workbookPart.RdRichValueWebImagePart.WebImagesSupportingRichData = new WebImagesSupportingRichData();
+        workbookPart.RdRichValueWebImagePart.WebImagesSupportingRichData = new();
         workbookPart.RdRichValueWebImagePart.WebImagesSupportingRichData.AddNamespaceDeclaration("r", "http://schemas.openxmlformats.org/officeDocument/2006/relationships");
         var webImageSupportingRichData = workbookPart.RdRichValueWebImagePart.WebImagesSupportingRichData.AppendChild(new WebImageSupportingRichData());
         webImageSupportingRichData.AppendChild(new AddressWebImageSupportingRichDataRelationship
@@ -82,7 +81,7 @@ public static class RichDataSample
         // Add the RdRichValuePart
         var rdRichValuePart = workbookPart.AddNewPart<RdRichValuePart>();
 
-        rdRichValuePart.RichValueData = new RichValueData(
+        rdRichValuePart.RichValueData = new(
             new RichValue(
                 new Value("536870912"),
                 new Value("Seattle"),
@@ -219,7 +218,7 @@ public static class RichDataSample
     {
         // Add the RdRichValueStructurePart
         var rdRichValueStructurePart = workbookPart.AddNewPart<RdRichValueStructurePart>();
-        rdRichValueStructurePart.RichValueStructures = new RichValueStructures(
+        rdRichValueStructurePart.RichValueStructures = new(
             new RichValueStructure(
                 new Key
                 {
@@ -468,7 +467,7 @@ public static class RichDataSample
     {
         var rdArrayPart = workbookPart.AddNewPart<RdArrayPart>();
 
-        rdArrayPart.ArrayData = new ArrayData(
+        rdArrayPart.ArrayData = new(
             new OfficeOpenXml.Office2019.Excel.RichData2.Array(
                 new ArrayValue("7")
                 {
@@ -494,12 +493,12 @@ public static class RichDataSample
     {
         var richStylesPart = workbookPart.AddNewPart<RichStylesPart>();
 
-        richStylesPart.RichStylesheet ??= new RichStylesheet();
+        richStylesPart.RichStylesheet ??= new();
 
         richStylesPart.RichStylesheet.AddNamespaceDeclaration("mc", "http://schemas.openxmlformats.org/markup-compatibility/2006");
         richStylesPart.RichStylesheet.AddNamespaceDeclaration("x", "http://schemas.openxmlformats.org/spreadsheetml/2006/main");
 
-        richStylesPart.RichStylesheet = new RichStylesheet(
+        richStylesPart.RichStylesheet = new(
             new Dxfs(
                 new DifferentialFormat(
                     new NumberingFormat
@@ -575,7 +574,7 @@ public static class RichDataSample
     {
         var rdSupportingPropertyBagStructurePart = workbookPart.AddNewPart<RdSupportingPropertyBagStructurePart>();
 
-        rdSupportingPropertyBagStructurePart.SupportingPropertyBagStructures = new SupportingPropertyBagStructures(
+        rdSupportingPropertyBagStructurePart.SupportingPropertyBagStructures = new(
                 new SupportingPropertyBagStructure(
                     new SupportingPropertyBagKey
                     {
@@ -761,7 +760,7 @@ public static class RichDataSample
         var rdSupportingPropertyBagPart = workbookPart.AddNewPart<RdSupportingPropertyBagPart>();
 
         rdSupportingPropertyBagPart.SupportingPropertyBags =
-            new SupportingPropertyBags(
+            new(
                 new SupportingPropertyBagArrayData(
                     new SupportingPropertyBagArray(
                         new SupportingPropertyBagArrayValue("%EntityServiceId")
@@ -1015,7 +1014,7 @@ public static class RichDataSample
         var rdRichValueTypesPart = workbookPart.AddNewPart<RdRichValueTypesPart>();
 
         rdRichValueTypesPart.RichValueTypesInfo =
-            new RichValueTypesInfo(
+            new(
                 new RichValueGlobalType(
                     new RichValueTypeKeyFlags(
                         new RichValueTypeReservedKey(
@@ -1524,7 +1523,7 @@ public static class RichDataSample
         if (!spreadsheetDocument.WorkbookPart.GetPartsOfType<SharedStringTablePart>().Any())
         {
             var shareStringPart = spreadsheetDocument.WorkbookPart.AddNewPart<SharedStringTablePart>();
-            shareStringPart.SharedStringTable = new SharedStringTable();
+            shareStringPart.SharedStringTable = new();
         }
 
         var worksheet = spreadsheetDocument.WorkbookPart.WorksheetParts.First().Worksheet;
@@ -1551,7 +1550,7 @@ public static class RichDataSample
                         })
                     {
                         RowIndex = 1,
-                        Spans = new ListValue<StringValue>(stringValues),
+                        Spans = new(stringValues),
                         DyDescent = .25
                     });
             }
@@ -1568,7 +1567,7 @@ public static class RichDataSample
                                 })
                         {
                             RowIndex = 1,
-                            Spans = new ListValue<StringValue>(stringValues),
+                            Spans = new(stringValues),
                             DyDescent = .25
                         }));
             }
@@ -1583,7 +1582,7 @@ public static class RichDataSample
         }
 
         workbookPart.CellMetadataPart.Metadata =
-            new Metadata(
+            new(
                 new MetadataTypes(
                     new MetadataType
                     {

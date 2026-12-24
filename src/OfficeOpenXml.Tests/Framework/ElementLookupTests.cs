@@ -8,123 +8,122 @@ using OfficeOpenXml.Features;
 using OfficeOpenXml.Packaging;
 using static TestUtility;
 
-namespace OfficeOpenXml.Framework.Tests
+namespace OfficeOpenXml.Framework.Tests;
+
+public class ElementLookupTests
 {
-    public class ElementLookupTests
+    /// <summary>
+    /// Every element, with the children it can have.
+    /// </summary>
+    [Test]
+    public async Task BuiltInOpenXmlElements() =>
+        await Verify(Serialize(GetBuiltIn()), "json");
+
+    [Test]
+    public async Task VerifyTypedRootsCanBeCreatedWord()
     {
-        /// <summary>
-        /// Every element, with the children it can have.
-        /// </summary>
-        [Test]
-        public async Task BuiltInOpenXmlElements() =>
-            await Verify(Serialize(GetBuiltIn()), "json");
+        // Arrange
+        using var word = WordprocessingDocument.Create(new MemoryStream(), WordprocessingDocumentType.Document);
+        using var excel = SpreadsheetDocument.Create(new MemoryStream(), SpreadsheetDocumentType.Workbook);
+        using var ppt = PresentationDocument.Create(new MemoryStream(), PresentationDocumentType.Presentation);
 
-        [Test]
-        public async Task VerifyTypedRootsCanBeCreatedWord()
+        var feature = new CompositeRootElementFeature(word, excel, ppt);
+        var allTypedParts = typeof(WordprocessingDocument).Assembly
+            .GetTypes()
+            .Where(t => !t.IsAbstract && typeof(OpenXmlPartRootElement).IsAssignableFrom(t))
+            .ToList();
+
+        await Assert.That(allTypedParts.Count).IsEqualTo(103);
+
+        // Act/Assert
+        foreach (var rootType in allTypedParts)
         {
-            // Arrange
-            using var word = WordprocessingDocument.Create(new MemoryStream(), WordprocessingDocumentType.Document);
-            using var excel = SpreadsheetDocument.Create(new MemoryStream(), SpreadsheetDocumentType.Workbook);
-            using var ppt = PresentationDocument.Create(new MemoryStream(), PresentationDocumentType.Presentation);
-
-            var feature = new CompositeRootElementFeature(word, excel, ppt);
-            var allTypedParts = typeof(WordprocessingDocument).Assembly
-                .GetTypes()
-                .Where(t => !t.IsAbstract && typeof(OpenXmlPartRootElement).IsAssignableFrom(t))
-                .ToList();
-
-            await Assert.That(allTypedParts.Count).IsEqualTo(103);
-
-            // Act/Assert
-            foreach (var rootType in allTypedParts)
-            {
 #nullable disable
-                var root = ((OpenXmlElement)Activator.CreateInstance(rootType))!;
+            var root = ((OpenXmlElement)Activator.CreateInstance(rootType))!;
 #nullable enable
-                await Assert.That(feature.TryCreate(root.QName, out var created)).IsTrue();
-                await Assert.That(created!.GetType()).IsEqualTo(rootType);
-            }
+            await Assert.That(feature.TryCreate(root.QName, out var created)).IsTrue();
+            await Assert.That(created!.GetType()).IsEqualTo(rootType);
         }
+    }
 
-        static readonly Type[] TypesFromFramework =
-        [
-            typeof(OpenXmlPartRootElement),
-            typeof(AlternateContent),
-            typeof(AlternateContentChoice),
-            typeof(AlternateContentFallback),
-            typeof(OpenXmlMiscNode),
-            typeof(OpenXmlUnknownElement),
-        ];
+    static readonly Type[] TypesFromFramework =
+    [
+        typeof(OpenXmlPartRootElement),
+        typeof(AlternateContent),
+        typeof(AlternateContentChoice),
+        typeof(AlternateContentFallback),
+        typeof(OpenXmlMiscNode),
+        typeof(OpenXmlUnknownElement),
+    ];
 
-        static IEnumerable<LookupData> GetBuiltIn() => typeof(SpreadsheetDocument).GetTypeInfo().Assembly.GetTypes()
-                .Where(t => !t.GetTypeInfo().IsAbstract && typeof(OpenXmlElement).GetTypeInfo().IsAssignableFrom(t))
-                .Concat(TypesFromFramework)
-                .Distinct()
-                .OrderBy(type => type.FullName, StringComparer.Ordinal)
-                .Select(type => new LookupData(type));
+    static IEnumerable<LookupData> GetBuiltIn() => typeof(SpreadsheetDocument).GetTypeInfo().Assembly.GetTypes()
+            .Where(t => !t.GetTypeInfo().IsAbstract && typeof(OpenXmlElement).GetTypeInfo().IsAssignableFrom(t))
+            .Concat(TypesFromFramework)
+            .Distinct()
+            .OrderBy(type => type.FullName, StringComparer.Ordinal)
+            .Select(type => new LookupData(type));
 
-        sealed class CompositeRootElementFeature : IRootElementFeature
+    sealed class CompositeRootElementFeature : IRootElementFeature
+    {
+        readonly IRootElementFeature[] features;
+
+        public CompositeRootElementFeature(params OpenXmlPackage[] package) =>
+            features = package.Select(p => p.Features.GetRequired<IRootElementFeature>()).ToArray();
+
+        public bool TryCreate(in OpenXmlQualifiedName qname, [NotNullWhen(true)] out OpenXmlElement? element)
         {
-            readonly IRootElementFeature[] _features;
-
-            public CompositeRootElementFeature(params OpenXmlPackage[] package) =>
-                _features = package.Select(p => p.Features.GetRequired<IRootElementFeature>()).ToArray();
-
-            public bool TryCreate(in OpenXmlQualifiedName qname, [NotNullWhen(true)] out OpenXmlElement? element)
+            foreach (var feature in features)
             {
-                foreach (var feature in _features)
+                if (feature.TryCreate(qname, out element))
                 {
-                    if (feature.TryCreate(qname, out element))
-                    {
-                        return true;
-                    }
+                    return true;
                 }
-
-                element = null;
-                return false;
             }
+
+            element = null;
+            return false;
         }
+    }
 
-        class LookupData
+    class LookupData
+    {
+        public LookupData(Type type)
         {
-            public LookupData(Type type)
-            {
-                Element = type.FullName;
+            Element = type.FullName;
 
-                ElementFactoryCollection GetLookup()
+            ElementFactoryCollection GetLookup()
+            {
+                if (type.GetConstructor([]) is not null)
                 {
-                    if (type.GetConstructor([]) is not null)
-                    {
 #nullable disable
-                        var instance = (OpenXmlElement)Activator.CreateInstance(type);
+                    var instance = (OpenXmlElement)Activator.CreateInstance(type);
 #nullable enable
-                        return instance!.Metadata.Children;
-                    }
-                    else
-                    {
-                        return ElementFactoryCollection.Empty;
-                    }
+                    return instance!.Metadata.Children;
                 }
-
-                Children = GetLookup().Elements.Select(t => new OpenXmlTypeProxy(t.Type));
+                else
+                {
+                    return ElementFactoryCollection.Empty;
+                }
             }
 
-            public string? Element { get; }
-
-            public IEnumerable<OpenXmlTypeProxy> Children { get; }
+            Children = GetLookup().Elements.Select(t => new OpenXmlTypeProxy(t.Type));
         }
 
-        class OpenXmlTypeProxy
+        public string? Element { get; }
+
+        public IEnumerable<OpenXmlTypeProxy> Children { get; }
+    }
+
+    class OpenXmlTypeProxy
+    {
+        public OpenXmlTypeProxy(OpenXmlSchemaType type)
         {
-            public OpenXmlTypeProxy(OpenXmlSchemaType type)
-            {
-                Name = type.Name;
-                Type = type.Type;
-            }
-
-            public OpenXmlQualifiedName Name { get; }
-
-            public OpenXmlQualifiedName Type { get; }
+            Name = type.Name;
+            Type = type.Type;
         }
+
+        public OpenXmlQualifiedName Name { get; }
+
+        public OpenXmlQualifiedName Type { get; }
     }
 }

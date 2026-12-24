@@ -10,11 +10,11 @@ sealed class StringValidator : VersionedValidator, INameProvider
 {
     internal static IValidator Instance { get; } = new StringValidator();
 
-    static readonly XmlQualifiedName _anyUri = new XmlQualifiedName("anyUri", "http://www.w3.org/2001/XMLSchema");
-    static readonly XmlQualifiedName _token = new XmlQualifiedName("token", "http://www.w3.org/2001/XMLSchema");
-    static readonly XmlQualifiedName _id = new XmlQualifiedName("ID", "http://www.w3.org/2001/XMLSchema");
-    static readonly XmlQualifiedName _ncName = new XmlQualifiedName("NCName", "http://www.w3.org/2001/XMLSchema");
-    static readonly XmlQualifiedName _qname = new XmlQualifiedName("QName", "http://www.w3.org/2001/XMLSchema");
+    static readonly XmlQualifiedName anyUri = new("anyUri", "http://www.w3.org/2001/XMLSchema");
+    static readonly XmlQualifiedName token = new("token", "http://www.w3.org/2001/XMLSchema");
+    static readonly XmlQualifiedName id = new("ID", "http://www.w3.org/2001/XMLSchema");
+    static readonly XmlQualifiedName ncName = new("NCName", "http://www.w3.org/2001/XMLSchema");
+    static readonly XmlQualifiedName qname = new("QName", "http://www.w3.org/2001/XMLSchema");
 
     public XmlQualifiedName? QName
     {
@@ -22,46 +22,46 @@ sealed class StringValidator : VersionedValidator, INameProvider
         {
             if (IsQName)
             {
-                return _qname;
+                return qname;
             }
             else if (IsToken)
             {
-                return _token;
+                return token;
             }
             else if (IsId)
             {
-                return _id;
+                return id;
             }
             else if (IsNcName)
             {
-                return _ncName;
+                return ncName;
             }
             else if (IsUri)
             {
-                return _anyUri;
+                return anyUri;
             }
 
             return null;
         }
     }
 
-    long? _minLength;
-    long? _maxLength;
-    long? _length;
-    Regex? _regex;
+    long? minLength;
+    long? maxLength;
+    long? length;
+    Regex? regex;
 
     public Regex Regex
     {
         get
         {
-            if (_regex is null && Pattern is not null)
+            if (regex is null && Pattern is not null)
             {
                 var regex = new Regex($@"\A{Pattern}\z", RegexOptions.Compiled | RegexOptions.CultureInvariant);
 
-                Interlocked.Exchange(ref _regex, regex);
+                Interlocked.Exchange(ref this.regex, regex);
             }
 
-            return _regex!;
+            return regex!;
         }
     }
 
@@ -79,20 +79,20 @@ sealed class StringValidator : VersionedValidator, INameProvider
 
     public long MinLength
     {
-        get => _minLength.GetValueOrDefault();
-        set => _minLength = value;
+        get => minLength.GetValueOrDefault();
+        set => minLength = value;
     }
 
     public long MaxLength
     {
-        get => _maxLength.GetValueOrDefault();
-        set => _maxLength = value;
+        get => maxLength.GetValueOrDefault();
+        set => maxLength = value;
     }
 
     public long Length
     {
-        get => _length.GetValueOrDefault();
-        set => _length = value;
+        get => length.GetValueOrDefault();
+        set => length = value;
     }
 
     [System.Diagnostics.CodeAnalysis.SuppressMessage("Maintainability", "CA1508:Avoid dead conditional code", Justification = "Variable may be updated in callback")]
@@ -174,7 +174,7 @@ sealed class StringValidator : VersionedValidator, INameProvider
             {
                 context.CreateError(
                     id: id,
-                    description: SR.Format(description, current.Property.QName, current.Value.InnerText, SR.Format(ValidationResources.Sch_StringIsNotValidValue, current.Value.InnerText, _id)),
+                    description: SR.Format(description, current.Property.QName, current.Value.InnerText, SR.Format(ValidationResources.Sch_StringIsNotValidValue, current.Value.InnerText, StringValidator.id)),
                     errorType: ValidationErrorType.Schema);
             }
         }
@@ -191,7 +191,7 @@ sealed class StringValidator : VersionedValidator, INameProvider
                 {
                     context.CreateError(
                         id: id,
-                        description: SR.Format(description, current.Property.QName, current.Value, SR.Format(ValidationResources.Sch_StringIsNotValidValue, current.Value, _ncName)),
+                        description: SR.Format(description, current.Property.QName, current.Value, SR.Format(ValidationResources.Sch_StringIsNotValidValue, current.Value, ncName)),
                         errorType: ValidationErrorType.Schema);
                 }
             }
@@ -214,7 +214,7 @@ sealed class StringValidator : VersionedValidator, INameProvider
             {
                 context.CreateError(
                     id: id,
-                    description: SR.Format(description, current.Property.QName, current.Value, SR.Format(ValidationResources.Sch_StringIsNotValidValue, current.Value, _qname)),
+                    description: SR.Format(description, current.Property.QName, current.Value, SR.Format(ValidationResources.Sch_StringIsNotValidValue, current.Value, qname)),
                     errorType: ValidationErrorType.Schema);
             }
         }
@@ -222,7 +222,7 @@ sealed class StringValidator : VersionedValidator, INameProvider
         {
             context.CreateError(
                 id: id,
-                description: SR.Format(description, current.Property.QName, current.Value, SR.Format(ValidationResources.Sch_StringIsNotValidValue, current.Value, _token)),
+                description: SR.Format(description, current.Property.QName, current.Value, SR.Format(ValidationResources.Sch_StringIsNotValidValue, current.Value, token)),
                 errorType: ValidationErrorType.Schema);
         }
         else if (IsUri && !AnyUriRestriction.Validate(str.Value))
@@ -248,7 +248,7 @@ sealed class StringValidator : VersionedValidator, INameProvider
                 errorType: ValidationErrorType.Schema);
         }
 
-        if (_length.HasValue && str.Length != Length)
+        if (length.HasValue && str.Length != Length)
         {
             if (str.Length == 0)
             {
@@ -265,14 +265,14 @@ sealed class StringValidator : VersionedValidator, INameProvider
                     errorType: ValidationErrorType.Schema);
             }
         }
-        else if (_maxLength.HasValue && str.Length > MaxLength)
+        else if (maxLength.HasValue && str.Length > MaxLength)
         {
             context.CreateError(
                 id: id,
                 description: SR.Format(description, current.Property.QName, current.Value, SR.Format(ValidationResources.Sch_MaxLengthConstraintFailed, current.Property.TypeName.Name, MaxLength)),
                 errorType: ValidationErrorType.Schema);
         }
-        else if (_minLength.HasValue && str.Length < MinLength)
+        else if (minLength.HasValue && str.Length < MinLength)
         {
             if (str.Length == 0)
             {

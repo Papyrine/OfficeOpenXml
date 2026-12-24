@@ -38,7 +38,7 @@ static class ValidationContextExtension
             _ => SR.Format(message, args),
         };
 
-        return new ValidationErrorInfo
+        return new()
         {
             ErrorType = errorType,
             Part = validationContext.Stack.Current?.Part,

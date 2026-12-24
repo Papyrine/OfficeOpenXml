@@ -11,7 +11,7 @@ class ElementFactoryCollection
 {
     public static readonly ElementFactoryCollection Empty = new([]);
 
-    readonly ElementFactory[] _data;
+    readonly ElementFactory[] data;
 
     public ElementFactoryCollection(IEnumerable<ElementFactory> lookup)
     {
@@ -19,30 +19,30 @@ class ElementFactoryCollection
 
         Array.Sort(array, ElementChildNameComparer.Instance);
 
-        _data = array;
+        data = array;
     }
 
-    public int Count => _data.Length;
+    public int Count => data.Length;
 
-    public IEnumerable<ElementFactory> Elements => _data;
+    public IEnumerable<ElementFactory> Elements => data;
 
     public OpenXmlElement? Create(in OpenXmlQualifiedName qname)
     {
-        if (_data.Length == 0)
+        if (data.Length == 0)
         {
             return null;
         }
 
         // This is on a hot-path and using a dictionary adds substantial time to the lookup. Most child lists are small, so using a sorted
         // list to store them with a binary search improves overall performance.
-        var idx = Array.BinarySearch(_data, new ElementFactory(new(qname, default), null!), ElementChildNameComparer.Instance);
+        var idx = Array.BinarySearch(data, new(new(qname, default), null!), ElementChildNameComparer.Instance);
 
         if (idx < 0)
         {
             return null;
         }
 
-        return _data[idx].Create();
+        return data[idx].Create();
     }
 
     class ElementChildNameComparer : IComparer<ElementFactory>

@@ -1,15 +1,14 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-namespace OfficeOpenXml.Tests.CommentEx
-{
-    /// <summary>
-    /// Element Comment attribute "Author"
-    /// </summary>
-    public static class CommentAuthors
-    {
-        public static string Author1 => "Masaki Tamura (Pasona Tech)";
+namespace OfficeOpenXml.Tests.CommentEx;
 
-        public static string Author2 => "Dan Ito";
-    }
+/// <summary>
+/// Element Comment attribute "Author"
+/// </summary>
+public static class CommentAuthors
+{
+    public static string Author1 => "Masaki Tamura (Pasona Tech)";
+
+    public static string Author2 => "Dan Ito";
 }

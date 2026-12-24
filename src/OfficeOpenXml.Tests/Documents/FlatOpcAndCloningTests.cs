@@ -5,67 +5,66 @@ using System.Xml.Linq;
 using OfficeOpenXml.Experimental;
 using OfficeOpenXml.Packaging;
 
-namespace OfficeOpenXml.Tests.Documents
+namespace OfficeOpenXml.Tests.Documents;
+
+public class FlatOpcAndCloningTests
 {
-    public class FlatOpcAndCloningTests
+    void PrintPackageParts(List<IPackagePart> packageParts, string title)
     {
-        void PrintPackageParts(List<IPackagePart> packageParts, string title)
+        Console.WriteLine(title);
+
+        foreach (var part in packageParts)
         {
-            Console.WriteLine(title);
-
-            foreach (var part in packageParts)
-            {
-                Console.WriteLine($"- Uri: {part.Uri}, ContentType: {part.ContentType}");
-            }
-
-            Console.WriteLine(string.Empty);
+            Console.WriteLine($"- Uri: {part.Uri}, ContentType: {part.ContentType}");
         }
 
-        [Test]
-        public async Task DocumentsHaveIdenticalParts()
-        {
-            // Arrange
-            using var stream = TestAssets.GetStream(TestAssets.TestFiles.HelloWorldDocx);
-            using var docxDocument = WordprocessingDocument.Open(stream, false);
+        Console.WriteLine(string.Empty);
+    }
 
-            using var xml = TestAssets.GetStream(TestAssets.TestFiles.HelloWorldFlatOpc);
-            using var flatOpcDocument = WordprocessingDocument.FromFlatOpcDocument(XDocument.Load(xml));
+    [Test]
+    public async Task DocumentsHaveIdenticalParts()
+    {
+        // Arrange
+        using var stream = TestAssets.GetStream(TestAssets.TestFiles.HelloWorldDocx);
+        using var docxDocument = WordprocessingDocument.Open(stream, false);
 
-            // Act
-            var docxPackageParts = docxDocument.GetPackage().GetParts().ToList();
-            var flatOpcPackageParts = flatOpcDocument.GetPackage().GetParts().ToList();
+        using var xml = TestAssets.GetStream(TestAssets.TestFiles.HelloWorldFlatOpc);
+        using var flatOpcDocument = WordprocessingDocument.FromFlatOpcDocument(XDocument.Load(xml));
 
-            PrintPackageParts(docxPackageParts, "HelloWorldDocx");
-            PrintPackageParts(flatOpcPackageParts, "HelloWorldXml");
+        // Act
+        var docxPackageParts = docxDocument.GetPackage().GetParts().ToList();
+        var flatOpcPackageParts = flatOpcDocument.GetPackage().GetParts().ToList();
 
-            // Assert
-            await Assert.That(docxPackageParts.Select(p => p.Uri).SequenceEqual(flatOpcPackageParts.Select(p => p.Uri))).IsTrue();
-        }
+        PrintPackageParts(docxPackageParts, "HelloWorldDocx");
+        PrintPackageParts(flatOpcPackageParts, "HelloWorldXml");
 
-        [Test]
-        public async Task CanCloneDocxDocument()
-        {
-            // Arrange
-            using var stream = TestAssets.GetStream(TestAssets.TestFiles.HelloWorldDocx);
-            using var docxDocument = WordprocessingDocument.Open(stream, false);
+        // Assert
+        await Assert.That(docxPackageParts.Select(p => p.Uri).SequenceEqual(flatOpcPackageParts.Select(p => p.Uri))).IsTrue();
+    }
 
-            // Act and Assert (no exception thrown)
-            using OpenXmlPackage clone = docxDocument.Clone();
+    [Test]
+    public async Task CanCloneDocxDocument()
+    {
+        // Arrange
+        using var stream = TestAssets.GetStream(TestAssets.TestFiles.HelloWorldDocx);
+        using var docxDocument = WordprocessingDocument.Open(stream, false);
 
-            await Assert.That(clone).IsNotNull();
-        }
+        // Act and Assert (no exception thrown)
+        using OpenXmlPackage clone = docxDocument.Clone();
 
-        [Test]
-        public async Task CanCloneFlatOpcDocument()
-        {
-            // Arrange
-            using var xml = TestAssets.GetStream(TestAssets.TestFiles.HelloWorldFlatOpc);
-            using var flatOpcDocument = WordprocessingDocument.FromFlatOpcDocument(XDocument.Load(xml));
+        await Assert.That(clone).IsNotNull();
+    }
 
-            // Act and Assert (no exception thrown)
-            using OpenXmlPackage clone = flatOpcDocument.Clone();
+    [Test]
+    public async Task CanCloneFlatOpcDocument()
+    {
+        // Arrange
+        using var xml = TestAssets.GetStream(TestAssets.TestFiles.HelloWorldFlatOpc);
+        using var flatOpcDocument = WordprocessingDocument.FromFlatOpcDocument(XDocument.Load(xml));
 
-            await Assert.That(clone).IsNotNull();
-        }
+        // Act and Assert (no exception thrown)
+        using OpenXmlPackage clone = flatOpcDocument.Clone();
+
+        await Assert.That(clone).IsNotNull();
     }
 }

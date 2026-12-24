@@ -5,19 +5,19 @@
 readonly struct ReadOnlyArray<T> : IEnumerable<T>
 {
     [DebuggerBrowsable(DebuggerBrowsableState.RootHidden)]
-    readonly T[]? _array;
+    readonly T[]? array;
 
-    ReadOnlyArray(T[]? array) => _array = array;
+    ReadOnlyArray(T[]? array) => this.array = array;
 
-    public bool IsNull => _array is null;
+    public bool IsNull => array is null;
 
     public bool Any() => Length > 0;
 
-    public ref T this[int index] => ref _array![index];
+    public ref T this[int index] => ref array![index];
 
-    public int Length => _array?.Length ?? 0;
+    public int Length => array?.Length ?? 0;
 
-    public Enumerator GetEnumerator() => new Enumerator(_array);
+    public Enumerator GetEnumerator() => new(array);
 
     IEnumerator<T> IEnumerable<T>.GetEnumerator() => GetEnumerator();
 
@@ -25,22 +25,22 @@ readonly struct ReadOnlyArray<T> : IEnumerable<T>
 
     public struct Enumerator : IEnumerator<T>
     {
-        readonly T[]? _array;
-        int _index;
+        readonly T[]? array;
+        int index;
 
         public Enumerator(T[]? array)
         {
-            _array = array;
-            _index = -1;
+            this.array = array;
+            index = -1;
         }
 
-        public ref T Current => ref _array![_index];
+        public ref T Current => ref array![index];
 
         T IEnumerator<T>.Current => Current;
 
         object IEnumerator.Current => Current!;
 
-        public bool MoveNext() => _array is null ? false : ++_index < _array.Length;
+        public bool MoveNext() => array is null ? false : ++index < array.Length;
 
         void IDisposable.Dispose()
         {
@@ -51,5 +51,5 @@ readonly struct ReadOnlyArray<T> : IEnumerable<T>
         }
     }
 
-    public static implicit operator ReadOnlyArray<T>(T[]? array) => new ReadOnlyArray<T>(array);
+    public static implicit operator ReadOnlyArray<T>(T[]? array) => new(array);
 }

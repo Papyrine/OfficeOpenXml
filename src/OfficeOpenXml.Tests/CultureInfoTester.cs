@@ -5,13 +5,13 @@ using System.Globalization;
 
 readonly struct CultureInfoTester : IDisposable
 {
-    readonly CultureInfo _old;
+    readonly CultureInfo old;
 
     public CultureInfoTester(string desired)
     {
-        _old = Thread.CurrentThread.CurrentCulture;
-        Thread.CurrentThread.CurrentCulture = new CultureInfo(desired);
+        old = Thread.CurrentThread.CurrentCulture;
+        Thread.CurrentThread.CurrentCulture = new(desired);
     }
 
-    public void Dispose() => Thread.CurrentThread.CurrentCulture = _old;
+    public void Dispose() => Thread.CurrentThread.CurrentCulture = old;
 }

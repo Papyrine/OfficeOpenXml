@@ -43,7 +43,7 @@ using OfficeOpenXml.Wordprocessing;
 ```cs
 using var document = WordprocessingDocument.Create(path, WordprocessingDocumentType.Document);
 var mainPart = document.AddMainDocumentPart();
-mainPart.Document = new Document(
+mainPart.Document = new(
     new Body(
         new Paragraph(
             new Run(

@@ -1,43 +1,42 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-namespace OfficeOpenXml.Packaging
+namespace OfficeOpenXml.Packaging;
+
+/// <summary>
+/// Extensions for <see cref="OpenXmlPackage"/> type.
+/// </summary>
+public static class OpenXmlPackageExtensions
 {
     /// <summary>
-    /// Extensions for <see cref="OpenXmlPackage"/> type.
+    /// Traverse parts in the <see cref="OpenXmlPackage"/> by breadth-first.
     /// </summary>
-    public static class OpenXmlPackageExtensions
+    public static IEnumerable<OpenXmlPart> GetAllParts(this OpenXmlPackage package)
     {
-        /// <summary>
-        /// Traverse parts in the <see cref="OpenXmlPackage"/> by breadth-first.
-        /// </summary>
-        public static IEnumerable<OpenXmlPart> GetAllParts(this OpenXmlPackage package)
+        ArgumentNullException.ThrowIfNull(package);
+
+        var visited = new HashSet<OpenXmlPart>();
+        var queue = new Queue<OpenXmlPart>();
+
+        // Enqueue child parts of the package.
+        foreach (var idPartPair in package.Parts)
         {
-            ArgumentNullException.ThrowIfNull(package);
+            queue.Enqueue(idPartPair.OpenXmlPart);
+        }
 
-            var visited = new HashSet<OpenXmlPart>();
-            var queue = new Queue<OpenXmlPart>();
+        while (queue.Count > 0)
+        {
+            var part = queue.Dequeue();
 
-            // Enqueue child parts of the package.
-            foreach (var idPartPair in package.Parts)
+            yield return part;
+
+            foreach (var subIdPartPair in part.Parts)
             {
-                queue.Enqueue(idPartPair.OpenXmlPart);
-            }
+                var item = subIdPartPair.OpenXmlPart;
 
-            while (queue.Count > 0)
-            {
-                var part = queue.Dequeue();
-
-                yield return part;
-
-                foreach (var subIdPartPair in part.Parts)
+                if (visited.Add(item))
                 {
-                    var item = subIdPartPair.OpenXmlPart;
-
-                    if (visited.Add(item))
-                    {
-                        queue.Enqueue(item);
-                    }
+                    queue.Enqueue(item);
                 }
             }
         }

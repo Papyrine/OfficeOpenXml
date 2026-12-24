@@ -10,9 +10,9 @@ using OfficeOpenXml.Validation;
 /// </summary>
 sealed class ValidationLog
 {
-    static readonly Regex _namespaceDeclaration = new(" xmlns(:\\w+)?=\"[^\"]*\"");
+    static readonly Regex namespaceDeclaration = new(" xmlns(:\\w+)?=\"[^\"]*\"");
 
-    readonly StringBuilder _builder = new();
+    readonly StringBuilder builder = new();
 
     public List<ValidationErrorInfo> Validate(OpenXmlValidator validator, OpenXmlElement element) =>
         Add(validator.FileFormat, GetXml(element), validator.Validate(element));
@@ -35,27 +35,27 @@ sealed class ValidationLog
         Add(null, GetXml(context.Stack.Current!.Element!), context.Errors);
     }
 
-    public override string ToString() => _builder.ToString();
+    public override string ToString() => builder.ToString();
 
     List<ValidationErrorInfo> Add(FileFormatVersions? version, object validated, IEnumerable<ValidationErrorInfo> results)
     {
         if (version is not null)
         {
-            _builder.Append(version).Append(": ");
+            builder.Append(version).Append(": ");
         }
 
-        _builder.Append(validated).Append('\n');
+        builder.Append(validated).Append('\n');
 
         var errors = results.ToList();
         if (errors.Count == 0)
         {
-            _builder.Append("  Valid\n");
+            builder.Append("  Valid\n");
         }
 
         foreach (var error in errors)
         {
-            _builder.Append($"  {error.ErrorType} {error.Id}\n");
-            _builder.Append($"    {error.Description}\n");
+            builder.Append($"  {error.ErrorType} {error.Id}\n");
+            builder.Append($"    {error.Description}\n");
             AddPlace("Node", error.Node, error.Part);
             AddPlace("Related", error.RelatedNode, error.RelatedPart);
         }
@@ -70,8 +70,8 @@ sealed class ValidationLog
             return;
         }
 
-        _builder.Append($"    {name}: {part?.Uri}{(element is null ? null : new XmlPath(element).XPath)}\n");
+        builder.Append($"    {name}: {part?.Uri}{(element is null ? null : new XmlPath(element).XPath)}\n");
     }
 
-    static string GetXml(OpenXmlElement element) => _namespaceDeclaration.Replace(element.OuterXml, string.Empty);
+    static string GetXml(OpenXmlElement element) => namespaceDeclaration.Replace(element.OuterXml, string.Empty);
 }

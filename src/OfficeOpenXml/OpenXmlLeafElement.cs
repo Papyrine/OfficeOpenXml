@@ -3,92 +3,91 @@
 
 using System.Xml;
 
-namespace OfficeOpenXml
+namespace OfficeOpenXml;
+
+/// <summary>
+/// Represents the base class from which leaf elements are derived.
+/// </summary>
+public abstract class OpenXmlLeafElement : OpenXmlElement
 {
     /// <summary>
-    /// Represents the base class from which leaf elements are derived.
+    /// Gets or sets represents a shadow element to hold child elements if there are any.
     /// </summary>
-    public abstract class OpenXmlLeafElement : OpenXmlElement
+    internal OpenXmlElement? ShadowElement { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of the OpenXmlLeafElement class.
+    /// </summary>
+    protected OpenXmlLeafElement()
+        : base()
     {
-        /// <summary>
-        /// Gets or sets represents a shadow element to hold child elements if there are any.
-        /// </summary>
-        internal OpenXmlElement? ShadowElement { get; set; }
+    }
 
-        /// <summary>
-        /// Initializes a new instance of the OpenXmlLeafElement class.
-        /// </summary>
-        protected OpenXmlLeafElement()
-            : base()
+    /// <inheritdoc/>
+    public override bool HasChildren => false;
+
+    /// <inheritdoc/>
+    public override string InnerXml
+    {
+        get
         {
-        }
-
-        /// <inheritdoc/>
-        public override bool HasChildren => false;
-
-        /// <inheritdoc/>
-        public override string InnerXml
-        {
-            get
+            if (ShadowElement is not null)
             {
-                if (ShadowElement is not null)
-                {
-                    return ShadowElement.InnerXml;
-                }
-
-                return string.Empty;
+                return ShadowElement.InnerXml;
             }
 
-            set
-            {
-                // only accept null or empty string.
-                if (string.IsNullOrEmpty(value))
-                {
-                    ShadowElement = null;
-                }
-                else
-                {
-                    throw new InvalidOperationException(ExceptionMessages.LeafElementInnerXmlCannotBeSet);
-                }
-            }
+            return string.Empty;
         }
 
-        /// <inheritdoc/>
-        internal override void WriteContentTo(XmlWriter w) =>
-            // Write the loaded inner xml if there are any
-            ShadowElement?.WriteContentTo(w);
-
-        /// <inheritdoc/>
-        public override void RemoveAllChildren()
+        set
         {
-            // nothing to remove
-            // TODO: should we clear the this.LoadedInnerXml?
-        }
-
-        private protected override void Populate(XmlReader xmlReader, OpenXmlLoadMode loadMode)
-        {
-            // BUGBUG! following Read() move the cursor to next node, and skip the attributes of the first node
-            // xmlReader.Read(); // read this element
-            LoadAttributes(xmlReader);
-
-            // TODO: handle non Text node ( PI, Comments, etc. )
-            if (!xmlReader.IsEmptyElement)
+            // only accept null or empty string.
+            if (string.IsNullOrEmpty(value))
             {
-                Debug.Assert(xmlReader.IsStartElement());
-
-                // load inner xml into LoadedInnerXml if there are any.
-                ShadowElement = new OpenXmlUnknownElement(Prefix, LocalName, NamespaceUri)
-                {
-                    InnerXml = xmlReader.ReadInnerXml(),
-                };
+                ShadowElement = null;
             }
             else
             {
-                xmlReader.Skip();
+                throw new InvalidOperationException(ExceptionMessages.LeafElementInnerXmlCannotBeSet);
             }
-
-            // set raw outer xml to empty to indicate that it is parsed
-            RawOuterXml = string.Empty;
         }
+    }
+
+    /// <inheritdoc/>
+    internal override void WriteContentTo(XmlWriter w) =>
+        // Write the loaded inner xml if there are any
+        ShadowElement?.WriteContentTo(w);
+
+    /// <inheritdoc/>
+    public override void RemoveAllChildren()
+    {
+        // nothing to remove
+        // TODO: should we clear the this.LoadedInnerXml?
+    }
+
+    private protected override void Populate(XmlReader xmlReader, OpenXmlLoadMode loadMode)
+    {
+        // BUGBUG! following Read() move the cursor to next node, and skip the attributes of the first node
+        // xmlReader.Read(); // read this element
+        LoadAttributes(xmlReader);
+
+        // TODO: handle non Text node ( PI, Comments, etc. )
+        if (!xmlReader.IsEmptyElement)
+        {
+            Debug.Assert(xmlReader.IsStartElement());
+
+            // load inner xml into LoadedInnerXml if there are any.
+            ShadowElement = new OpenXmlUnknownElement(Prefix, LocalName, NamespaceUri)
+            {
+                InnerXml = xmlReader.ReadInnerXml(),
+            };
+        }
+        else
+        {
+            xmlReader.Skip();
+        }
+
+        // set raw outer xml to empty to indicate that it is parsed
+        RawOuterXml = string.Empty;
     }
 }

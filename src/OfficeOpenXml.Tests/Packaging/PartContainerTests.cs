@@ -11,7 +11,7 @@ namespace OfficeOpenXml.Packaging.Tests;
 public class PartContainerTests
 {
     const string ImageType = "image/png";
-    static readonly Uri _uri = new("http://localhost/");
+    static readonly Uri uri = new("http://localhost/");
 
     [Test]
     public async Task DeletePartRemovesPartsOnlyItUses()
@@ -21,7 +21,7 @@ public class PartContainerTests
         {
             var main = document.MainDocumentPart!;
             var header = main.AddNewPart<HeaderPart>("header");
-            header.Header = new Header(new Paragraph());
+            header.Header = new(new Paragraph());
             header.AddNewPart<ImagePart>(ImageType, "own");
             var shared = header.AddNewPart<ImagePart>(ImageType, "shared");
             main.AddPart(shared, "shared");
@@ -74,7 +74,7 @@ public class PartContainerTests
     {
         using var document = PresentationDocument.Create(new MemoryStream(), PresentationDocumentType.Presentation);
         var presentation = document.AddPresentationPart();
-        presentation.Presentation = new Presentation.Presentation();
+        presentation.Presentation = new();
         var master = presentation.AddNewPart<SlideMasterPart>();
         var layout = master.AddNewPart<SlideLayoutPart>();
         layout.AddPart(master);
@@ -164,9 +164,9 @@ public class PartContainerTests
         using var document = CreateDocument(new MemoryStream());
         using var other = CreateDocument(new MemoryStream());
         var main = document.MainDocumentPart!;
-        var first = main.AddExternalRelationship("urn:external", _uri, "first");
-        main.AddExternalRelationship("urn:external", _uri, "second");
-        main.AddHyperlinkRelationship(_uri, true, "link");
+        var first = main.AddExternalRelationship("urn:external", uri, "first");
+        main.AddExternalRelationship("urn:external", uri, "second");
+        main.AddHyperlinkRelationship(uri, true, "link");
 
         await Assert.That(main.GetExternalRelationship("first")).IsSameReferenceAs(first);
         await Assert.That(main.GetReferenceRelationship("first")).IsSameReferenceAs(first);
@@ -183,11 +183,11 @@ public class PartContainerTests
         Assert.ThrowsExactly<KeyNotFoundException>(() => main.DeleteExternalRelationship("first"));
         Assert.ThrowsExactly<InvalidOperationException>(() => main.DeleteExternalRelationship(first));
         Assert.ThrowsExactly<InvalidOperationException>(
-            () => main.DeleteExternalRelationship(other.MainDocumentPart!.AddExternalRelationship("urn:external", _uri)));
+            () => main.DeleteExternalRelationship(other.MainDocumentPart!.AddExternalRelationship("urn:external", uri)));
 
         // Hyperlinks have their own method
         Assert.ThrowsExactly<InvalidOperationException>(
-            () => main.AddExternalRelationship("http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink", _uri));
+            () => main.AddExternalRelationship("http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink", uri));
     }
 
     [Test]
@@ -197,7 +197,7 @@ public class PartContainerTests
         using (var document = PresentationDocument.Create(stream, PresentationDocumentType.Presentation))
         {
             var presentation = document.AddPresentationPart();
-            presentation.Presentation = new Presentation.Presentation();
+            presentation.Presentation = new();
             var slide = presentation.AddNewPart<SlidePart>("slide");
 
             var video = document.CreateMediaDataPart("video/mp4", ".mp4");
@@ -240,7 +240,7 @@ public class PartContainerTests
     static WordprocessingDocument CreateDocument(Stream stream)
     {
         var document = WordprocessingDocument.Create(stream, WordprocessingDocumentType.Document);
-        document.AddMainDocumentPart().Document = new Document(new Body());
+        document.AddMainDocumentPart().Document = new(new Body());
 
         return document;
     }

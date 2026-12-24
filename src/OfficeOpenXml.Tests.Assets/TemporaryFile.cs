@@ -1,28 +1,27 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-namespace OfficeOpenXml.Tests
+namespace OfficeOpenXml.Tests;
+
+public sealed class TemporaryFile : IFile
 {
-    public sealed class TemporaryFile : IFile
+    TemporaryFile(string path) => Path = path;
+
+    public static IFile Create() => new TemporaryFile(System.IO.Path.GetTempFileName());
+
+    public string Path { get; }
+
+    public bool IsEditable => true;
+
+    public FileAccess Access => FileAccess.ReadWrite;
+
+    public Stream Open() => File.Open(Path, FileMode.OpenOrCreate, FileAccess.ReadWrite);
+
+    public void Dispose()
     {
-        TemporaryFile(string path) => Path = path;
-
-        public static IFile Create() => new TemporaryFile(System.IO.Path.GetTempFileName());
-
-        public string Path { get; }
-
-        public bool IsEditable => true;
-
-        public FileAccess Access => FileAccess.ReadWrite;
-
-        public Stream Open() => File.Open(Path, FileMode.OpenOrCreate, FileAccess.ReadWrite);
-
-        public void Dispose()
+        if (File.Exists(Path))
         {
-            if (File.Exists(Path))
-            {
-                File.Delete(Path);
-            }
+            File.Delete(Path);
         }
     }
 }

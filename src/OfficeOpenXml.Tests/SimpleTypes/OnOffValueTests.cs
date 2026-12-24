@@ -1,20 +1,19 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-namespace OfficeOpenXml.Tests.SimpleTypes
+namespace OfficeOpenXml.Tests.SimpleTypes;
+
+[InheritsTests]
+public class OnOffValueTests : OpenXmlComparableSimpleValueTests<bool>
 {
-    [InheritsTests]
-    public class OnOffValueTests : OpenXmlComparableSimpleValueTests<bool>
+    protected override OpenXmlComparableSimpleValue<bool> Create(bool input) => new OnOffValue(input);
+
+    protected override bool[] Values => [true, false];
+
+    public OnOffValueTests()
     {
-        protected override OpenXmlComparableSimpleValue<bool> Create(bool input) => new OnOffValue(input);
-
-        protected override bool[] Values => [true, false];
-
-        public OnOffValueTests()
-        {
-            SmallValue1 = new OnOffValue(false);
-            SmallValue2 = new OnOffValue(false);
-            LargeValue = new OnOffValue(true);
-        }
+        SmallValue1 = new OnOffValue(false);
+        SmallValue2 = new OnOffValue(false);
+        LargeValue = new OnOffValue(true);
     }
 }

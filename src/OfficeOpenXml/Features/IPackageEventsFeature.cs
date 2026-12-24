@@ -3,12 +3,11 @@
 
 using OfficeOpenXml.Packaging;
 
-namespace OfficeOpenXml.Features
+namespace OfficeOpenXml.Features;
+
+/// <summary>
+/// A feature to track events around the package.
+/// </summary>
+public interface IPackageEventsFeature : IFeatureEvent<OpenXmlPackage>
 {
-    /// <summary>
-    /// A feature to track events around the package.
-    /// </summary>
-    public interface IPackageEventsFeature : IFeatureEvent<OpenXmlPackage>
-    {
-    }
 }

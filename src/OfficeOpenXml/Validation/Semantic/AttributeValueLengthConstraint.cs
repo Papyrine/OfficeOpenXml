@@ -8,9 +8,9 @@ using OfficeOpenXml.Validation;
 /// </summary>
 class AttributeValueLengthConstraint : SemanticConstraint
 {
-    readonly OpenXmlQualifiedName _attribute;
-    readonly int _minLength;
-    readonly int _maxLength;
+    readonly OpenXmlQualifiedName attribute;
+    readonly int minLength;
+    readonly int maxLength;
 
     public AttributeValueLengthConstraint(OpenXmlQualifiedName attribute, int minLength, int maxLength)
         : base(SemanticValidationLevel.Element)
@@ -19,9 +19,9 @@ class AttributeValueLengthConstraint : SemanticConstraint
         Debug.Assert(maxLength >= 0);
         Debug.Assert(maxLength >= minLength);
 
-        _attribute = attribute;
-        _maxLength = maxLength;
-        _minLength = minLength;
+        this.attribute = attribute;
+        this.maxLength = maxLength;
+        this.minLength = minLength;
     }
 
     public override ValidationErrorInfo? ValidateCore(ValidationContext context)
@@ -33,7 +33,7 @@ class AttributeValueLengthConstraint : SemanticConstraint
             return null;
         }
 
-        if (!TryFindAttribute(element, _attribute, out var attribute))
+        if (!TryFindAttribute(element, this.attribute, out var attribute))
         {
             return null;
         }
@@ -47,13 +47,13 @@ class AttributeValueLengthConstraint : SemanticConstraint
         var attributeValue = attribute.Value.InnerText ?? string.Empty;
         var subMsg = default(string);
 
-        if (attributeValue.Length < _minLength)
+        if (attributeValue.Length < minLength)
         {
-            subMsg = SR.Format(ValidationResources.Sem_MinLengthConstraintFailed, _minLength);
+            subMsg = SR.Format(ValidationResources.Sem_MinLengthConstraintFailed, minLength);
         }
-        else if (attributeValue.Length > _maxLength)
+        else if (attributeValue.Length > maxLength)
         {
-            subMsg = SR.Format(ValidationResources.Sem_MaxLengthConstraintFailed, _maxLength);
+            subMsg = SR.Format(ValidationResources.Sem_MaxLengthConstraintFailed, maxLength);
         }
 
         if (subMsg is null)
@@ -61,7 +61,7 @@ class AttributeValueLengthConstraint : SemanticConstraint
             return null;
         }
 
-        return new ValidationErrorInfo
+        return new()
         {
             Id = "Sem_AttributeValueDataTypeDetailed",
             ErrorType = ValidationErrorType.Schema,

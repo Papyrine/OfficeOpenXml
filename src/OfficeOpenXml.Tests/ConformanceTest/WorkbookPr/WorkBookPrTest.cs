@@ -3,39 +3,38 @@
 
 using OfficeOpenXml.Tests.WorkBookPrClass;
 
-namespace OfficeOpenXml.Tests.WorkBookPr
+namespace OfficeOpenXml.Tests.WorkBookPr;
+
+public class WorkBookPrTest
 {
-    public class WorkBookPrTest
+    [Test]
+    public async Task WorkBookPr01EditElement()
     {
-        [Test]
-        public async Task WorkBookPr01EditElement()
+        using (var stream = new MemoryStream())
         {
-            using (var stream = new MemoryStream())
-            {
-                GeneratedDocument.CreatePackage(stream);
+            GeneratedDocument.CreatePackage(stream);
 
-                var testEntities = new TestEntities(stream);
+            var testEntities = new TestEntities(stream);
 
-                await testEntities.EditElements(stream);
-                await testEntities.VerifyElements(stream);
-            }
+            await testEntities.EditElements(stream);
+            await testEntities.VerifyElements(stream);
         }
+    }
 
-        [Test]
-        public async Task WorkBookPr03DeleteElement()
+    [Test]
+    public async Task WorkBookPr03DeleteElement()
+    {
+        using (var stream = new MemoryStream())
         {
-            using (var stream = new MemoryStream())
-            {
-                GeneratedDocument.CreatePackage(stream);
+            GeneratedDocument.CreatePackage(stream);
 
-                var testEntities = new TestEntities(stream);
+            var testEntities = new TestEntities(stream);
 
-                testEntities.DeleteElements(stream);
-                await testEntities.VerifyDeleteElements(stream);
+            testEntities.DeleteElements(stream);
+            await testEntities.VerifyDeleteElements(stream);
 
-                testEntities.AddElement(stream);
-                await testEntities.VerifyAddElements(stream);
-            }
+            testEntities.AddElement(stream);
+            await testEntities.VerifyAddElements(stream);
         }
     }
 }

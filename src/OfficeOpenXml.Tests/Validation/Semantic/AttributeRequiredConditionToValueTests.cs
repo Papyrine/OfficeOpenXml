@@ -3,77 +3,76 @@
 
 using OfficeOpenXml.Validation;
 
-namespace OfficeOpenXml.Tests.Validation.Semantic
+namespace OfficeOpenXml.Tests.Validation.Semantic;
+
+public class AttributeRequiredConditionToValueTests
 {
-    public class AttributeRequiredConditionToValueTests
+    const string RequiredValue = "requiredValue";
+    const string ExpectedConditionValue = "hello";
+    const string UnexpectedConditionValue = "helloWorld!";
+
+    [Test]
+    [Arguments(null, null)]
+    [Arguments(null, UnexpectedConditionValue)]
+    [Arguments(RequiredValue, UnexpectedConditionValue)]
+    [Arguments(RequiredValue, null)]
+    [Arguments(RequiredValue, ExpectedConditionValue)]
+    public async Task NoErrors(string required, string condition)
     {
-        const string RequiredValue = "requiredValue";
-        const string ExpectedConditionValue = "hello";
-        const string UnexpectedConditionValue = "helloWorld!";
+        var validator = new OpenXmlValidator();
+        var element = new TestElement();
 
-        [Test]
-        [Arguments(null, null)]
-        [Arguments(null, UnexpectedConditionValue)]
-        [Arguments(RequiredValue, UnexpectedConditionValue)]
-        [Arguments(RequiredValue, null)]
-        [Arguments(RequiredValue, ExpectedConditionValue)]
-        public async Task NoErrors(string required, string condition)
+        if (required is string)
         {
-            var validator = new OpenXmlValidator();
-            var element = new TestElement();
-
-            if (required is string)
-            {
-                element.Required = required;
-            }
-
-            if (condition is string)
-            {
-                element.Condition = condition;
-            }
-
-            var results = validator.Validate(element);
-
-            await Assert.That(results).IsEmpty();
+            element.Required = required;
         }
 
-        [Test]
-        public async Task SemanticErrorValue()
+        if (condition is string)
         {
-            var validator = new OpenXmlValidator();
-            var element = new TestElement
-            {
-                Condition = ExpectedConditionValue,
-            };
-
-            var error = await Assert.That(validator.Validate(element)).HasSingleItem();
-
-            await Assert.That(error.Id).IsEqualTo("Sem_AttributeRequiredConditionToValue");
-            await Assert.That(error.ErrorType).IsEqualTo(ValidationErrorType.Semantic);
+            element.Condition = condition;
         }
 
-        class TestElement : OpenXmlCompositeElement
+        var results = validator.Validate(element);
+
+        await Assert.That(results).IsEmpty();
+    }
+
+    [Test]
+    public async Task SemanticErrorValue()
+    {
+        var validator = new OpenXmlValidator();
+        var element = new TestElement
         {
-            public StringValue Required
-            {
-                get => GetAttribute<StringValue>();
-                set => SetAttribute(value);
-            }
+            Condition = ExpectedConditionValue,
+        };
 
-            public StringValue Condition
-            {
-                get => GetAttribute<StringValue>();
-                set => SetAttribute(value);
-            }
+        var error = await Assert.That(validator.Validate(element)).HasSingleItem();
 
-            internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-            {
-                builder.AddElement<TestElement>()
-                    .AddAttribute(":required", t => t.Required)
-                    .AddAttribute(":condition", t => t.Condition);
+        await Assert.That(error.Id).IsEqualTo("Sem_AttributeRequiredConditionToValue");
+        await Assert.That(error.ErrorType).IsEqualTo(ValidationErrorType.Semantic);
+    }
 
-                builder.AddConstraint(new AttributeRequiredConditionToValue(builder.CreateQName(":required"), builder.CreateQName(":condition"), ExpectedConditionValue));
-            }
+    class TestElement : OpenXmlCompositeElement
+    {
+        public StringValue Required
+        {
+            get => GetAttribute<StringValue>();
+            set => SetAttribute(value);
+        }
+
+        public StringValue Condition
+        {
+            get => GetAttribute<StringValue>();
+            set => SetAttribute(value);
+        }
+
+        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+        {
+            builder.AddElement<TestElement>()
+                .AddAttribute(":required", t => t.Required)
+                .AddAttribute(":condition", t => t.Condition);
+
+            builder.AddConstraint(new AttributeRequiredConditionToValue(builder.CreateQName(":required"), builder.CreateQName(":condition"), ExpectedConditionValue));
         }
     }
 }

@@ -13,12 +13,12 @@ class XmlConvertingReader : XmlReader, IXmlLineInfo
     /// </summary>
     public XmlConvertingReader(XmlReader baseReader, IOpenXmlNamespaceResolver resolver, bool strictRelationshipFound)
     {
-        _resolver = resolver;
+        this.resolver = resolver;
         BaseReader = baseReader ?? throw new ArgumentNullException(nameof(baseReader));
         StrictRelationshipFound = strictRelationshipFound;
     }
 
-    readonly IOpenXmlNamespaceResolver _resolver;
+    readonly IOpenXmlNamespaceResolver resolver;
 
     /// <summary>
     /// Gets the inner <see cref="XmlReader"/>
@@ -167,12 +167,12 @@ class XmlConvertingReader : XmlReader, IXmlLineInfo
     {
         if (StrictRelationshipFound)
         {
-            if (_resolver.TryGetTransitionalNamespace(ns, out var transitionalNamespace))
+            if (resolver.TryGetTransitionalNamespace(ns, out var transitionalNamespace))
             {
                 return transitionalNamespace.Uri;
             }
         }
-        else if (_resolver.TryGetExtendedNamespace(ns, out var extendedNamespace))
+        else if (resolver.TryGetExtendedNamespace(ns, out var extendedNamespace))
         {
             return extendedNamespace.Uri;
         }

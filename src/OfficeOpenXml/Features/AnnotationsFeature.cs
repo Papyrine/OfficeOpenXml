@@ -5,7 +5,7 @@ class AnnotationsFeature
 {
     // implement annotations mechanism like XObject in LINQ to XML
     // Annotations will not be cloned when calling .Clone() and .CloneNode(bool)
-    object? _annotations;
+    object? annotations;
 
     public AnnotationsFeature()
     {
@@ -19,15 +19,15 @@ class AnnotationsFeature
     {
         ArgumentNullException.ThrowIfNull(annotation);
 
-        if (_annotations is null)
+        if (annotations is null)
         {
-            _annotations = (annotation is object[]) ? new object[] { annotation } : annotation;
+            annotations = (annotation is object[]) ? new object[] { annotation } : annotation;
         }
         else
         {
-            if (_annotations is not object?[] annotations)
+            if (this.annotations is not object?[] annotations)
             {
-                _annotations = new object[] { _annotations, annotation };
+                this.annotations = new object[] { this.annotations, annotation };
             }
             else
             {
@@ -40,7 +40,7 @@ class AnnotationsFeature
                 if (index == annotations.Length)
                 {
                     Array.Resize(ref annotations, index * 2);
-                    _annotations = annotations;
+                    this.annotations = annotations;
                 }
 
                 annotations[index] = annotation;
@@ -51,11 +51,11 @@ class AnnotationsFeature
     public T? Annotation<T>()
         where T : class
     {
-        if (_annotations is not null)
+        if (annotations is not null)
         {
-            if (_annotations is not object?[] annotations)
+            if (this.annotations is not object?[] annotations)
             {
-                return _annotations as T;
+                return this.annotations as T;
             }
 
             for (var i = 0; i < annotations.Length; i++)
@@ -86,13 +86,13 @@ class AnnotationsFeature
     {
         ArgumentNullException.ThrowIfNull(type);
 
-        if (_annotations is not null)
+        if (annotations is not null)
         {
-            if (_annotations is not object?[] annotations)
+            if (this.annotations is not object?[] annotations)
             {
-                if (type.GetTypeInfo().IsAssignableFrom(_annotations.GetType().GetTypeInfo()))
+                if (type.GetTypeInfo().IsAssignableFrom(this.annotations.GetType().GetTypeInfo()))
                 {
-                    return _annotations;
+                    return this.annotations;
                 }
             }
             else
@@ -119,11 +119,11 @@ class AnnotationsFeature
     public IEnumerable<T> Annotations<T>()
         where T : class
     {
-        if (_annotations is not null)
+        if (annotations is not null)
         {
-            if (_annotations is not object?[] annotations)
+            if (this.annotations is not object?[] annotations)
             {
-                if (_annotations is T t)
+                if (this.annotations is T t)
                 {
                     yield return t;
                 }
@@ -151,13 +151,13 @@ class AnnotationsFeature
     {
         ArgumentNullException.ThrowIfNull(type);
 
-        if (_annotations is not null)
+        if (annotations is not null)
         {
-            if (_annotations is not object?[] annotations)
+            if (this.annotations is not object?[] annotations)
             {
-                if (type.GetTypeInfo().IsAssignableFrom(_annotations.GetType().GetTypeInfo()))
+                if (type.GetTypeInfo().IsAssignableFrom(this.annotations.GetType().GetTypeInfo()))
                 {
-                    yield return _annotations;
+                    yield return this.annotations;
                 }
             }
             else
@@ -182,13 +182,13 @@ class AnnotationsFeature
     public void RemoveAnnotations<T>()
         where T : class
     {
-        if (_annotations is not null)
+        if (annotations is not null)
         {
-            if (_annotations is not object?[] annotations)
+            if (this.annotations is not object?[] annotations)
             {
-                if (_annotations is T)
+                if (this.annotations is T)
                 {
-                    _annotations = null;
+                    this.annotations = null;
                 }
             }
             else
@@ -220,7 +220,7 @@ class AnnotationsFeature
                 }
                 else
                 {
-                    _annotations = null;
+                    this.annotations = null;
                 }
             }
         }
@@ -230,13 +230,13 @@ class AnnotationsFeature
     {
         ArgumentNullException.ThrowIfNull(type);
 
-        if (_annotations is not null)
+        if (annotations is not null)
         {
-            if (_annotations is not object?[] annotations)
+            if (this.annotations is not object?[] annotations)
             {
-                if (type.GetTypeInfo().IsAssignableFrom(_annotations.GetType().GetTypeInfo()))
+                if (type.GetTypeInfo().IsAssignableFrom(this.annotations.GetType().GetTypeInfo()))
                 {
-                    _annotations = null;
+                    this.annotations = null;
                 }
             }
             else
@@ -268,7 +268,7 @@ class AnnotationsFeature
                 }
                 else
                 {
-                    _annotations = null;
+                    this.annotations = null;
                 }
             }
         }

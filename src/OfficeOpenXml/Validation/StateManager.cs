@@ -3,11 +3,11 @@
 
 class StateManager
 {
-    readonly ValidationContext _context;
+    readonly ValidationContext context;
 
-    Dictionary<object, object>? _state;
+    Dictionary<object, object>? state;
 
-    public StateManager(ValidationContext context) => _context = context;
+    public StateManager(ValidationContext context) => this.context = context;
 
     /// <summary>
     /// Method to get or create a cached value. To minimize allocations, the key should track everything that is
@@ -23,11 +23,11 @@ class StateManager
         where TValue : notnull
         where TKey : notnull
     {
-        if (_state is null)
+        if (state is null)
         {
-            _state = [];
+            state = [];
         }
-        else if (_state.TryGetValue(key, out var value))
+        else if (state.TryGetValue(key, out var value))
         {
             if (value is TValue t)
             {
@@ -39,9 +39,9 @@ class StateManager
             }
         }
 
-        var result = factory(key, _context);
+        var result = factory(key, context);
 
-        _state.Add(key, result);
+        state.Add(key, result);
 
         return result;
     }

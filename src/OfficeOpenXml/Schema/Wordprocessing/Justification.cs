@@ -1,27 +1,26 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-namespace OfficeOpenXml.Wordprocessing
+namespace OfficeOpenXml.Wordprocessing;
+
+public partial class Justification
 {
-    public partial class Justification
+    static readonly Dictionary<string, string> AttributeMap = new(StringComparer.Ordinal)
     {
-        static readonly Dictionary<string, string> AttributeMap = new Dictionary<string, string>(StringComparer.Ordinal)
-        {
-            { "start", "left" },
-            { "end", "right" },
-        };
+        { "start", "left" },
+        { "end", "right" },
+    };
 
-        /// <remarks>
-        /// See §14.11.2 of ISO/IEC 29500-4 for details on this translation
-        /// </remarks>
-        private protected override bool StrictTranslateAttribute(in OpenXmlQualifiedName qname, string? value)
+    /// <remarks>
+    /// See §14.11.2 of ISO/IEC 29500-4 for details on this translation
+    /// </remarks>
+    private protected override bool StrictTranslateAttribute(in OpenXmlQualifiedName qname, string? value)
+    {
+        if (value is not null && AttributeMap.TryGetValue(value, out var result))
         {
-            if (value is not null && AttributeMap.TryGetValue(value, out var result))
-            {
-                value = result;
-            }
-
-            return base.StrictTranslateAttribute(qname, value);
+            value = result;
         }
+
+        return base.StrictTranslateAttribute(qname, value);
     }
 }

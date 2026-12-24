@@ -4,688 +4,687 @@
 using System.Diagnostics.CodeAnalysis;
 using OfficeOpenXml.Features;
 
-namespace OfficeOpenXml.Packaging
+namespace OfficeOpenXml.Packaging;
+
+/// <summary>
+/// Represents an abstract base class for all OpenXml parts.
+/// </summary>
+public abstract partial class OpenXmlPart : OpenXmlPartContainer
 {
+    // Internal so it can be read without checking if the part is disposed
+    internal OpenXmlPackage? _openXmlPackage;
+    bool isLoading;
+
     /// <summary>
-    /// Represents an abstract base class for all OpenXml parts.
+    /// Create an instance of <see cref="OpenXmlPart"/>
     /// </summary>
-    public abstract partial class OpenXmlPart : OpenXmlPartContainer
+    private protected OpenXmlPart()
+        : base()
     {
-        // Internal so it can be read without checking if the part is disposed
-        internal OpenXmlPackage? _openXmlPackage;
-        bool _isLoading;
+    }
 
-        /// <summary>
-        /// Create an instance of <see cref="OpenXmlPart"/>
-        /// </summary>
-        private protected OpenXmlPart()
-            : base()
+    internal void Load(OpenXmlPackage? openXmlPackage, OpenXmlPart? parent, Uri uriTarget, string id)
+    {
+        ArgumentNullException.ThrowIfNull(uriTarget);
+        ArgumentNullException.ThrowIfNull(id);
+
+        SetPackage(openXmlPackage, parent);
+
+        IPackagePart? part = null;
+        try
         {
+            // TODO: should we delay load?
+            part = _openXmlPackage.Features.GetRequired<IPackageFeature>().Package.GetPart(uriTarget);
+        }
+        catch (InvalidOperationException ex)
+        {
+            var errorMessage = SR.Format(
+                ExceptionMessages.SpecifiedPartNotFound,
+                uriTarget.OriginalString, ex.Message);
+            throw new InvalidOperationException(errorMessage);
         }
 
-        internal void Load(OpenXmlPackage? openXmlPackage, OpenXmlPart? parent, Uri uriTarget, string id)
+        Features.Set<IPackagePartFeature>(new PackagePartFeature(part));
+
+        if (IsContentTypeFixed && !IsValidContentType(part))
         {
-            ArgumentNullException.ThrowIfNull(uriTarget);
-            ArgumentNullException.ThrowIfNull(id);
+            var errorMessage = SR.Format(
+                ExceptionMessages.InvalidPartContentType,
+                part.Uri.OriginalString,
+                part.ContentType,
+                ContentType);
 
-            SetPackage(openXmlPackage, parent);
-
-            IPackagePart? part = null;
-            try
-            {
-                // TODO: should we delay load?
-                part = _openXmlPackage.Features.GetRequired<IPackageFeature>().Package.GetPart(uriTarget);
-            }
-            catch (InvalidOperationException ex)
-            {
-                var errorMessage = SR.Format(
-                    ExceptionMessages.SpecifiedPartNotFound,
-                    uriTarget.OriginalString, ex.Message);
-                throw new InvalidOperationException(errorMessage);
-            }
-
-            Features.Set<IPackagePartFeature>(new PackagePartFeature(part));
-
-            if (IsContentTypeFixed && !IsValidContentType(part))
-            {
-                var errorMessage = SR.Format(
-                    ExceptionMessages.InvalidPartContentType,
-                    part.Uri.OriginalString,
-                    part.ContentType,
-                    ContentType);
-
-                throw new OpenXmlPackageException(errorMessage);
-            }
-
-            // add the _uri to be reserved
-            Features.GetRequired<IPartUriFeature>().ReserveUri(ContentType, Uri);
+            throw new OpenXmlPackageException(errorMessage);
         }
 
-        internal void CreateInternal(OpenXmlPackage? openXmlPackage, OpenXmlPart? parent, string contentType, string? targetExt)
+        // add the uri to be reserved
+        Features.GetRequired<IPartUriFeature>().ReserveUri(ContentType, Uri);
+    }
+
+    internal void CreateInternal(OpenXmlPackage? openXmlPackage, OpenXmlPart? parent, string contentType, string? targetExt)
+    {
+        SetPackage(openXmlPackage, parent);
+
+        var parentUri = parent is not null ? parent.Uri : new("/", UriKind.Relative);
+
+        var targets = GetAndVerifyTargetFeature(contentType, targetExt);
+        var uri = Features.GetRequired<IPartUriFeature>().CreatePartUri(contentType, parentUri, targets.Path, targets.Name, targets.Extension);
+
+        CreatePart(_openXmlPackage, uri, contentType);
+    }
+
+    internal void CreateInternal(OpenXmlPackage? openXmlPackage, OpenXmlPart? parent, string contentType, Uri partUri)
+    {
+        SetPackage(openXmlPackage, parent);
+
+        var parentUri = parent is not null ? parent.Uri : new("/", UriKind.Relative);
+        var uri = _openXmlPackage.Features.GetRequired<IPartUriFeature>().EnsureUniquePartUri(contentType, parentUri, partUri);
+
+        CreatePart(_openXmlPackage, uri, contentType);
+    }
+
+    void CreatePart(OpenXmlPackage package, Uri uri, string contentType)
+    {
+        var part = package.CreateMetroPart(uri, contentType);
+        Features.Set<IPackagePartFeature>(new PackagePartFeature(part));
+    }
+
+    [MemberNotNull(nameof(_openXmlPackage))]
+    void SetPackage(OpenXmlPackage? openXmlPackage, OpenXmlPart? parent)
+    {
+        if (openXmlPackage is null && parent is null)
         {
-            SetPackage(openXmlPackage, parent);
-
-            var parentUri = parent is not null ? parent.Uri : new Uri("/", UriKind.Relative);
-
-            var targets = GetAndVerifyTargetFeature(contentType, targetExt);
-            var uri = Features.GetRequired<IPartUriFeature>().CreatePartUri(contentType, parentUri, targets.Path, targets.Name, targets.Extension);
-
-            CreatePart(_openXmlPackage, uri, contentType);
+            throw new ArgumentNullException(ExceptionMessages.PackageRelatedArgumentNullException);
+        }
+        else if (parent is not null && openXmlPackage is not null && parent.OpenXmlPackage != openXmlPackage)
+        {
+            throw new ArgumentOutOfRangeException(nameof(parent));
+        }
+        else if (parent is not null && openXmlPackage is null)
+        {
+            openXmlPackage = parent.OpenXmlPackage;
         }
 
-        internal void CreateInternal(OpenXmlPackage? openXmlPackage, OpenXmlPart? parent, string contentType, Uri partUri)
+        // set the _openXmlPackage so ThrowIfObjectDisposed( ) do not throw.
+        _openXmlPackage = openXmlPackage ?? throw new InvalidOperationException();
+
+        RegisterForDisposal(_openXmlPackage, this);
+    }
+
+    static void RegisterForDisposal(OpenXmlPackage package, OpenXmlPart part)
+    {
+        void Cleanup()
         {
-            SetPackage(openXmlPackage, parent);
-
-            var parentUri = parent is not null ? parent.Uri : new Uri("/", UriKind.Relative);
-            var uri = _openXmlPackage.Features.GetRequired<IPartUriFeature>().EnsureUniquePartUri(contentType, parentUri, partUri);
-
-            CreatePart(_openXmlPackage, uri, contentType);
-        }
-
-        void CreatePart(OpenXmlPackage package, Uri uri, string contentType)
-        {
-            var part = package.CreateMetroPart(uri, contentType);
-            Features.Set<IPackagePartFeature>(new PackagePartFeature(part));
-        }
-
-        [MemberNotNull(nameof(_openXmlPackage))]
-        void SetPackage(OpenXmlPackage? openXmlPackage, OpenXmlPart? parent)
-        {
-            if (openXmlPackage is null && parent is null)
+            if (part is { } p)
             {
-                throw new ArgumentNullException(ExceptionMessages.PackageRelatedArgumentNullException);
-            }
-            else if (parent is not null && openXmlPackage is not null && parent.OpenXmlPackage != openXmlPackage)
-            {
-                throw new ArgumentOutOfRangeException(nameof(parent));
-            }
-            else if (parent is not null && openXmlPackage is null)
-            {
-                openXmlPackage = parent.OpenXmlPackage;
-            }
-
-            // set the _openXmlPackage so ThrowIfObjectDisposed( ) do not throw.
-            _openXmlPackage = openXmlPackage ?? throw new InvalidOperationException();
-
-            RegisterForDisposal(_openXmlPackage, this);
-        }
-
-        static void RegisterForDisposal(OpenXmlPackage package, OpenXmlPart part)
-        {
-            void Cleanup()
-            {
-                if (part is { } p)
-                {
-                    part = null!;
-                    p.CleanUp();
-                }
-            }
-
-            var packageFeature = package.Features.Get<IDisposableFeature>();
-            var partFeature = part.Features.Get<IDisposableFeature>();
-
-            if (ReferenceEquals(packageFeature, partFeature) && packageFeature is not null)
-            {
-                packageFeature.Register(Cleanup);
-            }
-            else
-            {
-                packageFeature?.Register(Cleanup);
-                partFeature?.Register(Cleanup);
+                part = null!;
+                p.CleanUp();
             }
         }
 
-        ITargetFeature GetAndVerifyTargetFeature(string contentType, string? targetExt)
+        var packageFeature = package.Features.Get<IDisposableFeature>();
+        var partFeature = part.Features.Get<IDisposableFeature>();
+
+        if (ReferenceEquals(packageFeature, partFeature) && packageFeature is not null)
         {
-            var targets = Features.GetRequired<ITargetFeature>();
+            packageFeature.Register(Cleanup);
+        }
+        else
+        {
+            packageFeature?.Register(Cleanup);
+            partFeature?.Register(Cleanup);
+        }
+    }
 
-            if (!IsContentTypeFixed)
+    ITargetFeature GetAndVerifyTargetFeature(string contentType, string? targetExt)
+    {
+        var targets = Features.GetRequired<ITargetFeature>();
+
+        if (!IsContentTypeFixed)
+        {
+            var extensions = Features.GetRequired<IPartExtensionFeature>();
+
+            if (extensions.TryGetExtension(contentType, out var found))
             {
-                var extensions = Features.GetRequired<IPartExtensionFeature>();
-
-                if (extensions.TryGetExtension(contentType, out var found))
-                {
-                    targetExt = found;
-                }
-
-                if (targetExt is not null && targets.Extension != targetExt)
-                {
-                    var updated = new UpdatedExtensionTargetFeature(targets, targetExt);
-
-                    Features.Set<ITargetFeature>(updated);
-
-                    return updated;
-                }
+                targetExt = found;
             }
 
-            return targets;
-        }
-
-        sealed class UpdatedExtensionTargetFeature : ITargetFeature
-        {
-            readonly ITargetFeature _other;
-
-            public UpdatedExtensionTargetFeature(ITargetFeature other, string extension)
+            if (targetExt is not null && targets.Extension != targetExt)
             {
-                _other = other;
-                Extension = extension;
-            }
+                var updated = new UpdatedExtensionTargetFeature(targets, targetExt);
 
-            public string Path => _other.Path;
+                Features.Set<ITargetFeature>(updated);
 
-            public string Name => _other.Name;
-
-            public string Extension { get; }
-        }
-
-        #region public properties
-
-        /// <summary>
-        /// Gets the OpenXmlPackage which contains the current part.
-        /// </summary>
-        public OpenXmlPackage OpenXmlPackage
-        {
-            get
-            {
-                ThrowIfObjectDisposed();
-                return _openXmlPackage;
+                return updated;
             }
         }
 
-        /// <summary>
-        /// Gets the internal part path in the package.
-        /// </summary>
-        public Uri Uri => PackagePart.Uri;
+        return targets;
+    }
 
-        #endregion
+    sealed class UpdatedExtensionTargetFeature : ITargetFeature
+    {
+        readonly ITargetFeature other;
 
-        #region public methods
+        public UpdatedExtensionTargetFeature(ITargetFeature other, string extension)
+        {
+            this.other = other;
+            Extension = extension;
+        }
 
-        /// <summary>
-        /// Enumerates all parents that reference this part anywhere in the document.
-        /// </summary>
-        public IEnumerable<OpenXmlPart> GetParentParts()
+        public string Path => other.Path;
+
+        public string Name => other.Name;
+
+        public string Extension { get; }
+    }
+
+    #region public properties
+
+    /// <summary>
+    /// Gets the OpenXmlPackage which contains the current part.
+    /// </summary>
+    public OpenXmlPackage OpenXmlPackage
+    {
+        get
         {
             ThrowIfObjectDisposed();
+            return _openXmlPackage;
+        }
+    }
 
-            Dictionary<OpenXmlPart, bool> liveParts = [];
+    /// <summary>
+    /// Gets the internal part path in the package.
+    /// </summary>
+    public Uri Uri => PackagePart.Uri;
 
-            OpenXmlPackage.FindAllReachableParts(liveParts);
+    #endregion
 
-            foreach (var part in liveParts.Keys)
+    #region public methods
+
+    /// <summary>
+    /// Enumerates all parents that reference this part anywhere in the document.
+    /// </summary>
+    public IEnumerable<OpenXmlPart> GetParentParts()
+    {
+        ThrowIfObjectDisposed();
+
+        Dictionary<OpenXmlPart, bool> liveParts = [];
+
+        OpenXmlPackage.FindAllReachableParts(liveParts);
+
+        foreach (var part in liveParts.Keys)
+        {
+            if (part.IsChildPart(this))
             {
-                if (part.IsChildPart(this))
-                {
-                    yield return part;
-                }
+                yield return part;
+            }
+        }
+    }
+
+    /// <summary>
+    /// Returns the part content data stream.
+    /// </summary>
+    /// <returns>The content data stream for the part. </returns>
+    public Stream GetStream() => GetStream(FileMode.OpenOrCreate);
+
+    /// <summary>
+    /// Returns the content stream that was opened using a specified I/O FileMode.
+    /// </summary>
+    /// <param name="mode">The I/O mode to be used to open the content stream.</param>
+    /// <returns>The content stream of the part. </returns>
+    public Stream GetStream(FileMode mode)
+        => GetStream(mode, unloadRootOnChange: true);
+
+    internal Stream GetStream(FileMode mode, bool unloadRootOnChange)
+        => GetStream(mode, Features.GetRequired<IPackageFeature>().Package.FileOpenAccess, unloadRootOnChange);
+
+    /// <summary>
+    /// Returns the part content stream that was opened using a specified FileMode and FileAccess.
+    /// </summary>
+    /// <param name="mode">The I/O mode to be used to open the content stream.</param>
+    /// <param name="access">The access permissions to be used to open the content stream.</param>
+    /// <returns>The content stream of the part. </returns>
+    public Stream GetStream(FileMode mode, FileAccess access)
+        => GetStream(mode, access, true);
+
+    internal Stream GetStream(FileMode mode, FileAccess access, bool unloadRootOnChange)
+    {
+        ThrowIfObjectDisposed();
+
+        var stream = PackagePart.GetStream(mode, access);
+
+        if (unloadRootOnChange)
+        {
+            if (mode is FileMode.Create || stream.Length == 0)
+            {
+                UnloadRootElement();
+                return new UnloadingRootElementStream(this, stream);
+            }
+
+            if (stream.CanWrite)
+            {
+                return new UnloadingRootElementStream(this, stream);
             }
         }
 
-        /// <summary>
-        /// Returns the part content data stream.
-        /// </summary>
-        /// <returns>The content data stream for the part. </returns>
-        public Stream GetStream() => GetStream(FileMode.OpenOrCreate);
+        return stream;
+    }
 
-        /// <summary>
-        /// Returns the content stream that was opened using a specified I/O FileMode.
-        /// </summary>
-        /// <param name="mode">The I/O mode to be used to open the content stream.</param>
-        /// <returns>The content stream of the part. </returns>
-        public Stream GetStream(FileMode mode)
-            => GetStream(mode, unloadRootOnChange: true);
+    /// <summary>
+    /// Feeds data into the part stream.
+    /// The stream of the part will be truncated at first.
+    /// </summary>
+    /// <param name="sourceStream">The source stream to be read from.</param>
+    /// <exception cref="ArgumentNullException">Thrown when "sourceStream" is a null reference.</exception>
+    public void FeedData(Stream sourceStream)
+    {
+        ThrowIfObjectDisposed();
 
-        internal Stream GetStream(FileMode mode, bool unloadRootOnChange)
-            => GetStream(mode, Features.GetRequired<IPackageFeature>().Package.FileOpenAccess, unloadRootOnChange);
+        ArgumentNullException.ThrowIfNull(sourceStream);
 
-        /// <summary>
-        /// Returns the part content stream that was opened using a specified FileMode and FileAccess.
-        /// </summary>
-        /// <param name="mode">The I/O mode to be used to open the content stream.</param>
-        /// <param name="access">The access permissions to be used to open the content stream.</param>
-        /// <returns>The content stream of the part. </returns>
-        public Stream GetStream(FileMode mode, FileAccess access)
-            => GetStream(mode, access, true);
+        using var targetStream = GetStream(FileMode.Create);
+        sourceStream.CopyTo(targetStream);
+    }
 
-        internal Stream GetStream(FileMode mode, FileAccess access, bool unloadRootOnChange)
+    /// <summary>
+    /// Unloads the RootElement.
+    /// </summary>
+    /// <returns>The unloaded RootElement</returns>
+    /// <remarks>
+    /// Releases the DOM so the memory can be GC'ed.
+    /// </remarks>
+    public OpenXmlPartRootElement? UnloadRootElement()
+    {
+        var rootElement = InternalRootElement;
+        if (InternalRootElement is not null)
+        {
+            InternalRootElement = null;
+        }
+
+        return rootElement;
+    }
+
+    #endregion
+
+    #region public virtual methods / properties
+
+    /// <summary>
+    /// Gets the content type (MIME type) of the content data in the part.
+    /// </summary>
+    public virtual string ContentType
+    {
+        get
         {
             ThrowIfObjectDisposed();
-
-            var stream = PackagePart.GetStream(mode, access);
-
-            if (unloadRootOnChange)
-            {
-                if (mode is FileMode.Create || stream.Length == 0)
-                {
-                    UnloadRootElement();
-                    return new UnloadingRootElementStream(this, stream);
-                }
-
-                if (stream.CanWrite)
-                {
-                    return new UnloadingRootElementStream(this, stream);
-                }
-            }
-
-            return stream;
+            return PackagePart.ContentType;
         }
+    }
 
-        /// <summary>
-        /// Feeds data into the part stream.
-        /// The stream of the part will be truncated at first.
-        /// </summary>
-        /// <param name="sourceStream">The source stream to be read from.</param>
-        /// <exception cref="ArgumentNullException">Thrown when "sourceStream" is a null reference.</exception>
-        public void FeedData(Stream sourceStream)
+    /// <summary>
+    /// Gets the relationship type of the part.
+    /// </summary>
+    public abstract string RelationshipType { get; }
+
+    /// <summary>
+    /// Gets the root element of the current part.
+    /// Returns null when the current part is empty or is not an XML content type.
+    /// </summary>
+    public OpenXmlPartRootElement? RootElement => PartRootElement;
+
+    #endregion
+
+    #region internal properties
+
+    /// <summary>
+    /// Gets the internal metro PackagePart element.
+    /// </summary>
+    internal IPackagePart PackagePart
+    {
+        get
         {
             ThrowIfObjectDisposed();
-
-            ArgumentNullException.ThrowIfNull(sourceStream);
-
-            using var targetStream = GetStream(FileMode.Create);
-            sourceStream.CopyTo(targetStream);
+            return Features.GetRequired<IPackagePartFeature>().Part;
         }
+    }
 
-        /// <summary>
-        /// Unloads the RootElement.
-        /// </summary>
-        /// <returns>The unloaded RootElement</returns>
-        /// <remarks>
-        /// Releases the DOM so the memory can be GC'ed.
-        /// </remarks>
-        public OpenXmlPartRootElement? UnloadRootElement()
-        {
-            var rootElement = InternalRootElement;
-            if (InternalRootElement is not null)
-            {
-                InternalRootElement = null;
-            }
+    ///// <summary>
+    ///// Gets the parent part of the current part.
+    ///// </summary>
+    // internal OpenXmlPart ParentPart
+    // {
+    //    get
+    //    {
+    //        ThrowIfObjectDisposed();
+    //        return this._ownerPart;
+    //    }
+    // }
 
-            return rootElement;
-        }
-
-        #endregion
-
-        #region public virtual methods / properties
-
-        /// <summary>
-        /// Gets the content type (MIME type) of the content data in the part.
-        /// </summary>
-        public virtual string ContentType
-        {
-            get
-            {
-                ThrowIfObjectDisposed();
-                return PackagePart.ContentType;
-            }
-        }
-
-        /// <summary>
-        /// Gets the relationship type of the part.
-        /// </summary>
-        public abstract string RelationshipType { get; }
-
-        /// <summary>
-        /// Gets the root element of the current part.
-        /// Returns null when the current part is empty or is not an XML content type.
-        /// </summary>
-        public OpenXmlPartRootElement? RootElement => PartRootElement;
-
-        #endregion
-
-        #region internal properties
-
-        /// <summary>
-        /// Gets the internal metro PackagePart element.
-        /// </summary>
-        internal IPackagePart PackagePart
-        {
-            get
-            {
-                ThrowIfObjectDisposed();
-                return Features.GetRequired<IPackagePartFeature>().Part;
-            }
-        }
-
-        ///// <summary>
-        ///// Gets the parent part of the current part.
-        ///// </summary>
-        // internal OpenXmlPart ParentPart
-        // {
-        //    get
-        //    {
-        //        ThrowIfObjectDisposed();
-        //        return this._ownerPart;
-        //    }
-        // }
-
-        /// <summary>
-        /// Gets a value that indicates the maximum allowable number of characters in an Open XML part. A zero (0) value specifies that the part can have an unlimited number of characters. A non-zero value specifies the maximum allowable number of characters in the part.
-        /// </summary>
-        /// <remarks>
-        /// This property allows you to mitigate denial of service attacks where the attacker submits package with extremely large Open XML part. By limiting the size of a part, you can detect the attack and recover reliably.
-        /// </remarks>
-        internal long MaxCharactersInPart
-        {
-            get
-            {
-                ThrowIfObjectDisposed();
-                return OpenXmlPackage.MaxCharactersInPart;
-            }
-        }
-
-        #endregion
-
-        #region internal virtual methods / properties
-
-        /// <summary>
-        /// Gets a value indicating whether the ContentType for the current part is fixed.
-        /// </summary>
-        internal bool IsContentTypeFixed => Features.GetRequired<IContentTypeFeature>().IsConstant;
-
-        /// <summary>
-        /// Determines if the content type agrees with this part's constraints.
-        /// </summary>
-        /// <param name="part"></param>
-        /// <returns>True if the content type is valid for this part. False otherwise.</returns>
-        private protected virtual bool IsValidContentType(IPackagePart part) => part.ContentType == ContentType;
-
-        // find all reachable parts from the package root, the dictionary also used for cycle reference defense
-        internal sealed override void FindAllReachableParts(IDictionary<OpenXmlPart, bool> reachableParts)
+    /// <summary>
+    /// Gets a value that indicates the maximum allowable number of characters in an Open XML part. A zero (0) value specifies that the part can have an unlimited number of characters. A non-zero value specifies the maximum allowable number of characters in the part.
+    /// </summary>
+    /// <remarks>
+    /// This property allows you to mitigate denial of service attacks where the attacker submits package with extremely large Open XML part. By limiting the size of a part, you can detect the attack and recover reliably.
+    /// </remarks>
+    internal long MaxCharactersInPart
+    {
+        get
         {
             ThrowIfObjectDisposed();
+            return OpenXmlPackage.MaxCharactersInPart;
+        }
+    }
 
-            ArgumentNullException.ThrowIfNull(reachableParts);
+    #endregion
 
-            reachableParts.Add(this, false);
-            foreach (var part in ChildrenRelationshipParts.Parts)
+    #region internal virtual methods / properties
+
+    /// <summary>
+    /// Gets a value indicating whether the ContentType for the current part is fixed.
+    /// </summary>
+    internal bool IsContentTypeFixed => Features.GetRequired<IContentTypeFeature>().IsConstant;
+
+    /// <summary>
+    /// Determines if the content type agrees with this part's constraints.
+    /// </summary>
+    /// <param name="part"></param>
+    /// <returns>True if the content type is valid for this part. False otherwise.</returns>
+    private protected virtual bool IsValidContentType(IPackagePart part) => part.ContentType == ContentType;
+
+    // find all reachable parts from the package root, the dictionary also used for cycle reference defense
+    internal sealed override void FindAllReachableParts(IDictionary<OpenXmlPart, bool> reachableParts)
+    {
+        ThrowIfObjectDisposed();
+
+        ArgumentNullException.ThrowIfNull(reachableParts);
+
+        reachableParts.Add(this, false);
+        foreach (var part in ChildrenRelationshipParts.Parts)
+        {
+            if (!reachableParts.ContainsKey(part))
             {
-                if (!reachableParts.ContainsKey(part))
-                {
-                    part.FindAllReachableParts(reachableParts);
-                }
+                part.FindAllReachableParts(reachableParts);
             }
         }
+    }
 
-        /// <summary>
-        /// Gets or sets the root element field.
-        /// </summary>
-        /// <exception cref="InvalidOperationException">If the part does not have root element defined.</exception>
-        private protected virtual OpenXmlPartRootElement? InternalRootElement
+    /// <summary>
+    /// Gets or sets the root element field.
+    /// </summary>
+    /// <exception cref="InvalidOperationException">If the part does not have root element defined.</exception>
+    private protected virtual OpenXmlPartRootElement? InternalRootElement
+    {
+        get => null;
+        set => throw new InvalidOperationException();
+    }
+
+    /// <summary>
+    /// Gets the root element of the current part.
+    /// </summary>
+    /// <remarks>Returns null if the part is not a defined XML part.</remarks>
+    internal virtual OpenXmlPartRootElement? PartRootElement => null;
+
+    /// <summary>
+    /// Indicates whether the current part is available in a specific version of an Office Application.
+    /// </summary>
+    /// <param name="version">The Office file format version.</param>
+    /// <returns>Returns true if the part is defined in the specified version.</returns>
+    internal virtual bool IsInVersion(FileFormatVersions version) => true;
+
+    internal override bool IsEmptyPart()
+    {
+        if (!Uri.ToString().EndsWith(".xml", StringComparison.InvariantCultureIgnoreCase))
         {
-            get => null;
-            set => throw new InvalidOperationException();
+            return false;
         }
 
-        /// <summary>
-        /// Gets the root element of the current part.
-        /// </summary>
-        /// <remarks>Returns null if the part is not a defined XML part.</remarks>
-        internal virtual OpenXmlPartRootElement? PartRootElement => null;
-
-        /// <summary>
-        /// Indicates whether the current part is available in a specific version of an Office Application.
-        /// </summary>
-        /// <param name="version">The Office file format version.</param>
-        /// <returns>Returns true if the part is defined in the specified version.</returns>
-        internal virtual bool IsInVersion(FileFormatVersions version) => true;
-
-        internal override bool IsEmptyPart()
+        using (var stream = GetStream())
         {
-            if (!Uri.ToString().EndsWith(".xml", StringComparison.InvariantCultureIgnoreCase))
-            {
-                return false;
-            }
+            return stream.Length == 0;
+        }
+    }
 
-            using (var stream = GetStream())
-            {
-                return stream.Length == 0;
-            }
+    #endregion
+
+    #region internal methods
+
+    /// <summary>
+    /// Gets a value indicating whether the root element is loaded from the part or it has been set.
+    /// </summary>
+    [MemberNotNullWhen(true, nameof(RootElement))]
+    public bool IsRootElementLoaded => InternalRootElement is not null;
+
+    /// <summary>
+    /// Load the DOM tree. And associate the DOM tree with this part.
+    /// Only used for generated part classes which derive from this OpenXmlBasePart.
+    /// </summary>
+    /// <typeparam name="T">The type of the part's root element.</typeparam>
+    /// <remarks>
+    /// The ._rootElement will be assigned if the DOM is loaded.
+    /// </remarks>
+    internal void LoadDomTree<T>()
+        where T : OpenXmlPartRootElement, new()
+    {
+        if (isLoading)
+        {
+            throw new InvalidOperationException(ExceptionMessages.UnexpectedReentrancy);
         }
 
-        #endregion
+        isLoading = true;
 
-        #region internal methods
+        Debug.Assert(InternalRootElement is null);
 
-        /// <summary>
-        /// Gets a value indicating whether the root element is loaded from the part or it has been set.
-        /// </summary>
-        [MemberNotNullWhen(true, nameof(RootElement))]
-        public bool IsRootElementLoaded => InternalRootElement is not null;
-
-        /// <summary>
-        /// Load the DOM tree. And associate the DOM tree with this part.
-        /// Only used for generated part classes which derive from this OpenXmlBasePart.
-        /// </summary>
-        /// <typeparam name="T">The type of the part's root element.</typeparam>
-        /// <remarks>
-        /// The ._rootElement will be assigned if the DOM is loaded.
-        /// </remarks>
-        internal void LoadDomTree<T>()
-            where T : OpenXmlPartRootElement, new()
+        try
         {
-            if (_isLoading)
-            {
-                throw new InvalidOperationException(ExceptionMessages.UnexpectedReentrancy);
-            }
-
-            _isLoading = true;
-
-            Debug.Assert(InternalRootElement is null);
-
-            try
-            {
-                var events = Features.Get<IPartRootEventsFeature>();
-                events?.OnChange(EventType.Creating, this);
-
-                // Accessed before stream as it may cause the stream to reload
-                var strictRelationshipFound = OpenXmlPackage.StrictRelationshipFound;
-
-                using (var stream = GetStream(FileMode.OpenOrCreate, FileAccess.Read))
-                {
-                    if (stream.Length < 4)
-                    {
-                        // The OpenXmlPartRootElement.LoadFromPart() method requires at least four
-                        // bytes from the data stream. The shortest well-formed XML document would
-                        // be something like "<a/>".
-                        return;
-                    }
-
-                    try
-                    {
-                        // Set OpenXmlPart before loading from part to be able to access
-                        // OpenXmlPart and OpenXmlPackage while loading. If the OpenXmlPart
-                        // property is set by the OpenXmlPartRootElement.LoadFromPart() method,
-                        // OpenXmlReaderWriterTest.bug247883() unit test fails.
-                        var rootElement = new T
-                        {
-                            OpenXmlPart = this
-                        };
-
-                        if (rootElement.LoadFromPart(this, stream, strictRelationshipFound))
-                        {
-                            // associate the root element with this part.
-                            InternalRootElement = rootElement;
-                            events?.OnChange(EventType.Created, this);
-                        }
-                    }
-                    catch (InvalidDataException e)
-                    {
-                        throw new InvalidDataException(ExceptionMessages.CannotLoadRootElement, e);
-                    }
-                }
-            }
-            finally
-            {
-                _isLoading = false;
-            }
-        }
-
-        /// <summary>
-        /// Set the RootElement to be the given partRootElement.
-        /// Only used for generated part classes which derive from this OpenXmlBasePart.
-        /// </summary>
-        /// <param name="partRootElement">The given partRootElement. Can be null.</param>
-        /// <exception cref="ArgumentException">Thrown when the part's root element has already be associated with another OpenXmlPart.</exception>
-        internal void SetDomTree(OpenXmlPartRootElement partRootElement)
-        {
-            if (partRootElement.OpenXmlPart is not null)
-            {
-                throw new ArgumentException(ExceptionMessages.PartRootAlreadyHasAssociation, nameof(partRootElement));
-            }
-
             var events = Features.Get<IPartRootEventsFeature>();
             events?.OnChange(EventType.Creating, this);
 
-            partRootElement.OpenXmlPart = this;
+            // Accessed before stream as it may cause the stream to reload
+            var strictRelationshipFound = OpenXmlPackage.StrictRelationshipFound;
 
-            if (InternalRootElement?.OpenXmlPart is OpenXmlPart currentPart)
+            using (var stream = GetStream(FileMode.OpenOrCreate, FileAccess.Read))
             {
-                var otherEvents = currentPart.Features.Get<IPartRootEventsFeature>();
-                otherEvents?.OnChange(EventType.Removing, currentPart);
-
-                // clear the association from the previous root element.
-                InternalRootElement.OpenXmlPart = null;
-
-                otherEvents?.OnChange(EventType.Removed, currentPart);
-            }
-
-            InternalRootElement = partRootElement;
-            events?.OnChange(EventType.Created, this);
-        }
-
-        internal void CleanUp()
-        {
-            if (Features.Get<IContainerDisposableFeature>() is { } dispose)
-            {
-                if (ReferenceEquals(dispose, _openXmlPackage?.Features.Get<IContainerDisposableFeature>()))
+                if (stream.Length < 4)
                 {
+                    // The OpenXmlPartRootElement.LoadFromPart() method requires at least four
+                    // bytes from the data stream. The shortest well-formed XML document would
+                    // be something like "<a/>".
                     return;
                 }
 
-                dispose.Dispose();
-            }
-        }
-
-        // destroy itself (aka. dispose)
-        internal void Destroy()
-        {
-            CleanUp();
-
-            OpenXmlPackage.Package.DeletePart(Uri);
-
-            _openXmlPackage = null;
-            if (InternalRootElement is { } rootElement)
-            {
-                rootElement.OpenXmlPart = null;
-
-                // The setter throws for parts that can't have a root element
-                InternalRootElement = null;
-            }
-        }
-
-        #endregion
-
-        #region protected methods
-
-        /// <summary>
-        /// Indicates whether the object is already disposed.
-        /// </summary>
-        [MemberNotNull(nameof(_openXmlPackage))]
-        protected sealed override void ThrowIfObjectDisposed()
-        {
-            if (_openXmlPackage is null)
-            {
-                throw new InvalidOperationException(ExceptionMessages.PartIsDestroyed);
-            }
-        }
-
-        internal override IRelationshipCollection Relationships => PackagePart.Relationships;
-
-        internal sealed override OpenXmlPackage InternalOpenXmlPackage
-        {
-            get
-            {
-                ThrowIfObjectDisposed();
-                return _openXmlPackage;
-            }
-        }
-
-        internal sealed override OpenXmlPart ThisOpenXmlPart => this;
-
-        #endregion
-
-        /// <inheritdoc/>
-        public override IFeatureCollection Features => _features ??= new PartFeatureCollection(this);
-
-        #region MC Staffs
-
-        internal MarkupCompatibilityProcessSettings? MCSettings { get; set; }
-
-        #endregion
-
-        /// <summary>
-        /// A <see cref="Stream"/> used by <see cref="GetStream(FileMode, FileAccess)" /> to unload the root if updated.
-        /// </summary>
-        sealed class UnloadingRootElementStream : DelegatingStream
-        {
-            readonly OpenXmlPart _part;
-
-            bool _hasWritten;
-
-            public UnloadingRootElementStream(OpenXmlPart part, Stream innerStream)
-                : base(innerStream) => _part = part;
-
-            protected override void Dispose(bool disposing)
-            {
-                if (disposing && _hasWritten)
+                try
                 {
-                    _part.UnloadRootElement();
+                    // Set OpenXmlPart before loading from part to be able to access
+                    // OpenXmlPart and OpenXmlPackage while loading. If the OpenXmlPart
+                    // property is set by the OpenXmlPartRootElement.LoadFromPart() method,
+                    // OpenXmlReaderWriterTest.bug247883() unit test fails.
+                    var rootElement = new T
+                    {
+                        OpenXmlPart = this
+                    };
+
+                    if (rootElement.LoadFromPart(this, stream, strictRelationshipFound))
+                    {
+                        // associate the root element with this part.
+                        InternalRootElement = rootElement;
+                        events?.OnChange(EventType.Created, this);
+                    }
                 }
-
-                base.Dispose(disposing);
+                catch (InvalidDataException e)
+                {
+                    throw new InvalidDataException(ExceptionMessages.CannotLoadRootElement, e);
+                }
             }
+        }
+        finally
+        {
+            isLoading = false;
+        }
+    }
 
-            public override void Write(byte[] buffer, int offset, int count)
+    /// <summary>
+    /// Set the RootElement to be the given partRootElement.
+    /// Only used for generated part classes which derive from this OpenXmlBasePart.
+    /// </summary>
+    /// <param name="partRootElement">The given partRootElement. Can be null.</param>
+    /// <exception cref="ArgumentException">Thrown when the part's root element has already be associated with another OpenXmlPart.</exception>
+    internal void SetDomTree(OpenXmlPartRootElement partRootElement)
+    {
+        if (partRootElement.OpenXmlPart is not null)
+        {
+            throw new ArgumentException(ExceptionMessages.PartRootAlreadyHasAssociation, nameof(partRootElement));
+        }
+
+        var events = Features.Get<IPartRootEventsFeature>();
+        events?.OnChange(EventType.Creating, this);
+
+        partRootElement.OpenXmlPart = this;
+
+        if (InternalRootElement?.OpenXmlPart is OpenXmlPart currentPart)
+        {
+            var otherEvents = currentPart.Features.Get<IPartRootEventsFeature>();
+            otherEvents?.OnChange(EventType.Removing, currentPart);
+
+            // clear the association from the previous root element.
+            InternalRootElement.OpenXmlPart = null;
+
+            otherEvents?.OnChange(EventType.Removed, currentPart);
+        }
+
+        InternalRootElement = partRootElement;
+        events?.OnChange(EventType.Created, this);
+    }
+
+    internal void CleanUp()
+    {
+        if (Features.Get<IContainerDisposableFeature>() is { } dispose)
+        {
+            if (ReferenceEquals(dispose, _openXmlPackage?.Features.Get<IContainerDisposableFeature>()))
             {
-                NotifyOfWrite();
-                base.Write(buffer, offset, count);
+                return;
             }
 
-            public override Task WriteAsync(byte[] buffer, int offset, int count, CancellationToken cancellationToken)
+            dispose.Dispose();
+        }
+    }
+
+    // destroy itself (aka. dispose)
+    internal void Destroy()
+    {
+        CleanUp();
+
+        OpenXmlPackage.Package.DeletePart(Uri);
+
+        _openXmlPackage = null;
+        if (InternalRootElement is { } rootElement)
+        {
+            rootElement.OpenXmlPart = null;
+
+            // The setter throws for parts that can't have a root element
+            InternalRootElement = null;
+        }
+    }
+
+    #endregion
+
+    #region protected methods
+
+    /// <summary>
+    /// Indicates whether the object is already disposed.
+    /// </summary>
+    [MemberNotNull(nameof(_openXmlPackage))]
+    protected sealed override void ThrowIfObjectDisposed()
+    {
+        if (_openXmlPackage is null)
+        {
+            throw new InvalidOperationException(ExceptionMessages.PartIsDestroyed);
+        }
+    }
+
+    internal override IRelationshipCollection Relationships => PackagePart.Relationships;
+
+    internal sealed override OpenXmlPackage InternalOpenXmlPackage
+    {
+        get
+        {
+            ThrowIfObjectDisposed();
+            return _openXmlPackage;
+        }
+    }
+
+    internal sealed override OpenXmlPart ThisOpenXmlPart => this;
+
+    #endregion
+
+    /// <inheritdoc/>
+    public override IFeatureCollection Features => _features ??= new PartFeatureCollection(this);
+
+    #region MC Staffs
+
+    internal MarkupCompatibilityProcessSettings? MCSettings { get; set; }
+
+    #endregion
+
+    /// <summary>
+    /// A <see cref="Stream"/> used by <see cref="GetStream(FileMode, FileAccess)" /> to unload the root if updated.
+    /// </summary>
+    sealed class UnloadingRootElementStream : DelegatingStream
+    {
+        readonly OpenXmlPart part;
+
+        bool hasWritten;
+
+        public UnloadingRootElementStream(OpenXmlPart part, Stream innerStream)
+            : base(innerStream) => this.part = part;
+
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing && hasWritten)
             {
-                NotifyOfWrite();
-                return base.WriteAsync(buffer, offset, count, cancellationToken);
+                part.UnloadRootElement();
             }
+
+            base.Dispose(disposing);
+        }
+
+        public override void Write(byte[] buffer, int offset, int count)
+        {
+            NotifyOfWrite();
+            base.Write(buffer, offset, count);
+        }
+
+        public override Task WriteAsync(byte[] buffer, int offset, int count, CancellationToken cancellationToken)
+        {
+            NotifyOfWrite();
+            return base.WriteAsync(buffer, offset, count, cancellationToken);
+        }
 
 #if NET
-            public override void Write(ReadOnlySpan<byte> buffer)
-            {
-                NotifyOfWrite();
-                base.Write(buffer);
-            }
+        public override void Write(ReadOnlySpan<byte> buffer)
+        {
+            NotifyOfWrite();
+            base.Write(buffer);
+        }
 
-            public override ValueTask WriteAsync(ReadOnlyMemory<byte> buffer, CancellationToken cancellationToken = default)
-            {
-                NotifyOfWrite();
-                return base.WriteAsync(buffer, cancellationToken);
-            }
+        public override ValueTask WriteAsync(ReadOnlyMemory<byte> buffer, CancellationToken cancellationToken = default)
+        {
+            NotifyOfWrite();
+            return base.WriteAsync(buffer, cancellationToken);
+        }
 #endif
 
-            public override void WriteByte(byte value)
-            {
-                NotifyOfWrite();
-                base.WriteByte(value);
-            }
-
-            public override IAsyncResult BeginWrite(byte[] buffer, int offset, int count, AsyncCallback? callback, object? state)
-            {
-                NotifyOfWrite();
-                return base.BeginWrite(buffer, offset, count, callback, state);
-            }
-
-            void NotifyOfWrite() => _hasWritten = true;
+        public override void WriteByte(byte value)
+        {
+            NotifyOfWrite();
+            base.WriteByte(value);
         }
+
+        public override IAsyncResult BeginWrite(byte[] buffer, int offset, int count, AsyncCallback? callback, object? state)
+        {
+            NotifyOfWrite();
+            return base.BeginWrite(buffer, offset, count, callback, state);
+        }
+
+        void NotifyOfWrite() => hasWritten = true;
     }
 }

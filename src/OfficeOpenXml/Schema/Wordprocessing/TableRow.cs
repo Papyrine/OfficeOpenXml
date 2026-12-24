@@ -1,16 +1,15 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-namespace OfficeOpenXml.Wordprocessing
+namespace OfficeOpenXml.Wordprocessing;
+
+/// <summary>
+/// Represents a table row in a Wordprocessing document.
+/// </summary>
+public partial class TableRow
 {
     /// <summary>
-    /// Represents a table row in a Wordprocessing document.
+    /// Gets the collection of table cells within the table row.
     /// </summary>
-    public partial class TableRow
-    {
-        /// <summary>
-        /// Gets the collection of table cells within the table row.
-        /// </summary>
-        public IEnumerable<TableCell> TableCells => Elements<TableCell>()?.OfType<TableCell>() ?? [];
-    }
+    public IEnumerable<TableCell> TableCells => Elements<TableCell>()?.OfType<TableCell>() ?? [];
 }

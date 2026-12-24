@@ -1,31 +1,30 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-namespace OfficeOpenXml
+namespace OfficeOpenXml;
+
+/// <summary>
+/// Defines WordprocessingDocumentType - type of WordprocessingDocument.
+/// </summary>
+public enum WordprocessingDocumentType
 {
     /// <summary>
-    /// Defines WordprocessingDocumentType - type of WordprocessingDocument.
+    /// Word Document (*.docx).
     /// </summary>
-    public enum WordprocessingDocumentType
-    {
-        /// <summary>
-        /// Word Document (*.docx).
-        /// </summary>
-        Document,
+    Document,
 
-        /// <summary>
-        /// Word Template (*.dotx).
-        /// </summary>
-        Template,
+    /// <summary>
+    /// Word Template (*.dotx).
+    /// </summary>
+    Template,
 
-        /// <summary>
-        /// Word Macro-Enabled Document (*.docm).
-        /// </summary>
-        MacroEnabledDocument,
+    /// <summary>
+    /// Word Macro-Enabled Document (*.docm).
+    /// </summary>
+    MacroEnabledDocument,
 
-        /// <summary>
-        /// Word Macro-Enabled Template (*.dotm).
-        /// </summary>
-        MacroEnabledTemplate,
-    }
+    /// <summary>
+    /// Word Macro-Enabled Template (*.dotm).
+    /// </summary>
+    MacroEnabledTemplate,
 }

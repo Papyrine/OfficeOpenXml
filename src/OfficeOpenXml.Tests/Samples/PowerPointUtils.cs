@@ -5,7 +5,6 @@ using OfficeOpenXml;
 using OfficeOpenXml.Drawing;
 using OfficeOpenXml.Packaging;
 using OfficeOpenXml.Presentation;
-using D = OfficeOpenXml.Drawing;
 using P = OfficeOpenXml.Presentation;
 
 namespace Samples;
@@ -26,7 +25,7 @@ public static class PowerPointUtils
         // Create a presentation at a specified file path. The presentation document type is pptx by default.
         var presentationDoc = PresentationDocument.Create(filepath, PresentationDocumentType.Presentation);
         var presentationPart = presentationDoc.AddPresentationPart();
-        presentationPart.Presentation = new Presentation();
+        presentationPart.Presentation = new();
 
         CreatePresentationParts(presentationPart);
 
@@ -85,7 +84,7 @@ public static class PowerPointUtils
     static SlidePart CreateSlidePart(PresentationPart presentationPart)
     {
         var slidePart1 = presentationPart.AddNewPart<SlidePart>("rId2");
-        slidePart1.Slide = new Slide(
+        slidePart1.Slide = new(
             new CommonSlideData(
                 new ShapeTree(
                     new P.NonVisualGroupShapeProperties(
@@ -231,66 +230,66 @@ public static class PowerPointUtils
             Name = "Office Theme"
         };
 
-        var themeElements1 = new D.ThemeElements(
-            new D.ColorScheme(
-                    new D.Dark1Color(
-                        new D.SystemColor
+        var themeElements1 = new ThemeElements(
+            new ColorScheme(
+                    new Dark1Color(
+                        new SystemColor
                         {
-                            Val = D.SystemColorValues.WindowText,
+                            Val = SystemColorValues.WindowText,
                             LastColor = "000000"
                         }),
-                    new D.Light1Color(
-                        new D.SystemColor
+                    new Light1Color(
+                        new SystemColor
                         {
-                            Val = D.SystemColorValues.Window,
+                            Val = SystemColorValues.Window,
                             LastColor = "FFFFFF"
                         }),
-                    new D.Dark2Color(
-                        new D.RgbColorModelHex
+                    new Dark2Color(
+                        new RgbColorModelHex
                         {
                             Val = "1F497D"
                         }),
-                    new D.Light2Color(
-                        new D.RgbColorModelHex
+                    new Light2Color(
+                        new RgbColorModelHex
                         {
                             Val = "EEECE1"
                         }),
-                    new D.Accent1Color(
-                        new D.RgbColorModelHex
+                    new Accent1Color(
+                        new RgbColorModelHex
                         {
                             Val = "4F81BD"
                         }),
-                    new D.Accent2Color(
-                        new D.RgbColorModelHex
+                    new Accent2Color(
+                        new RgbColorModelHex
                         {
                             Val = "C0504D"
                         }),
-                    new D.Accent3Color(
-                        new D.RgbColorModelHex
+                    new Accent3Color(
+                        new RgbColorModelHex
                         {
                             Val = "9BBB59"
                         }),
-                    new D.Accent4Color(
-                        new D.RgbColorModelHex
+                    new Accent4Color(
+                        new RgbColorModelHex
                         {
                             Val = "8064A2"
                         }),
-                    new D.Accent5Color(
-                        new D.RgbColorModelHex
+                    new Accent5Color(
+                        new RgbColorModelHex
                         {
                             Val = "4BACC6"
                         }),
-                    new D.Accent6Color(
-                        new D.RgbColorModelHex
+                    new Accent6Color(
+                        new RgbColorModelHex
                         {
                             Val = "F79646"
                         }),
-                    new D.Hyperlink(
-                        new D.RgbColorModelHex
+                    new Hyperlink(
+                        new RgbColorModelHex
                         {
                             Val = "0000FF"
                         }),
-                    new D.FollowedHyperlinkColor(
+                    new FollowedHyperlinkColor(
                         new RgbColorModelHex
                         {
                             Val = "800080"
@@ -298,180 +297,180 @@ public static class PowerPointUtils
             {
                 Name = "Office"
             },
-            new D.FontScheme(
-                    new D.MajorFont(
-                        new D.LatinFont
+            new FontScheme(
+                    new MajorFont(
+                        new LatinFont
                         {
                             Typeface = "Calibri"
                         },
-                        new D.EastAsianFont
+                        new EastAsianFont
                         {
                             Typeface = string.Empty
                         },
-                        new D.ComplexScriptFont
+                        new ComplexScriptFont
                         {
                             Typeface = string.Empty
                         }),
-                    new D.MinorFont(
-                        new D.LatinFont
+                    new MinorFont(
+                        new LatinFont
                         {
                             Typeface = "Calibri"
                         },
-                        new D.EastAsianFont
+                        new EastAsianFont
                         {
                             Typeface = string.Empty
                         },
-                        new D.ComplexScriptFont
+                        new ComplexScriptFont
                         {
                             Typeface = string.Empty
                         }))
             {
                 Name = "Office"
             },
-            new D.FormatScheme(
-                    new D.FillStyleList(
-                        new D.SolidFill(
-                            new D.SchemeColor
+            new FormatScheme(
+                    new FillStyleList(
+                        new SolidFill(
+                            new SchemeColor
                             {
-                                Val = D.SchemeColorValues.PhColor
+                                Val = SchemeColorValues.PhColor
                             }),
-                        new D.GradientFill(
-                            new D.GradientStopList(
-                                new D.GradientStop(
-                                    new D.SchemeColor(
+                        new GradientFill(
+                            new GradientStopList(
+                                new GradientStop(
+                                    new SchemeColor(
                                                 new Tint
                                                 {
                                                     Val = 50000
                                                 },
-                                                new D.SaturationModulation
+                                                new SaturationModulation
                                                 {
                                                     Val = 300000
                                                 })
                                     {
-                                        Val = D.SchemeColorValues.PhColor
+                                        Val = SchemeColorValues.PhColor
                                     })
                                 {
                                     Position = 0
                                 },
-                                new D.GradientStop(
-                                    new D.SchemeColor(
+                                new GradientStop(
+                                    new SchemeColor(
                                                 new Tint
                                                 {
                                                     Val = 37000
                                                 },
-                                                new D.SaturationModulation
+                                                new SaturationModulation
                                                 {
                                                     Val = 300000
                                                 })
                                     {
-                                        Val = D.SchemeColorValues.PhColor
+                                        Val = SchemeColorValues.PhColor
                                     })
                                 {
                                     Position = 35000
                                 },
-                                new D.GradientStop(
-                                    new D.SchemeColor(
+                                new GradientStop(
+                                    new SchemeColor(
                                                 new Tint
                                                 {
                                                     Val = 15000
                                                 },
-                                                new D.SaturationModulation
+                                                new SaturationModulation
                                                 {
                                                     Val = 350000
                                                 })
                                     {
-                                        Val = D.SchemeColorValues.PhColor
+                                        Val = SchemeColorValues.PhColor
                                     })
                                 {
                                     Position = 100000
                                 }),
-                            new D.LinearGradientFill
+                            new LinearGradientFill
                             {
                                 Angle = 16200000,
                                 Scaled = true
                             }),
-                        new D.NoFill(),
-                        new D.PatternFill(),
-                        new D.GroupFill()),
-                    new D.LineStyleList(
-                        new D.Outline(
-                            new D.SolidFill(
-                                new D.SchemeColor(
-                                        new D.Shade
+                        new NoFill(),
+                        new PatternFill(),
+                        new GroupFill()),
+                    new LineStyleList(
+                        new Outline(
+                            new SolidFill(
+                                new SchemeColor(
+                                        new Shade
                                         {
                                             Val = 95000
                                         },
-                                        new D.SaturationModulation
+                                        new SaturationModulation
                                         {
                                             Val = 105000
                                         })
                                 {
-                                    Val = D.SchemeColorValues.PhColor
+                                    Val = SchemeColorValues.PhColor
                                 }),
-                            new D.PresetDash
+                            new PresetDash
                             {
-                                Val = D.PresetLineDashValues.Solid
+                                Val = PresetLineDashValues.Solid
                             })
                         {
                             Width = 9525,
-                            CapType = D.LineCapValues.Flat,
-                            CompoundLineType = D.CompoundLineValues.Single,
-                            Alignment = D.PenAlignmentValues.Center,
+                            CapType = LineCapValues.Flat,
+                            CompoundLineType = CompoundLineValues.Single,
+                            Alignment = PenAlignmentValues.Center,
                         },
-                        new D.Outline(
-                            new D.SolidFill(
-                                new D.SchemeColor(
-                                        new D.Shade
+                        new Outline(
+                            new SolidFill(
+                                new SchemeColor(
+                                        new Shade
                                         {
                                             Val = 95000
                                         },
-                                        new D.SaturationModulation
+                                        new SaturationModulation
                                         {
                                             Val = 105000
                                         })
                                 {
-                                    Val = D.SchemeColorValues.PhColor
+                                    Val = SchemeColorValues.PhColor
                                 }),
-                            new D.PresetDash
+                            new PresetDash
                             {
-                                Val = D.PresetLineDashValues.Solid
+                                Val = PresetLineDashValues.Solid
                             })
                         {
                             Width = 9525,
-                            CapType = D.LineCapValues.Flat,
-                            CompoundLineType = D.CompoundLineValues.Single,
-                            Alignment = D.PenAlignmentValues.Center,
+                            CapType = LineCapValues.Flat,
+                            CompoundLineType = CompoundLineValues.Single,
+                            Alignment = PenAlignmentValues.Center,
                         },
-                        new D.Outline(
-                            new D.SolidFill(
-                                new D.SchemeColor(
-                                        new D.Shade
+                        new Outline(
+                            new SolidFill(
+                                new SchemeColor(
+                                        new Shade
                                         {
                                             Val = 95000
                                         },
-                                        new D.SaturationModulation
+                                        new SaturationModulation
                                         {
                                             Val = 105000
                                         })
                                 {
-                                    Val = D.SchemeColorValues.PhColor
+                                    Val = SchemeColorValues.PhColor
                                 }),
-                            new D.PresetDash
+                            new PresetDash
                             {
-                                Val = D.PresetLineDashValues.Solid
+                                Val = PresetLineDashValues.Solid
                             })
                         {
                             Width = 9525,
-                            CapType = D.LineCapValues.Flat,
-                            CompoundLineType = D.CompoundLineValues.Single,
-                            Alignment = D.PenAlignmentValues.Center,
+                            CapType = LineCapValues.Flat,
+                            CompoundLineType = CompoundLineValues.Single,
+                            Alignment = PenAlignmentValues.Center,
                         }),
-                    new D.EffectStyleList(
-                        new D.EffectStyle(
-                            new D.EffectList(
-                                new D.OuterShadow(
-                                        new D.RgbColorModelHex(
-                                                new D.Alpha
+                    new EffectStyleList(
+                        new EffectStyle(
+                            new EffectList(
+                                new OuterShadow(
+                                        new RgbColorModelHex(
+                                                new Alpha
                                                 {
                                                     Val = 38000
                                                 })
@@ -484,11 +483,11 @@ public static class PowerPointUtils
                                     Direction = 5400000,
                                     RotateWithShape = false
                                 })),
-                        new D.EffectStyle(
-                            new D.EffectList(
-                                new D.OuterShadow(
-                                        new D.RgbColorModelHex(
-                                                new D.Alpha
+                        new EffectStyle(
+                            new EffectList(
+                                new OuterShadow(
+                                        new RgbColorModelHex(
+                                                new Alpha
                                                 {
                                                     Val = 38000
                                                 })
@@ -501,11 +500,11 @@ public static class PowerPointUtils
                                     Direction = 5400000,
                                     RotateWithShape = false
                                 })),
-                        new D.EffectStyle(
-                            new D.EffectList(
-                                new D.OuterShadow(
-                                        new D.RgbColorModelHex(
-                                                new D.Alpha
+                        new EffectStyle(
+                            new EffectList(
+                                new OuterShadow(
+                                        new RgbColorModelHex(
+                                                new Alpha
                                                 {
                                                     Val = 38000
                                                 })
@@ -518,87 +517,87 @@ public static class PowerPointUtils
                                     Direction = 5400000,
                                     RotateWithShape = false
                                 }))),
-                    new D.BackgroundFillStyleList(
-                        new D.SolidFill(
-                            new D.SchemeColor
+                    new BackgroundFillStyleList(
+                        new SolidFill(
+                            new SchemeColor
                             {
-                                Val = D.SchemeColorValues.PhColor
+                                Val = SchemeColorValues.PhColor
                             }),
-                        new D.GradientFill(
-                            new D.GradientStopList(
-                                new D.GradientStop(
-                                        new D.SchemeColor(
-                                                new D.Tint
+                        new GradientFill(
+                            new GradientStopList(
+                                new GradientStop(
+                                        new SchemeColor(
+                                                new Tint
                                                 {
                                                     Val = 50000
                                                 },
-                                                new D.SaturationModulation
+                                                new SaturationModulation
                                                 {
                                                     Val = 300000
                                                 })
                                         {
-                                            Val = D.SchemeColorValues.PhColor
+                                            Val = SchemeColorValues.PhColor
                                         })
                                 {
                                     Position = 0
                                 },
-                                new D.GradientStop(
-                                        new D.SchemeColor(
-                                                new D.Tint
+                                new GradientStop(
+                                        new SchemeColor(
+                                                new Tint
                                                 {
                                                     Val = 50000
                                                 },
-                                                new D.SaturationModulation
+                                                new SaturationModulation
                                                 {
                                                     Val = 300000
                                                 })
                                         {
-                                            Val = D.SchemeColorValues.PhColor
+                                            Val = SchemeColorValues.PhColor
                                         })
                                 {
                                     Position = 0
                                 },
-                                new D.GradientStop(
-                                        new D.SchemeColor(
-                                                new D.Tint
+                                new GradientStop(
+                                        new SchemeColor(
+                                                new Tint
                                                 {
                                                     Val = 50000
                                                 },
-                                                new D.SaturationModulation
+                                                new SaturationModulation
                                                 {
                                                     Val = 300000
                                                 })
                                         {
-                                            Val = D.SchemeColorValues.PhColor
+                                            Val = SchemeColorValues.PhColor
                                         })
                                 {
                                     Position = 0
                                 }),
-                            new D.LinearGradientFill
+                            new LinearGradientFill
                             {
                                 Angle = 16200000,
                                 Scaled = true
                             }),
-                        new D.GradientFill(
-                            new D.GradientStopList(
-                                new D.GradientStop(
-                                        new D.SchemeColor(
-                                                new D.Tint
+                        new GradientFill(
+                            new GradientStopList(
+                                new GradientStop(
+                                        new SchemeColor(
+                                                new Tint
                                                 {
                                                     Val = 50000
                                                 },
-                                                new D.SaturationModulation
+                                                new SaturationModulation
                                                 {
                                                     Val = 300000
                                                 })
                                         {
-                                            Val = D.SchemeColorValues.PhColor
+                                            Val = SchemeColorValues.PhColor
                                         })
                                 {
                                     Position = 0
                                 },
-                                new D.GradientStop(
-                                    new D.SchemeColor(
+                                new GradientStop(
+                                    new SchemeColor(
                                         new Tint
                                         {
                                             Val = 50000

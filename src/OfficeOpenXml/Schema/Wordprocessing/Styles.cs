@@ -3,42 +3,41 @@
 
 using OfficeOpenXml.Packaging;
 
-namespace OfficeOpenXml.Wordprocessing
+namespace OfficeOpenXml.Wordprocessing;
+
+/// <summary>
+/// Defines Styles.
+/// </summary>
+public partial class Styles
 {
     /// <summary>
-    /// Defines Styles.
+    /// Styles constructor.
     /// </summary>
-    public partial class Styles
+    /// <param name="ownerPart">The owner part of the Styles.</param>
+    internal Styles(StylesPart ownerPart)
+        : base(ownerPart)
     {
-        /// <summary>
-        /// Styles constructor.
-        /// </summary>
-        /// <param name="ownerPart">The owner part of the Styles.</param>
-        internal Styles(StylesPart ownerPart)
-            : base(ownerPart)
-        {
-        }
+    }
 
-        /// <summary>
-        /// Loads the DOM from an OpenXML part.
-        /// </summary>
-        /// <param name="openXmlPart">The part to be loaded.</param>
-        public void Load(StylesPart openXmlPart) => LoadFromPart(openXmlPart);
+    /// <summary>
+    /// Loads the DOM from an OpenXML part.
+    /// </summary>
+    /// <param name="openXmlPart">The part to be loaded.</param>
+    public void Load(StylesPart openXmlPart) => LoadFromPart(openXmlPart);
 
-        /// <summary>
-        /// Saves the DOM into the OpenXML part.
-        /// </summary>
-        /// <param name="openXmlPart">The part to be saved to.</param>
-        public void Save(StylesPart openXmlPart) => SaveToPart(openXmlPart);
+    /// <summary>
+    /// Saves the DOM into the OpenXML part.
+    /// </summary>
+    /// <param name="openXmlPart">The part to be saved to.</param>
+    public void Save(StylesPart openXmlPart) => SaveToPart(openXmlPart);
 
-        /// <summary>
-        /// Gets the StylesPart associated with this element, it could either be a StyleDefinitionsPart or a StylesWithEffectsPart.
-        /// </summary>
-        public StylesPart? StylesPart
-        {
-            get => OpenXmlPart as StylesPart;
+    /// <summary>
+    /// Gets the StylesPart associated with this element, it could either be a StyleDefinitionsPart or a StylesWithEffectsPart.
+    /// </summary>
+    public StylesPart? StylesPart
+    {
+        get => OpenXmlPart as StylesPart;
 
-            internal set => OpenXmlPart = value;
-        }
+        internal set => OpenXmlPart = value;
     }
 }

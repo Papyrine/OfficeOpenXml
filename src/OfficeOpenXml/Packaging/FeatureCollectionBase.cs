@@ -16,7 +16,7 @@ abstract class FeatureCollectionBase : IFeatureCollection
         typeof(IEnumerable<KeyValuePair<Type, object>>),
     ];
 
-    FeatureContainer _container;
+    FeatureContainer container;
 
     public FeatureCollectionBase(IFeatureCollection? parent = null) => Parent = parent;
 
@@ -26,7 +26,7 @@ abstract class FeatureCollectionBase : IFeatureCollection
     {
         get
         {
-            if (_container[key] is { } value)
+            if (container[key] is { } value)
             {
                 return value;
             }
@@ -44,7 +44,7 @@ abstract class FeatureCollectionBase : IFeatureCollection
             return Parent?[key];
         }
 
-        set => _container[key] = value;
+        set => container[key] = value;
     }
 
     protected virtual object? GetKnown(Type key) => null;
@@ -53,12 +53,12 @@ abstract class FeatureCollectionBase : IFeatureCollection
 
     public bool IsReadOnly => false;
 
-    public int Revision => (Parent?.Revision ?? 0) + _container.Revision;
+    public int Revision => (Parent?.Revision ?? 0) + container.Revision;
 
     public TFeature? Get<TFeature>() => (TFeature?)this[typeof(TFeature)];
 
     public IEnumerator<KeyValuePair<Type, object>> GetEnumerator()
-        => FeatureCollection.CreateEnumerator(this, FeatureTypes, _container, Parent);
+        => FeatureCollection.CreateEnumerator(this, FeatureTypes, container, Parent);
 
     public void Set<TFeature>(TFeature? instance) => this[typeof(TFeature)] = instance;
 

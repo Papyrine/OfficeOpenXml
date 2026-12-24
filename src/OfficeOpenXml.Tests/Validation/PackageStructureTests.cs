@@ -12,19 +12,19 @@ public class PackageStructureTests
 {
     const string Relationships = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/";
 
-    static readonly Uri _document = new("/word/document.xml", UriKind.Relative);
+    static readonly Uri document = new("/word/document.xml", UriKind.Relative);
 
     [Test]
     public async Task OnlyOnePartAllowed() =>
         await Assert.That(Validate(_ =>
             {
-                var part = _.CreatePart(new Uri("/word/styles2.xml", UriKind.Relative), "application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml");
+                var part = _.CreatePart(new("/word/styles2.xml", UriKind.Relative), "application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml");
                 using (var writer = new StreamWriter(part.GetStream(FileMode.Create)))
                 {
                     writer.Write("<w:styles xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"/>");
                 }
 
-                _.GetPart(_document).CreateRelationship(part.Uri, TargetMode.Internal, $"{Relationships}styles");
+                _.GetPart(document).CreateRelationship(part.Uri, TargetMode.Internal, $"{Relationships}styles");
             }))
             .IsEquivalentTo([$"Pkg_OnlyOnePartAllowed: The package/part 'MainDocumentPart{{/word/document.xml}}' can only have one instance of relationship that targets part '{Relationships}styles'."]);
 
@@ -34,7 +34,7 @@ public class PackageStructureTests
         using var stream = new MemoryStream();
         using (var document = PresentationDocument.Create(stream, PresentationDocumentType.Presentation))
         {
-            document.AddPresentationPart().Presentation = new Presentation.Presentation();
+            document.AddPresentationPart().Presentation = new();
         }
 
         using (var document = PresentationDocument.Open(stream, false))
@@ -48,8 +48,8 @@ public class PackageStructureTests
     public async Task MediaReferenceNotAllowed() =>
         await Assert.That(Validate(_ =>
             {
-                var video = _.CreatePart(new Uri("/media/video.mp4", UriKind.Relative), "video/mp4");
-                _.GetPart(new Uri("/word/styles.xml", UriKind.Relative)).CreateRelationship(video.Uri, TargetMode.Internal, $"{Relationships}video");
+                var video = _.CreatePart(new("/media/video.mp4", UriKind.Relative), "video/mp4");
+                _.GetPart(new("/word/styles.xml", UriKind.Relative)).CreateRelationship(video.Uri, TargetMode.Internal, $"{Relationships}video");
             }))
             .IsEquivalentTo(["Pkg_DataPartReferenceIsNotAllowed: The package/part 'StyleDefinitionsPart{/word/styles.xml}' cannot have a relationship that targets part '/media/video.mp4'."]);
 
@@ -57,8 +57,8 @@ public class PackageStructureTests
     public async Task UnknownPartsAreAllowed() =>
         await Assert.That(Validate(_ =>
             {
-                var part = _.CreatePart(new Uri("/word/other.txt", UriKind.Relative), "text/plain");
-                _.GetPart(_document).CreateRelationship(part.Uri, TargetMode.Internal, "urn:other");
+                var part = _.CreatePart(new("/word/other.txt", UriKind.Relative), "text/plain");
+                _.GetPart(document).CreateRelationship(part.Uri, TargetMode.Internal, "urn:other");
             }))
             .IsEmpty();
 
@@ -68,8 +68,8 @@ public class PackageStructureTests
         using (var document = WordprocessingDocument.Create(stream, WordprocessingDocumentType.Document))
         {
             var main = document.AddMainDocumentPart();
-            main.Document = new Document(new Body());
-            main.AddNewPart<StyleDefinitionsPart>().Styles = new Styles();
+            main.Document = new(new Body());
+            main.AddNewPart<StyleDefinitionsPart>().Styles = new();
         }
 
         using (var package = Package.Open(stream, FileMode.Open, FileAccess.ReadWrite))

@@ -10,25 +10,25 @@ using static OfficeOpenXml.Tests.TestAssets;
 using Run = OfficeOpenXml.Wordprocessing.Run;
 using Text = OfficeOpenXml.Wordprocessing.Text;
 
-namespace OfficeOpenXml.Packaging.Tests
+namespace OfficeOpenXml.Packaging.Tests;
+
+public class OpenXmlPackageTests
 {
-    public class OpenXmlPackageTests
-    {
-        // Type of WordprocessingDocuments to be created for unit tests.
-        const WordprocessingDocumentType Document = WordprocessingDocumentType.Document;
+    // Type of WordprocessingDocuments to be created for unit tests.
+    const WordprocessingDocumentType Document = WordprocessingDocumentType.Document;
 
-        // The following are some of the content types of AlternativeFormatInputParts.
-        // Note that all of those end in "xml" or even "+xml". And note that the content
-        // type of AlternativeFormatInputParts containing WordprocessingML documents is
-        // identical to the content type of the MainDocumentPart.
-        const string XhtmlContentType = "application/xhtml+xml";
-        const string XmlContentType = "application/xml";
-        const string WordprocessingMLContentType =
-            "application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml";
+    // The following are some of the content types of AlternativeFormatInputParts.
+    // Note that all of those end in "xml" or even "+xml". And note that the content
+    // type of AlternativeFormatInputParts containing WordprocessingML documents is
+    // identical to the content type of the MainDocumentPart.
+    const string XhtmlContentType = "application/xhtml+xml";
+    const string XmlContentType = "application/xml";
+    const string WordprocessingMLContentType =
+        "application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml";
 
-        // Contents of the application/xhtml+xml altChunk part.
-        const string XhtmlString =
-            @"<!DOCTYPE html PUBLIC ""-//W3C//DTD XHTML 1.0 Transitional//EN"" ""http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"">
+    // Contents of the application/xhtml+xml altChunk part.
+    const string XhtmlString =
+        @"<!DOCTYPE html PUBLIC ""-//W3C//DTD XHTML 1.0 Transitional//EN"" ""http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"">
 <html xmlns=""http://www.w3.org/1999/xhtml"">
 <head>
   <title>Title of XHTML Document</title>
@@ -39,359 +39,358 @@ namespace OfficeOpenXml.Packaging.Tests
 </body>
 </html>";
 
-        // Contents of the application/xml altChunk part.
-        const string XmlString =
-            @"<?xml version=""1.0"" encoding=""UTF-8"" standalone=""yes""?><root><element>Some text</element></root>";
+    // Contents of the application/xml altChunk part.
+    const string XmlString =
+        @"<?xml version=""1.0"" encoding=""UTF-8"" standalone=""yes""?><root><element>Some text</element></root>";
 
-        // XML namespace of Flat OPC documents.
-        static readonly XNamespace Pkg = "http://schemas.microsoft.com/office/2006/xmlPackage";
+    // XML namespace of Flat OPC documents.
+    static readonly XNamespace Pkg = "http://schemas.microsoft.com/office/2006/xmlPackage";
 
-        // Contents of the WordprocessingML altChunk part.
-        static readonly byte[] WordprocessingMLBytes = CreateWordprocessingMLBytes();
+    // Contents of the WordprocessingML altChunk part.
+    static readonly byte[] WordprocessingMLBytes = CreateWordprocessingMLBytes();
 
-        static byte[] CreateWordprocessingMLBytes()
+    static byte[] CreateWordprocessingMLBytes()
+    {
+        var stream = new MemoryStream();
+
+        using (var wordDocument = WordprocessingDocument.Create(stream, Document))
         {
-            var stream = new MemoryStream();
-
-            using (var wordDocument = WordprocessingDocument.Create(stream, Document))
-            {
-                var mainDocumentPart = wordDocument.AddMainDocumentPart();
-                mainDocumentPart.Document =
-                    new Document(
-                        new Body(
-                            new Paragraph(
-                                new Run(
-                                    new Text("AltChunk Document")))));
-            }
-
-            return stream.ToArray();
+            var mainDocumentPart = wordDocument.AddMainDocumentPart();
+            mainDocumentPart.Document =
+                new(
+                    new Body(
+                        new Paragraph(
+                            new Run(
+                                new Text("AltChunk Document")))));
         }
 
-        static MemoryStream CreateWordprocessingDocumentWithAltChunks()
+        return stream.ToArray();
+    }
+
+    static MemoryStream CreateWordprocessingDocumentWithAltChunks()
+    {
+        var stream = new MemoryStream();
+
+        using (var wordDocument = WordprocessingDocument.Create(stream, Document))
         {
-            var stream = new MemoryStream();
-
-            using (var wordDocument = WordprocessingDocument.Create(stream, Document))
-            {
-                var mainPart = wordDocument.AddMainDocumentPart();
-                mainPart.Document =
-                    new Document(
-                        new Body(
-                            CreateWordprocessingMLAltChunk(wordDocument),
-                            CreateXhtmlAltChunk(wordDocument),
-                            CreateXmlAltChunk(wordDocument)));
-            }
-
-            stream.Seek(0, SeekOrigin.Begin);
-            return stream;
+            var mainPart = wordDocument.AddMainDocumentPart();
+            mainPart.Document =
+                new(
+                    new Body(
+                        CreateWordprocessingMLAltChunk(wordDocument),
+                        CreateXhtmlAltChunk(wordDocument),
+                        CreateXmlAltChunk(wordDocument)));
         }
 
-        static AltChunk CreateWordprocessingMLAltChunk(WordprocessingDocument wordDocument)
+        stream.Seek(0, SeekOrigin.Begin);
+        return stream;
+    }
+
+    static AltChunk CreateWordprocessingMLAltChunk(WordprocessingDocument wordDocument)
+    {
+        var altChunkId = "BinaryAltChunkId-" + Guid.NewGuid();
+        var chunk = wordDocument.MainDocumentPart.AddAlternativeFormatImportPart(
+            AlternativeFormatImportPartType.WordprocessingML, altChunkId);
+
+        using (var stream = chunk.GetStream(FileMode.Create))
+        using (var writer = new BinaryWriter(stream))
         {
-            var altChunkId = "BinaryAltChunkId-" + Guid.NewGuid();
-            var chunk = wordDocument.MainDocumentPart.AddAlternativeFormatImportPart(
-                AlternativeFormatImportPartType.WordprocessingML, altChunkId);
-
-            using (var stream = chunk.GetStream(FileMode.Create))
-            using (var writer = new BinaryWriter(stream))
-            {
-                writer.Write(WordprocessingMLBytes);
-            }
-
-            return new AltChunk
-            {
-                Id = altChunkId
-            };
+            writer.Write(WordprocessingMLBytes);
         }
 
-        static AltChunk CreateXhtmlAltChunk(WordprocessingDocument wordDocument) => CreateAltChunkWithXmlContent(wordDocument, AlternativeFormatImportPartType.Xhtml, XhtmlString);
-
-        static AltChunk CreateXmlAltChunk(WordprocessingDocument wordDocument) => CreateAltChunkWithXmlContent(wordDocument, AlternativeFormatImportPartType.Xml, XmlString);
-
-        static AltChunk CreateAltChunkWithXmlContent(
-            WordprocessingDocument wordDocument,
-            PartTypeInfo partType,
-            string xmlContent)
+        return new()
         {
-            var altChunkId = "XmlAltChunkId-" + Guid.NewGuid();
-            var chunk = wordDocument.MainDocumentPart.AddAlternativeFormatImportPart(
-                partType, altChunkId);
+            Id = altChunkId
+        };
+    }
 
-            using (var stream = chunk.GetStream(FileMode.Create))
-            using (var writer = new StreamWriter(stream))
-            {
-                writer.WriteLine(xmlContent);
-            }
+    static AltChunk CreateXhtmlAltChunk(WordprocessingDocument wordDocument) => CreateAltChunkWithXmlContent(wordDocument, AlternativeFormatImportPartType.Xhtml, XhtmlString);
 
-            return new AltChunk
-            {
-                Id = altChunkId
-            };
+    static AltChunk CreateXmlAltChunk(WordprocessingDocument wordDocument) => CreateAltChunkWithXmlContent(wordDocument, AlternativeFormatImportPartType.Xml, XmlString);
+
+    static AltChunk CreateAltChunkWithXmlContent(
+        WordprocessingDocument wordDocument,
+        PartTypeInfo partType,
+        string xmlContent)
+    {
+        var altChunkId = "XmlAltChunkId-" + Guid.NewGuid();
+        var chunk = wordDocument.MainDocumentPart.AddAlternativeFormatImportPart(
+            partType, altChunkId);
+
+        using (var stream = chunk.GetStream(FileMode.Create))
+        using (var writer = new StreamWriter(stream))
+        {
+            writer.WriteLine(xmlContent);
         }
 
-        static async Task AssertXmlContentEquals(OpenXmlPart part, string expected)
+        return new()
         {
-            using (var stream = part.GetStream(FileMode.Open))
-            using (var reader = new StreamReader(stream))
-            {
-                await Assert.That(reader.ReadToEnd().Trim()).IsEqualTo(expected);
-            }
+            Id = altChunkId
+        };
+    }
+
+    static async Task AssertXmlContentEquals(OpenXmlPart part, string expected)
+    {
+        using (var stream = part.GetStream(FileMode.Open))
+        using (var reader = new StreamReader(stream))
+        {
+            await Assert.That(reader.ReadToEnd().Trim()).IsEqualTo(expected);
         }
+    }
 
-        static async Task AssertBinaryContentEquals(OpenXmlPart part, byte[] expected)
+    static async Task AssertBinaryContentEquals(OpenXmlPart part, byte[] expected)
+    {
+        using (var stream = part.GetStream(FileMode.Open))
         {
-            using (var stream = part.GetStream(FileMode.Open))
-            {
-                var buffer = new byte[stream.Length];
-                stream.ReadExactly(buffer);
+            var buffer = new byte[stream.Length];
+            stream.ReadExactly(buffer);
 
-                await Assert.That(buffer).IsEquivalentTo(expected, CollectionOrdering.Matching);
-            }
+            await Assert.That(buffer).IsEquivalentTo(expected, CollectionOrdering.Matching);
         }
+    }
 
-        [Test]
-        public async Task CanRoundTripWordprocessingDocumentWithAltChunks()
+    [Test]
+    public async Task CanRoundTripWordprocessingDocumentWithAltChunks()
+    {
+        using (var stream = CreateWordprocessingDocumentWithAltChunks())
+        using (var original = WordprocessingDocument.Open(stream, false))
         {
-            using (var stream = CreateWordprocessingDocumentWithAltChunks())
-            using (var original = WordprocessingDocument.Open(stream, false))
+            var flatOpcDocument = original.ToFlatOpcDocument();
+
+            using (var roundTripped = WordprocessingDocument.FromFlatOpcDocument(flatOpcDocument))
             {
-                var flatOpcDocument = original.ToFlatOpcDocument();
-
-                using (var roundTripped = WordprocessingDocument.FromFlatOpcDocument(flatOpcDocument))
-                {
-                    var altChunkParts = roundTripped.MainDocumentPart!
-                        .GetPartsOfType<AlternativeFormatImportPart>()
-                        .ToList();
-
-                    await AssertXmlContentEquals(
-                        altChunkParts.First(p => p.ContentType == XhtmlContentType),
-                        XhtmlString);
-
-                    await AssertXmlContentEquals(
-                        altChunkParts.First(p => p.ContentType == XmlContentType),
-                        XmlString);
-
-                    await AssertBinaryContentEquals(
-                        altChunkParts.First(p => p.ContentType == WordprocessingMLContentType),
-                        WordprocessingMLBytes);
-                }
-            }
-        }
-
-        [Test]
-        public async Task CanTransformWordprocessingDocumentWithAltChunksToFlatOpc()
-        {
-            using (Stream stream = CreateWordprocessingDocumentWithAltChunks())
-            using (var wordDocument = WordprocessingDocument.Open(stream, false))
-            {
-                var flatOpcDocument = wordDocument.ToFlatOpcDocument();
-
-                var mainDocumentPart = flatOpcDocument
-                    .Descendants(Pkg + "part")
-                    .First(p => p.Attributes(Pkg + "name").Any(a => a.Value == "/word/document.xml"));
-
-                IEnumerable<XElement> altChunkParts = flatOpcDocument
-                    .Descendants(Pkg + "part")
-                    .Where(p => p.Attributes(Pkg + "name").Any(a => a.Value.Contains("afchunk")))
+                var altChunkParts = roundTripped.MainDocumentPart!
+                    .GetPartsOfType<AlternativeFormatImportPart>()
                     .ToList();
 
-                // We want our MainDocumentPart to contain XML data.
-                await Assert.That((string?)mainDocumentPart.Attribute(Pkg + "contentType")).IsEqualTo(WordprocessingMLContentType);
-                await Assert.That(mainDocumentPart.Elements(Pkg + "xmlData")).IsNotEmpty();
+                await AssertXmlContentEquals(
+                    altChunkParts.First(p => p.ContentType == XhtmlContentType),
+                    XhtmlString);
 
-                // We want to see each one of our AlternativeFormatImportParts.
-                await Assert.That(altChunkParts).Contains(p => (string?)p.Attribute(Pkg + "contentType") == XhtmlContentType);
-                await Assert.That(altChunkParts).Contains(p => (string?)p.Attribute(Pkg + "contentType") == XmlContentType);
-                await Assert.That(altChunkParts).Contains(p => (string?)p.Attribute(Pkg + "contentType") == WordprocessingMLContentType);
+                await AssertXmlContentEquals(
+                    altChunkParts.First(p => p.ContentType == XmlContentType),
+                    XmlString);
 
-                // We want all of our AlternativeFormatImportParts to contain binary data,
-                // even though two of them have a content type ending with "+xml".
-                foreach (var item in altChunkParts)
-                {
-                    await Assert.That(item.Elements(Pkg + "binaryData")).IsNotEmpty();
-                }
+                await AssertBinaryContentEquals(
+                    altChunkParts.First(p => p.ContentType == WordprocessingMLContentType),
+                    WordprocessingMLBytes);
             }
         }
+    }
 
-        static MemoryStream CreatePresentationDocumentWithDataReference()
+    [Test]
+    public async Task CanTransformWordprocessingDocumentWithAltChunksToFlatOpc()
+    {
+        using (Stream stream = CreateWordprocessingDocumentWithAltChunks())
+        using (var wordDocument = WordprocessingDocument.Open(stream, false))
         {
-            var stream = new MemoryStream();
+            var flatOpcDocument = wordDocument.ToFlatOpcDocument();
 
-            using (var ppt = PresentationDocument.Create(stream, PresentationDocumentType.Presentation))
+            var mainDocumentPart = flatOpcDocument
+                .Descendants(Pkg + "part")
+                .First(p => p.Attributes(Pkg + "name").Any(a => a.Value == "/word/document.xml"));
+
+            IEnumerable<XElement> altChunkParts = flatOpcDocument
+                .Descendants(Pkg + "part")
+                .Where(p => p.Attributes(Pkg + "name").Any(a => a.Value.Contains("afchunk")))
+                .ToList();
+
+            // We want our MainDocumentPart to contain XML data.
+            await Assert.That((string?)mainDocumentPart.Attribute(Pkg + "contentType")).IsEqualTo(WordprocessingMLContentType);
+            await Assert.That(mainDocumentPart.Elements(Pkg + "xmlData")).IsNotEmpty();
+
+            // We want to see each one of our AlternativeFormatImportParts.
+            await Assert.That(altChunkParts).Contains(p => (string?)p.Attribute(Pkg + "contentType") == XhtmlContentType);
+            await Assert.That(altChunkParts).Contains(p => (string?)p.Attribute(Pkg + "contentType") == XmlContentType);
+            await Assert.That(altChunkParts).Contains(p => (string?)p.Attribute(Pkg + "contentType") == WordprocessingMLContentType);
+
+            // We want all of our AlternativeFormatImportParts to contain binary data,
+            // even though two of them have a content type ending with "+xml".
+            foreach (var item in altChunkParts)
             {
-                var mainPart = ppt.AddPresentationPart();
-                var slide = new Slide();
-                var slidePart = mainPart.AddNewPart<SlidePart>();
-                var dataPart = new MediaDataPart(ppt.InternalOpenXmlPackage, MediaDataPartType.Mp3);
-                var dataPartReferenceRelationship = DataPartReferenceRelationship.Create(slidePart, dataPart, MediaReferenceRelationship.MediaReferenceRelationshipType, "rId2");
-                slidePart.AddDataPartReferenceRelationship(dataPartReferenceRelationship);
-                slide.Save(slidePart);
-                mainPart.Presentation = new Presentation.Presentation(slide);
-                mainPart.Presentation.Save();
-            }
-
-            stream.Seek(0, SeekOrigin.Begin);
-            return stream;
-        }
-
-        // This is a regression test case for issue #931
-        // Saving a office documents opened using the OpenXML SDK removed data references from the saved document.
-        // This lead to invalid documents that couldn't be opened by office.
-        [Test]
-        public async Task TestDataReferenceRelationshipsAreClonedCorrectly()
-        {
-            using var stream = CreatePresentationDocumentWithDataReference();
-            using var ppt = PresentationDocument.Open(stream, true);
-            await Assert.That(ppt.PresentationPart).IsNotNull();
-            await Assert.That(ppt.PresentationPart.Presentation).IsNotNull();
-            await Assert.That(ppt.PresentationPart.SlideParts).HasSingleItem();
-            var slidePart = ppt.PresentationPart.SlideParts.First();
-            await Assert.That(slidePart.DataPartReferenceRelationships).IsNotEmpty();
-            var clonedStream = new MemoryStream();
-            ppt.Clone(clonedStream);
-            using var clonedPpt = PresentationDocument.Open(clonedStream, false);
-            await Assert.That(clonedPpt.PresentationPart).IsNotNull();
-            await Assert.That(clonedPpt.PresentationPart.Presentation).IsNotNull();
-            await Assert.That(clonedPpt.PresentationPart.SlideParts).HasSingleItem();
-            var clonedSlidePart = clonedPpt.PresentationPart.SlideParts.First();
-            await Assert.That(clonedSlidePart.DataPartReferenceRelationships).IsNotEmpty();
-
-            // Additional test for related 1issue #949
-            // Verify that the id requested in AddDataPartReferenceRelationship was used.
-            var mediaDataPart = new MediaDataPart(ppt.InternalOpenXmlPackage, MediaDataPartType.Mp3);
-            var mrr = slidePart.AddMediaReferenceRelationship(mediaDataPart, "rId4");
-            await Assert.That(mrr.Id).IsEqualTo("rId4");
-        }
-
-        // Regression test for issue #1069
-        // Opening a PowerPoint presentation with a 3d model graphic will fail if the Model3dReferenceRelationshipPart doesn't
-        //     accept both model/gltf-binary *and* model/gltf.binary MIME types. PowerPoint writes the latter.
-        [Test]
-        public async Task TestOpenModel3DWrittenByPowerPoint_DotMime()
-        {
-            using var testFile = GetStream(TestFiles._3DTestDot, false);
-
-            using var presDoc = PresentationDocument.Open(testFile, false);
-
-            await Assert.That(presDoc).IsNotNull();
-            await Assert.That(presDoc.PresentationPart).IsNotNull();
-
-            // Check to see that the Model3DReferenceRelationshippart has content type 'model/gltf-binary'
-            var presentationPart = presDoc.PresentationPart;
-            var slideParts = presentationPart!.GetPartsOfType<SlidePart>();
-
-            await Assert.That(slideParts).IsNotNull();
-
-            await Assert.That(slideParts.Count<SlidePart>() > 0).IsTrue();
-
-            var slidePart = slideParts.First();
-
-            var model3DReferenceRelationshipParts = slidePart.Model3DReferenceRelationshipParts;
-
-            await Assert.That(model3DReferenceRelationshipParts.Count<Model3DReferenceRelationshipPart>() > 0).IsTrue();
-
-            var model3DReferenceRelationshipPart = model3DReferenceRelationshipParts.First();
-
-            await Assert.That(model3DReferenceRelationshipPart.ContentType).IsEqualTo("model/gltf-binary");
-        }
-
-        // Also test the acceptance of model/gltf-binary that the SDK writes.
-        [Test]
-        public async Task TestOpenModel3DWrittenByPowerPoint_DashMime()
-        {
-            using var testFile = GetStream(TestFiles._3DTestDash, false);
-
-            using var presDoc = PresentationDocument.Open(testFile, false);
-
-            await Assert.That(presDoc).IsNotNull();
-
-            // Check to see that the Model3DReferenceRelationshippart has content type 'model/gltf-binary'
-            var slidePart = presDoc.PresentationPart!.GetPartsOfType<SlidePart>().First();
-            var model3DReferenceRelationshipParts = slidePart.Model3DReferenceRelationshipParts;
-            var model3DReferenceRelationshipPart = model3DReferenceRelationshipParts.First();
-
-            await Assert.That(model3DReferenceRelationshipPart.ContentType).IsEqualTo("model/gltf-binary");
-        }
-
-        // When opening a workbook (SpreadsheetDocument.Open) with a missing calcChain part we should throw an exception.
-        // Test for https://github.com/OfficeDev/Open-XML-SDK/issues/1281
-        [Test]
-        public void ThrowWithMissingCalcChainPart()
-        {
-            using var stmSpd = GetStream(TestFiles.MissingCalcChainPart, false);
-            using var doc = SpreadsheetDocument.Open(stmSpd, false);
-
-            Assert.ThrowsExactly<InvalidOperationException>(() => doc.LoadAllParts());
-        }
-
-        // When opening a workbook (SpreadsheetDocument.Open) with a missing calcChain part and OpenSettings
-        // set to ignore, we should succeed the opening.
-        // Test for https://github.com/OfficeDev/Open-XML-SDK/issues/1281
-        [Test]
-        public async Task SucceedWithMissingCalcChainPart()
-        {
-            var stmSpd = GetStream(TestFiles.MissingCalcChainPart, false);
-
-            using var spd = SpreadsheetDocument.Open(stmSpd, false);
-
-            spd.IgnoreCalculationChainPartRelationship();
-
-            spd.LoadAllParts();
-
-            await Assert.That(spd).IsNotNull();
-        }
-
-        [Test]
-        public async Task IsEncryptedOfficeFile_ReturnsTrue_ForEncryptedFile()
-        {
-            using (var stream = GetStream(TestFiles.Encrypted_pptx, false))
-            {
-                await Assert.That(OpenXmlPackage.IsEncryptedOfficeFile(stream)).IsTrue();
+                await Assert.That(item.Elements(Pkg + "binaryData")).IsNotEmpty();
             }
         }
+    }
 
-        [Test]
-        public async Task IsEncryptedOfficeFile_ReturnsFalse_ForUnencryptedFile()
+    static MemoryStream CreatePresentationDocumentWithDataReference()
+    {
+        var stream = new MemoryStream();
+
+        using (var ppt = PresentationDocument.Create(stream, PresentationDocumentType.Presentation))
         {
-            using (var stream = GetStream(TestFiles.Presentation, false))
-            {
-                await Assert.That(OpenXmlPackage.IsEncryptedOfficeFile(stream)).IsFalse();
-            }
+            var mainPart = ppt.AddPresentationPart();
+            var slide = new Slide();
+            var slidePart = mainPart.AddNewPart<SlidePart>();
+            var dataPart = new MediaDataPart(ppt.InternalOpenXmlPackage, MediaDataPartType.Mp3);
+            var dataPartReferenceRelationship = DataPartReferenceRelationship.Create(slidePart, dataPart, MediaReferenceRelationship.MediaReferenceRelationshipType, "rId2");
+            slidePart.AddDataPartReferenceRelationship(dataPartReferenceRelationship);
+            slide.Save(slidePart);
+            mainPart.Presentation = new(slide);
+            mainPart.Presentation.Save();
         }
 
-        [Test]
-        public void IsEncryptedOfficeFile_ThrowsArgumentNullException_ForNullStream() => Assert.ThrowsExactly<ArgumentNullException>(() => OpenXmlPackage.IsEncryptedOfficeFile((Stream) null!));
+        stream.Seek(0, SeekOrigin.Begin);
+        return stream;
+    }
 
-        [Test]
-        public void IsEncryptedOfficeFile_ThrowsArgumentException_ForUnseekableStream()
+    // This is a regression test case for issue #931
+    // Saving a office documents opened using the OpenXML SDK removed data references from the saved document.
+    // This lead to invalid documents that couldn't be opened by office.
+    [Test]
+    public async Task TestDataReferenceRelationshipsAreClonedCorrectly()
+    {
+        using var stream = CreatePresentationDocumentWithDataReference();
+        using var ppt = PresentationDocument.Open(stream, true);
+        await Assert.That(ppt.PresentationPart).IsNotNull();
+        await Assert.That(ppt.PresentationPart.Presentation).IsNotNull();
+        await Assert.That(ppt.PresentationPart.SlideParts).HasSingleItem();
+        var slidePart = ppt.PresentationPart.SlideParts.First();
+        await Assert.That(slidePart.DataPartReferenceRelationships).IsNotEmpty();
+        var clonedStream = new MemoryStream();
+        ppt.Clone(clonedStream);
+        using var clonedPpt = PresentationDocument.Open(clonedStream, false);
+        await Assert.That(clonedPpt.PresentationPart).IsNotNull();
+        await Assert.That(clonedPpt.PresentationPart.Presentation).IsNotNull();
+        await Assert.That(clonedPpt.PresentationPart.SlideParts).HasSingleItem();
+        var clonedSlidePart = clonedPpt.PresentationPart.SlideParts.First();
+        await Assert.That(clonedSlidePart.DataPartReferenceRelationships).IsNotEmpty();
+
+        // Additional test for related 1issue #949
+        // Verify that the id requested in AddDataPartReferenceRelationship was used.
+        var mediaDataPart = new MediaDataPart(ppt.InternalOpenXmlPackage, MediaDataPartType.Mp3);
+        var mrr = slidePart.AddMediaReferenceRelationship(mediaDataPart, "rId4");
+        await Assert.That(mrr.Id).IsEqualTo("rId4");
+    }
+
+    // Regression test for issue #1069
+    // Opening a PowerPoint presentation with a 3d model graphic will fail if the Model3dReferenceRelationshipPart doesn't
+    //     accept both model/gltf-binary *and* model/gltf.binary MIME types. PowerPoint writes the latter.
+    [Test]
+    public async Task TestOpenModel3DWrittenByPowerPoint_DotMime()
+    {
+        using var testFile = GetStream(TestFiles._3DTestDot, false);
+
+        using var presDoc = PresentationDocument.Open(testFile, false);
+
+        await Assert.That(presDoc).IsNotNull();
+        await Assert.That(presDoc.PresentationPart).IsNotNull();
+
+        // Check to see that the Model3DReferenceRelationshippart has content type 'model/gltf-binary'
+        var presentationPart = presDoc.PresentationPart;
+        var slideParts = presentationPart!.GetPartsOfType<SlidePart>();
+
+        await Assert.That(slideParts).IsNotNull();
+
+        await Assert.That(slideParts.Count<SlidePart>() > 0).IsTrue();
+
+        var slidePart = slideParts.First();
+
+        var model3DReferenceRelationshipParts = slidePart.Model3DReferenceRelationshipParts;
+
+        await Assert.That(model3DReferenceRelationshipParts.Count<Model3DReferenceRelationshipPart>() > 0).IsTrue();
+
+        var model3DReferenceRelationshipPart = model3DReferenceRelationshipParts.First();
+
+        await Assert.That(model3DReferenceRelationshipPart.ContentType).IsEqualTo("model/gltf-binary");
+    }
+
+    // Also test the acceptance of model/gltf-binary that the SDK writes.
+    [Test]
+    public async Task TestOpenModel3DWrittenByPowerPoint_DashMime()
+    {
+        using var testFile = GetStream(TestFiles._3DTestDash, false);
+
+        using var presDoc = PresentationDocument.Open(testFile, false);
+
+        await Assert.That(presDoc).IsNotNull();
+
+        // Check to see that the Model3DReferenceRelationshippart has content type 'model/gltf-binary'
+        var slidePart = presDoc.PresentationPart!.GetPartsOfType<SlidePart>().First();
+        var model3DReferenceRelationshipParts = slidePart.Model3DReferenceRelationshipParts;
+        var model3DReferenceRelationshipPart = model3DReferenceRelationshipParts.First();
+
+        await Assert.That(model3DReferenceRelationshipPart.ContentType).IsEqualTo("model/gltf-binary");
+    }
+
+    // When opening a workbook (SpreadsheetDocument.Open) with a missing calcChain part we should throw an exception.
+    // Test for https://github.com/OfficeDev/Open-XML-SDK/issues/1281
+    [Test]
+    public void ThrowWithMissingCalcChainPart()
+    {
+        using var stmSpd = GetStream(TestFiles.MissingCalcChainPart, false);
+        using var doc = SpreadsheetDocument.Open(stmSpd, false);
+
+        Assert.ThrowsExactly<InvalidOperationException>(() => doc.LoadAllParts());
+    }
+
+    // When opening a workbook (SpreadsheetDocument.Open) with a missing calcChain part and OpenSettings
+    // set to ignore, we should succeed the opening.
+    // Test for https://github.com/OfficeDev/Open-XML-SDK/issues/1281
+    [Test]
+    public async Task SucceedWithMissingCalcChainPart()
+    {
+        var stmSpd = GetStream(TestFiles.MissingCalcChainPart, false);
+
+        using var spd = SpreadsheetDocument.Open(stmSpd, false);
+
+        spd.IgnoreCalculationChainPartRelationship();
+
+        spd.LoadAllParts();
+
+        await Assert.That(spd).IsNotNull();
+    }
+
+    [Test]
+    public async Task IsEncryptedOfficeFile_ReturnsTrue_ForEncryptedFile()
+    {
+        using (var stream = GetStream(TestFiles.Encrypted_pptx, false))
         {
-            var unseekable = new UnseekableStream();
-            Assert.ThrowsExactly<ArgumentException>(() => OpenXmlPackage.IsEncryptedOfficeFile(unseekable));
+            await Assert.That(OpenXmlPackage.IsEncryptedOfficeFile(stream)).IsTrue();
         }
+    }
 
-        class UnseekableStream : MemoryStream
+    [Test]
+    public async Task IsEncryptedOfficeFile_ReturnsFalse_ForUnencryptedFile()
+    {
+        using (var stream = GetStream(TestFiles.Presentation, false))
         {
-            public override bool CanSeek => false;
+            await Assert.That(OpenXmlPackage.IsEncryptedOfficeFile(stream)).IsFalse();
         }
+    }
 
-        [Test]
-        public async Task IsEncryptedOfficeFile_ReturnsTrue_ForEncryptedFilePath()
-        {
-            var filePath = GetTestFilePath(TestFiles.Encrypted_pptx);
-            await Assert.That(OpenXmlPackage.IsEncryptedOfficeFile(filePath)).IsTrue();
+    [Test]
+    public void IsEncryptedOfficeFile_ThrowsArgumentNullException_ForNullStream() => Assert.ThrowsExactly<ArgumentNullException>(() => OpenXmlPackage.IsEncryptedOfficeFile((Stream) null!));
 
-            // Clean up the test file path
-            File.Delete(filePath);
-        }
+    [Test]
+    public void IsEncryptedOfficeFile_ThrowsArgumentException_ForUnseekableStream()
+    {
+        var unseekable = new UnseekableStream();
+        Assert.ThrowsExactly<ArgumentException>(() => OpenXmlPackage.IsEncryptedOfficeFile(unseekable));
+    }
 
-        [Test]
-        public async Task IsEncryptedOfficeFile_ReturnsFalse_ForUnencryptedFile_FromString()
-        {
-            var filePath = GetTestFilePath(TestFiles.Presentation);
-            await Assert.That(OpenXmlPackage.IsEncryptedOfficeFile(filePath)).IsFalse();
+    class UnseekableStream : MemoryStream
+    {
+        public override bool CanSeek => false;
+    }
 
-            // Clean up the test file path
-            File.Delete(filePath);
-        }
+    [Test]
+    public async Task IsEncryptedOfficeFile_ReturnsTrue_ForEncryptedFilePath()
+    {
+        var filePath = GetTestFilePath(TestFiles.Encrypted_pptx);
+        await Assert.That(OpenXmlPackage.IsEncryptedOfficeFile(filePath)).IsTrue();
+
+        // Clean up the test file path
+        File.Delete(filePath);
+    }
+
+    [Test]
+    public async Task IsEncryptedOfficeFile_ReturnsFalse_ForUnencryptedFile_FromString()
+    {
+        var filePath = GetTestFilePath(TestFiles.Presentation);
+        await Assert.That(OpenXmlPackage.IsEncryptedOfficeFile(filePath)).IsFalse();
+
+        // Clean up the test file path
+        File.Delete(filePath);
     }
 }

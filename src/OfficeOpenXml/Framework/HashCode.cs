@@ -14,7 +14,7 @@ struct HashCode
     const int Seed = 23;
     const int Combinator = 37;
 
-    int _code;
+    int code;
 
     public void Add<T>(T? item)
         => Add(item?.GetHashCode() ?? 0);
@@ -31,7 +31,7 @@ struct HashCode
         Add(comparer.GetHashCode(item));
     }
 
-    public int ToHashCode() => _code;
+    public int ToHashCode() => code;
 
     public static int Combine<T1, T2>(T1 t1, T2 t2)
     {
@@ -70,14 +70,14 @@ struct HashCode
     {
         unchecked
         {
-            var code = _code;
+            var code = this.code;
 
             if (code == 0)
             {
                 code = Seed;
             }
 
-            _code = (code * Combinator) + value;
+            this.code = (code * Combinator) + value;
         }
     }
 }

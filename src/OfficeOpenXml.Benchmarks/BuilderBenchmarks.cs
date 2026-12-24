@@ -4,89 +4,88 @@
 using BenchmarkDotNet.Attributes;
 using OfficeOpenXml.Packaging;
 
-namespace OfficeOpenXml.Benchmarks
+namespace OfficeOpenXml.Benchmarks;
+
+public class BuilderBenchmarks
 {
-    public class BuilderBenchmarks
+    TestBuilder builder;
+
+    [GlobalSetup]
+    public void Setup() => builder = (TestBuilder) CreateBuilder();
+
+    [Benchmark(Baseline = true)]
+    public object CreateRaw() => new MyPackage();
+
+    [Benchmark]
+    public object CreateBuilder()
     {
-        TestBuilder _builder;
+        var builder = new TestBuilder();
 
-        [GlobalSetup]
-        public void Setup() => _builder = (TestBuilder) CreateBuilder();
-
-        [Benchmark(Baseline = true)]
-        public object CreateRaw() => new MyPackage();
-
-        [Benchmark]
-        public object CreateBuilder()
+        for (var i = 0; i < 2; i++)
         {
-            var builder = new TestBuilder();
-
-            for (var i = 0; i < 2; i++)
-            {
-                builder
-                    .Use((package, next) =>
-                    {
-                        package.Count++;
-                        next(package);
-                    });
-            }
-
-            // Create a single instance
-            _ = builder.Build();
-
-            return builder;
+            builder
+                .Use((package, next) =>
+                {
+                    package.Count++;
+                    next(package);
+                });
         }
 
-        [Benchmark]
-        public object NewBuilder()
-        {
-            var builder = (TestBuilder)_builder.Clone();
+        // Create a single instance
+        _ = builder.Build();
 
-            return builder.OpenEmpty();
+        return builder;
+    }
+
+    [Benchmark]
+    public object NewBuilder()
+    {
+        var builder = (TestBuilder)this.builder.Clone();
+
+        return builder.OpenEmpty();
+    }
+
+    [Benchmark]
+    public object NewBuilderWithPipeline()
+    {
+        var builder = (TestBuilder)this.builder.Clone();
+
+        builder.Use((package, next) =>
+        {
+            next(package);
+        });
+
+        return builder.OpenEmpty();
+    }
+
+    [Benchmark]
+    public object SubsequentCall() => builder.OpenEmpty();
+
+    class TestBuilder : OpenXmlPackageBuilder<MyPackage>
+    {
+        public TestBuilder(TestBuilder builder = null)
+            : base(builder)
+        {
         }
 
-        [Benchmark]
-        public object NewBuilderWithPipeline()
+        public override MyPackage Create() => new();
+
+        public override IPackageBuilder<MyPackage> Clone() => new TestBuilder(this);
+
+        public OpenXmlPackage OpenEmpty()
         {
-            var builder = (TestBuilder)_builder.Clone();
-
-            builder.Use((package, next) =>
-            {
-                next(package);
-            });
-
-            return builder.OpenEmpty();
+            var package = Create();
+            Build().Create(package);
+            return package;
         }
+    }
 
-        [Benchmark]
-        public object SubsequentCall() => _builder.OpenEmpty();
+    sealed class MyPackage : OpenXmlPackage, IPackageInitializer
+    {
+        public int Count { get; set; }
 
-        class TestBuilder : OpenXmlPackageBuilder<MyPackage>
+        public void Initialize(OpenXmlPackage package)
         {
-            public TestBuilder(TestBuilder builder = null)
-                : base(builder)
-            {
-            }
-
-            public override MyPackage Create() => new();
-
-            public override IPackageBuilder<MyPackage> Clone() => new TestBuilder(this);
-
-            public OpenXmlPackage OpenEmpty()
-            {
-                var package = Create();
-                Build().Create(package);
-                return package;
-            }
-        }
-
-        sealed class MyPackage : OpenXmlPackage, IPackageInitializer
-        {
-            public int Count { get; set; }
-
-            public void Initialize(OpenXmlPackage package)
-            {
-            }
         }
     }
 }

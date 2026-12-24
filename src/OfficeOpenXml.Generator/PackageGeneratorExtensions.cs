@@ -141,17 +141,17 @@ static class PackageGeneratorExtensions
 
     sealed class Builder : IFeatureImplementationBuilder
     {
-        readonly List<(string, Func<OpenXmlGeneratorContext, bool>, Action<IndentedTextWriter, OpenXmlGeneratorContext>)> _list = [];
+        readonly List<(string, Func<OpenXmlGeneratorContext, bool>, Action<IndentedTextWriter, OpenXmlGeneratorContext>)> list = [];
 
         IFeatureImplementationBuilder IFeatureImplementationBuilder.AddFeature(string name, Func<OpenXmlGeneratorContext, bool> isApplicable, Action<IndentedTextWriter, OpenXmlGeneratorContext> action)
         {
-            _list.Add((name, isApplicable, action));
+            list.Add((name, isApplicable, action));
             return this;
         }
 
         public IEnumerable<(string Name, Action<IndentedTextWriter, OpenXmlGeneratorContext> Action)> Build(OpenXmlGeneratorContext context)
         {
-            foreach (var item in _list)
+            foreach (var item in list)
             {
                 if (item.Item2(context))
                 {

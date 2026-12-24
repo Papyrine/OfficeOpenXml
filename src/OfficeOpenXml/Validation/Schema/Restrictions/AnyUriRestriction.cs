@@ -12,14 +12,14 @@
 class AnyUriRestriction
 {
     [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-    static readonly char[] _whitespaceChars = [' ', '\t', '\n', '\r'];
+    static readonly char[] whitespaceChars = [' ', '\t', '\n', '\r'];
 
     public static bool Validate(string? uriString)
     {
         // code copied from XmlConvert.TryToUri()
         if ((uriString is not null) && (uriString.Length > 0))
         {
-            uriString = uriString.Trim(_whitespaceChars);
+            uriString = uriString.Trim(whitespaceChars);
 
             if ((uriString.Length == 0) || uriString.Contains("##", StringComparison.Ordinal))
             {

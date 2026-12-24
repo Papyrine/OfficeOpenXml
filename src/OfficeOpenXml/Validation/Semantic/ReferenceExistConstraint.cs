@@ -8,22 +8,22 @@ using OfficeOpenXml.Validation;
 /// </summary>
 class ReferenceExistConstraint : SemanticConstraint
 {
-    readonly OpenXmlQualifiedName _refAttribute;
-    readonly string _partPath;
-    readonly OpenXmlQualifiedName _element;
-    readonly string _elementName;
-    readonly OpenXmlQualifiedName _attribute;
+    readonly OpenXmlQualifiedName refAttribute;
+    readonly string partPath;
+    readonly OpenXmlQualifiedName element;
+    readonly string elementName;
+    readonly OpenXmlQualifiedName attribute;
 
     public ReferenceExistConstraint(OpenXmlQualifiedName refAttribute, string part, OpenXmlQualifiedName element, string elementName, OpenXmlQualifiedName attribute)
         : base(SemanticValidationLevel.Package)
     {
         Debug.Assert(!string.IsNullOrEmpty(part));
 
-        _refAttribute = refAttribute;
-        _partPath = part;
-        _element = element;
-        _elementName = elementName;
-        _attribute = attribute;
+        this.refAttribute = refAttribute;
+        partPath = part;
+        this.element = element;
+        this.elementName = elementName;
+        this.attribute = attribute;
     }
 
     public override SemanticValidationLevel StateScope => SemanticValidationLevel.Part;
@@ -37,7 +37,7 @@ class ReferenceExistConstraint : SemanticConstraint
             return null;
         }
 
-        if (!TryFindAttribute(element, _refAttribute, out var attribute))
+        if (!TryFindAttribute(element, refAttribute, out var attribute))
         {
             return null;
         }
@@ -54,7 +54,7 @@ class ReferenceExistConstraint : SemanticConstraint
             return null;
         }
 
-        return new ValidationErrorInfo
+        return new()
         {
             Id = "Sem_MissingReferenceElement",
             ErrorType = ValidationErrorType.Semantic,
@@ -63,21 +63,21 @@ class ReferenceExistConstraint : SemanticConstraint
             RelatedNode = null,
             Description = SR.Format(
                 ValidationResources.Sem_MissingReferenceElement,
-                _elementName,
+                elementName,
                 element.LocalName,
                 attribute.Property.QName,
-                result.Part is null ? _partPath : result.Part.PackagePart.Uri.ToString(),
+                result.Part is null ? partPath : result.Part.PackagePart.Uri.ToString(),
                 attribute.Value.InnerText),
         };
     }
 
     PartHolder<ICollection<string>> GetReferencedAttributes(ValidationContext context)
     {
-        var part = GetReferencedPart(context, _partPath);
+        var part = GetReferencedPart(context, partPath);
 
         if (part?.RootElement is null)
         {
-            return new PartHolder<ICollection<string>>(Array.Empty<string>(), part);
+            return new(Array.Empty<string>(), part);
         }
 
         var result = context.State.GetOrCreate(new { part, constraint = this }, static (key, context) =>
@@ -86,10 +86,10 @@ class ReferenceExistConstraint : SemanticConstraint
 
             foreach (var element in key.part.RootElement.Descendants(context.FileFormat, TraversalOptions.SelectAlternateContent))
             {
-                if (element.QName.Equals(key.constraint._element))
+                if (element.QName.Equals(key.constraint.element))
                 {
                     // Attributes whose value is empty string or null don't need to be cached.
-                    if (TryFindAttribute(element, key.constraint._attribute, out var attribute) && attribute.Value is not null && !attribute.Value.InnerText.IsNullOrEmpty())
+                    if (TryFindAttribute(element, key.constraint.attribute, out var attribute) && attribute.Value is not null && !attribute.Value.InnerText.IsNullOrEmpty())
                     {
                         referencedAttributes.Add(attribute.Value.InnerText);
                     }
@@ -99,6 +99,6 @@ class ReferenceExistConstraint : SemanticConstraint
             return referencedAttributes;
         });
 
-        return new PartHolder<ICollection<string>>(result, part);
+        return new(result, part);
     }
 }

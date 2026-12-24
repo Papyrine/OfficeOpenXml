@@ -3,32 +3,31 @@
 
 using OfficeOpenXml.Packaging;
 
-namespace OfficeOpenXml.Office.Word
+namespace OfficeOpenXml.Office.Word;
+
+/// <summary>
+/// Defines MailMergeRecipients.
+/// </summary>
+public partial class MailMergeRecipients
 {
     /// <summary>
-    /// Defines MailMergeRecipients.
+    /// MailMergeRecipients constructor.
     /// </summary>
-    public partial class MailMergeRecipients
+    /// <param name="ownerPart">The owner part of the MailMergeRecipients.</param>
+    internal MailMergeRecipients(MailMergeRecipientDataPart ownerPart)
+        : base(ownerPart)
     {
-        /// <summary>
-        /// MailMergeRecipients constructor.
-        /// </summary>
-        /// <param name="ownerPart">The owner part of the MailMergeRecipients.</param>
-        internal MailMergeRecipients(MailMergeRecipientDataPart ownerPart)
-            : base(ownerPart)
-        {
-        }
-
-        /// <summary>
-        /// Loads the DOM from an OpenXML part.
-        /// </summary>
-        /// <param name="openXmlPart">The part to be loaded.</param>
-        public void Load(MailMergeRecipientDataPart openXmlPart) => LoadFromPart(openXmlPart);
-
-        /// <summary>
-        /// Saves the DOM into the OpenXML part.
-        /// </summary>
-        /// <param name="openXmlPart">The part to be saved to.</param>
-        public void Save(MailMergeRecipientDataPart openXmlPart) => SaveToPart(openXmlPart);
     }
+
+    /// <summary>
+    /// Loads the DOM from an OpenXML part.
+    /// </summary>
+    /// <param name="openXmlPart">The part to be loaded.</param>
+    public void Load(MailMergeRecipientDataPart openXmlPart) => LoadFromPart(openXmlPart);
+
+    /// <summary>
+    /// Saves the DOM into the OpenXML part.
+    /// </summary>
+    /// <param name="openXmlPart">The part to be saved to.</param>
+    public void Save(MailMergeRecipientDataPart openXmlPart) => SaveToPart(openXmlPart);
 }

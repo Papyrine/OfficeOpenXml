@@ -6,16 +6,16 @@ using OfficeOpenXml.Features;
 
 sealed class FeatureCollectionDebugView
 {
-    readonly IFeatureCollection _features;
+    readonly IFeatureCollection features;
 
-    public FeatureCollectionDebugView(IFeatureCollection features) => _features = features;
+    public FeatureCollectionDebugView(IFeatureCollection features) => this.features = features;
 
-    public bool IsReadOnly => _features.IsReadOnly;
+    public bool IsReadOnly => features.IsReadOnly;
 
-    public int Revision => _features.Revision;
+    public int Revision => features.Revision;
 
     [DebuggerBrowsable(DebuggerBrowsableState.RootHidden)]
-    public FeatureItem[] Items => _features.Select(pair => new FeatureItem(pair.Key, pair.Value)).ToArray();
+    public FeatureItem[] Items => features.Select(pair => new FeatureItem(pair.Key, pair.Value)).ToArray();
 
     [DebuggerTypeProxy(typeof(FeatureItemDebugView))]
     [DebuggerDisplay("{Value.ToString(),nq}", Name = "{Type.ToString(),nq}", Type = "{Value.GetType().ToString(),nq}")]
@@ -52,21 +52,21 @@ sealed class FeatureCollectionDebugView
         }
 
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        readonly object _target;
+        readonly object target;
 
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        readonly Type _type;
+        readonly Type type;
 
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        Member[]? _memberList;
+        Member[]? memberList;
 
         [DebuggerBrowsable(DebuggerBrowsableState.RootHidden)]
-        internal Member[] Items => _memberList ??= BuildMemberList().ToArray();
+        internal Member[] Items => memberList ??= BuildMemberList().ToArray();
 
         public FeatureItemDebugView(FeatureItem view)
         {
-            _target = view.Value;
-            _type = view.Type;
+            target = view.Value;
+            type = view.Type;
         }
 
         [UnconditionalSuppressMessage("ReflectionAnalysis", "IL2080", Justification = "This is only required for debug views")]
@@ -74,41 +74,41 @@ sealed class FeatureCollectionDebugView
         {
             var list = new List<Member>();
 
-            if (_target == null)
+            if (target == null)
             {
                 return list;
             }
 
             var flags = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance;
 
-            foreach (var field in _type.GetFields(flags))
+            foreach (var field in type.GetFields(flags))
             {
                 object? value;
                 try
                 {
-                    value = field.GetValue(_target);
+                    value = field.GetValue(target);
                 }
                 catch (Exception ex)
                 {
                     value = ex;
                 }
 
-                list.Add(new Member(field.Name, value, field.FieldType));
+                list.Add(new(field.Name, value, field.FieldType));
             }
 
-            foreach (var prop in _type.GetProperties(flags))
+            foreach (var prop in type.GetProperties(flags))
             {
                 object? value;
                 try
                 {
-                    value = prop.GetValue(_target, null);
+                    value = prop.GetValue(target, null);
                 }
                 catch (Exception ex)
                 {
                     value = ex;
                 }
 
-                list.Add(new Member(prop.Name, value, prop.PropertyType));
+                list.Add(new(prop.Name, value, prop.PropertyType));
             }
 
             return list;

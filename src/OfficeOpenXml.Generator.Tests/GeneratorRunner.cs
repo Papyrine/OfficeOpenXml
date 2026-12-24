@@ -50,21 +50,21 @@ static class GeneratorRunner
 
     sealed class OptionsProvider(IReadOnlyDictionary<string, string> switches) : AnalyzerConfigOptionsProvider
     {
-        static readonly Options _none = new([]);
+        static readonly Options none = new([]);
 
         public override AnalyzerConfigOptions GlobalOptions { get; } =
             new Options(switches.ToDictionary(_ => $"build_property.OfficeOpenXml_Generator_{_.Key}", _ => _.Value));
 
-        public override AnalyzerConfigOptions GetOptions(SyntaxTree tree) => _none;
+        public override AnalyzerConfigOptions GetOptions(SyntaxTree tree) => none;
 
         public override AnalyzerConfigOptions GetOptions(AdditionalText textFile) =>
             textFile is DataFile { Type: { } type }
-                ? new Options(
+                ? new(
                     new()
                     {
                         ["build_metadata.AdditionalFiles.OpenXml"] = type
                     })
-                : _none;
+                : none;
     }
 
     sealed class Options(Dictionary<string, string> values) : AnalyzerConfigOptions

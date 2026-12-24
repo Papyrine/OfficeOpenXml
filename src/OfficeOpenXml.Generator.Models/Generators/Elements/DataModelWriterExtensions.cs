@@ -41,8 +41,8 @@ public static class DataModelWriterExtensions
     ];
 
     // Use this dictionary to add attributes like ObsoleteAttribute or other directives to classes, child elements or attributes.
-    static readonly Dictionary<TypedQName, Dictionary<TypedQName, List<string>>> _attributeData =
-        new Dictionary<TypedQName, Dictionary<TypedQName, List<string>>>
+    static readonly Dictionary<TypedQName, Dictionary<TypedQName, List<string>>> attributeData =
+        new()
         {
             // Example with annotations:
             // {
@@ -75,7 +75,7 @@ public static class DataModelWriterExtensions
             // },
             {
               "c:CT_BubbleSer/c15:ser",
-              new Dictionary<TypedQName, List<string>>
+              new()
               {
                     {
                           "c:CT_PictureOptions/c:pictureOptions",
@@ -85,7 +85,7 @@ public static class DataModelWriterExtensions
             },
             {
               "c:CT_LineSer/c15:ser",
-              new Dictionary<TypedQName, List<string>>
+              new()
               {
                     {
                         "c:CT_PictureOptions/c:pictureOptions",
@@ -95,7 +95,7 @@ public static class DataModelWriterExtensions
             },
             {
                 "c:CT_PieSer/c15:ser",
-                new Dictionary<TypedQName, List<string>>
+                new()
                 {
                     {
                       "c:CT_PictureOptions/c:pictureOptions",
@@ -105,7 +105,7 @@ public static class DataModelWriterExtensions
             },
             {
                 "c:CT_RadarSer/c15:ser",
-                new Dictionary<TypedQName, List<string>>
+                new()
                 {
                     {
                       "c:CT_PictureOptions/c:pictureOptions",
@@ -115,7 +115,7 @@ public static class DataModelWriterExtensions
             },
             {
                 "c:CT_SurfaceSer/c15:ser",
-                new Dictionary<TypedQName, List<string>>
+                new()
                 {
                     {
                       "c:CT_PictureOptions/c:pictureOptions",
@@ -129,7 +129,7 @@ public static class DataModelWriterExtensions
             },
             {
                 "xlpda:CT_PivotCacheDynamicArray/xlpda:pivotCacheDynamicArray",
-                new Dictionary<TypedQName, List<string>>
+                new()
                 {
                     {
                       "xlpda:CT_PivotCacheDynamicArray/xlpda:pivotCacheDynamicArray",
@@ -139,7 +139,7 @@ public static class DataModelWriterExtensions
             },
             {
                 "xprd:CT_PivotCacheRichInfo/xprd:richInfo",
-                new Dictionary<TypedQName, List<string>>
+                new()
                 {
                     {
                       "xprd:CT_PivotCacheRichInfo/xprd:richInfo",
@@ -149,7 +149,7 @@ public static class DataModelWriterExtensions
             },
             {
                 "x:CT_PivotCacheDefinitionExtension/x:ext",
-                new Dictionary<TypedQName, List<string>>
+                new()
                 {
                     {
                         "xprd:CT_PivotCacheRichInfo/xprd:richInfo",
@@ -235,7 +235,7 @@ public static class DataModelWriterExtensions
     {
         writer.WriteDocumentationComment(BuildTypeComments(services, element));
 
-        if (_attributeData.TryGetValue(element.Name, out Dictionary<TypedQName, List<string>> ctAttributeData))
+        if (attributeData.TryGetValue(element.Name, out Dictionary<TypedQName, List<string>> ctAttributeData))
         {
             // if the fully qualified CT/tag name is also one of the children of the dictionary that means the attributes of that
             // child's list need to be applied to the whole class, for example, if we're obsoleting an entire class.
@@ -294,7 +294,7 @@ public static class DataModelWriterExtensions
             {
                 delimiter.AddDelimiter();
 
-                if (_attributeData.TryGetValue(element.Name, out Dictionary<TypedQName, List<string>> attrAttributeData)
+                if (attributeData.TryGetValue(element.Name, out Dictionary<TypedQName, List<string>> attrAttributeData)
                     && attrAttributeData.TryGetValue(":" + attribute.Type + "/" + attribute.QName.ToString(), out List<string> attrAttributeStrings))
                 {
                     writer.WriteAttributeProperty(services, attribute, attrAttributeStrings);
@@ -312,7 +312,7 @@ public static class DataModelWriterExtensions
             {
                 foreach (var node in element.Children)
                 {
-                    if (_attributeData.TryGetValue(element.Name, out Dictionary<TypedQName, List<string>> childAttributeData)
+                    if (attributeData.TryGetValue(element.Name, out Dictionary<TypedQName, List<string>> childAttributeData)
                         && childAttributeData.TryGetValue(node.Name, out List<string> childAttributeStrings))
                     {
                         writer.WriteElement(services, element, node, ref delimiter, childAttributeStrings);
@@ -355,7 +355,7 @@ public static class DataModelWriterExtensions
                 list,
             };
 
-            return new DocumentCommentOptions
+            return new()
             {
                 Summary =
                 [
@@ -803,7 +803,7 @@ public static class DataModelWriterExtensions
         writer.WriteDocumentationComment(new DocumentCommentOptions
         {
             Summary = $"Loads the DOM from the {type.Part}",
-            Parameters = new Parameters
+            Parameters = new()
             {
                 { "openXmlPart", "Specifies the part to be loaded." },
             },
@@ -824,7 +824,7 @@ public static class DataModelWriterExtensions
         writer.WriteDocumentationComment(new DocumentCommentOptions
         {
             Summary = $"Saves the DOM into the {type.Part}.",
-            Parameters = new Parameters
+            Parameters = new()
             {
                 { "openXmlPart", "Specifies the part to save to." },
             },
@@ -870,7 +870,7 @@ public static class DataModelWriterExtensions
             writer.WriteDocumentationComment(new DocumentCommentOptions
             {
                 Summary = $"Initializes a new instance of the {className} class with the specified text content.",
-                Parameters = new Parameters
+                Parameters = new()
                 {
                     { "text", "Specifies the text content of the element." },
                 },
@@ -905,7 +905,7 @@ public static class DataModelWriterExtensions
             var comments = new DocumentCommentOptions
             {
                 Summary = $"Initializes a new instance of the {className} class with the specified child elements.",
-                Parameters = new Parameters
+                Parameters = new()
                 {
                     { "childElements", "Specifies the child elements." },
                 },
@@ -943,7 +943,7 @@ public static class DataModelWriterExtensions
             writer.WriteDocumentationComment(new DocumentCommentOptions
             {
                 Summary = $"Initializes a new instance of the {className} class from outer XML.",
-                Parameters = new Parameters
+                Parameters = new()
                 {
                     { "outerXml", "Specifies the outer XML of the element." },
                 },

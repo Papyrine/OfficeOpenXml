@@ -8,18 +8,18 @@ using OfficeOpenXml.Validation;
 /// </summary>
 class AttributeValueConditionToAnother : SemanticConstraint
 {
-    readonly OpenXmlQualifiedName _attribute;
-    readonly OpenXmlQualifiedName _conditionAttribute;
-    readonly string[] _values;
-    readonly string[] _otherValues;
+    readonly OpenXmlQualifiedName attribute;
+    readonly OpenXmlQualifiedName conditionAttribute;
+    readonly string[] values;
+    readonly string[] otherValues;
 
     public AttributeValueConditionToAnother(OpenXmlQualifiedName attribute, OpenXmlQualifiedName conditionAttribute, string[] values, string[] otherValues)
         : base(SemanticValidationLevel.Element)
     {
-        _attribute = attribute;
-        _conditionAttribute = conditionAttribute;
-        _values = values;
-        _otherValues = otherValues;
+        this.attribute = attribute;
+        this.conditionAttribute = conditionAttribute;
+        this.values = values;
+        this.otherValues = otherValues;
     }
 
     public override ValidationErrorInfo? ValidateCore(ValidationContext context)
@@ -31,7 +31,7 @@ class AttributeValueConditionToAnother : SemanticConstraint
             return null;
         }
 
-        if (!TryFindAttribute(element, _attribute, out var attribute))
+        if (!TryFindAttribute(element, this.attribute, out var attribute))
         {
             return null;
         }
@@ -41,7 +41,7 @@ class AttributeValueConditionToAnother : SemanticConstraint
             return null;
         }
 
-        foreach (var value in _values)
+        foreach (var value in values)
         {
             if (AttributeValueEquals(attribute.Value, value, false))
             {
@@ -49,7 +49,7 @@ class AttributeValueConditionToAnother : SemanticConstraint
             }
         }
 
-        if (!TryFindAttribute(element, _conditionAttribute, out var conditionAttribute))
+        if (!TryFindAttribute(element, this.conditionAttribute, out var conditionAttribute))
         {
             return null;
         }
@@ -59,39 +59,39 @@ class AttributeValueConditionToAnother : SemanticConstraint
             return null;
         }
 
-        foreach (var value in _otherValues)
+        foreach (var value in otherValues)
         {
             if (AttributeValueEquals(conditionAttribute.Value, value, false))
             {
                 var sb = new StringBuilder();
-                sb.Append('\'').Append(_values[0]).Append('\'');
-                if (_values.Length > 1)
+                sb.Append('\'').Append(values[0]).Append('\'');
+                if (values.Length > 1)
                 {
-                    for (var i = 1; i < _values.Length - 1; i++)
+                    for (var i = 1; i < values.Length - 1; i++)
                     {
-                        sb.Append(", '").Append(_values[i]).Append('\'');
+                        sb.Append(", '").Append(values[i]).Append('\'');
                     }
 
-                    sb.Append(" or '").Append(_values[_values.Length - 1]).Append('\'');
+                    sb.Append(" or '").Append(values[values.Length - 1]).Append('\'');
                 }
 
                 var attributeValueString = sb.ToString();
 
                 var otherSb = new StringBuilder();
-                otherSb.Append('\'').Append(_otherValues[0]).Append('\'');
-                if (_otherValues.Length > 1)
+                otherSb.Append('\'').Append(otherValues[0]).Append('\'');
+                if (otherValues.Length > 1)
                 {
-                    for (var i = 1; i < _otherValues.Length - 1; i++)
+                    for (var i = 1; i < otherValues.Length - 1; i++)
                     {
-                        otherSb.Append(", '").Append(_otherValues[i]).Append('\'');
+                        otherSb.Append(", '").Append(otherValues[i]).Append('\'');
                     }
 
-                    otherSb.Append(" or '").Append(_otherValues[_otherValues.Length - 1]).Append('\'');
+                    otherSb.Append(" or '").Append(otherValues[otherValues.Length - 1]).Append('\'');
                 }
 
                 var otherAttributeValueString = otherSb.ToString();
 
-                return new ValidationErrorInfo
+                return new()
                 {
                     Id = "Sem_AttributeValueConditionToAnother",
                     ErrorType = ValidationErrorType.Semantic,

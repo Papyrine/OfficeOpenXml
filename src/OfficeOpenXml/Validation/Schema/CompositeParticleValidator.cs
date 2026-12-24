@@ -121,7 +121,7 @@ abstract class CompositeParticleValidator : ParticleValidator
                 childMatchInfo.Reset(next);
                 TryMatchOnce(childMatchInfo, validationContext);
 
-                // if the _childMatchInfo.StartElement is changed, it means this method of this object is called more than once on the stack.
+                // if the childMatchInfo.StartElement is changed, it means this method of this object is called more than once on the stack.
                 Debug.Assert(childMatchInfo.StartElement == next);
 
                 if (childMatchInfo.Match == ParticleMatch.Nomatch)
@@ -231,7 +231,7 @@ abstract class CompositeParticleValidator : ParticleValidator
         {
 #if DEBUG
             var oldParticleMatchInfo = particleMatchInfo;
-            particleMatchInfo = new ParticleMatchInfo();
+            particleMatchInfo = new();
 #endif
             child = validationContext.GetFirstChildMc();
             validationContext.CollectExpectedChildren = true;

@@ -1,85 +1,84 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-namespace OfficeOpenXml
+namespace OfficeOpenXml;
+
+/// <summary>
+/// Provides extension methods for pure functional transformations.
+/// </summary>
+public static class OpenXmlElementFunctionalExtensions
 {
     /// <summary>
-    /// Provides extension methods for pure functional transformations.
+    /// Adds child elements or attributes to the given element.
     /// </summary>
-    public static class OpenXmlElementFunctionalExtensions
+    /// <typeparam name="TElement">The element type.</typeparam>
+    /// <param name="element">The element.</param>
+    /// <param name="content">The content to be added to the element.</param>
+    /// <returns>The element with the content added to it.</returns>
+    public static TElement With<TElement>(this TElement element, params object[] content)
+        where TElement : OpenXmlElement => element.With((object) content);
+
+    /// <summary>
+    /// Adds child elements or attributes to the given element.
+    /// </summary>
+    /// <typeparam name="TElement">The element type.</typeparam>
+    /// <param name="element">The element.</param>
+    /// <param name="content">The content to be added to the element.</param>
+    /// <returns>The element with the content added to it.</returns>
+    public static TElement With<TElement>(this TElement element, object content)
+        where TElement : OpenXmlElement
     {
-        /// <summary>
-        /// Adds child elements or attributes to the given element.
-        /// </summary>
-        /// <typeparam name="TElement">The element type.</typeparam>
-        /// <param name="element">The element.</param>
-        /// <param name="content">The content to be added to the element.</param>
-        /// <returns>The element with the content added to it.</returns>
-        public static TElement With<TElement>(this TElement element, params object[] content)
-            where TElement : OpenXmlElement => element.With((object) content);
+        ArgumentNullException.ThrowIfNull(element);
 
-        /// <summary>
-        /// Adds child elements or attributes to the given element.
-        /// </summary>
-        /// <typeparam name="TElement">The element type.</typeparam>
-        /// <param name="element">The element.</param>
-        /// <param name="content">The content to be added to the element.</param>
-        /// <returns>The element with the content added to it.</returns>
-        public static TElement With<TElement>(this TElement element, object content)
-            where TElement : OpenXmlElement
+        AddContent(element, content);
+        return element;
+    }
+
+    static void AddContent(OpenXmlElement element, object content)
+    {
+        switch (content)
         {
-            ArgumentNullException.ThrowIfNull(element);
+            case null:
+                {
+                    return;
+                }
 
-            AddContent(element, content);
-            return element;
-        }
-
-        static void AddContent(OpenXmlElement element, object content)
-        {
-            switch (content)
-            {
-                case null:
+            case OpenXmlElement child:
+                {
+                    if (child.Parent is not null)
                     {
-                        return;
+                        child = child.CloneNode(true);
                     }
 
-                case OpenXmlElement child:
-                    {
-                        if (child.Parent is not null)
-                        {
-                            child = child.CloneNode(true);
-                        }
+                    element.AppendChild(child);
+                    break;
+                }
 
-                        element.AppendChild(child);
-                        break;
+            case OpenXmlAttribute attribute:
+                {
+                    element.SetAttribute(attribute);
+                    break;
+                }
+
+            case object[] array:
+                {
+                    foreach (var o in array)
+                    {
+                        AddContent(element, o);
                     }
 
-                case OpenXmlAttribute attribute:
+                    break;
+                }
+
+            case IEnumerable enumerable:
+                {
+                    foreach (var o in enumerable)
                     {
-                        element.SetAttribute(attribute);
-                        break;
+                        AddContent(element, o);
                     }
 
-                case object[] array:
-                    {
-                        foreach (var o in array)
-                        {
-                            AddContent(element, o);
-                        }
-
-                        break;
-                    }
-
-                case IEnumerable enumerable:
-                    {
-                        foreach (var o in enumerable)
-                        {
-                            AddContent(element, o);
-                        }
-
-                        break;
-                    }
-            }
+                    break;
+                }
         }
     }
 }

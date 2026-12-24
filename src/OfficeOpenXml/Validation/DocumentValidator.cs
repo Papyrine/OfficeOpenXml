@@ -12,13 +12,13 @@ using OfficeOpenXml.Validation;
 /// </summary>
 sealed class DocumentValidator
 {
-    readonly ValidationCache _cache;
+    readonly ValidationCache cache;
 
     /// <summary>
     /// Initializes a new instance of the DocumentValidator.
     /// </summary>
     /// <param name="cache">The shared validation cache.</param>
-    public DocumentValidator(ValidationCache cache) => _cache = cache;
+    public DocumentValidator(ValidationCache cache) => this.cache = cache;
 
     /// <summary>
     /// Validates the specified Open XML package against the provided validation settings.
@@ -35,7 +35,7 @@ sealed class DocumentValidator
     /// </remarks>
     public List<ValidationErrorInfo> Validate(OpenXmlPackage document, ValidationSettings settings, CancellationToken token)
     {
-        var context = new ValidationContext(document.Features.GetNamespaceResolver(), settings, _cache, token);
+        var context = new ValidationContext(document.Features.GetNamespaceResolver(), settings, cache, token);
 
         using (context.Stack.Push(document))
         {
@@ -69,7 +69,7 @@ sealed class DocumentValidator
     /// </remarks>
     public List<ValidationErrorInfo> Validate(OpenXmlPart part, ValidationSettings settings, CancellationToken token)
     {
-        var context = new ValidationContext(part.Features.GetNamespaceResolver(), settings, _cache, token);
+        var context = new ValidationContext(part.Features.GetNamespaceResolver(), settings, cache, token);
 
         ValidatePart(part, context);
 
@@ -79,7 +79,7 @@ sealed class DocumentValidator
     void ValidatePart(OpenXmlPart part, ValidationContext context)
     {
         // if the part is not defined in the specified version, then do not validate the content.
-        if (!part.IsInVersion(_cache.Version))
+        if (!part.IsInVersion(cache.Version))
         {
             return;
         }
@@ -100,7 +100,7 @@ sealed class DocumentValidator
                 }
                 else if (part.IsEmptyPart())
                 {
-                    context.AddError(new ValidationErrorInfo
+                    context.AddError(new()
                     {
                         ErrorType = ValidationErrorType.Schema,
                         Id = "Sch_MissingPartRootElement",
@@ -186,7 +186,7 @@ sealed class DocumentValidator
             {
                 // Only validate the parts defined in the specified version.
                 // Example: do not validate new Office2010 parts if the FileFormat is Office2007.
-                if (part.IsInVersion(_cache.Version))
+                if (part.IsInVersion(cache.Version))
                 {
                     yield return part;
                 }

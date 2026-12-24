@@ -9,7 +9,7 @@ using System.Text.Json.Serialization;
 
 static class TestUtility
 {
-    static readonly JsonSerializerOptions _options = new()
+    static readonly JsonSerializerOptions options = new()
     {
         Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping,
         Converters =
@@ -21,7 +21,7 @@ static class TestUtility
         WriteIndented = true,
     };
 
-    public static string Serialize<T>(T obj) => JsonSerializer.Serialize(obj, _options);
+    public static string Serialize<T>(T obj) => JsonSerializer.Serialize(obj, options);
 
     sealed class OpenXmlQNameConverter : JsonConverter<OpenXmlQualifiedName>
     {

@@ -1,20 +1,19 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-namespace OfficeOpenXml.Tests.SimpleTypes
+namespace OfficeOpenXml.Tests.SimpleTypes;
+
+[InheritsTests]
+public class SByteValueTests : OpenXmlComparableSimpleValueTests<sbyte>
 {
-    [InheritsTests]
-    public class SByteValueTests : OpenXmlComparableSimpleValueTests<sbyte>
+    protected override OpenXmlComparableSimpleValue<sbyte> Create(sbyte input) => new SByteValue(input);
+
+    protected override sbyte[] Values => [sbyte.MinValue, sbyte.MinValue + 1, 0, sbyte.MaxValue - 1, sbyte.MaxValue];
+
+    public SByteValueTests()
     {
-        protected override OpenXmlComparableSimpleValue<sbyte> Create(sbyte input) => new SByteValue(input);
-
-        protected override sbyte[] Values => [sbyte.MinValue, sbyte.MinValue + 1, 0, sbyte.MaxValue - 1, sbyte.MaxValue];
-
-        public SByteValueTests()
-        {
-            SmallValue1 = new SByteValue((sbyte)10);
-            SmallValue2 = new SByteValue((sbyte)10);
-            LargeValue = new SByteValue((sbyte)20);
-        }
+        SmallValue1 = new SByteValue((sbyte)10);
+        SmallValue2 = new SByteValue((sbyte)10);
+        LargeValue = new SByteValue((sbyte)20);
     }
 }

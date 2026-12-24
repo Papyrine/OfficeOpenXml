@@ -4,56 +4,55 @@
 using Excel = OfficeOpenXml.Spreadsheet;
 using W = OfficeOpenXml.Wordprocessing;
 
-namespace OfficeOpenXml.Tests
+namespace OfficeOpenXml.Tests;
+
+public class SemanticConstraintTest
 {
-    public class SemanticConstraintTest
+    [Test]
+    public async Task AttributeMinMaxConstraintTest()
     {
-        [Test]
-        public async Task AttributeMinMaxConstraintTest()
-        {
-            var column = new Excel.Column();
-            var context = new ValidationContext(new OpenXmlNamespaceResolver());
-            context.Stack.Push(element: column);
+        var column = new Excel.Column();
+        var context = new ValidationContext(new OpenXmlNamespaceResolver());
+        context.Stack.Push(element: column);
 
-            var constraint = new AttributeMinMaxConstraint(string.Empty, "min", string.Empty, "max");
+        var constraint = new AttributeMinMaxConstraint(string.Empty, "min", string.Empty, "max");
 
-            column.Max = 2;
-            column.Min = 1;
-            await Assert.That(constraint.ValidateCore(context)).IsNull(); // max > min, should pass validation
+        column.Max = 2;
+        column.Min = 1;
+        await Assert.That(constraint.ValidateCore(context)).IsNull(); // max > min, should pass validation
 
-            column.Max = 2;
-            column.Min = 2;
-            await Assert.That(constraint.ValidateCore(context)).IsNull(); // max == min, should pass validation
+        column.Max = 2;
+        column.Min = 2;
+        await Assert.That(constraint.ValidateCore(context)).IsNull(); // max == min, should pass validation
 
-            column.Max = 2;
-            column.Min = 3;
-            await Assert.That(constraint.ValidateCore(context)).IsNotNull(); // max < min, validation should be failed.
-        }
+        column.Max = 2;
+        column.Min = 3;
+        await Assert.That(constraint.ValidateCore(context)).IsNotNull(); // max < min, validation should be failed.
+    }
 
-        [Test]
-        public async Task AttributePairConstraintTest()
-        {
-            var moveFromRangeStart = new W.MoveFromRangeStart();
-            var context = new ValidationContext(new OpenXmlNamespaceResolver());
-            context.Stack.Push(element: moveFromRangeStart);
+    [Test]
+    public async Task AttributePairConstraintTest()
+    {
+        var moveFromRangeStart = new W.MoveFromRangeStart();
+        var context = new ValidationContext(new OpenXmlNamespaceResolver());
+        context.Stack.Push(element: moveFromRangeStart);
 
-            var constraint = new AttributePairConstraint("http://schemas.openxmlformats.org/wordprocessingml/2006/main", "colFirst", "http://schemas.openxmlformats.org/wordprocessingml/2006/main", "colLast");
+        var constraint = new AttributePairConstraint("http://schemas.openxmlformats.org/wordprocessingml/2006/main", "colFirst", "http://schemas.openxmlformats.org/wordprocessingml/2006/main", "colLast");
 
-            moveFromRangeStart.ColumnFirst = 1;
-            moveFromRangeStart.ColumnLast = 2;
-            await Assert.That(constraint.ValidateCore(context)).IsNull();
+        moveFromRangeStart.ColumnFirst = 1;
+        moveFromRangeStart.ColumnLast = 2;
+        await Assert.That(constraint.ValidateCore(context)).IsNull();
 
-            moveFromRangeStart.RemoveAttribute("colFirst", "http://schemas.openxmlformats.org/wordprocessingml/2006/main");
-            moveFromRangeStart.ColumnLast = 2;
-            await Assert.That(constraint.ValidateCore(context)).IsNotNull();
+        moveFromRangeStart.RemoveAttribute("colFirst", "http://schemas.openxmlformats.org/wordprocessingml/2006/main");
+        moveFromRangeStart.ColumnLast = 2;
+        await Assert.That(constraint.ValidateCore(context)).IsNotNull();
 
-            moveFromRangeStart.ColumnFirst = 1;
-            moveFromRangeStart.RemoveAttribute("colLast", "http://schemas.openxmlformats.org/wordprocessingml/2006/main");
-            await Assert.That(constraint.ValidateCore(context)).IsNotNull();
+        moveFromRangeStart.ColumnFirst = 1;
+        moveFromRangeStart.RemoveAttribute("colLast", "http://schemas.openxmlformats.org/wordprocessingml/2006/main");
+        await Assert.That(constraint.ValidateCore(context)).IsNotNull();
 
-            moveFromRangeStart.ColumnFirst = null;
-            moveFromRangeStart.ColumnLast = null;
-            await Assert.That(constraint.ValidateCore(context)).IsNull();
-        }
+        moveFromRangeStart.ColumnFirst = null;
+        moveFromRangeStart.ColumnLast = null;
+        await Assert.That(constraint.ValidateCore(context)).IsNull();
     }
 }

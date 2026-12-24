@@ -7,41 +7,41 @@ using OfficeOpenXml.Packaging;
 abstract class OpenXmlPackageBuilder<TPackage> : IPackageBuilder<TPackage>
     where TPackage : OpenXmlPackage
 {
-    Dictionary<string, object?>? _properties;
-    PackageDelegate<TPackage>? _pipeline;
-    bool _isLocked;
-    List<Func<PackageDelegate<TPackage>, PackageDelegate<TPackage>>>? _middleware;
+    Dictionary<string, object?>? properties;
+    PackageDelegate<TPackage>? pipeline;
+    bool isLocked;
+    List<Func<PackageDelegate<TPackage>, PackageDelegate<TPackage>>>? middleware;
 
-    public IDictionary<string, object?> Properties => _properties ??= [];
+    public IDictionary<string, object?> Properties => properties ??= [];
 
     internal OpenXmlPackageBuilder(OpenXmlPackageBuilder<TPackage>? parent)
     {
         if (parent is not null)
         {
-            _pipeline = parent._pipeline;
+            pipeline = parent.pipeline;
 
-            if (parent._middleware is not null)
+            if (parent.middleware is not null)
             {
-                _middleware = [.. parent._middleware];
+                middleware = [.. parent.middleware];
             }
 
-            if (parent._properties is not null)
+            if (parent.properties is not null)
             {
-                _properties = [with(parent._properties)];
+                properties = [with(parent.properties)];
             }
         }
     }
 
     public IPackageBuilder<TPackage> Use(Func<PackageDelegate<TPackage>, PackageDelegate<TPackage>> configure)
     {
-        if (_isLocked)
+        if (isLocked)
         {
             throw new InvalidOperationException("Middleware cannot be added after pipeline has been built. Call `.New()` to create a copy that can be added to.");
         }
 
         // Any potentially stored pipeline from previous builders are no longer valid as we have added a new middleware
-        _pipeline = null;
-        (_middleware ??= []).Add(configure);
+        pipeline = null;
+        (middleware ??= []).Add(configure);
 
         return this;
     }
@@ -52,53 +52,53 @@ abstract class OpenXmlPackageBuilder<TPackage> : IPackageBuilder<TPackage>
 
     public IPackageFactory<TPackage> Build() => new Factory(Create, BuildPipeline());
 
-    [MemberNotNull(nameof(_pipeline))]
+    [MemberNotNull(nameof(pipeline))]
     PackageDelegate<TPackage> BuildPipeline()
     {
-        _isLocked = true;
+        isLocked = true;
 
-        if (_pipeline is { })
+        if (this.pipeline is { })
         {
-            return _pipeline;
+            return this.pipeline;
         }
 
         var factory = new PackageFactoryFeature(Clone());
         var pipeline = new PackageDelegate<TPackage>(factory.PipelineTerminator);
 
-        if (_middleware is not null)
+        if (middleware is not null)
         {
-            for (var i = _middleware.Count - 1; i >= 0; i--)
+            for (var i = middleware.Count - 1; i >= 0; i--)
             {
-                pipeline = _middleware[i](pipeline);
+                pipeline = middleware[i](pipeline);
             }
         }
 
-        return _pipeline = pipeline;
+        return this.pipeline = pipeline;
     }
 
     sealed class Factory : IPackageFactory<TPackage>
     {
-        readonly Func<TPackage> _package;
-        readonly PackageDelegate<TPackage> _pipeline;
+        readonly Func<TPackage> package;
+        readonly PackageDelegate<TPackage> pipeline;
 
         public Factory(Func<TPackage> package, PackageDelegate<TPackage> pipeline)
         {
-            _package = package;
-            _pipeline = pipeline;
+            this.package = package;
+            this.pipeline = pipeline;
         }
 
         public PackageDelegate<TPackage>? Template { get; set; }
 
-        public IPackageFactory<TPackage> New() => new Factory(_package, _pipeline);
+        public IPackageFactory<TPackage> New() => new Factory(package, pipeline);
 
         public TPackage Create(IPackageInitializer initializer)
         {
-            var package = _package();
+            var package = this.package();
 
             initializer.Initialize(package);
 
-            package.Features.Set<TemplateFeature>(new TemplateFeature(Template));
-            _pipeline(package);
+            package.Features.Set<TemplateFeature>(new(Template));
+            pipeline(package);
             package.Features.Set<TemplateFeature>(null);
 
             return package;
@@ -107,11 +107,11 @@ abstract class OpenXmlPackageBuilder<TPackage> : IPackageBuilder<TPackage>
 
     sealed class PackageFactoryFeature : IPackageFactoryFeature<TPackage>
     {
-        readonly IPackageBuilder<TPackage> _builder;
+        readonly IPackageBuilder<TPackage> builder;
 
-        public PackageFactoryFeature(IPackageBuilder<TPackage> builder) => _builder = builder;
+        public PackageFactoryFeature(IPackageBuilder<TPackage> builder) => this.builder = builder;
 
-        public IPackageBuilder<TPackage> Create() => _builder.Clone();
+        public IPackageBuilder<TPackage> Create() => builder.Clone();
 
         public void PipelineTerminator(TPackage package)
         {
@@ -126,10 +126,10 @@ abstract class OpenXmlPackageBuilder<TPackage> : IPackageBuilder<TPackage>
 
     sealed class TemplateFeature
     {
-        readonly PackageDelegate<TPackage>? _initializer;
+        readonly PackageDelegate<TPackage>? initializer;
 
-        public TemplateFeature(PackageDelegate<TPackage>? initializer) => _initializer = initializer;
+        public TemplateFeature(PackageDelegate<TPackage>? initializer) => this.initializer = initializer;
 
-        public void Initialize(TPackage package) => _initializer?.Invoke(package);
+        public void Initialize(TPackage package) => initializer?.Invoke(package);
     }
 }

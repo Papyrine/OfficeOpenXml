@@ -7,15 +7,15 @@ sealed class ParagraphIdCollectionFeature : IParagraphIdCollectionFeature
 {
     internal static readonly StringComparer Comparer = StringComparer.OrdinalIgnoreCase;
 
-    readonly HashSet<string> _set;
+    readonly HashSet<string> set;
 
-    public ParagraphIdCollectionFeature(IEnumerable<string> set) => _set = new HashSet<string>(set, Comparer);
+    public ParagraphIdCollectionFeature(IEnumerable<string> set) => this.set = new(set, Comparer);
 
-    public int Count => _set.Count;
+    public int Count => set.Count;
 
-    public bool Contains(string id) => _set.Contains(id);
+    public bool Contains(string id) => set.Contains(id);
 
-    public IEnumerator<string> GetEnumerator() => _set.GetEnumerator();
+    public IEnumerator<string> GetEnumerator() => set.GetEnumerator();
 
     IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
 }

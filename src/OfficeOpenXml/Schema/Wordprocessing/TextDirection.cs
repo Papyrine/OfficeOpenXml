@@ -1,33 +1,32 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-namespace OfficeOpenXml.Wordprocessing
+namespace OfficeOpenXml.Wordprocessing;
+
+public partial class TextDirection
 {
-    public partial class TextDirection
+    const string StrictTranslationLocalName = "val";
+
+    static readonly Dictionary<string, string> AttributeMap = new(StringComparer.Ordinal)
     {
-        const string StrictTranslationLocalName = "val";
+        { "lr", "btLr" },
+        { "tb", "lrTb" },
+        { "tbV", "lrTbV" },
+        { "lrV", "tbLrV" },
+        { "rl", "tbRl" },
+        { "rlV", "tbRlV" },
+    };
 
-        static readonly Dictionary<string, string> AttributeMap = new Dictionary<string, string>(StringComparer.Ordinal)
+    /// <remarks>
+    /// See §14.11.7 of ISO/IEC 29500-4 for details on this translation
+    /// </remarks>
+    private protected override bool StrictTranslateAttribute(in OpenXmlQualifiedName qname, string? value)
+    {
+        if (string.Equals(StrictTranslationLocalName, qname.Name, StringComparison.Ordinal) && value is not null && AttributeMap.TryGetValue(value, out var result))
         {
-            { "lr", "btLr" },
-            { "tb", "lrTb" },
-            { "tbV", "lrTbV" },
-            { "lrV", "tbLrV" },
-            { "rl", "tbRl" },
-            { "rlV", "tbRlV" },
-        };
-
-        /// <remarks>
-        /// See §14.11.7 of ISO/IEC 29500-4 for details on this translation
-        /// </remarks>
-        private protected override bool StrictTranslateAttribute(in OpenXmlQualifiedName qname, string? value)
-        {
-            if (string.Equals(StrictTranslationLocalName, qname.Name, StringComparison.Ordinal) && value is not null && AttributeMap.TryGetValue(value, out var result))
-            {
-                value = result;
-            }
-
-            return base.StrictTranslateAttribute(qname, value);
+            value = result;
         }
+
+        return base.StrictTranslateAttribute(qname, value);
     }
 }

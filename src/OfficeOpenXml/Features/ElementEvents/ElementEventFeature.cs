@@ -7,14 +7,14 @@ using OfficeOpenXml.Packaging;
 
 sealed class ElementEventFeature : IDisposable, IElementEventFeature
 {
-    readonly Dictionary<OpenXmlPart, ElementContextHolder> _rootElements = [];
-    readonly IPartRootEventsFeature _rootEvents;
+    readonly Dictionary<OpenXmlPart, ElementContextHolder> rootElements = [];
+    readonly IPartRootEventsFeature rootEvents;
 
     public ElementEventFeature(IPartRootEventsFeature rootEvents)
     {
-        _rootEvents = rootEvents;
+        this.rootEvents = rootEvents;
 
-        _rootEvents.Change += RootEventsChange;
+        this.rootEvents.Change += RootEventsChange;
     }
 
     public event Action<FeatureEventArgs<PartElementEventArgs>>? Change;
@@ -27,7 +27,7 @@ sealed class ElementEventFeature : IDisposable, IElementEventFeature
         }
         else if (obj.Type == EventType.Removed)
         {
-            if (_rootElements.Remove(obj.Argument, out var existing))
+            if (rootElements.Remove(obj.Argument, out var existing))
             {
                 // Unregister events
                 existing.Dispose();
@@ -42,7 +42,7 @@ sealed class ElementEventFeature : IDisposable, IElementEventFeature
             return;
         }
 
-        if (_rootElements.TryGetValue(part, out var existing))
+        if (rootElements.TryGetValue(part, out var existing))
         {
             if (ReferenceEquals(existing.Context, context))
             {
@@ -52,7 +52,7 @@ sealed class ElementEventFeature : IDisposable, IElementEventFeature
             // Unregister events
             existing.Dispose();
 
-            _rootElements.Remove(part);
+            rootElements.Remove(part);
         }
 
         context.ElementInserting += ContextElementInserting;
@@ -60,17 +60,17 @@ sealed class ElementEventFeature : IDisposable, IElementEventFeature
         context.ElementRemoved += ContextElementRemoved;
         context.ElementRemoving += ContextElementRemoving;
 
-        _rootElements.Add(part, new(context, Dispose));
+        rootElements.Add(part, new(context, Dispose));
 
         RaiseOnLoad(part);
 
-        void ContextElementInserting(object? sender, ElementEventArgs e) => Change?.Invoke(new FeatureEventArgs<PartElementEventArgs>(EventType.Adding, new PartElementEventArgs(part, e)));
+        void ContextElementInserting(object? sender, ElementEventArgs e) => Change?.Invoke(new(EventType.Adding, new(part, e)));
 
-        void ContextElementInserted(object? sender, ElementEventArgs e) => Change?.Invoke(new FeatureEventArgs<PartElementEventArgs>(EventType.Added, new PartElementEventArgs(part, e)));
+        void ContextElementInserted(object? sender, ElementEventArgs e) => Change?.Invoke(new(EventType.Added, new(part, e)));
 
-        void ContextElementRemoved(object? sender, ElementEventArgs e) => Change?.Invoke(new FeatureEventArgs<PartElementEventArgs>(EventType.Removed, new PartElementEventArgs(part, e)));
+        void ContextElementRemoved(object? sender, ElementEventArgs e) => Change?.Invoke(new(EventType.Removed, new(part, e)));
 
-        void ContextElementRemoving(object? sender, ElementEventArgs e) => Change?.Invoke(new FeatureEventArgs<PartElementEventArgs>(EventType.Removing, new PartElementEventArgs(part, e)));
+        void ContextElementRemoving(object? sender, ElementEventArgs e) => Change?.Invoke(new(EventType.Removing, new(part, e)));
 
         void Dispose()
         {
@@ -87,25 +87,25 @@ sealed class ElementEventFeature : IDisposable, IElementEventFeature
         {
             foreach (var element in part.RootElement.Descendants())
             {
-                onChange(new FeatureEventArgs<PartElementEventArgs>(EventType.Reloading, new PartElementEventArgs(part, element, null)));
+                onChange(new(EventType.Reloading, new(part, element, null)));
             }
         }
     }
 
-    public void Dispose() => _rootEvents.Change -= RootEventsChange;
+    public void Dispose() => rootEvents.Change -= RootEventsChange;
 
     readonly struct ElementContextHolder
     {
-        readonly Action _action;
+        readonly Action action;
 
         public ElementContextHolder(OpenXmlElementContext context, Action action)
         {
             Context = context;
-            _action = action;
+            this.action = action;
         }
 
         public OpenXmlElementContext Context { get; }
 
-        public void Dispose() => _action();
+        public void Dispose() => action();
     }
 }

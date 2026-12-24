@@ -9,17 +9,17 @@ using OfficeOpenXml.Packaging;
 
 sealed class OpenXmlPartRootXElementFeature : IOpenXmlPartRootXElementFeature, IDisposable
 {
-    readonly OpenXmlPart _part;
-    readonly IPartRootEventsFeature _events;
+    readonly OpenXmlPart part;
+    readonly IPartRootEventsFeature events;
 
-    XDocument? _partXDocument;
+    XDocument? partXDocument;
 
     public OpenXmlPartRootXElementFeature(OpenXmlPart part)
     {
-        _part = part;
-        _events = _part.Features.GetRequired<IPartRootEventsFeature>();
+        this.part = part;
+        events = this.part.Features.GetRequired<IPartRootEventsFeature>();
 
-        _events.Change += OnPartRootChange;
+        events.Change += OnPartRootChange;
     }
 
     /// <inheritdoc />
@@ -27,30 +27,30 @@ sealed class OpenXmlPartRootXElementFeature : IOpenXmlPartRootXElementFeature, I
     {
         get
         {
-            if (_partXDocument is not null)
+            if (partXDocument is not null)
             {
-                if (_partXDocument.Root is null)
+                if (partXDocument.Root is null)
                 {
                     // Add null or the root XElement.
-                    _partXDocument.Add(LoadRootXElement());
+                    partXDocument.Add(LoadRootXElement());
                 }
 
-                return _partXDocument;
+                return partXDocument;
             }
 
-            _partXDocument = LoadRootXElement() switch
+            partXDocument = LoadRootXElement() switch
             {
                 // The part is empty.
-                null => new XDocument(new XDeclaration("1.0", "UTF-8", "yes")),
+                null => new(new XDeclaration("1.0", "UTF-8", "yes")),
 
                 // The part has XML content that was loaded from the part stream.
                 { Document: { } } root => root.Document!,
 
                 // The part has XML content that was loaded from RootElement.OuterXml.
-                var root => new XDocument(new XDeclaration("1.0", "UTF-8", "yes"), root),
+                var root => new(new("1.0", "UTF-8", "yes"), root),
             };
 
-            return _partXDocument;
+            return partXDocument;
         }
 
         set
@@ -60,7 +60,7 @@ sealed class OpenXmlPartRootXElementFeature : IOpenXmlPartRootXElementFeature, I
                 throw new ArgumentException("Root must not be null.");
             }
 
-            _partXDocument = value;
+            partXDocument = value;
 
             Save();
         }
@@ -76,17 +76,17 @@ sealed class OpenXmlPartRootXElementFeature : IOpenXmlPartRootXElementFeature, I
         {
             ArgumentNullException.ThrowIfNull(value);
 
-            if (_partXDocument is null)
+            if (partXDocument is null)
             {
-                _partXDocument = new XDocument(new XDeclaration("1.0", "UTF-8", "yes"), value);
+                partXDocument = new(new("1.0", "UTF-8", "yes"), value);
             }
-            else if (_partXDocument.Root is null)
+            else if (partXDocument.Root is null)
             {
-                _partXDocument.Add(value);
+                partXDocument.Add(value);
             }
             else
             {
-                _partXDocument.Root.ReplaceWith(value);
+                partXDocument.Root.ReplaceWith(value);
             }
 
             Save();
@@ -94,21 +94,21 @@ sealed class OpenXmlPartRootXElementFeature : IOpenXmlPartRootXElementFeature, I
     }
 
     /// <inheritdoc />
-    [MemberNotNullWhen(true, nameof(_partXDocument))]
+    [MemberNotNullWhen(true, nameof(partXDocument))]
     [MemberNotNullWhen(true, nameof(Root))]
-    public bool IsRootXElementLoaded => _partXDocument?.Root is not null;
+    public bool IsRootXElementLoaded => partXDocument?.Root is not null;
 
     XElement? LoadRootXElement() =>
         // The XElement.Parse() method will return a non-null XElement that is not associated
         // to an XDocument, i.e., the Document property is null. LoadRootXElementFromStream()
         // returns null or an XElement that is associated to an XDocument.
-        _part.IsRootElementLoaded
-            ? XElement.Parse(_part.RootElement.OuterXml)
+        part.IsRootElementLoaded
+            ? XElement.Parse(part.RootElement.OuterXml)
             : LoadRootXElementFromStream();
 
     XElement? LoadRootXElementFromStream()
     {
-        using var stream = _part.GetStream(FileMode.OpenOrCreate, FileAccess.Read);
+        using var stream = part.GetStream(FileMode.OpenOrCreate, FileAccess.Read);
 
         if (stream.Length == 0)
         {
@@ -129,15 +129,15 @@ sealed class OpenXmlPartRootXElementFeature : IOpenXmlPartRootXElementFeature, I
             return false;
         }
 
-        using (var stream = _part.GetStream(FileMode.Create, FileAccess.Write))
+        using (var stream = part.GetStream(FileMode.Create, FileAccess.Write))
         using (var xmlWriter = new XmlDOMTextWriter(stream))
         {
-            _partXDocument.Save(xmlWriter);
+            partXDocument.Save(xmlWriter);
         }
 
-        if (_part.IsRootElementLoaded)
+        if (part.IsRootElementLoaded)
         {
-            _part.RootElement.Reload();
+            part.RootElement.Reload();
         }
 
         return true;
@@ -145,12 +145,12 @@ sealed class OpenXmlPartRootXElementFeature : IOpenXmlPartRootXElementFeature, I
 
     void OnPartRootChange(FeatureEventArgs<OpenXmlPart> obj)
     {
-        if (_part == obj.Argument && _partXDocument?.Root is not null)
+        if (part == obj.Argument && partXDocument?.Root is not null)
         {
-            _partXDocument.Root.Remove();
+            partXDocument.Root.Remove();
         }
     }
 
     /// <inheritdoc />
-    public void Dispose() => _events.Change -= OnPartRootChange;
+    public void Dispose() => events.Change -= OnPartRootChange;
 }

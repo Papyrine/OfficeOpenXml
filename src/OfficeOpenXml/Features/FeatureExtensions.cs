@@ -1,29 +1,28 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-namespace OfficeOpenXml.Features
+namespace OfficeOpenXml.Features;
+
+/// <summary>
+/// Methods to help with using <see cref="IFeatureCollection"/>.
+/// </summary>
+public static class FeatureExtensions
 {
     /// <summary>
-    /// Methods to help with using <see cref="IFeatureCollection"/>.
+    /// Gets a required feature from the supplied collection.
     /// </summary>
-    public static class FeatureExtensions
+    /// <typeparam name="TFeature">Feature type.</typeparam>
+    /// <param name="features">Features collection to search.</param>
+    /// <returns>The available feature.</returns>
+    public static TFeature GetRequired<TFeature>(this IFeatureCollection features)
     {
-        /// <summary>
-        /// Gets a required feature from the supplied collection.
-        /// </summary>
-        /// <typeparam name="TFeature">Feature type.</typeparam>
-        /// <param name="features">Features collection to search.</param>
-        /// <returns>The available feature.</returns>
-        public static TFeature GetRequired<TFeature>(this IFeatureCollection features)
+        ArgumentNullException.ThrowIfNull(features);
+
+        if (features.Get<TFeature>() is TFeature feature)
         {
-            ArgumentNullException.ThrowIfNull(features);
-
-            if (features.Get<TFeature>() is TFeature feature)
-            {
-                return feature;
-            }
-
-            throw new NotSupportedException(SR.Format(ExceptionMessages.FeatureNotRegistered, typeof(TFeature).FullName));
+            return feature;
         }
+
+        throw new NotSupportedException(SR.Format(ExceptionMessages.FeatureNotRegistered, typeof(TFeature).FullName));
     }
 }

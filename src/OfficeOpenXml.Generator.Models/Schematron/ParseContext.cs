@@ -114,7 +114,7 @@ static class ParseContext
             ns = "ovml";
         }
 
-        return new AttributeReference($"{ns}:{tag}");
+        return new($"{ns}:{tag}");
     }
 
     public static ReadOnlySpan<char> TrimQuotes(string text)

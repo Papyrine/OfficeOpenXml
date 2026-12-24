@@ -5,17 +5,17 @@ using OfficeOpenXml;
 
 class ValidatorBuilder
 {
-    readonly List<IValidator> _validators = [];
+    readonly List<IValidator> validators = [];
 
     public void AddValidator(IValidator validator)
     {
         if (validator is RequiredValidator)
         {
-            _validators.Insert(0, validator);
+            validators.Insert(0, validator);
         }
         else
         {
-            _validators.Add(validator);
+            validators.Add(validator);
         }
     }
 
@@ -28,15 +28,15 @@ class ValidatorBuilder
         if (validator is INameProvider name)
         {
             var qname = name.QName ?? typeof(TSimpleType).GetSimpleTypeQualifiedName();
-            _validators.Add(new NameProviderValidator(wrapped, qname));
+            validators.Add(new NameProviderValidator(wrapped, qname));
         }
         else
         {
-            _validators.Add(wrapped);
+            validators.Add(wrapped);
         }
     }
 
-    public void InsertValidator(int index, IValidator validator) => _validators.Insert(index, validator);
+    public void InsertValidator(int index, IValidator validator) => validators.Insert(index, validator);
 
-    protected IValidator[] GetValidators() => _validators?.ToArray() ?? [];
+    protected IValidator[] GetValidators() => validators?.ToArray() ?? [];
 }

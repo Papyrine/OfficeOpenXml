@@ -14,19 +14,19 @@ namespace OfficeOpenXml.Benchmarks;
 /// </summary>
 public class CloneNodeWidthTests
 {
-    Body _body = null!;
+    Body body = null!;
 
     [Params(0, 1, 10, 100, 1_000)]
     public int ParagraphCount { get; set; }
 
     [GlobalSetup]
-    public void Setup() => _body = BuildBody(ParagraphCount);
+    public void Setup() => body = BuildBody(ParagraphCount);
 
     [Benchmark]
-    public OpenXmlElement Body_DeepClone() => _body.CloneNode(true);
+    public OpenXmlElement Body_DeepClone() => body.CloneNode(true);
 
     [Benchmark]
-    public OpenXmlElement Body_ShallowClone() => _body.CloneNode(false);
+    public OpenXmlElement Body_ShallowClone() => body.CloneNode(false);
 
     static Body BuildBody(int paragraphCount)
     {

@@ -3,38 +3,37 @@
 
 #nullable disable
 
-namespace OfficeOpenXml.Generator.Schematron
+namespace OfficeOpenXml.Generator.Schematron;
+
+/// <summary>
+/// Syntax tree
+/// </summary>
+public class SyntaxTree
 {
-    /// <summary>
-    /// Syntax tree
-    /// </summary>
-    public class SyntaxTree
+    public SyntaxTreeNode Root { get; set; }
+
+    public IEnumerable<SyntaxTreeNode> PreorderTraverse()
     {
-        public SyntaxTreeNode Root { get; set; }
+        var list = new List<SyntaxTreeNode>();
 
-        public IEnumerable<SyntaxTreeNode> PreorderTraverse()
+        PreorderTraverseNode(Root, list);
+
+        return list;
+    }
+
+    void PreorderTraverseNode(SyntaxTreeNode node, List<SyntaxTreeNode> list)
+    {
+        list.Add(node);
+
+        if (!node.Children.Any())
         {
-            var list = new List<SyntaxTreeNode>();
-
-            PreorderTraverseNode(Root, list);
-
-            return list;
+            return;
         }
-
-        void PreorderTraverseNode(SyntaxTreeNode node, List<SyntaxTreeNode> list)
+        else
         {
-            list.Add(node);
-
-            if (!node.Children.Any())
+            foreach (var child in node.Children)
             {
-                return;
-            }
-            else
-            {
-                foreach (var child in node.Children)
-                {
-                    PreorderTraverseNode(child, list);
-                }
+                PreorderTraverseNode(child, list);
             }
         }
     }

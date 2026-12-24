@@ -11,20 +11,20 @@ sealed class PartRelationshipsFeature :
     IPartRelationshipsFeature,
     IReferenceRelationshipsFeature
 {
-    readonly OpenXmlPartContainer _owner;
+    readonly OpenXmlPartContainer owner;
 
-    Dictionary<string, OpenXmlPart>? _parts;
-    Dictionary<string, ReferenceRelationship>? _referenceRelationships;
+    Dictionary<string, OpenXmlPart>? parts;
+    Dictionary<string, ReferenceRelationship>? referenceRelationships;
 
-    public PartRelationshipsFeature(OpenXmlPartContainer owner) => _owner = owner;
+    public PartRelationshipsFeature(OpenXmlPartContainer owner) => this.owner = owner;
 
-    IPartEventsFeature? Events => _owner.Features.Get<IPartEventsFeature>();
+    IPartEventsFeature? Events => owner.Features.Get<IPartEventsFeature>();
 
     IEnumerable<OpenXmlPart> IPartRelationshipsFeature.Parts => RelationshipMap.Values;
 
-    IDataPartsFeature LoadedDataParts => _owner.Features.GetRequired<IDataPartsFeature>();
+    IDataPartsFeature LoadedDataParts => owner.Features.GetRequired<IDataPartsFeature>();
 
-    IPartsFeature LoadedParts => _owner.Features.GetRequired<IPartsFeature>();
+    IPartsFeature LoadedParts => owner.Features.GetRequired<IPartsFeature>();
 
     void IPartRelationshipsFeature.Add(OpenXmlPart part, string? id)
     {
@@ -35,9 +35,9 @@ sealed class PartRelationshipsFeature :
             loaded.Add(part.Uri, part);
         }
 
-        if (id is null || !_owner.Relationships.Contains(id))
+        if (id is null || !owner.Relationships.Contains(id))
         {
-            var relationship = _owner.Relationships.Create(part.Uri, TargetMode.Internal, part.RelationshipType, id);
+            var relationship = owner.Relationships.Create(part.Uri, TargetMode.Internal, part.RelationshipType, id);
             id = relationship.Id;
         }
 
@@ -86,12 +86,12 @@ sealed class PartRelationshipsFeature :
     {
         get
         {
-            if (_parts is null)
+            if (parts is null)
             {
                 LoadReferencedPartsAndRelationships();
             }
 
-            return _parts;
+            return parts;
         }
     }
 
@@ -101,7 +101,7 @@ sealed class PartRelationshipsFeature :
     {
         if (RelationshipMap.TryGetValue(id, out var part))
         {
-            _owner.Relationships.Remove(id);
+            owner.Relationships.Remove(id);
 
             Events?.OnChange(part, EventType.Removing);
             RelationshipMap.Remove(id);
@@ -111,21 +111,21 @@ sealed class PartRelationshipsFeature :
 
     IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
 
-    [MemberNotNull(nameof(_parts))]
-    [MemberNotNull(nameof(_referenceRelationships))]
+    [MemberNotNull(nameof(parts))]
+    [MemberNotNull(nameof(referenceRelationships))]
     internal void LoadReferencedPartsAndRelationships()
     {
-        if (_referenceRelationships is not null && _parts is not null)
+        if (referenceRelationships is not null && parts is not null)
         {
             return;
         }
 
-        var openXmlPackage = _owner.InternalOpenXmlPackage;
-        var sourcePart = _owner as OpenXmlPart;
+        var openXmlPackage = owner.InternalOpenXmlPackage;
+        var sourcePart = owner as OpenXmlPart;
         var partLookup = LoadedParts;
 
-        _referenceRelationships = [with(StringComparer.Ordinal)];
-        _parts = [with(StringComparer.Ordinal)];
+        referenceRelationships = [with(StringComparer.Ordinal)];
+        parts = [with(StringComparer.Ordinal)];
 
         var relationships = sourcePart?.Relationships ?? openXmlPackage.Relationships;
 
@@ -134,9 +134,9 @@ sealed class PartRelationshipsFeature :
             if (relationship.RelationshipType == HyperlinkRelationship.RelationshipTypeConst)
             {
                 // Fix bug #517956 - both internal and external hyperlinks should be loaded as HyperlinkRelationship.
-                _referenceRelationships.Add(relationship.Id, new HyperlinkRelationship(relationship.TargetUri, relationship.TargetMode == TargetMode.External ? true : false, relationship.Id)
+                referenceRelationships.Add(relationship.Id, new HyperlinkRelationship(relationship.TargetUri, relationship.TargetMode == TargetMode.External ? true : false, relationship.Id)
                 {
-                    Container = _owner
+                    Container = owner
                 });
             }
             else
@@ -149,7 +149,7 @@ sealed class PartRelationshipsFeature :
                         //   so the Document Part can be retrieved.
 
                         // when sourcePart is null, use the package root as sourceUri.
-                        var sourceUri = sourcePart is null ? new Uri("/", UriKind.Relative) : sourcePart.Uri;
+                        var sourceUri = sourcePart is null ? new("/", UriKind.Relative) : sourcePart.Uri;
                         var uriTarget = PackUriHelper.ResolvePartUri(sourceUri, relationship.TargetUri);
 
                         if (partLookup.TryGetPart(uriTarget, out var child))
@@ -162,7 +162,7 @@ sealed class PartRelationshipsFeature :
                                 throw new OpenXmlPackageException(ExceptionMessages.SamePartWithDifferentRelationshipType);
                             }
 
-                            Add(_parts, relationship.Id, child);
+                            Add(parts, relationship.Id, child);
                         }
                         else if (DataPartReferenceRelationship.IsDataPartReferenceRelationship(relationship.RelationshipType))
                         {
@@ -177,8 +177,8 @@ sealed class PartRelationshipsFeature :
                             }
 
                             // Already loaded data part. Create reference relationship.
-                            var referenceRelationship = DataPartReferenceRelationship.Create(_owner, dataPart, relationship.RelationshipType, relationship.Id);
-                            _referenceRelationships.Add(relationship.Id, referenceRelationship);
+                            var referenceRelationship = DataPartReferenceRelationship.Create(owner, dataPart, relationship.RelationshipType, relationship.Id);
+                            referenceRelationships.Add(relationship.Id, referenceRelationship);
                         }
                         else
                         {
@@ -190,15 +190,15 @@ sealed class PartRelationshipsFeature :
 
                             child.Load(openXmlPackage, sourcePart, uriTarget, relationship.Id);
 
-                            Add(_parts, relationship.Id, child);
+                            Add(parts, relationship.Id, child);
                         }
                     }
                 }
                 else
                 {
-                    _referenceRelationships.Add(relationship.Id, new ExternalRelationship(relationship.TargetUri, relationship.RelationshipType, relationship.Id)
+                    referenceRelationships.Add(relationship.Id, new ExternalRelationship(relationship.TargetUri, relationship.RelationshipType, relationship.Id)
                     {
-                        Container = _owner
+                        Container = owner
                     });
                 }
             }
@@ -206,18 +206,18 @@ sealed class PartRelationshipsFeature :
     }
 
     OpenXmlPart CreateOpenXmlPart(string relationshipType)
-        => _owner.Features.GetRequired<IPartFactoryFeature>().Create(relationshipType) ?? new ExtendedPart(relationshipType);
+        => owner.Features.GetRequired<IPartFactoryFeature>().Create(relationshipType) ?? new ExtendedPart(relationshipType);
 
     Dictionary<string, ReferenceRelationship> ReferenceRelationships
     {
         get
         {
-            if (_referenceRelationships is null)
+            if (referenceRelationships is null)
             {
                 LoadReferencedPartsAndRelationships();
             }
 
-            return _referenceRelationships;
+            return referenceRelationships;
         }
     }
 
@@ -234,9 +234,9 @@ sealed class PartRelationshipsFeature :
         var relationship = CreateRelationship(HyperlinkRelationship.RelationshipTypeConst, uri, isExternal ? TargetMode.External : TargetMode.Internal, id);
         var hyperlink = new HyperlinkRelationship(relationship.TargetUri, isExternal, relationship.Id)
         {
-            Container = _owner,
+            Container = owner,
         };
-        _referenceRelationships.Add(hyperlink.Id, hyperlink);
+        referenceRelationships.Add(hyperlink.Id, hyperlink);
         return hyperlink;
     }
 
@@ -249,20 +249,20 @@ sealed class PartRelationshipsFeature :
         var relationship = CreateRelationship(relationshipType, externalUri, TargetMode.External, id);
         var external = new ExternalRelationship(relationship.TargetUri, relationship.RelationshipType, relationship.Id)
         {
-            Container = _owner,
+            Container = owner,
         };
 
-        _referenceRelationships.Add(external.Id, external);
+        referenceRelationships.Add(external.Id, external);
         return external;
     }
 
     IPackageRelationship CreateRelationship(string relationshipType, Uri externalUri, TargetMode mode, string? id)
     {
-        if (_owner is OpenXmlPart part)
+        if (owner is OpenXmlPart part)
         {
             return part.Features.GetRequired<IPackagePartFeature>().Part.Relationships.Create(externalUri, mode, relationshipType, id);
         }
-        else if (_owner is OpenXmlPackage package)
+        else if (owner is OpenXmlPackage package)
         {
             return package.Features.GetRequired<IPackageFeature>().Package.Relationships.Create(externalUri, mode, relationshipType, id);
         }
@@ -279,12 +279,12 @@ sealed class PartRelationshipsFeature :
             ReferenceRelationships.Remove(id);
             existing.Container = null;
 
-            if (_owner is OpenXmlPart part)
+            if (owner is OpenXmlPart part)
             {
                 part.Features.GetRequired<IPackagePartFeature>().Part.Relationships.Remove(id);
                 return true;
             }
-            else if (_owner is OpenXmlPackage package)
+            else if (owner is OpenXmlPackage package)
             {
                 package.Features.GetRequired<IPackageFeature>().Package.Relationships.Remove(id);
                 return true;
@@ -299,8 +299,8 @@ sealed class PartRelationshipsFeature :
         LoadReferencedPartsAndRelationships();
 
         var relationship = CreateRelationship(relationshipType, dataPart.Uri, TargetMode.Internal, id);
-        var dataPartRelationship = DataPartReferenceRelationship.Create(_owner, dataPart, relationshipType, relationship.Id);
-        _referenceRelationships.Add(dataPartRelationship.Id, dataPartRelationship);
+        var dataPartRelationship = DataPartReferenceRelationship.Create(owner, dataPart, relationshipType, relationship.Id);
+        referenceRelationships.Add(dataPartRelationship.Id, dataPartRelationship);
         return dataPartRelationship;
     }
 }

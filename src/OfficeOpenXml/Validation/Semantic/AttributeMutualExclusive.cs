@@ -8,7 +8,7 @@ using OfficeOpenXml.Validation;
 /// </summary>
 class AttributeMutualExclusive : SemanticConstraint
 {
-    readonly OpenXmlQualifiedName[] _attributes;
+    readonly OpenXmlQualifiedName[] attributes;
 
     public AttributeMutualExclusive(OpenXmlQualifiedName attribute)
         : this([attribute])
@@ -41,7 +41,7 @@ class AttributeMutualExclusive : SemanticConstraint
     }
 
     AttributeMutualExclusive(OpenXmlQualifiedName[] attributes)
-        : base(SemanticValidationLevel.Element) => _attributes = attributes;
+        : base(SemanticValidationLevel.Element) => this.attributes = attributes;
 
     public override ValidationErrorInfo? ValidateCore(ValidationContext context)
     {
@@ -56,7 +56,7 @@ class AttributeMutualExclusive : SemanticConstraint
         var existAttributeSb = new StringBuilder();
         string? existAttribute2 = null;
 
-        foreach (var attribute in _attributes)
+        foreach (var attribute in attributes)
         {
             if (attributesSb.Length > 0)
             {
@@ -91,7 +91,7 @@ class AttributeMutualExclusive : SemanticConstraint
             return null;
         }
 
-        return new ValidationErrorInfo
+        return new()
         {
             Id = "Sem_AttributeMutualExclusive",
             ErrorType = ValidationErrorType.Semantic,

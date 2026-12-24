@@ -8,7 +8,7 @@
 /// </summary>
 class NonwritingStream : Stream
 {
-    long _length;
+    long length;
 
     public override bool CanRead => true;
 
@@ -16,7 +16,7 @@ class NonwritingStream : Stream
 
     public override bool CanWrite => true;
 
-    public override long Length => _length;
+    public override long Length => length;
 
     public override long Position { get; set; }
 
@@ -43,11 +43,11 @@ class NonwritingStream : Stream
         return Position;
     }
 
-    public override void SetLength(long value) => _length = value;
+    public override void SetLength(long value) => length = value;
 
     public override void Write(byte[] buffer, int offset, int count)
     {
-        _length += count;
+        length += count;
         Position += count;
     }
 }

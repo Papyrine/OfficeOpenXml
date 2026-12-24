@@ -1,20 +1,19 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-namespace OfficeOpenXml.Tests.SimpleTypes
+namespace OfficeOpenXml.Tests.SimpleTypes;
+
+[InheritsTests]
+public class BooleanValueTests : OpenXmlComparableSimpleValueTests<bool>
 {
-    [InheritsTests]
-    public class BooleanValueTests : OpenXmlComparableSimpleValueTests<bool>
+    protected override OpenXmlComparableSimpleValue<bool> Create(bool input) => new BooleanValue(input);
+
+    protected override bool[] Values => [true, false];
+
+    public BooleanValueTests()
     {
-        protected override OpenXmlComparableSimpleValue<bool> Create(bool input) => new BooleanValue(input);
-
-        protected override bool[] Values => [true, false];
-
-        public BooleanValueTests()
-        {
-            SmallValue1 = new BooleanValue(false);
-            SmallValue2 = new BooleanValue(false);
-            LargeValue = new BooleanValue(true);
-        }
+        SmallValue1 = new BooleanValue(false);
+        SmallValue2 = new BooleanValue(false);
+        LargeValue = new BooleanValue(true);
     }
 }

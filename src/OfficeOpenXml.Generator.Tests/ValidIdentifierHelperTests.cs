@@ -12,10 +12,10 @@ public class ValidIdentifierHelperTests
     public async Task EmptyStringReturnsFalse() => await Assert.That(ValidIdentifierHelper.IsValidIdentifier(string.Empty)).IsFalse();
 
     [Test]
-    public async Task LongerThan512ReturnsFalse() => await Assert.That(ValidIdentifierHelper.IsValidIdentifier(new string('a', 513))).IsFalse();
+    public async Task LongerThan512ReturnsFalse() => await Assert.That(ValidIdentifierHelper.IsValidIdentifier(new('a', 513))).IsFalse();
 
     [Test]
-    public async Task Exactly512ReturnsTrue() => await Assert.That(ValidIdentifierHelper.IsValidIdentifier(new string('a', 512))).IsTrue();
+    public async Task Exactly512ReturnsTrue() => await Assert.That(ValidIdentifierHelper.IsValidIdentifier(new('a', 512))).IsTrue();
 
     [Test]
     public async Task KeywordReturnsFalse() => await Assert.That(ValidIdentifierHelper.IsValidIdentifier("class")).IsFalse();

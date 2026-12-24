@@ -6,364 +6,363 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
-namespace OfficeOpenXml.Packaging.Tests
+namespace OfficeOpenXml.Packaging.Tests;
+
+public class ParticleTests
 {
-    public class ParticleTests
+    readonly OpenXmlSchemaType type = new(new("Test", "http://test.com"), new("Test", "http://test.com"));
+
+    public static IEnumerable<FileFormatVersions> Versions() => FileFormatVersionExtensions.AllVersions;
+
+    [Test]
+    public async Task RequireFilter()
     {
-        readonly OpenXmlSchemaType _type = new(new OpenXmlQualifiedName("Test", "http://test.com"), new OpenXmlQualifiedName("Test", "http://test.com"));
-
-        public static IEnumerable<FileFormatVersions> Versions() => FileFormatVersionExtensions.AllVersions;
-
-        [Test]
-        public async Task RequireFilter()
+        var particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1, requireFilter: true)
         {
-            var particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1, requireFilter: true)
+            new CompositeParticle(ParticleType.Group,  1, 1),
+            new CompositeParticle(ParticleType.Group,  1, 2, version: FileFormatVersions.Office2010),
+        }.Build();
+
+        var built2007 = (await Assert.That(particle.Build(FileFormatVersions.Office2007)).IsTypeOf<CompositeParticle>())!;
+
+        await Assert.That(built2007).IsNotSameReferenceAs(particle);
+
+        var result2007 = await Assert.That(built2007.ChildrenParticles).HasSingleItem();
+
+        await Assert.That(result2007.ParticleType).IsEqualTo(ParticleType.Group);
+        await Assert.That(result2007.MaxOccurs).IsEqualTo(1);
+
+        var built2010 = (await Assert.That(particle.Build(FileFormatVersions.Office2010)).IsTypeOf<CompositeParticle>())!;
+
+        await Assert.That(built2010).IsNotSameReferenceAs(particle);
+
+        var result2010 = await Assert.That(built2010.ChildrenParticles).HasSingleItem();
+
+        await Assert.That(result2010.ParticleType).IsEqualTo(ParticleType.Group);
+        await Assert.That(result2010.MaxOccurs).IsEqualTo(2);
+    }
+
+    [Test]
+    public async Task CompositeSequenceVersion()
+    {
+        var particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
+        {
+            new ElementParticle(type, 1, 1),
+            new AnyParticle(1, 1, version: FileFormatVersions.Office2010),
+            new AnyParticle(0, 1, 1),
+        }.Build();
+
+        var built2007 = (await Assert.That(particle.Build(FileFormatVersions.Office2007)).IsTypeOf<CompositeParticle>())!;
+
+        await Assert.That(built2007).IsNotSameReferenceAs(particle);
+
+        var items = built2007.ChildrenParticles.ToList();
+        await Assert.That(items).Count().IsEqualTo(2);
+        await Assert.That(particle.ChildrenParticles[0]).IsSameReferenceAs(items[0]);
+        await Assert.That(particle.ChildrenParticles[2]).IsSameReferenceAs(items[1]);
+
+        var built2010 = (await Assert.That(particle.Build(FileFormatVersions.Office2010)).IsTypeOf<CompositeParticle>())!;
+
+        await Assert.That(built2010).IsNotSameReferenceAs(particle);
+
+        var items2 = built2010.ChildrenParticles.ToList();
+        await Assert.That(items2).Count().IsEqualTo(3);
+        await Assert.That(particle.ChildrenParticles[0]).IsSameReferenceAs(items2[0]);
+        await Assert.That(particle.ChildrenParticles[1]).IsSameReferenceAs(items2[1]);
+        await Assert.That(particle.ChildrenParticles[2]).IsSameReferenceAs(items2[2]);
+    }
+
+    [Test]
+    public async Task CompositeSequenceMultipleVersion()
+    {
+        var particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
+        {
+            new ElementParticle(type, 1, 1),
+            new ElementParticle(type, 1, 1, version: FileFormatVersions.Office2010),
+            new AnyParticle(0, 1, 1),
+        }.Build();
+
+        var built2007 = (await Assert.That(particle.Build(FileFormatVersions.Office2007)).IsTypeOf<CompositeParticle>())!;
+
+        await Assert.That(built2007).IsNotSameReferenceAs(particle);
+
+        var items = built2007.ChildrenParticles.ToList();
+        await Assert.That(items).Count().IsEqualTo(2);
+        await Assert.That(particle.ChildrenParticles[0]).IsSameReferenceAs(items[0]);
+        await Assert.That(particle.ChildrenParticles[2]).IsSameReferenceAs(items[1]);
+
+        var built2010 = (await Assert.That(particle.Build(FileFormatVersions.Office2010)).IsTypeOf<CompositeParticle>())!;
+
+        await Assert.That(built2010).IsNotSameReferenceAs(particle);
+
+        var items2 = built2010.ChildrenParticles.ToList();
+        await Assert.That(items2).Count().IsEqualTo(2);
+        await Assert.That(particle.ChildrenParticles[1]).IsSameReferenceAs(items2[0]);
+        await Assert.That(particle.ChildrenParticles[2]).IsSameReferenceAs(items2[1]);
+    }
+
+    [MethodDataSource(nameof(Versions))]
+    [Test]
+    public async Task CompositeSequenceNoVersion(FileFormatVersions version)
+    {
+        var particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
+        {
+            new ElementParticle(type, 1, 1),
+            new AnyParticle(1, 1),
+            new AnyParticle(0, 1, 1),
+        }.Build();
+
+        var built = (await Assert.That(particle.Build(version)).IsTypeOf<CompositeParticle>())!;
+
+        await Assert.That(built).IsNotSameReferenceAs(particle);
+
+        var items = built.ChildrenParticles.ToList();
+        await Assert.That(items).Count().IsEqualTo(3);
+        await Assert.That(particle.ChildrenParticles[0]).IsSameReferenceAs(items[0]);
+        await Assert.That(particle.ChildrenParticles[1]).IsSameReferenceAs(items[1]);
+        await Assert.That(particle.ChildrenParticles[2]).IsSameReferenceAs(items[2]);
+    }
+
+    [MethodDataSource(nameof(Versions))]
+    [Test]
+    public async Task ElementParticleBuildSame(FileFormatVersions version)
+    {
+        var particle = new ElementParticle(type, 1, 1);
+
+        await Assert.That(particle.Build(version)).IsSameReferenceAs(particle);
+    }
+
+    [MethodDataSource(nameof(Versions))]
+    [Test]
+    public async Task AnyParticleBuildSame(FileFormatVersions version)
+    {
+        var particle = new AnyParticle(1, 1);
+
+        await Assert.That(particle.Build(version)).IsSameReferenceAs(particle);
+    }
+
+    [Test]
+    public async Task ValidateExpectedParticles()
+    {
+        var exclude = new HashSet<Type>
+        {
+            typeof(OpenXmlUnknownElement),
+            typeof(OpenXmlMiscNode),
+        };
+
+        var elements = typeof(SpreadsheetDocument).GetTypeInfo().Assembly.GetTypes()
+            .Where(t => !t.GetTypeInfo().IsAbstract && typeof(OpenXmlElement).IsAssignableFrom(t))
+            .Where(t => !exclude.Contains(t));
+
+        var constraints = new Dictionary<Type, VersionCollection<ParticleConstraint>>();
+
+        foreach (var version in FileFormatVersionExtensions.AllVersions)
+        {
+            foreach (var type in elements)
             {
-                new CompositeParticle(ParticleType.Group,  1, 1),
-                new CompositeParticle(ParticleType.Group,  1, 2, version: FileFormatVersions.Office2010),
-            }.Build();
+                var constructor = type.GetConstructor([]);
 
-            var built2007 = (await Assert.That(particle.Build(FileFormatVersions.Office2007)).IsTypeOf<CompositeParticle>())!;
-
-            await Assert.That(built2007).IsNotSameReferenceAs(particle);
-
-            var result2007 = await Assert.That(built2007.ChildrenParticles).HasSingleItem();
-
-            await Assert.That(result2007.ParticleType).IsEqualTo(ParticleType.Group);
-            await Assert.That(result2007.MaxOccurs).IsEqualTo(1);
-
-            var built2010 = (await Assert.That(particle.Build(FileFormatVersions.Office2010)).IsTypeOf<CompositeParticle>())!;
-
-            await Assert.That(built2010).IsNotSameReferenceAs(particle);
-
-            var result2010 = await Assert.That(built2010.ChildrenParticles).HasSingleItem();
-
-            await Assert.That(result2010.ParticleType).IsEqualTo(ParticleType.Group);
-            await Assert.That(result2010.MaxOccurs).IsEqualTo(2);
-        }
-
-        [Test]
-        public async Task CompositeSequenceVersion()
-        {
-            var particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-            {
-                new ElementParticle(_type, 1, 1),
-                new AnyParticle(1, 1, version: FileFormatVersions.Office2010),
-                new AnyParticle(0, 1, 1),
-            }.Build();
-
-            var built2007 = (await Assert.That(particle.Build(FileFormatVersions.Office2007)).IsTypeOf<CompositeParticle>())!;
-
-            await Assert.That(built2007).IsNotSameReferenceAs(particle);
-
-            var items = built2007.ChildrenParticles.ToList();
-            await Assert.That(items).Count().IsEqualTo(2);
-            await Assert.That(particle.ChildrenParticles[0]).IsSameReferenceAs(items[0]);
-            await Assert.That(particle.ChildrenParticles[2]).IsSameReferenceAs(items[1]);
-
-            var built2010 = (await Assert.That(particle.Build(FileFormatVersions.Office2010)).IsTypeOf<CompositeParticle>())!;
-
-            await Assert.That(built2010).IsNotSameReferenceAs(particle);
-
-            var items2 = built2010.ChildrenParticles.ToList();
-            await Assert.That(items2).Count().IsEqualTo(3);
-            await Assert.That(particle.ChildrenParticles[0]).IsSameReferenceAs(items2[0]);
-            await Assert.That(particle.ChildrenParticles[1]).IsSameReferenceAs(items2[1]);
-            await Assert.That(particle.ChildrenParticles[2]).IsSameReferenceAs(items2[2]);
-        }
-
-        [Test]
-        public async Task CompositeSequenceMultipleVersion()
-        {
-            var particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-            {
-                new ElementParticle(_type, 1, 1),
-                new ElementParticle(_type, 1, 1, version: FileFormatVersions.Office2010),
-                new AnyParticle(0, 1, 1),
-            }.Build();
-
-            var built2007 = (await Assert.That(particle.Build(FileFormatVersions.Office2007)).IsTypeOf<CompositeParticle>())!;
-
-            await Assert.That(built2007).IsNotSameReferenceAs(particle);
-
-            var items = built2007.ChildrenParticles.ToList();
-            await Assert.That(items).Count().IsEqualTo(2);
-            await Assert.That(particle.ChildrenParticles[0]).IsSameReferenceAs(items[0]);
-            await Assert.That(particle.ChildrenParticles[2]).IsSameReferenceAs(items[1]);
-
-            var built2010 = (await Assert.That(particle.Build(FileFormatVersions.Office2010)).IsTypeOf<CompositeParticle>())!;
-
-            await Assert.That(built2010).IsNotSameReferenceAs(particle);
-
-            var items2 = built2010.ChildrenParticles.ToList();
-            await Assert.That(items2).Count().IsEqualTo(2);
-            await Assert.That(particle.ChildrenParticles[1]).IsSameReferenceAs(items2[0]);
-            await Assert.That(particle.ChildrenParticles[2]).IsSameReferenceAs(items2[1]);
-        }
-
-        [MethodDataSource(nameof(Versions))]
-        [Test]
-        public async Task CompositeSequenceNoVersion(FileFormatVersions version)
-        {
-            var particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-            {
-                new ElementParticle(_type, 1, 1),
-                new AnyParticle(1, 1),
-                new AnyParticle(0, 1, 1),
-            }.Build();
-
-            var built = (await Assert.That(particle.Build(version)).IsTypeOf<CompositeParticle>())!;
-
-            await Assert.That(built).IsNotSameReferenceAs(particle);
-
-            var items = built.ChildrenParticles.ToList();
-            await Assert.That(items).Count().IsEqualTo(3);
-            await Assert.That(particle.ChildrenParticles[0]).IsSameReferenceAs(items[0]);
-            await Assert.That(particle.ChildrenParticles[1]).IsSameReferenceAs(items[1]);
-            await Assert.That(particle.ChildrenParticles[2]).IsSameReferenceAs(items[2]);
-        }
-
-        [MethodDataSource(nameof(Versions))]
-        [Test]
-        public async Task ElementParticleBuildSame(FileFormatVersions version)
-        {
-            var particle = new ElementParticle(_type, 1, 1);
-
-            await Assert.That(particle.Build(version)).IsSameReferenceAs(particle);
-        }
-
-        [MethodDataSource(nameof(Versions))]
-        [Test]
-        public async Task AnyParticleBuildSame(FileFormatVersions version)
-        {
-            var particle = new AnyParticle(1, 1);
-
-            await Assert.That(particle.Build(version)).IsSameReferenceAs(particle);
-        }
-
-        [Test]
-        public async Task ValidateExpectedParticles()
-        {
-            var exclude = new HashSet<Type>
-            {
-                typeof(OpenXmlUnknownElement),
-                typeof(OpenXmlMiscNode),
-            };
-
-            var elements = typeof(SpreadsheetDocument).GetTypeInfo().Assembly.GetTypes()
-                .Where(t => !t.GetTypeInfo().IsAbstract && typeof(OpenXmlElement).IsAssignableFrom(t))
-                .Where(t => !exclude.Contains(t));
-
-            var constraints = new Dictionary<Type, VersionCollection<ParticleConstraint>>();
-
-            foreach (var version in FileFormatVersionExtensions.AllVersions)
-            {
-                foreach (var type in elements)
+                if (constructor is not null)
                 {
-                    var constructor = type.GetConstructor([]);
+                    var element = (OpenXmlElement)Activator.CreateInstance(type)!;
 
-                    if (constructor is not null)
+                    if (version.AtLeast(element!.InitialVersion))
                     {
-                        var element = (OpenXmlElement)Activator.CreateInstance(type)!;
+                        var constraint = element.Metadata.Particle?.Particle?.Build(version);
 
-                        if (version.AtLeast(element!.InitialVersion))
+                        if (constraint is not null)
                         {
-                            var constraint = element.Metadata.Particle?.Particle?.Build(version);
-
-                            if (constraint is not null)
+                            if (constraints.TryGetValue(type, out var current))
                             {
-                                if (constraints.TryGetValue(type, out var current))
+                                current.Add(version, constraint);
+                            }
+                            else
+                            {
+                                constraints.Add(type, new()
                                 {
-                                    current.Add(version, constraint);
-                                }
-                                else
-                                {
-                                    constraints.Add(type, new VersionCollection<ParticleConstraint>
-                                    {
-                                        { version, constraint }
-                                    });
-                                }
+                                    { version, constraint }
+                                });
                             }
                         }
                     }
                 }
             }
-
-            await Verify(Serialize(constraints), "json");
         }
 
-        static string Serialize(Dictionary<Type, VersionCollection<ParticleConstraint>> constraints)
+        await Verify(Serialize(constraints), "json");
+    }
+
+    static string Serialize(Dictionary<Type, VersionCollection<ParticleConstraint>> constraints)
+    {
+        var options = new JsonSerializerOptions
         {
-            var options = new JsonSerializerOptions
+            WriteIndented = true,
+            DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingDefault,
+            PropertyNamingPolicy = null,
+            Converters =
             {
-                WriteIndented = true,
-                DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingDefault,
-                PropertyNamingPolicy = null,
-                Converters =
-                {
-                    new JsonStringEnumConverter(),
-                    new TypeNameConverter(),
-                    new QNameConverter(),
-                    new ParticleConstraintConverter(),
-                },
-            };
+                new JsonStringEnumConverter(),
+                new TypeNameConverter(),
+                new QNameConverter(),
+                new ParticleConstraintConverter(),
+            },
+        };
 
-            var orderedData = constraints.OrderBy(t => t.Key.FullName, StringComparer.Ordinal);
+        var orderedData = constraints.OrderBy(t => t.Key.FullName, StringComparer.Ordinal);
 
-            using var stream = new MemoryStream();
-            using (var writer = new Utf8JsonWriter(
-                stream,
-                new JsonWriterOptions
-                {
-                    Indented = true,
-                    IndentSize = 1,
-                }))
+        using var stream = new MemoryStream();
+        using (var writer = new Utf8JsonWriter(
+            stream,
+            new()
             {
-                JsonSerializer.Serialize(writer, orderedData, options);
-            }
-
-            return Encoding.UTF8.GetString(stream.ToArray());
+                Indented = true,
+                IndentSize = 1,
+            }))
+        {
+            JsonSerializer.Serialize(writer, orderedData, options);
         }
 
-        class VersionCollection<T> : IEnumerable<KeyValuePair<FileFormatVersions, T>>
+        return Encoding.UTF8.GetString(stream.ToArray());
+    }
+
+    class VersionCollection<T> : IEnumerable<KeyValuePair<FileFormatVersions, T>>
+    {
+        readonly List<KeyValuePair<FileFormatVersions, T>> dic = [];
+
+        public VersionCollection()
         {
-            readonly List<KeyValuePair<FileFormatVersions, T>> _dic = [];
+        }
 
-            public VersionCollection()
+        public VersionCollection(IEnumerable<KeyValuePair<FileFormatVersions, T>> items)
+        {
+            foreach (var item in items)
             {
+                Add(item.Key, item.Value);
             }
+        }
 
-            public VersionCollection(IEnumerable<KeyValuePair<FileFormatVersions, T>> items)
+        public void Add(FileFormatVersions key, T value)
+        {
+            foreach (var entry in dic)
             {
-                foreach (var item in items)
+                if (entry.Value!.Equals(value))
                 {
-                    Add(item.Key, item.Value);
+                    dic.Remove(entry);
+                    dic.Insert(0, new(entry.Key | key, value));
+                    return;
                 }
             }
 
-            public void Add(FileFormatVersions key, T value)
+            dic.Add(new(key, value));
+        }
+
+        public IEnumerator<KeyValuePair<FileFormatVersions, T>> GetEnumerator() => dic.GetEnumerator();
+
+        IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
+    }
+
+    sealed class TypeNameConverter : JsonConverter<Type>
+    {
+
+        public override Type? Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options) => throw new NotImplementedException();
+
+        public override void Write(Utf8JsonWriter writer, Type value, JsonSerializerOptions options) => writer.WriteStringValue(value.FullName);
+    }
+
+    sealed class QNameConverter : JsonConverter<OpenXmlQualifiedName>
+    {
+        public override OpenXmlQualifiedName Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options) => throw new NotImplementedException();
+
+        public override void Write(Utf8JsonWriter writer, OpenXmlQualifiedName value, JsonSerializerOptions options) => writer.WriteStringValue(value.ToString());
+    }
+
+    sealed class ParticleConstraintConverter : JsonConverter<ParticleConstraint>
+    {
+        public override ParticleConstraint? Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options) => throw new NotImplementedException();
+
+        public override void Write(Utf8JsonWriter writer, ParticleConstraint value, JsonSerializerOptions options)
+        {
+            writer.WriteStartObject();
+
+            // Get all public properties from the type
+            var type = value.GetType();
+            var allProperties = type.GetProperties(BindingFlags.Public | BindingFlags.Instance)
+                .Where(p => p.CanRead && p.GetIndexParameters().Length == 0);
+
+            var propertiesToWrite = new List<(string Name, object? Value, bool ShouldWrite)>();
+
+            foreach (var prop in allProperties)
             {
-                foreach (var entry in _dic)
+                var propName = prop.Name;
+                var propValue = prop.GetValue(value);
+
+                // Ignore certain properties
+                if (propName == nameof(ParticleConstraint.Version) ||
+                    propName == "RequireFilter" ||
+                    propName == "ParticleValidator" ||
+                    propName == "UnboundedMaxOccurs" ||
+                    propName == "CanOccursMoreThanOne")
                 {
-                    if (entry.Value!.Equals(value))
-                    {
-                        _dic.Remove(entry);
-                        _dic.Insert(0, new KeyValuePair<FileFormatVersions, T>(entry.Key | key, value));
-                        return;
-                    }
+                    continue;
                 }
 
-                _dic.Add(new KeyValuePair<FileFormatVersions, T>(key, value));
-            }
-
-            public IEnumerator<KeyValuePair<FileFormatVersions, T>> GetEnumerator() => _dic.GetEnumerator();
-
-            IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
-        }
-
-        sealed class TypeNameConverter : JsonConverter<Type>
-        {
-
-            public override Type? Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options) => throw new NotImplementedException();
-
-            public override void Write(Utf8JsonWriter writer, Type value, JsonSerializerOptions options) => writer.WriteStringValue(value.FullName);
-        }
-
-        sealed class QNameConverter : JsonConverter<OpenXmlQualifiedName>
-        {
-            public override OpenXmlQualifiedName Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options) => throw new NotImplementedException();
-
-            public override void Write(Utf8JsonWriter writer, OpenXmlQualifiedName value, JsonSerializerOptions options) => writer.WriteStringValue(value.ToString());
-        }
-
-        sealed class ParticleConstraintConverter : JsonConverter<ParticleConstraint>
-        {
-            public override ParticleConstraint? Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options) => throw new NotImplementedException();
-
-            public override void Write(Utf8JsonWriter writer, ParticleConstraint value, JsonSerializerOptions options)
-            {
-                writer.WriteStartObject();
-
-                // Get all public properties from the type
-                var type = value.GetType();
-                var allProperties = type.GetProperties(BindingFlags.Public | BindingFlags.Instance)
-                    .Where(p => p.CanRead && p.GetIndexParameters().Length == 0);
-
-                var propertiesToWrite = new List<(string Name, object? Value, bool ShouldWrite)>();
-
-                foreach (var prop in allProperties)
+                // Handle MinOccurs and MaxOccurs - only include if not default value of 1
+                if (propName == nameof(ParticleConstraint.MinOccurs) || propName == nameof(ParticleConstraint.MaxOccurs))
                 {
-                    var propName = prop.Name;
-                    var propValue = prop.GetValue(value);
-
-                    // Ignore certain properties
-                    if (propName == nameof(ParticleConstraint.Version) ||
-                        propName == "RequireFilter" ||
-                        propName == "ParticleValidator" ||
-                        propName == "UnboundedMaxOccurs" ||
-                        propName == "CanOccursMoreThanOne")
-                    {
-                        continue;
-                    }
-
-                    // Handle MinOccurs and MaxOccurs - only include if not default value of 1
-                    if (propName == nameof(ParticleConstraint.MinOccurs) || propName == nameof(ParticleConstraint.MaxOccurs))
-                    {
-                        if (propValue is int intValue && intValue != 1)
-                        {
-                            propertiesToWrite.Add((propName, propValue, true));
-                        }
-
-                        continue;
-                    }
-
-                    // Handle ChildrenParticles - only include if not empty
-                    if (propName == "ChildrenParticles")
-                    {
-                        if (value is CompositeParticle composite && composite.ChildrenParticles.Any())
-                        {
-                            propertiesToWrite.Add((propName, composite.ChildrenParticles, true));
-                        }
-
-                        continue;
-                    }
-
-                    // Handle NamespaceValue - only include if not the default (Any = 0)
-                    if (propName == "NamespaceValue")
-                    {
-                        if (propValue != null && Convert.ToInt32(propValue) != 0)
-                        {
-                            propertiesToWrite.Add((propName, propValue, true));
-                        }
-
-                        continue;
-                    }
-
-                    // For ElementParticle, don't include ParticleType
-                    if (value is ElementParticle && propName == nameof(ParticleConstraint.ParticleType))
-                    {
-                        continue;
-                    }
-
-                    // Include all other properties
-                    if (propValue != null)
+                    if (propValue is int intValue && intValue != 1)
                     {
                         propertiesToWrite.Add((propName, propValue, true));
                     }
+
+                    continue;
                 }
 
-                // Sort properties alphabetically and write them
-                foreach (var (name, propValue, shouldWrite) in propertiesToWrite.OrderBy(p => p.Name))
+                // Handle ChildrenParticles - only include if not empty
+                if (propName == "ChildrenParticles")
                 {
-                    if (shouldWrite && propValue != null)
+                    if (value is CompositeParticle composite && composite.ChildrenParticles.Any())
                     {
-                        writer.WritePropertyName(name);
-                        JsonSerializer.Serialize(writer, propValue, propValue.GetType(), options);
+                        propertiesToWrite.Add((propName, composite.ChildrenParticles, true));
                     }
+
+                    continue;
                 }
 
-                writer.WriteEndObject();
+                // Handle NamespaceValue - only include if not the default (Any = 0)
+                if (propName == "NamespaceValue")
+                {
+                    if (propValue != null && Convert.ToInt32(propValue) != 0)
+                    {
+                        propertiesToWrite.Add((propName, propValue, true));
+                    }
+
+                    continue;
+                }
+
+                // For ElementParticle, don't include ParticleType
+                if (value is ElementParticle && propName == nameof(ParticleConstraint.ParticleType))
+                {
+                    continue;
+                }
+
+                // Include all other properties
+                if (propValue != null)
+                {
+                    propertiesToWrite.Add((propName, propValue, true));
+                }
             }
+
+            // Sort properties alphabetically and write them
+            foreach (var (name, propValue, shouldWrite) in propertiesToWrite.OrderBy(p => p.Name))
+            {
+                if (shouldWrite && propValue != null)
+                {
+                    writer.WritePropertyName(name);
+                    JsonSerializer.Serialize(writer, propValue, propValue.GetType(), options);
+                }
+            }
+
+            writer.WriteEndObject();
         }
     }
 }

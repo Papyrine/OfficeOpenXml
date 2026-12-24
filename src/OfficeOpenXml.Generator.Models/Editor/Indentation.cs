@@ -7,40 +7,40 @@ namespace OfficeOpenXml.Generator.Editor;
 
 public readonly struct Indentation : IDisposable
 {
-    static readonly BlockOptions _defaultOptions = new();
+    static readonly BlockOptions defaultOptions = new();
 
-    readonly IndentedTextWriter _writer;
-    readonly BlockOptions _options;
+    readonly IndentedTextWriter writer;
+    readonly BlockOptions options;
 
     public Indentation(IndentedTextWriter writer, BlockOptions? options = null)
     {
-        _writer = writer;
-        _writer.Indent++;
-        _options = options ?? _defaultOptions;
+        this.writer = writer;
+        this.writer.Indent++;
+        this.options = options ?? defaultOptions;
     }
 
     public void Dispose()
     {
-        _writer.Indent--;
+        writer.Indent--;
 
-        if (_options.AddNewLineBeforeClosing)
+        if (options.AddNewLineBeforeClosing)
         {
-            _writer.WriteLine();
+            writer.WriteLine();
         }
 
-        if (_options.FinalText is not null)
+        if (options.FinalText is not null)
         {
-            _writer.Write(_options.FinalText);
+            writer.Write(options.FinalText);
 
-            if (_options.IncludeSemiColon)
+            if (options.IncludeSemiColon)
             {
-                _writer.Write(";");
+                writer.Write(";");
             }
         }
 
-        if (_options.IncludeTrailingNewline)
+        if (options.IncludeTrailingNewline)
         {
-            _writer.WriteLine();
+            writer.WriteLine();
         }
     }
 }

@@ -9,7 +9,7 @@ using OfficeOpenXml.Validation;
 /// </summary>
 class AllParticleValidator : CompositeParticleValidator
 {
-    readonly Dictionary<OpenXmlSchemaType, bool> _childrenParticles;
+    readonly Dictionary<OpenXmlSchemaType, bool> childrenParticles;
 
     /// <summary>
     /// Initializes a new instance of the AllParticleValidator.
@@ -31,13 +31,13 @@ class AllParticleValidator : CompositeParticleValidator
         }
 #endif
 
-        _childrenParticles = [with(ParticleConstraint.ChildrenParticles.Length)];
+        childrenParticles = [with(ParticleConstraint.ChildrenParticles.Length)];
 
         foreach (var childParticle in ParticleConstraint.ChildrenParticles)
         {
             if (childParticle is ElementParticle element)
             {
-                _childrenParticles.Add(element.Type, false);
+                childrenParticles.Add(element.Type, false);
             }
         }
     }
@@ -76,14 +76,14 @@ class AllParticleValidator : CompositeParticleValidator
         {
             if (childParticle is ElementParticle element)
             {
-                _childrenParticles[element.Type] = false;
+                childrenParticles[element.Type] = false;
             }
         }
 
         while (next is not null)
         {
             var nextType = next.Metadata.Type;
-            if (_childrenParticles.TryGetValue(nextType, out var visited))
+            if (childrenParticles.TryGetValue(nextType, out var visited))
             {
                 if (visited)
                 {
@@ -92,7 +92,7 @@ class AllParticleValidator : CompositeParticleValidator
                 }
                 else
                 {
-                    _childrenParticles[nextType] = true;
+                    childrenParticles[nextType] = true;
                 }
             }
             else
@@ -130,7 +130,7 @@ class AllParticleValidator : CompositeParticleValidator
             {
                 if (childParticle is ElementParticle element)
                 {
-                    if (!_childrenParticles[element.Type] && childParticle.MinOccurs == 1)
+                    if (!childrenParticles[element.Type] && childParticle.MinOccurs == 1)
                     {
                         // one of the required children are missed.
                         particleMatchInfo.Match = ParticleMatch.Partial;
@@ -141,7 +141,7 @@ class AllParticleValidator : CompositeParticleValidator
             // find expected child elements.
             foreach (var childParticle in ParticleConstraint.ChildrenParticles)
             {
-                if (childParticle is ElementParticle element && !_childrenParticles[element.Type])
+                if (childParticle is ElementParticle element && !childrenParticles[element.Type])
                 {
                     particleMatchInfo.ExpectedChildren.Add(element.Type);
                 }
@@ -182,7 +182,7 @@ class AllParticleValidator : CompositeParticleValidator
 
             case ParticleMatch.Partial:
             case ParticleMatch.Matched:
-                if (_childrenParticles.ContainsKey(child.Metadata.Type))
+                if (childrenParticles.ContainsKey(child.Metadata.Type))
                 {
                     // more than one occurs of a child.
                     errorInfo = validationContext.ComposeSchemaValidationError(element, child, "Sch_AllElement", child.XmlQualifiedName.ToString());

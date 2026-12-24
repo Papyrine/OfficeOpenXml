@@ -3,37 +3,36 @@
 
 using OfficeOpenXml.Packaging;
 
-namespace OfficeOpenXml.Features
+namespace OfficeOpenXml.Features;
+
+/// <summary>
+/// Extensions to add events around part roots.
+/// </summary>
+public static class PartRootEventExtensions
 {
     /// <summary>
-    /// Extensions to add events around part roots.
+    /// Adds a feature to track eventing for package life cycle events.
     /// </summary>
-    public static class PartRootEventExtensions
+    /// <param name="container">Container to add the feature to.</param>
+    public static void AddPartRootEventsFeature(this OpenXmlPartContainer container)
     {
-        /// <summary>
-        /// Adds a feature to track eventing for package life cycle events.
-        /// </summary>
-        /// <param name="container">Container to add the feature to.</param>
-        public static void AddPartRootEventsFeature(this OpenXmlPartContainer container)
-        {
-            ArgumentNullException.ThrowIfNull(container);
+        ArgumentNullException.ThrowIfNull(container);
 
-            if (container.Features.Get<IPartRootEventsFeature>() is null)
-            {
-                container.Features.Set<IPartRootEventsFeature>(new PartRootEventsFeature());
-            }
-        }
-
-        internal static void OnChange(this IPartRootEventsFeature events, EventType type, OpenXmlPart? part)
+        if (container.Features.Get<IPartRootEventsFeature>() is null)
         {
-            if (part is not null && events is IRaiseFeatureEvent<OpenXmlPart> raise)
-            {
-                raise.OnChange(type, part);
-            }
+            container.Features.Set<IPartRootEventsFeature>(new PartRootEventsFeature());
         }
+    }
 
-        class PartRootEventsFeature : FeatureEvent<OpenXmlPart>, IPartRootEventsFeature
+    internal static void OnChange(this IPartRootEventsFeature events, EventType type, OpenXmlPart? part)
+    {
+        if (part is not null && events is IRaiseFeatureEvent<OpenXmlPart> raise)
         {
+            raise.OnChange(type, part);
         }
+    }
+
+    class PartRootEventsFeature : FeatureEvent<OpenXmlPart>, IPartRootEventsFeature
+    {
     }
 }

@@ -13,13 +13,13 @@ partial class PartFeatureCollection :
     IDisposableFeature,
     IContainerDisposableFeature
 {
-    readonly OpenXmlPart _part;
-    Action? _disposable;
-    AnnotationsFeature? _annotationsFeature;
+    readonly OpenXmlPart part;
+    Action? disposable;
+    AnnotationsFeature? annotationsFeature;
 
-    public PartFeatureCollection(OpenXmlPart part) => _part = part;
+    public PartFeatureCollection(OpenXmlPart part) => this.part = part;
 
-    protected override IFeatureCollection? Parent => _part?._openXmlPackage?.Features;
+    protected override IFeatureCollection? Parent => part?._openXmlPackage?.Features;
 
     string ITargetFeature.Path => ".";
 
@@ -31,7 +31,7 @@ partial class PartFeatureCollection :
     {
         if (key == typeof(AnnotationsFeature))
         {
-            return _annotationsFeature ??= new();
+            return annotationsFeature ??= new();
         }
 
         return null;
@@ -41,7 +41,7 @@ partial class PartFeatureCollection :
 
     IEnumerable<PartConstraintRule> IPartConstraintFeature.Rules => [];
 
-    bool IContentTypeFeature.IsConstant => _part is IFixedContentTypePart;
+    bool IContentTypeFeature.IsConstant => part is IFixedContentTypePart;
 
     bool IPartConstraintFeature.TryGetRule(string relationshipId, out PartConstraintRule rule)
     {
@@ -51,11 +51,11 @@ partial class PartFeatureCollection :
 
     bool IKnownDataPartFeature.IsKnown(string relationshipId) => false;
 
-    void IDisposableFeature.Register(Action disposable) => _disposable = disposable + _disposable;
+    void IDisposableFeature.Register(Action disposable) => this.disposable = disposable + this.disposable;
 
     void IContainerDisposableFeature.Dispose()
     {
-        _disposable?.Invoke();
-        _disposable = null;
+        disposable?.Invoke();
+        disposable = null;
     }
 }

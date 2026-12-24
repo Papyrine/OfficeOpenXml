@@ -3,13 +3,13 @@
 
 class Parameters : IEnumerable<(string ParamName, string Message)>
 {
-    readonly List<(string, string)> _parameters = [];
+    readonly List<(string, string)> parameters = [];
 
-    public void Add(string name, string message) => _parameters.Add((name, message));
+    public void Add(string name, string message) => parameters.Add((name, message));
 
-    public int Count => _parameters.Count;
+    public int Count => parameters.Count;
 
-    public IEnumerator<(string ParamName, string Message)> GetEnumerator() => _parameters.GetEnumerator();
+    public IEnumerator<(string ParamName, string Message)> GetEnumerator() => parameters.GetEnumerator();
 
     IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
 }

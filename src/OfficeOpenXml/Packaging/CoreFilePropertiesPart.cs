@@ -1,17 +1,16 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-namespace OfficeOpenXml.Packaging
+namespace OfficeOpenXml.Packaging;
+
+/// <summary>
+/// Defines the CoreFilePropertiesPart
+/// </summary>
+public partial class CoreFilePropertiesPart : OpenXmlPart,
+    IFixedContentTypePart
 {
     /// <summary>
-    /// Defines the CoreFilePropertiesPart
+    /// Gets the package (core.xml) properties.
     /// </summary>
-    public partial class CoreFilePropertiesPart : OpenXmlPart,
-        IFixedContentTypePart
-    {
-        /// <summary>
-        /// Gets the package (core.xml) properties.
-        /// </summary>
-        public IPackageProperties CoreFileProperties => OpenXmlPackage.PackageProperties;
-    }
+    public IPackageProperties CoreFileProperties => OpenXmlPackage.PackageProperties;
 }

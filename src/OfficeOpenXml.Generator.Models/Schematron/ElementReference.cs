@@ -1,10 +1,9 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-namespace OfficeOpenXml.Generator.Schematron
+namespace OfficeOpenXml.Generator.Schematron;
+
+public record ElementReference(string Name)
 {
-    public record ElementReference(string Name)
-    {
-        public override string ToString() => Name;
-    }
+    public override string ToString() => Name;
 }

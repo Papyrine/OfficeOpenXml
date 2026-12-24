@@ -4,16 +4,15 @@
 using BenchmarkDotNet.Attributes;
 using OfficeOpenXml.Drawing.ChartDrawing;
 
-namespace OfficeOpenXml.Benchmarks
+namespace OfficeOpenXml.Benchmarks;
+
+public class OpenXmlElementAddNamespaceDeclarationTests
 {
-    public class OpenXmlElementAddNamespaceDeclarationTests
-    {
-        [IterationSetup]
-        public void Setup() => _element = new TextBody();
+    [IterationSetup]
+    public void Setup() => element = new TextBody();
 
-        [Benchmark]
-        public void AddNamespaceDeclaration() => _element.AddNamespaceDeclaration("test", "test");
+    [Benchmark]
+    public void AddNamespaceDeclaration() => element.AddNamespaceDeclaration("test", "test");
 
-        OpenXmlElement _element;
-    }
+    OpenXmlElement element;
 }

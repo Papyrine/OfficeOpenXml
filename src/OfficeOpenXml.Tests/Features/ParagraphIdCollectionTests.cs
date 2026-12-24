@@ -19,7 +19,7 @@ public class ParagraphIdCollectionTests
         var ids = document.Features.GetRequired<IParagraphIdCollectionFeature>();
 
         var body = new Body();
-        document.AddMainDocumentPart().Document = new Document(body);
+        document.AddMainDocumentPart().Document = new(body);
 
         var first = body.AppendChild(new Paragraph());
         var second = body.AppendChild(new Paragraph());
@@ -41,10 +41,10 @@ public class ParagraphIdCollectionTests
         var ids = document.Features.GetRequired<IParagraphIdCollectionFeature>();
 
         var main = document.AddMainDocumentPart();
-        main.Document = new Document(new Body());
+        main.Document = new(new Body());
 
         var header = main.AddNewPart<HeaderPart>();
-        header.Header = new Header();
+        header.Header = new();
         var paragraph = header.Header.AppendChild(new Paragraph());
         await Assert.That(ids).IsEquivalentTo([paragraph.ParagraphId!.Value!]);
 
@@ -63,9 +63,9 @@ public class ParagraphIdCollectionTests
 
         var main = document.AddMainDocumentPart();
         var oldBody = new Body();
-        main.Document = new Document(oldBody);
+        main.Document = new(oldBody);
 
-        main.Document = new Document(new Body());
+        main.Document = new(new Body());
         oldBody.AppendChild(new Paragraph());
         await Assert.That(ids).IsEmpty();
 
@@ -84,7 +84,7 @@ public class ParagraphIdCollectionTests
         await Assert.That(document.AddSharedParagraphIdFeature()).IsSameReferenceAs(shared);
 
         var body = new Body();
-        document.AddMainDocumentPart().Document = new Document(body);
+        document.AddMainDocumentPart().Document = new(body);
         var used = body.AppendChild(new Paragraph
         {
             ParagraphId = "11111111"

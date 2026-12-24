@@ -14,7 +14,7 @@ static class ValidationTraverser
 
         if ((options & TraversalOptions.SelectAlternateContent) == TraversalOptions.SelectAlternateContent)
         {
-            return ValidatingTraverse(element, new MCContext(element.Features.GetNamespaceResolver(), false), version);
+            return ValidatingTraverse(element, new(element.Features.GetNamespaceResolver(), false), version);
         }
         else
         {

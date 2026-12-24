@@ -4,89 +4,88 @@
 using OfficeOpenXml.Packaging;
 using OfficeOpenXml.Wordprocessing;
 
-namespace OfficeOpenXml.Features
+namespace OfficeOpenXml.Features;
+
+/// <summary>
+/// Extensions to add paragraph id generation to a document
+/// </summary>
+public static class ParagraphIdFeatureExtensions
 {
     /// <summary>
-    /// Extensions to add paragraph id generation to a document
+    /// Add the paragraph id feature if not already registered.
     /// </summary>
-    public static class ParagraphIdFeatureExtensions
+    /// <param name="doc">Document to add feature to.</param>
+    /// <param name="options">Options of how paragraph ids should be generated.</param>
+    [System.Diagnostics.CodeAnalysis.SuppressMessage("Reliability", "CA2000:Dispose objects before losing scope", Justification = "Registered for disposal")]
+    public static void AddParagraphIdFeature(this WordprocessingDocument doc, ParagraphIdOptions? options = default)
     {
-        /// <summary>
-        /// Add the paragraph id feature if not already registered.
-        /// </summary>
-        /// <param name="doc">Document to add feature to.</param>
-        /// <param name="options">Options of how paragraph ids should be generated.</param>
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Reliability", "CA2000:Dispose objects before losing scope", Justification = "Registered for disposal")]
-        public static void AddParagraphIdFeature(this WordprocessingDocument doc, ParagraphIdOptions? options = default)
+        options ??= new();
+
+        doc.AddParagraphIdGeneratorFeature();
+
+        if (doc.Features.Get<IParagraphIdCollectionFeature>() is null)
         {
-            options ??= new();
+            doc.AddPartEventsFeature();
+            doc.AddElementEventFeature();
 
-            doc.AddParagraphIdGeneratorFeature();
+            var feature = new WordDocumentParagraphIdCollectionFeature(
+                doc,
+                options,
+                doc.Features.GetRequired<IPartEventsFeature>(),
+                doc.Features.GetRequired<IElementEventFeature>());
 
-            if (doc.Features.Get<IParagraphIdCollectionFeature>() is null)
-            {
-                doc.AddPartEventsFeature();
-                doc.AddElementEventFeature();
+            doc.Features.GetRequired<IDisposableFeature>().Register(feature);
+            doc.Features.Set<IParagraphIdCollectionFeature>(feature);
 
-                var feature = new WordDocumentParagraphIdCollectionFeature(
-                    doc,
-                    options,
-                    doc.Features.GetRequired<IPartEventsFeature>(),
-                    doc.Features.GetRequired<IElementEventFeature>());
+            feature.Initialize();
+        }
+    }
 
-                doc.Features.GetRequired<IDisposableFeature>().Register(feature);
-                doc.Features.Set<IParagraphIdCollectionFeature>(feature);
+    /// <summary>
+    /// Adds a <see cref="IParagraphIdGeneratorFeature"/> if not already available.
+    /// </summary>
+    /// <param name="doc">Document to add generator to.</param>
+    public static void AddParagraphIdGeneratorFeature(this WordprocessingDocument doc)
+    {
+        ArgumentNullException.ThrowIfNull(doc);
 
-                feature.Initialize();
-            }
+        if (doc.Features.Get<IParagraphIdGeneratorFeature>() is null)
+        {
+            doc.AddRandomNumberGeneratorFeature();
+            doc.Features.Set<IParagraphIdGeneratorFeature>(new ParagraphIdGeneratorFeature(doc.Features, doc.Features.GetRequired<IRandomNumberGeneratorFeature>()));
+        }
+    }
+
+    internal static bool TryGetParagraphId(this OpenXmlElement element, out string? paraId)
+    {
+        if (element is Paragraph p)
+        {
+            paraId = p.ParagraphId;
+            return true;
+        }
+        else if (element is TableRow row)
+        {
+            paraId = row.ParagraphId;
+            return true;
         }
 
-        /// <summary>
-        /// Adds a <see cref="IParagraphIdGeneratorFeature"/> if not already available.
-        /// </summary>
-        /// <param name="doc">Document to add generator to.</param>
-        public static void AddParagraphIdGeneratorFeature(this WordprocessingDocument doc)
-        {
-            ArgumentNullException.ThrowIfNull(doc);
+        paraId = null;
+        return false;
+    }
 
-            if (doc.Features.Get<IParagraphIdGeneratorFeature>() is null)
-            {
-                doc.AddRandomNumberGeneratorFeature();
-                doc.Features.Set<IParagraphIdGeneratorFeature>(new ParagraphIdGeneratorFeature(doc.Features, doc.Features.GetRequired<IRandomNumberGeneratorFeature>()));
-            }
+    internal static void SetParagraphId(this OpenXmlElement element, string paraId)
+    {
+        if (element is Paragraph p)
+        {
+            p.ParagraphId = paraId;
         }
-
-        internal static bool TryGetParagraphId(this OpenXmlElement element, out string? paraId)
+        else if (element is TableRow row)
         {
-            if (element is Paragraph p)
-            {
-                paraId = p.ParagraphId;
-                return true;
-            }
-            else if (element is TableRow row)
-            {
-                paraId = row.ParagraphId;
-                return true;
-            }
-
-            paraId = null;
-            return false;
+            row.ParagraphId = paraId;
         }
-
-        internal static void SetParagraphId(this OpenXmlElement element, string paraId)
+        else
         {
-            if (element is Paragraph p)
-            {
-                p.ParagraphId = paraId;
-            }
-            else if (element is TableRow row)
-            {
-                row.ParagraphId = paraId;
-            }
-            else
-            {
-                throw new NotSupportedException();
-            }
+            throw new NotSupportedException();
         }
     }
 }

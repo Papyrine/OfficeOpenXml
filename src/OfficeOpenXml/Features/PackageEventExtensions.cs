@@ -3,37 +3,36 @@
 
 using OfficeOpenXml.Packaging;
 
-namespace OfficeOpenXml.Features
+namespace OfficeOpenXml.Features;
+
+/// <summary>
+/// Extensions to add events around lifecycle.
+/// </summary>
+public static class PackageEventExtensions
 {
     /// <summary>
-    /// Extensions to add events around lifecycle.
+    /// Adds a feature to track eventing for a package lifecycle events.
     /// </summary>
-    public static class PackageEventExtensions
+    /// <param name="package">Package to add the feature to.</param>
+    public static void AddPackageEventsFeature(this OpenXmlPackage package)
     {
-        /// <summary>
-        /// Adds a feature to track eventing for a package lifecycle events.
-        /// </summary>
-        /// <param name="package">Package to add the feature to.</param>
-        public static void AddPackageEventsFeature(this OpenXmlPackage package)
-        {
-            ArgumentNullException.ThrowIfNull(package);
+        ArgumentNullException.ThrowIfNull(package);
 
-            if (package.Features.Get<IPackageEventsFeature>() is null)
-            {
-                package.Features.Set<IPackageEventsFeature>(new PackageClosingEventsFeature());
-            }
-        }
-
-        internal static void OnChange(this IPackageEventsFeature events, OpenXmlPackage package, EventType type)
+        if (package.Features.Get<IPackageEventsFeature>() is null)
         {
-            if (events is IRaiseFeatureEvent<OpenXmlPackage> raise)
-            {
-                raise.OnChange(type, package);
-            }
+            package.Features.Set<IPackageEventsFeature>(new PackageClosingEventsFeature());
         }
+    }
 
-        class PackageClosingEventsFeature : FeatureEvent<OpenXmlPackage>, IPackageEventsFeature
+    internal static void OnChange(this IPackageEventsFeature events, OpenXmlPackage package, EventType type)
+    {
+        if (events is IRaiseFeatureEvent<OpenXmlPackage> raise)
         {
+            raise.OnChange(type, package);
         }
+    }
+
+    class PackageClosingEventsFeature : FeatureEvent<OpenXmlPackage>, IPackageEventsFeature
+    {
     }
 }

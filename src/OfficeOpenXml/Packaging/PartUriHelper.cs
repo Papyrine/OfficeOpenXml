@@ -10,7 +10,7 @@ sealed class PartUriHelper : IPartUriFeature
     /// List of contentTypes that need to have a '1' appended to the name for the first item in the package.
     /// Section numbers in comments refer to the ISO/IEC 29500 standard.
     /// </summary>
-    static readonly HashSet<string> _numberedContentTypes =
+    static readonly HashSet<string> numberedContentTypes =
     [
         with(StringComparer.OrdinalIgnoreCase),
 
@@ -64,8 +64,8 @@ sealed class PartUriHelper : IPartUriFeature
         "application/vnd.openxmlformats-officedocument.presentationml.printerSettings",
     ];
 
-    readonly Dictionary<string, int> _sequenceNumbers = new Dictionary<string, int>(20, StringComparer.Ordinal);
-    readonly Dictionary<Uri, int> _reservedUri = [];
+    readonly Dictionary<string, int> sequenceNumbers = new(20, StringComparer.Ordinal);
+    readonly Dictionary<Uri, int> reservedUri = [];
 
     public void ReserveUri(string contentType, Uri partUri)
     {
@@ -84,15 +84,15 @@ sealed class PartUriHelper : IPartUriFeature
                 var sequenceNumber = GetNextSequenceNumber(contentType);
                 var path = Path.Combine(targetPath, string.Concat(targetName, sequenceNumber, targetExt));
 
-                partUri = PackUriHelper.ResolvePartUri(parentUri, new Uri(path, UriHelper.RelativeOrAbsolute));
+                partUri = PackUriHelper.ResolvePartUri(parentUri, new(path, UriHelper.RelativeOrAbsolute));
             }
-            while (_reservedUri.ContainsKey(partUri));
+            while (reservedUri.ContainsKey(partUri));
         }
         else
         {
             var path = Path.Combine(targetPath, string.Concat(targetName, targetExt));
 
-            partUri = PackUriHelper.ResolvePartUri(parentUri, new Uri(path, UriHelper.RelativeOrAbsolute));
+            partUri = PackUriHelper.ResolvePartUri(parentUri, new(path, UriHelper.RelativeOrAbsolute));
         }
 
         AddToReserveUri(partUri);
@@ -108,25 +108,25 @@ sealed class PartUriHelper : IPartUriFeature
                 Path.GetExtension(targetUri.OriginalString),
                 forceUnique: true);
 
-    void AddToReserveUri(Uri partUri) => _reservedUri.Add(partUri, 0);
+    void AddToReserveUri(Uri partUri) => reservedUri.Add(partUri, 0);
 
     string GetNextSequenceNumber(string contentType)
     {
-        if (_sequenceNumbers.TryGetValue(contentType, out var value))
+        if (sequenceNumbers.TryGetValue(contentType, out var value))
         {
             var count = value + 1;
 
-            _sequenceNumbers[contentType] = count;
+            sequenceNumbers[contentType] = count;
 
             // Use the default read-only NumberFormatInfo that is culture-independent (invariant).
             return count.ToString(NumberFormatInfo.InvariantInfo);
         }
         else
         {
-            _sequenceNumbers.Add(contentType, 1);
+            sequenceNumbers.Add(contentType, 1);
 
             // Certain contentTypes need to be numbered starting with 1.
-            return _numberedContentTypes.Contains(contentType) ? "1" : string.Empty;
+            return numberedContentTypes.Contains(contentType) ? "1" : string.Empty;
         }
     }
 }

@@ -8,16 +8,16 @@ using OfficeOpenXml.Validation;
 /// </summary>
 class AttributeValueLessEqualToAnother : SemanticConstraint
 {
-    readonly OpenXmlQualifiedName _attribute;
-    readonly OpenXmlQualifiedName _otherAttribute;
-    readonly bool _canEqual;
+    readonly OpenXmlQualifiedName attribute;
+    readonly OpenXmlQualifiedName otherAttribute;
+    readonly bool canEqual;
 
     public AttributeValueLessEqualToAnother(OpenXmlQualifiedName attribute, OpenXmlQualifiedName otherAttribute, bool canEqual)
         : base(SemanticValidationLevel.Element)
     {
-        _attribute = attribute;
-        _otherAttribute = otherAttribute;
-        _canEqual = canEqual;
+        this.attribute = attribute;
+        this.otherAttribute = otherAttribute;
+        this.canEqual = canEqual;
     }
 
     public override ValidationErrorInfo? ValidateCore(ValidationContext context)
@@ -29,7 +29,7 @@ class AttributeValueLessEqualToAnother : SemanticConstraint
             return null;
         }
 
-        if (!TryFindAttribute(element, _attribute, out var attribute))
+        if (!TryFindAttribute(element, this.attribute, out var attribute))
         {
             return null;
         }
@@ -44,7 +44,7 @@ class AttributeValueLessEqualToAnother : SemanticConstraint
             return null;
         }
 
-        if (!TryFindAttribute(element, _otherAttribute, out var other))
+        if (!TryFindAttribute(element, otherAttribute, out var other))
         {
             return null;
         }
@@ -59,14 +59,14 @@ class AttributeValueLessEqualToAnother : SemanticConstraint
             return null;
         }
 
-        if ((val < otherVal && !_canEqual) || (val <= otherVal && _canEqual))
+        if ((val < otherVal && !canEqual) || (val <= otherVal && canEqual))
         {
             return null;
         }
 
-        var format = _canEqual ? ValidationResources.Sem_AttributeValueLessEqualToAnother : ValidationResources.Sem_AttributeValueLessEqualToAnotherEx;
+        var format = canEqual ? ValidationResources.Sem_AttributeValueLessEqualToAnother : ValidationResources.Sem_AttributeValueLessEqualToAnotherEx;
 
-        return new ValidationErrorInfo
+        return new()
         {
             Id = "Sem_AttributeValueLessEqualToAnother",
             ErrorType = ValidationErrorType.Semantic,

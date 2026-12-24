@@ -14,19 +14,19 @@ namespace OfficeOpenXml.Benchmarks;
 /// </summary>
 public class CloneNodeTests
 {
-    Text _text = null!;
-    Run _runWithFormatting = null!;
-    Paragraph _simpleParagraph = null!;
-    Paragraph _formattedParagraph = null!;
-    Body _bodyOfTen = null!;
-    Body _bodyOfHundred = null!;
+    Text text = null!;
+    Run runWithFormatting = null!;
+    Paragraph simpleParagraph = null!;
+    Paragraph formattedParagraph = null!;
+    Body bodyOfTen = null!;
+    Body bodyOfHundred = null!;
 
     [GlobalSetup]
     public void Setup()
     {
-        _text = new Text("Hello world");
+        text = new("Hello world");
 
-        _runWithFormatting = new Run(
+        runWithFormatting = new(
             new RunProperties(
                 new RunFonts
                 {
@@ -39,12 +39,12 @@ public class CloneNodeTests
                 new Bold()),
             new Text("Some formatted text"));
 
-        _simpleParagraph = new Paragraph(
+        simpleParagraph = new(
             new Run(new Text("First run")),
             new Run(new Text(" second run")),
             new Run(new Text(" third run")));
 
-        _formattedParagraph = new Paragraph(
+        formattedParagraph = new(
             new ParagraphProperties(
                 new ParagraphStyleId
                 {
@@ -67,33 +67,33 @@ public class CloneNodeTests
                 new RunProperties(new Italic()),
                 new Text(" italic tail")));
 
-        _bodyOfTen = BuildBody(10);
-        _bodyOfHundred = BuildBody(100);
+        bodyOfTen = BuildBody(10);
+        bodyOfHundred = BuildBody(100);
     }
 
     [Benchmark]
-    public OpenXmlElement Text_Shallow() => _text.CloneNode(false);
+    public OpenXmlElement Text_Shallow() => text.CloneNode(false);
 
     [Benchmark]
-    public OpenXmlElement Text_Deep() => _text.CloneNode(true);
+    public OpenXmlElement Text_Deep() => text.CloneNode(true);
 
     [Benchmark]
-    public OpenXmlElement Run_Shallow() => _runWithFormatting.CloneNode(false);
+    public OpenXmlElement Run_Shallow() => runWithFormatting.CloneNode(false);
 
     [Benchmark]
-    public OpenXmlElement Run_Deep() => _runWithFormatting.CloneNode(true);
+    public OpenXmlElement Run_Deep() => runWithFormatting.CloneNode(true);
 
     [Benchmark]
-    public OpenXmlElement Paragraph_Simple_Deep() => _simpleParagraph.CloneNode(true);
+    public OpenXmlElement Paragraph_Simple_Deep() => simpleParagraph.CloneNode(true);
 
     [Benchmark]
-    public OpenXmlElement Paragraph_Formatted_Deep() => _formattedParagraph.CloneNode(true);
+    public OpenXmlElement Paragraph_Formatted_Deep() => formattedParagraph.CloneNode(true);
 
     [Benchmark]
-    public OpenXmlElement Body_TenParagraphs_Deep() => _bodyOfTen.CloneNode(true);
+    public OpenXmlElement Body_TenParagraphs_Deep() => bodyOfTen.CloneNode(true);
 
     [Benchmark]
-    public OpenXmlElement Body_HundredParagraphs_Deep() => _bodyOfHundred.CloneNode(true);
+    public OpenXmlElement Body_HundredParagraphs_Deep() => bodyOfHundred.CloneNode(true);
 
     static Body BuildBody(int paragraphCount)
     {

@@ -22,7 +22,7 @@ class TypedQNameConverter : JsonConverter<TypedQName>
             throw new InvalidOperationException("TypedQName must be encoded with two parts.");
         }
 
-        return new TypedQName(QName.Parse(split[0]), QName.Parse(split[1]));
+        return new(QName.Parse(split[0]), QName.Parse(split[1]));
     }
 
     public override void Write(Utf8JsonWriter writer, TypedQName value, JsonSerializerOptions options)

@@ -1,44 +1,43 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-namespace OfficeOpenXml.Packaging
+namespace OfficeOpenXml.Packaging;
+
+/// <summary>
+/// Represents a media (Audio, Video) data part in the document.
+/// </summary>
+public class MediaDataPart : DataPart
 {
-    /// <summary>
-    /// Represents a media (Audio, Video) data part in the document.
-    /// </summary>
-    public class MediaDataPart : DataPart
+    const string DefaultTargetPart = "media";
+    const string DefaultTargetName = "mediadata";
+    const string DefaultTargetExt = ".bin";
+
+    internal MediaDataPart(OpenXmlPackage openXmlPackage, IPackagePart packagePart)
+        : base(openXmlPackage, packagePart)
     {
-        const string DefaultTargetPart = "media";
-        const string DefaultTargetName = "mediadata";
-        const string DefaultTargetExt = ".bin";
-
-        internal MediaDataPart(OpenXmlPackage openXmlPackage, IPackagePart packagePart)
-            : base(openXmlPackage, packagePart)
-        {
-        }
-
-        internal MediaDataPart(OpenXmlPackage openXmlPackage, string contentType, string? extension)
-            : base(openXmlPackage, contentType, extension)
-        {
-        }
-
-        internal MediaDataPart(OpenXmlPackage openXmlPackage, MediaDataPartType mediaDataPartType)
-            : base(openXmlPackage, mediaDataPartType)
-        {
-        }
-
-        internal MediaDataPart(OpenXmlPackage openXmlPackage, string contentType, Uri partUri)
-            : base(openXmlPackage, contentType, partUri)
-        {
-        }
-
-        /// <inheritdoc/>
-        internal override string TargetPath => DefaultTargetPart;
-
-        /// <inheritdoc/>
-        internal override string TargetName => DefaultTargetName;
-
-        /// <inheritdoc/>
-        internal override string TargetFileExtension => DefaultTargetExt;
     }
+
+    internal MediaDataPart(OpenXmlPackage openXmlPackage, string contentType, string? extension)
+        : base(openXmlPackage, contentType, extension)
+    {
+    }
+
+    internal MediaDataPart(OpenXmlPackage openXmlPackage, MediaDataPartType mediaDataPartType)
+        : base(openXmlPackage, mediaDataPartType)
+    {
+    }
+
+    internal MediaDataPart(OpenXmlPackage openXmlPackage, string contentType, Uri partUri)
+        : base(openXmlPackage, contentType, partUri)
+    {
+    }
+
+    /// <inheritdoc/>
+    internal override string TargetPath => DefaultTargetPart;
+
+    /// <inheritdoc/>
+    internal override string TargetName => DefaultTargetName;
+
+    /// <inheritdoc/>
+    internal override string TargetFileExtension => DefaultTargetExt;
 }

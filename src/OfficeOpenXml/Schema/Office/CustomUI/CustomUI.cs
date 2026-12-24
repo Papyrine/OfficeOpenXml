@@ -5,41 +5,40 @@ using OfficeOpenXml.Packaging;
 
 #pragma warning disable CA1724
 
-namespace OfficeOpenXml.Office.CustomUI
+namespace OfficeOpenXml.Office.CustomUI;
+
+/// <summary>
+/// Defines CustomUI.
+/// </summary>
+public partial class CustomUI
 {
     /// <summary>
-    /// Defines CustomUI.
+    /// CustomUI constructor.
     /// </summary>
-    public partial class CustomUI
+    /// <param name="ownerPart">The owner part of the CustomUI.</param>
+    internal CustomUI(CustomUIPart ownerPart)
+        : base(ownerPart)
     {
-        /// <summary>
-        /// CustomUI constructor.
-        /// </summary>
-        /// <param name="ownerPart">The owner part of the CustomUI.</param>
-        internal CustomUI(CustomUIPart ownerPart)
-            : base(ownerPart)
-        {
-        }
+    }
 
-        /// <summary>
-        /// Loads the DOM from an OpenXML part.
-        /// </summary>
-        /// <param name="openXmlPart">The part to be loaded.</param>
-        public void Load(CustomUIPart openXmlPart) => LoadFromPart(openXmlPart);
+    /// <summary>
+    /// Loads the DOM from an OpenXML part.
+    /// </summary>
+    /// <param name="openXmlPart">The part to be loaded.</param>
+    public void Load(CustomUIPart openXmlPart) => LoadFromPart(openXmlPart);
 
-        /// <summary>
-        /// Saves the DOM into the OpenXML part.
-        /// </summary>
-        /// <param name="openXmlPart">The part to be saved to.</param>
-        public void Save(CustomUIPart openXmlPart) => SaveToPart(openXmlPart);
+    /// <summary>
+    /// Saves the DOM into the OpenXML part.
+    /// </summary>
+    /// <param name="openXmlPart">The part to be saved to.</param>
+    public void Save(CustomUIPart openXmlPart) => SaveToPart(openXmlPart);
 
-        /// <summary>
-        /// Gets the CustomUIPart associated with this element, it could either be a QuickAccessToolbarCustomizationsPart or a RibbonExtensibilityPart.
-        /// </summary>
-        public CustomUIPart? CustomUIPart
-        {
-            get => OpenXmlPart as CustomUIPart;
-            internal set => OpenXmlPart = value;
-        }
+    /// <summary>
+    /// Gets the CustomUIPart associated with this element, it could either be a QuickAccessToolbarCustomizationsPart or a RibbonExtensibilityPart.
+    /// </summary>
+    public CustomUIPart? CustomUIPart
+    {
+        get => OpenXmlPart as CustomUIPart;
+        internal set => OpenXmlPart = value;
     }
 }

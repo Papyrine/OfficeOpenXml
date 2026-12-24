@@ -5,19 +5,19 @@ using OfficeOpenXml;
 
 abstract class VersionedValidator : IValidator
 {
-    FileFormatVersions? _version;
-    FileFormatVersions? _initialVersion;
+    FileFormatVersions? version;
+    FileFormatVersions? initialVersion;
 
     public FileFormatVersions Version
     {
-        get => _version.GetValueOrDefault();
-        set => _version = value;
+        get => version.GetValueOrDefault();
+        set => version = value;
     }
 
     public FileFormatVersions InitialVersion
     {
-        get => _initialVersion.GetValueOrDefault();
-        set => _initialVersion = value;
+        get => initialVersion.GetValueOrDefault();
+        set => initialVersion = value;
     }
 
     public void Validate(ValidationContext context)
@@ -30,13 +30,13 @@ abstract class VersionedValidator : IValidator
 
     bool IsValid(FileFormatVersions version)
     {
-        if (_initialVersion.HasValue)
+        if (initialVersion.HasValue)
         {
-            return version.AtLeast(_initialVersion.Value);
+            return version.AtLeast(initialVersion.Value);
         }
-        else if (_version.HasValue)
+        else if (this.version.HasValue)
         {
-            return _version.Value == version;
+            return this.version.Value == version;
         }
         else
         {

@@ -8,17 +8,17 @@ using OfficeOpenXml;
 /// </summary>
 readonly struct ParticleCollection : IEnumerable<OpenXmlElement>
 {
-    readonly OpenXmlSchemaType _type;
-    readonly OpenXmlCompositeElement _element;
-    readonly CompiledParticle _compiled;
-    readonly ParticlePath? _elementPath;
+    readonly OpenXmlSchemaType type;
+    readonly OpenXmlCompositeElement element;
+    readonly CompiledParticle compiled;
+    readonly ParticlePath? elementPath;
 
     internal ParticleCollection(in OpenXmlSchemaType type, CompiledParticle compiled, OpenXmlCompositeElement element)
     {
-        _type = type;
-        _element = element;
-        _compiled = compiled;
-        _elementPath = compiled.Find(type);
+        this.type = type;
+        this.element = element;
+        this.compiled = compiled;
+        elementPath = compiled.Find(type);
     }
 
     /// <summary>
@@ -39,9 +39,9 @@ readonly struct ParticleCollection : IEnumerable<OpenXmlElement>
             remove = null;
 
             var data = enumerator.Current;
-            var current = _compiled.Find(data);
+            var current = compiled.Find(data);
 
-            if (current is not null && _elementPath is not null && current.Equals(_elementPath))
+            if (current is not null && elementPath is not null && current.Equals(elementPath))
             {
                 remove = data;
             }
@@ -53,7 +53,7 @@ readonly struct ParticleCollection : IEnumerable<OpenXmlElement>
     /// <summary>
     /// Gets a value indicating whether the collection has value or not.
     /// </summary>
-    public bool IsNil => _compiled is null || _elementPath is null;
+    public bool IsNil => compiled is null || elementPath is null;
 
     /// <summary>
     /// Adds an element into the collection at the appropriate location.
@@ -71,11 +71,11 @@ readonly struct ParticleCollection : IEnumerable<OpenXmlElement>
 
         if (node is null)
         {
-            _element.PrependChild(value);
+            element.PrependChild(value);
         }
         else
         {
-            _element.InsertAfter(value, node);
+            element.InsertAfter(value, node);
         }
 
         return true;
@@ -101,7 +101,7 @@ readonly struct ParticleCollection : IEnumerable<OpenXmlElement>
 
     OpenXmlElement? GetNode()
     {
-        if (_elementPath is null)
+        if (elementPath is null)
         {
             return null;
         }
@@ -111,7 +111,7 @@ readonly struct ParticleCollection : IEnumerable<OpenXmlElement>
         while (enumerator.MoveNext())
         {
             var data = enumerator.Current;
-            var compared = _elementPath.CompareTo(enumerator.Path);
+            var compared = elementPath.CompareTo(enumerator.Path);
 
             if (compared < 0)
             {
@@ -121,14 +121,14 @@ readonly struct ParticleCollection : IEnumerable<OpenXmlElement>
             {
                 var result = enumerator.Current;
 
-                while (enumerator.MoveNext() && enumerator.Path.Equals(_elementPath))
+                while (enumerator.MoveNext() && enumerator.Path.Equals(elementPath))
                 {
                     result = enumerator.Current;
                 }
 
                 return result;
             }
-            else if (data == _element.LastChild)
+            else if (data == element.LastChild)
             {
                 return data;
             }
@@ -137,7 +137,7 @@ readonly struct ParticleCollection : IEnumerable<OpenXmlElement>
         return null;
     }
 
-    public Enumerator GetEnumerator() => new(_element, _type);
+    public Enumerator GetEnumerator() => new(element, type);
 
     IEnumerator<OpenXmlElement> IEnumerable<OpenXmlElement>.GetEnumerator() => GetEnumerator();
 
@@ -145,13 +145,13 @@ readonly struct ParticleCollection : IEnumerable<OpenXmlElement>
 
     public struct Enumerator : IEnumerator<OpenXmlElement>
     {
-        readonly OpenXmlSchemaType _type;
-        OpenXmlElement? _child;
+        readonly OpenXmlSchemaType type;
+        OpenXmlElement? child;
 
         internal Enumerator(OpenXmlElement element, in OpenXmlSchemaType type)
         {
-            _type = type;
-            _child = element.FirstChild;
+            this.type = type;
+            child = element.FirstChild;
             Current = null!;
         }
 
@@ -167,16 +167,16 @@ readonly struct ParticleCollection : IEnumerable<OpenXmlElement>
         {
             Current = null!;
 
-            while (_child is not null)
+            while (child is not null)
             {
-                if (_child.Metadata.Type == _type)
+                if (child.Metadata.Type == type)
                 {
-                    Current = _child;
-                    _child = _child.NextSibling();
+                    Current = child;
+                    child = child.NextSibling();
                     return true;
                 }
 
-                _child = _child.NextSibling();
+                child = child.NextSibling();
             }
 
             return false;
@@ -187,11 +187,11 @@ readonly struct ParticleCollection : IEnumerable<OpenXmlElement>
 
     struct OpenXmlCompositeElementEnumerator
     {
-        ParticleCollection _collection;
+        ParticleCollection collection;
 
         public OpenXmlCompositeElementEnumerator(in ParticleCollection collection)
         {
-            _collection = collection;
+            this.collection = collection;
             Current = default!;
             Path = null!;
         }
@@ -202,17 +202,17 @@ readonly struct ParticleCollection : IEnumerable<OpenXmlElement>
 
         bool Complete()
         {
-            _collection = default;
+            collection = default;
             Path = null!;
             Current = null!;
             return false;
         }
 
-        bool IsComplete => Current is null || Current == _collection._element.FirstChild;
+        bool IsComplete => Current is null || Current == collection.element.FirstChild;
 
         public bool MoveNext()
         {
-            if (_collection.IsNil)
+            if (collection.IsNil)
             {
                 return false;
             }
@@ -229,7 +229,7 @@ readonly struct ParticleCollection : IEnumerable<OpenXmlElement>
                 return Complete();
             }
 
-            if (_collection._elementPath is not null && _collection._elementPath.Type == ParticleType.All && !_collection._elementPath.IsSibling(Path))
+            if (collection.elementPath is not null && collection.elementPath.Type == ParticleType.All && !collection.elementPath.IsSibling(Path))
             {
                 return Complete();
             }
@@ -241,14 +241,14 @@ readonly struct ParticleCollection : IEnumerable<OpenXmlElement>
         {
             Advance();
 
-            if (Current is null || _collection._elementPath is null)
+            if (Current is null || collection.elementPath is null)
             {
                 return Complete();
             }
 
-            while (_collection._elementPath.CompareTo(Path) < 0)
+            while (collection.elementPath.CompareTo(Path) < 0)
             {
-                if (Current == _collection._element.LastChild)
+                if (Current == collection.element.LastChild)
                 {
                     return false;
                 }
@@ -270,7 +270,7 @@ readonly struct ParticleCollection : IEnumerable<OpenXmlElement>
             {
                 if (Current is null)
                 {
-                    Current = _collection._element.FirstChild!;
+                    Current = collection.element.FirstChild!;
 
                     if (Current is null)
                     {
@@ -287,7 +287,7 @@ readonly struct ParticleCollection : IEnumerable<OpenXmlElement>
                     }
                 }
 
-                Path = _collection._compiled.Find(Current)!;
+                Path = collection.compiled.Find(Current)!;
             }
             while (Path is null);
         }

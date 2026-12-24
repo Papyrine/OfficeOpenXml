@@ -3,24 +3,24 @@
 
 class ParticlePath : IComparable<ParticlePath>, IEquatable<ParticlePath>
 {
-    readonly ParticlePathItem[] _values;
+    readonly ParticlePathItem[] values;
 
     public static ParticlePath Create(params ParticlePathItem[] values)
-        => new ParticlePath(values);
+        => new(values);
 
-    ParticlePath(ParticlePathItem[] values) => _values = values;
+    ParticlePath(ParticlePathItem[] values) => this.values = values;
 
     public ParticleType Type
     {
         get
         {
-            if (_values.Length == 0)
+            if (values.Length == 0)
             {
                 return ParticleType.Invalid;
             }
             else
             {
-                return _values[^1].Type;
+                return values[^1].Type;
             }
         }
     }
@@ -29,7 +29,7 @@ class ParticlePath : IComparable<ParticlePath>, IEquatable<ParticlePath>
         => CompareTo(other, true);
 
     public override string ToString()
-        => string.Join(", ", (IEnumerable<ParticlePathItem>)_values);
+        => string.Join(", ", (IEnumerable<ParticlePathItem>)values);
 
     int CompareTo(ParticlePath? other, bool isCompare)
     {
@@ -89,7 +89,7 @@ class ParticlePath : IComparable<ParticlePath>, IEquatable<ParticlePath>
     }
 
     public bool IsSibling(ParticlePath? other)
-      => Equals(other, _values.Length - 1);
+      => Equals(other, values.Length - 1);
 
     public override bool Equals(object? obj)
     {
@@ -110,7 +110,7 @@ class ParticlePath : IComparable<ParticlePath>, IEquatable<ParticlePath>
         => CompareTo(other, false) == 0;
 
     public override int GetHashCode()
-        => HashCode.Combine(Type, _values.Length);
+        => HashCode.Combine(Type, values.Length);
 
     bool Equals(ParticlePath? other, int length)
     {
@@ -119,11 +119,11 @@ class ParticlePath : IComparable<ParticlePath>, IEquatable<ParticlePath>
             return false;
         }
 
-        length = Math.Min(other._values.Length, length);
+        length = Math.Min(other.values.Length, length);
 
         for (var i = 0; i < length; i++)
         {
-            if (!Equals(_values[i], other._values[i]))
+            if (!Equals(values[i], other.values[i]))
             {
                 return false;
             }
@@ -134,22 +134,22 @@ class ParticlePath : IComparable<ParticlePath>, IEquatable<ParticlePath>
 
     struct Enumerator
     {
-        readonly ParticlePathItem[] _path;
-        int _idx;
+        readonly ParticlePathItem[] path;
+        int idx;
 
         public Enumerator(ParticlePath path)
         {
-            _path = path._values;
-            _idx = -1;
+            this.path = path.values;
+            idx = -1;
         }
 
-        public ParticlePathItem Current => _path[_idx];
+        public ParticlePathItem Current => path[idx];
 
         public bool MoveNext()
         {
-            if (_idx + 1 < _path.Length)
+            if (idx + 1 < path.Length)
             {
-                _idx++;
+                idx++;
                 return true;
             }
 

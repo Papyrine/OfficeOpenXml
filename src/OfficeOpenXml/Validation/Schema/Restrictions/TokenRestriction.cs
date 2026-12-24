@@ -17,7 +17,7 @@
 /// </remarks>
 static class TokenRestriction
 {
-    static readonly char[] _crt = ['\n', '\r', '\t'];
+    static readonly char[] crt = ['\n', '\r', '\t'];
 
     /// <summary>
     /// An implementation of XmlConvert.VerifyTOKEN(string) as it is not available cross platform and throws if fails
@@ -29,7 +29,7 @@ static class TokenRestriction
             return true;
         }
 
-        if (token[0] == ' ' || token[^1] == ' ' || token.IndexOfAny(_crt) != -1 || token.Contains("  ", StringComparison.Ordinal))
+        if (token[0] == ' ' || token[^1] == ' ' || token.IndexOfAny(crt) != -1 || token.Contains("  ", StringComparison.Ordinal))
         {
             return false;
         }

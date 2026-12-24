@@ -3,232 +3,231 @@
 
 using System.Xml;
 
-namespace OfficeOpenXml
+namespace OfficeOpenXml;
+
+/// <summary>
+/// Represents elements that are not defined in the Office Open XML ECMA standard.
+/// </summary>
+public class OpenXmlUnknownElement : OpenXmlCompositeElement
 {
+    string namespaceUri;
+    string tagName;
+    string prefix;
+    string text;
+
     /// <summary>
-    /// Represents elements that are not defined in the Office Open XML ECMA standard.
+    /// OpenXmlUnknownElement constructor
     /// </summary>
-    public class OpenXmlUnknownElement : OpenXmlCompositeElement
+    internal protected OpenXmlUnknownElement()
+        : base()
     {
-        string _namespaceUri;
-        string _tagName;
-        string _prefix;
-        string _text;
+        tagName = string.Empty;
+        prefix = string.Empty;
+        namespaceUri = string.Empty;
+        text = string.Empty;
+    }
 
-        /// <summary>
-        /// OpenXmlUnknownElement constructor
-        /// </summary>
-        internal protected OpenXmlUnknownElement()
-            : base()
-        {
-            _tagName = string.Empty;
-            _prefix = string.Empty;
-            _namespaceUri = string.Empty;
-            _text = string.Empty;
-        }
+    /// <summary>
+    /// Initializes a new instance of the OpenXmlUnknownElement class using
+    /// the supplied element name.
+    /// </summary>
+    /// <param name="name">
+    /// The element name.
+    /// </param>
+    public OpenXmlUnknownElement(string name)
+        : this()
+    {
+        ArgumentNullException.ThrowIfNull(name);
 
-        /// <summary>
-        /// Initializes a new instance of the OpenXmlUnknownElement class using
-        /// the supplied element name.
-        /// </summary>
-        /// <param name="name">
-        /// The element name.
-        /// </param>
-        public OpenXmlUnknownElement(string name)
-            : this()
-        {
-            ArgumentNullException.ThrowIfNull(name);
+        var parsed = PrefixName.Parse(name);
 
-            var parsed = PrefixName.Parse(name);
+        prefix = parsed.Prefix;
+        tagName = parsed.Name;
+    }
 
-            _prefix = parsed.Prefix;
-            _tagName = parsed.Name;
-        }
+    /// <summary>
+    /// Initializes a new instance of the OpenXmlUnknownElement class using
+    /// the supplied qualified element name and namespace URI.
+    /// </summary>
+    /// <param name="qualifiedName">The qualified element name.</param>
+    /// <param name="namespaceUri">The namespace URI of the element.</param>
+    public OpenXmlUnknownElement(string qualifiedName, string namespaceUri)
+        : this()
+    {
+        ArgumentNullException.ThrowIfNull(qualifiedName);
 
-        /// <summary>
-        /// Initializes a new instance of the OpenXmlUnknownElement class using
-        /// the supplied qualified element name and namespace URI.
-        /// </summary>
-        /// <param name="qualifiedName">The qualified element name.</param>
-        /// <param name="namespaceUri">The namespace URI of the element.</param>
-        public OpenXmlUnknownElement(string qualifiedName, string namespaceUri)
-            : this()
-        {
-            ArgumentNullException.ThrowIfNull(qualifiedName);
+        var parsed = PrefixName.Parse(qualifiedName);
 
-            var parsed = PrefixName.Parse(qualifiedName);
+        prefix = parsed.Prefix;
+        tagName = parsed.Name;
+        this.namespaceUri = namespaceUri;
+    }
 
-            _prefix = parsed.Prefix;
-            _tagName = parsed.Name;
-            _namespaceUri = namespaceUri;
-        }
+    internal OpenXmlUnknownElement(in OpenXmlQualifiedName qname, string prefix)
+        : this(prefix, qname.Name, qname.Namespace.Uri)
+    {
+    }
 
-        internal OpenXmlUnknownElement(in OpenXmlQualifiedName qname, string prefix)
-            : this(prefix, qname.Name, qname.Namespace.Uri)
-        {
-        }
+    /// <summary>
+    /// Initializes a new instance of the OpenXmlUnknownElement class using
+    /// the supplied prefix, local name, and namespace URI.
+    /// </summary>
+    /// <param name="prefix">The namespace prefix of the element.</param>
+    /// <param name="localName">The local name of the element.</param>
+    /// <param name="namespaceUri">The namespace URI of the element.</param>
+    public OpenXmlUnknownElement(string prefix, string localName, string namespaceUri)
+        : this()
+    {
+        ArgumentNullException.ThrowIfNull(localName);
 
-        /// <summary>
-        /// Initializes a new instance of the OpenXmlUnknownElement class using
-        /// the supplied prefix, local name, and namespace URI.
-        /// </summary>
-        /// <param name="prefix">The namespace prefix of the element.</param>
-        /// <param name="localName">The local name of the element.</param>
-        /// <param name="namespaceUri">The namespace URI of the element.</param>
-        public OpenXmlUnknownElement(string prefix, string localName, string namespaceUri)
-            : this()
-        {
-            ArgumentNullException.ThrowIfNull(localName);
+        prefix ??= string.Empty;
 
-            prefix ??= string.Empty;
+        namespaceUri ??= string.Empty;
 
-            namespaceUri ??= string.Empty;
+        this.prefix = prefix;
+        this.namespaceUri = namespaceUri;
+        tagName = localName;
+    }
 
-            _prefix = prefix;
-            _namespaceUri = namespaceUri;
-            _tagName = localName;
-        }
+    /// <inheritdoc/>
+    public override string LocalName => tagName;
 
-        /// <inheritdoc/>
-        public override string LocalName => _tagName;
+    /// <inheritdoc/>
+    public override string NamespaceUri => namespaceUri;
 
-        /// <inheritdoc/>
-        public override string NamespaceUri => _namespaceUri;
+    /// <inheritdoc/>
+    public override string Prefix => prefix;
 
-        /// <inheritdoc/>
-        public override string Prefix => _prefix;
+    /// <inheritdoc/>
+    public override XmlQualifiedName XmlQualifiedName => new(tagName, namespaceUri);
 
-        /// <inheritdoc/>
-        public override XmlQualifiedName XmlQualifiedName => new XmlQualifiedName(_tagName, _namespaceUri);
-
-        /// <inheritdoc/>
-        public override string InnerText
-        {
-            get
-            {
-                if (HasChildren)
-                {
-                    return base.InnerText;
-                }
-                else
-                {
-                    return _text;
-                }
-            }
-        }
-
-        /// <summary>
-        /// Gets the text of the unknown element, only if the unknown element
-        /// has only one child that is a text node.
-        /// </summary>
-        public string Text
-        {
-            get
-            {
-                MakeSureParsed();
-                return _text;
-            }
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep)
-        {
-            var element = new OpenXmlUnknownElement(_prefix, _tagName, _namespaceUri)
-            {
-                _text = Text,
-            };
-
-            element.CopyAttributes(this);
-
-            if (deep)
-            {
-                element.CopyChildren(this, deep);
-            }
-
-            return element;
-        }
-
-        /// <inheritdoc/>
-        internal override void WriteContentTo(XmlWriter w)
+    /// <inheritdoc/>
+    public override string InnerText
+    {
+        get
         {
             if (HasChildren)
             {
-                base.WriteContentTo(w);
-            }
-            else if (Text is not null)
-            {
-                w.WriteString(Text);
+                return base.InnerText;
             }
             else
             {
+                return text;
             }
         }
+    }
 
-        /// <inheritdoc/>
-        public override void WriteTo(XmlWriter xmlWriter)
+    /// <summary>
+    /// Gets the text of the unknown element, only if the unknown element
+    /// has only one child that is a text node.
+    /// </summary>
+    public string Text
+    {
+        get
         {
-            ArgumentNullException.ThrowIfNull(xmlWriter);
+            MakeSureParsed();
+            return text;
+        }
+    }
 
-            if (XmlParsed)
-            {
-                xmlWriter.WriteStartElement(Prefix, LocalName, NamespaceUri);
-                WriteAttributesTo(xmlWriter);
-                WriteContentTo(xmlWriter);
-                xmlWriter.WriteEndElement();
-            }
-            else
-            {
-                xmlWriter.WriteRaw(RawOuterXml);
-            }
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep)
+    {
+        var element = new OpenXmlUnknownElement(prefix, tagName, namespaceUri)
+        {
+            text = Text,
+        };
+
+        element.CopyAttributes(this);
+
+        if (deep)
+        {
+            element.CopyChildren(this, deep);
         }
 
-        /// <inheritdoc/>
-        private protected override void LazyLoad(XmlReader xmlReader)
-        {
-            _tagName = xmlReader.LocalName;
-            _prefix = xmlReader.Prefix;
-            _namespaceUri = xmlReader.NamespaceURI;
+        return element;
+    }
 
-            RawOuterXml = xmlReader.ReadOuterXml();
+    /// <inheritdoc/>
+    internal override void WriteContentTo(XmlWriter w)
+    {
+        if (HasChildren)
+        {
+            base.WriteContentTo(w);
+        }
+        else if (Text is not null)
+        {
+            w.WriteString(Text);
+        }
+        else
+        {
+        }
+    }
+
+    /// <inheritdoc/>
+    public override void WriteTo(XmlWriter xmlWriter)
+    {
+        ArgumentNullException.ThrowIfNull(xmlWriter);
+
+        if (XmlParsed)
+        {
+            xmlWriter.WriteStartElement(Prefix, LocalName, NamespaceUri);
+            WriteAttributesTo(xmlWriter);
+            WriteContentTo(xmlWriter);
+            xmlWriter.WriteEndElement();
+        }
+        else
+        {
+            xmlWriter.WriteRaw(RawOuterXml);
+        }
+    }
+
+    /// <inheritdoc/>
+    private protected override void LazyLoad(XmlReader xmlReader)
+    {
+        tagName = xmlReader.LocalName;
+        prefix = xmlReader.Prefix;
+        namespaceUri = xmlReader.NamespaceURI;
+
+        RawOuterXml = xmlReader.ReadOuterXml();
+    }
+
+    /// <inheritdoc/>
+    private protected override void Populate(XmlReader xmlReader, OpenXmlLoadMode loadMode)
+    {
+        if (string.IsNullOrEmpty(tagName))
+        {
+            tagName = xmlReader.LocalName;
+            prefix = xmlReader.Prefix;
+            namespaceUri = xmlReader.NamespaceURI;
+        }
+        else
+        {
+            Debug.Assert(string.Equals(tagName, xmlReader.LocalName, StringComparison.Ordinal));
+            Debug.Assert(string.Equals(prefix, xmlReader.Prefix, StringComparison.Ordinal));
+            Debug.Assert(string.Equals(namespaceUri, xmlReader.NamespaceURI, StringComparison.Ordinal));
         }
 
-        /// <inheritdoc/>
-        private protected override void Populate(XmlReader xmlReader, OpenXmlLoadMode loadMode)
+        // load children elements
+        base.Populate(xmlReader, loadMode);
+
+        if (FirstChild is not null && FirstChild.NextSibling() is null)
         {
-            if (string.IsNullOrEmpty(_tagName))
+            // only one child
+            if (FirstChild is OpenXmlMiscNode miscNode)
             {
-                _tagName = xmlReader.LocalName;
-                _prefix = xmlReader.Prefix;
-                _namespaceUri = xmlReader.NamespaceURI;
-            }
-            else
-            {
-                Debug.Assert(string.Equals(_tagName, xmlReader.LocalName, StringComparison.Ordinal));
-                Debug.Assert(string.Equals(_prefix, xmlReader.Prefix, StringComparison.Ordinal));
-                Debug.Assert(string.Equals(_namespaceUri, xmlReader.NamespaceURI, StringComparison.Ordinal));
-            }
-
-            // load children elements
-            base.Populate(xmlReader, loadMode);
-
-            if (FirstChild is not null && FirstChild.NextSibling() is null)
-            {
-                // only one child
-                if (FirstChild is OpenXmlMiscNode miscNode)
+                switch (miscNode.XmlNodeType)
                 {
-                    switch (miscNode.XmlNodeType)
-                    {
-                        case XmlNodeType.Text:
-                        case XmlNodeType.CDATA:
-                        case XmlNodeType.SignificantWhitespace:
-                            _text = miscNode.LoadedValue;
-                            RemoveChild(miscNode);
-                            break;
+                    case XmlNodeType.Text:
+                    case XmlNodeType.CDATA:
+                    case XmlNodeType.SignificantWhitespace:
+                        text = miscNode.LoadedValue;
+                        RemoveChild(miscNode);
+                        break;
 
-                        case XmlNodeType.Whitespace: // O15:#3024890, OpenXmlUnknownElement ignores the Whitespace NodeType.
-                        default:
-                            break;
-                    }
+                    case XmlNodeType.Whitespace: // O15:#3024890, OpenXmlUnknownElement ignores the Whitespace NodeType.
+                    default:
+                        break;
                 }
             }
         }

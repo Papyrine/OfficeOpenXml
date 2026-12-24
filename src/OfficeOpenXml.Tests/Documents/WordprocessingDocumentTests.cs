@@ -6,66 +6,65 @@ using System.Xml.Linq;
 using OfficeOpenXml.Packaging;
 using OfficeOpenXml.Wordprocessing;
 
-namespace OfficeOpenXml.Tests
+namespace OfficeOpenXml.Tests;
+
+[InheritsTests]
+public class WordprocessingDocumentTests : DocumentTests<WordprocessingDocument>
 {
-    [InheritsTests]
-    public class WordprocessingDocumentTests : DocumentTests<WordprocessingDocument>
+    protected override string Path => TestAssets.TestDataStorage.V2FxTestFiles.Bvt.Complex2005_12rtm;
+
+    protected override void AddMainPart(WordprocessingDocument source) => source.AddMainDocumentPart().Document = new();
+
+    protected override WordprocessingDocument Create(Stream stream, bool autosave) => WordprocessingDocument.Create(stream, WordprocessingDocumentType.Document, autosave);
+
+    protected override WordprocessingDocument Create(Stream stream) => WordprocessingDocument.Create(stream, WordprocessingDocumentType.Document);
+
+    protected override void DuplicateMainPart(WordprocessingDocument source, WordprocessingDocument result)
     {
-        protected override string Path => TestAssets.TestDataStorage.V2FxTestFiles.Bvt.Complex2005_12rtm;
+        ArgumentNullException.ThrowIfNull(source);
 
-        protected override void AddMainPart(WordprocessingDocument source) => source.AddMainDocumentPart().Document = new Document();
+        var part = result.AddMainDocumentPart();
+        part.Document = (Document)source.MainDocumentPart.Document.CloneNode(true);
+    }
 
-        protected override WordprocessingDocument Create(Stream stream, bool autosave) => WordprocessingDocument.Create(stream, WordprocessingDocumentType.Document, autosave);
+    protected override WordprocessingDocument FromFlatOpcDocument(XDocument document) => WordprocessingDocument.FromFlatOpcDocument(document);
 
-        protected override WordprocessingDocument Create(Stream stream) => WordprocessingDocument.Create(stream, WordprocessingDocumentType.Document);
+    protected override WordprocessingDocument FromFlatOpcDocument(XDocument document, Stream stream, bool isEditable) => WordprocessingDocument.FromFlatOpcDocument(document, stream, isEditable);
 
-        protected override void DuplicateMainPart(WordprocessingDocument source, WordprocessingDocument result)
+    protected override WordprocessingDocument FromFlatOpcDocument(XDocument document, string path, bool isEditable) => WordprocessingDocument.FromFlatOpcDocument(document, path, isEditable);
+
+    protected override WordprocessingDocument FromFlatOpcDocument(XDocument document, Package package) => WordprocessingDocument.FromFlatOpcDocument(document, package);
+
+    protected override WordprocessingDocument FromFlatOpcString(string text) => WordprocessingDocument.FromFlatOpcString(text);
+
+    protected override WordprocessingDocument FromFlatOpcString(string text, Stream stream, bool isEditable) => WordprocessingDocument.FromFlatOpcString(text, stream, isEditable);
+
+    protected override WordprocessingDocument FromFlatOpcString(string text, string path, bool isEditable) => WordprocessingDocument.FromFlatOpcString(text, path, isEditable);
+
+    protected override WordprocessingDocument FromFlatOpcString(string text, Package package) => WordprocessingDocument.FromFlatOpcString(text, package);
+
+    protected override WordprocessingDocument Open(Stream stream, bool isEditable) => WordprocessingDocument.Open(stream, isEditable);
+
+    protected override WordprocessingDocument Open(Package package) => WordprocessingDocument.Open(package);
+
+    protected override WordprocessingDocument Open(string path, bool isEditable) => WordprocessingDocument.Open(path, isEditable);
+
+    [Test]
+    public async Task CanSaveSvgToFlatOpc()
+    {
+        var ns = XNamespace.Get("http://schemas.microsoft.com/office/2006/xmlPackage");
+
+        using (var data = TestAssets.GetStream(TestAssets.TestFiles.Svg))
+        using (var resultDoc = WordprocessingDocument.Open(data, false))
         {
-            ArgumentNullException.ThrowIfNull(source);
+            var r = resultDoc.ToFlatOpcString();
+            var xml = XDocument.Parse(r);
+            var xmlData = xml.Descendants(ns + "part")
+                .Where(n => n.Attribute(ns + "name").Value == "/word/media/image2.svg")
+                .SelectMany(n => n.Descendants(ns + "xmlData"));
+            var svg = await Assert.That((await Assert.That(xmlData).HasSingleItem()).FirstNode).IsTypeOf<XElement>();
 
-            var part = result.AddMainDocumentPart();
-            part.Document = (Document)source.MainDocumentPart.Document.CloneNode(true);
-        }
-
-        protected override WordprocessingDocument FromFlatOpcDocument(XDocument document) => WordprocessingDocument.FromFlatOpcDocument(document);
-
-        protected override WordprocessingDocument FromFlatOpcDocument(XDocument document, Stream stream, bool isEditable) => WordprocessingDocument.FromFlatOpcDocument(document, stream, isEditable);
-
-        protected override WordprocessingDocument FromFlatOpcDocument(XDocument document, string path, bool isEditable) => WordprocessingDocument.FromFlatOpcDocument(document, path, isEditable);
-
-        protected override WordprocessingDocument FromFlatOpcDocument(XDocument document, Package package) => WordprocessingDocument.FromFlatOpcDocument(document, package);
-
-        protected override WordprocessingDocument FromFlatOpcString(string text) => WordprocessingDocument.FromFlatOpcString(text);
-
-        protected override WordprocessingDocument FromFlatOpcString(string text, Stream stream, bool isEditable) => WordprocessingDocument.FromFlatOpcString(text, stream, isEditable);
-
-        protected override WordprocessingDocument FromFlatOpcString(string text, string path, bool isEditable) => WordprocessingDocument.FromFlatOpcString(text, path, isEditable);
-
-        protected override WordprocessingDocument FromFlatOpcString(string text, Package package) => WordprocessingDocument.FromFlatOpcString(text, package);
-
-        protected override WordprocessingDocument Open(Stream stream, bool isEditable) => WordprocessingDocument.Open(stream, isEditable);
-
-        protected override WordprocessingDocument Open(Package package) => WordprocessingDocument.Open(package);
-
-        protected override WordprocessingDocument Open(string path, bool isEditable) => WordprocessingDocument.Open(path, isEditable);
-
-        [Test]
-        public async Task CanSaveSvgToFlatOpc()
-        {
-            var ns = XNamespace.Get("http://schemas.microsoft.com/office/2006/xmlPackage");
-
-            using (var data = TestAssets.GetStream(TestAssets.TestFiles.Svg))
-            using (var resultDoc = WordprocessingDocument.Open(data, false))
-            {
-                var r = resultDoc.ToFlatOpcString();
-                var xml = XDocument.Parse(r);
-                var xmlData = xml.Descendants(ns + "part")
-                    .Where(n => n.Attribute(ns + "name").Value == "/word/media/image2.svg")
-                    .SelectMany(n => n.Descendants(ns + "xmlData"));
-                var svg = await Assert.That((await Assert.That(xmlData).HasSingleItem()).FirstNode).IsTypeOf<XElement>();
-
-                await Assert.That(svg.Name).IsEqualTo(XName.Get("svg", "http://www.w3.org/2000/svg"));
-            }
+            await Assert.That(svg.Name).IsEqualTo(XName.Get("svg", "http://www.w3.org/2000/svg"));
         }
     }
 }

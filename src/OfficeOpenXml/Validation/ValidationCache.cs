@@ -5,13 +5,13 @@ using OfficeOpenXml;
 
 class ValidationCache
 {
-    readonly ConcurrentDictionary<ParticleConstraint, ParticleConstraint?> _constraints;
+    readonly ConcurrentDictionary<ParticleConstraint, ParticleConstraint?> constraints;
 
     public ValidationCache(FileFormatVersions version)
     {
         Version = version;
 
-        _constraints = new ConcurrentDictionary<ParticleConstraint, ParticleConstraint?>();
+        constraints = new();
     }
 
     public FileFormatVersions Version { get; }
@@ -25,7 +25,7 @@ class ValidationCache
             return null;
         }
 
-        if (_constraints.TryGetValue(constraint, out var result))
+        if (constraints.TryGetValue(constraint, out var result))
         {
             return result;
         }
@@ -37,7 +37,7 @@ class ValidationCache
             return constraint;
         }
 
-        _constraints.TryAdd(constraint, built);
+        constraints.TryAdd(constraint, built);
 
         return built;
     }

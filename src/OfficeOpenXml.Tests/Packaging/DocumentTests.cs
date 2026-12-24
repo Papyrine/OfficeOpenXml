@@ -25,7 +25,7 @@ public class DocumentTests
         using var stream = new MemoryStream();
         using (var document = WordprocessingDocument.Create(stream, type))
         {
-            document.AddMainDocumentPart().Document = new Document(new Body());
+            document.AddMainDocumentPart().Document = new(new Body());
         }
 
         using (var document = WordprocessingDocument.Open(stream, true))
@@ -36,8 +36,8 @@ public class DocumentTests
             var next = Next(WordTypes, type);
             var main = document.MainDocumentPart!;
             main.AddNewPart<HeaderPart>("header");
-            main.AddExternalRelationship("urn:external", new Uri("http://localhost/"), "external");
-            main.AddHyperlinkRelationship(new Uri("http://localhost/"), true, "link");
+            main.AddExternalRelationship("urn:external", new("http://localhost/"), "external");
+            main.AddHyperlinkRelationship(new("http://localhost/"), true, "link");
             document.ChangeDocumentType(next);
 
             await Assert.That(document.DocumentType).IsEqualTo(next);
@@ -67,7 +67,7 @@ public class DocumentTests
         using var stream = new MemoryStream();
         using (var document = SpreadsheetDocument.Create(stream, type))
         {
-            document.AddWorkbookPart().Workbook = new Workbook(new Sheets());
+            document.AddWorkbookPart().Workbook = new(new Sheets());
         }
 
         using (var document = SpreadsheetDocument.Open(stream, true))
@@ -91,7 +91,7 @@ public class DocumentTests
         using var stream = new MemoryStream();
         using (var document = PresentationDocument.Create(stream, type))
         {
-            document.AddPresentationPart().Presentation = new Presentation.Presentation(new SlideIdList());
+            document.AddPresentationPart().Presentation = new(new SlideIdList());
         }
 
         using (var document = PresentationDocument.Open(stream, true))
@@ -122,7 +122,7 @@ public class DocumentTests
         using (var document = WordprocessingDocument.Create(stream, WordprocessingDocumentType.Document))
         {
             document.ChangeDocumentType(WordprocessingDocumentType.Template);
-            document.AddMainDocumentPart().Document = new Document();
+            document.AddMainDocumentPart().Document = new();
         }
 
         using (var document = WordprocessingDocument.Open(stream, false))
@@ -141,7 +141,7 @@ public class DocumentTests
             var word = Path.Combine(folder, "a.docx");
             using (var document = WordprocessingDocument.Create(word, WordprocessingDocumentType.Document))
             {
-                document.AddMainDocumentPart().Document = new Document(new Body());
+                document.AddMainDocumentPart().Document = new(new Body());
             }
 
             using (var document = WordprocessingDocument.Open(word, false))
@@ -152,7 +152,7 @@ public class DocumentTests
             var excel = Path.Combine(folder, "a.xlsx");
             using (var document = SpreadsheetDocument.Create(excel, SpreadsheetDocumentType.Workbook))
             {
-                document.AddWorkbookPart().Workbook = new Workbook(new Sheets());
+                document.AddWorkbookPart().Workbook = new(new Sheets());
             }
 
             using (var document = SpreadsheetDocument.Open(excel, false))
@@ -163,7 +163,7 @@ public class DocumentTests
             var powerPoint = Path.Combine(folder, "a.pptx");
             using (var document = PresentationDocument.Create(powerPoint, PresentationDocumentType.Presentation))
             {
-                document.AddPresentationPart().Presentation = new Presentation.Presentation(new SlideIdList());
+                document.AddPresentationPart().Presentation = new(new SlideIdList());
             }
 
             using (var document = PresentationDocument.Open(powerPoint, false))
@@ -184,7 +184,7 @@ public class DocumentTests
         using (var package = Package.Open(word, FileMode.Create))
         using (var document = WordprocessingDocument.Create(package, WordprocessingDocumentType.Document))
         {
-            document.AddMainDocumentPart().Document = new Document(new Body());
+            document.AddMainDocumentPart().Document = new(new Body());
         }
 
         using (var package = Package.Open(word))
@@ -197,7 +197,7 @@ public class DocumentTests
         using (var package = Package.Open(excel, FileMode.Create))
         using (var document = SpreadsheetDocument.Create(package, SpreadsheetDocumentType.Workbook))
         {
-            document.AddWorkbookPart().Workbook = new Workbook(new Sheets());
+            document.AddWorkbookPart().Workbook = new(new Sheets());
         }
 
         using (var package = Package.Open(excel))
@@ -210,7 +210,7 @@ public class DocumentTests
         using (var package = Package.Open(powerPoint, FileMode.Create))
         using (var document = PresentationDocument.Create(package, PresentationDocumentType.Presentation))
         {
-            document.AddPresentationPart().Presentation = new Presentation.Presentation(new SlideIdList());
+            document.AddPresentationPart().Presentation = new(new SlideIdList());
         }
 
         using (var package = Package.Open(powerPoint))
@@ -226,7 +226,7 @@ public class DocumentTests
         using var stream = new MemoryStream();
         using (var document = WordprocessingDocument.Create(stream, WordprocessingDocumentType.Document))
         {
-            document.AddMainDocumentPart().Document = new Document();
+            document.AddMainDocumentPart().Document = new();
             document.AddCoreFilePropertiesPart();
             document.AddExtendedFilePropertiesPart();
             document.AddCustomFilePropertiesPart();

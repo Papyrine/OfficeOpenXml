@@ -12,9 +12,9 @@ using OfficeOpenXml;
 /// </summary>
 class AnyParticleValidator : IParticleValidator
 {
-    readonly AnyParticle _particleConstraint;
+    readonly AnyParticle particleConstraint;
 
-    internal virtual ParticleConstraint ParticleConstraint => _particleConstraint;
+    internal virtual ParticleConstraint ParticleConstraint => particleConstraint;
 
     /// <summary>
     /// Initializes a new instance of the AnyParticleValidator.
@@ -24,7 +24,7 @@ class AnyParticleValidator : IParticleValidator
     {
         Debug.Assert(particleConstraint.ParticleType == ParticleType.Any);
 
-        _particleConstraint = particleConstraint;
+        this.particleConstraint = particleConstraint;
     }
 
     #region IParticleValidator Members
@@ -43,7 +43,7 @@ class AnyParticleValidator : IParticleValidator
             return;
         }
 
-        switch (_particleConstraint.NamespaceValue)
+        switch (particleConstraint.NamespaceValue)
         {
             case XsdAny.Any:
                 // Elements from any namespace can be present.
@@ -119,7 +119,7 @@ class AnyParticleValidator : IParticleValidator
 
             while (next is not null && ParticleConstraint.MaxOccursGreaterThan(matchCount))
             {
-                nextParticleMatchInfo = new ParticleMatchInfo(next);
+                nextParticleMatchInfo = new(next);
                 TryMatchOnce(nextParticleMatchInfo, validationContext);
 
                 if (nextParticleMatchInfo.Match == ParticleMatch.Nomatch)
@@ -167,7 +167,7 @@ class AnyParticleValidator : IParticleValidator
     {
         if (ParticleConstraint.MinOccurs > 0)
         {
-            result?.Add(_particleConstraint.NamespaceValue.GetNamespaceString());
+            result?.Add(particleConstraint.NamespaceValue.GetNamespaceString());
 
             return true;
         }
@@ -195,7 +195,7 @@ class AnyParticleValidator : IParticleValidator
     /// <returns>True if there are expected elements in this particle.</returns>
     public virtual bool GetExpectedElements(ExpectedChildren result)
     {
-        result?.Add(_particleConstraint.NamespaceValue.GetNamespaceString());
+        result?.Add(particleConstraint.NamespaceValue.GetNamespaceString());
 
         return true;
     }

@@ -1,15 +1,14 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-namespace OfficeOpenXml.Tests.CommentEx
-{
-    /// <summary>
-    /// Word document body text
-    /// </summary>
-    public static class CommentBodyStrings
-    {
-        public static string Comment1 => "Test1";
+namespace OfficeOpenXml.Tests.CommentEx;
 
-        public static string Comment2 => "Test2";
-    }
+/// <summary>
+/// Word document body text
+/// </summary>
+public static class CommentBodyStrings
+{
+    public static string Comment1 => "Test1";
+
+    public static string Comment2 => "Test2";
 }

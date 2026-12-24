@@ -3,27 +3,26 @@
 
 using OfficeOpenXml.Tests.TimelineClass;
 
-namespace OfficeOpenXml.Tests.TimeLine
+namespace OfficeOpenXml.Tests.TimeLine;
+
+public class TimeLineTest
 {
-    public class TimeLineTest
+    [Test]
+    public async Task TimeLineEditAttributes()
     {
-        [Test]
-        public async Task TimeLineEditAttributes()
+        using (var ms = new MemoryStream())
         {
-            using (var ms = new MemoryStream())
-            {
-                GeneratedDocument.CreatePackage(ms);
+            GeneratedDocument.CreatePackage(ms);
 
-                var testEntities = new TestEntities(ms);
-                testEntities.EditAttributes(ms);
-                await testEntities.VerifyEditedAttribute(ms);
+            var testEntities = new TestEntities(ms);
+            testEntities.EditAttributes(ms);
+            await testEntities.VerifyEditedAttribute(ms);
 
-                testEntities.DeleteTimelineStyle(ms);
-                await testEntities.VerifyDeletedTimelineStyle(ms);
+            testEntities.DeleteTimelineStyle(ms);
+            await testEntities.VerifyDeletedTimelineStyle(ms);
 
-                testEntities.AddTimelineStyle(ms);
-                await testEntities.VerifyAddedTimelineStyle(ms);
-            }
+            testEntities.AddTimelineStyle(ms);
+            await testEntities.VerifyAddedTimelineStyle(ms);
         }
     }
 }

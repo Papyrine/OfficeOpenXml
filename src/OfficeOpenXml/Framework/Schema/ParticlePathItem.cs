@@ -37,5 +37,5 @@ class ParticlePathItem : IEquatable<ParticlePathItem>
     public override int GetHashCode() => HashCode.Combine(Type, Index);
 
     public static ParticlePathItem Create(ParticleConstraint particle, byte index)
-        => new ParticlePathItem(particle.ParticleType, index);
+        => new(particle.ParticleType, index);
 }

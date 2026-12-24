@@ -4,169 +4,168 @@
 using System.Xml;
 using OfficeOpenXml.Packaging;
 
-namespace OfficeOpenXml
+namespace OfficeOpenXml;
+
+/// <summary>
+/// Defines XPath like information for OpenXmlElement.
+/// </summary>
+[DebuggerDisplay("{XPath,nq}")]
+public class XmlPath
 {
     /// <summary>
-    /// Defines XPath like information for OpenXmlElement.
+    /// Initializes a new instance of the <see cref="XmlPath"/> from
+    /// the specified <see cref="OpenXmlElement"/>.
     /// </summary>
-    [DebuggerDisplay("{XPath,nq}")]
-    public class XmlPath
+    /// <param name="element">
+    /// The <see cref="OpenXmlElement"/>.
+    /// </param>
+    public XmlPath(OpenXmlElement element)
     {
-        /// <summary>
-        /// Initializes a new instance of the <see cref="XmlPath"/> from
-        /// the specified <see cref="OpenXmlElement"/>.
-        /// </summary>
-        /// <param name="element">
-        /// The <see cref="OpenXmlElement"/>.
-        /// </param>
-        public XmlPath(OpenXmlElement element)
+        ArgumentNullException.ThrowIfNull(element);
+
+        PartUri = element.GetPartUri();
+        XPath = TryBuildXPath(GetElements(element), out var namespaces);
+
+        if (namespaces is null)
         {
-            ArgumentNullException.ThrowIfNull(element);
+            Namespaces = ReadOnlyWrapper.Instance;
+        }
+        else
+        {
+            Namespaces = new ReadOnlyWrapper(namespaces);
+        }
+    }
 
-            PartUri = element.GetPartUri();
-            XPath = TryBuildXPath(GetElements(element), out var namespaces);
+    /// <summary>
+    /// Initializes a new instance of the <see cref="XmlPath"/> from
+    /// the specified <see cref="OpenXmlPart"/>.
+    /// </summary>
+    /// <param name="part">The <see cref="OpenXmlPart"/>.</param>
+    public XmlPath(OpenXmlPart part)
+    {
+        ArgumentNullException.ThrowIfNull(part);
 
-            if (namespaces is null)
+        PartUri = part.Uri;
+        XPath = string.Empty;
+
+        Namespaces = ReadOnlyWrapper.Instance;
+    }
+
+    /// <summary>
+    /// Gets the namespace definitions used in <see cref="XPath"/>
+    /// </summary>
+    public IXmlNamespaceResolver Namespaces { get; }
+
+    /// <summary>
+    /// Gets the XPath string.
+    /// </summary>
+    public string XPath { get; }
+
+    /// <summary>
+    /// Gets the internal URI of the part relative to the package root.
+    /// </summary>
+    public Uri? PartUri { get; }
+
+    /// <summary>
+    /// Gets XmlPath information of the specified OpenXmlElement.
+    /// </summary>
+    /// <param name="element">The OpenXmlElement.</param>
+    /// <returns>XmlPath to this element from root element.</returns>
+    internal static XmlPath? GetXPath(OpenXmlElement? element)
+    {
+        if (element is null)
+        {
+            return null;
+        }
+
+        return new(element);
+    }
+
+    internal static XmlPath? GetXPath(OpenXmlPart? part)
+    {
+        if (part is null)
+        {
+            return null;
+        }
+
+        return new(part);
+    }
+
+    static string TryBuildXPath(Stack<OpenXmlElement> elements, out XmlNamespaceManager? namespaces)
+    {
+        if (elements.Count == 0)
+        {
+            namespaces = null;
+            return string.Empty;
+        }
+
+        var xpath = new StringBuilder();
+        namespaces = new(new NameTable());
+
+        foreach (var element in elements)
+        {
+            xpath.Append('/');
+
+            if (element is OpenXmlMiscNode)
             {
-                Namespaces = ReadOnlyWrapper.Instance;
+                xpath.Append(element.OuterXml);
             }
             else
             {
-                Namespaces = new ReadOnlyWrapper(namespaces);
-            }
-        }
+                Debug.Assert(!string.IsNullOrEmpty(element.LocalName));
 
-        /// <summary>
-        /// Initializes a new instance of the <see cref="XmlPath"/> from
-        /// the specified <see cref="OpenXmlPart"/>.
-        /// </summary>
-        /// <param name="part">The <see cref="OpenXmlPart"/>.</param>
-        public XmlPath(OpenXmlPart part)
-        {
-            ArgumentNullException.ThrowIfNull(part);
-
-            PartUri = part.Uri;
-            XPath = string.Empty;
-
-            Namespaces = ReadOnlyWrapper.Instance;
-        }
-
-        /// <summary>
-        /// Gets the namespace definitions used in <see cref="XPath"/>
-        /// </summary>
-        public IXmlNamespaceResolver Namespaces { get; }
-
-        /// <summary>
-        /// Gets the XPath string.
-        /// </summary>
-        public string XPath { get; }
-
-        /// <summary>
-        /// Gets the internal URI of the part relative to the package root.
-        /// </summary>
-        public Uri? PartUri { get; }
-
-        /// <summary>
-        /// Gets XmlPath information of the specified OpenXmlElement.
-        /// </summary>
-        /// <param name="element">The OpenXmlElement.</param>
-        /// <returns>XmlPath to this element from root element.</returns>
-        internal static XmlPath? GetXPath(OpenXmlElement? element)
-        {
-            if (element is null)
-            {
-                return null;
-            }
-
-            return new XmlPath(element);
-        }
-
-        internal static XmlPath? GetXPath(OpenXmlPart? part)
-        {
-            if (part is null)
-            {
-                return null;
-            }
-
-            return new XmlPath(part);
-        }
-
-        static string TryBuildXPath(Stack<OpenXmlElement> elements, out XmlNamespaceManager? namespaces)
-        {
-            if (elements.Count == 0)
-            {
-                namespaces = null;
-                return string.Empty;
-            }
-
-            var xpath = new StringBuilder();
-            namespaces = new XmlNamespaceManager(new NameTable());
-
-            foreach (var element in elements)
-            {
-                xpath.Append('/');
-
-                if (element is OpenXmlMiscNode)
+                if (!string.IsNullOrEmpty(element.Prefix))
                 {
-                    xpath.Append(element.OuterXml);
-                }
-                else
-                {
-                    Debug.Assert(!string.IsNullOrEmpty(element.LocalName));
-
-                    if (!string.IsNullOrEmpty(element.Prefix))
+                    if (!namespaces.HasNamespace(element.Prefix))
                     {
-                        if (!namespaces.HasNamespace(element.Prefix))
-                        {
-                            namespaces.AddNamespace(element.Prefix, element.NamespaceUri);
-                        }
-
-                        xpath.Append(element.Prefix);
-                        xpath.Append(':');
-                    }
-                    else if (!string.IsNullOrEmpty(element.NamespaceUri))
-                    {
-                        xpath.Append(element.NamespaceUri);
-                        xpath.Append(':');
+                        namespaces.AddNamespace(element.Prefix, element.NamespaceUri);
                     }
 
-                    xpath.Append(element.LocalName);
-
-                    xpath.Append('[');
-                    xpath.Append(element.GetXPathIndex());
-                    xpath.Append(']');
+                    xpath.Append(element.Prefix);
+                    xpath.Append(':');
                 }
+                else if (!string.IsNullOrEmpty(element.NamespaceUri))
+                {
+                    xpath.Append(element.NamespaceUri);
+                    xpath.Append(':');
+                }
+
+                xpath.Append(element.LocalName);
+
+                xpath.Append('[');
+                xpath.Append(element.GetXPathIndex());
+                xpath.Append(']');
             }
-
-            return xpath.ToString();
         }
 
-        static Stack<OpenXmlElement> GetElements(OpenXmlElement? element)
+        return xpath.ToString();
+    }
+
+    static Stack<OpenXmlElement> GetElements(OpenXmlElement? element)
+    {
+        var elements = new Stack<OpenXmlElement>();
+
+        while (element is not null)
         {
-            var elements = new Stack<OpenXmlElement>();
-
-            while (element is not null)
-            {
-                elements.Push(element);
-                element = element.Parent;
-            }
-
-            return elements;
+            elements.Push(element);
+            element = element.Parent;
         }
 
-        class ReadOnlyWrapper : IXmlNamespaceResolver
-        {
-            readonly IXmlNamespaceResolver _other;
+        return elements;
+    }
 
-            public static IXmlNamespaceResolver Instance { get; } = new ReadOnlyWrapper(new XmlNamespaceManager(new NameTable()));
+    class ReadOnlyWrapper : IXmlNamespaceResolver
+    {
+        readonly IXmlNamespaceResolver other;
 
-            public ReadOnlyWrapper(IXmlNamespaceResolver other) => _other = other;
+        public static IXmlNamespaceResolver Instance { get; } = new ReadOnlyWrapper(new XmlNamespaceManager(new NameTable()));
 
-            public IDictionary<string, string> GetNamespacesInScope(XmlNamespaceScope scope) => _other.GetNamespacesInScope(scope);
+        public ReadOnlyWrapper(IXmlNamespaceResolver other) => this.other = other;
 
-            public string? LookupNamespace(string prefix) => _other.LookupNamespace(prefix);
+        public IDictionary<string, string> GetNamespacesInScope(XmlNamespaceScope scope) => other.GetNamespacesInScope(scope);
 
-            public string? LookupPrefix(string namespaceName) => _other.LookupPrefix(namespaceName);
-        }
+        public string? LookupNamespace(string prefix) => other.LookupNamespace(prefix);
+
+        public string? LookupPrefix(string namespaceName) => other.LookupPrefix(namespaceName);
     }
 }

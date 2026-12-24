@@ -3,358 +3,357 @@
 
 #nullable disable
 
-namespace OfficeOpenXml.Generator.Schematron
+namespace OfficeOpenXml.Generator.Schematron;
+
+/// <summary>
+/// Class for schematron statement analysis
+/// </summary>
+public static class SyntaxAnalysor
 {
+    static readonly Dictionary<char, string[]> keyWorDictionary = [];
+    static readonly Dictionary<string, int> weightDictionary = [];
+
     /// <summary>
-    /// Class for schematron statement analysis
+    /// Static constructor
     /// </summary>
-    public static class SyntaxAnalysor
+    static SyntaxAnalysor()
     {
-        static readonly Dictionary<char, string[]> _keyWorDictionary = [];
-        static readonly Dictionary<string, int> _WeightDictionary = [];
+        InitializeKeyWordDictionary();
+        InitializeWeightDictionary();
+    }
 
-        /// <summary>
-        /// Static constructor
-        /// </summary>
-        static SyntaxAnalysor()
+    /// <summary>
+    /// Analysis specified expression.
+    /// </summary>
+    /// <param name="expression" />
+    /// <returns></returns>
+    public static SyntaxTree Analysis(string expression)
+    {
+        var tree = Run(ConvertSpecialWords(expression));
+
+        AdjustSyntaxTree(tree);
+
+        return tree;
+    }
+
+    /// <summary>
+    /// List all key word of schematron operator here
+    /// </summary>
+    static void InitializeKeyWordDictionary()
+    {
+        keyWorDictionary.Add('=', ["="]);
+        keyWorDictionary.Add('!', ["!="]);
+        keyWorDictionary.Add('<', ["<", "<="]);
+        keyWorDictionary.Add('>', [">", ">="]);
+        keyWorDictionary.Add('|', ["|"]);
+        keyWorDictionary.Add('+', ["+"]);
+        keyWorDictionary.Add('*', ["*"]);
+        keyWorDictionary.Add(' ', [" - ", " div ", " or ", " and ", " mod "]);
+        keyWorDictionary.Add('/', ["/@", "//"]); // "/",
+        keyWorDictionary.Add('a', ["ancestor::"]);
+        keyWorDictionary.Add('@', ["@"]);
+    }
+
+    /// <summary>
+    /// Give each operator a weight.
+    /// Bigger weight means lower precedence.
+    /// </summary>
+    static void InitializeWeightDictionary()
+    {
+        weightDictionary.Add("*", 2);
+        weightDictionary.Add(" div ", 2);
+        weightDictionary.Add(" mod ", 2);
+        weightDictionary.Add("+", 3);
+        weightDictionary.Add("-", 3);
+        weightDictionary.Add("|", 3);
+        weightDictionary.Add("=", 4);
+        weightDictionary.Add("!=", 4);
+        weightDictionary.Add("<", 4);
+        weightDictionary.Add(">", 4);
+        weightDictionary.Add("<=", 4);
+        weightDictionary.Add(">=", 4);
+        weightDictionary.Add(" or ", 5);
+        weightDictionary.Add(" and ", 5);
+        weightDictionary.Add("/@", 1);
+        weightDictionary.Add("//", 1);
+        weightDictionary.Add("ancestor::", 0);
+        weightDictionary.Add("@", 1);
+    }
+
+    /// <summary>
+    /// Identify keyword from specified text.
+    /// </summary>
+    /// <param name="text">Source text from which this method will identify keyword.</param>
+    /// <param name="pos">
+    /// Index of specified text.
+    /// As input, it specifies start index of identification.
+    /// As output, it specifies index of matched keyword's last character in source text.
+    /// i.e. if test="A KEYWORD B", matchedKeyword="KEYWORD" then pos=8 (index of 'D' in "A KEYWORD B").
+    /// </param>
+    /// <param name="keywordCandidates">Keyword candidates.</param>
+    /// <returns></returns>
+    static string IdentifyKeyWord(string text, ref int pos, string[] keywordCandidates)
+    {
+        if (string.IsNullOrEmpty(text))
         {
-            InitializeKeyWordDictionary();
-            InitializeWeightDictionary();
+            return null;
         }
 
-        /// <summary>
-        /// Analysis specified expression.
-        /// </summary>
-        /// <param name="expression" />
-        /// <returns></returns>
-        public static SyntaxTree Analysis(string expression)
+        if (pos < 0 || pos >= text.Length)
         {
-            var tree = Run(ConvertSpecialWords(expression));
-
-            AdjustSyntaxTree(tree);
-
-            return tree;
+            return null;
         }
 
-        /// <summary>
-        /// List all key word of schematron operator here
-        /// </summary>
-        static void InitializeKeyWordDictionary()
+        string result = null;
+        foreach (var candidate in keywordCandidates)
         {
-            _keyWorDictionary.Add('=', ["="]);
-            _keyWorDictionary.Add('!', ["!="]);
-            _keyWorDictionary.Add('<', ["<", "<="]);
-            _keyWorDictionary.Add('>', [">", ">="]);
-            _keyWorDictionary.Add('|', ["|"]);
-            _keyWorDictionary.Add('+', ["+"]);
-            _keyWorDictionary.Add('*', ["*"]);
-            _keyWorDictionary.Add(' ', [" - ", " div ", " or ", " and ", " mod "]);
-            _keyWorDictionary.Add('/', ["/@", "//"]); // "/",
-            _keyWorDictionary.Add('a', ["ancestor::"]);
-            _keyWorDictionary.Add('@', ["@"]);
-        }
-
-        /// <summary>
-        /// Give each operator a weight.
-        /// Bigger weight means lower precedence.
-        /// </summary>
-        static void InitializeWeightDictionary()
-        {
-            _WeightDictionary.Add("*", 2);
-            _WeightDictionary.Add(" div ", 2);
-            _WeightDictionary.Add(" mod ", 2);
-            _WeightDictionary.Add("+", 3);
-            _WeightDictionary.Add("-", 3);
-            _WeightDictionary.Add("|", 3);
-            _WeightDictionary.Add("=", 4);
-            _WeightDictionary.Add("!=", 4);
-            _WeightDictionary.Add("<", 4);
-            _WeightDictionary.Add(">", 4);
-            _WeightDictionary.Add("<=", 4);
-            _WeightDictionary.Add(">=", 4);
-            _WeightDictionary.Add(" or ", 5);
-            _WeightDictionary.Add(" and ", 5);
-            _WeightDictionary.Add("/@", 1);
-            _WeightDictionary.Add("//", 1);
-            _WeightDictionary.Add("ancestor::", 0);
-            _WeightDictionary.Add("@", 1);
-        }
-
-        /// <summary>
-        /// Identify keyword from specified text.
-        /// </summary>
-        /// <param name="text">Source text from which this method will identify keyword.</param>
-        /// <param name="pos">
-        /// Index of specified text.
-        /// As input, it specifies start index of identification.
-        /// As output, it specifies index of matched keyword's last character in source text.
-        /// i.e. if test="A KEYWORD B", matchedKeyword="KEYWORD" then pos=8 (index of 'D' in "A KEYWORD B").
-        /// </param>
-        /// <param name="keywordCandidates">Keyword candidates.</param>
-        /// <returns></returns>
-        static string IdentifyKeyWord(string text, ref int pos, string[] keywordCandidates)
-        {
-            if (string.IsNullOrEmpty(text))
+            var targetLength = candidate.Length;
+            if (pos + targetLength - 1 > text.Length)
             {
-                return null;
+                continue;
             }
-
-            if (pos < 0 || pos >= text.Length)
+            else
             {
-                return null;
-            }
-
-            string result = null;
-            foreach (var candidate in keywordCandidates)
-            {
-                var targetLength = candidate.Length;
-                if (pos + targetLength - 1 > text.Length)
+                var isKeyWord = true;
+                for (var i = 0; i < targetLength; i++)
                 {
+                    if (text[pos + i] != candidate[i])
+                    {
+                        isKeyWord = false;
+                        break;
+                    }
+                }
+
+                if (isKeyWord)
+                {
+                    // always match longest keyword.
+                    // for example in "a <= b", we need return "<=" instead of "<".
+                    if (result == null || result.Length < candidate.Length)
+                    {
+                        result = candidate;
+                    }
+                }
+            }
+        }
+
+        if (result != null)
+        {
+            pos += result.Length - 1;
+        }
+
+        return result;
+    }
+
+    /// <summary>
+    /// Convert special xml words.
+    /// </summary>
+    /// <param name="text"></param>
+    /// <returns></returns>
+    static string ConvertSpecialWords(string text)
+    {
+        var result = text.Replace("&gt;", ">");
+        result = result.Replace("&lt;", "<");
+        result = result.Replace("&amp;", "&");
+
+        return result;
+    }
+
+    /// <summary>
+    /// Construct syntax tree
+    /// </summary>
+    /// <param name="text"></param>
+    /// <returns></returns>
+    static SyntaxTree Run(string text)
+    {
+        var syntaxTree = new SyntaxTree
+        {
+            Root = new()
+            {
+                Text = "()",
+                Weight = 6
+            }
+        };
+        var nodeStack = new Stack<SyntaxTreeNode>();
+
+        var currentNode = syntaxTree.Root.AppendChild(string.Empty);
+
+        var quotationStack = new Stack<char>();
+
+        for (var i = 0; i < text.Length; i++)
+        {
+            if (quotationStack.Count != 0)
+            {
+                if (text[i] == '\\' && i < text.Length - 1 && (text[i + 1] == '\'' || text[i + 1] == '"'))
+                {
+                    currentNode.Text += text[i + 1].ToString();
+                    i++;
+
                     continue;
+                }
+
+                currentNode.Text += text[i].ToString();
+                if (quotationStack.Peek() == text[i])
+                {
+                    if (i == 0 || text[i - 1] != '^')
+                    {
+                        quotationStack.Pop();
+                    }
+                }
+
+                continue;
+            }
+            else if (text[i] == '"' || text[i] == '\'')
+            {
+                quotationStack.Push(text[i]);
+                currentNode.Text += text[i].ToString();
+                continue;
+            }
+            else if (text[i] == '[')
+            {
+                currentNode.Text = currentNode.Text.Trim();
+
+                var parent = currentNode.Parent;
+                while (parent.Weight < 5)
+                {
+                    currentNode = parent;
+                    parent = parent.Parent;
+                }
+
+                var newNode = new SyntaxTreeNode
+                {
+                    Text = "[]",
+                    Weight = 5,
+                };
+
+                parent.RemoveChild(currentNode);
+                newNode.AppendChild(currentNode);
+                parent.AppendChild(newNode);
+                currentNode = newNode.AppendChild(string.Empty);
+                nodeStack.Push(newNode);
+            }
+            else if (text[i] == ']')
+            {
+                currentNode.Text = currentNode.Text.Trim();
+                if (string.IsNullOrEmpty(currentNode.Text))
+                {
+                    currentNode.Parent.RemoveChild(currentNode);
+                }
+
+                currentNode = nodeStack.Pop();
+            }
+            else if (text[i] == '(')
+            {
+                currentNode.Text = currentNode.Text.Trim();
+
+                if (string.IsNullOrEmpty(currentNode.Text))
+                {
+                    currentNode.Text = "()";
                 }
                 else
                 {
-                    var isKeyWord = true;
-                    for (var i = 0; i < targetLength; i++)
-                    {
-                        if (text[pos + i] != candidate[i])
-                        {
-                            isKeyWord = false;
-                            break;
-                        }
-                    }
-
-                    if (isKeyWord)
-                    {
-                        // always match longest keyword.
-                        // for example in "a <= b", we need return "<=" instead of "<".
-                        if (result == null || result.Length < candidate.Length)
-                        {
-                            result = candidate;
-                        }
-                    }
+                    currentNode.Text = "fn:" + currentNode.Text;
                 }
+
+                nodeStack.Push(currentNode);
+                currentNode.Weight = 5;
+                currentNode = currentNode.AppendChild(string.Empty);
             }
-
-            if (result != null)
+            else if (text[i] == ')')
             {
-                pos += result.Length - 1;
+                currentNode.Text = currentNode.Text.Trim();
+                if (string.IsNullOrEmpty(currentNode.Text))
+                {
+                    currentNode.Parent.RemoveChild(currentNode);
+                }
+
+                currentNode = nodeStack.Pop();
             }
-
-            return result;
-        }
-
-        /// <summary>
-        /// Convert special xml words.
-        /// </summary>
-        /// <param name="text"></param>
-        /// <returns></returns>
-        static string ConvertSpecialWords(string text)
-        {
-            var result = text.Replace("&gt;", ">");
-            result = result.Replace("&lt;", "<");
-            result = result.Replace("&amp;", "&");
-
-            return result;
-        }
-
-        /// <summary>
-        /// Construct syntax tree
-        /// </summary>
-        /// <param name="text"></param>
-        /// <returns></returns>
-        static SyntaxTree Run(string text)
-        {
-            var syntaxTree = new SyntaxTree
+            else if (text[i] == ',')
             {
-                Root = new SyntaxTreeNode
+                currentNode.Text = currentNode.Text.Trim();
+                if (string.IsNullOrEmpty(currentNode.Text))
                 {
-                    Text = "()",
-                    Weight = 6
+                    currentNode.Parent.RemoveChild(currentNode);
                 }
-            };
-            var nodeStack = new Stack<SyntaxTreeNode>();
 
-            var currentNode = syntaxTree.Root.AppendChild(string.Empty);
+                do
+                {
+                    currentNode = nodeStack.Pop();
+                }
+                while (!currentNode.Text.StartsWith("fn:"));
 
-            var quotationStack = new Stack<char>();
-
-            for (var i = 0; i < text.Length; i++)
+                nodeStack.Push(currentNode);
+                currentNode = currentNode.AppendChild(string.Empty);
+            }
+            else if (keyWorDictionary.Keys.Contains(text[i]))
             {
-                if (quotationStack.Count != 0)
-                {
-                    if (text[i] == '\\' && i < text.Length - 1 && (text[i + 1] == '\'' || text[i + 1] == '"'))
-                    {
-                        currentNode.Text += text[i + 1].ToString();
-                        i++;
-
-                        continue;
-                    }
-
-                    currentNode.Text += text[i].ToString();
-                    if (quotationStack.Peek() == text[i])
-                    {
-                        if (i == 0 || text[i - 1] != '^')
-                        {
-                            quotationStack.Pop();
-                        }
-                    }
-
-                    continue;
-                }
-                else if (text[i] == '"' || text[i] == '\'')
-                {
-                    quotationStack.Push(text[i]);
-                    currentNode.Text += text[i].ToString();
-                    continue;
-                }
-                else if (text[i] == '[')
+                var keyWord = IdentifyKeyWord(text, ref i, keyWorDictionary[text[i]]);
+                if (!string.IsNullOrEmpty(keyWord))
                 {
                     currentNode.Text = currentNode.Text.Trim();
+
+                    var weight = weightDictionary[keyWord];
+                    while (currentNode.Parent != syntaxTree.Root && currentNode.Parent.Weight < weight)
+                    {
+                        currentNode = currentNode.Parent;
+                    }
 
                     var parent = currentNode.Parent;
-                    while (parent.Weight < 5)
+                    var old = parent.RemoveChild(currentNode);
+
+                    currentNode = parent.AppendChild(keyWord);
+                    currentNode.Weight = weight;
+
+                    if (!string.IsNullOrEmpty(old.Text))
                     {
-                        currentNode = parent;
-                        parent = parent.Parent;
+                        currentNode.AppendChild(old);
                     }
 
-                    var newNode = new SyntaxTreeNode
-                    {
-                        Text = "[]",
-                        Weight = 5,
-                    };
-
-                    parent.RemoveChild(currentNode);
-                    newNode.AppendChild(currentNode);
-                    parent.AppendChild(newNode);
-                    currentNode = newNode.AppendChild(string.Empty);
-                    nodeStack.Push(newNode);
-                }
-                else if (text[i] == ']')
-                {
-                    currentNode.Text = currentNode.Text.Trim();
-                    if (string.IsNullOrEmpty(currentNode.Text))
-                    {
-                        currentNode.Parent.RemoveChild(currentNode);
-                    }
-
-                    currentNode = nodeStack.Pop();
-                }
-                else if (text[i] == '(')
-                {
-                    currentNode.Text = currentNode.Text.Trim();
-
-                    if (string.IsNullOrEmpty(currentNode.Text))
-                    {
-                        currentNode.Text = "()";
-                    }
-                    else
-                    {
-                        currentNode.Text = "fn:" + currentNode.Text;
-                    }
-
-                    nodeStack.Push(currentNode);
-                    currentNode.Weight = 5;
                     currentNode = currentNode.AppendChild(string.Empty);
-                }
-                else if (text[i] == ')')
-                {
-                    currentNode.Text = currentNode.Text.Trim();
-                    if (string.IsNullOrEmpty(currentNode.Text))
-                    {
-                        currentNode.Parent.RemoveChild(currentNode);
-                    }
-
-                    currentNode = nodeStack.Pop();
-                }
-                else if (text[i] == ',')
-                {
-                    currentNode.Text = currentNode.Text.Trim();
-                    if (string.IsNullOrEmpty(currentNode.Text))
-                    {
-                        currentNode.Parent.RemoveChild(currentNode);
-                    }
-
-                    do
-                    {
-                        currentNode = nodeStack.Pop();
-                    }
-                    while (!currentNode.Text.StartsWith("fn:"));
-
-                    nodeStack.Push(currentNode);
-                    currentNode = currentNode.AppendChild(string.Empty);
-                }
-                else if (_keyWorDictionary.Keys.Contains(text[i]))
-                {
-                    var keyWord = IdentifyKeyWord(text, ref i, _keyWorDictionary[text[i]]);
-                    if (!string.IsNullOrEmpty(keyWord))
-                    {
-                        currentNode.Text = currentNode.Text.Trim();
-
-                        var weight = _WeightDictionary[keyWord];
-                        while (currentNode.Parent != syntaxTree.Root && currentNode.Parent.Weight < weight)
-                        {
-                            currentNode = currentNode.Parent;
-                        }
-
-                        var parent = currentNode.Parent;
-                        var old = parent.RemoveChild(currentNode);
-
-                        currentNode = parent.AppendChild(keyWord);
-                        currentNode.Weight = weight;
-
-                        if (!string.IsNullOrEmpty(old.Text))
-                        {
-                            currentNode.AppendChild(old);
-                        }
-
-                        currentNode = currentNode.AppendChild(string.Empty);
-                    }
-                    else
-                    {
-                        currentNode.Text += text[i].ToString();
-                    }
                 }
                 else
                 {
                     currentNode.Text += text[i].ToString();
                 }
             }
-
-            return syntaxTree;
+            else
+            {
+                currentNode.Text += text[i].ToString();
+            }
         }
 
-        /// <summary>
-        /// Remove all "()" nodes in syntax tree.
-        /// </summary>
-        /// <param name="tree"></param>
-        static void AdjustSyntaxTree(SyntaxTree tree)
+        return syntaxTree;
+    }
+
+    /// <summary>
+    /// Remove all "()" nodes in syntax tree.
+    /// </summary>
+    /// <param name="tree"></param>
+    static void AdjustSyntaxTree(SyntaxTree tree)
+    {
+        while (tree.Root.Text == "()")
         {
-            while (tree.Root.Text == "()")
-            {
-                Debug.Assert(tree.Root.Children.Count() == 1);
+            Debug.Assert(tree.Root.Children.Count() == 1);
 
-                tree.Root = tree.Root.Children.ElementAt(0);
-                tree.Root.Parent = null;
-            }
-
-            AdjustSyntaxTreeNode(tree.Root);
+            tree.Root = tree.Root.Children.ElementAt(0);
+            tree.Root.Parent = null;
         }
 
-        static void AdjustSyntaxTreeNode(SyntaxTreeNode node)
+        AdjustSyntaxTreeNode(tree.Root);
+    }
+
+    static void AdjustSyntaxTreeNode(SyntaxTreeNode node)
+    {
+        if (node.Text == "()")
         {
-            if (node.Text == "()")
-            {
-                Debug.Assert(node.Children.Count() == 1);
+            Debug.Assert(node.Children.Count() == 1);
 
-                node = node.Parent.ReplaceChild(node, node.Children.ElementAt(0));
-            }
+            node = node.Parent.ReplaceChild(node, node.Children.ElementAt(0));
+        }
 
-            foreach (var ch in node.Children.ToArray())
-            {
-                AdjustSyntaxTreeNode(ch);
-            }
+        foreach (var ch in node.Children.ToArray())
+        {
+            AdjustSyntaxTreeNode(ch);
         }
     }
 }

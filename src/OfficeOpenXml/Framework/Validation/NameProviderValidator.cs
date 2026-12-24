@@ -5,15 +5,15 @@ using System.Xml;
 
 class NameProviderValidator : IValidator, INameProvider
 {
-    readonly IValidator _other;
+    readonly IValidator other;
 
     public NameProviderValidator(IValidator other, XmlQualifiedName qname)
     {
-        _other = other;
+        this.other = other;
         QName = qname;
     }
 
     public XmlQualifiedName QName { get; }
 
-    public void Validate(ValidationContext context) => _other.Validate(context);
+    public void Validate(ValidationContext context) => other.Validate(context);
 }

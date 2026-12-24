@@ -7,7 +7,7 @@ public class MarkupCompatibilityAttributeTests
 {
     const string Namespace = "http://schemas.openxmlformats.org/markup-compatibility/2006";
 
-    static readonly string[] _names = ["Ignorable", "ProcessContent", "PreserveElements", "PreserveAttributes", "MustUnderstand"];
+    static readonly string[] names = ["Ignorable", "ProcessContent", "PreserveElements", "PreserveAttributes", "MustUnderstand"];
 
     [Test]
     public async Task SetGetAndRemove()
@@ -15,14 +15,14 @@ public class MarkupCompatibilityAttributeTests
         var paragraph = new Paragraph();
         Assert.ThrowsExactly<KeyNotFoundException>(() => paragraph.GetAttribute("Ignorable", Namespace));
 
-        foreach (var name in _names)
+        foreach (var name in names)
         {
-            paragraph.SetAttribute(new OpenXmlAttribute("mc", name, Namespace, $"{name}1"));
+            paragraph.SetAttribute(new("mc", name, Namespace, $"{name}1"));
         }
 
         var attributes = paragraph.MCAttributes;
         await Assert.That(new[] { attributes.Ignorable, attributes.ProcessContent, attributes.PreserveElements, attributes.PreserveAttributes, attributes.MustUnderstand }.Select(_ => _.Value))
-            .IsEquivalentTo(_names.Select(_ => $"{_}1"));
+            .IsEquivalentTo(names.Select(_ => $"{_}1"));
 
         var other = new MarkupCompatibilityAttributes
         {
@@ -35,7 +35,7 @@ public class MarkupCompatibilityAttributeTests
         await Assert.That(attributes.Equals(other)).IsTrue();
         await Assert.That(attributes.GetHashCode()).IsEqualTo(other.GetHashCode());
 
-        foreach (var name in _names)
+        foreach (var name in names)
         {
             var attribute = paragraph.GetAttribute(name, Namespace);
             await Assert.That(attribute.Value).IsEqualTo($"{name}1");

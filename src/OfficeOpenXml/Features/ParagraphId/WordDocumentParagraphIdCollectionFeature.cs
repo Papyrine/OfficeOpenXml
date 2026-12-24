@@ -7,11 +7,11 @@ using OfficeOpenXml.Packaging;
 
 sealed class WordDocumentParagraphIdCollectionFeature : IParagraphIdCollectionFeature, IDisposable
 {
-    readonly Dictionary<OpenXmlPart, HashSet<string>> _parts = [];
-    readonly WordprocessingDocument _doc;
-    readonly ParagraphIdOptions _options;
-    readonly IPartEventsFeature _partEvents;
-    readonly IElementEventFeature _elementEvents;
+    readonly Dictionary<OpenXmlPart, HashSet<string>> parts = [];
+    readonly WordprocessingDocument doc;
+    readonly ParagraphIdOptions options;
+    readonly IPartEventsFeature partEvents;
+    readonly IElementEventFeature elementEvents;
 
     public WordDocumentParagraphIdCollectionFeature(
         WordprocessingDocument doc,
@@ -19,22 +19,22 @@ sealed class WordDocumentParagraphIdCollectionFeature : IParagraphIdCollectionFe
         IPartEventsFeature partEvents,
         IElementEventFeature elementEvents)
     {
-        _doc = doc;
-        _options = options;
+        this.doc = doc;
+        this.options = options;
 
-        _partEvents = partEvents;
-        _elementEvents = elementEvents;
+        this.partEvents = partEvents;
+        this.elementEvents = elementEvents;
     }
 
     internal void Initialize()
     {
-        Register(_doc);
+        Register(doc);
         RegisterEvents();
     }
 
     public bool Contains(string paraId)
     {
-        foreach (var part in _parts)
+        foreach (var part in parts)
         {
             if (part.Value.Contains(paraId))
             {
@@ -51,7 +51,7 @@ sealed class WordDocumentParagraphIdCollectionFeature : IParagraphIdCollectionFe
         {
             var count = 0;
 
-            foreach (var names in _parts.Values)
+            foreach (var names in parts.Values)
             {
                 count += names.Count;
             }
@@ -62,21 +62,21 @@ sealed class WordDocumentParagraphIdCollectionFeature : IParagraphIdCollectionFe
 
     void RegisterEvents()
     {
-        _elementEvents.Change += ElementsChange;
-        _partEvents.Change += PartEventsChange;
+        elementEvents.Change += ElementsChange;
+        partEvents.Change += PartEventsChange;
     }
 
     void UnregisterEvents()
     {
-        _elementEvents.Change -= ElementsChange;
-        _partEvents.Change -= PartEventsChange;
+        elementEvents.Change -= ElementsChange;
+        partEvents.Change -= PartEventsChange;
     }
 
     void ElementsChange(FeatureEventArgs<PartElementEventArgs> obj)
     {
         if (obj.Type == EventType.Removed)
         {
-            if (obj.Argument.Element.TryGetParagraphId(out var paraId) && paraId is not null && _parts.TryGetValue(obj.Argument.Part, out var set))
+            if (obj.Argument.Element.TryGetParagraphId(out var paraId) && paraId is not null && parts.TryGetValue(obj.Argument.Part, out var set))
             {
                 set.Remove(paraId);
             }
@@ -94,7 +94,7 @@ sealed class WordDocumentParagraphIdCollectionFeature : IParagraphIdCollectionFe
     {
         if (obj.Type == EventType.Removed)
         {
-            _parts.Remove(obj.Argument);
+            parts.Remove(obj.Argument);
         }
     }
 
@@ -131,11 +131,11 @@ sealed class WordDocumentParagraphIdCollectionFeature : IParagraphIdCollectionFe
         {
             if (paraId is not null)
             {
-                var collection = _doc.Features.GetRequired<IParagraphIdCollectionFeature>();
+                var collection = doc.Features.GetRequired<IParagraphIdCollectionFeature>();
 
-                if (_options.EnsureUniquenessOnExistingNodes && collection.Contains(paraId))
+                if (options.EnsureUniquenessOnExistingNodes && collection.Contains(paraId))
                 {
-                    var generator = _doc.Features.GetRequired<IParagraphIdGeneratorFeature>();
+                    var generator = doc.Features.GetRequired<IParagraphIdGeneratorFeature>();
 
                     paraId = generator.CreateUniqueParagraphId();
                     element.SetParagraphId(paraId);
@@ -143,9 +143,9 @@ sealed class WordDocumentParagraphIdCollectionFeature : IParagraphIdCollectionFe
 
                 Add(part, paraId);
             }
-            else if (_options.AutoGenerateIds)
+            else if (options.AutoGenerateIds)
             {
-                var generator = _doc.Features.GetRequired<IParagraphIdGeneratorFeature>();
+                var generator = doc.Features.GetRequired<IParagraphIdGeneratorFeature>();
 
                 paraId = generator.CreateUniqueParagraphId();
                 element.SetParagraphId(paraId);
@@ -157,10 +157,10 @@ sealed class WordDocumentParagraphIdCollectionFeature : IParagraphIdCollectionFe
 
     void Add(OpenXmlPart part, string paraId)
     {
-        if (!_parts.TryGetValue(part, out var set))
+        if (!parts.TryGetValue(part, out var set))
         {
             set = [with(ParagraphIdCollectionFeature.Comparer)];
-            _parts[part] = set;
+            parts[part] = set;
         }
 
         set.Add(paraId);
@@ -177,7 +177,7 @@ sealed class WordDocumentParagraphIdCollectionFeature : IParagraphIdCollectionFe
 
     public IEnumerator<string> GetEnumerator()
     {
-        foreach (var part in _parts)
+        foreach (var part in parts)
         {
             foreach (var paraId in part.Value)
             {

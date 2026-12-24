@@ -9,22 +9,22 @@ using OfficeOpenXml.Validation;
 /// </summary>
 class AttributeValuePatternConstraint : SemanticConstraint
 {
-    readonly OpenXmlQualifiedName _attribute;
-    readonly Regex _pattern;
+    readonly OpenXmlQualifiedName attribute;
+    readonly Regex pattern;
 
     public AttributeValuePatternConstraint(OpenXmlQualifiedName attribute, string pattern)
         : base(SemanticValidationLevel.Element)
     {
         Debug.Assert(!string.IsNullOrEmpty(pattern));
 
-        _attribute = attribute;
+        this.attribute = attribute;
 
         if (pattern is not ['^', .., '$'])
         {
             pattern = string.Concat("^", pattern, "$");
         }
 
-        _pattern = new Regex(pattern, RegexOptions.Compiled);
+        this.pattern = new(pattern, RegexOptions.Compiled);
     }
 
     public override ValidationErrorInfo? ValidateCore(ValidationContext context)
@@ -36,7 +36,7 @@ class AttributeValuePatternConstraint : SemanticConstraint
             return null;
         }
 
-        if (!TryFindAttribute(element, _attribute, out var attribute))
+        if (!TryFindAttribute(element, this.attribute, out var attribute))
         {
             return null;
         }
@@ -47,12 +47,12 @@ class AttributeValuePatternConstraint : SemanticConstraint
             return null;
         }
 
-        if (_pattern.IsMatch(attribute.Value.InnerText))
+        if (pattern.IsMatch(attribute.Value.InnerText))
         {
             return null;
         }
 
-        return new ValidationErrorInfo
+        return new()
         {
             Id = "Sem_AttributeValueDataTypeDetailed",
             ErrorType = ValidationErrorType.Schema,
@@ -61,7 +61,7 @@ class AttributeValuePatternConstraint : SemanticConstraint
                 ValidationResources.Sem_AttributeValueDataTypeDetailed,
                 attribute.Property.QName,
                 attribute.Value.InnerText,
-                SR.Format(ValidationResources.Sch_PatternConstraintFailed, _pattern)),
+                SR.Format(ValidationResources.Sch_PatternConstraintFailed, pattern)),
         };
     }
 }

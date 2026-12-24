@@ -5,7 +5,7 @@ namespace OfficeOpenXml.Generator.Models;
 
 public class SchemaAttribute
 {
-    string? _propertyName;
+    string? propertyName;
 
     public QName QName { get; set; } = null!;
 
@@ -13,14 +13,14 @@ public class SchemaAttribute
     {
         get
         {
-            if (_propertyName is null && QName.Name is not null)
+            if (propertyName is null && QName.Name is not null)
             {
-                _propertyName = QName.Name[..1].ToUpper() + QName.Name[1..];
+                propertyName = QName.Name[..1].ToUpper() + QName.Name[1..];
             }
 
-            return _propertyName ?? string.Empty;
+            return propertyName ?? string.Empty;
         }
-        set => _propertyName = value;
+        set => propertyName = value;
     }
 
     public string Type { get; set; } = null!;

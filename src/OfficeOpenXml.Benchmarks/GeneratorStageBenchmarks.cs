@@ -15,29 +15,29 @@ namespace OfficeOpenXml.Benchmarks;
 /// </remarks>
 public class GeneratorStageBenchmarks
 {
-    OpenXmlGeneratorDataSource _data;
-    OpenXmlGeneratorServices _services;
+    OpenXmlGeneratorDataSource data;
+    OpenXmlGeneratorServices services;
 
     [IterationSetup(Target = nameof(CreateServices))]
     public void SetupData() =>
-        _data = GeneratorData.Read();
+        data = GeneratorData.Read();
 
     [IterationSetup(Targets = [nameof(WriteSchemas), nameof(WriteSchematrons), nameof(WriteParts), nameof(WriteLinq)])]
     public void SetupServices()
     {
         SetupData();
-        _services = CreateServices();
+        services = CreateServices();
     }
 
     [Benchmark]
     public object ReadData() => GeneratorData.Read();
 
     [Benchmark]
-    public OpenXmlGeneratorServices CreateServices() => new(_data);
+    public OpenXmlGeneratorServices CreateServices() => new(data);
 
     [Benchmark]
     public int WriteSchemas() =>
-        _data.Namespaces.Sum(schema => Write(_ => _.GetDataModelSyntax(_services, schema)));
+        data.Namespaces.Sum(schema => Write(_ => _.GetDataModelSyntax(services, schema)));
 
     /// <summary>
     /// The part of <see cref="WriteSchemas"/> that finds, parses and writes the schematron rules.
@@ -46,21 +46,21 @@ public class GeneratorStageBenchmarks
     public int WriteSchematrons() =>
         Write(writer =>
         {
-            foreach (var type in _data.Namespaces.SelectMany(_ => _.Types).Where(_ => !_.IsAbstract))
+            foreach (var type in data.Namespaces.SelectMany(_ => _.Types).Where(_ => !_.IsAbstract))
             {
-                StringSchematronVisitor.WriteSchematrons(writer, "builder", _services.GetSchematrons(type.Name.QName));
+                StringSchematronVisitor.WriteSchematrons(writer, "builder", services.GetSchematrons(type.Name.QName));
             }
         });
 
     [Benchmark]
     public int WriteParts() =>
-        _data.Parts
-            .Concat(_data.Packages)
-            .Sum(part => Write(_ => _.WritePart(_services, part)));
+        data.Parts
+            .Concat(data.Packages)
+            .Sum(part => Write(_ => _.WritePart(services, part)));
 
     [Benchmark]
     public int WriteLinq() =>
-        _services.GenerateLinqFiles().Sum(_ => _.Contents.Length);
+        services.GenerateLinqFiles().Sum(_ => _.Contents.Length);
 
     static int Write(Action<IndentedTextWriter> write)
     {

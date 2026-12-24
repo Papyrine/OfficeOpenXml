@@ -3,37 +3,36 @@
 
 using OfficeOpenXml.Tests.GuideClass;
 
-namespace OfficeOpenXml.Tests.GuideTest
+namespace OfficeOpenXml.Tests.GuideTest;
+
+public class GuideTest
 {
-    public class GuideTest
+    [Test]
+    public async Task Guide01EditElement()
     {
-        [Test]
-        public async Task Guide01EditElement()
+        using (var stream = new MemoryStream())
         {
-            using (var stream = new MemoryStream())
-            {
-                GeneratedDocument.CreatePackage(stream);
-                var testEntities = new TestEntities(stream);
+            GeneratedDocument.CreatePackage(stream);
+            var testEntities = new TestEntities(stream);
 
-                testEntities.EditElement(stream);
-                await testEntities.VerifyElement(stream);
-            }
+            testEntities.EditElement(stream);
+            await testEntities.VerifyElement(stream);
         }
+    }
 
-        [Test]
-        public async Task Guide03DeleteAddElement()
+    [Test]
+    public async Task Guide03DeleteAddElement()
+    {
+        using (var stream = new MemoryStream())
         {
-            using (var stream = new MemoryStream())
-            {
-                GeneratedDocument.CreatePackage(stream);
-                var testEntities = new TestEntities(stream);
+            GeneratedDocument.CreatePackage(stream);
+            var testEntities = new TestEntities(stream);
 
-                testEntities.DeleteElement(stream);
-                await testEntities.VerifyDeletedElement(stream);
+            testEntities.DeleteElement(stream);
+            await testEntities.VerifyDeletedElement(stream);
 
-                testEntities.AddElement(stream);
-                await testEntities.VerifyAddedElemenet(stream);
-            }
+            testEntities.AddElement(stream);
+            await testEntities.VerifyAddedElemenet(stream);
         }
     }
 }

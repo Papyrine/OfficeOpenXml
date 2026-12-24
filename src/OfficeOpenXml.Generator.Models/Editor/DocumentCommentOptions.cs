@@ -3,7 +3,7 @@
 
 class DocumentCommentOptions
 {
-    Parameters? _parameters;
+    Parameters? parameters;
 
     public Paragraphs? Summary { get; set; }
 
@@ -13,15 +13,15 @@ class DocumentCommentOptions
     {
         get
         {
-            if (_parameters is null)
+            if (parameters is null)
             {
-                _parameters = [];
+                parameters = [];
             }
 
-            return _parameters;
+            return parameters;
         }
 
-        set => _parameters = value;
+        set => parameters = value;
     }
 
     public string? Return { get; set; }

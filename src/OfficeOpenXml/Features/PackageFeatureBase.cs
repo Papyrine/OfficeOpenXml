@@ -9,9 +9,9 @@ using OfficeOpenXml.Packaging;
 
 abstract class PackageFeatureBase : IPackage, IPackageFeature, IRelationshipFilterFeature, IPackageProperties, IPackageInitializer
 {
-    RelationshipCollection? _relationships;
-    Action<PackageRelationshipBuilder>? _relationshipFilter;
-    Dictionary<Uri, PackagePart>? _parts;
+    RelationshipCollection? relationships;
+    Action<PackageRelationshipBuilder>? relationshipFilter;
+    Dictionary<Uri, PackagePart>? parts;
 
     protected PackageFeatureBase()
     {
@@ -21,28 +21,28 @@ abstract class PackageFeatureBase : IPackage, IPackageFeature, IRelationshipFilt
 
     PackagePart GetOrCreatePart(System.IO.Packaging.PackagePart part)
     {
-        if (_parts is not null && _parts.TryGetValue(part.Uri, out var existing))
+        if (parts is not null && parts.TryGetValue(part.Uri, out var existing))
         {
             Debug.Assert(existing.Part == part);
             return existing;
         }
 
-        _parts ??= [];
+        parts ??= [];
 
         var newItem = new PackagePart(this, part);
-        _parts[part.Uri] = newItem;
+        parts[part.Uri] = newItem;
         return newItem;
     }
 
     protected void UpdateCachedItems()
     {
-        if (_parts is null)
+        if (parts is null)
         {
             return;
         }
 
         // A copy, because .NET Framework can't remove items while enumerating
-        foreach (var (uri, part) in _parts.ToList())
+        foreach (var (uri, part) in parts.ToList())
         {
             if (Package.PartExists(uri))
             {
@@ -50,7 +50,7 @@ abstract class PackageFeatureBase : IPackage, IPackageFeature, IRelationshipFilt
             }
             else
             {
-                _parts.Remove(uri);
+                parts.Remove(uri);
             }
         }
     }
@@ -77,7 +77,7 @@ abstract class PackageFeatureBase : IPackage, IPackageFeature, IRelationshipFilt
 
     public void DeletePart(Uri uri)
     {
-        _parts?.Remove(uri);
+        parts?.Remove(uri);
         Package.DeletePart(uri);
     }
 
@@ -99,7 +99,7 @@ abstract class PackageFeatureBase : IPackage, IPackageFeature, IRelationshipFilt
         }
     }
 
-    IRelationshipCollection IPackage.Relationships => _relationships ??= new PackageRelationshipCollection(this);
+    IRelationshipCollection IPackage.Relationships => relationships ??= new PackageRelationshipCollection(this);
 
 #if NETFRAMEWORK
     static bool GetSupportsMalformedUri()
@@ -109,10 +109,10 @@ abstract class PackageFeatureBase : IPackage, IPackageFeature, IRelationshipFilt
     public virtual void Reload(FileMode? mode = null, FileAccess? access = null)
         => throw new NotSupportedException();
 
-    internal void RunFilter(PackageRelationshipBuilder relationship) => _relationshipFilter?.Invoke(relationship);
+    internal void RunFilter(PackageRelationshipBuilder relationship) => relationshipFilter?.Invoke(relationship);
 
     void IRelationshipFilterFeature.AddFilter(Action<PackageRelationshipBuilder> action)
-        => _relationshipFilter += action;
+        => relationshipFilter += action;
 
     protected virtual void Register(IFeatureCollection features)
     {
@@ -158,24 +158,24 @@ abstract class PackageFeatureBase : IPackage, IPackageFeature, IRelationshipFilt
 
     sealed class PackagePart : IPackagePart
     {
-        readonly PartRelationshipCollection _relationships;
+        readonly PartRelationshipCollection relationships;
 
         public PackagePart(PackageFeatureBase package, System.IO.Packaging.PackagePart part)
         {
-            _relationships = new(package, part.Uri);
+            relationships = new(package, part.Uri);
 
             Part = part;
         }
 
         public System.IO.Packaging.PackagePart Part { get; set; }
 
-        IPackage IPackagePart.Package => _relationships.Feature;
+        IPackage IPackagePart.Package => relationships.Feature;
 
         public Uri Uri => Part.Uri;
 
         public string ContentType => Part.ContentType;
 
-        public IRelationshipCollection Relationships => _relationships;
+        public IRelationshipCollection Relationships => relationships;
 
         public Stream GetStream(FileMode open, FileAccess write)
             => Part.GetStream(open, write);
@@ -228,7 +228,7 @@ abstract class PackageFeatureBase : IPackage, IPackageFeature, IRelationshipFilt
 
     abstract class RelationshipCollection : IRelationshipCollection
     {
-        Dictionary<string, PackageRelationshipBuilder>? _relationships;
+        Dictionary<string, PackageRelationshipBuilder>? relationships;
 
         public RelationshipCollection(PackageFeatureBase feature) => Feature = feature;
 
@@ -238,16 +238,16 @@ abstract class PackageFeatureBase : IPackage, IPackageFeature, IRelationshipFilt
             {
                 Load();
 
-                return _relationships;
+                return relationships;
             }
         }
 
-        [MemberNotNull(nameof(_relationships))]
+        [MemberNotNull(nameof(relationships))]
         void Load()
         {
-            if (_relationships is null)
+            if (relationships is null)
             {
-                _relationships = [];
+                relationships = [];
 
                 foreach (var relationship in GetRelationships())
                 {
@@ -256,7 +256,7 @@ abstract class PackageFeatureBase : IPackage, IPackageFeature, IRelationshipFilt
 
                     if (!wrapped.IsRemoved)
                     {
-                        _relationships.Add(wrapped.Id, wrapped);
+                        relationships.Add(wrapped.Id, wrapped);
                     }
                 }
             }

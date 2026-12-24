@@ -7,158 +7,157 @@ using NSubstitute;
 using OfficeOpenXml.Features;
 using OfficeOpenXml.Packaging;
 
-namespace OfficeOpenXml.Framework.Tests
+namespace OfficeOpenXml.Framework.Tests;
+
+public class OpenXmlPartTests
 {
-    public class OpenXmlPartTests
+    [Test]
+    public async Task ExtensionTest()
     {
-        [Test]
-        public async Task ExtensionTest()
+        // Arrange
+        const string ContentType = "test/mimetype";
+        const string TargetExt = ".jpg";
+        const string FilePath = "/some/path.jpg";
+
+        using var stream = new MemoryStream();
+
+        var package = Substitute.ForPartsOf<OpenXmlPackage>();
+        package.WithStorage(stream, PackageOpenMode.Create);
+
+        var features = new FeatureCollection();
+        var part = Substitute.ForPartsOf<OpenXmlPart>();
+        part.Features.Returns(features);
+        var targetFeature = Substitute.For<ITargetFeature>();
+        var partExtensionFeature = Substitute.For<IPartExtensionFeature>();
+        var partUriFeature = Substitute.For<IPartUriFeature>();
+        var contentTypeFeature = Substitute.For<IContentTypeFeature>();
+        var expectedUri = new Uri(FilePath, UriKind.Relative);
+        partUriFeature.CreatePartUri(ContentType, OpenXmlPackage.Uri, string.Empty, string.Empty, TargetExt).Returns(expectedUri);
+
+        features.Set(partUriFeature);
+        features.Set(partExtensionFeature);
+        features.Set(targetFeature);
+        features.Set(contentTypeFeature);
+
+        // Act
+        part.CreateInternal(package, null, ContentType, TargetExt);
+
+        // Assert
+        await Assert.That(part.Uri.ToString()).IsEqualTo(FilePath);
+    }
+
+    [Test]
+    public async Task ExtensionTestKnownContentType()
+    {
+        // Arrange
+        const string ContentType = "image/jpeg";
+        const string TargetExt = ".foo";
+        const string ExpectedExt = ".bar";
+        const string FilePath = "/some/path.bar";
+
+        using var stream = new MemoryStream();
+
+        var package = Substitute.ForPartsOf<OpenXmlPackage>();
+        package.WithStorage(stream, PackageOpenMode.Create);
+
+        var features = new FeatureCollection();
+        var part = Substitute.ForPartsOf<OpenXmlPart>();
+        part.Features.Returns(features);
+        var targetFeature = Substitute.For<ITargetFeature>();
+        var partExtensionFeature = Substitute.For<IPartExtensionFeature>();
+        var partUriFeature = Substitute.For<IPartUriFeature>();
+        var contentTypeFeature = Substitute.For<IContentTypeFeature>();
+        var expectedUri = new Uri(FilePath, UriKind.Relative);
+
+        partExtensionFeature.TryGetExtension(ContentType, out var expectedExt).Returns(callInfo =>
         {
-            // Arrange
-            const string ContentType = "test/mimetype";
-            const string TargetExt = ".jpg";
-            const string FilePath = "/some/path.jpg";
+            callInfo[1] = ExpectedExt;
+            return true;
+        });
 
-            using var stream = new MemoryStream();
+        partUriFeature.CreatePartUri(ContentType, OpenXmlPackage.Uri, string.Empty, string.Empty, ExpectedExt).Returns(expectedUri);
 
-            var package = Substitute.ForPartsOf<OpenXmlPackage>();
-            package.WithStorage(stream, PackageOpenMode.Create);
+        features.Set(partUriFeature);
+        features.Set(partExtensionFeature);
+        features.Set(targetFeature);
+        features.Set(contentTypeFeature);
 
-            var features = new FeatureCollection();
-            var part = Substitute.ForPartsOf<OpenXmlPart>();
-            part.Features.Returns(features);
-            var targetFeature = Substitute.For<ITargetFeature>();
-            var partExtensionFeature = Substitute.For<IPartExtensionFeature>();
-            var partUriFeature = Substitute.For<IPartUriFeature>();
-            var contentTypeFeature = Substitute.For<IContentTypeFeature>();
-            var expectedUri = new Uri(FilePath, UriKind.Relative);
-            partUriFeature.CreatePartUri(ContentType, OpenXmlPackage.Uri, string.Empty, string.Empty, TargetExt).Returns(expectedUri);
+        // Act
+        part.CreateInternal(package, null, ContentType, TargetExt);
 
-            features.Set(partUriFeature);
-            features.Set(partExtensionFeature);
-            features.Set(targetFeature);
-            features.Set(contentTypeFeature);
+        // Assert
+        await Assert.That(part.Uri.ToString()).IsEqualTo(FilePath);
+    }
 
-            // Act
-            part.CreateInternal(package, null, ContentType, TargetExt);
+    [Test]
+    public async Task ExtensionTestUndefinedExtension()
+    {
+        // Arrange
+        const string ContentType = "test/mimetype";
+        const string FilePath = "/some/path.jpg";
 
-            // Assert
-            await Assert.That(part.Uri.ToString()).IsEqualTo(FilePath);
-        }
+        using var stream = new MemoryStream();
 
-        [Test]
-        public async Task ExtensionTestKnownContentType()
-        {
-            // Arrange
-            const string ContentType = "image/jpeg";
-            const string TargetExt = ".foo";
-            const string ExpectedExt = ".bar";
-            const string FilePath = "/some/path.bar";
+        var package = Substitute.ForPartsOf<OpenXmlPackage>();
+        package.WithStorage(stream, PackageOpenMode.Create);
 
-            using var stream = new MemoryStream();
+        var features = new FeatureCollection();
+        var part = Substitute.ForPartsOf<OpenXmlPart>();
+        part.Features.Returns(features);
+        var targetFeature = Substitute.For<ITargetFeature>();
+        var partExtensionFeature = Substitute.For<IPartExtensionFeature>();
+        var partUriFeature = Substitute.For<IPartUriFeature>();
+        var contentTypeFeature = Substitute.For<IContentTypeFeature>();
+        var expectedUri = new Uri(FilePath, UriKind.Relative);
 
-            var package = Substitute.ForPartsOf<OpenXmlPackage>();
-            package.WithStorage(stream, PackageOpenMode.Create);
+        partUriFeature.CreatePartUri(ContentType, OpenXmlPackage.Uri, string.Empty, string.Empty, string.Empty).Returns(expectedUri);
 
-            var features = new FeatureCollection();
-            var part = Substitute.ForPartsOf<OpenXmlPart>();
-            part.Features.Returns(features);
-            var targetFeature = Substitute.For<ITargetFeature>();
-            var partExtensionFeature = Substitute.For<IPartExtensionFeature>();
-            var partUriFeature = Substitute.For<IPartUriFeature>();
-            var contentTypeFeature = Substitute.For<IContentTypeFeature>();
-            var expectedUri = new Uri(FilePath, UriKind.Relative);
+        features.Set(partUriFeature);
+        features.Set(partExtensionFeature);
+        features.Set(targetFeature);
+        features.Set(contentTypeFeature);
 
-            partExtensionFeature.TryGetExtension(ContentType, out var expectedExt).Returns(callInfo =>
-            {
-                callInfo[1] = ExpectedExt;
-                return true;
-            });
+        // Act
+        part.CreateInternal(package, null, ContentType, string.Empty);
 
-            partUriFeature.CreatePartUri(ContentType, OpenXmlPackage.Uri, string.Empty, string.Empty, ExpectedExt).Returns(expectedUri);
+        // Assert
+        await Assert.That(part.Uri.ToString()).IsEqualTo(FilePath);
+    }
 
-            features.Set(partUriFeature);
-            features.Set(partExtensionFeature);
-            features.Set(targetFeature);
-            features.Set(contentTypeFeature);
+    [Test]
+    public async Task ExtensionTestFixedContentType()
+    {
+        // Arrange
+        const string ContentType = "test/mimetype";
+        const string TargetExt = ".jpg";
+        const string FilePath = "/some/path.jpg";
 
-            // Act
-            part.CreateInternal(package, null, ContentType, TargetExt);
+        using var stream = new MemoryStream();
 
-            // Assert
-            await Assert.That(part.Uri.ToString()).IsEqualTo(FilePath);
-        }
+        var package = Substitute.ForPartsOf<OpenXmlPackage>();
+        package.WithStorage(stream, PackageOpenMode.Create);
 
-        [Test]
-        public async Task ExtensionTestUndefinedExtension()
-        {
-            // Arrange
-            const string ContentType = "test/mimetype";
-            const string FilePath = "/some/path.jpg";
+        var features = new FeatureCollection();
+        var part = Substitute.ForPartsOf<OpenXmlPart>();
+        part.Features.Returns(features);
+        var targetFeature = Substitute.For<ITargetFeature>();
+        var partExtensionFeature = Substitute.For<IPartExtensionFeature>();
+        var partUriFeature = Substitute.For<IPartUriFeature>();
+        var contentTypeFeature = Substitute.For<IContentTypeFeature>();
+        var expectedUri = new Uri(FilePath, UriKind.Relative);
 
-            using var stream = new MemoryStream();
+        contentTypeFeature.IsConstant.Returns(true);
+        partUriFeature.CreatePartUri(ContentType, OpenXmlPackage.Uri, string.Empty, string.Empty, string.Empty).Returns(expectedUri);
 
-            var package = Substitute.ForPartsOf<OpenXmlPackage>();
-            package.WithStorage(stream, PackageOpenMode.Create);
+        features.Set(partUriFeature);
+        features.Set(partExtensionFeature);
+        features.Set(targetFeature);
+        features.Set(contentTypeFeature);
 
-            var features = new FeatureCollection();
-            var part = Substitute.ForPartsOf<OpenXmlPart>();
-            part.Features.Returns(features);
-            var targetFeature = Substitute.For<ITargetFeature>();
-            var partExtensionFeature = Substitute.For<IPartExtensionFeature>();
-            var partUriFeature = Substitute.For<IPartUriFeature>();
-            var contentTypeFeature = Substitute.For<IContentTypeFeature>();
-            var expectedUri = new Uri(FilePath, UriKind.Relative);
+        // Act
+        part.CreateInternal(package, null, ContentType, TargetExt);
 
-            partUriFeature.CreatePartUri(ContentType, OpenXmlPackage.Uri, string.Empty, string.Empty, string.Empty).Returns(expectedUri);
-
-            features.Set(partUriFeature);
-            features.Set(partExtensionFeature);
-            features.Set(targetFeature);
-            features.Set(contentTypeFeature);
-
-            // Act
-            part.CreateInternal(package, null, ContentType, string.Empty);
-
-            // Assert
-            await Assert.That(part.Uri.ToString()).IsEqualTo(FilePath);
-        }
-
-        [Test]
-        public async Task ExtensionTestFixedContentType()
-        {
-            // Arrange
-            const string ContentType = "test/mimetype";
-            const string TargetExt = ".jpg";
-            const string FilePath = "/some/path.jpg";
-
-            using var stream = new MemoryStream();
-
-            var package = Substitute.ForPartsOf<OpenXmlPackage>();
-            package.WithStorage(stream, PackageOpenMode.Create);
-
-            var features = new FeatureCollection();
-            var part = Substitute.ForPartsOf<OpenXmlPart>();
-            part.Features.Returns(features);
-            var targetFeature = Substitute.For<ITargetFeature>();
-            var partExtensionFeature = Substitute.For<IPartExtensionFeature>();
-            var partUriFeature = Substitute.For<IPartUriFeature>();
-            var contentTypeFeature = Substitute.For<IContentTypeFeature>();
-            var expectedUri = new Uri(FilePath, UriKind.Relative);
-
-            contentTypeFeature.IsConstant.Returns(true);
-            partUriFeature.CreatePartUri(ContentType, OpenXmlPackage.Uri, string.Empty, string.Empty, string.Empty).Returns(expectedUri);
-
-            features.Set(partUriFeature);
-            features.Set(partExtensionFeature);
-            features.Set(targetFeature);
-            features.Set(contentTypeFeature);
-
-            // Act
-            part.CreateInternal(package, null, ContentType, TargetExt);
-
-            // Assert
-            await Assert.That(part.Uri.ToString()).IsEqualTo(FilePath);
-        }
+        // Assert
+        await Assert.That(part.Uri.ToString()).IsEqualTo(FilePath);
     }
 }

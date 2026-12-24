@@ -8,7 +8,7 @@ using OfficeOpenXml;
 /// </summary>
 class ValidationSettings
 {
-    const int _defaultMaxNumberOfErrorsReturned = 1000;
+    const int defaultMaxNumberOfErrorsReturned = 1000;
 
     /// <summary>
     /// Initializes a new instance of the ValidationSettings.
@@ -19,7 +19,7 @@ class ValidationSettings
         fileFormat.ThrowExceptionIfFileFormatNotSupported(nameof(fileFormat));
 
         FileFormat = fileFormat;
-        MaxNumberOfErrors = _defaultMaxNumberOfErrorsReturned;
+        MaxNumberOfErrors = defaultMaxNumberOfErrorsReturned;
     }
 
     /// <summary>

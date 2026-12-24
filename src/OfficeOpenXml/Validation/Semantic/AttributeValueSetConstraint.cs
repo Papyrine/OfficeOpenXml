@@ -9,18 +9,18 @@ using OfficeOpenXml.Validation;
 /// </summary>
 class AttributeValueSetConstraint : SemanticConstraint
 {
-    readonly OpenXmlQualifiedName _attribute;
-    readonly bool _isValidValueSet; // "true" means attribute value must in range. And the meaning of "false" is opposite.
-    readonly string[] _valueSet;
+    readonly OpenXmlQualifiedName attribute;
+    readonly bool isValidValueSet; // "true" means attribute value must in range. And the meaning of "false" is opposite.
+    readonly string[] valueSet;
 
     public AttributeValueSetConstraint(OpenXmlQualifiedName attribute, bool isValid, string[] valueSet)
         : base(SemanticValidationLevel.Element)
     {
         Debug.Assert(valueSet.Length > 0);
 
-        _attribute = attribute;
-        _isValidValueSet = isValid;
-        _valueSet = valueSet;
+        this.attribute = attribute;
+        isValidValueSet = isValid;
+        this.valueSet = valueSet;
     }
 
     public override ValidationErrorInfo? ValidateCore(ValidationContext context)
@@ -32,7 +32,7 @@ class AttributeValueSetConstraint : SemanticConstraint
             return null;
         }
 
-        if (!TryFindAttribute(element, _attribute, out var attribute))
+        if (!TryFindAttribute(element, this.attribute, out var attribute))
         {
             return null;
         }
@@ -45,7 +45,7 @@ class AttributeValueSetConstraint : SemanticConstraint
 
         var valueSetContains = false;
 
-        foreach (var value in _valueSet)
+        foreach (var value in valueSet)
         {
             if (AttributeValueEquals(attribute.Value, value, false))
             {
@@ -53,7 +53,7 @@ class AttributeValueSetConstraint : SemanticConstraint
             }
         }
 
-        if (!_isValidValueSet ^ valueSetContains)
+        if (!isValidValueSet ^ valueSetContains)
         {
             return null;
         }
@@ -64,7 +64,7 @@ class AttributeValueSetConstraint : SemanticConstraint
             attribute.Value,
             ValidationResources.Sch_EnumerationConstraintFailed);
 
-        return new ValidationErrorInfo
+        return new()
         {
             Id = "Sem_AttributeValueDataTypeDetailed",
             ErrorType = ValidationErrorType.Schema,

@@ -179,7 +179,7 @@ public class PackageUriHandlingTests
 
     record RelationshipInfo(string Target, TargetMode Mode, string Relationship, string Id)
     {
-        public Uri TargetUri => new Uri(Target, UriKind.RelativeOrAbsolute);
+        public Uri TargetUri => new(Target, UriKind.RelativeOrAbsolute);
     }
 
     static IFeatureCollection AddPackage(IFeatureCollection features, bool isReadOnly)
@@ -236,11 +236,11 @@ public class PackageUriHandlingTests
 
     sealed class DisposableFeature : IDisposableFeature, IDisposable
     {
-        Action? _dispose;
+        Action? dispose;
 
-        void IDisposable.Dispose() => _dispose?.Invoke();
+        void IDisposable.Dispose() => dispose?.Invoke();
 
         void IDisposableFeature.Register(Action disposable)
-            => _dispose = disposable + _dispose;
+            => dispose = disposable + dispose;
     }
 }

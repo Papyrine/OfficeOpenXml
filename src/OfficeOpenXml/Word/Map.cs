@@ -655,5 +655,5 @@ static class Map
 
     static ArgumentOutOfRangeException Unmapped<T>(T value)
         where T : struct, Enum =>
-        new ArgumentOutOfRangeException(nameof(value), value, $"Unmapped {typeof(T).Name}.");
+        new(nameof(value), value, $"Unmapped {typeof(T).Name}.");
 }

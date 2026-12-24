@@ -7,7 +7,7 @@ readonly struct ElementMetadataState
 
     public ElementMetadataState(IElementMetadata metadata)
     {
-        Attributes = new AttributeCollection(metadata.Attributes);
+        Attributes = new(metadata.Attributes);
         Metadata = metadata;
     }
 

@@ -13,7 +13,7 @@ using OfficeOpenXml;
 [DebuggerDisplay("NamespaceValue={NamespaceValue}")]
 class AnyParticle : ParticleConstraint
 {
-    readonly IParticleValidator _particleValidator;
+    readonly IParticleValidator particleValidator;
 
     /// <summary>
     /// Initializes a new instance of the AnyParticle.
@@ -22,7 +22,7 @@ class AnyParticle : ParticleConstraint
         : base(ParticleType.Any, minOccurs, maxOccurs, version)
     {
         NamespaceValue = xsdAnyValue;
-        _particleValidator = new AnyParticleValidator(this);
+        particleValidator = new AnyParticleValidator(this);
     }
 
     internal AnyParticle(int minOccurs, int maxOccurs, FileFormatVersions version = FileFormatVersions.Office2007)
@@ -36,5 +36,5 @@ class AnyParticle : ParticleConstraint
     public XsdAny NamespaceValue { get; }
 
     /// <inheritdoc/>
-    internal override IParticleValidator ParticleValidator => _particleValidator;
+    internal override IParticleValidator ParticleValidator => particleValidator;
 }

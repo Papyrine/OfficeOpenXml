@@ -5,7 +5,7 @@ using OfficeOpenXml.Generator.Schematron;
 
 class SchematronDataParser
 {
-    readonly Dictionary<string, Func<SchematronEntry, SyntaxTree, IEnumerable<ISchematron>>> _lookup = new()
+    readonly Dictionary<string, Func<SchematronEntry, SyntaxTree, IEnumerable<ISchematron>>> lookup = new()
     {
         { "1.1", Schematron1_1.Parse },
         { "1.2", Schematron1_2.Parse },
@@ -34,6 +34,6 @@ class SchematronDataParser
         var tree = SyntaxAnalysor.Analysis(schematron.Test);
         var category = CategoryIdentifier.Identify(tree);
 
-        return _lookup[category](schematron, tree).ToArray();
+        return lookup[category](schematron, tree).ToArray();
     }
 }

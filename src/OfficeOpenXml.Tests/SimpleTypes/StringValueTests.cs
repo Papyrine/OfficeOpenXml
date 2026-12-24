@@ -1,23 +1,22 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-namespace OfficeOpenXml.Tests.SimpleTypes
+namespace OfficeOpenXml.Tests.SimpleTypes;
+
+[InheritsTests]
+public class StringValueTests : OpenXmlComparableSimpleReferenceTests<string>
 {
-    [InheritsTests]
-    public class StringValueTests : OpenXmlComparableSimpleReferenceTests<string>
+    const string SmallString = "abcdef";
+    const string LargeString = "uvwxyz";
+
+    public StringValueTests()
     {
-        const string SmallString = "abcdef";
-        const string LargeString = "uvwxyz";
+        SmallValue1 = new StringValue(SmallString);
+        SmallValue2 = new StringValue(SmallString);
 
-        public StringValueTests()
-        {
-            SmallValue1 = new StringValue(SmallString);
-            SmallValue2 = new StringValue(SmallString);
+        NullValue1 = new StringValue();
+        NullValue2 = new StringValue();
 
-            NullValue1 = new StringValue();
-            NullValue2 = new StringValue();
-
-            LargeValue = new StringValue(LargeString);
-        }
+        LargeValue = new StringValue(LargeString);
     }
 }

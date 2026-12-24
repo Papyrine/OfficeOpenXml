@@ -5,9 +5,9 @@ namespace OfficeOpenXml.Generator.Models;
 
 public class Particle
 {
-    static readonly IEnumerable<ParticleVersion> _defaultOccurs =
+    static readonly IEnumerable<ParticleVersion> defaultOccurs =
     [
-        new ParticleVersion
+        new()
         {
             Max = 1,
             Min = 1
@@ -22,7 +22,7 @@ public class Particle
 
     public string Namespace { get; set; } = null!;
 
-    public IEnumerable<ParticleVersion> Occurs { get; set; } = _defaultOccurs;
+    public IEnumerable<ParticleVersion> Occurs { get; set; } = defaultOccurs;
 
     public OfficeVersion InitialVersion { get; set; }
 

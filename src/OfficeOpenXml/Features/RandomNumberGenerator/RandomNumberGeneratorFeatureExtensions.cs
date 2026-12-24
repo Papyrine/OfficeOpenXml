@@ -4,36 +4,35 @@
 using System.Security.Cryptography;
 using OfficeOpenXml.Packaging;
 
-namespace OfficeOpenXml.Features
+namespace OfficeOpenXml.Features;
+
+/// <summary>
+/// Extensions to add a random number generator to a feature set.
+/// </summary>
+public static class RandomNumberGeneratorFeatureExtensions
 {
     /// <summary>
-    /// Extensions to add a random number generator to a feature set.
+    /// Add a random number generator to the package.
     /// </summary>
-    public static class RandomNumberGeneratorFeatureExtensions
+    [System.Diagnostics.CodeAnalysis.SuppressMessage("Reliability", "CA2000:Dispose objects before losing scope", Justification = "Registered for disposable on package")]
+    public static void AddRandomNumberGeneratorFeature(this OpenXmlPackage package)
     {
-        /// <summary>
-        /// Add a random number generator to the package.
-        /// </summary>
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Reliability", "CA2000:Dispose objects before losing scope", Justification = "Registered for disposable on package")]
-        public static void AddRandomNumberGeneratorFeature(this OpenXmlPackage package)
+        ArgumentNullException.ThrowIfNull(package);
+
+        if (package.Features.Get<IRandomNumberGeneratorFeature>() is null)
         {
-            ArgumentNullException.ThrowIfNull(package);
-
-            if (package.Features.Get<IRandomNumberGeneratorFeature>() is null)
-            {
-                var feature = new RandomNumberGeneratorFeature();
-                package.Features.GetRequired<IDisposableFeature>().Register(feature);
-                package.Features.Set<IRandomNumberGeneratorFeature>(feature);
-            }
+            var feature = new RandomNumberGeneratorFeature();
+            package.Features.GetRequired<IDisposableFeature>().Register(feature);
+            package.Features.Set<IRandomNumberGeneratorFeature>(feature);
         }
+    }
 
-        sealed class RandomNumberGeneratorFeature : IRandomNumberGeneratorFeature, IDisposable
-        {
-            readonly RandomNumberGenerator _generator = RandomNumberGenerator.Create();
+    sealed class RandomNumberGeneratorFeature : IRandomNumberGeneratorFeature, IDisposable
+    {
+        readonly RandomNumberGenerator generator = RandomNumberGenerator.Create();
 
-            public void Dispose() => _generator.Dispose();
+        public void Dispose() => generator.Dispose();
 
-            public void GetBytes(byte[] bytes) => _generator.GetBytes(bytes);
-        }
+        public void GetBytes(byte[] bytes) => generator.GetBytes(bytes);
     }
 }

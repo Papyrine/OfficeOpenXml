@@ -130,7 +130,7 @@ public static class GeneratorExtensions
                 .Where(args => args != default);
 
     // Some parts serve in multiple places and end up getting pulled in here unintentionally
-    static readonly Dictionary<string, HashSet<string>> _invalidParts = new Dictionary<string, HashSet<string>>
+    static readonly Dictionary<string, HashSet<string>> invalidParts = new()
     {
         {
             "PresentationDocument", new()
@@ -167,7 +167,7 @@ public static class GeneratorExtensions
         var result = ImmutableArray.CreateBuilder<Part>();
         var dict = o.DataSource.Parts.ToDictionary(p => p.Name);
 
-        var invalid = _invalidParts[doc.Name];
+        var invalid = invalidParts[doc.Name];
         var seen = new HashSet<string>();
         var queue = new Queue<Part>();
         queue.Enqueue(doc);

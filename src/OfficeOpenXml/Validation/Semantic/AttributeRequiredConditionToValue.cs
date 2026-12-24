@@ -8,16 +8,16 @@ using OfficeOpenXml.Validation;
 /// </summary>
 class AttributeRequiredConditionToValue : SemanticConstraint
 {
-    readonly string _value;
-    readonly OpenXmlQualifiedName _requiredAttribute;
-    readonly OpenXmlQualifiedName _conditionAttribute;
+    readonly string value;
+    readonly OpenXmlQualifiedName requiredAttribute;
+    readonly OpenXmlQualifiedName conditionAttribute;
 
     public AttributeRequiredConditionToValue(OpenXmlQualifiedName requiredAttribute, OpenXmlQualifiedName conditionAttribute, string value)
         : base(SemanticValidationLevel.Element)
     {
-        _requiredAttribute = requiredAttribute;
-        _conditionAttribute = conditionAttribute;
-        _value = value;
+        this.requiredAttribute = requiredAttribute;
+        this.conditionAttribute = conditionAttribute;
+        this.value = value;
     }
 
     public override ValidationErrorInfo? ValidateCore(ValidationContext context)
@@ -29,7 +29,7 @@ class AttributeRequiredConditionToValue : SemanticConstraint
             return null;
         }
 
-        if (!TryFindAttribute(element, _requiredAttribute, out var requiredAttribute))
+        if (!TryFindAttribute(element, this.requiredAttribute, out var requiredAttribute))
         {
             return null;
         }
@@ -39,7 +39,7 @@ class AttributeRequiredConditionToValue : SemanticConstraint
             return null;
         }
 
-        if (!TryFindAttribute(element, _conditionAttribute, out var conditionAttribute))
+        if (!TryFindAttribute(element, this.conditionAttribute, out var conditionAttribute))
         {
             return null;
         }
@@ -49,9 +49,9 @@ class AttributeRequiredConditionToValue : SemanticConstraint
             return null;
         }
 
-        if (AttributeValueEquals(conditionAttribute.Value, _value, false))
+        if (AttributeValueEquals(conditionAttribute.Value, value, false))
         {
-            return new ValidationErrorInfo
+            return new()
             {
                 Id = "Sem_AttributeRequiredConditionToValue",
                 ErrorType = ValidationErrorType.Semantic,
@@ -60,7 +60,7 @@ class AttributeRequiredConditionToValue : SemanticConstraint
                     ValidationResources.Sem_AttributeRequiredConditionToValue,
                     requiredAttribute.Property.QName,
                     conditionAttribute.Property.QName,
-                    _value),
+                    value),
             };
         }
 

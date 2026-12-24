@@ -4,60 +4,59 @@
 using OfficeOpenXml.Spreadsheet;
 using OfficeOpenXml.Validation;
 
-namespace OfficeOpenXml.Tests
+namespace OfficeOpenXml.Tests;
+
+/// <summary>
+/// SemanticValidationTest
+/// </summary>
+public class SemanticValidationTest
 {
-    /// <summary>
-    /// SemanticValidationTest
-    /// </summary>
-    public class SemanticValidationTest
+    static bool ErrorShowsUp(IEnumerable<ValidationErrorInfo> errors, string errorDescription)
     {
-        static bool ErrorShowsUp(IEnumerable<ValidationErrorInfo> errors, string errorDescription)
+        var errShowsUp = false;
+        foreach (var error in errors)
         {
-            var errShowsUp = false;
-            foreach (var error in errors)
+            if (error.Description == "Attribute 'totalsRowLabel' should be absent when the value of attribute 'totalsRowFunction' is 'custom'.")
             {
-                if (error.Description == "Attribute 'totalsRowLabel' should be absent when the value of attribute 'totalsRowFunction' is 'custom'.")
-                {
-                    errShowsUp = true;
-                    break;
-                }
+                errShowsUp = true;
+                break;
             }
-
-            return errShowsUp;
         }
 
-        /// <summary>
-        /// Category1_14Test.
-        /// </summary>
-        [Test]
-        public async Task Category1_14Test()
-        {
-            var o12Validator = new OpenXmlValidator(FileFormatVersions.Office2007);
-            var o14Validator = new OpenXmlValidator(FileFormatVersions.Office2010);
+        return errShowsUp;
+    }
 
-            var column = new TableColumn();
+    /// <summary>
+    /// Category1_14Test.
+    /// </summary>
+    [Test]
+    public async Task Category1_14Test()
+    {
+        var o12Validator = new OpenXmlValidator(FileFormatVersions.Office2007);
+        var o14Validator = new OpenXmlValidator(FileFormatVersions.Office2010);
 
-            column.TotalsRowFunction = TotalsRowFunctionValues.Custom;
-            await Assert.That(ErrorShowsUp(o12Validator.Validate(column), "Attribute 'totalsRowLabel' should be absent when the value of attribute 'totalsRowFunction' is 'custom'.")).IsFalse();
-            await Assert.That(ErrorShowsUp(o14Validator.Validate(column), "Attribute 'totalsRowLabel' should be absent when the value of attribute 'totalsRowFunction' is 'custom'.")).IsFalse();
+        var column = new TableColumn();
 
-            column.TotalsRowLabel = "somevalue";
-            await Assert.That(ErrorShowsUp(o12Validator.Validate(column), "Attribute 'totalsRowLabel' should be absent when the value of attribute 'totalsRowFunction' is 'custom'.")).IsTrue();
-            await Assert.That(ErrorShowsUp(o14Validator.Validate(column), "Attribute 'totalsRowLabel' should be absent when the value of attribute 'totalsRowFunction' is 'custom'.")).IsTrue();
-        }
+        column.TotalsRowFunction = TotalsRowFunctionValues.Custom;
+        await Assert.That(ErrorShowsUp(o12Validator.Validate(column), "Attribute 'totalsRowLabel' should be absent when the value of attribute 'totalsRowFunction' is 'custom'.")).IsFalse();
+        await Assert.That(ErrorShowsUp(o14Validator.Validate(column), "Attribute 'totalsRowLabel' should be absent when the value of attribute 'totalsRowFunction' is 'custom'.")).IsFalse();
 
-        /// <summary>
-        /// UT4Bug683087.
-        /// </summary>
-        [Test]
-        public async Task UT4Bug683087()
-        {
-            var sf = new ServerFormat();
-            sf.Culture = "test";
-            sf.Format = "test";
-            var errors = new OpenXmlValidator(FileFormatVersions.Office2010).Validate(sf);
+        column.TotalsRowLabel = "somevalue";
+        await Assert.That(ErrorShowsUp(o12Validator.Validate(column), "Attribute 'totalsRowLabel' should be absent when the value of attribute 'totalsRowFunction' is 'custom'.")).IsTrue();
+        await Assert.That(ErrorShowsUp(o14Validator.Validate(column), "Attribute 'totalsRowLabel' should be absent when the value of attribute 'totalsRowFunction' is 'custom'.")).IsTrue();
+    }
 
-            await Assert.That(errors).HasSingleItem();
-        }
+    /// <summary>
+    /// UT4Bug683087.
+    /// </summary>
+    [Test]
+    public async Task UT4Bug683087()
+    {
+        var sf = new ServerFormat();
+        sf.Culture = "test";
+        sf.Format = "test";
+        var errors = new OpenXmlValidator(FileFormatVersions.Office2010).Validate(sf);
+
+        await Assert.That(errors).HasSingleItem();
     }
 }
