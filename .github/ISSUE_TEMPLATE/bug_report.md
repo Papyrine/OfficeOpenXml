@@ -1,40 +1,36 @@
 ---
-name: Bug report
-about: Create a report to help us improve
-title: Bug with Open XML SDK
-labels: ''
-assignees: ''
-
+name: Bug fix
+about: Create a bug fix to help us improve
 ---
 
-**Describe the bug**
-A clear and concise description of what the bug is.
+Do not report security vulnerabilities in an issue. Follow the repository's security policy instead, on its **Security** tab.
 
-**Screenshots**
-If applicable, add screenshots to help explain your problem.
+Note: New issues raised, where it is clear the submitter has not read the issue template, are likely to be closed with "please read the issue template". Please don't take offense at this. It is simply a time management decision. If someone raises an issue, and can't be bothered to spend the time to read the issue template, then the project maintainers should not be expected to spend the time to read the submitted issue. Often too much time is spent going back and forth in issue comments asking for information that is outlined in the issue template.
 
-**To Reproduce**
-// Please add a self-contained, minimum viable repro of the issue.
-// If you require external resources, please provide a gist or GitHub repro
-// An Xunit style test is preferred, but a console application would work too.
+#### Preamble
 
-Steps to reproduce the behavior:
-1. Go to '...'
-2. Click on '....'
-3. Scroll down to '....'
-4. See error
+General questions may be better placed [StackOveflow](https://stackoverflow.com/).
 
-**Observed behavior**
+Where relevant, ensure you are using the current stable versions on your development stack. For example:
+
+ * Visual Studio
+ * [.NET SDK or .NET Core SDK](https://www.microsoft.com/net/download)
+ * Any related NuGet packages
+
+Any code or stack traces must be properly formatted with [GitHub markdown](https://guides.github.com/features/mastering-markdown/).
+
+#### Describe the bug
+
+A clear and concise description of what the bug is. Include any relevant version information.
+
 A clear and concise description of what you expected to happen.
 
-**Expected behavior**
-A clear and concise description of what you expected to happen.
-
-**Desktop (please complete the following information):**
- - OS: [e.g. Windows]
- - Office version [e.g. 16.0.15427.20178]
- - .NET Target: (e.g. .NET Framework, .NET Core, UWP, Xamarin...)
- - OfficeOpenXml Version: (e.g. 1.0.0)
-
-**Additional context**
 Add any other context about the problem here.
+
+#### Minimal Repro
+
+Ensure you have replicated the bug in a minimal solution with the fewest moving parts. Often this will help point to the true cause of the problem. Upload this repro as part of the issue, preferably a public GitHub repository or a downloadable zip. The repro will allow the maintainers of this project to smoke test the any fix.
+
+#### Submit a PR that fixes the bug
+
+Submit a [Pull Request (PR)](https://help.github.com/articles/about-pull-requests/) that fixes the bug. Include in this PR a test that verifies the fix. If you were not able to fix the bug, a PR that illustrates your partial progress will suffice.
