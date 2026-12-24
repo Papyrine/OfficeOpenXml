@@ -1364,7 +1364,7 @@ namespace DocumentFormat.OpenXml.Packaging
 
         // Updates of existing dictionary keys during enumeration are only allowed after net 5.0.
         // Before that we need a temporary dictionary to store the updated values for the keys.
-#if NET5_0_OR_GREATER
+#if NET
         private void UpdateDataParts(Dictionary<DataPart, DataPart?> dataPartsDictionary)
         {
             foreach (var (key, value) in dataPartsDictionary)

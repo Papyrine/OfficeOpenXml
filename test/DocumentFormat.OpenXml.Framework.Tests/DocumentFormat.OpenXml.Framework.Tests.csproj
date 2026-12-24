@@ -18,7 +18,7 @@
 
   <ItemGroup>
     <PackageReference Include="Microsoft.Bcl.Memory" />
-    <PackageReference Condition=" '$(SupportsNetStandard)' == 'true' " Include="ObjectLayoutInspector" />
+    <PackageReference Include="ObjectLayoutInspector" />
   </ItemGroup>
 
   <ItemGroup>

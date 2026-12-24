@@ -42,8 +42,6 @@ When asked to upgrade or add TFMs, systematically inspect and (if needed) update
 1. **Root multi-targeting config** – `Directory.Build.props`
    - Properties such as:
      - `ProductTargetFrameworks`
-     - `FrameworkTargetFrameworks`
-     - `AssetsTargetFrameworks`
      - `TestTargetFrameworks`
      - `SamplesFrameworks`
      - `LatestTargetFramework`
@@ -62,8 +60,7 @@ When asked to upgrade or add TFMs, systematically inspect and (if needed) update
 
 3. **CI workflows** – `.github/workflows/build.yml`, `.github/workflows/benchmarks.yml`, and any other workflow using TFMs
    - For `build.yml`
-     - Keep the first `actions/setup-dotnet` step's explicit runtime versions (for example, `6.0.x` and `8.0.x`) up to date with supported runtimes, adding or removing only when support policy changes.
-     - Use the separate `actions/setup-dotnet` step that relies on `global.json` for SDK upgrades; do not hard-code the new SDK version there.
+     - The `actions/setup-dotnet` step installs the SDK from `global.json`; do not hard-code the new SDK version there. If tests target a runtime older than that SDK, add a step that installs it.
      - Ensure the solution file name (`Solution_Name`) matches the current solution (`Open-XML-SDK.slnx`).
    - For `benchmarks.yml` (see `be337b0f`):
      - Update `dotnet run` framework arguments (`-f netX.Y`) so benchmarks exercise the newest TFM (for example,
@@ -89,8 +86,8 @@ When the user asks you to update TFMs, follow this workflow:
 
 2. **Discover current usage**
    - Use `#tool:search` to locate all occurrences of:
-     - `TargetFramework`, `TargetFrameworks`, `ProductTargetFrameworks`, `FrameworkTargetFrameworks`,
-       `TestTargetFrameworks`, `SamplesFrameworks`, and `LatestTargetFramework`.
+     - `TargetFramework`, `TargetFrameworks`, `ProductTargetFrameworks`, `TestTargetFrameworks`,
+       `SamplesFrameworks`, and `LatestTargetFramework`.
      - `netX.Y` strings in `.csproj`, `.props`, `.targets`, and `.yml` files.
    - Summarize where TFMs and SDK versions are currently defined before making edits.
 

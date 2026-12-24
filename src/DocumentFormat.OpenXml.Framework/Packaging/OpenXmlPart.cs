@@ -683,15 +683,13 @@ namespace DocumentFormat.OpenXml.Packaging
                 base.Write(buffer, offset, count);
             }
 
-#if NET46_OR_GREATER || NET || NETSTANDARD
             public override System.Threading.Tasks.Task WriteAsync(byte[] buffer, int offset, int count, CancellationToken cancellationToken)
             {
                 NotifyOfWrite();
                 return base.WriteAsync(buffer, offset, count, cancellationToken);
             }
-#endif
 
-#if NET6_0_OR_GREATER
+#if NET
             public override void Write(ReadOnlySpan<byte> buffer)
             {
                 NotifyOfWrite();

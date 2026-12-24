@@ -68,7 +68,7 @@ internal sealed class PartRelationshipsFeature :
         if (Events is IPartEventsFeature events)
         {
             // On .NET 5.0 and later, we can remove keys while enumerating. Before that, it would throw at runtime.
-#if NET5_0_OR_GREATER
+#if NET
             foreach (var kv in RelationshipMap)
             {
                 events.OnChange(kv.Value, EventType.Removing);

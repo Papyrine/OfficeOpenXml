@@ -12,9 +12,7 @@ namespace DocumentFormat.OpenXml;
 /// A struct that helps enumerate the child elements of an <see cref="OpenXmlElement"/>
 /// </summary>
 public readonly record struct OpenXmlElementList :
-#if NET46 || NETCOREAPP || NETSTANDARD
     IReadOnlyList<OpenXmlElement>,
-#endif
     IEnumerable<OpenXmlElement>
 {
     private readonly OpenXmlElement _container;

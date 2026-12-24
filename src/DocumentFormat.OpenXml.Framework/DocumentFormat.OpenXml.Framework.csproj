@@ -4,7 +4,7 @@
     <NoWarn>$(NoWarn);3003</NoWarn>
     <IncludeFrameworkShims>true</IncludeFrameworkShims>
     <IsNew>true</IsNew>    
-    <TargetFrameworks>$(FrameworkTargetFrameworks)</TargetFrameworks>
+    <TargetFrameworks>$(ProductTargetFrameworks)</TargetFrameworks>
   </PropertyGroup>
 
   <PropertyGroup>

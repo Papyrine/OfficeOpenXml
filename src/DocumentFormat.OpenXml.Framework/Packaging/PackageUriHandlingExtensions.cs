@@ -78,7 +78,7 @@ internal static class PackageUriHandlingExtensions
 
     private static bool Update(XElement child, RewrittenUriCollection uris, bool isDisposing)
     {
-        if (!EnumHelper.TryParse<TargetMode>(child.Attribute(TargetModeAttributeName)?.Value, out var targetMode))
+        if (!Enum.TryParse<TargetMode>(child.Attribute(TargetModeAttributeName)?.Value, out var targetMode))
         {
             return false;
         }

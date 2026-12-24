@@ -79,7 +79,7 @@ internal sealed class FeatureCollectionDebugView
             _type = view.Type;
         }
 
-#if NET6_0_OR_GREATER
+#if NET
         [UnconditionalSuppressMessage("ReflectionAnalysis", "IL2080", Justification = "This is only required for debug views")]
 #endif
         private List<Member> BuildMemberList()

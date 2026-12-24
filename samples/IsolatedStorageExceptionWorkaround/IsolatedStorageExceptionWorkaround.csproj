@@ -5,7 +5,7 @@
   </PropertyGroup>
 
   <Choose>
-    <When Condition=" '$(TargetFramework)' == 'net46' ">
+    <When Condition="$(IsFramework)">
       <ItemGroup>
         <Compile Remove="Program.Empty.cs" />
       </ItemGroup>

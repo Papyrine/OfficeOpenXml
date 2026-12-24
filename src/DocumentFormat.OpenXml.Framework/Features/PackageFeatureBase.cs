@@ -50,7 +50,7 @@ internal abstract class PackageFeatureBase : IPackage, IPackageFeature, IRelatio
             return;
         }
 
-#if !NET6_0_OR_GREATER
+#if NETFRAMEWORK
         List<Uri>? unused = null;
 #endif
 
@@ -62,14 +62,14 @@ internal abstract class PackageFeatureBase : IPackage, IPackageFeature, IRelatio
             }
             else
             {
-#if NET6_0_OR_GREATER
+#if NET
                 _parts.Remove(part.Key);
 #else
                 (unused ??= new()).Add(part.Key);
 #endif
             }
 
-#if !NET6_0_OR_GREATER
+#if NETFRAMEWORK
             if (unused is not null)
             {
                 foreach (var uri in unused)

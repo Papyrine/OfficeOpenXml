@@ -3,11 +3,8 @@
 
 using System;
 using System.IO;
-
-#if !NET35 && !NET40
 using System.Threading;
 using System.Threading.Tasks;
-#endif
 
 namespace DocumentFormat.OpenXml.Framework;
 
@@ -24,16 +21,14 @@ internal sealed class ReadOnlyStream : DelegatingStream
     {
     }
 
-#if !NET35 && !NET40
     public override Task FlushAsync(CancellationToken cancellationToken) => Task.CompletedTask;
-#endif
 
     public override void SetLength(long value) => throw new NotSupportedException();
 
     public override void Write(byte[] buffer, int offset, int count)
         => throw new NotSupportedException();
 
-#if NET6_0_OR_GREATER
+#if NET
     public override void Write(ReadOnlySpan<byte> buffer)
         => throw new NotSupportedException();
 #endif
@@ -41,12 +36,10 @@ internal sealed class ReadOnlyStream : DelegatingStream
     public override void WriteByte(byte value)
         => throw new NotSupportedException();
 
-#if !NET35 && !NET40
     public override Task WriteAsync(byte[] buffer, int offset, int count, CancellationToken cancellationToken)
         => throw new NotSupportedException();
-#endif
 
-#if NET6_0_OR_GREATER
+#if NET
     public override ValueTask WriteAsync(ReadOnlyMemory<byte> buffer, CancellationToken cancellationToken = default)
         => throw new NotSupportedException();
 #endif

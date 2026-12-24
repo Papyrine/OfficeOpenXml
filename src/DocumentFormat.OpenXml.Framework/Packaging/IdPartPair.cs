@@ -3,7 +3,7 @@
 
 using System;
 
-#if !NET5_0_OR_GREATER
+#if NETFRAMEWORK
 using DocumentFormat.OpenXml.Framework;
 #endif
 

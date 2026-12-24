@@ -2,8 +2,8 @@
 <Project>
 
   <PropertyGroup>
+    <!-- Once 1.0.0 is published, set PackageValidationBaselineVersion so later versions are checked for breaking changes -->
     <EnablePackageValidation>true</EnablePackageValidation>
-    <PackageValidationBaselineVersion>3.3.0</PackageValidationBaselineVersion>
   </PropertyGroup>
 
   <ItemGroup Condition="$(IsFramework)">

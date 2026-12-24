@@ -4,11 +4,8 @@
 using System;
 using System.Diagnostics;
 using System.IO;
-
-#if !NET35 && !NET40
 using System.Threading;
 using System.Threading.Tasks;
-#endif
 
 namespace DocumentFormat.OpenXml.Framework;
 
@@ -79,7 +76,7 @@ internal abstract class DelegatingStream : Stream
         base.Dispose(disposing);
     }
 
-#if NET6_0_OR_GREATER
+#if NET
     public override async ValueTask DisposeAsync()
     {
         await base.DisposeAsync().ConfigureAwait(false);
@@ -99,7 +96,7 @@ internal abstract class DelegatingStream : Stream
         return _innerStream.Read(buffer, offset, count);
     }
 
-#if NET6_0_OR_GREATER
+#if NET
     public override int Read(Span<byte> buffer)
     {
         return _innerStream.Read(buffer);
@@ -111,33 +108,29 @@ internal abstract class DelegatingStream : Stream
         return _innerStream.ReadByte();
     }
 
-#if !NET35 && !NET40
     public override Task<int> ReadAsync(byte[] buffer, int offset, int count, CancellationToken cancellationToken)
     {
         return _innerStream.ReadAsync(buffer, offset, count, cancellationToken);
     }
-#endif
 
-#if NET6_0_OR_GREATER
+#if NET
     public override ValueTask<int> ReadAsync(Memory<byte> buffer, CancellationToken cancellationToken = default)
     {
         return _innerStream.ReadAsync(buffer, cancellationToken);
     }
 #endif
 
-#if NET6_0_OR_GREATER
+#if NET
     public override void CopyTo(Stream destination, int bufferSize)
     {
         _innerStream.CopyTo(destination, bufferSize);
     }
 #endif
 
-#if !NET35 && !NET40
     public override Task CopyToAsync(Stream destination, int bufferSize, CancellationToken cancellationToken)
     {
         return _innerStream.CopyToAsync(destination, bufferSize, cancellationToken);
     }
-#endif
 
     #endregion Read
 
@@ -148,12 +141,10 @@ internal abstract class DelegatingStream : Stream
         _innerStream.Flush();
     }
 
-#if !NET35 && !NET40
     public override Task FlushAsync(CancellationToken cancellationToken)
     {
         return _innerStream.FlushAsync(cancellationToken);
     }
-#endif
 
     public override void SetLength(long value)
     {
@@ -165,7 +156,7 @@ internal abstract class DelegatingStream : Stream
         _innerStream.Write(buffer, offset, count);
     }
 
-#if NET6_0_OR_GREATER
+#if NET
     public override void Write(ReadOnlySpan<byte> buffer)
     {
         _innerStream.Write(buffer);
@@ -177,21 +168,18 @@ internal abstract class DelegatingStream : Stream
         _innerStream.WriteByte(value);
     }
 
-#if !NET35 && !NET40
     public override Task WriteAsync(byte[] buffer, int offset, int count, CancellationToken cancellationToken)
     {
         return _innerStream.WriteAsync(buffer, offset, count, cancellationToken);
     }
-#endif
 
-#if NET6_0_OR_GREATER
+#if NET
     public override ValueTask WriteAsync(ReadOnlyMemory<byte> buffer, CancellationToken cancellationToken = default)
     {
         return _innerStream.WriteAsync(buffer, cancellationToken);
     }
 #endif
 
-#if !NETSTANDARD1_3
     public override IAsyncResult BeginWrite(byte[] buffer, int offset, int count, AsyncCallback? callback, object? state)
     {
         return _innerStream.BeginWrite(buffer, offset, count, callback, state);
@@ -201,7 +189,6 @@ internal abstract class DelegatingStream : Stream
     {
         _innerStream.EndWrite(asyncResult);
     }
-#endif
 
     #endregion Write
 }

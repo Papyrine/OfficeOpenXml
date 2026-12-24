@@ -9,7 +9,7 @@ using System.Collections.Generic;
 
 using System.Diagnostics.CodeAnalysis;
 
-#if NET6_0_OR_GREATER
+#if NET
 using System.Collections.Immutable;
 #else
 using System.Linq;
@@ -110,7 +110,7 @@ internal static class SchemaTrackingExtensions
         }
     }
 
-#if NET6_0_OR_GREATER
+#if NET
     private sealed class ThreadSafeSet<T> : ICollection<T>
     {
         private ImmutableHashSet<T> _set = ImmutableHashSet.Create<T>();

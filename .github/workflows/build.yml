@@ -29,35 +29,25 @@ jobs:
         path: ${{ github.event_path }}
 
   build_and_test:
-    name: Build and Test (${{ matrix.configuration }}, ${{ matrix.projectloadstyle }}, ${{ matrix.os }})
+    name: Build and Test (${{ matrix.configuration }}, ${{ matrix.os }})
     strategy:
       fail-fast: false
       matrix:
         include:
           - configuration: release
-            projectloadstyle: All
-            os: windows-latest
-          - configuration: release
-            projectloadstyle: net35
-            os: windows-latest
-          - configuration: release
-            projectloadstyle: net40
             os: windows-latest
           # Also checks that the committed generated files are up to date
           - configuration: release
-            projectloadstyle: All
             os: ubuntu-latest
             validate_generated: true
           # The library's assertions only run in Debug
           - configuration: debug
-            projectloadstyle: All
             os: windows-latest
 
     env:
       RunPeVerify: true 
       Solution_Name: Open-XML-SDK.slnx
       Configuration: ${{ matrix.configuration }}
-      ProjectLoadStyle: ${{ matrix.projectloadstyle }}
           
     runs-on: ${{ matrix.os }}
 
@@ -67,12 +57,6 @@ jobs:
       with:
         fetch-depth: 0
 
-    - name: Install .NET Core
-      uses: actions/setup-dotnet@v6
-      with:
-        dotnet-version: |
-          6.0.x
-          8.0.x
     - name: Install global.json .NET
       uses: actions/setup-dotnet@v6
     - name: Remove generated files for baseline
@@ -97,5 +81,5 @@ jobs:
       if: always()
       uses: actions/upload-artifact@v7
       with:
-        name: Test Results (${{ matrix.os }} ${{ matrix.configuration }} ${{ matrix.projectloadstyle }})
+        name: Test Results (${{ matrix.os }} ${{ matrix.configuration }})
         path: ${{ github.workspace }}/test-results/*

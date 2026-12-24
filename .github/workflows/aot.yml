@@ -30,11 +30,11 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/setup-dotnet@v6
       - name: SunburstChartExample
-        run: dotnet publish samples/SunburstChartExample/ -f net8.0 /p:SummaryOutDir=$GITHUB_WORKSPACE/summary
+        run: dotnet publish samples/SunburstChartExample/ -f net10.0 /p:SummaryOutDir=$GITHUB_WORKSPACE/summary
       - name: LinqSvgExample
-        run: dotnet publish samples/Linq/SvgExample -f net8.0 /p:SummaryOutDir=$GITHUB_WORKSPACE/summary
+        run: dotnet publish samples/Linq/SvgExample -f net10.0 /p:SummaryOutDir=$GITHUB_WORKSPACE/summary
       - name: ThreadedCommentExample
-        run: dotnet publish samples/ThreadedCommentExample/ -f net8.0 /p:SummaryOutDir=$GITHUB_WORKSPACE/summary
+        run: dotnet publish samples/ThreadedCommentExample/ -f net10.0 /p:SummaryOutDir=$GITHUB_WORKSPACE/summary
       - name: Write summary
         run: |
           cd $GITHUB_WORKSPACE/summary
