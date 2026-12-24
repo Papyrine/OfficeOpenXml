@@ -1742,7 +1742,7 @@ public abstract partial class OpenXmlElement : IEnumerable<OpenXmlElement>, IClo
         }
     }
 
-    internal void MakeSureParsed()
+    internal virtual void MakeSureParsed()
     {
         if (XmlParsed)
         {
@@ -1759,7 +1759,7 @@ public abstract partial class OpenXmlElement : IEnumerable<OpenXmlElement>, IClo
 
     private protected abstract void Populate(XmlReader xmlReader, OpenXmlLoadMode loadMode);
 
-    private protected virtual void ParseXml()
+    void ParseXml()
     {
         Debug.Assert(!XmlParsed);
 

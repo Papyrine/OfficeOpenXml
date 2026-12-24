@@ -583,12 +583,6 @@ public class UnchangedPartTests
             _ = element.InnerText;
             _ = element.LocalName;
 
-            // Asking these for their attributes discards their text
-            if (element is OpenXmlMiscNode)
-            {
-                continue;
-            }
-
             _ = element.HasAttributes;
             _ = element.GetAttributes();
             _ = element.ExtendedAttributes.Count();

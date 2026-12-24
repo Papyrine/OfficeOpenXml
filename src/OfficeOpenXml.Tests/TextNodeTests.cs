@@ -50,6 +50,64 @@ public class TextNodeTests
     }
 
     [Test]
+    [Arguments("<!-- a -->")]
+    [Arguments("<?a b?>")]
+    [Arguments("a")]
+    [Arguments("<![CDATA[a]]>")]
+    public async Task IsKeptWhenReading(string text)
+    {
+        var xml = $"<w:p {namespaceDeclaration}>{text}<w:r /></w:p>";
+        (string Name, Func<OpenXmlElement, object> Read)[] members =
+        [
+            ("HasAttributes", _ => _.HasAttributes),
+            ("GetAttributes", _ => _.GetAttributes()),
+            ("ExtendedAttributes", _ => _.ExtendedAttributes),
+            ("NamespaceDeclarations", _ => _.NamespaceDeclarations),
+            ("MCAttributes", _ => _.MCAttributes),
+            ("GetHashCode", _ => OpenXmlElementComparers.Default.GetHashCode(_)),
+            ("Equals", _ => OpenXmlElementComparers.Default.Equals(_, _.CloneNode(true)))
+        ];
+
+        using (Assert.Multiple())
+        {
+            foreach (var (name, read) in members)
+            {
+                var paragraph = new Paragraph(xml);
+                read(paragraph.FirstChild!);
+                await Assert.That(paragraph.OuterXml).IsEqualTo(xml).Because($"{name} only reads");
+            }
+        }
+    }
+
+    [Test]
+    [Arguments("<!-- a -->", "<!-- b -->")]
+    [Arguments("a", "b")]
+    [Arguments("a", "<![CDATA[a]]>")]
+    public async Task IsCompared(string text, string otherText)
+    {
+        static Paragraph Load(string text)
+        {
+            var paragraph = new Paragraph($"<w:p {namespaceDeclaration}>{text}<w:r /></w:p>");
+            paragraph.MakeSureParsed();
+            return paragraph;
+        }
+
+        using (Assert.Multiple())
+        {
+            foreach (var requireParsed in new[] {false, true})
+            {
+                var comparer = OpenXmlElementComparers.Create(new()
+                {
+                    RequireParsed = requireParsed
+                });
+
+                await Assert.That(comparer.Equals(Load(text), Load(text))).IsTrue();
+                await Assert.That(comparer.Equals(Load(text), Load(otherText))).IsFalse();
+            }
+        }
+    }
+
+    [Test]
     public async Task InSavedPart()
     {
         const string Text = "a &amp; b &lt;c&gt;";

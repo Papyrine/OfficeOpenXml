@@ -59,6 +59,14 @@ sealed class OpenXmlElementEqualityComparer : IEqualityComparer<OpenXmlElement>
             }
         }
 
+        if (x is OpenXmlMiscNode)
+        {
+            if (!string.Equals(x.RawOuterXml, y.RawOuterXml, StringComparison.Ordinal))
+            {
+                return false;
+            }
+        }
+
         if (x.HasChildren)
         {
             // DEVNOTE: Do not refactor this to use "simpler" for construct.

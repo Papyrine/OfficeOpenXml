@@ -207,8 +207,8 @@ public class OpenXmlMiscNode : OpenXmlElement
     /// <inheritdoc/>
     private protected override void LazyLoad(XmlReader xmlReader) => Populate(xmlReader, OpenXmlLoadMode.Full);
 
-    /// <inheritdoc/>
-    private protected override void ParseXml()
+    // The raw XML is all that these nodes have, so there is nothing to parse, and it has to be kept
+    internal override void MakeSureParsed()
     {
     }
 
