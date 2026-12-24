@@ -25,3 +25,30 @@ dotnet_diagnostic.CA2225.severity = suggestion
 
 # SYSLIB0051: 'Exception.Exception(SerializationInfo, StreamingContext)' is obsolete
 dotnet_diagnostic.SYSLIB0051.severity = suggestion
+
+[{Word,Streaming}/**.cs]
+
+# CA1815: Override equals and operator equals on value types. The views are for reading, not for comparing
+dotnet_diagnostic.CA1815.severity = none
+
+[Word/**.cs]
+
+# CA1044: Properties should not be write only. Setting one on Borders sets it on every edge, so there is no single value to get
+dotnet_diagnostic.CA1044.severity = none
+
+# CA1720: Identifiers should not contain type names. Single, Double and Decimal are Word's names
+dotnet_diagnostic.CA1720.severity = none
+
+# CA1721: Property names should not match get methods. GetCustom gets one of the Custom properties
+dotnet_diagnostic.CA1721.severity = none
+
+[Streaming/**.cs]
+
+# CA1849: Call async methods when in an async method. These write to a buffer in memory, which is then sent asynchronously
+dotnet_diagnostic.CA1849.severity = none
+
+# CA2213: Disposable fields should be disposed. Disposing a writer or an archive writes to it, which must not happen after a failure
+dotnet_diagnostic.CA2213.severity = none
+
+# CA2215: Dispose methods should call base class dispose. The base DisposeAsync would call Dispose, which writes synchronously
+dotnet_diagnostic.CA2215.severity = none

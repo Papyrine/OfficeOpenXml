@@ -4,7 +4,7 @@ How this fork differs from [dotnet/Open-XML-SDK](https://github.com/dotnet/Open-
 
 Last compared on 2026-12-24, against upstream commit [`431ab05c`](https://github.com/dotnet/Open-XML-SDK/commit/431ab05cf160248cc3885a4a766026d4f8243792) (40 commits after v3.5.1).
 
-**What ships is one package and assembly instead of four, with its own name, namespaces, version and supported frameworks, and some bug fixes.** The rest of the changes are to code style, CI, tests, samples and build-time dependencies.
+**What ships is one package and assembly instead of four, with its own name, namespaces, version and supported frameworks, some bug fixes, and two new APIs from OpenXmlKit.** The rest of the changes are to code style, CI, tests, samples and build-time dependencies.
 
 ## Packages and assemblies
 
@@ -39,7 +39,7 @@ Because of these, a document can get validation errors here that upstream doesn'
 
 ## Performance
 
-No difference expected, and not benchmarked. Dropping frameworks only removed code that net10.0 and .NET Framework 4.7.2 apps never ran, combining the assemblies only moved code, and the code style changes don't change what the code does. Two things make the compiled net472 code slightly different:
+No difference expected in the API that both have, and not benchmarked. Dropping frameworks only removed code that net10.0 and .NET Framework 4.7.2 apps never ran, combining the assemblies only moved code, and the code style changes don't change what the code does. Two things make the compiled net472 code slightly different:
 
 - Upstream compiles .NET Framework with `peverify-compat`, which makes the compiler copy some structs held in read-only fields before using them. This fork doesn't.
 - Upstream has its own versions of newer .NET APIs for .NET Framework. This fork uses the ones from [Polyfill](https://github.com/SimonCropp/Polyfill).
@@ -52,11 +52,19 @@ No difference expected, and not benchmarked. Dropping frameworks only removed co
 
 ## Added APIs
 
-None.
+These come from [OpenXmlKit](https://github.com/Papyrine/OpenXmlKit), which was built on upstream's package and is now part of this library:
+
+- **`OfficeOpenXml.Word`** builds and reads Word documents, on top of the elements in `OfficeOpenXml.Wordprocessing`. See [Word.md](Word.md).
+- **`OfficeOpenXml.Streaming`** writes docx, xlsx and pptx files to streams that can't seek. It is only in the net10.0 assembly. See [Streaming.md](Streaming.md).
+- **`OfficeOpenXml.XmlChars`** removes the characters that XML doesn't allow from text.
+
+The overloads of `Color.TryParse`, `Color.TryParseArgb` and `XmlChars.Strip` that take a `ReadOnlySpan<char>` are only in the net10.0 assembly.
+
+The package also has an MSBuild file, `OfficeOpenXml.props`. It does nothing unless a project sets `OfficeOpenXmlAliases`, which adds [aliases for the types in `OfficeOpenXml.Word`](Word.md#name-collisions).
 
 ## Removed APIs
 
-None on the frameworks that are still supported. Apart from the namespaces, the net10.0 assembly has the same public API as upstream's four net10.0 assemblies together. The net472 assembly has the same public API as upstream's four net46 assemblies, which are the ones net472 apps get from upstream.
+None on the frameworks that are still supported. Apart from the namespaces and the added APIs, the net10.0 assembly has the same public API as upstream's four net10.0 assemblies together. The net472 assembly has the same as upstream's four net46 assemblies, which are the ones net472 apps get from upstream.
 
 ## Supported frameworks
 
@@ -79,18 +87,18 @@ Release build sizes in KB, built with the same settings and without debugging sy
 
 | Assembly | net472 | net10.0 |
 |---|--:|--:|
-| **This fork: OfficeOpenXml** | **7,893** | **7,893** |
+| **This fork: OfficeOpenXml** | **8,166** | **8,216** |
 | Upstream: all four | 8,698 | 8,577 |
 | DocumentFormat.OpenXml | 7,894 | 7,786 |
 | DocumentFormat.OpenXml.Framework | 455 | 455 |
 | DocumentFormat.OpenXml.Features | 27 | 21 |
 | DocumentFormat.OpenXml.Linq | 322 | 316 |
 
-The assembly in the package also contains its symbols, which makes it 10,433 KB on net472 and 10,428 KB on net10.0. Apps published with native AOT don't include them.
+The assembly in the package also contains its symbols, which makes it 10,738 KB on net472 and 10,789 KB on net10.0. Apps published with native AOT don't include them.
 
-[Squash](https://github.com/SimonCropp/Squash) makes it smaller, by trimming internal code that nothing uses, such as most of Polyfill. Without it, the assembly would be 8,712 KB on net472 and 8,589 KB on net10.0.
+[Squash](https://github.com/SimonCropp/Squash) makes it smaller, by trimming internal code that nothing uses, such as most of Polyfill. Without it, the assembly would be 8,985 KB on net472 and 8,913 KB on net10.0.
 
-It is also smaller than upstream's main package with Framework, which that package brings in: by 456 KB on net472 and 348 KB on net10.0.
+It is also smaller than upstream's main package with Framework, which that package brings in: by 183 KB on net472 and 25 KB on net10.0. `OfficeOpenXml.Word` and `OfficeOpenXml.Streaming` make up 273 KB of the assembly on net472, which only has the first of them, and 323 KB on net10.0.
 
 ## Source and build
 
@@ -101,5 +109,7 @@ These don't affect the package, but matter when merging from upstream:
 - Internal types aren't in a namespace. Two were renamed because their names were then used twice: the `ElementState` struct is `ElementMetadataState`, and the validation `OpenXmlElementExtensionMethods` is `OpenXmlElementMCExtensionMethods`.
 - `data/` is the same as upstream's, so it still has their namespaces. The generator changes them as it reads the files, and corrects the wrong rules.
 - Upstream's own versions of newer .NET APIs, in `src/common`, are replaced by Polyfill.
+- `OfficeOpenXml.Word` and `OfficeOpenXml.Streaming` are in the `Word` and `Streaming` folders of `src/OfficeOpenXml`. Upstream has nothing there, so they don't conflict.
+- Upstream tests that import `OfficeOpenXml.Wordprocessing` under the alias `Word` need another name for it, because `Word` is now also a namespace.
 - Tests use TUnit instead of xunit, so upstream's new tests need converting. Many of them compare with [Verify](https://github.com/VerifyTests/Verify) snapshots.
 - Building needs the .NET 11 SDK.

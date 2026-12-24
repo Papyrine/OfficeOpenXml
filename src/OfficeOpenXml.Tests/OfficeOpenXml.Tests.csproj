@@ -8,6 +8,7 @@
 
   <ItemGroup>
     <PackageReference Include="MarkdownSnippets.MsBuild" PrivateAssets="all" />
+    <PackageReference Include="NaughtyStrings" />
     <PackageReference Include="NSubstitute" />
     <PackageReference Include="ObjectLayoutInspector" />
     <PackageReference Include="Polyfill" PrivateAssets="all" />
@@ -16,6 +17,15 @@
     <PackageReference Include="Verify.TUnit" />
     <ProjectReference Include="..\OfficeOpenXml\OfficeOpenXml.csproj" />
     <ProjectReference Include="..\OfficeOpenXml.Tests.Assets\OfficeOpenXml.Tests.Assets.csproj" />
+  </ItemGroup>
+
+  <!-- The library only has OfficeOpenXml.Streaming on .NET -->
+  <ItemGroup Condition="$(IsFramework)">
+    <Compile Remove="Streaming\**" />
+  </ItemGroup>
+
+  <ItemGroup Condition="!$(IsFramework)">
+    <PackageReference Include="Verify.OpenXML" />
   </ItemGroup>
 
   <!-- .NET includes these, and restore fails if they are referenced there -->
@@ -28,5 +38,11 @@
   <ItemGroup>
     <Using Include="TUnit.Assertions.Enums" />
   </ItemGroup>
+
+  <!-- For AliasTests. A project that references the package gets this import from it -->
+  <PropertyGroup>
+    <OfficeOpenXmlAliases>W</OfficeOpenXmlAliases>
+  </PropertyGroup>
+  <Import Project="..\OfficeOpenXml\buildTransitive\OfficeOpenXml.props" />
 
 </Project>

@@ -1,0 +1,235 @@
+using System.Globalization;
+using System.IO.Compression;
+using W = OfficeOpenXml.Wordprocessing;
+
+namespace OfficeOpenXml.Streaming;
+
+/// <summary>
+/// Higher-level builder on top of <see cref="OpenXmlPackageWriter"/> for producing
+/// <c>.docx</c> documents. Attached sub-parts (styles, numbering, headers,
+/// footers) are written up-front and return relationship ids the caller can
+/// embed in the main document body (e.g. in <c>HeaderReference</c>/<c>FooterReference</c>
+/// inside <c>SectionProperties</c>). The main <c>word/document.xml</c> is written
+/// last via <see cref="WriteDocument"/>, with all accumulated relationships wired up.
+/// </summary>
+/// <remarks>
+/// Unlike <see cref="StreamingWorkbookBuilder"/> which writes the main part
+/// during <see cref="Dispose"/>, this builder requires an explicit
+/// <see cref="WriteDocument"/> call — the document body is the only thing that
+/// can actually reference the header/footer ids the builder hands out, so the
+/// caller has to produce it.
+/// <para>
+/// Word does not open a package with no main document, so one that is finished without that call
+/// gets an empty document.
+/// </para>
+/// </remarks>
+/// <inheritdoc cref="OpenXmlPackageWriter(Stream, bool, int, CompressionLevel)"/>
+public sealed class StreamingWordDocumentBuilder(
+    Stream stream,
+    bool leaveOpen = false,
+    int bufferSize = OpenXmlPackageWriter.DefaultBufferSize,
+    CompressionLevel compressionLevel = CompressionLevel.Optimal) :
+    IAsyncDisposable,
+    IDisposable
+{
+    const string stylesRelationshipType = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles";
+    const string numberingRelationshipType = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/numbering";
+    const string headerRelationshipType = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/header";
+    const string footerRelationshipType = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/footer";
+    const string stylesContentType = "application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml";
+    const string numberingContentType = "application/vnd.openxmlformats-officedocument.wordprocessingml.numbering+xml";
+    const string headerContentType = "application/vnd.openxmlformats-officedocument.wordprocessingml.header+xml";
+    const string footerContentType = "application/vnd.openxmlformats-officedocument.wordprocessingml.footer+xml";
+    const string documentContentType = "application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml";
+
+    OpenXmlPackageWriter writer = StreamingDocument.CreateWord(stream, leaveOpen, bufferSize, compressionLevel);
+    List<PartRelationship> documentRelationships = [];
+    int nextRelationshipIndex;
+    int nextHeaderIndex;
+    int nextFooterIndex;
+    bool stylesAdded;
+    bool numberingAdded;
+    bool documentWritten;
+
+    /// <summary>
+    /// Writes <c>word/styles.xml</c> and records the relationship from the main
+    /// document to the styles part. Can only be called once.
+    /// </summary>
+    /// <returns>The relationship id (mainly for diagnostic purposes — paragraphs reference styles by <c>StyleId</c>, not by relationship id).</returns>
+    public string AddStyles(W.Styles styles)
+    {
+        ThrowIfDocumentWritten();
+
+        if (stylesAdded)
+        {
+            throw new InvalidOperationException("Styles part has already been added.");
+        }
+
+        stylesAdded = true;
+        return AddSubPart("/word/styles.xml", "styles.xml", stylesContentType, styles, stylesRelationshipType);
+    }
+
+    /// <summary>
+    /// Does what <see cref="AddStyles"/> does, without writing to the target synchronously.
+    /// </summary>
+    /// <inheritdoc cref="OpenXmlPackageWriter.WritePartAsync" path="/remarks"/>
+    public Task<string> AddStylesAsync(W.Styles styles, Cancel cancel = default) =>
+        writer.WriteAsync(() => AddStyles(styles), cancel);
+
+    /// <summary>
+    /// Writes <c>word/numbering.xml</c> and records the relationship from the
+    /// main document to the numbering part. Can only be called once.
+    /// </summary>
+    public string AddNumbering(W.Numbering numbering)
+    {
+        ThrowIfDocumentWritten();
+
+        if (numberingAdded)
+        {
+            throw new InvalidOperationException("Numbering part has already been added.");
+        }
+
+        numberingAdded = true;
+        return AddSubPart("/word/numbering.xml", "numbering.xml", numberingContentType, numbering, numberingRelationshipType);
+    }
+
+    /// <summary>
+    /// Does what <see cref="AddNumbering"/> does, without writing to the target synchronously.
+    /// </summary>
+    /// <inheritdoc cref="OpenXmlPackageWriter.WritePartAsync" path="/remarks"/>
+    public Task<string> AddNumberingAsync(W.Numbering numbering, Cancel cancel = default) =>
+        writer.WriteAsync(() => AddNumbering(numbering), cancel);
+
+    /// <summary>
+    /// Writes a header part and returns the relationship id. The caller is
+    /// responsible for referencing this id from a <c>HeaderReference</c> inside
+    /// the document body's <c>SectionProperties</c>.
+    /// </summary>
+    public string AddHeader(W.Header header)
+    {
+        ThrowIfDocumentWritten();
+
+        nextHeaderIndex++;
+        var file = "header" + nextHeaderIndex.ToString(CultureInfo.InvariantCulture) + ".xml";
+        return AddSubPart("/word/" + file, file, headerContentType, header, headerRelationshipType);
+    }
+
+    /// <summary>
+    /// Does what <see cref="AddHeader"/> does, without writing to the target synchronously.
+    /// </summary>
+    /// <inheritdoc cref="OpenXmlPackageWriter.WritePartAsync" path="/remarks"/>
+    public Task<string> AddHeaderAsync(W.Header header, Cancel cancel = default) =>
+        writer.WriteAsync(() => AddHeader(header), cancel);
+
+    /// <summary>
+    /// Writes a footer part and returns the relationship id. The caller is
+    /// responsible for referencing this id from a <c>FooterReference</c> inside
+    /// the document body's <c>SectionProperties</c>.
+    /// </summary>
+    public string AddFooter(W.Footer footer)
+    {
+        ThrowIfDocumentWritten();
+
+        nextFooterIndex++;
+        var file = "footer" + nextFooterIndex.ToString(CultureInfo.InvariantCulture) + ".xml";
+        return AddSubPart("/word/" + file, file, footerContentType, footer, footerRelationshipType);
+    }
+
+    /// <summary>
+    /// Does what <see cref="AddFooter"/> does, without writing to the target synchronously.
+    /// </summary>
+    /// <inheritdoc cref="OpenXmlPackageWriter.WritePartAsync" path="/remarks"/>
+    public Task<string> AddFooterAsync(W.Footer footer, Cancel cancel = default) =>
+        writer.WriteAsync(() => AddFooter(footer), cancel);
+
+    /// <summary>
+    /// Writes the main <c>word/document.xml</c>, wiring up all the relationships
+    /// for parts that have been added so far. Can only be called once.
+    /// </summary>
+    public void WriteDocument(W.Document document)
+    {
+        ThrowIfDocumentWritten();
+
+        documentWritten = true;
+        writer.WritePart(
+            StreamingDocument.WordDocumentUri,
+            documentContentType,
+            document,
+            documentRelationships);
+    }
+
+    /// <summary>
+    /// Writes the main document as <see cref="WriteDocument"/> does, without writing to the target
+    /// synchronously. Use it for a target that allows no synchronous writes, such as an ASP.NET
+    /// Core response body.
+    /// </summary>
+    /// <inheritdoc cref="OpenXmlPackageWriter.WritePartAsync" path="/remarks"/>
+    public Task WriteDocumentAsync(W.Document document, Cancel cancel = default) =>
+        writer.WriteAsync(() => WriteDocument(document), cancel);
+
+    /// <summary>
+    /// Finalizes the package, with an empty document if <see cref="WriteDocument"/> was not called.
+    /// </summary>
+    public void Dispose()
+    {
+        try
+        {
+            Finish();
+        }
+        finally
+        {
+            writer.Dispose();
+        }
+    }
+
+    /// <summary>
+    /// Finalizes the package, without writing to the target synchronously, and with an empty document
+    /// if <see cref="WriteDocument"/> was not called.
+    /// </summary>
+    public async ValueTask DisposeAsync()
+    {
+        try
+        {
+            await writer.WriteAsync(Finish, Cancel.None).ConfigureAwait(false);
+        }
+        finally
+        {
+            await writer.DisposeAsync().ConfigureAwait(false);
+        }
+    }
+
+    void Finish()
+    {
+        if (!documentWritten &&
+            !writer.HasFailed)
+        {
+            WriteDocument(new(new W.Body()));
+        }
+    }
+
+    string AddSubPart(string partUri, string relativeTarget, string contentType, OpenXmlElement content, string relationshipType)
+    {
+        var relationshipId = "rId" + (++nextRelationshipIndex).ToString(CultureInfo.InvariantCulture);
+
+        writer.WritePart(
+            new(partUri, UriKind.Relative),
+            contentType,
+            content);
+
+        documentRelationships.Add(
+            new(
+                new(relativeTarget, UriKind.Relative),
+                relationshipType,
+                id: relationshipId));
+
+        return relationshipId;
+    }
+
+    void ThrowIfDocumentWritten()
+    {
+        if (documentWritten)
+        {
+            throw new InvalidOperationException("Main document has already been written. No more sub-parts can be added.");
+        }
+    }
+}

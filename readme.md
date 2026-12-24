@@ -6,7 +6,10 @@ A .NET library for reading, writing and validating Word, Excel and PowerPoint fi
 
 This is a fork of Microsoft's [Open XML SDK](https://github.com/dotnet/Open-XML-SDK). It is not maintained or supported by Microsoft.
 
-The API is low level. It has a class for each XML element in the file formats, so using it well takes some knowledge of [how the formats work](https://learn.microsoft.com/en-us/office/open-xml/open-xml-sdk).
+Most of the API is low level. It has a class for each XML element in the file formats, so using it well takes some knowledge of [how the formats work](https://learn.microsoft.com/en-us/office/open-xml/open-xml-sdk). On top of that, there are two APIs that the Open XML SDK doesn't have:
+
+* [`OfficeOpenXml.Word`](docs/Word.md) builds and reads Word documents, and takes care of the details that are easy to get wrong.
+* [`OfficeOpenXml.Streaming`](docs/Streaming.md) writes Word, Excel and PowerPoint files to streams that can't seek, such as HTTP responses. It needs .NET 10 or later.
 
 
 ## NuGet package
@@ -18,7 +21,7 @@ It supports .NET 10 and later, and .NET Framework 4.7.2 and later.
 
 ## Usage
 
-The examples use these namespaces:
+The examples use these namespaces, apart from the one for `OfficeOpenXml.Word`:
 
 <!-- snippet: Namespaces -->
 <a id='snippet-Namespaces'></a>
@@ -47,6 +50,30 @@ mainPart.Document = new Document(
                 new Text("Hello")))));
 ```
 <sup><a href='/src/OfficeOpenXml.Tests/Snippets/ReadmeSnippets.cs#L44-L54' title='Snippet source file'>snippet source</a> | <a href='#snippet-CreateDocument' title='Start of snippet'>anchor</a></sup>
+<!-- endSnippet -->
+
+
+### Create a Word document with `OfficeOpenXml.Word`
+
+This API has its own `Document`, `Table` and other types, so import `OfficeOpenXml.Word` instead of `OfficeOpenXml.Wordprocessing`. To use both in one project, [turn on the aliases](docs/Word.md#name-collisions).
+
+<!-- snippet: NestedBuilder -->
+<a id='snippet-NestedBuilder'></a>
+```cs
+using var document = Document.Create();
+
+document.Body.AddTable(
+    _ => _
+        .Style("TableGrid")
+        .Width(Width.Percent(100))
+        .Row(
+            row => row
+                .Cell(Width.Percent(22), _ => _.AddParagraph(_ => _.Bold("Source")))
+                .Cell(Width.Percent(78), "Budget paper 2")));
+
+var bytes = document.ToArray();
+```
+<sup><a href='/src/OfficeOpenXml.Tests/Word/WordSamples.cs#L14-L29' title='Snippet source file'>snippet source</a> | <a href='#snippet-NestedBuilder' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 
@@ -104,6 +131,11 @@ foreach (var text in xml.Descendants(W.t))
 For more, see the [samples](samples).
 
 
+## Moving from OpenXmlKit
+
+[OpenXmlKit](https://github.com/Papyrine/OpenXmlKit) is part of this library now. What changes is listed for [`OpenXmlKit.Word`](docs/Word.md#moving-from-the-openxmlkit-package) and [`OpenXmlKit.Streaming`](docs/Streaming.md#moving-from-the-openxmlkit-or-openxmlstreaming-package).
+
+
 ## Moving from the Open XML SDK
 
 1. Replace all of the `DocumentFormat.OpenXml` package references with `OfficeOpenXml`, which also includes the Framework, Features and Linq packages.
@@ -121,6 +153,8 @@ Check these first:
 ## Documentation
 
 * [Microsoft's Open XML SDK documentation](https://learn.microsoft.com/en-us/office/open-xml/open-xml-sdk) also applies to this fork, apart from the package names and namespaces. It has how-to guides for [Word](https://learn.microsoft.com/en-us/office/open-xml/word/overview), [Excel](https://learn.microsoft.com/en-us/office/open-xml/spreadsheet/overview) and [PowerPoint](https://learn.microsoft.com/en-us/office/open-xml/presentation/overview).
+* [Word documents](docs/Word.md) covers building and reading with `OfficeOpenXml.Word`.
+* [Streaming](docs/Streaming.md) covers writing files with `OfficeOpenXml.Streaming`.
 * [Features](docs/Features.md) explains how to extend documents and parts with custom behavior.
 * [Diagnostics](docs/Diagnostics.md) lists the warnings for experimental APIs.
 
@@ -143,4 +177,4 @@ dotnet test --solution src/OfficeOpenXml.slnx
 
 ## License
 
-[MIT](LICENSE). Most of the code comes from the Open XML SDK, by Microsoft and its contributors.
+[MIT](LICENSE). Most of the code comes from the Open XML SDK, by Microsoft and its contributors. `OfficeOpenXml.Word` and `OfficeOpenXml.Streaming` come from OpenXmlKit, by Brandt Vavasour and Simon Cropp.

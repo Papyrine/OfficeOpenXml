@@ -2,7 +2,7 @@
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
 using Excel = OfficeOpenXml.Spreadsheet;
-using Word = OfficeOpenXml.Wordprocessing;
+using W = OfficeOpenXml.Wordprocessing;
 
 namespace OfficeOpenXml.Tests
 {
@@ -33,7 +33,7 @@ namespace OfficeOpenXml.Tests
         [Test]
         public async Task AttributePairConstraintTest()
         {
-            var moveFromRangeStart = new Word.MoveFromRangeStart();
+            var moveFromRangeStart = new W.MoveFromRangeStart();
             var context = new ValidationContext(new OpenXmlNamespaceResolver());
             context.Stack.Push(element: moveFromRangeStart);
 

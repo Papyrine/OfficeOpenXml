@@ -8,6 +8,11 @@ A fork of [dotnet/Open-XML-SDK](https://github.com/dotnet/Open-XML-SDK) (the `up
 
 It ships as one package and assembly, `OfficeOpenXml`, built from `src/OfficeOpenXml`. The namespaces start with `OfficeOpenXml` too, where upstream's start with `DocumentFormat.OpenXml`.
 
+Two APIs come from the OpenXmlKit library, not from upstream. Read their design notes before changing them:
+
+- `OfficeOpenXml.Word` builds and reads Word documents: [src/OfficeOpenXml/Word/claude.md](src/OfficeOpenXml/Word/claude.md)
+- `OfficeOpenXml.Streaming` writes packages to streams that can't seek: [src/OfficeOpenXml/Streaming/claude.md](src/OfficeOpenXml/Streaming/claude.md)
+
 ## Differences from upstream
 
 [docs/Differences.md](docs/Differences.md) tracks how this fork differs from Open-XML-SDK: performance, namespaces, added and removed APIs, supported frameworks and assembly sizes.
@@ -37,6 +42,8 @@ dotnet run --project src/OfficeOpenXml.Benchmarks -c Release -f net10.0 -- --fil
 - TUnit assertions only run when awaited. In callbacks that can't be async, such as event handlers, use `SyncAssert`.
 - TUnit runs all tests in parallel. Mark tests that change shared state with `[NotInParallel]`.
 - Snapshot tests use [Verify](https://github.com/VerifyTests/Verify). When a change to the output is intended, review the `*.received.*` files and rename them over the `*.verified.*` ones. Both frameworks normally share one verified file, so drop the `.DotNet10_0` or `.Net4_7` part of the received name.
+- `IsEqualTo` on a collection compares references. To compare the contents, use `IsEquivalentTo(expected, CollectionOrdering.Matching)`. Without the second argument, the order is ignored.
+- Tests write two files in the library, and fail when they were out of date: `buildTransitive/OfficeOpenXml.props` (`AliasPropsTests`) and `Word/SchemaOrder.Table.cs` (`SchemaOrderTests`). Commit the changed file and run the tests again.
 - For tests that validate something in several steps, record the results with `ValidationLog` and verify them once at the end.
 - `src/OfficeOpenXml.Generator.Tests` covers both generator projects. It runs the generator on the small made-up schema in `SampleData.cs`.
 - The `Generator*` benchmarks run the generator on the real files in `data/`. A build runs it once for each target framework, and every measurement starts with newly read models, so that caching in them isn't mistaken for a speedup.
@@ -50,7 +57,7 @@ dotnet run --project src/OfficeOpenXml.Benchmarks -c Release -f net10.0 -- --fil
 
 - [ProjectDefaults](https://github.com/SimonCropp/ProjectDefaults) supplies the language version, nullable and implicit usings, signing (`src/key.snk`), the package icon (`src/icon.png`) and readme (`src/nuget.md`), and most package metadata. Don't repeat those settings in the props or project files.
 - It also overwrites the root `.editorconfig` on each build, so put local rules in `src/OfficeOpenXml/.editorconfig`.
-- The code in `readme.md` and `docs/Features.md` is copied by MarkdownSnippets from the regions in `src/OfficeOpenXml.Tests/Snippets`, when the tests project builds. Edit it there. `src/nuget.md` has plain code blocks, because nuget.org doesn't render the HTML that MarkdownSnippets adds.
+- The code in `readme.md` and `docs/` is copied by MarkdownSnippets from the regions in `src/OfficeOpenXml.Tests`, when the tests project builds. They are in `Snippets`, `Word/WordSamples.cs` and `Streaming`. Edit the code there. `src/nuget.md` has plain code blocks, because nuget.org doesn't render the HTML that MarkdownSnippets adds.
 
 ## Architecture
 

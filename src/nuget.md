@@ -26,8 +26,24 @@ using (var doc = WordprocessingDocument.Open("example.docx", false))
 }
 ```
 
+## Word documents without the XML
+
+`OfficeOpenXml.Word` builds and reads Word documents, and takes care of details such as the order of elements, units and built-in styles:
+
+```csharp
+using var document = OfficeOpenXml.Word.Document.Create();
+document.Body.AddParagraph("Hello, Word!");
+var bytes = document.ToArray();
+```
+
+## Files written as a stream
+
+On .NET 10 and later, `OfficeOpenXml.Streaming` writes Word, Excel and PowerPoint files to streams that can't seek, such as HTTP responses, without holding the whole file in memory.
+
 ## Documentation and feedback
 
+- Word documents: https://github.com/Papyrine/OfficeOpenXml/blob/main/docs/Word.md
+- Streaming: https://github.com/Papyrine/OfficeOpenXml/blob/main/docs/Streaming.md
 - Official SDK docs: https://learn.microsoft.com/en-us/office/open-xml/open-xml-sdk
 - Source: https://github.com/Papyrine/OfficeOpenXml
 - Samples: https://github.com/Papyrine/OfficeOpenXml/tree/main/samples

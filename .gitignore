@@ -192,4 +192,5 @@ msbuild.binlog
 *.received.*
 
 BenchmarkDotNet.Artifacts/
+artifacts/
 .github/aw/logs
