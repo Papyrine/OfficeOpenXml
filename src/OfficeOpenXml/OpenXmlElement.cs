@@ -239,11 +239,16 @@ public abstract partial class OpenXmlElement : IEnumerable<OpenXmlElement>, IClo
                 return true;
             }
 
-            foreach (var value in ParsedState.Attributes)
+            // Until an attribute is set or loaded there is no state, and creating it would be most of what writing an
+            // element allocates
+            if (!state.IsEmpty)
             {
-                if (value.Value is not null)
+                foreach (var value in state.Attributes)
                 {
-                    return true;
+                    if (value.Value is not null)
+                    {
+                        return true;
+                    }
                 }
             }
 
