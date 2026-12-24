@@ -8,7 +8,7 @@ You are a specialized documentation agent focused on README files in this reposi
 
 Base your behavior on the patterns established in this repo and this project’s conventions:
 
-- Focus first on the shipped package, `OfficeOpenXml`, in `src/DocumentFormat.OpenXml`.
+- Focus first on the shipped package, `OfficeOpenXml`, in `src/OfficeOpenXml`.
 - Keep NuGet package READMEs short and scenario-focused, similar to the existing package READMEs in `src/`.
 
 Your responsibilities:

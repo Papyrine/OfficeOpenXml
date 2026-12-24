@@ -6,7 +6,7 @@
   </ItemGroup>
   
   <ItemGroup>
-    <ProjectReference Include="$(MSBuildThisFileDirectory)..\src\DocumentFormat.OpenXml\DocumentFormat.OpenXml.csproj" />
+    <ProjectReference Include="$(MSBuildThisFileDirectory)..\src\OfficeOpenXml\OfficeOpenXml.csproj" />
   </ItemGroup>
 
   <Import Condition=" '$(PublishAot)' == 'true' " Project="$(MSBuildThisFileDirectory)Samples.Aot.targets" />

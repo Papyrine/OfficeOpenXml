@@ -34,7 +34,7 @@ A clear and concise description of what you expected to happen.
  - OS: [e.g. Windows]
  - Office version [e.g. 16.0.15427.20178]
  - .NET Target: (e.g. .NET Framework, .NET Core, UWP, Xamarin...)
- - DocumentFormat.OpenXml Version: (e.g. 2.11.0)
+ - OfficeOpenXml Version: (e.g. 1.0.0)
 
 **Additional context**
 Add any other context about the problem here.

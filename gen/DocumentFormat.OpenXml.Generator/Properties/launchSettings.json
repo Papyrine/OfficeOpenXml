@@ -1,8 +1,0 @@
-{
-  "profiles": {
-    "SDK Generator": {
-      "commandName": "DebugRoslynComponent",
-      "targetProject": "..\\..\\src\\DocumentFormat.OpenXml\\DocumentFormat.OpenXml.csproj"
-    }
-  }
-}

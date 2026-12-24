@@ -8,8 +8,6 @@ using System.IO;
 using System.Linq;
 using System.Xml.Linq;
 
-#pragma warning disable SA1116 // Split parameters should start on line after declaration
-
 namespace SvgExample
 {
     public static class LinqToXmlTools

@@ -45,8 +45,7 @@ jobs:
             os: windows-latest
 
     env:
-      RunPeVerify: true 
-      Solution_Name: Open-XML-SDK.slnx
+      Solution_Name: OfficeOpenXml.slnx
       Configuration: ${{ matrix.configuration }}
           
     runs-on: ${{ matrix.os }}

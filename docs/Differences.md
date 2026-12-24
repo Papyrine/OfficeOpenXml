@@ -19,7 +19,7 @@ Both can be loaded in the same app, for example when a library depends on upstre
 
 ## Performance
 
-No difference expected, and not benchmarked. Dropping frameworks only removed code that net10.0 and .NET Framework 4.7.2 apps never ran, and combining the assemblies only moved code.
+No difference expected, and not benchmarked. Dropping frameworks only removed code that net10.0 and .NET Framework 4.7.2 apps never ran, and combining the assemblies only moved code. The net472 code does differ slightly: upstream compiles .NET Framework with `peverify-compat`, which makes the compiler copy some structs held in read-only fields before using them, and this fork doesn't.
 
 ## Namespaces
 
@@ -54,11 +54,13 @@ Release build sizes in KB, built with the same settings. The net472 column compa
 
 | Assembly | net472 | net10.0 |
 |---|--:|--:|
-| **This fork: OfficeOpenXml** | **8,588** | **8,480** |
+| **This fork: OfficeOpenXml** | **8,480** | **8,480** |
 | Upstream: all four | 8,698 | 8,577 |
 | DocumentFormat.OpenXml | 7,894 | 7,786 |
 | DocumentFormat.OpenXml.Framework | 455 | 455 |
 | DocumentFormat.OpenXml.Features | 27 | 21 |
 | DocumentFormat.OpenXml.Linq | 322 | 316 |
 
-An app that only used upstream's main package, which brings in Framework, gets about 240 KB more.
+Not using `peverify-compat` accounts for 108 KB of the net472 difference.
+
+An app that only used upstream's main package, which brings in Framework, gets about 130 KB more on net472 and 240 KB more on net10.0.

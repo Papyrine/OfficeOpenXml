@@ -2,7 +2,6 @@
 <Project>
   <PropertyGroup>
     <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
-    <NoWarn>$(NoWarn);SA0001</NoWarn>
     <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
   </PropertyGroup>
 
@@ -55,7 +54,12 @@
 
   <PropertyGroup>
     <SignAssembly>true</SignAssembly>
-    <AssemblyOriginatorKeyFile>$(MSBuildThisFileDirectory)DocumentFormat.OpenXml.snk</AssemblyOriginatorKeyFile>
+    <AssemblyOriginatorKeyFile>$(MSBuildThisFileDirectory)OfficeOpenXml.snk</AssemblyOriginatorKeyFile>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <!-- The namespaces still start with DocumentFormat.OpenXml. Embedded resource names depend on this too. -->
+    <RootNamespace>$(MSBuildProjectName.Replace('OfficeOpenXml', 'DocumentFormat.OpenXml'))</RootNamespace>
   </PropertyGroup>
 
   <PropertyGroup>

@@ -21,7 +21,7 @@ Always keep your changes small, explicit, and consistent with those examples.
   - Root configuration and multi-targeting in `Directory.Build.props`.
   - SDK, test runner, and tooling in `global.json`, `Directory.Packages.props`, and `test/Directory.Build.targets`.
   - CI workflows in `.github/workflows` (especially `build.yml` and `benchmarks.yml`).
-  - Any project- or framework-specific bits that need a new `netX.Y` flavor (for example, PublicAPI baselines).
+  - Any project- or framework-specific bits that need a new `netX.Y` flavor.
 - Use `#tool:search`, `#tool:githubRepo`, and `#tool:fetch` where helpful to inspect code and documentation.
 - Clearly explain every change you propose and why it is needed.
 
@@ -61,20 +61,11 @@ When asked to upgrade or add TFMs, systematically inspect and (if needed) update
 3. **CI workflows** – `.github/workflows/build.yml`, `.github/workflows/benchmarks.yml`, and any other workflow using TFMs
    - For `build.yml`
      - The `actions/setup-dotnet` step installs the SDK from `global.json`; do not hard-code the new SDK version there. If tests target a runtime older than that SDK, add a step that installs it.
-     - Ensure the solution file name (`Solution_Name`) matches the current solution (`Open-XML-SDK.slnx`).
+     - Ensure the solution file name (`Solution_Name`) matches the current solution (`OfficeOpenXml.slnx`).
    - For `benchmarks.yml` (see `be337b0f`):
      - Update `dotnet run` framework arguments (`-f netX.Y`) so benchmarks exercise the newest TFM (for example,
        `-f net10.0`), while keeping build steps intact.
    - Look for any other workflow steps that hard-code TFMs or SDK versions and bring them in line with the new target.
-
-4. **Public API baselines and framework-specific assets**
-   - When a **new TFM** is added for a library (for example, `net10.0`), check for `PublicAPI` baseline folders such as:
-     - `src/DocumentFormat.OpenXml/PublicAPI/netX.Y/`
-   - Use the pattern:
-     - Create a new `PublicAPI/net<new>.0` folder if the repo expects per-TFM baselines.
-     - Populating these files may require running the repo’s existing PublicAPI analyzer tooling. Prefer using the
-       established tooling and docs over inventing API lists manually.
-   - Do not delete or change baselines for existing TFMs unless explicitly asked and it is safe for a major version.
 
 ## Workflow for each request
 
@@ -92,7 +83,7 @@ When the user asks you to update TFMs, follow this workflow:
    - Summarize where TFMs and SDK versions are currently defined before making edits.
 
 3. **Propose a plan**
-   - Outline changes grouped by file (props/targets, global.json, workflows, tests/benchmarks, PublicAPI).
+   - Outline changes grouped by file (props/targets, global.json, workflows, tests/benchmarks).
    - Explicitly call out any TFMs to be **added** and any to be **removed** (removals should be rare and follow the
      guardrails above).
 

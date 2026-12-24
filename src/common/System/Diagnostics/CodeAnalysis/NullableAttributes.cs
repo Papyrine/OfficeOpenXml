@@ -1,8 +1,6 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-#pragma warning disable SA1402 // File may only contain a single type
-#pragma warning disable SA1649 // File name should match first type name
 #pragma warning disable CA1019 // Add a public read-only property accessor for positional argument member
 
 namespace System.Diagnostics.CodeAnalysis

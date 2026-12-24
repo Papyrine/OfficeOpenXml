@@ -15,15 +15,15 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/setup-dotnet@v6
       - name: Build benchmarks
-        run: cd test/DocumentFormat.OpenXml.Benchmarks; dotnet build -c RELEASE
+        run: cd test/OfficeOpenXml.Benchmarks; dotnet build -c RELEASE
         shell: pwsh
       - name: Run benchmarks
-        run: cd test/DocumentFormat.OpenXml.Benchmarks; dotnet run -c RELEASE -f net10.0
+        run: cd test/OfficeOpenXml.Benchmarks; dotnet run -c RELEASE -f net10.0
         shell: pwsh
       - name: Write summary
         shell: pwsh
         run: |
-          $files = gci test/DocumentFormat.OpenXml.Benchmarks/BenchmarkDotNet.Artifacts/results/*-report-github.md
+          $files = gci test/OfficeOpenXml.Benchmarks/BenchmarkDotNet.Artifacts/results/*-report-github.md
 
           foreach ($file in $files){
             $name = $file.Name.Replace("-report-github.md", "").Replace("DocumentFormat.OpenXml.Benchmarks.", "")

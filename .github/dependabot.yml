@@ -12,9 +12,6 @@ updates:
       patterns:
       - Microsoft.Bcl.*
       - System.*
-    stylecop:
-      patterns:
-      - StyleCop.*
     test-dependencies:
       patterns:
       - xunit.*
