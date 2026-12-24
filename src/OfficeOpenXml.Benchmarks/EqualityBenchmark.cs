@@ -12,7 +12,10 @@ namespace OfficeOpenXml.Benchmarks
         const string FontXml = "<x:font xmlns:x=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\"><x:sz val=\"11\" /><x:name val=\"Calibri\" /><x:family val=\"2\" /><x:scheme val=\"minor\" /></x:font>";
 
         readonly IEqualityComparer<OpenXmlElement> _defaultEqualityComparer = OpenXmlElementComparers.Default;
-        readonly IEqualityComparer<OpenXmlElement> _skipPrefixComparer = OpenXmlElementComparers.Create(new OpenXmlElementEqualityOptions() { SkipPrefixComparison = true });
+        readonly IEqualityComparer<OpenXmlElement> _skipPrefixComparer = OpenXmlElementComparers.Create(new OpenXmlElementEqualityOptions
+        {
+            SkipPrefixComparison = true
+        });
 
         OpenXmlElement _largeElement;
         OpenXmlElement _largeElement2;
@@ -37,11 +40,23 @@ namespace OfficeOpenXml.Benchmarks
                 for (var j = 0; j < 100; j++)
                 {
                     var txt = new string('a', rand.Next(0, 10));
-                    paragraph.AppendChild(new Drawing.Run() { Text = new Drawing.Text(txt) });
-                    paragraph2.AppendChild(new Drawing.Run() { Text = new Drawing.Text(txt) });
+                    paragraph.AppendChild(new Drawing.Run
+                    {
+                        Text = new Drawing.Text(txt)
+                    });
+                    paragraph2.AppendChild(new Drawing.Run
+                    {
+                        Text = new Drawing.Text(txt)
+                    });
 
-                    paragraph.AppendChild(new Drawing.Field() { Id = new StringValue(txt) });
-                    paragraph2.AppendChild(new Drawing.Field() { Id = new StringValue(txt) });
+                    paragraph.AppendChild(new Drawing.Field
+                    {
+                        Id = new StringValue(txt)
+                    });
+                    paragraph2.AppendChild(new Drawing.Field
+                    {
+                        Id = new StringValue(txt)
+                    });
                 }
 
                 textBody.AppendChild(paragraph);

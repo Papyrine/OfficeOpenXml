@@ -23,7 +23,10 @@ namespace OfficeOpenXml.Generator.Schematron
             Weight = 0;
         }
 
-        public SyntaxTreeNode AppendChild(string text) => AppendChild(new SyntaxTreeNode() { Text = text });
+        public SyntaxTreeNode AppendChild(string text) => AppendChild(new SyntaxTreeNode
+        {
+            Text = text
+        });
 
         public SyntaxTreeNode ReplaceChild(SyntaxTreeNode oldNode, SyntaxTreeNode newNode)
         {

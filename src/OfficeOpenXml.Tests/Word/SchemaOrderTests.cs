@@ -418,7 +418,10 @@ public class SchemaOrderTests
         // What a caller hand-maintains a list of thirty-four types to do today.
         // In the sequence the schema states, as a real settings part would be.
         var settings = new W.Settings();
-        settings.AppendChild(new W.DefaultTabStop { Val = 720 });
+        settings.AppendChild(new W.DefaultTabStop
+        {
+            Val = 720
+        });
         settings.AppendChild(new W.Compatibility());
         settings.AppendChild(new W.Rsids());
 
@@ -439,8 +442,14 @@ public class SchemaOrderTests
     public async Task PlaceReplacesRatherThanDuplicating()
     {
         var properties = new W.SectionProperties();
-        SchemaOrder.Place(properties, new W.PageSize { Width = 100U });
-        SchemaOrder.Place(properties, new W.PageSize { Width = 200U });
+        SchemaOrder.Place(properties, new W.PageSize
+        {
+            Width = 100U
+        });
+        SchemaOrder.Place(properties, new W.PageSize
+        {
+            Width = 200U
+        });
 
         await Assert.That(LocalNames(properties)).IsEquivalentTo(["pgSz"], CollectionOrdering.Matching);
         await Assert.That(properties.GetFirstChild<W.PageSize>()!.Width!.Value).IsEqualTo(200U);

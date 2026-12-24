@@ -42,7 +42,10 @@ public class StringRuleTests
     {
         foreach (var value in values)
         {
-            _log.Validate(_validator, new ValueElement<T> { Value = value });
+            _log.Validate(_validator, new ValueElement<T>
+            {
+                Value = value
+            });
         }
     }
 
@@ -51,7 +54,13 @@ public class StringRuleTests
     {
         foreach (var value in values)
         {
-            _log.Validate(_validator, new ListElement<T> { Values = new() { InnerText = value } });
+            _log.Validate(_validator, new ListElement<T>
+            {
+                Values = new()
+                {
+                    InnerText = value
+                }
+            });
         }
     }
 
@@ -62,42 +71,67 @@ public class StringRuleTests
 
     class Token : IRule
     {
-        public StringValidator Create() => new() { IsToken = true };
+        public StringValidator Create() => new()
+        {
+            IsToken = true
+        };
     }
 
     class Id : IRule
     {
-        public StringValidator Create() => new() { IsId = true };
+        public StringValidator Create() => new()
+        {
+            IsId = true
+        };
     }
 
     class NcName : IRule
     {
-        public StringValidator Create() => new() { IsNcName = true };
+        public StringValidator Create() => new()
+        {
+            IsNcName = true
+        };
     }
 
     class QName : IRule
     {
-        public StringValidator Create() => new() { IsQName = true };
+        public StringValidator Create() => new()
+        {
+            IsQName = true
+        };
     }
 
     class Address : IRule
     {
-        public StringValidator Create() => new() { IsUri = true };
+        public StringValidator Create() => new()
+        {
+            IsUri = true
+        };
     }
 
     class Pattern : IRule
     {
-        public StringValidator Create() => new() { Pattern = "[0-9]+" };
+        public StringValidator Create() => new()
+        {
+            Pattern = "[0-9]+"
+        };
     }
 
     class Length : IRule
     {
-        public StringValidator Create() => new() { Length = 2 };
+        public StringValidator Create() => new()
+        {
+            Length = 2
+        };
     }
 
     class MinAndMaxLength : IRule
     {
-        public StringValidator Create() => new() { MinLength = 2, MaxLength = 3 };
+        public StringValidator Create() => new()
+        {
+            MinLength = 2,
+            MaxLength = 3
+        };
     }
 
     abstract class RuleElement<T> : OpenXmlLeafElement

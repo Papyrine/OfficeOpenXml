@@ -247,7 +247,12 @@ namespace OfficeOpenXml.Tests
 
                 using (var partStream = mdp.GetStream())
                 {
-                    OpenXmlWriter writer = new OpenXmlPartWriter(partStream, new OpenXmlPartWriterSettings() { Async = true });
+                    OpenXmlWriter writer = new OpenXmlPartWriter(
+                        partStream,
+                        new OpenXmlPartWriterSettings
+                        {
+                            Async = true
+                        });
 
                     // Act
                     await writer.WriteStartDocumentAsync();
@@ -272,7 +277,12 @@ namespace OfficeOpenXml.Tests
 
                 using (var partStream = mdp.GetStream())
                 {
-                    OpenXmlWriter writer = new OpenXmlPartWriter(partStream, new OpenXmlPartWriterSettings() { Async = true });
+                    OpenXmlWriter writer = new OpenXmlPartWriter(
+                        partStream,
+                        new OpenXmlPartWriterSettings
+                        {
+                            Async = true
+                        });
 
                     // Act
                     await writer.WriteStartDocumentAsync(true);
@@ -297,7 +307,12 @@ namespace OfficeOpenXml.Tests
 
                 using (var partStream = mdp.GetStream())
                 {
-                    OpenXmlWriter writer = new OpenXmlPartWriter(partStream, new OpenXmlPartWriterSettings() { Async = true });
+                    OpenXmlWriter writer = new OpenXmlPartWriter(
+                        partStream,
+                        new OpenXmlPartWriterSettings
+                        {
+                            Async = true
+                        });
 
                     // Act
                     await writer.WriteStartDocumentAsync();
@@ -321,7 +336,12 @@ namespace OfficeOpenXml.Tests
             using (var wpd = WordprocessingDocument.Create(memoryStream, WordprocessingDocumentType.Document))
             {
                 var mdp = wpd.AddMainDocumentPart();
-                OpenXmlWriter writer = new OpenXmlPartWriter(mdp, new OpenXmlPartWriterSettings() { Async = true });
+                OpenXmlWriter writer = new OpenXmlPartWriter(
+                    mdp,
+                    new OpenXmlPartWriterSettings
+                    {
+                        Async = true
+                    });
 
                 // Act
                 await writer.WriteStartDocumentAsync();
@@ -353,7 +373,12 @@ namespace OfficeOpenXml.Tests
             using (var wpd = WordprocessingDocument.Create(memoryStream, WordprocessingDocumentType.Document))
             {
                 var mdp = wpd.AddMainDocumentPart();
-                OpenXmlWriter writer = new OpenXmlPartWriter(mdp, new OpenXmlPartWriterSettings() { Async = true });
+                OpenXmlWriter writer = new OpenXmlPartWriter(
+                    mdp,
+                    new OpenXmlPartWriterSettings
+                    {
+                        Async = true
+                    });
 
                 // Act
                 await writer.WriteStartDocumentAsync();
@@ -385,7 +410,12 @@ namespace OfficeOpenXml.Tests
             using (var wpd = WordprocessingDocument.Create(memoryStream, WordprocessingDocumentType.Document))
             {
                 var mdp = wpd.AddMainDocumentPart();
-                OpenXmlWriter writer = new OpenXmlPartWriter(mdp, new OpenXmlPartWriterSettings() { Async = true });
+                OpenXmlWriter writer = new OpenXmlPartWriter(
+                    mdp,
+                    new OpenXmlPartWriterSettings
+                    {
+                        Async = true
+                    });
 
                 // Act
                 await writer.WriteStartDocumentAsync();
@@ -410,7 +440,12 @@ namespace OfficeOpenXml.Tests
             using (var wpd = WordprocessingDocument.Create(memoryStream, WordprocessingDocumentType.Document))
             {
                 var mdp = wpd.AddMainDocumentPart();
-                OpenXmlWriter writer = new OpenXmlPartWriter(mdp, new OpenXmlPartWriterSettings() { Async = true });
+                OpenXmlWriter writer = new OpenXmlPartWriter(
+                    mdp,
+                    new OpenXmlPartWriterSettings
+                    {
+                        Async = true
+                    });
 
                 // Act
                 await writer.WriteStartDocumentAsync();
@@ -433,7 +468,12 @@ namespace OfficeOpenXml.Tests
             using (var wpd = WordprocessingDocument.Create(memoryStream, WordprocessingDocumentType.Document))
             {
                 var mdp = wpd.AddMainDocumentPart();
-                OpenXmlWriter writer = new OpenXmlPartWriter(mdp, new OpenXmlPartWriterSettings() { Async = true });
+                OpenXmlWriter writer = new OpenXmlPartWriter(
+                    mdp,
+                    new OpenXmlPartWriterSettings
+                    {
+                        Async = true
+                    });
                 var txt = "Well, there's your problem";
 
                 // Act

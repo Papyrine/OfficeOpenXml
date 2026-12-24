@@ -364,7 +364,11 @@ namespace OfficeOpenXml.Tests
             //  <xsd:attribute name="algn" type="ST_RectAlignment" use="optional" default="b">
             //  <xsd:attribute name="rotWithShape" type="xsd:boolean" use="optional" default="true">
             // </xsd:complexType>
-            var outerShadow = new OuterShadow(new PresetColor() { Val = PresetColorValues.AliceBlue });
+            var outerShadow = new OuterShadow(
+                new PresetColor
+                {
+                    Val = PresetColorValues.AliceBlue
+                });
 
             // ***** good case ******
             outerShadow.HorizontalSkew = 0;
@@ -400,7 +404,10 @@ namespace OfficeOpenXml.Tests
             //  <xsd:attribute name="type" type="ST_TextAutonumberScheme" use="required">
             //  <xsd:attribute name="startAt" type="ST_TextBulletStartAtNum" use="optional" default="1">
             // </xsd:complexType>
-            var autoNum = new AutoNumberedBullet() { Type = TextAutoNumberSchemeValues.AlphaLowerCharacterParenBoth };
+            var autoNum = new AutoNumberedBullet
+            {
+                Type = TextAutoNumberSchemeValues.AlphaLowerCharacterParenBoth
+            };
 
             // ***** good case ******
 
@@ -2514,7 +2521,11 @@ namespace OfficeOpenXml.Tests
             var element = new OfficeOpenXml.Office.Drawing.Drawing();
             element.ShapeTree = new OfficeOpenXml.Office.Drawing.ShapeTree(
                                                 new OfficeOpenXml.Office.Drawing.GroupShapeNonVisualProperties(
-                                                        new OfficeOpenXml.Office.Drawing.NonVisualDrawingProperties() { Id = 0, Name = string.Empty },
+                                                        new OfficeOpenXml.Office.Drawing.NonVisualDrawingProperties
+                                                        {
+                                                            Id = 0,
+                                                            Name = string.Empty
+                                                        },
                                                         new OfficeOpenXml.Office.Drawing.NonVisualGroupDrawingShapeProperties()),
                                                 new OfficeOpenXml.Office.Drawing.GroupShapeProperties());
 
@@ -2574,12 +2585,18 @@ namespace OfficeOpenXml.Tests
                *********************/
 
             var borders = new TableBorders();
-            borders.TopBorder = new Wordprocessing.TopBorder() { Val = BorderValues.Apples };
+            borders.TopBorder = new Wordprocessing.TopBorder
+            {
+                Val = BorderValues.Apples
+            };
 
             log.Validate(O12Validator, borders);
 
             // add an O14 child
-            borders.StartBorder = new StartBorder() { Val = BorderValues.ArchedScallops };
+            borders.StartBorder = new StartBorder
+            {
+                Val = BorderValues.ArchedScallops
+            };
             log.Validate(O12Validator, borders);
 
             // should report error in O12
@@ -2587,7 +2604,10 @@ namespace OfficeOpenXml.Tests
             // should not report error in O14
             log.Validate(O14Validator, borders);
 
-            borders.RightBorder = new Wordprocessing.RightBorder() { Val = BorderValues.BabyPacifier };
+            borders.RightBorder = new Wordprocessing.RightBorder
+            {
+                Val = BorderValues.BabyPacifier
+            };
 
             log.Validate(O12Validator, borders);
 
@@ -2596,7 +2616,10 @@ namespace OfficeOpenXml.Tests
             // should not report error in O14
             log.Validate(O14Validator, borders);
 
-            borders.EndBorder = new EndBorder() { Val = BorderValues.Cabins };
+            borders.EndBorder = new EndBorder
+            {
+                Val = BorderValues.Cabins
+            };
 
             log.Validate(O12Validator, borders);
 
@@ -2840,7 +2863,12 @@ namespace OfficeOpenXml.Tests
             //// ***** error case ******
 
             // The CompatibilitySetting only valid in Office2010.
-            var o14element = compat.AppendChild(new CompatibilitySetting() { Name = CompatSettingNameValues.CompatibilityMode, Uri = "foo", Val = "12" });
+            var o14element = compat.AppendChild(new CompatibilitySetting
+            {
+                Name = CompatSettingNameValues.CompatibilityMode,
+                Uri = "foo",
+                Val = "12"
+            });
             actual = log.Validate(O12Validator, compat);
 
             // should report error in O12
@@ -2943,7 +2971,10 @@ namespace OfficeOpenXml.Tests
             using (var stream = GetStream(TestFiles.Complex0docx))
             {
                 // use OpenXmlPackage
-                using (var wordTestDocument = WordprocessingDocument.Open(stream, false, new OpenSettings() { MarkupCompatibilityProcessSettings = new MarkupCompatibilityProcessSettings(MarkupCompatibilityProcessMode.ProcessAllParts, FileFormatVersions.Office2010) }))
+                using (var wordTestDocument = WordprocessingDocument.Open(stream, false, new OpenSettings
+                       {
+                           MarkupCompatibilityProcessSettings = new MarkupCompatibilityProcessSettings(MarkupCompatibilityProcessMode.ProcessAllParts, FileFormatVersions.Office2010)
+                       }))
                 {
                     IEnumerable<ValidationErrorInfo> actual;
 
@@ -2967,7 +2998,10 @@ namespace OfficeOpenXml.Tests
         public async Task VersionMismatchPartValidatingTest()
         {
             using (var stream = GetStream(TestFiles.Complex0docx))
-            using (var wordTestDocument = WordprocessingDocument.Open(stream, false, new OpenSettings() { MarkupCompatibilityProcessSettings = new MarkupCompatibilityProcessSettings(MarkupCompatibilityProcessMode.ProcessAllParts, FileFormatVersions.Office2007) }))
+            using (var wordTestDocument = WordprocessingDocument.Open(stream, false, new OpenSettings
+                   {
+                       MarkupCompatibilityProcessSettings = new MarkupCompatibilityProcessSettings(MarkupCompatibilityProcessMode.ProcessAllParts, FileFormatVersions.Office2007)
+                   }))
             {
                 var actual = O12Validator.Validate(wordTestDocument.MainDocumentPart);
                 await Assert.That(actual).IsEmpty();

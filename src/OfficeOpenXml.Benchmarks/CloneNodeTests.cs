@@ -28,8 +28,14 @@ public class CloneNodeTests
 
         _runWithFormatting = new Run(
             new RunProperties(
-                new RunFonts { Ascii = "Calibri" },
-                new FontSize { Val = "22" },
+                new RunFonts
+                {
+                    Ascii = "Calibri"
+                },
+                new FontSize
+                {
+                    Val = "22"
+                },
                 new Bold()),
             new Text("Some formatted text"));
 
@@ -40,9 +46,19 @@ public class CloneNodeTests
 
         _formattedParagraph = new Paragraph(
             new ParagraphProperties(
-                new ParagraphStyleId { Val = "Normal" },
-                new Justification { Val = JustificationValues.Left },
-                new SpacingBetweenLines { Before = "0", After = "200" }),
+                new ParagraphStyleId
+                {
+                    Val = "Normal"
+                },
+                new Justification
+                {
+                    Val = JustificationValues.Left
+                },
+                new SpacingBetweenLines
+                {
+                    Before = "0",
+                    After = "200"
+                }),
             new Run(
                 new RunProperties(new Bold()),
                 new Text("Bold lead-in")),
@@ -86,9 +102,16 @@ public class CloneNodeTests
         {
             body.AppendChild(new Paragraph(
                 new ParagraphProperties(
-                    new ParagraphStyleId { Val = "Normal" }),
+                    new ParagraphStyleId
+                    {
+                        Val = "Normal"
+                    }),
                 new Run(
-                    new RunProperties(new RunFonts { Ascii = "Calibri" }),
+                    new RunProperties(
+                        new RunFonts
+                        {
+                            Ascii = "Calibri"
+                        }),
                     new Text($"Paragraph {i} text content"))));
         }
 

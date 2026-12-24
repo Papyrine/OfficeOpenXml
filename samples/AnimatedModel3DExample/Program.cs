@@ -115,20 +115,34 @@ class Program
                 var aExtension2 = (OfficeOpenXml.Drawing.Extension)aExtension.Clone();
 
                 // Create a a3damin:posterFrame and add the namespace
-                var model3dPosterFrame = new OfficeOpenXml.Office2019.Drawing.Animation.Model3D.PosterFrame() { AnimId = 0 };
+                var model3dPosterFrame = new OfficeOpenXml.Office2019.Drawing.Animation.Model3D.PosterFrame
+                {
+                    AnimId = 0
+                };
                 model3dPosterFrame.AddNamespaceDeclaration("a3danim", "http://schemas.microsoft.com/office/drawing/2018/animation/model3d");
 
                 // Create a clone of a:ext for p:spPr
                 var aExtension3 = (OfficeOpenXml.Drawing.Extension)aExtension.Clone();
 
                 // Create a:off
-                var offset = new OfficeOpenXml.Drawing.Offset() { X = 4016654, Y = 1698584 };
+                var offset = new OfficeOpenXml.Drawing.Offset
+                {
+                    X = 4016654,
+                    Y = 1698584
+                };
                 var offset2 = (OfficeOpenXml.Drawing.Offset)offset.Clone();
 
                 // Create a3danim:embedAnim and assign its namespace
-                var embeddedAnimation = new OfficeOpenXml.Office2019.Drawing.Animation.Model3D.EmbeddedAnimation() { AnimId = 0 };
+                var embeddedAnimation = new OfficeOpenXml.Office2019.Drawing.Animation.Model3D.EmbeddedAnimation
+                {
+                    AnimId = 0
+                };
                 embeddedAnimation.AddNamespaceDeclaration("a3danim", "http://schemas.microsoft.com/office/drawing/2018/animation/model3d");
-                embeddedAnimation.AppendChild(new OfficeOpenXml.Office2019.Drawing.Animation.Model3D.AnimationProperties() { Length = "1899", Count = "indefinite" });
+                embeddedAnimation.AppendChild(new OfficeOpenXml.Office2019.Drawing.Animation.Model3D.AnimationProperties
+                {
+                    Length = "1899",
+                    Count = "indefinite"
+                });
 
                 // Create the mc:AlternateContent element
                 alternateContentChoice.AppendChild(
@@ -138,14 +152,22 @@ class Program
                                 new OfficeOpenXml.Drawing.NonVisualDrawingPropertiesExtensionList(
                                     new OfficeOpenXml.Drawing.NonVisualDrawingPropertiesExtension(
                                         creationId)
-                                    { Uri = "{FF2B5EF4-FFF2-40B4-BE49-F238E27FC236}" }))
-                            { Id = threeDModelId, Name = "3D Model 1", Description = "Flying bee" },
+                                    {
+                                        Uri = "{FF2B5EF4-FFF2-40B4-BE49-F238E27FC236}"
+                                    }))
+                            {
+                                Id = threeDModelId,
+                                Name = "3D Model 1",
+                                Description = "Flying bee"
+                            },
                             new NonVisualGraphicFrameDrawingProperties(),
                             new ApplicationNonVisualDrawingProperties(
                                 new ApplicationNonVisualDrawingPropertiesExtensionList(
                                     new ApplicationNonVisualDrawingPropertiesExtension(
                                         modificationId)
-                                    { Uri = "{D42A27DB-BD31-4B8C-83A1-F6EECF244321}" }))),
+                                    {
+                                        Uri = "{D42A27DB-BD31-4B8C-83A1-F6EECF244321}"
+                                    }))),
                         new Transform(
                             offset,
                             aExtension),
@@ -154,60 +176,184 @@ class Program
                                 new OfficeOpenXml.Office2019.Drawing.Model3D.Model3D(
                                     new OfficeOpenXml.Office2019.Drawing.Model3D.ShapeProperties(
                                         new OfficeOpenXml.Drawing.Transform2D(
-                                            new OfficeOpenXml.Drawing.Offset() { X = 0, Y = 0 },
+                                            new OfficeOpenXml.Drawing.Offset
+                                            {
+                                                X = 0,
+                                                Y = 0
+                                            },
                                             aExtension2),
                                         new OfficeOpenXml.Drawing.PresetGeometry(
                                             new OfficeOpenXml.Drawing.AdjustValueList())
-                                        { Preset = OfficeOpenXml.Drawing.ShapeTypeValues.Rectangle }),
+                                        {
+                                            Preset = OfficeOpenXml.Drawing.ShapeTypeValues.Rectangle
+                                        }),
                                     new OfficeOpenXml.Office2019.Drawing.Model3D.Model3DCamera(
-                                        new OfficeOpenXml.Office2019.Drawing.Model3D.PosPoint3D() { X = 0, Y = 0, Z = 67740115 },
-                                        new OfficeOpenXml.Office2019.Drawing.Model3D.UpVector3D() { Dx = 0, Dy = 36000000, Dz = 0 },
-                                        new OfficeOpenXml.Office2019.Drawing.Model3D.LookAtPoint3D() { X = 0, Y = 0, Z = 0 },
-                                        new OfficeOpenXml.Office2019.Drawing.Model3D.PerspectiveProjection() { Fov = 2700000 }),
+                                        new OfficeOpenXml.Office2019.Drawing.Model3D.PosPoint3D
+                                        {
+                                            X = 0,
+                                            Y = 0,
+                                            Z = 67740115
+                                        },
+                                        new OfficeOpenXml.Office2019.Drawing.Model3D.UpVector3D
+                                        {
+                                            Dx = 0,
+                                            Dy = 36000000,
+                                            Dz = 0
+                                        },
+                                        new OfficeOpenXml.Office2019.Drawing.Model3D.LookAtPoint3D
+                                        {
+                                            X = 0,
+                                            Y = 0,
+                                            Z = 0
+                                        },
+                                        new OfficeOpenXml.Office2019.Drawing.Model3D.PerspectiveProjection
+                                        {
+                                            Fov = 2700000
+                                        }),
                                     new OfficeOpenXml.Office2019.Drawing.Model3D.Model3DTransform(
-                                        new OfficeOpenXml.Office2019.Drawing.Model3D.MeterPerModelUnitPositiveRatio() { N = 30569, D = 1000000 },
-                                        new OfficeOpenXml.Office2019.Drawing.Model3D.PreTransVector3D() { Dx = -98394, Dy = -14223043, Dz = -1124542 },
+                                        new OfficeOpenXml.Office2019.Drawing.Model3D.MeterPerModelUnitPositiveRatio
+                                        {
+                                            N = 30569,
+                                            D = 1000000
+                                        },
+                                        new OfficeOpenXml.Office2019.Drawing.Model3D.PreTransVector3D
+                                        {
+                                            Dx = -98394,
+                                            Dy = -14223043,
+                                            Dz = -1124542
+                                        },
                                         new OfficeOpenXml.Office2019.Drawing.Model3D.Scale3D(
-                                            new OfficeOpenXml.Office2019.Drawing.Model3D.SxRatio() { Numerator = 1000000, Denominator = 1000000 },
-                                            new OfficeOpenXml.Office2019.Drawing.Model3D.SyRatio() { Numerator = 1000000, Denominator = 1000000 },
-                                            new OfficeOpenXml.Office2019.Drawing.Model3D.SzRatio() { Numerator = 1000000, Denominator = 1000000 }),
+                                            new OfficeOpenXml.Office2019.Drawing.Model3D.SxRatio
+                                            {
+                                                Numerator = 1000000,
+                                                Denominator = 1000000
+                                            },
+                                            new OfficeOpenXml.Office2019.Drawing.Model3D.SyRatio
+                                            {
+                                                Numerator = 1000000,
+                                                Denominator = 1000000
+                                            },
+                                            new OfficeOpenXml.Office2019.Drawing.Model3D.SzRatio
+                                            {
+                                                Numerator = 1000000,
+                                                Denominator = 1000000
+                                            }),
                                         new OfficeOpenXml.Office2019.Drawing.Model3D.Rotate3D(),
-                                        new OfficeOpenXml.Office2019.Drawing.Model3D.PostTransVector3D() { Dx = 0, Dy = 0, Dz = 0 }),
+                                        new OfficeOpenXml.Office2019.Drawing.Model3D.PostTransVector3D
+                                        {
+                                            Dx = 0,
+                                            Dy = 0,
+                                            Dz = 0
+                                        }),
                                     new OfficeOpenXml.Office2019.Drawing.Model3D.Model3DRaster(
-                                        new OfficeOpenXml.Office2019.Drawing.Model3D.Blip() { Embed = pngId })
-                                    { RName = "Office3DRenderer", RVer = "16.0.8326" },
+                                        new OfficeOpenXml.Office2019.Drawing.Model3D.Blip
+                                        {
+                                            Embed = pngId
+                                        })
+                                    {
+                                        RName = "Office3DRenderer",
+                                        RVer = "16.0.8326"
+                                    },
                                     new OfficeOpenXml.Office2019.Drawing.Model3D.Model3DExtensionList(
                                         new OfficeOpenXml.Drawing.Extension(
                                             embeddedAnimation)
-                                        { Uri = "{9A65AA19-BECB-4387-8358-8AD5134E1D82}" },
+                                        {
+                                            Uri = "{9A65AA19-BECB-4387-8358-8AD5134E1D82}"
+                                        },
                                         new OfficeOpenXml.Drawing.Extension(
                                             model3dPosterFrame)
-                                        { Uri = "{E9DE012E-A134-456F-84FE-255F9AAD75C6}" }),
-                                    new OfficeOpenXml.Office2019.Drawing.Model3D.ObjectViewport() { ViewportSz = 5418666 },
+                                        {
+                                            Uri = "{E9DE012E-A134-456F-84FE-255F9AAD75C6}"
+                                        }),
+                                    new OfficeOpenXml.Office2019.Drawing.Model3D.ObjectViewport
+                                    {
+                                        ViewportSz = 5418666
+                                    },
                                     new OfficeOpenXml.Office2019.Drawing.Model3D.AmbientLight(
                                         new OfficeOpenXml.Office2019.Drawing.Model3D.ColorType(
-                                            new OfficeOpenXml.Drawing.RgbColorModelPercentage() { RedPortion = 50000, GreenPortion = 50000, BluePortion = 50000 }),
-                                        new OfficeOpenXml.Office2019.Drawing.Model3D.IlluminancePositiveRatio() { N = 500000, D = 1000000 }),
+                                            new OfficeOpenXml.Drawing.RgbColorModelPercentage
+                                            {
+                                                RedPortion = 50000,
+                                                GreenPortion = 50000,
+                                                BluePortion = 50000
+                                            }),
+                                        new OfficeOpenXml.Office2019.Drawing.Model3D.IlluminancePositiveRatio
+                                        {
+                                            N = 500000,
+                                            D = 1000000
+                                        }),
                                     new OfficeOpenXml.Office2019.Drawing.Model3D.PointLight(
                                         new OfficeOpenXml.Office2019.Drawing.Model3D.ColorType(
-                                            new OfficeOpenXml.Drawing.RgbColorModelPercentage() { RedPortion = 100000, GreenPortion = 75000, BluePortion = 50000 }),
-                                        new OfficeOpenXml.Office2019.Drawing.Model3D.IntensityPositiveRatio() { N = 9765625, D = 1000000 },
-                                        new OfficeOpenXml.Office2019.Drawing.Model3D.PosPoint3D() { X = 21959998, Y = 70920001, Z = 16344003 })
-                                    { Rad = 0 },
+                                            new OfficeOpenXml.Drawing.RgbColorModelPercentage
+                                            {
+                                                RedPortion = 100000,
+                                                GreenPortion = 75000,
+                                                BluePortion = 50000
+                                            }),
+                                        new OfficeOpenXml.Office2019.Drawing.Model3D.IntensityPositiveRatio
+                                        {
+                                            N = 9765625,
+                                            D = 1000000
+                                        },
+                                        new OfficeOpenXml.Office2019.Drawing.Model3D.PosPoint3D
+                                        {
+                                            X = 21959998,
+                                            Y = 70920001,
+                                            Z = 16344003
+                                        })
+                                    {
+                                        Rad = 0
+                                    },
                                     new OfficeOpenXml.Office2019.Drawing.Model3D.PointLight(
                                         new OfficeOpenXml.Office2019.Drawing.Model3D.ColorType(
-                                            new OfficeOpenXml.Drawing.RgbColorModelPercentage() { RedPortion = 40000, GreenPortion = 60000, BluePortion = 95000 }),
-                                        new OfficeOpenXml.Office2019.Drawing.Model3D.IntensityPositiveRatio() { N = 12250000, D = 1000000 },
-                                        new OfficeOpenXml.Office2019.Drawing.Model3D.PosPoint3D() { X = -37964106, Y = 51130435, Z = 57631972 })
-                                    { Rad = 0 },
+                                            new OfficeOpenXml.Drawing.RgbColorModelPercentage
+                                            {
+                                                RedPortion = 40000,
+                                                GreenPortion = 60000,
+                                                BluePortion = 95000
+                                            }),
+                                        new OfficeOpenXml.Office2019.Drawing.Model3D.IntensityPositiveRatio
+                                        {
+                                            N = 12250000,
+                                            D = 1000000
+                                        },
+                                        new OfficeOpenXml.Office2019.Drawing.Model3D.PosPoint3D
+                                        {
+                                            X = -37964106,
+                                            Y = 51130435,
+                                            Z = 57631972
+                                        })
+                                    {
+                                        Rad = 0
+                                    },
                                     new OfficeOpenXml.Office2019.Drawing.Model3D.PointLight(
                                         new OfficeOpenXml.Office2019.Drawing.Model3D.ColorType(
-                                            new OfficeOpenXml.Drawing.RgbColorModelPercentage() { RedPortion = 86837, GreenPortion = 72700, BluePortion = 100000 }),
-                                        new OfficeOpenXml.Office2019.Drawing.Model3D.IntensityPositiveRatio() { N = 3125000, D = 1000000 },
-                                        new OfficeOpenXml.Office2019.Drawing.Model3D.PosPoint3D() { X = -37739122, Y = 58056624, Z = -34769649 })
-                                    { Rad = 0 })
-                                { Embed = glbId })
-                            { Uri = "http://schemas.microsoft.com/office/drawing/2017/model3d" })));
+                                            new OfficeOpenXml.Drawing.RgbColorModelPercentage
+                                            {
+                                                RedPortion = 86837,
+                                                GreenPortion = 72700,
+                                                BluePortion = 100000
+                                            }),
+                                        new OfficeOpenXml.Office2019.Drawing.Model3D.IntensityPositiveRatio
+                                        {
+                                            N = 3125000,
+                                            D = 1000000
+                                        },
+                                        new OfficeOpenXml.Office2019.Drawing.Model3D.PosPoint3D
+                                        {
+                                            X = -37739122,
+                                            Y = 58056624,
+                                            Z = -34769649
+                                        })
+                                    {
+                                        Rad = 0
+                                    })
+                                {
+                                    Embed = glbId
+                                })
+                            {
+                                Uri = "http://schemas.microsoft.com/office/drawing/2017/model3d"
+                            })));
 
                 // Add children to mc:Fallback
                 alternateContentFallback.AppendChild(
@@ -217,13 +363,34 @@ class Program
                                 new OfficeOpenXml.Drawing.NonVisualDrawingPropertiesExtensionList(
                                     new OfficeOpenXml.Drawing.NonVisualDrawingPropertiesExtension(
                                         creationId2)
-                                    { Uri = "{FF2B5EF4-FFF2-40B4-BE49-F238E27FC236}" }))
-                           { Id = threeDModelId, Name = "3D Model 1", Description = "Flying bee" },
+                                    {
+                                        Uri = "{FF2B5EF4-FFF2-40B4-BE49-F238E27FC236}"
+                                    }))
+                           {
+                               Id = threeDModelId,
+                               Name = "3D Model 1",
+                               Description = "Flying bee"
+                           },
                            new NonVisualPictureDrawingProperties(
-                                new OfficeOpenXml.Drawing.PictureLocks() { NoGrouping = true, NoRotation = true, NoChangeAspect = true, NoMove = true, NoResize = true, NoEditPoints = true, NoAdjustHandles = true, NoChangeArrowheads = true, NoChangeShapeType = true, NoCrop = true }),
+                                new OfficeOpenXml.Drawing.PictureLocks
+                                {
+                                    NoGrouping = true,
+                                    NoRotation = true,
+                                    NoChangeAspect = true,
+                                    NoMove = true,
+                                    NoResize = true,
+                                    NoEditPoints = true,
+                                    NoAdjustHandles = true,
+                                    NoChangeArrowheads = true,
+                                    NoChangeShapeType = true,
+                                    NoCrop = true
+                                }),
                            new ApplicationNonVisualDrawingProperties()),
                        new BlipFill(
-                            new OfficeOpenXml.Drawing.Blip() { Embed = pngId },
+                            new OfficeOpenXml.Drawing.Blip
+                            {
+                                Embed = pngId
+                            },
                             new OfficeOpenXml.Drawing.Stretch(
                                 new OfficeOpenXml.Drawing.FillRectangle())),
                        new ShapeProperties(
@@ -232,7 +399,9 @@ class Program
                                 aExtension3),
                             new OfficeOpenXml.Drawing.PresetGeometry(
                                 new OfficeOpenXml.Drawing.AdjustValueList())
-                            { Preset = OfficeOpenXml.Drawing.ShapeTypeValues.Rectangle })));
+                            {
+                                Preset = OfficeOpenXml.Drawing.ShapeTypeValues.Rectangle
+                            })));
 
                 // OfficeOpenXml.Presentation.AttributeName attributeName = new OfficeOpenXml.Presentation.AttributeName();
                 // attributeName.InnerXml = "embedded1";
@@ -250,54 +419,122 @@ class Program
                                                     new ParallelTimeNode(
                                                         new CommonTimeNode(
                                                             new StartConditionList(
-                                                                new Condition() { Delay = "indefinite" },
+                                                                new Condition
+                                                                {
+                                                                    Delay = "indefinite"
+                                                                },
                                                                 new Condition(
-                                                                    new TimeNode() { Val = 2 })
-                                                                { Event = TriggerEventValues.OnBegin, Delay = "0" }),
+                                                                    new TimeNode
+                                                                    {
+                                                                        Val = 2
+                                                                    })
+                                                                {
+                                                                    Event = TriggerEventValues.OnBegin,
+                                                                    Delay = "0"
+                                                                }),
                                                             new ChildTimeNodeList(
                                                                 new ParallelTimeNode(
                                                                     new CommonTimeNode(
                                                                         new StartConditionList(
-                                                                                new Condition() { Delay = "0" }),
+                                                                                new Condition
+                                                                                {
+                                                                                    Delay = "0"
+                                                                                }),
                                                                         new ChildTimeNodeList(
                                                                             new ParallelTimeNode(
                                                                                 new CommonTimeNode(
                                                                                     new StartConditionList(
-                                                                                        new Condition() { Delay = "0" }),
+                                                                                        new Condition
+                                                                                        {
+                                                                                            Delay = "0"
+                                                                                        }),
                                                                                     new ChildTimeNodeList(
                                                                                         new Animate(
                                                                                             new CommonBehavior(
-                                                                                                new CommonTimeNode() { Id = 6, Duration = "1900", Fill = TimeNodeFillValues.Hold },
+                                                                                                new CommonTimeNode
+                                                                                                {
+                                                                                                    Id = 6,
+                                                                                                    Duration = "1900",
+                                                                                                    Fill = TimeNodeFillValues.Hold
+                                                                                                },
                                                                                                 new TargetElement(
-                                                                                                    new ShapeTarget() { ShapeId = "2" }),
+                                                                                                    new ShapeTarget
+                                                                                                    {
+                                                                                                        ShapeId = "2"
+                                                                                                    }),
                                                                                                 new AttributeNameList(
                                                                                                     new AttributeName("embedded1"))),
                                                                                             new TimeAnimateValueList(
                                                                                                 new TimeAnimateValue(
                                                                                                     new VariantValue(
-                                                                                                        new FloatVariantValue() { Val = SingleValue.FromSingle(0) }))
-                                                                                                { Time = "0" },
+                                                                                                        new FloatVariantValue
+                                                                                                        {
+                                                                                                            Val = SingleValue.FromSingle(0)
+                                                                                                        }))
+                                                                                                {
+                                                                                                    Time = "0"
+                                                                                                },
                                                                                                 new TimeAnimateValue(
                                                                                                     new VariantValue(
-                                                                                                        new FloatVariantValue() { Val = SingleValue.FromSingle(1) }))
-                                                                                                { Time = "100000" }))
-                                                                                        { CalculationMode = AnimateBehaviorCalculateModeValues.Linear, ValueType = AnimateBehaviorValues.Number }))
-                                                                                { Id = 5, PresetId = 100, PresetClass = TimeNodePresetClassValues.Emphasis, PresetSubtype = 1, RepeatCount = "indefinite", Fill = TimeNodeFillValues.Hold, NodeType = TimeNodeValues.WithEffect })))
-                                                                    { Id = 4, Fill = TimeNodeFillValues.Hold })))
-                                                        { Id = 3, Fill = TimeNodeFillValues.Hold })))
-                                            { Id = 2, Duration = "indefinite", NodeType = TimeNodeValues.MainSequence },
+                                                                                                        new FloatVariantValue
+                                                                                                        {
+                                                                                                            Val = SingleValue.FromSingle(1)
+                                                                                                        }))
+                                                                                                {
+                                                                                                    Time = "100000"
+                                                                                                }))
+                                                                                        {
+                                                                                            CalculationMode = AnimateBehaviorCalculateModeValues.Linear,
+                                                                                            ValueType = AnimateBehaviorValues.Number
+                                                                                        }))
+                                                                                {
+                                                                                    Id = 5,
+                                                                                    PresetId = 100,
+                                                                                    PresetClass = TimeNodePresetClassValues.Emphasis,
+                                                                                    PresetSubtype = 1,
+                                                                                    RepeatCount = "indefinite",
+                                                                                    Fill = TimeNodeFillValues.Hold,
+                                                                                    NodeType = TimeNodeValues.WithEffect
+                                                                                })))
+                                                                    {
+                                                                        Id = 4,
+                                                                        Fill = TimeNodeFillValues.Hold
+                                                                    })))
+                                                        {
+                                                            Id = 3,
+                                                            Fill = TimeNodeFillValues.Hold
+                                                        })))
+                                            {
+                                                Id = 2,
+                                                Duration = "indefinite",
+                                                NodeType = TimeNodeValues.MainSequence
+                                            },
                                             new PreviousConditionList(
                                                 new Condition(
                                                     new TargetElement(
                                                         new SlideTarget()))
-                                                { Event = TriggerEventValues.OnPrevious, Delay = "0" }),
+                                                {
+                                                    Event = TriggerEventValues.OnPrevious,
+                                                    Delay = "0"
+                                                }),
                                             new NextConditionList(
                                                 new Condition(
                                                     new TargetElement(
                                                         new SlideTarget()))
-                                                { Event = TriggerEventValues.OnNext, Delay = "0" }))
-                                        { Concurrent = true, NextAction = NextActionValues.Seek }))
-                                { Id = 1, Duration = "indefinite", Restart = TimeNodeRestartValues.Never, NodeType = TimeNodeValues.TmingRoot }))));
+                                                {
+                                                    Event = TriggerEventValues.OnNext,
+                                                    Delay = "0"
+                                                }))
+                                        {
+                                            Concurrent = true,
+                                            NextAction = NextActionValues.Seek
+                                        }))
+                                {
+                                    Id = 1,
+                                    Duration = "indefinite",
+                                    Restart = TimeNodeRestartValues.Never,
+                                    NodeType = TimeNodeValues.TmingRoot
+                                }))));
             }
         }
     }

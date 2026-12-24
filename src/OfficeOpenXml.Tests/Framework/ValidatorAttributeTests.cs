@@ -79,8 +79,14 @@ namespace OfficeOpenXml.Framework.Tests
                 {
                     a.AddUnion(aa =>
                     {
-                        aa.AddValidator(new StringValidator { IsId = true });
-                        aa.AddValidator(new StringValidator { IsNcName = true });
+                        aa.AddValidator(new StringValidator
+                        {
+                            IsId = true
+                        });
+                        aa.AddValidator(new StringValidator
+                        {
+                            IsNcName = true
+                        });
                     });
                 });
         }

@@ -78,7 +78,10 @@ namespace OfficeOpenXml.Tests
             // Extended attributes with same attribute name but different value.
             await Assert.That(OpenXmlElementComparers.Default.Equals(para, paraFooExtendedAttribute)).IsFalse();
 
-            var comparerWithoutExtendedAttributes = OpenXmlElementComparers.Create(new OpenXmlElementEqualityOptions() { IncludeExtendedAttributes = false });
+            var comparerWithoutExtendedAttributes = OpenXmlElementComparers.Create(new OpenXmlElementEqualityOptions
+            {
+                IncludeExtendedAttributes = false
+            });
 
             // Unless extended attributes are not considered.
             await Assert.That(comparerWithoutExtendedAttributes.Equals(para, paraFooExtendedAttribute)).IsTrue();
@@ -251,7 +254,10 @@ namespace OfficeOpenXml.Tests
             await Assert.That(OpenXmlElementComparers.Default.Equals(para1, para2)).IsFalse();
 
             // Unless it is selected that it shouldn't be considered in equality tests.
-            await Assert.That(OpenXmlElementComparers.Create(new OpenXmlElementEqualityOptions() { IncludeMCAttributes = false }).Equals(para1, para1)).IsTrue();
+            await Assert.That(OpenXmlElementComparers.Create(new OpenXmlElementEqualityOptions
+            {
+                IncludeMCAttributes = false
+            }).Equals(para1, para1)).IsTrue();
         }
 
         /// <summary>
@@ -268,7 +274,10 @@ namespace OfficeOpenXml.Tests
             // While unparsed, there is no guarantees for ordering on attributes fpr equality.
             // The order in the input XML doc is used. Use Comparer to ensure parsed.
             await Assert.That(OpenXmlElementComparers.Default.Equals(para1, para2)).IsFalse();
-            await Assert.That(OpenXmlElementComparers.Create(new OpenXmlElementEqualityOptions() { RequireParsed = true }).Equals(para1, para2)).IsTrue();
+            await Assert.That(OpenXmlElementComparers.Create(new OpenXmlElementEqualityOptions
+            {
+                RequireParsed = true
+            }).Equals(para1, para2)).IsTrue();
         }
 
         /// <summary>

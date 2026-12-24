@@ -54,7 +54,7 @@ class ReferenceExistConstraint : SemanticConstraint
             return null;
         }
 
-        return new ValidationErrorInfo()
+        return new ValidationErrorInfo
         {
             Id = "Sem_MissingReferenceElement",
             ErrorType = ValidationErrorType.Semantic,

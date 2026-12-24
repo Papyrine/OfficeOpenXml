@@ -14,17 +14,29 @@ namespace OfficeOpenXml.Wordprocessing
             // Create table rows and cells
             var tr = table.AppendChild(new TableRow());
             var tc1 = tr.AppendChild(new TableCell(new TableCellProperties(
-                new TableCellWidth() { Type = TableWidthUnitValues.Dxa, Width = "2400" })));
+                new TableCellWidth
+                {
+                    Type = TableWidthUnitValues.Dxa,
+                    Width = "2400"
+                })));
             tc1.AppendChild(new Paragraph(new Run(new Text("Text 0"))));
 
             var tc2 = tr.AppendChild(new TableCell(new TableCellProperties(
-               new TableCellWidth() { Type = TableWidthUnitValues.Dxa, Width = "2400" })));
+               new TableCellWidth
+               {
+                   Type = TableWidthUnitValues.Dxa,
+                   Width = "2400"
+               })));
             tc2.AppendChild(new Paragraph(new Run(new Text("Text 1"))));
 
             var i = 0;
 
             // List to store row cells
-            var cells = new List<TableCell> { tc1, tc2 };
+            var cells = new List<TableCell>
+            {
+                tc1,
+                tc2
+            };
 
             // Assert
             foreach (var cell in tr.TableCells.ToList())

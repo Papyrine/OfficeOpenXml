@@ -58,7 +58,7 @@ class IndexReferenceConstraint : SemanticConstraint
             return null;
         }
 
-        return new ValidationErrorInfo()
+        return new ValidationErrorInfo
         {
             Id = "Sem_MissingIndexedElement",
             ErrorType = ValidationErrorType.Semantic,

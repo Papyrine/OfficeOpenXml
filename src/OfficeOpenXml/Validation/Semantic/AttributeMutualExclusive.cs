@@ -91,7 +91,7 @@ class AttributeMutualExclusive : SemanticConstraint
             return null;
         }
 
-        return new ValidationErrorInfo()
+        return new ValidationErrorInfo
         {
             Id = "Sem_AttributeMutualExclusive",
             ErrorType = ValidationErrorType.Semantic,

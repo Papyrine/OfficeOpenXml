@@ -29,7 +29,7 @@ class AttributeCannotOmitConstraint : SemanticConstraint
             return null;
         }
 
-        return new ValidationErrorInfo()
+        return new ValidationErrorInfo
         {
             Id = "Sem_MissRequiredAttribute",
             ErrorType = ValidationErrorType.Schema,

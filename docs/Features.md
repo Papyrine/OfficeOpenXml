@@ -137,10 +137,13 @@ var body2 = new Body();
 part2.Document = new Document(body2);
 
 // The other document already uses this id, so adding the paragraph gives it a new one
-var paragraph2 = new Paragraph { ParagraphId = paragraph1.ParagraphId };
+var paragraph2 = new Paragraph
+{
+    ParagraphId = paragraph1.ParagraphId
+};
 body2.AddChild(paragraph2);
 ```
-<sup><a href='/src/OfficeOpenXml.Tests/Snippets/FeatureSnippets.cs#L128-L148' title='Snippet source file'>snippet source</a> | <a href='#snippet-SharedParagraphIdFeature' title='Start of snippet'>anchor</a></sup>
+<sup><a href='/src/OfficeOpenXml.Tests/Snippets/FeatureSnippets.cs#L128-L151' title='Snippet source file'>snippet source</a> | <a href='#snippet-SharedParagraphIdFeature' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 ## LINQ to XML
@@ -163,7 +166,7 @@ var element = new XElement(
 
 part.SetXElement(element);
 ```
-<sup><a href='/src/OfficeOpenXml.Tests/Snippets/FeatureSnippets.cs#L160-L175' title='Snippet source file'>snippet source</a> | <a href='#snippet-SetXElement' title='Start of snippet'>anchor</a></sup>
+<sup><a href='/src/OfficeOpenXml.Tests/Snippets/FeatureSnippets.cs#L163-L178' title='Snippet source file'>snippet source</a> | <a href='#snippet-SetXElement' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 This `XElement` is cached but will be kept in sync with the underlying part if it were to change.

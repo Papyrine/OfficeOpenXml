@@ -105,7 +105,10 @@ namespace OfficeOpenXml.Features
             {
                 var paragraph = new Paragraph(new Run(new Text($"Footnote #{id}")));
 
-                footnotes.AppendChild(new Footnote(paragraph) { Id = id });
+                footnotes.AppendChild(new Footnote(paragraph)
+                {
+                    Id = id
+                });
             }
 
             var footnotesPart = mainDocumentPart.AddNewPart<FootnotesPart>();
@@ -118,7 +121,10 @@ namespace OfficeOpenXml.Features
             {
                 var paragraph = new Paragraph(new Run(new Text($"Endnote #{id}")));
 
-                endnotes.AppendChild(new Endnote(paragraph) { Id = id });
+                endnotes.AppendChild(new Endnote(paragraph)
+                {
+                    Id = id
+                });
             }
 
             var endnotesPart = mainDocumentPart.AddNewPart<EndnotesPart>();
@@ -139,7 +145,10 @@ namespace OfficeOpenXml.Features
             for (var i = 0; i < count; i++)
             {
                 var paragraphId = Convert.ToHexString([0x00, 0x00, 0x00, (byte)(i % divisor)]);
-                body.AppendChild(new Paragraph(new Run(new Text(paragraphId))) { ParagraphId = paragraphId });
+                body.AppendChild(new Paragraph(new Run(new Text(paragraphId)))
+                {
+                    ParagraphId = paragraphId
+                });
             }
 
             using var stream = new MemoryStream();

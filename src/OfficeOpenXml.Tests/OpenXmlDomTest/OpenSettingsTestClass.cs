@@ -29,7 +29,7 @@ namespace OfficeOpenXml.Tests
         {
             using (var file = OpenFile(TestDataStorage.V2FxTestFiles.Bvt.Complex2005_12rtm, false))
             {
-                var invalidSettings = new OpenSettings()
+                var invalidSettings = new OpenSettings
                 {
                     MarkupCompatibilityProcessSettings = new MarkupCompatibilityProcessSettings(mode, (FileFormatVersions)format),
                 };
@@ -56,7 +56,7 @@ namespace OfficeOpenXml.Tests
         {
             using (var file = OpenFile(TestDataStorage.V2FxTestFiles.Bvt.Complex2005_12rtm, false))
             {
-                var invalidSettings = new OpenSettings()
+                var invalidSettings = new OpenSettings
                 {
                     MarkupCompatibilityProcessSettings = new MarkupCompatibilityProcessSettings(mode, (FileFormatVersions)format),
                 };

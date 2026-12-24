@@ -10,7 +10,10 @@ static class RelationshipFilterExtensions
     {
         if (package.Features.Get<Relationships>() is not { } relationships)
         {
-            relationships = new() { relationshipType };
+            relationships = new()
+            {
+                relationshipType
+            };
             var filter = package.Features.GetRequired<IRelationshipFilterFeature>();
 
             filter.AddFilter(r =>

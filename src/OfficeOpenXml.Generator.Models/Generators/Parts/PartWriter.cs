@@ -56,7 +56,10 @@ public static class PartWriter
         writer.WriteLine();
 
         writer.WriteLine("namespace OfficeOpenXml.Packaging");
-        using (writer.AddBlock(_options with { AddNewLineBeforeClosing = true }))
+        using (writer.AddBlock(_options with
+               {
+                   AddNewLineBeforeClosing = true
+               }))
         {
             writer.WriteDocumentationComment($"Defines the {type.Name}");
             writer.Write("public partial class ");
@@ -77,7 +80,10 @@ public static class PartWriter
 
             writer.WriteLine();
 
-            using (writer.AddBlock(_options with { AddNewLineBeforeClosing = true }))
+            using (writer.AddBlock(_options with
+                   {
+                       AddNewLineBeforeClosing = true
+                   }))
             {
                 if (!type.IsPackage)
                 {
@@ -200,7 +206,10 @@ public static class PartWriter
     {
         writer.WriteLine("private static readonly PartConstraints _partConstraints = new ()");
 
-        using (writer.AddBlock(new BlockOptions() { IncludeSemiColon = true }))
+        using (writer.AddBlock(new BlockOptions
+               {
+                   IncludeSemiColon = true
+               }))
         {
             foreach (var c in type.GetPartConstraints())
             {
@@ -312,7 +321,10 @@ public static class PartWriter
         {
             writer.WriteLine("string ITargetFeature.Path => (Get<IApplicationTypeFeature>()?.Type ?? ApplicationType.None) switch");
 
-            using (writer.AddBlock(new() { IncludeSemiColon = true }))
+            using (writer.AddBlock(new()
+                   {
+                       IncludeSemiColon = true
+                   }))
             {
                 foreach (var item in types)
                 {

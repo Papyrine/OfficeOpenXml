@@ -130,11 +130,29 @@ public static class GeneratorExtensions
                 .Where(args => args != default);
 
     // Some parts serve in multiple places and end up getting pulled in here unintentionally
-    static readonly Dictionary<string, HashSet<string>> _invalidParts = new Dictionary<string, HashSet<string>>()
+    static readonly Dictionary<string, HashSet<string>> _invalidParts = new Dictionary<string, HashSet<string>>
     {
-        { "PresentationDocument", new() { "WorksheetCommentsPart", "SpreadsheetPrinterSettingsPart" } },
-        { "SpreadsheetDocument", new() { "SlideCommentsPart" } },
-        { "WordprocessingDocument", new() { "WorksheetCommentsPart", "SlideCommentsPart", "SpreadsheetPrinterSettingsPart" } },
+        {
+            "PresentationDocument", new()
+            {
+                "WorksheetCommentsPart",
+                "SpreadsheetPrinterSettingsPart"
+            }
+        },
+        {
+            "SpreadsheetDocument", new()
+            {
+                "SlideCommentsPart"
+            }
+        },
+        {
+            "WordprocessingDocument", new()
+            {
+                "WorksheetCommentsPart",
+                "SlideCommentsPart",
+                "SpreadsheetPrinterSettingsPart"
+            }
+        },
     };
 
     public static ImmutableArray<Part> GetParts(this OpenXmlGeneratorServices o, string package)

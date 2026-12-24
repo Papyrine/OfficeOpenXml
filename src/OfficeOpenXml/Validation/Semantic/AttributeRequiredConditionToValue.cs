@@ -51,7 +51,7 @@ class AttributeRequiredConditionToValue : SemanticConstraint
 
         if (AttributeValueEquals(conditionAttribute.Value, _value, false))
         {
-            return new ValidationErrorInfo()
+            return new ValidationErrorInfo
             {
                 Id = "Sem_AttributeRequiredConditionToValue",
                 ErrorType = ValidationErrorType.Semantic,

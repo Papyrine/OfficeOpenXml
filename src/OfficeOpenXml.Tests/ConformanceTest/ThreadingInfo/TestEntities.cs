@@ -115,8 +115,14 @@ namespace OfficeOpenXml.Tests.ThreadingInfo
             using (var package = PresentationDocument.Open(stream, true))
             {
                 var comment = GetComment(package.PresentationPart.SlideParts, 1);
-                var commentExtension = new CommentExtension() { Uri = ThreadingInfoExtUri };
-                var threadingInfo = new P15.ThreadingInfo() { TimeZoneBias = timeZoneBiasValue };
+                var commentExtension = new CommentExtension
+                {
+                    Uri = ThreadingInfoExtUri
+                };
+                var threadingInfo = new P15.ThreadingInfo
+                {
+                    TimeZoneBias = timeZoneBiasValue
+                };
                 commentExtension.AppendChild<P15.ThreadingInfo>(threadingInfo);
                 comment.CommentExtensionList.AppendChild<CommentExtension>(commentExtension);
 

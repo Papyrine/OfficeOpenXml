@@ -44,7 +44,7 @@ namespace OfficeOpenXml.Tests
         /// <returns>document package</returns>
         protected OpenXmlPackage OpenDocument(Stream stream, bool enableEdit)
         {
-            var settings = new OpenSettings()
+            var settings = new OpenSettings
             {
                 MarkupCompatibilityProcessSettings = new MarkupCompatibilityProcessSettings(
                         MarkupCompatibilityProcessMode.ProcessAllParts,

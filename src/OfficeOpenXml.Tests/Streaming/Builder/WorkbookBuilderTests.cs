@@ -18,12 +18,16 @@ public class WorkbookBuilderTests
                 new(
                     new SheetData(
                         new Row(
-                            new Cell {
+                            new Cell
+                            {
                                 InlineString = new(new Text("Q1")),
-                                DataType = CellValues.InlineString },
-                            new Cell {
+                                DataType = CellValues.InlineString
+                            },
+                            new Cell
+                            {
                                 CellValue = new("1000"),
-                                DataType = CellValues.Number }))));
+                                DataType = CellValues.Number
+                            }))));
 
             workbook.AddWorksheet(
                 "Expenses",
@@ -32,7 +36,8 @@ public class WorkbookBuilderTests
                         new Row(
                             new Cell
                             {
-                                InlineString = new(new Text("Rent")), DataType = CellValues.InlineString
+                                InlineString = new(new Text("Rent")),
+                                DataType = CellValues.InlineString
                             },
                             new Cell
                             {

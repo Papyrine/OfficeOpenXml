@@ -172,7 +172,11 @@ namespace OfficeOpenXml.Tests
                     var body = mainPart.Document.AppendChild(new Body());
 
                     var link = mainPart.AddHyperlinkRelationship(new Uri(string.Empty, UriKind.RelativeOrAbsolute), true);
-                    body.AppendChild(new Paragraph(new Hyperlink(new Run(new Text("empty URI link"))) { Id = link.Id }));
+                    body.AppendChild(new Paragraph(
+                        new Hyperlink(new Run(new Text("empty URI link")))
+                        {
+                            Id = link.Id
+                        }));
 
                     var validator = new OpenXmlValidator();
                     var errors = validator.Validate(testDocument);

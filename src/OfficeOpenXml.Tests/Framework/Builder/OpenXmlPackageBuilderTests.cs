@@ -247,7 +247,10 @@ public class OpenXmlPackageBuilderTests
         }
         else
         {
-            package.Features.Set(new List<int> { value });
+            package.Features.Set(new List<int>
+            {
+                value
+            });
         }
     }
 

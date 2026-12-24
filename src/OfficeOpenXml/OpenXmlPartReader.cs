@@ -60,7 +60,10 @@ namespace OfficeOpenXml
         /// <param name="openXmlPart">The OpenXmlPart to read.</param>
         /// <param name="readMiscNodes">Specify false to indicate to the reader to skip all miscellaneous nodes. The default value is false.</param>
         public OpenXmlPartReader(OpenXmlPart openXmlPart, bool readMiscNodes)
-            : this(openXmlPart, new OpenXmlPartReaderOptions() { ReadMiscellaneousNodes = readMiscNodes })
+            : this(openXmlPart, new OpenXmlPartReaderOptions
+            {
+                ReadMiscellaneousNodes = readMiscNodes
+            })
         {
         }
 
@@ -71,7 +74,11 @@ namespace OfficeOpenXml
         /// <param name="readMiscNodes">Specify false to indicate to the reader to skip all miscellaneous nodes.</param>
         /// <param name="ignoreWhitespace">Specify true to indicate to the reader to ignore insignificant white space.</param>
         public OpenXmlPartReader(OpenXmlPart openXmlPart, bool readMiscNodes, bool ignoreWhitespace)
-            : this(openXmlPart, new OpenXmlPartReaderOptions { ReadMiscellaneousNodes = readMiscNodes, IgnoreWhitespace = ignoreWhitespace })
+            : this(openXmlPart, new OpenXmlPartReaderOptions
+            {
+                ReadMiscellaneousNodes = readMiscNodes,
+                IgnoreWhitespace = ignoreWhitespace
+            })
         {
         }
 

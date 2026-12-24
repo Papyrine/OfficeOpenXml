@@ -1466,7 +1466,7 @@ namespace OfficeOpenXml.Tests
 
                 var (partUri, hostPath, targetPath, expectedChildren, element) = Setup();
 
-                var settings = new OpenSettings()
+                var settings = new OpenSettings
                 {
                     MarkupCompatibilityProcessSettings = new MarkupCompatibilityProcessSettings(MarkupCompatibilityProcessMode.ProcessAllParts, FileFormatVersions.Office2007),
                 };
@@ -1571,7 +1571,7 @@ namespace OfficeOpenXml.Tests
 
                 var (partUri, hostPath, targetPath, expected) = Setup();
 
-                var settings = new OpenSettings()
+                var settings = new OpenSettings
                 {
                     MarkupCompatibilityProcessSettings = new MarkupCompatibilityProcessSettings(MarkupCompatibilityProcessMode.NoProcess, FileFormatVersions.Office2007),
                 };
@@ -1644,7 +1644,7 @@ namespace OfficeOpenXml.Tests
 
                 var (partUri, hostPath, targetPath, expected, originalUnknownElement) = Setup();
 
-                var settings = new OpenSettings()
+                var settings = new OpenSettings
                 {
                     MarkupCompatibilityProcessSettings = new MarkupCompatibilityProcessSettings(MarkupCompatibilityProcessMode.ProcessAllParts, FileFormatVersions.Office2007),
                 };
@@ -1745,7 +1745,7 @@ namespace OfficeOpenXml.Tests
 
                 var (partUri, hostPath, targetPath, expected) = Setup();
 
-                var settings = new OpenSettings()
+                var settings = new OpenSettings
                 {
                     MarkupCompatibilityProcessSettings = new MarkupCompatibilityProcessSettings(MarkupCompatibilityProcessMode.NoProcess, FileFormatVersions.Office2007),
                 };
@@ -1808,7 +1808,7 @@ namespace OfficeOpenXml.Tests
 
                 var (partUri, hostPath, targetPath, expected, expectedElement) = Setup();
 
-                var settings = new OpenSettings()
+                var settings = new OpenSettings
                 {
                     MarkupCompatibilityProcessSettings = new MarkupCompatibilityProcessSettings(MarkupCompatibilityProcessMode.NoProcess, FileFormatVersions.Office2007),
                 };
@@ -1905,7 +1905,7 @@ namespace OfficeOpenXml.Tests
 
                 var (partUri, hostPath, targetPath, expected) = Setup();
 
-                var settings = new OpenSettings()
+                var settings = new OpenSettings
                 {
                     MarkupCompatibilityProcessSettings = new MarkupCompatibilityProcessSettings(MarkupCompatibilityProcessMode.NoProcess, FileFormatVersions.Office2007),
                 };
@@ -2085,7 +2085,7 @@ namespace OfficeOpenXml.Tests
 
                 var (partUri, hostPath, targetPath, expected) = Setup();
 
-                var settings = new OpenSettings()
+                var settings = new OpenSettings
                 {
                     MarkupCompatibilityProcessSettings = new MarkupCompatibilityProcessSettings(MarkupCompatibilityProcessMode.ProcessAllParts, FileFormatVersions.Office2007),
                 };
@@ -2180,7 +2180,7 @@ namespace OfficeOpenXml.Tests
 
                 var (partUri, hostPath, targetPath, expected) = Setup();
 
-                var settings = new OpenSettings()
+                var settings = new OpenSettings
                 {
                     MarkupCompatibilityProcessSettings = new MarkupCompatibilityProcessSettings(MarkupCompatibilityProcessMode.NoProcess, FileFormatVersions.Office2007),
                 };
@@ -2238,7 +2238,7 @@ namespace OfficeOpenXml.Tests
 
                 var paths = Setup();
 
-                var settings = new OpenSettings()
+                var settings = new OpenSettings
                 {
                     MarkupCompatibilityProcessSettings = new MarkupCompatibilityProcessSettings(MarkupCompatibilityProcessMode.ProcessAllParts, FileFormatVersions.Office2007),
                 };
@@ -2321,7 +2321,7 @@ namespace OfficeOpenXml.Tests
 
                 var (partUri, hostPath, targetPath, muhostPath) = Setup();
 
-                var settings = new OpenSettings()
+                var settings = new OpenSettings
                 {
                     MarkupCompatibilityProcessSettings = new MarkupCompatibilityProcessSettings(MarkupCompatibilityProcessMode.NoProcess, FileFormatVersions.Office2007),
                 };
@@ -2372,7 +2372,7 @@ namespace OfficeOpenXml.Tests
 
                 var (partUri, hostPath, targetPath, muhostPath) = Setup();
 
-                var settings = new OpenSettings()
+                var settings = new OpenSettings
                 {
                     MarkupCompatibilityProcessSettings = new MarkupCompatibilityProcessSettings(MarkupCompatibilityProcessMode.ProcessAllParts, FileFormatVersions.Office2007),
                 };
@@ -2464,7 +2464,7 @@ namespace OfficeOpenXml.Tests
 
                 var (partUri, hostPath, targetPath, muhostPath) = Setup();
 
-                var settings = new OpenSettings()
+                var settings = new OpenSettings
                 {
                     MarkupCompatibilityProcessSettings = new MarkupCompatibilityProcessSettings(MarkupCompatibilityProcessMode.NoProcess, FileFormatVersions.Office2007),
                 };
@@ -2512,7 +2512,7 @@ namespace OfficeOpenXml.Tests
 
                 var partUri = Setup();
 
-                var settings = new OpenSettings()
+                var settings = new OpenSettings
                 {
                     MarkupCompatibilityProcessSettings = new MarkupCompatibilityProcessSettings(MarkupCompatibilityProcessMode.ProcessAllParts, FileFormatVersions.Office2007),
                 };
@@ -2592,7 +2592,7 @@ namespace OfficeOpenXml.Tests
 
                 var (partUri, hostPath, abc, expected) = Setup();
 
-                var settings = new OpenSettings()
+                var settings = new OpenSettings
                 {
                     MarkupCompatibilityProcessSettings = new MarkupCompatibilityProcessSettings(MarkupCompatibilityProcessMode.NoProcess, FileFormatVersions.Office2007),
                 };
@@ -2631,7 +2631,7 @@ namespace OfficeOpenXml.Tests
 
                 var (partUri, hostPath, abc, expected) = Setup();
 
-                var settings = new OpenSettings()
+                var settings = new OpenSettings
                 {
                     MarkupCompatibilityProcessSettings = new MarkupCompatibilityProcessSettings(MarkupCompatibilityProcessMode.ProcessAllParts, FileFormatVersions.Office2007),
                 };
@@ -2693,7 +2693,7 @@ namespace OfficeOpenXml.Tests
 
                 var (partUri, hostPath, acb, expected) = Setup();
 
-                var settings = new OpenSettings()
+                var settings = new OpenSettings
                 {
                     MarkupCompatibilityProcessSettings = new MarkupCompatibilityProcessSettings(MarkupCompatibilityProcessMode.NoProcess, FileFormatVersions.Office2007),
                 };
@@ -2732,7 +2732,7 @@ namespace OfficeOpenXml.Tests
 
                 var (partUri, hostPath, expected) = Setup();
 
-                var settings = new OpenSettings()
+                var settings = new OpenSettings
                 {
                     MarkupCompatibilityProcessSettings = new MarkupCompatibilityProcessSettings(MarkupCompatibilityProcessMode.ProcessAllParts, FileFormatVersions.Office2007),
                 };
@@ -2794,7 +2794,7 @@ namespace OfficeOpenXml.Tests
 
                 var (partUri, hostPath, expected) = Setup();
 
-                var settings = new OpenSettings()
+                var settings = new OpenSettings
                 {
                     MarkupCompatibilityProcessSettings = new MarkupCompatibilityProcessSettings(MarkupCompatibilityProcessMode.NoProcess, FileFormatVersions.Office2007),
                 };
@@ -2832,7 +2832,7 @@ namespace OfficeOpenXml.Tests
 
                 var (partUri, hostPath, expected) = Setup();
 
-                var settings = new OpenSettings()
+                var settings = new OpenSettings
                 {
                     MarkupCompatibilityProcessSettings = new MarkupCompatibilityProcessSettings(MarkupCompatibilityProcessMode.ProcessAllParts, FileFormatVersions.Office2007),
                 };
@@ -2894,7 +2894,7 @@ namespace OfficeOpenXml.Tests
 
                 var (partUri, hostPath, expected) = Setup();
 
-                var settings = new OpenSettings()
+                var settings = new OpenSettings
                 {
                     MarkupCompatibilityProcessSettings = new MarkupCompatibilityProcessSettings(MarkupCompatibilityProcessMode.NoProcess, FileFormatVersions.Office2007),
                 };
@@ -2932,7 +2932,7 @@ namespace OfficeOpenXml.Tests
 
                 var (partUri, hostPath, expected) = Setup();
 
-                var settings = new OpenSettings()
+                var settings = new OpenSettings
                 {
                     MarkupCompatibilityProcessSettings = new MarkupCompatibilityProcessSettings(MarkupCompatibilityProcessMode.ProcessAllParts, FileFormatVersions.Office2007),
                 };
@@ -2994,7 +2994,7 @@ namespace OfficeOpenXml.Tests
 
                 var (partUri, hostPath, expected) = Setup();
 
-                var settings = new OpenSettings()
+                var settings = new OpenSettings
                 {
                     MarkupCompatibilityProcessSettings = new MarkupCompatibilityProcessSettings(MarkupCompatibilityProcessMode.NoProcess, FileFormatVersions.Office2007),
                 };

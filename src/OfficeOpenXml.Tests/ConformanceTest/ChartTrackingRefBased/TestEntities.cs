@@ -100,7 +100,10 @@ namespace OfficeOpenXml.Tests.ChartTrackingRefBased
         {
             using (var package = PresentationDocument.Open(stream, true))
             {
-                var presentationPropertiesExtension = new PresentationPropertiesExtension() { Uri = ChartTrackingReferenceBasedExtUri };
+                var presentationPropertiesExtension = new PresentationPropertiesExtension
+                {
+                    Uri = ChartTrackingReferenceBasedExtUri
+                };
                 var chartTrackingReferenceBased = new P15.ChartTrackingReferenceBased();
                 chartTrackingReferenceBased.Val = true;
 

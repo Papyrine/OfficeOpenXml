@@ -7,7 +7,10 @@ static class DocumentCommentExtensions
         => writer.WriteLine("/// <inheritdoc/>");
 
     public static void WriteDocumentationComment(this TextWriter writer, string summary)
-        => writer.WriteDocumentationComment(new DocumentCommentOptions { Summary = summary });
+        => writer.WriteDocumentationComment(new DocumentCommentOptions
+        {
+            Summary = summary
+        });
 
     public static void WriteDocumentationComment(this TextWriter writer, DocumentCommentOptions option)
     {

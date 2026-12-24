@@ -53,7 +53,10 @@ static class ParticleWriterExtensions
     {
         writer.WriteObject("CompositeParticle.Builder", p, w => w.Write($"ParticleType.{type}"), block: writer =>
         {
-            using (writer.AddBlock(new() { IncludeTrailingNewline = false }))
+            using (writer.AddBlock(new()
+                   {
+                       IncludeTrailingNewline = false
+                   }))
             {
                 var list = writer.TrackDelimiter(newLineCount: 1);
 

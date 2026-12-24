@@ -178,7 +178,10 @@ namespace OfficeOpenXml.Packaging.Tests
                                 }
                                 else
                                 {
-                                    constraints.Add(type, new VersionCollection<ParticleConstraint> { { version, constraint } });
+                                    constraints.Add(type, new VersionCollection<ParticleConstraint>
+                                    {
+                                        { version, constraint }
+                                    });
                                 }
                             }
                         }
@@ -208,11 +211,13 @@ namespace OfficeOpenXml.Packaging.Tests
             var orderedData = constraints.OrderBy(t => t.Key.FullName, StringComparer.Ordinal);
 
             using var stream = new MemoryStream();
-            using (var writer = new Utf8JsonWriter(stream, new JsonWriterOptions
-            {
-                Indented = true,
-                IndentSize = 1,
-            }))
+            using (var writer = new Utf8JsonWriter(
+                stream,
+                new JsonWriterOptions
+                {
+                    Indented = true,
+                    IndentSize = 1,
+                }))
             {
                 JsonSerializer.Serialize(writer, orderedData, options);
             }

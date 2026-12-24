@@ -196,8 +196,14 @@ namespace OfficeOpenXml.Tests.TimeLine
             // Add TimelineStyle
             using (var package = SpreadsheetDocument.Open(stream, true))
             {
-                var stylesheetExtension = new StylesheetExtension() { Uri = _stylesheetExtensionUri };
-                stylesheetExtension.AppendChild(new TimelineStyles() { DefaultTimelineStyle = TimelineStyleName3 });
+                var stylesheetExtension = new StylesheetExtension
+                {
+                    Uri = _stylesheetExtensionUri
+                };
+                stylesheetExtension.AppendChild(new TimelineStyles
+                {
+                    DefaultTimelineStyle = TimelineStyleName3
+                });
                 package.WorkbookPart.WorkbookStylesPart.Stylesheet.StylesheetExtensionList.AppendChild<StylesheetExtension>(stylesheetExtension);
             }
         }

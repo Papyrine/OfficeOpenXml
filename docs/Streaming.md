@@ -175,7 +175,7 @@ workbook.AddWorksheet(
 // DisposeAsync (triggered by `await using`) writes xl/workbook.xml
 // referencing both sheets — no manual rId wiring.
 ```
-<sup><a href='/src/OfficeOpenXml.Tests/Streaming/StreamingSamples.Spreadsheet.cs#L86-L134' title='Snippet source file'>snippet source</a> | <a href='#snippet-workbook-builder' title='Start of snippet'>anchor</a></sup>
+<sup><a href='/src/OfficeOpenXml.Tests/Streaming/StreamingSamples.Spreadsheet.cs#L87-L135' title='Snippet source file'>snippet source</a> | <a href='#snippet-workbook-builder' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 The text of an inline string goes in `InlineString`. Excel shows the cell as blank when it is in `CellValue`.
@@ -211,7 +211,7 @@ await workbook.AddWorksheetAsync(
         }),
     ReadOrders());
 ```
-<sup><a href='/src/OfficeOpenXml.Tests/Streaming/StreamingSamples.Spreadsheet.cs#L142-L162' title='Snippet source file'>snippet source</a> | <a href='#snippet-worksheet-from-rows' title='Start of snippet'>anchor</a></sup>
+<sup><a href='/src/OfficeOpenXml.Tests/Streaming/StreamingSamples.Spreadsheet.cs#L143-L163' title='Snippet source file'>snippet source</a> | <a href='#snippet-worksheet-from-rows' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 `ReadOrders` returns an `IAsyncEnumerable<Row>`. The synchronous overload takes an `IEnumerable<Row>`. The worksheet is everything but the rows, such as column widths, merged cells and page setup, and each of those goes on the side of the rows the schema puts it. If the worksheet has rows of its own, they come first.
@@ -261,7 +261,7 @@ await worksheet.CompleteAsync(cancel);
 // Without this the file is not finished.
 await streaming.CompleteAsync(cancel);
 ```
-<sup><a href='/src/OfficeOpenXml.Tests/Streaming/StreamingSamples.Spreadsheet.cs#L171-L205' title='Snippet source file'>snippet source</a> | <a href='#snippet-streaming-spreadsheet-document' title='Start of snippet'>anchor</a></sup>
+<sup><a href='/src/OfficeOpenXml.Tests/Streaming/StreamingSamples.Spreadsheet.cs#L172-L206' title='Snippet source file'>snippet source</a> | <a href='#snippet-streaming-spreadsheet-document' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 The document is held in memory until `CompleteAsync` copies it in after the worksheets. A worksheet that is not passed to `StartWorksheet` is copied with it, rows and all.
@@ -298,7 +298,7 @@ worksheetPart.Worksheet!.InsertAt(
     0);
 await worksheet.CompleteAsync();
 ```
-<sup><a href='/src/OfficeOpenXml.Tests/Streaming/StreamingSamples.Spreadsheet.cs#L229-L250' title='Snippet source file'>snippet source</a> | <a href='#snippet-streaming-held-rows' title='Start of snippet'>anchor</a></sup>
+<sup><a href='/src/OfficeOpenXml.Tests/Streaming/StreamingSamples.Spreadsheet.cs#L230-L251' title='Snippet source file'>snippet source</a> | <a href='#snippet-streaming-held-rows' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 Worksheets with held rows can be written at the same time as each other. Otherwise one has to be completed before the next is started.
@@ -618,12 +618,13 @@ writer.WritePart(
     new("/xl/workbook.xml", UriKind.Relative),
     "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml",
     new Workbook(
-        new Sheets(new Sheet
-        {
-            Name = "Sheet1",
-            SheetId = 1,
-            Id = "rId1"
-        })),
+        new Sheets(
+            new Sheet
+            {
+                Name = "Sheet1",
+                SheetId = 1,
+                Id = "rId1"
+            })),
     [
         new(
             new("worksheets/sheet1.xml", UriKind.Relative),
@@ -631,7 +632,7 @@ writer.WritePart(
             id: "rId1"),
     ]);
 ```
-<sup><a href='/src/OfficeOpenXml.Tests/Streaming/StreamingSamples.Spreadsheet.cs#L50-L78' title='Snippet source file'>snippet source</a> | <a href='#snippet-flush-async' title='Start of snippet'>anchor</a></sup>
+<sup><a href='/src/OfficeOpenXml.Tests/Streaming/StreamingSamples.Spreadsheet.cs#L50-L79' title='Snippet source file'>snippet source</a> | <a href='#snippet-flush-async' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 `FlushAsync` pushes whatever is currently sitting in the internal buffer to the target stream via `WriteAsync`. It's a no-op when the buffer is empty or when the writer is unbuffered (`bufferSize: 0`).

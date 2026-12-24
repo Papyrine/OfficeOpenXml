@@ -65,7 +65,10 @@ public class OutputTests
     public async Task SwitchesAreBooleans(string value, bool generates)
     {
         var driver = GeneratorRunner
-            .CreateDriver(SampleData.All, new Dictionary<string, string> { ["NamespaceLookup"] = value })
+            .CreateDriver(SampleData.All, new Dictionary<string, string>
+            {
+                ["NamespaceLookup"] = value
+            })
             .RunGenerators(GeneratorRunner.CreateCompilation(string.Empty));
 
         await Assert.That(driver.GetFileNames().Any()).IsEqualTo(generates);

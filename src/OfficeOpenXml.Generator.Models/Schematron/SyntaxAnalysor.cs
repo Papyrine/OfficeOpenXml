@@ -165,7 +165,14 @@ namespace OfficeOpenXml.Generator.Schematron
         /// <returns></returns>
         static SyntaxTree Run(string text)
         {
-            var syntaxTree = new SyntaxTree() { Root = new SyntaxTreeNode() { Text = "()", Weight = 6 } };
+            var syntaxTree = new SyntaxTree
+            {
+                Root = new SyntaxTreeNode
+                {
+                    Text = "()",
+                    Weight = 6
+                }
+            };
             var nodeStack = new Stack<SyntaxTreeNode>();
 
             var currentNode = syntaxTree.Root.AppendChild(string.Empty);

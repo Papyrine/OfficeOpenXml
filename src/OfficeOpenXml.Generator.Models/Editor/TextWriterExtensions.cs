@@ -49,7 +49,15 @@ public static class TextWriterExtensions
         writer.WriteLine("{");
         var finalText = options?.FinalText is null ? "}" : options.FinalText + "}";
 
-        return new(writer, options is null ? new() { FinalText = finalText } : options with { FinalText = finalText });
+        return new(writer, options is null
+            ? new()
+            {
+                FinalText = finalText
+            }
+            : options with
+            {
+                FinalText = finalText
+            });
     }
 
     public static Indentation AddPropertyAccessor(this IndentedTextWriter writer, string accessor, BlockOptions? options = null)

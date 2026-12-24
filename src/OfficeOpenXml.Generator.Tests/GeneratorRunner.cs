@@ -59,7 +59,11 @@ static class GeneratorRunner
 
         public override AnalyzerConfigOptions GetOptions(AdditionalText textFile) =>
             textFile is DataFile { Type: { } type }
-                ? new Options(new() { ["build_metadata.AdditionalFiles.OpenXml"] = type })
+                ? new Options(
+                    new()
+                    {
+                        ["build_metadata.AdditionalFiles.OpenXml"] = type
+                    })
                 : _none;
     }
 

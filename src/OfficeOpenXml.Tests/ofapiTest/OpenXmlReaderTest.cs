@@ -351,7 +351,12 @@ namespace OfficeOpenXml.Tests
             Stream stream = new MemoryStream(utf8Encoding.GetBytes(partText), false);
 
             // ======== new test with a new reader ========
-            OpenXmlReader reader = new WordprocessingDocumentPartReader(stream, new() { ReadMiscellaneousNodes = true }); // read misc nodes
+            OpenXmlReader reader = new WordprocessingDocumentPartReader(
+                stream,
+                new()
+                {
+                    ReadMiscellaneousNodes = true
+                }); // read misc nodes
             await Assert.That(reader.EOF).IsFalse();
 
             var moved = reader.Read();
@@ -398,7 +403,13 @@ namespace OfficeOpenXml.Tests
 
             using var stream = new MemoryStream(Encoding.UTF8.GetBytes(PartText), false);
 
-            using var reader = new WordprocessingDocumentPartReader(stream, new() { ReadMiscellaneousNodes = false, IgnoreWhitespace = ignoreWhitespace });
+            using var reader = new WordprocessingDocumentPartReader(
+                stream,
+                new()
+                {
+                    ReadMiscellaneousNodes = false,
+                    IgnoreWhitespace = ignoreWhitespace
+                });
             await Assert.That(reader.EOF).IsFalse();
 
             reader.Read();
@@ -441,7 +452,13 @@ namespace OfficeOpenXml.Tests
     </w:document>";
 
             using var stream = new MemoryStream(Encoding.UTF8.GetBytes(PartText), false);
-            using var reader = new WordprocessingDocumentPartReader(stream, new() { ReadMiscellaneousNodes = false, IgnoreWhitespace = ignoreWhitespace });
+            using var reader = new WordprocessingDocumentPartReader(
+                stream,
+                new()
+                {
+                    ReadMiscellaneousNodes = false,
+                    IgnoreWhitespace = ignoreWhitespace
+                });
             await Assert.That(reader.Read()).IsTrue();
             await Assert.That(reader.EOF).IsFalse();
             await Assert.That(reader.ElementType).IsEqualTo(typeof(Document));
@@ -496,7 +513,13 @@ namespace OfficeOpenXml.Tests
     </w:document> ";
 
             using var stream = new MemoryStream(Encoding.UTF8.GetBytes(PartText), false);
-            using var reader = new WordprocessingDocumentPartReader(stream, new() { ReadMiscellaneousNodes = false, IgnoreWhitespace = ignoreWhitespace });
+            using var reader = new WordprocessingDocumentPartReader(
+                stream,
+                new()
+                {
+                    ReadMiscellaneousNodes = false,
+                    IgnoreWhitespace = ignoreWhitespace
+                });
             await Assert.That(reader.Read()).IsTrue();
             await Assert.That(reader.EOF).IsFalse();
             await Assert.That(reader.ElementType).IsEqualTo(typeof(Document));

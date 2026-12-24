@@ -231,11 +231,12 @@ public class PresentationMigrationGuide
                 Hyperlink = Drawing.ColorSchemeIndexValues.Hyperlink,
                 FollowedHyperlink = Drawing.ColorSchemeIndexValues.FollowedHyperlink
             },
-            new SlideLayoutIdList(new SlideLayoutId
-            {
-                Id = 2147483649U,
-                RelationshipId = "rId2"
-            }));
+            new SlideLayoutIdList(
+                new SlideLayoutId
+                {
+                    Id = 2147483649U,
+                    RelationshipId = "rId2"
+                }));
 
     static SlideLayout BuildSlideLayout() =>
         new(
@@ -371,10 +372,12 @@ public class PresentationMigrationGuide
                         new Drawing.LatinFont
                         {
                             Typeface = "Calibri"
-                        }, new Drawing.EastAsianFont
+                        },
+                        new Drawing.EastAsianFont
                         {
                             Typeface = ""
-                        }, new Drawing.ComplexScriptFont
+                        },
+                        new Drawing.ComplexScriptFont
                         {
                             Typeface = ""
                         }),
@@ -382,10 +385,12 @@ public class PresentationMigrationGuide
                         new Drawing.LatinFont
                         {
                             Typeface = "Calibri"
-                        }, new Drawing.EastAsianFont
+                        },
+                        new Drawing.EastAsianFont
                         {
                             Typeface = ""
-                        }, new Drawing.ComplexScriptFont
+                        },
+                        new Drawing.ComplexScriptFont
                         {
                             Typeface = ""
                         }))

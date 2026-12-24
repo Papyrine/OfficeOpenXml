@@ -1028,26 +1028,33 @@ namespace OfficeOpenXml.Tests
             var element =
                  new W.Drawing(
                      new DW.Inline(
-                         new DW.Extent() { Cx = 990000L, Cy = 792000L },
-                         new DW.EffectExtent()
+                         new DW.Extent
+                         {
+                             Cx = 990000L,
+                             Cy = 792000L
+                         },
+                         new DW.EffectExtent
                          {
                              LeftEdge = 0L,
                              TopEdge = 0L,
                              RightEdge = 0L,
                              BottomEdge = 0L,
                          },
-                         new DW.DocProperties()
+                         new DW.DocProperties
                          {
                              Id = 1U,
                              Name = "Picture 1",
                          },
                          new DW.NonVisualGraphicFrameDrawingProperties(
-                             new A.GraphicFrameLocks() { NoChangeAspect = true }),
+                             new A.GraphicFrameLocks
+                             {
+                                 NoChangeAspect = true
+                             }),
                          new A.Graphic(
                              new A.GraphicData(
                                  new PIC.Picture(
                                      new PIC.NonVisualPictureProperties(
-                                         new PIC.NonVisualDrawingProperties()
+                                         new PIC.NonVisualDrawingProperties
                                          {
                                              Id = 0U,
                                              Name = "New Bitmap Image.jpg",
@@ -1056,7 +1063,7 @@ namespace OfficeOpenXml.Tests
                                      new PIC.BlipFill(
                                          new A.Blip(
                                              new A.BlipExtensionList(
-                                                 new A.BlipExtension()
+                                                 new A.BlipExtension
                                                  {
                                                      Uri =
                                                        "{28A0092B-C50C-407E-A947-70E740481C1C}",
@@ -1070,12 +1077,24 @@ namespace OfficeOpenXml.Tests
                                              new A.FillRectangle())),
                                      new PIC.ShapeProperties(
                                          new A.Transform2D(
-                                             new A.Offset() { X = 0L, Y = 0L },
-                                             new A.Extents() { Cx = 990000L, Cy = 792000L }),
+                                             new A.Offset
+                                             {
+                                                 X = 0L,
+                                                 Y = 0L
+                                             },
+                                             new A.Extents
+                                             {
+                                                 Cx = 990000L,
+                                                 Cy = 792000L
+                                             }),
                                          new A.PresetGeometry(
                                              new A.AdjustValueList())
-                                         { Preset = A.ShapeTypeValues.Rectangle })))
-                             { Uri = "http://schemas.openxmlformats.org/drawingml/2006/picture" }))
+                                         {
+                                             Preset = A.ShapeTypeValues.Rectangle
+                                         })))
+                             {
+                                 Uri = "http://schemas.openxmlformats.org/drawingml/2006/picture"
+                             }))
                      {
                          DistanceFromTop = 0U,
                          DistanceFromBottom = 0U,
@@ -1140,7 +1159,7 @@ namespace OfficeOpenXml.Tests
 
                 var p = new W.Paragraph(new W.Run(new W.Text(comment)));
                 var cmt =
-                    new W.Comment()
+                    new W.Comment
                     {
                         Id = id,
                         Author = author,
@@ -1152,14 +1171,24 @@ namespace OfficeOpenXml.Tests
                 comments.Save();
 
                 firstParagraph.InsertBefore(
-                    new W.CommentRangeStart() { Id = id },
+                    new W.CommentRangeStart
+                    {
+                        Id = id
+                    },
                     firstParagraph.GetFirstChild<W.Run>());
 
                 var cmtEnd = firstParagraph.InsertAfter(
-                    new W.CommentRangeEnd() { Id = id },
+                    new W.CommentRangeEnd
+                    {
+                        Id = id
+                    },
                     firstParagraph.Elements<W.Run>().Last());
 
-                firstParagraph.InsertAfter(new W.Run(new W.CommentReference() { Id = id }), cmtEnd);
+                firstParagraph.InsertAfter(new W.Run(
+                    new W.CommentReference
+                    {
+                        Id = id
+                    }), cmtEnd);
                 var v = new OpenXmlValidator(FileFormatVersions.Office2013);
                 var errs = v.Validate(doc);
 

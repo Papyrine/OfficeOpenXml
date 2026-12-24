@@ -126,7 +126,10 @@ namespace OfficeOpenXml.Tests
                                                                     var autoSpace = ppr.AppendChild(new AutoSpaceDE());
                                                                     autoSpace.Val = true;
 
-                                                                    var autoSpace2 = new AutoSpaceDE() { Val = false };
+                                                                    var autoSpace2 = new AutoSpaceDE
+                                                                    {
+                                                                        Val = false
+                                                                    };
 
                                                                     p.ReplaceChild(autoSpace2, autoSpace);
                                                                 });

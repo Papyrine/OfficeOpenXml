@@ -82,7 +82,12 @@ class Program
                     var worksheetPart = workbookPart.AddNewPart<WorksheetPart>();
                     worksheetPart.Worksheet = new Worksheet();
                     var sheets = workbookPart.Workbook.AppendChild(new Sheets());
-                    var sheet = new Sheet() { Id = workbookPart.GetIdOfPart(worksheetPart), SheetId = 1, Name = "Test Sheet" };
+                    var sheet = new Sheet
+                    {
+                        Id = workbookPart.GetIdOfPart(worksheetPart),
+                        SheetId = 1,
+                        Name = "Test Sheet"
+                    };
                     sheets.Append(sheet);
                     workbookPart.Workbook.Save();
                 }
@@ -95,7 +100,10 @@ class Program
                     for (uint i = 1; i < 10; i++)
                     {
                         var row = new Row();
-                        row.Append(new Cell { CellValue = new CellValue(str) });
+                        row.Append(new Cell
+                        {
+                            CellValue = new CellValue(str)
+                        });
                         sheetData.AppendChild(row);
                     }
                 }

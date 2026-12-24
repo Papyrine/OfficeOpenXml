@@ -245,12 +245,13 @@ public class OpenXmlPackageWriterTests
                 new("/xl/workbook.xml", UriKind.Relative),
                 "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml",
                 new S.Workbook(
-                    new S.Sheets(new S.Sheet
-                    {
-                        Name = "Sheet1",
-                        SheetId = 1,
-                        Id = "rId1"
-                    })),
+                    new S.Sheets(
+                        new S.Sheet
+                        {
+                            Name = "Sheet1",
+                            SheetId = 1,
+                            Id = "rId1"
+                        })),
                 [
                     new(
                         new("worksheets/sheet1.xml", UriKind.Relative),
@@ -262,11 +263,12 @@ public class OpenXmlPackageWriterTests
                 new("/xl/worksheets/sheet1.xml", UriKind.Relative),
                 "application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml",
                 new S.Worksheet(new S.SheetData(
-                    new S.Row(new S.Cell
-                    {
-                        CellValue = new("42"),
-                        DataType = S.CellValues.Number
-                    }))));
+                    new S.Row(
+                        new S.Cell
+                        {
+                            CellValue = new("42"),
+                            DataType = S.CellValues.Number
+                        }))));
         }
 
         stream.Position = 0;

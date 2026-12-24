@@ -106,7 +106,11 @@ namespace OfficeOpenXml.Tests
             using var stream = new MemoryStream();
             using var newDoc = WordprocessingDocument.Create(stream, WordprocessingDocumentType.Document);
             var part = newDoc.AddMainDocumentPart();
-            var p = new Paragraph(new Run(new Text("test"))) { RsidParagraphAddition = "00000000", RsidRunAdditionDefault = "00B27B3B" };
+            var p = new Paragraph(new Run(new Text("test")))
+            {
+                RsidParagraphAddition = "00000000",
+                RsidRunAdditionDefault = "00B27B3B"
+            };
 
             using var writer = pWCosntrWithPart(part);
             writer.WriteElement(p);
@@ -116,7 +120,11 @@ namespace OfficeOpenXml.Tests
         [Test]
         public async Task WriteStartElementWithOpenXmlReaderAttr()
         {
-            var p = new Paragraph(new Run(new Text("test"))) { RsidParagraphAddition = "00000000", RsidRunAdditionDefault = "00B27B3B" };
+            var p = new Paragraph(new Run(new Text("test")))
+            {
+                RsidParagraphAddition = "00000000",
+                RsidRunAdditionDefault = "00B27B3B"
+            };
 
             using var reader = OpenXmlReader.Create(p);
             reader.Read();
@@ -127,7 +135,11 @@ namespace OfficeOpenXml.Tests
         [Test]
         public async Task WriteStartElementWithOpenXmlReader()
         {
-            var p = new Paragraph(new Run(new Text("test"))) { RsidParagraphAddition = "00000000", RsidRunAdditionDefault = "00B27B3B" };
+            var p = new Paragraph(new Run(new Text("test")))
+            {
+                RsidParagraphAddition = "00000000",
+                RsidRunAdditionDefault = "00B27B3B"
+            };
 
             using var reader = OpenXmlReader.Create(p);
             reader.Read();
@@ -138,7 +150,11 @@ namespace OfficeOpenXml.Tests
         [Test]
         public async Task WriteStartElementWithEndElementReader()
         {
-            var p = new Paragraph(new Run(new Text("test"))) { RsidParagraphAddition = "00000000", RsidRunAdditionDefault = "00B27B3B" };
+            var p = new Paragraph(new Run(new Text("test")))
+            {
+                RsidParagraphAddition = "00000000",
+                RsidRunAdditionDefault = "00B27B3B"
+            };
 
             using var reader = OpenXmlReader.Create(p);
             reader.Read();
@@ -150,7 +166,11 @@ namespace OfficeOpenXml.Tests
         [Test]
         public async Task WriteStartElementWithOpenXmlElementAttr()
         {
-            var p = new Paragraph(new Run(new Text("test"))) { RsidParagraphAddition = "00000000", RsidRunAdditionDefault = "00B27B3B" };
+            var p = new Paragraph(new Run(new Text("test")))
+            {
+                RsidParagraphAddition = "00000000",
+                RsidRunAdditionDefault = "00B27B3B"
+            };
 
             await TestWriteStartElement(wConstrWithStream, WriteStartE, p, GetTestAttributes(), null);
         }
@@ -158,7 +178,11 @@ namespace OfficeOpenXml.Tests
         [Test]
         public async Task WriteStartElementWithOpenXmlElement()
         {
-            var p = new Paragraph(new Run(new Text("test"))) { RsidParagraphAddition = "00000000", RsidRunAdditionDefault = "00B27B3B" };
+            var p = new Paragraph(new Run(new Text("test")))
+            {
+                RsidParagraphAddition = "00000000",
+                RsidRunAdditionDefault = "00B27B3B"
+            };
 
             await TestWriteStartElement(wConstrWithStream, WriteStartE, p, null, null);
         }
@@ -207,7 +231,11 @@ namespace OfficeOpenXml.Tests
         {
             using var stream = new MemoryStream();
             using var newDoc = WordprocessingDocument.Create(stream, WordprocessingDocumentType.Document);
-            var p = new Paragraph() { RsidParagraphAddition = "00000000", RsidRunAdditionDefault = "00B27B3B" };
+            var p = new Paragraph
+            {
+                RsidParagraphAddition = "00000000",
+                RsidRunAdditionDefault = "00B27B3B"
+            };
             var part = newDoc.AddMainDocumentPart();
 
             using var writer = wConstrWithPart(part);
@@ -220,7 +248,11 @@ namespace OfficeOpenXml.Tests
         {
             using var stream = new MemoryStream();
             using var newDoc = WordprocessingDocument.Create(stream, WordprocessingDocumentType.Document);
-            var p = new Paragraph(new Run(new Text("test"))) { RsidParagraphAddition = "00000000", RsidRunAdditionDefault = "00B27B3B" };
+            var p = new Paragraph(new Run(new Text("test")))
+            {
+                RsidParagraphAddition = "00000000",
+                RsidRunAdditionDefault = "00B27B3B"
+            };
             var part = newDoc.AddMainDocumentPart();
             var writer = wConstrWithPart(part);
 

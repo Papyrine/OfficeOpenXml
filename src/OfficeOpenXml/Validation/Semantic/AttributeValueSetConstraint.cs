@@ -64,7 +64,7 @@ class AttributeValueSetConstraint : SemanticConstraint
             attribute.Value,
             ValidationResources.Sch_EnumerationConstraintFailed);
 
-        return new ValidationErrorInfo()
+        return new ValidationErrorInfo
         {
             Id = "Sem_AttributeValueDataTypeDetailed",
             ErrorType = ValidationErrorType.Schema,

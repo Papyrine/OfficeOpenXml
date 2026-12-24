@@ -42,7 +42,7 @@ public static class DataModelWriterExtensions
 
     // Use this dictionary to add attributes like ObsoleteAttribute or other directives to classes, child elements or attributes.
     static readonly Dictionary<TypedQName, Dictionary<TypedQName, List<string>>> _attributeData =
-        new Dictionary<TypedQName, Dictionary<TypedQName, List<string>>>()
+        new Dictionary<TypedQName, Dictionary<TypedQName, List<string>>>
         {
             // Example with annotations:
             // {
@@ -75,7 +75,7 @@ public static class DataModelWriterExtensions
             // },
             {
               "c:CT_BubbleSer/c15:ser",
-              new Dictionary<TypedQName, List<string>>()
+              new Dictionary<TypedQName, List<string>>
               {
                     {
                           "c:CT_PictureOptions/c:pictureOptions",
@@ -85,7 +85,7 @@ public static class DataModelWriterExtensions
             },
             {
               "c:CT_LineSer/c15:ser",
-              new Dictionary<TypedQName, List<string>>()
+              new Dictionary<TypedQName, List<string>>
               {
                     {
                         "c:CT_PictureOptions/c:pictureOptions",
@@ -95,7 +95,7 @@ public static class DataModelWriterExtensions
             },
             {
                 "c:CT_PieSer/c15:ser",
-                new Dictionary<TypedQName, List<string>>()
+                new Dictionary<TypedQName, List<string>>
                 {
                     {
                       "c:CT_PictureOptions/c:pictureOptions",
@@ -105,7 +105,7 @@ public static class DataModelWriterExtensions
             },
             {
                 "c:CT_RadarSer/c15:ser",
-                new Dictionary<TypedQName, List<string>>()
+                new Dictionary<TypedQName, List<string>>
                 {
                     {
                       "c:CT_PictureOptions/c:pictureOptions",
@@ -115,7 +115,7 @@ public static class DataModelWriterExtensions
             },
             {
                 "c:CT_SurfaceSer/c15:ser",
-                new Dictionary<TypedQName, List<string>>()
+                new Dictionary<TypedQName, List<string>>
                 {
                     {
                       "c:CT_PictureOptions/c:pictureOptions",
@@ -129,7 +129,7 @@ public static class DataModelWriterExtensions
             },
             {
                 "xlpda:CT_PivotCacheDynamicArray/xlpda:pivotCacheDynamicArray",
-                new Dictionary<TypedQName, List<string>>()
+                new Dictionary<TypedQName, List<string>>
                 {
                     {
                       "xlpda:CT_PivotCacheDynamicArray/xlpda:pivotCacheDynamicArray",
@@ -139,7 +139,7 @@ public static class DataModelWriterExtensions
             },
             {
                 "xprd:CT_PivotCacheRichInfo/xprd:richInfo",
-                new Dictionary<TypedQName, List<string>>()
+                new Dictionary<TypedQName, List<string>>
                 {
                     {
                       "xprd:CT_PivotCacheRichInfo/xprd:richInfo",
@@ -149,7 +149,7 @@ public static class DataModelWriterExtensions
             },
             {
                 "x:CT_PivotCacheDefinitionExtension/x:ext",
-                new Dictionary<TypedQName, List<string>>()
+                new Dictionary<TypedQName, List<string>>
                 {
                     {
                         "xprd:CT_PivotCacheRichInfo/xprd:richInfo",
@@ -175,7 +175,11 @@ public static class DataModelWriterExtensions
 
         var delimiter = writer.TrackDelimiter(separator: string.Empty, newLineCount: 2);
 
-        using (writer.AddBlock(new() { AddNewLineBeforeClosing = true, IncludeTrailingNewline = false }))
+        using (writer.AddBlock(new()
+               {
+                   AddNewLineBeforeClosing = true,
+                   IncludeTrailingNewline = false
+               }))
         {
             foreach (var type in model.Types)
             {
@@ -258,7 +262,11 @@ public static class DataModelWriterExtensions
         writer.Write(" : ");
         writer.WriteLine(GetBaseName(element));
 
-        using (writer.AddBlock(new() { AddNewLineBeforeClosing = true, IncludeTrailingNewline = false }))
+        using (writer.AddBlock(new()
+               {
+                   AddNewLineBeforeClosing = true,
+                   IncludeTrailingNewline = false
+               }))
         {
             var delimiter = writer.TrackDelimiter(separator: string.Empty, newLineCount: 2);
 
@@ -273,7 +281,10 @@ public static class DataModelWriterExtensions
             writer.Write(className);
             writer.WriteLine("() : base()");
 
-            using (writer.AddBlock(new() { IncludeTrailingNewline = false }))
+            using (writer.AddBlock(new()
+                   {
+                       IncludeTrailingNewline = false
+                   }))
             {
             }
 
@@ -364,7 +375,10 @@ public static class DataModelWriterExtensions
 
         writer.WriteLine("internal override void ConfigureMetadata(ElementMetadata.Builder builder)");
 
-        using (writer.AddBlock(new() { IncludeTrailingNewline = false }))
+        using (writer.AddBlock(new()
+               {
+                   IncludeTrailingNewline = false
+               }))
         {
             writer.WriteLine("base.ConfigureMetadata(builder);");
 
@@ -420,7 +434,10 @@ public static class DataModelWriterExtensions
 
                 writer.WriteLine();
 
-                using (writer.AddIndent(new() { IncludeTrailingNewline = false }))
+                using (writer.AddIndent(new()
+                       {
+                           IncludeTrailingNewline = false
+                       }))
                 {
                     var delimiter = writer.TrackDelimiter(separator: string.Empty, newLineCount: 1);
 
@@ -437,7 +454,10 @@ public static class DataModelWriterExtensions
                         {
                             writer.WriteLine(", aBuilder =>");
 
-                            using (writer.AddBlock(new() { IncludeTrailingNewline = false }))
+                            using (writer.AddBlock(new()
+                                   {
+                                       IncludeTrailingNewline = false
+                                   }))
                             {
                                 var union = attribute.Validators.GroupBy(v => v.UnionId);
 
@@ -450,7 +470,10 @@ public static class DataModelWriterExtensions
                                     else
                                     {
                                         writer.WriteLine("aBuilder.AddUnion(union =>");
-                                        using (writer.AddBlock(new() { IncludeTrailingNewline = false }))
+                                        using (writer.AddBlock(new()
+                                               {
+                                                   IncludeTrailingNewline = false
+                                               }))
                                         {
                                             WriteUnion(writer, "union", group);
                                         }
@@ -534,7 +557,10 @@ public static class DataModelWriterExtensions
         writer.Write("? ");
         writer.WriteLine(element.PropertyName);
 
-        using (writer.AddBlock(new() { IncludeTrailingNewline = false }))
+        using (writer.AddBlock(new()
+               {
+                   IncludeTrailingNewline = false
+               }))
         {
             writer.Write("get => GetElement(");
             writer.Write(className);
@@ -603,7 +629,10 @@ public static class DataModelWriterExtensions
         writer.Write("? ");
         writer.WriteLine(attribute.PropertyName);
 
-        using (writer.AddBlock(new() { IncludeTrailingNewline = false }))
+        using (writer.AddBlock(new()
+               {
+                   IncludeTrailingNewline = false
+               }))
         {
             writer.Write("get => GetAttribute<");
             writer.Write(attribute.Type);
@@ -651,7 +680,11 @@ public static class DataModelWriterExtensions
         writer.Write(som.Name);
         writer.WriteLine(">");
 
-        using (writer.AddBlock(new() { AddNewLineBeforeClosing = true, IncludeTrailingNewline = false }))
+        using (writer.AddBlock(new()
+               {
+                   AddNewLineBeforeClosing = true,
+                   IncludeTrailingNewline = false
+               }))
         {
             writer.WriteLine("private readonly string? _value;");
 
@@ -667,7 +700,10 @@ public static class DataModelWriterExtensions
 
             writer.WriteLine("bool IEnumValue.IsValid => InternalValue switch");
 
-            using (writer.AddBlock(new() { IncludeSemiColon = true }))
+            using (writer.AddBlock(new()
+                   {
+                       IncludeSemiColon = true
+                   }))
             {
                 foreach (var f in som.Facets)
                 {
@@ -687,7 +723,10 @@ public static class DataModelWriterExtensions
             if (som.Facets.Any(f => f.Version > som.Version))
             {
                 writer.WriteLine("FileFormatVersions IEnumValue.Version => InternalValue switch");
-                using (writer.AddBlock(new() { IncludeSemiColon = true }))
+                using (writer.AddBlock(new()
+                       {
+                           IncludeSemiColon = true
+                       }))
                 {
                     foreach (var f in som.Facets)
                     {
@@ -714,7 +753,7 @@ public static class DataModelWriterExtensions
 
             foreach (var f in som.Facets)
             {
-                writer.WriteDocumentationComment(new DocumentCommentOptions()
+                writer.WriteDocumentationComment(new DocumentCommentOptions
                 {
                     Summary =
                     [
@@ -752,7 +791,10 @@ public static class DataModelWriterExtensions
         writer.Write("(");
         writer.Write(type.Part);
         writer.WriteLine(" ownerPart) : base(ownerPart)");
-        using (writer.AddBlock(new() { IncludeTrailingNewline = false }))
+        using (writer.AddBlock(new()
+               {
+                   IncludeTrailingNewline = false
+               }))
         {
         }
 
@@ -769,7 +811,10 @@ public static class DataModelWriterExtensions
         writer.Write("public void Load(");
         writer.Write(type.Part);
         writer.WriteLine(" openXmlPart)");
-        using (writer.AddBlock(new() { IncludeTrailingNewline = false }))
+        using (writer.AddBlock(new()
+               {
+                   IncludeTrailingNewline = false
+               }))
         {
             writer.WriteLine("LoadFromPart(openXmlPart);");
         }
@@ -787,7 +832,10 @@ public static class DataModelWriterExtensions
         writer.Write("public void Save(");
         writer.Write(type.Part);
         writer.WriteLine(" openXmlPart)");
-        using (writer.AddBlock(new() { IncludeTrailingNewline = false }))
+        using (writer.AddBlock(new()
+               {
+                   IncludeTrailingNewline = false
+               }))
         {
             writer.WriteLine("base.SaveToPart(openXmlPart);");
         }
@@ -799,7 +847,10 @@ public static class DataModelWriterExtensions
         writer.Write(type.Part);
         writer.Write("? ");
         writer.WriteLine(type.Part);
-        using (writer.AddBlock(new() { IncludeTrailingNewline = false }))
+        using (writer.AddBlock(new()
+               {
+                   IncludeTrailingNewline = false
+               }))
         {
             writer.Write("get => OpenXmlPart as ");
             writer.Write(type.Part);
@@ -829,13 +880,19 @@ public static class DataModelWriterExtensions
             writer.Write(className);
             writer.WriteLine("(string text) : base(text)");
 
-            using (writer.AddBlock(new() { IncludeTrailingNewline = false }))
+            using (writer.AddBlock(new()
+                   {
+                       IncludeTrailingNewline = false
+                   }))
             {
             }
 
             delimiter.AddDelimiter();
             writer.WriteLine("internal override OpenXmlSimpleType InnerTextToValue(string text)");
-            using (writer.AddBlock(new() { IncludeTrailingNewline = false }))
+            using (writer.AddBlock(new()
+                   {
+                       IncludeTrailingNewline = false
+                   }))
             {
                 writer.Write("return new ");
                 writer.Write(services.GetSimpleType(element.Name.Type, false));
@@ -861,7 +918,10 @@ public static class DataModelWriterExtensions
             writer.Write(className);
             writer.WriteLine("(IEnumerable<OpenXmlElement> childElements) : base(childElements)");
 
-            using (writer.AddBlock(new() { IncludeTrailingNewline = false }))
+            using (writer.AddBlock(new()
+                   {
+                       IncludeTrailingNewline = false
+                   }))
             {
             }
 
@@ -872,7 +932,10 @@ public static class DataModelWriterExtensions
             writer.Write(className);
             writer.WriteLine("(params OpenXmlElement[] childElements) : base(childElements)");
 
-            using (writer.AddBlock(new() { IncludeTrailingNewline = false }))
+            using (writer.AddBlock(new()
+                   {
+                       IncludeTrailingNewline = false
+                   }))
             {
             }
 
@@ -890,7 +953,10 @@ public static class DataModelWriterExtensions
             writer.Write(className);
             writer.WriteLine("(string outerXml) : base(outerXml)");
 
-            using (writer.AddBlock(new() { IncludeTrailingNewline = false }))
+            using (writer.AddBlock(new()
+                   {
+                       IncludeTrailingNewline = false
+                   }))
             {
             }
         }

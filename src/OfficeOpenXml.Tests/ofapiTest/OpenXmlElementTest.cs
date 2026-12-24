@@ -923,7 +923,10 @@ namespace OfficeOpenXml.Tests
         [Test]
         public async Task AttributesAvailableWhenInitializedWithOuterXml()
         {
-            var style1 = new Style { StyleId = new StringValue("1") };
+            var style1 = new Style
+            {
+                StyleId = new StringValue("1")
+            };
             var style2 = new Style(style1.OuterXml);
 
             await Assert.That(style2.StyleId).IsEqualTo(style1.StyleId);
@@ -932,8 +935,14 @@ namespace OfficeOpenXml.Tests
         [Test]
         public async Task AttributesAvailableWhenOuterXmlUpdated()
         {
-            var style1 = new Style { StyleId = new StringValue("1") };
-            var style2 = new Style { OuterXml = style1.OuterXml };
+            var style1 = new Style
+            {
+                StyleId = new StringValue("1")
+            };
+            var style2 = new Style
+            {
+                OuterXml = style1.OuterXml
+            };
 
             await Assert.That(style2.StyleId).IsEqualTo(style1.StyleId);
         }

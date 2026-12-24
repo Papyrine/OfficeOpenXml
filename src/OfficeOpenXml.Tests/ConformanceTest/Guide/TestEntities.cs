@@ -270,11 +270,22 @@ namespace OfficeOpenXml.Tests.GuideTest
             using (var package = PresentationDocument.Open(stream, true))
             {
                 // Adding Guide element
-                var rgbColorModelHex1 = new A.RgbColorModelHex() { Val = Color3 };
+                var rgbColorModelHex1 = new A.RgbColorModelHex
+                {
+                    Val = Color3
+                };
                 var colorType1 = new P15.ColorType();
-                var extendedGuide1 = new P15.ExtendedGuide() { Id = Id3, Position = position3, Orientation = directionValues2 };
+                var extendedGuide1 = new P15.ExtendedGuide
+                {
+                    Id = Id3,
+                    Position = position3,
+                    Orientation = directionValues2
+                };
                 var slideGuideList = new P15.SlideGuideList();
-                var presentationExtension1 = new PresentationExtension() { Uri = SldExtUri };
+                var presentationExtension1 = new PresentationExtension
+                {
+                    Uri = SldExtUri
+                };
                 var presentationExtensionList = new PresentationExtensionList();
 
                 colorType1.AppendChild<A.RgbColorModelHex>(rgbColorModelHex1);
@@ -293,11 +304,22 @@ namespace OfficeOpenXml.Tests.GuideTest
                 Console.WriteLine("Added PresentationExtension element. It SlideGuideList.");
 
                 // Adding NotesGuide element
-                var rgbColorModelHex2 = new A.RgbColorModelHex() { Val = Color4 };
+                var rgbColorModelHex2 = new A.RgbColorModelHex
+                {
+                    Val = Color4
+                };
                 var colorType2 = new P15.ColorType();
-                var extendedGuide2 = new P15.ExtendedGuide() { Id = Id4, Position = position4, Orientation = directionValues2 };
+                var extendedGuide2 = new P15.ExtendedGuide
+                {
+                    Id = Id4,
+                    Position = position4,
+                    Orientation = directionValues2
+                };
                 var notesGuideList = new P15.NotesGuideList();
-                var presentationExtension2 = new PresentationExtension() { Uri = NotesExtUri };
+                var presentationExtension2 = new PresentationExtension
+                {
+                    Uri = NotesExtUri
+                };
 
                 colorType2.AppendChild<A.RgbColorModelHex>(rgbColorModelHex2);
                 Console.WriteLine("Added RgbColorModelHex element. It SlideGuideList.");

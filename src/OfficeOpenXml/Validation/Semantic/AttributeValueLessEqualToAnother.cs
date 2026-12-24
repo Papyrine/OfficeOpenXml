@@ -66,7 +66,7 @@ class AttributeValueLessEqualToAnother : SemanticConstraint
 
         var format = _canEqual ? ValidationResources.Sem_AttributeValueLessEqualToAnother : ValidationResources.Sem_AttributeValueLessEqualToAnotherEx;
 
-        return new ValidationErrorInfo()
+        return new ValidationErrorInfo
         {
             Id = "Sem_AttributeValueLessEqualToAnother",
             ErrorType = ValidationErrorType.Semantic,

@@ -98,7 +98,10 @@ namespace OfficeOpenXml.Packaging.Tests
                 writer.Write(WordprocessingMLBytes);
             }
 
-            return new AltChunk { Id = altChunkId };
+            return new AltChunk
+            {
+                Id = altChunkId
+            };
         }
 
         static AltChunk CreateXhtmlAltChunk(WordprocessingDocument wordDocument) => CreateAltChunkWithXmlContent(wordDocument, AlternativeFormatImportPartType.Xhtml, XhtmlString);
@@ -120,7 +123,10 @@ namespace OfficeOpenXml.Packaging.Tests
                 writer.WriteLine(xmlContent);
             }
 
-            return new AltChunk { Id = altChunkId };
+            return new AltChunk
+            {
+                Id = altChunkId
+            };
         }
 
         static async Task AssertXmlContentEquals(OpenXmlPart part, string expected)

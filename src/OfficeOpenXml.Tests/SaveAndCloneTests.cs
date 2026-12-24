@@ -260,7 +260,10 @@ namespace OfficeOpenXml.Tests
                     package.AddMainDocumentPart();
                 }
 
-                using (var package = WordprocessingDocument.Open(stream, true, new OpenSettings { AutoSave = false }))
+                using (var package = WordprocessingDocument.Open(stream, true, new OpenSettings
+                       {
+                           AutoSave = false
+                       }))
                 {
                     await Assert.That(package.MainDocumentPart.Document).IsNull();
                     package.MainDocumentPart.Document = new Document();
@@ -269,7 +272,10 @@ namespace OfficeOpenXml.Tests
                     package.Save();
                 }
 
-                using (var package = WordprocessingDocument.Open(stream, false, new OpenSettings { AutoSave = false }))
+                using (var package = WordprocessingDocument.Open(stream, false, new OpenSettings
+                       {
+                           AutoSave = false
+                       }))
                 {
                     await Assert.That(package.MainDocumentPart).IsNotNull();
                     await Assert.That(package.MainDocumentPart.Document).IsNotNull();

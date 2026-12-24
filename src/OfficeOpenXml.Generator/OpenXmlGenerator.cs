@@ -24,7 +24,10 @@ public class OpenXmlGenerator : IIncrementalGenerator
             {
                 writer.WriteLine("OpenXmlPart? IPartFactoryFeature.Create(string relationship) => relationship switch");
 
-                using (writer.AddBlock(new() { IncludeSemiColon = true }))
+                using (writer.AddBlock(new()
+                       {
+                           IncludeSemiColon = true
+                       }))
                 {
                     var parts = context.Services.GetParts(context.Properties["OpenXmlPackage"]).OrderBy(p => p.Name);
 
@@ -86,7 +89,10 @@ public class OpenXmlGenerator : IIncrementalGenerator
 
                 var parts = context.Services.GetParts(context.Properties["OpenXmlPackage"]).Select(p => p.Name).ToImmutableHashSet();
 
-                using (writer.AddBlock(new() { IncludeSemiColon = true }))
+                using (writer.AddBlock(new()
+                       {
+                           IncludeSemiColon = true
+                       }))
                 {
                     var roots = GetRootElements();
 

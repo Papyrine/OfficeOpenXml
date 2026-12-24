@@ -101,18 +101,23 @@ public class GeneratorBenchmarks
         static readonly Options _none = new([]);
 
         public override AnalyzerConfigOptions GlobalOptions { get; } =
-            new Options(new()
-            {
-                ["build_property.OfficeOpenXml_Generator_NamespaceLookup"] = "true",
-                ["build_property.OfficeOpenXml_Generator_Parts"] = "true",
-                ["build_property.OfficeOpenXml_Generator_Schemas"] = "true",
-                ["build_property.OfficeOpenXml_Generator_Linq"] = "true",
-            });
+            new Options(
+                new()
+                {
+                    ["build_property.OfficeOpenXml_Generator_NamespaceLookup"] = "true",
+                    ["build_property.OfficeOpenXml_Generator_Parts"] = "true",
+                    ["build_property.OfficeOpenXml_Generator_Schemas"] = "true",
+                    ["build_property.OfficeOpenXml_Generator_Linq"] = "true",
+                });
 
         public override AnalyzerConfigOptions GetOptions(SyntaxTree tree) => _none;
 
         public override AnalyzerConfigOptions GetOptions(AdditionalText textFile) =>
-            new Options(new() { ["build_metadata.AdditionalFiles.OpenXml"] = ((DataFile)textFile).Type });
+            new Options(
+                new()
+                {
+                    ["build_metadata.AdditionalFiles.OpenXml"] = ((DataFile)textFile).Type
+                });
     }
 
     sealed class Options(Dictionary<string, string> values) : AnalyzerConfigOptions

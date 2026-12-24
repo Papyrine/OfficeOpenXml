@@ -63,12 +63,13 @@ public partial class StreamingSamples
             new("/xl/workbook.xml", UriKind.Relative),
             "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml",
             new Workbook(
-                new Sheets(new Sheet
-                {
-                    Name = "Sheet1",
-                    SheetId = 1,
-                    Id = "rId1"
-                })),
+                new Sheets(
+                    new Sheet
+                    {
+                        Name = "Sheet1",
+                        SheetId = 1,
+                        Id = "rId1"
+                    })),
             [
                 new(
                     new("worksheets/sheet1.xml", UriKind.Relative),

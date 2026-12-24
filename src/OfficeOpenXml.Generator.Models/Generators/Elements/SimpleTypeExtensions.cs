@@ -26,7 +26,7 @@ static class SimpleTypeExtensions
     const string Int16Value = "Int16Value";
     const string Int64Value = "Int64Value";
 
-    static readonly Dictionary<string, string> _mapping = new Dictionary<string, string>()
+    static readonly Dictionary<string, string> _mapping = new Dictionary<string, string>
     {
         { "a:ST_Guid", StringValue },
         { "xsd:string", StringValue },

@@ -85,8 +85,14 @@ public class ParagraphIdCollectionTests
 
         var body = new Body();
         document.AddMainDocumentPart().Document = new Document(body);
-        var used = body.AppendChild(new Paragraph { ParagraphId = "11111111" });
-        var unused = body.AppendChild(new Paragraph { ParagraphId = "33333333" });
+        var used = body.AppendChild(new Paragraph
+        {
+            ParagraphId = "11111111"
+        });
+        var unused = body.AppendChild(new Paragraph
+        {
+            ParagraphId = "33333333"
+        });
 
         await Assert.That(used.ParagraphId!.Value).IsNotEqualTo("11111111");
         await Assert.That(unused.ParagraphId!.Value).IsEqualTo("33333333");

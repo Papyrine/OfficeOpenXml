@@ -48,7 +48,10 @@ static class IoScenarioContent
 
         for (uint r = 1; r <= largeSpreadsheetRows; r++)
         {
-            var row = new Row { RowIndex = r };
+            var row = new Row
+            {
+                RowIndex = r
+            };
 
             for (var c = 0; c < largeSpreadsheetCols; c++)
             {

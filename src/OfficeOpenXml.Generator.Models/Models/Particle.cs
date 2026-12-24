@@ -7,7 +7,11 @@ public class Particle
 {
     static readonly IEnumerable<ParticleVersion> _defaultOccurs =
     [
-        new ParticleVersion() { Max = 1, Min = 1 },
+        new ParticleVersion
+        {
+            Max = 1,
+            Min = 1
+        },
     ];
 
     public bool RequireFilter { get; set; }

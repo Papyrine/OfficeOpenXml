@@ -142,7 +142,10 @@ public class FeatureSnippets
         part2.Document = new Document(body2);
 
         // The other document already uses this id, so adding the paragraph gives it a new one
-        var paragraph2 = new Paragraph { ParagraphId = paragraph1.ParagraphId };
+        var paragraph2 = new Paragraph
+        {
+            ParagraphId = paragraph1.ParagraphId
+        };
         body2.AddChild(paragraph2);
 
         #endregion

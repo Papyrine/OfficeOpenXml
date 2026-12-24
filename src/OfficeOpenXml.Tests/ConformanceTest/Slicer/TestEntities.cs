@@ -85,23 +85,35 @@ namespace OfficeOpenXml.Tests.Slicer
                 slicerCachePart1.RootElement.Descendants<SlicerCacheDefinitionExtension>().Single().Remove();
                 slicerCachePart2.RootElement.Descendants<SlicerCacheDefinitionExtension>().Single().Remove();
                 slicerCachePart3.RootElement.Descendants<SlicerCacheDefinitionExtension>().Single().Remove();
-                var extension1 = new SlicerCacheDefinitionExtension() { Uri = "{2F2917AC-EB37-4324-AD4E-5DD8C200BD13}" };
+                var extension1 = new SlicerCacheDefinitionExtension
+                {
+                    Uri = "{2F2917AC-EB37-4324-AD4E-5DD8C200BD13}"
+                };
                 extension1.AddNamespaceDeclaration("x15", "http://schemas.microsoft.com/office/spreadsheetml/2010/11/main");
                 extension1.Append(newTableSlicerCache1);
                 slicerCachePart1.SlicerCacheDefinition.SlicerCacheDefinitionExtensionList.AppendChild(extension1);
 
-                var extension2 = new SlicerCacheDefinitionExtension() { Uri = "{2F2917AC-EB37-4324-AD4E-5DD8C200BD13}" };
+                var extension2 = new SlicerCacheDefinitionExtension
+                {
+                    Uri = "{2F2917AC-EB37-4324-AD4E-5DD8C200BD13}"
+                };
                 extension2.AddNamespaceDeclaration("x15", "http://schemas.microsoft.com/office/spreadsheetml/2010/11/main");
                 extension2.Append(newTableSlicerCache2);
                 slicerCachePart2.SlicerCacheDefinition.SlicerCacheDefinitionExtensionList.AppendChild(extension2);
 
-                var extension3 = new SlicerCacheDefinitionExtension() { Uri = "{2F2917AC-EB37-4324-AD4E-5DD8C200BD13}" };
+                var extension3 = new SlicerCacheDefinitionExtension
+                {
+                    Uri = "{2F2917AC-EB37-4324-AD4E-5DD8C200BD13}"
+                };
                 extension3.AddNamespaceDeclaration("x15", "http://schemas.microsoft.com/office/spreadsheetml/2010/11/main");
                 extension3.Append(newTableSlicerCache3);
                 slicerCachePart3.SlicerCacheDefinition.SlicerCacheDefinitionExtensionList.AppendChild(extension3);
 
                 // Append SlicerCacheHideItemsWithNoData element.
-                var extension = new Extension() { Uri = "{470722E0-AACD-4C17-9CDC-17EF765DBC7E}" };
+                var extension = new Extension
+                {
+                    Uri = "{470722E0-AACD-4C17-9CDC-17EF765DBC7E}"
+                };
                 extension.AddNamespaceDeclaration("x15", "http://schemas.microsoft.com/office/spreadsheetml/2010/11/main");
                 extension.AppendChild<X15.SlicerCacheHideItemsWithNoData>(new X15.SlicerCacheHideItemsWithNoData());
                 slicerCachePart2.SlicerCacheDefinition.SlicerCacheDefinitionExtensionList.AppendChild<Extension>(extension);

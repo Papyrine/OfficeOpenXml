@@ -200,7 +200,7 @@ namespace OfficeOpenXml.Tests
                 var worksheetPart = workbookpart.AddNewPart<WorksheetPart>();
                 worksheetPart.Worksheet = new S.Worksheet(new S.SheetData());
                 var sheets = doc.WorkbookPart.Workbook.AppendChild<S.Sheets>(new S.Sheets());
-                var sheet = new S.Sheet()
+                var sheet = new S.Sheet
                 {
                     Id = doc.WorkbookPart.
                         GetIdOfPart(worksheetPart),
@@ -230,7 +230,7 @@ namespace OfficeOpenXml.Tests
                 worksheetPart.Worksheet = new S.Worksheet(new S.SheetData());
 
                 var sheets = doc.WorkbookPart.Workbook.AppendChild(new S.Sheets());
-                var sheet = new S.Sheet()
+                var sheet = new S.Sheet
                 {
                     Id = doc.WorkbookPart.
                         GetIdOfPart(worksheetPart),

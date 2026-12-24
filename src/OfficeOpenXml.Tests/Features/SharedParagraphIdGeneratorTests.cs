@@ -51,7 +51,10 @@ namespace OfficeOpenXml.Features
             // Add item with same ID to doc2
             var part2 = doc2.AddMainDocumentPart();
             var body2 = new Body();
-            var p2 = new Paragraph { ParagraphId = p1.ParagraphId };
+            var p2 = new Paragraph
+            {
+                ParagraphId = p1.ParagraphId
+            };
             part2.Document = new Document(body2);
             body2.AddChild(p2);
 
@@ -87,7 +90,10 @@ namespace OfficeOpenXml.Features
             // Add item with same ID to doc2
             var part2 = doc2.AddMainDocumentPart();
             var body2 = new Body();
-            var p2 = new Paragraph { ParagraphId = previousValue };
+            var p2 = new Paragraph
+            {
+                ParagraphId = previousValue
+            };
             part2.Document = new Document(body2);
             body2.AddChild(p2);
 

@@ -91,7 +91,7 @@ class AttributeValueConditionToAnother : SemanticConstraint
 
                 var otherAttributeValueString = otherSb.ToString();
 
-                return new ValidationErrorInfo()
+                return new ValidationErrorInfo
                 {
                     Id = "Sem_AttributeValueConditionToAnother",
                     ErrorType = ValidationErrorType.Semantic,

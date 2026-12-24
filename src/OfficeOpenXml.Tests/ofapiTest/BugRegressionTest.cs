@@ -36,11 +36,17 @@ namespace OfficeOpenXml.Tests
             await Assert.That(results.First().Id).IsEqualTo("Sch_UnexpectedElementContentExpectingComplex");
             await Assert.That(results.First().Description).EndsWith(":cfvo>.");
 
-            colorScale.PrependChild(new Spreadsheet.ConditionalFormatValueObject() { Type = Spreadsheet.ConditionalFormatValueObjectValues.Min });
+            colorScale.PrependChild(new Spreadsheet.ConditionalFormatValueObject
+            {
+                Type = Spreadsheet.ConditionalFormatValueObjectValues.Min
+            });
             results = validator.Validate(colorScale);
             await Assert.That(results).IsEmpty();
 
-            colorScale.PrependChild(new Spreadsheet.ConditionalFormatValueObject() { Type = Spreadsheet.ConditionalFormatValueObjectValues.Max });
+            colorScale.PrependChild(new Spreadsheet.ConditionalFormatValueObject
+            {
+                Type = Spreadsheet.ConditionalFormatValueObjectValues.Max
+            });
             results = validator.Validate(colorScale);
             await Assert.That(results).IsEmpty();
 
@@ -77,8 +83,15 @@ namespace OfficeOpenXml.Tests
 
             // one error, w:rPr should before the w:t
             p.AppendChild(new Run(
-                new Wordprocessing.Text() { Text = "Acb" },
-                new RunProperties(new RunFonts() { Hint = FontTypeHintValues.EastAsia })));
+                new Wordprocessing.Text
+                {
+                    Text = "Acb"
+                },
+                new RunProperties(
+                    new RunFonts
+                    {
+                        Hint = FontTypeHintValues.EastAsia
+                    })));
 
             // an empty "AlternateContent"
             var errors = validator.Validate(p); // should no hang, no OOM
@@ -92,7 +105,10 @@ namespace OfficeOpenXml.Tests
 
             // append an empty "Choice"
             p.AddNamespaceDeclaration("w14", "http://w14");
-            acb.AppendChild(new AlternateContentChoice() { Requires = "w14" });
+            acb.AppendChild(new AlternateContentChoice
+            {
+                Requires = "w14"
+            });
             errors = validator.Validate(p); // should no hang, no OOM
             await Assert.That(errors).HasSingleItem();
             await Assert.That(errors.ElementAt(0).RelatedNode).IsSameReferenceAs(p.FirstChild.NextSibling().FirstChild.NextSibling());
@@ -227,7 +243,10 @@ namespace OfficeOpenXml.Tests
         {
             var validator = new OpenXmlValidator(version);
 
-            var cn = new Office2010.Ink.ContextNode() { Type = "root" };
+            var cn = new Office2010.Ink.ContextNode
+            {
+                Type = "root"
+            };
 
             cn.RotatedBoundingBox = new ListValue<StringValue>();
             cn.RotatedBoundingBox.Items.Add("aaa");
@@ -315,7 +334,10 @@ namespace OfficeOpenXml.Tests
         {
             var validator = new OpenXmlValidator(version);
 
-            var element = new OfficeOpenXml.Spreadsheet.OleObject() { ShapeId = 1 };
+            var element = new OfficeOpenXml.Spreadsheet.OleObject
+            {
+                ShapeId = 1
+            };
 
             // the EmbeddedObjectProperties is only valid in Office2010.
             element.EmbeddedObjectProperties = new Spreadsheet.EmbeddedObjectProperties();
@@ -443,7 +465,11 @@ namespace OfficeOpenXml.Tests
         {
             var validator = new OpenXmlValidator(version);
 
-            var element = new Shading() { Color = "invalid union value", Val = ShadingPatternValues.Percent10 };
+            var element = new Shading
+            {
+                Color = "invalid union value",
+                Val = ShadingPatternValues.Percent10
+            };
             var errors = validator.Validate(element);
 
             var items = errors.ToList();
@@ -488,10 +514,21 @@ namespace OfficeOpenXml.Tests
         {
             var validator = new OpenXmlValidator(version);
 
-            var lvl = new Level() { LevelIndex = 0 };
-            lvl.AppendChild(new StartNumberingValue() { Val = 1 });
+            var lvl = new Level
+            {
+                LevelIndex = 0
+            };
+            lvl.AppendChild(new StartNumberingValue
+            {
+                Val = 1
+            });
             lvl.AddNamespaceDeclaration("O15", "http://O15.com");
-            var ac = lvl.AppendChild(new AlternateContent(new AlternateContentChoice() { Requires = "O15" }, new AlternateContentFallback()));
+            var ac = lvl.AppendChild(new AlternateContent(
+                new AlternateContentChoice
+                {
+                    Requires = "O15"
+                },
+                new AlternateContentFallback()));
             var errors = validator.Validate(lvl);
             await Assert.That(errors).IsEmpty();
         }
@@ -503,7 +540,10 @@ namespace OfficeOpenXml.Tests
             var validator = new OpenXmlValidator(version);
 
             // change <xsd:any > to <xsd:any minOccurs=0 in CT_OfficeArtExtension"
-            var ext = new OfficeOpenXml.Drawing.Extension() { Uri = "test" };
+            var ext = new OfficeOpenXml.Drawing.Extension
+            {
+                Uri = "test"
+            };
             var errors = validator.Validate(ext);
             await Assert.That(errors).IsEmpty();
 

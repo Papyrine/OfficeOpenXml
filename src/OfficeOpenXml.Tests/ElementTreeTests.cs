@@ -14,9 +14,24 @@ public class ElementTreeTests
         var first = parent.FirstChild;
         var last = parent.LastChild;
 
-        parent.InsertAfter(new Run { RsidRunAddition = "middle" }, first);
-        parent.InsertAfter(new Run { RsidRunAddition = "end" }, last);
-        parent.InsertAfter(new Run { RsidRunAddition = "start" }, null);
+        parent.InsertAfter(
+            new Run
+            {
+                RsidRunAddition = "middle"
+            },
+            first);
+        parent.InsertAfter(
+            new Run
+            {
+                RsidRunAddition = "end"
+            },
+            last);
+        parent.InsertAfter(
+            new Run
+            {
+                RsidRunAddition = "start"
+            },
+            null);
 
         await Assert.That(Names(parent)).IsEqualTo("start 1 middle 2 end");
         await Assert.That(parent.LastChild!.NextSibling()).IsNull();
@@ -29,9 +44,24 @@ public class ElementTreeTests
         var first = parent.FirstChild;
         var last = parent.LastChild;
 
-        parent.InsertBefore(new Run { RsidRunAddition = "start" }, first);
-        parent.InsertBefore(new Run { RsidRunAddition = "middle" }, last);
-        parent.InsertBefore(new Run { RsidRunAddition = "end" }, null);
+        parent.InsertBefore(
+            new Run
+            {
+                RsidRunAddition = "start"
+            },
+            first);
+        parent.InsertBefore(
+            new Run
+            {
+                RsidRunAddition = "middle"
+            },
+            last);
+        parent.InsertBefore(
+            new Run
+            {
+                RsidRunAddition = "end"
+            },
+            null);
 
         await Assert.That(Names(parent)).IsEqualTo("start 1 middle 2 end");
         await Assert.That(parent.LastChild!.NextSibling()).IsNull();
@@ -42,9 +72,24 @@ public class ElementTreeTests
     {
         var parent = Create("1", "2");
 
-        parent.InsertAt(new Run { RsidRunAddition = "start" }, 0);
-        parent.InsertAt(new Run { RsidRunAddition = "middle" }, 2);
-        parent.InsertAt(new Run { RsidRunAddition = "end" }, 4);
+        parent.InsertAt(
+            new Run
+            {
+                RsidRunAddition = "start"
+            },
+            0);
+        parent.InsertAt(
+            new Run
+            {
+                RsidRunAddition = "middle"
+            },
+            2);
+        parent.InsertAt(
+            new Run
+            {
+                RsidRunAddition = "end"
+            },
+            4);
 
         await Assert.That(Names(parent)).IsEqualTo("start 1 middle 2 end");
 
@@ -58,8 +103,14 @@ public class ElementTreeTests
         var parent = Create("1");
         var child = parent.FirstChild!;
 
-        child.InsertBeforeSelf(new Run { RsidRunAddition = "start" });
-        child.InsertAfterSelf(new Run { RsidRunAddition = "end" });
+        child.InsertBeforeSelf(new Run
+        {
+            RsidRunAddition = "start"
+        });
+        child.InsertAfterSelf(new Run
+        {
+            RsidRunAddition = "end"
+        });
 
         await Assert.That(Names(parent)).IsEqualTo("start 1 end");
 
@@ -74,7 +125,12 @@ public class ElementTreeTests
 
         foreach (var child in parent.ChildElements.ToList())
         {
-            var replaced = parent.ReplaceChild(new Run { RsidRunAddition = $"new{((Run)child).RsidRunAddition}" }, child);
+            var replaced = parent.ReplaceChild(
+                new Run
+                {
+                    RsidRunAddition = $"new{((Run)child).RsidRunAddition}"
+                },
+                child);
 
             await Assert.That(replaced).IsSameReferenceAs(child);
             await Assert.That(child.Parent).IsNull();
@@ -201,12 +257,18 @@ public class ElementTreeTests
     {
         var properties = new RunProperties();
 
-        properties.AddChild(new FontSize { Val = "24" });
+        properties.AddChild(new FontSize
+        {
+            Val = "24"
+        });
         properties.AddChild(new Bold());
         properties.AddChild(new RunFonts());
 
         // Replaces the one that is already there
-        properties.AddChild(new FontSize { Val = "36" });
+        properties.AddChild(new FontSize
+        {
+            Val = "36"
+        });
 
         await Assert.That(properties.ChildElements.Select(_ => _.LocalName)).IsEquivalentTo(["rFonts", "b", "sz"]);
         await Assert.That(properties.FontSize!.Val!.Value).IsEqualTo("36");
@@ -219,7 +281,10 @@ public class ElementTreeTests
     [Test]
     public async Task Attributes()
     {
-        var run = new Run { RsidRunAddition = "1" };
+        var run = new Run
+        {
+            RsidRunAddition = "1"
+        };
         run.SetAttribute(new("x", "other", "urn:x", "2"));
 
         await Assert.That(run.GetAttribute("other", "urn:x").Value).IsEqualTo("2");
@@ -264,7 +329,10 @@ public class ElementTreeTests
     }
 
     static Paragraph Create(params string[] names) =>
-        new(names.Select(_ => new Run { RsidRunAddition = _ }));
+        new(names.Select(_ => new Run
+        {
+            RsidRunAddition = _
+        }));
 
     static string Names(OpenXmlElement parent) =>
         string.Join(" ", parent.Elements<Run>().Select(_ => _.RsidRunAddition!.Value));

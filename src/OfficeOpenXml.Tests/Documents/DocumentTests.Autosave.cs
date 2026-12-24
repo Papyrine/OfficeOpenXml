@@ -49,7 +49,10 @@ namespace OfficeOpenXml.Tests
             {
                 string expected;
 
-                using (var package = stream.Open(true, new OpenSettings() { AutoSave = autosave }))
+                using (var package = stream.Open(true, new OpenSettings
+                       {
+                           AutoSave = autosave
+                       }))
                 {
                     expected = package.MainPart().RootElement.FirstChild?.InnerText;
                     package.MainPart().RootElement.FirstChild.Remove();
@@ -60,7 +63,10 @@ namespace OfficeOpenXml.Tests
                     }
                 }
 
-                using (var package = stream.Open(true, new OpenSettings() { AutoSave = false }))
+                using (var package = stream.Open(true, new OpenSettings
+                       {
+                           AutoSave = false
+                       }))
                 {
                     var actual = package.MainPart().RootElement.FirstChild?.InnerText;
 
@@ -161,7 +167,10 @@ namespace OfficeOpenXml.Tests
             {
                 string expected;
 
-                using (var package = stream.Open(edit, new OpenSettings() { AutoSave = autosave }))
+                using (var package = stream.Open(edit, new OpenSettings
+                       {
+                           AutoSave = autosave
+                       }))
                 {
                     expected = package.MainPart().RootElement.FirstChild?.InnerText;
                     package.MainPart().RootElement.FirstChild.Remove();
@@ -172,7 +181,10 @@ namespace OfficeOpenXml.Tests
                     }
                 }
 
-                using (var package = stream.Open(false, new OpenSettings() { AutoSave = false }))
+                using (var package = stream.Open(false, new OpenSettings
+                       {
+                           AutoSave = false
+                       }))
                 {
                     var actual = package.MainPart().RootElement.FirstChild?.InnerText;
 
@@ -189,7 +201,10 @@ namespace OfficeOpenXml.Tests
         {
             using (var file = OpenFile(Path, true))
             {
-                var settings = new OpenSettings() { MarkupCompatibilityProcessSettings = new MarkupCompatibilityProcessSettings(mcMode, format) };
+                var settings = new OpenSettings
+                {
+                    MarkupCompatibilityProcessSettings = new MarkupCompatibilityProcessSettings(mcMode, format)
+                };
 
                 using (var package = file.Open(true, settings))
                 {

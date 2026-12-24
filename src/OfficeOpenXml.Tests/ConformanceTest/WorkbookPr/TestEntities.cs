@@ -16,7 +16,10 @@ namespace OfficeOpenXml.Tests.WorkBookPr
 
         public TestEntities(Stream stream)
         {
-            using (var package = SpreadsheetDocument.Open(stream, false, new OpenSettings() { MarkupCompatibilityProcessSettings = new MarkupCompatibilityProcessSettings(MarkupCompatibilityProcessMode.ProcessAllParts, FileFormatVersions.Office2013) }))
+            using (var package = SpreadsheetDocument.Open(stream, false, new OpenSettings
+                   {
+                       MarkupCompatibilityProcessSettings = new MarkupCompatibilityProcessSettings(MarkupCompatibilityProcessMode.ProcessAllParts, FileFormatVersions.Office2013)
+                   }))
             {
                 var workbookProperties = package.WorkbookPart.Workbook.Descendants<X15.WorkbookProperties>().FirstOrDefault();
                 if (workbookProperties is null)
@@ -42,7 +45,10 @@ namespace OfficeOpenXml.Tests.WorkBookPr
         /// </summary>
         internal async Task EditElements(Stream stream)
         {
-            using (var package = SpreadsheetDocument.Open(stream, true, new OpenSettings() { MarkupCompatibilityProcessSettings = new MarkupCompatibilityProcessSettings(MarkupCompatibilityProcessMode.ProcessAllParts, FileFormatVersions.Office2013) }))
+            using (var package = SpreadsheetDocument.Open(stream, true, new OpenSettings
+                   {
+                       MarkupCompatibilityProcessSettings = new MarkupCompatibilityProcessSettings(MarkupCompatibilityProcessMode.ProcessAllParts, FileFormatVersions.Office2013)
+                   }))
             {
                 var workbookExtensionList = package.WorkbookPart.Workbook.Descendants<WorkbookExtensionList>().Single();
                 var workbookProperties = workbookExtensionList.Descendants<X15.WorkbookProperties>().Single();
@@ -63,7 +69,10 @@ namespace OfficeOpenXml.Tests.WorkBookPr
         /// <param name="log">Logger</param>
         internal async Task VerifyElements(Stream stream)
         {
-            using (var package = SpreadsheetDocument.Open(stream, false, new OpenSettings() { MarkupCompatibilityProcessSettings = new MarkupCompatibilityProcessSettings(MarkupCompatibilityProcessMode.ProcessAllParts, FileFormatVersions.Office2013) }))
+            using (var package = SpreadsheetDocument.Open(stream, false, new OpenSettings
+                   {
+                       MarkupCompatibilityProcessSettings = new MarkupCompatibilityProcessSettings(MarkupCompatibilityProcessMode.ProcessAllParts, FileFormatVersions.Office2013)
+                   }))
             {
                 var workbookExtensionList = package.WorkbookPart.Workbook.Descendants<WorkbookExtensionList>().Single();
                 var workbookProperties = workbookExtensionList.Descendants<X15.WorkbookProperties>().Single();
@@ -83,7 +92,10 @@ namespace OfficeOpenXml.Tests.WorkBookPr
         /// <param name="log">Logger</param>
         internal void DeleteElements(Stream stream)
         {
-            using (var package = SpreadsheetDocument.Open(stream, true, new OpenSettings() { MarkupCompatibilityProcessSettings = new MarkupCompatibilityProcessSettings(MarkupCompatibilityProcessMode.ProcessAllParts, FileFormatVersions.Office2013) }))
+            using (var package = SpreadsheetDocument.Open(stream, true, new OpenSettings
+                   {
+                       MarkupCompatibilityProcessSettings = new MarkupCompatibilityProcessSettings(MarkupCompatibilityProcessMode.ProcessAllParts, FileFormatVersions.Office2013)
+                   }))
             {
                 var workbookExtensionList = package.WorkbookPart.Workbook.Descendants<WorkbookExtensionList>().Single();
                 var workbookProperties = workbookExtensionList.Descendants<X15.WorkbookProperties>().Single();
@@ -107,7 +119,10 @@ namespace OfficeOpenXml.Tests.WorkBookPr
         /// <param name="log">Logger</param>
         internal async Task VerifyDeleteElements(Stream stream)
         {
-            using (var package = SpreadsheetDocument.Open(stream, false, new OpenSettings() { MarkupCompatibilityProcessSettings = new MarkupCompatibilityProcessSettings(MarkupCompatibilityProcessMode.ProcessAllParts, FileFormatVersions.Office2013) }))
+            using (var package = SpreadsheetDocument.Open(stream, false, new OpenSettings
+                   {
+                       MarkupCompatibilityProcessSettings = new MarkupCompatibilityProcessSettings(MarkupCompatibilityProcessMode.ProcessAllParts, FileFormatVersions.Office2013)
+                   }))
             {
                 var workbookExtensionNum = package.WorkbookPart.Workbook.Descendants<WorkbookExtension>().Where(e => e.Uri == WorkbookPrExtUri).Count();
                 await Assert.That(workbookExtensionNum).IsEqualTo(0);
@@ -127,13 +142,22 @@ namespace OfficeOpenXml.Tests.WorkBookPr
         /// <param name="log">Logger</param>
         internal void AddElement(Stream stream)
         {
-            using (var package = SpreadsheetDocument.Open(stream, true, new OpenSettings() { MarkupCompatibilityProcessSettings = new MarkupCompatibilityProcessSettings(MarkupCompatibilityProcessMode.ProcessAllParts, FileFormatVersions.Office2013) }))
+            using (var package = SpreadsheetDocument.Open(stream, true, new OpenSettings
+                   {
+                       MarkupCompatibilityProcessSettings = new MarkupCompatibilityProcessSettings(MarkupCompatibilityProcessMode.ProcessAllParts, FileFormatVersions.Office2013)
+                   }))
             {
                 package.WorkbookPart.Workbook.AbsolutePath = null;
-                var absolutePath = new X15ac.AbsolutePath() { Url = AbsolutePathUri };
+                var absolutePath = new X15ac.AbsolutePath
+                {
+                    Url = AbsolutePathUri
+                };
                 absolutePath.AddNamespaceDeclaration("x15ac", "http://schemas.microsoft.com/office/spreadsheetml/2010/11/ac");
 
-                var alternateContentChoice = new AlternateContentChoice() { Requires = "x15" };
+                var alternateContentChoice = new AlternateContentChoice
+                {
+                    Requires = "x15"
+                };
                 alternateContentChoice.Append(absolutePath);
                 Console.WriteLine("Added AbsolutePath element.");
 
@@ -145,7 +169,10 @@ namespace OfficeOpenXml.Tests.WorkBookPr
                 Console.WriteLine("Added AlternateContentChoice element.");
 
                 var workbookExtensionList = package.WorkbookPart.Workbook.Descendants<WorkbookExtensionList>().Single();
-                var workbookExtension = new WorkbookExtension() { Uri = WorkbookPrExtUri };
+                var workbookExtension = new WorkbookExtension
+                {
+                    Uri = WorkbookPrExtUri
+                };
                 workbookExtension.AddNamespaceDeclaration("x15", "http://schemas.microsoft.com/office/spreadsheetml/2010/11/main");
 
                 var workbookProperties = new X15.WorkbookProperties();
@@ -165,7 +192,10 @@ namespace OfficeOpenXml.Tests.WorkBookPr
         /// <param name="log">Logger</param>
         internal async Task VerifyAddElements(Stream stream)
         {
-            using (var package = SpreadsheetDocument.Open(stream, false, new OpenSettings() { MarkupCompatibilityProcessSettings = new MarkupCompatibilityProcessSettings(MarkupCompatibilityProcessMode.ProcessAllParts, FileFormatVersions.Office2013) }))
+            using (var package = SpreadsheetDocument.Open(stream, false, new OpenSettings
+                   {
+                       MarkupCompatibilityProcessSettings = new MarkupCompatibilityProcessSettings(MarkupCompatibilityProcessMode.ProcessAllParts, FileFormatVersions.Office2013)
+                   }))
             {
                 var workbookExtensionList = package.WorkbookPart.Workbook.Descendants<WorkbookExtensionList>().Single();
                 var workbookPrNum = workbookExtensionList.Descendants<X15.WorkbookProperties>().Count();

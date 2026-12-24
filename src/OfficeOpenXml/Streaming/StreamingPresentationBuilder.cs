@@ -237,10 +237,11 @@ public sealed class StreamingPresentationBuilder(
         new(
             new CommonSlideData(
                 new Background(
-                    new BackgroundStyleReference(new Drawing.SchemeColor
-                    {
-                        Val = Drawing.SchemeColorValues.PhColor
-                    })
+                    new BackgroundStyleReference(
+                        new Drawing.SchemeColor
+                        {
+                            Val = Drawing.SchemeColorValues.PhColor
+                        })
                     {
                         Index = 1001
                     }),
@@ -269,11 +270,12 @@ public sealed class StreamingPresentationBuilder(
                 Hyperlink = Drawing.ColorSchemeIndexValues.Hyperlink,
                 FollowedHyperlink = Drawing.ColorSchemeIndexValues.FollowedHyperlink
             },
-            new SlideLayoutIdList(new SlideLayoutId
-            {
-                Id = 2147483649U,
-                RelationshipId = "rId2"
-            }));
+            new SlideLayoutIdList(
+                new SlideLayoutId
+                {
+                    Id = 2147483649U,
+                    RelationshipId = "rId2"
+                }));
 
     static SlideLayout BuildDefaultLayout() =>
         new(
@@ -319,10 +321,11 @@ public sealed class StreamingPresentationBuilder(
                         {
                             Val = "EEECE1"
                         }),
-                    new Drawing.Accent1Color(new Drawing.RgbColorModelHex
-                    {
-                        Val = "4F81BD"
-                    }),
+                    new Drawing.Accent1Color(
+                        new Drawing.RgbColorModelHex
+                        {
+                            Val = "4F81BD"
+                        }),
                     new Drawing.Accent2Color(
                         new Drawing.RgbColorModelHex
                         {

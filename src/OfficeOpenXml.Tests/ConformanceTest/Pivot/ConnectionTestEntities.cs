@@ -168,12 +168,34 @@ namespace OfficeOpenXml.Tests.Pivot
                 var connectionsPart = package.WorkbookPart.ConnectionsPart;
                 var connectionNum = connectionsPart.Connections.Descendants<X15.Connection>().Count();
 
-                var x15connection = new X15.Connection() { Id = X15ConnectionId, AutoDelete = X15ConnectionAutoDelete };
-                x15connection.OleDbPrpoperties = new X15.OleDbPrpoperties() { Connection = ConnectionString };
-                x15connection.OleDbPrpoperties.DbCommand = new X15.DbCommand() { Text = DBCommandText };
+                var x15connection = new X15.Connection
+                {
+                    Id = X15ConnectionId,
+                    AutoDelete = X15ConnectionAutoDelete
+                };
+                x15connection.OleDbPrpoperties = new X15.OleDbPrpoperties
+                {
+                    Connection = ConnectionString
+                };
+                x15connection.OleDbPrpoperties.DbCommand = new X15.DbCommand
+                {
+                    Text = DBCommandText
+                };
 
-                var connectionExtension = new ConnectionExtension() { Uri = ConnectionExtUri };
-                var connection = new Connection() { Id = ConnectionId, ConnectionFile = ConnectionOdcFile, Name = ConnectionName, Type = ConnectionType, RefreshedVersion = ConnectionRefreshedVersion, MinRefreshableVersion = ConnectionMinRefreshedVersion, Background = ConnectionBackground };
+                var connectionExtension = new ConnectionExtension
+                {
+                    Uri = ConnectionExtUri
+                };
+                var connection = new Connection
+                {
+                    Id = ConnectionId,
+                    ConnectionFile = ConnectionOdcFile,
+                    Name = ConnectionName,
+                    Type = ConnectionType,
+                    RefreshedVersion = ConnectionRefreshedVersion,
+                    MinRefreshableVersion = ConnectionMinRefreshedVersion,
+                    Background = ConnectionBackground
+                };
                 var connectionExtensionList = new ConnectionExtensionList();
 
                 connectionExtension.AppendChild<X15.Connection>(x15connection);

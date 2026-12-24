@@ -29,11 +29,17 @@ namespace OfficeOpenXml.Tests
             ac.AddNamespaceDeclaration("o15", "http://o15.com");
 
             // ac.NamespaceDeclarations
-            ac.AppendChild(new AlternateContentChoice() { Requires = "o15" });
+            ac.AppendChild(new AlternateContentChoice
+            {
+                Requires = "o15"
+            });
             log.Validate(validator, ac);
 
             ac.AddNamespaceDeclaration("o14", "http://o14.com");
-            ac.PrependChild(new AlternateContentChoice() { Requires = "o14" });
+            ac.PrependChild(new AlternateContentChoice
+            {
+                Requires = "o14"
+            });
             log.Validate(validator, ac);
 
             ac.AppendChild(acFallback);
@@ -163,7 +169,13 @@ namespace OfficeOpenXml.Tests
             ParagraphProperties pPr;
             Run run1, run2;
             var p = new Paragraph(
-                pPr = new ParagraphProperties() { WordWrap = new WordWrap() { Val = true } },
+                pPr = new ParagraphProperties
+                {
+                    WordWrap = new WordWrap
+                    {
+                        Val = true
+                    }
+                },
                 new OpenXmlMiscNode(System.Xml.XmlNodeType.Comment, "<!-- comments -->"),
                 run1 = new Run(new Text("Text 1.")),
                 run2 = new Run(new Text("Text 2.")));
@@ -178,7 +190,10 @@ namespace OfficeOpenXml.Tests
             var ignorableElement = new OpenXmlUnknownElement("w14test", "span", "http://w14.com");
             p.AddNamespaceDeclaration("w14test", "http://w14.com");
 
-            ignorableElement.MCAttributes = new MarkupCompatibilityAttributes() { Ignorable = "w14test" };
+            ignorableElement.MCAttributes = new MarkupCompatibilityAttributes
+            {
+                Ignorable = "w14test"
+            };
             p.InsertAfter(ignorableElement, pPr);
 
             mcContext = new MCContext(new OpenXmlNamespaceResolver());
@@ -191,7 +206,10 @@ namespace OfficeOpenXml.Tests
 
             var runInAcb = new Run(new Text("Text in ACB."));
             var acb = new AlternateContent(
-                new AlternateContentChoice() { Requires = "w14test" },
+                new AlternateContentChoice
+                {
+                    Requires = "w14test"
+                },
                 new AlternateContentFallback(runInAcb));
             p.InsertAfter(acb, pPr);
 
@@ -216,7 +234,13 @@ namespace OfficeOpenXml.Tests
             ParagraphProperties pPr;
             Run run1, run2;
             var p = new Paragraph(
-                pPr = new ParagraphProperties() { WordWrap = new WordWrap() { Val = true } },
+                pPr = new ParagraphProperties
+                {
+                    WordWrap = new WordWrap
+                    {
+                        Val = true
+                    }
+                },
                 new OpenXmlMiscNode(System.Xml.XmlNodeType.Comment, "<!-- comments -->"),
                 run1 = new Run(new Text("Text 1.")),
                 run2 = new Run(new Text("Text 2.")));
@@ -224,13 +248,19 @@ namespace OfficeOpenXml.Tests
             p.AddNamespaceDeclaration("w14test", "http://w14.com");
 
             var ignorableElement = new OpenXmlUnknownElement("w14test", "span", "http://w14.com");
-            ignorableElement.MCAttributes = new MarkupCompatibilityAttributes() { Ignorable = "w14test" };
+            ignorableElement.MCAttributes = new MarkupCompatibilityAttributes
+            {
+                Ignorable = "w14test"
+            };
             p.InsertAfter(ignorableElement, pPr);
 
             var runInAcb = new Run(new Text("Text in ACB."));
             var run2InAcb = new Run(new Text("Text 2 in ACB."));
             var acb = new AlternateContent(
-                new AlternateContentChoice() { Requires = "w14test" },
+                new AlternateContentChoice
+                {
+                    Requires = "w14test"
+                },
                 new AlternateContentFallback(runInAcb, run2InAcb));
             p.InsertAfter(acb, pPr);
 

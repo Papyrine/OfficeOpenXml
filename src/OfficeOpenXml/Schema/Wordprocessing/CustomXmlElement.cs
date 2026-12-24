@@ -81,7 +81,10 @@ namespace OfficeOpenXml.Wordprocessing
                 .AddAttribute("uri", a => a.Uri)
                 .AddAttribute("w:element", a => a.Element, a =>
                 {
-                    a.AddValidator(new StringValidator { IsNcName = true });
+                    a.AddValidator(new StringValidator
+                    {
+                        IsNcName = true
+                    });
                 });
 
             builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 0, 1)

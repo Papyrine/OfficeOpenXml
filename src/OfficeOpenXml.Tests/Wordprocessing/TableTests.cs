@@ -11,13 +11,13 @@ namespace OfficeOpenXml.Wordprocessing
             // Arrange
             var table = new Table();
             var tableProperties = new TableProperties(new TableBorders(
-            new TopBorder()
+            new TopBorder
             {
                 Val =
                 new EnumValue<BorderValues>(BorderValues.Single),
                 Size = 24,
             },
-            new BottomBorder()
+            new BottomBorder
             {
                 Val =
                 new EnumValue<BorderValues>(BorderValues.Single),
@@ -57,23 +57,39 @@ namespace OfficeOpenXml.Wordprocessing
             // Create table row and cells
             var tr = table.AppendChild(new TableRow());
             var tc1 = tr.AppendChild(new TableCell(new TableCellProperties(
-                new TableCellWidth() { Type = TableWidthUnitValues.Dxa, Width = "2400" })));
+                new TableCellWidth
+                {
+                    Type = TableWidthUnitValues.Dxa,
+                    Width = "2400"
+                })));
             tc1.AppendChild(new Paragraph(new Run(new Text("Text 1"))));
 
             // Specify the table cell content.
             var tc2 = tr.AppendChild(new TableCell(new TableCellProperties(
-                new TableCellWidth() { Type = TableWidthUnitValues.Dxa, Width = "2400" })));
+                new TableCellWidth
+                {
+                    Type = TableWidthUnitValues.Dxa,
+                    Width = "2400"
+                })));
             tc2.AppendChild(new Paragraph(new Run(new Text("Text 2"))));
 
             // Create table row and cells
             var tr2 = table.AppendChild(new TableRow());
             var tc3 = tr2.AppendChild(new TableCell(new TableCellProperties(
-                new TableCellWidth() { Type = TableWidthUnitValues.Dxa, Width = "2400" })));
+                new TableCellWidth
+                {
+                    Type = TableWidthUnitValues.Dxa,
+                    Width = "2400"
+                })));
             tc3.AppendChild(new Paragraph(new Run(new Text("Text 3"))));
 
             // Specify the table cell content.
             var tc4 = tr2.AppendChild(new TableCell(new TableCellProperties(
-                new TableCellWidth() { Type = TableWidthUnitValues.Dxa, Width = "2400" })));
+                new TableCellWidth
+                {
+                    Type = TableWidthUnitValues.Dxa,
+                    Width = "2400"
+                })));
             tc4.AppendChild(new Paragraph(new Run(new Text("Text 4"))));
 
             // List to store table rows

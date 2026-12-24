@@ -69,41 +69,92 @@ class Program
         taskRoot.AppendChild<Task>(
             new Task(
                 new TaskAnchor(
-                    new CommentAnchor() { Id = commonAnchorId }),
+                    new CommentAnchor
+                    {
+                        Id = commonAnchorId
+                    }),
                 new TaskHistory(
                     new TaskHistoryEvent(
-                        new AttributionTaskUser()
-                        { UserId = assigner.UserId, UserProvider = assigner.DirectoryProvider, UserName = assigner.UserName },
+                        new AttributionTaskUser
+                        {
+                            UserId = assigner.UserId,
+                            UserProvider = assigner.DirectoryProvider,
+                            UserName = assigner.UserName
+                        },
                         new TaskAnchor(
-                            new CommentAnchor()
-                            { Id = commonAnchorId }),
+                            new CommentAnchor
+                            {
+                                Id = commonAnchorId
+                            }),
                         new TaskCreateEventInfo())
-                    { Id = guidEventId, Time = DateTime.Now },
+                    {
+                        Id = guidEventId,
+                        Time = DateTime.Now
+                    },
                     new TaskHistoryEvent(
-                        new AttributionTaskUser()
-                        { UserId = assigner.UserId, UserProvider = assigner.DirectoryProvider, UserName = assigner.UserName },
+                        new AttributionTaskUser
+                        {
+                            UserId = assigner.UserId,
+                            UserProvider = assigner.DirectoryProvider,
+                            UserName = assigner.UserName
+                        },
                         new TaskAnchor(
-                            new CommentAnchor()
-                            { Id = commonAnchorId }),
-                        new AssignTaskUser()
-                        { UserId = assignee.UserId, UserProvider = assignee.DirectoryProvider, UserName = assignee.UserName })
-                    { Id = guidEventId, Time = DateTime.Now },
+                            new CommentAnchor
+                            {
+                                Id = commonAnchorId
+                            }),
+                        new AssignTaskUser
+                        {
+                            UserId = assignee.UserId,
+                            UserProvider = assignee.DirectoryProvider,
+                            UserName = assignee.UserName
+                        })
+                    {
+                        Id = guidEventId,
+                        Time = DateTime.Now
+                    },
                     new TaskHistoryEvent(
-                        new AttributionTaskUser() { UserId = assigner.UserId, UserProvider = assigner.DirectoryProvider, UserName = assigner.UserName },
+                        new AttributionTaskUser
+                        {
+                            UserId = assigner.UserId,
+                            UserProvider = assigner.DirectoryProvider,
+                            UserName = assigner.UserName
+                        },
                         new TaskAnchor(
-                            new CommentAnchor() { Id = commonAnchorId }),
-                        new TaskTitleEventInfo() { Title = title })
-                    { Id = guidEventId, Time = DateTime.Now }))
-            { Id = guidTaskId });
+                            new CommentAnchor
+                            {
+                                Id = commonAnchorId
+                            }),
+                        new TaskTitleEventInfo
+                        {
+                            Title = title
+                        })
+                    {
+                        Id = guidEventId,
+                        Time = DateTime.Now
+                    }))
+            {
+                Id = guidTaskId
+            });
     }
 
     static void AddNewParagraphRunWithComment(MainDocumentPart mdp, string strCommentId, string strParagraphText) => mdp.Document.Body.AppendChild<Paragraph>(
             new Paragraph(
-            new CommentRangeStart() { Id = strCommentId }, // This id MUST be unique in the comments part.
+            new CommentRangeStart
+            {
+                Id = strCommentId
+            }, // This id MUST be unique in the comments part.
             new Run(
                 new Text(strParagraphText)),
-            new CommentRangeEnd() { Id = strCommentId },
-            new Run(new CommentReference() { Id = strCommentId })));
+            new CommentRangeEnd
+            {
+                Id = strCommentId
+            },
+            new Run(
+                new CommentReference
+                {
+                    Id = strCommentId
+                })));
 
     static void AddMentionComment(MainDocumentPart mdp, string strCommentId, string mention, string commentText, User mentioner, User mentionee)
     {
@@ -116,39 +167,93 @@ class Program
                 new Paragraph(
                     new Run(
                         new RunProperties(
-                            new Color() { Val = "2B579A" },
-                            new Shading() { Val = ShadingPatternValues.Clear, Color = "auto", Fill = "E6E6E6" }),
-                        new FieldChar() { FieldCharType = FieldCharValues.Begin }),
+                            new Color
+                            {
+                                Val = "2B579A"
+                            },
+                            new Shading
+                            {
+                                Val = ShadingPatternValues.Clear,
+                                Color = "auto",
+                                Fill = "E6E6E6"
+                            }),
+                        new FieldChar
+                        {
+                            FieldCharType = FieldCharValues.Begin
+                        }),
                     new Run(
                         new FieldCode(" HYPERLINK \"mailto:" + mentionee.Email + "\"")
-                        { Space = SpaceProcessingModeValues.Preserve }),
-                    new BookmarkStart() { Id = "2", Name = "_@_0FD9AD1E39C946AB9F9E1352162C9910Z" },
+                        {
+                            Space = SpaceProcessingModeValues.Preserve
+                        }),
+                    new BookmarkStart
+                    {
+                        Id = "2",
+                        Name = "_@_0FD9AD1E39C946AB9F9E1352162C9910Z"
+                    },
                     new Run(
                         new RunProperties(
-                            new Color() { Val = "2B579A" },
-                            new Shading() { Val = ShadingPatternValues.Clear, Color = "auto", Fill = "E6E6E6" }),
-                        new FieldChar() { FieldCharType = FieldCharValues.Separate }),
-                    new BookmarkEnd() { Id = "2" },
+                            new Color
+                            {
+                                Val = "2B579A"
+                            },
+                            new Shading
+                            {
+                                Val = ShadingPatternValues.Clear,
+                                Color = "auto",
+                                Fill = "E6E6E6"
+                            }),
+                        new FieldChar
+                        {
+                            FieldCharType = FieldCharValues.Separate
+                        }),
+                    new BookmarkEnd
+                    {
+                        Id = "2"
+                    },
                     new Run(
                         new RunProperties(
-                            new RunStyle() { Val = "Mention" },
+                            new RunStyle
+                            {
+                                Val = "Mention"
+                            },
                             new NoProof()),
                         new Text(mention)),
                     new Run(
                         new RunProperties(
-                            new Color() { Val = "2B579A" },
-                            new Shading() { Val = ShadingPatternValues.Clear, Color = "auto", Fill = "E6E6E6" }),
-                        new FieldChar()
-                        { FieldCharType = FieldCharValues.End }),
+                            new Color
+                            {
+                                Val = "2B579A"
+                            },
+                            new Shading
+                            {
+                                Val = ShadingPatternValues.Clear,
+                                Color = "auto",
+                                Fill = "E6E6E6"
+                            }),
+                        new FieldChar
+                        {
+                            FieldCharType = FieldCharValues.End
+                        }),
                     new Run(
-                        new Text(commentText) { Space = SpaceProcessingModeValues.Preserve }),
+                        new Text(commentText)
+                        {
+                            Space = SpaceProcessingModeValues.Preserve
+                        }),
                     new Run(
                         new AnnotationReferenceMark()))
 
                 // These ids MUST be unique in the document.
-                { TextId = "FFFFFF04" })
+                {
+                    TextId = "FFFFFF04"
+                })
 
             // This id MUST be unique in the comments part.
-            { Id = strCommentId, Author = mentioner.UserName, Date = DateTime.Now, Initials = $"{mentioner.UserName[0]}{mentioner.UserName[mentioner.UserName.IndexOf(' ') + 1]}" });
+            {
+                Id = strCommentId,
+                Author = mentioner.UserName,
+                Date = DateTime.Now,
+                Initials = $"{mentioner.UserName[0]}{mentioner.UserName[mentioner.UserName.IndexOf(' ') + 1]}"
+            });
     }
 }

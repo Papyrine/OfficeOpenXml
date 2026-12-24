@@ -71,7 +71,7 @@ class AttributeAbsentConditionToNonValue : SemanticConstraint
 
         var valueString = sb.ToString();
 
-        return new ValidationErrorInfo()
+        return new ValidationErrorInfo
         {
             Id = "Sem_AttributeAbsentConditionToNonValue",
             ErrorType = ValidationErrorType.Semantic,

@@ -9,7 +9,10 @@ static class NamespaceGeneratorExtensions
 {
     public static string Generate(this IEnumerable<NamespaceInfo> namespaces)
     {
-        var sb = new StringWriter() { NewLine = "\n" };
+        var sb = new StringWriter
+        {
+            NewLine = "\n"
+        };
         var writer = new IndentedTextWriter(sb);
 
         writer.WriteFileHeader();
@@ -22,7 +25,10 @@ static class NamespaceGeneratorExtensions
         {
             writer.WriteLine("private readonly Dictionary<string, string> _urlToPrefix = new()");
 
-            using (writer.AddBlock(new() { IncludeSemiColon = true }))
+            using (writer.AddBlock(new()
+                   {
+                       IncludeSemiColon = true
+                   }))
             {
                 foreach (var ns in namespaces)
                 {
@@ -34,7 +40,10 @@ static class NamespaceGeneratorExtensions
             writer.WriteLineNoTabs();
             writer.WriteLine("private readonly Dictionary<string, string> _prefixToUrl = new()");
 
-            using (writer.AddBlock(new() { IncludeSemiColon = true }))
+            using (writer.AddBlock(new()
+                   {
+                       IncludeSemiColon = true
+                   }))
             {
                 foreach (var ns in namespaces)
                 {
@@ -46,7 +55,10 @@ static class NamespaceGeneratorExtensions
             writer.WriteLineNoTabs();
             writer.WriteLine("private readonly Dictionary<string, FileFormatVersions> _prefixToVersion = new()");
 
-            using (writer.AddBlock(new() { IncludeSemiColon = true }))
+            using (writer.AddBlock(new()
+                   {
+                       IncludeSemiColon = true
+                   }))
             {
                 foreach (var ns in namespaces)
                 {

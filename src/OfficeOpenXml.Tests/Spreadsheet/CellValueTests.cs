@@ -117,7 +117,10 @@ namespace OfficeOpenXml.Tests
         [Test]
         public async Task CellDoubleTestFalse(string input)
         {
-            var value = new CellValue { Text = input };
+            var value = new CellValue
+            {
+                Text = input
+            };
 
             await Assert.That(value.TryGetDouble(out _)).IsFalse();
         }
@@ -160,7 +163,10 @@ namespace OfficeOpenXml.Tests
         [Test]
         public async Task CellIntTestNegative(string input)
         {
-            var value = new CellValue { Text = input };
+            var value = new CellValue
+            {
+                Text = input
+            };
 
             await Assert.That(value.TryGetInt(out _)).IsFalse();
         }
@@ -198,7 +204,10 @@ namespace OfficeOpenXml.Tests
         [Test]
         public async Task CellDecimalTestNegative(string input)
         {
-            var value = new CellValue { Text = input };
+            var value = new CellValue
+            {
+                Text = input
+            };
 
             await Assert.That(value.TryGetDecimal(out _)).IsFalse();
         }
@@ -234,7 +243,10 @@ namespace OfficeOpenXml.Tests
         [Test]
         public async Task CellBooleanTest(string input, bool expected)
         {
-            var value = new CellValue { Text = input };
+            var value = new CellValue
+            {
+                Text = input
+            };
 
             await Assert.That(value.TryGetBoolean(out var result)).IsTrue();
             await Assert.That(result).IsEqualTo(expected);
@@ -259,7 +271,10 @@ namespace OfficeOpenXml.Tests
         [Test]
         public async Task CellBooleanTestNegative(string input)
         {
-            var value = new CellValue { Text = input };
+            var value = new CellValue
+            {
+                Text = input
+            };
 
             await Assert.That(value.TryGetBoolean(out _)).IsFalse();
         }

@@ -61,7 +61,7 @@ class AttributeValueLengthConstraint : SemanticConstraint
             return null;
         }
 
-        return new ValidationErrorInfo()
+        return new ValidationErrorInfo
         {
             Id = "Sem_AttributeValueDataTypeDetailed",
             ErrorType = ValidationErrorType.Schema,

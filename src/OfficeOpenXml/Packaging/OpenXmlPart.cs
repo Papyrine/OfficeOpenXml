@@ -498,7 +498,10 @@ namespace OfficeOpenXml.Packaging
                         // OpenXmlPart and OpenXmlPackage while loading. If the OpenXmlPart
                         // property is set by the OpenXmlPartRootElement.LoadFromPart() method,
                         // OpenXmlReaderWriterTest.bug247883() unit test fails.
-                        var rootElement = new T { OpenXmlPart = this };
+                        var rootElement = new T
+                        {
+                            OpenXmlPart = this
+                        };
 
                         if (rootElement.LoadFromPart(this, stream, strictRelationshipFound))
                         {

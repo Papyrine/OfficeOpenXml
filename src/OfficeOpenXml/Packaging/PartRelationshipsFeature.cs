@@ -134,7 +134,10 @@ sealed class PartRelationshipsFeature :
             if (relationship.RelationshipType == HyperlinkRelationship.RelationshipTypeConst)
             {
                 // Fix bug #517956 - both internal and external hyperlinks should be loaded as HyperlinkRelationship.
-                _referenceRelationships.Add(relationship.Id, new HyperlinkRelationship(relationship.TargetUri, relationship.TargetMode == TargetMode.External ? true : false, relationship.Id) { Container = _owner });
+                _referenceRelationships.Add(relationship.Id, new HyperlinkRelationship(relationship.TargetUri, relationship.TargetMode == TargetMode.External ? true : false, relationship.Id)
+                {
+                    Container = _owner
+                });
             }
             else
             {
@@ -193,7 +196,10 @@ sealed class PartRelationshipsFeature :
                 }
                 else
                 {
-                    _referenceRelationships.Add(relationship.Id, new ExternalRelationship(relationship.TargetUri, relationship.RelationshipType, relationship.Id) { Container = _owner });
+                    _referenceRelationships.Add(relationship.Id, new ExternalRelationship(relationship.TargetUri, relationship.RelationshipType, relationship.Id)
+                    {
+                        Container = _owner
+                    });
                 }
             }
         }

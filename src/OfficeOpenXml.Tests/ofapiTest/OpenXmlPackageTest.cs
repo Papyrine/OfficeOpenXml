@@ -153,40 +153,95 @@ namespace OfficeOpenXml.Tests
                                         new NoProof()),
                                     new w.Drawing(
                                         new wp.Inline(
-                                            new wp.Extent() { Cx = 2145665L, Cy = 2177415L },
-                                            new wp.EffectExtent() { LeftEdge = 19050L, TopEdge = 0L, RightEdge = 0L, BottomEdge = 0L },
-                                            new wp.DocProperties() { Id = 1U, Name = "Picture 1", Description = "C:\\Program Files (x86)\\Microsoft Office\\MEDIA\\CAGCAT10\\j0149481.wmf" },
+                                            new wp.Extent
+                                            {
+                                                Cx = 2145665L,
+                                                Cy = 2177415L
+                                            },
+                                            new wp.EffectExtent
+                                            {
+                                                LeftEdge = 19050L,
+                                                TopEdge = 0L,
+                                                RightEdge = 0L,
+                                                BottomEdge = 0L
+                                            },
+                                            new wp.DocProperties
+                                            {
+                                                Id = 1U,
+                                                Name = "Picture 1",
+                                                Description = "C:\\Program Files (x86)\\Microsoft Office\\MEDIA\\CAGCAT10\\j0149481.wmf"
+                                            },
                                             new wp.NonVisualGraphicFrameDrawingProperties(
-                                                new a.GraphicFrameLocks() { NoChangeAspect = true }),
+                                                new a.GraphicFrameLocks
+                                                {
+                                                    NoChangeAspect = true
+                                                }),
                                             new a.Graphic(
                                                 new a.GraphicData(
                                                     new pic.Picture(
                                                         new pic.NonVisualPictureProperties(
-                                                            new pic.NonVisualDrawingProperties() { Id = 0U, Name = "Picture 1", Description = "wmf" },
+                                                            new pic.NonVisualDrawingProperties
+                                                            {
+                                                                Id = 0U,
+                                                                Name = "Picture 1",
+                                                                Description = "wmf"
+                                                            },
                                                             new pic.NonVisualPictureDrawingProperties(
-                                                                new a.PictureLocks() { NoChangeAspect = true, NoChangeArrowheads = true })),
+                                                                new a.PictureLocks
+                                                                {
+                                                                    NoChangeAspect = true,
+                                                                    NoChangeArrowheads = true
+                                                                })),
                                                         new pic.BlipFill(
-                                                            new a.Blip() { Embed = "rId6", CompressionState = a.BlipCompressionValues.Print },
+                                                            new a.Blip
+                                                            {
+                                                                Embed = "rId6",
+                                                                CompressionState = a.BlipCompressionValues.Print
+                                                            },
                                                             new a.SourceRectangle(),
                                                             new a.Stretch(
                                                                 new a.FillRectangle())),
                                                         new pic.ShapeProperties(
                                                             new a.Transform2D(
-                                                                new a.Offset() { X = 0L, Y = 0L },
-                                                                new a.Extents() { Cx = 2145665L, Cy = 2177415L }),
+                                                                new a.Offset
+                                                                {
+                                                                    X = 0L,
+                                                                    Y = 0L
+                                                                },
+                                                                new a.Extents
+                                                                {
+                                                                    Cx = 2145665L,
+                                                                    Cy = 2177415L
+                                                                }),
                                                             new a.PresetGeometry(
                                                                 new a.AdjustValueList())
-                                                            { Preset = a.ShapeTypeValues.Rectangle },
+                                                            {
+                                                                Preset = a.ShapeTypeValues.Rectangle
+                                                            },
                                                             new a.NoFill(),
                                                             new a.Outline(
                                                                 new a.NoFill(),
-                                                                new a.Miter() { Limit = 800000 },
+                                                                new a.Miter
+                                                                {
+                                                                    Limit = 800000
+                                                                },
                                                                 new a.HeadEnd(),
                                                                 new a.TailEnd())
-                                                            { Width = 9525 })
-                                                        { BlackWhiteMode = a.BlackWhiteModeValues.Auto }))
-                                                { Uri = "http://schemas.openxmlformats.org/drawingml/2006/picture" }))
-                                        { DistanceFromTop = 0U, DistanceFromBottom = 0U, DistanceFromLeft = 0U, DistanceFromRight = 0U }))));
+                                                            {
+                                                                Width = 9525
+                                                            })
+                                                        {
+                                                            BlackWhiteMode = a.BlackWhiteModeValues.Auto
+                                                        }))
+                                                {
+                                                    Uri = "http://schemas.openxmlformats.org/drawingml/2006/picture"
+                                                }))
+                                        {
+                                            DistanceFromTop = 0U,
+                                            DistanceFromBottom = 0U,
+                                            DistanceFromLeft = 0U,
+                                            DistanceFromRight = 0U
+                                        }))));
                 }
 
                 // validate created
@@ -857,7 +912,7 @@ namespace OfficeOpenXml.Tests
         [Test]
         public async Task O15FileOpenTest()
         {
-            var settings2012 = new OpenSettings()
+            var settings2012 = new OpenSettings
             {
                 MarkupCompatibilityProcessSettings = new MarkupCompatibilityProcessSettings(MarkupCompatibilityProcessMode.ProcessAllParts, FileFormatVersions.Office2013),
             };
