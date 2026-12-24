@@ -14,6 +14,18 @@
 
   <ItemGroup>
     <PackageReference Include="NSubstitute" />
+    <PackageReference Include="ObjectLayoutInspector" />
+  </ItemGroup>
+
+  <!-- .NET includes these, and restore fails if they are referenced there -->
+  <ItemGroup Condition="$(IsFramework)">
+    <PackageReference Include="Microsoft.Bcl.Memory" />
+    <PackageReference Include="System.Collections.Immutable" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Framework\ElementChildren.json" />
+    <EmbeddedResource Include="Packaging\data\*.json" />
   </ItemGroup>
 
   <ItemGroup>
@@ -21,7 +33,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="System.Collections.Immutable" />
     <None Update="xunit.runner.json">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>

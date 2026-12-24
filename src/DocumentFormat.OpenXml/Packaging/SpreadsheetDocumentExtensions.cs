@@ -2,6 +2,7 @@
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
 using DocumentFormat.OpenXml.Features;
+using System;
 
 namespace DocumentFormat.OpenXml.Packaging;
 
@@ -14,5 +15,12 @@ public static class SpreadsheetDocumentExtensions
     /// Sets up the <paramref name="spreadsheet"/> to ignore any <see cref="CalculationChainPart"/> relationships if the part is not there.
     /// </summary>
     public static void IgnoreCalculationChainPartRelationship(this SpreadsheetDocument spreadsheet)
-        => spreadsheet.IgnoreRelationship(CalculationChainPart.RelationshipTypeConstant);
+    {
+        if (spreadsheet is null)
+        {
+            throw new ArgumentNullException(nameof(spreadsheet));
+        }
+
+        spreadsheet.IgnoreRelationship(CalculationChainPart.RelationshipTypeConstant);
+    }
 }

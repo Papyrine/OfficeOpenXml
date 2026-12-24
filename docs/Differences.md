@@ -4,24 +4,22 @@ How this fork differs from [dotnet/Open-XML-SDK](https://github.com/dotnet/Open-
 
 Last compared on 2026-12-24, against upstream commit [`431ab05c`](https://github.com/dotnet/Open-XML-SDK/commit/431ab05cf160248cc3885a4a766026d4f8243792) (40 commits after v3.5.1).
 
-**What ships differs in package and assembly names, version, and supported frameworks.** The rest of the changes are to CI, tests, samples and build-time dependencies.
+**What ships is one package and assembly instead of four, with its own name, version and supported frameworks.** The rest of the changes are to CI, tests, samples and build-time dependencies.
 
 ## Packages and assemblies
 
-This fork will be published as new packages, starting at 1.0.0. Each assembly has the same name as its package.
+This fork will be published as one new package, `OfficeOpenXml`, starting at 1.0.0. It has one assembly, also named `OfficeOpenXml`, which contains everything from upstream's four:
 
-| Upstream | This fork |
-|---|---|
-| DocumentFormat.OpenXml | OfficeOpenXml |
-| DocumentFormat.OpenXml.Framework | OfficeOpenXml.Framework |
-| DocumentFormat.OpenXml.Features | OfficeOpenXml.Features |
-| DocumentFormat.OpenXml.Linq | OfficeOpenXml.Linq |
+- DocumentFormat.OpenXml
+- DocumentFormat.OpenXml.Framework
+- DocumentFormat.OpenXml.Features
+- DocumentFormat.OpenXml.Linq
 
 Both can be loaded in the same app, for example when a library depends on upstream's package. A project that can see both gets compile errors (CS0433) when it uses their types, because the namespaces are the same. To avoid that, reference upstream's `DocumentFormat.OpenXml` and `DocumentFormat.OpenXml.Framework` packages directly in that project with `ExcludeAssets="compile"`.
 
 ## Performance
 
-No difference expected, and not benchmarked. Dropping frameworks only removed code that net10.0 and .NET Framework 4.7.2 apps never ran.
+No difference expected, and not benchmarked. Dropping frameworks only removed code that net10.0 and .NET Framework 4.7.2 apps never ran, and combining the assemblies only moved code.
 
 ## Namespaces
 
@@ -33,11 +31,9 @@ None.
 
 ## Removed APIs
 
-None on the frameworks that are still supported. The net10.0 build has the same public API as upstream's net10.0 build, and the net472 build has the same public API as upstream's net46 build, which is the one net472 apps get from upstream.
+None on the frameworks that are still supported. The net10.0 assembly has the same public API as upstream's four net10.0 assemblies together. The net472 assembly has the same public API as upstream's four net46 assemblies, which are the ones net472 apps get from upstream.
 
 ## Supported frameworks
-
-All four packages support the same frameworks.
 
 | | Frameworks |
 |---|---|
@@ -56,9 +52,13 @@ These can use upstream's packages but not this fork's:
 
 Release build sizes in KB, built with the same settings. The net472 column compares with upstream's net46 build.
 
-| Assembly | net472 upstream | net472 fork | net10.0 upstream | net10.0 fork |
-|---|--:|--:|--:|--:|
-| OfficeOpenXml | 7,894 | 7,894 | 7,786 | 7,786 |
-| OfficeOpenXml.Framework | 455 | 455 | 455 | 455 |
-| OfficeOpenXml.Features | 27 | 27 | 21 | 21 |
-| OfficeOpenXml.Linq | 322 | 322 | 316 | 316 |
+| Assembly | net472 | net10.0 |
+|---|--:|--:|
+| **This fork: OfficeOpenXml** | **8,588** | **8,480** |
+| Upstream: all four | 8,698 | 8,577 |
+| DocumentFormat.OpenXml | 7,894 | 7,786 |
+| DocumentFormat.OpenXml.Framework | 455 | 455 |
+| DocumentFormat.OpenXml.Features | 27 | 21 |
+| DocumentFormat.OpenXml.Linq | 322 | 316 |
+
+An app that only used upstream's main package, which brings in Framework, gets about 240 KB more.

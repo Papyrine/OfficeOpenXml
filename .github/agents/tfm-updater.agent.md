@@ -69,7 +69,7 @@ When asked to upgrade or add TFMs, systematically inspect and (if needed) update
 
 4. **Public API baselines and framework-specific assets**
    - When a **new TFM** is added for a library (for example, `net10.0`), check for `PublicAPI` baseline folders such as:
-     - `src/DocumentFormat.OpenXml.Framework/PublicAPI/netX.Y/`
+     - `src/DocumentFormat.OpenXml/PublicAPI/netX.Y/`
    - Use the pattern:
      - Create a new `PublicAPI/net<new>.0` folder if the repo expects per-TFM baselines.
      - Populating these files may require running the repo’s existing PublicAPI analyzer tooling. Prefer using the

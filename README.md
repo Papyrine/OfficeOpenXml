@@ -9,18 +9,11 @@ This is a fork of Microsoft's [Open XML SDK](https://github.com/dotnet/Open-XML-
 The API is low level. It has a class for each XML element in the file formats, so using it well takes some knowledge of [how the formats work](https://learn.microsoft.com/en-us/office/open-xml/open-xml-sdk).
 
 
-## NuGet packages
+## NuGet package
 
-The packages are not on NuGet yet. The first release will be 1.0.0.
+Everything is in one package, `OfficeOpenXml`. It is not on NuGet yet. The first release will be 1.0.0.
 
-| Package | Use it for |
-|---|---|
-| OfficeOpenXml | Working with documents. Most projects only need this one. |
-| OfficeOpenXml.Linq | Querying documents with LINQ to XML. |
-| OfficeOpenXml.Features | Optional extras, such as generating paragraph IDs and reacting to element changes. |
-| OfficeOpenXml.Framework | The base that the other packages build on. It is installed with them. |
-
-They support .NET 10 and later, and .NET Framework 4.7.2 and later.
+It supports .NET 10 and later, and .NET Framework 4.7.2 and later.
 
 
 ## Usage
@@ -68,12 +61,28 @@ foreach (var error in validator.Validate(document))
 }
 ```
 
+
+### Query a document with LINQ to XML
+
+Any part can also be read as an `XDocument`. The element and attribute names are in classes named after the usual namespace prefixes, such as `W` for Word.
+
+```cs
+using DocumentFormat.OpenXml.Linq;
+
+using var document = WordprocessingDocument.Open("sample.docx", isEditable: false);
+var xml = document.MainDocumentPart!.GetXDocument();
+foreach (var text in xml.Descendants(W.t))
+{
+    Console.WriteLine(text.Value);
+}
+```
+
 For more, see the [samples](samples).
 
 
 ## Moving from the Open XML SDK
 
-Replace the `DocumentFormat.OpenXml` package references with the matching `OfficeOpenXml` ones. The namespaces and types have the same names, so code should not need to change.
+Replace all of the `DocumentFormat.OpenXml` package references with `OfficeOpenXml`, which also includes the Framework, Features and Linq packages. The namespaces and types have the same names, so code should not need to change.
 
 Check these first:
 

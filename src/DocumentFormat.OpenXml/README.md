@@ -2,7 +2,7 @@
 
 Work with Office Word, Excel, and PowerPoint documents using strongly-typed .NET APIs.
 
-This is a fork of Microsoft's [Open XML SDK](https://github.com/dotnet/Open-XML-SDK). The types are still in the `DocumentFormat.OpenXml` namespaces.
+This is a fork of Microsoft's [Open XML SDK](https://github.com/dotnet/Open-XML-SDK). The types are still in the `DocumentFormat.OpenXml` namespaces. This one package replaces `DocumentFormat.OpenXml`, `DocumentFormat.OpenXml.Framework`, `DocumentFormat.OpenXml.Features` and `DocumentFormat.OpenXml.Linq`.
 
 ## Getting started
 
@@ -13,6 +13,16 @@ using (var doc = WordprocessingDocument.Create("example.docx", WordprocessingDoc
 {
     var mainPart = doc.AddMainDocumentPart();
     mainPart.Document = new Document(new Body(new Paragraph(new Run(new Text("Hello, Open XML!")))));
+}
+```
+
+Query it with LINQ to XML:
+
+```csharp
+using (var doc = WordprocessingDocument.Open("example.docx", false))
+{
+    var xDoc = doc.MainDocumentPart!.GetXDocument();
+    var paragraphs = xDoc.Descendants(W.p);
 }
 ```
 

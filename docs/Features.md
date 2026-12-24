@@ -73,9 +73,9 @@ Generally, assume that there may be a singleton implementation for the events an
 
 > Note: There may be times when the part root is changed but an event is not fired. Not all areas have been identified where it would make sense to raise an event. Please file an issue if you find one.
 
-## DocumentFormat.OpenXml.Features
+## Random numbers and paragraph IDs
 
-This library contains additional (non-core) features that build on top of built-in features and functionality.
+These features build on top of the ones above.
 
 ### IRandomNumberGeneratorFeature
 This feature allows for a shared service to generate random numbers and fill an array.
@@ -86,7 +86,7 @@ This feature allows for population and tracking of elements that contain paragra
 
 ```csharp
 WordprocessingDocument document = CreateWordDocument();
-document.TryAddParagraphIdFeature();
+document.AddParagraphIdFeature();
 
 var part = doc.AddMainDocumentPart();
 var body = new Body();
@@ -125,9 +125,7 @@ Assert.NotEqual(p1.ParagraphId, p2.ParagraphId);
 Assert.Equal(2, shared.Count);
 ```
 
-## DocumentFormat.OpenXml.Linq
-
-### IPartRootXElementFeature
+## LINQ to XML
 
 This feature allows operating on an `OpenXmlPart` by using XLinq features and directly manipulating `XElement` nodes.
 

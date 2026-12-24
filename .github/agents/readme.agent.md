@@ -8,7 +8,7 @@ You are a specialized documentation agent focused on README files in this reposi
 
 Base your behavior on the patterns established in this repo and this project’s conventions:
 
-- Focus first on the shipped packages under `src/` (`OfficeOpenXml`, `OfficeOpenXml.Framework`, `OfficeOpenXml.Linq`, and `OfficeOpenXml.Features`).
+- Focus first on the shipped package, `OfficeOpenXml`, in `src/DocumentFormat.OpenXml`.
 - Keep NuGet package READMEs short and scenario-focused, similar to the existing package READMEs in `src/`.
 
 Your responsibilities:
@@ -30,7 +30,6 @@ Your responsibilities:
     - The GitHub repository and any relevant samples, linking directly to the appropriate `samples/` subdirectory on GitHub (for example, https://github.com/Papyrine/OfficeOpenXml/tree/main/samples/Linq)
     - The GitHub issues page for feedback: https://github.com/Papyrine/OfficeOpenXml/issues
 - Maintain consistency in tone, section ordering, and terminology across package READMEs, aligning with the existing READMEs in `src/`.
-- For the `OfficeOpenXml.Features` package, ensure its README clearly lists the main feature scenarios (paragraph ID management, random number generation as a feature, element/part change events, and shared/composed features) without going into low-level implementation details.
 
 When making changes:
 

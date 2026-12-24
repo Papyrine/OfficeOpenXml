@@ -1,0 +1,6 @@
+is_global = true
+
+# The schema classes and LINQ names are generated from data/. Listing them in PublicAPI/ would take about 60,000 lines, one per public type or member, so they are left out.
+# These are prefixes: Drawing also covers Drawing.Charts, and Office covers Office2010 and later.
+# Don't put spaces after the commas. The analyzer doesn't trim them, so those namespaces would stop matching.
+dotnet_public_api_analyzer.skip_namespaces = DocumentFormat.OpenXml.AdditionalCharacteristics,DocumentFormat.OpenXml.Bibliography,DocumentFormat.OpenXml.CustomProperties,DocumentFormat.OpenXml.CustomXmlDataProperties,DocumentFormat.OpenXml.CustomXmlSchemaReferences,DocumentFormat.OpenXml.Drawing,DocumentFormat.OpenXml.EMMA,DocumentFormat.OpenXml.ExtendedProperties,DocumentFormat.OpenXml.InkML,DocumentFormat.OpenXml.Linq,DocumentFormat.OpenXml.Math,DocumentFormat.OpenXml.Office,DocumentFormat.OpenXml.Presentation,DocumentFormat.OpenXml.Spreadsheet,DocumentFormat.OpenXml.VariantTypes,DocumentFormat.OpenXml.Vml,DocumentFormat.OpenXml.Wordprocessing

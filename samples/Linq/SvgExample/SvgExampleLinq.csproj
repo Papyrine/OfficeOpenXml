@@ -19,7 +19,4 @@
   <ItemGroup>
     <PackageReference Include="Svg" />
   </ItemGroup>
-  <ItemGroup>
-    <ProjectReference Include="..\..\..\src\DocumentFormat.OpenXml.Linq\DocumentFormat.OpenXml.Linq.csproj" />
-  </ItemGroup>
 </Project>
