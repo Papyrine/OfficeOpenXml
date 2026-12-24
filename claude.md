@@ -35,7 +35,10 @@ dotnet test --project src/OfficeOpenXml.Tests -c Release -f net10.0 --treenode-f
 dotnet test --project src/OfficeOpenXml.Tests -c Release -f net10.0 --treenode-filter "/*/*/PackageUriHandlingTests/*"
 
 # Benchmarks matching a filter
-dotnet run --project src/OfficeOpenXml.Benchmarks -c Release -f net10.0 -- --filter "*CloneNode*"
+dotnet run --project src/OfficeOpenXml.Benchmarks -c Release -- --filter "*CloneNode*"
+
+# Common uses of the library, compared with upstream's package
+dotnet run --project src/OfficeOpenXml.Benchmarks -c Release -- --filter "*Scenarios*"
 ```
 
 - Tests are TUnit on Microsoft.Testing.Platform, so narrow with `--treenode-filter "/assembly/namespace/class/method"`, not VSTest's `--filter`.
@@ -46,6 +49,7 @@ dotnet run --project src/OfficeOpenXml.Benchmarks -c Release -f net10.0 -- --fil
 - Tests write two files in the library, and fail when they were out of date: `buildTransitive/OfficeOpenXml.props` (`AliasPropsTests`) and `Word/SchemaOrder.Table.cs` (`SchemaOrderTests`). Commit the changed file and run the tests again.
 - For tests that validate something in several steps, record the results with `ValidationLog` and verify them once at the end.
 - `src/OfficeOpenXml.Generator.Tests` covers both generator projects. It runs the generator on the small made-up schema in `SampleData.cs`.
+- The benchmarks in `Scenarios` run the same code on this library and on the `DocumentFormat.OpenXml` package. `ComparisonConfig` builds the project a second time with `Upstream=true`, which leaves out everything else. So those files can only use what both libraries have.
 - The `Generator*` benchmarks run the generator on the real files in `data/`. A build runs it once for each target framework, and every measurement starts with newly read models, so that caching in them isn't mistaken for a speedup.
 - Building needs the .NET 11 SDK, because the MarkdownSnippets build task only runs on it.
 - The solution has to stay in `src`: ProjectDefaults writes `.editorconfig` to the folder above the solution.

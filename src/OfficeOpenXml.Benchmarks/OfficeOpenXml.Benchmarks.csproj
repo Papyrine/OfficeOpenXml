@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFramework>$(LatestTargetFramework)</TargetFramework>
+    <TargetFramework>net11.0</TargetFramework>
     <OutputType>Exe</OutputType>
     <Nullable>disable</Nullable>
     <!-- Benchmarks can't be static -->
@@ -11,12 +11,26 @@
   <ItemGroup>
     <PackageReference Include="BenchmarkDotNet" />
     <PackageReference Include="BenchmarkDotNet.Diagnostics.Windows" />
-    <PackageReference Include="Microsoft.CodeAnalysis.CSharp" />
     <PackageReference Include="ProjectDefaults" PrivateAssets="all" />
+    <ProjectReference Include="..\OfficeOpenXml.Tests.Assets\OfficeOpenXml.Tests.Assets.csproj" />
+  </ItemGroup>
+
+  <ItemGroup Condition=" '$(Upstream)' != 'true' ">
+    <!-- The generator needs a later one than BenchmarkDotNet -->
+    <PackageReference Include="Microsoft.Bcl.AsyncInterfaces" />
     <ProjectReference Include="..\OfficeOpenXml\OfficeOpenXml.csproj" />
     <ProjectReference Include="..\OfficeOpenXml.Generator\OfficeOpenXml.Generator.csproj" />
     <ProjectReference Include="..\OfficeOpenXml.Generator.Models\OfficeOpenXml.Generator.Models.csproj" />
-    <ProjectReference Include="..\OfficeOpenXml.Tests.Assets\OfficeOpenXml.Tests.Assets.csproj" />
+  </ItemGroup>
+
+  <!-- Only the scenarios, on upstream's package. BenchmarkDotNet builds this for ComparisonConfig -->
+  <PropertyGroup Condition=" '$(Upstream)' == 'true' ">
+    <DefineConstants>$(DefineConstants);UPSTREAM</DefineConstants>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+  <ItemGroup Condition=" '$(Upstream)' == 'true' ">
+    <Compile Include="Program.cs;Scenarios\*.cs" />
+    <PackageReference Include="DocumentFormat.OpenXml" />
   </ItemGroup>
 
   <!-- The generator's input. The folders are the types that SourceGenerator.targets gives the files -->

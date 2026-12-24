@@ -23,12 +23,10 @@ jobs:
         uses: actions/setup-dotnet@v6
         with:
           global-json-file: global.json
-          # The benchmarks run on it
-          dotnet-version: 10.0.x
 
       - name: Run benchmarks
         working-directory: src/OfficeOpenXml.Benchmarks
-        run: dotnet run -c Release -f net10.0
+        run: dotnet run -c Release
 
       - name: Write summary
         shell: pwsh
