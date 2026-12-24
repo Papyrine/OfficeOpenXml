@@ -3,11 +3,11 @@
 
 namespace OfficeOpenXml.Generator;
 
-public sealed record class ParentClass(string Keyword, string Name, string Constraints, ParentClass? Child) : IEnumerable<ParentClass>
+public sealed record ParentClass(string Keyword, string Name, string Constraints, ParentClass? Child) : IEnumerable<ParentClass>
 {
     public IEnumerator<ParentClass> GetEnumerator()
     {
-        ParentClass? child = this;
+        var child = this;
 
         while (child is not null)
         {

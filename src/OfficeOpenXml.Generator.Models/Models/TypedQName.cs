@@ -3,18 +3,9 @@
 
 namespace OfficeOpenXml.Generator.Models;
 
-public sealed record class TypedQName : IComparable<TypedQName>
+public sealed record TypedQName(QName Type, QName QName) :
+    IComparable<TypedQName>
 {
-    public TypedQName(QName type, QName name)
-    {
-        Type = type;
-        QName = name;
-    }
-
-    public QName Type { get; }
-
-    public QName QName { get; }
-
     public int CompareTo(TypedQName other)
     {
         var first = Type.CompareTo(other.Type);

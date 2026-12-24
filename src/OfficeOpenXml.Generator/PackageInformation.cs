@@ -5,6 +5,4 @@ using OfficeOpenXml.Generator.Models;
 
 namespace OfficeOpenXml.Generator;
 
-public record PackageInformation(string ClassName, IEnumerable<Part> Parts)
-{
-}
+public record PackageInformation(string ClassName, IEnumerable<Part> Parts);

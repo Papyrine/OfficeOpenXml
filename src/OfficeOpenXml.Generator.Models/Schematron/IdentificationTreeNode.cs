@@ -19,7 +19,9 @@ class IdentificationTreeNode
 
     public IdentificationTreeNode GetChildByText(string text)
     {
-        var nodes = Children.Where(c => c.Text == text.Trim());
+        var nodes = Children
+            .Where(c => c.Text == text.Trim())
+            .ToList();
 
         if (!nodes.Any())
         {

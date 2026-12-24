@@ -3,7 +3,7 @@
 
 namespace OfficeOpenXml.Generator.Models;
 
-public sealed record class QName : IComparable<QName>
+public sealed record QName : IComparable<QName>
 {
     public QName(string prefix, string name)
     {
@@ -25,11 +25,9 @@ public sealed record class QName : IComparable<QName>
         _ => string.Empty,
     };
 
-    public bool Equals(QName other)
-    {
-        return string.Equals(Prefix, other.Prefix, StringComparison.Ordinal)
-            && string.Equals(Name, other.Name, StringComparison.Ordinal);
-    }
+    public bool Equals(QName other) =>
+        string.Equals(Prefix, other.Prefix, StringComparison.Ordinal) &&
+        string.Equals(Name, other.Name, StringComparison.Ordinal);
 
     public override int GetHashCode() => (Prefix, Name).GetHashCode();
 

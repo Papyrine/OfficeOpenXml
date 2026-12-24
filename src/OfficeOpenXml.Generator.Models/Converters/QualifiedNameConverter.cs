@@ -7,7 +7,7 @@ using OfficeOpenXml.Generator.Models;
 
 class QualifiedNameConverter : JsonConverter<QName>
 {
-    public override QName? Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
+    public override QName Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
     {
         if (reader.TokenType != JsonTokenType.String)
         {
@@ -18,8 +18,6 @@ class QualifiedNameConverter : JsonConverter<QName>
         return QName.Parse(str);
     }
 
-    public override void Write(Utf8JsonWriter writer, QName value, JsonSerializerOptions options)
-    {
+    public override void Write(Utf8JsonWriter writer, QName value, JsonSerializerOptions options) =>
         throw new NotImplementedException();
-    }
 }

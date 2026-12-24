@@ -266,7 +266,5 @@ public class OpenXmlPackageBuilderTests
         public override TestPackage Create() => new();
     }
 
-    sealed class TestPackage : OpenXmlPackage
-    {
-    }
+    sealed class TestPackage : OpenXmlPackage;
 }

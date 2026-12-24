@@ -29,7 +29,7 @@ static class RoslynExtensions
     public static ParentClass GetContainingTypes(this ClassDeclarationSyntax typeSyntax)
     {
         // Try and get the parent syntax. If it isn't a type like class/struct, this will be null
-        TypeDeclarationSyntax? parentSyntax = typeSyntax.Parent as TypeDeclarationSyntax;
+        var parentSyntax = typeSyntax.Parent as TypeDeclarationSyntax;
         var parentClassInfo = new ParentClass(
                 typeSyntax.Keyword.ValueText,
                 typeSyntax.Identifier.ToString() + typeSyntax.TypeParameterList,
@@ -56,7 +56,8 @@ static class RoslynExtensions
 
     // We can only be nested in class/struct/record
     static bool IsAllowedKind(SyntaxKind kind) =>
-        kind == SyntaxKind.ClassDeclaration ||
-        kind == SyntaxKind.StructDeclaration ||
-                 kind == SyntaxKind.RecordDeclaration;
+        kind is
+            SyntaxKind.ClassDeclaration or
+            SyntaxKind.StructDeclaration or
+            SyntaxKind.RecordDeclaration;
 }

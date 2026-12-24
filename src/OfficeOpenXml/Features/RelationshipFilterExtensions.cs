@@ -10,10 +10,10 @@ static class RelationshipFilterExtensions
     {
         if (package.Features.Get<Relationships>() is not { } relationships)
         {
-            relationships = new()
-            {
+            relationships =
+            [
                 relationshipType
-            };
+            ];
             var filter = package.Features.GetRequired<IRelationshipFilterFeature>();
 
             filter.AddFilter(r =>
@@ -28,11 +28,6 @@ static class RelationshipFilterExtensions
         relationships.Add(relationshipType);
     }
 
-    sealed class Relationships : HashSet<string>
-    {
-        public Relationships()
-            : base(StringComparer.OrdinalIgnoreCase)
-        {
-        }
-    }
+    sealed class Relationships() :
+        HashSet<string>(StringComparer.OrdinalIgnoreCase);
 }

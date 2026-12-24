@@ -1,17 +1,14 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System.CodeDom.Compiler;
 using OfficeOpenXml.Generator;
 using OfficeOpenXml.Generator.Editor;
 using OfficeOpenXml.Generator.Models;
 
 static class ParticleWriterExtensions
 {
-    public static void WriteParticle(this IndentedTextWriter writer, OpenXmlGeneratorServices services, SchemaType containingType, Particle particle)
-    {
+    public static void WriteParticle(this IndentedTextWriter writer, OpenXmlGeneratorServices services, SchemaType containingType, Particle particle) =>
         writer.WriteItemNode(services, containingType, particle);
-    }
 
     static void WriteArgumentList(this IndentedTextWriter writer, Particle p, ParticleVersion v, Action<IndentedTextWriter>? arg = null)
     {

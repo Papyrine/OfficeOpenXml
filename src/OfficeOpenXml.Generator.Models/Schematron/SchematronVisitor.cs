@@ -13,15 +13,18 @@ class SchematronVisitor<T>
         {
             return Visit(a1_1);
         }
-        else if (schematron is Schematron1_2 a1_2)
+
+        if (schematron is Schematron1_2 a1_2)
         {
             return Visit(a1_2);
         }
-        else if (schematron is Schematron1_3 a1_3)
+
+        if (schematron is Schematron1_3 a1_3)
         {
             return Visit(a1_3);
         }
-        else if (schematron is Schematron1_4 a1_4)
+
+        if (schematron is Schematron1_4 a1_4)
         {
             return Visit(a1_4);
         }
