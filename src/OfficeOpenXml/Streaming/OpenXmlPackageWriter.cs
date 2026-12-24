@@ -23,11 +23,15 @@ public sealed class OpenXmlPackageWriter :
 
     // UTF-8 without a byte-order mark, matching the DOM's own save
     // (OpenXmlPartRootElement.Save), because some consumers cannot handle the BOM.
-    internal static XmlWriterSettings XmlSettings = new()
+    static XmlWriterSettings xmlSettings = new()
     {
         CloseOutput = false,
         Encoding = new UTF8Encoding(encoderShouldEmitUTF8Identifier: false),
     };
+
+    // What saving a document uses. A plain XmlWriter would write empty text as <t></t>, not <t />.
+    internal static XmlWriter CreateXmlWriter(Stream stream) =>
+        new XmlDOMTextWriter(stream, xmlSettings);
 
     BufferedWriteStream output;
     ZipArchive archive;
@@ -152,7 +156,7 @@ public sealed class OpenXmlPackageWriter :
             }
         }
 
-        using var xmlWriter = XmlWriter.Create(entry.Stream, XmlSettings);
+        using var xmlWriter = CreateXmlWriter(entry.Stream);
 
         write(xmlWriter);
     }
@@ -222,7 +226,7 @@ public sealed class OpenXmlPackageWriter :
 
             try
             {
-                using (var xmlWriter = XmlWriter.Create(entry.Stream, XmlSettings))
+                using (var xmlWriter = CreateXmlWriter(entry.Stream))
                 {
                     start(xmlWriter);
 
@@ -363,7 +367,7 @@ public sealed class OpenXmlPackageWriter :
 
     internal static void WriteRelationshipsXml(Stream stream, List<PartRelationship> relationships)
     {
-        using var writer = XmlWriter.Create(stream, XmlSettings);
+        using var writer = XmlWriter.Create(stream, xmlSettings);
 
         writer.WriteStartDocument();
         writer.WriteStartElement("Relationships", "http://schemas.openxmlformats.org/package/2006/relationships");
@@ -390,7 +394,7 @@ public sealed class OpenXmlPackageWriter :
     {
         var entry = archive.CreateEntry("[Content_Types].xml", compressionLevel);
         using var stream = entry.Open();
-        using var writer = XmlWriter.Create(stream, XmlSettings);
+        using var writer = XmlWriter.Create(stream, xmlSettings);
 
         writer.WriteStartDocument();
         writer.WriteStartElement("Types", "http://schemas.openxmlformats.org/package/2006/content-types");

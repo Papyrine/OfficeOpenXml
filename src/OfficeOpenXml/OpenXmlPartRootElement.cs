@@ -66,6 +66,17 @@ public abstract class OpenXmlPartRootElement : OpenXmlCompositeElement
     internal override OpenXmlElementContext RootElementContext => context ??= new(Features.GetNamespaceResolver());
 
     /// <summary>
+    /// Gets or sets a value indicating whether the elements are still as they were loaded from <see cref="OpenXmlPart"/>.
+    /// It doesn't cover attribute values that were changed themselves, so use <see cref="IsChanged"/> to find out.
+    /// </summary>
+    internal bool IsAsLoaded { get; set; }
+
+    /// <summary>
+    /// Gets whether saving this could write something else than what is in the part. When unsure, it is true.
+    /// </summary>
+    internal bool IsChanged() => !IsAsLoaded || HasEditedValues();
+
+    /// <summary>
     /// Load the DOM tree from the Open XML part.
     /// </summary>
     /// <param name="openXmlPart">The part this root element to be loaded from.</param>
@@ -96,6 +107,8 @@ public abstract class OpenXmlPartRootElement : OpenXmlCompositeElement
     /// <exception cref="InvalidDataException">Thrown when the part stream contains an incorrect root element.</exception>
     internal bool LoadFromPart(OpenXmlPart openXmlPart, Stream partStream, bool strictRelationshipFound)
     {
+        IsAsLoaded = false;
+
         if (partStream.Length < 4)
         {
             // The XmlReader.Read() method requires at least four bytes from the data stream in order to begin parsing.
@@ -160,6 +173,13 @@ public abstract class OpenXmlPartRootElement : OpenXmlCompositeElement
                 PopMcContext();
             }
         }
+
+        // A root can be loaded from another part than its own. Processing markup compatibility and translating strict
+        // documents change the elements while they are loaded.
+        IsAsLoaded =
+            ReferenceEquals(openXmlPart, OpenXmlPart) &&
+            context.MCSettings.ProcessMode == MarkupCompatibilityProcessMode.NoProcess &&
+            !strictRelationshipFound;
 
         events?.OnChange(EventType.Reloaded, openXmlPart);
 

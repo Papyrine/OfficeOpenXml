@@ -23,23 +23,42 @@ The debugging symbols are inside the assembly. Upstream publishes them separatel
 
 These are all still in upstream:
 
-- Validating on several threads could report errors that aren't there, such as a duplicate attribute value (`Sem_UniqueAttributeValue`). It happened when two threads were the first to use an element type at the same moment. The fix is in `ElementMetadataFactoryFeature`.
-- Validating a document that refers to a header, footer, image or other part with a relationship ID that doesn't exist threw a `NullReferenceException`. It now reports `Sem_InvalidRelationshipId`. The fix is in `RelationshipTypeConstraint`.
-- `DeletePartsRecursivelyOfType` crashed the process with a stack overflow when parts refer to each other, as slide masters and slide layouts do. The fix is in `OpenXmlPartContainer`.
-- Reloading a package failed on .NET Framework after parts had been removed from it, because a dictionary was changed while it was being read. The fix is in `PackageFeatureBase`.
-- `Sem_AttributeMutualExclusive` errors contained the name of an internal class where the attribute names should be. The fix is in `AttributeMutualExclusive`.
-- `HexBinaryValue.TryGetBytes` and `TryWriteBytes` accepted text with a space in it, which isn't valid hexadecimal. They now return false.
-- Text next to child elements was written without escaping it, so `&` and `<` gave invalid XML. In elements the library doesn't know, CDATA text was read with its `<![CDATA[` and `]]>`. The fixes are in `OpenXmlMiscNode` and `OpenXmlUnknownElement`.
-- References by index, such as the `BorderId` of a cell format, were compared with the number of all elements in the part, so many that were out of range weren't reported. They now report `Sem_MissingIndexedElement`. The fix is in `IndexReferenceConstraint`.
-- Four of those rules, for the value metadata of cells and for cells in the revision log, counted the wrong elements. They are corrected in the generator, in `SchematronCorrections`.
-- Range checks and comparisons of attributes ignored numbers with a minus sign or an exponent, so a chart margin of -1 wasn't reported. The fix is in `SemanticConstraint`.
-- Two errors about the length of a value didn't say which attribute or element they were about. The fix is in `StringValidator`.
+- Validating on several threads could report errors that aren't there, such as a duplicate attribute value (`Sem_UniqueAttributeValue`). It happened when two threads were the first to use an element type at the same moment. The fix is in `ElementMetadataFactoryFeature`. Commit: [`480981a2`](https://github.com/Papyrine/OfficeOpenXml/commit/480981a22c386baebc69de2b675e752c2f3c68b0).
+- Validating a document that refers to a header, footer, image or other part with a relationship ID that doesn't exist threw a `NullReferenceException`. It now reports `Sem_InvalidRelationshipId`. The fix is in `RelationshipTypeConstraint`. Commit: [`bbbcf72e`](https://github.com/Papyrine/OfficeOpenXml/commit/bbbcf72e4e990d5e97c9e624ac4782e87f12d2a1).
+- `DeletePartsRecursivelyOfType` crashed the process with a stack overflow when parts refer to each other, as slide masters and slide layouts do. The fix is in `OpenXmlPartContainer`. Commit: [`bbbcf72e`](https://github.com/Papyrine/OfficeOpenXml/commit/bbbcf72e4e990d5e97c9e624ac4782e87f12d2a1).
+- Reloading a package failed on .NET Framework after parts had been removed from it, because a dictionary was changed while it was being read. The fix is in `PackageFeatureBase`. Commit: [`bbbcf72e`](https://github.com/Papyrine/OfficeOpenXml/commit/bbbcf72e4e990d5e97c9e624ac4782e87f12d2a1).
+- `Sem_AttributeMutualExclusive` errors contained the name of an internal class where the attribute names should be. The fix is in `AttributeMutualExclusive`. Commit: [`bbbcf72e`](https://github.com/Papyrine/OfficeOpenXml/commit/bbbcf72e4e990d5e97c9e624ac4782e87f12d2a1).
+- `HexBinaryValue.TryGetBytes` and `TryWriteBytes` accepted text with a space in it, which isn't valid hexadecimal. They now return false. Commit: [`bbbcf72e`](https://github.com/Papyrine/OfficeOpenXml/commit/bbbcf72e4e990d5e97c9e624ac4782e87f12d2a1).
+- `HexBinaryValue.Create` crashed the process with a stack overflow on .NET when it was given an array that needs more than the stack, which is about 260 KB for the usual 1 MB. Commit: [`bbbcf72e`](https://github.com/Papyrine/OfficeOpenXml/commit/bbbcf72e4e990d5e97c9e624ac4782e87f12d2a1).
+- Text next to child elements was written without escaping it, so `&` and `<` gave invalid XML. In elements the library doesn't know, CDATA text was read with its `<![CDATA[` and `]]>`. The fixes are in `OpenXmlMiscNode` and `OpenXmlUnknownElement`. Commit: [`a94c23c1`](https://github.com/Papyrine/OfficeOpenXml/commit/a94c23c12f5481a46d31cd3f0b42ae187c460502).
+- References by index, such as the `BorderId` of a cell format, were compared with the number of all elements in the part, so many that were out of range weren't reported. They now report `Sem_MissingIndexedElement`. The fix is in `IndexReferenceConstraint`. Commit: [`a94c23c1`](https://github.com/Papyrine/OfficeOpenXml/commit/a94c23c12f5481a46d31cd3f0b42ae187c460502).
+- Four of those rules, for the value metadata of cells and for cells in the revision log, counted the wrong elements. They are corrected in the generator, in `SchematronCorrections`. Commit: [`a94c23c1`](https://github.com/Papyrine/OfficeOpenXml/commit/a94c23c12f5481a46d31cd3f0b42ae187c460502).
+- Range checks and comparisons of attributes ignored numbers with a minus sign or an exponent, so a chart margin of -1 wasn't reported. The fix is in `SemanticConstraint`. Commit: [`a94c23c1`](https://github.com/Papyrine/OfficeOpenXml/commit/a94c23c12f5481a46d31cd3f0b42ae187c460502).
+- Two errors about the length of a value didn't say which attribute or element they were about. The fix is in `StringValidator`. Commit: [`a94c23c1`](https://github.com/Papyrine/OfficeOpenXml/commit/a94c23c12f5481a46d31cd3f0b42ae187c460502).
 
 Because of these, a document can get validation errors here that upstream doesn't report.
 
 ## Performance
 
-**Most common uses take the same time and memory as with upstream's package. Writing a large worksheet with `OpenXmlWriter` and validating a document were 8% slower here, and the writer allocated 4% more memory.**
+These are changed in the API that both have:
+
+- **Saving only writes the parts that were changed.** Upstream writes every part whose root element was loaded, even if it was only read. Parts that weren't changed now also keep their exact content. These are still always written: parts with an `IPartRootEventsFeature`, documents opened with markup compatibility processing, and strict documents. Calling `Save` on a root element always writes it too. Commit: [`6132276a`](https://github.com/Papyrine/OfficeOpenXml/commit/6132276a96ca7e5e17f1428cd358ed6d6dfd0281).
+- **Properties that get or set a child element**, such as `RunProperties.Bold` and `Cell.CellValue`, no longer allocate memory for each comparison with the children that the element can have. The fix is in `OpenXmlSchemaType`. Commit: [`d9b2f3e2`](https://github.com/Papyrine/OfficeOpenXml/commit/d9b2f3e2ced986e00df25b7d9da9017f3c7efc4e).
+- **Elements without attributes** no longer allocate memory for them when they are written, or when `HasAttributes` or `GetAttributes` is called. The fix is in `OpenXmlElement`. Commit: [`d9b2f3e2`](https://github.com/Papyrine/OfficeOpenXml/commit/d9b2f3e2ced986e00df25b7d9da9017f3c7efc4e).
+- **The source generator** reads its data files with less copying, and looks up and parses each validation rule once. This only makes building this repository faster, not apps that use the package. Commit: [`302ae0aa`](https://github.com/Papyrine/OfficeOpenXml/commit/302ae0aa0be369c852425c5cfa88b7adcc4164f3).
+
+To notice changes, string and list attribute values are 8 bytes larger in memory. Elements and the other values are the same size.
+
+No other difference is expected, but [the measurements](#measurements) show two uses that are slower. Dropping frameworks only removed code that net10.0 and .NET Framework 4.7.2 apps never ran, combining the assemblies only moved code, and the code style changes don't change what the code does. Two things make the compiled net472 code slightly different:
+
+- Upstream compiles .NET Framework with `peverify-compat`, which makes the compiler copy some structs held in read-only fields before using them. This fork doesn't.
+- Upstream has its own versions of newer .NET APIs for .NET Framework. This fork uses the ones from [Polyfill](https://github.com/SimonCropp/Polyfill).
+
+### Measurements
+
+These are from before the first three changes above, so they don't show what those improved.
+
+**Most common uses took the same time and memory as with upstream's package. Writing a large worksheet with `OpenXmlWriter` and validating a document were 8% slower here, and the writer allocated 4% more memory.**
 
 | | Upstream | This fork | Time ratio | Upstream allocated | This fork allocated |
 |---|--:|--:|--:|--:|--:|
@@ -73,10 +92,7 @@ Measured on 2026-12-25 with commit `7ee4f14f`, against `DocumentFormat.OpenXml` 
 dotnet run --project src/OfficeOpenXml.Benchmarks -c Release -- --filter "*Scenarios*"
 ```
 
-The net472 build wasn't measured. Two things make its compiled code slightly different from upstream's:
-
-- Upstream compiles .NET Framework with `peverify-compat`, which makes the compiler copy some structs held in read-only fields before using them. This fork doesn't.
-- Upstream has its own versions of newer .NET APIs for .NET Framework. This fork uses the ones from [Polyfill](https://github.com/SimonCropp/Polyfill).
+The net472 build wasn't measured.
 
 ## Namespaces
 
@@ -121,18 +137,18 @@ Release build sizes in KB, built with the same settings and without debugging sy
 
 | Assembly | net472 | net10.0 |
 |---|--:|--:|
-| **This fork: OfficeOpenXml** | **8,166** | **8,216** |
+| **This fork: OfficeOpenXml** | **8,164** | **8,214** |
 | Upstream: all four | 8,698 | 8,577 |
 | DocumentFormat.OpenXml | 7,894 | 7,786 |
 | DocumentFormat.OpenXml.Framework | 455 | 455 |
 | DocumentFormat.OpenXml.Features | 27 | 21 |
 | DocumentFormat.OpenXml.Linq | 322 | 316 |
 
-The assembly in the package also contains its symbols, which makes it 10,738 KB on net472 and 10,789 KB on net10.0. Apps published with native AOT don't include them.
+The assembly in the package also contains its symbols, which makes it 10,739 KB on net472 and 10,790 KB on net10.0. Apps published with native AOT don't include them.
 
-[Squash](https://github.com/SimonCropp/Squash) makes it smaller, by trimming internal code that nothing uses, such as most of Polyfill. Without it, the assembly would be 8,985 KB on net472 and 8,913 KB on net10.0.
+[Squash](https://github.com/SimonCropp/Squash) makes it smaller, by trimming internal code that nothing uses, such as most of Polyfill. Without it, the assembly would be 8,983 KB on net472 and 8,911 KB on net10.0.
 
-It is also smaller than upstream's main package with Framework, which that package brings in: by 183 KB on net472 and 25 KB on net10.0. `OfficeOpenXml.Word` and `OfficeOpenXml.Streaming` make up 273 KB of the assembly on net472, which only has the first of them, and 323 KB on net10.0.
+It is also smaller than upstream's main package with Framework, which that package brings in: by 185 KB on net472 and 27 KB on net10.0. `OfficeOpenXml.Word` and `OfficeOpenXml.Streaming` make up 273 KB of the assembly on net472, which only has the first of them, and 323 KB on net10.0.
 
 ## Source and build
 

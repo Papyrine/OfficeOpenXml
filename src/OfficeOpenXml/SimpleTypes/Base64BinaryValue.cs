@@ -43,7 +43,11 @@ public class Base64BinaryValue : StringValue
     public override string? Value
     {
         get => TextValue;
-        set => TextValue = value;
+        set
+        {
+            TextValue = value;
+            IsAsLoaded = false;
+        }
     }
 
     /// <remarks>

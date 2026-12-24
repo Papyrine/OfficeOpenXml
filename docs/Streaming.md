@@ -11,15 +11,7 @@ the opposite of writing each part once and moving on.
 
 **Requires .NET 10 or later.** The .NET Framework version of the library does not contain this namespace.
 
-
-## Moving from the OpenXmlKit or OpenXmlStreaming package
-
-This was `OpenXmlKit.Streaming`, and the OpenXmlStreaming package before that. The types and their
-members are the same. The package and the namespace are what changed:
-
- * Replace the `OpenXmlKit` or `OpenXmlStreaming` package reference, and `DocumentFormat.OpenXml`, with `OfficeOpenXml`.
- * Replace `using OpenXmlKit.Streaming;` or `using OpenXmlStreaming;` with `using OfficeOpenXml.Streaming;`.
- * Replace `DocumentFormat.OpenXml` with `OfficeOpenXml` in the code.
+This was `OpenXmlKit.Streaming`, and the OpenXmlStreaming package before that. To move from either, see [Upgrading from OpenXmlKit](UpgradeFromOpenXmlKit.md).
 
 
 ## Why

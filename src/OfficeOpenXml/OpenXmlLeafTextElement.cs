@@ -61,6 +61,7 @@ public abstract class OpenXmlLeafTextElement : OpenXmlLeafElement
             MakeSureParsed();
             RawInnerText = value;
             ShadowElement = null; // clear the other stuffs.
+            MarkChanged();
         }
     }
 
@@ -93,6 +94,7 @@ public abstract class OpenXmlLeafTextElement : OpenXmlLeafElement
             if (string.IsNullOrEmpty(value))
             {
                 ShadowElement = null;
+                MarkChanged();
             }
             else
             {
@@ -126,7 +128,11 @@ public abstract class OpenXmlLeafTextElement : OpenXmlLeafElement
     }
 
     /// <inheritdoc/>
-    public override void RemoveAllChildren() => RawInnerText = null;
+    public override void RemoveAllChildren()
+    {
+        RawInnerText = null;
+        MarkChanged();
+    }
 
     private protected override void Populate(XmlReader xmlReader, OpenXmlLoadMode loadMode)
     {

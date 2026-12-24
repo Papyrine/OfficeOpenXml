@@ -230,6 +230,7 @@ public abstract class OpenXmlCompositeElement : OpenXmlElement
         }
 
         newChild.Parent = this;
+        MarkChanged();
 
         ElementInsertedEvent(newChild);
 
@@ -280,6 +281,7 @@ public abstract class OpenXmlCompositeElement : OpenXmlElement
         }
 
         newChild.Parent = this;
+        MarkChanged();
 
         ElementInsertedEvent(newChild);
 
@@ -340,6 +342,7 @@ public abstract class OpenXmlCompositeElement : OpenXmlElement
         }
 
         newChild.Parent = this;
+        MarkChanged();
 
         ElementInsertedEvent(newChild);
 
@@ -464,6 +467,7 @@ public abstract class OpenXmlCompositeElement : OpenXmlElement
 
         removedElement.Next = null;
         removedElement.Parent = null;
+        MarkChanged();
 
         ElementRemovedEvent(removedElement);
 
@@ -557,6 +561,32 @@ public abstract class OpenXmlCompositeElement : OpenXmlElement
                 childElement.WriteTo(w);
             }
         }
+    }
+
+    internal override bool HasEditedValues()
+    {
+        if (base.HasEditedValues())
+        {
+            return true;
+        }
+
+        if (lastChild is null)
+        {
+            return false;
+        }
+
+        var child = lastChild;
+        do
+        {
+            child = child.Next!;
+            if (child.HasEditedValues())
+            {
+                return true;
+            }
+        }
+        while (child != lastChild);
+
+        return false;
     }
 
     /// <summary>

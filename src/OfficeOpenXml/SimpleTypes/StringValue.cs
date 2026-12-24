@@ -41,7 +41,11 @@ public class StringValue : OpenXmlComparableSimpleReference<string>
     public override string? Value
     {
         get => TextValue;
-        set => TextValue = value;
+        set
+        {
+            TextValue = value;
+            IsAsLoaded = false;
+        }
     }
 
     /// <summary>

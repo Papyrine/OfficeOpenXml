@@ -13,6 +13,11 @@ namespace OfficeOpenXml;
 public abstract class OpenXmlSimpleValue<T> : OpenXmlSimpleType
     where T : struct
 {
+    // Not a T?, because its padding would make every value 8 bytes larger. These share the space of the flag in the base
+    // class.
+    T innerValue;
+    bool hasInnerValue;
+
     /// <summary>
     /// Initializes a new instance of the OpenXmlSimpleValue class.
     /// </summary>
@@ -33,7 +38,24 @@ public abstract class OpenXmlSimpleValue<T> : OpenXmlSimpleType
     protected OpenXmlSimpleValue(OpenXmlSimpleValue<T> source)
         : base(source) => InnerText = source.InnerText;
 
-    private protected T? InnerValue { get; set; }
+    private protected T? InnerValue
+    {
+        get
+        {
+            if (hasInnerValue)
+            {
+                return innerValue;
+            }
+
+            return null;
+        }
+
+        set
+        {
+            hasInnerValue = value.HasValue;
+            innerValue = value.GetValueOrDefault();
+        }
+    }
 
     /// <inheritdoc />
     public override bool HasValue
@@ -70,6 +92,7 @@ public abstract class OpenXmlSimpleValue<T> : OpenXmlSimpleType
 
             InnerValue = value;
             TextValue = null;
+            IsAsLoaded = false;
         }
     }
 
@@ -90,6 +113,7 @@ public abstract class OpenXmlSimpleValue<T> : OpenXmlSimpleType
         {
             TextValue = value;
             InnerValue = null;
+            IsAsLoaded = false;
         }
     }
 

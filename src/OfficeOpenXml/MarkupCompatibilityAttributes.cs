@@ -8,11 +8,42 @@ namespace OfficeOpenXml;
 /// </summary>
 public class MarkupCompatibilityAttributes : IEquatable<MarkupCompatibilityAttributes>
 {
+    bool isAsLoaded;
+
+    /// <summary>
+    /// Gets a value indicating whether these are still as they were when their element was loaded.
+    /// </summary>
+    internal bool IsAsLoaded =>
+        isAsLoaded &&
+        Ignorable is null or { IsAsLoaded: true } &&
+        ProcessContent is null or { IsAsLoaded: true } &&
+        PreserveElements is null or { IsAsLoaded: true } &&
+        PreserveAttributes is null or { IsAsLoaded: true } &&
+        MustUnderstand is null or { IsAsLoaded: true };
+
+    internal void MarkAsLoaded()
+    {
+        isAsLoaded = true;
+        Ignorable?.MarkAsLoaded();
+        ProcessContent?.MarkAsLoaded();
+        PreserveElements?.MarkAsLoaded();
+        PreserveAttributes?.MarkAsLoaded();
+        MustUnderstand?.MarkAsLoaded();
+    }
+
     /// <summary>
     /// Gets or sets a whitespace-delimited list of prefixes, where each
     ///  prefix identifies an ignorable namespace.
     /// </summary>
-    public StringValue? Ignorable { get; set; }
+    public StringValue? Ignorable
+    {
+        get;
+        set
+        {
+            field = value;
+            isAsLoaded = false;
+        }
+    }
 
     /// <summary>
     /// Gets or sets a whitespace-delimited list of element-qualified names
@@ -20,7 +51,15 @@ public class MarkupCompatibilityAttributes : IEquatable<MarkupCompatibilityAttri
     ///  elements shall be processed, even if the elements themselves are
     ///  ignored.
     /// </summary>
-    public StringValue? ProcessContent { get; set; }
+    public StringValue? ProcessContent
+    {
+        get;
+        set
+        {
+            field = value;
+            isAsLoaded = false;
+        }
+    }
 
     /// <summary>
     /// Gets or sets a whitespace-delimited list of element qualified names
@@ -28,20 +67,44 @@ public class MarkupCompatibilityAttributes : IEquatable<MarkupCompatibilityAttri
     ///  by a markup producer for preservation by markup editors, even if
     ///  the elements themselves are ignored.
     /// </summary>
-    public StringValue? PreserveElements { get; set; }
+    public StringValue? PreserveElements
+    {
+        get;
+        set
+        {
+            field = value;
+            isAsLoaded = false;
+        }
+    }
 
     /// <summary>
     /// Gets or sets a whitespace-delimited list of attribute qualified names
     ///  that identify expanded names of attributes. The attributes were
     ///  suggested by a markup producer for preservation by markup editors.
     /// </summary>
-    public StringValue? PreserveAttributes { get; set; }
+    public StringValue? PreserveAttributes
+    {
+        get;
+        set
+        {
+            field = value;
+            isAsLoaded = false;
+        }
+    }
 
     /// <summary>
     /// Gets or sets a whitespace-delimited list of prefixes that identify
     ///  a set of namespace names.
     /// </summary>
-    public StringValue? MustUnderstand { get; set; }
+    public StringValue? MustUnderstand
+    {
+        get;
+        set
+        {
+            field = value;
+            isAsLoaded = false;
+        }
+    }
 
     /// <inheritdoc/>
     public override bool Equals(object? obj) => Equals(obj as MarkupCompatibilityAttributes);

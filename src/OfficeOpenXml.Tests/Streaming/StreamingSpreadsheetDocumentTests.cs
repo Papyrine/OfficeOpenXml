@@ -28,13 +28,17 @@ public class StreamingSpreadsheetDocumentTests
     [Arguments(true)]
     public async Task SameAsSavingTheDocument(bool holdRows)
     {
+        // Empty text is where a plain XmlWriter and the one that saves a document differ.
+        static IEnumerable<Row> RowsAndText() =>
+            [..Rows(5), TextRow(""), TextRow("text")];
+
         using var expected = new MemoryStream();
         using (var document = SpreadsheetDocument.Create(expected, SpreadsheetDocumentType.Workbook))
         {
             AddEverythingButRows(document);
             foreach (var part in document.WorkbookPart!.WorksheetParts)
             {
-                part.Worksheet!.GetFirstChild<SheetData>()!.Append(Rows(5));
+                part.Worksheet!.GetFirstChild<SheetData>()!.Append(RowsAndText());
             }
         }
 
@@ -44,7 +48,7 @@ public class StreamingSpreadsheetDocumentTests
             AddEverythingButRows(streaming.Document);
             foreach (var part in streaming.Document.WorkbookPart!.WorksheetParts)
             {
-                await WriteRows(streaming.StartWorksheet(part, holdRows), Rows(5));
+                await WriteRows(streaming.StartWorksheet(part, holdRows), RowsAndText());
             }
 
             await streaming.CompleteAsync();

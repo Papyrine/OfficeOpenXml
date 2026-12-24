@@ -148,7 +148,7 @@ sealed class WorksheetXml(Worksheet worksheet)
 
         foreach (var (prefix, uri) in element.NamespaceDeclarations)
         {
-            writer.WriteAttributeString("xmlns", prefix, null, uri);
+            writer.WriteAttributeString(OpenXmlElementContext.XmlnsPrefix, prefix, OpenXmlElementContext.XmlnsUri, uri);
         }
 
         // Has mc:Ignorable and the other markup compatibility attributes in it.

@@ -40,13 +40,25 @@ public abstract class OpenXmlSimpleType : ICloneable
     internal abstract bool IsValid { get; }
 
     /// <summary>
+    /// Gets a value indicating whether this still has the value it had when its element was loaded. A value doesn't know
+    /// its element, so this is how saving finds values that were changed. Everything that sets the value must clear it.
+    /// </summary>
+    internal bool IsAsLoaded { get; private protected set; }
+
+    internal void MarkAsLoaded() => IsAsLoaded = true;
+
+    /// <summary>
     /// Gets or sets the inner XML text.
     /// </summary>
     public virtual string? InnerText
     {
         get => TextValue;
 
-        set => TextValue = value;
+        set
+        {
+            TextValue = value;
+            IsAsLoaded = false;
+        }
     }
 
     internal virtual bool IsEnum => false;

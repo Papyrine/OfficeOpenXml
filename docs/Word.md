@@ -7,20 +7,8 @@ them, so anything it has no type for is still reachable, and it can be adopted a
 To write a package to a target that cannot seek, such as an HTTP response, see
 [streaming](Streaming.md).
 
-
-## Moving from the OpenXmlKit package
-
-This was `OpenXmlKit.Word` in the [OpenXmlKit](https://github.com/Papyrine/OpenXmlKit) package. The types and
-their members are the same, apart from these:
-
- * Replace the `OpenXmlKit` and `DocumentFormat.OpenXml` package references with `OfficeOpenXml`.
- * Replace `OpenXmlKit.Word` with `OfficeOpenXml.Word`, and `DocumentFormat.OpenXml` with `OfficeOpenXml`.
- * `Length`, `Toggle`, `Width` and `WidthUnit` were in `OpenXmlKit`. They are in `OfficeOpenXml.Word` now, because
-   other namespaces of this library also have a `Width`. `XmlChars` is in `OfficeOpenXml`.
- * The `OpenXmlKitAliases` property is now `OfficeOpenXmlAliases`. It has no alias for `XmlChars`.
- * The overloads of `Color.TryParse`, `Color.TryParseArgb` and `XmlChars.Strip` that take a `ReadOnlySpan<char>` are
-   only on .NET, not on .NET Framework.
- * Passing null where it isn't allowed throws an `ArgumentNullException`.
+This was `OpenXmlKit.Word` in the OpenXmlKit package. To move from that, see
+[Upgrading from OpenXmlKit](UpgradeFromOpenXmlKit.md).
 
 
 ## Why

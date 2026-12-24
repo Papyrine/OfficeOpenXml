@@ -193,7 +193,10 @@ public abstract partial class OpenXmlElement : IEnumerable<OpenXmlElement>, IClo
 
     private protected virtual void SetAttribute<TSimpleType>(TSimpleType? value, [CallerMemberName] string propertyName = null!)
         where TSimpleType : OpenXmlSimpleType
-        => ParsedState.Attributes.GetProperty(propertyName).Value = value;
+    {
+        ParsedState.Attributes.GetProperty(propertyName).Value = value;
+        MarkChanged();
+    }
 
     private protected TSimpleType? GetAttribute<TSimpleType>([CallerMemberName] string propertyName = null!)
         where TSimpleType : OpenXmlSimpleType
@@ -202,6 +205,44 @@ public abstract partial class OpenXmlElement : IEnumerable<OpenXmlElement>, IClo
     #endregion
 
     #region public properties
+
+    /// <summary>
+    /// Makes sure that saving writes the part this element is in. Everything that changes an element has to call this,
+    /// except for changes to an attribute value itself, which <see cref="HasEditedValues"/> finds.
+    /// </summary>
+    private protected void MarkChanged()
+    {
+        var element = this;
+        while (element.Parent is { } parent)
+        {
+            element = parent;
+        }
+
+        if (element is OpenXmlPartRootElement root)
+        {
+            root.IsAsLoaded = false;
+        }
+    }
+
+    /// <summary>
+    /// Gets whether the value of an attribute was changed since it was loaded, in this element or one below it. Attributes
+    /// that were added or removed call <see cref="MarkChanged"/>.
+    /// </summary>
+    internal virtual bool HasEditedValues()
+    {
+        if (!state.IsEmpty)
+        {
+            foreach (var attribute in state.Attributes)
+            {
+                if (attribute.Value is { IsAsLoaded: false })
+                {
+                    return true;
+                }
+            }
+        }
+
+        return McAttributesFiled is { IsAsLoaded: false };
+    }
 
     /// <summary>
     /// Gets the OpenXmlElementContext of the current element.
@@ -239,11 +280,16 @@ public abstract partial class OpenXmlElement : IEnumerable<OpenXmlElement>, IClo
                 return true;
             }
 
-            foreach (var value in ParsedState.Attributes)
+            // Until an attribute is set or loaded there is no state, and creating it would be most of what writing an
+            // element allocates
+            if (!state.IsEmpty)
             {
-                if (value.Value is not null)
+                foreach (var value in state.Attributes)
                 {
-                    return true;
+                    if (value.Value is not null)
+                    {
+                        return true;
+                    }
                 }
             }
 
@@ -564,6 +610,7 @@ public abstract partial class OpenXmlElement : IEnumerable<OpenXmlElement>, IClo
         }
 
         MakeSureParsed();
+        MarkChanged();
         if (!TrySetFixedAttribute(openXmlAttribute.QName, openXmlAttribute.Value, false))
         {
             if (openXmlAttribute.NamespaceUri == AlternateContent.MarkupCompatibilityNamespace)
@@ -624,6 +671,8 @@ public abstract partial class OpenXmlElement : IEnumerable<OpenXmlElement>, IClo
     {
         if (HasAttributes)
         {
+            MarkChanged();
+
             // get attribute namespace ID
             var attribute = RawState.Attributes[qname];
             if (!attribute.IsNil)
@@ -726,6 +775,7 @@ public abstract partial class OpenXmlElement : IEnumerable<OpenXmlElement>, IClo
         }
 
         NamespaceDeclField.Add(new(prefix, uri));
+        MarkChanged();
     }
 
     /// <summary>
@@ -747,6 +797,7 @@ public abstract partial class OpenXmlElement : IEnumerable<OpenXmlElement>, IClo
                 if (NamespaceDeclField[i].Key == prefix)
                 {
                     NamespaceDeclField.RemoveAt(i);
+                    MarkChanged();
                     return;
                 }
             }
@@ -1533,6 +1584,13 @@ public abstract partial class OpenXmlElement : IEnumerable<OpenXmlElement>, IClo
 
             RemoveAttributesBasedonMC();
 
+            foreach (var attribute in RawState.Attributes)
+            {
+                attribute.Value?.MarkAsLoaded();
+            }
+
+            McAttributesFiled?.MarkAsLoaded();
+
             // Moves the reader back to the element node.
             xmlReader.MoveToElement();
         }
@@ -2042,6 +2100,7 @@ public abstract partial class OpenXmlElement : IEnumerable<OpenXmlElement>, IClo
         {
             MakeSureParsed();
             McAttributesFiled = value;
+            MarkChanged();
         }
     }
 

@@ -15,9 +15,15 @@ Two APIs come from the OpenXmlKit library, not from upstream. Read their design 
 
 ## Differences from upstream
 
-[docs/Differences.md](docs/Differences.md) tracks how this fork differs from Open-XML-SDK: performance, namespaces, added and removed APIs, supported frameworks and assembly sizes.
+[docs/Differences.md](docs/Differences.md) tracks how this fork differs from Open-XML-SDK: bug fixes, performance, namespaces, added and removed APIs, supported frameworks and assembly sizes.
 
 Update it in the same change whenever any of those change, and after merging from upstream. Performance and size entries need measured numbers for both sides, built with the same settings.
+
+Every bug fix and performance improvement listed there ends with links to the commits that made it. A commit can't contain its own hash, so add the link in a separate commit right after. Once a hash is in there, don't amend, squash or rebase that commit, because the hash would change.
+
+## Git
+
+For now, work and commit directly on `main`. Don't create feature branches.
 
 ## Build & Test Commands
 
@@ -97,6 +103,10 @@ Each generated element overrides `ConfigureMetadata`, which declares its schema 
 Behavior and state hang off `IFeatureCollection`, modelled on ASP.NET Core's request features ([docs/Features.md](docs/Features.md)). Lookups fall through from element to part to package to the shared defaults. Reach for an existing feature before adding a field to `OpenXmlPackage` or `OpenXmlPart`.
 
 Opening a document runs a middleware-style pipeline of `Use(...)` steps that set these features up. The default pipeline is `UseDefaultBehaviorAndLockBuilder` in `Builder/OpenXmlPackageBuilderExtensions.cs`.
+
+### Saving
+
+Saving only writes the parts whose root element `IsChanged`, so a change that isn't noticed is lost. Everything that changes an element has to call `MarkChanged`. A value such as `cell.StyleIndex` can be changed without its element knowing, so everything that sets the value of an `OpenXmlSimpleType` clears its `IsAsLoaded`, and saving looks for those. Add each new way to change an element to `UnchangedPartTests`.
 
 ### Validation
 

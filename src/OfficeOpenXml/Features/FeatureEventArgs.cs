@@ -36,7 +36,7 @@ public readonly struct FeatureEventArgs<TArg> : IEquatable<FeatureEventArgs<TArg
 
     /// <inheritdoc/>
     public bool Equals(FeatureEventArgs<TArg> other)
-        => Equals(Argument, other.Argument) && Equals(Type, other.Type);
+        => EqualityComparer<TArg>.Default.Equals(Argument, other.Argument) && Type == other.Type;
 
     /// <inheritdoc/>
     public override int GetHashCode() => HashCode.Combine(Argument, Type);

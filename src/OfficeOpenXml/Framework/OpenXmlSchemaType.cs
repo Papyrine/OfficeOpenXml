@@ -19,7 +19,9 @@ readonly struct OpenXmlSchemaType(OpenXmlQualifiedName name, OpenXmlQualifiedNam
         return Type.CompareTo(other.Type);
     }
 
-    public bool Equals(OpenXmlSchemaType other) => Equals(Name, other.Name) && Equals(Type, other.Type);
+    // Equals(Name, other.Name) would call object.Equals, which boxes both. This is called for each child that a property
+    // of an element is compared with.
+    public bool Equals(OpenXmlSchemaType other) => Name.Equals(other.Name) && Type.Equals(other.Type);
 
     public override bool Equals(object? obj) => obj is OpenXmlSchemaType t && Equals(t);
 
