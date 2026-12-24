@@ -102,3 +102,6 @@
 #*.RTF   diff=astextplain
 
 .github/workflows/*.lock.yml linguist-generated=true merge=ours
+
+# Copies of the source generator's output. GitHub collapses them in diffs and leaves them out of the language stats
+src/generated/** linguist-generated=true
