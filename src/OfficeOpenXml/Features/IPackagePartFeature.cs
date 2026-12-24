@@ -6,7 +6,7 @@ using OfficeOpenXml.Packaging;
 /// <summary>
 /// A feature to access the current package part.
 /// </summary>
-internal interface IPackagePartFeature
+interface IPackagePartFeature
 {
     /// <summary>
     /// Gets the current package part.

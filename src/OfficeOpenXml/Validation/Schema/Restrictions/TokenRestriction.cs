@@ -15,9 +15,9 @@
 ///
 /// In Ecma376, most token are enumerations.
 /// </remarks>
-internal static class TokenRestriction
+static class TokenRestriction
 {
-    static readonly char[] _crt = { '\n', '\r', '\t' };
+    static readonly char[] _crt = ['\n', '\r', '\t'];
 
     /// <summary>
     /// An implementation of XmlConvert.VerifyTOKEN(string) as it is not available cross platform and throws if fails

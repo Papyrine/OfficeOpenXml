@@ -11,7 +11,7 @@ using OfficeOpenXml.Packaging;
 /// </summary>
 [Experimental(ExperimentalApis.AOT, UrlFormat = ExperimentalApis.UrlFormat)]
 [Obsolete(ExperimentalApis.Message, DiagnosticId = ExperimentalApis.AOT, UrlFormat = ExperimentalApis.UrlFormat)]
-internal static class SchemaTrackingExtensions
+static class SchemaTrackingExtensions
 {
     const string Key = "__SchemaTracker";
 
@@ -96,7 +96,7 @@ internal static class SchemaTrackingExtensions
     sealed class ThreadSafeSet<T> : ICollection<T>
     {
         readonly Lock _lock = new();
-        readonly HashSet<T> _set = new();
+        readonly HashSet<T> _set = [];
 
         public int Count
         {

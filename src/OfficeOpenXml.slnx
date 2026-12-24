@@ -12,10 +12,6 @@
     <File Path="../nuget.config" />
     <File Path="../readme.md" />
   </Folder>
-  <Folder Name="/gen/">
-    <Project Path="../gen/OfficeOpenXml.Generator.Models/OfficeOpenXml.Generator.Models.csproj" />
-    <Project Path="../gen/OfficeOpenXml.Generator/OfficeOpenXml.Generator.csproj" />
-  </Folder>
   <Folder Name="/samples/">
     <File Path="../samples/Directory.Build.props" />
     <File Path="../samples/Directory.Build.targets" />
@@ -34,6 +30,8 @@
   <Folder Name="/src/">
     <Project Path="OfficeOpenXml/OfficeOpenXml.csproj" />
     <Project Path="OfficeOpenXml.Benchmarks/OfficeOpenXml.Benchmarks.csproj" />
+    <Project Path="OfficeOpenXml.Generator/OfficeOpenXml.Generator.csproj" />
+    <Project Path="OfficeOpenXml.Generator.Models/OfficeOpenXml.Generator.Models.csproj" />
     <Project Path="OfficeOpenXml.Generator.Tests/OfficeOpenXml.Generator.Tests.csproj" />
     <Project Path="OfficeOpenXml.Tests.Assets/OfficeOpenXml.Tests.Assets.csproj" />
     <Project Path="OfficeOpenXml.Tests/OfficeOpenXml.Tests.csproj" />

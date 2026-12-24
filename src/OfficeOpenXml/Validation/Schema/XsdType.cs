@@ -4,7 +4,7 @@
 /// <summary>
 /// All simple types built in to xml schema.
 /// </summary>
-internal enum XsdType : byte
+enum XsdType : byte
 {
     AnySimpleType, // xsd:anySimpleType
     String,

@@ -8,7 +8,7 @@ namespace OfficeOpenXml.Tests.SimpleTypes
     {
         protected override OpenXmlComparableSimpleValue<float> Create(float input) => new SingleValue(input);
 
-        protected override float[] Values => new float[] { float.NegativeInfinity, float.MinValue, float.MinValue + 1, 0, float.NaN, float.MaxValue - 1, float.MaxValue };
+        protected override float[] Values => [float.NegativeInfinity, float.MinValue, float.MinValue + 1, 0, float.NaN, float.MaxValue - 1, float.MaxValue];
 
         public SingleValueTests()
         {

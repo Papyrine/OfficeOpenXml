@@ -3803,7 +3803,7 @@ namespace OfficeOpenXml.Tests
         {
             var acb = new AlternateContent();
             var choice = new AlternateContentChoice();
-            var elements = e.ChildElements.Concat(new OpenXmlElement[] { e })
+            var elements = e.ChildElements.Concat([e])
                 .Where(d => !(d is OpenXmlUnknownElement || d is OpenXmlMiscNode))
                 .Select(d => d.Prefix)
                 .Distinct();
@@ -3849,7 +3849,7 @@ namespace OfficeOpenXml.Tests
 
             var host = dom
                 .Descendants()
-                .Union(new OpenXmlElement[] { dom })
+                .Union([dom])
                 .FirstOrDefault(d => d.Path() == hostPath);
 
             await Assert.That(host).IsNotNull();
@@ -3861,7 +3861,7 @@ namespace OfficeOpenXml.Tests
 
             var target = host
                 .Descendants()
-                .Union(new OpenXmlElement[] { host })
+                .Union([host])
                 .FirstOrDefault(d => d.Path() == targetPath);
 
             await Assert.That(target).IsNotNull();
@@ -3878,7 +3878,7 @@ namespace OfficeOpenXml.Tests
             }
             else
             {
-                pchost = target.Ancestors().TakeWhile(a => a.Path().StartsWith(startPath)).Union(new OpenXmlElement[] { target }).PickSecond();
+                pchost = target.Ancestors().TakeWhile(a => a.Path().StartsWith(startPath)).Union([target]).PickSecond();
             }
 
             return pchost;

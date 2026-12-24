@@ -4,7 +4,7 @@
 using System.Diagnostics.CodeAnalysis;
 using OfficeOpenXml.Packaging;
 
-internal interface IDataPartsFeature
+interface IDataPartsFeature
 {
     bool TryGetDataPart(Uri uri, [MaybeNullWhen(false)] out DataPart dataPart);
 

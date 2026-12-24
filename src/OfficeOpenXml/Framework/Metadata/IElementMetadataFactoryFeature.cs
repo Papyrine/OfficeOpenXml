@@ -3,7 +3,7 @@
 
 using OfficeOpenXml;
 
-internal interface IElementMetadataFactoryFeature
+interface IElementMetadataFactoryFeature
 {
     public IElementMetadata GetMetadata(OpenXmlElement element);
 }

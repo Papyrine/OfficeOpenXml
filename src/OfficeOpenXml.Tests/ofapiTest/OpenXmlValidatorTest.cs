@@ -2371,7 +2371,7 @@ namespace OfficeOpenXml.Tests
                     commentsPart.Comments = new OfficeOpenXml.Wordprocessing.Comments();
                     commentsPart.Comments.Save();
 
-                    var commentsPart2 = mainPart.AddExtendedPart(WordprocessingCommentsPart.RelationshipTypeConstant, WordprocessingCommentsPart.ContentTypeConstant, "xml");
+                    var commentsPart2 = mainPart.AddExtendedPart(commentsPart.RelationshipType, commentsPart.ContentType, "xml");
                     commentsPart.Comments.SaveToPart(commentsPart2);
 
                     mainPart.Relationships.Create(mainPart.Uri, System.IO.Packaging.TargetMode.Internal, mainPart.RelationshipType);

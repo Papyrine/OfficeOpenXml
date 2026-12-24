@@ -3,7 +3,7 @@
 
 using OfficeOpenXml.Packaging;
 
-internal interface IPartFactoryFeature
+interface IPartFactoryFeature
 {
     OpenXmlPart? Create(string relationshipType);
 }

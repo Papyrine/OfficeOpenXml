@@ -55,14 +55,14 @@ dotnet run --project src/OfficeOpenXml.Benchmarks -c Release -f net10.0 -- --fil
 
 ### Most of the code is generated
 
-The element and part classes come from a Roslyn source generator, not from files in `src`:
+The element and part classes come from a Roslyn source generator, not from files in `src/OfficeOpenXml`:
 
-1. `data/` holds JSON describing the schemas, parts, namespaces and schematron rules. Its readme says it is produced by a separate Microsoft back end and shouldn't be edited by hand. It is kept the same as upstream's, so it uses their namespaces. `OpenXmlGeneratorDataSource.Deserialize` renames them as it reads.
-2. `gen/OfficeOpenXml.Generator` is the source generator. The models and code writers it uses are in `gen/OfficeOpenXml.Generator.Models`.
+1. `data/` holds JSON describing the schemas, parts, namespaces and schematron rules. Its readme says it is produced by a separate Microsoft back end and shouldn't be edited by hand. It is kept the same as upstream's, so it uses their namespaces. `OpenXmlGeneratorDataSource.Deserialize` renames them as it reads. To fix a wrong schematron rule, add it to `SchematronCorrections` in the models project.
+2. `src/OfficeOpenXml.Generator` is the source generator. The models and code writers it uses are in `src/OfficeOpenXml.Generator.Models`.
 3. `OfficeOpenXml_Generator_*` properties in the csproj pick what to generate.
 4. `generated/` is a copy of the output, written when `src/OfficeOpenXml` builds. It is not compiled, but it is committed so changes can be reviewed.
 
-Never edit `generated/`. After changing `gen/` or `data/`, build and commit the updated files: CI deletes them, rebuilds and fails if anything differs. To add members to a generated class, write a partial class under `src/OfficeOpenXml/Schema` or `Packaging` (`TableRow.cs` is a small example).
+Never edit `generated/`. After changing the generator or `data/`, build and commit the updated files: CI deletes them, rebuilds and fails if anything differs. To add members to a generated class, write a partial class under `src/OfficeOpenXml/Schema` or `Packaging` (`TableRow.cs` is a small example).
 
 ### Where upstream's four projects went
 
@@ -94,15 +94,19 @@ Opening a document runs a middleware-style pipeline of `Use(...)` steps that set
 
 - The library targets net472 and net10.0, set in the root `Directory.Build.props`. For code that differs between them, use `#if NET` or `#if NETFRAMEWORK`.
 - [Polyfill](https://github.com/SimonCropp/Polyfill) supplies newer .NET APIs on net472 and in the generator, which has to stay on netstandard2.0 because the compiler loads it. The package has no dependencies on net472, so APIs that need `System.Memory` are only there on .NET. `HashCode` and `ObsoleteAttribute` have their own copies in `src/OfficeOpenXml`, because Polyfill doesn't have them.
-- Internal types aren't in a namespace. The exception is the `ObsoleteAttribute` copy, which compilers find by its full name.
+- Internal types aren't in a namespace. The exception is the `ObsoleteAttribute` copy, which compilers find by its full name. `Squash.xml` relies on this to tell them from polyfills.
+- Release builds run [Squash](https://github.com/SimonCropp/Squash), which removes internal code that nothing public uses, mostly polyfills. `src/OfficeOpenXml/Squash.xml` keeps the library's internal types for the tests. Internal members of public types aren't kept, so a test that uses one that the library doesn't need compiles in Debug but not in Release. The same goes for polyfills. The compiler inlines constants, so the library never needs its internal ones. What was removed is listed in `artifacts/obj/OfficeOpenXml/release_*/Squash/removed.txt`.
 - This will ship as a new package starting at 1.0.0, so nothing checks it for breaking changes against upstream's packages. Once 1.0.0 is published, set `PackageValidationBaselineVersion` in `src/OfficeOpenXml/OfficeOpenXml.csproj`.
-- The version is set in `Directory.Build.props`.
+- The version is set in `Directory.Build.props`, except in a tagged build, where it is the tag.
+- `nuget.config` only allows packages that nuget.org has signed.
 - Schema changes also change the `*.verified.json` files in `src/OfficeOpenXml.Tests`, which list the children, particles and part constraints of the whole schema.
 - Experimental APIs are marked with `OOXML000x` diagnostics ([docs/Diagnostics.md](docs/Diagnostics.md)).
 
 ## CI
 
-- Upstream's signing, NuGet release, code coverage, CodeQL and agentic workflows are removed, and Dependabot is paused in `.github/dependabot.yml`.
+- Upstream's workflows for signing, code coverage, CodeQL and agents are removed, and Dependabot is paused in `.github/dependabot.yml`.
+- Pushing a tag such as `1.2.3` builds that version, and publishes it to nuget.org if everything passes and the tag is on `main`. `milestone-release.yml` creates the GitHub release for the tag, and lists the issues of the milestone with the same name in it. It is the same file as in the sibling repos.
+- Don't bring in upstream's tags, because a tag here means a release of this package. `git fetch upstream --no-tags` keeps them out of the clone.
 - Build tests Release on Windows (net472 and net10.0) and Ubuntu (net10.0), plus one Debug job on Windows because the library's assertions only run in Debug. The Ubuntu job also checks `generated/`, and the Windows Release job uploads the package. TUnit writes the test results to the summary of each run, and snapshots that don't match are uploaded.
 - Benchmarks only run when started by hand: `gh workflow run benchmarks.yml`.
 - Pushes that only touch `docs/` or markdown files only start `on-push-do-docs.yml`, which commits any snippet changes to the branch.

@@ -6,7 +6,7 @@ using OfficeOpenXml.Validation;
 /// <summary>
 /// 1.19 attribute should be of some value if another attribute is of some value
 /// </summary>
-internal class AttributeValueConditionToAnother : SemanticConstraint
+class AttributeValueConditionToAnother : SemanticConstraint
 {
     readonly OpenXmlQualifiedName _attribute;
     readonly OpenXmlQualifiedName _conditionAttribute;

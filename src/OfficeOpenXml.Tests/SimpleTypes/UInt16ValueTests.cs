@@ -8,7 +8,7 @@ namespace OfficeOpenXml.Tests.SimpleTypes
     {
         protected override OpenXmlComparableSimpleValue<ushort> Create(ushort input) => new UInt16Value(input);
 
-        protected override ushort[] Values => new ushort[] { ushort.MinValue, ushort.MinValue + 1, 0, ushort.MaxValue - 1, ushort.MaxValue };
+        protected override ushort[] Values => [ushort.MinValue, ushort.MinValue + 1, 0, ushort.MaxValue - 1, ushort.MaxValue];
 
         public UInt16ValueTests()
         {

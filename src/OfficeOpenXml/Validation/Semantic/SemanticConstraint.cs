@@ -10,7 +10,7 @@ using OfficeOpenXml.Validation;
 /// <summary>
 /// Base class for each semantic constraint category.
 /// </summary>
-internal abstract class SemanticConstraint : IValidator
+abstract class SemanticConstraint : IValidator
 {
     public SemanticConstraint(SemanticValidationLevel level) => SemanticValidationLevel = level;
 
@@ -227,8 +227,7 @@ internal abstract class SemanticConstraint : IValidator
             return result;
         }
 
-        return double.TryParse(attributeValue.InnerText, NumberStyles.AllowDecimalPoint,
-            CultureInfo.InvariantCulture, out value);
+        return double.TryParse(attributeValue.InnerText, NumberStyles.Float, CultureInfo.InvariantCulture, out value);
     }
 
     [System.Diagnostics.CodeAnalysis.SuppressMessage("Performance", "CA1851:Possible multiple enumerations of 'IEnumerable' collection", Justification = "We're resetting the parts variable, but the analyzer doesn't realize that")]

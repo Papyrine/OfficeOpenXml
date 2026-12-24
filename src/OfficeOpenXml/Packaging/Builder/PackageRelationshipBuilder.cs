@@ -7,7 +7,7 @@ using OfficeOpenXml.Packaging;
 /// <summary>
 /// A mutable instance of a package relationship used while building the final relationship
 /// </summary>
-internal sealed class PackageRelationshipBuilder : IPackageRelationship
+sealed class PackageRelationshipBuilder : IPackageRelationship
 {
     internal PackageRelationshipBuilder(Uri partUri, PackageRelationship relationship)
     {

@@ -107,7 +107,7 @@ namespace OfficeOpenXml.Tests
                     await Assert.That(newRel.TargetMode).IsEqualTo(System.IO.Packaging.TargetMode.Internal);
                     await Assert.That(newRel.Id).IsEqualTo(ridnew.Id);
                     await Assert.That(newRel.TargetUri).IsEqualTo(newUri);
-                    await Assert.That(newRel.RelationshipType).IsEqualTo(HyperlinkRelationship.RelationshipTypeConst);
+                    await Assert.That(newRel.RelationshipType).IsEqualTo("http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink");
 
                     mainPart.DeleteReferenceRelationship(ridnew);
                     await Assert.That(mainPart.HyperlinkRelationships).IsEmpty();
@@ -118,7 +118,7 @@ namespace OfficeOpenXml.Tests
                     await Assert.That(newRel.TargetMode).IsEqualTo(System.IO.Packaging.TargetMode.External);
                     await Assert.That(newRel.Id).IsEqualTo(ridnew.Id);
                     await Assert.That(newRel.TargetUri).IsEqualTo(newUri);
-                    await Assert.That(newRel.RelationshipType).IsEqualTo(HyperlinkRelationship.RelationshipTypeConst);
+                    await Assert.That(newRel.RelationshipType).IsEqualTo("http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink");
                 }
 
                 // Test the OpenXmlPartContainer.AddSubPartFromOtherPackage().

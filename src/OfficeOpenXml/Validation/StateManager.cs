@@ -1,7 +1,7 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-internal class StateManager
+class StateManager
 {
     readonly ValidationContext _context;
 
@@ -25,7 +25,7 @@ internal class StateManager
     {
         if (_state is null)
         {
-            _state = new Dictionary<object, object>();
+            _state = [];
         }
         else if (_state.TryGetValue(key, out var value))
         {

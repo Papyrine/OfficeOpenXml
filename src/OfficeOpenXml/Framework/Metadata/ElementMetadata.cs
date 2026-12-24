@@ -4,7 +4,7 @@
 using System.Linq.Expressions;
 using OfficeOpenXml;
 
-internal class ElementMetadata : IElementMetadata
+class ElementMetadata : IElementMetadata
 {
     public static readonly ElementMetadata None = new();
 
@@ -64,7 +64,7 @@ internal class ElementMetadata : IElementMetadata
 
         public void AddConstraint(SemanticConstraint constraint)
         {
-            _constraints ??= new List<IValidator>();
+            _constraints ??= [];
 
             _constraints.Add(constraint);
         }
@@ -88,7 +88,7 @@ internal class ElementMetadata : IElementMetadata
 
         public void Add(IMetadataBuilder<AttributeMetadata> builder)
         {
-            _attributes ??= new List<IMetadataBuilder<AttributeMetadata>>();
+            _attributes ??= [];
 
             _attributes.Add(builder);
         }

@@ -8,7 +8,7 @@ using OfficeOpenXml.Validation;
 /// 1.3 Attribute value is a number, it must (or must not) in range of min to max.
 /// If valid/invalid values are not numbers or not contiguous, AttributeValueSetConstraint should be used.
 /// </summary>
-internal class AttributeValueRangeConstraint : SemanticConstraint
+class AttributeValueRangeConstraint : SemanticConstraint
 {
     readonly OpenXmlQualifiedName _attribute;
     readonly bool _isValidRange; // "true" means attribute value must in range. And the meaning of "false" is opposite.

@@ -6,7 +6,7 @@ using OfficeOpenXml.Validation;
 /// <summary>
 /// Element's parent must be/not be of a specified type
 /// </summary>
-internal class ParentTypeConstraint : SemanticConstraint
+class ParentTypeConstraint : SemanticConstraint
 {
     readonly Type _parentType;
     readonly bool _isValid;

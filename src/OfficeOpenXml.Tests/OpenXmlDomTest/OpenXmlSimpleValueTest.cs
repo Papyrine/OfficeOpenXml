@@ -555,7 +555,7 @@ namespace OfficeOpenXml.Tests
             var defaultValue = default(long);
             var maxValue = long.MaxValue;
             var minValue = long.MinValue;
-            var testValues = new long[] { long.MaxValue, long.MinValue, int.MaxValue, int.MinValue, 0 };
+            var testValues = new[] { long.MaxValue, long.MinValue, int.MaxValue, int.MinValue, 0 };
             var invalidValue = "Invalid String!";
 
             Console.WriteLine("Testing default value...");
@@ -626,7 +626,7 @@ namespace OfficeOpenXml.Tests
             var defaultValue = default(long);
             var maxValue = long.MaxValue;
             var minValue = long.MinValue;
-            var testValues = new long[] { long.MaxValue, long.MinValue, int.MaxValue, int.MinValue, 0 };
+            var testValues = new[] { long.MaxValue, long.MinValue, int.MaxValue, int.MinValue, 0 };
             var invalidValue = "Invalid String!";
 
             Console.WriteLine("Testing default value...");

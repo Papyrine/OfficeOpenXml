@@ -10,7 +10,7 @@ using OfficeOpenXml.Validation;
 /// <remarks>
 /// See Ecma376 "Part 5: Markup Compatibility and Extensibility" for reference.
 /// </remarks>
-internal class AlternateContentValidator
+class AlternateContentValidator
 {
     /// <summary>
     /// Validate ACB syntax - AlternateContent, Choice, Fallback and their attributes.

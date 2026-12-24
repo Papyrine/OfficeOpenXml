@@ -6,7 +6,7 @@ using OfficeOpenXml.Packaging;
 /// <summary>
 /// A feature to access the backing <see cref="IPackage"/> data.
 /// </summary>
-internal interface IPackageFeature
+interface IPackageFeature
 {
     /// <summary>
     /// Gets the <see cref="IPackage"/>.

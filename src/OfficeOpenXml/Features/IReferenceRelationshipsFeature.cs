@@ -4,7 +4,7 @@
 using System.Diagnostics.CodeAnalysis;
 using OfficeOpenXml.Packaging;
 
-internal interface IReferenceRelationshipsFeature
+interface IReferenceRelationshipsFeature
 {
     bool Remove(string id);
 

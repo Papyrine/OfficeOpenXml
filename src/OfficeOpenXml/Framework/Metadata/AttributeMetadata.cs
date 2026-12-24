@@ -4,7 +4,7 @@
 using System.Xml;
 using OfficeOpenXml;
 
-internal abstract class AttributeMetadata
+abstract class AttributeMetadata
 {
     public XmlQualifiedName TypeName => Validators.GetSimpleTypeQualifiedName(Type);
 

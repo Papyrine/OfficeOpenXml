@@ -83,6 +83,8 @@ public class SemanticRuleTests
         // Has to be less
         Validate(new S.RangeProperties { StartNumber = 1, EndNum = 1.5 });
         Validate(new S.RangeProperties { StartNumber = 1.5, EndNum = 1.5 });
+        Validate(new S.RangeProperties { StartNumber = -2, EndNum = -1 });
+        Validate(new S.RangeProperties { StartNumber = -1, EndNum = -2 });
 
         // Nothing to compare
         Validate(new S.RangeProperties { StartNumber = 1 });
@@ -100,6 +102,11 @@ public class SemanticRuleTests
         // The maximum isn't allowed
         Validate(new C.PageMargins { Left = 1, Right = 1, Top = 1, Header = 1, Footer = 1, Bottom = 48.9 });
         Validate(new C.PageMargins { Left = 1, Right = 1, Top = 1, Header = 1, Footer = 1, Bottom = 49 });
+
+        // Negative numbers and exponents
+        Validate(new C.PageMargins { Left = 1, Right = 1, Top = 1, Header = 1, Footer = 1, Bottom = -1 });
+        Validate(new C.PageMargins { Left = 1, Right = 1, Top = 1, Header = 1, Footer = 1, Bottom = new() { InnerText = "4.8E1" } });
+        Validate(new C.PageMargins { Left = 1, Right = 1, Top = 1, Header = 1, Footer = 1, Bottom = new() { InnerText = "4.9E1" } });
 
         await Verify(_log.ToString());
     }
@@ -182,11 +189,54 @@ public class SemanticRuleTests
             new S.Fonts(new S.Font()),
             new S.Fills(new S.Fill()),
             new S.Borders(new S.Border()),
-            new S.CellFormats(new S.CellFormat(), new S.CellFormat()));
+            new S.CellFormats(new S.CellFormat(), new S.CellFormat { BorderId = 0 }));
+
+        _log.Validate(_validator, document);
+
+        // Only borders count, although there are other elements in the part
+        workbook.WorkbookStylesPart!.Stylesheet!.CellFormats!.AppendChild(new S.CellFormat { BorderId = 1 });
 
         _log.Validate(_validator, document);
 
         await Verify(_log.ToString());
+    }
+
+    /// <summary>
+    /// Metadata indexes start at 1, and refer to the blocks in the list for cells or for values.
+    /// </summary>
+    [Test]
+    public async Task IndexOfMetadata()
+    {
+        using var document = SpreadsheetDocument.Create(new MemoryStream(), SpreadsheetDocumentType.Workbook);
+        var workbook = document.AddWorkbookPart();
+        var sheet = workbook.AddNewPart<WorksheetPart>("sheet");
+        workbook.Workbook = new S.Workbook(new S.Sheets(new S.Sheet { Name = "Sheet", SheetId = 1, Id = "sheet" }));
+        workbook.AddNewPart<CellMetadataPart>("metadata").Metadata = new S.Metadata(
+            new S.CellMetadata(CreateBlock(), CreateBlock()) { Count = 2 },
+            new S.ValueMetadata(CreateBlock()) { Count = 1 });
+        workbook.AddNewPart<WorkbookStylesPart>("styles").Stylesheet = new S.Stylesheet(
+            new S.CellFormats(new S.CellFormat(), new S.CellFormat()));
+
+        sheet.Worksheet = new S.Worksheet(new S.SheetData(new S.Row(
+            new S.Cell { CellReference = "A1", CellMetaIndex = 2, ValueMetaIndex = 1 },
+            new S.Cell { CellReference = "B1", CellMetaIndex = 3, ValueMetaIndex = 2 })));
+
+        // The old version of a cell, in the log of a shared workbook
+        var headers = workbook.AddNewPart<WorkbookRevisionHeaderPart>("headers");
+        headers.Headers = new S.Headers { Guid = "{00000000-0000-0000-0000-000000000001}" };
+        headers.AddNewPart<WorkbookRevisionLogPart>("log").Revisions = new S.Revisions(
+            CreateChange(1, new S.OldCell { CellReference = "A1", StyleIndex = 1, CellMetaIndex = 2, ValueMetaIndex = 1 }),
+            CreateChange(2, new S.OldCell { CellReference = "A1", StyleIndex = 2, CellMetaIndex = 3, ValueMetaIndex = 2 }));
+
+        _log.Validate(_validator, document);
+
+        await Verify(_log.ToString());
+
+        static S.MetadataBlock CreateBlock() =>
+            new(new S.MetadataRecord { TypeIndex = 0, Val = 0 });
+
+        static S.RevisionCellChange CreateChange(uint id, S.OldCell oldCell) =>
+            new(oldCell, new S.NewCell { CellReference = "A1" }) { RevisionId = id, SheetId = 1 };
     }
 
     /// <summary>

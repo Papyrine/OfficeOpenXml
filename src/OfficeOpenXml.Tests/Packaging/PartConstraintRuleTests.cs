@@ -14,13 +14,13 @@ namespace OfficeOpenXml.Tests
 {
     public class PartConstraintRuleTests
     {
-        static readonly HashSet<Type> _abstractOpenXmlParts = new HashSet<Type>
-        {
+        static readonly HashSet<Type> _abstractOpenXmlParts =
+        [
             typeof(OpenXmlPart),
             typeof(ExtendedPart),
             typeof(StylesPart),
             typeof(CustomUIPart),
-        };
+        ];
 
         /// <summary>
         /// The content type, relationship type, target and allowed children of every part.

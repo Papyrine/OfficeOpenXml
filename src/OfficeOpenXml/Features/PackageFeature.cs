@@ -3,7 +3,7 @@
 
 using System.IO.Packaging;
 
-internal sealed class PackageFeature : PackageFeatureBase, IPackageFeature
+sealed class PackageFeature : PackageFeatureBase, IPackageFeature
 {
     public PackageFeature(Package package) => Package = package;
 

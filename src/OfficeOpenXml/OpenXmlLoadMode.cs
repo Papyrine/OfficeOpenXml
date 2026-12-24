@@ -7,7 +7,7 @@
 ///     Lazy (default) - load N layer descendant elements from the current element, lazy load (cache OuterXml) for others
 ///             default is populate 3 layers
 /// </summary>
-internal enum OpenXmlLoadMode
+enum OpenXmlLoadMode
 {
     /// <summary>
     /// Load all the OpenXmlElements recursively

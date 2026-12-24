@@ -7,7 +7,7 @@ using OfficeOpenXml.Validation;
 /// <summary>
 /// 2.3 Element's attribute value should be unique within specified type of element.
 /// </summary>
-internal class UniqueAttributeValueConstraint : SemanticConstraint
+class UniqueAttributeValueConstraint : SemanticConstraint
 {
     readonly OpenXmlQualifiedName _attribute;
     readonly OpenXmlQualifiedName? _parent;
@@ -133,11 +133,11 @@ internal class UniqueAttributeValueConstraint : SemanticConstraint
                 throw new InvalidOperationException();
             }
 
-            _set ??= new HashSet<string?>(_comparer);
+            _set ??= [with(_comparer)];
 
             if (!_set.Add(text))
             {
-                _duplicate ??= new HashSet<string?>(_comparer);
+                _duplicate ??= [with(_comparer)];
 
                 _duplicate.Add(text);
             }

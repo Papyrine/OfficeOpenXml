@@ -7,7 +7,7 @@ using System.Text.Encodings.Web;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
-internal static class TestUtility
+static class TestUtility
 {
     static readonly JsonSerializerOptions _options = new()
     {

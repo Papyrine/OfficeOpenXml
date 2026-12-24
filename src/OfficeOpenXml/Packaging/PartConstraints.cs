@@ -3,9 +3,9 @@
 
 using OfficeOpenXml;
 
-internal sealed class PartConstraints : IEnumerable<string>
+sealed class PartConstraints : IEnumerable<string>
 {
-    readonly Dictionary<string, PartConstraintRule> _rules = new();
+    readonly Dictionary<string, PartConstraintRule> _rules = [];
 
     public void Add(string relationship, string? contentType, bool minOccursIsNonZero, bool maxOccursGreatThanOne, FileFormatVersions versions)
     {

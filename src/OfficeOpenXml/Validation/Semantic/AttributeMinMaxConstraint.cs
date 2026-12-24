@@ -7,7 +7,7 @@ using OfficeOpenXml.Validation;
 /// One attribute value must no bigger than another's.
 /// Attribute value should be number.
 /// </summary>
-internal class AttributeMinMaxConstraint : SemanticConstraint
+class AttributeMinMaxConstraint : SemanticConstraint
 {
     readonly string _minAttributeLocalName;
     readonly string _minAttributeNamesapce;

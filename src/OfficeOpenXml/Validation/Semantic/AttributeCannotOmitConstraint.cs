@@ -3,7 +3,7 @@
 
 using OfficeOpenXml.Validation;
 
-internal class AttributeCannotOmitConstraint : SemanticConstraint
+class AttributeCannotOmitConstraint : SemanticConstraint
 {
     readonly OpenXmlQualifiedName _attribute;
 

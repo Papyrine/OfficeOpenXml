@@ -4,7 +4,7 @@
 using OfficeOpenXml;
 using OfficeOpenXml.Validation;
 
-internal class OfficeVersionValidator : IValidator
+class OfficeVersionValidator : IValidator
 {
     /// <summary>
     /// Gets the Office version of the available property.

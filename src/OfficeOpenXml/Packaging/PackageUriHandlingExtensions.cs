@@ -6,7 +6,7 @@ using System.Xml.Linq;
 using OfficeOpenXml.Features;
 using OfficeOpenXml.Packaging;
 
-internal static class PackageUriHandlingExtensions
+static class PackageUriHandlingExtensions
 {
     const string RelationshipsTagName = "Relationships";
     const string RelationshipTagName = "Relationship";
@@ -113,7 +113,7 @@ internal static class PackageUriHandlingExtensions
 
     sealed class MalformedUriHandlingPackage : DelegatingPackageFeature, IDisposable
     {
-        readonly Dictionary<Uri, RewrittenUriCollection?> _rewritten = new();
+        readonly Dictionary<Uri, RewrittenUriCollection?> _rewritten = [];
 
         public override PackageCapabilities Capabilities => base.Capabilities | PackageCapabilities.MalformedUri;
 

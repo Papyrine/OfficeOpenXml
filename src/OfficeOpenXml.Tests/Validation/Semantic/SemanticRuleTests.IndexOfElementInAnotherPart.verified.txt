@@ -13,3 +13,8 @@ Office2010: SpreadsheetDocument
     Element 'http://schemas.openxmlformats.org/spreadsheetml/2006/main:xf' referenced by 'c@http://schemas.openxmlformats.org/spreadsheetml/2006/main:s' does not exist in part '/xl/styles.xml'. The index is '2'.
     Node: /xl/worksheets/sheet1.xml/x:worksheet[1]/x:sheetData[1]/x:row[1]/x:c[3]
     Related: /xl/styles.xml
+Office2010: SpreadsheetDocument
+  Semantic Sem_MissingIndexedElement
+    Element 'http://schemas.openxmlformats.org/spreadsheetml/2006/main:border' referenced by 'xf@http://schemas.openxmlformats.org/spreadsheetml/2006/main:borderId' does not exist in part '/xl/styles.xml'. The index is '1'.
+    Node: /xl/styles.xml/x:styleSheet[1]/x:cellXfs[1]/x:xf[3]
+    Related: /xl/styles.xml

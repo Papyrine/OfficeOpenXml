@@ -37,9 +37,23 @@ public class SchematronTests
             "@s:i < count(document('Part:.')//s:field) + 0",
         ];
 
-        var constraints = rules.Select(_ => $"{_}\n{string.Join("\n", GetConstraints(_))}");
+        await VerifyConstraints(rules);
+    }
 
-        await Verify(string.Join("\n\n", constraints));
+    /// <summary>
+    /// These rules from the real data are wrong, so other constraints are generated for them.
+    /// </summary>
+    [Test]
+    public async Task CorrectedRules()
+    {
+        string[] rules =
+        [
+            "@x:cm < count(document('Part:/WorkbookPart/CellMetadataPart')//x:cellMetadata) + 0",
+            "@x:vm < count(document('Part:/WorkbookPart/CellMetadataPart')//x:valueMetadata) + 0",
+            "@x:s < count(document('Part:/WorkbookPart/WorkbookStylesPart')//x:cellStyle) + 0",
+        ];
+
+        await VerifyConstraints(rules);
     }
 
     [Test]
@@ -51,6 +65,13 @@ public class SchematronTests
     public async Task ApplicationsAndVersions(string application, string version, string expected) =>
         await Assert.That(GetConstraints("@s:start < @s:end", application, version))
             .IsEquivalentTo([$"    builder.AddConstraint(new AttributeValueLessEqualToAnother(builder.CreateQName(\"s:start\"), builder.CreateQName(\"s:end\"), false){expected});"]);
+
+    static async Task VerifyConstraints(string[] rules)
+    {
+        var constraints = rules.Select(_ => $"{_}\n{string.Join("\n", GetConstraints(_))}");
+
+        await Verify(string.Join("\n\n", constraints));
+    }
 
     static IEnumerable<string> GetConstraints(string rule, string application = "All", string version = "Office2007")
     {

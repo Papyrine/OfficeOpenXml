@@ -6,8 +6,8 @@
 #if NET
 
 using System.Xml;
-using OfficeOpenXml.Packaging;
 using ObjectLayoutInspector;
+using OfficeOpenXml.Packaging;
 
 namespace OfficeOpenXml.Framework.Tests;
 

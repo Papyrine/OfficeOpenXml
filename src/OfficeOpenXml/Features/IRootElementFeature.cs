@@ -4,7 +4,7 @@
 using System.Diagnostics.CodeAnalysis;
 using OfficeOpenXml;
 
-internal interface IRootElementFeature
+interface IRootElementFeature
 {
     bool TryCreate(in OpenXmlQualifiedName qname, [NotNullWhen(true)] out OpenXmlElement? element);
 }

@@ -7,7 +7,7 @@ using OfficeOpenXml.Validation;
 /// <summary>
 /// 1.2 Attribute value should follow specified regular expression
 /// </summary>
-internal class AttributeValuePatternConstraint : SemanticConstraint
+class AttributeValuePatternConstraint : SemanticConstraint
 {
     readonly OpenXmlQualifiedName _attribute;
     readonly Regex _pattern;

@@ -6,7 +6,7 @@ using OfficeOpenXml.Validation;
 /// <summary>
 /// 3.1 Class for package-level constraint "referenced element must exist".
 /// </summary>
-internal class ReferenceExistConstraint : SemanticConstraint
+class ReferenceExistConstraint : SemanticConstraint
 {
     readonly OpenXmlQualifiedName _refAttribute;
     readonly string _partPath;

@@ -109,7 +109,7 @@ namespace OfficeOpenXml.Tests
 
             var elementTypeList = new List<string>();
             var elementPositionList = new List<string>();
-            char[] separator = { '/' };
+            char[] separator = ['/'];
 
             foreach (var level in path.Split(separator, StringSplitOptions.RemoveEmptyEntries))
             {
@@ -1183,7 +1183,7 @@ namespace OfficeOpenXml.Tests
                     var xImport = ConvertToXElement(srcPart, importElement);
                     Console.WriteLine("Replacing child of {0} from host element...", replaceType.Name);
                     replaceChild = replaceChild.MakeGenericMethod(replaceType);
-                    var result = replaceChild.Invoke(hostElement, new object[] { importElement.CloneNode(true), targetElement });
+                    var result = replaceChild.Invoke(hostElement, [importElement.CloneNode(true), targetElement]);
 
                     Console.WriteLine("Saving changes...");
                     main.Save();
@@ -1237,7 +1237,7 @@ namespace OfficeOpenXml.Tests
                 .FirstOrDefault();
 
         internal GetTargetElement GetElementWithNamespaceDeclarations =>
-            e => e.Descendants().Union(new OpenXmlElement[] { e })
+            e => e.Descendants().Union([e])
                 .Where(d => d.NamespaceDeclarations.Any())
                 .FirstOrDefault();
 

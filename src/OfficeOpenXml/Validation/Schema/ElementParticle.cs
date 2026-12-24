@@ -7,7 +7,7 @@ using OfficeOpenXml;
 /// Particle constraint data for particle which type is ParticleType.Element.
 /// </summary>
 [DebuggerDisplay("Element={QName}")]
-internal class ElementParticle : ParticleConstraint, IParticleValidator
+class ElementParticle : ParticleConstraint, IParticleValidator
 {
     /// <summary>
     /// Initializes a new instance of the ElementParticle.

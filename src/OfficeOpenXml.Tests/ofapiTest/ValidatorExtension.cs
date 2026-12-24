@@ -4,7 +4,7 @@
 using OfficeOpenXml;
 using OfficeOpenXml.Validation;
 
-internal static class ValidatorExtension
+static class ValidatorExtension
 {
     /// <summary>
     /// Validate the DOM tree under the specified OpenXmlElement.

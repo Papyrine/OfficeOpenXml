@@ -8,7 +8,7 @@ using OfficeOpenXml.Packaging;
 /// <summary>
 /// Defines the base class for OpenXmlPackage and OpenXmlPart.
 /// </summary>
-internal struct PackageValidator
+struct PackageValidator
 {
     readonly OpenXmlPackage _package;
 

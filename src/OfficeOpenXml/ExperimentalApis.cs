@@ -1,7 +1,7 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-internal static class ExperimentalApis
+static class ExperimentalApis
 {
     internal const string Message = "This is an experimental APIs and is subject to change";
     internal const string UrlFormat = "https://aka.ms/openxmlsdk-diagnostics#{0}";

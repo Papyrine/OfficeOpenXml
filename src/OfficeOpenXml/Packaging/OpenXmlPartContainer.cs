@@ -1325,7 +1325,7 @@ namespace OfficeOpenXml.Packaging
         {
             ThrowIfObjectDisposed();
 
-            DeletePartsRecursivelyOfTypeBase<T>(new());
+            DeletePartsRecursivelyOfTypeBase<T>([]);
         }
 
         void DeletePartsRecursivelyOfTypeBase<T>(HashSet<OpenXmlPartContainer> visited)

@@ -1,7 +1,7 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-internal abstract class DelegatingStream : Stream
+abstract class DelegatingStream : Stream
 {
     readonly Stream _innerStream;
 

@@ -64,7 +64,7 @@ public class FeatureCollection : IFeatureCollection
     public void Set<TFeature>(TFeature? instance) => this[typeof(TFeature)] = instance;
 
     /// <inheritdoc/>
-    public IEnumerator<KeyValuePair<Type, object>> GetEnumerator() => CreateEnumerator(this, Enumerable.Empty<Type>(), _container, _defaults);
+    public IEnumerator<KeyValuePair<Type, object>> GetEnumerator() => CreateEnumerator(this, [], _container, _defaults);
 
     int GetCount() => this.Count();
 

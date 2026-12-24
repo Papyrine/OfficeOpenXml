@@ -4,7 +4,7 @@
 using System.Diagnostics.CodeAnalysis;
 using OfficeOpenXml.Features;
 
-internal sealed class FeatureCollectionDebugView
+sealed class FeatureCollectionDebugView
 {
     readonly IFeatureCollection _features;
 

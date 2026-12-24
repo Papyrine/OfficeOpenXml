@@ -21,6 +21,7 @@
     <PackageVersion Include="ObjectLayoutInspector" Version="0.1.4" />
     <PackageVersion Include="Polyfill" Version="12.1.0" />
     <PackageVersion Include="ProjectDefaults" Version="1.0.195" />
+    <PackageVersion Include="Squash" Version="2.2.0" />
     <PackageVersion Include="Svg" Version="3.4.7" />
     <PackageVersion Include="System.CodeDom" Version="8.0.0" />
     <PackageVersion Include="System.Collections.Immutable" Version="10.0.10" />

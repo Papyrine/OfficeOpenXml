@@ -8,7 +8,7 @@ namespace OfficeOpenXml.Tests.SimpleTypes
     {
         protected override OpenXmlComparableSimpleValue<ulong> Create(ulong input) => new UInt64Value(input);
 
-        protected override ulong[] Values => new[] { ulong.MinValue, ulong.MinValue + 1, ulong.MaxValue - 1, ulong.MaxValue };
+        protected override ulong[] Values => [ulong.MinValue, ulong.MinValue + 1, ulong.MaxValue - 1, ulong.MaxValue];
 
         public UInt64ValueTests()
         {

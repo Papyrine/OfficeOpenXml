@@ -5,7 +5,7 @@ using System.Globalization;
 using OfficeOpenXml;
 using OfficeOpenXml.Packaging;
 
-internal sealed class OpenXmlPackageValidationResult
+sealed class OpenXmlPackageValidationResult
 {
     string? _message;
 

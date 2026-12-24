@@ -6,7 +6,7 @@ using OfficeOpenXml.Validation;
 /// <summary>
 /// 3.2 Class for package-level constraint "indexed element must exist".
 /// </summary>
-internal class IndexReferenceConstraint : SemanticConstraint
+class IndexReferenceConstraint : SemanticConstraint
 {
     readonly OpenXmlQualifiedName _attribute;
     readonly string _refPartType;
@@ -89,7 +89,8 @@ internal class IndexReferenceConstraint : SemanticConstraint
 
             foreach (var element in key.part.RootElement.Descendants(context.FileFormat, TraversalOptions.SelectAlternateContent))
             {
-                if (!key.constraint._refElementParent.HasValue || key.constraint._refElementParent.Value.Equals(element.Parent?.QName))
+                if (key.constraint._refElement.Equals(element.QName) &&
+                    (!key.constraint._refElementParent.HasValue || key.constraint._refElementParent.Value.Equals(element.Parent?.QName)))
                 {
                     count++;
                 }

@@ -3,7 +3,7 @@
 
 using System.Globalization;
 
-internal readonly struct CultureInfoTester : IDisposable
+readonly struct CultureInfoTester : IDisposable
 {
     readonly CultureInfo _old;
 

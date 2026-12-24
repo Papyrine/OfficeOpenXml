@@ -8,7 +8,7 @@ using OfficeOpenXml.Packaging;
 /// <summary>
 /// Feature to allow access to <see cref="XElement"/> representation of a <see cref="OpenXmlPart"/>.
 /// </summary>
-internal interface IOpenXmlPartRootXElementFeature
+interface IOpenXmlPartRootXElementFeature
 {
     /// <summary>
     /// Gets or sets the associated <see cref="XDocument" />. Setting will save the underlying <see cref="OpenXmlPart"/>.

@@ -1,7 +1,7 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-internal struct FeatureContainer
+struct FeatureContainer
 {
     readonly int _initialCapacity = 2;
     Dictionary<Type, object>? _features;
@@ -44,7 +44,7 @@ internal struct FeatureContainer
                 return;
             }
 
-            _features ??= new(_initialCapacity);
+            _features ??= [with(_initialCapacity)];
 
             _features[key] = value;
             _containerRevision++;

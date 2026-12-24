@@ -2,7 +2,7 @@
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
 [Flags]
-internal enum ApplicationType
+enum ApplicationType
 {
     None = 0,
     Word = 1,

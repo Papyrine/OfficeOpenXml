@@ -7,7 +7,7 @@ using OfficeOpenXml.Generator;
 /// <summary>
 /// Runs the generator the way a build does: SourceGenerator.targets tags each data file with an OpenXml type, and passes the switches as MSBuild properties.
 /// </summary>
-internal static class GeneratorRunner
+static class GeneratorRunner
 {
     public const string AttributeFile = "Attributes.g.cs";
 
@@ -72,7 +72,7 @@ internal static class GeneratorRunner
 
 /// <param name="Type">The OpenXml metadata of the file, or null when it has none.</param>
 /// <param name="Json">The content of the file.</param>
-internal sealed class DataFile(string? type, string json) : AdditionalText
+sealed class DataFile(string? type, string json) : AdditionalText
 {
     public string? Type { get; } = type;
 

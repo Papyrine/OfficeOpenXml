@@ -4,7 +4,7 @@
 using System.Xml;
 using OfficeOpenXml;
 
-internal static class OpenXmlSimpleTypeExtensions
+static class OpenXmlSimpleTypeExtensions
 {
     static readonly Dictionary<Type, XmlQualifiedName> _simpleTypeMapping = new Dictionary<Type, XmlQualifiedName>
     {

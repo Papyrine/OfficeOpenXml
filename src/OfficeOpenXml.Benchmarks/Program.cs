@@ -19,7 +19,7 @@ namespace OfficeOpenXml.Benchmarks
             var switcher = new BenchmarkSwitcher(typeof(Program).Assembly);
             var config = new CustomConfig();
 
-            var args = input.Length == 0 ? new[] { "--filter", "*" } : input;
+            var args = input.Length == 0 ? ["--filter", "*"] : input;
 
             switcher.Run(args, config);
         }

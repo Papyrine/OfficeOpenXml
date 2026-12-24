@@ -3,7 +3,7 @@
 
 using OfficeOpenXml.Packaging;
 
-internal sealed class PackagePartUriHelper : IPartUriFeature
+sealed class PackagePartUriHelper : IPartUriFeature
 {
     readonly PartUriHelper _other;
     readonly IPackage _package;

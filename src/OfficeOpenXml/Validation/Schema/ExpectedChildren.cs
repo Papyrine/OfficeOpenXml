@@ -7,7 +7,7 @@ using OfficeOpenXml.Validation;
 /// <summary>
 /// Hold expected children for error reporting.
 /// </summary>
-internal class ExpectedChildren
+class ExpectedChildren
 {
     List<OpenXmlSchemaType>? _elements;
     List<string>? _xsdanyNamespaces;
@@ -31,7 +31,7 @@ internal class ExpectedChildren
     public void Add(string namesapceForXsdany)
     {
         // No lock, not safe for multi-thread
-        _xsdanyNamespaces ??= new List<string>();
+        _xsdanyNamespaces ??= [];
 
         _xsdanyNamespaces.Add(namesapceForXsdany);
     }
@@ -58,7 +58,7 @@ internal class ExpectedChildren
             expectedChildren._xsdanyNamespaces.Count > 0)
         {
             // No lock, not safe for multi-thread
-            _xsdanyNamespaces ??= new List<string>();
+            _xsdanyNamespaces ??= [];
 
             foreach (var ns in expectedChildren._xsdanyNamespaces)
             {

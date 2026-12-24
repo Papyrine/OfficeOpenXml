@@ -4,7 +4,7 @@
 using System.Xml;
 using OfficeOpenXml;
 
-internal partial class OpenXmlNamespaceResolver : IOpenXmlNamespaceResolver
+partial class OpenXmlNamespaceResolver : IOpenXmlNamespaceResolver
 {
     // The namespaces listed here are somewhat obsolete ones that we need to support. Before we try to get the index of a namespace,
     // we check if it's in this list to rename to the expected correct namespace.

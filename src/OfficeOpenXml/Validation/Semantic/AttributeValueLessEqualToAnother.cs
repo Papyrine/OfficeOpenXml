@@ -6,7 +6,7 @@ using OfficeOpenXml.Validation;
 /// <summary>
 /// 1.17 value of one attribute must be less than or equal another's
 /// </summary>
-internal class AttributeValueLessEqualToAnother : SemanticConstraint
+class AttributeValueLessEqualToAnother : SemanticConstraint
 {
     readonly OpenXmlQualifiedName _attribute;
     readonly OpenXmlQualifiedName _otherAttribute;

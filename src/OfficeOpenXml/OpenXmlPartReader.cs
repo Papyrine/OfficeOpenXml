@@ -16,8 +16,8 @@ namespace OfficeOpenXml
         readonly IRootElementFeature _rootElements;
         readonly IOpenXmlNamespaceResolver _resolver;
         readonly XmlReader _xmlReader;
-        readonly List<OpenXmlAttribute> _attributeList = new List<OpenXmlAttribute>();
-        readonly List<KeyValuePair<string, string>> _nsDecls = new List<KeyValuePair<string, string>>();
+        readonly List<OpenXmlAttribute> _attributeList = [];
+        readonly List<KeyValuePair<string, string>> _nsDecls = [];
         readonly Stack<OpenXmlElement> _elementStack = new Stack<OpenXmlElement>();
 
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -166,7 +166,7 @@ namespace OfficeOpenXml
                 }
                 else
                 {
-                    return Enumerable.Empty<KeyValuePair<string, string>>();
+                    return [];
                 }
             }
         }

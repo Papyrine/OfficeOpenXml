@@ -11,6 +11,6 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Gets the collection of table cells within the table row.
         /// </summary>
-        public IEnumerable<TableCell> TableCells => Elements<TableCell>()?.OfType<TableCell>() ?? Enumerable.Empty<TableCell>();
+        public IEnumerable<TableCell> TableCells => Elements<TableCell>()?.OfType<TableCell>() ?? [];
     }
 }

@@ -6,7 +6,7 @@ using OfficeOpenXml.Validation;
 /// <summary>
 /// 1.12 Attribute value length must be in specified range.
 /// </summary>
-internal class AttributeValueLengthConstraint : SemanticConstraint
+class AttributeValueLengthConstraint : SemanticConstraint
 {
     readonly OpenXmlQualifiedName _attribute;
     readonly int _minLength;

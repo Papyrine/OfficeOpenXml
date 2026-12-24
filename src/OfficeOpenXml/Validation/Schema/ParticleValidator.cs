@@ -6,7 +6,7 @@ using OfficeOpenXml;
 /// <summary>
 /// Base class for particle validator.
 /// </summary>
-internal abstract class ParticleValidator : IParticleValidator
+abstract class ParticleValidator : IParticleValidator
 {
     /// <summary>
     /// Initializes a new instance of the ParticleValidator.

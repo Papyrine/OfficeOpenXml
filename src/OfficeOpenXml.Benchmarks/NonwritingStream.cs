@@ -6,7 +6,7 @@
 /// effects. This stream does not store anything and will therefore fail if an operation needing to read is required;
 /// however, it will report that it can read, but will throw when attempted.
 /// </summary>
-internal class NonwritingStream : Stream
+class NonwritingStream : Stream
 {
     long _length;
 

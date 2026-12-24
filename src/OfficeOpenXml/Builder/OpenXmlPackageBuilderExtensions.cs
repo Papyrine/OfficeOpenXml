@@ -10,7 +10,7 @@ using OfficeOpenXml.Packaging;
 /// </summary>
 [Experimental(ExperimentalApis.PackageBuilder, UrlFormat = ExperimentalApis.UrlFormat)]
 [Obsolete(ExperimentalApis.Message, DiagnosticId = ExperimentalApis.PackageBuilder, UrlFormat = ExperimentalApis.UrlFormat)]
-internal static class OpenXmlPackageBuilderExtensions
+static class OpenXmlPackageBuilderExtensions
 {
     /// <summary>
     /// Opens the <paramref name="stream"/> with the given <paramref name="mode"/>.

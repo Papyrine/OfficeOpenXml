@@ -7,7 +7,7 @@ using OfficeOpenXml;
 using OfficeOpenXml.Features;
 using OfficeOpenXml.Packaging;
 
-internal class StreamPackageFeature : PackageFeatureBase, IDisposable, IPackageStreamFeature
+class StreamPackageFeature : PackageFeatureBase, IDisposable, IPackageStreamFeature
 {
     Package _package;
     Stream _stream;

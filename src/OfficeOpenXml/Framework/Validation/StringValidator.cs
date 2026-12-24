@@ -6,7 +6,7 @@ using System.Xml;
 using OfficeOpenXml;
 using OfficeOpenXml.Validation;
 
-internal sealed class StringValidator : VersionedValidator, INameProvider
+sealed class StringValidator : VersionedValidator, INameProvider
 {
     internal static IValidator Instance { get; } = new StringValidator();
 
@@ -199,7 +199,7 @@ internal sealed class StringValidator : VersionedValidator, INameProvider
             {
                 context.CreateError(
                     id: id,
-                    description: SR.Format(ValidationResources.Sch_MaxLengthConstraintFailed, "NCName", 255),
+                    description: SR.Format(description, current.Property.QName, current.Value, SR.Format(ValidationResources.Sch_MaxLengthConstraintFailed, "NCName", 255)),
                     errorType: ValidationErrorType.Schema);
             }
         }
@@ -254,7 +254,7 @@ internal sealed class StringValidator : VersionedValidator, INameProvider
             {
                 context.CreateError(
                     id: id,
-                    description: current.IsAttribute ? ValidationResources.Sch_EmptyAttributeValue : ValidationResources.Sch_EmptyElementValue,
+                    description: SR.Format(description, current.Property.QName, current.Value.InnerText, current.IsAttribute ? ValidationResources.Sch_EmptyAttributeValue : ValidationResources.Sch_EmptyElementValue),
                     errorType: ValidationErrorType.Schema);
             }
             else

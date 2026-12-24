@@ -35,7 +35,7 @@ namespace OfficeOpenXml
         {
             ArgumentNullException.ThrowIfNull(list);
 
-            _list = new ObservableCollection<T>();
+            _list = [];
             _list.CollectionChanged += CollectionChanged;
 
             foreach (var item in list)
@@ -113,7 +113,7 @@ namespace OfficeOpenXml
                     }
                     else
                     {
-                        _list = new ObservableCollection<T>();
+                        _list = [];
                         _list.CollectionChanged += CollectionChanged;
                     }
                 }
@@ -128,7 +128,7 @@ namespace OfficeOpenXml
         /// </summary>
         void Parse()
         {
-            _list = new ObservableCollection<T>();
+            _list = [];
             _list.CollectionChanged += CollectionChanged;
 
             if (!string.IsNullOrEmpty(TextValue))

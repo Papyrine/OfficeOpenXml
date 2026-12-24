@@ -3,13 +3,13 @@
 
 using OfficeOpenXml;
 
-internal class ElementMetadataFactoryFeature : IElementMetadataFactoryFeature
+class ElementMetadataFactoryFeature : IElementMetadataFactoryFeature
 {
-    readonly ConcurrentDictionary<Type, ElementMetadata> _lookup = new(new[]
-    {
+    readonly ConcurrentDictionary<Type, ElementMetadata> _lookup = new(
+    [
         new KeyValuePair<Type, ElementMetadata>(typeof(OpenXmlUnknownElement), new ElementMetadata()),
         new KeyValuePair<Type, ElementMetadata>(typeof(OpenXmlMiscNode), new ElementMetadata()),
-    });
+    ]);
 
     public IElementMetadata GetMetadata(OpenXmlElement element)
     {

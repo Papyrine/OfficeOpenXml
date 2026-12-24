@@ -1,0 +1,8 @@
+﻿@x:cm < count(document('Part:/WorkbookPart/CellMetadataPart')//x:cellMetadata) + 0
+    builder.AddConstraint(new IndexReferenceConstraint(builder.CreateQName("x:cm"), "/WorkbookPart/CellMetadataPart", builder.CreateQName("x:cellMetadata"), builder.CreateQName("x:bk"), "x:bk", 1));
+
+@x:vm < count(document('Part:/WorkbookPart/CellMetadataPart')//x:valueMetadata) + 0
+    builder.AddConstraint(new IndexReferenceConstraint(builder.CreateQName("x:vm"), "/WorkbookPart/CellMetadataPart", builder.CreateQName("x:valueMetadata"), builder.CreateQName("x:bk"), "x:bk", 1));
+
+@x:s < count(document('Part:/WorkbookPart/WorkbookStylesPart')//x:cellStyle) + 0
+    builder.AddConstraint(new IndexReferenceConstraint(builder.CreateQName("x:s"), "/WorkbookPart/WorkbookStylesPart", builder.CreateQName("x:cellXfs"), builder.CreateQName("x:xf"), "x:xf", 0));

@@ -3,7 +3,7 @@
 
 using OfficeOpenXml.Packaging;
 
-internal sealed class PackagePartFeature : IPackagePartFeature
+sealed class PackagePartFeature : IPackagePartFeature
 {
     public PackagePartFeature(IPackagePart part) => Part = part;
 

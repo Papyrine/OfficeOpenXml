@@ -8,6 +8,6 @@
     <Reference Condition="$(IsFramework)" Include="WindowsBase" />
   </ItemGroup>
 
-  <Import Condition="$(IncludeSourceGenerator)" Project="$(MSBuildThisFileDirectory)gen\OfficeOpenXml.Generator\SourceGenerator.targets" />
+  <Import Condition="$(IncludeSourceGenerator)" Project="$(MSBuildThisFileDirectory)src\OfficeOpenXml.Generator\SourceGenerator.targets" />
 
 </Project>

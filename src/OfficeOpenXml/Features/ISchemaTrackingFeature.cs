@@ -8,7 +8,7 @@ using System.Diagnostics.CodeAnalysis;
 /// </summary>
 [Experimental(ExperimentalApis.AOT, UrlFormat = ExperimentalApis.UrlFormat)]
 [Obsolete(ExperimentalApis.Message, DiagnosticId = ExperimentalApis.AOT, UrlFormat = ExperimentalApis.UrlFormat)]
-internal interface ISchemaTrackingFeature
+interface ISchemaTrackingFeature
 {
     /// <summary>
     /// Gets a collection of root elements that have been requested.

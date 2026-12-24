@@ -7,7 +7,7 @@ using OfficeOpenXml.Validation;
 /// <summary>
 /// All particle validator.
 /// </summary>
-internal class AllParticleValidator : CompositeParticleValidator
+class AllParticleValidator : CompositeParticleValidator
 {
     readonly Dictionary<OpenXmlSchemaType, bool> _childrenParticles;
 
@@ -31,7 +31,7 @@ internal class AllParticleValidator : CompositeParticleValidator
         }
 #endif
 
-        _childrenParticles = new Dictionary<OpenXmlSchemaType, bool>(ParticleConstraint.ChildrenParticles.Length);
+        _childrenParticles = [with(ParticleConstraint.ChildrenParticles.Length)];
 
         foreach (var childParticle in ParticleConstraint.ChildrenParticles)
         {

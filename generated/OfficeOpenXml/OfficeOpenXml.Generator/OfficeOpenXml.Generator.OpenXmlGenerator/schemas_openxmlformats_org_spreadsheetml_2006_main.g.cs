@@ -20589,9 +20589,9 @@ namespace OfficeOpenXml.Spreadsheet
                 new ElementParticle(OfficeOpenXml.Spreadsheet.InlineString.ElementType, 0, 1),
                 new ElementParticle(OfficeOpenXml.Spreadsheet.ExtensionList.ElementType, 0, 1)
             };
-            builder.AddConstraint(new IndexReferenceConstraint(builder.CreateQName("x:cm"), "/WorkbookPart/CellMetadataPart", null, builder.CreateQName("x:cellMetadata"), "x:cellMetadata", 0));
-            builder.AddConstraint(new IndexReferenceConstraint(builder.CreateQName("x:s"), "/WorkbookPart/WorkbookStylesPart", null, builder.CreateQName("x:cellStyle"), "x:cellStyle", 0));
-            builder.AddConstraint(new IndexReferenceConstraint(builder.CreateQName("x:vm"), "/WorkbookPart/CellMetadataPart", null, builder.CreateQName("x:valueMetadata"), "x:valueMetadata", 0));
+            builder.AddConstraint(new IndexReferenceConstraint(builder.CreateQName("x:cm"), "/WorkbookPart/CellMetadataPart", builder.CreateQName("x:cellMetadata"), builder.CreateQName("x:bk"), "x:bk", 1));
+            builder.AddConstraint(new IndexReferenceConstraint(builder.CreateQName("x:s"), "/WorkbookPart/WorkbookStylesPart", builder.CreateQName("x:cellXfs"), builder.CreateQName("x:xf"), "x:xf", 0));
+            builder.AddConstraint(new IndexReferenceConstraint(builder.CreateQName("x:vm"), "/WorkbookPart/CellMetadataPart", builder.CreateQName("x:valueMetadata"), builder.CreateQName("x:bk"), "x:bk", 1));
         }
 
         /// <inheritdoc/>
@@ -31513,7 +31513,7 @@ namespace OfficeOpenXml.Spreadsheet
                 new ElementParticle(OfficeOpenXml.Spreadsheet.Xstring.ElementType, 0, 1)
             };
             builder.AddConstraint(new AttributeValueSetConstraint(builder.CreateQName("x:t"), false, new string[] { "s" }));
-            builder.AddConstraint(new IndexReferenceConstraint(builder.CreateQName("x:vm"), "/WorkbookPart/CellMetadataPart", null, builder.CreateQName("x:valueMetadata"), "x:valueMetadata", 0));
+            builder.AddConstraint(new IndexReferenceConstraint(builder.CreateQName("x:vm"), "/WorkbookPart/CellMetadataPart", builder.CreateQName("x:valueMetadata"), builder.CreateQName("x:bk"), "x:bk", 1));
         }
 
         /// <summary>

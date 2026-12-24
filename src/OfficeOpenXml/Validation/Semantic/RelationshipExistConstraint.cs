@@ -3,7 +3,7 @@
 
 using OfficeOpenXml.Validation;
 
-internal class RelationshipExistConstraint : SemanticConstraint
+class RelationshipExistConstraint : SemanticConstraint
 {
     readonly OpenXmlQualifiedName _attribute;
 

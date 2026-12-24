@@ -4,14 +4,16 @@
 using System.Globalization;
 using System.IO.Packaging;
 
-internal sealed class PartUriHelper : IPartUriFeature
+sealed class PartUriHelper : IPartUriFeature
 {
     /// <summary>
     /// List of contentTypes that need to have a '1' appended to the name for the first item in the package.
     /// Section numbers in comments refer to the ISO/IEC 29500 standard.
     /// </summary>
-    static readonly HashSet<string> _numberedContentTypes = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
-    {
+    static readonly HashSet<string> _numberedContentTypes =
+    [
+        with(StringComparer.OrdinalIgnoreCase),
+
         // 11.3 WordprocessingML Parts
         "application/vnd.openxmlformats-officedocument.wordprocessingml.footer+xml",
         "application/vnd.openxmlformats-officedocument.wordprocessingml.header+xml",
@@ -60,10 +62,10 @@ internal sealed class PartUriHelper : IPartUriFeature
         "application/vnd.openxmlformats-officedocument.spreadsheetml.printerSettings",
         "application/vnd.openxmlformats-officedocument.wordprocessingml.printerSettings",
         "application/vnd.openxmlformats-officedocument.presentationml.printerSettings",
-    };
+    ];
 
     readonly Dictionary<string, int> _sequenceNumbers = new Dictionary<string, int>(20, StringComparer.Ordinal);
-    readonly Dictionary<Uri, int> _reservedUri = new Dictionary<Uri, int>();
+    readonly Dictionary<Uri, int> _reservedUri = [];
 
     public void ReserveUri(string contentType, Uri partUri)
     {

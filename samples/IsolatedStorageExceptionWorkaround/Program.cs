@@ -20,7 +20,7 @@ using OfficeOpenXml.Spreadsheet;
 /// your own app-domain to do the process. However, keep in mind, that if an object does not inherit from <see cref="MarshalByRefObject"/>
 /// it may be costly to copy to the new app domain.
 /// </summary>
-internal class Program
+class Program
 {
     static void Main()
     {

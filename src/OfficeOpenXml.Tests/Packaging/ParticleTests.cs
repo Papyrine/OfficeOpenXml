@@ -160,7 +160,7 @@ namespace OfficeOpenXml.Packaging.Tests
             {
                 foreach (var type in elements)
                 {
-                    var constructor = type.GetConstructor(Array.Empty<Type>());
+                    var constructor = type.GetConstructor([]);
 
                     if (constructor is not null)
                     {
@@ -222,7 +222,7 @@ namespace OfficeOpenXml.Packaging.Tests
 
         class VersionCollection<T> : IEnumerable<KeyValuePair<FileFormatVersions, T>>
         {
-            readonly List<KeyValuePair<FileFormatVersions, T>> _dic = new List<KeyValuePair<FileFormatVersions, T>>();
+            readonly List<KeyValuePair<FileFormatVersions, T>> _dic = [];
 
             public VersionCollection()
             {

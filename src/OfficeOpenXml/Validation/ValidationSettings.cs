@@ -6,7 +6,7 @@ using OfficeOpenXml;
 /// <summary>
 /// Settings for validation.
 /// </summary>
-internal class ValidationSettings
+class ValidationSettings
 {
     const int _defaultMaxNumberOfErrorsReturned = 1000;
 

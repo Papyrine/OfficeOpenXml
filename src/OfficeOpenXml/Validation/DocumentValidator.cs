@@ -10,7 +10,7 @@ using OfficeOpenXml.Validation;
 /// <summary>
 /// DocumentValidator - defines a base class for document validator.
 /// </summary>
-internal sealed class DocumentValidator
+sealed class DocumentValidator
 {
     readonly ValidationCache _cache;
 

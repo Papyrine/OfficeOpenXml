@@ -7,7 +7,7 @@ using OfficeOpenXml.Validation;
 /// <summary>
 /// Validate an OpenXmlElement based on the schema.
 /// </summary>
-internal class SchemaTypeValidator
+class SchemaTypeValidator
 {
     /// <summary>
     /// Only validation whether the children elements are valid according to this type's constraint defined in schema.

@@ -3,7 +3,7 @@
 
 using OfficeOpenXml.Features;
 
-internal sealed class ParagraphIdCollectionFeature : IParagraphIdCollectionFeature
+sealed class ParagraphIdCollectionFeature : IParagraphIdCollectionFeature
 {
     internal static readonly StringComparer Comparer = StringComparer.OrdinalIgnoreCase;
 

@@ -95,7 +95,7 @@ namespace OfficeOpenXml
                 }
                 else
                 {
-                    return Enumerable.Empty<KeyValuePair<string, string>>();
+                    return [];
                 }
             }
         }

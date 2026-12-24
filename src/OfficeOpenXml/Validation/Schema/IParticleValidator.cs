@@ -4,7 +4,7 @@
 /// <summary>
 /// Defines methods to validate particles.
 /// </summary>
-internal interface IParticleValidator
+interface IParticleValidator
 {
     /// <summary>
     /// Try match the particle once.

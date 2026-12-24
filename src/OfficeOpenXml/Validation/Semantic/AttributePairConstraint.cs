@@ -6,7 +6,7 @@ using OfficeOpenXml.Validation;
 /// <summary>
 /// Two attributes of one element must appear as a pair.
 /// </summary>
-internal class AttributePairConstraint : SemanticConstraint
+class AttributePairConstraint : SemanticConstraint
 {
     readonly string _attribute1LocalName;
     readonly string _attribute1Namespace;

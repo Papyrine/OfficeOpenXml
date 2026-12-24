@@ -8,20 +8,19 @@ using OfficeOpenXml.Packaging;
 using OfficeOpenXml.Wordprocessing;
 using Task = OfficeOpenXml.Office2021.DocumentTasks.Task;
 
-internal class Program
+class Program
 {
     static void Main(string[] args)
     {
         if (args.Length < 1)
         {
             Common.ExampleUtilities.ShowHelp(
-            new string[]
-            {
+            [
                 "DocumentTaskSample: ",
                 "Usage: DocumentTaskSample <filename>",
                 "Where: <filename> is the file in which to add a document task.",
                 string.Empty,
-            });
+            ]);
         }
         else if (Common.ExampleUtilities.CheckIfFilesExist(args))
         {

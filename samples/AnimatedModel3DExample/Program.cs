@@ -4,21 +4,20 @@ using OfficeOpenXml;
 using OfficeOpenXml.Packaging;
 using OfficeOpenXml.Presentation;
 
-internal class Program
+class Program
 {
     static void Main(string[] args)
     {
         if (args.Length < 3)
         {
             Common.ExampleUtilities.ShowHelp(
-           new string[]
-           {
+           [
                 "AnimatedModel3DExample: ",
                 "Usage: AnimatedModel3DExample <OOXML> <png> <glb>",
                 "Where <OOXML> is the file to add the animated model 3d to",
                 "and <png> is the .png file with the image for the Animated Model 3D",
                 "Where <glb> is the .glb file for the animated model 3d",
-           });
+           ]);
         }
         else if (Common.ExampleUtilities.CheckIfFilesExist(args))
         {
@@ -107,11 +106,10 @@ internal class Program
                 var aExtension = new OfficeOpenXml.Drawing.Extension();
 
                 aExtension.SetAttributes(
-                    new OpenXmlAttribute[]
-                    {
+                    [
                         new OpenXmlAttribute("cx", string.Empty, "4158691"),
                         new OpenXmlAttribute("cy", string.Empty, "3460830"),
-                    });
+                    ]);
 
                 // Create a clone of a:ext for am3d:spPr
                 var aExtension2 = (OfficeOpenXml.Drawing.Extension)aExtension.Clone();

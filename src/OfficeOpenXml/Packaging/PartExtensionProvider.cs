@@ -7,7 +7,7 @@ using OfficeOpenXml.Features;
 /// <summary>
 /// Defines a provider which maintains a dictionary where the key is the content type and the value is a part extension.
 /// </summary>
-internal sealed class PartExtensionProvider : Dictionary<string, string>, IPartExtensionFeature
+sealed class PartExtensionProvider : Dictionary<string, string>, IPartExtensionFeature
 {
     /// <summary>
     /// Initializes a new instance of the <see cref="PartExtensionProvider"/> class that is empty.

@@ -3,7 +3,7 @@
 
 using OfficeOpenXml.Validation;
 
-internal sealed class EnumValidator : VersionedValidator
+sealed class EnumValidator : VersionedValidator
 {
     public static IValidator Instance { get; } = new EnumValidator();
 

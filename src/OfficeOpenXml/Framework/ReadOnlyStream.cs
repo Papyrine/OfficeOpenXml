@@ -1,7 +1,7 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-internal sealed class ReadOnlyStream : DelegatingStream
+sealed class ReadOnlyStream : DelegatingStream
 {
     public ReadOnlyStream(Stream innerStream)
         : base(innerStream)

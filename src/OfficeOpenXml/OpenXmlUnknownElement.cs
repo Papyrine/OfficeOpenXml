@@ -221,7 +221,7 @@ namespace OfficeOpenXml
                         case XmlNodeType.Text:
                         case XmlNodeType.CDATA:
                         case XmlNodeType.SignificantWhitespace:
-                            _text = miscNode.OuterXml; // is this OK?
+                            _text = miscNode.LoadedValue;
                             RemoveChild(miscNode);
                             break;
 

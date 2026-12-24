@@ -29,6 +29,13 @@ These are all still in upstream:
 - Reloading a package failed on .NET Framework after parts had been removed from it, because a dictionary was changed while it was being read. The fix is in `PackageFeatureBase`.
 - `Sem_AttributeMutualExclusive` errors contained the name of an internal class where the attribute names should be. The fix is in `AttributeMutualExclusive`.
 - `HexBinaryValue.TryGetBytes` and `TryWriteBytes` accepted text with a space in it, which isn't valid hexadecimal. They now return false.
+- Text next to child elements was written without escaping it, so `&` and `<` gave invalid XML. In elements the library doesn't know, CDATA text was read with its `<![CDATA[` and `]]>`. The fixes are in `OpenXmlMiscNode` and `OpenXmlUnknownElement`.
+- References by index, such as the `BorderId` of a cell format, were compared with the number of all elements in the part, so many that were out of range weren't reported. They now report `Sem_MissingIndexedElement`. The fix is in `IndexReferenceConstraint`.
+- Four of those rules, for the value metadata of cells and for cells in the revision log, counted the wrong elements. They are corrected in the generator, in `SchematronCorrections`.
+- Range checks and comparisons of attributes ignored numbers with a minus sign or an exponent, so a chart margin of -1 wasn't reported. The fix is in `SemanticConstraint`.
+- Two errors about the length of a value didn't say which attribute or element they were about. The fix is in `StringValidator`.
+
+Because of these, a document can get validation errors here that upstream doesn't report.
 
 ## Performance
 
@@ -72,27 +79,27 @@ Release build sizes in KB, built with the same settings and without debugging sy
 
 | Assembly | net472 | net10.0 |
 |---|--:|--:|
-| **This fork: OfficeOpenXml** | **8,706** | **8,582** |
+| **This fork: OfficeOpenXml** | **7,893** | **7,893** |
 | Upstream: all four | 8,698 | 8,577 |
 | DocumentFormat.OpenXml | 7,894 | 7,786 |
 | DocumentFormat.OpenXml.Framework | 455 | 455 |
 | DocumentFormat.OpenXml.Features | 27 | 21 |
 | DocumentFormat.OpenXml.Linq | 322 | 316 |
 
-The assembly in the package also contains its symbols, which makes it 11,259 KB on net472 and 11,118 KB on net10.0. Apps published with native AOT don't include them.
+The assembly in the package also contains its symbols, which makes it 10,433 KB on net472 and 10,428 KB on net10.0. Apps published with native AOT don't include them.
 
-Before moving to Polyfill and renaming the namespaces, this fork's assembly was 8,481 KB on both frameworks. Polyfill compiles all of its APIs into the assembly, whether or not they are used.
+[Squash](https://github.com/SimonCropp/Squash) makes it smaller, by trimming internal code that nothing uses, such as most of Polyfill. Without it, the assembly would be 8,712 KB on net472 and 8,589 KB on net10.0.
 
-An app that only used upstream's main package, which brings in Framework, gets about 360 KB more on net472 and 340 KB more on net10.0.
+It is also smaller than upstream's main package with Framework, which that package brings in: by 456 KB on net472 and 348 KB on net10.0.
 
 ## Source and build
 
 These don't affect the package, but matter when merging from upstream:
 
-- Upstream's four library projects are combined in `src/OfficeOpenXml`. Test projects are in `src` instead of `test`, and so is the solution.
-- Nearly every library file differs, because of the namespaces and the [ProjectDefaults](https://github.com/SimonCropp/ProjectDefaults) code style, so expect merge conflicts. The style leaves out `private`, and any `using` that isn't needed.
+- Upstream's four library projects are combined in `src/OfficeOpenXml`. The test projects from `test`, the generator projects from `gen` and the solution are in `src` too.
+- Nearly every library file differs, because of the namespaces and the [ProjectDefaults](https://github.com/SimonCropp/ProjectDefaults) code style, so expect merge conflicts. The style leaves out `private` and `internal` where they are the default, and any `using` that isn't needed. It uses collection expressions, such as `[1, 2]`.
 - Internal types aren't in a namespace. Two were renamed because their names were then used twice: the `ElementState` struct is `ElementMetadataState`, and the validation `OpenXmlElementExtensionMethods` is `OpenXmlElementMCExtensionMethods`.
-- `data/` is the same as upstream's, so it still has their namespaces. The generator changes them as it reads the files.
+- `data/` is the same as upstream's, so it still has their namespaces. The generator changes them as it reads the files, and corrects the wrong rules.
 - Upstream's own versions of newer .NET APIs, in `src/common`, are replaced by Polyfill.
 - Tests use TUnit instead of xunit, so upstream's new tests need converting. Many of them compare with [Verify](https://github.com/VerifyTests/Verify) snapshots.
 - Building needs the .NET 11 SDK.

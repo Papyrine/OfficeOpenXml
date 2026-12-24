@@ -3,7 +3,7 @@
 
 using OfficeOpenXml;
 
-internal class MiscAttrContainer
+class MiscAttrContainer
 {
     internal List<OpenXmlAttribute>? ExtendedAttributesField { get; set; }
 

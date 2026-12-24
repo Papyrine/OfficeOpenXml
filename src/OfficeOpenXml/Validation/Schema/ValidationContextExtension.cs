@@ -5,7 +5,7 @@ using System.Globalization;
 using OfficeOpenXml;
 using OfficeOpenXml.Validation;
 
-internal static class ValidationContextExtension
+static class ValidationContextExtension
 {
     // helper methods to compose a  ValidationErrorInfo for schema validation error.
     internal static ValidationErrorInfo ComposeSchemaValidationError(

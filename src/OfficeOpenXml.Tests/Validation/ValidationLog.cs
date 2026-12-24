@@ -8,7 +8,7 @@ using OfficeOpenXml.Validation;
 /// <summary>
 /// Records what was validated and every error that was reported, so that a test with many steps can be compared with one snapshot.
 /// </summary>
-internal sealed class ValidationLog
+sealed class ValidationLog
 {
     static readonly Regex _namespaceDeclaration = new(" xmlns(:\\w+)?=\"[^\"]*\"");
 

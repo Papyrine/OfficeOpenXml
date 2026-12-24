@@ -1,7 +1,7 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-internal class AnnotationsFeature
+class AnnotationsFeature
 {
     // implement annotations mechanism like XObject in LINQ to XML
     // Annotations will not be cloned when calling .Clone() and .CloneNode(bool)

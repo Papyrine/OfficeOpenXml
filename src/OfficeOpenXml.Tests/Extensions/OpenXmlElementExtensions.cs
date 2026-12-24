@@ -146,7 +146,7 @@ namespace OfficeOpenXml.Tests
             }
             else
             {
-                mc.Ignorable = string.Join(" ", new string[] { mc.Ignorable, prefix });
+                mc.Ignorable = string.Join(" ", [mc.Ignorable, prefix]);
             }
 
             element.MCAttributes = mc;
@@ -166,7 +166,7 @@ namespace OfficeOpenXml.Tests
             }
             else
             {
-                mc.MustUnderstand = string.Join(" ", new string[] { mc.MustUnderstand, prefix });
+                mc.MustUnderstand = string.Join(" ", [mc.MustUnderstand, prefix]);
             }
 
             element.MCAttributes = mc;
@@ -186,7 +186,7 @@ namespace OfficeOpenXml.Tests
             }
             else
             {
-                mc.PreserveAttributes = string.Join(" ", new string[] { mc.PreserveAttributes, qualified });
+                mc.PreserveAttributes = string.Join(" ", [mc.PreserveAttributes, qualified]);
             }
 
             element.MCAttributes = mc;
@@ -206,7 +206,7 @@ namespace OfficeOpenXml.Tests
             }
             else
             {
-                mc.PreserveElements = string.Join(" ", new string[] { mc.PreserveElements, qualified });
+                mc.PreserveElements = string.Join(" ", [mc.PreserveElements, qualified]);
             }
 
             element.MCAttributes = mc;
@@ -226,7 +226,7 @@ namespace OfficeOpenXml.Tests
             }
             else
             {
-                mc.ProcessContent = string.Join(" ", new string[] { mc.ProcessContent, qualified });
+                mc.ProcessContent = string.Join(" ", [mc.ProcessContent, qualified]);
             }
 
             element.MCAttributes = mc;
@@ -243,7 +243,7 @@ namespace OfficeOpenXml.Tests
             }
             else
             {
-                choice.Requires = string.Join(" ", new string[] { choice.Requires, prefix });
+                choice.Requires = string.Join(" ", [choice.Requires, prefix]);
             }
 
             return choice;

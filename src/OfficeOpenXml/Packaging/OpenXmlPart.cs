@@ -209,7 +209,7 @@ namespace OfficeOpenXml.Packaging
         {
             ThrowIfObjectDisposed();
 
-            Dictionary<OpenXmlPart, bool> liveParts = new();
+            Dictionary<OpenXmlPart, bool> liveParts = [];
 
             OpenXmlPackage.FindAllReachableParts(liveParts);
 

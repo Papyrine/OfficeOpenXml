@@ -1,7 +1,7 @@
 ﻿/// <summary>
 /// For callbacks that must be synchronous, such as event handlers. TUnit's assertions only run when awaited.
 /// </summary>
-internal static class SyncAssert
+static class SyncAssert
 {
     public static void True(bool condition, string message)
     {

@@ -3,7 +3,7 @@
 
 using System.Xml;
 
-internal class XmlLineInfo : IXmlLineInfo
+class XmlLineInfo : IXmlLineInfo
 {
     public static IXmlLineInfo Empty { get; } = new XmlLineInfo();
 

@@ -3,7 +3,7 @@
 
 using System.Xml;
 
-internal class XmlDOMTextWriter : XmlWriter
+class XmlDOMTextWriter : XmlWriter
 {
     readonly XmlWriter _writer;
 

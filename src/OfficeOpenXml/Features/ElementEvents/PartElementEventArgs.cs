@@ -4,7 +4,7 @@
 using OfficeOpenXml;
 using OfficeOpenXml.Packaging;
 
-internal readonly struct PartElementEventArgs
+readonly struct PartElementEventArgs
 {
     public PartElementEventArgs(OpenXmlPart part, OpenXmlElement element, OpenXmlElement? parent)
     {

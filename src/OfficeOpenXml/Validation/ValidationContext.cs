@@ -4,7 +4,7 @@
 using OfficeOpenXml;
 using OfficeOpenXml.Validation;
 
-internal class ValidationContext
+class ValidationContext
 {
     readonly CancellationToken _token;
 
@@ -19,7 +19,7 @@ internal class ValidationContext
 
         Cache = cache ?? throw new ArgumentNullException(nameof(cache));
         Settings = settings ?? throw new ArgumentNullException(nameof(settings));
-        Errors = new List<ValidationErrorInfo>();
+        Errors = [];
         McContext = new MCContext(resolver, false);
 
         Stack = new ValidationStack();

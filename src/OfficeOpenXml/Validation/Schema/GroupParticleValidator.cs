@@ -6,7 +6,7 @@ using OfficeOpenXml;
 /// <summary>
 /// Group particle validator.
 /// </summary>
-internal class GroupParticleValidator : CompositeParticleValidator
+class GroupParticleValidator : CompositeParticleValidator
 {
     /// <summary>
     /// Initializes a new instance of the ChoiceParticleValidator.

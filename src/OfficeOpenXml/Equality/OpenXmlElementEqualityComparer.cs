@@ -4,7 +4,7 @@
 using System.Diagnostics.CodeAnalysis;
 using OfficeOpenXml;
 
-internal sealed class OpenXmlElementEqualityComparer : IEqualityComparer<OpenXmlElement>
+sealed class OpenXmlElementEqualityComparer : IEqualityComparer<OpenXmlElement>
 {
     /// <summary>
     /// Gets the options regulating how equality is defined.

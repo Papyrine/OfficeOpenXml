@@ -3,7 +3,7 @@
 
 using System.Xml;
 
-internal class NameProviderValidator : IValidator, INameProvider
+class NameProviderValidator : IValidator, INameProvider
 {
     readonly IValidator _other;
 

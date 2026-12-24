@@ -7,7 +7,7 @@ using OfficeOpenXml.Packaging;
 /// <summary>
 /// A delegate for initializing a package.
 /// </summary>
-internal delegate void PackageDelegate<TPackage>(TPackage package);
+delegate void PackageDelegate<TPackage>(TPackage package);
 
 /// <summary>
 /// Defines a builder to create an initialization pipeline for a <typeparamref name="TPackage"/>.
@@ -15,7 +15,7 @@ internal delegate void PackageDelegate<TPackage>(TPackage package);
 /// <typeparam name="TPackage">Type of the <see cref="OpenXmlPackage"/>.</typeparam>
 [Experimental(ExperimentalApis.PackageBuilder, UrlFormat = ExperimentalApis.UrlFormat)]
 [Obsolete(ExperimentalApis.Message, DiagnosticId = ExperimentalApis.PackageBuilder, UrlFormat = ExperimentalApis.UrlFormat)]
-internal interface IPackageBuilder<TPackage>
+interface IPackageBuilder<TPackage>
     where TPackage : OpenXmlPackage
 {
     /// <summary>

@@ -3,7 +3,7 @@
 
 using OfficeOpenXml.Features;
 
-internal sealed class ParagraphIdGeneratorFeature : IParagraphIdGeneratorFeature
+sealed class ParagraphIdGeneratorFeature : IParagraphIdGeneratorFeature
 {
     readonly IFeatureCollection _features;
     readonly IRandomNumberGeneratorFeature _randomNumber;

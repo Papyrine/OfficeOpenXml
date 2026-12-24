@@ -6,7 +6,7 @@ using OfficeOpenXml;
 /// <summary>
 /// Choice particle validator.
 /// </summary>
-internal class ChoiceParticleValidator : CompositeParticleValidator
+class ChoiceParticleValidator : CompositeParticleValidator
 {
     /// <summary>
     /// Initializes a new instance of the ChoiceParticleValidator.

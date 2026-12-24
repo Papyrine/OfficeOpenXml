@@ -34,7 +34,7 @@ Office2007: <w:NcName value="aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
   Valid
 Office2007: <w:NcName value="aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" />
   Schema Sch_AttributeValueDataTypeDetailed
-     The actual length according to data type 'NCName' is greater than the MaxLength value. The length must be smaller than or equal to 255.
+    The attribute 'value' has invalid value 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'. The actual length according to data type 'NCName' is greater than the MaxLength value. The length must be smaller than or equal to 255.
     Node: /w:NcName[1]
 Office2007: <w:QName value="a:b" />
   Valid
@@ -74,7 +74,7 @@ Office2007: <w:Length value="abc" />
     Node: /w:Length[1]
 Office2007: <w:Length value="" />
   Schema Sch_AttributeValueDataTypeDetailed
-     The attribute value cannot be empty.
+    The attribute 'value' has invalid value ''. The attribute value cannot be empty.
     Node: /w:Length[1]
 Office2007: <w:MinAndMaxLength value="ab" />
   Valid

@@ -48,6 +48,8 @@
   <ItemGroup>
     <PackageReference Include="Polyfill" PrivateAssets="all" />
     <PackageReference Include="ProjectDefaults" PrivateAssets="all" />
+    <PackageReference Include="Squash" PrivateAssets="all" />
+    <Squash_RootDescriptor Include="Squash.xml" />
   </ItemGroup>
 
   <ItemGroup Condition="!$(IsFramework)">

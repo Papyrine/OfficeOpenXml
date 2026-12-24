@@ -3,7 +3,7 @@
 
 using System.Xml;
 
-internal interface INameProvider
+interface INameProvider
 {
     XmlQualifiedName? QName { get; }
 }

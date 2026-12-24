@@ -7,7 +7,7 @@ using OfficeOpenXml;
 using OfficeOpenXml.Features;
 using OfficeOpenXml.Packaging;
 
-internal sealed class PartRelationshipsFeature :
+sealed class PartRelationshipsFeature :
     IPartRelationshipsFeature,
     IReferenceRelationshipsFeature
 {
@@ -124,8 +124,8 @@ internal sealed class PartRelationshipsFeature :
         var sourcePart = _owner as OpenXmlPart;
         var partLookup = LoadedParts;
 
-        _referenceRelationships = new(StringComparer.Ordinal);
-        _parts = new(StringComparer.Ordinal);
+        _referenceRelationships = [with(StringComparer.Ordinal)];
+        _parts = [with(StringComparer.Ordinal)];
 
         var relationships = sourcePart?.Relationships ?? openXmlPackage.Relationships;
 

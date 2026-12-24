@@ -18,12 +18,12 @@ namespace RichData
         {
             if (args.Length < 1)
             {
-                Common.ExampleUtilities.ShowHelp(new string[]
-                {
+                Common.ExampleUtilities.ShowHelp(
+                [
                     "RichData: ",
                     "Usage: RichData <filename>",
                     "Where: <filename> is the .xlsx file in which to add rich data.",
-                });
+                ]);
             }
             else if (Common.ExampleUtilities.CheckIfFilesExist(args))
             {

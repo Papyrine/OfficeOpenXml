@@ -1,6 +1,7 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
+using System.Text;
 using System.Xml;
 using static System.FormattableString;
 
@@ -17,6 +18,8 @@ namespace OfficeOpenXml
         const string StrNonSignificantWhitespaceName = "#whitespace";
         const string StrSignificantWhitespaceName = "#significant-whitespace";
         const string StrXmlDeclaration = "xml-declaration";
+
+        static readonly char[] _charactersToEscape = ['&', '<', '>', '\r'];
 
         /// <summary>
         /// Initializes a new instance of the OpenXmlMiscNode class using the
@@ -216,6 +219,8 @@ namespace OfficeOpenXml
         /// <remarks>The XmlReader not be moved.</remarks>
         internal void LoadOuterXml(System.Xml.XmlReader xmlReader)
         {
+            LoadedValue = xmlReader.Value;
+
             switch (xmlReader.NodeType)
             {
                 case XmlNodeType.None:
@@ -237,7 +242,7 @@ namespace OfficeOpenXml
                     break;
 
                 case XmlNodeType.Text:
-                    RawOuterXml = xmlReader.Value;
+                    RawOuterXml = Escape(xmlReader.Value);
                     break;
 
                 case XmlNodeType.CDATA:
@@ -245,7 +250,7 @@ namespace OfficeOpenXml
                     break;
 
                 case XmlNodeType.SignificantWhitespace:
-                    RawOuterXml = xmlReader.Value;
+                    RawOuterXml = Escape(xmlReader.Value);
                     break;
 
                 case XmlNodeType.Whitespace:
@@ -291,10 +296,26 @@ namespace OfficeOpenXml
             xmlReader.Read();
         }
 
+        /// <summary>
+        /// Gets the text that was loaded, where <see cref="OpenXmlElement.OuterXml"/> has its markup.
+        /// </summary>
+        internal string LoadedValue { get; private set; } = string.Empty;
+
+        // A carriage return would be read back as a line feed
+        static string Escape(string text) =>
+            text.IndexOfAny(_charactersToEscape) < 0
+                ? text
+                : new StringBuilder(text)
+                    .Replace("&", "&amp;")
+                    .Replace("<", "&lt;")
+                    .Replace(">", "&gt;")
+                    .Replace("\r", "&#xD;")
+                    .ToString();
+
         internal static OpenXmlMiscNode CreateFromText(string text)
             => new OpenXmlMiscNode(XmlNodeType.Text)
             {
-                RawOuterXml = text,
+                RawOuterXml = Escape(text),
             };
 
         internal static OpenXmlMiscNode CreateFromCdata(string value)
@@ -306,7 +327,7 @@ namespace OfficeOpenXml
         internal static OpenXmlMiscNode CreateFromSignificantWhitespace(string whitespace)
             => new OpenXmlMiscNode(XmlNodeType.SignificantWhitespace)
             {
-                RawOuterXml = whitespace,
+                RawOuterXml = Escape(whitespace),
             };
     }
 }

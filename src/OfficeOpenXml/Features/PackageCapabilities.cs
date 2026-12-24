@@ -5,7 +5,7 @@
 /// Values to query the capabilities of a package.
 /// </summary>
 [Flags]
-internal enum PackageCapabilities
+enum PackageCapabilities
 {
     /// <summary>
     /// No capabilities

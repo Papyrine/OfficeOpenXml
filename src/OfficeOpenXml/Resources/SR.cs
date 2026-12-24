@@ -3,7 +3,7 @@
 
 using System.Globalization;
 
-internal static class SR
+static class SR
 {
     public static string Format(string str, params object?[] args) => string.Format(CultureInfo.CurrentCulture, str, args);
 

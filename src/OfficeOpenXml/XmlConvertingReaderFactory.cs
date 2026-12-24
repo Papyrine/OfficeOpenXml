@@ -6,7 +6,7 @@ using System.Xml;
 /// <summary>
 /// Defines the XmlConvertingReaderFactory.
 /// </summary>
-internal static class XmlConvertingReaderFactory
+static class XmlConvertingReaderFactory
 {
     // When the strictRelationshipFound flag is 'true', the XmlConvertingReader tries to search the incoming xml stream for any Strict namespace
     // that can be translated to Transitional. When the flag is 'false', the reader skips searching.

@@ -3,7 +3,7 @@
 
 using OfficeOpenXml;
 
-internal class CompiledParticle : IComparer<OpenXmlElement>
+class CompiledParticle : IComparer<OpenXmlElement>
 {
     readonly Lazy<LookupItem[]> _lookup;
 

@@ -7,14 +7,14 @@ using OfficeOpenXml.Features;
 [DebuggerDisplay("Count = {GetCount()}")]
 [DebuggerTypeProxy(typeof(FeatureCollectionDebugView))]
 [DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.Interfaces)]
-internal abstract class FeatureCollectionBase : IFeatureCollection
+abstract class FeatureCollectionBase : IFeatureCollection
 {
-    static readonly HashSet<Type> Ignored = new HashSet<Type>(new[]
-    {
+    static readonly HashSet<Type> Ignored =
+    [
         typeof(IFeatureCollection),
         typeof(IEnumerable),
         typeof(IEnumerable<KeyValuePair<Type, object>>),
-    });
+    ];
 
     FeatureContainer _container;
 
@@ -49,7 +49,7 @@ internal abstract class FeatureCollectionBase : IFeatureCollection
 
     protected virtual object? GetKnown(Type key) => null;
 
-    protected virtual IEnumerable<Type> KnownTypes => Enumerable.Empty<Type>();
+    protected virtual IEnumerable<Type> KnownTypes => [];
 
     public bool IsReadOnly => false;
 

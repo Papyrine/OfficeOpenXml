@@ -5,9 +5,9 @@ using OfficeOpenXml;
 using OfficeOpenXml.Features;
 using OfficeOpenXml.Packaging;
 
-internal sealed class ElementEventFeature : IDisposable, IElementEventFeature
+sealed class ElementEventFeature : IDisposable, IElementEventFeature
 {
-    readonly Dictionary<OpenXmlPart, ElementContextHolder> _rootElements = new();
+    readonly Dictionary<OpenXmlPart, ElementContextHolder> _rootElements = [];
     readonly IPartRootEventsFeature _rootEvents;
 
     public ElementEventFeature(IPartRootEventsFeature rootEvents)

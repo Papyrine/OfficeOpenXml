@@ -26,6 +26,6 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Gets the collection of TableRow elements.
         /// </summary>
-        public IEnumerable<TableRow> TableRows => Elements<TableRow>()?.OfType<TableRow>() ?? Enumerable.Empty<TableRow>();
+        public IEnumerable<TableRow> TableRows => Elements<TableRow>()?.OfType<TableRow>() ?? [];
     }
 }

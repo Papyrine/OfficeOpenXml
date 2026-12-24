@@ -5,6 +5,6 @@
 
 using OfficeOpenXml;
 
-internal class TestOpenXmlCompositeElement : OpenXmlCompositeElement
+class TestOpenXmlCompositeElement : OpenXmlCompositeElement
 {
 }

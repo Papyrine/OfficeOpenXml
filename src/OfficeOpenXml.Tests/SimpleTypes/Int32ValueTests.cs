@@ -8,7 +8,7 @@ namespace OfficeOpenXml.Tests.SimpleTypes
     {
         protected override OpenXmlComparableSimpleValue<int> Create(int input) => new Int32Value(input);
 
-        protected override int[] Values => new int[] { int.MinValue, int.MinValue + 1, int.MaxValue - 1, int.MaxValue };
+        protected override int[] Values => [int.MinValue, int.MinValue + 1, int.MaxValue - 1, int.MaxValue];
 
         public Int32ValueTests()
         {

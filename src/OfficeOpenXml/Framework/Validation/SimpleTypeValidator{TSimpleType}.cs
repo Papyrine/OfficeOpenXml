@@ -4,7 +4,7 @@
 using System.Diagnostics.CodeAnalysis;
 using OfficeOpenXml;
 
-internal class SimpleTypeValidator<TSimpleType> : IValidator
+class SimpleTypeValidator<TSimpleType> : IValidator
     where TSimpleType : OpenXmlSimpleType, new()
 {
     readonly IValidator _other;

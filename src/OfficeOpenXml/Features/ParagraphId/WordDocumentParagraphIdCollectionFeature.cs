@@ -5,9 +5,9 @@ using OfficeOpenXml;
 using OfficeOpenXml.Features;
 using OfficeOpenXml.Packaging;
 
-internal sealed class WordDocumentParagraphIdCollectionFeature : IParagraphIdCollectionFeature, IDisposable
+sealed class WordDocumentParagraphIdCollectionFeature : IParagraphIdCollectionFeature, IDisposable
 {
-    readonly Dictionary<OpenXmlPart, HashSet<string>> _parts = new();
+    readonly Dictionary<OpenXmlPart, HashSet<string>> _parts = [];
     readonly WordprocessingDocument _doc;
     readonly ParagraphIdOptions _options;
     readonly IPartEventsFeature _partEvents;
@@ -159,7 +159,7 @@ internal sealed class WordDocumentParagraphIdCollectionFeature : IParagraphIdCol
     {
         if (!_parts.TryGetValue(part, out var set))
         {
-            set = new(ParagraphIdCollectionFeature.Comparer);
+            set = [with(ParagraphIdCollectionFeature.Comparer)];
             _parts[part] = set;
         }
 

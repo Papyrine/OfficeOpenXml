@@ -10,7 +10,7 @@ using OfficeOpenXml.Packaging;
 /// </summary>
 [Experimental(ExperimentalApis.PackageBuilder, UrlFormat = ExperimentalApis.UrlFormat)]
 [Obsolete(ExperimentalApis.Message, DiagnosticId = ExperimentalApis.PackageBuilder, UrlFormat = ExperimentalApis.UrlFormat)]
-internal static class TemplateBuilderExtensions
+static class TemplateBuilderExtensions
 {
     public static IPackageFactory<TPackage> WithTemplate<TPackage, TType>(this IPackageFactory<TPackage> packageFactory, string path, TType type)
         where TPackage : OpenXmlPackage

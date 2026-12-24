@@ -3,9 +3,9 @@
 
 using OfficeOpenXml;
 
-internal class ValidatorBuilder
+class ValidatorBuilder
 {
-    readonly List<IValidator> _validators = new List<IValidator>();
+    readonly List<IValidator> _validators = [];
 
     public void AddValidator(IValidator validator)
     {

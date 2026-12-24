@@ -3,7 +3,7 @@
 
 using OfficeOpenXml.Packaging;
 
-internal interface IPackageFactoryFeature<TPackage>
+interface IPackageFactoryFeature<TPackage>
     where TPackage : OpenXmlPackage
 {
     IPackageBuilder<TPackage> Create();

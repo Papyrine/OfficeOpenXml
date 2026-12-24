@@ -3,7 +3,7 @@
 
 using OfficeOpenXml.Packaging;
 
-internal abstract class DelegatingPackagePart : IPackagePart
+abstract class DelegatingPackagePart : IPackagePart
 {
     protected DelegatingPackagePart(IPackage package, IPackagePart part)
     {

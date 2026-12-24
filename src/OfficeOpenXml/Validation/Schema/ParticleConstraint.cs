@@ -11,7 +11,7 @@ using OfficeOpenXml;
 /// A constraint data item for complex type.
 /// The ParticleType, MinOccurs, MaxOccurs means the constraint of this particle in the parent.
 /// </summary>
-internal abstract class ParticleConstraint
+abstract class ParticleConstraint
 {
     /// <summary>
     /// Initializes a new instance of the ParticleConstraint.

@@ -9,7 +9,7 @@ using OfficeOpenXml.Packaging;
 /// </summary>
 [Experimental(ExperimentalApis.PackageBuilder, UrlFormat = ExperimentalApis.UrlFormat)]
 [Obsolete(ExperimentalApis.Message, DiagnosticId = ExperimentalApis.PackageBuilder, UrlFormat = ExperimentalApis.UrlFormat)]
-internal interface IPackageInitializer
+interface IPackageInitializer
 {
     /// <summary>
     /// Initializes a package.

@@ -11,12 +11,12 @@ namespace AddNamedSheetView
         {
             if (args.Length < 1)
             {
-                Common.ExampleUtilities.ShowHelp(new string[]
-                {
+                Common.ExampleUtilities.ShowHelp(
+                [
                     "NamedSheetView: ",
                     "Usage: NamedSheetView <filename>",
                     "Where: <filename> is the .xlsx file in which to add a named sheet view.",
-                });
+                ]);
             }
             else if (Common.ExampleUtilities.CheckIfFilesExist(args))
             {

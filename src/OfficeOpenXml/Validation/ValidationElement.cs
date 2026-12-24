@@ -5,7 +5,7 @@ using OfficeOpenXml;
 using OfficeOpenXml.Packaging;
 using OfficeOpenXml.Validation;
 
-internal class ValidationElement
+class ValidationElement
 {
     public OpenXmlPackage? Package { get; internal set; }
 

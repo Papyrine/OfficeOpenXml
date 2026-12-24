@@ -8,7 +8,7 @@ namespace OfficeOpenXml.Tests.SimpleTypes
     {
         protected override OpenXmlComparableSimpleValue<DateTime> Create(DateTime input) => new DateTimeValue(input);
 
-        protected override DateTime[] Values => new DateTime[] { DateTime.MinValue, DateTime.MinValue.AddDays(1), DateTime.MaxValue.AddDays(-1), DateTime.MaxValue };
+        protected override DateTime[] Values => [DateTime.MinValue, DateTime.MinValue.AddDays(1), DateTime.MaxValue.AddDays(-1), DateTime.MaxValue];
 
         public DateTimeValueTests()
         {

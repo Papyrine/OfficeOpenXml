@@ -4,7 +4,7 @@
 using System.Xml;
 using OfficeOpenXml;
 
-internal interface IOpenXmlNamespaceResolver : IXmlNamespaceResolver
+interface IOpenXmlNamespaceResolver : IXmlNamespaceResolver
 {
     FileFormatVersions GetVersion(OpenXmlNamespace ns);
 

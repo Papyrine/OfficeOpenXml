@@ -1,0 +1,9 @@
+<!--
+  Keeps the internal types of this library, which have no namespace, because the tests use them.
+  Everything else that is internal comes from Polyfill, and Squash removes what isn't used.
+-->
+<linker>
+  <assembly fullname="OfficeOpenXml">
+    <namespace fullname="" />
+  </assembly>
+</linker>

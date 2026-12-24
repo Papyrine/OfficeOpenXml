@@ -3,7 +3,7 @@
 
 using OfficeOpenXml;
 
-internal readonly struct AttributeCollection : IEnumerable<AttributeCollection.AttributeEntry>
+readonly struct AttributeCollection : IEnumerable<AttributeCollection.AttributeEntry>
 {
     readonly OpenXmlSimpleType?[] _data;
     readonly ReadOnlyArray<AttributeMetadata> _attributes;

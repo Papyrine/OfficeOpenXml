@@ -270,7 +270,7 @@ namespace OfficeOpenXml
                 }
                 else
                 {
-                    return Enumerable.Empty<OpenXmlAttribute>();
+                    return [];
                 }
             }
         }
@@ -336,7 +336,7 @@ namespace OfficeOpenXml
                 MakeSureParsed();
                 if (NamespaceDeclField is null)
                 {
-                    return Enumerable.Empty<KeyValuePair<string, string>>();
+                    return [];
                 }
 
                 return NamespaceDeclField;
@@ -592,7 +592,7 @@ namespace OfficeOpenXml
                     }
                 }
 
-                ExtendedAttributesField ??= new List<OpenXmlAttribute>();
+                ExtendedAttributesField ??= [];
 
                 var attribute = new OpenXmlAttribute(openXmlAttribute.Prefix, openXmlAttribute.LocalName, openXmlAttribute.NamespaceUri, openXmlAttribute.Value);
                 ExtendedAttributesField.Add(attribute);
@@ -712,7 +712,7 @@ namespace OfficeOpenXml
             MakeSureParsed();
             if (NamespaceDeclField is null)
             {
-                NamespaceDeclField = new List<KeyValuePair<string, string>>();
+                NamespaceDeclField = [];
             }
             else
             {
@@ -1514,7 +1514,7 @@ namespace OfficeOpenXml
                         if (!attributeIsXmlnsDefination)
                         {
                             // do not add xmlns:x="...." as attribute
-                            ExtendedAttributesField ??= new List<OpenXmlAttribute>();
+                            ExtendedAttributesField ??= [];
 
                             ExtendedAttributesField.Add(new OpenXmlAttribute(xmlReader.Prefix, xmlReader.LocalName, xmlReader.NamespaceURI, xmlReader.Value));
                         }
@@ -1523,7 +1523,7 @@ namespace OfficeOpenXml
                             // don't add declaration for case like xmlns="global namespace uri"
                             if (!string.IsNullOrEmpty(xmlReader.Prefix))
                             {
-                                NamespaceDeclField ??= new List<KeyValuePair<string, string>>();
+                                NamespaceDeclField ??= [];
 
                                 NamespaceDeclField.Add(new KeyValuePair<string, string>(xmlReader.LocalName, xmlReader.Value));
                             }
@@ -1797,7 +1797,7 @@ namespace OfficeOpenXml
             {
                 if (container.ExtendedAttributesField is not null)
                 {
-                    ExtendedAttributesField = new List<OpenXmlAttribute>(container.ExtendedAttributesField);
+                    ExtendedAttributesField = [.. container.ExtendedAttributesField];
                 }
 
                 // Copy Attributes.
@@ -1821,7 +1821,7 @@ namespace OfficeOpenXml
 
             if (container.NamespaceDeclField is not null)
             {
-                NamespaceDeclField = new List<KeyValuePair<string, string>>(container.NamespaceDeclField);
+                NamespaceDeclField = [.. container.NamespaceDeclField];
             }
         }
 
@@ -2587,7 +2587,7 @@ namespace OfficeOpenXml
 
             public TFeature? Get<TFeature>() => (TFeature?)this[typeof(TFeature)];
 
-            public IEnumerator<KeyValuePair<Type, object>> GetEnumerator() => FeatureCollection.CreateEnumerator(this, new[] { typeof(AnnotationsFeature), typeof(IElementMetadata) }, default, GetPartFeatures(), Default);
+            public IEnumerator<KeyValuePair<Type, object>> GetEnumerator() => FeatureCollection.CreateEnumerator(this, [typeof(AnnotationsFeature), typeof(IElementMetadata)], default, GetPartFeatures(), Default);
 
             IEnumerator IEnumerable.GetEnumerator() => throw new NotImplementedException();
         }

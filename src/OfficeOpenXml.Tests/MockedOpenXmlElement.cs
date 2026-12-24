@@ -4,7 +4,7 @@
 using System.Xml;
 using OfficeOpenXml;
 
-internal class MockedOpenXmlElement : OpenXmlElement
+class MockedOpenXmlElement : OpenXmlElement
 {
     public override bool HasChildren => throw new NotImplementedException();
 

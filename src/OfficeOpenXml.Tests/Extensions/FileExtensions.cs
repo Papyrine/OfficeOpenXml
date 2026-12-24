@@ -7,25 +7,28 @@ namespace OfficeOpenXml.Tests
 {
     public static class FileExtensions
     {
-        static readonly HashSet<string> _wordprocessingExtension = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
-        {
+        static readonly HashSet<string> _wordprocessingExtension =
+        [
+            with(StringComparer.OrdinalIgnoreCase),
             ".docx",
             ".docm",
             ".dotx",
             ".dotm",
-        };
+        ];
 
-        static readonly HashSet<string> _spreadsheetExtension = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
-        {
+        static readonly HashSet<string> _spreadsheetExtension =
+        [
+            with(StringComparer.OrdinalIgnoreCase),
             ".xlam",
             ".xltm",
             ".xlsm",
             ".xltx",
             ".xlsx",
-        };
+        ];
 
-        static readonly HashSet<string> _presentationExtension = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
-        {
+        static readonly HashSet<string> _presentationExtension =
+        [
+            with(StringComparer.OrdinalIgnoreCase),
             ".ppam",
             ".pptm",
             ".ppsm",
@@ -33,7 +36,7 @@ namespace OfficeOpenXml.Tests
             ".pptx",
             ".ppsx",
             ".potx",
-        };
+        ];
 
         public static OpenXmlPackage Open(this IFile file, bool isEditable) => Open(file, isEditable, new OpenSettings());
 

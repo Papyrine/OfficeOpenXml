@@ -12,7 +12,7 @@ using P14 = OfficeOpenXml.Office2010.PowerPoint;
 
 #pragma warning disable CA1303 // Do not pass literals as localized parameters
 
-internal class Program
+class Program
 {
     static void Main(string[] args)
     {

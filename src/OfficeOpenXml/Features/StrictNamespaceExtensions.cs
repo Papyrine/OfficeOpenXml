@@ -4,7 +4,7 @@
 using OfficeOpenXml.Features;
 using OfficeOpenXml.Packaging;
 
-internal static class StrictNamespaceExtensions
+static class StrictNamespaceExtensions
 {
     internal static void UseTransitionalRelationshipNamespaces(this OpenXmlPackage package, bool save = true)
     {
@@ -24,7 +24,7 @@ internal static class StrictNamespaceExtensions
             {
                 if (!alteredRelationships.TryGetValue(r.PartUri, out var existing))
                 {
-                    existing = new();
+                    existing = [];
                     alteredRelationships.Add(r.PartUri, existing);
                 }
 

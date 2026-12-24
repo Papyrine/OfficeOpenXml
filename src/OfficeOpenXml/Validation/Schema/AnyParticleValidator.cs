@@ -10,7 +10,7 @@ using OfficeOpenXml;
 /// <summary>
 /// Any particle validator.
 /// </summary>
-internal class AnyParticleValidator : IParticleValidator
+class AnyParticleValidator : IParticleValidator
 {
     readonly AnyParticle _particleConstraint;
 

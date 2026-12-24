@@ -8,7 +8,7 @@ namespace OfficeOpenXml.Tests.SimpleTypes
     {
         protected override OpenXmlComparableSimpleValue<decimal> Create(decimal input) => new DecimalValue(input);
 
-        protected override decimal[] Values => new decimal[] { decimal.MinValue, decimal.MinValue + 1, decimal.MinusOne, decimal.Zero, decimal.One, decimal.MaxValue - 1, decimal.MaxValue };
+        protected override decimal[] Values => [decimal.MinValue, decimal.MinValue + 1, decimal.MinusOne, decimal.Zero, decimal.One, decimal.MaxValue - 1, decimal.MaxValue];
 
         public DecimalValueTests()
         {

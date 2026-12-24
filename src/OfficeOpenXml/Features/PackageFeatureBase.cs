@@ -7,7 +7,7 @@ using OfficeOpenXml;
 using OfficeOpenXml.Features;
 using OfficeOpenXml.Packaging;
 
-internal abstract class PackageFeatureBase : IPackage, IPackageFeature, IRelationshipFilterFeature, IPackageProperties, IPackageInitializer
+abstract class PackageFeatureBase : IPackage, IPackageFeature, IRelationshipFilterFeature, IPackageProperties, IPackageInitializer
 {
     RelationshipCollection? _relationships;
     Action<PackageRelationshipBuilder>? _relationshipFilter;
@@ -27,7 +27,7 @@ internal abstract class PackageFeatureBase : IPackage, IPackageFeature, IRelatio
             return existing;
         }
 
-        _parts ??= new();
+        _parts ??= [];
 
         var newItem = new PackagePart(this, part);
         _parts[part.Uri] = newItem;
@@ -247,7 +247,7 @@ internal abstract class PackageFeatureBase : IPackage, IPackageFeature, IRelatio
         {
             if (_relationships is null)
             {
-                _relationships = new Dictionary<string, PackageRelationshipBuilder>();
+                _relationships = [];
 
                 foreach (var relationship in GetRelationships())
                 {

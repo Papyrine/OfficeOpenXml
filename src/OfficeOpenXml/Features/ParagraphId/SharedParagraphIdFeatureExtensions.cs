@@ -82,7 +82,7 @@ namespace OfficeOpenXml.Features
 
         internal sealed class SharedParagraphIdCollectionFeature : IParagraphIdCollectionFeature, ISharedFeature<IParagraphIdCollectionFeature>
         {
-            readonly List<IParagraphIdCollectionFeature> _others = new();
+            readonly List<IParagraphIdCollectionFeature> _others = [];
 
             public void Add(IParagraphIdCollectionFeature other) => _others.Add(other);
 

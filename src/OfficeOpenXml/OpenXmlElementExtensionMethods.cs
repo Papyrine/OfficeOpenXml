@@ -7,7 +7,7 @@ using OfficeOpenXml.Packaging;
 /// <summary>
 /// Static class to hold extension methods for OpenXmlElement.
 /// </summary>
-internal static class OpenXmlElementExtensionMethods
+static class OpenXmlElementExtensionMethods
 {
     /// <summary>
     /// Get position index in same type in the ChildElements of it's parent element.

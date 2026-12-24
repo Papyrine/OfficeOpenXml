@@ -4,7 +4,7 @@
 using OfficeOpenXml;
 
 [DebuggerDisplay("{QName,nq}")]
-internal sealed class ElementFactory
+sealed class ElementFactory
 {
     readonly Func<OpenXmlElement> _factory;
 

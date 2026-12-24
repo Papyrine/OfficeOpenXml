@@ -8,7 +8,7 @@ namespace OfficeOpenXml.Tests.SimpleTypes
     {
         protected override OpenXmlComparableSimpleValue<bool> Create(bool input) => new BooleanValue(input);
 
-        protected override bool[] Values => new[] { true, false };
+        protected override bool[] Values => [true, false];
 
         public BooleanValueTests()
         {

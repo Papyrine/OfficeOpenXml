@@ -3,7 +3,7 @@
 
 using OfficeOpenXml.Packaging;
 
-internal static class MediaDataPartTypeInfo
+static class MediaDataPartTypeInfo
 {
     internal static string GetContentType(this MediaDataPartType mediaDataPartType)
         => mediaDataPartType switch

@@ -6,7 +6,7 @@ Office2007: <w:cnfStyle />
     Node: /w:cnfStyle[1]
 Office2007: <w:cnfStyle w:val="" />
   Schema Sch_AttributeValueDataTypeDetailed
-     The attribute value cannot be empty.
+    The attribute 'http://schemas.openxmlformats.org/wordprocessingml/2006/main:val' has invalid value ''. The attribute value cannot be empty.
     Node: /w:cnfStyle[1]
 Office2007: <w:cnfStyle w:val="0101" />
   Schema Sch_AttributeValueDataTypeDetailed

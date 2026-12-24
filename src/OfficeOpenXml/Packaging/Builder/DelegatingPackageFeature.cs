@@ -4,7 +4,7 @@
 using System.IO.Packaging;
 using OfficeOpenXml.Packaging;
 
-internal abstract class DelegatingPackageFeature : IPackage, IPackageFeature
+abstract class DelegatingPackageFeature : IPackage, IPackageFeature
 {
     protected DelegatingPackageFeature(IPackageFeature package) => Feature = package;
 

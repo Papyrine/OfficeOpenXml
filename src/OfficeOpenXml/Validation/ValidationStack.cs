@@ -7,7 +7,7 @@ using OfficeOpenXml.Validation;
 
 #pragma warning disable CA1001 // Types that own disposable fields should be disposable
 
-internal class ValidationStack
+class ValidationStack
 {
     readonly ValidationContextDisposable _popDisposable;
     readonly Stack<ValidationElement> _elements;

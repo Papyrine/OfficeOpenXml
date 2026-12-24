@@ -18,13 +18,13 @@ namespace SVGExample
         {
             if (args.Length < 2)
             {
-                Common.ExampleUtilities.ShowHelp(new string[]
-                {
+                Common.ExampleUtilities.ShowHelp(
+                [
                     "SVGExample: ",
                     "Usage: SVGExample <filename> <svg>",
                     "Where: <filename> is the path to the file in which to add the svg.",
                     "Where: <svg> is the path to the svg file to add.",
-                });
+                ]);
             }
             else if (Common.ExampleUtilities.CheckIfFilesExist(args))
             {

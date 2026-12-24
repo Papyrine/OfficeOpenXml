@@ -752,7 +752,7 @@ namespace OfficeOpenXml
             node.MakeSureParsed();
             if (newnode.NamespaceDeclField is not null && node.NamespaceDeclField is not null)
             {
-                newnode.NamespaceDeclField = new List<KeyValuePair<string, string>>(node.NamespaceDeclField);
+                newnode.NamespaceDeclField = [.. node.NamespaceDeclField];
             }
         }
 

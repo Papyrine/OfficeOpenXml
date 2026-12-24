@@ -264,8 +264,8 @@ namespace OfficeOpenXml.Tests
             await Assert.That(value.TryGetBoolean(out _)).IsFalse();
         }
 
-        static readonly decimal[] _decimalValues = new decimal[]
-        {
+        static readonly decimal[] _decimalValues =
+        [
             decimal.MinValue,
             decimal.MinValue + 1,
             -1M,
@@ -273,7 +273,7 @@ namespace OfficeOpenXml.Tests
             1M,
             decimal.MaxValue - 1,
             decimal.MaxValue,
-        };
+        ];
 
         public static IEnumerable<decimal> DecimalTests() => _decimalValues;
     }

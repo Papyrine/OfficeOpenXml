@@ -3,7 +3,7 @@
 
 using OfficeOpenXml.Packaging;
 
-internal interface ISaveFeature
+interface ISaveFeature
 {
     void Save(OpenXmlPartContainer container);
 

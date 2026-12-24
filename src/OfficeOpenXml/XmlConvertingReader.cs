@@ -6,7 +6,7 @@ using System.Xml;
 /// <summary>
 /// Defines the XmlConvertingReader - This XmlReader tries to replace the Strict namespaces with equivalent Transitional namespaces.
 /// </summary>
-internal class XmlConvertingReader : XmlReader, IXmlLineInfo
+class XmlConvertingReader : XmlReader, IXmlLineInfo
 {
     /// <summary>
     /// Creates an instance of <see cref="XmlConvertingReader"/>

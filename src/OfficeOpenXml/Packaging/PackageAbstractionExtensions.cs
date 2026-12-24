@@ -3,7 +3,7 @@
 
 using OfficeOpenXml.Packaging;
 
-internal static class PackageAbstractionExtensions
+static class PackageAbstractionExtensions
 {
     public static Stream GetStream(this IPackagePart part)
         => part.GetStream(FileMode.OpenOrCreate);

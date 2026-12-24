@@ -46,15 +46,15 @@ namespace OfficeOpenXml.Framework.Tests
             }
         }
 
-        static readonly Type[] TypesFromFramework = new[]
-        {
+        static readonly Type[] TypesFromFramework =
+        [
             typeof(OpenXmlPartRootElement),
             typeof(AlternateContent),
             typeof(AlternateContentChoice),
             typeof(AlternateContentFallback),
             typeof(OpenXmlMiscNode),
             typeof(OpenXmlUnknownElement),
-        };
+        ];
 
         static IEnumerable<LookupData> GetBuiltIn() => typeof(SpreadsheetDocument).GetTypeInfo().Assembly.GetTypes()
                 .Where(t => !t.GetTypeInfo().IsAbstract && typeof(OpenXmlElement).GetTypeInfo().IsAssignableFrom(t))
@@ -93,7 +93,7 @@ namespace OfficeOpenXml.Framework.Tests
 
                 ElementFactoryCollection GetLookup()
                 {
-                    if (type.GetConstructor(Array.Empty<Type>()) is not null)
+                    if (type.GetConstructor([]) is not null)
                     {
 #nullable disable
                         var instance = (OpenXmlElement)Activator.CreateInstance(type);

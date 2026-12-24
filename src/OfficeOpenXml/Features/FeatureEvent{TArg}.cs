@@ -3,7 +3,7 @@
 
 using OfficeOpenXml.Features;
 
-internal abstract class FeatureEvent<TArg> : IFeatureEvent<TArg>, IRaiseFeatureEvent<TArg>
+abstract class FeatureEvent<TArg> : IFeatureEvent<TArg>, IRaiseFeatureEvent<TArg>
 {
     public event Action<FeatureEventArgs<TArg>>? Change;
 

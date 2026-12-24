@@ -7,7 +7,7 @@ using OfficeOpenXml.Validation;
 /// <summary>
 /// Base class for composite particle - sequence, choice, all, group. Defines some common functions.
 /// </summary>
-internal abstract class CompositeParticleValidator : ParticleValidator
+abstract class CompositeParticleValidator : ParticleValidator
 {
     /// <summary>
     /// Gets the constraint to be validated.

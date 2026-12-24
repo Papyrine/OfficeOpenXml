@@ -791,7 +791,7 @@ namespace OfficeOpenXml.Tests
                     target.WriteStartDocument();
                     target.WriteStartElement(new Document());
 
-                    target.WriteStartElement(new Body(), new List<OpenXmlAttribute>() { new OpenXmlAttribute("a:a", "http://aa", "ab") });
+                    target.WriteStartElement(new Body(), [new OpenXmlAttribute("a:a", "http://aa", "ab")]);
 
                     target.WriteStartElement(new Paragraph(), null, null);
                     target.WriteEndElement();

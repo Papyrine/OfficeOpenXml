@@ -11,7 +11,7 @@ using OfficeOpenXml;
 /// If there are multiple namespace in the original xsd, it will be split into multiple xsd:any in binary database.
 /// </remarks>
 [DebuggerDisplay("NamespaceValue={NamespaceValue}")]
-internal class AnyParticle : ParticleConstraint
+class AnyParticle : ParticleConstraint
 {
     readonly IParticleValidator _particleValidator;
 

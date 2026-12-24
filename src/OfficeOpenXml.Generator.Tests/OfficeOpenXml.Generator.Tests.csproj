@@ -12,8 +12,8 @@
     <PackageReference Include="TUnit" />
     <PackageReference Include="Verify.SourceGenerators" />
     <PackageReference Include="Verify.TUnit" />
-    <ProjectReference Include="..\..\gen\OfficeOpenXml.Generator\OfficeOpenXml.Generator.csproj" />
-    <ProjectReference Include="..\..\gen\OfficeOpenXml.Generator.Models\OfficeOpenXml.Generator.Models.csproj" />
+    <ProjectReference Include="..\OfficeOpenXml.Generator\OfficeOpenXml.Generator.csproj" />
+    <ProjectReference Include="..\OfficeOpenXml.Generator.Models\OfficeOpenXml.Generator.Models.csproj" />
   </ItemGroup>
 
 </Project>

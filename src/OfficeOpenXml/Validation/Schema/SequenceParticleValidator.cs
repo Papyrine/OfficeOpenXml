@@ -6,7 +6,7 @@ using OfficeOpenXml;
 /// <summary>
 /// Sequence particle validator.
 /// </summary>
-internal class SequenceParticleValidator : CompositeParticleValidator
+class SequenceParticleValidator : CompositeParticleValidator
 {
     /// <summary>
     /// Initializes a new instance of the SequenceParticleValidator.

@@ -4,7 +4,7 @@
 using OfficeOpenXml.Features;
 using OfficeOpenXml.Packaging;
 
-internal static class RelationshipFilterExtensions
+static class RelationshipFilterExtensions
 {
     internal static void IgnoreRelationship(this OpenXmlPackage package, string relationshipType)
     {

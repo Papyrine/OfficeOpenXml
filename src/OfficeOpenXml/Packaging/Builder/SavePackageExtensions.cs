@@ -4,7 +4,7 @@
 using OfficeOpenXml.Features;
 using OfficeOpenXml.Packaging;
 
-internal static class SavePackageExtensions
+static class SavePackageExtensions
 {
     public static void EnableSavePackage(this OpenXmlPackage package)
         => package.Features.EnableSavePackage();

@@ -9,7 +9,7 @@
 /// but this provides support for down-level. This does not implement as sophisticated an algorithm as that version does,
 /// but this should be sufficient for most use cases.
 /// </summary>
-internal struct HashCode
+struct HashCode
 {
     const int Seed = 23;
     const int Combinator = 37;

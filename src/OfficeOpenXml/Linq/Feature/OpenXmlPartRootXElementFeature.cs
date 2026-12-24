@@ -7,7 +7,7 @@ using System.Xml.Linq;
 using OfficeOpenXml.Features;
 using OfficeOpenXml.Packaging;
 
-internal sealed class OpenXmlPartRootXElementFeature : IOpenXmlPartRootXElementFeature, IDisposable
+sealed class OpenXmlPartRootXElementFeature : IOpenXmlPartRootXElementFeature, IDisposable
 {
     readonly OpenXmlPart _part;
     readonly IPartRootEventsFeature _events;

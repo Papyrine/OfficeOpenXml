@@ -4,7 +4,7 @@
 using OfficeOpenXml.Features;
 using OfficeOpenXml.Packaging;
 
-internal partial class PartFeatureCollection :
+partial class PartFeatureCollection :
     FeatureCollectionBase,
     ITargetFeature,
     IPartConstraintFeature,
@@ -37,9 +37,9 @@ internal partial class PartFeatureCollection :
         return null;
     }
 
-    protected override IEnumerable<Type> KnownTypes => new[] { typeof(AnnotationsFeature) };
+    protected override IEnumerable<Type> KnownTypes => [typeof(AnnotationsFeature)];
 
-    IEnumerable<PartConstraintRule> IPartConstraintFeature.Rules => Enumerable.Empty<PartConstraintRule>();
+    IEnumerable<PartConstraintRule> IPartConstraintFeature.Rules => [];
 
     bool IContentTypeFeature.IsConstant => _part is IFixedContentTypePart;
 

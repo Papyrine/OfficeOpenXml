@@ -7,9 +7,9 @@ using OfficeOpenXml;
 /// A lookup that identifies properties on an <see cref="OpenXmlElement"/> and caches the schema information
 /// from those elements.
 /// </summary>
-internal class ElementFactoryCollection
+class ElementFactoryCollection
 {
-    public static readonly ElementFactoryCollection Empty = new(Enumerable.Empty<ElementFactory>());
+    public static readonly ElementFactoryCollection Empty = new([]);
 
     readonly ElementFactory[] _data;
 

@@ -4,7 +4,7 @@ Office2007: <w:panose1 w:val="ABCDEFabcdef12345678" />
   Valid
 Office2007: <w:panose1 w:val="" />
   Schema Sch_AttributeValueDataTypeDetailed
-     The attribute value cannot be empty.
+    The attribute 'http://schemas.openxmlformats.org/wordprocessingml/2006/main:val' has invalid value ''. The attribute value cannot be empty.
     Node: /w:panose1[1]
 Office2007: <w:panose1 w:val="1234" />
   Schema Sch_AttributeValueDataTypeDetailed

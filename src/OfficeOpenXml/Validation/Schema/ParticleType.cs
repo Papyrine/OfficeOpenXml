@@ -4,7 +4,7 @@
 /// <summary>
 /// Particle type.
 /// </summary>
-internal enum ParticleType : byte
+enum ParticleType : byte
 {
     Element = 0,
     All, // xsd:any which use predefined value: ##any, ##other, ##local, ##targetNamespace.

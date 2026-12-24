@@ -6,7 +6,7 @@ using OfficeOpenXml.Validation;
 /// <summary>
 /// An implementation of <see cref="EventArgs"/> for validation error event.
 /// </summary>
-internal class ValidationErrorEventArgs : EventArgs
+class ValidationErrorEventArgs : EventArgs
 {
     internal ValidationErrorEventArgs(ValidationErrorInfo validatoinError) => ValidationErrorInfo = validatoinError;
 

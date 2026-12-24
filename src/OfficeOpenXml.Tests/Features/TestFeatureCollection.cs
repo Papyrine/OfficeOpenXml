@@ -6,9 +6,9 @@
 using NSubstitute;
 using OfficeOpenXml.Features;
 
-internal class TestFeatureCollection : IFeatureCollection
+class TestFeatureCollection : IFeatureCollection
 {
-    readonly Dictionary<Type, object?> _types = new();
+    readonly Dictionary<Type, object?> _types = [];
 
     public object? this[Type key]
     {

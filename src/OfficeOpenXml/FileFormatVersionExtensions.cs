@@ -4,10 +4,10 @@
 using OfficeOpenXml;
 using OfficeOpenXml.Packaging;
 
-internal static class FileFormatVersionExtensions
+static class FileFormatVersionExtensions
 {
-    public static FileFormatVersions[] AllVersions { get; } = new[]
-    {
+    public static FileFormatVersions[] AllVersions { get; } =
+    [
         FileFormatVersions.Office2007,
         FileFormatVersions.Office2010,
         FileFormatVersions.Office2013,
@@ -15,7 +15,7 @@ internal static class FileFormatVersionExtensions
         FileFormatVersions.Office2019,
         FileFormatVersions.Office2021,
         FileFormatVersions.Microsoft365,
-    };
+    ];
 
     /// <summary>
     /// Determines whether the supplied version is within the known set of versions

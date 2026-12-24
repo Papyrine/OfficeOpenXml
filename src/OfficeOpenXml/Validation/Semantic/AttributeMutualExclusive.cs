@@ -6,37 +6,37 @@ using OfficeOpenXml.Validation;
 /// <summary>
 /// 1.16 only one of a group attributes can exist
 /// </summary>
-internal class AttributeMutualExclusive : SemanticConstraint
+class AttributeMutualExclusive : SemanticConstraint
 {
     readonly OpenXmlQualifiedName[] _attributes;
 
     public AttributeMutualExclusive(OpenXmlQualifiedName attribute)
-        : this(new[] { attribute })
+        : this([attribute])
     {
     }
 
     public AttributeMutualExclusive(OpenXmlQualifiedName attribute1, OpenXmlQualifiedName attribute2)
-        : this(new[] { attribute1, attribute2 })
+        : this([attribute1, attribute2])
     {
     }
 
     public AttributeMutualExclusive(OpenXmlQualifiedName attribute1, OpenXmlQualifiedName attribute2, OpenXmlQualifiedName attribute3)
-        : this(new[] { attribute1, attribute2, attribute3 })
+        : this([attribute1, attribute2, attribute3])
     {
     }
 
     public AttributeMutualExclusive(OpenXmlQualifiedName attribute1, OpenXmlQualifiedName attribute2, OpenXmlQualifiedName attribute3, OpenXmlQualifiedName attribute4)
-        : this(new[] { attribute1, attribute2, attribute3, attribute4 })
+        : this([attribute1, attribute2, attribute3, attribute4])
     {
     }
 
     public AttributeMutualExclusive(OpenXmlQualifiedName attribute1, OpenXmlQualifiedName attribute2, OpenXmlQualifiedName attribute3, OpenXmlQualifiedName attribute4, OpenXmlQualifiedName attribute5)
-        : this(new[] { attribute1, attribute2, attribute3, attribute4, attribute5 })
+        : this([attribute1, attribute2, attribute3, attribute4, attribute5])
     {
     }
 
     public AttributeMutualExclusive(OpenXmlQualifiedName attribute1, OpenXmlQualifiedName attribute2, OpenXmlQualifiedName attribute3, OpenXmlQualifiedName attribute4, OpenXmlQualifiedName attribute5, OpenXmlQualifiedName attribute6)
-        : this(new[] { attribute1, attribute2, attribute3, attribute4, attribute5, attribute6 })
+        : this([attribute1, attribute2, attribute3, attribute4, attribute5, attribute6])
     {
     }
 

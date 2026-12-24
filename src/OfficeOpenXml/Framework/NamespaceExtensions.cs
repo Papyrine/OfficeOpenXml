@@ -4,7 +4,7 @@
 using OfficeOpenXml;
 using OfficeOpenXml.Features;
 
-internal static class NamespaceExtensions
+static class NamespaceExtensions
 {
     public static IOpenXmlNamespaceResolver GetNamespaceResolver(this IFeatureCollection features) => features.GetRequired<IOpenXmlNamespaceResolver>();
 

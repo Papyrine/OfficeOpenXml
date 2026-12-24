@@ -11,31 +11,31 @@ namespace OfficeOpenXml.Tests
 
 
         static object[] GetElementArray()
- => new object[]
-            {
+ =>
+            [
                 new Run(new Text("A")),
                 new Run(new Text("B")),
-            };
+            ];
 
-        static List<object> GetElementList() => new List<object>
-            {
+        static List<object> GetElementList() =>
+            [
                 new Run(new Text("C")),
                 new Run(new Text("D")),
-            };
+            ];
 
-        static List<object> GetNestedElementList() => new List<object>
-            {
+        static List<object> GetNestedElementList() =>
+            [
                 GetElementArray(),
                 GetElementList(),
-            };
+            ];
 
 
         static List<OpenXmlAttribute> GetParagraphAttributes()
- => new List<OpenXmlAttribute>
-            {
+ =>
+            [
                 GetParagraphId(),
                 GetTextId(),
-            };
+            ];
 
         static OpenXmlAttribute GetParagraphId() => new OpenXmlAttribute("w14", "paraId", NamespaceUriW14, "3BA40FC3");
 

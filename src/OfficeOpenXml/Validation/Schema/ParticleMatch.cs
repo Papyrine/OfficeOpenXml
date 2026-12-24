@@ -4,7 +4,7 @@
 /// <summary>
 /// Particle match result.
 /// </summary>
-internal enum ParticleMatch
+enum ParticleMatch
 {
     Nomatch,
     Partial,

@@ -4,7 +4,7 @@
 using System.Diagnostics.CodeAnalysis;
 using OfficeOpenXml.Packaging;
 
-internal interface IPartRelationshipsFeature : IEnumerable<KeyValuePair<string, OpenXmlPart>>
+interface IPartRelationshipsFeature : IEnumerable<KeyValuePair<string, OpenXmlPart>>
 {
     /// <summary>
     /// Adds a part to the relationship collection. If an <paramref name="id"/> is provided, it will be used, otherwise a random id will be generated.

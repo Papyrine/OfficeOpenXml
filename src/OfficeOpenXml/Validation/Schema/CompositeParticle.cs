@@ -7,7 +7,7 @@ using OfficeOpenXml;
 /// Particle constraint for sequence, choice, all, and group.
 /// </summary>
 [DebuggerDisplay("ParticleType={ParticleType}")]
-internal class CompositeParticle : ParticleConstraint
+class CompositeParticle : ParticleConstraint
 {
     IParticleValidator? _particleValidator;
 
@@ -134,7 +134,7 @@ internal class CompositeParticle : ParticleConstraint
             }
             else if (_children is null)
             {
-                _children = new List<ParticleConstraint>();
+                _children = [];
             }
             else if (_filterVersion)
             {

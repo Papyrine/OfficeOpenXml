@@ -9,7 +9,7 @@ using OfficeOpenXml.Spreadsheet;
 
 // WORKBOOK
 
-internal class Program
+class Program
 {
     static void Main(string[] args)
     {
@@ -26,7 +26,7 @@ internal class Program
         // Must have x arguments.
         if (args.Length < nRequiredArgs)
         {
-            ExampleUtilities.ShowHelp(new string[] { $"ThreadedCommentExample requires {nRequiredArgs} arguments." });
+            ExampleUtilities.ShowHelp([$"ThreadedCommentExample requires {nRequiredArgs} arguments."]);
             return;
         }
 

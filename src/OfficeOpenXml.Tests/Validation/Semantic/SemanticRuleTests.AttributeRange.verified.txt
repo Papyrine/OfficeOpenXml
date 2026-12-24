@@ -10,3 +10,13 @@ Office2010: <c:pageMargins l="1" r="1" t="1" b="49" header="1" footer="1" />
   Schema Sem_AttributeValueDataTypeDetailed
     The attribute 'b' has invalid value '49'. The MaxExclusive constraint failed. The value must be less than 49.
     Node: /c:pageMargins[1]
+Office2010: <c:pageMargins l="1" r="1" t="1" b="-1" header="1" footer="1" />
+  Schema Sem_AttributeValueDataTypeDetailed
+    The attribute 'b' has invalid value '-1'. The MinInclusive constraint failed. The value must be greater than or equal to 0.
+    Node: /c:pageMargins[1]
+Office2010: <c:pageMargins l="1" r="1" t="1" b="4.8E1" header="1" footer="1" />
+  Valid
+Office2010: <c:pageMargins l="1" r="1" t="1" b="4.9E1" header="1" footer="1" />
+  Schema Sem_AttributeValueDataTypeDetailed
+    The attribute 'b' has invalid value '4.9E1'. The MaxExclusive constraint failed. The value must be less than 49.
+    Node: /c:pageMargins[1]

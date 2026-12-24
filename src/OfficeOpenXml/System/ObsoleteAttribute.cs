@@ -8,7 +8,7 @@ namespace System;
 #pragma warning disable CA1019
 
 [AttributeUsage(AttributeTargets.Class | AttributeTargets.Struct | AttributeTargets.Enum | AttributeTargets.Interface | AttributeTargets.Constructor | AttributeTargets.Method | AttributeTargets.Property | AttributeTargets.Field | AttributeTargets.Event | AttributeTargets.Delegate, Inherited = false)]
-internal sealed class ObsoleteAttribute : Attribute
+sealed class ObsoleteAttribute : Attribute
 {
     public ObsoleteAttribute()
     {

@@ -3,7 +3,7 @@
 
 using OfficeOpenXml;
 
-internal interface IElementMetadata
+interface IElementMetadata
 {
     OpenXmlSchemaType Type { get; }
 

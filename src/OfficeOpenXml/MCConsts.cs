@@ -1,7 +1,7 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-internal class MCConsts
+class MCConsts
 {
     internal const string Ignorable = "Ignorable";
     internal const string ProcessContent = "ProcessContent";

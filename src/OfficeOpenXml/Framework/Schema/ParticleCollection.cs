@@ -6,7 +6,7 @@ using OfficeOpenXml;
 /// <summary>
 /// This struct represents a way to access elements in a structured way based on its compiled particle.
 /// </summary>
-internal readonly struct ParticleCollection : IEnumerable<OpenXmlElement>
+readonly struct ParticleCollection : IEnumerable<OpenXmlElement>
 {
     readonly OpenXmlSchemaType _type;
     readonly OpenXmlCompositeElement _element;

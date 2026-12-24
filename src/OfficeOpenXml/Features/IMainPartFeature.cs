@@ -3,7 +3,7 @@
 
 using OfficeOpenXml.Packaging;
 
-internal interface IMainPartFeature
+interface IMainPartFeature
 {
     string RelationshipType { get; }
 

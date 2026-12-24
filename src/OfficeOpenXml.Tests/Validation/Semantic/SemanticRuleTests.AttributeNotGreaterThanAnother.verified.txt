@@ -12,6 +12,12 @@ Office2010: <x:rangePr startNum="1.5" endNum="1.5" />
   Semantic Sem_AttributeValueLessEqualToAnother
     Attribute 'startNum' has value '1.5'. It should be less than the value of attribute 'endNum' which is '1.5'.
     Node: /x:rangePr[1]
+Office2010: <x:rangePr startNum="-2" endNum="-1" />
+  Valid
+Office2010: <x:rangePr startNum="-1" endNum="-2" />
+  Semantic Sem_AttributeValueLessEqualToAnother
+    Attribute 'startNum' has value '-1'. It should be less than the value of attribute 'endNum' which is '-2'.
+    Node: /x:rangePr[1]
 Office2010: <x:rangePr startNum="1" />
   Valid
 Office2010: <x:rangePr endNum="1" />

@@ -7,7 +7,7 @@ using OfficeOpenXml;
 /// Information about particle match.
 /// </summary>
 [DebuggerDisplay("Match={Match}")]
-internal class ParticleMatchInfo
+class ParticleMatchInfo
 {
     ExpectedChildren? _expectedChildren;
 

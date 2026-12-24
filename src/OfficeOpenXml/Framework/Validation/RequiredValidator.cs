@@ -6,7 +6,7 @@ using OfficeOpenXml.Validation;
 /// <summary>
 /// Describes a required item.
 /// </summary>
-internal sealed class RequiredValidator : VersionedValidator
+sealed class RequiredValidator : VersionedValidator
 {
     public static IValidator Instance { get; } = new RequiredValidator();
 

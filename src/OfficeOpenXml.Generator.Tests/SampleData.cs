@@ -1,7 +1,7 @@
 /// <summary>
 /// A tiny made-up schema in the same format as the files in the data folder.
 /// </summary>
-internal static class SampleData
+static class SampleData
 {
     public static readonly DataFile Namespaces = new(
         "Namespace",

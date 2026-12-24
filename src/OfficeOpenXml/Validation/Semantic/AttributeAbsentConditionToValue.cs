@@ -6,7 +6,7 @@ using OfficeOpenXml.Validation;
 /// <summary>
 /// 1.14 attribute should be absent if another attribute equals some value
 /// </summary>
-internal class AttributeAbsentConditionToValue : SemanticConstraint
+class AttributeAbsentConditionToValue : SemanticConstraint
 {
     readonly OpenXmlQualifiedName _absentAttribute;
     readonly OpenXmlQualifiedName _conditionAttribute;

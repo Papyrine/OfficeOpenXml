@@ -4,9 +4,9 @@
 using System.Xml;
 using OfficeOpenXml;
 
-internal class MCContext
+class MCContext
 {
-    static readonly char[] Separator = new[] { ' ' };
+    static readonly char[] Separator = [' '];
 
     internal delegate string? LookupNamespace(string prefix);
 

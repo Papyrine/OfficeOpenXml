@@ -3,14 +3,14 @@
 
 using OfficeOpenXml;
 
-internal class ParticleCompiler
+class ParticleCompiler
 {
     readonly Stack<ParticlePathItem> _values;
     readonly List<LookupItem> _path;
 
     ParticleCompiler()
     {
-        _path = new List<LookupItem>();
+        _path = [];
         _values = new Stack<ParticlePathItem>(4);
     }
 

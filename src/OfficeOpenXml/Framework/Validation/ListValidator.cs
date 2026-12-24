@@ -3,7 +3,7 @@
 
 using OfficeOpenXml.Validation;
 
-internal class ListValidator : IValidator
+class ListValidator : IValidator
 {
     public static IValidator Instance { get; } = new ListValidator();
 

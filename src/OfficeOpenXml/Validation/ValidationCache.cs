@@ -3,7 +3,7 @@
 
 using OfficeOpenXml;
 
-internal class ValidationCache
+class ValidationCache
 {
     readonly ConcurrentDictionary<ParticleConstraint, ParticleConstraint?> _constraints;
 

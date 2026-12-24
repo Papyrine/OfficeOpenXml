@@ -3,7 +3,7 @@
 
 using OfficeOpenXml;
 
-internal abstract class VersionedValidator : IValidator
+abstract class VersionedValidator : IValidator
 {
     FileFormatVersions? _version;
     FileFormatVersions? _initialVersion;

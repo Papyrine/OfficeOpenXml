@@ -3,7 +3,7 @@
 
 using OfficeOpenXml;
 
-internal static class ValidationTraverser
+static class ValidationTraverser
 {
     public static IEnumerable<OpenXmlElement> Descendants(this OpenXmlElement? element, FileFormatVersions version = FileFormatVersions.Office2007, TraversalOptions options = TraversalOptions.None)
     {

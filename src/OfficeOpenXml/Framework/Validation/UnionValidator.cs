@@ -3,7 +3,7 @@
 
 using OfficeOpenXml.Validation;
 
-internal class UnionValidator : IValidator
+class UnionValidator : IValidator
 {
     readonly ReadOnlyArray<IValidator> _others;
 

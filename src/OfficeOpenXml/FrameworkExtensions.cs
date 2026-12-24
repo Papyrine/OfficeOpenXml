@@ -5,7 +5,7 @@ using System.Diagnostics.CodeAnalysis;
 using OfficeOpenXml;
 using OfficeOpenXml.Packaging;
 
-internal static class FrameworkExtensions
+static class FrameworkExtensions
 {
     public static bool IsNullOrEmpty([NotNullWhen(false)] this string? str)
         => string.IsNullOrEmpty(str);

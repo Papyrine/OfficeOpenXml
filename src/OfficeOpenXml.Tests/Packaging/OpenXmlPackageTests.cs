@@ -217,7 +217,7 @@ namespace OfficeOpenXml.Packaging.Tests
                 var slide = new Slide();
                 var slidePart = mainPart.AddNewPart<SlidePart>();
                 var dataPart = new MediaDataPart(ppt.InternalOpenXmlPackage, MediaDataPartType.Mp3);
-                var dataPartReferenceRelationship = DataPartReferenceRelationship.Create(slidePart, dataPart, MediaReferenceRelationship.RelationshipTypeConst, "rId2");
+                var dataPartReferenceRelationship = DataPartReferenceRelationship.Create(slidePart, dataPart, MediaReferenceRelationship.MediaReferenceRelationshipType, "rId2");
                 slidePart.AddDataPartReferenceRelationship(dataPartReferenceRelationship);
                 slide.Save(slidePart);
                 mainPart.Presentation = new Presentation.Presentation(slide);

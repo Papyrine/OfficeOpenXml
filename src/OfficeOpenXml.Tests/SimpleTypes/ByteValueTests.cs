@@ -8,7 +8,7 @@ namespace OfficeOpenXml.Tests.SimpleTypes
     {
         protected override OpenXmlComparableSimpleValue<byte> Create(byte input) => new ByteValue(input);
 
-        protected override byte[] Values { get; } = new byte[] { byte.MinValue, byte.MinValue + 1, byte.MaxValue - 1, byte.MaxValue };
+        protected override byte[] Values { get; } = [byte.MinValue, byte.MinValue + 1, byte.MaxValue - 1, byte.MaxValue];
 
         public ByteValueTests()
         {

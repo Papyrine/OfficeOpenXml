@@ -6,7 +6,7 @@ using OfficeOpenXml;
 /// <summary>
 /// These extensions are set up so that it is easier to test a <see cref="CompiledParticle"/> against an <see cref="OpenXmlCompositeElement"/>.
 /// </summary>
-internal static class ParticleExtensions
+static class ParticleExtensions
 {
     public static ParticleCollection GetCollection(this CompiledParticle compiled, OpenXmlSchemaType type, OpenXmlCompositeElement element)
         => new(type, compiled, element);

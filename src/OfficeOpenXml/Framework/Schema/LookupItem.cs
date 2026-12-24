@@ -2,7 +2,7 @@
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
 [DebuggerDisplay("[{Type}] - {Path}")]
-internal readonly record struct LookupItem
+readonly record struct LookupItem
 {
     public LookupItem(OpenXmlSchemaType type, ParticlePath path)
     {

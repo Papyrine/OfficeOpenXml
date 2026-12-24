@@ -7,7 +7,7 @@ using OfficeOpenXml.Validation;
 /// <summary>
 /// Compatibility-Rule Attributes
 /// </summary>
-internal static class CompatibilityRuleAttributesValidator
+static class CompatibilityRuleAttributesValidator
 {
     /// <summary>
     /// Validate compatibility rule attributes - Ignorable, ProcessContent, PreserveElements, PreserveAttributes, MustUnderstand.
@@ -30,7 +30,7 @@ internal static class CompatibilityRuleAttributesValidator
             // validate Ignorable attribute
             if (!string.IsNullOrEmpty(element.MCAttributes.Ignorable))
             {
-                ignorableNamespaces = new HashSet<string>();
+                ignorableNamespaces = [];
 
                 // rule: the prefix must already be defined.
                 var prefixes = new ListValue<StringValue>

@@ -7,8 +7,8 @@ namespace OfficeOpenXml.Tests
 {
     public static class XmlExtensions
     {
-        static readonly HashSet<string> True = new HashSet<string>(StringComparer.OrdinalIgnoreCase) { "1", "TRUE", "ON", "T" };
-        static readonly HashSet<string> False = new HashSet<string>(StringComparer.OrdinalIgnoreCase) { "0", "FALSE", "OFF", "F" };
+        static readonly HashSet<string> True = [with(StringComparer.OrdinalIgnoreCase), "1", "TRUE", "ON", "T"];
+        static readonly HashSet<string> False = [with(StringComparer.OrdinalIgnoreCase), "0", "FALSE", "OFF", "F"];
 
         public static bool Compare(this XElement left, XElement right)
         {

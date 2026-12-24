@@ -6,8 +6,8 @@ namespace OfficeOpenXml.Tests.SimpleTypes
     [InheritsTests]
     public class Base64BinaryValueTests : OpenXmlComparableSimpleReferenceTests<string>
     {
-        static readonly string SmallString = Convert.ToBase64String(new byte[] { 31, 32, 33, 34, 35, 36 });
-        static readonly string LargeString = Convert.ToBase64String(new byte[] { 41, 42, 43, 44, 45, 46 });
+        static readonly string SmallString = Convert.ToBase64String([31, 32, 33, 34, 35, 36]);
+        static readonly string LargeString = Convert.ToBase64String([41, 42, 43, 44, 45, 46]);
 
         public Base64BinaryValueTests()
         {

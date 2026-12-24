@@ -6,7 +6,7 @@ using OfficeOpenXml;
 /// <summary>
 /// Static class to hold extension methods for OpenXmlElement.
 /// </summary>
-internal static class OpenXmlElementMCExtensionMethods
+static class OpenXmlElementMCExtensionMethods
 {
     internal static OpenXmlElement? GetFirstChildMc(this OpenXmlElement parent, MCContext mcContext, FileFormatVersions format)
     {

@@ -3,6 +3,6 @@
 
 using OfficeOpenXml.Features;
 
-internal interface IElementEventFeature : IFeatureEvent<PartElementEventArgs>
+interface IElementEventFeature : IFeatureEvent<PartElementEventArgs>
 {
 }

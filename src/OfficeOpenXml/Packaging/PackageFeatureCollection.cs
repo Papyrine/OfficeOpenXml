@@ -5,7 +5,7 @@ using System.Diagnostics.CodeAnalysis;
 using OfficeOpenXml.Features;
 using OfficeOpenXml.Packaging;
 
-internal partial class PackageFeatureCollection :
+partial class PackageFeatureCollection :
     FeatureCollectionBase,
     IFeatureCollection,
     IPartFactoryFeature,
@@ -26,7 +26,7 @@ internal partial class PackageFeatureCollection :
     AnnotationsFeature? _annotationFeature;
     IPartExtensionFeature? _partExtensionFeature;
 
-    static readonly Type[] _known = new[] { typeof(IPartUriFeature), typeof(AnnotationsFeature), typeof(IPartExtensionFeature) };
+    static readonly Type[] _known = [typeof(IPartUriFeature), typeof(AnnotationsFeature), typeof(IPartExtensionFeature)];
 
     public PackageFeatureCollection(OpenXmlPackage package)
         : base(FeatureCollection.Default) => Package = package;
@@ -112,7 +112,7 @@ internal partial class PackageFeatureCollection :
     }
 
     void IPartsFeature.Add(Uri uri, OpenXmlPart part)
-        => (_parts ??= new()).Add(uri, part);
+        => (_parts ??= []).Add(uri, part);
 
     bool IDataPartsFeature.Remove(DataPart dataPart)
     {

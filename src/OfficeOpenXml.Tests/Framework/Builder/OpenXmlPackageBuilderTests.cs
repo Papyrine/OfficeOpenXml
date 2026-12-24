@@ -36,7 +36,7 @@ public class OpenXmlPackageBuilderTests
             .Open();
 
         // Arrange
-        await Assert.That(new[] { 1 }).IsEquivalentTo(GetList(result), CollectionOrdering.Matching);
+        await Assert.That([1]).IsEquivalentTo(GetList(result), CollectionOrdering.Matching);
     }
 
     [Test]
@@ -53,7 +53,7 @@ public class OpenXmlPackageBuilderTests
             .Open();
 
         // Arrange
-        await Assert.That(new[] { 1, 2 }).IsEquivalentTo(GetList(result), CollectionOrdering.Matching);
+        await Assert.That([1, 2]).IsEquivalentTo(GetList(result), CollectionOrdering.Matching);
     }
 
     [Test]
@@ -80,7 +80,7 @@ public class OpenXmlPackageBuilderTests
             .Open();
 
         // Arrange
-        await Assert.That(new[] { 1, 2, 3, 4 }).IsEquivalentTo(GetList(result), CollectionOrdering.Matching);
+        await Assert.That([1, 2, 3, 4]).IsEquivalentTo(GetList(result), CollectionOrdering.Matching);
     }
 
     [Test]
@@ -113,9 +113,9 @@ public class OpenXmlPackageBuilderTests
             });
 
         // Arrange
-        await Assert.That(new[] { 1, 3, 5, 6, 4, 2 }).IsEquivalentTo(GetList(builder2.Build().Open()), CollectionOrdering.Matching);
-        await Assert.That(new[] { 1, 3, 4, 2 }).IsEquivalentTo(GetList(builder1.Build().Open()), CollectionOrdering.Matching);
-        await Assert.That(new[] { 1, 3, 5, 6, 4, 2 }).IsEquivalentTo(GetList(builder2.Build().Open()), CollectionOrdering.Matching);
+        await Assert.That([1, 3, 5, 6, 4, 2]).IsEquivalentTo(GetList(builder2.Build().Open()), CollectionOrdering.Matching);
+        await Assert.That([1, 3, 4, 2]).IsEquivalentTo(GetList(builder1.Build().Open()), CollectionOrdering.Matching);
+        await Assert.That([1, 3, 5, 6, 4, 2]).IsEquivalentTo(GetList(builder2.Build().Open()), CollectionOrdering.Matching);
     }
 
     [Test]
@@ -141,8 +141,8 @@ public class OpenXmlPackageBuilderTests
         var cloned = package.Clone();
 
         // Arrange
-        await Assert.That(new[] { 1, 3, 4, 2 }).IsEquivalentTo(GetList(package), CollectionOrdering.Matching);
-        await Assert.That(new[] { 1, 3, 4, 2 }).IsEquivalentTo(GetList(cloned), CollectionOrdering.Matching);
+        await Assert.That([1, 3, 4, 2]).IsEquivalentTo(GetList(package), CollectionOrdering.Matching);
+        await Assert.That([1, 3, 4, 2]).IsEquivalentTo(GetList(cloned), CollectionOrdering.Matching);
     }
 
     [Test]
@@ -188,9 +188,9 @@ public class OpenXmlPackageBuilderTests
         var factory2 = builder2.Build();
 
         // Arrange
-        await Assert.That(new[] { 1, 3, 5, 6, 4, 2 }).IsEquivalentTo(GetList(factory2.Open()), CollectionOrdering.Matching);
-        await Assert.That(new[] { 1, 3, 7, 8, 4, 2 }).IsEquivalentTo(GetList(factory1.Open()), CollectionOrdering.Matching);
-        await Assert.That(new[] { 1, 3, 5, 6, 4, 2 }).IsEquivalentTo(GetList(factory2.Open()), CollectionOrdering.Matching);
+        await Assert.That([1, 3, 5, 6, 4, 2]).IsEquivalentTo(GetList(factory2.Open()), CollectionOrdering.Matching);
+        await Assert.That([1, 3, 7, 8, 4, 2]).IsEquivalentTo(GetList(factory1.Open()), CollectionOrdering.Matching);
+        await Assert.That([1, 3, 5, 6, 4, 2]).IsEquivalentTo(GetList(factory2.Open()), CollectionOrdering.Matching);
     }
 
     [Test]
@@ -231,9 +231,9 @@ public class OpenXmlPackageBuilderTests
             });
 
         // Arrange
-        await Assert.That(new[] { 1, 3, 4, 2 }).IsEquivalentTo(GetList(builder1.Build().Open()), CollectionOrdering.Matching);
-        await Assert.That(new[] { 1, 3, 5, 6, 4, 2 }).IsEquivalentTo(GetList(builder2.Build().Open()), CollectionOrdering.Matching);
-        await Assert.That(new[] { 1, 3, 7, 8, 4, 2 }).IsEquivalentTo(GetList(builder3.Build().Open()), CollectionOrdering.Matching);
+        await Assert.That([1, 3, 4, 2]).IsEquivalentTo(GetList(builder1.Build().Open()), CollectionOrdering.Matching);
+        await Assert.That([1, 3, 5, 6, 4, 2]).IsEquivalentTo(GetList(builder2.Build().Open()), CollectionOrdering.Matching);
+        await Assert.That([1, 3, 7, 8, 4, 2]).IsEquivalentTo(GetList(builder3.Build().Open()), CollectionOrdering.Matching);
     }
 
     static IEnumerable<int> GetList(OpenXmlPackage package)

@@ -3,7 +3,7 @@
 
 using OfficeOpenXml;
 
-internal readonly struct PartConstraintRule
+readonly struct PartConstraintRule
 {
     public PartConstraintRule(
         string relationship,

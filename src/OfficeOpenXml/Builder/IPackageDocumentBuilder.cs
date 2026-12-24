@@ -11,7 +11,7 @@ using OfficeOpenXml.Packaging;
 /// <typeparam name="TPackage">Type of <see cref="OpenXmlPackage"/>.</typeparam>
 [System.Diagnostics.CodeAnalysis.SuppressMessage("Design", "CA1000:Do not declare static members on generic types", Justification = "Static abstract interface types")]
 [Experimental(ExperimentalApis.PackageBuilder, UrlFormat = ExperimentalApis.UrlFormat)]
-internal interface IPackageDocumentBuilder<TPackage> where TPackage : OpenXmlPackage, IPackageDocumentBuilder<TPackage>
+interface IPackageDocumentBuilder<TPackage> where TPackage : OpenXmlPackage, IPackageDocumentBuilder<TPackage>
 {
     /// <summary>
     /// Creates a default builder for <typeparamref name="TPackage"/>.

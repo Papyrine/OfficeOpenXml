@@ -4,7 +4,7 @@
 using System.Diagnostics.CodeAnalysis;
 using OfficeOpenXml.Packaging;
 
-internal abstract class OpenXmlPackageBuilder<TPackage> : IPackageBuilder<TPackage>
+abstract class OpenXmlPackageBuilder<TPackage> : IPackageBuilder<TPackage>
     where TPackage : OpenXmlPackage
 {
     Dictionary<string, object?>? _properties;
@@ -12,7 +12,7 @@ internal abstract class OpenXmlPackageBuilder<TPackage> : IPackageBuilder<TPacka
     bool _isLocked;
     List<Func<PackageDelegate<TPackage>, PackageDelegate<TPackage>>>? _middleware;
 
-    public IDictionary<string, object?> Properties => _properties ??= new();
+    public IDictionary<string, object?> Properties => _properties ??= [];
 
     internal OpenXmlPackageBuilder(OpenXmlPackageBuilder<TPackage>? parent)
     {
@@ -22,12 +22,12 @@ internal abstract class OpenXmlPackageBuilder<TPackage> : IPackageBuilder<TPacka
 
             if (parent._middleware is not null)
             {
-                _middleware = new(parent._middleware);
+                _middleware = [.. parent._middleware];
             }
 
             if (parent._properties is not null)
             {
-                _properties = new(parent._properties);
+                _properties = [with(parent._properties)];
             }
         }
     }
@@ -41,7 +41,7 @@ internal abstract class OpenXmlPackageBuilder<TPackage> : IPackageBuilder<TPacka
 
         // Any potentially stored pipeline from previous builders are no longer valid as we have added a new middleware
         _pipeline = null;
-        (_middleware ??= new()).Add(configure);
+        (_middleware ??= []).Add(configure);
 
         return this;
     }

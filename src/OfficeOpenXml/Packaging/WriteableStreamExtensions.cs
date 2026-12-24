@@ -3,7 +3,7 @@
 
 using OfficeOpenXml.Features;
 
-internal static class WriteableStreamExtensions
+static class WriteableStreamExtensions
 {
     const int DefaultBufferSize = 4096;
 
