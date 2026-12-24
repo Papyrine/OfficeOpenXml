@@ -12,10 +12,7 @@ namespace DocumentFormat.OpenXml.Validation
 
         private Dictionary<object, object>? _state;
 
-        public StateManager(ValidationContext context)
-        {
-            _context = context;
-        }
+        public StateManager(ValidationContext context) => _context = context;
 
         /// <summary>
         /// Method to get or create a cached value. To minimize allocations, the key should track everything that is

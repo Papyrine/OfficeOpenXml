@@ -12,10 +12,7 @@ namespace DocumentFormat.OpenXml.Framework
         /// <returns>True if the class of the element is generated.</returns>
         internal static bool IsStrongTypedElement(this OpenXmlElement element) => !element.IsReservedElement();
 
-        internal static bool IsReservedElement(this OpenXmlElement element)
-        {
-            return element.IsAlternateContent() || element.IsAlternateContentChoice() || element.IsAlternateContentFallback() || element.IsUnknown() || element.IsMiscNode();
-        }
+        internal static bool IsReservedElement(this OpenXmlElement element) => element.IsAlternateContent() || element.IsAlternateContentChoice() || element.IsAlternateContentFallback() || element.IsUnknown() || element.IsMiscNode();
 
         public static bool IsAlternateContent(this OpenXmlElement element) => element is AlternateContent;
 

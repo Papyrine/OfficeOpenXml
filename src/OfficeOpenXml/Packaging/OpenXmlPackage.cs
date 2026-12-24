@@ -1,13 +1,13 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using DocumentFormat.OpenXml;
-using DocumentFormat.OpenXml.Features;
 using System;
 using System.Collections.Generic;
 using System.IO;
 using System.IO.Packaging;
 using System.Linq;
+using DocumentFormat.OpenXml;
+using DocumentFormat.OpenXml.Features;
 
 namespace DocumentFormat.OpenXml.Packaging
 {
@@ -363,10 +363,7 @@ namespace DocumentFormat.OpenXml.Packaging
             if (part.OpenXmlPackage.StrictRelationshipFound)
             {
                 // For ISO Strict documents, we read and save the part anyway to translate the contents. The contents are translated when PartRootElement is being loaded.
-                if (part.PartRootElement is not null)
-                {
-                    part.PartRootElement.Save();
-                }
+                part.PartRootElement?.Save();
             }
             else
             {
@@ -399,10 +396,7 @@ namespace DocumentFormat.OpenXml.Packaging
 
         #region internal methods related main part
 
-        internal string MainPartContentType
-        {
-            get => Features.GetRequired<IMainPartFeature>().ContentType;
-        }
+        internal string MainPartContentType => Features.GetRequired<IMainPartFeature>().ContentType;
 
         /// <summary>
         /// Changes the type of the document.
@@ -429,15 +423,15 @@ namespace DocumentFormat.OpenXml.Packaging
                     var tempPart = AddExtendedPart(@"http://temp", MainPartContentType, @".xml");
 
                     // Make a copy as we will remove old parts and need the originals later
-                    foreach (KeyValuePair<string, OpenXmlPart> idPartPair in mainPart.ChildrenRelationshipParts)
+                    foreach (var idPartPair in mainPart.ChildrenRelationshipParts)
                     {
                         childParts.Add(idPartPair.Key, idPartPair.Value);
                     }
 
                     var referenceRelationships = mainPart.Features.GetRequired<IReferenceRelationshipsFeature>().Relationships.ToArray();
 
-                    Uri uri = mainPart.Uri;
-                    string id = GetIdOfPart(mainPart);
+                    var uri = mainPart.Uri;
+                    var id = GetIdOfPart(mainPart);
 
                     // remove the old part
                     ChildrenRelationshipParts.Remove(id);
@@ -454,22 +448,22 @@ namespace DocumentFormat.OpenXml.Packaging
                     newMainPart.FeedData(memoryStream);
 
                     // add back all relationships
-                    foreach (KeyValuePair<string, OpenXmlPart> idPartPair in childParts)
+                    foreach (var idPartPair in childParts)
                     {
                         newMainPart.ChildrenRelationshipParts.Add(idPartPair.Value, idPartPair.Key);
                     }
 
-                    foreach (ExternalRelationship externalRel in referenceRelationships.OfType<ExternalRelationship>())
+                    foreach (var externalRel in referenceRelationships.OfType<ExternalRelationship>())
                     {
                         newMainPart.AddExternalRelationship(externalRel.RelationshipType, externalRel.Uri, externalRel.Id);
                     }
 
-                    foreach (HyperlinkRelationship hyperlinkRel in referenceRelationships.OfType<HyperlinkRelationship>())
+                    foreach (var hyperlinkRel in referenceRelationships.OfType<HyperlinkRelationship>())
                     {
                         newMainPart.AddHyperlinkRelationship(hyperlinkRel.Uri, hyperlinkRel.IsExternal, hyperlinkRel.Id);
                     }
 
-                    foreach (DataPartReferenceRelationship dataPartReference in referenceRelationships.OfType<DataPartReferenceRelationship>())
+                    foreach (var dataPartReference in referenceRelationships.OfType<DataPartReferenceRelationship>())
                     {
                         newMainPart.AddDataPartReferenceRelationship(dataPartReference);
                     }
@@ -510,7 +504,7 @@ namespace DocumentFormat.OpenXml.Packaging
                 throw new ArgumentNullException(nameof(reachableParts));
             }
 
-            foreach (OpenXmlPart part in ChildrenRelationshipParts.Parts)
+            foreach (var part in ChildrenRelationshipParts.Parts)
             {
                 if (!reachableParts.ContainsKey(part))
                 {
@@ -520,19 +514,13 @@ namespace DocumentFormat.OpenXml.Packaging
         }
 
         // create the metro part in the package with the CompressionOption
-        internal IPackagePart CreateMetroPart(Uri partUri, string contentType)
-        {
-            return Features.GetRequired<IPackageFeature>().Package.CreatePart(partUri, contentType, CompressionOption);
-        }
+        internal IPackagePart CreateMetroPart(Uri partUri, string contentType) => Features.GetRequired<IPackageFeature>().Package.CreatePart(partUri, contentType, CompressionOption);
 
         #endregion
 
         #region methods on DataPart
 
-        private static bool IsOrphanDataPart(DataPart dataPart)
-        {
-            return !dataPart.GetDataPartReferenceRelationships().Any();
-        }
+        private static bool IsOrphanDataPart(DataPart dataPart) => !dataPart.GetDataPartReferenceRelationships().Any();
 
         /// <summary>
         /// Deletes all DataParts that are not referenced by any media, audio, or video reference relationships.
@@ -543,7 +531,7 @@ namespace DocumentFormat.OpenXml.Packaging
 
             if (dataParts.Count > 0)
             {
-                HashSet<DataPart> dataPartSet = new HashSet<DataPart>();
+                var dataPartSet = new HashSet<DataPart>();
                 foreach (var dataPart in dataParts.Parts)
                 {
                     dataPartSet.Add(dataPart);
@@ -639,13 +627,13 @@ namespace DocumentFormat.OpenXml.Packaging
                 throw new ArgumentException("Stream must be seekable.");
             }
 
-            long originalPosition = inputStream.Position;
+            var originalPosition = inputStream.Position;
 
             try
             {
-                byte[] header = new byte[8];
+                var header = new byte[8];
                 inputStream.Seek(0, SeekOrigin.Begin);
-                int read = inputStream.Read(header, 0, header.Length);
+                var read = inputStream.Read(header, 0, header.Length);
                 inputStream.Seek(originalPosition, SeekOrigin.Begin);
 
                 // OLE Compound File signature for encrypted Office files
@@ -699,7 +687,7 @@ namespace DocumentFormat.OpenXml.Packaging
                 throw new ArgumentNullException(nameof(filePath));
             }
 
-            using (FileStream fileStream = File.Open(filePath, FileMode.Open, FileAccess.Read, FileShare.Read))
+            using (var fileStream = File.Open(filePath, FileMode.Open, FileAccess.Read, FileShare.Read))
             {
                 return IsEncryptedOfficeFile(fileStream);
             }

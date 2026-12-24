@@ -20,9 +20,6 @@ namespace DocumentFormat.OpenXml
         /// </summary>
         /// <param name="openXmlElementEqualityOptions">The options defining equality.</param>
         /// <returns></returns>
-        public static IEqualityComparer<OpenXmlElement> Create(OpenXmlElementEqualityOptions openXmlElementEqualityOptions)
-        {
-            return new OpenXmlElementEqualityComparer(openXmlElementEqualityOptions);
-        }
+        public static IEqualityComparer<OpenXmlElement> Create(OpenXmlElementEqualityOptions openXmlElementEqualityOptions) => new OpenXmlElementEqualityComparer(openXmlElementEqualityOptions);
     }
 }

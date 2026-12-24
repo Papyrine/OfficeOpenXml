@@ -25,7 +25,7 @@ namespace DocumentFormat.OpenXml.Validation.Schema
             // Validate MC attribute on AlternateContent
             ValidateMcAttributesOnAcb(validationContext, acElement);
 
-            int status = 0;
+            var status = 0;
             ValidationErrorInfo errorInfo;
 
             if (acElement.ChildElements.Count == 0)
@@ -157,8 +157,10 @@ namespace DocumentFormat.OpenXml.Validation.Schema
                 }
                 else
                 {
-                    var prefixes = new ListValue<StringValue>();
-                    prefixes.InnerText = choice.Requires;
+                    var prefixes = new ListValue<StringValue>
+                    {
+                        InnerText = choice.Requires
+                    };
                     foreach (var prefix in prefixes.Items)
                     {
                         if (prefix.Value is not null)

@@ -14,10 +14,7 @@ internal sealed class ObsoleteAttribute : Attribute
     {
     }
 
-    public ObsoleteAttribute(string? message)
-    {
-        Message = message;
-    }
+    public ObsoleteAttribute(string? message) => Message = message;
 
     public ObsoleteAttribute(string? message, bool error)
     {

@@ -11,6 +11,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Text;
+using Task = DocumentFormat.OpenXml.Office2021.DocumentTasks.Task;
 
 namespace DocumentTaskSample
 {
@@ -39,16 +40,16 @@ namespace DocumentTaskSample
         {
             Console.WriteLine("Processing presentation: {0}", filePath);
 
-            using WordprocessingDocument docPackage = WordprocessingDocument.Open(filePath, true);
-            string newFn = filePath.Replace(".docx", "_new.docx");
+            using var docPackage = WordprocessingDocument.Open(filePath, true);
+            var newFn = filePath.Replace(".docx", "_new.docx");
 
-            using WordprocessingDocument newDocumentPackage = docPackage.Clone(newFn.ToString());
+            using var newDocumentPackage = docPackage.Clone(newFn.ToString());
             newDocumentPackage.AddParagraphIdFeature();
-            MainDocumentPart mdp = newDocumentPackage.MainDocumentPart;
+            var mdp = newDocumentPackage.MainDocumentPart;
 
-            string strCommentId = "3";
-            string comment = " Here's another sentence that is just too long. Shorten it please.";
-            string run = "The introduction to this article.";
+            var strCommentId = "3";
+            var comment = " Here's another sentence that is just too long. Shorten it please.";
+            var run = "The introduction to this article.";
 
             // userids, providers and names will have to be programmatically accessed via directory services and must be valid. These are just for example
             User tony = new("S::john.doe@contoso.com::3063813b-f01d-4030-9808-501a178e7963", "John Doe", "AD", "@John Doe", "john.doe@contoso.com");
@@ -58,7 +59,7 @@ namespace DocumentTaskSample
 
             AddMentionComment(mdp, strCommentId, bruce.Mention, comment, tony, bruce);
 
-            string taskStr = string.Concat(bruce.Mention, " ", comment);
+            var taskStr = string.Concat(bruce.Mention, " ", comment);
             AddNewTask(mdp, taskStr, bruce, tony);
         }
 
@@ -66,12 +67,12 @@ namespace DocumentTaskSample
         {
             mdp.AddNewPart<DocumentTasksPart>();
 
-            DocumentTasksPart taskPart = mdp.DocumentTasksPart;
+            var taskPart = mdp.DocumentTasksPart;
             taskPart.Tasks = new Tasks();
-            Tasks taskRoot = taskPart.Tasks;
-            string guidEventId = Guid.NewGuid().ToString();
-            string guidTaskId = Guid.NewGuid().ToString();
-            string commonAnchorId = "546836446";
+            var taskRoot = taskPart.Tasks;
+            var guidEventId = Guid.NewGuid().ToString();
+            var guidTaskId = Guid.NewGuid().ToString();
+            var commonAnchorId = "546836446";
 
             taskRoot.AppendChild<Task>(
                 new Task(
@@ -116,7 +117,7 @@ namespace DocumentTaskSample
         {
             mdp.AddNewPart<WordprocessingCommentsPart>();
             mdp.WordprocessingCommentsPart.Comments = new Comments();
-            Comments comments = mdp.WordprocessingCommentsPart.Comments;
+            var comments = mdp.WordprocessingCommentsPart.Comments;
 
             comments.AppendChild<Comment>(
                 new Comment(
@@ -156,7 +157,7 @@ namespace DocumentTaskSample
                     { TextId = "FFFFFF04" })
 
                 // This id MUST be unique in the comments part.
-                { Id = strCommentId, Author = mentioner.UserName, Date = DateTime.Now, Initials = mentioner.UserName.Substring(0, 1) + mentioner.UserName.Substring(mentioner.UserName.IndexOf(" ") + 1, 1) });
+                { Id = strCommentId, Author = mentioner.UserName, Date = DateTime.Now, Initials = $"{mentioner.UserName[0]}{mentioner.UserName[mentioner.UserName.IndexOf(' ') + 1]}" });
         }
     }
 }

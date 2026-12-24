@@ -1,9 +1,0 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
-  <PropertyGroup>
-    <TargetFrameworks>$(ProductTargetFrameworks)</TargetFrameworks>
-    <NoWarn>$(NoWarn);CA1822;CA1034</NoWarn>
-  </PropertyGroup>
-  <ItemGroup>
-    <EmbeddedResource Include="assets\**\*" />
-  </ItemGroup>
-</Project>

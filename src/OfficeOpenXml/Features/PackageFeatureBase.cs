@@ -1,8 +1,6 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using DocumentFormat.OpenXml.Packaging;
-using DocumentFormat.OpenXml.Packaging.Builder;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -10,6 +8,8 @@ using System.Diagnostics;
 using System.Diagnostics.CodeAnalysis;
 using System.IO;
 using System.IO.Packaging;
+using DocumentFormat.OpenXml.Packaging;
+using DocumentFormat.OpenXml.Packaging.Builder;
 
 namespace DocumentFormat.OpenXml.Features;
 
@@ -33,10 +33,7 @@ internal abstract class PackageFeatureBase : IPackage, IPackageFeature, IRelatio
             return existing;
         }
 
-        if (_parts is null)
-        {
-            _parts = new();
-        }
+        _parts ??= new();
 
         var newItem = new PackagePart(this, part);
         _parts[part.Uri] = newItem;
@@ -229,10 +226,7 @@ internal abstract class PackageFeatureBase : IPackage, IPackageFeature, IRelatio
     private sealed class PartRelationshipCollection : RelationshipCollection
     {
         public PartRelationshipCollection(PackageFeatureBase feature, Uri uri)
-            : base(feature)
-        {
-            Uri = uri;
-        }
+            : base(feature) => Uri = uri;
 
         protected override Uri Uri { get; }
 
@@ -259,10 +253,7 @@ internal abstract class PackageFeatureBase : IPackage, IPackageFeature, IRelatio
     {
         private Dictionary<string, PackageRelationshipBuilder>? _relationships;
 
-        public RelationshipCollection(PackageFeatureBase feature)
-        {
-            Feature = feature;
-        }
+        public RelationshipCollection(PackageFeatureBase feature) => Feature = feature;
 
         private Dictionary<string, PackageRelationshipBuilder> Relationships
         {

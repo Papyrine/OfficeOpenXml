@@ -15,47 +15,32 @@ internal abstract class DelegatingStream : Stream
 
     #region Properties
 
-    public override bool CanRead
-    {
-        get { return _innerStream.CanRead; }
-    }
+    public override bool CanRead => _innerStream.CanRead;
 
-    public override bool CanSeek
-    {
-        get { return _innerStream.CanSeek; }
-    }
+    public override bool CanSeek => _innerStream.CanSeek;
 
-    public override bool CanWrite
-    {
-        get { return _innerStream.CanWrite; }
-    }
+    public override bool CanWrite => _innerStream.CanWrite;
 
-    public override long Length
-    {
-        get { return _innerStream.Length; }
-    }
+    public override long Length => _innerStream.Length;
 
     public override long Position
     {
-        get { return _innerStream.Position; }
-        set { _innerStream.Position = value; }
+        get => _innerStream.Position;
+        set => _innerStream.Position = value;
     }
 
     public override int ReadTimeout
     {
-        get { return _innerStream.ReadTimeout; }
-        set { _innerStream.ReadTimeout = value; }
+        get => _innerStream.ReadTimeout;
+        set => _innerStream.ReadTimeout = value;
     }
 
-    public override bool CanTimeout
-    {
-        get { return _innerStream.CanTimeout; }
-    }
+    public override bool CanTimeout => _innerStream.CanTimeout;
 
     public override int WriteTimeout
     {
-        get { return _innerStream.WriteTimeout; }
-        set { _innerStream.WriteTimeout = value; }
+        get => _innerStream.WriteTimeout;
+        set => _innerStream.WriteTimeout = value;
     }
 
     #endregion Properties
@@ -86,109 +71,55 @@ internal abstract class DelegatingStream : Stream
 
     #region Read
 
-    public override long Seek(long offset, SeekOrigin origin)
-    {
-        return _innerStream.Seek(offset, origin);
-    }
+    public override long Seek(long offset, SeekOrigin origin) => _innerStream.Seek(offset, origin);
 
-    public override int Read(byte[] buffer, int offset, int count)
-    {
-        return _innerStream.Read(buffer, offset, count);
-    }
+    public override int Read(byte[] buffer, int offset, int count) => _innerStream.Read(buffer, offset, count);
 
 #if NET
-    public override int Read(Span<byte> buffer)
-    {
-        return _innerStream.Read(buffer);
-    }
+    public override int Read(Span<byte> buffer) => _innerStream.Read(buffer);
 #endif
 
-    public override int ReadByte()
-    {
-        return _innerStream.ReadByte();
-    }
+    public override int ReadByte() => _innerStream.ReadByte();
 
-    public override Task<int> ReadAsync(byte[] buffer, int offset, int count, CancellationToken cancellationToken)
-    {
-        return _innerStream.ReadAsync(buffer, offset, count, cancellationToken);
-    }
+    public override Task<int> ReadAsync(byte[] buffer, int offset, int count, CancellationToken cancellationToken) => _innerStream.ReadAsync(buffer, offset, count, cancellationToken);
 
 #if NET
-    public override ValueTask<int> ReadAsync(Memory<byte> buffer, CancellationToken cancellationToken = default)
-    {
-        return _innerStream.ReadAsync(buffer, cancellationToken);
-    }
+    public override ValueTask<int> ReadAsync(Memory<byte> buffer, CancellationToken cancellationToken = default) => _innerStream.ReadAsync(buffer, cancellationToken);
 #endif
 
 #if NET
-    public override void CopyTo(Stream destination, int bufferSize)
-    {
-        _innerStream.CopyTo(destination, bufferSize);
-    }
+    public override void CopyTo(Stream destination, int bufferSize) => _innerStream.CopyTo(destination, bufferSize);
 #endif
 
-    public override Task CopyToAsync(Stream destination, int bufferSize, CancellationToken cancellationToken)
-    {
-        return _innerStream.CopyToAsync(destination, bufferSize, cancellationToken);
-    }
+    public override Task CopyToAsync(Stream destination, int bufferSize, CancellationToken cancellationToken) => _innerStream.CopyToAsync(destination, bufferSize, cancellationToken);
 
     #endregion Read
 
     #region Write
 
-    public override void Flush()
-    {
-        _innerStream.Flush();
-    }
+    public override void Flush() => _innerStream.Flush();
 
-    public override Task FlushAsync(CancellationToken cancellationToken)
-    {
-        return _innerStream.FlushAsync(cancellationToken);
-    }
+    public override Task FlushAsync(CancellationToken cancellationToken) => _innerStream.FlushAsync(cancellationToken);
 
-    public override void SetLength(long value)
-    {
-        _innerStream.SetLength(value);
-    }
+    public override void SetLength(long value) => _innerStream.SetLength(value);
 
-    public override void Write(byte[] buffer, int offset, int count)
-    {
-        _innerStream.Write(buffer, offset, count);
-    }
+    public override void Write(byte[] buffer, int offset, int count) => _innerStream.Write(buffer, offset, count);
 
 #if NET
-    public override void Write(ReadOnlySpan<byte> buffer)
-    {
-        _innerStream.Write(buffer);
-    }
+    public override void Write(ReadOnlySpan<byte> buffer) => _innerStream.Write(buffer);
 #endif
 
-    public override void WriteByte(byte value)
-    {
-        _innerStream.WriteByte(value);
-    }
+    public override void WriteByte(byte value) => _innerStream.WriteByte(value);
 
-    public override Task WriteAsync(byte[] buffer, int offset, int count, CancellationToken cancellationToken)
-    {
-        return _innerStream.WriteAsync(buffer, offset, count, cancellationToken);
-    }
+    public override Task WriteAsync(byte[] buffer, int offset, int count, CancellationToken cancellationToken) => _innerStream.WriteAsync(buffer, offset, count, cancellationToken);
 
 #if NET
-    public override ValueTask WriteAsync(ReadOnlyMemory<byte> buffer, CancellationToken cancellationToken = default)
-    {
-        return _innerStream.WriteAsync(buffer, cancellationToken);
-    }
+    public override ValueTask WriteAsync(ReadOnlyMemory<byte> buffer, CancellationToken cancellationToken = default) => _innerStream.WriteAsync(buffer, cancellationToken);
 #endif
 
-    public override IAsyncResult BeginWrite(byte[] buffer, int offset, int count, AsyncCallback? callback, object? state)
-    {
-        return _innerStream.BeginWrite(buffer, offset, count, callback, state);
-    }
+    public override IAsyncResult BeginWrite(byte[] buffer, int offset, int count, AsyncCallback? callback, object? state) => _innerStream.BeginWrite(buffer, offset, count, callback, state);
 
-    public override void EndWrite(IAsyncResult asyncResult)
-    {
-        _innerStream.EndWrite(asyncResult);
-    }
+    public override void EndWrite(IAsyncResult asyncResult) => _innerStream.EndWrite(asyncResult);
 
     #endregion Write
 }

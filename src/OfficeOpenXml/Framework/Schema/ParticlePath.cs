@@ -1,9 +1,9 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using DocumentFormat.OpenXml.Validation.Schema;
 using System;
 using System.Collections.Generic;
+using DocumentFormat.OpenXml.Validation.Schema;
 
 namespace DocumentFormat.OpenXml.Framework.Schema
 {
@@ -14,10 +14,7 @@ namespace DocumentFormat.OpenXml.Framework.Schema
         public static ParticlePath Create(params ParticlePathItem[] values)
             => new ParticlePath(values);
 
-        private ParticlePath(ParticlePathItem[] values)
-        {
-            _values = values;
-        }
+        private ParticlePath(ParticlePathItem[] values) => _values = values;
 
         public ParticleType Type
         {
@@ -130,7 +127,7 @@ namespace DocumentFormat.OpenXml.Framework.Schema
 
             length = System.Math.Min(other._values.Length, length);
 
-            for (int i = 0; i < length; i++)
+            for (var i = 0; i < length; i++)
             {
                 if (!Equals(_values[i], other._values[i]))
                 {

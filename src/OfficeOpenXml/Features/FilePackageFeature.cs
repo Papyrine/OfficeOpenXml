@@ -1,9 +1,9 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using DocumentFormat.OpenXml.Builder;
 using System;
 using System.IO;
+using DocumentFormat.OpenXml.Builder;
 
 namespace DocumentFormat.OpenXml.Features;
 
@@ -12,10 +12,7 @@ internal sealed class FilePackageFeature : StreamPackageFeature, IPackageStreamF
     private readonly string _path;
 
     public FilePackageFeature(string path, PackageOpenMode mode)
-        : base(CreateStream(path, mode), mode, isOwned: true)
-    {
-        _path = path;
-    }
+        : base(CreateStream(path, mode), mode, isOwned: true) => _path = path;
 
     private static FileStream CreateStream(string path, PackageOpenMode openMode)
     {

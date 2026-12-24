@@ -38,10 +38,7 @@ namespace DocumentFormat.OpenXml.Framework.Metadata
             }
         }
 
-        public void InsertValidator(int index, IValidator validator)
-        {
-            _validators.Insert(index, validator);
-        }
+        public void InsertValidator(int index, IValidator validator) => _validators.Insert(index, validator);
 
         protected IValidator[] GetValidators() => _validators?.ToArray() ?? Cached.Array<IValidator>();
     }

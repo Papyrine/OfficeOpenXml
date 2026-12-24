@@ -1,10 +1,10 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using DocumentFormat.OpenXml.Packaging;
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using DocumentFormat.OpenXml.Packaging;
 
 namespace DocumentFormat.OpenXml.Features
 {
@@ -169,20 +169,14 @@ namespace DocumentFormat.OpenXml.Features
             set.Add(paraId);
         }
 
-        private static bool IsParagraphContainerPart(OpenXmlPart part)
-        {
-            return part is MainDocumentPart or
+        private static bool IsParagraphContainerPart(OpenXmlPart part) => part is MainDocumentPart or
                 WordprocessingCommentsPart or
                 HeaderPart or
                 FooterPart or
                 FootnotesPart or
                 EndnotesPart;
-        }
 
-        public void Dispose()
-        {
-            UnregisterEvents();
-        }
+        public void Dispose() => UnregisterEvents();
 
         public IEnumerator<string> GetEnumerator()
         {

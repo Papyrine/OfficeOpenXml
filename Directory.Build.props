@@ -1,7 +1,8 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Project>
   <PropertyGroup>
-    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+    <!-- ProjectDefaults uses this to find key.snk, icon.png and nuget.md, and writes .editorconfig one level above it. Its own default is wrong for gen and samples, which aren't next to the solution. -->
+    <SolutionDir Condition=" '$(SolutionDir)' == '' Or '$(SolutionDir)' == '*Undefined*' ">$(MSBuildThisFileDirectory)src/</SolutionDir>
     <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
   </PropertyGroup>
 
@@ -11,7 +12,7 @@
     <!-- We want to use experimental APIs internally -->
     <NoWarn>$(NoWarn);OOXML0001;OOXML0002;OOXML0003;OOXML0004</NoWarn>
   </PropertyGroup>
-  
+
   <PropertyGroup>
     <ArtifactsPath>$(MSBuildThisFileDirectory)artifacts</ArtifactsPath>
   </PropertyGroup>
@@ -49,22 +50,14 @@
   </PropertyGroup>
 
   <PropertyGroup>
-    <LangVersion>latest</LangVersion>
-  </PropertyGroup>
-
-  <PropertyGroup>
-    <SignAssembly>true</SignAssembly>
-    <AssemblyOriginatorKeyFile>$(MSBuildThisFileDirectory)OfficeOpenXml.snk</AssemblyOriginatorKeyFile>
-  </PropertyGroup>
-
-  <PropertyGroup>
     <!-- The namespaces still start with DocumentFormat.OpenXml. Embedded resource names depend on this too. -->
     <RootNamespace>$(MSBuildProjectName.Replace('OfficeOpenXml', 'DocumentFormat.OpenXml'))</RootNamespace>
   </PropertyGroup>
 
-  <PropertyGroup>
-    <IsTestProject Condition=" '$(IsTestProject)' == '' ">false</IsTestProject>
-    <IsBenchmarkProject Condition=" '$(IsBenchmarkProject)' == '' ">false</IsBenchmarkProject>
+  <PropertyGroup Condition=" '$(MSBuildProjectName)' != 'OfficeOpenXml' ">
+    <IsPackable>false</IsPackable>
+    <!-- Stops ProjectDefaults treating these as packages, which would require XML docs -->
+    <IsPackageProject>false</IsPackageProject>
   </PropertyGroup>
 
 </Project>

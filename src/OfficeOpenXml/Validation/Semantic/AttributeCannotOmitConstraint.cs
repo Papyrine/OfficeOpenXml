@@ -10,10 +10,7 @@ namespace DocumentFormat.OpenXml.Validation.Semantic
         private readonly OpenXmlQualifiedName _attribute;
 
         public AttributeCannotOmitConstraint(OpenXmlQualifiedName attribute)
-            : base(SemanticValidationLevel.Element)
-        {
-            _attribute = attribute;
-        }
+            : base(SemanticValidationLevel.Element) => _attribute = attribute;
 
         public override ValidationErrorInfo? ValidateCore(ValidationContext context)
         {

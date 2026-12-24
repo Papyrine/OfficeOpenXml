@@ -45,7 +45,6 @@ jobs:
             os: windows-latest
 
     env:
-      Solution_Name: OfficeOpenXml.slnx
       Configuration: ${{ matrix.configuration }}
           
     runs-on: ${{ matrix.os }}
@@ -56,16 +55,20 @@ jobs:
       with:
         fetch-depth: 0
 
-    - name: Install global.json .NET
+    - name: Install .NET
       uses: actions/setup-dotnet@v6
+      with:
+        global-json-file: global.json
+        # The tests run on it
+        dotnet-version: 10.0.x
     - name: Remove generated files for baseline
       if: matrix.validate_generated
       run: Remove-Item generated/ -Include *.g.cs -Recurse
       shell: pwsh
     - name: Restore
-      run: dotnet restore --verbosity normal
+      run: dotnet restore src --verbosity normal
     - name: Build
-      run: dotnet build --no-restore --configuration ${{ matrix.configuration }} --verbosity normal
+      run: dotnet build src --no-restore --configuration ${{ matrix.configuration }} --verbosity normal
     - name: Validate generated files
       if: matrix.validate_generated
       run: |
@@ -75,10 +78,13 @@ jobs:
           exit 1
         fi
     - name: Test
-      run: dotnet test --no-restore --configuration ${{ matrix.configuration }} -- --results-directory ${{ github.workspace }}/test-results/ --report-xunit-trx
+      run: dotnet test --solution src/OfficeOpenXml.slnx --no-build --configuration ${{ matrix.configuration }} --results-directory ${{ github.workspace }}/test-results/ --report-trx
     - name: Upload Test Results
       if: always()
       uses: actions/upload-artifact@v7
       with:
         name: Test Results (${{ matrix.os }} ${{ matrix.configuration }})
-        path: ${{ github.workspace }}/test-results/*
+        # Skips the merged folder, which repeats the results in these files
+        path: |
+          ${{ github.workspace }}/test-results/*.trx
+          ${{ github.workspace }}/test-results/*.html

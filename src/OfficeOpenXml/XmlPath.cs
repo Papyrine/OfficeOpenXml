@@ -1,8 +1,6 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using DocumentFormat.OpenXml.Framework;
-using DocumentFormat.OpenXml.Packaging;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -11,6 +9,8 @@ using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Text;
 using System.Xml;
+using DocumentFormat.OpenXml.Framework;
+using DocumentFormat.OpenXml.Packaging;
 
 namespace DocumentFormat.OpenXml
 {
@@ -174,10 +174,7 @@ namespace DocumentFormat.OpenXml
 
             public static IXmlNamespaceResolver Instance { get; } = new ReadOnlyWrapper(new XmlNamespaceManager(new NameTable()));
 
-            public ReadOnlyWrapper(IXmlNamespaceResolver other)
-            {
-                _other = other;
-            }
+            public ReadOnlyWrapper(IXmlNamespaceResolver other) => _other = other;
 
             public IDictionary<string, string> GetNamespacesInScope(XmlNamespaceScope scope) => _other.GetNamespacesInScope(scope);
 

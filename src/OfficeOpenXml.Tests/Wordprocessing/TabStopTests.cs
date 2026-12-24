@@ -1,0 +1,27 @@
+﻿// Copyright (c) Microsoft. All rights reserved.
+// Licensed under the MIT license. See LICENSE file in the project root for full license information.
+
+
+namespace DocumentFormat.OpenXml.Wordprocessing
+{
+    public class TabStopTests
+    {
+        [Arguments("val", "start", "left")]
+        [Arguments("val", "end", "right")]
+        [Arguments("val", "other", "other")]
+        [Test]
+        public async Task TabStopAttributeTranslationTest(string localName, string value, string newValue)
+        {
+            var element = new TabStop();
+            var xml = $"<w:tab xmlns:w=\"{element.NamespaceUri}\" w:{localName}=\"{value}\" />";
+
+            element.OuterXml = xml;
+
+            await Assert.That(element.HasAttributes).IsTrue();
+            var attribute = await Assert.That(element.GetAttributes()).HasSingleItem();
+
+            await Assert.That(attribute.LocalName).IsEqualTo(localName);
+            await Assert.That(attribute.Value).IsEqualTo(newValue);
+        }
+    }
+}

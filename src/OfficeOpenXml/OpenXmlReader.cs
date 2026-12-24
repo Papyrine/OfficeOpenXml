@@ -1,12 +1,12 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using DocumentFormat.OpenXml.Packaging;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.IO;
 using System.Xml;
+using DocumentFormat.OpenXml.Packaging;
 
 namespace DocumentFormat.OpenXml
 {
@@ -30,10 +30,7 @@ namespace DocumentFormat.OpenXml
         /// Initializes a new instance of the OpenXmlReader class using the supplied Boolean value.
         /// </summary>
         /// <param name="readMiscNodes">Specify false to indicate to the reader to skip all miscellaneous nodes. The default value is false.</param>
-        protected OpenXmlReader(bool readMiscNodes)
-        {
-            _readMiscNodes = readMiscNodes;
-        }
+        protected OpenXmlReader(bool readMiscNodes) => _readMiscNodes = readMiscNodes;
 
         /// <summary>
         /// Creates an OpenXmlReader from the specified OpenXmlPart.

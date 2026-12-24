@@ -1,8 +1,8 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using DocumentFormat.OpenXml.Framework;
 using System.Text;
+using DocumentFormat.OpenXml.Framework;
 
 namespace DocumentFormat.OpenXml.Validation.Semantic
 {
@@ -44,7 +44,7 @@ namespace DocumentFormat.OpenXml.Validation.Semantic
                 return null;
             }
 
-            foreach (string value in _values)
+            foreach (var value in _values)
             {
                 if (AttributeValueEquals(attribute.Value, value, false))
                 {
@@ -62,7 +62,7 @@ namespace DocumentFormat.OpenXml.Validation.Semantic
                 return null;
             }
 
-            foreach (string value in _otherValues)
+            foreach (var value in _otherValues)
             {
                 if (AttributeValueEquals(conditionAttribute.Value, value, false))
                 {
@@ -70,7 +70,7 @@ namespace DocumentFormat.OpenXml.Validation.Semantic
                     sb.Append('\'').Append(_values[0]).Append('\'');
                     if (_values.Length > 1)
                     {
-                        for (int i = 1; i < _values.Length - 1; i++)
+                        for (var i = 1; i < _values.Length - 1; i++)
                         {
                             sb.Append(", '").Append(_values[i]).Append('\'');
                         }
@@ -78,13 +78,13 @@ namespace DocumentFormat.OpenXml.Validation.Semantic
                         sb.Append(" or '").Append(_values[_values.Length - 1]).Append('\'');
                     }
 
-                    string attributeValueString = sb.ToString();
+                    var attributeValueString = sb.ToString();
 
                     var otherSb = new StringBuilder();
                     otherSb.Append('\'').Append(_otherValues[0]).Append('\'');
                     if (_otherValues.Length > 1)
                     {
-                        for (int i = 1; i < _otherValues.Length - 1; i++)
+                        for (var i = 1; i < _otherValues.Length - 1; i++)
                         {
                             otherSb.Append(", '").Append(_otherValues[i]).Append('\'');
                         }
@@ -92,7 +92,7 @@ namespace DocumentFormat.OpenXml.Validation.Semantic
                         otherSb.Append(" or '").Append(_otherValues[_otherValues.Length - 1]).Append('\'');
                     }
 
-                    string otherAttributeValueString = otherSb.ToString();
+                    var otherAttributeValueString = otherSb.ToString();
 
                     return new ValidationErrorInfo()
                     {

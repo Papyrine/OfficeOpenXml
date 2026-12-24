@@ -69,20 +69,14 @@ namespace DocumentFormat.OpenXml
         /// </summary>
         /// <param name="value">The specified value.</param>
         /// <returns>A new <see cref="IntegerValue"/> instance with the value.</returns>
-        public static implicit operator IntegerValue(long value)
-        {
-            return FromInt64(value);
-        }
+        public static implicit operator IntegerValue(long value) => FromInt64(value);
 
         /// <summary>
         /// Returns a new <see cref="IntegerValue"/> object created from an <see cref="long"/> value.
         /// </summary>
         /// <param name="value">An <see cref="long"/> value to use to create a new <see cref="IntegerValue"/> object.</param>
         /// <returns>An <see cref="IntegerValue"/> that corresponds to the value parameter.</returns>
-        public static IntegerValue FromInt64(long value)
-        {
-            return new IntegerValue(value);
-        }
+        public static IntegerValue FromInt64(long value) => new IntegerValue(value);
 
         /// <summary>
         /// Returns the <see cref="long"/> representation of an <see cref="IntegerValue"/> object.

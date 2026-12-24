@@ -1,9 +1,9 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using DocumentFormat.OpenXml.Framework;
 using System;
 using System.Diagnostics;
+using DocumentFormat.OpenXml.Framework;
 
 namespace DocumentFormat.OpenXml.Validation.Schema
 {
@@ -65,7 +65,7 @@ namespace DocumentFormat.OpenXml.Validation.Schema
             {
                 // try to match multiple elements.
                 var element = particleMatchInfo.StartElement;
-                int count = 0;
+                var count = 0;
 
                 while (element is not null && MaxOccursGreaterThan(count) && element.Metadata.Type == Type)
                 {
@@ -96,10 +96,7 @@ namespace DocumentFormat.OpenXml.Validation.Schema
         {
             if (MinOccurs > 0)
             {
-                if (result is not null)
-                {
-                    result.Add(Type);
-                }
+                result?.Add(Type);
 
                 return true;
             }

@@ -1,9 +1,9 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using DocumentFormat.OpenXml.Packaging;
 using System;
 using System.Security.Cryptography;
+using DocumentFormat.OpenXml.Packaging;
 
 namespace DocumentFormat.OpenXml.Features
 {
@@ -35,15 +35,9 @@ namespace DocumentFormat.OpenXml.Features
         {
             private readonly RandomNumberGenerator _generator = RandomNumberGenerator.Create();
 
-            public void Dispose()
-            {
-                _generator.Dispose();
-            }
+            public void Dispose() => _generator.Dispose();
 
-            public void GetBytes(byte[] bytes)
-            {
-                _generator.GetBytes(bytes);
-            }
+            public void GetBytes(byte[] bytes) => _generator.GetBytes(bytes);
         }
     }
 }

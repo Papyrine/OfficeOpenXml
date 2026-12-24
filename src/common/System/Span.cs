@@ -105,7 +105,7 @@ namespace DocumentFormat.OpenXml
 
             public bool MoveNext()
             {
-                int index = _index + 1;
+                var index = _index + 1;
                 if (index < _span.Length)
                 {
                     _index = index;
@@ -115,10 +115,7 @@ namespace DocumentFormat.OpenXml
                 return false;
             }
 
-            public T Current
-            {
-                get => _span[_index];
-            }
+            public T Current => _span[_index];
         }
     }
 }

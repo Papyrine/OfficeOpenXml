@@ -1,7 +1,6 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using DocumentFormat.OpenXml.Framework;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -10,6 +9,7 @@ using System.Globalization;
 using System.IO;
 using System.Text;
 using System.Xml;
+using DocumentFormat.OpenXml.Framework;
 
 namespace DocumentFormat.OpenXml
 {
@@ -155,7 +155,7 @@ namespace DocumentFormat.OpenXml
                         }
 
                         // create a temp element to parse the xml.
-                        OpenXmlElement newElement = CloneNode(false);
+                        var newElement = CloneNode(false);
                         newElement.OuterXml = w.ToString();
 
                         var child = newElement.FirstChild;
@@ -567,7 +567,7 @@ namespace DocumentFormat.OpenXml
         {
             if (HasChildren)
             {
-                foreach (OpenXmlElement childElement in ChildElements)
+                foreach (var childElement in ChildElements)
                 {
                     childElement.WriteTo(w);
                 }
@@ -578,49 +578,25 @@ namespace DocumentFormat.OpenXml
         /// Fires the ElementInserting event.
         /// </summary>
         /// <param name="element">The OpenXmlElement element to insert.</param>
-        private void ElementInsertingEvent(OpenXmlElement element)
-        {
-            if (OpenXmlElementContext is not null)
-            {
-                OpenXmlElementContext.ElementInsertingEvent(element, this);
-            }
-        }
+        private void ElementInsertingEvent(OpenXmlElement element) => OpenXmlElementContext?.ElementInsertingEvent(element, this);
 
         /// <summary>
         /// Fires the ElementInserted event.
         /// </summary>
         /// <param name="element">The OpenXmlElement element to insert.</param>
-        private void ElementInsertedEvent(OpenXmlElement element)
-        {
-            if (OpenXmlElementContext is not null)
-            {
-                OpenXmlElementContext.ElementInsertedEvent(element, this);
-            }
-        }
+        private void ElementInsertedEvent(OpenXmlElement element) => OpenXmlElementContext?.ElementInsertedEvent(element, this);
 
         /// <summary>
         /// Fires the ElementRemoving event.
         /// </summary>
         /// <param name="element">The OpenXmlElement element to remove.</param>
-        private void ElementRemovingEvent(OpenXmlElement element)
-        {
-            if (OpenXmlElementContext is not null)
-            {
-                OpenXmlElementContext.ElementRemovingEvent(element, this);
-            }
-        }
+        private void ElementRemovingEvent(OpenXmlElement element) => OpenXmlElementContext?.ElementRemovingEvent(element, this);
 
         /// <summary>
         /// Fires the ElementRemoved event.
         /// </summary>
         /// <param name="element">The OpenXmlElement element to be removed.</param>
-        private void ElementRemovedEvent(OpenXmlElement element)
-        {
-            if (OpenXmlElementContext is not null)
-            {
-                OpenXmlElementContext.ElementRemovedEvent(element, this);
-            }
-        }
+        private void ElementRemovedEvent(OpenXmlElement element) => OpenXmlElementContext?.ElementRemovedEvent(element, this);
 
         /// <summary>
         /// Populates the XML into a strong typed DOM tree.
@@ -650,18 +626,18 @@ namespace DocumentFormat.OpenXml
                         break;
                     }
 
-                    OpenXmlElement element = ElementFactory(xmlReader);
+                    var element = ElementFactory(xmlReader);
 
                     // set parent before Load( ) call. AlternateContentChoice need parent info on loading.
                     element.Parent = this;
 
-                    bool isACB = element is AlternateContent;
+                    var isACB = element is AlternateContent;
                     if (isACB && element.OpenXmlElementContext is not null)
                     {
                         element.OpenXmlElementContext.ACBlockLevel++;
                     }
 
-                    bool mcContextPushed = false;
+                    var mcContextPushed = false;
                     if (!(element is OpenXmlMiscNode))
                     {
                         // push MC context based on the context of the child element to be loaded

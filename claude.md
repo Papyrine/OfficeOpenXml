@@ -19,24 +19,34 @@ Update it in the same change whenever any of those change, and after merging fro
 Run from the repository root.
 
 ```bash
-dotnet build --configuration Release
-dotnet test --configuration Release
+dotnet build src --configuration Release
+dotnet test --solution src/OfficeOpenXml.slnx --configuration Release
 
 # One project on one framework
-dotnet test --project test/OfficeOpenXml.Tests -c Release -f net10.0
+dotnet test --project src/OfficeOpenXml.Tests -c Release -f net10.0
 
 # One test method, or one class
-dotnet test --project test/OfficeOpenXml.Tests -c Release -f net10.0 --filter-method "*SinglePartMalformedRoundtrips"
-dotnet test --project test/OfficeOpenXml.Tests -c Release -f net10.0 --filter-class "*PackageUriHandlingTests"
+dotnet test --project src/OfficeOpenXml.Tests -c Release -f net10.0 --treenode-filter "/*/*/*/SinglePartMalformedRoundtrips*"
+dotnet test --project src/OfficeOpenXml.Tests -c Release -f net10.0 --treenode-filter "/*/*/PackageUriHandlingTests/*"
 
 # Benchmarks matching a filter
-dotnet run --project test/OfficeOpenXml.Benchmarks -c Release -f net10.0 -- --filter "*CloneNode*"
+dotnet run --project src/OfficeOpenXml.Benchmarks -c Release -f net10.0 -- --filter "*CloneNode*"
 ```
 
-- Tests are xunit v3 on Microsoft.Testing.Platform, so narrow with `--filter-method` or `--filter-class`, not VSTest's `--filter`.
+- Tests are TUnit on Microsoft.Testing.Platform, so narrow with `--treenode-filter "/assembly/namespace/class/method"`, not VSTest's `--filter`.
+- TUnit assertions only run when awaited. In callbacks that can't be async, such as event handlers, use `SyncAssert`.
+- TUnit runs all tests in parallel. Mark tests that change shared state with `[NotInParallel]`.
+- Building needs the .NET 11 SDK, because the MarkdownSnippets build task only runs on it.
+- The solution has to stay in `src`: ProjectDefaults writes `.editorconfig` to the folder above the solution.
 - Tests run on net10.0, plus net472 on Windows. Packages that .NET already includes must only be referenced for net472, or restore fails on Ubuntu (NU1510) but not on Windows. To check locally, restore a separate copy with `-p:TestTargetFrameworks=net10.0 -p:Configuration=Release`.
 - Only Release treats warnings as errors. That includes the .NET analyzers and NuGet vulnerability warnings, so a newly reported vulnerable package fails restore.
-- All build output goes to `artifacts/`.
+- Build output goes to `artifacts/`, and a Release build also writes the package to `nugets/`.
+
+## Shared settings and docs
+
+- [ProjectDefaults](https://github.com/SimonCropp/ProjectDefaults) supplies the language version, nullable and implicit usings, signing (`src/key.snk`), the package icon (`src/icon.png`) and readme (`src/nuget.md`), and most package metadata. Don't repeat those settings in the props or project files.
+- It also overwrites the root `.editorconfig` on each build, so put local rules in `src/OfficeOpenXml/.editorconfig`.
+- The code in `readme.md` and `docs/Features.md` is copied by MarkdownSnippets from the regions in `src/OfficeOpenXml.Tests/Snippets`, when the tests project builds. Edit it there. `src/nuget.md` has plain code blocks, because nuget.org doesn't render the HTML that MarkdownSnippets adds.
 
 ## Architecture
 
@@ -59,7 +69,7 @@ Upstream's projects are named `DocumentFormat.OpenXml*`, with separate ones for 
 - **Features**: `Features/ElementEvents`, `Features/ParagraphId` and `Features/RandomNumberGenerator`.
 - **Linq**: `Linq/`, along with the generated `XName` constants.
 
-Their tests, and `Packaging.Tests`, are in the `Framework`, `Features`, `Linq` and `Packaging` folders of `test/OfficeOpenXml.Tests`. Those files need `#nullable enable` at the top, because that project has it off.
+Their tests, and `Packaging.Tests`, are in the `Framework`, `Features`, `Linq` and `Packaging` folders of `src/OfficeOpenXml.Tests`. Those files need `#nullable enable` at the top, because that project has it off.
 
 When merging from upstream, check that new files in the old folders end up in the new ones.
 
@@ -79,11 +89,11 @@ Opening a document runs a middleware-style pipeline of `Use(...)` steps that set
 
 ## Constraints
 
-- The library targets net472 and net10.0, set in `Directory.Build.props`. For code that differs between them, use `#if NET` or `#if NETFRAMEWORK`.
+- The library targets net472 and net10.0, set in the root `Directory.Build.props`. For code that differs between them, use `#if NET` or `#if NETFRAMEWORK`.
 - Polyfills are in `src/common`. The generator uses some of them too, and it has to stay on netstandard2.0 because the compiler loads it.
-- This will ship as a new package starting at 1.0.0, so nothing checks it for breaking changes against upstream's packages. Once 1.0.0 is published, set `PackageValidationBaselineVersion` in `src/Directory.Build.targets`.
+- This will ship as a new package starting at 1.0.0, so nothing checks it for breaking changes against upstream's packages. Once 1.0.0 is published, set `PackageValidationBaselineVersion` in `src/OfficeOpenXml/OfficeOpenXml.csproj`.
 - CI gets the version from `next-version` in `GitVersion.yml`. Don't push upstream's tags to `origin`: GitVersion would pick up `v3.5.1` instead.
-- Schema changes also affect the expected data in `ElementChildren.json`, `Particles.json` and `PartConstraintData.json` under `test/`.
+- Schema changes also affect the expected data in `ElementChildren.json`, `Particles.json` and `PartConstraintData.json` under `src/OfficeOpenXml.Tests`.
 - Experimental APIs are marked with `OOXML000x` diagnostics ([docs/Diagnostics.md](docs/Diagnostics.md)).
 
 ## CI
@@ -91,5 +101,5 @@ Opening a document runs a middleware-style pipeline of `Use(...)` steps that set
 - Upstream's signing, NuGet release, code coverage and agentic workflows are removed, and Dependabot is paused in `.github/dependabot.yml`.
 - Build tests Release on Windows (net472 and net10.0) and Ubuntu (net10.0), plus one Debug job on Windows because the library's assertions only run in Debug. The Ubuntu job also checks `generated/`.
 - Benchmarks only run when started by hand: `gh workflow run benchmarks.yml`.
-- Pushes that only touch `docs/` or markdown files don't start a run.
+- Pushes that only touch `docs/` or markdown files only start `on-push-do-docs.yml`, which commits any snippet changes to the branch.
 - The AOT workflow sets `SamplesPublishAot`, not `PublishAot`, because the netstandard2.0 generator projects can't be AOT compiled.

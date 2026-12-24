@@ -1,10 +1,10 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using DocumentFormat.OpenXml.Features;
 using System;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
+using DocumentFormat.OpenXml.Features;
 
 namespace DocumentFormat.OpenXml.Framework.Metadata
 {
@@ -28,9 +28,8 @@ namespace DocumentFormat.OpenXml.Framework.Metadata
 
             var metadata = CreateMetadata(element);
 
-            _lookup.TryAdd(type, metadata);
-
-            return metadata;
+            // Another thread may have added it first. Validation compares constraint instances, so every element must use the same one.
+            return _lookup.GetOrAdd(type, metadata);
         }
 
         private static ElementMetadata CreateMetadata(OpenXmlElement element)

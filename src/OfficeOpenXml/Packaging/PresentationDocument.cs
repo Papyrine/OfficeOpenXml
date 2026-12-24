@@ -1,13 +1,13 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using DocumentFormat.OpenXml.Builder;
-using DocumentFormat.OpenXml.Features;
 using System;
 using System.Diagnostics.CodeAnalysis;
 using System.IO;
 using System.IO.Packaging;
 using System.Reflection;
+using DocumentFormat.OpenXml.Builder;
+using DocumentFormat.OpenXml.Features;
 
 namespace DocumentFormat.OpenXml.Packaging
 {
@@ -284,7 +284,7 @@ namespace DocumentFormat.OpenXml.Packaging
         /// <returns>The newly added PresentationPart.</returns>
         public PresentationPart AddPresentationPart()
         {
-            PresentationPart childPart = new PresentationPart();
+            var childPart = new PresentationPart();
             InitPart(childPart, MainPartContentType);
             return childPart;
         }
@@ -295,7 +295,7 @@ namespace DocumentFormat.OpenXml.Packaging
         /// <returns>The newly added CoreFilePropertiesPart.</returns>
         public CoreFilePropertiesPart AddCoreFilePropertiesPart()
         {
-            CoreFilePropertiesPart childPart = new CoreFilePropertiesPart();
+            var childPart = new CoreFilePropertiesPart();
             InitPart(childPart, CoreFilePropertiesPart.ContentTypeConstant);
             return childPart;
         }
@@ -306,7 +306,7 @@ namespace DocumentFormat.OpenXml.Packaging
         /// <returns>The newly added ExtendedFilePropertiesPart.</returns>
         public ExtendedFilePropertiesPart AddExtendedFilePropertiesPart()
         {
-            ExtendedFilePropertiesPart childPart = new ExtendedFilePropertiesPart();
+            var childPart = new ExtendedFilePropertiesPart();
             InitPart(childPart, ExtendedFilePropertiesPart.ContentTypeConstant);
             return childPart;
         }
@@ -317,7 +317,7 @@ namespace DocumentFormat.OpenXml.Packaging
         /// <returns>The newly added CustomFilePropertiesPart.</returns>
         public CustomFilePropertiesPart AddCustomFilePropertiesPart()
         {
-            CustomFilePropertiesPart childPart = new CustomFilePropertiesPart();
+            var childPart = new CustomFilePropertiesPart();
             InitPart(childPart, CustomFilePropertiesPart.ContentTypeConstant);
             return childPart;
         }
@@ -328,7 +328,7 @@ namespace DocumentFormat.OpenXml.Packaging
         /// <returns>The newly added DigitalSignatureOriginPart.</returns>
         public DigitalSignatureOriginPart AddDigitalSignatureOriginPart()
         {
-            DigitalSignatureOriginPart childPart = new DigitalSignatureOriginPart();
+            var childPart = new DigitalSignatureOriginPart();
             InitPart(childPart, DigitalSignatureOriginPart.ContentTypeConstant);
             return childPart;
         }
@@ -365,7 +365,7 @@ namespace DocumentFormat.OpenXml.Packaging
         /// <returns>The newly added QuickAccessToolbarCustomizationsPart.</returns>
         public QuickAccessToolbarCustomizationsPart AddQuickAccessToolbarCustomizationsPart()
         {
-            QuickAccessToolbarCustomizationsPart childPart = new QuickAccessToolbarCustomizationsPart();
+            var childPart = new QuickAccessToolbarCustomizationsPart();
             InitPart(childPart, QuickAccessToolbarCustomizationsPart.ContentTypeConstant);
             return childPart;
         }
@@ -376,7 +376,7 @@ namespace DocumentFormat.OpenXml.Packaging
         /// <returns>The newly added RibbonExtensibilityPart.</returns>
         public RibbonExtensibilityPart AddRibbonExtensibilityPart()
         {
-            RibbonExtensibilityPart childPart = new RibbonExtensibilityPart();
+            var childPart = new RibbonExtensibilityPart();
             InitPart(childPart, RibbonExtensibilityPart.ContentTypeConstant);
             return childPart;
         }
@@ -387,7 +387,7 @@ namespace DocumentFormat.OpenXml.Packaging
         /// <returns>The newly added RibbonExtensibilityPart.</returns>
         public RibbonAndBackstageCustomizationsPart AddRibbonAndBackstageCustomizationsPart()
         {
-            RibbonAndBackstageCustomizationsPart childPart = new RibbonAndBackstageCustomizationsPart();
+            var childPart = new RibbonAndBackstageCustomizationsPart();
             InitPart(childPart, RibbonAndBackstageCustomizationsPart.ContentTypeConstant);
             return childPart;
         }
@@ -398,7 +398,7 @@ namespace DocumentFormat.OpenXml.Packaging
         /// <returns>The newly added WebExTaskpanesPart.</returns>
         public WebExTaskpanesPart AddWebExTaskpanesPart()
         {
-            WebExTaskpanesPart childPart = new WebExTaskpanesPart();
+            var childPart = new WebExTaskpanesPart();
             InitPart(childPart, WebExTaskpanesPart.ContentTypeConstant);
             return childPart;
         }
@@ -409,7 +409,7 @@ namespace DocumentFormat.OpenXml.Packaging
         /// <returns>The newly added WebExTaskpanesPart.</returns>
         public LabelInfoPart AddLabelInfoPart()
         {
-            LabelInfoPart childPart = new LabelInfoPart();
+            var childPart = new LabelInfoPart();
             InitPart(childPart, LabelInfoPart.ContentTypeConstant);
             return childPart;
         }
@@ -422,82 +422,52 @@ namespace DocumentFormat.OpenXml.Packaging
         /// <summary>
         /// Gets the CoreFilePropertiesPart of the PresentationDocument.
         /// </summary>
-        public CoreFilePropertiesPart? CoreFilePropertiesPart
-        {
-            get { return GetSubPartOfType<CoreFilePropertiesPart>(); }
-        }
+        public CoreFilePropertiesPart? CoreFilePropertiesPart => GetSubPartOfType<CoreFilePropertiesPart>();
 
         /// <summary>
         /// Gets the ExtendedFilePropertiesPart of the PresentationDocument.
         /// </summary>
-        public ExtendedFilePropertiesPart? ExtendedFilePropertiesPart
-        {
-            get { return GetSubPartOfType<ExtendedFilePropertiesPart>(); }
-        }
+        public ExtendedFilePropertiesPart? ExtendedFilePropertiesPart => GetSubPartOfType<ExtendedFilePropertiesPart>();
 
         /// <summary>
         /// Gets the CustomFilePropertiesPart of the PresentationDocument.
         /// </summary>
-        public CustomFilePropertiesPart? CustomFilePropertiesPart
-        {
-            get { return GetSubPartOfType<CustomFilePropertiesPart>(); }
-        }
+        public CustomFilePropertiesPart? CustomFilePropertiesPart => GetSubPartOfType<CustomFilePropertiesPart>();
 
         /// <summary>
         /// Gets the ThumbnailPart of the PresentationDocument.
         /// </summary>
-        public ThumbnailPart? ThumbnailPart
-        {
-            get { return GetSubPartOfType<ThumbnailPart>(); }
-        }
+        public ThumbnailPart? ThumbnailPart => GetSubPartOfType<ThumbnailPart>();
 
         /// <summary>
         /// Gets the DigitalSignatureOriginPart of the PresentationDocument.
         /// </summary>
-        public DigitalSignatureOriginPart? DigitalSignatureOriginPart
-        {
-            get { return GetSubPartOfType<DigitalSignatureOriginPart>(); }
-        }
+        public DigitalSignatureOriginPart? DigitalSignatureOriginPart => GetSubPartOfType<DigitalSignatureOriginPart>();
 
         /// <summary>
         /// Gets the RibbonExtensibilityPart of the PresentationDocument.
         /// </summary>
-        public RibbonExtensibilityPart? RibbonExtensibilityPart
-        {
-            get { return GetSubPartOfType<RibbonExtensibilityPart>(); }
-        }
+        public RibbonExtensibilityPart? RibbonExtensibilityPart => GetSubPartOfType<RibbonExtensibilityPart>();
 
         /// <summary>
         /// Gets the QuickAccessToolbarCustomizationsPart of the PresentationDocument.
         /// </summary>
-        public QuickAccessToolbarCustomizationsPart? QuickAccessToolbarCustomizationsPart
-        {
-            get { return GetSubPartOfType<QuickAccessToolbarCustomizationsPart>(); }
-        }
+        public QuickAccessToolbarCustomizationsPart? QuickAccessToolbarCustomizationsPart => GetSubPartOfType<QuickAccessToolbarCustomizationsPart>();
 
         /// <summary>
         /// Gets the RibbonAndBackstageCustomizationsPart of the PresentationDocument, only available in Office2010.
         /// </summary>
-        public RibbonAndBackstageCustomizationsPart? RibbonAndBackstageCustomizationsPart
-        {
-            get { return GetSubPartOfType<RibbonAndBackstageCustomizationsPart>(); }
-        }
+        public RibbonAndBackstageCustomizationsPart? RibbonAndBackstageCustomizationsPart => GetSubPartOfType<RibbonAndBackstageCustomizationsPart>();
 
         /// <summary>
         /// Gets the WebExTaskpanesPart of the PresentationDocument, only available in Office2013.
         /// </summary>
-        public WebExTaskpanesPart? WebExTaskpanesPart
-        {
-            get { return GetSubPartOfType<WebExTaskpanesPart>(); }
-        }
+        public WebExTaskpanesPart? WebExTaskpanesPart => GetSubPartOfType<WebExTaskpanesPart>();
 
         /// <summary>
         /// Gets the LabelInfoPart of the PresentationDocument, only available in Office2021.
         /// </summary>
-        public LabelInfoPart? LabelInfoPart
-        {
-            get { return GetSubPartOfType<LabelInfoPart>(); }
-        }
+        public LabelInfoPart? LabelInfoPart => GetSubPartOfType<LabelInfoPart>();
 
         /// <inheritdoc/>
         public override IFeatureCollection Features => _features ??= new PresentationDocumentFeatures(this);

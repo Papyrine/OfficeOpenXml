@@ -1,9 +1,6 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using DocumentFormat.OpenXml.Features;
-using DocumentFormat.OpenXml.Framework;
-using DocumentFormat.OpenXml.Packaging;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -11,6 +8,9 @@ using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Xml;
+using DocumentFormat.OpenXml.Features;
+using DocumentFormat.OpenXml.Framework;
+using DocumentFormat.OpenXml.Packaging;
 
 namespace DocumentFormat.OpenXml
 {
@@ -325,7 +325,7 @@ namespace DocumentFormat.OpenXml
         public override bool Read()
         {
             ThrowIfObjectDisposed();
-            bool result = MoveToNextElement();
+            var result = MoveToNextElement();
 
             if (result && !ReadMiscNodes)
             {
@@ -343,7 +343,7 @@ namespace DocumentFormat.OpenXml
         public override bool ReadFirstChild()
         {
             ThrowIfObjectDisposed();
-            bool result = MoveToFirstChild();
+            var result = MoveToFirstChild();
 
             if (result && !ReadMiscNodes)
             {
@@ -361,7 +361,7 @@ namespace DocumentFormat.OpenXml
         public override bool ReadNextSibling()
         {
             ThrowIfObjectDisposed();
-            bool result = MoveToNextSibling();
+            var result = MoveToNextSibling();
 
             if (result && !ReadMiscNodes)
             {
@@ -859,10 +859,10 @@ namespace DocumentFormat.OpenXml
             {
                 if (_elementStack.Count > 2)
                 {
-                    OpenXmlElement topElement = _elementStack.Pop();
-                    OpenXmlElement acElement = _elementStack.Pop();
+                    var topElement = _elementStack.Pop();
+                    var acElement = _elementStack.Pop();
 
-                    OpenXmlElement parentsParent = _elementStack.Peek().CloneNode(false);
+                    var parentsParent = _elementStack.Peek().CloneNode(false);
 
                     _elementStack.Push(acElement);
                     _elementStack.Push(topElement);

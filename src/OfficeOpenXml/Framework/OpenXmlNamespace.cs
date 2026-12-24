@@ -18,10 +18,7 @@ internal readonly partial struct OpenXmlNamespace : IComparable<OpenXmlNamespace
     /// <summary>
     /// Initializes a new instance of the <see cref="OpenXmlNamespace"/> struct.
     /// </summary>
-    public OpenXmlNamespace(string nsUri)
-    {
-        _uri = nsUri;
-    }
+    public OpenXmlNamespace(string nsUri) => _uri = nsUri;
 
     /// <summary>
     /// Gets the URI of the namespace

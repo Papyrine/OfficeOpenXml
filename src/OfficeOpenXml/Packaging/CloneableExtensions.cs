@@ -1,11 +1,11 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using DocumentFormat.OpenXml.Builder;
-using DocumentFormat.OpenXml.Features;
 using System;
 using System.IO;
 using System.IO.Packaging;
+using DocumentFormat.OpenXml.Builder;
+using DocumentFormat.OpenXml.Features;
 
 namespace DocumentFormat.OpenXml.Packaging;
 
@@ -287,10 +287,7 @@ public static class CloneableExtensions
     {
         private readonly IPartUriFeature _other;
 
-        public CloningFeatures(IPartUriFeature other)
-        {
-            _other = other;
-        }
+        public CloningFeatures(IPartUriFeature other) => _other = other;
 
         Uri IPartUriFeature.CreatePartUri(string contentType, Uri parentUri, string targetPath, string targetName, string targetExt, bool forceUnique)
             => _other.CreatePartUri(contentType, parentUri, targetPath, targetName, targetExt, forceUnique: false);

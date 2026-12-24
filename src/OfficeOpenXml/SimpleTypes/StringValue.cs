@@ -23,10 +23,7 @@ namespace DocumentFormat.OpenXml
         /// Initializes a new instance of the <see cref="StringValue"/> class using the supplied string.
         /// </summary>
         /// <param name="value">The string value.</param>
-        public StringValue(string? value)
-        {
-            TextValue = value;
-        }
+        public StringValue(string? value) => TextValue = value;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="StringValue"/> class by deep copying the supplied <see cref="StringValue"/> class.

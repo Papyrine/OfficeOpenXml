@@ -83,10 +83,7 @@ namespace DocumentFormat.OpenXml
         }
 
         /// <inheritdoc />
-        public bool Equals(OpenXmlComparableSimpleReference<T>? other)
-        {
-            return !(other is null) && Equals(Value, other.Value);
-        }
+        public bool Equals(OpenXmlComparableSimpleReference<T>? other) => !(other is null) && Equals(Value, other.Value);
 
         /// <inheritdoc />
         public override bool Equals(object? obj)
@@ -120,10 +117,7 @@ namespace DocumentFormat.OpenXml
         }
 
         /// <inheritdoc />
-        public override int GetHashCode()
-        {
-            return Value?.GetHashCode() ?? 0;
-        }
+        public override int GetHashCode() => Value?.GetHashCode() ?? 0;
 
         /// <summary>
         /// Determines whether the specified operands are equal.
@@ -147,10 +141,7 @@ namespace DocumentFormat.OpenXml
         /// <param name="left">The left operand, or null.</param>
         /// <param name="right">The right operand, or null.</param>
         /// <returns>True if the operands are not equal; otherwise, false.</returns>
-        public static bool operator !=(OpenXmlComparableSimpleReference<T>? left, OpenXmlComparableSimpleReference<T>? right)
-        {
-            return !(left == right);
-        }
+        public static bool operator !=(OpenXmlComparableSimpleReference<T>? left, OpenXmlComparableSimpleReference<T>? right) => !(left == right);
 
         /// <summary>
         /// Determines whether the left operand is less than the right operand.
@@ -158,10 +149,7 @@ namespace DocumentFormat.OpenXml
         /// <param name="left">The left operand, or null.</param>
         /// <param name="right">The right operand, or null.</param>
         /// <returns>True if the left operand is less than the right operand; otherwise, false.</returns>
-        public static bool operator <(OpenXmlComparableSimpleReference<T>? left, OpenXmlComparableSimpleReference<T>? right)
-        {
-            return left is null ? !(right is null) : left.CompareTo(right) < 0;
-        }
+        public static bool operator <(OpenXmlComparableSimpleReference<T>? left, OpenXmlComparableSimpleReference<T>? right) => left is null ? !(right is null) : left.CompareTo(right) < 0;
 
         /// <summary>
         /// Determines whether the left operand is less than or equal to the right operand.
@@ -169,10 +157,7 @@ namespace DocumentFormat.OpenXml
         /// <param name="left">The left operand, or null.</param>
         /// <param name="right">The right operand, or null.</param>
         /// <returns>True if the left operand is less than or equal to the right operand; otherwise, false.</returns>
-        public static bool operator <=(OpenXmlComparableSimpleReference<T>? left, OpenXmlComparableSimpleReference<T>? right)
-        {
-            return left is null || left.CompareTo(right) <= 0;
-        }
+        public static bool operator <=(OpenXmlComparableSimpleReference<T>? left, OpenXmlComparableSimpleReference<T>? right) => left is null || left.CompareTo(right) <= 0;
 
         /// <summary>
         /// Determines whether the left operand is greater than the right operand.
@@ -180,10 +165,7 @@ namespace DocumentFormat.OpenXml
         /// <param name="left">The left operand, or null.</param>
         /// <param name="right">The right operand, or null.</param>
         /// <returns>True if the left operand is greater than the right operand; otherwise, false.</returns>
-        public static bool operator >(OpenXmlComparableSimpleReference<T>? left, OpenXmlComparableSimpleReference<T>? right)
-        {
-            return !(left is null) && left.CompareTo(right) > 0;
-        }
+        public static bool operator >(OpenXmlComparableSimpleReference<T>? left, OpenXmlComparableSimpleReference<T>? right) => !(left is null) && left.CompareTo(right) > 0;
 
         /// <summary>
         /// Determines whether the left operand is greater than or equal to the right operand.
@@ -191,9 +173,6 @@ namespace DocumentFormat.OpenXml
         /// <param name="left">The left operand, or null.</param>
         /// <param name="right">The right operand, or null.</param>
         /// <returns>True if the left operand is greater than or equal to the right operand; otherwise, false.</returns>
-        public static bool operator >=(OpenXmlComparableSimpleReference<T>? left, OpenXmlComparableSimpleReference<T>? right)
-        {
-            return left is null ? right is null : left.CompareTo(right) >= 0;
-        }
+        public static bool operator >=(OpenXmlComparableSimpleReference<T>? left, OpenXmlComparableSimpleReference<T>? right) => left is null ? right is null : left.CompareTo(right) >= 0;
     }
 }

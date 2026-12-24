@@ -10,10 +10,7 @@ namespace DocumentFormat.OpenXml.Validation.Semantic
         private readonly OpenXmlQualifiedName _attribute;
 
         public RelationshipExistConstraint(OpenXmlQualifiedName attribute)
-            : base(SemanticValidationLevel.Part)
-        {
-            _attribute = attribute;
-        }
+            : base(SemanticValidationLevel.Part) => _attribute = attribute;
 
         public override ValidationErrorInfo? ValidateCore(ValidationContext context)
         {

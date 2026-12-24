@@ -68,10 +68,7 @@ namespace DocumentFormat.OpenXml.Validation.Schema
         /// </summary>
         /// <param name="result"></param>
         /// <returns>True if there are expected elements in this particle.</returns>
-        public virtual bool GetExpectedElements(ExpectedChildren result)
-        {
-            return false;
-        }
+        public virtual bool GetExpectedElements(ExpectedChildren result) => false;
 
         /// <summary>
         /// Get the expected elements - elements which minOccurs >= 0.

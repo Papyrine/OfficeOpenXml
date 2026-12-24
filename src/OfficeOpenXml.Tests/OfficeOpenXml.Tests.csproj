@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>$(TestTargetFrameworks)</TargetFrameworks>
+    <OutputType>Exe</OutputType>
+    <Nullable>disable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="MarkdownSnippets.MsBuild" PrivateAssets="all" />
+    <PackageReference Include="NSubstitute" />
+    <PackageReference Include="ObjectLayoutInspector" />
+    <PackageReference Include="ProjectDefaults" PrivateAssets="all" />
+    <PackageReference Include="TUnit" />
+    <ProjectReference Include="..\OfficeOpenXml\OfficeOpenXml.csproj" />
+    <ProjectReference Include="..\OfficeOpenXml.Tests.Assets\OfficeOpenXml.Tests.Assets.csproj" />
+  </ItemGroup>
+
+  <!-- .NET includes these, and restore fails if they are referenced there -->
+  <ItemGroup Condition="$(IsFramework)">
+    <PackageReference Include="Microsoft.Bcl.Memory" />
+    <PackageReference Include="System.Collections.Immutable" />
+    <PackageReference Include="System.Text.Json" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="TUnit.Assertions.Enums" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Framework\ElementChildren.json" />
+    <EmbeddedResource Include="Packaging\data\*.json" />
+  </ItemGroup>
+
+</Project>

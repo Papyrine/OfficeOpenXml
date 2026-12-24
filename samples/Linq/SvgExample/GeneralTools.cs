@@ -15,8 +15,8 @@ namespace SvgExample
         {
             var memoryStream = new MemoryStream();
 
-            SvgDocument svgDocument = SvgDocument.Open(svgPath);
-            using System.Drawing.Bitmap bitmap = svgDocument.Draw();
+            var svgDocument = SvgDocument.Open(svgPath);
+            using var bitmap = svgDocument.Draw();
             bitmap.Save(memoryStream, ImageFormat.Png);
             memoryStream.Seek(0, SeekOrigin.Begin);
 
@@ -26,13 +26,11 @@ namespace SvgExample
         public static void AddImagePart(SlidePart slidePart, PartTypeInfo imagePartType, string id, Stream stream)
         {
             stream.Seek(0, SeekOrigin.Begin);
-            ImagePart imagePart = slidePart.AddImagePart(imagePartType, id);
+            var imagePart = slidePart.AddImagePart(imagePartType, id);
             imagePart.FeedData(stream);
         }
 
-        public static string GetNewGuidString()
-        {
-            return string.Concat('{', Guid.NewGuid().ToString().ToUpperInvariant(), '}');
-        }
+        public static string GetNewGuidString() =>
+            string.Concat('{', Guid.NewGuid().ToString().ToUpperInvariant(), '}');
     }
 }

@@ -1,8 +1,8 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using DocumentFormat.OpenXml.Framework;
 using System;
+using DocumentFormat.OpenXml.Framework;
 
 namespace DocumentFormat.OpenXml
 {
@@ -47,10 +47,7 @@ namespace DocumentFormat.OpenXml
         public StringValue? MustUnderstand { get; set; }
 
         /// <inheritdoc/>
-        public override bool Equals(object? obj)
-        {
-            return this.Equals(obj as MarkupCompatibilityAttributes);
-        }
+        public override bool Equals(object? obj) => Equals(obj as MarkupCompatibilityAttributes);
 
         /// <inheritdoc/>
         public bool Equals(MarkupCompatibilityAttributes? other)
@@ -65,11 +62,11 @@ namespace DocumentFormat.OpenXml
                 return true;
             }
 
-            return Equals(this.Ignorable, other.Ignorable)
-                && Equals(this.ProcessContent, other.ProcessContent)
-                && Equals(this.PreserveElements, other.PreserveElements)
-                && Equals(this.PreserveAttributes, other.PreserveAttributes)
-                && Equals(this.MustUnderstand, other.MustUnderstand);
+            return Equals(Ignorable, other.Ignorable)
+                && Equals(ProcessContent, other.ProcessContent)
+                && Equals(PreserveElements, other.PreserveElements)
+                && Equals(PreserveAttributes, other.PreserveAttributes)
+                && Equals(MustUnderstand, other.MustUnderstand);
         }
 
         /// <inheritdoc/>
@@ -77,11 +74,11 @@ namespace DocumentFormat.OpenXml
         {
             var hc = default(HashCode);
 
-            hc.Add(this.Ignorable);
-            hc.Add(this.ProcessContent);
-            hc.Add(this.PreserveElements);
-            hc.Add(this.PreserveAttributes);
-            hc.Add(this.MustUnderstand);
+            hc.Add(Ignorable);
+            hc.Add(ProcessContent);
+            hc.Add(PreserveElements);
+            hc.Add(PreserveAttributes);
+            hc.Add(MustUnderstand);
 
             return hc.ToHashCode();
         }

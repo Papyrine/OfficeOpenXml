@@ -1,12 +1,12 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using DocumentFormat.OpenXml.Features;
 using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
 using System.IO.Packaging;
+using DocumentFormat.OpenXml.Features;
 
 namespace DocumentFormat.OpenXml.Packaging
 {
@@ -104,16 +104,13 @@ namespace DocumentFormat.OpenXml.Packaging
             return partUri;
         }
 
-        public Uri EnsureUniquePartUri(string contentType, Uri parentUri, Uri targetUri)
-        {
-            return CreatePartUri(
+        public Uri EnsureUniquePartUri(string contentType, Uri parentUri, Uri targetUri) => CreatePartUri(
                     contentType,
                     PackUriHelper.ResolvePartUri(parentUri, targetUri),
                     ".",
                     Path.GetFileNameWithoutExtension(targetUri.OriginalString),
                     Path.GetExtension(targetUri.OriginalString),
                     forceUnique: true);
-        }
 
         private void AddToReserveUri(Uri partUri) => _reservedUri.Add(partUri, 0);
 

@@ -14,12 +14,12 @@ namespace SvgExample
     {
         public static void AddSvg(Stream stream, string svgPath, double percentageOfCy)
         {
-            using PresentationDocument presentationDocument = PresentationDocument.Open(stream, true);
-            PresentationPart presentationPart = presentationDocument.PresentationPart ??
+            using var presentationDocument = PresentationDocument.Open(stream, true);
+            var presentationPart = presentationDocument.PresentationPart ??
                                                 throw new InvalidOperationException(@"PresentationDocument is invalid.");
 
             // Get relationship ID of first slide.
-            string sldRelId = presentationPart.GetXDocument()
+            var sldRelId = presentationPart.GetXDocument()
                 .Elements(P.presentation)
                 .Elements(P.sldIdLst)
                 .Elements(P.sldId)
@@ -30,12 +30,12 @@ namespace SvgExample
             var slidePart = (SlidePart)presentationPart.GetPartById(sldRelId);
 
             // Determine unique relationship IDs for new image parts.
-            int partsCount = slidePart.Parts.Count();
-            string pngRelId = $"rId{++partsCount}";
-            string svgRelId = $"rId{++partsCount}";
+            var partsCount = slidePart.Parts.Count();
+            var pngRelId = $"rId{++partsCount}";
+            var svgRelId = $"rId{++partsCount}";
 
             // Add new image part with PNG image to slide part.
-            using Stream pngStream = GeneralTools.ReadSvgAsPng(svgPath);
+            using var pngStream = GeneralTools.ReadSvgAsPng(svgPath);
             GeneralTools.AddImagePart(slidePart, ImagePartType.Png, pngRelId, pngStream);
 
             // Add new image part with SVG image to slide part.
@@ -71,7 +71,7 @@ namespace SvgExample
                             new XElement(A.fillRect))),
                     GetSpPr(presentationPart, percentageOfCy));
 
-            XElement spTree = slidePart.GetXDocument()
+            var spTree = slidePart.GetXDocument()
                 .Elements(P.sld)
                 .Elements(P.cSld)
                 .Elements(P.spTree)
@@ -84,7 +84,7 @@ namespace SvgExample
 
         private static XElement GetSpPr(PresentationPart part, double percentageOfCy)
         {
-            XElement sldSz = part.GetXDocument()
+            var sldSz = part.GetXDocument()
                 .Elements(P.presentation)
                 .Elements(P.sldSz)
                 .Single();
@@ -93,8 +93,8 @@ namespace SvgExample
             var sldCy = (int)sldSz.Attribute(NoNamespace.cy)!;
 
             var extentSize = (long)(sldCy * percentageOfCy);
-            long offsetX = (sldCx / 2) - (extentSize / 2);
-            long offsetY = (sldCy / 2) - (extentSize / 2);
+            var offsetX = (sldCx / 2) - (extentSize / 2);
+            var offsetY = (sldCy / 2) - (extentSize / 2);
 
             return new XElement(P.spPr,
                 new XElement(A.xfrm,

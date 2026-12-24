@@ -7,9 +7,7 @@ namespace IsolatedStorageExceptionWorkaround
 {
     internal class Program
     {
-        private static void Main()
-        {
+        private static void Main() =>
             Console.WriteLine("Sample only applicable on .NET Framework");
-        }
     }
 }

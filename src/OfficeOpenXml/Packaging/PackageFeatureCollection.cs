@@ -1,11 +1,11 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using DocumentFormat.OpenXml.Features;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
+using DocumentFormat.OpenXml.Features;
 
 namespace DocumentFormat.OpenXml.Packaging;
 
@@ -33,10 +33,7 @@ internal partial class PackageFeatureCollection :
     private static readonly Type[] _known = new[] { typeof(IPartUriFeature), typeof(AnnotationsFeature), typeof(IPartExtensionFeature) };
 
     public PackageFeatureCollection(OpenXmlPackage package)
-        : base(FeatureCollection.Default)
-    {
-        Package = package;
-    }
+        : base(FeatureCollection.Default) => Package = package;
 
     protected OpenXmlPackage Package { get; }
 

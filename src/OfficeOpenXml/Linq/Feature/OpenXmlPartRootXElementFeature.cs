@@ -1,12 +1,12 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using DocumentFormat.OpenXml.Features;
 using System;
 using System.Diagnostics.CodeAnalysis;
 using System.IO;
 using System.Xml;
 using System.Xml.Linq;
+using DocumentFormat.OpenXml.Features;
 
 namespace DocumentFormat.OpenXml.Packaging
 {
@@ -104,27 +104,25 @@ namespace DocumentFormat.OpenXml.Packaging
         [MemberNotNullWhen(true, nameof(Root))]
         public bool IsRootXElementLoaded => _partXDocument?.Root is not null;
 
-        private XElement? LoadRootXElement()
-        {
+        private XElement? LoadRootXElement() =>
             // The XElement.Parse() method will return a non-null XElement that is not associated
             // to an XDocument, i.e., the Document property is null. LoadRootXElementFromStream()
             // returns null or an XElement that is associated to an XDocument.
-            return _part.IsRootElementLoaded
+            _part.IsRootElementLoaded
                 ? XElement.Parse(_part.RootElement.OuterXml)
                 : LoadRootXElementFromStream();
-        }
 
         private XElement? LoadRootXElementFromStream()
         {
-            using Stream stream = _part.GetStream(FileMode.OpenOrCreate, FileAccess.Read);
+            using var stream = _part.GetStream(FileMode.OpenOrCreate, FileAccess.Read);
 
             if (stream.Length == 0)
             {
                 return null;
             }
 
-            using XmlReader xmlReader = XmlReader.Create(stream);
-            XDocument partXDocument = XDocument.Load(xmlReader);
+            using var xmlReader = XmlReader.Create(stream);
+            var partXDocument = XDocument.Load(xmlReader);
 
             return partXDocument.Root;
         }
@@ -160,9 +158,6 @@ namespace DocumentFormat.OpenXml.Packaging
         }
 
         /// <inheritdoc />
-        public void Dispose()
-        {
-            _events.Change -= OnPartRootChange;
-        }
+        public void Dispose() => _events.Change -= OnPartRootChange;
     }
 }

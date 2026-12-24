@@ -1,12 +1,12 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using DocumentFormat.OpenXml.Framework;
 using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
+using DocumentFormat.OpenXml.Framework;
 
 namespace DocumentFormat.OpenXml.Validation.Schema
 {
@@ -59,10 +59,7 @@ namespace DocumentFormat.OpenXml.Validation.Schema
         {
             get
             {
-                if (_particleValidator is null)
-                {
-                    _particleValidator = CreateParticleValidator();
-                }
+                _particleValidator ??= CreateParticleValidator();
 
                 return _particleValidator;
             }
@@ -97,7 +94,7 @@ namespace DocumentFormat.OpenXml.Validation.Schema
                     return false;
                 }
 
-                for (int i = 0; i < ChildrenParticles.Length; i++)
+                for (var i = 0; i < ChildrenParticles.Length; i++)
                 {
                     if (!ChildrenParticles[i].Equals(other.ChildrenParticles[i]))
                     {
@@ -148,7 +145,7 @@ namespace DocumentFormat.OpenXml.Validation.Schema
                 }
                 else if (_filterVersion)
                 {
-                    for (int i = 0; i < _children.Count; i++)
+                    for (var i = 0; i < _children.Count; i++)
                     {
                         var other = _children[i];
 

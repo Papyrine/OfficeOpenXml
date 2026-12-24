@@ -1,0 +1,5 @@
+# ProjectDefaults overwrites the .editorconfig in the root, so rules that only apply to the samples go here.
+[*.cs]
+
+# IDE0017: Object initialization can be simplified. Setting one property at a time is easier to follow in a sample.
+dotnet_diagnostic.IDE0017.severity = none

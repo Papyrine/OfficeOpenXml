@@ -1,14 +1,14 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using DocumentFormat.OpenXml.Features;
-using DocumentFormat.OpenXml.Framework;
-using DocumentFormat.OpenXml.Packaging;
 using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Text;
 using System.Xml;
+using DocumentFormat.OpenXml.Features;
+using DocumentFormat.OpenXml.Framework;
+using DocumentFormat.OpenXml.Packaging;
 
 namespace DocumentFormat.OpenXml
 {
@@ -88,7 +88,7 @@ namespace DocumentFormat.OpenXml
             // Accessed before stream as it may cause the stream to reload
             var strictRelationshipFound = openXmlPart.OpenXmlPackage.StrictRelationshipFound;
 
-            using (Stream partStream = openXmlPart.GetStream(FileMode.Open))
+            using (var partStream = openXmlPart.GetStream(FileMode.Open))
             {
                 LoadFromPart(openXmlPart, partStream, strictRelationshipFound);
             }
@@ -334,7 +334,7 @@ namespace DocumentFormat.OpenXml
             {
                 var namespaces = new Dictionary<string, string>();
 
-                foreach (OpenXmlElement element in Descendants())
+                foreach (var element in Descendants())
                 {
                     if (element.NamespaceDeclField is not null)
                     {

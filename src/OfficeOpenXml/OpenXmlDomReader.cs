@@ -1,12 +1,12 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using DocumentFormat.OpenXml.Framework;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Diagnostics;
 using System.Linq;
+using DocumentFormat.OpenXml.Framework;
 
 namespace DocumentFormat.OpenXml
 {
@@ -74,7 +74,7 @@ namespace DocumentFormat.OpenXml
                 {
                     Debug.Assert(_elementStack.Count > 0);
 
-                    OpenXmlElement element = _elementStack.Peek();
+                    var element = _elementStack.Peek();
 
                     return new ReadOnlyCollection<OpenXmlAttribute>(element.GetAttributes());
                 }
@@ -100,7 +100,7 @@ namespace DocumentFormat.OpenXml
                 {
                     Debug.Assert(_elementStack.Count > 0);
 
-                    OpenXmlElement element = _elementStack.Peek();
+                    var element = _elementStack.Peek();
 
                     return element.NamespaceDeclarations;
                 }
@@ -251,7 +251,7 @@ namespace DocumentFormat.OpenXml
         public override bool Read()
         {
             ThrowIfObjectDisposed();
-            bool result = MoveToNextElement();
+            var result = MoveToNextElement();
 
             if (result && !ReadMiscNodes)
             {
@@ -269,7 +269,7 @@ namespace DocumentFormat.OpenXml
         public override bool ReadFirstChild()
         {
             ThrowIfObjectDisposed();
-            bool result = MoveToFirstChild();
+            var result = MoveToFirstChild();
 
             if (result && !ReadMiscNodes)
             {
@@ -287,7 +287,7 @@ namespace DocumentFormat.OpenXml
         public override bool ReadNextSibling()
         {
             ThrowIfObjectDisposed();
-            bool result = MoveToNextSibling();
+            var result = MoveToNextSibling();
 
             if (result && !ReadMiscNodes)
             {
@@ -550,7 +550,7 @@ namespace DocumentFormat.OpenXml
 
             if (_elementState == ElementState.Start)
             {
-                OpenXmlElement element = _elementStack.Peek();
+                var element = _elementStack.Peek();
 
                 _elementState = ElementState.End;
 
@@ -560,7 +560,7 @@ namespace DocumentFormat.OpenXml
             {
                 Debug.Assert(ReadMiscNodes);
 
-                OpenXmlElement element = _elementStack.Peek();
+                var element = _elementStack.Peek();
 
                 Skip();
 

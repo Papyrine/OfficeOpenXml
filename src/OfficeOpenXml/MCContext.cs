@@ -1,13 +1,13 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using DocumentFormat.OpenXml.Features;
-using DocumentFormat.OpenXml.Framework;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
 using System.Xml;
+using DocumentFormat.OpenXml.Features;
+using DocumentFormat.OpenXml.Framework;
 
 namespace DocumentFormat.OpenXml
 {
@@ -44,10 +44,7 @@ namespace DocumentFormat.OpenXml
         }
 
         internal MCContext(IOpenXmlNamespaceResolver resolver, bool exceptionOnError)
-            : this(resolver)
-        {
-            _noExceptionOnError = !exceptionOnError;
-        }
+            : this(resolver) => _noExceptionOnError = !exceptionOnError;
 
         internal LookupNamespace? LookupNamespaceDelegate { get; set; }
 
@@ -171,10 +168,7 @@ namespace DocumentFormat.OpenXml
         #endregion
 
         #region Exposed functions
-        internal bool HasIgnorable()
-        {
-            return _currentIgnorable.Count > 0;
-        }
+        internal bool HasIgnorable() => _currentIgnorable.Count > 0;
 
         internal bool IsIgnorableNs(in OpenXmlNamespace ns)
         {
@@ -198,26 +192,15 @@ namespace DocumentFormat.OpenXml
             }
         }
 
-        internal bool IsPreservedAttribute(in OpenXmlQualifiedName qname)
-        {
-            return ContainsQName(qname, _currentPreserveAttr);
-        }
+        internal bool IsPreservedAttribute(in OpenXmlQualifiedName qname) => ContainsQName(qname, _currentPreserveAttr);
 
-        internal bool IsPreservedElement(in OpenXmlQualifiedName qname)
-        {
-            return ContainsQName(qname, _currentPreserveEle);
-        }
+        internal bool IsPreservedElement(in OpenXmlQualifiedName qname) => ContainsQName(qname, _currentPreserveEle);
 
-        internal bool IsProcessContent(in OpenXmlQualifiedName qname)
-        {
-            return ContainsQName(qname, _currentProcessContent);
-        }
+        internal bool IsProcessContent(in OpenXmlQualifiedName qname) => ContainsQName(qname, _currentProcessContent);
 
-        internal bool IsProcessContent(OpenXmlElement element)
-        {
+        internal bool IsProcessContent(OpenXmlElement element) =>
             // TODO: performance tuning
-            return ContainsQName(element.QName, _currentProcessContent);
-        }
+            ContainsQName(element.QName, _currentProcessContent);
 
         internal AttributeAction GetAttributeAction(in OpenXmlQualifiedName qname, FileFormatVersions format)
         {
@@ -321,7 +304,7 @@ namespace DocumentFormat.OpenXml
 
         private int PushIgnorable(MarkupCompatibilityAttributes? attr)
         {
-            int ret = 0;
+            var ret = 0;
             if (attr is not null && attr.Ignorable is not null && !attr.Ignorable.Value.IsNullOrEmpty())
             {
                 foreach (var ns in ParsePrefixList(attr.Ignorable.Value, OnMcContextError))
@@ -336,7 +319,7 @@ namespace DocumentFormat.OpenXml
 
         private int PushQName(Stack<XmlQualifiedName> stack, string value)
         {
-            int ret = 0;
+            var ret = 0;
 
             foreach (var qn in ParseQNameList(value, OnMcContextError))
             {
@@ -349,7 +332,7 @@ namespace DocumentFormat.OpenXml
 
         private int PushPreserveAttribute(MarkupCompatibilityAttributes attr)
         {
-            int ret = 0;
+            var ret = 0;
             if (attr is not null && attr.PreserveAttributes is not null && !attr.PreserveAttributes.Value.IsNullOrEmpty())
             {
                 ret = PushQName(_currentPreserveAttr, attr.PreserveAttributes.Value);
@@ -360,7 +343,7 @@ namespace DocumentFormat.OpenXml
 
         private int PushPreserveElement(MarkupCompatibilityAttributes attr)
         {
-            int ret = 0;
+            var ret = 0;
             if (attr is not null && attr.PreserveElements is not null && !attr.PreserveElements.Value.IsNullOrEmpty())
             {
                 ret = PushQName(_currentPreserveEle, attr.PreserveElements.Value);
@@ -371,7 +354,7 @@ namespace DocumentFormat.OpenXml
 
         private int PushProcessContent(MarkupCompatibilityAttributes? attr)
         {
-            int ret = 0;
+            var ret = 0;
             if (attr is not null && attr.ProcessContent is not null && !attr.ProcessContent.Value.IsNullOrEmpty())
             {
                 ret = PushQName(_currentProcessContent, attr.ProcessContent.Value);
@@ -382,7 +365,7 @@ namespace DocumentFormat.OpenXml
 
         private void PopIgnorable(int count)
         {
-            for (int i = 0; i < count; i++)
+            for (var i = 0; i < count; i++)
             {
                 _currentIgnorable.Pop();
             }
@@ -390,7 +373,7 @@ namespace DocumentFormat.OpenXml
 
         private void PopPreserveAttribute(int count)
         {
-            for (int i = 0; i < count; i++)
+            for (var i = 0; i < count; i++)
             {
                 _currentPreserveAttr.Pop();
             }
@@ -398,7 +381,7 @@ namespace DocumentFormat.OpenXml
 
         private void PopPreserveElement(int count)
         {
-            for (int i = 0; i < count; i++)
+            for (var i = 0; i < count; i++)
             {
                 _currentPreserveEle.Pop();
             }
@@ -406,7 +389,7 @@ namespace DocumentFormat.OpenXml
 
         private void PopProcessContent(int count)
         {
-            for (int i = 0; i < count; i++)
+            for (var i = 0; i < count; i++)
             {
                 _currentProcessContent.Pop();
             }
@@ -433,7 +416,7 @@ namespace DocumentFormat.OpenXml
                     continue;
                 }
 
-                bool chooce = true;
+                var chooce = true;
                 foreach (var req in GetPrefixes(reqs))
                 {
                     // fix bug 537858

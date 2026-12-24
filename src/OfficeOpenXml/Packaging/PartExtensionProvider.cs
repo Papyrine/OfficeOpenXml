@@ -1,10 +1,10 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using DocumentFormat.OpenXml.Features;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
+using DocumentFormat.OpenXml.Features;
 
 namespace DocumentFormat.OpenXml.Packaging
 {
@@ -17,10 +17,7 @@ namespace DocumentFormat.OpenXml.Packaging
         /// Initializes a new instance of the <see cref="PartExtensionProvider"/> class that is empty.
         /// </summary>
         public PartExtensionProvider()
-            : base(StringComparer.Ordinal)
-        {
-            AddKnownExtensions();
-        }
+            : base(StringComparer.Ordinal) => AddKnownExtensions();
 
         /// <summary>
         /// Check to make sure the content type and part extension is in the provider. If not, they will be added.

@@ -23,18 +23,12 @@ namespace DocumentFormat.OpenXml.AdditionalCharacteristics
         /// Loads the DOM from an OpenXML part.
         /// </summary>
         /// <param name="openXmlPart">The part to be loaded.</param>
-        public void Load(CustomXmlPart openXmlPart)
-        {
-            LoadFromPart(openXmlPart);
-        }
+        public void Load(CustomXmlPart openXmlPart) => LoadFromPart(openXmlPart);
 
         /// <summary>
         /// Saves the DOM into the OpenXML part.
         /// </summary>
         /// <param name="openXmlPart">The part to be saved to.</param>
-        public void Save(CustomXmlPart openXmlPart)
-        {
-            SaveToPart(openXmlPart);
-        }
+        public void Save(CustomXmlPart openXmlPart) => SaveToPart(openXmlPart);
     }
 }

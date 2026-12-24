@@ -19,10 +19,7 @@ namespace DocumentFormat.OpenXml.Validation.Schema
         /// Initializes a new instance of the CompositeParticleValidator.
         /// </summary>
         /// <param name="particleConstraint"></param>
-        protected CompositeParticleValidator(CompositeParticle particleConstraint)
-        {
-            ParticleConstraint = particleConstraint;
-        }
+        protected CompositeParticleValidator(CompositeParticle particleConstraint) => ParticleConstraint = particleConstraint;
 
         /// <summary>
         /// Be called on root particle of complex type.
@@ -114,7 +111,7 @@ namespace DocumentFormat.OpenXml.Validation.Schema
             }
             else
             {
-                int matchCount = 0;
+                var matchCount = 0;
                 var next = particleMatchInfo.StartElement;
 
                 var childMatchInfo = new ParticleMatchInfo();
@@ -190,7 +187,7 @@ namespace DocumentFormat.OpenXml.Validation.Schema
         /// <returns>True if there are required elements in this particle.</returns>
         public override bool GetRequiredElements(ExpectedChildren? result)
         {
-            bool requiredElements = false;
+            var requiredElements = false;
 
             if (ParticleConstraint.MinOccurs > 0)
             {
@@ -267,7 +264,7 @@ namespace DocumentFormat.OpenXml.Validation.Schema
             }
 
             ValidationErrorInfo errorInfo;
-            string expectedChildren = string.Empty;
+            var expectedChildren = string.Empty;
 
             switch (particleMatchInfo.Match)
             {

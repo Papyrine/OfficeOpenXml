@@ -1,12 +1,12 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using DocumentFormat.OpenXml.Validation;
-using DocumentFormat.OpenXml.Validation.Schema.Restrictions;
 using System.Collections.Generic;
 using System.Text.RegularExpressions;
 using System.Threading;
 using System.Xml;
+using DocumentFormat.OpenXml.Validation;
+using DocumentFormat.OpenXml.Validation.Schema.Restrictions;
 
 namespace DocumentFormat.OpenXml.Framework
 {

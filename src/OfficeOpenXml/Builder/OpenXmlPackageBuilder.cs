@@ -1,11 +1,11 @@
 // Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using DocumentFormat.OpenXml.Features;
-using DocumentFormat.OpenXml.Packaging;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
+using DocumentFormat.OpenXml.Features;
+using DocumentFormat.OpenXml.Packaging;
 
 namespace DocumentFormat.OpenXml.Builder;
 
@@ -133,10 +133,7 @@ internal abstract class OpenXmlPackageBuilder<TPackage> : IPackageBuilder<TPacka
     {
         private readonly PackageDelegate<TPackage>? _initializer;
 
-        public TemplateFeature(PackageDelegate<TPackage>? initializer)
-        {
-            _initializer = initializer;
-        }
+        public TemplateFeature(PackageDelegate<TPackage>? initializer) => _initializer = initializer;
 
         public void Initialize(TPackage package) => _initializer?.Invoke(package);
     }

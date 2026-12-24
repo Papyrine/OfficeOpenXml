@@ -34,8 +34,10 @@ namespace DocumentFormat.OpenXml.Validation.Schema
                     ignorableNamespaces = new HashSet<string>();
 
                     // rule: the prefix must already be defined.
-                    var prefixes = new ListValue<StringValue>();
-                    prefixes.InnerText = element.MCAttributes.Ignorable;
+                    var prefixes = new ListValue<StringValue>
+                    {
+                        InnerText = element.MCAttributes.Ignorable
+                    };
                     foreach (var prefix in prefixes.Items)
                     {
                         if (prefix.Value is not null)
@@ -138,8 +140,10 @@ namespace DocumentFormat.OpenXml.Validation.Schema
                     // A markup consumer that does not understand these identified namespaces shall not continue to process the markup document
 
                     // rule: the prefix must already be defined.
-                    var prefixes = new ListValue<StringValue>();
-                    prefixes.InnerText = element.MCAttributes.MustUnderstand;
+                    var prefixes = new ListValue<StringValue>
+                    {
+                        InnerText = element.MCAttributes.MustUnderstand
+                    };
                     foreach (var prefix in prefixes.Items)
                     {
                         if (prefix.Value is not null)
@@ -178,8 +182,10 @@ namespace DocumentFormat.OpenXml.Validation.Schema
                 return null;
             }
 
-            var qnames = new ListValue<StringValue>();
-            qnames.InnerText = qnameList;
+            var qnames = new ListValue<StringValue>
+            {
+                InnerText = qnameList
+            };
 
             foreach (var qname in qnames.Items)
             {

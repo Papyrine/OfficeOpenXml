@@ -56,14 +56,9 @@ namespace DocumentFormat.OpenXml
         }
 
         /// <inheritdoc/>
-        internal override void WriteContentTo(XmlWriter w)
-        {
+        internal override void WriteContentTo(XmlWriter w) =>
             // Write the loaded inner xml if there are any
-            if (ShadowElement is not null)
-            {
-                ShadowElement.WriteContentTo(w);
-            }
-        }
+            ShadowElement?.WriteContentTo(w);
 
         /// <inheritdoc/>
         public override void RemoveAllChildren()

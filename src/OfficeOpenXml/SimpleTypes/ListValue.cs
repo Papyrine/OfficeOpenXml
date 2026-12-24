@@ -142,7 +142,7 @@ namespace DocumentFormat.OpenXml
             if (!string.IsNullOrEmpty(TextValue))
             {
                 // split the string by white-space characters as the delimiters.
-                string[] items = TextValue!.Split((char[])null!, StringSplitOptions.RemoveEmptyEntries);
+                var items = TextValue!.Split((char[])null!, StringSplitOptions.RemoveEmptyEntries);
 
                 foreach (var item in items)
                 {
@@ -164,7 +164,7 @@ namespace DocumentFormat.OpenXml
             if (!string.IsNullOrEmpty(TextValue))
             {
                 // split the string by white-space characters as the delimiters.
-                string[] items = TextValue!.Split((char[])null!, StringSplitOptions.RemoveEmptyEntries);
+                var items = TextValue!.Split((char[])null!, StringSplitOptions.RemoveEmptyEntries);
 
                 var list = new ObservableCollection<T>();
 
@@ -195,7 +195,7 @@ namespace DocumentFormat.OpenXml
                 if (TextValue is null && _list is not null)
                 {
                     var textString = new StringBuilder();
-                    string separator = string.Empty;
+                    var separator = string.Empty;
 
                     foreach (var value in _list)
                     {
@@ -222,11 +222,9 @@ namespace DocumentFormat.OpenXml
 
         private protected override OpenXmlSimpleType CloneImpl() => new ListValue<T>(this);
 
-        private void CollectionChanged(object? sender, NotifyCollectionChangedEventArgs e)
-        {
+        private void CollectionChanged(object? sender, NotifyCollectionChangedEventArgs e) =>
             // clear the TextValue when the collection is changed.
             TextValue = null;
-        }
 
         /// <inheritdoc/>
         public IEnumerator<T> GetEnumerator() => Items.GetEnumerator();

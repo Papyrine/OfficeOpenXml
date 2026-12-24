@@ -1,12 +1,12 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using DocumentFormat.OpenXml.Framework;
-using DocumentFormat.OpenXml.Packaging;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Reflection;
+using DocumentFormat.OpenXml.Framework;
+using DocumentFormat.OpenXml.Packaging;
 
 namespace DocumentFormat.OpenXml
 {
@@ -32,7 +32,7 @@ namespace DocumentFormat.OpenXml
                 return 1;
             }
 
-            int count = 1;
+            var count = 1;
 
             if (element is OpenXmlMiscNode)
             {
@@ -58,7 +58,7 @@ namespace DocumentFormat.OpenXml
             }
             else
             {
-                Type type = element.GetType();
+                var type = element.GetType();
 
                 foreach (var child in element.Parent.ChildElements)
                 {

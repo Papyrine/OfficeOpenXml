@@ -1,10 +1,6 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using DocumentFormat.OpenXml.Features;
-using DocumentFormat.OpenXml.Framework;
-using DocumentFormat.OpenXml.Framework.Metadata;
-using DocumentFormat.OpenXml.Packaging;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -16,6 +12,10 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Xml;
 using System.Xml.Linq;
+using DocumentFormat.OpenXml.Features;
+using DocumentFormat.OpenXml.Framework;
+using DocumentFormat.OpenXml.Framework.Metadata;
+using DocumentFormat.OpenXml.Packaging;
 
 namespace DocumentFormat.OpenXml
 {
@@ -50,10 +50,7 @@ namespace DocumentFormat.OpenXml
 
             set
             {
-                if (MiscAttrContainer is null)
-                {
-                    MiscAttrContainer = new MiscAttrContainer();
-                }
+                MiscAttrContainer ??= new MiscAttrContainer();
 
                 MiscAttrContainer.ExtendedAttributesField = value;
             }
@@ -66,10 +63,7 @@ namespace DocumentFormat.OpenXml
         {
             get
             {
-                if (_features is null)
-                {
-                    _features = CreateFeatures();
-                }
+                _features ??= CreateFeatures();
 
                 return _features;
             }
@@ -93,10 +87,7 @@ namespace DocumentFormat.OpenXml
 
             set
             {
-                if (MiscAttrContainer is null)
-                {
-                    MiscAttrContainer = new MiscAttrContainer();
-                }
+                MiscAttrContainer ??= new MiscAttrContainer();
 
                 MiscAttrContainer.McAttributes = value;
             }
@@ -118,10 +109,7 @@ namespace DocumentFormat.OpenXml
 
             set
             {
-                if (MiscAttrContainer is null)
-                {
-                    MiscAttrContainer = new MiscAttrContainer();
-                }
+                MiscAttrContainer ??= new MiscAttrContainer();
 
                 MiscAttrContainer.NsMappings = value;
             }
@@ -488,11 +476,8 @@ namespace DocumentFormat.OpenXml
                 throw new ArgumentNullException(nameof(localName));
             }
 
-            if (namespaceUri is null)
-            {
-                // treat null string as empty.
-                namespaceUri = string.Empty;
-            }
+            // treat null string as empty.
+            namespaceUri ??= string.Empty;
 
             if (localName.Length == 0)
             {
@@ -619,10 +604,7 @@ namespace DocumentFormat.OpenXml
                     }
                 }
 
-                if (ExtendedAttributesField is null)
-                {
-                    ExtendedAttributesField = new List<OpenXmlAttribute>();
-                }
+                ExtendedAttributesField ??= new List<OpenXmlAttribute>();
 
                 var attribute = new OpenXmlAttribute(openXmlAttribute.Prefix, openXmlAttribute.LocalName, openXmlAttribute.NamespaceUri, openXmlAttribute.Value);
                 ExtendedAttributesField.Add(attribute);
@@ -642,11 +624,8 @@ namespace DocumentFormat.OpenXml
                 throw new ArgumentNullException(nameof(localName));
             }
 
-            if (namespaceUri is null)
-            {
-                // treat null string as empty.
-                namespaceUri = string.Empty;
-            }
+            // treat null string as empty.
+            namespaceUri ??= string.Empty;
 
             if (localName.Length == 0)
             {
@@ -1571,10 +1550,7 @@ namespace DocumentFormat.OpenXml
                         if (!attributeIsXmlnsDefination)
                         {
                             // do not add xmlns:x="...." as attribute
-                            if (ExtendedAttributesField is null)
-                            {
-                                ExtendedAttributesField = new List<OpenXmlAttribute>();
-                            }
+                            ExtendedAttributesField ??= new List<OpenXmlAttribute>();
 
                             ExtendedAttributesField.Add(new OpenXmlAttribute(xmlReader.Prefix, xmlReader.LocalName, xmlReader.NamespaceURI, xmlReader.Value));
                         }
@@ -1583,10 +1559,7 @@ namespace DocumentFormat.OpenXml
                             // don't add declaration for case like xmlns="global namespace uri"
                             if (!string.IsNullOrEmpty(xmlReader.Prefix))
                             {
-                                if (NamespaceDeclField is null)
-                                {
-                                    NamespaceDeclField = new List<KeyValuePair<string, string>>();
-                                }
+                                NamespaceDeclField ??= new List<KeyValuePair<string, string>>();
 
                                 NamespaceDeclField.Add(new KeyValuePair<string, string>(xmlReader.LocalName, xmlReader.Value));
                             }
@@ -1788,10 +1761,7 @@ namespace DocumentFormat.OpenXml
             }
         }
 
-        private protected XmlReader CreateXmlReader()
-        {
-            return CreateXmlReader(RawOuterXml);
-        }
+        private protected XmlReader CreateXmlReader() => CreateXmlReader(RawOuterXml);
 
         private protected XmlReader CreateXmlReader(string outerXml)
         {
@@ -1835,10 +1805,7 @@ namespace DocumentFormat.OpenXml
                 }
             }
 
-            if (newElement is null)
-            {
-                newElement = new OpenXmlUnknownElement(qname, prefix);
-            }
+            newElement ??= new OpenXmlUnknownElement(qname, prefix);
 
             return newElement;
         }
@@ -1972,10 +1939,7 @@ namespace DocumentFormat.OpenXml
         /// <typeparam name="T">The type of the annotation to retrieve.</typeparam>
         /// <returns>The first annotation object of the specified type.</returns>
         public T? Annotation<T>()
-            where T : class
-        {
-            return Features.GetRequired<AnnotationsFeature>().Annotation<T>();
-        }
+            where T : class => Features.GetRequired<AnnotationsFeature>().Annotation<T>();
 
         /// <summary>
         /// Get the first annotation object of the specified type from the current OpenXmlElement element.
@@ -1990,10 +1954,7 @@ namespace DocumentFormat.OpenXml
         /// <typeparam name="T">The type of the annotations to retrieve.</typeparam>
         /// <returns>An IEnumerable(T) object that contains the annotations for current OpenXmlElement element.</returns>
         public IEnumerable<T> Annotations<T>()
-            where T : class
-        {
-            return Features.GetRequired<AnnotationsFeature>().Annotations<T>();
-        }
+            where T : class => Features.GetRequired<AnnotationsFeature>().Annotations<T>();
 
         /// <summary>
         /// Gets a collection of annotations with the specified type for the current OpenXmlElement element.
@@ -2007,10 +1968,7 @@ namespace DocumentFormat.OpenXml
         /// </summary>
         /// <typeparam name="T">The type of the annotations to remove.</typeparam>
         public void RemoveAnnotations<T>()
-            where T : class
-        {
-            Features.GetRequired<AnnotationsFeature>().RemoveAnnotations<T>();
-        }
+            where T : class => Features.GetRequired<AnnotationsFeature>().RemoveAnnotations<T>();
 
         /// <summary>
         /// Removes the annotations of the specified type from the current OpenXmlElement element.
@@ -2126,10 +2084,7 @@ namespace DocumentFormat.OpenXml
         private bool LoadMCAttribute(string localName, string? value)
         {
             // Do not call this.MCAttributes as this method is called on xml parsing.
-            if (McAttributesFiled is null)
-            {
-                McAttributesFiled = new MarkupCompatibilityAttributes();
-            }
+            McAttributesFiled ??= new MarkupCompatibilityAttributes();
 
             if (string.Equals(localName, MCConsts.Ignorable, StringComparison.Ordinal))
             {
@@ -2182,42 +2137,27 @@ namespace DocumentFormat.OpenXml
                         switch (xmlReader.LocalName)
                         {
                             case MCConsts.Ignorable:
-                                if (mcAttributes is null)
-                                {
-                                    mcAttributes = new MarkupCompatibilityAttributes();
-                                }
+                                mcAttributes ??= new MarkupCompatibilityAttributes();
 
                                 mcAttributes.Ignorable = xmlReader.Value;
                                 break;
                             case MCConsts.ProcessContent:
-                                if (mcAttributes is null)
-                                {
-                                    mcAttributes = new MarkupCompatibilityAttributes();
-                                }
+                                mcAttributes ??= new MarkupCompatibilityAttributes();
 
                                 mcAttributes.ProcessContent = xmlReader.Value;
                                 break;
                             case MCConsts.PreserveElements:
-                                if (mcAttributes is null)
-                                {
-                                    mcAttributes = new MarkupCompatibilityAttributes();
-                                }
+                                mcAttributes ??= new MarkupCompatibilityAttributes();
 
                                 mcAttributes.PreserveElements = xmlReader.Value;
                                 break;
                             case MCConsts.PreserveAttributes:
-                                if (mcAttributes is null)
-                                {
-                                    mcAttributes = new MarkupCompatibilityAttributes();
-                                }
+                                mcAttributes ??= new MarkupCompatibilityAttributes();
 
                                 mcAttributes.PreserveAttributes = xmlReader.Value;
                                 break;
                             case MCConsts.MustUnderstand:
-                                if (mcAttributes is null)
-                                {
-                                    mcAttributes = new MarkupCompatibilityAttributes();
-                                }
+                                mcAttributes ??= new MarkupCompatibilityAttributes();
 
                                 mcAttributes.MustUnderstand = xmlReader.Value;
                                 break;
@@ -2648,10 +2588,7 @@ namespace DocumentFormat.OpenXml
             private AnnotationsFeature? _annotationsFeature;
             private IElementMetadata? _elementMetadataFeature;
 
-            public ElementFeatureCollection(OpenXmlElement owner)
-            {
-                _owner = owner;
-            }
+            public ElementFeatureCollection(OpenXmlElement owner) => _owner = owner;
 
             public bool IsReadOnly => true;
 
@@ -2691,10 +2628,7 @@ namespace DocumentFormat.OpenXml
 
             public IEnumerator<KeyValuePair<Type, object>> GetEnumerator() => FeatureCollection.CreateEnumerator(this, new[] { typeof(AnnotationsFeature), typeof(IElementMetadata) }, default, GetPartFeatures(), Default);
 
-            IEnumerator IEnumerable.GetEnumerator()
-            {
-                throw new NotImplementedException();
-            }
+            IEnumerator IEnumerable.GetEnumerator() => throw new NotImplementedException();
         }
     }
 }

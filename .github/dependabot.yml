@@ -14,7 +14,7 @@ updates:
       - System.*
     test-dependencies:
       patterns:
-      - xunit.*
+      - TUnit*
       - NSubstitute
       - coverlet.*
       - Microsoft.NET.Test.Sdk

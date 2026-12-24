@@ -1,8 +1,8 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using DocumentFormat.OpenXml.Validation;
 using System.Diagnostics.CodeAnalysis;
+using DocumentFormat.OpenXml.Validation;
 
 namespace DocumentFormat.OpenXml.Framework
 {
@@ -11,10 +11,7 @@ namespace DocumentFormat.OpenXml.Framework
     {
         private readonly IValidator _other;
 
-        public SimpleTypeValidator(IValidator other)
-        {
-            _other = other;
-        }
+        public SimpleTypeValidator(IValidator other) => _other = other;
 
         public void Validate(ValidationContext context)
         {

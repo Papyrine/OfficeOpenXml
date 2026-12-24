@@ -16,10 +16,7 @@ namespace DocumentFormat.OpenXml.Validation.Schema
         /// <summary>
         /// Initializes a new instance of the ParticleMatchInfo.
         /// </summary>
-        internal ParticleMatchInfo()
-        {
-            Match = ParticleMatch.Nomatch;
-        }
+        internal ParticleMatchInfo() => Match = ParticleMatch.Nomatch;
 
         /// <summary>
         /// Initializes a new instance of the ParticleMatchInfo.
@@ -66,10 +63,7 @@ namespace DocumentFormat.OpenXml.Validation.Schema
         {
             get
             {
-                if (_expectedChildren is null)
-                {
-                    _expectedChildren = new ExpectedChildren();
-                }
+                _expectedChildren ??= new ExpectedChildren();
 
                 return _expectedChildren;
             }
@@ -100,10 +94,7 @@ namespace DocumentFormat.OpenXml.Validation.Schema
             Match = ParticleMatch.Nomatch;
             LastMatchedElement = null;
             ErrorMessage = null;
-            if (ExpectedChildren is not null)
-            {
-                ExpectedChildren.Clear();
-            }
+            ExpectedChildren?.Clear();
         }
     }
 }

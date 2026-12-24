@@ -419,10 +419,7 @@ namespace DocumentFormat.OpenXml
         /// </summary>
         public override void Close()
         {
-            if (_xmlWriter is not null)
-            {
-                _xmlWriter.Close();
-            }
+            _xmlWriter?.Close();
 
             _isLeafTextElementStart = false;
         }

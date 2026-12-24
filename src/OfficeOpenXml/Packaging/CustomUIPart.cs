@@ -16,25 +16,13 @@ namespace DocumentFormat.OpenXml.Packaging
         /// <inheritdoc/>
         private protected override OpenXmlPartRootElement? InternalRootElement
         {
-            get
-            {
-                return _rootEle;
-            }
+            get => _rootEle;
 
-            set
-            {
-                _rootEle = value as Office.CustomUI.CustomUI;
-            }
+            set => _rootEle = value as Office.CustomUI.CustomUI;
         }
 
         /// <inheritdoc/>
-        internal override OpenXmlPartRootElement? PartRootElement
-        {
-            get
-            {
-                return CustomUI;
-            }
-        }
+        internal override OpenXmlPartRootElement? PartRootElement => CustomUI;
 
         /// <summary>
         /// Gets or sets the root element of this part.

@@ -1,12 +1,12 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using DocumentFormat.OpenXml.Features;
-using DocumentFormat.OpenXml.Packaging;
-using DocumentFormat.OpenXml.Packaging.Builder;
 using System;
 using System.Diagnostics.CodeAnalysis;
 using System.IO;
+using DocumentFormat.OpenXml.Features;
+using DocumentFormat.OpenXml.Packaging;
+using DocumentFormat.OpenXml.Packaging.Builder;
 
 namespace DocumentFormat.OpenXml.Builder;
 

@@ -37,12 +37,12 @@ namespace AddNamedSheetView
                 throw new ArgumentNullException(nameof(xlsxPath));
             }
 
-            using (SpreadsheetDocument spreadsheetDocument = SpreadsheetDocument.Open(xlsxPath, true))
+            using (var spreadsheetDocument = SpreadsheetDocument.Open(xlsxPath, true))
             {
-                WorksheetPart worksheetPart = spreadsheetDocument.WorkbookPart.GetPartsOfType<WorksheetPart>().First();
-                NamedSheetViewsPart namedSheetViewsPart = worksheetPart.AddNewPart<NamedSheetViewsPart>();
+                var worksheetPart = spreadsheetDocument.WorkbookPart.GetPartsOfType<WorksheetPart>().First();
+                var namedSheetViewsPart = worksheetPart.AddNewPart<NamedSheetViewsPart>();
 
-                NamedSheetView namedSheetView = new NamedSheetView();
+                var namedSheetView = new NamedSheetView();
                 namedSheetView.Id = "{" + System.Guid.NewGuid().ToString().ToUpper() + "}";
                 namedSheetView.Name = "testview";
 

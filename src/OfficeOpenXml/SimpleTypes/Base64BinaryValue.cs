@@ -26,10 +26,7 @@ namespace DocumentFormat.OpenXml
         /// <param name="base64Binary">
         /// The <see cref="string"/> value.
         /// </param>
-        public Base64BinaryValue(string? base64Binary)
-        {
-            TextValue = base64Binary;
-        }
+        public Base64BinaryValue(string? base64Binary) => TextValue = base64Binary;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="Base64BinaryValue"/> class by deep copying

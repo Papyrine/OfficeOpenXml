@@ -67,14 +67,14 @@ namespace DocumentFormat.OpenXml
             }
 
             // check the out XML match the nodeType
-            using (StringReader stringReader = new StringReader(outerXml))
+            using (var stringReader = new StringReader(outerXml))
             {
-                XmlReaderSettings settings = new XmlReaderSettings
+                var settings = new XmlReaderSettings
                 {
                     DtdProcessing = DtdProcessing.Prohibit, // set to prohibit explicitly for security fix
                 };
 
-                using (XmlReader xmlReader = XmlConvertingReaderFactory.Create(stringReader, Features.GetNamespaceResolver(), settings))
+                using (var xmlReader = XmlConvertingReaderFactory.Create(stringReader, Features.GetNamespaceResolver(), settings))
                 {
                     xmlReader.Read();
 
@@ -101,7 +101,7 @@ namespace DocumentFormat.OpenXml
         {
             get
             {
-                string localName = string.Empty;
+                var localName = string.Empty;
                 switch (XmlNodeType)
                 {
                     case XmlNodeType.CDATA:
@@ -113,14 +113,14 @@ namespace DocumentFormat.OpenXml
                         break;
 
                     case XmlNodeType.ProcessingInstruction:
-                        using (StringReader stringReader = new StringReader(OuterXml))
+                        using (var stringReader = new StringReader(OuterXml))
                         {
-                            XmlReaderSettings settings = new XmlReaderSettings
+                            var settings = new XmlReaderSettings
                             {
                                 DtdProcessing = DtdProcessing.Prohibit,
                             };
 
-                            using (XmlReader xmlReader = XmlConvertingReaderFactory.Create(stringReader, Features.GetNamespaceResolver(), settings))
+                            using (var xmlReader = XmlConvertingReaderFactory.Create(stringReader, Features.GetNamespaceResolver(), settings))
                             {
                                 xmlReader.Read();
                                 localName = xmlReader.LocalName;
@@ -166,54 +166,27 @@ namespace DocumentFormat.OpenXml
         }
 
         /// <inheritdoc/>
-        public override string NamespaceUri
-        {
-            get
-            {
-                return string.Empty;
-            }
-        }
+        public override string NamespaceUri => string.Empty;
 
         /// <inheritdoc/>
-        public override string Prefix
-        {
-            get
-            {
-                return string.Empty;
-            }
-        }
+        public override string Prefix => string.Empty;
 
         /// <inheritdoc/>
-        public override XmlQualifiedName XmlQualifiedName
-        {
-            get
-            {
-                throw new InvalidOperationException();
-            }
-        }
+        public override XmlQualifiedName XmlQualifiedName => throw new InvalidOperationException();
 
         /// <inheritdoc/>
         public override string InnerXml
         {
-            get
-            {
-                return string.Empty;
-            }
+            get => string.Empty;
 
-            set
-            {
-                throw new InvalidOperationException(ExceptionMessages.InnerXmlCannotBeSet);
-            }
+            set => throw new InvalidOperationException(ExceptionMessages.InnerXmlCannotBeSet);
         }
 
         /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep)
+        public override OpenXmlElement CloneNode(bool deep) => new OpenXmlMiscNode(XmlNodeType)
         {
-            return new OpenXmlMiscNode(XmlNodeType)
-            {
-                OuterXml = OuterXml,
-            };
-        }
+            OuterXml = OuterXml,
+        };
 
         /// <inheritdoc/>
         public override void RemoveAllChildren()
@@ -221,10 +194,7 @@ namespace DocumentFormat.OpenXml
         }
 
         /// <inheritdoc/>
-        internal override void WriteContentTo(XmlWriter w)
-        {
-            throw new NotImplementedException(ExceptionMessages.NonImplemented);
-        }
+        internal override void WriteContentTo(XmlWriter w) => throw new NotImplementedException(ExceptionMessages.NonImplemented);
 
         /// <inheritdoc/>
         public override void WriteTo(XmlWriter xmlWriter)
@@ -239,10 +209,7 @@ namespace DocumentFormat.OpenXml
         }
 
         /// <inheritdoc/>
-        private protected override void LazyLoad(XmlReader xmlReader)
-        {
-            Populate(xmlReader, OpenXmlLoadMode.Full);
-        }
+        private protected override void LazyLoad(XmlReader xmlReader) => Populate(xmlReader, OpenXmlLoadMode.Full);
 
         /// <inheritdoc/>
         private protected override void ParseXml()

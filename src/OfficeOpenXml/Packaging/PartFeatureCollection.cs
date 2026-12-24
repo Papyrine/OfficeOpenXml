@@ -1,11 +1,11 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using DocumentFormat.OpenXml.Features;
-using DocumentFormat.OpenXml.Framework;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using DocumentFormat.OpenXml.Features;
+using DocumentFormat.OpenXml.Framework;
 
 namespace DocumentFormat.OpenXml.Packaging;
 
@@ -22,10 +22,7 @@ internal partial class PartFeatureCollection :
     private Action? _disposable;
     private AnnotationsFeature? _annotationsFeature;
 
-    public PartFeatureCollection(OpenXmlPart part)
-    {
-        _part = part;
-    }
+    public PartFeatureCollection(OpenXmlPart part) => _part = part;
 
     protected override IFeatureCollection? Parent => _part?._openXmlPackage?.Features;
 

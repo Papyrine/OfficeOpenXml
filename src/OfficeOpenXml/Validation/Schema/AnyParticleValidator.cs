@@ -16,10 +16,7 @@ namespace DocumentFormat.OpenXml.Validation.Schema
     {
         private readonly AnyParticle _particleConstraint;
 
-        internal virtual ParticleConstraint ParticleConstraint
-        {
-            get { return _particleConstraint; }
-        }
+        internal virtual ParticleConstraint ParticleConstraint => _particleConstraint;
 
         /// <summary>
         /// Initializes a new instance of the AnyParticleValidator.
@@ -119,7 +116,7 @@ namespace DocumentFormat.OpenXml.Validation.Schema
             {
                 // try to match multiple times.
                 ParticleMatchInfo nextParticleMatchInfo;
-                int matchCount = 0;
+                var matchCount = 0;
                 var next = particleMatchInfo.StartElement;
 
                 while (next is not null && ParticleConstraint.MaxOccursGreaterThan(matchCount))
@@ -172,10 +169,7 @@ namespace DocumentFormat.OpenXml.Validation.Schema
         {
             if (ParticleConstraint.MinOccurs > 0)
             {
-                if (result is not null)
-                {
-                    result.Add(_particleConstraint.NamespaceValue.GetNamespaceString());
-                }
+                result?.Add(_particleConstraint.NamespaceValue.GetNamespaceString());
 
                 return true;
             }
@@ -189,7 +183,7 @@ namespace DocumentFormat.OpenXml.Validation.Schema
         /// <returns>Required elements in this particle.</returns>
         public ExpectedChildren GetRequiredElements()
         {
-            ExpectedChildren requiredElements = new ExpectedChildren();
+            var requiredElements = new ExpectedChildren();
 
             GetRequiredElements(requiredElements);
 
@@ -203,10 +197,7 @@ namespace DocumentFormat.OpenXml.Validation.Schema
         /// <returns>True if there are expected elements in this particle.</returns>
         public virtual bool GetExpectedElements(ExpectedChildren result)
         {
-            if (result is not null)
-            {
-                result.Add(_particleConstraint.NamespaceValue.GetNamespaceString());
-            }
+            result?.Add(_particleConstraint.NamespaceValue.GetNamespaceString());
 
             return true;
         }
@@ -217,7 +208,7 @@ namespace DocumentFormat.OpenXml.Validation.Schema
         /// <returns>Expected elements in this particle.</returns>
         public ExpectedChildren GetExpectedElements()
         {
-            ExpectedChildren expectedElements = new ExpectedChildren();
+            var expectedElements = new ExpectedChildren();
 
             GetExpectedElements(expectedElements);
 

@@ -1,9 +1,6 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using DocumentFormat.OpenXml.Builder;
-using DocumentFormat.OpenXml.Features;
-using DocumentFormat.OpenXml.Framework;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -12,6 +9,9 @@ using System.Linq;
 using System.Text;
 using System.Xml;
 using System.Xml.Linq;
+using DocumentFormat.OpenXml.Builder;
+using DocumentFormat.OpenXml.Features;
+using DocumentFormat.OpenXml.Framework;
 
 namespace DocumentFormat.OpenXml.Packaging;
 
@@ -116,15 +116,12 @@ public static class FlatOpcExtensions
         return GetBinaryPartContentsAsXml(part);
     }
 
-    private static XElement GetBinaryPartContentsAsXml(IPackagePart part)
-    {
-        return new XElement(
+    private static XElement GetBinaryPartContentsAsXml(IPackagePart part) => new XElement(
             Pkg + "part",
             new XAttribute(Pkg + "name", part.Uri),
             new XAttribute(Pkg + "contentType", part.ContentType),
             new XAttribute(Pkg + "compression", "store"),
             new XElement(Pkg + "binaryData", ToChunkedBase64String(part)));
-    }
 
     private static string ToChunkedBase64String(IPackagePart part)
     {
@@ -204,7 +201,7 @@ public static class FlatOpcExtensions
         using var stream = part.GetStream(FileMode.Create);
         using var xmlWriter = new XmlDOMTextWriter(stream);
 
-        XElement rootElement = flatOpcPart.Elements(Pkg + "xmlData").Elements().First();
+        var rootElement = flatOpcPart.Elements(Pkg + "xmlData").Elements().First();
         rootElement.WriteTo(xmlWriter);
     }
 

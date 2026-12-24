@@ -1,14 +1,14 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using DocumentFormat.OpenXml.Features;
-using DocumentFormat.OpenXml.Packaging.Builder;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.IO.Packaging;
 using System.Xml.Linq;
+using DocumentFormat.OpenXml.Features;
+using DocumentFormat.OpenXml.Packaging.Builder;
 
 namespace DocumentFormat.OpenXml.Packaging;
 
@@ -228,10 +228,7 @@ internal static class PackageUriHandlingExtensions
     private sealed class RewrittenUri : Uri
     {
         public RewrittenUri(string uriString, string original)
-            : base(uriString)
-        {
-            Target = original;
-        }
+            : base(uriString) => Target = original;
 
         public string Target { get; }
 

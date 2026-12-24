@@ -36,7 +36,7 @@ namespace DocumentFormat.OpenXml
 
             for (var i = 0; i < bytes.Length; i++)
             {
-                byte b = bytes[i];
+                var b = bytes[i];
                 chars[i * 2] = ToCharUpper(b >> 4);
                 chars[(i * 2) + 1] = ToCharUpper(b);
             }

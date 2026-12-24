@@ -16,7 +16,7 @@ namespace Common
     {
         public static void ShowHelp(string[] helpMessages)
         {
-            foreach (string message in helpMessages)
+            foreach (var message in helpMessages)
             {
                 Console.WriteLine(message);
             }
@@ -24,9 +24,9 @@ namespace Common
 
         public static bool CheckIfFilesExist(string[] files)
         {
-            bool exist = true;
+            var exist = true;
 
-            foreach (string file in files)
+            foreach (var file in files)
             {
                 if (!File.Exists(file))
                 {
@@ -42,19 +42,19 @@ namespace Common
         {
             // Create a spreadsheet document by supplying the filepath.
             // By default, AutoSave = true, Editable = true, and Type = xlsx.
-            SpreadsheetDocument spreadsheetDocument = SpreadsheetDocument.
+            var spreadsheetDocument = SpreadsheetDocument.
                 Create(filepath, SpreadsheetDocumentType.Workbook);
 
             // Add a WorkbookPart to the document.
-            WorkbookPart workbookpart = spreadsheetDocument.AddWorkbookPart();
+            var workbookpart = spreadsheetDocument.AddWorkbookPart();
             workbookpart.Workbook = new Workbook();
 
             // Add a WorksheetPart to the WorkbookPart.
-            WorksheetPart worksheetPart = workbookpart.AddNewPart<WorksheetPart>();
+            var worksheetPart = workbookpart.AddNewPart<WorksheetPart>();
             worksheetPart.Worksheet = new Worksheet(new SheetData());
 
             // Add Sheets to the Workbook.
-            Sheets? sheets = spreadsheetDocument?.WorkbookPart?.Workbook!.AppendChild<Sheets>(new Sheets());
+            var sheets = spreadsheetDocument?.WorkbookPart?.Workbook!.AppendChild<Sheets>(new Sheets());
 
             // Append a new worksheet and associate it with the workbook.
             Sheet sheet = new()
@@ -97,31 +97,31 @@ namespace Common
             }
 
             // Insert the text into the SharedStringTablePart.
-            int index = InsertSharedStringItem(text, shareStringPart);
+            var index = InsertSharedStringItem(text, shareStringPart);
 
             // Insert a new worksheet.
             // WorksheetPart worksheetPart = InsertWorksheet(spreadSheet.WorkbookPart);
-            Sheets? allSheets = sd.WorkbookPart?.Workbook?.GetFirstChild<Sheets>();
+            var allSheets = sd.WorkbookPart?.Workbook?.GetFirstChild<Sheets>();
 
             if (allSheets != null)
             {
-                IEnumerable<Sheet> sheets = allSheets.Elements<Sheet>().Where(s => s.Name == sheetName);
-                if (sheets.Count() == 0)
+                var sheet = allSheets.Elements<Sheet>().FirstOrDefault(_ => _.Name == sheetName);
+                if (sheet is null)
                 {
                     // The specified worksheet does not exist.
                     return;
                 }
 
-                string? relationshipId = sheets.First().Id?.Value;
+                var relationshipId = sheet.Id?.Value;
 
                 if (relationshipId != null)
                 {
-                    WorksheetPart? worksheetPart = (WorksheetPart?)sd.WorkbookPart?.GetPartById(relationshipId);
+                    var worksheetPart = (WorksheetPart?)sd.WorkbookPart?.GetPartById(relationshipId);
 
                     if (worksheetPart != null)
                     {
                         // Insert cell A1 into the new worksheet.
-                        Cell cell = InsertCellInWorksheet(column, row, worksheetPart);
+                        var cell = InsertCellInWorksheet(column, row, worksheetPart);
 
                         // Set the value of cell A1.
                         cell.CellValue = new CellValue(index.ToString());
@@ -162,15 +162,15 @@ namespace Common
                 throw new ArgumentNullException("Workbook root element is missing!");
             }
 
-            IEnumerable<Sheet>? sheets = workbookPart.Workbook.GetFirstChild<Sheets>()?.Elements<Sheet>().Where(s => s.Name == sheetName);
+            var sheet = workbookPart.Workbook.GetFirstChild<Sheets>()?.Elements<Sheet>().FirstOrDefault(_ => _.Name == sheetName);
 
-            if (sheets is null || sheets.Count() == 0)
+            if (sheet is null)
             {
                 // The specified worksheet does not exist.
                 throw new ArgumentException(sheetName + " is not found.");
             }
 
-            string? relationshipId = sheets.First()?.Id?.Value;
+            var relationshipId = sheet.Id?.Value;
             WorksheetPart worksheetPart;
 
             if (!(relationshipId is null))
@@ -193,12 +193,12 @@ namespace Common
                 shareStringPart.SharedStringTable = new SharedStringTable();
             }
 
-            int i = 0;
+            var i = 0;
 
             if (shareStringPart?.SharedStringTable != null)
             {
                 // Iterate through all the items in the SharedStringTable. If the text already exists, return its index.
-                foreach (SharedStringItem item in shareStringPart.SharedStringTable.Elements<SharedStringItem>())
+                foreach (var item in shareStringPart.SharedStringTable.Elements<SharedStringItem>())
                 {
                     if (item.InnerText == text)
                     {
@@ -223,20 +223,15 @@ namespace Common
                 throw new ArgumentNullException("Worksheet root element is missing!");
             }
 
-            Worksheet worksheet = worksheetPart.Worksheet;
-            SheetData? sheetData = worksheet.GetFirstChild<SheetData>();
+            var worksheet = worksheetPart.Worksheet;
+            var sheetData = worksheet.GetFirstChild<SheetData>();
 
-            string cellReference = columnName + rowIndex;
+            var cellReference = columnName + rowIndex;
 
             // If the worksheet does not contain a row with the specified row index, insert one.
-            Row row;
-            IEnumerable<Row>? rows = sheetData?.Elements<Row>().Where(r => !(r.RowIndex is null) && r.RowIndex == rowIndex);
+            var row = sheetData?.Elements<Row>().FirstOrDefault(_ => _.RowIndex is not null && _.RowIndex == rowIndex);
 
-            if (!(rows is null) && rows.Count() != 0)
-            {
-                row = rows.First();
-            }
-            else
+            if (row is null)
             {
                 if (sheetData is null)
                 {
@@ -249,18 +244,18 @@ namespace Common
             }
 
             // If there is not a cell with the specified column name, insert one.
-            IEnumerable<Cell> cells = row.Elements<Cell>().Where(c => !(c is null) && !(c.CellReference is null) && c.CellReference.Value == columnName + rowIndex);
+            var existingCell = row.Elements<Cell>().FirstOrDefault(_ => _.CellReference?.Value == cellReference);
 
-            if (cells.Count() > 0)
+            if (existingCell is not null)
             {
-                return cells.First();
+                return existingCell;
             }
             else
             {
                 // Cells must be in sequential order according to CellReference. Determine where to insert the new cell.
                 Cell? refCell = null;
 
-                foreach (Cell cell in row.Elements<Cell>())
+                foreach (var cell in row.Elements<Cell>())
                 {
                     if (!(cell.CellReference is null) && !(cell.CellReference.Value is null) && cell.CellReference.Value.Length == cellReference.Length)
                     {
@@ -272,7 +267,7 @@ namespace Common
                     }
                 }
 
-                Cell newCell = new Cell() { CellReference = cellReference };
+                var newCell = new Cell() { CellReference = cellReference };
                 row.InsertBefore(newCell, refCell);
 
                 worksheet.Save();

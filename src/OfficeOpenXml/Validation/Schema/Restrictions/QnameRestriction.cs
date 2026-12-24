@@ -27,7 +27,7 @@ namespace DocumentFormat.OpenXml.Validation.Schema.Restrictions
                 return false;
             }
 
-            int colonIndex = qname.IndexOf(':', StringComparison.Ordinal);
+            var colonIndex = qname.IndexOf(':', StringComparison.Ordinal);
 
             if (colonIndex == 0 || colonIndex == qname.Length - 1)
             {

@@ -53,10 +53,7 @@ internal struct FeatureContainer
                 return;
             }
 
-            if (_features is null)
-            {
-                _features = new(_initialCapacity);
-            }
+            _features ??= new(_initialCapacity);
 
             _features[key] = value;
             _containerRevision++;

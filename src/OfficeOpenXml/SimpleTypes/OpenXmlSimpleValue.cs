@@ -26,20 +26,14 @@ namespace DocumentFormat.OpenXml
         /// Initializes a new instance of the OpenXmlSimpleValue class.
         /// </summary>
         /// <param name="value">The value in type T.</param>
-        protected OpenXmlSimpleValue(T value)
-        {
-            Value = value;
-        }
+        protected OpenXmlSimpleValue(T value) => Value = value;
 
         /// <summary>
         /// Initializes a new instance of the OpenXmlSimpleValue class by deep copying the supplied OpenXmlSimpleValue class.
         /// </summary>
         /// <param name="source">The source OpenXmlSimleValue class.</param>
         protected OpenXmlSimpleValue(OpenXmlSimpleValue<T> source)
-            : base(source)
-        {
-            InnerText = source.InnerText;
-        }
+            : base(source) => InnerText = source.InnerText;
 
         private protected T? InnerValue { get; set; }
 
@@ -172,9 +166,6 @@ namespace DocumentFormat.OpenXml
         }
 
         /// <inheritdoc />
-        public override int GetHashCode()
-        {
-            return Value.GetHashCode();
-        }
+        public override int GetHashCode() => Value.GetHashCode();
     }
 }

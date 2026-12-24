@@ -1,10 +1,10 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using DocumentFormat.OpenXml.Validation.Schema;
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using DocumentFormat.OpenXml.Validation.Schema;
 
 namespace DocumentFormat.OpenXml.Framework.Schema
 {
@@ -40,11 +40,8 @@ namespace DocumentFormat.OpenXml.Framework.Schema
 
             while (enumerator.MoveNext())
             {
-                if (remove is not null)
-                {
-                    remove.Remove();
-                    remove = null;
-                }
+                remove?.Remove();
+                remove = null;
 
                 var data = enumerator.Current;
                 var current = _compiled.Find(data);
@@ -55,10 +52,7 @@ namespace DocumentFormat.OpenXml.Framework.Schema
                 }
             }
 
-            if (remove is not null)
-            {
-                remove.Remove();
-            }
+            remove?.Remove();
         }
 
         /// <summary>

@@ -1,8 +1,8 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using DocumentFormat.OpenXml.Features;
 using System;
+using DocumentFormat.OpenXml.Features;
 
 namespace DocumentFormat.OpenXml.Packaging
 {
@@ -16,10 +16,7 @@ namespace DocumentFormat.OpenXml.Packaging
         /// </summary>
         /// <param name="relationshipType"></param>
         internal ExtendedPart(string relationshipType)
-            : base()
-        {
-            RelationshipType = relationshipType;
-        }
+            : base() => RelationshipType = relationshipType;
 
         /// <inheritdoc/>
         public override string RelationshipType { get; }

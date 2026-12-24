@@ -10,10 +10,7 @@ namespace DocumentFormat.OpenXml.Validation
     /// </summary>
     internal class ValidationErrorEventArgs : EventArgs
     {
-        internal ValidationErrorEventArgs(ValidationErrorInfo validatoinError)
-        {
-            ValidationErrorInfo = validatoinError;
-        }
+        internal ValidationErrorEventArgs(ValidationErrorInfo validatoinError) => ValidationErrorInfo = validatoinError;
 
         /// <summary>
         /// Gets or sets the validation error.

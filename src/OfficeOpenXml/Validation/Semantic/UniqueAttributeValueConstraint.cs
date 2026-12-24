@@ -1,9 +1,9 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using DocumentFormat.OpenXml.Framework;
 using System;
 using System.Collections.Generic;
+using DocumentFormat.OpenXml.Framework;
 
 namespace DocumentFormat.OpenXml.Validation.Semantic
 {
@@ -124,10 +124,7 @@ namespace DocumentFormat.OpenXml.Validation.Semantic
             private HashSet<string?>? _set;
             private HashSet<string?>? _duplicate;
 
-            public DuplicateFinder(StringComparer comparer)
-            {
-                _comparer = comparer;
-            }
+            public DuplicateFinder(StringComparer comparer) => _comparer = comparer;
 
             /// <summary>
             /// Add a text value and track whether it has been seen before or not.
@@ -139,17 +136,11 @@ namespace DocumentFormat.OpenXml.Validation.Semantic
                     throw new InvalidOperationException();
                 }
 
-                if (_set is null)
-                {
-                    _set = new HashSet<string?>(_comparer);
-                }
+                _set ??= new HashSet<string?>(_comparer);
 
                 if (!_set.Add(text))
                 {
-                    if (_duplicate is null)
-                    {
-                        _duplicate = new HashSet<string?>(_comparer);
-                    }
+                    _duplicate ??= new HashSet<string?>(_comparer);
 
                     _duplicate.Add(text);
                 }

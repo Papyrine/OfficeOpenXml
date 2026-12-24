@@ -50,66 +50,66 @@ namespace AnimatedModel3DExample
 
             // mc:AternateContent & p:timing
             // Open the presentation document
-            using PresentationDocument presentationDocument = PresentationDocument.Open(pptxPath, true);
+            using var presentationDocument = PresentationDocument.Open(pptxPath, true);
 
             // Get the relationship ID of the first slide.
-            PresentationPart presentationPart = presentationDocument.PresentationPart;
+            var presentationPart = presentationDocument.PresentationPart;
 
             // Verify that the presentation part and presentation exist.
             if (presentationPart != null && presentationPart.Presentation != null)
             {
-                OpenXmlElementList slideIds = presentationPart.Presentation.SlideIdList.ChildElements;
+                var slideIds = presentationPart.Presentation.SlideIdList.ChildElements;
 
                 if (slideIds.Count > 0)
                 {
                     string relId = (slideIds[0] as SlideId).RelationshipId;
-                    SlidePart slidePart = (SlidePart)presentationPart.GetPartById(relId);
-                    int partsCount = slidePart.Parts.Count();
+                    var slidePart = (SlidePart)presentationPart.GetPartById(relId);
+                    var partsCount = slidePart.Parts.Count();
 
                     // Add the .png and .glb files for the 3D image
-                    using FileStream glbFileStream = new FileStream(glbPath, FileMode.Open, FileAccess.Read);
+                    using var glbFileStream = new FileStream(glbPath, FileMode.Open, FileAccess.Read);
                     glbFileStream.Seek(0, SeekOrigin.Begin);
-                    string glbId = $"rId{++partsCount}";
-                    Model3DReferenceRelationshipPart glbImagePart = slidePart.AddNewPart<Model3DReferenceRelationshipPart>(glbId);
+                    var glbId = $"rId{++partsCount}";
+                    var glbImagePart = slidePart.AddNewPart<Model3DReferenceRelationshipPart>(glbId);
                     glbImagePart.FeedData(glbFileStream);
 
-                    using FileStream pngFileStream = new FileStream(pngPath, FileMode.Open, FileAccess.Read);
+                    using var pngFileStream = new FileStream(pngPath, FileMode.Open, FileAccess.Read);
                     pngFileStream.Seek(0, SeekOrigin.Begin);
-                    string pngId = $"rId{++partsCount}";
-                    ImagePart pngImagePart = slidePart.AddImagePart(ImagePartType.Png, pngId);
+                    var pngId = $"rId{++partsCount}";
+                    var pngImagePart = slidePart.AddImagePart(ImagePartType.Png, pngId);
                     pngImagePart.FeedData(pngFileStream);
 
-                    CommonSlideData commonSlideDataPart = slidePart.RootElement.Descendants<CommonSlideData>().FirstOrDefault();
+                    var commonSlideDataPart = slidePart.RootElement.Descendants<CommonSlideData>().FirstOrDefault();
 
                     // Add an AlternateContent element to the shape tree
-                    AlternateContent alternateContent = commonSlideDataPart.ShapeTree.AppendChild(new AlternateContent());
+                    var alternateContent = commonSlideDataPart.ShapeTree.AppendChild(new AlternateContent());
 
                     // Add mc:Choice element to AlternateContent
-                    AlternateContentChoice alternateContentChoice = alternateContent.AppendChild(new AlternateContentChoice());
+                    var alternateContentChoice = alternateContent.AppendChild(new AlternateContentChoice());
                     alternateContentChoice.Requires = "am3d";
                     alternateContentChoice.AddNamespaceDeclaration("am3d", "http://schemas.microsoft.com/office/drawing/2017/model3d");
 
                     // Add mc:Fallback element to AlternateContent
-                    AlternateContentFallback alternateContentFallback = alternateContent.AppendChild(new AlternateContentFallback());
+                    var alternateContentFallback = alternateContent.AppendChild(new AlternateContentFallback());
 
                     // Create a creationId with the correct namespace
-                    string guidId = "{" + System.Guid.NewGuid().ToString().ToUpper() + "}";
-                    DocumentFormat.OpenXml.Office2016.Drawing.CreationId creationId = new DocumentFormat.OpenXml.Office2016.Drawing.CreationId();
+                    var guidId = "{" + System.Guid.NewGuid().ToString().ToUpper() + "}";
+                    var creationId = new DocumentFormat.OpenXml.Office2016.Drawing.CreationId();
                     creationId.AddNamespaceDeclaration("a16", "http://schemas.microsoft.com/office/drawing/2014/main");
                     creationId.Id = guidId;
 
                     // Clone the creationId
-                    DocumentFormat.OpenXml.Office2016.Drawing.CreationId creationId2 = (DocumentFormat.OpenXml.Office2016.Drawing.CreationId)creationId.Clone();
-                    string creationIdPartenId = guidId;
-                    UInt32Value threeDModelId = new UInt32Value(2U);
+                    var creationId2 = (DocumentFormat.OpenXml.Office2016.Drawing.CreationId)creationId.Clone();
+                    var creationIdPartenId = guidId;
+                    var threeDModelId = new UInt32Value(2U);
 
                     // Create modId in with the correct namespace xmlns:p14="http://schemas.microsoft.com/office/powerpoint/2010/main" val="3636546711"
-                    DocumentFormat.OpenXml.Office2010.PowerPoint.ModificationId modificationId = new DocumentFormat.OpenXml.Office2010.PowerPoint.ModificationId();
+                    var modificationId = new DocumentFormat.OpenXml.Office2010.PowerPoint.ModificationId();
                     modificationId.AddNamespaceDeclaration("p14", "http://schemas.microsoft.com/office/powerpoint/2010/main");
                     modificationId.Val = 3636546711;
 
                     // Create a aExtension in with the correct attributes
-                    DocumentFormat.OpenXml.Drawing.Extension aExtension = new DocumentFormat.OpenXml.Drawing.Extension();
+                    var aExtension = new DocumentFormat.OpenXml.Drawing.Extension();
 
                     aExtension.SetAttributes(
                         new OpenXmlAttribute[]
@@ -119,21 +119,21 @@ namespace AnimatedModel3DExample
                         });
 
                     // Create a clone of a:ext for am3d:spPr
-                    DocumentFormat.OpenXml.Drawing.Extension aExtension2 = (DocumentFormat.OpenXml.Drawing.Extension)aExtension.Clone();
+                    var aExtension2 = (DocumentFormat.OpenXml.Drawing.Extension)aExtension.Clone();
 
                     // Create a a3damin:posterFrame and add the namespace
-                    DocumentFormat.OpenXml.Office2019.Drawing.Animation.Model3D.PosterFrame model3dPosterFrame = new DocumentFormat.OpenXml.Office2019.Drawing.Animation.Model3D.PosterFrame() { AnimId = 0 };
+                    var model3dPosterFrame = new DocumentFormat.OpenXml.Office2019.Drawing.Animation.Model3D.PosterFrame() { AnimId = 0 };
                     model3dPosterFrame.AddNamespaceDeclaration("a3danim", "http://schemas.microsoft.com/office/drawing/2018/animation/model3d");
 
                     // Create a clone of a:ext for p:spPr
-                    DocumentFormat.OpenXml.Drawing.Extension aExtension3 = (DocumentFormat.OpenXml.Drawing.Extension)aExtension.Clone();
+                    var aExtension3 = (DocumentFormat.OpenXml.Drawing.Extension)aExtension.Clone();
 
                     // Create a:off
-                    DocumentFormat.OpenXml.Drawing.Offset offset = new DocumentFormat.OpenXml.Drawing.Offset() { X = 4016654, Y = 1698584 };
-                    DocumentFormat.OpenXml.Drawing.Offset offset2 = (DocumentFormat.OpenXml.Drawing.Offset)offset.Clone();
+                    var offset = new DocumentFormat.OpenXml.Drawing.Offset() { X = 4016654, Y = 1698584 };
+                    var offset2 = (DocumentFormat.OpenXml.Drawing.Offset)offset.Clone();
 
                     // Create a3danim:embedAnim and assign its namespace
-                    DocumentFormat.OpenXml.Office2019.Drawing.Animation.Model3D.EmbeddedAnimation embeddedAnimation = new DocumentFormat.OpenXml.Office2019.Drawing.Animation.Model3D.EmbeddedAnimation() { AnimId = 0 };
+                    var embeddedAnimation = new DocumentFormat.OpenXml.Office2019.Drawing.Animation.Model3D.EmbeddedAnimation() { AnimId = 0 };
                     embeddedAnimation.AddNamespaceDeclaration("a3danim", "http://schemas.microsoft.com/office/drawing/2018/animation/model3d");
                     embeddedAnimation.AppendChild(new DocumentFormat.OpenXml.Office2019.Drawing.Animation.Model3D.AnimationProperties() { Length = "1899", Count = "indefinite" });
 

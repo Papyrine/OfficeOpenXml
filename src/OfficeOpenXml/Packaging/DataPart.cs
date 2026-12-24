@@ -1,7 +1,6 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using DocumentFormat.OpenXml.Features;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -9,6 +8,7 @@ using System.Diagnostics.CodeAnalysis;
 using System.IO;
 using System.IO.Packaging;
 using System.Linq;
+using DocumentFormat.OpenXml.Features;
 
 namespace DocumentFormat.OpenXml.Packaging
 {
@@ -142,7 +142,7 @@ namespace DocumentFormat.OpenXml.Packaging
                 throw new ArgumentNullException(nameof(sourceStream));
             }
 
-            using (Stream targetStream = GetStream(FileMode.Create))
+            using (var targetStream = GetStream(FileMode.Create))
             {
                 sourceStream.CopyTo(targetStream);
             }
@@ -223,8 +223,8 @@ namespace DocumentFormat.OpenXml.Packaging
         {
             _openXmlPackage = openXmlPackage;
 
-            string contentType = mediaDataPartType.GetContentType();
-            string targetFileExt = mediaDataPartType.GetTargetExtension();
+            var contentType = mediaDataPartType.GetContentType();
+            var targetFileExt = mediaDataPartType.GetTargetExtension();
             OpenXmlPackage.PartExtensions.Register(contentType, targetFileExt);
 
             _uri = NewPartUri(openXmlPackage, contentType, null);
@@ -249,7 +249,7 @@ namespace DocumentFormat.OpenXml.Packaging
             // set the _openXmlPackage so ThrowIfObjectDisposed( ) do not throw.
             _openXmlPackage = openXmlPackage;
 
-            Uri parentUri = new Uri("/", UriKind.Relative);
+            var parentUri = new Uri("/", UriKind.Relative);
 
             _uri = _openXmlPackage.Features.GetRequired<IPartUriFeature>().EnsureUniquePartUri(contentType, parentUri, partUri);
 

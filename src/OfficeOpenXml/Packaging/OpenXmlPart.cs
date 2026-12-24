@@ -1,14 +1,14 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using DocumentFormat.OpenXml.Features;
-using DocumentFormat.OpenXml.Framework;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Diagnostics.CodeAnalysis;
 using System.IO;
 using System.Threading;
+using DocumentFormat.OpenXml.Features;
+using DocumentFormat.OpenXml.Framework;
 
 namespace DocumentFormat.OpenXml.Packaging
 {
@@ -78,7 +78,7 @@ namespace DocumentFormat.OpenXml.Packaging
         {
             SetPackage(openXmlPackage, parent);
 
-            Uri parentUri = parent is not null ? parent.Uri : new Uri("/", UriKind.Relative);
+            var parentUri = parent is not null ? parent.Uri : new Uri("/", UriKind.Relative);
 
             var targets = GetAndVerifyTargetFeature(contentType, targetExt);
             var uri = Features.GetRequired<IPartUriFeature>().CreatePartUri(contentType, parentUri, targets.Path, targets.Name, targets.Extension);
@@ -226,7 +226,7 @@ namespace DocumentFormat.OpenXml.Packaging
 
             OpenXmlPackage.FindAllReachableParts(liveParts);
 
-            foreach (OpenXmlPart part in liveParts.Keys)
+            foreach (var part in liveParts.Keys)
             {
                 if (part.IsChildPart(this))
                 {
@@ -299,7 +299,7 @@ namespace DocumentFormat.OpenXml.Packaging
                 throw new ArgumentNullException(nameof(sourceStream));
             }
 
-            using Stream targetStream = GetStream(FileMode.Create);
+            using var targetStream = GetStream(FileMode.Create);
             sourceStream.CopyTo(targetStream);
         }
 
@@ -405,10 +405,7 @@ namespace DocumentFormat.OpenXml.Packaging
         /// </summary>
         /// <param name="part"></param>
         /// <returns>True if the content type is valid for this part. False otherwise.</returns>
-        private protected virtual bool IsValidContentType(IPackagePart part)
-        {
-            return part.ContentType == ContentType;
-        }
+        private protected virtual bool IsValidContentType(IPackagePart part) => part.ContentType == ContentType;
 
         // find all reachable parts from the package root, the dictionary also used for cycle reference defense
         internal sealed override void FindAllReachableParts(IDictionary<OpenXmlPart, bool> reachableParts)
@@ -421,7 +418,7 @@ namespace DocumentFormat.OpenXml.Packaging
             }
 
             reachableParts.Add(this, false);
-            foreach (OpenXmlPart part in ChildrenRelationshipParts.Parts)
+            foreach (var part in ChildrenRelationshipParts.Parts)
             {
                 if (!reachableParts.ContainsKey(part))
                 {
@@ -436,28 +433,22 @@ namespace DocumentFormat.OpenXml.Packaging
         /// <exception cref="InvalidOperationException">If the part does not have root element defined.</exception>
         private protected virtual OpenXmlPartRootElement? InternalRootElement
         {
-            get { return null; }
-            set { throw new InvalidOperationException(); }
+            get => null;
+            set => throw new InvalidOperationException();
         }
 
         /// <summary>
         /// Gets the root element of the current part.
         /// </summary>
         /// <remarks>Returns null if the part is not a defined XML part.</remarks>
-        internal virtual OpenXmlPartRootElement? PartRootElement
-        {
-            get { return null; }
-        }
+        internal virtual OpenXmlPartRootElement? PartRootElement => null;
 
         /// <summary>
         /// Indicates whether the current part is available in a specific version of an Office Application.
         /// </summary>
         /// <param name="version">The Office file format version.</param>
         /// <returns>Returns true if the part is defined in the specified version.</returns>
-        internal virtual bool IsInVersion(FileFormatVersions version)
-        {
-            return true;
-        }
+        internal virtual bool IsInVersion(FileFormatVersions version) => true;
 
         internal override bool IsEmptyPart()
         {
@@ -466,7 +457,7 @@ namespace DocumentFormat.OpenXml.Packaging
                 return false;
             }
 
-            using (Stream stream = GetStream())
+            using (var stream = GetStream())
             {
                 return stream.Length == 0;
             }
@@ -510,7 +501,7 @@ namespace DocumentFormat.OpenXml.Packaging
                 // Accessed before stream as it may cause the stream to reload
                 var strictRelationshipFound = OpenXmlPackage.StrictRelationshipFound;
 
-                using (Stream stream = GetStream(FileMode.OpenOrCreate, FileAccess.Read))
+                using (var stream = GetStream(FileMode.OpenOrCreate, FileAccess.Read))
                 {
                     if (stream.Length < 4)
                     {
@@ -601,10 +592,11 @@ namespace DocumentFormat.OpenXml.Packaging
             OpenXmlPackage.Package.DeletePart(Uri);
 
             _openXmlPackage = null;
-
-            if (InternalRootElement is not null)
+            if (InternalRootElement is { } rootElement)
             {
-                InternalRootElement.OpenXmlPart = null;
+                rootElement.OpenXmlPart = null;
+
+                // The setter throws for parts that can't have a root element
                 InternalRootElement = null;
             }
         }
@@ -636,10 +628,7 @@ namespace DocumentFormat.OpenXml.Packaging
             }
         }
 
-        internal sealed override OpenXmlPart ThisOpenXmlPart
-        {
-            get { return this; }
-        }
+        internal sealed override OpenXmlPart ThisOpenXmlPart => this;
 
         #endregion
 
@@ -662,10 +651,7 @@ namespace DocumentFormat.OpenXml.Packaging
             private bool _hasWritten;
 
             public UnloadingRootElementStream(OpenXmlPart part, Stream innerStream)
-                : base(innerStream)
-            {
-                _part = part;
-            }
+                : base(innerStream) => _part = part;
 
             protected override void Dispose(bool disposing)
             {
@@ -715,10 +701,7 @@ namespace DocumentFormat.OpenXml.Packaging
                 return base.BeginWrite(buffer, offset, count, callback, state);
             }
 
-            private void NotifyOfWrite()
-            {
-                _hasWritten = true;
-            }
+            private void NotifyOfWrite() => _hasWritten = true;
         }
     }
 }

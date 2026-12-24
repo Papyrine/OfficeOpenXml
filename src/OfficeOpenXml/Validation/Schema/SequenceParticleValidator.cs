@@ -15,10 +15,7 @@ namespace DocumentFormat.OpenXml.Validation.Schema
         /// </summary>
         /// <param name="particleConstraint"></param>
         internal SequenceParticleValidator(CompositeParticle particleConstraint)
-            : base(particleConstraint)
-        {
-            Debug.Assert(particleConstraint.ParticleType == ParticleType.Sequence);
-        }
+            : base(particleConstraint) => Debug.Assert(particleConstraint.ParticleType == ParticleType.Sequence);
 
         /// <summary>
         /// Try match the particle once.
@@ -35,8 +32,8 @@ namespace DocumentFormat.OpenXml.Validation.Schema
             particleMatchInfo.Match = ParticleMatch.Nomatch;
 
             ParticleConstraint childConstraint;
-            int constraintIndex = 0;
-            int constraintTotal = ParticleConstraint.ChildrenParticles.Length;
+            var constraintIndex = 0;
+            var constraintTotal = ParticleConstraint.ChildrenParticles.Length;
 
             var childMatchInfo = new ParticleMatchInfo();
 
@@ -171,7 +168,7 @@ namespace DocumentFormat.OpenXml.Validation.Schema
         /// <returns>True if there are required elements in this particle.</returns>
         public override bool GetRequiredElements(ExpectedChildren? result)
         {
-            bool requiredElements = false;
+            var requiredElements = false;
 
             if (ParticleConstraint.MinOccurs > 0)
             {

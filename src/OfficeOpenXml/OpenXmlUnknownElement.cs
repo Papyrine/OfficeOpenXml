@@ -1,14 +1,14 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using DocumentFormat.OpenXml.Features;
-using DocumentFormat.OpenXml.Framework;
-using DocumentFormat.OpenXml.Framework.Metadata;
-using DocumentFormat.OpenXml.Packaging;
 using System;
 using System.Diagnostics;
 using System.IO;
 using System.Xml;
+using DocumentFormat.OpenXml.Features;
+using DocumentFormat.OpenXml.Framework;
+using DocumentFormat.OpenXml.Framework.Metadata;
+using DocumentFormat.OpenXml.Packaging;
 
 namespace DocumentFormat.OpenXml
 {
@@ -96,15 +96,9 @@ namespace DocumentFormat.OpenXml
                 throw new ArgumentNullException(nameof(localName));
             }
 
-            if (prefix is null)
-            {
-                prefix = string.Empty;
-            }
+            prefix ??= string.Empty;
 
-            if (namespaceUri is null)
-            {
-                namespaceUri = string.Empty;
-            }
+            namespaceUri ??= string.Empty;
 
             _prefix = prefix;
             _namespaceUri = namespaceUri;

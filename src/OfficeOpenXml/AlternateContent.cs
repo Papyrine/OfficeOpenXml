@@ -1,12 +1,12 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using DocumentFormat.OpenXml.Features;
-using DocumentFormat.OpenXml.Framework;
-using DocumentFormat.OpenXml.Framework.Metadata;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
+using DocumentFormat.OpenXml.Features;
+using DocumentFormat.OpenXml.Framework;
+using DocumentFormat.OpenXml.Framework.Metadata;
 
 namespace DocumentFormat.OpenXml
 {
@@ -86,7 +86,7 @@ namespace DocumentFormat.OpenXml
         /// </returns>
         public AlternateContentChoice AppendNewAlternateContentChoice()
         {
-            AlternateContentChoice child = new AlternateContentChoice();
+            var child = new AlternateContentChoice();
             AppendChild(child);
             return child;
         }
@@ -99,16 +99,13 @@ namespace DocumentFormat.OpenXml
         /// </returns>
         public AlternateContentFallback AppendNewAlternateContentFallback()
         {
-            AlternateContentFallback child = new AlternateContentFallback();
+            var child = new AlternateContentFallback();
             AppendChild(child);
             return child;
         }
 
         /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep)
-        {
-            return CloneImp<AlternateContent>(deep);
-        }
+        public override OpenXmlElement CloneNode(bool deep) => CloneImp<AlternateContent>(deep);
 
         internal override void ConfigureMetadata(ElementMetadata.Builder builder)
         {

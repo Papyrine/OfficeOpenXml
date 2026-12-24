@@ -20,13 +20,17 @@ The features that are currently available are described below and at what scope 
 
 This feature allows for registering actions that need to run when a package or a part is destroyed or disposed:
 
-```csharp
-OpenXmlPackage package = GetSomePackage();
-package.Features.Get<IDisposableFeature>().Register(() => /* Some action that is called when the package is disposed */);
+<!-- snippet: DisposableFeature -->
+<a id='snippet-DisposableFeature'></a>
+```cs
+package.Features.GetRequired<IDisposableFeature>()
+    .Register(() => Console.WriteLine("The package was disposed"));
 
-OpenXmlPart part = GetSomePart();
-part.Features.Get<IDisposableFeature>().Register(() => /* Some action that is called when the part is removed or closed */);
+part.Features.GetRequired<IDisposableFeature>()
+    .Register(() => Console.WriteLine("The part was removed or closed"));
 ```
+<sup><a href='/src/OfficeOpenXml.Tests/Snippets/FeatureSnippets.cs#L23-L31' title='Snippet source file'>snippet source</a> | <a href='#snippet-DisposableFeature' title='Start of snippet'>anchor</a></sup>
+<!-- endSnippet -->
 
 Packages and parts will have their own implementations of this feature. Elements will retrieve the feature for their containing part if available.
 
@@ -34,25 +38,33 @@ Packages and parts will have their own implementations of this feature. Elements
 
 This feature allows getting event notifications of when a package is changed:
 
-```csharp
-OpenXmlPackage package = GetSomePackage();
-package.TryAddPackageEventsFeature();
+<!-- snippet: PackageEventsFeature -->
+<a id='snippet-PackageEventsFeature'></a>
+```cs
+package.AddPackageEventsFeature();
 
 var feature = package.Features.GetRequired<IPackageEventsFeature>();
+feature.Change += _ => Console.WriteLine($"Package: {_.Type}");
 ```
+<sup><a href='/src/OfficeOpenXml.Tests/Snippets/FeatureSnippets.cs#L44-L51' title='Snippet source file'>snippet source</a> | <a href='#snippet-PackageEventsFeature' title='Start of snippet'>anchor</a></sup>
+<!-- endSnippet -->
 
 > Note: There may be times when the package is changed but an event is not fired. Not all areas have been identified where it would make sense to raise an event. Please file an issue if you find one.
 
 ### IPartEventsFeature
 
-This feature allows getting event notifications of when an event is being created. This is a feature that is added to the part or package:
+This feature allows getting event notifications of when a part is changed, such as being created or removed. This is a feature that is added to the package:
 
-```csharp
-OpenXmlPart part = GetSomePackage();
+<!-- snippet: PartEventsFeature -->
+<a id='snippet-PartEventsFeature'></a>
+```cs
 package.AddPartEventsFeature();
 
-var feature = part.Features.GetRequired<IPartEventsFeature>();
+var feature = package.Features.GetRequired<IPartEventsFeature>();
+feature.Change += _ => Console.WriteLine($"{_.Argument.Uri}: {_.Type}");
 ```
+<sup><a href='/src/OfficeOpenXml.Tests/Snippets/FeatureSnippets.cs#L65-L72' title='Snippet source file'>snippet source</a> | <a href='#snippet-PartEventsFeature' title='Start of snippet'>anchor</a></sup>
+<!-- endSnippet -->
 
 Generally, assume that there may be a singleton implementation for the events and verify that the part is the correct part.
 
@@ -62,12 +74,16 @@ Generally, assume that there may be a singleton implementation for the events an
 
 This feature allows getting event notifications of when a part root is being modified/loaded/created/etc. This is a feature that is added to the part level feature:
 
-```csharp
-OpenXmlPart part = GetSomePart();
+<!-- snippet: PartRootEventsFeature -->
+<a id='snippet-PartRootEventsFeature'></a>
+```cs
 part.AddPartRootEventsFeature();
 
 var feature = part.Features.GetRequired<IPartRootEventsFeature>();
+feature.Change += _ => Console.WriteLine($"{_.Argument.Uri}: {_.Type}");
 ```
+<sup><a href='/src/OfficeOpenXml.Tests/Snippets/FeatureSnippets.cs#L85-L92' title='Snippet source file'>snippet source</a> | <a href='#snippet-PartRootEventsFeature' title='Start of snippet'>anchor</a></sup>
+<!-- endSnippet -->
 
 Generally, assume that there may be a singleton implementation for the events and verify that the part is the correct part.
 
@@ -84,61 +100,70 @@ This feature allows for a shared service to generate random numbers and fill an 
 
 This feature allows for population and tracking of elements that contain paragraph ids. By default, this will ensure uniqueness of values and ensure that values that do exist are valid per the constraints of the standard. To use this feature:
 
-```csharp
-WordprocessingDocument document = CreateWordDocument();
+<!-- snippet: ParagraphIdFeature -->
+<a id='snippet-ParagraphIdFeature'></a>
+```cs
 document.AddParagraphIdFeature();
 
-var part = doc.AddMainDocumentPart();
+var part = document.AddMainDocumentPart();
 var body = new Body();
 part.Document = new Document(body);
 
-var p = new Paragraph();
-body.AddChild(p); // After adding p.ParagraphId will be set to a unique, valid value
+var paragraph = new Paragraph();
+
+// Sets paragraph.ParagraphId to a unique, valid value
+body.AddChild(paragraph);
 ```
+<sup><a href='/src/OfficeOpenXml.Tests/Snippets/FeatureSnippets.cs#L104-L117' title='Snippet source file'>snippet source</a> | <a href='#snippet-ParagraphIdFeature' title='Start of snippet'>anchor</a></sup>
+<!-- endSnippet -->
 
 This feature can also be used to ensure uniqueness among multiple documents with a slight change:
 
-```csharp
-using var doc1 = CreateDocument1();
-using var doc2 = CreateDocument2();
-
-var shared = doc1
+<!-- snippet: SharedParagraphIdFeature -->
+<a id='snippet-SharedParagraphIdFeature'></a>
+```cs
+var shared = document1
     .AddSharedParagraphIdFeature()
-    .Add(doc2);
+    .Add(document2);
 
-// Add item to doc1
-var part1 = doc1.AddMainDocumentPart();
+var part1 = document1.AddMainDocumentPart();
 var body1 = new Body();
-var p1 = new Paragraph();
 part1.Document = new Document(body1);
-body1.AddChild(p1);
+var paragraph1 = new Paragraph();
+body1.AddChild(paragraph1);
 
-// Add item with same ID to doc2
-var part2 = doc2.AddMainDocumentPart();
+var part2 = document2.AddMainDocumentPart();
 var body2 = new Body();
-var p2 = new Paragraph { ParagraphId = p1.ParagraphId };
 part2.Document = new Document(body2);
-body2.AddChild(p2);
 
-// Assert
-Assert.NotEqual(p1.ParagraphId, p2.ParagraphId);
-Assert.Equal(2, shared.Count);
+// The other document already uses this id, so adding the paragraph gives it a new one
+var paragraph2 = new Paragraph { ParagraphId = paragraph1.ParagraphId };
+body2.AddChild(paragraph2);
 ```
+<sup><a href='/src/OfficeOpenXml.Tests/Snippets/FeatureSnippets.cs#L128-L148' title='Snippet source file'>snippet source</a> | <a href='#snippet-SharedParagraphIdFeature' title='Start of snippet'>anchor</a></sup>
+<!-- endSnippet -->
 
 ## LINQ to XML
 
 This feature allows operating on an `OpenXmlPart` by using XLinq features and directly manipulating `XElement` nodes.
 
-```csharp
-OpenXmlPart part = GetSomePart();
-
-var node = new(W.document, new XAttribute(XNamespace.Xmlns + "w", W.w),
-    new XElement(W.body,
-        new XElement(W.p,
-            new XElement(W.r,
+<!-- snippet: SetXElement -->
+<a id='snippet-SetXElement'></a>
+```cs
+var element = new XElement(
+    W.document,
+    new XAttribute(XNamespace.Xmlns + "w", W.w),
+    new XElement(
+        W.body,
+        new XElement(
+            W.p,
+            new XElement(
+                W.r,
                 new XElement(W.t, "Hello World!")))));
 
-part.SetXElement(node);
+part.SetXElement(element);
 ```
+<sup><a href='/src/OfficeOpenXml.Tests/Snippets/FeatureSnippets.cs#L160-L175' title='Snippet source file'>snippet source</a> | <a href='#snippet-SetXElement' title='Start of snippet'>anchor</a></sup>
+<!-- endSnippet -->
 
 This `XElement` is cached but will be kept in sync with the underlying part if it were to change.

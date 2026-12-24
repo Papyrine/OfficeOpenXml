@@ -1,10 +1,10 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using DocumentFormat.OpenXml.Framework;
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using DocumentFormat.OpenXml.Framework;
 
 namespace DocumentFormat.OpenXml;
 
@@ -21,10 +21,7 @@ public readonly record struct OpenXmlElementList :
     /// Creates an instance of <see cref="OpenXmlElementList"/>.
     /// </summary>
     /// <param name="container"></param>
-    public OpenXmlElementList(OpenXmlElement container)
-    {
-        _container = container;
-    }
+    public OpenXmlElementList(OpenXmlElement container) => _container = container;
 
     /// <summary>
     /// Gets a node at the specified index.
@@ -56,7 +53,7 @@ public readonly record struct OpenXmlElementList :
     {
         get
         {
-            int num = 0;
+            var num = 0;
             if (_container.HasChildren)
             {
                 for (var element = _container.FirstChild; element is not null; element = element.NextSibling())
@@ -157,9 +154,6 @@ public readonly record struct OpenXmlElementList :
         {
         }
 
-        void IEnumerator.Reset()
-        {
-            throw new NotImplementedException();
-        }
+        void IEnumerator.Reset() => throw new NotImplementedException();
     }
 }

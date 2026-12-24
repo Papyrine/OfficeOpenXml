@@ -54,25 +54,25 @@ namespace SVGExample
                 throw new ArgumentNullException(nameof(svgPath));
             }
 
-            using (PresentationDocument presentationDocument = PresentationDocument.Open(docPath, true))
+            using (var presentationDocument = PresentationDocument.Open(docPath, true))
             {
                 // Get the relationship ID of the first slide.
-                PresentationPart presentationPart = presentationDocument.PresentationPart;
+                var presentationPart = presentationDocument.PresentationPart;
 
                 // Verify that the presentation part and presentation exist.
                 if (presentationPart != null && presentationPart.Presentation != null)
                 {
-                    OpenXmlElementList slideIds = presentationPart.Presentation.SlideIdList.ChildElements;
+                    var slideIds = presentationPart.Presentation.SlideIdList.ChildElements;
 
                     if (slideIds.Count > 0)
                     {
                         string relId = (slideIds[0] as SlideId).RelationshipId;
-                        SlidePart slidePart = (SlidePart)presentationPart.GetPartById(relId);
+                        var slidePart = (SlidePart)presentationPart.GetPartById(relId);
 
                         // Get count of relationships and increment by one to make next unique id
-                        int partsCount = slidePart.Parts.Count();
-                        string pngId = $"rId{++partsCount}";
-                        string svgId = $"rId{++partsCount}";
+                        var partsCount = slidePart.Parts.Count();
+                        var pngId = $"rId{++partsCount}";
+                        var svgId = $"rId{++partsCount}";
 
                         var creationId = new DocumentFormat.OpenXml.Office2016.Drawing.CreationId();
                         creationId.AddNamespaceDeclaration("a16", "http://schemas.microsoft.com/office/drawing/2014/main");
@@ -96,8 +96,8 @@ namespace SVGExample
                         picture.BlipFill.Blip = new Blip() { Embed = svgId };
                         picture.BlipFill.AppendChild(new Stretch(
                                 new FillRectangle()));
-                        BlipExtensionList blipExtensionList = new BlipExtensionList();
-                        Extension ext = blipExtensionList.AppendChild(new Extension());
+                        var blipExtensionList = new BlipExtensionList();
+                        var ext = blipExtensionList.AppendChild(new Extension());
                         ext.Uri = string.Empty;
                         ext.AppendChild(new SVGBlip());
                         picture.BlipFill.Blip.AppendChild(blipExtensionList);
@@ -115,24 +115,24 @@ namespace SVGExample
 
                         // Create a temporary in memory png file from the svg (inserting svg requires a png copy to be visible)
                         // Using https://www.nuget.org/packages/Svg/ to convert svg to png
-                        SvgDocument svgDocument = SvgDocument.Open(svgPath);
-                        using System.Drawing.Bitmap bitmap = svgDocument.Draw();
-                        string fileName = System.IO.Path.GetTempPath() + Guid.NewGuid().ToString() + ".png";
+                        var svgDocument = SvgDocument.Open(svgPath);
+                        using var bitmap = svgDocument.Draw();
+                        var fileName = System.IO.Path.GetTempPath() + Guid.NewGuid().ToString() + ".png";
                         bitmap.Save(fileName, ImageFormat.Png);
 
                         // Add png to slidePart
-                        using FileStream pngFileStream = new FileStream(fileName, FileMode.Open, FileAccess.Read);
+                        using var pngFileStream = new FileStream(fileName, FileMode.Open, FileAccess.Read);
                         pngFileStream.Seek(0, SeekOrigin.Begin);
-                        ImagePart pngImagePart = slidePart.AddImagePart(ImagePartType.Png, pngId);
+                        var pngImagePart = slidePart.AddImagePart(ImagePartType.Png, pngId);
                         pngImagePart.FeedData(pngFileStream);
                         picture.BlipFill.Blip.Embed = pngId;
 
                         // Add image part with new svg id
-                        using FileStream svgFileStream = new FileStream(svgPath, FileMode.Open, FileAccess.Read);
+                        using var svgFileStream = new FileStream(svgPath, FileMode.Open, FileAccess.Read);
                         svgFileStream.Seek(0, SeekOrigin.Begin);
-                        ImagePart svgImgPart = slidePart.AddImagePart(ImagePartType.Svg, svgId);
+                        var svgImgPart = slidePart.AddImagePart(ImagePartType.Svg, svgId);
                         svgImgPart.FeedData(svgFileStream);
-                        IEnumerable<SVGBlip> sVGBlips = blipExtensionList.Descendants<SVGBlip>();
+                        var sVGBlips = blipExtensionList.Descendants<SVGBlip>();
                         sVGBlips.First().Embed = svgId;
                         slidePart.Slide.CommonSlideData.ShapeTree.AppendChild(picture);
                     }

@@ -1,9 +1,9 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using DocumentFormat.OpenXml.Packaging;
 using System;
 using System.Globalization;
+using DocumentFormat.OpenXml.Packaging;
 
 namespace DocumentFormat.OpenXml
 {
@@ -25,16 +25,13 @@ namespace DocumentFormat.OpenXml
         /// </summary>
         /// <param name="version">The version to check</param>
         /// <returns>True if a known version, otherwise false</returns>
-        public static bool Any(this FileFormatVersions version)
-        {
-            return version == FileFormatVersions.Office2007
+        public static bool Any(this FileFormatVersions version) => version == FileFormatVersions.Office2007
                 || version == FileFormatVersions.Office2010
                 || version == FileFormatVersions.Office2013
                 || version == FileFormatVersions.Office2016
                 || version == FileFormatVersions.Office2019
                 || version == FileFormatVersions.Office2021
                 || version == FileFormatVersions.Microsoft365;
-        }
 
         /// <summary>
         /// Determines if the supplied version is valid for all versions
@@ -186,10 +183,7 @@ namespace DocumentFormat.OpenXml
         /// <param name="source">The source FileFormatVersions to be tested.</param>
         /// <param name="target">The target FileFormatVersions be tested against.</param>
         /// <returns>Returns true when (source &amp; target) == target.</returns>
-        internal static bool Includes(this FileFormatVersions source, FileFormatVersions target)
-        {
-            return (source & target) == target;
-        }
+        internal static bool Includes(this FileFormatVersions source, FileFormatVersions target) => (source & target) == target;
 
         /// <summary>
         /// Throws an ArgumentOutOfRangeException if the specified FileFormatVersions is not supported.
@@ -204,11 +198,10 @@ namespace DocumentFormat.OpenXml
             }
         }
 
-        private static string GetOfficeYear(this FileFormatVersions version)
-        {
+        private static string GetOfficeYear(this FileFormatVersions version) =>
 #pragma warning disable CA1305
-            return version.ToString().Substring("Office".Length);
+            version.ToString().Substring("Office".Length);
 #pragma warning restore CA1305
-        }
+
     }
 }

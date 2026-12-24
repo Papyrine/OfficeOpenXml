@@ -1,9 +1,9 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using DocumentFormat.OpenXml.Packaging;
 using System;
 using System.Collections.Generic;
+using DocumentFormat.OpenXml.Packaging;
 
 namespace DocumentFormat.OpenXml.Features
 {
@@ -66,25 +66,13 @@ namespace DocumentFormat.OpenXml.Features
 
             RaiseOnLoad(part);
 
-            void ContextElementInserting(object? sender, ElementEventArgs e)
-            {
-                Change?.Invoke(new FeatureEventArgs<PartElementEventArgs>(EventType.Adding, new PartElementEventArgs(part, e)));
-            }
+            void ContextElementInserting(object? sender, ElementEventArgs e) => Change?.Invoke(new FeatureEventArgs<PartElementEventArgs>(EventType.Adding, new PartElementEventArgs(part, e)));
 
-            void ContextElementInserted(object? sender, ElementEventArgs e)
-            {
-                Change?.Invoke(new FeatureEventArgs<PartElementEventArgs>(EventType.Added, new PartElementEventArgs(part, e)));
-            }
+            void ContextElementInserted(object? sender, ElementEventArgs e) => Change?.Invoke(new FeatureEventArgs<PartElementEventArgs>(EventType.Added, new PartElementEventArgs(part, e)));
 
-            void ContextElementRemoved(object? sender, ElementEventArgs e)
-            {
-                Change?.Invoke(new FeatureEventArgs<PartElementEventArgs>(EventType.Removed, new PartElementEventArgs(part, e)));
-            }
+            void ContextElementRemoved(object? sender, ElementEventArgs e) => Change?.Invoke(new FeatureEventArgs<PartElementEventArgs>(EventType.Removed, new PartElementEventArgs(part, e)));
 
-            void ContextElementRemoving(object? sender, ElementEventArgs e)
-            {
-                Change?.Invoke(new FeatureEventArgs<PartElementEventArgs>(EventType.Removing, new PartElementEventArgs(part, e)));
-            }
+            void ContextElementRemoving(object? sender, ElementEventArgs e) => Change?.Invoke(new FeatureEventArgs<PartElementEventArgs>(EventType.Removing, new PartElementEventArgs(part, e)));
 
             void Dispose()
             {
@@ -106,10 +94,7 @@ namespace DocumentFormat.OpenXml.Features
             }
         }
 
-        public void Dispose()
-        {
-            _rootEvents.Change -= RootEventsChange;
-        }
+        public void Dispose() => _rootEvents.Change -= RootEventsChange;
 
         private readonly struct ElementContextHolder
         {

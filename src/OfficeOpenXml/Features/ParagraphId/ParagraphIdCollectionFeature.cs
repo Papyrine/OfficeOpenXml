@@ -13,10 +13,7 @@ namespace DocumentFormat.OpenXml.Features
 
         private readonly HashSet<string> _set;
 
-        public ParagraphIdCollectionFeature(IEnumerable<string> set)
-        {
-            _set = new HashSet<string>(set, Comparer);
-        }
+        public ParagraphIdCollectionFeature(IEnumerable<string> set) => _set = new HashSet<string>(set, Comparer);
 
         public int Count => _set.Count;
 

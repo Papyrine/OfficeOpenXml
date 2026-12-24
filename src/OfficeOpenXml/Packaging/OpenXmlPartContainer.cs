@@ -1,7 +1,6 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using DocumentFormat.OpenXml.Features;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -9,6 +8,7 @@ using System.Diagnostics;
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Xml;
+using DocumentFormat.OpenXml.Features;
 
 namespace DocumentFormat.OpenXml.Packaging
 {
@@ -615,10 +615,7 @@ namespace DocumentFormat.OpenXml.Packaging
         /// <exception cref="ArgumentOutOfRangeException">Thrown when the part is not allowed to be added.</exception>
         /// <exception cref="OpenXmlPackageException">Thrown when one instance of the same type part already exists and multiple instances of that type are not allowed.</exception>
         public virtual T AddPart<T>(T part)
-            where T : OpenXmlPart
-        {
-            return (T)AddPartFrom(part, null);
-        }
+            where T : OpenXmlPart => (T) AddPartFrom(part, null);
 
         /// <summary>
         /// Adds the part to the document with a given relationship identifier (ID).
@@ -711,10 +708,7 @@ namespace DocumentFormat.OpenXml.Packaging
         /// <returns>The added part.</returns>
         /// <exception cref="OpenXmlPackageException">When the part is not allowed to be referenced by this part.</exception>
         public T AddNewPart<T>()
-            where T : OpenXmlPart, IFixedContentTypePart
-        {
-            return AddNewPartInternal<T>();
-        }
+            where T : OpenXmlPart, IFixedContentTypePart => AddNewPartInternal<T>();
 
         /// <summary>
         /// Adds a new part of type T.
@@ -724,10 +718,7 @@ namespace DocumentFormat.OpenXml.Packaging
         /// <returns>The added part.</returns>
         /// <exception cref="OpenXmlPackageException">When the part is not allowed to be referenced by this part.</exception>
         public T AddNewPart<T>(string id)
-            where T : OpenXmlPart, IFixedContentTypePart
-        {
-            return AddNewPartInternal<T>(null, id);
-        }
+            where T : OpenXmlPart, IFixedContentTypePart => AddNewPartInternal<T>(null, id);
 
         /// <summary>
         /// Adds a new part of type T.
@@ -758,10 +749,7 @@ namespace DocumentFormat.OpenXml.Packaging
         /// <param name="contentType">The content type of the part.</param>
         /// <param name="targetExt">The desired part name extension in the package.</param>
         /// <returns>The new ExtendedPart.</returns>
-        public ExtendedPart AddExtendedPart(string relationshipType, string contentType, string targetExt)
-        {
-            return AddExtendedPart(relationshipType, contentType, targetExt, null);
-        }
+        public ExtendedPart AddExtendedPart(string relationshipType, string contentType, string targetExt) => AddExtendedPart(relationshipType, contentType, targetExt, null);
 
         /// <summary>
         /// Adds an extended part ( Application specific part ).
@@ -892,20 +880,14 @@ namespace DocumentFormat.OpenXml.Packaging
         /// <typeparam name="T">The type of the annotation to retrieve.</typeparam>
         /// <returns>The first annotation object of the specified type.</returns>
         public T? Annotation<T>()
-            where T : class
-        {
-            return Features.GetRequired<AnnotationsFeature>().Annotation<T>();
-        }
+            where T : class => Features.GetRequired<AnnotationsFeature>().Annotation<T>();
 
         /// <summary>
         /// Get the first annotation object of the specified type from this PartContainer.
         /// </summary>
         /// <param name="type">The type of the annotation to retrieve.</param>
         /// <returns>The first annotation object of the specified type.</returns>
-        public object? Annotation(Type type)
-        {
-            return Features.GetRequired<AnnotationsFeature>().Annotation(type);
-        }
+        public object? Annotation(Type type) => Features.GetRequired<AnnotationsFeature>().Annotation(type);
 
         /// <summary>
         /// Gets a collection of annotations of the specified type for this PartContainer.
@@ -913,10 +895,7 @@ namespace DocumentFormat.OpenXml.Packaging
         /// <typeparam name="T">The type of the annotations to retrieve.</typeparam>
         /// <returns>An IEnumerable(T) of object that contains the annotations for this PartContainer.</returns>
         public IEnumerable<T> Annotations<T>()
-            where T : class
-        {
-            return Features.GetRequired<AnnotationsFeature>().Annotations<T>();
-        }
+            where T : class => Features.GetRequired<AnnotationsFeature>().Annotations<T>();
 
         /// <summary>
         /// Gets a collection of annotations of the specified type for this PartContainer.
@@ -930,10 +909,7 @@ namespace DocumentFormat.OpenXml.Packaging
         /// </summary>
         /// <typeparam name="T">The Type of the annotations to remove.</typeparam>
         public void RemoveAnnotations<T>()
-            where T : class
-        {
-            Features.GetRequired<AnnotationsFeature>().RemoveAnnotations<T>();
-        }
+            where T : class => Features.GetRequired<AnnotationsFeature>().RemoveAnnotations<T>();
 
         /// <summary>
         /// Removes the annotations of the specified type from this PartContainer.
@@ -1073,10 +1049,7 @@ namespace DocumentFormat.OpenXml.Packaging
         /// </summary>
         /// <param name="newPart">The part to be initialized.</param>
         /// <param name="contentType">The content type of the part.</param>
-        internal void InitPart(OpenXmlPart newPart, string contentType)
-        {
-            InitPart(newPart, contentType, null);
-        }
+        internal void InitPart(OpenXmlPart newPart, string contentType) => InitPart(newPart, contentType, null);
 
         /// <summary>
         /// Initializes a new created part
@@ -1629,10 +1602,7 @@ namespace DocumentFormat.OpenXml.Packaging
         /// </summary>
         /// <param name="relationshipType">The relationship type of the new part.</param>
         /// <returns>The created new part.</returns>
-        internal OpenXmlPart CreateOpenXmlPart(string relationshipType)
-        {
-            return Features.GetRequired<IPartFactoryFeature>().Create(relationshipType) ?? new ExtendedPart(relationshipType);
-        }
+        internal OpenXmlPart CreateOpenXmlPart(string relationshipType) => Features.GetRequired<IPartFactoryFeature>().Create(relationshipType) ?? new ExtendedPart(relationshipType);
 
         #endregion
 
@@ -1655,20 +1625,14 @@ namespace DocumentFormat.OpenXml.Packaging
         // find all reachable parts from the package root, the dictionary also used for cycle reference defense
         internal abstract void FindAllReachableParts(IDictionary<OpenXmlPart, bool> reachableParts);
 
-        internal virtual bool IsEmptyPart()
-        {
-            return false;
-        }
+        internal virtual bool IsEmptyPart() => false;
 
         #endregion
 
         // Checks if the target part is in the same OpenXmlPackage as this part.
-        private bool IsInSamePackage(OpenXmlPart targetPart)
-        {
-            return InternalOpenXmlPackage is not null &&
+        private bool IsInSamePackage(OpenXmlPart targetPart) => InternalOpenXmlPackage is not null &&
                 targetPart.OpenXmlPackage is not null &&
                 targetPart.OpenXmlPackage == InternalOpenXmlPackage;
-        }
 
         /// <summary>
         /// Gets the features associated with this part.
@@ -1679,10 +1643,7 @@ namespace DocumentFormat.OpenXml.Packaging
             {
                 ThrowIfObjectDisposed();
 
-                if (_features is null)
-                {
-                    _features = new FeatureCollection(FeatureCollection.Default);
-                }
+                _features ??= new FeatureCollection(FeatureCollection.Default);
 
                 return _features;
             }

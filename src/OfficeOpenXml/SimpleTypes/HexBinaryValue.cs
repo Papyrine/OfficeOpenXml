@@ -1,11 +1,11 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using DocumentFormat.OpenXml.Framework;
 using System;
 using System.Diagnostics;
 using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
+using DocumentFormat.OpenXml.Framework;
 
 #if NETFRAMEWORK
 using System.Text;
@@ -30,10 +30,7 @@ namespace DocumentFormat.OpenXml
         /// Initializes a new instance of the <see cref="HexBinaryValue"/> class using the supplied string.
         /// </summary>
         /// <param name="hexBinary">The <see cref="string"/> value.</param>
-        public HexBinaryValue(string? hexBinary)
-        {
-            TextValue = hexBinary;
-        }
+        public HexBinaryValue(string? hexBinary) => TextValue = hexBinary;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="HexBinaryValue"/> class by deep copying the supplied <see cref="HexBinaryValue"/> class.
@@ -144,7 +141,7 @@ namespace DocumentFormat.OpenXml
                 return false;
             }
 
-            for (int i = 0; i < InnerText.Length; i += 2)
+            for (var i = 0; i < InnerText.Length; i += 2)
             {
                 if (byte.TryParse(InnerText.AsSpan().Slice(i, 2), NumberStyles.HexNumber, null, out var result))
                 {
@@ -169,10 +166,7 @@ namespace DocumentFormat.OpenXml
 #else
         internal
 #endif
-        static HexBinaryValue Create(ReadOnlySpan<byte> bytes)
-        {
-            return new(HexStringFactory.Create(bytes));
-        }
+        static HexBinaryValue Create(ReadOnlySpan<byte> bytes) => new(HexStringFactory.Create(bytes));
 
         /// <summary>
         /// Returns a new <see cref="HexBinaryValue"/> object that was created from <paramref name="bytes"/>.
@@ -187,10 +181,7 @@ namespace DocumentFormat.OpenXml
         /// </summary>
         /// <param name="value">The <see cref="HexBinaryValue"/> object to convert.</param>
         /// <returns>The converted HexBinary string. Returns null when <paramref name="value"/> is <c>null</c>.</returns>
-        public static implicit operator string?(HexBinaryValue? value)
-        {
-            return value is null ? null : ToString(value);
-        }
+        public static implicit operator string?(HexBinaryValue? value) => value is null ? null : ToString(value);
 
         /// <summary>
         /// Implicitly converts the specified <see cref="string"/> value to a <see cref="HexBinaryValue"/> object.

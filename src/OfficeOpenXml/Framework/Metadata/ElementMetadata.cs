@@ -1,13 +1,13 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using DocumentFormat.OpenXml.Features;
-using DocumentFormat.OpenXml.Validation.Schema;
-using DocumentFormat.OpenXml.Validation.Semantic;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Linq.Expressions;
+using DocumentFormat.OpenXml.Features;
+using DocumentFormat.OpenXml.Validation.Schema;
+using DocumentFormat.OpenXml.Validation.Semantic;
 
 namespace DocumentFormat.OpenXml.Framework.Metadata
 {
@@ -64,23 +64,14 @@ namespace DocumentFormat.OpenXml.Framework.Metadata
             private List<IValidator>? _constraints;
             private OpenXmlSchemaType _type;
 
-            public Builder(IOpenXmlNamespaceResolver resolver)
-            {
-                _resolver = resolver;
-            }
+            public Builder(IOpenXmlNamespaceResolver resolver) => _resolver = resolver;
 
             public Builder<TElement> AddElement<TElement>()
-                where TElement : OpenXmlElement
-            {
-                return new Builder<TElement>(this);
-            }
+                where TElement : OpenXmlElement => new Builder<TElement>(this);
 
             public void AddConstraint(SemanticConstraint constraint)
             {
-                if (_constraints is null)
-                {
-                    _constraints = new List<IValidator>();
-                }
+                _constraints ??= new List<IValidator>();
 
                 _constraints.Add(constraint);
             }
@@ -95,10 +86,7 @@ namespace DocumentFormat.OpenXml.Framework.Metadata
 
             public void AddChild(in OpenXmlSchemaType type, Func<OpenXmlElement> activator)
             {
-                if (_children is null)
-                {
-                    _children = [];
-                }
+                _children ??= [];
 
                 _children.Add(new ElementFactory(type, activator));
             }
@@ -107,10 +95,7 @@ namespace DocumentFormat.OpenXml.Framework.Metadata
 
             public void Add(IMetadataBuilder<AttributeMetadata> builder)
             {
-                if (_attributes is null)
-                {
-                    _attributes = new List<IMetadataBuilder<AttributeMetadata>>();
-                }
+                _attributes ??= new List<IMetadataBuilder<AttributeMetadata>>();
 
                 _attributes.Add(builder);
             }
@@ -131,7 +116,7 @@ namespace DocumentFormat.OpenXml.Framework.Metadata
 
                 var attributes = new AttributeMetadata[_attributes.Count];
 
-                for (int i = 0; i < attributes.Length; i++)
+                for (var i = 0; i < attributes.Length; i++)
                 {
                     attributes[i] = _attributes[i].Build();
                 }
@@ -145,10 +130,7 @@ namespace DocumentFormat.OpenXml.Framework.Metadata
         {
             private readonly Builder _builder;
 
-            public Builder(Builder builder)
-            {
-                _builder = builder;
-            }
+            public Builder(Builder builder) => _builder = builder;
 
             public Builder<TElement> AddAttribute<TSimpleType>(string name, Expression<Func<TElement, TSimpleType?>> expression, Action<AttributeMetadata.Builder<TSimpleType>>? action = null)
                 where TSimpleType : OpenXmlSimpleType, new()

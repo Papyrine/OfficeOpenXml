@@ -1,10 +1,10 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using DocumentFormat.OpenXml.Packaging;
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using DocumentFormat.OpenXml.Packaging;
 
 namespace DocumentFormat.OpenXml.Features
 {
@@ -104,10 +104,7 @@ namespace DocumentFormat.OpenXml.Features
         {
             private readonly List<IParagraphIdCollectionFeature> _others = new();
 
-            public void Add(IParagraphIdCollectionFeature other)
-            {
-                _others.Add(other);
-            }
+            public void Add(IParagraphIdCollectionFeature other) => _others.Add(other);
 
             public int Count
             {
@@ -185,10 +182,7 @@ namespace DocumentFormat.OpenXml.Features
                 }
             }
 
-            public void Dispose()
-            {
-                _events.Change -= PackageChangeEvent;
-            }
+            public void Dispose() => _events.Change -= PackageChangeEvent;
         }
     }
 }

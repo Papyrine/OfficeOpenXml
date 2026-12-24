@@ -1,8 +1,8 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using DocumentFormat.OpenXml.Features;
 using System;
+using DocumentFormat.OpenXml.Features;
 
 namespace DocumentFormat.OpenXml.Packaging;
 
@@ -19,7 +19,7 @@ public static class OpenXmlSupportedRelationshipExtensions
             throw new ArgumentNullException(paramName: nameof(parent));
         }
 
-        string contentType = partType.ContentType;
+        var contentType = partType.ContentType;
 
         var partExtension = partType.Extension;
         parent.Features.Get<IPartExtensionFeature>()?.Register(contentType, partExtension);

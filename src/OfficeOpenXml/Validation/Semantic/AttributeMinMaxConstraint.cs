@@ -36,7 +36,7 @@ namespace DocumentFormat.OpenXml.Validation.Semantic
 
             // If value cannot be converted into double, that means attribute type is not correct.
             // That's the job of schema validation, semantic validation will do nothing to avoid throw duplicated error.
-            if (!double.TryParse(minAttributeValue, out double minValue))
+            if (!double.TryParse(minAttributeValue, out var minValue))
             {
                 return null;
             }
@@ -45,7 +45,7 @@ namespace DocumentFormat.OpenXml.Validation.Semantic
 
             // If value cannot be converted into double, that means attribute type is not correct.
             // That's the job of schema validation, semantic validation will do nothing to avoid throw duplicated error.
-            if (!double.TryParse(maxAttributeValue, out double maxValue))
+            if (!double.TryParse(maxAttributeValue, out var maxValue))
             {
                 return null;
             }
@@ -55,8 +55,8 @@ namespace DocumentFormat.OpenXml.Validation.Semantic
                 return null;
             }
 
-            string errorId = string.Empty; // TODO: add error id
-            string errorMessage = string.Empty; // TODO: add error message
+            var errorId = string.Empty; // TODO: add error id
+            var errorMessage = string.Empty; // TODO: add error message
 
             return new ValidationErrorInfo
             {

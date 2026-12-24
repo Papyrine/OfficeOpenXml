@@ -41,7 +41,7 @@ namespace DocumentFormat.OpenXml.Validation.Semantic
                 return null;
             }
 
-            if (!GetAttrNumVal(attribute.Value, out double val))
+            if (!GetAttrNumVal(attribute.Value, out var val))
             {
                 return null;
             }
@@ -56,7 +56,7 @@ namespace DocumentFormat.OpenXml.Validation.Semantic
                 return null;
             }
 
-            if (!GetAttrNumVal(other.Value, out double otherVal))
+            if (!GetAttrNumVal(other.Value, out var otherVal))
             {
                 return null;
             }
@@ -66,7 +66,7 @@ namespace DocumentFormat.OpenXml.Validation.Semantic
                 return null;
             }
 
-            string format = _canEqual ? ValidationResources.Sem_AttributeValueLessEqualToAnother : ValidationResources.Sem_AttributeValueLessEqualToAnotherEx;
+            var format = _canEqual ? ValidationResources.Sem_AttributeValueLessEqualToAnother : ValidationResources.Sem_AttributeValueLessEqualToAnotherEx;
 
             return new ValidationErrorInfo()
             {

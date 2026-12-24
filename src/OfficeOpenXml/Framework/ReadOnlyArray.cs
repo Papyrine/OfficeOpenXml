@@ -14,10 +14,7 @@ namespace DocumentFormat.OpenXml.Framework
         [DebuggerBrowsable(DebuggerBrowsableState.RootHidden)]
         private readonly T[]? _array;
 
-        private ReadOnlyArray(T[]? array)
-        {
-            _array = array;
-        }
+        private ReadOnlyArray(T[]? array) => _array = array;
 
         public bool IsNull => _array is null;
 

@@ -1,12 +1,12 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using DocumentFormat.OpenXml.Packaging;
-using DocumentFormat.OpenXml.Validation.Schema;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
 using System.Threading;
+using DocumentFormat.OpenXml.Packaging;
+using DocumentFormat.OpenXml.Validation.Schema;
 
 #pragma warning disable CA1822
 
@@ -23,10 +23,7 @@ namespace DocumentFormat.OpenXml.Validation
         /// Initializes a new instance of the DocumentValidator.
         /// </summary>
         /// <param name="cache">The shared validation cache.</param>
-        public DocumentValidator(ValidationCache cache)
-        {
-            _cache = cache;
-        }
+        public DocumentValidator(ValidationCache cache) => _cache = cache;
 
         /// <summary>
         /// Validates the specified Open XML package against the provided validation settings.
@@ -95,7 +92,7 @@ namespace DocumentFormat.OpenXml.Validation
             try
             {
                 // Must be called before the call to PartRootElement { get; }
-                bool partRootElementLoaded = part.IsRootElementLoaded;
+                var partRootElementLoaded = part.IsRootElementLoaded;
 
                 // Schema validation
                 using (context.Stack.Push(part: part, element: part.PartRootElement))
@@ -272,7 +269,7 @@ namespace DocumentFormat.OpenXml.Validation
                 return string.Empty;
             }
 
-            string partClassName = part.GetType().Name;
+            var partClassName = part.GetType().Name;
 
             // Example: WordprocessingCommentsPart{/word/comments.xml}
             return SR.Format("{0}{1}{2}{3}", partClassName, '{', part.Uri, '}');

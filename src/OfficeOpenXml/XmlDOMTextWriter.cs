@@ -11,15 +11,9 @@ namespace DocumentFormat.OpenXml
     {
         private readonly XmlWriter _writer;
 
-        public XmlDOMTextWriter(Stream stream)
-        {
-            _writer = Create(stream);
-        }
+        public XmlDOMTextWriter(Stream stream) => _writer = Create(stream);
 
-        public XmlDOMTextWriter(Stream stream, XmlWriterSettings settings)
-        {
-            _writer = Create(stream, settings);
-        }
+        public XmlDOMTextWriter(Stream stream, XmlWriterSettings settings) => _writer = Create(stream, settings);
 
         public XmlDOMTextWriter(TextWriter w)
         {
@@ -74,15 +68,9 @@ namespace DocumentFormat.OpenXml
                 throw new ArgumentNullException(nameof(localName));
             }
 
-            if (prefix is null)
-            {
-                prefix = string.Empty;
-            }
+            prefix ??= string.Empty;
 
-            if (ns is null)
-            {
-                ns = string.Empty;
-            }
+            ns ??= string.Empty;
 
             if ((ns.Length == 0) && (prefix.Length != 0))
             {
@@ -103,15 +91,9 @@ namespace DocumentFormat.OpenXml
                 throw new ArgumentNullException(nameof(localName));
             }
 
-            if (prefix is null)
-            {
-                prefix = string.Empty;
-            }
+            prefix ??= string.Empty;
 
-            if (ns is null)
-            {
-                ns = string.Empty;
-            }
+            ns ??= string.Empty;
 
             if ((ns.Length == 0) && (prefix.Length != 0))
             {

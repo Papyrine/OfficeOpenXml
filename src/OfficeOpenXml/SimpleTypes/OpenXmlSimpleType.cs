@@ -60,10 +60,7 @@ namespace DocumentFormat.OpenXml
         /// Returns a String that represents the current value.
         /// </summary>
         /// <returns>A String that represents the current value. </returns>
-        public override string? ToString()
-        {
-            return InnerText;
-        }
+        public override string? ToString() => InnerText;
 
         /// <summary>
         /// Creates a duplicate of the current value.
@@ -81,10 +78,7 @@ namespace DocumentFormat.OpenXml
         /// </summary>
         /// <param name="xmlAttribute">The OpenXmlSimpleType instance.</param>
         /// <returns>The converted string value.</returns>
-        public static implicit operator string?(OpenXmlSimpleType? xmlAttribute)
-        {
-            return xmlAttribute?.InnerText;
-        }
+        public static implicit operator string?(OpenXmlSimpleType? xmlAttribute) => xmlAttribute?.InnerText;
 
         /// <summary>
         /// Test whether the value is allowed in the specified file format version. Only for EnumValue.
@@ -94,9 +88,6 @@ namespace DocumentFormat.OpenXml
         /// <remarks>
         /// Method to support enum validation in schema validation.
         /// </remarks>
-        internal virtual bool IsInVersion(FileFormatVersions fileFormat)
-        {
-            throw new NotImplementedException();
-        }
+        internal virtual bool IsInVersion(FileFormatVersions fileFormat) => throw new NotImplementedException();
     }
 }

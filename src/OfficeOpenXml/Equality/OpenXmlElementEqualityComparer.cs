@@ -1,11 +1,10 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using DocumentFormat.OpenXml.Framework;
-
 using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
+using DocumentFormat.OpenXml.Framework;
 
 namespace DocumentFormat.OpenXml
 {
@@ -16,10 +15,7 @@ namespace DocumentFormat.OpenXml
         /// </summary>
         internal OpenXmlElementEqualityOptions Options { get; }
 
-        internal OpenXmlElementEqualityComparer(OpenXmlElementEqualityOptions options)
-        {
-            this.Options = options;
-        }
+        internal OpenXmlElementEqualityComparer(OpenXmlElementEqualityOptions options) => Options = options;
 
         /// <summary>
         /// Determines equality for two given <see cref="OpenXmlElement"/>.
@@ -44,7 +40,7 @@ namespace DocumentFormat.OpenXml
                 return false;
             }
 
-            if (!this.CheckAndEquateSpecialOptions(x, y))
+            if (!CheckAndEquateSpecialOptions(x, y))
             {
                 return false;
             }
@@ -54,7 +50,7 @@ namespace DocumentFormat.OpenXml
                 return false;
             }
 
-            if (!OpenXmlElementEqualityComparer.PrefixAndQNameEqual(x, y, this.Options))
+            if (!OpenXmlElementEqualityComparer.PrefixAndQNameEqual(x, y, Options))
             {
                 return false;
             }
@@ -72,13 +68,13 @@ namespace DocumentFormat.OpenXml
                 // DEVNOTE: Do not refactor this to use "simpler" for construct.
                 // The indexer on ChildElement walks the linked list for each operation,
                 // not maintaining state so it turns into a O(n^2) operation.
-                OpenXmlElementList.Enumerator tChilds = x.ChildElements.GetEnumerator();
-                OpenXmlElementList.Enumerator oChilds = y.ChildElements.GetEnumerator();
+                var tChilds = x.ChildElements.GetEnumerator();
+                var oChilds = y.ChildElements.GetEnumerator();
 
                 int e1 = 0, e2 = 0;
                 while (OpenXmlElementEqualityComparer.MoveNextAndTrackCount(ref tChilds, ref oChilds, ref e1, ref e2))
                 {
-                    if (!this.Equals(tChilds.Current, oChilds.Current))
+                    if (!Equals(tChilds.Current, oChilds.Current))
                     {
                         return false;
                     }
@@ -91,7 +87,7 @@ namespace DocumentFormat.OpenXml
                 }
             }
 
-            for (int i = 0; i < x.ParsedState.Attributes.Length; i++)
+            for (var i = 0; i < x.ParsedState.Attributes.Length; i++)
             {
                 var tAttr = x.ParsedState.Attributes[i];
                 var oAttr = y.ParsedState.Attributes[i];
@@ -120,7 +116,7 @@ namespace DocumentFormat.OpenXml
         /// </summary>
         private bool CheckAndEquateSpecialOptions(OpenXmlElement x, OpenXmlElement y)
         {
-            if (!this.Options.RequireParsed)
+            if (!Options.RequireParsed)
             {
                 if (!x.XmlParsed && !y.XmlParsed)
                 {
@@ -131,7 +127,7 @@ namespace DocumentFormat.OpenXml
             x.MakeSureParsed();
             y.MakeSureParsed();
 
-            if (this.Options.IncludeExtendedAttributes)
+            if (Options.IncludeExtendedAttributes)
             {
                 if (x.ExtendedAttributes == null != (y.ExtendedAttributes == null))
                 {
@@ -166,7 +162,7 @@ namespace DocumentFormat.OpenXml
                 }
             }
 
-            if (this.Options.IncludeMCAttributes)
+            if (Options.IncludeMCAttributes)
             {
                 if (x.MCAttributes == null != (y.MCAttributes == null) || (x.MCAttributes != null && !x.MCAttributes.Equals(y.MCAttributes)))
                 {
@@ -191,12 +187,12 @@ namespace DocumentFormat.OpenXml
 
             var hc = default(HashCode);
 
-            if (this.Options.IncludeMCAttributes)
+            if (Options.IncludeMCAttributes)
             {
                 hc.Add(obj.MCAttributes);
             }
 
-            for (int i = 0; i < obj.ParsedState.Attributes.Length; i++)
+            for (var i = 0; i < obj.ParsedState.Attributes.Length; i++)
             {
                 if (obj.ParsedState.Attributes[i].Value != null)
                 {
@@ -204,9 +200,9 @@ namespace DocumentFormat.OpenXml
                 }
             }
 
-            if (this.Options.IncludeExtendedAttributes)
+            if (Options.IncludeExtendedAttributes)
             {
-                foreach (OpenXmlAttribute attr in obj.ExtendedAttributes)
+                foreach (var attr in obj.ExtendedAttributes)
                 {
                     hc.Add(attr);
                 }
@@ -214,7 +210,7 @@ namespace DocumentFormat.OpenXml
 
             if (obj.HasChildren)
             {
-                foreach (OpenXmlElement child in obj.ChildElements)
+                foreach (var child in obj.ChildElements)
                 {
                     hc.Add(child, this);
                 }
@@ -225,8 +221,8 @@ namespace DocumentFormat.OpenXml
 
         private static bool PrefixAndQNameEqual(OpenXmlElement x, OpenXmlElement y, OpenXmlElementEqualityOptions options)
         {
-            OpenXmlQualifiedName tQName = x.ParsedState.Metadata.Type.Name;
-            OpenXmlQualifiedName oQName = y.ParsedState.Metadata.Type.Name;
+            var tQName = x.ParsedState.Metadata.Type.Name;
+            var oQName = y.ParsedState.Metadata.Type.Name;
 
             if (!tQName.Equals(oQName))
             {
@@ -238,8 +234,8 @@ namespace DocumentFormat.OpenXml
                 return true;
             }
 
-            string turi = tQName.Namespace.Uri;
-            string ouri = oQName.Namespace.Uri;
+            var turi = tQName.Namespace.Uri;
+            var ouri = oQName.Namespace.Uri;
 
             var tPrefix = x.LookupPrefixLocal(ouri);
             var oPrefix = y.LookupPrefixLocal(ouri);

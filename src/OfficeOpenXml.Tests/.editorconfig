@@ -1,0 +1,34 @@
+# ProjectDefaults overwrites the .editorconfig in the root, so rules that only apply to the tests go here.
+# Most of the tests come from Open-XML-SDK. These are performance, tidiness and style rules that they don't follow.
+[*.cs]
+
+# CA1805: Do not initialize unnecessarily
+dotnet_diagnostic.CA1805.severity = none
+
+# CA1822: Mark members as static
+dotnet_diagnostic.CA1822.severity = none
+
+# CA1823: Avoid unused private fields
+dotnet_diagnostic.CA1823.severity = none
+
+# CA1826: Use property instead of Linq Enumerable method
+dotnet_diagnostic.CA1826.severity = none
+
+# CA1827: Do not use Count/LongCount when Any can be used
+dotnet_diagnostic.CA1827.severity = none
+
+# CA1851: Possible multiple enumerations of IEnumerable collection
+dotnet_diagnostic.CA1851.severity = none
+
+# CA1860: Avoid using 'Enumerable.Any()' extension method
+dotnet_diagnostic.CA1860.severity = none
+
+# CA1869: Cache and reuse 'JsonSerializerOptions' instances
+dotnet_diagnostic.CA1869.severity = none
+
+# IDE0017: Object initialization can be simplified
+dotnet_diagnostic.IDE0017.severity = none
+
+# Test documents written by the Open XML SDK Productivity Tool
+[{GeneratedDocument,ConnectionGeneratedDocument,GeneratedClass001,GeneratedClass002,GeneratedClass003,WebExtensionData}.cs]
+generated_code = true

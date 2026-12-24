@@ -1,10 +1,10 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using DocumentFormat.OpenXml.Framework;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using DocumentFormat.OpenXml.Framework;
 
 namespace DocumentFormat.OpenXml.Wordprocessing
 {
@@ -31,12 +31,6 @@ namespace DocumentFormat.OpenXml.Wordprocessing
         /// <summary>
         /// Gets the collection of TableRow elements.
         /// </summary>
-        public IEnumerable<TableRow> TableRows
-        {
-            get
-            {
-                return Elements<TableRow>()?.OfType<TableRow>() ?? Enumerable.Empty<TableRow>();
-            }
-        }
+        public IEnumerable<TableRow> TableRows => Elements<TableRow>()?.OfType<TableRow>() ?? Enumerable.Empty<TableRow>();
     }
 }

@@ -1,10 +1,10 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using DocumentFormat.OpenXml.Features;
-using DocumentFormat.OpenXml.Packaging;
 using System;
 using System.Collections.Generic;
+using DocumentFormat.OpenXml.Features;
+using DocumentFormat.OpenXml.Packaging;
 
 namespace DocumentFormat.OpenXml.Validation
 {
@@ -15,10 +15,7 @@ namespace DocumentFormat.OpenXml.Validation
     {
         private readonly OpenXmlPackage _package;
 
-        public PackageValidator(OpenXmlPackage package)
-        {
-            _package = package;
-        }
+        public PackageValidator(OpenXmlPackage package) => _package = package;
 
         /// <summary>
         /// Validate against a given version
@@ -54,7 +51,7 @@ namespace DocumentFormat.OpenXml.Validation
 
             foreach (var part in container.ChildrenRelationshipParts.Parts)
             {
-                if (partOccurs.TryGetValue(part.RelationshipType, out int occurs))
+                if (partOccurs.TryGetValue(part.RelationshipType, out var occurs))
                 {
                     partOccurs[part.RelationshipType] = occurs + 1;
                 }
@@ -103,7 +100,7 @@ namespace DocumentFormat.OpenXml.Validation
                     // only check rules apply to the specified version.
                     && version.AtLeast(constraintRule.FileFormat))
                 {
-                    if (partOccurs.TryGetValue(constraintRule.RelationshipType, out int occurs))
+                    if (partOccurs.TryGetValue(constraintRule.RelationshipType, out var occurs))
                     {
                         if (occurs > 1)
                         {

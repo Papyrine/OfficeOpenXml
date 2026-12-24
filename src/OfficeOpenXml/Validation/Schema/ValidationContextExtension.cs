@@ -13,20 +13,14 @@ namespace DocumentFormat.OpenXml.Validation.Schema
             OpenXmlElement? element,
             OpenXmlElement? child,
             string messageId,
-            params object?[] args)
-        {
-            return ComposeValidationError(validationContext, ValidationErrorType.Schema, element, child, messageId, args);
-        }
+            params object?[] args) => ComposeValidationError(validationContext, ValidationErrorType.Schema, element, child, messageId, args);
 
         // helper methods to compose a  ValidationErrorInfo for MC validation error.
         internal static ValidationErrorInfo ComposeMcValidationError(
             this ValidationContext validationContext,
             OpenXmlElement? element,
             string messageId,
-            params object?[] args)
-        {
-            return ComposeValidationError(validationContext, ValidationErrorType.MarkupCompatibility, element, null, messageId, args);
-        }
+            params object?[] args) => ComposeValidationError(validationContext, ValidationErrorType.MarkupCompatibility, element, null, messageId, args);
 
         internal static ValidationErrorInfo ComposeValidationError(
             this ValidationContext validationContext,

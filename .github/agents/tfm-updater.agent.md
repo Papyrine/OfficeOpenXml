@@ -19,7 +19,7 @@ Always keep your changes small, explicit, and consistent with those examples.
 - Ask whether this change is part of a **major version** of the library or a minor/patch update.
 - Plan the changes before editing:
   - Root configuration and multi-targeting in `Directory.Build.props`.
-  - SDK, test runner, and tooling in `global.json`, `Directory.Packages.props`, and `test/Directory.Build.targets`.
+  - SDK, test runner, and tooling in `global.json` and `Directory.Packages.props`.
   - CI workflows in `.github/workflows` (especially `build.yml` and `benchmarks.yml`).
   - Any project- or framework-specific bits that need a new `netX.Y` flavor.
 - Use `#tool:search`, `#tool:githubRepo`, and `#tool:fetch` where helpful to inspect code and documentation.
@@ -53,15 +53,14 @@ When asked to upgrade or add TFMs, systematically inspect and (if needed) update
      - Extend `TestTargetFrameworks` and `SamplesFrameworks` so that the new TFM is **added**, not swapped in place
        of existing TFMs.
 
-2. **SDK and test tooling** – `global.json`, `Directory.Packages.props`, `test/Directory.Build.targets`
+2. **SDK and test tooling** – `global.json`, `Directory.Packages.props`
    - `global.json`:
      - Update the `sdk.version` to the desired new SDK.
-     - Keep `rollForward` settings (for example, `"rollForward": "feature"`).
+     - Keep `rollForward` settings (for example, `"rollForward": "latestFeature"`).
 
 3. **CI workflows** – `.github/workflows/build.yml`, `.github/workflows/benchmarks.yml`, and any other workflow using TFMs
    - For `build.yml`
      - The `actions/setup-dotnet` step installs the SDK from `global.json`; do not hard-code the new SDK version there. If tests target a runtime older than that SDK, add a step that installs it.
-     - Ensure the solution file name (`Solution_Name`) matches the current solution (`OfficeOpenXml.slnx`).
    - For `benchmarks.yml` (see `be337b0f`):
      - Update `dotnet run` framework arguments (`-f netX.Y`) so benchmarks exercise the newest TFM (for example,
        `-f net10.0`), while keeping build steps intact.

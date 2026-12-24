@@ -1,10 +1,10 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using DocumentFormat.OpenXml.Framework;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
+using DocumentFormat.OpenXml.Framework;
 
 namespace DocumentFormat.OpenXml.Validation.Schema
 {
@@ -23,10 +23,7 @@ namespace DocumentFormat.OpenXml.Validation.Schema
         public void Add(OpenXmlSchemaType type)
         {
             // No lock, not safe for multi-thread
-            if (_elements is null)
-            {
-                _elements = [];
-            }
+            _elements ??= [];
 
             _elements.Add(type);
         }
@@ -38,10 +35,7 @@ namespace DocumentFormat.OpenXml.Validation.Schema
         public void Add(string namesapceForXsdany)
         {
             // No lock, not safe for multi-thread
-            if (_xsdanyNamespaces is null)
-            {
-                _xsdanyNamespaces = new List<string>();
-            }
+            _xsdanyNamespaces ??= new List<string>();
 
             _xsdanyNamespaces.Add(namesapceForXsdany);
         }
@@ -56,10 +50,7 @@ namespace DocumentFormat.OpenXml.Validation.Schema
                 expectedChildren._elements.Count > 0)
             {
                 // No lock, not safe for multi-thread
-                if (_elements is null)
-                {
-                    _elements = [];
-                }
+                _elements ??= [];
 
                 foreach (var id in expectedChildren._elements)
                 {
@@ -71,10 +62,7 @@ namespace DocumentFormat.OpenXml.Validation.Schema
                 expectedChildren._xsdanyNamespaces.Count > 0)
             {
                 // No lock, not safe for multi-thread
-                if (_xsdanyNamespaces is null)
-                {
-                    _xsdanyNamespaces = new List<string>();
-                }
+                _xsdanyNamespaces ??= new List<string>();
 
                 foreach (var ns in expectedChildren._xsdanyNamespaces)
                 {
@@ -90,7 +78,7 @@ namespace DocumentFormat.OpenXml.Validation.Schema
         {
             get
             {
-                int count = 0;
+                var count = 0;
                 if (_elements is not null)
                 {
                     count = _elements.Count;
@@ -147,15 +135,9 @@ namespace DocumentFormat.OpenXml.Validation.Schema
 
         internal void Clear()
         {
-            if (_elements is not null)
-            {
-                _elements.Clear();
-            }
+            _elements?.Clear();
 
-            if (_xsdanyNamespaces is not null)
-            {
-                _xsdanyNamespaces.Clear();
-            }
+            _xsdanyNamespaces?.Clear();
         }
     }
 }

@@ -25,19 +25,13 @@ namespace DocumentFormat.OpenXml.Office.CustomUI
         /// Loads the DOM from an OpenXML part.
         /// </summary>
         /// <param name="openXmlPart">The part to be loaded.</param>
-        public void Load(CustomUIPart openXmlPart)
-        {
-            LoadFromPart(openXmlPart);
-        }
+        public void Load(CustomUIPart openXmlPart) => LoadFromPart(openXmlPart);
 
         /// <summary>
         /// Saves the DOM into the OpenXML part.
         /// </summary>
         /// <param name="openXmlPart">The part to be saved to.</param>
-        public void Save(CustomUIPart openXmlPart)
-        {
-            SaveToPart(openXmlPart);
-        }
+        public void Save(CustomUIPart openXmlPart) => SaveToPart(openXmlPart);
 
         /// <summary>
         /// Gets the CustomUIPart associated with this element, it could either be a QuickAccessToolbarCustomizationsPart or a RibbonExtensibilityPart.

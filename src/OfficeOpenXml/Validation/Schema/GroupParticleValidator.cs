@@ -15,10 +15,7 @@ namespace DocumentFormat.OpenXml.Validation.Schema
         /// </summary>
         /// <param name="particleConstraint"></param>
         internal GroupParticleValidator(CompositeParticle particleConstraint)
-            : base(particleConstraint)
-        {
-            Debug.Assert(particleConstraint.ParticleType == ParticleType.Group);
-        }
+            : base(particleConstraint) => Debug.Assert(particleConstraint.ParticleType == ParticleType.Group);
 
         // ***********************************************************
         // <xsd:group ref="..." /> is valid under <xsd:complexType>

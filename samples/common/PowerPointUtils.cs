@@ -26,8 +26,8 @@ namespace Common
         public static PresentationDocument CreatePresentation(string filepath)
         {
             // Create a presentation at a specified file path. The presentation document type is pptx by default.
-            PresentationDocument presentationDoc = PresentationDocument.Create(filepath, PresentationDocumentType.Presentation);
-            PresentationPart presentationPart = presentationDoc.AddPresentationPart();
+            var presentationDoc = PresentationDocument.Create(filepath, PresentationDocumentType.Presentation);
+            var presentationPart = presentationDoc.AddPresentationPart();
             presentationPart.Presentation = new Presentation();
 
             CreatePresentationParts(presentationPart);
@@ -37,11 +37,11 @@ namespace Common
 
         private static void CreatePresentationParts(PresentationPart presentationPart)
         {
-            SlideMasterIdList slideMasterIdList1 = new SlideMasterIdList(new SlideMasterId() { Id = (UInt32Value)2147483648U, RelationshipId = "rId1" });
-            SlideIdList slideIdList1 = new SlideIdList(new SlideId() { Id = (UInt32Value)256U, RelationshipId = "rId2" });
-            SlideSize slideSize1 = new SlideSize() { Cx = 9144000, Cy = 6858000, Type = SlideSizeValues.Screen4x3 };
-            NotesSize notesSize1 = new NotesSize() { Cx = 6858000, Cy = 9144000 };
-            DefaultTextStyle defaultTextStyle1 = new DefaultTextStyle();
+            var slideMasterIdList1 = new SlideMasterIdList(new SlideMasterId() { Id = (UInt32Value)2147483648U, RelationshipId = "rId1" });
+            var slideIdList1 = new SlideIdList(new SlideId() { Id = (UInt32Value)256U, RelationshipId = "rId2" });
+            var slideSize1 = new SlideSize() { Cx = 9144000, Cy = 6858000, Type = SlideSizeValues.Screen4x3 };
+            var notesSize1 = new NotesSize() { Cx = 6858000, Cy = 9144000 };
+            var defaultTextStyle1 = new DefaultTextStyle();
 
             if (presentationPart.Presentation is null)
             {
@@ -67,7 +67,7 @@ namespace Common
 
         private static SlidePart CreateSlidePart(PresentationPart presentationPart)
         {
-            SlidePart slidePart1 = presentationPart.AddNewPart<SlidePart>("rId2");
+            var slidePart1 = presentationPart.AddNewPart<SlidePart>("rId2");
             slidePart1.Slide = new Slide(
                     new CommonSlideData(
                         new ShapeTree(
@@ -92,8 +92,8 @@ namespace Common
 
         private static SlideLayoutPart CreateSlideLayoutPart(SlidePart slidePart1)
         {
-            SlideLayoutPart slideLayoutPart1 = slidePart1.AddNewPart<SlideLayoutPart>("rId1");
-            SlideLayout slideLayout = new SlideLayout(
+            var slideLayoutPart1 = slidePart1.AddNewPart<SlideLayoutPart>("rId1");
+            var slideLayout = new SlideLayout(
             new CommonSlideData(new ShapeTree(
               new P.NonVisualGroupShapeProperties(
               new P.NonVisualDrawingProperties() { Id = (UInt32Value)1U, Name = string.Empty },
@@ -117,8 +117,8 @@ namespace Common
 
         private static SlideMasterPart CreateSlideMasterPart(SlideLayoutPart slideLayoutPart1)
         {
-            SlideMasterPart slideMasterPart1 = slideLayoutPart1.AddNewPart<SlideMasterPart>("rId1");
-            SlideMaster slideMaster = new SlideMaster(
+            var slideMasterPart1 = slideLayoutPart1.AddNewPart<SlideMasterPart>("rId1");
+            var slideMaster = new SlideMaster(
             new CommonSlideData(new ShapeTree(
               new P.NonVisualGroupShapeProperties(
               new P.NonVisualDrawingProperties() { Id = (UInt32Value)1U, Name = string.Empty },
@@ -145,10 +145,10 @@ namespace Common
 
         private static ThemePart CreateTheme(SlideMasterPart slideMasterPart1)
         {
-            ThemePart themePart1 = slideMasterPart1.AddNewPart<ThemePart>("rId5");
-            D.Theme theme1 = new D.Theme() { Name = "Office Theme" };
+            var themePart1 = slideMasterPart1.AddNewPart<ThemePart>("rId5");
+            var theme1 = new D.Theme() { Name = "Office Theme" };
 
-            D.ThemeElements themeElements1 = new D.ThemeElements(
+            var themeElements1 = new D.ThemeElements(
             new D.ColorScheme(
               new D.Dark1Color(new D.SystemColor() { Val = D.SystemColorValues.WindowText, LastColor = "000000" }),
               new D.Light1Color(new D.SystemColor() { Val = D.SystemColorValues.Window, LastColor = "FFFFFF" }),

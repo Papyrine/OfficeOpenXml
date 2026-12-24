@@ -19,10 +19,7 @@ namespace DocumentFormat.OpenXml
         /// <param name="content">The content to be added to the element.</param>
         /// <returns>The element with the content added to it.</returns>
         public static TElement With<TElement>(this TElement element, params object[] content)
-            where TElement : OpenXmlElement
-        {
-            return element.With((object)content);
-        }
+            where TElement : OpenXmlElement => element.With((object) content);
 
         /// <summary>
         /// Adds child elements or attributes to the given element.
@@ -71,7 +68,7 @@ namespace DocumentFormat.OpenXml
 
                 case object[] array:
                     {
-                        foreach (object o in array)
+                        foreach (var o in array)
                         {
                             AddContent(element, o);
                         }
@@ -81,7 +78,7 @@ namespace DocumentFormat.OpenXml
 
                 case IEnumerable enumerable:
                     {
-                        foreach (object o in enumerable)
+                        foreach (var o in enumerable)
                         {
                             AddContent(element, o);
                         }

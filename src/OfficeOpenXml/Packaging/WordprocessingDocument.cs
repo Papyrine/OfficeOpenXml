@@ -1,14 +1,14 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using DocumentFormat.OpenXml.Builder;
-using DocumentFormat.OpenXml.Features;
-using DocumentFormat.OpenXml.Wordprocessing;
 using System;
 using System.Diagnostics.CodeAnalysis;
 using System.IO;
 using System.IO.Packaging;
 using System.Reflection;
+using DocumentFormat.OpenXml.Builder;
+using DocumentFormat.OpenXml.Features;
+using DocumentFormat.OpenXml.Wordprocessing;
 
 namespace DocumentFormat.OpenXml.Packaging
 {
@@ -409,7 +409,7 @@ namespace DocumentFormat.OpenXml.Packaging
         /// <returns>The newly added QuickAccessToolbarCustomizationsPart.</returns>
         public QuickAccessToolbarCustomizationsPart AddQuickAccessToolbarCustomizationsPart()
         {
-            QuickAccessToolbarCustomizationsPart childPart = new QuickAccessToolbarCustomizationsPart();
+            var childPart = new QuickAccessToolbarCustomizationsPart();
             InitPart(childPart, QuickAccessToolbarCustomizationsPart.ContentTypeConstant);
             return childPart;
         }
@@ -466,82 +466,52 @@ namespace DocumentFormat.OpenXml.Packaging
         /// <summary>
         /// Gets the CoreFilePropertiesPart of the WordprocessingDocument.
         /// </summary>
-        public CoreFilePropertiesPart? CoreFilePropertiesPart
-        {
-            get { return GetSubPartOfType<CoreFilePropertiesPart>(); }
-        }
+        public CoreFilePropertiesPart? CoreFilePropertiesPart => GetSubPartOfType<CoreFilePropertiesPart>();
 
         /// <summary>
         /// Gets the ExtendedFilePropertiesPart of the WordprocessingDocument.
         /// </summary>
-        public ExtendedFilePropertiesPart? ExtendedFilePropertiesPart
-        {
-            get { return GetSubPartOfType<ExtendedFilePropertiesPart>(); }
-        }
+        public ExtendedFilePropertiesPart? ExtendedFilePropertiesPart => GetSubPartOfType<ExtendedFilePropertiesPart>();
 
         /// <summary>
         /// Gets the CustomFilePropertiesPart of the WordprocessingDocument.
         /// </summary>
-        public CustomFilePropertiesPart? CustomFilePropertiesPart
-        {
-            get { return GetSubPartOfType<CustomFilePropertiesPart>(); }
-        }
+        public CustomFilePropertiesPart? CustomFilePropertiesPart => GetSubPartOfType<CustomFilePropertiesPart>();
 
         /// <summary>
         /// Gets the ThumbnailPart of the WordprocessingDocument.
         /// </summary>
-        public ThumbnailPart? ThumbnailPart
-        {
-            get { return GetSubPartOfType<ThumbnailPart>(); }
-        }
+        public ThumbnailPart? ThumbnailPart => GetSubPartOfType<ThumbnailPart>();
 
         /// <summary>
         /// Gets the DigitalSignatureOriginPart of the WordprocessingDocument.
         /// </summary>
-        public DigitalSignatureOriginPart? DigitalSignatureOriginPart
-        {
-            get { return GetSubPartOfType<DigitalSignatureOriginPart>(); }
-        }
+        public DigitalSignatureOriginPart? DigitalSignatureOriginPart => GetSubPartOfType<DigitalSignatureOriginPart>();
 
         /// <summary>
         /// Gets the RibbonExtensibilityPart of the WordprocessingDocument.
         /// </summary>
-        public RibbonExtensibilityPart? RibbonExtensibilityPart
-        {
-            get { return GetSubPartOfType<RibbonExtensibilityPart>(); }
-        }
+        public RibbonExtensibilityPart? RibbonExtensibilityPart => GetSubPartOfType<RibbonExtensibilityPart>();
 
         /// <summary>
         /// Gets the QuickAccessToolbarCustomizationsPart of the WordprocessingDocument.
         /// </summary>
-        public QuickAccessToolbarCustomizationsPart? QuickAccessToolbarCustomizationsPart
-        {
-            get { return GetSubPartOfType<QuickAccessToolbarCustomizationsPart>(); }
-        }
+        public QuickAccessToolbarCustomizationsPart? QuickAccessToolbarCustomizationsPart => GetSubPartOfType<QuickAccessToolbarCustomizationsPart>();
 
         /// <summary>
         /// Gets the RibbonAndBackstageCustomizationsPart of the WordprocessingDocument, only available in Office2010.
         /// </summary>
-        public RibbonAndBackstageCustomizationsPart? RibbonAndBackstageCustomizationsPart
-        {
-            get { return GetSubPartOfType<RibbonAndBackstageCustomizationsPart>(); }
-        }
+        public RibbonAndBackstageCustomizationsPart? RibbonAndBackstageCustomizationsPart => GetSubPartOfType<RibbonAndBackstageCustomizationsPart>();
 
         /// <summary>
         /// Gets the WebExTaskpanesPart of the WordprocessingDocument, only available in Office2013.
         /// </summary>
-        public WebExTaskpanesPart? WebExTaskpanesPart
-        {
-            get { return GetSubPartOfType<WebExTaskpanesPart>(); }
-        }
+        public WebExTaskpanesPart? WebExTaskpanesPart => GetSubPartOfType<WebExTaskpanesPart>();
 
         /// <summary>
         /// Gets the LabelInfoPart of the WordprocessingDocument, only available in Office2021.
         /// </summary>
-        public LabelInfoPart? LabelInfoPart
-        {
-            get { return GetSubPartOfType<LabelInfoPart>(); }
-        }
+        public LabelInfoPart? LabelInfoPart => GetSubPartOfType<LabelInfoPart>();
 
         /// <inheritdoc/>
         public override IFeatureCollection Features => _features ??= new WordprocessingDocumentFeatures(this);

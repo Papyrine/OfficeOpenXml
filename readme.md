@@ -18,15 +18,27 @@ It supports .NET 10 and later, and .NET Framework 4.7.2 and later.
 
 ## Usage
 
+The examples use these namespaces:
+
+<!-- snippet: Namespaces -->
+<a id='snippet-Namespaces'></a>
+```cs
+using DocumentFormat.OpenXml;
+using DocumentFormat.OpenXml.Linq;
+using DocumentFormat.OpenXml.Packaging;
+using DocumentFormat.OpenXml.Validation;
+using DocumentFormat.OpenXml.Wordprocessing;
+```
+<sup><a href='/src/OfficeOpenXml.Tests/Snippets/ReadmeSnippets.cs#L3-L11' title='Snippet source file'>snippet source</a> | <a href='#snippet-Namespaces' title='Start of snippet'>anchor</a></sup>
+<!-- endSnippet -->
+
 
 ### Create a Word document
 
+<!-- snippet: CreateDocument -->
+<a id='snippet-CreateDocument'></a>
 ```cs
-using DocumentFormat.OpenXml;
-using DocumentFormat.OpenXml.Packaging;
-using DocumentFormat.OpenXml.Wordprocessing;
-
-using var document = WordprocessingDocument.Create("sample.docx", WordprocessingDocumentType.Document);
+using var document = WordprocessingDocument.Create(path, WordprocessingDocumentType.Document);
 var mainPart = document.AddMainDocumentPart();
 mainPart.Document = new Document(
     new Body(
@@ -34,48 +46,60 @@ mainPart.Document = new Document(
             new Run(
                 new Text("Hello")))));
 ```
+<sup><a href='/src/OfficeOpenXml.Tests/Snippets/ReadmeSnippets.cs#L43-L53' title='Snippet source file'>snippet source</a> | <a href='#snippet-CreateDocument' title='Start of snippet'>anchor</a></sup>
+<!-- endSnippet -->
 
 
 ### Read a Word document
 
+<!-- snippet: ReadDocument -->
+<a id='snippet-ReadDocument'></a>
 ```cs
-using var document = WordprocessingDocument.Open("sample.docx", isEditable: false);
+using var document = WordprocessingDocument.Open(path, isEditable: false);
 var body = document.MainDocumentPart!.Document!.Body!;
 foreach (var paragraph in body.Elements<Paragraph>())
 {
     Console.WriteLine(paragraph.InnerText);
 }
 ```
+<sup><a href='/src/OfficeOpenXml.Tests/Snippets/ReadmeSnippets.cs#L58-L67' title='Snippet source file'>snippet source</a> | <a href='#snippet-ReadDocument' title='Start of snippet'>anchor</a></sup>
+<!-- endSnippet -->
 
 
 ### Validate a document
 
-`OpenXmlValidator` is in the `DocumentFormat.OpenXml.Validation` namespace. Pass the Office version to check against, because the default is Office 2007.
+Pass the Office version to check against, because the default is Office 2007.
 
+<!-- snippet: ValidateDocument -->
+<a id='snippet-ValidateDocument'></a>
 ```cs
-using var document = WordprocessingDocument.Open("sample.docx", isEditable: false);
+using var document = WordprocessingDocument.Open(path, isEditable: false);
 var validator = new OpenXmlValidator(FileFormatVersions.Microsoft365);
 foreach (var error in validator.Validate(document))
 {
     Console.WriteLine($"{error.Path?.XPath}: {error.Description}");
 }
 ```
+<sup><a href='/src/OfficeOpenXml.Tests/Snippets/ReadmeSnippets.cs#L72-L81' title='Snippet source file'>snippet source</a> | <a href='#snippet-ValidateDocument' title='Start of snippet'>anchor</a></sup>
+<!-- endSnippet -->
 
 
 ### Query a document with LINQ to XML
 
 Any part can also be read as an `XDocument`. The element and attribute names are in classes named after the usual namespace prefixes, such as `W` for Word.
 
+<!-- snippet: QueryDocument -->
+<a id='snippet-QueryDocument'></a>
 ```cs
-using DocumentFormat.OpenXml.Linq;
-
-using var document = WordprocessingDocument.Open("sample.docx", isEditable: false);
+using var document = WordprocessingDocument.Open(path, isEditable: false);
 var xml = document.MainDocumentPart!.GetXDocument();
 foreach (var text in xml.Descendants(W.t))
 {
     Console.WriteLine(text.Value);
 }
 ```
+<sup><a href='/src/OfficeOpenXml.Tests/Snippets/ReadmeSnippets.cs#L86-L95' title='Snippet source file'>snippet source</a> | <a href='#snippet-QueryDocument' title='Start of snippet'>anchor</a></sup>
+<!-- endSnippet -->
 
 For more, see the [samples](samples).
 
@@ -107,11 +131,11 @@ Check these first:
 
 ## Building
 
-Requires the [.NET 10 SDK](https://dotnet.microsoft.com/download). The .NET Framework tests only run on Windows.
+Requires the [.NET 11 SDK](https://dotnet.microsoft.com/download), and the .NET 10 runtime to run the tests. The .NET Framework tests only run on Windows.
 
 ```
-dotnet build
-dotnet test
+dotnet build src
+dotnet test --solution src/OfficeOpenXml.slnx
 ```
 
 

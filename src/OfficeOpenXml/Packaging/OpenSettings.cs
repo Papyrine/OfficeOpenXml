@@ -61,10 +61,7 @@ namespace DocumentFormat.OpenXml.Packaging
                 return _mcSettings;
             }
 
-            set
-            {
-                _mcSettings = value;
-            }
+            set => _mcSettings = value;
         }
 
         /// <summary>

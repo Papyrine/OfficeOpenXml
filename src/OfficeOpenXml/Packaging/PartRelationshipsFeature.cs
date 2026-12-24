@@ -1,12 +1,12 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using DocumentFormat.OpenXml.Features;
 using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.IO.Packaging;
+using DocumentFormat.OpenXml.Features;
 
 namespace DocumentFormat.OpenXml.Packaging;
 
@@ -19,10 +19,7 @@ internal sealed class PartRelationshipsFeature :
     private Dictionary<string, OpenXmlPart>? _parts;
     private Dictionary<string, ReferenceRelationship>? _referenceRelationships;
 
-    public PartRelationshipsFeature(OpenXmlPartContainer owner)
-    {
-        _owner = owner;
-    }
+    public PartRelationshipsFeature(OpenXmlPartContainer owner) => _owner = owner;
 
     private IPartEventsFeature? Events => _owner.Features.Get<IPartEventsFeature>();
 

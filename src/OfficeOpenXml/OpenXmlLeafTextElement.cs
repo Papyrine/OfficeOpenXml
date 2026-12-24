@@ -28,10 +28,7 @@ namespace DocumentFormat.OpenXml
         /// </summary>
         /// <param name="text"></param>
         protected OpenXmlLeafTextElement(string text)
-            : base()
-        {
-            RawInnerText = text;
-        }
+            : base() => RawInnerText = text;
 
         internal string? RawInnerText { get; set; }
 
@@ -44,10 +41,7 @@ namespace DocumentFormat.OpenXml
         internal virtual OpenXmlSimpleType InnerTextToValue(string text) => null!;
 
         /// <inheritdoc/>
-        public override bool HasChildren
-        {
-            get { return false; }
-        }
+        public override bool HasChildren => false;
 
         /// <inheritdoc/>
         public override string InnerText
@@ -84,9 +78,9 @@ namespace DocumentFormat.OpenXml
                 }
                 else
                 {
-                    using (StringWriter w = new StringWriter(CultureInfo.InvariantCulture))
+                    using (var w = new StringWriter(CultureInfo.InvariantCulture))
                     {
-                        using (XmlDOMTextWriter writer2 = new XmlDOMTextWriter(w))
+                        using (var writer2 = new XmlDOMTextWriter(w))
                         {
                             WriteContentTo(writer2);
                         }
@@ -135,10 +129,7 @@ namespace DocumentFormat.OpenXml
         }
 
         /// <inheritdoc/>
-        public override void RemoveAllChildren()
-        {
-            RawInnerText = null;
-        }
+        public override void RemoveAllChildren() => RawInnerText = null;
 
         private protected override void Populate(XmlReader xmlReader, OpenXmlLoadMode loadMode)
         {
@@ -150,9 +141,9 @@ namespace DocumentFormat.OpenXml
 
                 RawInnerText = string.Empty;
 
-                int unwanted = 0;
-                int textNodePosition = -1; // the position of the text in the ShadowElement's children when there are other unexpected node.
-                XmlNodeType textNodeType = XmlNodeType.Text;
+                var unwanted = 0;
+                var textNodePosition = -1; // the position of the text in the ShadowElement's children when there are other unexpected node.
+                var textNodeType = XmlNodeType.Text;
 
                 if (xmlReader.NodeType == XmlNodeType.EndElement)
                 {
@@ -190,14 +181,11 @@ namespace DocumentFormat.OpenXml
                             Debug.Assert(xmlReader.NodeType != XmlNodeType.EntityReference);
 
                             // Load unexpected children if there are any.
-                            OpenXmlElement child = ElementFactory(xmlReader);
+                            var child = ElementFactory(xmlReader);
                             child.Load(xmlReader, OpenXmlLoadMode.Full);
                             unwanted++;
 
-                            if (ShadowElement is null)
-                            {
-                                ShadowElement = new OpenXmlUnknownElement(Prefix, LocalName, NamespaceUri);
-                            }
+                            ShadowElement ??= new OpenXmlUnknownElement(Prefix, LocalName, NamespaceUri);
 
                             ShadowElement.AppendChild(child);
                         }
@@ -245,7 +233,7 @@ namespace DocumentFormat.OpenXml
 
         internal override T CloneImp<T>(bool deep)
         {
-            T element = base.CloneImp<T>(deep);
+            var element = base.CloneImp<T>(deep);
 
             if (element is not OpenXmlLeafTextElement leaf)
             {

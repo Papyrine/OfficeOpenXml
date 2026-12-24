@@ -1,12 +1,12 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using DocumentFormat.OpenXml.Packaging;
 using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
+using DocumentFormat.OpenXml.Packaging;
 
 namespace DocumentFormat.OpenXml.Features;
 
@@ -33,10 +33,7 @@ public class FeatureCollection : IFeatureCollection
     /// </summary>
     /// <param name="initialCapacity">The initial number of elements that the collection can contain.</param>
     /// <exception cref="System.ArgumentOutOfRangeException"><paramref name="initialCapacity"/> is less than 0</exception>
-    public FeatureCollection(int initialCapacity)
-    {
-        _container = new FeatureContainer(initialCapacity);
-    }
+    public FeatureCollection(int initialCapacity) => _container = new FeatureContainer(initialCapacity);
 
     /// <summary>
     /// Initializes a new instance of <see cref="FeatureCollection"/> with the specified defaults.

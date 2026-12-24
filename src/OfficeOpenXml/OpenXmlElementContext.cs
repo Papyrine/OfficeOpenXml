@@ -1,11 +1,11 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using DocumentFormat.OpenXml.Features;
-using DocumentFormat.OpenXml.Packaging;
 using System;
 using System.Diagnostics.CodeAnalysis;
 using System.Xml;
+using DocumentFormat.OpenXml.Features;
+using DocumentFormat.OpenXml.Packaging;
 
 namespace DocumentFormat.OpenXml
 {
@@ -24,18 +24,12 @@ namespace DocumentFormat.OpenXml
         {
             get
             {
-                if (_mcSettings is null)
-                {
-                    _mcSettings = new MarkupCompatibilityProcessSettings(MarkupCompatibilityProcessMode.NoProcess, FileFormatVersions.Office2007.AndLater());
-                }
+                _mcSettings ??= new MarkupCompatibilityProcessSettings(MarkupCompatibilityProcessMode.NoProcess, FileFormatVersions.Office2007.AndLater());
 
                 return _mcSettings;
             }
 
-            set
-            {
-                _mcSettings = value;
-            }
+            set => _mcSettings = value;
         }
 
         /// <summary>
@@ -66,68 +60,50 @@ namespace DocumentFormat.OpenXml
             XmlReaderSettings = CreateDefaultXmlReaderSettings();
         }
 
-        internal static XmlReaderSettings CreateDefaultXmlReaderSettings()
+        internal static XmlReaderSettings CreateDefaultXmlReaderSettings() => new XmlReaderSettings
         {
-            return new XmlReaderSettings
-            {
-                DtdProcessing = DtdProcessing.Prohibit,
-                NameTable = new NameTable(),
+            DtdProcessing = DtdProcessing.Prohibit,
+            NameTable = new NameTable(),
 
-                // Set IgnoreWhitespace to false for the SDK to handle the whitespace node type. We have to do this because
-                // PPT does not use the preserve attribute (xml:space="preserve") for non-ignorable whitespace.
-                IgnoreWhitespace = false,
-            };
-        }
+            // Set IgnoreWhitespace to false for the SDK to handle the whitespace node type. We have to do this because
+            // PPT does not use the preserve attribute (xml:space="preserve") for non-ignorable whitespace.
+            IgnoreWhitespace = false,
+        };
 
         /// <summary>
         /// Determines whether the namespace uri equals @"http://www.w3.org/2000/xmlns/".
         /// </summary>
         /// <param name="nsUri">The namespace uri.</param>
         /// <returns>Returns true if nsUri equals @"http://www.w3.org/2000/xmlns/".</returns>
-        internal bool IsXmlnsUri(string nsUri)
-        {
-            return string.Equals(XmlReaderSettings.NameTable?.Get(nsUri), XmlnsUri, StringComparison.Ordinal);
-        }
+        internal bool IsXmlnsUri(string nsUri) => string.Equals(XmlReaderSettings.NameTable?.Get(nsUri), XmlnsUri, StringComparison.Ordinal);
 
         /// <summary>
         /// Fires the ElementInserting event.
         /// </summary>
         /// <param name="element">The OpenXmlElement element to insert.</param>
         /// <param name="parent">The parent element.</param>
-        internal void ElementInsertingEvent(OpenXmlElement element, OpenXmlElement parent)
-        {
-            ElementInserting?.Invoke(this, new ElementEventArgs(element, parent));
-        }
+        internal void ElementInsertingEvent(OpenXmlElement element, OpenXmlElement parent) => ElementInserting?.Invoke(this, new ElementEventArgs(element, parent));
 
         /// <summary>
         /// Fires the ElementInserted event.
         /// </summary>
         /// <param name="element">The inserted OpenXmlElement element.</param>
         /// <param name="parent">The parent element.</param>
-        internal void ElementInsertedEvent(OpenXmlElement element, OpenXmlElement parent)
-        {
-            ElementInserted?.Invoke(this, new ElementEventArgs(element, parent));
-        }
+        internal void ElementInsertedEvent(OpenXmlElement element, OpenXmlElement parent) => ElementInserted?.Invoke(this, new ElementEventArgs(element, parent));
 
         /// <summary>
         /// Fires the ElementRemoving event.
         /// </summary>
         /// <param name="element">The OpenXmlElement element to remove.</param>
         /// <param name="parent">The parent element.</param>
-        internal void ElementRemovingEvent(OpenXmlElement element, OpenXmlElement parent)
-        {
-            ElementRemoving?.Invoke(this, new ElementEventArgs(element, parent));
-        }
+        internal void ElementRemovingEvent(OpenXmlElement element, OpenXmlElement parent) => ElementRemoving?.Invoke(this, new ElementEventArgs(element, parent));
 
         /// <summary>
         /// Fires the ElementRemoved event.
         /// </summary>
         /// <param name="element">The removed OpenXmlElement element.</param>
         /// <param name="parent">The parent element.</param>
-        internal void ElementRemovedEvent(OpenXmlElement element, OpenXmlElement parent)
-        {
-            ElementRemoved?.Invoke(this, new ElementEventArgs(element, parent));
-        }
+        internal void ElementRemovedEvent(OpenXmlElement element, OpenXmlElement parent) => ElementRemoved?.Invoke(this, new ElementEventArgs(element, parent));
 
         /// <summary>
         /// Occurs when an element is about to be inserted into the element hierarchy.

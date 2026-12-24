@@ -17,10 +17,7 @@ namespace DocumentFormat.OpenXml.Framework
         /// </summary>
         /// <param name="officeVersion">The Office version where this class or property is available.
         /// If there is more than one version, use bitwise OR to specify multiple versions.</param>
-        public OfficeVersionValidator(FileFormatVersions officeVersion)
-        {
-            OfficeVersion = officeVersion;
-        }
+        public OfficeVersionValidator(FileFormatVersions officeVersion) => OfficeVersion = officeVersion;
 
         public void Validate(ValidationContext context)
         {

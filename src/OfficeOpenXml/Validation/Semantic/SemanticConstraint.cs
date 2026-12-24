@@ -1,15 +1,15 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using DocumentFormat.OpenXml.Features;
-using DocumentFormat.OpenXml.Framework;
-using DocumentFormat.OpenXml.Framework.Metadata;
-using DocumentFormat.OpenXml.Packaging;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Globalization;
 using System.Linq;
+using DocumentFormat.OpenXml.Features;
+using DocumentFormat.OpenXml.Framework;
+using DocumentFormat.OpenXml.Framework.Metadata;
+using DocumentFormat.OpenXml.Packaging;
 
 namespace DocumentFormat.OpenXml.Validation.Semantic
 {
@@ -18,10 +18,7 @@ namespace DocumentFormat.OpenXml.Validation.Semantic
     /// </summary>
     internal abstract class SemanticConstraint : IValidator
     {
-        public SemanticConstraint(SemanticValidationLevel level)
-        {
-            SemanticValidationLevel = level;
-        }
+        public SemanticConstraint(SemanticValidationLevel level) => SemanticValidationLevel = level;
 
         public SemanticValidationLevel SemanticValidationLevel { get; }
 
@@ -121,7 +118,7 @@ namespace DocumentFormat.OpenXml.Validation.Semantic
                 return null;
             }
 
-            string[] parts = path.Split('/');
+            var parts = path.Split('/');
 
             if (string.IsNullOrEmpty(parts[0]))
             {
@@ -143,7 +140,7 @@ namespace DocumentFormat.OpenXml.Validation.Semantic
 
         private static bool CompareBooleanValue(bool value1, string value2)
         {
-            if (bool.TryParse(value2, out bool parsedValue))
+            if (bool.TryParse(value2, out var parsedValue))
             {
                 return value1 == parsedValue;
             }
@@ -231,7 +228,7 @@ namespace DocumentFormat.OpenXml.Validation.Semantic
         {
             if (attributeValue is HexBinaryValue hexBinaryValue)
             {
-                bool result = long.TryParse(hexBinaryValue.Value, NumberStyles.HexNumber, CultureInfo.InvariantCulture, out long val);
+                var result = long.TryParse(hexBinaryValue.Value, NumberStyles.HexNumber, CultureInfo.InvariantCulture, out var val);
                 value = val;
                 return result;
             }

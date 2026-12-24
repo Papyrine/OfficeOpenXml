@@ -74,20 +74,14 @@ namespace DocumentFormat.OpenXml
         /// The <see cref="double"/> value.
         /// </param>
         /// <returns>A new <see cref="DoubleValue"/> instance with the value.</returns>
-        public static implicit operator DoubleValue(double value)
-        {
-            return FromDouble(value);
-        }
+        public static implicit operator DoubleValue(double value) => FromDouble(value);
 
         /// <summary>
         /// Returns a new <see cref="DoubleValue"/> object created from a <see cref="double"/> value.
         /// </summary>
         /// <param name="value">A <see cref="double"/> value to use to create a new <see cref="DoubleValue"/> object.</param>
         /// <returns>A <see cref="DoubleValue"/> object that corresponds to the value parameter.</returns>
-        public static DoubleValue FromDouble(double value)
-        {
-            return new DoubleValue(value);
-        }
+        public static DoubleValue FromDouble(double value) => new DoubleValue(value);
 
         /// <summary>
         /// Returns the <see cref="double"/> value representation of a <see cref="DoubleValue"/> object.

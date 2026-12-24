@@ -5,9 +5,17 @@
     <NoWarn>$(NoWarn);3003</NoWarn>
     <IncludeFrameworkShims>true</IncludeFrameworkShims>
     <IncludeInitShim>$(IsFramework)</IncludeInitShim>
+    <IsTrimmable Condition="$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net6.0'))">true</IsTrimmable>
   </PropertyGroup>
 
   <PropertyGroup>
+    <AnalysisLevel>latest-All</AnalysisLevel>
+    <EnableNETAnalyzers>true</EnableNETAnalyzers>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <EmitCompilerGeneratedFiles>true</EmitCompilerGeneratedFiles>
+    <CompilerGeneratedFilesOutputPath>$(MSBuildThisFileDirectory)../../generated/$(MSBuildProjectName)</CompilerGeneratedFilesOutputPath>
     <IncludeSourceGenerator>true</IncludeSourceGenerator>
     <DocumentFormat_OpenXml_Generator_NamespaceLookup>true</DocumentFormat_OpenXml_Generator_NamespaceLookup>
     <DocumentFormat_OpenXml_Generator_Parts>true</DocumentFormat_OpenXml_Generator_Parts>
@@ -29,13 +37,25 @@
 - Updating cached data and embedded spreadsheets for charts in Word/PowerPoint.
 - Document modification, such as removing tracked revisions or removing unacceptable content from documents.]]>
     </Description>
+    <PackageTags>openxml office</PackageTags>
+    <!-- ProjectDefaults would replace this, but the MIT license requires keeping Microsoft's notice -->
+    <Copyright>© Microsoft Corporation. All rights reserved.</Copyright>
+    <PackageReleaseNotes>$([System.IO.File]::ReadAllText($(MSBuildThisFileDirectory)..\..\changelog.md))</PackageReleaseNotes>
+    <!-- Once 1.0.0 is published, set PackageValidationBaselineVersion so later versions are checked for breaking changes -->
+    <EnablePackageValidation>true</EnablePackageValidation>
   </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="ProjectDefaults" PrivateAssets="all" />
+  </ItemGroup>
 
   <ItemGroup Condition="!$(IsFramework)">
     <PackageReference Include="System.IO.Packaging" />
   </ItemGroup>
 
   <ItemGroup Condition="$(IsFramework)">
+    <Reference Include="System" />
+    <Reference Include="System.Xml" />
     <Reference Include="System.Xml.Linq" />
   </ItemGroup>
 

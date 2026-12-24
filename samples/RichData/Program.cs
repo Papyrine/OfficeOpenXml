@@ -42,9 +42,9 @@ namespace RichData
                 throw new ArgumentNullException(nameof(xlsxPath));
             }
 
-            using (SpreadsheetDocument spreadsheetDocument = SpreadsheetDocument.Open(xlsxPath, true))
+            using (var spreadsheetDocument = SpreadsheetDocument.Open(xlsxPath, true))
             {
-                WorkbookPart workbookPart = spreadsheetDocument.WorkbookPart;
+                var workbookPart = spreadsheetDocument.WorkbookPart;
 
                 AddRdRichValueWebImagePart(workbookPart);
 
@@ -74,16 +74,16 @@ namespace RichData
         private static void AddRdRichValueWebImagePart(WorkbookPart workbookPart)
         {
             // Add the RdRichValueWebImagePart
-            RdRichValueWebImagePart rdRichValueWebImagePart = workbookPart.RdRichValueWebImagePart ?? workbookPart.AddNewPart<RdRichValueWebImagePart>();
+            var rdRichValueWebImagePart = workbookPart.RdRichValueWebImagePart ?? workbookPart.AddNewPart<RdRichValueWebImagePart>();
 
             // Add the HyperlinkRelationship for RdRichValueWebImagePart
-            HyperlinkRelationship hyperLinkRel1 = rdRichValueWebImagePart.AddHyperlinkRelationship(new Uri("https://www.bing.com/images/search?form=xlimg&amp;q=seattle"), true);
-            HyperlinkRelationship hyperLinkRel2 = rdRichValueWebImagePart.AddHyperlinkRelationship(new Uri("https://www.bing.com/th?id=AMMS_348b88a346e44ffe38a8fd278b585309&amp;qlt=95"), true);
+            var hyperLinkRel1 = rdRichValueWebImagePart.AddHyperlinkRelationship(new Uri("https://www.bing.com/images/search?form=xlimg&amp;q=seattle"), true);
+            var hyperLinkRel2 = rdRichValueWebImagePart.AddHyperlinkRelationship(new Uri("https://www.bing.com/th?id=AMMS_348b88a346e44ffe38a8fd278b585309&amp;qlt=95"), true);
 
             // add the elements for the RdRichValueWebImagePart
             workbookPart.RdRichValueWebImagePart.WebImagesSupportingRichData = new WebImagesSupportingRichData();
             workbookPart.RdRichValueWebImagePart.WebImagesSupportingRichData.AddNamespaceDeclaration("r", "http://schemas.openxmlformats.org/officeDocument/2006/relationships");
-            WebImageSupportingRichData webImageSupportingRichData = workbookPart.RdRichValueWebImagePart.WebImagesSupportingRichData.AppendChild(new WebImageSupportingRichData());
+            var webImageSupportingRichData = workbookPart.RdRichValueWebImagePart.WebImagesSupportingRichData.AppendChild(new WebImageSupportingRichData());
             webImageSupportingRichData.AppendChild(new AddressWebImageSupportingRichDataRelationship() { Id = hyperLinkRel1.Id });
             webImageSupportingRichData.AppendChild(new MoreImagesAddressWebImageSupportingRichDataRelationship() { Id = hyperLinkRel2.Id });
         }
@@ -91,7 +91,7 @@ namespace RichData
         private static void AddRdRichValuePart(WorkbookPart workbookPart)
         {
             // Add the RdRichValuePart
-            RdRichValuePart rdRichValuePart = workbookPart.AddNewPart<RdRichValuePart>();
+            var rdRichValuePart = workbookPart.AddNewPart<RdRichValuePart>();
 
             rdRichValuePart.RichValueData = new RichValueData(
                 new RichValue(
@@ -199,7 +199,7 @@ namespace RichData
         private static void AddRdRichValueStructurePart(WorkbookPart workbookPart)
         {
             // Add the RdRichValueStructurePart
-            RdRichValueStructurePart rdRichValueStructurePart = workbookPart.AddNewPart<RdRichValueStructurePart>();
+            var rdRichValueStructurePart = workbookPart.AddNewPart<RdRichValueStructurePart>();
             rdRichValueStructurePart.RichValueStructures = new RichValueStructures(
                 new RichValueStructure(
                     new Key() { N = "%EntityServiceId", T = RichValueValueType.I },
@@ -261,7 +261,7 @@ namespace RichData
 
         private static void AddRdArrayPart(WorkbookPart workbookPart)
         {
-            RdArrayPart rdArrayPart = workbookPart.AddNewPart<RdArrayPart>();
+            var rdArrayPart = workbookPart.AddNewPart<RdArrayPart>();
 
             rdArrayPart.ArrayData = new ArrayData(
                 new DocumentFormat.OpenXml.Office2019.Excel.RichData2.Array(
@@ -275,12 +275,9 @@ namespace RichData
 
         private static void AddRichStylesPart(WorkbookPart workbookPart)
         {
-            RichStylesPart richStylesPart = workbookPart.AddNewPart<RichStylesPart>();
+            var richStylesPart = workbookPart.AddNewPart<RichStylesPart>();
 
-            if (richStylesPart.RichStylesheet is null)
-            {
-                richStylesPart.RichStylesheet = new RichStylesheet();
-            }
+            richStylesPart.RichStylesheet ??= new RichStylesheet();
 
             richStylesPart.RichStylesheet.AddNamespaceDeclaration("mc", "http://schemas.openxmlformats.org/markup-compatibility/2006");
             richStylesPart.RichStylesheet.AddNamespaceDeclaration("x", "http://schemas.openxmlformats.org/spreadsheetml/2006/main");
@@ -314,7 +311,7 @@ namespace RichData
 
         private static void AddRdSupportingPropertyBagStructurePart(WorkbookPart workbookPart)
         {
-            RdSupportingPropertyBagStructurePart rdSupportingPropertyBagStructurePart = workbookPart.AddNewPart<RdSupportingPropertyBagStructurePart>();
+            var rdSupportingPropertyBagStructurePart = workbookPart.AddNewPart<RdSupportingPropertyBagStructurePart>();
 
             rdSupportingPropertyBagStructurePart.SupportingPropertyBagStructures = new SupportingPropertyBagStructures(
                     new SupportingPropertyBagStructure(
@@ -365,7 +362,7 @@ namespace RichData
 
         private static void AddRdSupportingPropertyBagPart(WorkbookPart workbookPart)
         {
-            RdSupportingPropertyBagPart rdSupportingPropertyBagPart = workbookPart.AddNewPart<RdSupportingPropertyBagPart>();
+            var rdSupportingPropertyBagPart = workbookPart.AddNewPart<RdSupportingPropertyBagPart>();
 
             rdSupportingPropertyBagPart.SupportingPropertyBags =
                 new SupportingPropertyBags(
@@ -498,7 +495,7 @@ namespace RichData
 
         private static void AddRdRichValueTypesPart(WorkbookPart workbookPart)
         {
-            RdRichValueTypesPart rdRichValueTypesPart = workbookPart.AddNewPart<RdRichValueTypesPart>();
+            var rdRichValueTypesPart = workbookPart.AddNewPart<RdRichValueTypesPart>();
 
             rdRichValueTypesPart.RichValueTypesInfo =
                 new RichValueTypesInfo(
@@ -653,20 +650,19 @@ namespace RichData
 
         private static void AddSheetData(SpreadsheetDocument spreadsheetDocument)
         {
-            if (spreadsheetDocument.WorkbookPart.GetPartsOfType<SharedStringTablePart>().Count() == 0)
+            if (!spreadsheetDocument.WorkbookPart.GetPartsOfType<SharedStringTablePart>().Any())
             {
-                SharedStringTablePart shareStringPart = spreadsheetDocument.WorkbookPart.AddNewPart<SharedStringTablePart>();
+                var shareStringPart = spreadsheetDocument.WorkbookPart.AddNewPart<SharedStringTablePart>();
                 shareStringPart.SharedStringTable = new SharedStringTable();
             }
 
-            Worksheet worksheet = spreadsheetDocument.WorkbookPart.WorksheetParts.First().Worksheet;
+            var worksheet = spreadsheetDocument.WorkbookPart.WorksheetParts.First().Worksheet;
 
             if (worksheet is not null)
             {
-                List<StringValue> stringValues = new List<StringValue>();
-                stringValues.Add("1:1");
+                var stringValues = new List<StringValue> { "1:1" };
 
-                SheetData sheetData = worksheet.GetFirstChild<SheetData>();
+                var sheetData = worksheet.GetFirstChild<SheetData>();
 
                 if (sheetData is not null)
                 {

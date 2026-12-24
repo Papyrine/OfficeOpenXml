@@ -15,10 +15,7 @@ namespace DocumentFormat.OpenXml.Validation.Schema
         /// </summary>
         /// <param name="particleConstraint"></param>
         internal ChoiceParticleValidator(CompositeParticle particleConstraint)
-            : base(particleConstraint)
-        {
-            Debug.Assert(particleConstraint.ParticleType == ParticleType.Choice);
-        }
+            : base(particleConstraint) => Debug.Assert(particleConstraint.ParticleType == ParticleType.Choice);
 
         /// <summary>
         /// Try match the particle once.
@@ -35,8 +32,8 @@ namespace DocumentFormat.OpenXml.Validation.Schema
             particleMatchInfo.Match = ParticleMatch.Nomatch;
 
             ParticleConstraint childConstraint;
-            int constraintIndex = 0;
-            int constraintTotal = ParticleConstraint.ChildrenParticles.Length;
+            var constraintIndex = 0;
+            var constraintTotal = ParticleConstraint.ChildrenParticles.Length;
 
             var childMatchInfo = new ParticleMatchInfo();
 
@@ -85,7 +82,7 @@ namespace DocumentFormat.OpenXml.Validation.Schema
         /// <returns>True if there are required elements in this particle.</returns>
         public override bool GetRequiredElements(ExpectedChildren? result)
         {
-            bool requiredElements = true;
+            var requiredElements = true;
             var requiredChoiceChildren = new ExpectedChildren();
 
             // if there are any child elements that minOccurs = 0, then there is no required children.

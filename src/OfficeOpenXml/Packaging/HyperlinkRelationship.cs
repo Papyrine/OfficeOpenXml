@@ -29,9 +29,6 @@ namespace DocumentFormat.OpenXml.Packaging
         /// <summary>
         /// Gets the relationship type.
         /// </summary>
-        public override string RelationshipType
-        {
-            get { return RelationshipTypeConst; }
-        }
+        public override string RelationshipType => RelationshipTypeConst;
     }
 }

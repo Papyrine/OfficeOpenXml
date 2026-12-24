@@ -26,10 +26,7 @@ internal sealed class OpenXmlPackageValidationResult
             }
         }
 
-        set
-        {
-            _message = value;
-        }
+        set => _message = value;
     }
 
     /// <summary>

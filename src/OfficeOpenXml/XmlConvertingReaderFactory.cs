@@ -1,9 +1,9 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using DocumentFormat.OpenXml.Features;
 using System.IO;
 using System.Xml;
+using DocumentFormat.OpenXml.Features;
 
 namespace DocumentFormat.OpenXml
 {
@@ -14,10 +14,7 @@ namespace DocumentFormat.OpenXml
     {
         // When the strictRelationshipFound flag is 'true', the XmlConvertingReader tries to search the incoming xml stream for any Strict namespace
         // that can be translated to Transitional. When the flag is 'false', the reader skips searching.
-        public static XmlReader Create(Stream partStream, IOpenXmlNamespaceResolver resolver, XmlReaderSettings settings)
-        {
-            return Create(partStream, resolver, settings, true);
-        }
+        public static XmlReader Create(Stream partStream, IOpenXmlNamespaceResolver resolver, XmlReaderSettings settings) => Create(partStream, resolver, settings, true);
 
         public static XmlReader Create(Stream partStream, IOpenXmlNamespaceResolver resolver, XmlReaderSettings settings, bool strictRelationshipFound)
         {

@@ -1,11 +1,11 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using DocumentFormat.OpenXml.Framework.Metadata;
-using DocumentFormat.OpenXml.Packaging;
 using System;
 using System.Collections.Generic;
 using System.Threading;
+using DocumentFormat.OpenXml.Framework.Metadata;
+using DocumentFormat.OpenXml.Packaging;
 
 #pragma warning disable CA1001 // Types that own disposable fields should be disposable
 
@@ -101,10 +101,7 @@ namespace DocumentFormat.OpenXml.Validation
         {
             private readonly ValidationStack _stack;
 
-            public ValidationContextDisposable(ValidationStack stack)
-            {
-                _stack = stack;
-            }
+            public ValidationContextDisposable(ValidationStack stack) => _stack = stack;
 
             public void Dispose()
             {

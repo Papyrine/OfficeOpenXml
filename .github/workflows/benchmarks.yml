@@ -14,16 +14,19 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+          dotnet-version: 10.0.x
       - name: Build benchmarks
-        run: cd test/OfficeOpenXml.Benchmarks; dotnet build -c RELEASE
+        run: cd src/OfficeOpenXml.Benchmarks; dotnet build -c RELEASE
         shell: pwsh
       - name: Run benchmarks
-        run: cd test/OfficeOpenXml.Benchmarks; dotnet run -c RELEASE -f net10.0
+        run: cd src/OfficeOpenXml.Benchmarks; dotnet run -c RELEASE -f net10.0
         shell: pwsh
       - name: Write summary
         shell: pwsh
         run: |
-          $files = gci test/OfficeOpenXml.Benchmarks/BenchmarkDotNet.Artifacts/results/*-report-github.md
+          $files = gci src/OfficeOpenXml.Benchmarks/BenchmarkDotNet.Artifacts/results/*-report-github.md
 
           foreach ($file in $files){
             $name = $file.Name.Replace("-report-github.md", "").Replace("DocumentFormat.OpenXml.Benchmarks.", "")
