@@ -19,6 +19,10 @@ Two APIs come from the OpenXmlKit library, not from upstream. Read their design 
 
 Update it in the same change whenever any of those change, and after merging from upstream. Performance and size entries need measured numbers for both sides, built with the same settings.
 
+## Git
+
+For now, work and commit directly on `main`. Don't create feature branches.
+
 ## Build & Test Commands
 
 Run from the repository root.
