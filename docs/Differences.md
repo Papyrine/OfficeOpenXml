@@ -23,17 +23,18 @@ The debugging symbols are inside the assembly. Upstream publishes them separatel
 
 These are all still in upstream:
 
-- Validating on several threads could report errors that aren't there, such as a duplicate attribute value (`Sem_UniqueAttributeValue`). It happened when two threads were the first to use an element type at the same moment. The fix is in `ElementMetadataFactoryFeature`.
-- Validating a document that refers to a header, footer, image or other part with a relationship ID that doesn't exist threw a `NullReferenceException`. It now reports `Sem_InvalidRelationshipId`. The fix is in `RelationshipTypeConstraint`.
-- `DeletePartsRecursivelyOfType` crashed the process with a stack overflow when parts refer to each other, as slide masters and slide layouts do. The fix is in `OpenXmlPartContainer`.
-- Reloading a package failed on .NET Framework after parts had been removed from it, because a dictionary was changed while it was being read. The fix is in `PackageFeatureBase`.
-- `Sem_AttributeMutualExclusive` errors contained the name of an internal class where the attribute names should be. The fix is in `AttributeMutualExclusive`.
-- `HexBinaryValue.TryGetBytes` and `TryWriteBytes` accepted text with a space in it, which isn't valid hexadecimal. They now return false.
-- Text next to child elements was written without escaping it, so `&` and `<` gave invalid XML. In elements the library doesn't know, CDATA text was read with its `<![CDATA[` and `]]>`. The fixes are in `OpenXmlMiscNode` and `OpenXmlUnknownElement`.
-- References by index, such as the `BorderId` of a cell format, were compared with the number of all elements in the part, so many that were out of range weren't reported. They now report `Sem_MissingIndexedElement`. The fix is in `IndexReferenceConstraint`.
-- Four of those rules, for the value metadata of cells and for cells in the revision log, counted the wrong elements. They are corrected in the generator, in `SchematronCorrections`.
-- Range checks and comparisons of attributes ignored numbers with a minus sign or an exponent, so a chart margin of -1 wasn't reported. The fix is in `SemanticConstraint`.
-- Two errors about the length of a value didn't say which attribute or element they were about. The fix is in `StringValidator`.
+- Validating on several threads could report errors that aren't there, such as a duplicate attribute value (`Sem_UniqueAttributeValue`). It happened when two threads were the first to use an element type at the same moment. The fix is in `ElementMetadataFactoryFeature`. Commit: [`480981a2`](https://github.com/Papyrine/OfficeOpenXml/commit/480981a22c386baebc69de2b675e752c2f3c68b0).
+- Validating a document that refers to a header, footer, image or other part with a relationship ID that doesn't exist threw a `NullReferenceException`. It now reports `Sem_InvalidRelationshipId`. The fix is in `RelationshipTypeConstraint`. Commit: [`bbbcf72e`](https://github.com/Papyrine/OfficeOpenXml/commit/bbbcf72e4e990d5e97c9e624ac4782e87f12d2a1).
+- `DeletePartsRecursivelyOfType` crashed the process with a stack overflow when parts refer to each other, as slide masters and slide layouts do. The fix is in `OpenXmlPartContainer`. Commit: [`bbbcf72e`](https://github.com/Papyrine/OfficeOpenXml/commit/bbbcf72e4e990d5e97c9e624ac4782e87f12d2a1).
+- Reloading a package failed on .NET Framework after parts had been removed from it, because a dictionary was changed while it was being read. The fix is in `PackageFeatureBase`. Commit: [`bbbcf72e`](https://github.com/Papyrine/OfficeOpenXml/commit/bbbcf72e4e990d5e97c9e624ac4782e87f12d2a1).
+- `Sem_AttributeMutualExclusive` errors contained the name of an internal class where the attribute names should be. The fix is in `AttributeMutualExclusive`. Commit: [`bbbcf72e`](https://github.com/Papyrine/OfficeOpenXml/commit/bbbcf72e4e990d5e97c9e624ac4782e87f12d2a1).
+- `HexBinaryValue.TryGetBytes` and `TryWriteBytes` accepted text with a space in it, which isn't valid hexadecimal. They now return false. Commit: [`bbbcf72e`](https://github.com/Papyrine/OfficeOpenXml/commit/bbbcf72e4e990d5e97c9e624ac4782e87f12d2a1).
+- `HexBinaryValue.Create` crashed the process with a stack overflow on .NET when it was given an array that needs more than the stack, which is about 260 KB for the usual 1 MB. Commit: [`bbbcf72e`](https://github.com/Papyrine/OfficeOpenXml/commit/bbbcf72e4e990d5e97c9e624ac4782e87f12d2a1).
+- Text next to child elements was written without escaping it, so `&` and `<` gave invalid XML. In elements the library doesn't know, CDATA text was read with its `<![CDATA[` and `]]>`. The fixes are in `OpenXmlMiscNode` and `OpenXmlUnknownElement`. Commit: [`a94c23c1`](https://github.com/Papyrine/OfficeOpenXml/commit/a94c23c12f5481a46d31cd3f0b42ae187c460502).
+- References by index, such as the `BorderId` of a cell format, were compared with the number of all elements in the part, so many that were out of range weren't reported. They now report `Sem_MissingIndexedElement`. The fix is in `IndexReferenceConstraint`. Commit: [`a94c23c1`](https://github.com/Papyrine/OfficeOpenXml/commit/a94c23c12f5481a46d31cd3f0b42ae187c460502).
+- Four of those rules, for the value metadata of cells and for cells in the revision log, counted the wrong elements. They are corrected in the generator, in `SchematronCorrections`. Commit: [`a94c23c1`](https://github.com/Papyrine/OfficeOpenXml/commit/a94c23c12f5481a46d31cd3f0b42ae187c460502).
+- Range checks and comparisons of attributes ignored numbers with a minus sign or an exponent, so a chart margin of -1 wasn't reported. The fix is in `SemanticConstraint`. Commit: [`a94c23c1`](https://github.com/Papyrine/OfficeOpenXml/commit/a94c23c12f5481a46d31cd3f0b42ae187c460502).
+- Two errors about the length of a value didn't say which attribute or element they were about. The fix is in `StringValidator`. Commit: [`a94c23c1`](https://github.com/Papyrine/OfficeOpenXml/commit/a94c23c12f5481a46d31cd3f0b42ae187c460502).
 
 Because of these, a document can get validation errors here that upstream doesn't report.
 
@@ -41,9 +42,10 @@ Because of these, a document can get validation errors here that upstream doesn'
 
 These are changed in the API that both have:
 
-- **Saving only writes the parts that were changed.** Upstream writes every part whose root element was loaded, even if it was only read. Parts that weren't changed now also keep their exact content. These are still always written: parts with an `IPartRootEventsFeature`, documents opened with markup compatibility processing, and strict documents. Calling `Save` on a root element always writes it too.
-- **Properties that get or set a child element**, such as `RunProperties.Bold` and `Cell.CellValue`, no longer allocate memory for each comparison with the children that the element can have. The fix is in `OpenXmlSchemaType`.
-- **Elements without attributes** no longer allocate memory for them when they are written, or when `HasAttributes` or `GetAttributes` is called. The fix is in `OpenXmlElement`.
+- **Saving only writes the parts that were changed.** Upstream writes every part whose root element was loaded, even if it was only read. Parts that weren't changed now also keep their exact content. These are still always written: parts with an `IPartRootEventsFeature`, documents opened with markup compatibility processing, and strict documents. Calling `Save` on a root element always writes it too. Commit: [`6132276a`](https://github.com/Papyrine/OfficeOpenXml/commit/6132276a96ca7e5e17f1428cd358ed6d6dfd0281).
+- **Properties that get or set a child element**, such as `RunProperties.Bold` and `Cell.CellValue`, no longer allocate memory for each comparison with the children that the element can have. The fix is in `OpenXmlSchemaType`. Commit: [`d9b2f3e2`](https://github.com/Papyrine/OfficeOpenXml/commit/d9b2f3e2ced986e00df25b7d9da9017f3c7efc4e).
+- **Elements without attributes** no longer allocate memory for them when they are written, or when `HasAttributes` or `GetAttributes` is called. The fix is in `OpenXmlElement`. Commit: [`d9b2f3e2`](https://github.com/Papyrine/OfficeOpenXml/commit/d9b2f3e2ced986e00df25b7d9da9017f3c7efc4e).
+- **The source generator** reads its data files with less copying, and looks up and parses each validation rule once. This only makes building this repository faster, not apps that use the package. Commit: [`302ae0aa`](https://github.com/Papyrine/OfficeOpenXml/commit/302ae0aa0be369c852425c5cfa88b7adcc4164f3).
 
 To notice changes, string and list attribute values are 8 bytes larger in memory. Elements and the other values are the same size.
 

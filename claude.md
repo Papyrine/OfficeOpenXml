@@ -15,9 +15,11 @@ Two APIs come from the OpenXmlKit library, not from upstream. Read their design 
 
 ## Differences from upstream
 
-[docs/Differences.md](docs/Differences.md) tracks how this fork differs from Open-XML-SDK: performance, namespaces, added and removed APIs, supported frameworks and assembly sizes.
+[docs/Differences.md](docs/Differences.md) tracks how this fork differs from Open-XML-SDK: bug fixes, performance, namespaces, added and removed APIs, supported frameworks and assembly sizes.
 
 Update it in the same change whenever any of those change, and after merging from upstream. Performance and size entries need measured numbers for both sides, built with the same settings.
+
+Every bug fix and performance improvement listed there ends with links to the commits that made it. A commit can't contain its own hash, so add the link in a separate commit right after. Once a hash is in there, don't amend, squash or rebase that commit, because the hash would change.
 
 ## Git
 
