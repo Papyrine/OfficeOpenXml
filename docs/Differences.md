@@ -39,7 +39,41 @@ Because of these, a document can get validation errors here that upstream doesn'
 
 ## Performance
 
-No difference expected in the API that both have, and not benchmarked. Dropping frameworks only removed code that net10.0 and .NET Framework 4.7.2 apps never ran, combining the assemblies only moved code, and the code style changes don't change what the code does. Two things make the compiled net472 code slightly different:
+**Most common uses take the same time and memory as with upstream's package. Writing a large worksheet with `OpenXmlWriter` and validating a document were 8% slower here, and the writer allocated 4% more memory.**
+
+| | Upstream | This fork | Time ratio | Upstream allocated | This fork allocated |
+|---|--:|--:|--:|--:|--:|
+| **Word** | | | | | |
+| Create a document | 0.55 ms | 0.51 ms | 0.93 | 0.49 MB | 0.49 MB |
+| Read the text | 8.39 ms | 8.64 ms | 1.03 | 3.93 MB | 3.93 MB |
+| Replace text and save | 10.45 ms | 10.50 ms | 1.00 | 5.25 MB | 5.25 MB |
+| Validate | 27.06 ms | 29.12 ms | **1.08** | 17.42 MB | 17.47 MB |
+| **Excel** | | | | | |
+| Create, 10,000 cells | 13.07 ms | 13.12 ms | 1.00 | 8.59 MB | 8.59 MB |
+| Create with `OpenXmlWriter`, 100,000 cells | 102.77 ms | 111.07 ms | **1.08** | 83.89 MB | **87.25 MB** |
+| Read the cells | 96.09 ms | 96.97 ms | 1.01 | 33.78 MB | 33.78 MB |
+| Read the cells with `OpenXmlReader` | 49.50 ms | 50.05 ms | 1.01 | 33.32 MB | 33.32 MB |
+| Update a cell and save | 91.75 ms | 90.89 ms | 0.99 | 32.78 MB | 32.78 MB |
+| **PowerPoint** | | | | | |
+| Read the text | 3.48 ms | 3.49 ms | 1.00 | 2.81 MB | 2.81 MB |
+| Replace text and save | 3.66 ms | 3.83 ms | 1.05 | 6.02 MB | 6.02 MB |
+| Add a slide and save | 1.98 ms | 2.06 ms | 1.04 | 5.35 MB | 5.35 MB |
+| **First use in a new process** | | | | | |
+| Create a Word document | 93.46 ms | 93.31 ms | 1.00 | 0.49 MB | 0.49 MB |
+| Read the text of a Word document | 241.84 ms | 234.92 ms | 0.97 | 3.93 MB | 3.96 MB |
+
+- **`OpenXmlWriter`**: most of the extra memory comes from [a change that upstream made after 3.5.1](https://github.com/dotnet/Open-XML-SDK/pull/2045), so its next release should have it too. `GetAttributes` now makes room for every attribute an element can have, instead of only those it has. For a row that is 13, which takes 288 bytes more.
+- **Validating**: the cause isn't known. It was slower in all three processes.
+- **First use**: reading was faster in 17 of the 20 processes than upstream's median.
+- The other differences are no larger than those between processes that run the same library.
+
+Measured on 2026-12-25 with commit `7ee4f14f`, against `DocumentFormat.OpenXml` 3.5.1 from NuGet. That is upstream's latest release, and doesn't have the 40 later commits that are in this fork. Both used their net10.0 build on .NET 11.0.1, on Windows 11 with an AMD Ryzen 9 5900X. The times are averages over three processes for each library, or 20 for first use. To measure again:
+
+```bash
+dotnet run --project src/OfficeOpenXml.Benchmarks -c Release -- --filter "*Scenarios*"
+```
+
+The net472 build wasn't measured. Two things make its compiled code slightly different from upstream's:
 
 - Upstream compiles .NET Framework with `peverify-compat`, which makes the compiler copy some structs held in read-only fields before using them. This fork doesn't.
 - Upstream has its own versions of newer .NET APIs for .NET Framework. This fork uses the ones from [Polyfill](https://github.com/SimonCropp/Polyfill).
