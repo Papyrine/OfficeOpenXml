@@ -1,30 +1,19 @@
-﻿// Copyright (c) Microsoft. All rights reserved.
+// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
+
 using OfficeOpenXml;
 using OfficeOpenXml.Packaging;
 using OfficeOpenXml.Presentation;
+using Timing = OfficeOpenXml.Presentation.Timing;
 
-class Program
+namespace Samples;
+
+/// <summary>
+/// Adds an animated 3D model to the first slide of a presentation. It needs the model as a .glb file, and a .png of it
+/// for versions of PowerPoint that can't show the model.
+/// </summary>
+public static class AnimatedModel3DSample
 {
-    static void Main(string[] args)
-    {
-        if (args.Length < 3)
-        {
-            Common.ExampleUtilities.ShowHelp(
-           [
-                "AnimatedModel3DExample: ",
-                "Usage: AnimatedModel3DExample <OOXML> <png> <glb>",
-                "Where <OOXML> is the file to add the animated model 3d to",
-                "and <png> is the .png file with the image for the Animated Model 3D",
-                "Where <glb> is the .glb file for the animated model 3d",
-           ]);
-        }
-        else if (Common.ExampleUtilities.CheckIfFilesExist(args))
-        {
-            InsertAnimatedModel3D(args[0], args[1], args[2]);
-        }
-    }
-
     public static void InsertAnimatedModel3D(string pptxPath, string pngPath, string glbPath)
     {
         if (pptxPath == null)

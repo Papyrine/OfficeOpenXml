@@ -61,7 +61,7 @@ dotnet run --project src/OfficeOpenXml.Benchmarks -c Release -- --filter "*Scena
 
 - [ProjectDefaults](https://github.com/SimonCropp/ProjectDefaults) supplies the language version, nullable and implicit usings, signing (`src/key.snk`), the package icon (`src/icon.png`) and readme (`src/nuget.md`), and most package metadata. Don't repeat those settings in the props or project files.
 - It also overwrites the root `.editorconfig` on each build, so put local rules in `src/OfficeOpenXml/.editorconfig`.
-- The code in `readme.md` and `docs/` is copied by MarkdownSnippets from the regions in `src/OfficeOpenXml.Tests`, when the tests project builds. They are in `Snippets`, `Word/WordSamples.cs` and `Streaming`. Edit the code there. `src/nuget.md` has plain code blocks, because nuget.org doesn't render the HTML that MarkdownSnippets adds.
+- The code in `readme.md` and `docs/` is copied by MarkdownSnippets from the regions in `src/OfficeOpenXml.Tests`, when the tests project builds. They are in `Snippets`, `Samples`, `Word/WordSamples.cs` and `Streaming`. Edit the code there. `src/nuget.md` has plain code blocks, because nuget.org doesn't render the HTML that MarkdownSnippets adds.
 
 ## Architecture
 
@@ -122,4 +122,4 @@ Opening a document runs a middleware-style pipeline of `Use(...)` steps that set
 - Build tests Release on Windows (net472 and net10.0) and Ubuntu (net10.0), plus one Debug job on Windows because the library's assertions only run in Debug. The Ubuntu job also checks `src/generated/`, and the Windows Release job uploads the package. TUnit writes the test results to the summary of each run, and snapshots that don't match are uploaded.
 - Benchmarks only run when started by hand: `gh workflow run benchmarks.yml`.
 - Pushes that only touch `docs/` or markdown files only start `on-push-do-docs.yml`, which commits any snippet changes to the branch.
-- The AOT workflow sets `SamplesPublishAot`, not `PublishAot`, because the netstandard2.0 generator projects can't be AOT compiled.
+- The AOT workflow publishes `src/OfficeOpenXml.AotSamples`, which compiles the files in `src/OfficeOpenXml.Tests/Samples`. Only code that its `Program.cs` calls is checked, so add new samples there. It only uses AOT in Release. The workflow sets `SamplesPublishAot`, not `PublishAot`, because the netstandard2.0 generator projects can't be AOT compiled.

@@ -12,23 +12,9 @@
     <File Path="../nuget.config" />
     <File Path="../readme.md" />
   </Folder>
-  <Folder Name="/samples/">
-    <File Path="../samples/Directory.Build.props" />
-    <File Path="../samples/Directory.Build.targets" />
-    <Project Path="../samples/DocumentTaskExample/DocumentTaskSample.csproj" />
-    <Project Path="../samples/IsolatedStorageExceptionWorkaround/IsolatedStorageExceptionWorkaround.csproj" />
-    <Project Path="../samples/Linq/SvgExample/SvgExampleLinq.csproj" />
-    <Project Path="../samples/NamedSheetView/AddNamedSheetView.csproj" />
-    <Project Path="../samples/RichData/RichData.csproj" />
-    <Project Path="../samples/SunburstChartExample/SunburstChartExample.csproj" />
-    <Project Path="../samples/SVGExample/SVGExample.csproj" />
-    <Project Path="../samples/ThreadedCommentExample/ThreadedCommentExample.csproj" />
-  </Folder>
-  <Folder Name="/samples/Linq/">
-    <Project Path="../samples/AnimatedModel3DExample/AddAnimatedModel3D.csproj" />
-  </Folder>
   <Folder Name="/src/">
     <Project Path="OfficeOpenXml/OfficeOpenXml.csproj" />
+    <Project Path="OfficeOpenXml.AotSamples/OfficeOpenXml.AotSamples.csproj" />
     <Project Path="OfficeOpenXml.Benchmarks/OfficeOpenXml.Benchmarks.csproj" />
     <Project Path="OfficeOpenXml.Generator/OfficeOpenXml.Generator.csproj" />
     <Project Path="OfficeOpenXml.Generator.Models/OfficeOpenXml.Generator.Models.csproj" />

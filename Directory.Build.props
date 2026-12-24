@@ -1,8 +1,6 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Project>
   <PropertyGroup>
-    <!-- ProjectDefaults uses this to find key.snk, icon.png and nuget.md, and writes .editorconfig one level above it. Its own default is wrong for samples, which aren't next to the solution. -->
-    <SolutionDir Condition=" '$(SolutionDir)' == '' Or '$(SolutionDir)' == '*Undefined*' ">$(MSBuildThisFileDirectory)src/</SolutionDir>
     <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
   </PropertyGroup>
 
@@ -50,7 +48,6 @@
     <ProductTargetFrameworks>net10.0;net472</ProductTargetFrameworks>
     <TestTargetFrameworks>net10.0</TestTargetFrameworks>
     <TestTargetFrameworks Condition=" '$(OS)' == 'Windows_NT' ">$(TestTargetFrameworks);net472</TestTargetFrameworks>
-    <SamplesFrameworks>$(TestTargetFrameworks)</SamplesFrameworks>
   </PropertyGroup>
 
   <PropertyGroup>

@@ -1,4 +1,4 @@
-﻿// Copyright (c) Microsoft. All rights reserved.
+// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
 using OfficeOpenXml;
@@ -9,17 +9,17 @@ using C = OfficeOpenXml.Drawing.Charts;
 using C16 = OfficeOpenXml.Office2016.Drawing.ChartDrawing;
 using Cs = OfficeOpenXml.Office2013.Drawing.ChartStyle;
 using P14 = OfficeOpenXml.Office2010.PowerPoint;
+using StringValue = OfficeOpenXml.StringValue;
 
-#pragma warning disable CA1303 // Do not pass literals as localized parameters
+namespace Samples;
 
-class Program
+/// <summary>
+/// Creates a presentation with a sunburst chart, which is one of the chart types that Office 2016 added.
+/// The chart is made in GenerateExtendedChartPart1Content. Many of the types in C16 have the same names as
+/// the older ones in C, but differ in the details.
+/// </summary>
+public static class SunburstChartSample
 {
-    static void Main(string[] args)
-    {
-        var filepath = @"./sunburst_presentation.pptx";
-        CreatePresentation(filepath);
-    }
-
     public static void CreatePresentation(string filepath)
     {
         // Create a presentation at a specified file path. The presentation document type is pptx, by default.

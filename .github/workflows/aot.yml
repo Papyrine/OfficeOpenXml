@@ -40,14 +40,8 @@ jobs:
         with:
           global-json-file: global.json
 
-      - name: SunburstChartExample
-        run: dotnet publish samples/SunburstChartExample/ -f net10.0 /p:SummaryOutDir=$GITHUB_WORKSPACE/summary
-
-      - name: LinqSvgExample
-        run: dotnet publish samples/Linq/SvgExample -f net10.0 /p:SummaryOutDir=$GITHUB_WORKSPACE/summary
-
-      - name: ThreadedCommentExample
-        run: dotnet publish samples/ThreadedCommentExample/ -f net10.0 /p:SummaryOutDir=$GITHUB_WORKSPACE/summary
+      - name: Publish
+        run: dotnet publish src/OfficeOpenXml.AotSamples /p:SummaryOutDir=$GITHUB_WORKSPACE/summary
 
       - name: Write summary
         run: cat $GITHUB_WORKSPACE/summary/*.summary.md >> $GITHUB_STEP_SUMMARY

@@ -1,0 +1,153 @@
+// Copyright (c) Microsoft. All rights reserved.
+// Licensed under the MIT license. See LICENSE file in the project root for full license information.
+
+#nullable enable
+
+using OfficeOpenXml;
+using OfficeOpenXml.Office2016.Drawing;
+using OfficeOpenXml.Office2019.Drawing.SVG;
+using OfficeOpenXml.Packaging;
+using Drawing = OfficeOpenXml.Drawing;
+using Presentation = OfficeOpenXml.Presentation;
+
+namespace Samples;
+
+/// <summary>
+/// Does the same as <see cref="SvgLinqToXmlSample"/>, with the strongly typed classes.
+/// </summary>
+public static class SvgStronglyTypedSample
+{
+    public static void AddSvg(Stream stream, string svgPath, double percentageOfCy)
+    {
+        using var presentationDocument = PresentationDocument.Open(stream, true);
+        var presentationPart = presentationDocument.PresentationPart ??
+                                            throw new InvalidOperationException("PresentationDocument is invalid.");
+
+        if (presentationPart.Presentation is null)
+        {
+            throw new ArgumentNullException("Presentation root element is missing!");
+        }
+
+        // Get relationship ID of first slide.
+        var sldRelId = presentationPart
+            .Presentation
+            .SlideIdList?
+            .Elements<Presentation.SlideId>()
+            .Select(slideId => (string)slideId.RelationshipId!)
+            .FirstOrDefault() ?? throw new InvalidOperationException("Presentation has no slides.");
+
+        // Get first slide's part.
+        var slidePart = (SlidePart)presentationPart.GetPartById(sldRelId);
+
+        // Determine unique relationship IDs for new image parts.
+        var partsCount = slidePart.Parts.Count();
+        var pngRelId = $"rId{++partsCount}";
+        var svgRelId = $"rId{++partsCount}";
+
+        // Add new image part with PNG image to slide part.
+        using var pngStream = SvgTools.ReadSvgAsPng(svgPath);
+        SvgTools.AddImagePart(slidePart, ImagePartType.Png, pngRelId, pngStream);
+
+        // Add new image part with SVG image to slide part.
+        using Stream svgStream = File.Open(svgPath, FileMode.Open, FileAccess.Read);
+        SvgTools.AddImagePart(slidePart, ImagePartType.Svg, svgRelId, svgStream);
+
+        // Create markup.
+        var picture =
+            new Presentation.Picture(
+                new Presentation.NonVisualPictureProperties(
+                    new Presentation.NonVisualDrawingProperties(
+                        new Drawing.NonVisualDrawingPropertiesExtensionList(
+                            new Drawing.Extension(
+                                new CreationId
+                                {
+                                    Id = SvgTools.GetNewGuidString(),
+                                }.WithNamespaceDeclaration("a16", "http://schemas.microsoft.com/office/drawing/2014/main"))
+                            {
+                                Uri = "{FF2B5EF4-FFF2-40B4-BE49-F238E27FC236}",
+                            }))
+                    {
+                        Id = (uint)++partsCount,
+                        Name = "Picture 1",
+                    },
+                    new Presentation.NonVisualPictureDrawingProperties(
+                        new Drawing.PictureLocks
+                        {
+                            NoChangeAspect = true,
+                        }),
+                    new Presentation.ApplicationNonVisualDrawingProperties()),
+                new Presentation.BlipFill(
+                    new Drawing.Blip(
+                        new Drawing.BlipExtensionList(
+                            new Drawing.Extension(
+                                new SVGBlip
+                                {
+                                    Embed = svgRelId,
+                                })
+                            {
+                                Uri = "{96DAC541-7B7A-43D3-8B79-37D633B846F1}",
+                            }))
+                    {
+                        Embed = pngRelId,
+                    },
+                    new Drawing.Stretch(
+                        new Drawing.FillRectangle())),
+                GetShapeProperties(presentationPart, percentageOfCy));
+
+        if (slidePart.Slide is null)
+        {
+            throw new ArgumentNullException("Slide root element is missing!");
+        }
+
+        var shapeTree = slidePart
+            .Slide
+            .CommonSlideData?
+            .ShapeTree ?? throw new InvalidOperationException();
+
+        shapeTree.AppendChild(picture);
+    }
+
+    public static TOpenXmlElement WithNamespaceDeclaration<TOpenXmlElement>(
+        this TOpenXmlElement element,
+        string prefix,
+        string uri)
+        where TOpenXmlElement : OpenXmlElement
+    {
+        element.AddNamespaceDeclaration(prefix, uri);
+        return element;
+    }
+
+    static Presentation.ShapeProperties GetShapeProperties(PresentationPart part, double percentageOfCy)
+    {
+        if (part.Presentation is null)
+        {
+            throw new ArgumentNullException("Presentation root element is missing!");
+        }
+
+        var slideSize = part.Presentation.SlideSize!;
+        var slideCx = (int)slideSize.Cx!;
+        var slideCy = (int)slideSize.Cy!;
+
+        var extentSize = (long)(slideCy * percentageOfCy);
+        var offsetX = (slideCx / 2) - (extentSize / 2);
+        var offsetY = (slideCy / 2) - (extentSize / 2);
+
+        return new Presentation.ShapeProperties(
+            new Drawing.Transform2D(
+                new Drawing.Offset
+                {
+                    X = offsetX,
+                    Y = offsetY,
+                },
+                new Drawing.Extents
+                {
+                    Cx = extentSize,
+                    Cy = extentSize,
+                }),
+            new Drawing.PresetGeometry(
+                new Drawing.AdjustValueList())
+            {
+                Preset = Drawing.ShapeTypeValues.Rectangle,
+            });
+    }
+}

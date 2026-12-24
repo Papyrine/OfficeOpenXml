@@ -1,4 +1,4 @@
-﻿// Copyright (c) Microsoft. All rights reserved.
+// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
 #nullable enable
@@ -6,34 +6,10 @@ using OfficeOpenXml;
 using OfficeOpenXml.Packaging;
 using OfficeOpenXml.Spreadsheet;
 
-namespace Common;
+namespace Samples;
 
-public class ExampleUtilities
+static class ExampleUtilities
 {
-    public static void ShowHelp(string[] helpMessages)
-    {
-        foreach (var message in helpMessages)
-        {
-            Console.WriteLine(message);
-        }
-    }
-
-    public static bool CheckIfFilesExist(string[] files)
-    {
-        var exist = true;
-
-        foreach (var file in files)
-        {
-            if (!File.Exists(file))
-            {
-                Console.Error.WriteLine($"file not found: {file}");
-                exist = false;
-            }
-        }
-
-        return exist;
-    }
-
     public static SpreadsheetDocument? CreateSpreadsheetWorkbook(string filepath, string sheetName)
     {
         // Create a spreadsheet document by supplying the filepath.
@@ -64,18 +40,6 @@ public class ExampleUtilities
         workbookpart.Workbook.Save();
 
         return spreadsheetDocument;
-    }
-
-    public static bool FileCheck(string filepath)
-    {
-        if (!File.Exists(filepath))
-        {
-            Console.WriteLine(string.Concat("File ", filepath, " does not exist."));
-            return false;
-        }
-
-        Console.WriteLine(string.Concat("File ", filepath, " exists."));
-        return true;
     }
 
     public static void InsertText(SpreadsheetDocument sd, string sheetName, string text, string column, uint row)

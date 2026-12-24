@@ -13,6 +13,7 @@
     <PackageReference Include="ObjectLayoutInspector" />
     <PackageReference Include="Polyfill" PrivateAssets="all" />
     <PackageReference Include="ProjectDefaults" PrivateAssets="all" />
+    <PackageReference Include="Svg" />
     <PackageReference Include="TUnit" />
     <PackageReference Include="Verify.TUnit" />
     <ProjectReference Include="..\OfficeOpenXml\OfficeOpenXml.csproj" />

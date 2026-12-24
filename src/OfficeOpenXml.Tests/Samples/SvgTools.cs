@@ -1,13 +1,15 @@
-﻿// Copyright (c) Microsoft. All rights reserved.
+// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
+
+#nullable enable
 
 using System.Drawing.Imaging;
 using OfficeOpenXml.Packaging;
 using Svg;
 
-namespace SvgExample;
+namespace Samples;
 
-public static class GeneralTools
+static class SvgTools
 {
     public static Stream ReadSvgAsPng(string svgPath)
     {

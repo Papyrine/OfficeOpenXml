@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Checks that the library works with native AOT, by publishing the samples from the tests project -->
+  <PropertyGroup>
+    <TargetFramework>$(LatestTargetFramework)</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <Nullable>disable</Nullable>
+    <PublishAot Condition=" '$(SamplesPublishAot)' == 'true' And '$(Configuration)' == 'Release' ">true</PublishAot>
+    <!-- AOT and trim warnings from the Svg package and its dependencies. Ours use other codes, so they still fail the publish. -->
+    <WarningsNotAsErrors>$(WarningsNotAsErrors);IL2104;IL3053</WarningsNotAsErrors>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="..\OfficeOpenXml.Tests\Samples\*.cs" Exclude="..\OfficeOpenXml.Tests\Samples\SampleTests.cs" LinkBase="Samples" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="ProjectDefaults" PrivateAssets="all" />
+    <PackageReference Include="Svg" />
+    <ProjectReference Include="..\OfficeOpenXml\OfficeOpenXml.csproj" />
+  </ItemGroup>
+
+  <Import Condition=" '$(PublishAot)' == 'true' " Project="Summary.targets" />
+
+</Project>

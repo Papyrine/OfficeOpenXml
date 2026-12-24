@@ -8,9 +8,9 @@ using OfficeOpenXml.Presentation;
 using D = OfficeOpenXml.Drawing;
 using P = OfficeOpenXml.Presentation;
 
-namespace Common;
+namespace Samples;
 
-public class PowerPointUtils
+public static class PowerPointUtils
 {
     /// <summary>
     /// Creates a new presentation document.

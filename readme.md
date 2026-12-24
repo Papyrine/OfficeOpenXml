@@ -128,7 +128,7 @@ foreach (var text in xml.Descendants(W.t))
 <sup><a href='/src/OfficeOpenXml.Tests/Snippets/ReadmeSnippets.cs#L87-L96' title='Snippet source file'>snippet source</a> | <a href='#snippet-QueryDocument' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
-For more, see the [samples](samples).
+For more, see the [samples](docs/Samples.md).
 
 
 ## Moving from OpenXmlKit
@@ -155,6 +155,7 @@ Check these first:
 * [Microsoft's Open XML SDK documentation](https://learn.microsoft.com/en-us/office/open-xml/open-xml-sdk) also applies to this fork, apart from the package names and namespaces. It has how-to guides for [Word](https://learn.microsoft.com/en-us/office/open-xml/word/overview), [Excel](https://learn.microsoft.com/en-us/office/open-xml/spreadsheet/overview) and [PowerPoint](https://learn.microsoft.com/en-us/office/open-xml/presentation/overview).
 * [Word documents](docs/Word.md) covers building and reading with `OfficeOpenXml.Word`.
 * [Streaming](docs/Streaming.md) covers writing files with `OfficeOpenXml.Streaming`.
+* [Samples](docs/Samples.md) has threaded comments, SVG images, document tasks and more.
 * [Features](docs/Features.md) explains how to extend documents and parts with custom behavior.
 * [Diagnostics](docs/Diagnostics.md) lists the warnings for experimental APIs.
 
@@ -162,7 +163,7 @@ Check these first:
 ## Known issues
 
 * On .NET, parts are held in memory uncompressed while a document is open for editing, so large documents can use a lot of memory. This is a [.NET limitation](https://github.com/dotnet/runtime/issues/1544).
-* On .NET Framework, editing a large document can throw an `IsolatedStorageException` when the code runs in an `AppDomain` without enough evidence, such as in some add-ins. There is a [sample with a workaround](samples/IsolatedStorageExceptionWorkaround).
+* On .NET Framework, editing a large document can throw an `IsolatedStorageException` when the code runs in an `AppDomain` without enough evidence, such as in some add-ins. There is a [workaround](docs/IsolatedStorage.md).
 
 
 ## Building
