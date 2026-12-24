@@ -9,7 +9,7 @@ namespace OfficeOpenXml.Generator.Generators.Parts;
 
 public static class PartWriter
 {
-    static readonly HashSet<string> ParameterlessTypes =
+    static readonly HashSet<string> parameterlessTypes =
     [
         "CustomXmlPart",
         "CustomPropertyPart",
@@ -644,7 +644,7 @@ public static class PartWriter
                 writer.WriteLine("var " + ContentTypeParameterName + " = " + $"{p.Name}TypeInfo.GetContentType({PartTypeParameterName});");
 
                 writer.Write("var " + PartExtensionLocalVariable + " = " + $"{p.Name}TypeInfo.GetTargetExtension(");
-                if (!ParameterlessTypes.Contains(p.Name))
+                if (!parameterlessTypes.Contains(p.Name))
                 {
                     writer.Write(PartTypeParameterName);
                 }

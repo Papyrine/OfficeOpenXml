@@ -10,7 +10,7 @@ namespace OfficeOpenXml.Tests.Validation;
 /// </summary>
 public class PackageStructureTests
 {
-    const string Relationships = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/";
+    const string relationships = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/";
 
     static readonly Uri document = new("/word/document.xml", UriKind.Relative);
 
@@ -24,9 +24,9 @@ public class PackageStructureTests
                     writer.Write("<w:styles xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"/>");
                 }
 
-                _.GetPart(document).CreateRelationship(part.Uri, TargetMode.Internal, $"{Relationships}styles");
+                _.GetPart(document).CreateRelationship(part.Uri, TargetMode.Internal, $"{relationships}styles");
             }))
-            .IsEquivalentTo([$"Pkg_OnlyOnePartAllowed: The package/part 'MainDocumentPart{{/word/document.xml}}' can only have one instance of relationship that targets part '{Relationships}styles'."]);
+            .IsEquivalentTo([$"Pkg_OnlyOnePartAllowed: The package/part 'MainDocumentPart{{/word/document.xml}}' can only have one instance of relationship that targets part '{relationships}styles'."]);
 
     [Test]
     public async Task RequiredPart()
@@ -40,7 +40,7 @@ public class PackageStructureTests
         using (var document = PresentationDocument.Open(stream, false))
         {
             await Assert.That(Validate(document))
-                .Contains($"Pkg_RequiredPartDoNotExist: A required part '{Relationships}slideMaster' is missing.");
+                .Contains($"Pkg_RequiredPartDoNotExist: A required part '{relationships}slideMaster' is missing.");
         }
     }
 
@@ -49,7 +49,7 @@ public class PackageStructureTests
         await Assert.That(Validate(_ =>
             {
                 var video = _.CreatePart(new("/media/video.mp4", UriKind.Relative), "video/mp4");
-                _.GetPart(new("/word/styles.xml", UriKind.Relative)).CreateRelationship(video.Uri, TargetMode.Internal, $"{Relationships}video");
+                _.GetPart(new("/word/styles.xml", UriKind.Relative)).CreateRelationship(video.Uri, TargetMode.Internal, $"{relationships}video");
             }))
             .IsEquivalentTo(["Pkg_DataPartReferenceIsNotAllowed: The package/part 'StyleDefinitionsPart{/word/styles.xml}' cannot have a relationship that targets part '/media/video.mp4'."]);
 

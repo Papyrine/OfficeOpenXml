@@ -8,9 +8,9 @@ namespace OfficeOpenXml;
 /// </summary>
 public class AlternateContentFallback : OpenXmlCompositeElement
 {
-    const string Name = "Fallback";
+    const string name = "Fallback";
 
-    internal static readonly OpenXmlQualifiedName ElementQName = new(AlternateContent.ElementQName.Namespace.Uri, Name);
+    internal static readonly OpenXmlQualifiedName ElementQName = new(AlternateContent.ElementQName.Namespace.Uri, name);
     internal static readonly OpenXmlSchemaType ElementType = new(ElementQName, default);
 
     /// <summary>
@@ -58,7 +58,7 @@ public class AlternateContentFallback : OpenXmlCompositeElement
     /// <summary>
     /// Gets a value that represents the tag name of the AlternateContentFallback element.
     /// </summary>
-    public static string TagName => Name;
+    public static string TagName => name;
 
     internal override OpenXmlElement? ElementFactory(in OpenXmlQualifiedName qname)
     {

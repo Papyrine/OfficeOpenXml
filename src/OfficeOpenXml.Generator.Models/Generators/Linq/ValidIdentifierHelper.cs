@@ -3,7 +3,7 @@
 
 class ValidIdentifierHelper
 {
-    static readonly HashSet<string> Keywords =
+    static readonly HashSet<string> keywords =
     [
         "as",
         "do",
@@ -121,6 +121,6 @@ class ValidIdentifierHelper
 
     internal static bool IsKeyword(string value)
     {
-        return Keywords.Contains(value);
+        return keywords.Contains(value);
     }
 }

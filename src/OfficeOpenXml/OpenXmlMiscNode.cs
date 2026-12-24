@@ -12,12 +12,12 @@ namespace OfficeOpenXml;
 /// </summary>
 public class OpenXmlMiscNode : OpenXmlElement
 {
-    const string StrCDataSectionName = "#cdata-section";
-    const string StrCommentName = "#comment";
-    const string StrTextName = "#text";
-    const string StrNonSignificantWhitespaceName = "#whitespace";
-    const string StrSignificantWhitespaceName = "#significant-whitespace";
-    const string StrXmlDeclaration = "xml-declaration";
+    const string strCDataSectionName = "#cdata-section";
+    const string strCommentName = "#comment";
+    const string strTextName = "#text";
+    const string strNonSignificantWhitespaceName = "#whitespace";
+    const string strSignificantWhitespaceName = "#significant-whitespace";
+    const string strXmlDeclaration = "xml-declaration";
 
     static readonly char[] charactersToEscape = ['&', '<', '>', '\r'];
 
@@ -104,11 +104,11 @@ public class OpenXmlMiscNode : OpenXmlElement
             switch (XmlNodeType)
             {
                 case XmlNodeType.CDATA:
-                    localName = StrCDataSectionName;
+                    localName = strCDataSectionName;
                     break;
 
                 case XmlNodeType.Comment:
-                    localName = StrCommentName;
+                    localName = strCommentName;
                     break;
 
                 case XmlNodeType.ProcessingInstruction:
@@ -129,19 +129,19 @@ public class OpenXmlMiscNode : OpenXmlElement
                     break;
 
                 case XmlNodeType.Text:
-                    localName = StrTextName;
+                    localName = strTextName;
                     break;
 
                 case XmlNodeType.Whitespace:
-                    localName = StrNonSignificantWhitespaceName;
+                    localName = strNonSignificantWhitespaceName;
                     break;
 
                 case XmlNodeType.SignificantWhitespace:
-                    localName = StrSignificantWhitespaceName;
+                    localName = strSignificantWhitespaceName;
                     break;
 
                 case XmlNodeType.XmlDeclaration:
-                    localName = StrXmlDeclaration;
+                    localName = strXmlDeclaration;
                     break;
 
                 case XmlNodeType.Element:

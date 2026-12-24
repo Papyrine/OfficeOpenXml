@@ -19,7 +19,7 @@ public partial class WordprocessingDocument : OpenXmlPackage
     {
     }
 
-    static readonly IPackageBuilder<WordprocessingDocument> DefaultBuilder = new Builder().UseDefaultBehaviorAndLockBuilder();
+    static readonly IPackageBuilder<WordprocessingDocument> defaultBuilder = new Builder().UseDefaultBehaviorAndLockBuilder();
 
     /// <summary>
     /// Creates a default builder for <see cref="WordprocessingDocument"/>
@@ -35,14 +35,14 @@ public partial class WordprocessingDocument : OpenXmlPackage
     /// <returns>A minimal builder.</returns>
     [Experimental(ExperimentalApis.PackageBuilder, UrlFormat = ExperimentalApis.UrlFormat)]
     [Obsolete(ExperimentalApis.Message, DiagnosticId = ExperimentalApis.PackageBuilder, UrlFormat = ExperimentalApis.UrlFormat)]
-    internal static IPackageBuilder<WordprocessingDocument> CreateDefaultBuilder() => DefaultBuilder.Clone();
+    internal static IPackageBuilder<WordprocessingDocument> CreateDefaultBuilder() => defaultBuilder.Clone();
 
     /// <summary>
     /// Gets the default factory for <see cref="WordprocessingDocument"/>.
     /// </summary>
     [Experimental(ExperimentalApis.PackageBuilder, UrlFormat = ExperimentalApis.UrlFormat)]
     [Obsolete(ExperimentalApis.Message, DiagnosticId = ExperimentalApis.PackageBuilder, UrlFormat = ExperimentalApis.UrlFormat)]
-    internal static IPackageFactory<WordprocessingDocument> DefaultFactory { get; } = DefaultBuilder.Build();
+    internal static IPackageFactory<WordprocessingDocument> DefaultFactory { get; } = defaultBuilder.Build();
 
     sealed class Builder : OpenXmlPackageBuilder<WordprocessingDocument>
     {
@@ -195,7 +195,7 @@ public partial class WordprocessingDocument : OpenXmlPackage
     {
         ArgumentNullException.ThrowIfNull(path);
 
-        var factory = DefaultBuilder
+        var factory = defaultBuilder
             .Build()
             .WithTemplate(path, WordprocessingDocumentType.Document);
 

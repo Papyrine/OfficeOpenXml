@@ -9,7 +9,7 @@ using OfficeOpenXml.Features;
 [DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.Interfaces)]
 abstract class FeatureCollectionBase : IFeatureCollection
 {
-    static readonly HashSet<Type> Ignored =
+    static readonly HashSet<Type> ignored =
     [
         typeof(IFeatureCollection),
         typeof(IEnumerable),
@@ -36,7 +36,7 @@ abstract class FeatureCollectionBase : IFeatureCollection
                 return known;
             }
 
-            if (!Ignored.Contains(key) && key.IsAssignableFrom(GetType()))
+            if (!ignored.Contains(key) && key.IsAssignableFrom(GetType()))
             {
                 return this;
             }
@@ -73,7 +73,7 @@ abstract class FeatureCollectionBase : IFeatureCollection
 
             foreach (var @interface in GetType().GetInterfaces())
             {
-                if (!Ignored.Contains(@interface))
+                if (!ignored.Contains(@interface))
                 {
                     yield return @interface;
                 }

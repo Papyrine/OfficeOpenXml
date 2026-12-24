@@ -10,7 +10,7 @@ namespace OfficeOpenXml.Packaging.Tests;
 /// </summary>
 public class PartContainerTests
 {
-    const string ImageType = "image/png";
+    const string imageType = "image/png";
     static readonly Uri uri = new("http://localhost/");
 
     [Test]
@@ -22,8 +22,8 @@ public class PartContainerTests
             var main = document.MainDocumentPart!;
             var header = main.AddNewPart<HeaderPart>("header");
             header.Header = new(new Paragraph());
-            header.AddNewPart<ImagePart>(ImageType, "own");
-            var shared = header.AddNewPart<ImagePart>(ImageType, "shared");
+            header.AddNewPart<ImagePart>(imageType, "own");
+            var shared = header.AddNewPart<ImagePart>(imageType, "shared");
             main.AddPart(shared, "shared");
 
             await Assert.That(main.DeletePart(header)).IsTrue();
@@ -78,10 +78,10 @@ public class PartContainerTests
         var master = presentation.AddNewPart<SlideMasterPart>();
         var layout = master.AddNewPart<SlideLayoutPart>();
         layout.AddPart(master);
-        layout.AddNewPart<ImagePart>(ImageType, "layout");
+        layout.AddNewPart<ImagePart>(imageType, "layout");
         var slide = presentation.AddNewPart<SlidePart>();
         slide.AddPart(layout);
-        slide.AddNewPart<ImagePart>(ImageType, "slide");
+        slide.AddNewPart<ImagePart>(imageType, "slide");
 
         document.DeletePartsRecursivelyOfType<ImagePart>();
 
@@ -95,7 +95,7 @@ public class PartContainerTests
         using var document = CreateDocument(new MemoryStream());
         var main = document.MainDocumentPart!;
         var header = main.AddNewPart<HeaderPart>();
-        var image = header.AddNewPart<ImagePart>(ImageType, "image");
+        var image = header.AddNewPart<ImagePart>(imageType, "image");
         main.AddPart(image);
 
         await Assert.That(image.GetParentParts()).IsEquivalentTo(new OpenXmlPart[] { main, header });
@@ -120,12 +120,12 @@ public class PartContainerTests
 
         // The content type has to fit the part
         Assert.ThrowsExactly<ArgumentException>(() => main.AddNewPart<ImagePart>(string.Empty, null));
-        Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => main.AddNewPart<HeaderPart>(ImageType, null));
+        Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => main.AddNewPart<HeaderPart>(imageType, null));
 
         // The part has to be one that a document can have, and have again
         Assert.ThrowsExactly<OpenXmlPackageException>(() => main.AddNewPart<SlidePart>());
         Assert.ThrowsExactly<OpenXmlPackageException>(() => main.AddNewPart<StyleDefinitionsPart>());
-        Assert.ThrowsExactly<OpenXmlPackageException>(() => main.AddNewPart<ExtendedPart>(ImageType, null));
+        Assert.ThrowsExactly<OpenXmlPackageException>(() => main.AddNewPart<ExtendedPart>(imageType, null));
 
         await Assert.That(main.Parts.Count()).IsEqualTo(2);
     }

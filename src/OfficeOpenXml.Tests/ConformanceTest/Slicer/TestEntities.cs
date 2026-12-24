@@ -11,9 +11,9 @@ namespace OfficeOpenXml.Tests.Slicer;
 public class TestEntities
 {
     // Slicer names
-    const string Slicer1 = "Slicer_1";
-    const string Slicer2 = "Slicer_2";
-    const string Slicer3 = "Slicer_3";
+    const string slicer1 = "Slicer_1";
+    const string slicer2 = "Slicer_2";
+    const string slicer3 = "Slicer_3";
 
     /// <summary>
     /// Edit Slicer element
@@ -25,9 +25,9 @@ public class TestEntities
         using (var package = SpreadsheetDocument.Open(stream, true))
         {
             // Getting of SlicerCacheParts.
-            var slicerCachePart1 = GetSlicerCachePart(package.WorkbookPart, Slicer1);
-            var slicerCachePart2 = GetSlicerCachePart(package.WorkbookPart, Slicer2);
-            var slicerCachePart3 = GetSlicerCachePart(package.WorkbookPart, Slicer3);
+            var slicerCachePart1 = GetSlicerCachePart(package.WorkbookPart, slicer1);
+            var slicerCachePart2 = GetSlicerCachePart(package.WorkbookPart, slicer2);
+            var slicerCachePart3 = GetSlicerCachePart(package.WorkbookPart, slicer3);
 
             var tableSlicerCache1 = slicerCachePart1.RootElement.Descendants<X15.TableSlicerCache>().Single();
             var tableSlicerCache2 = slicerCachePart2.RootElement.Descendants<X15.TableSlicerCache>().Single();
@@ -132,9 +132,9 @@ public class TestEntities
         using (var package = SpreadsheetDocument.Open(stream, false))
         {
             // Getting of SlicerCacheParts.
-            var slicerCachePart1 = GetSlicerCachePart(package.WorkbookPart, Slicer1);
-            var slicerCachePart2 = GetSlicerCachePart(package.WorkbookPart, Slicer2);
-            var slicerCachePart3 = GetSlicerCachePart(package.WorkbookPart, Slicer3);
+            var slicerCachePart1 = GetSlicerCachePart(package.WorkbookPart, slicer1);
+            var slicerCachePart2 = GetSlicerCachePart(package.WorkbookPart, slicer2);
+            var slicerCachePart3 = GetSlicerCachePart(package.WorkbookPart, slicer3);
 
             var tableSlicerCache1 = slicerCachePart1.RootElement.Descendants<X15.TableSlicerCache>().Single();
             var tableSlicerCache2 = slicerCachePart2.RootElement.Descendants<X15.TableSlicerCache>().Single();

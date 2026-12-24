@@ -13,7 +13,7 @@ namespace OfficeOpenXml.Tests;
 public class MarkupCompatibilityTest : OpenXmlDomTestBase
 {
     #region Private Fields
-    static string xmlNS = "http://www.w3.org/XML/1998/namespace";
+    static string xmlNs = "http://www.w3.org/XML/1998/namespace";
 
     static string nsUnknown1 = "http://test.openxmlsdk.microsoft.com/unknownns1";
     static string prefixUnknown1 = "uns1";
@@ -1210,7 +1210,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
         const string e1Unknown1 = "e1uk1";
         const string nsUnknown1 = "http://test.openxmlsdk.microsoft.com/unknownns1";
         var unknownElement11 = new OpenXmlUnknownElement(prefixUnknown1, e1Unknown1, nsUnknown1);
-        var xmlSpace = new OpenXmlAttribute("xml", "space", xmlNS, "default");
+        var xmlSpace = new OpenXmlAttribute("xml", "space", xmlNs, "default");
 
         using (var stream = GetStream(TestDataStorage.V2FxTestFiles.Bvt.Complex2005_12rtm, true))
         {
@@ -1266,7 +1266,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
         const string e1Unknown1 = "e1uk1";
         const string nsUnknown1 = "http://test.openxmlsdk.microsoft.com/unknownns1";
         var unknownElement11 = new OpenXmlUnknownElement(prefixUnknown1, e1Unknown1, nsUnknown1);
-        var xmlLang = new OpenXmlAttribute("xml", "lang", xmlNS, "en-US");
+        var xmlLang = new OpenXmlAttribute("xml", "lang", xmlNs, "en-US");
 
         using (var stream = GetStream(TestDataStorage.V2FxTestFiles.Bvt.Complex2005_12rtm, true))
         {
@@ -1332,7 +1332,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
                     .PickFirst(d => d is OpenXmlCompositeElement && d.HasChildren && !d.ChildElements.Any(c => c is OpenXmlUnknownElement));
 
                 var unknownElement = new OpenXmlUnknownElement(prefixUnknown1, e1Unknown1, nsUnknown1);
-                var xmlLang = new OpenXmlAttribute("xml", "lang", xmlNS, "en-US");
+                var xmlLang = new OpenXmlAttribute("xml", "lang", xmlNs, "en-US");
 
                 var children = new List<OpenXmlElement>();
                 WrapChildrenWithElement(target, unknownElement, children);

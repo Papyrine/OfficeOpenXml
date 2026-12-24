@@ -11,12 +11,12 @@ namespace OfficeOpenXml.Linq.Tests;
 
 public class OpenXmlPartRootXElementExtensionsTests
 {
-    const string HelloWorld = "Hello World!";
+    const string helloWorld = "Hello World!";
 
-    static readonly XAttribute XmlnsW = new(XNamespace.Xmlns + "w", W.w);
+    static readonly XAttribute xmlnsW = new(XNamespace.Xmlns + "w", W.w);
 
     static XElement HelloWorldXElement =>
-        new(W.document, XmlnsW,
+        new(W.document, xmlnsW,
             new XElement(W.body,
                 new XElement(W.p,
                     new XElement(W.r,
@@ -26,9 +26,9 @@ public class OpenXmlPartRootXElementExtensionsTests
         new(new("1.0", "UTF-8", "yes"), HelloWorldXElement);
 
     static Document HelloWordDocument =>
-        new(new Body(new Paragraph(new Run(new Text(HelloWorld)))));
+        new(new Body(new Paragraph(new Run(new Text(helloWorld)))));
 
-    static readonly string HelloWorldXmlString =
+    static readonly string helloWorldXmlString =
         HelloWorldXElement.ToString(SaveOptions.DisableFormatting);
 
     [Test]
@@ -157,7 +157,7 @@ public class OpenXmlPartRootXElementExtensionsTests
 
         await Assert.That(part.IsRootXElementLoaded()).IsTrue();
 
-        var expectedRootXElement = new XElement(W.document, XmlnsW, new XElement(W.body));
+        var expectedRootXElement = new XElement(W.document, xmlnsW, new XElement(W.body));
         part.SetXElement(expectedRootXElement);
 
         // Act and Assert.
@@ -199,7 +199,7 @@ public class OpenXmlPartRootXElementExtensionsTests
 
         await Assert.That(part.IsRootXElementLoaded()).IsTrue();
 
-        var expectedRootXElement = new XElement(W.document, XmlnsW, new XElement(W.body));
+        var expectedRootXElement = new XElement(W.document, xmlnsW, new XElement(W.body));
         partXDocument.Root!.ReplaceWith(expectedRootXElement);
 
         // Act and Assert.
@@ -227,17 +227,17 @@ public class OpenXmlPartRootXElementExtensionsTests
         var rootXElement = partXDocument.Root;
 
         await Assert.That(rootXElement).IsNotNull();
-        await Assert.That(rootXElement!.ToString(SaveOptions.DisableFormatting)).IsEqualTo(HelloWorldXmlString);
+        await Assert.That(rootXElement!.ToString(SaveOptions.DisableFormatting)).IsEqualTo(helloWorldXmlString);
 
         // Note that the RootElement has the expected markup.
         var rootElement = part.RootElement;
         await Assert.That(rootElement).IsNotNull();
-        await Assert.That(rootElement!.OuterXml).IsEqualTo(HelloWorldXmlString);
+        await Assert.That(rootElement!.OuterXml).IsEqualTo(helloWorldXmlString);
 
         // Note that the Document has the expected markup.
         var document = part.Document!;
         await Assert.That(document).IsNotNull();
-        await Assert.That(document.OuterXml).IsEqualTo(HelloWorldXmlString);
+        await Assert.That(document.OuterXml).IsEqualTo(helloWorldXmlString);
     }
 
     [Test]
@@ -274,17 +274,17 @@ public class OpenXmlPartRootXElementExtensionsTests
         // Note that the RootXElement has the expected markup.
         var rootXElement = part.GetXElement();
         await Assert.That(rootXElement).IsNotNull();
-        await Assert.That(rootXElement!.ToString(SaveOptions.DisableFormatting)).IsEqualTo(HelloWorldXmlString);
+        await Assert.That(rootXElement!.ToString(SaveOptions.DisableFormatting)).IsEqualTo(helloWorldXmlString);
 
         // Note that the RootElement has the expected markup.
         var rootElement = part.RootElement;
         await Assert.That(rootElement).IsNotNull();
-        await Assert.That(rootElement!.OuterXml).IsEqualTo(HelloWorldXmlString);
+        await Assert.That(rootElement!.OuterXml).IsEqualTo(helloWorldXmlString);
 
         // Note that the Document has the expected markup.
         var document = part.Document!;
         await Assert.That(document).IsNotNull();
-        await Assert.That(document.OuterXml).IsEqualTo(HelloWorldXmlString);
+        await Assert.That(document.OuterXml).IsEqualTo(helloWorldXmlString);
     }
 
     [Test]
@@ -412,7 +412,7 @@ public class OpenXmlPartRootXElementExtensionsTests
         part.Document = HelloWordDocument;
 
         // Note that the RootXElement is synchronized with the Document (RootElement).
-        await Assert.That(part.GetXElement()!.ToString(SaveOptions.DisableFormatting)).IsEqualTo(HelloWorldXmlString);
+        await Assert.That(part.GetXElement()!.ToString(SaveOptions.DisableFormatting)).IsEqualTo(helloWorldXmlString);
         await Assert.That(part.RootElement).IsSameReferenceAs(part.Document);
 
         // Get the root XElement.
@@ -518,8 +518,8 @@ public class OpenXmlPartRootXElementExtensionsTests
         part.Document.Save();
 
         await Assert.That(part.RootElement).IsSameReferenceAs(part.Document);
-        await Assert.That(part.Document.OuterXml).IsEqualTo(HelloWorldXmlString);
-        await Assert.That(part.GetXElement()!.ToString(SaveOptions.DisableFormatting)).IsEqualTo(HelloWorldXmlString);
+        await Assert.That(part.Document.OuterXml).IsEqualTo(helloWorldXmlString);
+        await Assert.That(part.GetXElement()!.ToString(SaveOptions.DisableFormatting)).IsEqualTo(helloWorldXmlString);
 
         // Act and Assert.
         // Add a second W.p
@@ -552,7 +552,7 @@ public class OpenXmlPartRootXElementExtensionsTests
         // Set a new Document (RootElement).
         part.Document = HelloWordDocument;
 
-        await Assert.That(part.Document.OuterXml).IsEqualTo(HelloWorldXmlString);
-        await Assert.That(part.GetXElement()!.ToString(SaveOptions.DisableFormatting)).IsEqualTo(HelloWorldXmlString);
+        await Assert.That(part.Document.OuterXml).IsEqualTo(helloWorldXmlString);
+        await Assert.That(part.GetXElement()!.ToString(SaveOptions.DisableFormatting)).IsEqualTo(helloWorldXmlString);
     }
 }

@@ -9,7 +9,7 @@ using OfficeOpenXml.Generator.Models;
 /// </summary>
 class FieldInfo : IComparable<FieldInfo>, IEquatable<FieldInfo>
 {
-    const string EmptyNamespace = "NoNamespace";
+    const string emptyNamespace = "NoNamespace";
 
     readonly OpenXmlGeneratorServices services;
 
@@ -49,7 +49,7 @@ class FieldInfo : IComparable<FieldInfo>, IEquatable<FieldInfo>
     public string QualifiedFieldName =>
         Prefix != string.Empty
             ? Prefix.ToUpperInvariant() + "." + FieldName
-            : EmptyNamespace + "." + FieldName;
+            : emptyNamespace + "." + FieldName;
 
     /// <summary>
     /// Gets the XML prefix, e.g., "w".

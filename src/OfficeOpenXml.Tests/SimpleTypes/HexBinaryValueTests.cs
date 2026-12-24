@@ -6,18 +6,18 @@ namespace OfficeOpenXml.Tests.SimpleTypes;
 [InheritsTests]
 public class HexBinaryValueTests : OpenXmlComparableSimpleReferenceTests<string>
 {
-    const string SmallHexBinary = "12345678";
-    const string LargeHexBinary = "FEDCBA98";
+    const string smallHexBinary = "12345678";
+    const string largeHexBinary = "FEDCBA98";
 
     public HexBinaryValueTests()
     {
-        SmallValue1 = new HexBinaryValue(SmallHexBinary);
-        SmallValue2 = new HexBinaryValue(SmallHexBinary);
+        SmallValue1 = new HexBinaryValue(smallHexBinary);
+        SmallValue2 = new HexBinaryValue(smallHexBinary);
 
         NullValue1 = new HexBinaryValue();
         NullValue2 = new HexBinaryValue();
 
-        LargeValue = new HexBinaryValue(LargeHexBinary);
+        LargeValue = new HexBinaryValue(largeHexBinary);
     }
 
     [Arguments(null, false)]

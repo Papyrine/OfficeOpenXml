@@ -6,7 +6,7 @@ using OfficeOpenXml;
 
 class MCContext
 {
-    static readonly char[] Separator = [' '];
+    static readonly char[] separator = [' '];
 
     internal delegate string? LookupNamespace(string prefix);
 
@@ -17,9 +17,9 @@ class MCContext
     readonly Stack<XmlQualifiedName> currentProcessContent;
 
     readonly Stack<int> pushedIgnor;
-    readonly Stack<int> pushedPA;
-    readonly Stack<int> pushedPE;
-    readonly Stack<int> pushedPC;
+    readonly Stack<int> pushedPa;
+    readonly Stack<int> pushedPe;
+    readonly Stack<int> pushedPc;
     readonly bool noExceptionOnError;
 
     internal MCContext(IOpenXmlNamespaceResolver resolver)
@@ -31,9 +31,9 @@ class MCContext
         currentProcessContent = new();
 
         pushedIgnor = new();
-        pushedPA = new();
-        pushedPC = new();
-        pushedPE = new();
+        pushedPa = new();
+        pushedPc = new();
+        pushedPe = new();
     }
 
     internal MCContext(IOpenXmlNamespaceResolver resolver, bool exceptionOnError)
@@ -45,17 +45,17 @@ class MCContext
     internal void PushMCAttributes(MarkupCompatibilityAttributes attr)
     {
         pushedIgnor.Push(PushIgnorable(attr));
-        pushedPA.Push(PushPreserveAttribute(attr));
-        pushedPE.Push(PushPreserveElement(attr));
-        pushedPC.Push(PushProcessContent(attr));
+        pushedPa.Push(PushPreserveAttribute(attr));
+        pushedPe.Push(PushPreserveElement(attr));
+        pushedPc.Push(PushProcessContent(attr));
     }
 
     internal void PopMCAttributes()
     {
         PopIgnorable(pushedIgnor.Pop());
-        PopPreserveAttribute(pushedPA.Pop());
-        PopPreserveElement(pushedPE.Pop());
-        PopProcessContent(pushedPC.Pop());
+        PopPreserveAttribute(pushedPa.Pop());
+        PopPreserveElement(pushedPe.Pop());
+        PopProcessContent(pushedPc.Pop());
     }
 
     /// <summary>
@@ -68,7 +68,7 @@ class MCContext
         LookupNamespaceDelegate = lookupNamespaceDelegate;
 
         pushedIgnor.Push(PushIgnorable(attr));
-        pushedPC.Push(PushProcessContent(attr));
+        pushedPc.Push(PushProcessContent(attr));
     }
 
     /// <summary>
@@ -77,7 +77,7 @@ class MCContext
     internal void PopMCAttributes2()
     {
         PopIgnorable(pushedIgnor.Pop());
-        PopProcessContent(pushedPC.Pop());
+        PopProcessContent(pushedPc.Pop());
     }
 
     /// <summary>
@@ -94,7 +94,7 @@ class MCContext
             return [];
         }
 
-        return value.Split(Separator, StringSplitOptions.RemoveEmptyEntries);
+        return value.Split(separator, StringSplitOptions.RemoveEmptyEntries);
     }
 
     internal IEnumerable<string> ParsePrefixList(string ignorable, OnInvalidValue onInvalidPrefix)

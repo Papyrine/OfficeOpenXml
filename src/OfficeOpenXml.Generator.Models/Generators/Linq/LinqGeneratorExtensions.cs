@@ -10,7 +10,7 @@ namespace OfficeOpenXml.Generator;
 /// </summary>
 public static class LinqGeneratorExtensions
 {
-    const string EmptyNamespace = "NoNamespace";
+    const string emptyNamespace = "NoNamespace";
 
     public static IEnumerable<(string ClassName, string Contents)> GenerateLinqFiles(this OpenXmlGeneratorServices services)
     {
@@ -75,7 +75,7 @@ public static class LinqGeneratorExtensions
 
     static string GetClassName(string prefix)
     {
-        return string.IsNullOrEmpty(prefix) ? EmptyNamespace : prefix.ToUpperInvariant();
+        return string.IsNullOrEmpty(prefix) ? emptyNamespace : prefix.ToUpperInvariant();
     }
 
     static void GenerateClassFilePreamble(TextWriter output)
@@ -201,7 +201,7 @@ public static class LinqGeneratorExtensions
                 }
                 else if (string.IsNullOrEmpty(qName.Prefix))
                 {
-                    return $"<see cref=\"{EmptyNamespace}.{qName.Name.Trim('_')}\" />";
+                    return $"<see cref=\"{emptyNamespace}.{qName.Name.Trim('_')}\" />";
                 }
                 else
                 {

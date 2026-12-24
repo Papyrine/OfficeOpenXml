@@ -89,14 +89,14 @@ public class StreamPackageFeatureTests
         var relationships = package.Relationships.ToList();
 
         await Assert.That(relationships).Count().IsEqualTo(2);
-        await Assert.That(relationships[0].RelationshipType).IsEqualTo(Relationship1.Relationship);
-        await Assert.That(relationships[0].TargetMode).IsEqualTo(Relationship1.Mode);
-        await Assert.That(relationships[0].TargetUri).IsEqualTo(Relationship1.TargetUri);
-        await Assert.That(relationships[0].Id).IsEqualTo(Relationship1.Id);
-        await Assert.That(relationships[1].RelationshipType).IsEqualTo(Relationship2.Relationship);
-        await Assert.That(relationships[1].TargetMode).IsEqualTo(Relationship2.Mode);
-        await Assert.That(relationships[1].TargetUri).IsEqualTo(Relationship2.TargetUri);
-        await Assert.That(relationships[1].Id).IsEqualTo(Relationship2.Id);
+        await Assert.That(relationships[0].RelationshipType).IsEqualTo(relationship1.Relationship);
+        await Assert.That(relationships[0].TargetMode).IsEqualTo(relationship1.Mode);
+        await Assert.That(relationships[0].TargetUri).IsEqualTo(relationship1.TargetUri);
+        await Assert.That(relationships[0].Id).IsEqualTo(relationship1.Id);
+        await Assert.That(relationships[1].RelationshipType).IsEqualTo(relationship2.Relationship);
+        await Assert.That(relationships[1].TargetMode).IsEqualTo(relationship2.Mode);
+        await Assert.That(relationships[1].TargetUri).IsEqualTo(relationship2.TargetUri);
+        await Assert.That(relationships[1].Id).IsEqualTo(relationship2.Id);
     }
 
     [Test]
@@ -127,8 +127,8 @@ public class StreamPackageFeatureTests
         var package = (IPackage)feature;
 
         // Act
-        var relationship1 = package.Relationships[Relationship1.Id];
-        var relationship2 = package.Relationships[Relationship1.Id];
+        var relationship1 = package.Relationships[StreamPackageFeatureTests.relationship1.Id];
+        var relationship2 = package.Relationships[StreamPackageFeatureTests.relationship1.Id];
 
         // Assert
         await Assert.That(relationship2).IsSameReferenceAs(relationship1);
@@ -143,9 +143,9 @@ public class StreamPackageFeatureTests
         var package = (IPackage)feature;
 
         // Act/Assert
-        await Assert.That(package.Relationships[Relationship1.Id]).IsNotNull(); // This will cache the relationship
-        package.Relationships.Remove(Relationship1.Id);
-        Assert.ThrowsExactly<InvalidOperationException>(() => _ = package.Relationships[Relationship1.Id]);
+        await Assert.That(package.Relationships[relationship1.Id]).IsNotNull(); // This will cache the relationship
+        package.Relationships.Remove(relationship1.Id);
+        Assert.ThrowsExactly<InvalidOperationException>(() => _ = package.Relationships[relationship1.Id]);
     }
 
     [Test]
@@ -162,14 +162,14 @@ public class StreamPackageFeatureTests
         // Assert
         var items = result.ToList();
         await Assert.That(items).Count().IsEqualTo(4);
-        await Assert.That(items[0].Uri).IsEqualTo(Part1.Uri);
-        await Assert.That(items[0].ContentType).IsEqualTo(Part1.ContentType);
-        await Assert.That(items[1].Uri).IsEqualTo(Part2.Uri);
-        await Assert.That(items[1].ContentType).IsEqualTo(Part2.ContentType);
-        await Assert.That(items[2].Uri).IsEqualTo(PartRels.Uri);
-        await Assert.That(items[2].ContentType).IsEqualTo(PartRels.ContentType);
-        await Assert.That(items[3].Uri).IsEqualTo(Part1Rels.Uri);
-        await Assert.That(items[3].ContentType).IsEqualTo(Part1Rels.ContentType);
+        await Assert.That(items[0].Uri).IsEqualTo(part1.Uri);
+        await Assert.That(items[0].ContentType).IsEqualTo(part1.ContentType);
+        await Assert.That(items[1].Uri).IsEqualTo(part2.Uri);
+        await Assert.That(items[1].ContentType).IsEqualTo(part2.ContentType);
+        await Assert.That(items[2].Uri).IsEqualTo(partRels.Uri);
+        await Assert.That(items[2].ContentType).IsEqualTo(partRels.ContentType);
+        await Assert.That(items[3].Uri).IsEqualTo(part1Rels.Uri);
+        await Assert.That(items[3].ContentType).IsEqualTo(part1Rels.ContentType);
     }
 
     [Test]
@@ -198,11 +198,11 @@ public class StreamPackageFeatureTests
         var package = (IPackage)feature;
 
         // Act
-        var result = package.GetPart(Part1.Uri);
+        var result = package.GetPart(part1.Uri);
 
         // Assert
-        await Assert.That(result.Uri).IsEqualTo(Part1.Uri);
-        await Assert.That(result.ContentType).IsEqualTo(Part1.ContentType);
+        await Assert.That(result.Uri).IsEqualTo(part1.Uri);
+        await Assert.That(result.ContentType).IsEqualTo(part1.ContentType);
     }
 
     [Test]
@@ -214,8 +214,8 @@ public class StreamPackageFeatureTests
         var package = (IPackage)feature;
 
         // Act
-        var result1 = package.GetPart(Part1.Uri);
-        var result2 = package.GetPart(Part1.Uri);
+        var result1 = package.GetPart(part1.Uri);
+        var result2 = package.GetPart(part1.Uri);
 
         // Assert
         await Assert.That(result2).IsSameReferenceAs(result1);
@@ -230,9 +230,9 @@ public class StreamPackageFeatureTests
         var feature = (IPackageFeature)streamFeature;
 
         // Act
-        var part1Before = feature.Package.GetPart(Part1.Uri);
+        var part1Before = feature.Package.GetPart(part1.Uri);
         feature.Reload();
-        var part1After = feature.Package.GetPart(Part1.Uri);
+        var part1After = feature.Package.GetPart(part1.Uri);
 
         // Assert
         await Assert.That(part1After).IsSameReferenceAs(part1Before);
@@ -257,7 +257,7 @@ public class StreamPackageFeatureTests
 
         // Assert
         await Assert.That(feature.Package.GetParts()).IsEmpty();
-        await Assert.That(feature.Package.PartExists(Part1.Uri)).IsFalse();
+        await Assert.That(feature.Package.PartExists(part1.Uri)).IsFalse();
     }
 
     [Test]
@@ -269,9 +269,9 @@ public class StreamPackageFeatureTests
         var feature = (IPackageFeature)streamFeature;
 
         // Act
-        var part1Before = feature.Package.CreatePart(Part1.Uri, Part1.ContentType, CompressionOption.Normal);
+        var part1Before = feature.Package.CreatePart(part1.Uri, part1.ContentType, CompressionOption.Normal);
         feature.Reload();
-        var part1After = feature.Package.GetPart(Part1.Uri);
+        var part1After = feature.Package.GetPart(part1.Uri);
 
         // Assert
         await Assert.That(part1After).IsSameReferenceAs(part1Before);
@@ -296,10 +296,10 @@ public class StreamPackageFeatureTests
         await Assert.That(relationshipsAfter[0]).IsSameReferenceAs(relationshipsBefore[0]);
         await Assert.That(relationshipsAfter[1]).IsSameReferenceAs(relationshipsBefore[1]);
 
-        await Assert.That(relationshipsAfter[0].Id).IsEqualTo(Relationship1.Id);
-        await Assert.That(relationshipsAfter[0].TargetMode).IsEqualTo(Relationship1.Mode);
-        await Assert.That(relationshipsAfter[0].RelationshipType).IsEqualTo(Relationship1.Relationship);
-        await Assert.That(relationshipsAfter[0].TargetUri).IsEqualTo(Relationship1.TargetUri);
+        await Assert.That(relationshipsAfter[0].Id).IsEqualTo(relationship1.Id);
+        await Assert.That(relationshipsAfter[0].TargetMode).IsEqualTo(relationship1.Mode);
+        await Assert.That(relationshipsAfter[0].RelationshipType).IsEqualTo(relationship1.Relationship);
+        await Assert.That(relationshipsAfter[0].TargetUri).IsEqualTo(relationship1.TargetUri);
     }
 
     [Test]
@@ -309,16 +309,16 @@ public class StreamPackageFeatureTests
         using var stream = CreateSimplePackage();
         using var streamFeature = new StreamPackageFeature(stream, PackageOpenMode.Read);
         var feature = (IPackageFeature)streamFeature;
-        var part = feature.Package.GetPart(Part1.Uri);
+        var part = feature.Package.GetPart(part1.Uri);
 
         // Act
-        var relationship = part.Relationships[Part1Relationship1.Id];
+        var relationship = part.Relationships[part1Relationship1.Id];
 
         // Assert
-        await Assert.That(relationship.Id).IsEqualTo(Part1Relationship1.Id);
-        await Assert.That(relationship.RelationshipType).IsEqualTo(Part1Relationship1.Relationship);
-        await Assert.That(relationship.TargetMode).IsEqualTo(Part1Relationship1.Mode);
-        await Assert.That(relationship.TargetUri).IsEqualTo(Part1Relationship1.TargetUri);
+        await Assert.That(relationship.Id).IsEqualTo(part1Relationship1.Id);
+        await Assert.That(relationship.RelationshipType).IsEqualTo(part1Relationship1.Relationship);
+        await Assert.That(relationship.TargetMode).IsEqualTo(part1Relationship1.Mode);
+        await Assert.That(relationship.TargetUri).IsEqualTo(part1Relationship1.TargetUri);
     }
 
     [Test]
@@ -328,12 +328,12 @@ public class StreamPackageFeatureTests
         using var stream = CreateSimplePackage();
         using var streamFeature = new StreamPackageFeature(stream, PackageOpenMode.ReadWrite);
         var feature = (IPackageFeature)streamFeature;
-        var part = feature.Package.GetPart(Part1.Uri);
+        var part = feature.Package.GetPart(part1.Uri);
 
         // Act/Assert
-        await Assert.That(part.Relationships[Part1Relationship1.Id]).IsNotNull(); // This will cache the relationship
-        part.Relationships.Remove(Part1Relationship1.Id);
-        Assert.ThrowsExactly<InvalidOperationException>(() => _ = part.Relationships[Part1Relationship1.Id]);
+        await Assert.That(part.Relationships[part1Relationship1.Id]).IsNotNull(); // This will cache the relationship
+        part.Relationships.Remove(part1Relationship1.Id);
+        Assert.ThrowsExactly<InvalidOperationException>(() => _ = part.Relationships[part1Relationship1.Id]);
     }
 
     [Test]
@@ -343,7 +343,7 @@ public class StreamPackageFeatureTests
         using var stream = CreateSimplePackage();
         using var streamFeature = new StreamPackageFeature(stream, PackageOpenMode.Read);
         var feature = (IPackageFeature)streamFeature;
-        var part = feature.Package.GetPart(Part1.Uri);
+        var part = feature.Package.GetPart(part1.Uri);
 
         // Act
         var relationships = part.Relationships;
@@ -351,10 +351,10 @@ public class StreamPackageFeatureTests
         // Assert
         var items = relationships.ToList();
         await Assert.That(items).Count().IsEqualTo(1);
-        await Assert.That(items[0].Id).IsEqualTo(Part1Relationship1.Id);
-        await Assert.That(items[0].RelationshipType).IsEqualTo(Part1Relationship1.Relationship);
-        await Assert.That(items[0].TargetMode).IsEqualTo(Part1Relationship1.Mode);
-        await Assert.That(items[0].TargetUri).IsEqualTo(Part1Relationship1.TargetUri);
+        await Assert.That(items[0].Id).IsEqualTo(part1Relationship1.Id);
+        await Assert.That(items[0].RelationshipType).IsEqualTo(part1Relationship1.Relationship);
+        await Assert.That(items[0].TargetMode).IsEqualTo(part1Relationship1.Mode);
+        await Assert.That(items[0].TargetUri).IsEqualTo(part1Relationship1.TargetUri);
     }
 
     [Test]
@@ -364,11 +364,11 @@ public class StreamPackageFeatureTests
         using var stream = CreateSimplePackage();
         using var streamFeature = new StreamPackageFeature(stream, PackageOpenMode.Read);
         var feature = (IPackageFeature)streamFeature;
-        var part = feature.Package.GetPart(Part1.Uri);
+        var part = feature.Package.GetPart(part1.Uri);
 
         // Act
         var relationshipFromEnumerable = part.Relationships.Single();
-        var relationship = part.Relationships[Part1Relationship1.Id];
+        var relationship = part.Relationships[part1Relationship1.Id];
 
         // Assert
         await Assert.That(relationshipFromEnumerable).IsSameReferenceAs(relationship);
@@ -381,12 +381,12 @@ public class StreamPackageFeatureTests
         using var stream = CreateSimplePackage();
         using var streamFeature = new StreamPackageFeature(stream, PackageOpenMode.Read);
         var feature = (IPackageFeature)streamFeature;
-        var part = feature.Package.GetPart(Part1.Uri);
+        var part = feature.Package.GetPart(part1.Uri);
 
         // Act
-        var relationshipBefore = part.Relationships[Part1Relationship1.Id];
+        var relationshipBefore = part.Relationships[part1Relationship1.Id];
         feature.Reload();
-        var relationshipAfter = part.Relationships[Part1Relationship1.Id];
+        var relationshipAfter = part.Relationships[part1Relationship1.Id];
 
         // Assert
         await Assert.That(relationshipAfter).IsSameReferenceAs(relationshipBefore);
@@ -434,14 +434,14 @@ public class StreamPackageFeatureTests
         }
     }
 
-    static readonly PartInfo Part1 = new(new("/part1", UriKind.Relative), "type1/content");
-    static readonly PartInfo Part2 = new(new("/part2", UriKind.Relative), "type2/content");
-    static readonly PartInfo PartRels = new(new("/_rels/.rels", UriKind.Relative), "application/vnd.openxmlformats-package.relationships+xml");
-    static readonly PartInfo Part1Rels = new(new("/_rels/part1.rels", UriKind.Relative), "application/vnd.openxmlformats-package.relationships+xml");
+    static readonly PartInfo part1 = new(new("/part1", UriKind.Relative), "type1/content");
+    static readonly PartInfo part2 = new(new("/part2", UriKind.Relative), "type2/content");
+    static readonly PartInfo partRels = new(new("/_rels/.rels", UriKind.Relative), "application/vnd.openxmlformats-package.relationships+xml");
+    static readonly PartInfo part1Rels = new(new("/_rels/part1.rels", UriKind.Relative), "application/vnd.openxmlformats-package.relationships+xml");
 
-    static readonly RelationshipInfo Relationship1 = new(new("/relationship1", UriKind.Relative), TargetMode.Internal, "relationship1", "id1");
-    static readonly RelationshipInfo Relationship2 = new(new("/relationship2", UriKind.Relative), TargetMode.Internal, "relationship2", "id2");
-    static readonly RelationshipInfo Part1Relationship1 = new(new("/part1Relationship1", UriKind.Relative), TargetMode.Internal, "p1relationship2", "p1id2");
+    static readonly RelationshipInfo relationship1 = new(new("/relationship1", UriKind.Relative), TargetMode.Internal, "relationship1", "id1");
+    static readonly RelationshipInfo relationship2 = new(new("/relationship2", UriKind.Relative), TargetMode.Internal, "relationship2", "id2");
+    static readonly RelationshipInfo part1Relationship1 = new(new("/part1Relationship1", UriKind.Relative), TargetMode.Internal, "p1relationship2", "p1id2");
 
     record PartInfo(Uri Uri, string ContentType);
 
@@ -452,13 +452,13 @@ public class StreamPackageFeatureTests
         var stream = new MemoryStream();
         var package = Package.Open(stream, FileMode.CreateNew);
 
-        var part1 = package.CreatePart(Part1.Uri, Part1.ContentType);
-        part1.CreateRelationship(Part1Relationship1.TargetUri, Part1Relationship1.Mode, Part1Relationship1.Relationship, Part1Relationship1.Id);
+        var part1 = package.CreatePart(StreamPackageFeatureTests.part1.Uri, StreamPackageFeatureTests.part1.ContentType);
+        part1.CreateRelationship(part1Relationship1.TargetUri, part1Relationship1.Mode, part1Relationship1.Relationship, part1Relationship1.Id);
 
-        package.CreatePart(Part2.Uri, Part2.ContentType);
+        package.CreatePart(part2.Uri, part2.ContentType);
 
-        package.CreateRelationship(Relationship1.TargetUri, Relationship1.Mode, Relationship1.Relationship, Relationship1.Id);
-        package.CreateRelationship(Relationship2.TargetUri, Relationship2.Mode, Relationship2.Relationship, Relationship2.Id);
+        package.CreateRelationship(relationship1.TargetUri, relationship1.Mode, relationship1.Relationship, relationship1.Id);
+        package.CreateRelationship(relationship2.TargetUri, relationship2.Mode, relationship2.Relationship, relationship2.Id);
 
         package.Close();
 

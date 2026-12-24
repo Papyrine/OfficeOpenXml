@@ -8,9 +8,9 @@ namespace OfficeOpenXml.Packaging;
 /// </summary>
 public class MediaDataPart : DataPart
 {
-    const string DefaultTargetPart = "media";
-    const string DefaultTargetName = "mediadata";
-    const string DefaultTargetExt = ".bin";
+    const string defaultTargetPart = "media";
+    const string defaultTargetName = "mediadata";
+    const string defaultTargetExt = ".bin";
 
     internal MediaDataPart(OpenXmlPackage openXmlPackage, IPackagePart packagePart)
         : base(openXmlPackage, packagePart)
@@ -33,11 +33,11 @@ public class MediaDataPart : DataPart
     }
 
     /// <inheritdoc/>
-    internal override string TargetPath => DefaultTargetPart;
+    internal override string TargetPath => defaultTargetPart;
 
     /// <inheritdoc/>
-    internal override string TargetName => DefaultTargetName;
+    internal override string TargetName => defaultTargetName;
 
     /// <inheritdoc/>
-    internal override string TargetFileExtension => DefaultTargetExt;
+    internal override string TargetFileExtension => defaultTargetExt;
 }

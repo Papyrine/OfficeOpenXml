@@ -9,8 +9,8 @@ namespace OfficeOpenXml.Framework.Tests;
 
 public class HashCodeTests
 {
-    const int Seed = 23;
-    const int Combinator = 37;
+    const int seed = 23;
+    const int combinator = 37;
 
     [Test]
     public async Task NoValue() => await Assert.That(default(HashCode).ToHashCode()).IsEqualTo(0);
@@ -19,7 +19,7 @@ public class HashCodeTests
     public async Task SingleValue()
     {
         var input = 123456;
-        var expected = (Seed * Combinator) + input.GetHashCode();
+        var expected = (seed * combinator) + input.GetHashCode();
 
         var hashCode = default(HashCode);
         hashCode.Add(input);
@@ -67,7 +67,7 @@ public class HashCodeTests
         var comparer = StringComparer.Ordinal;
         var input = "OfficeOpenXml";
 
-        var expected = (Seed * Combinator) + comparer.GetHashCode(input);
+        var expected = (seed * combinator) + comparer.GetHashCode(input);
 
         var hashCode = default(HashCode);
         hashCode.Add(input, comparer);

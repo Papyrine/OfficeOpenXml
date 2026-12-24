@@ -18,7 +18,7 @@ public class OpenXmlReaderWriterTest : OpenXmlDomTestBase
     /// <summary>
     /// Switch for the IgnoreWhitespace fix O15#3024890
     /// </summary>
-    const bool IgnoreWhitespaceSetting = true;
+    const bool ignoreWhitespaceSetting = true;
 
     #region Reader Test ...
 
@@ -1097,7 +1097,7 @@ public class OpenXmlReaderWriterTest : OpenXmlDomTestBase
         {
             result = reader.Read();
 
-            if (IgnoreWhitespaceSetting == false)
+            if (ignoreWhitespaceSetting == false)
             {
                 result = SkipWhitespace(reader);
             }
@@ -1119,7 +1119,7 @@ public class OpenXmlReaderWriterTest : OpenXmlDomTestBase
         {
             result = reader.Read();
 
-            if (IgnoreWhitespaceSetting == false)
+            if (ignoreWhitespaceSetting == false)
             {
                 result = SkipWhitespace(reader);
             }
@@ -1141,7 +1141,7 @@ public class OpenXmlReaderWriterTest : OpenXmlDomTestBase
         {
             reader.Skip();
 
-            if (IgnoreWhitespaceSetting == false)
+            if (ignoreWhitespaceSetting == false)
             {
                 result = SkipWhitespace(reader);
             }
@@ -1158,7 +1158,7 @@ public class OpenXmlReaderWriterTest : OpenXmlDomTestBase
         {
             reader.Skip();
 
-            if (IgnoreWhitespaceSetting == false)
+            if (ignoreWhitespaceSetting == false)
             {
                 result = SkipWhitespace(reader);
             }

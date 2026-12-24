@@ -13,16 +13,16 @@ public class TestEntities
     #region Setting values
 
     // ExtendedGuide RgbColorModelHex values.
-    const string Color1 = "FF0000";
-    const string Color2 = "00FF00";
-    const string Color3 = "0000FF";
-    const string Color4 = "F0F0F0";
+    const string color1 = "FF0000";
+    const string color2 = "00FF00";
+    const string color3 = "0000FF";
+    const string color4 = "F0F0F0";
 
     // ExtendedGuide Id values.
-    const uint Id1 = 1;
-    const uint Id2 = 2;
-    const uint Id3 = 3;
-    const uint Id4 = 4;
+    const uint id1 = 1;
+    const uint id2 = 2;
+    const uint id3 = 3;
+    const uint id4 = 4;
 
     // sldGuideLst pos attribute values.
     readonly int position1 = 1000;
@@ -88,20 +88,20 @@ public class TestEntities
             P15.ExtendedGuideList extendedGuideList1 = presentationExtension1.Descendants<P15.SlideGuideList>().Single();
 
             // Editing Guide(1) element
-            var extendedGuide1 = extendedGuideList1.Descendants<P15.ExtendedGuide>().Where(e => e.Id == Id1).Single();
+            var extendedGuide1 = extendedGuideList1.Descendants<P15.ExtendedGuide>().Where(e => e.Id == id1).Single();
             extendedGuide1.Position = position1;
             extendedGuide1.Orientation = directionValues1;
 
             var rgbColorModelHex1 = extendedGuide1.Descendants<A.RgbColorModelHex>().First();
-            rgbColorModelHex1.Val.Value = Color1;
+            rgbColorModelHex1.Val.Value = color1;
 
             // Editing Guide(2) element
-            var extendedGuide2 = extendedGuideList1.Descendants<P15.ExtendedGuide>().Where(e => e.Id == Id2).Single();
+            var extendedGuide2 = extendedGuideList1.Descendants<P15.ExtendedGuide>().Where(e => e.Id == id2).Single();
             extendedGuide2.Position = position2;
             extendedGuide2.Orientation = directionValues2;
 
             var rgbColorModelHex2 = extendedGuide2.Descendants<A.RgbColorModelHex>().First();
-            rgbColorModelHex2.Val.Value = Color2;
+            rgbColorModelHex2.Val.Value = color2;
 
             Console.WriteLine("Edited the ExtendedGuideList element.");
 
@@ -110,20 +110,20 @@ public class TestEntities
             var notesGuideList = presentationExtension2.Descendants<P15.NotesGuideList>().Single();
 
             // Editing Guide(NotesGuide_1) element
-            var extendedGuide3 = notesGuideList.Descendants<P15.ExtendedGuide>().Where(e => e.Id == Id1).Single();
+            var extendedGuide3 = notesGuideList.Descendants<P15.ExtendedGuide>().Where(e => e.Id == id1).Single();
             extendedGuide3.Position = position3;
             extendedGuide3.Orientation = directionValues2;
 
             var rgbColorModelHex3 = extendedGuide3.Descendants<A.RgbColorModelHex>().First();
-            rgbColorModelHex3.Val.Value = Color3;
+            rgbColorModelHex3.Val.Value = color3;
 
             // Editing Guide(NotesGuide_2) element
-            var extendedGuide4 = notesGuideList.Descendants<P15.ExtendedGuide>().Where(e => e.Id == Id2).Single();
+            var extendedGuide4 = notesGuideList.Descendants<P15.ExtendedGuide>().Where(e => e.Id == id2).Single();
             extendedGuide4.Position = position4;
             extendedGuide4.Orientation = directionValues1;
 
             var rgbColorModelHex4 = extendedGuide4.Descendants<A.RgbColorModelHex>().First();
-            rgbColorModelHex4.Val.Value = Color4;
+            rgbColorModelHex4.Val.Value = color4;
 
             Console.WriteLine("Edited the NotesGuideList element.");
         }
@@ -144,40 +144,40 @@ public class TestEntities
             P15.ExtendedGuideList extendedGuideList1 = presentationExtension1.Descendants<P15.SlideGuideList>().Single();
 
             // Verifying Guide(1) element
-            var extendedGuide1 = extendedGuideList1.Descendants<P15.ExtendedGuide>().Where(e => e.Id == Id1).Single();
+            var extendedGuide1 = extendedGuideList1.Descendants<P15.ExtendedGuide>().Where(e => e.Id == id1).Single();
 
             await Assert.That(extendedGuide1.Position.Value).IsEqualTo(position1);
             await Assert.That(extendedGuide1.Orientation.Value).IsEqualTo(directionValues1);
             var rgbColorModelHex1 = extendedGuide1.Descendants<A.RgbColorModelHex>().First();
-            await Assert.That(rgbColorModelHex1.Val.Value).IsEqualTo(Color1);
+            await Assert.That(rgbColorModelHex1.Val.Value).IsEqualTo(color1);
 
             // Verifying Guide(2) element
-            var extendedGuide2 = extendedGuideList1.Descendants<P15.ExtendedGuide>().Where(e => e.Id == Id2).Single();
+            var extendedGuide2 = extendedGuideList1.Descendants<P15.ExtendedGuide>().Where(e => e.Id == id2).Single();
 
             await Assert.That(extendedGuide2.Position.Value).IsEqualTo(position2);
             await Assert.That(extendedGuide2.Orientation.Value).IsEqualTo(directionValues2);
             var rgbColorModelHex2 = extendedGuide2.Descendants<A.RgbColorModelHex>().First();
-            await Assert.That(rgbColorModelHex2.Val.Value).IsEqualTo(Color2);
+            await Assert.That(rgbColorModelHex2.Val.Value).IsEqualTo(color2);
 
             // Verify NotesGuideList
             var presentationExtension2 = package.PresentationPart.RootElement.Descendants<PresentationExtension>().Where(e => e.Uri == NotesExtUri).Single();
             var notesGuideList = presentationExtension2.Descendants<P15.NotesGuideList>().Single();
 
             // Verifying Guide(1) element
-            var extendedGuide3 = notesGuideList.Descendants<P15.ExtendedGuide>().Where(e => e.Id == Id1).Single();
+            var extendedGuide3 = notesGuideList.Descendants<P15.ExtendedGuide>().Where(e => e.Id == id1).Single();
 
             await Assert.That(extendedGuide3.Position.Value).IsEqualTo(position3);
             await Assert.That(extendedGuide3.Orientation.Value).IsEqualTo(directionValues2);
             var rgbColorModelHex3 = extendedGuide3.Descendants<A.RgbColorModelHex>().First();
-            await Assert.That(rgbColorModelHex3.Val.Value).IsEqualTo(Color3);
+            await Assert.That(rgbColorModelHex3.Val.Value).IsEqualTo(color3);
 
             // Verifying Guide(2) element
-            var extendedGuide4 = notesGuideList.Descendants<P15.ExtendedGuide>().Where(e => e.Id == Id2).Single();
+            var extendedGuide4 = notesGuideList.Descendants<P15.ExtendedGuide>().Where(e => e.Id == id2).Single();
 
             await Assert.That(extendedGuide4.Position.Value).IsEqualTo(position4);
             await Assert.That(extendedGuide4.Orientation.Value).IsEqualTo(directionValues1);
             var rgbColorModelHex4 = extendedGuide4.Descendants<A.RgbColorModelHex>().First();
-            await Assert.That(rgbColorModelHex4.Val.Value).IsEqualTo(Color4);
+            await Assert.That(rgbColorModelHex4.Val.Value).IsEqualTo(color4);
         }
     }
 
@@ -272,12 +272,12 @@ public class TestEntities
             // Adding Guide element
             var rgbColorModelHex1 = new A.RgbColorModelHex
             {
-                Val = Color3
+                Val = color3
             };
             var colorType1 = new P15.ColorType();
             var extendedGuide1 = new P15.ExtendedGuide
             {
-                Id = Id3,
+                Id = id3,
                 Position = position3,
                 Orientation = directionValues2
             };
@@ -306,12 +306,12 @@ public class TestEntities
             // Adding NotesGuide element
             var rgbColorModelHex2 = new A.RgbColorModelHex
             {
-                Val = Color4
+                Val = color4
             };
             var colorType2 = new P15.ColorType();
             var extendedGuide2 = new P15.ExtendedGuide
             {
-                Id = Id4,
+                Id = id4,
                 Position = position4,
                 Orientation = directionValues2
             };

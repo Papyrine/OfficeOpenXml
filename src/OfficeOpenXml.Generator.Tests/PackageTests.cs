@@ -18,8 +18,8 @@ public class PackageTests
         }
         """;
 
-    const string PartFactory = "Package_WordprocessingDocument_IPartFactoryFeature.g.cs";
-    const string RootElements = "Package_WordprocessingDocument_IRootElementFeature.g.cs";
+    const string partFactory = "Package_WordprocessingDocument_IPartFactoryFeature.g.cs";
+    const string rootElements = "Package_WordprocessingDocument_IRootElementFeature.g.cs";
 
     [Test]
     public async Task Features() =>
@@ -58,7 +58,7 @@ public class PackageTests
             """);
 
         await Verify(driver)
-            .IgnoreGeneratedResult(_ => _.HintName != PartFactory);
+            .IgnoreGeneratedResult(_ => _.HintName != partFactory);
     }
 
     [Test]
@@ -66,7 +66,7 @@ public class PackageTests
     {
         var driver = GeneratorRunner.Run(SampleData.All, [], Source);
 
-        var factory = driver.GetFile(PartFactory);
+        var factory = driver.GetFile(partFactory);
         await Assert.That(factory).Contains("MainDocumentPart.RelationshipTypeConstant");
         await Assert.That(factory).Contains("NotesPart.RelationshipTypeConstant");
         await Assert.That(factory).Contains("ImagePart.RelationshipTypeConstant");
@@ -79,7 +79,7 @@ public class PackageTests
     {
         var driver = GeneratorRunner.Run(SampleData.All, [], Source);
 
-        var roots = driver.GetFile(RootElements);
+        var roots = driver.GetFile(rootElements);
         await Assert.That(roots).Contains("new Sample.Main.Document()");
         await Assert.That(roots).DoesNotContain("Sample.Main.Slide");
 
@@ -114,7 +114,7 @@ public class PackageTests
     {
         var driver = GeneratorRunner.Run([], [], Source);
 
-        var factory = driver.GetFile(PartFactory);
+        var factory = driver.GetFile(partFactory);
         await Assert.That(factory).DoesNotContain("RelationshipTypeConstant");
         await Assert.That(factory).Contains("_ => default,");
     }

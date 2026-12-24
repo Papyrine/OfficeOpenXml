@@ -5,7 +5,7 @@ using OfficeOpenXml.Features;
 
 static class WriteableStreamExtensions
 {
-    const int DefaultBufferSize = 4096;
+    const int defaultBufferSize = 4096;
 
     /// <summary>
     /// Attempts to replace the underlying stream so that we can modify it even in readonly situations via a copy
@@ -16,7 +16,7 @@ static class WriteableStreamExtensions
             features.Get<IPackageFeature>() is { } packageFeature &&
             packageFeature.Capabilities.HasFlag(PackageCapabilities.Reload))
         {
-            var tempStream = new FileStream(Path.GetTempFileName(), FileMode.Create, FileAccess.ReadWrite, FileShare.None, DefaultBufferSize, FileOptions.DeleteOnClose);
+            var tempStream = new FileStream(Path.GetTempFileName(), FileMode.Create, FileAccess.ReadWrite, FileShare.None, defaultBufferSize, FileOptions.DeleteOnClose);
 
             feature.Stream.Position = 0;
             feature.Stream.CopyTo(tempStream);

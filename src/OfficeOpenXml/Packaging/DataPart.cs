@@ -12,9 +12,9 @@ namespace OfficeOpenXml.Packaging;
 public class DataPart
 {
     #region private data members
-    const string DefaultTargetPart = "data";
-    const string DefaultTargetName = "data";
-    const string DefaultTargetExt = ".bin";
+    const string defaultTargetPart = "data";
+    const string defaultTargetName = "data";
+    const string defaultTargetExt = ".bin";
 
     [DebuggerBrowsable(DebuggerBrowsableState.Never)]
     readonly IPackagePart metroPart;
@@ -174,17 +174,17 @@ public class DataPart
     /// <summary>
     /// Gets the internal path to be used for the part name.
     /// </summary>
-    internal virtual string TargetPath => DefaultTargetPart;
+    internal virtual string TargetPath => defaultTargetPart;
 
     /// <summary>
     /// Gets the file base name to be used for the part name in the package.
     /// </summary>
-    internal virtual string TargetName => DefaultTargetName;
+    internal virtual string TargetName => defaultTargetName;
 
     /// <summary>
     /// Gets the file extension to be used for the part in the package.
     /// </summary>
-    internal virtual string TargetFileExtension => DefaultTargetExt;
+    internal virtual string TargetFileExtension => defaultTargetExt;
 
     private protected DataPart(OpenXmlPackage openXmlPackage, IPackagePart packagePart)
     {

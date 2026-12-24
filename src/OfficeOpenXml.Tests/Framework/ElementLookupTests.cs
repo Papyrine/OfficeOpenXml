@@ -46,7 +46,7 @@ public class ElementLookupTests
         }
     }
 
-    static readonly Type[] TypesFromFramework =
+    static readonly Type[] typesFromFramework =
     [
         typeof(OpenXmlPartRootElement),
         typeof(AlternateContent),
@@ -58,7 +58,7 @@ public class ElementLookupTests
 
     static IEnumerable<LookupData> GetBuiltIn() => typeof(SpreadsheetDocument).GetTypeInfo().Assembly.GetTypes()
             .Where(t => !t.GetTypeInfo().IsAbstract && typeof(OpenXmlElement).GetTypeInfo().IsAssignableFrom(t))
-            .Concat(TypesFromFramework)
+            .Concat(typesFromFramework)
             .Distinct()
             .OrderBy(type => type.FullName, StringComparer.Ordinal)
             .Select(type => new LookupData(type));

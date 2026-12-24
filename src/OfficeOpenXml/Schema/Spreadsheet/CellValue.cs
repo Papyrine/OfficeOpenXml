@@ -10,8 +10,8 @@ namespace OfficeOpenXml.Spreadsheet;
 /// </summary>
 public partial class CellValue
 {
-    const string DateTimeFormatString = "yyyy'-'MM'-'dd'T'HH':'mm':'ss'.'fff";
-    const string DateTimeOffsetFormatString = DateTimeFormatString + "zzz";
+    const string dateTimeFormatString = "yyyy'-'MM'-'dd'T'HH':'mm':'ss'.'fff";
+    const string dateTimeOffsetFormatString = dateTimeFormatString + "zzz";
 
     /// <summary>
     /// Instantiates an instance of <see cref="CellValue"/> for a <see cref="DateTime"/>. Dates must
@@ -75,7 +75,7 @@ public partial class CellValue
     /// <param name="dt">The result if successful.</param>
     /// <returns>Success or failure</returns>
     public bool TryGetDateTime(out DateTime dt)
-        => DateTime.TryParseExact(InnerText, DateTimeFormatString, CultureInfo.InvariantCulture, DateTimeStyles.None, out dt);
+        => DateTime.TryParseExact(InnerText, dateTimeFormatString, CultureInfo.InvariantCulture, DateTimeStyles.None, out dt);
 
     /// <summary>
     /// Attempts to parse cell value to retrieve a <see cref="DateTimeOffset"/>.
@@ -83,7 +83,7 @@ public partial class CellValue
     /// <param name="dt">The result if successful.</param>
     /// <returns>Success or failure</returns>
     public bool TryGetDateTimeOffset(out DateTimeOffset dt)
-        => DateTimeOffset.TryParseExact(InnerText, DateTimeOffsetFormatString, CultureInfo.InvariantCulture, DateTimeStyles.None, out dt);
+        => DateTimeOffset.TryParseExact(InnerText, dateTimeOffsetFormatString, CultureInfo.InvariantCulture, DateTimeStyles.None, out dt);
 
     /// <summary>
     /// Attempts to parse cell value to retrieve a <see cref="double"/>.
@@ -133,8 +133,8 @@ public partial class CellValue
     }
 
     static string ToCellFormat(DateTime dateTime)
-        => dateTime.ToString(DateTimeFormatString, CultureInfo.InvariantCulture);
+        => dateTime.ToString(dateTimeFormatString, CultureInfo.InvariantCulture);
 
     static string ToCellFormat(DateTimeOffset dateTime)
-        => dateTime.ToString(DateTimeOffsetFormatString, CultureInfo.InvariantCulture);
+        => dateTime.ToString(dateTimeOffsetFormatString, CultureInfo.InvariantCulture);
 }

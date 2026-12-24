@@ -8,7 +8,7 @@ namespace OfficeOpenXml.Tests;
 /// </summary>
 public class ReaderNavigationTests
 {
-    const string Xml =
+    const string xml =
         """
         <?xml version="1.0" encoding="utf-8"?>
         <w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml">
@@ -192,7 +192,7 @@ public class ReaderNavigationTests
     {
         var document = WordprocessingDocument.Create(new MemoryStream(), WordprocessingDocumentType.Document);
         using var writer = new StreamWriter(document.AddMainDocumentPart().GetStream(FileMode.Create));
-        writer.Write(Xml);
+        writer.Write(xml);
 
         return document;
     }

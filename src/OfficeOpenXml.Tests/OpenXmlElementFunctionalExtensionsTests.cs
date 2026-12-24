@@ -7,7 +7,7 @@ namespace OfficeOpenXml.Tests;
 
 public class OpenXmlElementFunctionalExtensionsTests
 {
-    const string NamespaceUriW14 = "http://schemas.microsoft.com/office/word/2010/wordml";
+    const string namespaceUriW14 = "http://schemas.microsoft.com/office/word/2010/wordml";
 
 
     static object[] GetElementArray()
@@ -37,9 +37,9 @@ public class OpenXmlElementFunctionalExtensionsTests
             GetTextId(),
         ];
 
-    static OpenXmlAttribute GetParagraphId() => new("w14", "paraId", NamespaceUriW14, "3BA40FC3");
+    static OpenXmlAttribute GetParagraphId() => new("w14", "paraId", namespaceUriW14, "3BA40FC3");
 
-    static OpenXmlAttribute GetTextId() => new("w14", "textId", NamespaceUriW14, "2E22A1BE");
+    static OpenXmlAttribute GetTextId() => new("w14", "textId", namespaceUriW14, "2E22A1BE");
 
     [Test]
     public async Task With_AttributeList_Success()

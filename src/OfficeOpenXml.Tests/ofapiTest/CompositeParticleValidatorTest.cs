@@ -12,7 +12,7 @@ namespace OfficeOpenXml.Tests;
 /// </summary>
 public class CompositeParticleValidatorTest
 {
-    const FileFormatVersions Version = FileFormatVersions.Office2007;
+    const FileFormatVersions version = FileFormatVersions.Office2007;
 
     [Test]
     public async Task ValidatePpr()
@@ -22,7 +22,7 @@ public class CompositeParticleValidatorTest
         OpenXmlElement errorChild;
 
         var pPr = new ParagraphProperties();
-        var particleConstraint = pPr.Metadata.Particle.Particle.Build(Version);
+        var particleConstraint = pPr.Metadata.Particle.Particle.Build(version);
         var target = particleConstraint.ParticleValidator as ParticleValidator;
         validationContext.Stack.Push(element: pPr);
 
@@ -131,7 +131,7 @@ public class CompositeParticleValidatorTest
         OpenXmlElement errorChild;
 
         var body = new Body();
-        var particleConstraint = body.Metadata.Particle.Particle.Build(Version);
+        var particleConstraint = body.Metadata.Particle.Particle.Build(version);
         var target = particleConstraint.ParticleValidator as ParticleValidator;
         validationContext.Stack.Push(element: body);
 
@@ -297,7 +297,7 @@ public class CompositeParticleValidatorTest
         OpenXmlElement errorChild;
 
         var blip = new Drawing.Blip();
-        var particleConstraint = blip.Metadata.Particle.Particle.Build(Version);
+        var particleConstraint = blip.Metadata.Particle.Particle.Build(version);
         var target = particleConstraint.ParticleValidator as ParticleValidator;
         validationContext.Stack.Push(element: blip);
 

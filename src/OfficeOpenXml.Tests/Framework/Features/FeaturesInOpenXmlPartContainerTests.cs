@@ -11,9 +11,9 @@ namespace OfficeOpenXml.Features.Tests;
 
 public class FeaturesInOpenXmlPartContainerTests
 {
-    const string RelationshipType = "relationshipType";
-    const string ContentType = "content/type";
-    const string TargetExt = ".ext";
+    const string relationshipType = "relationshipType";
+    const string contentType = "content/type";
+    const string targetExt = ".ext";
 
     [Test]
     public async Task FeaturesPropogateThroughContainer()
@@ -24,7 +24,7 @@ public class FeaturesInOpenXmlPartContainerTests
 
         var feature1 = new Feature();
 
-        var part = package.AddExtendedPart(RelationshipType, ContentType, TargetExt);
+        var part = package.AddExtendedPart(relationshipType, contentType, targetExt);
 
         package.Features.Set(feature1);
 
@@ -41,7 +41,7 @@ public class FeaturesInOpenXmlPartContainerTests
 
         var feature1 = new Feature();
 
-        var part = package.AddExtendedPart(RelationshipType, ContentType, TargetExt);
+        var part = package.AddExtendedPart(relationshipType, contentType, targetExt);
 
         part.Features.Set(feature1);
 
@@ -56,12 +56,12 @@ public class FeaturesInOpenXmlPartContainerTests
         using var package = Substitute.ForPartsOf<OpenXmlPackage>()
             .WithStorage(ms, PackageOpenMode.Create);
 
-        var part1 = package.AddExtendedPart(RelationshipType, ContentType, TargetExt);
+        var part1 = package.AddExtendedPart(relationshipType, contentType, targetExt);
         var feature1 = new Feature();
         part1.Features.Set(feature1);
 
         var feature2 = new Feature();
-        var part2 = package.AddExtendedPart(RelationshipType, ContentType, TargetExt);
+        var part2 = package.AddExtendedPart(relationshipType, contentType, targetExt);
         part2.Features.Set(feature2);
 
         await Assert.That(package.Features.Get<Feature>()).IsNull();
@@ -76,14 +76,14 @@ public class FeaturesInOpenXmlPartContainerTests
         using var package = Substitute.ForPartsOf<OpenXmlPackage>()
             .WithStorage(ms, PackageOpenMode.Create);
 
-        var part1 = package.AddExtendedPart(RelationshipType, ContentType, TargetExt);
+        var part1 = package.AddExtendedPart(relationshipType, contentType, targetExt);
         var feature1 = new Feature();
         part1.Features.Set(feature1);
 
         var feature2 = new Feature();
         package.Features.Set(feature2);
 
-        var part2 = package.AddExtendedPart(RelationshipType, ContentType, TargetExt);
+        var part2 = package.AddExtendedPart(relationshipType, contentType, targetExt);
 
         await Assert.That(package.Features.Get<Feature>()).IsSameReferenceAs(feature2);
         await Assert.That(part1.Features.Get<Feature>()).IsSameReferenceAs(feature1);

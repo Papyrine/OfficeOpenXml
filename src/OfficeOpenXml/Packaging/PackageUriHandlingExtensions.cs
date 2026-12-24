@@ -8,12 +8,12 @@ using OfficeOpenXml.Packaging;
 
 static class PackageUriHandlingExtensions
 {
-    const string RelationshipsTagName = "Relationships";
-    const string RelationshipTagName = "Relationship";
-    const string RelationshipNamespaceUri = "http://schemas.openxmlformats.org/package/2006/relationships";
-    const string TargetAttributeName = "Target";
-    const string TargetModeAttributeName = "TargetMode";
-    const string IdAttributeName = "Id";
+    const string relationshipsTagName = "Relationships";
+    const string relationshipTagName = "Relationship";
+    const string relationshipNamespaceUri = "http://schemas.openxmlformats.org/package/2006/relationships";
+    const string targetAttributeName = "Target";
+    const string targetModeAttributeName = "TargetMode";
+    const string idAttributeName = "Id";
 
     public static void EnableUriHandling(this OpenXmlPackage package)
         => package.Features.EnableUriHandling();
@@ -55,10 +55,10 @@ static class PackageUriHandlingExtensions
             return null;
         }
 
-        if (string.Equals(RelationshipsTagName, doc.Root.Name.LocalName, StringComparison.Ordinal)
-            && string.Equals(RelationshipNamespaceUri, doc.Root.Name.Namespace.NamespaceName, StringComparison.Ordinal))
+        if (string.Equals(relationshipsTagName, doc.Root.Name.LocalName, StringComparison.Ordinal)
+            && string.Equals(relationshipNamespaceUri, doc.Root.Name.Namespace.NamespaceName, StringComparison.Ordinal))
         {
-            foreach (var child in doc.Root.Descendants(XName.Get(RelationshipTagName, RelationshipNamespaceUri)))
+            foreach (var child in doc.Root.Descendants(XName.Get(relationshipTagName, relationshipNamespaceUri)))
             {
                 if (Update(child, uris, isDisposing))
                 {
@@ -72,7 +72,7 @@ static class PackageUriHandlingExtensions
 
     static bool Update(XElement child, RewrittenUriCollection uris, bool isDisposing)
     {
-        if (!Enum.TryParse<TargetMode>(child.Attribute(TargetModeAttributeName)?.Value, out var targetMode))
+        if (!Enum.TryParse<TargetMode>(child.Attribute(targetModeAttributeName)?.Value, out var targetMode))
         {
             return false;
         }
@@ -82,8 +82,8 @@ static class PackageUriHandlingExtensions
             return false;
         }
 
-        var target = child.Attribute(TargetAttributeName)?.Value ?? string.Empty;
-        var id = child.Attribute(IdAttributeName)?.Value;
+        var target = child.Attribute(targetAttributeName)?.Value ?? string.Empty;
+        var id = child.Attribute(idAttributeName)?.Value;
 
         if (id.IsNullOrEmpty())
         {
@@ -94,7 +94,7 @@ static class PackageUriHandlingExtensions
         {
             if (uris.TryGetValue(id, out var existing) && string.Equals(existing.Rewritten, target, StringComparison.OrdinalIgnoreCase))
             {
-                child.SetAttributeValue(TargetAttributeName, existing.Target);
+                child.SetAttributeValue(targetAttributeName, existing.Target);
             }
         }
         else if (target.Length > 0 && Uri.TryCreate(target, UriHelper.RelativeOrAbsolute, out _))
@@ -105,7 +105,7 @@ static class PackageUriHandlingExtensions
         {
             var updated = uris.Register(id, target);
 
-            child.SetAttributeValue(TargetAttributeName, updated.Rewritten);
+            child.SetAttributeValue(targetAttributeName, updated.Rewritten);
         }
 
         return true;

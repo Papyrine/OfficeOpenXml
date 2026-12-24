@@ -18,7 +18,7 @@ public partial class PresentationDocument : OpenXmlPackage
     {
     }
 
-    static readonly IPackageBuilder<PresentationDocument> DefaultBuilder = new Builder().UseDefaultBehaviorAndLockBuilder();
+    static readonly IPackageBuilder<PresentationDocument> defaultBuilder = new Builder().UseDefaultBehaviorAndLockBuilder();
 
     /// <summary>
     /// Creates a default builder for <see cref="PresentationDocument"/>
@@ -34,14 +34,14 @@ public partial class PresentationDocument : OpenXmlPackage
     /// <returns>A minimal builder.</returns>
     [Experimental(ExperimentalApis.PackageBuilder, UrlFormat = ExperimentalApis.UrlFormat)]
     [Obsolete(ExperimentalApis.Message, DiagnosticId = ExperimentalApis.PackageBuilder, UrlFormat = ExperimentalApis.UrlFormat)]
-    internal static IPackageBuilder<PresentationDocument> CreateDefaultBuilder() => DefaultBuilder.Clone();
+    internal static IPackageBuilder<PresentationDocument> CreateDefaultBuilder() => defaultBuilder.Clone();
 
     /// <summary>
     /// Gets the default factory for <see cref="PresentationDocument"/>.
     /// </summary>
     [Experimental(ExperimentalApis.PackageBuilder, UrlFormat = ExperimentalApis.UrlFormat)]
     [Obsolete(ExperimentalApis.Message, DiagnosticId = ExperimentalApis.PackageBuilder, UrlFormat = ExperimentalApis.UrlFormat)]
-    internal static IPackageFactory<PresentationDocument> DefaultFactory { get; } = DefaultBuilder.Build();
+    internal static IPackageFactory<PresentationDocument> DefaultFactory { get; } = defaultBuilder.Build();
 
     sealed class Builder : OpenXmlPackageBuilder<PresentationDocument>
     {

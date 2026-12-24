@@ -15,19 +15,19 @@ namespace OfficeOpenXml.Packaging.Tests;
 public class OpenXmlPackageTests
 {
     // Type of WordprocessingDocuments to be created for unit tests.
-    const WordprocessingDocumentType Document = WordprocessingDocumentType.Document;
+    const WordprocessingDocumentType document = WordprocessingDocumentType.Document;
 
     // The following are some of the content types of AlternativeFormatInputParts.
     // Note that all of those end in "xml" or even "+xml". And note that the content
     // type of AlternativeFormatInputParts containing WordprocessingML documents is
     // identical to the content type of the MainDocumentPart.
-    const string XhtmlContentType = "application/xhtml+xml";
-    const string XmlContentType = "application/xml";
-    const string WordprocessingMLContentType =
+    const string xhtmlContentType = "application/xhtml+xml";
+    const string xmlContentType = "application/xml";
+    const string wordprocessingMlContentType =
         "application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml";
 
     // Contents of the application/xhtml+xml altChunk part.
-    const string XhtmlString =
+    const string xhtmlString =
         @"<!DOCTYPE html PUBLIC ""-//W3C//DTD XHTML 1.0 Transitional//EN"" ""http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"">
 <html xmlns=""http://www.w3.org/1999/xhtml"">
 <head>
@@ -40,20 +40,20 @@ public class OpenXmlPackageTests
 </html>";
 
     // Contents of the application/xml altChunk part.
-    const string XmlString =
+    const string xmlString =
         @"<?xml version=""1.0"" encoding=""UTF-8"" standalone=""yes""?><root><element>Some text</element></root>";
 
     // XML namespace of Flat OPC documents.
-    static readonly XNamespace Pkg = "http://schemas.microsoft.com/office/2006/xmlPackage";
+    static readonly XNamespace pkg = "http://schemas.microsoft.com/office/2006/xmlPackage";
 
     // Contents of the WordprocessingML altChunk part.
-    static readonly byte[] WordprocessingMLBytes = CreateWordprocessingMLBytes();
+    static readonly byte[] wordprocessingMlBytes = CreateWordprocessingMLBytes();
 
     static byte[] CreateWordprocessingMLBytes()
     {
         var stream = new MemoryStream();
 
-        using (var wordDocument = WordprocessingDocument.Create(stream, Document))
+        using (var wordDocument = WordprocessingDocument.Create(stream, document))
         {
             var mainDocumentPart = wordDocument.AddMainDocumentPart();
             mainDocumentPart.Document =
@@ -71,7 +71,7 @@ public class OpenXmlPackageTests
     {
         var stream = new MemoryStream();
 
-        using (var wordDocument = WordprocessingDocument.Create(stream, Document))
+        using (var wordDocument = WordprocessingDocument.Create(stream, document))
         {
             var mainPart = wordDocument.AddMainDocumentPart();
             mainPart.Document =
@@ -95,7 +95,7 @@ public class OpenXmlPackageTests
         using (var stream = chunk.GetStream(FileMode.Create))
         using (var writer = new BinaryWriter(stream))
         {
-            writer.Write(WordprocessingMLBytes);
+            writer.Write(wordprocessingMlBytes);
         }
 
         return new()
@@ -104,9 +104,9 @@ public class OpenXmlPackageTests
         };
     }
 
-    static AltChunk CreateXhtmlAltChunk(WordprocessingDocument wordDocument) => CreateAltChunkWithXmlContent(wordDocument, AlternativeFormatImportPartType.Xhtml, XhtmlString);
+    static AltChunk CreateXhtmlAltChunk(WordprocessingDocument wordDocument) => CreateAltChunkWithXmlContent(wordDocument, AlternativeFormatImportPartType.Xhtml, xhtmlString);
 
-    static AltChunk CreateXmlAltChunk(WordprocessingDocument wordDocument) => CreateAltChunkWithXmlContent(wordDocument, AlternativeFormatImportPartType.Xml, XmlString);
+    static AltChunk CreateXmlAltChunk(WordprocessingDocument wordDocument) => CreateAltChunkWithXmlContent(wordDocument, AlternativeFormatImportPartType.Xml, xmlString);
 
     static AltChunk CreateAltChunkWithXmlContent(
         WordprocessingDocument wordDocument,
@@ -164,16 +164,16 @@ public class OpenXmlPackageTests
                     .ToList();
 
                 await AssertXmlContentEquals(
-                    altChunkParts.First(p => p.ContentType == XhtmlContentType),
-                    XhtmlString);
+                    altChunkParts.First(p => p.ContentType == xhtmlContentType),
+                    xhtmlString);
 
                 await AssertXmlContentEquals(
-                    altChunkParts.First(p => p.ContentType == XmlContentType),
-                    XmlString);
+                    altChunkParts.First(p => p.ContentType == xmlContentType),
+                    xmlString);
 
                 await AssertBinaryContentEquals(
-                    altChunkParts.First(p => p.ContentType == WordprocessingMLContentType),
-                    WordprocessingMLBytes);
+                    altChunkParts.First(p => p.ContentType == wordprocessingMlContentType),
+                    wordprocessingMlBytes);
             }
         }
     }
@@ -187,28 +187,28 @@ public class OpenXmlPackageTests
             var flatOpcDocument = wordDocument.ToFlatOpcDocument();
 
             var mainDocumentPart = flatOpcDocument
-                .Descendants(Pkg + "part")
-                .First(p => p.Attributes(Pkg + "name").Any(a => a.Value == "/word/document.xml"));
+                .Descendants(pkg + "part")
+                .First(p => p.Attributes(pkg + "name").Any(a => a.Value == "/word/document.xml"));
 
             IEnumerable<XElement> altChunkParts = flatOpcDocument
-                .Descendants(Pkg + "part")
-                .Where(p => p.Attributes(Pkg + "name").Any(a => a.Value.Contains("afchunk")))
+                .Descendants(pkg + "part")
+                .Where(p => p.Attributes(pkg + "name").Any(a => a.Value.Contains("afchunk")))
                 .ToList();
 
             // We want our MainDocumentPart to contain XML data.
-            await Assert.That((string?)mainDocumentPart.Attribute(Pkg + "contentType")).IsEqualTo(WordprocessingMLContentType);
-            await Assert.That(mainDocumentPart.Elements(Pkg + "xmlData")).IsNotEmpty();
+            await Assert.That((string?)mainDocumentPart.Attribute(pkg + "contentType")).IsEqualTo(wordprocessingMlContentType);
+            await Assert.That(mainDocumentPart.Elements(pkg + "xmlData")).IsNotEmpty();
 
             // We want to see each one of our AlternativeFormatImportParts.
-            await Assert.That(altChunkParts).Contains(p => (string?)p.Attribute(Pkg + "contentType") == XhtmlContentType);
-            await Assert.That(altChunkParts).Contains(p => (string?)p.Attribute(Pkg + "contentType") == XmlContentType);
-            await Assert.That(altChunkParts).Contains(p => (string?)p.Attribute(Pkg + "contentType") == WordprocessingMLContentType);
+            await Assert.That(altChunkParts).Contains(p => (string?)p.Attribute(pkg + "contentType") == xhtmlContentType);
+            await Assert.That(altChunkParts).Contains(p => (string?)p.Attribute(pkg + "contentType") == xmlContentType);
+            await Assert.That(altChunkParts).Contains(p => (string?)p.Attribute(pkg + "contentType") == wordprocessingMlContentType);
 
             // We want all of our AlternativeFormatImportParts to contain binary data,
             // even though two of them have a content type ending with "+xml".
             foreach (var item in altChunkParts)
             {
-                await Assert.That(item.Elements(Pkg + "binaryData")).IsNotEmpty();
+                await Assert.That(item.Elements(pkg + "binaryData")).IsNotEmpty();
             }
         }
     }

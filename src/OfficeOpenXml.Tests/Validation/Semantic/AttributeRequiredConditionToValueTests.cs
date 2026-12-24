@@ -7,16 +7,16 @@ namespace OfficeOpenXml.Tests.Validation.Semantic;
 
 public class AttributeRequiredConditionToValueTests
 {
-    const string RequiredValue = "requiredValue";
-    const string ExpectedConditionValue = "hello";
-    const string UnexpectedConditionValue = "helloWorld!";
+    const string requiredValue = "requiredValue";
+    const string expectedConditionValue = "hello";
+    const string unexpectedConditionValue = "helloWorld!";
 
     [Test]
     [Arguments(null, null)]
-    [Arguments(null, UnexpectedConditionValue)]
-    [Arguments(RequiredValue, UnexpectedConditionValue)]
-    [Arguments(RequiredValue, null)]
-    [Arguments(RequiredValue, ExpectedConditionValue)]
+    [Arguments(null, unexpectedConditionValue)]
+    [Arguments(requiredValue, unexpectedConditionValue)]
+    [Arguments(requiredValue, null)]
+    [Arguments(requiredValue, expectedConditionValue)]
     public async Task NoErrors(string required, string condition)
     {
         var validator = new OpenXmlValidator();
@@ -43,7 +43,7 @@ public class AttributeRequiredConditionToValueTests
         var validator = new OpenXmlValidator();
         var element = new TestElement
         {
-            Condition = ExpectedConditionValue,
+            Condition = expectedConditionValue,
         };
 
         var error = await Assert.That(validator.Validate(element)).HasSingleItem();
@@ -72,7 +72,7 @@ public class AttributeRequiredConditionToValueTests
                 .AddAttribute(":required", t => t.Required)
                 .AddAttribute(":condition", t => t.Condition);
 
-            builder.AddConstraint(new AttributeRequiredConditionToValue(builder.CreateQName(":required"), builder.CreateQName(":condition"), ExpectedConditionValue));
+            builder.AddConstraint(new AttributeRequiredConditionToValue(builder.CreateQName(":required"), builder.CreateQName(":condition"), expectedConditionValue));
         }
     }
 }

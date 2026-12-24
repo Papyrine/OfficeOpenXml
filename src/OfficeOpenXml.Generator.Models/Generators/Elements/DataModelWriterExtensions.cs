@@ -22,19 +22,19 @@ public static class DataModelWriterExtensions
         public const string EditorBrowsableNever = "[System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)] ";
     }
 
-    static readonly List<string> ObsoletePropertyWarnList =
+    static readonly List<string> obsoletePropertyWarnList =
     [
         AttributeStrings.ObsoletePropertyWarn,
         AttributeStrings.EditorBrowsableNever,
     ];
 
-    static readonly List<string> ObsoleteClassErrorList =
+    static readonly List<string> obsoleteClassErrorList =
     [
         AttributeStrings.ObsoleteClassWarn,
         AttributeStrings.EditorBrowsableNever,
     ];
 
-    static readonly List<string> ObsoleteChildWarnList =
+    static readonly List<string> obsoleteChildWarnList =
     [
         AttributeStrings.ObsoleteChildWarn,
         AttributeStrings.EditorBrowsableNever,
@@ -55,14 +55,14 @@ public static class DataModelWriterExtensions
             //              In the json metadata:
             //                    Use the same fully qualified name as the class, for example "Name": "c:CT_BubbleSer/c15:ser",
             //              "c:CT_BubbleSer/c15:ser",
-            //              ObsoleteClassErrorList
+            //              obsoleteClassErrorList
             //        },
             //        {
             //              This is an example obsoleting a child element (property in C#)
             //              In the json metadata:
             //                    For child elements, this comes from "Name": "c:CT_PictureOptions/c:pictureOptions",
             //              "c:CT_PictureOptions/c:pictureOptions",
-            //              ObsoletePropertyWarnList
+            //              obsoletePropertyWarnList
             //        },
             //        {
             //              This is an example obsoleting a child attribute (property in C#)
@@ -79,7 +79,7 @@ public static class DataModelWriterExtensions
               {
                     {
                           "c:CT_PictureOptions/c:pictureOptions",
-                          ObsoletePropertyWarnList
+                          obsoletePropertyWarnList
                     },
               }
             },
@@ -89,7 +89,7 @@ public static class DataModelWriterExtensions
               {
                     {
                         "c:CT_PictureOptions/c:pictureOptions",
-                        ObsoletePropertyWarnList
+                        obsoletePropertyWarnList
                     },
               }
             },
@@ -99,7 +99,7 @@ public static class DataModelWriterExtensions
                 {
                     {
                       "c:CT_PictureOptions/c:pictureOptions",
-                      ObsoletePropertyWarnList
+                      obsoletePropertyWarnList
                     },
                 }
             },
@@ -109,7 +109,7 @@ public static class DataModelWriterExtensions
                 {
                     {
                       "c:CT_PictureOptions/c:pictureOptions",
-                      ObsoletePropertyWarnList
+                      obsoletePropertyWarnList
                     },
                 }
             },
@@ -119,11 +119,11 @@ public static class DataModelWriterExtensions
                 {
                     {
                       "c:CT_PictureOptions/c:pictureOptions",
-                      ObsoletePropertyWarnList
+                      obsoletePropertyWarnList
                     },
                     {
                       "c:CT_Boolean/c:bubble3D",
-                      ObsoletePropertyWarnList
+                      obsoletePropertyWarnList
                     },
                 }
             },
@@ -133,7 +133,7 @@ public static class DataModelWriterExtensions
                 {
                     {
                       "xlpda:CT_PivotCacheDynamicArray/xlpda:pivotCacheDynamicArray",
-                      ObsoleteClassErrorList
+                      obsoleteClassErrorList
                     },
                 }
             },
@@ -143,7 +143,7 @@ public static class DataModelWriterExtensions
                 {
                     {
                       "xprd:CT_PivotCacheRichInfo/xprd:richInfo",
-                      ObsoleteClassErrorList
+                      obsoleteClassErrorList
                     },
                 }
             },
@@ -153,7 +153,7 @@ public static class DataModelWriterExtensions
                 {
                     {
                         "xprd:CT_PivotCacheRichInfo/xprd:richInfo",
-                        ObsoleteChildWarnList
+                        obsoleteChildWarnList
                     },
                 }
             },

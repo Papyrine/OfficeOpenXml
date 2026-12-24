@@ -15,19 +15,19 @@ namespace OfficeOpenXml.Generator;
 public static class GeneratorExtensions
 {
     // NOTE: These must align with the metadata defined in SourceGenerator.targets
-    const string AdditionalFileNamespace = "Namespace";
-    const string AdditionalFilePart = "Part";
-    const string AdditionalFileSchema = "Schema";
-    const string AdditionalFileSchematron = "Schematron";
-    const string AdditionalFileTypedSchema = "TypedSchema";
-    const string AdditionalFileTypedNamespace = "TypedNamespace";
+    const string additionalFileNamespace = "Namespace";
+    const string additionalFilePart = "Part";
+    const string additionalFileSchema = "Schema";
+    const string additionalFileSchematron = "Schematron";
+    const string additionalFileTypedSchema = "TypedSchema";
+    const string additionalFileTypedNamespace = "TypedNamespace";
 
-    const string OptionsPrefix = "build_property.OfficeOpenXml_Generator_";
-    const string OptionsGenerateNamespace = $"{OptionsPrefix}NamespaceLookup";
-    const string OptionsGeneratePart = $"{OptionsPrefix}Parts";
-    const string OptionsGenerateSchemas = $"{OptionsPrefix}Schemas";
-    const string OptionsGenerateFactories = $"{OptionsPrefix}Factories";
-    const string OptionsGenerateLinq = $"{OptionsPrefix}Linq";
+    const string optionsPrefix = "build_property.OfficeOpenXml_Generator_";
+    const string optionsGenerateNamespace = $"{optionsPrefix}NamespaceLookup";
+    const string optionsGeneratePart = $"{optionsPrefix}Parts";
+    const string optionsGenerateSchemas = $"{optionsPrefix}Schemas";
+    const string optionsGenerateFactories = $"{optionsPrefix}Factories";
+    const string optionsGenerateLinq = $"{optionsPrefix}Linq";
 
     public static IncrementalValueProvider<T?> When<T>(this IncrementalValueProvider<T> services, IncrementalValueProvider<OpenXmlGeneratorOptions> options, Func<OpenXmlGeneratorOptions, bool> predicate)
         where T : class
@@ -39,11 +39,11 @@ public static class GeneratorExtensions
         {
             return new OpenXmlGeneratorOptions
             {
-                GenerateNamespaces = IsEnabled(options, OptionsGenerateNamespace),
-                GenerateParts = IsEnabled(options, OptionsGeneratePart),
-                GenerateSchema = IsEnabled(options, OptionsGenerateSchemas),
-                GenerateFactories = IsEnabled(options, OptionsGenerateFactories),
-                GenerateLinq = IsEnabled(options, OptionsGenerateLinq),
+                GenerateNamespaces = IsEnabled(options, optionsGenerateNamespace),
+                GenerateParts = IsEnabled(options, optionsGeneratePart),
+                GenerateSchema = IsEnabled(options, optionsGenerateSchemas),
+                GenerateFactories = IsEnabled(options, optionsGenerateFactories),
+                GenerateLinq = IsEnabled(options, optionsGenerateLinq),
             };
 
             static bool IsEnabled(AnalyzerConfigOptionsProvider options, string name)
@@ -52,40 +52,40 @@ public static class GeneratorExtensions
 
     public static IncrementalValueProvider<ImmutableArray<NamespaceInfo>> GetKnownNamespaces(this IncrementalOpenXmlTextValuesProvider types)
         => types
-            .IsOpenXmlType(AdditionalFileNamespace)
+            .IsOpenXmlType(additionalFileNamespace)
             .Deserialize<NamespaceInfo[]>()
             .SelectMany((n, _) => n ?? Enumerable.Empty<NamespaceInfo>())
             .Collect();
 
     public static IncrementalValueProvider<ImmutableArray<Part>> GetParts(this IncrementalOpenXmlTextValuesProvider types)
         => types
-            .IsOpenXmlType(AdditionalFilePart)
+            .IsOpenXmlType(additionalFilePart)
             .Deserialize<Part>()
             .Collect();
 
     public static IncrementalValueProvider<ImmutableArray<SchemaNamespace>> GetNamespaceTypes(this IncrementalOpenXmlTextValuesProvider texts)
         => texts
-            .IsOpenXmlType(AdditionalFileSchema)
+            .IsOpenXmlType(additionalFileSchema)
             .Deserialize<SchemaNamespace>()
             .Collect();
 
     public static IncrementalValueProvider<ImmutableArray<SchematronEntry>> GetSchematrons(this IncrementalOpenXmlTextValuesProvider texts)
         => texts
-            .IsOpenXmlType(AdditionalFileSchematron)
+            .IsOpenXmlType(additionalFileSchematron)
             .Deserialize<SchematronEntry[]>()
             .SelectMany((s, _) => s ?? Enumerable.Empty<SchematronEntry>())
             .Collect();
 
     public static IncrementalValueProvider<ImmutableArray<StronglyTypedElement>> GetStronglyTypedSchemas(this IncrementalOpenXmlTextValuesProvider texts)
         => texts
-            .IsOpenXmlType(AdditionalFileTypedSchema)
+            .IsOpenXmlType(additionalFileTypedSchema)
             .Deserialize<StronglyTypedElement[]>()
             .SelectMany((s, _) => s ?? Enumerable.Empty<StronglyTypedElement>())
             .Collect();
 
     public static IncrementalValueProvider<ImmutableArray<StronglyTypedNamespace>> GetStronglyTypedNamespace(this IncrementalOpenXmlTextValuesProvider texts)
         => texts
-            .IsOpenXmlType(AdditionalFileTypedNamespace)
+            .IsOpenXmlType(additionalFileTypedNamespace)
             .Deserialize<StronglyTypedNamespace[]>()
             .SelectMany((s, _) => s ?? Enumerable.Empty<StronglyTypedNamespace>())
             .Collect();

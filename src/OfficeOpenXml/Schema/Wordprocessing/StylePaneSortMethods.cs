@@ -5,9 +5,9 @@ namespace OfficeOpenXml.Wordprocessing;
 
 public partial class StylePaneSortMethods
 {
-    const string StrictTranslationLocalName = "val";
+    const string strictTranslationLocalName = "val";
 
-    static readonly Dictionary<string, string> AttributeMap = new(StringComparer.Ordinal)
+    static readonly Dictionary<string, string> attributeMap = new(StringComparer.Ordinal)
     {
         { "name", "0000" },
         { "priority", "0001" },
@@ -17,14 +17,14 @@ public partial class StylePaneSortMethods
         { "type", "0005" },
     };
 
-    internal static IEnumerable<string> Values => AttributeMap.Values.Concat(AttributeMap.Keys);
+    internal static IEnumerable<string> Values => attributeMap.Values.Concat(attributeMap.Keys);
 
     /// <remarks>
     /// See §14.11.5 of ISO/IEC 29500-4 for details on this translation
     /// </remarks>
     private protected override bool StrictTranslateAttribute(in OpenXmlQualifiedName qname, string? value)
     {
-        if (string.Equals(StrictTranslationLocalName, qname.Name, StringComparison.Ordinal) && value is not null && AttributeMap.TryGetValue(value, out var result))
+        if (string.Equals(strictTranslationLocalName, qname.Name, StringComparison.Ordinal) && value is not null && attributeMap.TryGetValue(value, out var result))
         {
             value = result;
         }

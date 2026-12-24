@@ -9,7 +9,7 @@ namespace OfficeOpenXml.Tests;
 
 public class AllParticleValidatorTest
 {
-    const FileFormatVersions Version = FileFormatVersions.Office2007;
+    const FileFormatVersions version = FileFormatVersions.Office2007;
 
     [Test]
     public async Task TestSimpleAll()
@@ -19,7 +19,7 @@ public class AllParticleValidatorTest
         OpenXmlElement errorChild;
 
         var properties = new Properties();
-        var particleConstraint = properties.Metadata.Particle.Particle.Build(Version);
+        var particleConstraint = properties.Metadata.Particle.Particle.Build(version);
         var target = particleConstraint.ParticleValidator as AllParticleValidator;
         validationContext.Stack.Push(element: properties);
 
@@ -109,7 +109,7 @@ public class AllParticleValidatorTest
         OpenXmlElement errorChild;
 
         var shapeLayout = new ShapeLayout();
-        var particleConstraint = shapeLayout.Metadata.Particle.Particle.Build(Version);
+        var particleConstraint = shapeLayout.Metadata.Particle.Particle.Build(version);
         var target = particleConstraint.ParticleValidator as AllParticleValidator;
         validationContext.Stack.Push(element: shapeLayout);
 

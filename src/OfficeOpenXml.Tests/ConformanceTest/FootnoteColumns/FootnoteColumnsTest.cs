@@ -13,8 +13,8 @@ namespace OfficeOpenXml.Tests.FootnoteColumns;
 public class FootnoteColumnsTest :
     ConformanceTestBase<GeneratedDocument, WordprocessingDocument, W15.FootnoteColumns>
 {
-    const int OriginalValue = 4;
-    const int ModifiedValue = 99;
+    const int originalValue = 4;
+    const int modifiedValue = 99;
 
     /// <summary>
     /// Document Read/Write Test for FootnoteColumns
@@ -23,14 +23,14 @@ public class FootnoteColumnsTest :
     public async Task FootnoteColumnsReadWriteTest() => await SimpleReadWriteTest(
             async (e) =>
             {
-                await Assert.That(e.Val.Value).IsEqualTo(OriginalValue);
+                await Assert.That(e.Val.Value).IsEqualTo(originalValue);
             },
             (e) =>
             {
-                e.Val.Value = ModifiedValue;
+                e.Val.Value = modifiedValue;
             },
             async (e) =>
             {
-                await Assert.That(e.Val.Value).IsEqualTo(ModifiedValue);
+                await Assert.That(e.Val.Value).IsEqualTo(modifiedValue);
             });
 }

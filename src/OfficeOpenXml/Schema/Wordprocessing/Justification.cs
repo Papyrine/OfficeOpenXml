@@ -5,7 +5,7 @@ namespace OfficeOpenXml.Wordprocessing;
 
 public partial class Justification
 {
-    static readonly Dictionary<string, string> AttributeMap = new(StringComparer.Ordinal)
+    static readonly Dictionary<string, string> attributeMap = new(StringComparer.Ordinal)
     {
         { "start", "left" },
         { "end", "right" },
@@ -16,7 +16,7 @@ public partial class Justification
     /// </remarks>
     private protected override bool StrictTranslateAttribute(in OpenXmlQualifiedName qname, string? value)
     {
-        if (value is not null && AttributeMap.TryGetValue(value, out var result))
+        if (value is not null && attributeMap.TryGetValue(value, out var result))
         {
             value = result;
         }

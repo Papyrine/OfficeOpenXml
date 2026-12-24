@@ -14,7 +14,7 @@ namespace OfficeOpenXml.Tests;
 /// </summary>
 public class ChoiceParticleValidatorTest
 {
-    const FileFormatVersions Version = FileFormatVersions.Office2007;
+    const FileFormatVersions version = FileFormatVersions.Office2007;
 
     [Test]
     public async Task TestSimpleChoice4()
@@ -87,7 +87,7 @@ public class ChoiceParticleValidatorTest
         OpenXmlElement errorChild;
 
         var ffData = new FormFieldData();
-        var particleConstraint = ffData.Metadata.Particle.Particle.Build(Version);
+        var particleConstraint = ffData.Metadata.Particle.Particle.Build(version);
         var target = particleConstraint.ParticleValidator as ChoiceParticleValidator;
         validationContext.Stack.Push(element: ffData);
 
@@ -178,7 +178,7 @@ public class ChoiceParticleValidatorTest
         OpenXmlElement errorChild;
 
         var bldSub = new BuildSubElement();
-        var particleConstraint = bldSub.Metadata.Particle.Particle.Build(Version);
+        var particleConstraint = bldSub.Metadata.Particle.Particle.Build(version);
         var target = particleConstraint.ParticleValidator as ChoiceParticleValidator;
         validationContext.Stack.Push(element: bldSub);
 
@@ -227,7 +227,7 @@ public class ChoiceParticleValidatorTest
         OpenXmlElement errorChild;
 
         var fldChar = new FieldChar();
-        var particleConstraint = fldChar.Metadata.Particle.Particle.Build(Version);
+        var particleConstraint = fldChar.Metadata.Particle.Particle.Build(version);
         var target = particleConstraint.ParticleValidator as ChoiceParticleValidator;
         validationContext.Stack.Push(element: fldChar);
 

@@ -13,7 +13,7 @@ namespace OfficeOpenXml.Tests;
 /// </summary>
 public class SequenceParticleValidatorTest
 {
-    const FileFormatVersions Version = FileFormatVersions.Office2007;
+    const FileFormatVersions version = FileFormatVersions.Office2007;
 
     [Test]
     public async Task TestSimpleSequence4()
@@ -22,7 +22,7 @@ public class SequenceParticleValidatorTest
         var validationContext = new ValidationContext(new OpenXmlNamespaceResolver());
         OpenXmlElement errorChild;
         var categories = new ColorTransformCategories();
-        var particleConstraint = categories.Metadata.Particle.Particle.Build(Version);
+        var particleConstraint = categories.Metadata.Particle.Particle.Build(version);
         var target = particleConstraint.ParticleValidator as SequenceParticleValidator;
         validationContext.Stack.Push(element: categories);
 
@@ -91,7 +91,7 @@ public class SequenceParticleValidatorTest
         var divs = new Divs();
         OpenXmlElement errorChild;
 
-        var particleConstraint = divs.Metadata.Particle.Particle.Build(Version);
+        var particleConstraint = divs.Metadata.Particle.Particle.Build(version);
         var target = particleConstraint.ParticleValidator as SequenceParticleValidator;
         validationContext.Stack.Push(element: divs);
 
@@ -161,7 +161,7 @@ public class SequenceParticleValidatorTest
         var ruby = new Ruby();
         OpenXmlElement errorChild;
 
-        var particleConstraint = ruby.Metadata.Particle.Particle.Build(Version);
+        var particleConstraint = ruby.Metadata.Particle.Particle.Build(version);
         var target = particleConstraint.ParticleValidator as SequenceParticleValidator;
         validationContext.Stack.Push(element: ruby);
 
@@ -241,7 +241,7 @@ public class SequenceParticleValidatorTest
         //  </xsd:sequence>
         // </xsd:complexType>
         var ddList = new DropDownListFormField();
-        var particleConstraint = ddList.Metadata.Particle.Particle.Build(Version);
+        var particleConstraint = ddList.Metadata.Particle.Particle.Build(version);
         var target = particleConstraint.ParticleValidator as SequenceParticleValidator;
 
         validationContext.Stack.Push(element: ddList);

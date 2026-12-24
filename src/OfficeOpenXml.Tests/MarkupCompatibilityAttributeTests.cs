@@ -5,7 +5,7 @@ namespace OfficeOpenXml.Tests;
 
 public class MarkupCompatibilityAttributeTests
 {
-    const string Namespace = "http://schemas.openxmlformats.org/markup-compatibility/2006";
+    const string mcNamespace = "http://schemas.openxmlformats.org/markup-compatibility/2006";
 
     static readonly string[] names = ["Ignorable", "ProcessContent", "PreserveElements", "PreserveAttributes", "MustUnderstand"];
 
@@ -13,11 +13,11 @@ public class MarkupCompatibilityAttributeTests
     public async Task SetGetAndRemove()
     {
         var paragraph = new Paragraph();
-        Assert.ThrowsExactly<KeyNotFoundException>(() => paragraph.GetAttribute("Ignorable", Namespace));
+        Assert.ThrowsExactly<KeyNotFoundException>(() => paragraph.GetAttribute("Ignorable", mcNamespace));
 
         foreach (var name in names)
         {
-            paragraph.SetAttribute(new("mc", name, Namespace, $"{name}1"));
+            paragraph.SetAttribute(new("mc", name, mcNamespace, $"{name}1"));
         }
 
         var attributes = paragraph.MCAttributes;
@@ -37,17 +37,17 @@ public class MarkupCompatibilityAttributeTests
 
         foreach (var name in names)
         {
-            var attribute = paragraph.GetAttribute(name, Namespace);
+            var attribute = paragraph.GetAttribute(name, mcNamespace);
             await Assert.That(attribute.Value).IsEqualTo($"{name}1");
             await Assert.That(paragraph.GetAttributes()).Contains(attribute);
 
-            paragraph.RemoveAttribute(name, Namespace);
+            paragraph.RemoveAttribute(name, mcNamespace);
             await Assert.That(paragraph.GetAttributes()).DoesNotContain(attribute);
         }
 
         await Assert.That(paragraph.GetAttributes()).IsEmpty();
         await Assert.That(attributes.Equals(other)).IsFalse();
-        Assert.ThrowsExactly<KeyNotFoundException>(() => paragraph.GetAttribute("Unknown", Namespace));
+        Assert.ThrowsExactly<KeyNotFoundException>(() => paragraph.GetAttribute("Unknown", mcNamespace));
     }
 
     /// <summary>
@@ -78,7 +78,7 @@ public class MarkupCompatibilityAttributeTests
         {
             writer.Write(
                 $"""
-                <w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:mc="{Namespace}" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml" xmlns:new="urn:new">
+                <w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:mc="{mcNamespace}" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml" xmlns:new="urn:new">
                   <w:body>{body}</w:body>
                 </w:document>
                 """);

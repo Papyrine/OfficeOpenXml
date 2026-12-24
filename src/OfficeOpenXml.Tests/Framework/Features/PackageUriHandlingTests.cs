@@ -88,7 +88,7 @@ public class PackageUriHandlingTests
         var expected = package.Capabilities.HasFlag(PackageCapabilities.MalformedUri);
 
         // Act/Assert
-        var part = package.Package.GetPart(Part1.Uri);
+        var part = package.Package.GetPart(part1.Uri);
 
         if (expected)
         {
@@ -116,15 +116,15 @@ public class PackageUriHandlingTests
             .GetRequired<IPackageFeature>();
 
         // Act
-        var part = package.Package.GetPart(Part1.Uri);
+        var part = package.Package.GetPart(part1.Uri);
         var relationships = part.Relationships;
 
         // Assert
         var items = relationships.ToList();
         await Assert.That(items).Count().IsEqualTo(1);
-        await Assert.That(Relationship1.Id).IsEqualTo(items[0].Id);
-        await Assert.That(Relationship1.Mode).IsEqualTo(items[0].TargetMode);
-        await Assert.That(Relationship1.Target).IsEqualTo(items[0].TargetUri.ToString());
+        await Assert.That(relationship1.Id).IsEqualTo(items[0].Id);
+        await Assert.That(relationship1.Mode).IsEqualTo(items[0].TargetMode);
+        await Assert.That(relationship1.Target).IsEqualTo(items[0].TargetUri.ToString());
         await Assert.That(items[0].TargetUri.Scheme).IsEqualTo("rewritten");
     }
 
@@ -146,13 +146,13 @@ public class PackageUriHandlingTests
                 .GetRequired<IPackageFeature>();
 
             // Act
-            var part = package.Package.GetPart(Part1.Uri);
+            var part = package.Package.GetPart(part1.Uri);
             _ = part.Relationships;
         }
 
         // Assert
-        var contents = GetPartContents(stream, Part1.Uri);
-        var expected = GetRelationshipContents(Relationship1);
+        var contents = GetPartContents(stream, part1.Uri);
+        var expected = GetRelationshipContents(relationship1);
 
         // The expected text takes its line endings from this source file's checkout, while System.IO.Packaging
         // writes the rewritten relationships part with Environment.NewLine, so the two need not match.
@@ -170,10 +170,10 @@ public class PackageUriHandlingTests
         return reader.ReadToEnd();
     }
 
-    static readonly PartInfo Part1 = new(new("/part1", UriKind.Relative), "type1/content");
-    static readonly PartInfo Part2 = new(new("/part2", UriKind.Relative), "type2/content");
+    static readonly PartInfo part1 = new(new("/part1", UriKind.Relative), "type1/content");
+    static readonly PartInfo part2 = new(new("/part2", UriKind.Relative), "type2/content");
 
-    static readonly RelationshipInfo Relationship1 = new("mailto:test@", TargetMode.External, "relationship1", "id1");
+    static readonly RelationshipInfo relationship1 = new("mailto:test@", TargetMode.External, "relationship1", "id1");
 
     record PartInfo(Uri Uri, string ContentType);
 
@@ -205,8 +205,8 @@ public class PackageUriHandlingTests
     {
         var package = Package.Open(stream, FileMode.CreateNew);
 
-        package.CreatePart(Part1.Uri, Part1.ContentType);
-        package.CreatePart(Part2.Uri, Part2.ContentType);
+        package.CreatePart(part1.Uri, part1.ContentType);
+        package.CreatePart(part2.Uri, part2.ContentType);
 
         package.Close();
 
@@ -216,11 +216,11 @@ public class PackageUriHandlingTests
     static void AddProblemRelationships(Stream stream)
     {
         using var package = Package.Open(stream, FileMode.Open);
-        var part = package.CreatePart(PackUriHelper.GetRelationshipPartUri(Part1.Uri), "application/vnd.openxmlformats-package.relationships+xml");
+        var part = package.CreatePart(PackUriHelper.GetRelationshipPartUri(part1.Uri), "application/vnd.openxmlformats-package.relationships+xml");
 
         using (var partStream = part.GetStream(FileMode.Create, FileAccess.Write))
         {
-            var bytes = Encoding.UTF8.GetBytes(GetRelationshipContents(Relationship1));
+            var bytes = Encoding.UTF8.GetBytes(GetRelationshipContents(relationship1));
             partStream.Write(bytes, 0, bytes.Length);
         }
 

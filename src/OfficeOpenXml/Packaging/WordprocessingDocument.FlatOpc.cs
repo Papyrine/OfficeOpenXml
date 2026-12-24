@@ -18,7 +18,7 @@ public partial class WordprocessingDocument
     /// <param name="document">The document in Flat OPC format.</param>
     /// <returns>A new instance of WordprocessingDocument.</returns>
     public static WordprocessingDocument FromFlatOpcDocument(XDocument document)
-        => DefaultBuilder
+        => defaultBuilder
             .Build()
             .WithFlatOpcTemplate(document)
             .Open();
@@ -32,7 +32,7 @@ public partial class WordprocessingDocument
     /// <param name="isEditable">In ReadWrite mode. False for Read only mode.</param>
     /// <returns>A new instance of WordprocessingDocument.</returns>
     public static WordprocessingDocument FromFlatOpcDocument(XDocument document, Stream stream, bool isEditable)
-        => DefaultBuilder
+        => defaultBuilder
             .Build()
             .WithFlatOpcTemplate(document, isEditable)
             .Open(stream, PackageOpenMode.Create);
@@ -46,7 +46,7 @@ public partial class WordprocessingDocument
     /// <param name="isEditable">In ReadWrite mode. False for Read only mode.</param>
     /// <returns>A new instance of WordprocessingDocument.</returns>
     public static WordprocessingDocument FromFlatOpcDocument(XDocument document, string path, bool isEditable)
-        => DefaultBuilder
+        => defaultBuilder
             .Build()
             .WithFlatOpcTemplate(document, isEditable)
             .Open(path, PackageOpenMode.Create);
@@ -59,7 +59,7 @@ public partial class WordprocessingDocument
     /// <param name="package">The <see cref="Package"/> of the target WordprocessingDocument.</param>
     /// <returns>A new instance of WordprocessingDocument.</returns>
     public static WordprocessingDocument FromFlatOpcDocument(XDocument document, Package package)
-        => DefaultBuilder
+        => defaultBuilder
             .Build()
             .WithFlatOpcTemplate(document)
             .Open(package);
@@ -72,7 +72,7 @@ public partial class WordprocessingDocument
     /// <param name="text">The string in Flat OPC format.</param>
     /// <returns>A new instance of WordprocessingDocument.</returns>
     public static WordprocessingDocument FromFlatOpcString(string text)
-        => DefaultBuilder
+        => defaultBuilder
             .Build()
             .WithFlatOpcTemplate(text)
             .Open();
@@ -86,7 +86,7 @@ public partial class WordprocessingDocument
     /// <param name="isEditable">In ReadWrite mode. False for Read only mode.</param>
     /// <returns>A new instance of WordprocessingDocument.</returns>
     public static WordprocessingDocument FromFlatOpcString(string text, Stream stream, bool isEditable)
-        => DefaultBuilder
+        => defaultBuilder
             .Build()
             .WithFlatOpcTemplate(text, isEditable)
             .Open(stream, PackageOpenMode.Create);
@@ -100,7 +100,7 @@ public partial class WordprocessingDocument
     /// <param name="isEditable">In ReadWrite mode. False for Read only mode.</param>
     /// <returns>A new instance of WordprocessingDocument.</returns>
     public static WordprocessingDocument FromFlatOpcString(string text, string path, bool isEditable)
-        => DefaultBuilder
+        => defaultBuilder
             .Build()
             .WithFlatOpcTemplate(text, isEditable)
             .Open(path, PackageOpenMode.Create);
@@ -113,7 +113,7 @@ public partial class WordprocessingDocument
     /// <param name="package">The <see cref="Package"/> of the target WordprocessingDocument.</param>
     /// <returns>A new instance of WordprocessingDocument.</returns>
     public static WordprocessingDocument FromFlatOpcString(string text, Package package)
-        => DefaultBuilder
+        => defaultBuilder
             .Build()
             .WithFlatOpcTemplate(text)
             .Open(package);

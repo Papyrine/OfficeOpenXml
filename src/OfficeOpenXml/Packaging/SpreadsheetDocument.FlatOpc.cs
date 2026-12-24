@@ -15,7 +15,7 @@ public partial class SpreadsheetDocument
     /// <param name="document">The document in Flat OPC format.</param>
     /// <returns>A new instance of SpreadsheetDocument.</returns>
     public static SpreadsheetDocument FromFlatOpcDocument(XDocument document)
-        => DefaultBuilder
+        => defaultBuilder
             .Build()
             .WithFlatOpcTemplate(document)
             .Open();
@@ -29,7 +29,7 @@ public partial class SpreadsheetDocument
     /// <param name="isEditable">In ReadWrite mode. False for Read only mode.</param>
     /// <returns>A new instance of SpreadsheetDocument.</returns>
     public static SpreadsheetDocument FromFlatOpcDocument(XDocument document, Stream stream, bool isEditable)
-        => DefaultBuilder
+        => defaultBuilder
             .Build()
             .WithFlatOpcTemplate(document, isEditable)
             .Open(stream, PackageOpenMode.Create);
@@ -43,7 +43,7 @@ public partial class SpreadsheetDocument
     /// <param name="isEditable">In ReadWrite mode. False for Read only mode.</param>
     /// <returns>A new instance of SpreadsheetDocument.</returns>
     public static SpreadsheetDocument FromFlatOpcDocument(XDocument document, string path, bool isEditable)
-        => DefaultBuilder
+        => defaultBuilder
             .Build()
             .WithFlatOpcTemplate(document, isEditable)
             .Open(path, PackageOpenMode.Create);
@@ -56,7 +56,7 @@ public partial class SpreadsheetDocument
     /// <param name="package">The specified instance of Package.</param>
     /// <returns>A new instance of SpreadsheetDocument.</returns>
     public static SpreadsheetDocument FromFlatOpcDocument(XDocument document, Package package)
-        => DefaultBuilder
+        => defaultBuilder
             .Build()
             .WithFlatOpcTemplate(document)
             .Open(package);
@@ -69,7 +69,7 @@ public partial class SpreadsheetDocument
     /// <param name="text">The string in Flat OPC format.</param>
     /// <returns>A new instance of SpreadsheetDocument.</returns>
     public static SpreadsheetDocument FromFlatOpcString(string text)
-        => DefaultBuilder
+        => defaultBuilder
             .Build()
             .WithFlatOpcTemplate(text)
             .Open();
@@ -83,7 +83,7 @@ public partial class SpreadsheetDocument
     /// <param name="isEditable">In ReadWrite mode. False for Read only mode.</param>
     /// <returns>A new instance of SpreadsheetDocument.</returns>
     public static SpreadsheetDocument FromFlatOpcString(string text, Stream stream, bool isEditable)
-        => DefaultBuilder
+        => defaultBuilder
             .Build()
             .WithFlatOpcTemplate(text, isEditable)
             .Open(stream, PackageOpenMode.Create);
@@ -97,7 +97,7 @@ public partial class SpreadsheetDocument
     /// <param name="isEditable">In ReadWrite mode. False for Read only mode.</param>
     /// <returns>A new instance of SpreadsheetDocument.</returns>
     public static SpreadsheetDocument FromFlatOpcString(string text, string path, bool isEditable)
-        => DefaultBuilder
+        => defaultBuilder
             .Build()
             .WithFlatOpcTemplate(text, isEditable)
             .Open(path, PackageOpenMode.Create);
@@ -110,7 +110,7 @@ public partial class SpreadsheetDocument
     /// <param name="package">The <see cref="Package"/> of the target SpreadsheetDocument.</param>
     /// <returns>A new instance of SpreadsheetDocument.</returns>
     public static SpreadsheetDocument FromFlatOpcString(string text, Package package)
-        => DefaultBuilder
+        => defaultBuilder
             .Build()
             .WithFlatOpcTemplate(text)
             .Open(package);

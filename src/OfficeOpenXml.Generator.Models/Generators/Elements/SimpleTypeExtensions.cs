@@ -6,119 +6,119 @@ using OfficeOpenXml.Generator.Models;
 
 static class SimpleTypeExtensions
 {
-    const string StringValue = "StringValue";
-    const string Int32Value = "Int32Value";
-    const string DoubleValue = "DoubleValue";
-    const string Uint32Value = "UInt32Value";
-    const string HexBinaryValue = "HexBinaryValue";
-    const string TrueFalseBlankValue = "TrueFalseBlankValue";
-    const string Base64BinaryValue = "Base64BinaryValue";
-    const string BooleanValue = "BooleanValue";
-    const string DateTimeValue = "DateTimeValue";
-    const string UInt64Value = "UInt64Value";
-    const string IntegerValue = "IntegerValue";
-    const string SByteValue = "SByteValue";
-    const string UInt16Value = "UInt16Value";
-    const string UInt32Value = "UInt32Value";
-    const string DecimalValue = "DecimalValue";
-    const string SingleValue = "SingleValue";
-    const string ByteValue = "ByteValue";
-    const string Int16Value = "Int16Value";
-    const string Int64Value = "Int64Value";
+    const string stringValue = "StringValue";
+    const string int32Value = "Int32Value";
+    const string doubleValue = "DoubleValue";
+    const string uint32Value = "UInt32Value";
+    const string hexBinaryValue = "HexBinaryValue";
+    const string trueFalseBlankValue = "TrueFalseBlankValue";
+    const string base64BinaryValue = "Base64BinaryValue";
+    const string booleanValue = "BooleanValue";
+    const string dateTimeValue = "DateTimeValue";
+    const string uInt64Value = "UInt64Value";
+    const string integerValue = "IntegerValue";
+    const string sByteValue = "SByteValue";
+    const string uInt16Value = "UInt16Value";
+    const string uInt32Value = "UInt32Value";
+    const string decimalValue = "DecimalValue";
+    const string singleValue = "SingleValue";
+    const string byteValue = "ByteValue";
+    const string int16Value = "Int16Value";
+    const string int64Value = "Int64Value";
 
     static readonly Dictionary<string, string> mapping = new()
     {
-        { "a:ST_Guid", StringValue },
-        { "xsd:string", StringValue },
-        { "c:ST_Xstring", StringValue },
-        { "cdr:ST_MarkerCoordinate", DoubleValue },
-        { "wp:ST_PositionOffset", Int32Value },
-        { "xdr:ST_ColID", Int32Value },
-        { "a:ST_Coordinate", Int64Value },
-        { "a:ST_Percentage", Int32Value },
-        { "a:ST_PositivePercentage", Int32Value },
-        { "ask:ST_LineSketchSeed", Uint32Value },
-        { "b:ST_String255", StringValue },
-        { "cppr:ST_PublishDate", StringValue },
-        { "cx:CT_Formula", StringValue },
-        { "cx:CT_NumericValue", DoubleValue },
-        { "cx:CT_StringValue", StringValue },
-        { "cx:ST_AxisId", Uint32Value },
-        { "emma:CT_Literal", StringValue },
-        { "inkml:CT_Annotation", StringValue },
-        { "inkml:CT_Matrix", StringValue },
-        { "inkml:CT_Table", StringValue },
-        { "inkml:CT_Trace", StringValue },
-        { "lp:CT_LongProp", StringValue },
-        { "m:CT_Text", StringValue },
-        { "msink:CT_Property", HexBinaryValue },
-        { "o:ST_TrueFalseBlank", TrueFalseBlankValue },
-        { "oac:CT_ImgData", Base64BinaryValue },
-        { "vt:CT_Cf", Base64BinaryValue },
-        { "vt:CT_Vstream", Base64BinaryValue },
-        { "vt:ST_Clsid", StringValue },
-        { "vt:ST_Cy", StringValue },
-        { "vt:ST_Error", StringValue },
-        { "w:CT_Base64BinaryText", Base64BinaryValue },
-        { "w:CT_Text", StringValue },
-        { "x:CT_CellFormula", StringValue },
-        { "x:CT_DefinedName", StringValue },
-        { "x:CT_TableFormula", StringValue },
-        { "x:CT_Xstring", StringValue },
-        { "x:ST_Formula", StringValue },
-        { "x:ST_Guid", StringValue },
-        { "x:ST_Xstring", StringValue },
-        { "x14:CT_DefinedNameArgumentDescription", StringValue },
-        { "x14:CT_PivotEditValue", StringValue },
-        { "xdr:ST_RowID", Int32Value },
-        { "xlrd:CT_RichValueFallback", StringValue },
-        { "xlrd:CT_Value", StringValue },
-        { "xlrd2:CT_ArrayValue", StringValue },
-        { "xlrd2:CT_RichStylePropertyValue", StringValue },
-        { "xlrd2:CT_SupportingPropertyBagArrayValue", StringValue },
-        { "xlrd2:CT_SupportingPropertyBagValue", StringValue },
+        { "a:ST_Guid", stringValue },
+        { "xsd:string", stringValue },
+        { "c:ST_Xstring", stringValue },
+        { "cdr:ST_MarkerCoordinate", doubleValue },
+        { "wp:ST_PositionOffset", int32Value },
+        { "xdr:ST_ColID", int32Value },
+        { "a:ST_Coordinate", int64Value },
+        { "a:ST_Percentage", int32Value },
+        { "a:ST_PositivePercentage", int32Value },
+        { "ask:ST_LineSketchSeed", uint32Value },
+        { "b:ST_String255", stringValue },
+        { "cppr:ST_PublishDate", stringValue },
+        { "cx:CT_Formula", stringValue },
+        { "cx:CT_NumericValue", doubleValue },
+        { "cx:CT_StringValue", stringValue },
+        { "cx:ST_AxisId", uint32Value },
+        { "emma:CT_Literal", stringValue },
+        { "inkml:CT_Annotation", stringValue },
+        { "inkml:CT_Matrix", stringValue },
+        { "inkml:CT_Table", stringValue },
+        { "inkml:CT_Trace", stringValue },
+        { "lp:CT_LongProp", stringValue },
+        { "m:CT_Text", stringValue },
+        { "msink:CT_Property", hexBinaryValue },
+        { "o:ST_TrueFalseBlank", trueFalseBlankValue },
+        { "oac:CT_ImgData", base64BinaryValue },
+        { "vt:CT_Cf", base64BinaryValue },
+        { "vt:CT_Vstream", base64BinaryValue },
+        { "vt:ST_Clsid", stringValue },
+        { "vt:ST_Cy", stringValue },
+        { "vt:ST_Error", stringValue },
+        { "w:CT_Base64BinaryText", base64BinaryValue },
+        { "w:CT_Text", stringValue },
+        { "x:CT_CellFormula", stringValue },
+        { "x:CT_DefinedName", stringValue },
+        { "x:CT_TableFormula", stringValue },
+        { "x:CT_Xstring", stringValue },
+        { "x:ST_Formula", stringValue },
+        { "x:ST_Guid", stringValue },
+        { "x:ST_Xstring", stringValue },
+        { "x14:CT_DefinedNameArgumentDescription", stringValue },
+        { "x14:CT_PivotEditValue", stringValue },
+        { "xdr:ST_RowID", int32Value },
+        { "xlrd:CT_RichValueFallback", stringValue },
+        { "xlrd:CT_Value", stringValue },
+        { "xlrd2:CT_ArrayValue", stringValue },
+        { "xlrd2:CT_RichStylePropertyValue", stringValue },
+        { "xlrd2:CT_SupportingPropertyBagArrayValue", stringValue },
+        { "xlrd2:CT_SupportingPropertyBagValue", stringValue },
         { "xne:ST_Sqref", "ListValue<StringValue>" },
-        { "xsd:anyURI", StringValue },
-        { "xsd:base64Binary", Base64BinaryValue },
-        { "xsd:boolean", BooleanValue },
-        { "xsd:byte", SByteValue },
-        { "xsd:dateTime", DateTimeValue },
-        { "xsd:decimal", DecimalValue },
-        { "xsd:double", DoubleValue },
-        { "xsd:float", SingleValue },
-        { "xsd:int", Int32Value },
-        { "xsd:integer", IntegerValue },
-        { "xsd:long", Int64Value },
-        { "xsd:nonNegativeInteger", IntegerValue },
-        { "xsd:short", Int16Value },
-        { "xsd:unsignedByte", ByteValue },
-        { "xsd:unsignedInt", Uint32Value },
-        { "xsd:unsignedLong", UInt64Value },
-        { "xsd:unsignedShort", UInt16Value },
-        { "xvml:ST_Macro", StringValue },
-        { "a:ST_Angle", Int32Value },
-        { "a:ST_DrawingElementId", UInt32Value },
-        { "a:ST_PositiveFixedPercentage", Int32Value },
-        { "msink:ST_Point", StringValue },
-        { "w:ST_DecimalNumber", Int32Value },
-        { "w:ST_HexColorRGB", HexBinaryValue },
-        { "w:ST_HpsMeasure_O12", UInt32Value },
-        { "w:ST_NonNegativeDecimalNumber", Int32Value },
-        { "w:ST_SignedDecimalNumberMax-1", Int32Value },
-        { "w:ST_SignedDecimalNumberMax-2", Int32Value },
-        { "w:ST_SignedHpsMeasure_O12", Int32Value },
-        { "w:ST_SignedTwipsMeasure_O12", Int32Value },
-        { "w:ST_StylePaneSortMethods_O12", HexBinaryValue },
-        { "w:ST_TwipsMeasure_O12", UInt32Value },
-        { "w:ST_UnsignedDecimalNumber", UInt32Value },
-        { "w:ST_UnsignedDecimalNumberMin1", Int32Value },
-        { "xne:ST_Ref", StringValue },
-        { "xfpb:CT_BagFeatureProperty", UInt32Value },
-        { "xfpb:CT_IntFeatureProperty", Int32Value },
-        { "xfpb:CT_StringFeatureProperty", StringValue },
-        { "xfpb:CT_BoolFeatureProperty", BooleanValue },
-        { "xfpb:CT_DecimalFeatureProperty", DoubleValue },
-        { "xfpb:CT_RelFeatureProperty", StringValue },
+        { "xsd:anyURI", stringValue },
+        { "xsd:base64Binary", base64BinaryValue },
+        { "xsd:boolean", booleanValue },
+        { "xsd:byte", sByteValue },
+        { "xsd:dateTime", dateTimeValue },
+        { "xsd:decimal", decimalValue },
+        { "xsd:double", doubleValue },
+        { "xsd:float", singleValue },
+        { "xsd:int", int32Value },
+        { "xsd:integer", integerValue },
+        { "xsd:long", int64Value },
+        { "xsd:nonNegativeInteger", integerValue },
+        { "xsd:short", int16Value },
+        { "xsd:unsignedByte", byteValue },
+        { "xsd:unsignedInt", uint32Value },
+        { "xsd:unsignedLong", uInt64Value },
+        { "xsd:unsignedShort", uInt16Value },
+        { "xvml:ST_Macro", stringValue },
+        { "a:ST_Angle", int32Value },
+        { "a:ST_DrawingElementId", uInt32Value },
+        { "a:ST_PositiveFixedPercentage", int32Value },
+        { "msink:ST_Point", stringValue },
+        { "w:ST_DecimalNumber", int32Value },
+        { "w:ST_HexColorRGB", hexBinaryValue },
+        { "w:ST_HpsMeasure_O12", uInt32Value },
+        { "w:ST_NonNegativeDecimalNumber", int32Value },
+        { "w:ST_SignedDecimalNumberMax-1", int32Value },
+        { "w:ST_SignedDecimalNumberMax-2", int32Value },
+        { "w:ST_SignedHpsMeasure_O12", int32Value },
+        { "w:ST_SignedTwipsMeasure_O12", int32Value },
+        { "w:ST_StylePaneSortMethods_O12", hexBinaryValue },
+        { "w:ST_TwipsMeasure_O12", uInt32Value },
+        { "w:ST_UnsignedDecimalNumber", uInt32Value },
+        { "w:ST_UnsignedDecimalNumberMin1", int32Value },
+        { "xne:ST_Ref", stringValue },
+        { "xfpb:CT_BagFeatureProperty", uInt32Value },
+        { "xfpb:CT_IntFeatureProperty", int32Value },
+        { "xfpb:CT_StringFeatureProperty", stringValue },
+        { "xfpb:CT_BoolFeatureProperty", booleanValue },
+        { "xfpb:CT_DecimalFeatureProperty", doubleValue },
+        { "xfpb:CT_RelFeatureProperty", stringValue },
     };
 
     public static string GetSimpleType(this OpenXmlGeneratorServices context, QName qname, bool isList)

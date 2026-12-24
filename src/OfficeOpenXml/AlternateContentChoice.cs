@@ -8,9 +8,9 @@ namespace OfficeOpenXml;
 /// </summary>
 public class AlternateContentChoice : OpenXmlCompositeElement
 {
-    const string Name = "Choice";
+    const string name = "Choice";
 
-    internal static readonly OpenXmlQualifiedName ElementQName = new(AlternateContent.ElementQName.Namespace.Uri, Name);
+    internal static readonly OpenXmlQualifiedName ElementQName = new(AlternateContent.ElementQName.Namespace.Uri, name);
     internal static readonly OpenXmlSchemaType ElementType = new(ElementQName, default);
 
     /// <summary>
@@ -65,7 +65,7 @@ public class AlternateContentChoice : OpenXmlCompositeElement
     /// Gets a value that represents the tag name of the
     /// Choice element.
     /// </summary>
-    public static string TagName => Name;
+    public static string TagName => name;
 
     /// <summary>
     /// Gets the local name of the Choice element.

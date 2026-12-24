@@ -12,7 +12,7 @@ namespace OfficeOpenXml.Tests;
 /// </summary>
 public class GroupParticleValidatorTest
 {
-    const FileFormatVersions Version = FileFormatVersions.Office2007;
+    const FileFormatVersions version = FileFormatVersions.Office2007;
 
     [Test]
     public async Task TestSimpleGroup()
@@ -22,7 +22,7 @@ public class GroupParticleValidatorTest
         OpenXmlElement errorChild;
 
         var header = new Header();
-        var particleConstraint = header.Metadata.Particle.Particle.Build(Version);
+        var particleConstraint = header.Metadata.Particle.Particle.Build(version);
 
         // the complex type contains a <xsd:group .../> as child
         var target = particleConstraint.ParticleValidator as GroupParticleValidator;
@@ -123,7 +123,7 @@ public class GroupParticleValidatorTest
         OpenXmlElement errorChild;
 
         var sectPr = new SectionProperties();
-        var particleConstraint = sectPr.Metadata.Particle.Particle.Build(Version);
+        var particleConstraint = sectPr.Metadata.Particle.Particle.Build(version);
         var target = particleConstraint.ParticleValidator as SequenceParticleValidator;
         validationContext.Stack.Push(element: sectPr);
 

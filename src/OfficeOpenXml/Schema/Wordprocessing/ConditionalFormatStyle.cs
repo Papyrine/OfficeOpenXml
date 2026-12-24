@@ -5,7 +5,7 @@ namespace OfficeOpenXml.Wordprocessing;
 
 public partial class ConditionalFormatStyle
 {
-    static readonly Dictionary<string, long> AttributeMap = new(StringComparer.Ordinal)
+    static readonly Dictionary<string, long> attributeMap = new(StringComparer.Ordinal)
     {
         { "firstRow", 0x800 },
         { "lastRow", 0x400 },
@@ -26,7 +26,7 @@ public partial class ConditionalFormatStyle
     /// </remarks>
     private protected override bool StrictTranslateAttribute(in OpenXmlQualifiedName qname, string? value)
     {
-        if (!AttributeMap.TryGetValue(qname.Name, out var result))
+        if (!attributeMap.TryGetValue(qname.Name, out var result))
         {
             return base.StrictTranslateAttribute(qname, value);
         }

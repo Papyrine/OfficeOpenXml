@@ -13,7 +13,7 @@ using OfficeOpenXml.Packaging;
 [Obsolete(ExperimentalApis.Message, DiagnosticId = ExperimentalApis.AOT, UrlFormat = ExperimentalApis.UrlFormat)]
 static class SchemaTrackingExtensions
 {
-    const string Key = "__SchemaTracker";
+    const string key = "__SchemaTracker";
 
     /// <summary>
     /// This method enables tracking ability to see what parts and roots are created. In order to better support AOT scenarios,
@@ -50,13 +50,13 @@ static class SchemaTrackingExtensions
     {
         ArgumentNullException.ThrowIfNull(builder);
 
-        if (builder.Properties.TryGetValue(Key, out var existing) && existing is ISchemaTrackingFeature feature)
+        if (builder.Properties.TryGetValue(key, out var existing) && existing is ISchemaTrackingFeature feature)
         {
             return feature;
         }
 
         feature = new SchemaTrackingFeature();
-        builder.Properties[Key] = feature;
+        builder.Properties[key] = feature;
         return feature;
     }
 

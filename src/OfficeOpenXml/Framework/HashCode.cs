@@ -11,8 +11,8 @@
 /// </summary>
 struct HashCode
 {
-    const int Seed = 23;
-    const int Combinator = 37;
+    const int seed = 23;
+    const int combinator = 37;
 
     int code;
 
@@ -74,10 +74,10 @@ struct HashCode
 
             if (code == 0)
             {
-                code = Seed;
+                code = seed;
             }
 
-            this.code = (code * Combinator) + value;
+            this.code = (code * combinator) + value;
         }
     }
 }

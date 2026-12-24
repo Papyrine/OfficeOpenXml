@@ -7,8 +7,8 @@ namespace OfficeOpenXml.Tests;
 
 public static class XmlExtensions
 {
-    static readonly HashSet<string> True = [with(StringComparer.OrdinalIgnoreCase), "1", "TRUE", "ON", "T"];
-    static readonly HashSet<string> False = [with(StringComparer.OrdinalIgnoreCase), "0", "FALSE", "OFF", "F"];
+    static readonly HashSet<string> trueValues = [with(StringComparer.OrdinalIgnoreCase), "1", "TRUE", "ON", "T"];
+    static readonly HashSet<string> falseValues = [with(StringComparer.OrdinalIgnoreCase), "0", "FALSE", "OFF", "F"];
 
     public static bool Compare(this XElement left, XElement right)
     {
@@ -68,11 +68,11 @@ public static class XmlExtensions
 
     static bool SpecialAttrValueCompare(XAttribute source, XAttribute target)
     {
-        if (True.Contains(source.Value) && True.Contains(target.Value))
+        if (trueValues.Contains(source.Value) && trueValues.Contains(target.Value))
         {
             return true;
         }
-        else if (False.Contains(source.Value) && False.Contains(target.Value))
+        else if (falseValues.Contains(source.Value) && falseValues.Contains(target.Value))
         {
             return true;
         }
@@ -91,7 +91,7 @@ public static class XmlExtensions
         }
         else if (source.Name.LocalName == "ole")
         {
-            if (string.IsNullOrEmpty(source.Value) && !False.Contains(target.Value) && !string.IsNullOrEmpty(target.Value))
+            if (string.IsNullOrEmpty(source.Value) && !falseValues.Contains(target.Value) && !string.IsNullOrEmpty(target.Value))
             {
                 return false;
             }

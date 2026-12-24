@@ -5,9 +5,9 @@ namespace OfficeOpenXml.Wordprocessing;
 
 public partial class TextDirection
 {
-    const string StrictTranslationLocalName = "val";
+    const string strictTranslationLocalName = "val";
 
-    static readonly Dictionary<string, string> AttributeMap = new(StringComparer.Ordinal)
+    static readonly Dictionary<string, string> attributeMap = new(StringComparer.Ordinal)
     {
         { "lr", "btLr" },
         { "tb", "lrTb" },
@@ -22,7 +22,7 @@ public partial class TextDirection
     /// </remarks>
     private protected override bool StrictTranslateAttribute(in OpenXmlQualifiedName qname, string? value)
     {
-        if (string.Equals(StrictTranslationLocalName, qname.Name, StringComparison.Ordinal) && value is not null && AttributeMap.TryGetValue(value, out var result))
+        if (string.Equals(strictTranslationLocalName, qname.Name, StringComparison.Ordinal) && value is not null && attributeMap.TryGetValue(value, out var result))
         {
             value = result;
         }

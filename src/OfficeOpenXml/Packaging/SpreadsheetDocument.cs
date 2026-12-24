@@ -18,7 +18,7 @@ public partial class SpreadsheetDocument : OpenXmlPackage
     {
     }
 
-    static readonly IPackageBuilder<SpreadsheetDocument> DefaultBuilder = new Builder().UseDefaultBehaviorAndLockBuilder();
+    static readonly IPackageBuilder<SpreadsheetDocument> defaultBuilder = new Builder().UseDefaultBehaviorAndLockBuilder();
 
     /// <summary>
     /// Creates a default builder for <see cref="SpreadsheetDocument"/>
@@ -34,14 +34,14 @@ public partial class SpreadsheetDocument : OpenXmlPackage
     /// <returns>A minimal builder.</returns>
     [Experimental(ExperimentalApis.PackageBuilder, UrlFormat = ExperimentalApis.UrlFormat)]
     [Obsolete(ExperimentalApis.Message, DiagnosticId = ExperimentalApis.PackageBuilder, UrlFormat = ExperimentalApis.UrlFormat)]
-    internal static IPackageBuilder<SpreadsheetDocument> CreateDefaultBuilder() => DefaultBuilder.Clone();
+    internal static IPackageBuilder<SpreadsheetDocument> CreateDefaultBuilder() => defaultBuilder.Clone();
 
     /// <summary>
     /// Gets the default factory for <see cref="SpreadsheetDocument"/>.
     /// </summary>
     [Experimental(ExperimentalApis.PackageBuilder, UrlFormat = ExperimentalApis.UrlFormat)]
     [Obsolete(ExperimentalApis.Message, DiagnosticId = ExperimentalApis.PackageBuilder, UrlFormat = ExperimentalApis.UrlFormat)]
-    internal static IPackageFactory<SpreadsheetDocument> DefaultFactory { get; } = DefaultBuilder.Build();
+    internal static IPackageFactory<SpreadsheetDocument> DefaultFactory { get; } = defaultBuilder.Build();
 
     sealed class Builder : OpenXmlPackageBuilder<SpreadsheetDocument>
     {

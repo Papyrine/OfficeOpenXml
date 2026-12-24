@@ -8,7 +8,7 @@ namespace OfficeOpenXml.Tests;
 /// </summary>
 public class TextNodeTests
 {
-    const string Namespace = "xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"";
+    const string namespaceDeclaration = "xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"";
 
     [Test]
     [Arguments("a &amp; b &lt;c&gt; &amp;amp; \"d\" 'e'")]
@@ -16,7 +16,7 @@ public class TextNodeTests
     [Arguments("<![CDATA[a & b <c>]]>")]
     public async Task NextToChildElements(string text)
     {
-        var xml = $"<w:p {Namespace}>{text}<w:r /></w:p>";
+        var xml = $"<w:p {namespaceDeclaration}>{text}<w:r /></w:p>";
         var paragraph = new Paragraph(xml);
 
         await Assert.That(paragraph.ChildElements.Count).IsEqualTo(2);
@@ -30,7 +30,7 @@ public class TextNodeTests
     [Arguments(" &#xD; ", " \r ")]
     public async Task NextToChildElementsOfTextElement(string text, string expected)
     {
-        var xml = $"<w:r {Namespace}><w:t xml:space=\"preserve\">{text}<w:br /></w:t></w:r>";
+        var xml = $"<w:r {namespaceDeclaration}><w:t xml:space=\"preserve\">{text}<w:br /></w:t></w:r>";
         var run = new Run(xml);
 
         await Assert.That(run.GetFirstChild<Text>()!.Text).IsEqualTo(expected);
@@ -42,7 +42,7 @@ public class TextNodeTests
     [Arguments("<![CDATA[a & b <c>]]>")]
     public async Task InUnknownElement(string text)
     {
-        var element = (OpenXmlUnknownElement)new Paragraph($"<w:p {Namespace}><a:b xmlns:a=\"urn:a\">{text}</a:b></w:p>").FirstChild!;
+        var element = (OpenXmlUnknownElement)new Paragraph($"<w:p {namespaceDeclaration}><a:b xmlns:a=\"urn:a\">{text}</a:b></w:p>").FirstChild!;
 
         await Assert.That(element.HasChildren).IsFalse();
         await Assert.That(element.Text).IsEqualTo("a & b <c>");
@@ -57,7 +57,7 @@ public class TextNodeTests
 
         using (var document = WordprocessingDocument.Create(stream, WordprocessingDocumentType.Document))
         {
-            var paragraph = new Paragraph($"<w:p {Namespace}>{Text}<w:r /></w:p>");
+            var paragraph = new Paragraph($"<w:p {namespaceDeclaration}>{Text}<w:r /></w:p>");
 
             // Elements that aren't parsed are saved with the XML they were created from
             await Assert.That(paragraph.ChildElements.Count).IsEqualTo(2);

@@ -5,9 +5,9 @@ namespace OfficeOpenXml.Wordprocessing;
 
 public partial class TableLook
 {
-    const string StrictTranslationLocalName = "val";
+    const string strictTranslationLocalName = "val";
 
-    static readonly Dictionary<string, long> AttributeMap = new(StringComparer.Ordinal)
+    static readonly Dictionary<string, long> attributeMap = new(StringComparer.Ordinal)
     {
         { "firstRow", 0x0020 },
         { "lastRow", 0x040 },
@@ -22,12 +22,12 @@ public partial class TableLook
     /// </remarks>
     private protected override bool StrictTranslateAttribute(in OpenXmlQualifiedName qname, string? value)
     {
-        if (!AttributeMap.TryGetValue(qname.Name, out var result))
+        if (!attributeMap.TryGetValue(qname.Name, out var result))
         {
             return base.StrictTranslateAttribute(qname, value);
         }
 
-        var updated = new OpenXmlQualifiedName(qname.Namespace, StrictTranslationLocalName);
+        var updated = new OpenXmlQualifiedName(qname.Namespace, strictTranslationLocalName);
 
         var isValueTrue = value == "true" || value == "1";
         var attribute = RawState.Attributes[updated];

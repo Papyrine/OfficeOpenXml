@@ -8,8 +8,8 @@ namespace OfficeOpenXml.Tests.Theme;
 public class TestEntities
 {
     // Theme ID values
-    const string ThemeId1 = "{BBB17459-96FE-44C7-A45E-966A49711E99}";
-    const string ThemeId2 = "{E13D3DE1-D0A1-4459-9464-6F999792E799}";
+    const string themeId1 = "{BBB17459-96FE-44C7-A45E-966A49711E99}";
+    const string themeId2 = "{E13D3DE1-D0A1-4459-9464-6F999792E799}";
 
     /// <summary>
     /// Editing theme id attribute
@@ -20,9 +20,9 @@ public class TestEntities
     {
         using (var package = PresentationDocument.Open(stream, true))
         {
-            package.PresentationPart.SlideMasterParts.First().ThemePart.Theme.ThemeId.Value = ThemeId2;
+            package.PresentationPart.SlideMasterParts.First().ThemePart.Theme.ThemeId.Value = themeId2;
 
-            Console.WriteLine("Edit theme id attribute. Set value is \"{0}\"", ThemeId2);
+            Console.WriteLine("Edit theme id attribute. Set value is \"{0}\"", themeId2);
         }
     }
 
@@ -35,7 +35,7 @@ public class TestEntities
     {
         using (var package = PresentationDocument.Open(stream, false))
         {
-            await Assert.That(package.PresentationPart.SlideMasterParts.First().ThemePart.Theme.ThemeId.Value).IsEqualTo(ThemeId2);
+            await Assert.That(package.PresentationPart.SlideMasterParts.First().ThemePart.Theme.ThemeId.Value).IsEqualTo(themeId2);
         }
     }
 
@@ -76,7 +76,7 @@ public class TestEntities
     {
         using (var package = PresentationDocument.Open(stream, true))
         {
-            package.PresentationPart.SlideMasterParts.First().ThemePart.Theme.ThemeId = ThemeId1;
+            package.PresentationPart.SlideMasterParts.First().ThemePart.Theme.ThemeId = themeId1;
 
             Console.WriteLine("Add theme id attribute.");
         }
@@ -91,7 +91,7 @@ public class TestEntities
     {
         using (var package = PresentationDocument.Open(stream, false))
         {
-            await Assert.That(package.PresentationPart.SlideMasterParts.First().ThemePart.Theme.ThemeId.Value).IsEqualTo(ThemeId1);
+            await Assert.That(package.PresentationPart.SlideMasterParts.First().ThemePart.Theme.ThemeId.Value).IsEqualTo(themeId1);
         }
     }
 }

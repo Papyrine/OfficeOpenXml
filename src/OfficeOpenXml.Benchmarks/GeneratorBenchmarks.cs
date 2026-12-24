@@ -15,7 +15,7 @@ namespace OfficeOpenXml.Benchmarks;
 /// </remarks>
 public class GeneratorBenchmarks
 {
-    const string Code =
+    const string code =
         """
         namespace OfficeOpenXml.Packaging;
 
@@ -50,7 +50,7 @@ public class GeneratorBenchmarks
     public void SetupCompilation() =>
         compilation = CSharpCompilation.Create(
             "Sample",
-            [Parse(Code)],
+            [Parse(code)],
             [MetadataReference.CreateFromFile(typeof(object).Assembly.Location)],
             new(OutputKind.DynamicallyLinkedLibrary));
 

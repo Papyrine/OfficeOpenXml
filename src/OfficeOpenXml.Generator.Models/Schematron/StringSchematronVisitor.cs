@@ -9,7 +9,7 @@ using OfficeOpenXml.Generator.Schematron;
 
 class StringSchematronVisitor : SchematronVisitor<string>
 {
-    static readonly SchematronDataParser Parser = new();
+    static readonly SchematronDataParser parser = new();
 
     public static void WriteSchematrons(IndentedTextWriter writer, string paramName, IEnumerable<SchematronEntry> src)
     {
@@ -17,7 +17,7 @@ class StringSchematronVisitor : SchematronVisitor<string>
 
         foreach (var entry in src)
         {
-            foreach (var schematron in Parser.Parse(entry))
+            foreach (var schematron in parser.Parse(entry))
             {
                 var str = new StringSchematronVisitor().Visit(schematron);
 

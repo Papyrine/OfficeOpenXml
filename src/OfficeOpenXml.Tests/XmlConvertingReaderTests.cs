@@ -8,11 +8,11 @@ namespace OfficeOpenXml.Tests;
 
 public class XmlConvertingReaderTests
 {
-    const string TranslationalNamespaceExample1 = "http://purl.oclc.org/ooxml/descriptions/base";
-    const string TranslationalNamespaceExample1Result = "http://descriptions.openxmlformats.org/description/base";
-    const string ExtendedNamespace1 = "http://schemas.openxmlformats.org/wordprocessingml/2006/3/main";
-    const string ExtendedNamespace1Result = "http://schemas.openxmlformats.org/wordprocessingml/2006/main";
-    const string RandomNamespace = "NotKnownNamespace";
+    const string translationalNamespaceExample1 = "http://purl.oclc.org/ooxml/descriptions/base";
+    const string translationalNamespaceExample1Result = "http://descriptions.openxmlformats.org/description/base";
+    const string extendedNamespace1 = "http://schemas.openxmlformats.org/wordprocessingml/2006/3/main";
+    const string extendedNamespace1Result = "http://schemas.openxmlformats.org/wordprocessingml/2006/main";
+    const string randomNamespace = "NotKnownNamespace";
 
     [Test]
     public void ThrowsOnNullReader()
@@ -65,12 +65,12 @@ public class XmlConvertingReaderTests
     }
 
     [Test]
-    [Arguments(TranslationalNamespaceExample1, TranslationalNamespaceExample1Result, true)]
-    [Arguments(RandomNamespace, RandomNamespace, true)]
-    [Arguments(ExtendedNamespace1, ExtendedNamespace1, true)]
-    [Arguments(TranslationalNamespaceExample1, TranslationalNamespaceExample1, false)]
-    [Arguments(RandomNamespace, RandomNamespace, false)]
-    [Arguments(ExtendedNamespace1, ExtendedNamespace1Result, false)]
+    [Arguments(translationalNamespaceExample1, translationalNamespaceExample1Result, true)]
+    [Arguments(randomNamespace, randomNamespace, true)]
+    [Arguments(extendedNamespace1, extendedNamespace1, true)]
+    [Arguments(translationalNamespaceExample1, translationalNamespaceExample1, false)]
+    [Arguments(randomNamespace, randomNamespace, false)]
+    [Arguments(extendedNamespace1, extendedNamespace1Result, false)]
     public async Task NamespaceUriIsHandled(string baseNamespaceUri, string expectedNamespaceUri, bool strictRelationshipFound)
     {
         using (var baseReader = Substitute.For<XmlReader>())
@@ -83,18 +83,18 @@ public class XmlConvertingReaderTests
     }
 
     [Test]
-    [Arguments(TranslationalNamespaceExample1, TranslationalNamespaceExample1Result, XmlNodeType.Attribute, true)]
-    [Arguments(TranslationalNamespaceExample1, TranslationalNamespaceExample1, XmlNodeType.Element, true)]
-    [Arguments(RandomNamespace, RandomNamespace, XmlNodeType.Attribute, true)]
-    [Arguments(RandomNamespace, RandomNamespace, XmlNodeType.Element, true)]
-    [Arguments(ExtendedNamespace1, ExtendedNamespace1, XmlNodeType.Attribute, true)]
-    [Arguments(ExtendedNamespace1, ExtendedNamespace1, XmlNodeType.Element, true)]
-    [Arguments(TranslationalNamespaceExample1, TranslationalNamespaceExample1, XmlNodeType.Attribute, false)]
-    [Arguments(TranslationalNamespaceExample1, TranslationalNamespaceExample1, XmlNodeType.Element, false)]
-    [Arguments(RandomNamespace, RandomNamespace, XmlNodeType.Attribute, false)]
-    [Arguments(RandomNamespace, RandomNamespace, XmlNodeType.Element, false)]
-    [Arguments(ExtendedNamespace1, ExtendedNamespace1Result, XmlNodeType.Attribute, false)]
-    [Arguments(ExtendedNamespace1, ExtendedNamespace1, XmlNodeType.Element, false)]
+    [Arguments(translationalNamespaceExample1, translationalNamespaceExample1Result, XmlNodeType.Attribute, true)]
+    [Arguments(translationalNamespaceExample1, translationalNamespaceExample1, XmlNodeType.Element, true)]
+    [Arguments(randomNamespace, randomNamespace, XmlNodeType.Attribute, true)]
+    [Arguments(randomNamespace, randomNamespace, XmlNodeType.Element, true)]
+    [Arguments(extendedNamespace1, extendedNamespace1, XmlNodeType.Attribute, true)]
+    [Arguments(extendedNamespace1, extendedNamespace1, XmlNodeType.Element, true)]
+    [Arguments(translationalNamespaceExample1, translationalNamespaceExample1, XmlNodeType.Attribute, false)]
+    [Arguments(translationalNamespaceExample1, translationalNamespaceExample1, XmlNodeType.Element, false)]
+    [Arguments(randomNamespace, randomNamespace, XmlNodeType.Attribute, false)]
+    [Arguments(randomNamespace, randomNamespace, XmlNodeType.Element, false)]
+    [Arguments(extendedNamespace1, extendedNamespace1Result, XmlNodeType.Attribute, false)]
+    [Arguments(extendedNamespace1, extendedNamespace1, XmlNodeType.Element, false)]
     public async Task StrictTranslationAppliesToValue(string baseValue, string expectedValue, XmlNodeType nodeType, bool strictRelationshipFound)
     {
         using (var baseReader = Substitute.For<XmlReader>())

@@ -10,8 +10,8 @@ namespace OfficeOpenXml.Tests.PresetTransition;
 public class PresetTransitionTest :
     ConformanceTestBase<GeneratedDocument, PresentationDocument, P15.PresetTransition>
 {
-    const string OriginalPresetTransition = "pageCurlDouble";
-    const string ModifiedPresetTransition = "pageCurlSingle";
+    const string originalPresetTransition = "pageCurlDouble";
+    const string modifiedPresetTransition = "pageCurlSingle";
 
     #region Test Methods
 
@@ -22,19 +22,19 @@ public class PresetTransitionTest :
     public async Task PresetTransitionReadWriteTest() => await SimpleReadWriteTest(
             async (e) =>
             {
-                await Assert.That(e.Preset.Value).IsEqualTo(OriginalPresetTransition);
+                await Assert.That(e.Preset.Value).IsEqualTo(originalPresetTransition);
                 await Assert.That(e.InvX.Value).IsTrue();
                 await Assert.That(e.InvY).IsNull();
             },
             (e) =>
             {
-                e.Preset.Value = ModifiedPresetTransition;
+                e.Preset.Value = modifiedPresetTransition;
                 e.InvX = new(false);
                 e.InvY = new(true);
             },
             async (e) =>
             {
-                await Assert.That(e.Preset.Value).IsEqualTo(ModifiedPresetTransition);
+                await Assert.That(e.Preset.Value).IsEqualTo(modifiedPresetTransition);
                 await Assert.That(e.InvX.Value).IsFalse();
                 await Assert.That(e.InvY.Value).IsTrue();
             });

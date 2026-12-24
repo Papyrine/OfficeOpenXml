@@ -5,7 +5,7 @@ namespace OfficeOpenXml.Wordprocessing;
 
 public partial class Indentation
 {
-    static readonly Dictionary<string, string> AttributeMap = new(StringComparer.Ordinal)
+    static readonly Dictionary<string, string> attributeMap = new(StringComparer.Ordinal)
     {
         { "left", "start" },
         { "leftChars", "startChars" },
@@ -18,7 +18,7 @@ public partial class Indentation
     /// </remarks>
     private protected override bool StrictTranslateAttribute(in OpenXmlQualifiedName qname, string? value)
     {
-        if (AttributeMap.TryGetValue(qname.Name, out var result))
+        if (attributeMap.TryGetValue(qname.Name, out var result))
         {
             return base.StrictTranslateAttribute(new(qname.Namespace, result), value);
         }
