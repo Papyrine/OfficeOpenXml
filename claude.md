@@ -61,9 +61,9 @@ The element and part classes come from a Roslyn source generator, not from files
 1. `data/` holds JSON describing the schemas, parts, namespaces and schematron rules. Its readme says it is produced by a separate Microsoft back end and shouldn't be edited by hand. It is kept the same as upstream's, so it uses their namespaces. `OpenXmlGeneratorDataSource.Deserialize` renames them as it reads. To fix a wrong schematron rule, add it to `SchematronCorrections` in the models project.
 2. `src/OfficeOpenXml.Generator` is the source generator. The models and code writers it uses are in `src/OfficeOpenXml.Generator.Models`.
 3. `OfficeOpenXml_Generator_*` properties in the csproj pick what to generate.
-4. `generated/` is a copy of the output, written when `src/OfficeOpenXml` builds. It is not compiled, but it is committed so changes can be reviewed.
+4. `src/generated/` is a copy of the output, written when the net10.0 version of `src/OfficeOpenXml` compiles. It is not compiled, but it is committed so changes can be reviewed.
 
-Never edit `generated/`. After changing the generator or `data/`, build and commit the updated files: CI deletes them, rebuilds and fails if anything differs. To add members to a generated class, write a partial class under `src/OfficeOpenXml/Schema` or `Packaging` (`TableRow.cs` is a small example).
+Never edit `src/generated/`. After changing the generator or `data/`, build and commit the updated files: CI deletes them, rebuilds and fails if anything differs. To add members to a generated class, write a partial class under `src/OfficeOpenXml/Schema` or `Packaging` (`TableRow.cs` is a small example).
 
 ### Where upstream's four projects went
 
@@ -108,7 +108,7 @@ Opening a document runs a middleware-style pipeline of `Use(...)` steps that set
 - Upstream's workflows for signing, code coverage, CodeQL and agents are removed, and Dependabot is paused in `.github/dependabot.yml`.
 - Pushing a tag such as `1.2.3` builds that version, and publishes it to nuget.org if everything passes and the tag is on `main`. `milestone-release.yml` creates the GitHub release for the tag, and lists the issues of the milestone with the same name in it. It is the same file as in the sibling repos.
 - Don't bring in upstream's tags, because a tag here means a release of this package. `git fetch upstream --no-tags` keeps them out of the clone.
-- Build tests Release on Windows (net472 and net10.0) and Ubuntu (net10.0), plus one Debug job on Windows because the library's assertions only run in Debug. The Ubuntu job also checks `generated/`, and the Windows Release job uploads the package. TUnit writes the test results to the summary of each run, and snapshots that don't match are uploaded.
+- Build tests Release on Windows (net472 and net10.0) and Ubuntu (net10.0), plus one Debug job on Windows because the library's assertions only run in Debug. The Ubuntu job also checks `src/generated/`, and the Windows Release job uploads the package. TUnit writes the test results to the summary of each run, and snapshots that don't match are uploaded.
 - Benchmarks only run when started by hand: `gh workflow run benchmarks.yml`.
 - Pushes that only touch `docs/` or markdown files only start `on-push-do-docs.yml`, which commits any snippet changes to the branch.
 - The AOT workflow sets `SamplesPublishAot`, not `PublishAot`, because the netstandard2.0 generator projects can't be AOT compiled.

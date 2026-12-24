@@ -70,7 +70,7 @@ jobs:
       - name: Remove generated files
         if: matrix.validate_generated
         shell: pwsh
-        run: Remove-Item generated/ -Include *.g.cs -Recurse
+        run: Remove-Item src/generated/*.g.cs
 
       # The tag is the version: tag 1.2.3 (or v1.2.3) builds 1.2.3. Other builds use the
       # Version in Directory.Build.props.
@@ -86,9 +86,9 @@ jobs:
       - name: Validate generated files
         if: matrix.validate_generated
         run: |
-          if [ "$(git diff --ignore-space-at-eol generated/ | wc -l)" -gt "0" ]; then
-            echo "::error::The files in generated/ are out of date. Build src/OfficeOpenXml and commit the changes."
-            git diff --ignore-space-at-eol generated/
+          if [ "$(git diff --ignore-space-at-eol src/generated/ | wc -l)" -gt "0" ]; then
+            echo "::error::The files in src/generated/ are out of date. Build src/OfficeOpenXml and commit the changes."
+            git diff --ignore-space-at-eol src/generated/
             exit 1
           fi
 
