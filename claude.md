@@ -102,6 +102,10 @@ Behavior and state hang off `IFeatureCollection`, modelled on ASP.NET Core's req
 
 Opening a document runs a middleware-style pipeline of `Use(...)` steps that set these features up. The default pipeline is `UseDefaultBehaviorAndLockBuilder` in `Builder/OpenXmlPackageBuilderExtensions.cs`.
 
+### Saving
+
+Saving only writes the parts whose root element `IsChanged`, so a change that isn't noticed is lost. Everything that changes an element has to call `MarkChanged`. A value such as `cell.StyleIndex` can be changed without its element knowing, so everything that sets the value of an `OpenXmlSimpleType` clears its `IsAsLoaded`, and saving looks for those. Add each new way to change an element to `UnchangedPartTests`.
+
 ### Validation
 
 `OpenXmlValidator` checks the package structure, then walks each part's elements twice: once against the schema particles, once against the semantic constraints generated from the schematron rules. Results depend on the `FileFormatVersions` passed in.

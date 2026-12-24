@@ -539,6 +539,7 @@ public abstract partial class OpenXmlPart : OpenXmlPartContainer
         events?.OnChange(EventType.Creating, this);
 
         partRootElement.OpenXmlPart = this;
+        partRootElement.IsAsLoaded = false;
 
         if (InternalRootElement?.OpenXmlPart is OpenXmlPart currentPart)
         {

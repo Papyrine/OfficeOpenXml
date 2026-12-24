@@ -24,6 +24,10 @@ public class ObjectSizeTests
     [Arguments(typeof(TestOpenXmlLeafElement), 72, 88, 0, 7)]
     [Arguments(typeof(TestOpenXmlLeafTextElement), 80, 96, 0, 8)]
     [Arguments(typeof(OpenXmlUnknownElement), 104, 120, 0, 11)]
+    [Arguments(typeof(StringValue), 16, 32, 7, 3)]
+    [Arguments(typeof(BooleanValue), 16, 32, 5, 5)]
+    [Arguments(typeof(Int32Value), 16, 32, 2, 5)]
+    [Arguments(typeof(DoubleValue), 24, 40, 6, 5)]
     [Test]
     public async Task VerifySize(Type type, int size, int fullSize, int padding, int fieldCount)
     {

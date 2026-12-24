@@ -352,18 +352,20 @@ public abstract partial class OpenXmlPackage : OpenXmlPartContainer, IDisposable
     // Check if the content of a part is changed.
     static bool IsPartContentChanged(OpenXmlPart part)
     {
-        // If the root element of the part is loaded,
-        // consider the part changed and should be saved.
-        if (!part.IsRootElementLoaded &&
-            part.OpenXmlPackage.MarkupCompatibilityProcessSettings.ProcessMode == MarkupCompatibilityProcessMode.ProcessAllParts)
+        if (!part.IsRootElementLoaded)
         {
-            if (part.PartRootElement is not null)
-            {
-                return true;
-            }
+            // Markup compatibility is processed when the root element is loaded
+            return part.OpenXmlPackage.MarkupCompatibilityProcessSettings.ProcessMode == MarkupCompatibilityProcessMode.ProcessAllParts &&
+                   part.PartRootElement is not null;
         }
 
-        return part.IsRootElementLoaded;
+        // Handlers of these events can change the root element when it is about to be saved
+        if (part.Features.Get<IPartRootEventsFeature>() is not null)
+        {
+            return true;
+        }
+
+        return part.RootElement.IsChanged();
     }
 
     #endregion

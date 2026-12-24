@@ -45,6 +45,7 @@ public abstract class OpenXmlLeafElement : OpenXmlElement
             if (string.IsNullOrEmpty(value))
             {
                 ShadowElement = null;
+                MarkChanged();
             }
             else
             {

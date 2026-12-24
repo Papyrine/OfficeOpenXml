@@ -126,6 +126,11 @@ public class SpreadsheetScenarios
     {
         using var stream = new MemoryStream(file);
         using var document = SpreadsheetDocument.Open(stream, false);
+        return ReadCells(document);
+    }
+
+    static int ReadCells(SpreadsheetDocument document)
+    {
         var workbookPart = document.WorkbookPart;
         var strings = ReadSharedStrings(workbookPart);
         var length = 0;
@@ -181,6 +186,17 @@ public class SpreadsheetScenarios
         }
 
         return value;
+    }
+
+    /// <summary>
+    /// Reads the cells of a workbook that is open for editing, without changing any.
+    /// </summary>
+    [Benchmark]
+    public int ReadCellsOfEditable()
+    {
+        using var stream = ScenarioFiles.ToEditableStream(file);
+        using var document = SpreadsheetDocument.Open(stream, true);
+        return ReadCells(document);
     }
 
     /// <summary>

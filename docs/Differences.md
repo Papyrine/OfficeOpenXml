@@ -39,7 +39,15 @@ Because of these, a document can get validation errors here that upstream doesn'
 
 ## Performance
 
-No difference expected in the API that both have, and not benchmarked. Dropping frameworks only removed code that net10.0 and .NET Framework 4.7.2 apps never ran, combining the assemblies only moved code, and the code style changes don't change what the code does. Two things make the compiled net472 code slightly different:
+These are changed in the API that both have:
+
+- **Saving only writes the parts that were changed.** Upstream writes every part whose root element was loaded, even if it was only read. Parts that weren't changed now also keep their exact content. These are still always written: parts with an `IPartRootEventsFeature`, documents opened with markup compatibility processing, and strict documents. Calling `Save` on a root element always writes it too.
+- **Properties that get or set a child element**, such as `RunProperties.Bold` and `Cell.CellValue`, no longer allocate memory for each comparison with the children that the element can have. The fix is in `OpenXmlSchemaType`.
+- **Elements without attributes** no longer allocate memory for them when they are written, or when `HasAttributes` or `GetAttributes` is called. The fix is in `OpenXmlElement`.
+
+To notice changes, string and list attribute values are 8 bytes larger in memory. Elements and the other values are the same size.
+
+No other difference is expected. Dropping frameworks only removed code that net10.0 and .NET Framework 4.7.2 apps never ran, combining the assemblies only moved code, and the code style changes don't change what the code does. Two things make the compiled net472 code slightly different:
 
 - Upstream compiles .NET Framework with `peverify-compat`, which makes the compiler copy some structs held in read-only fields before using them. This fork doesn't.
 - Upstream has its own versions of newer .NET APIs for .NET Framework. This fork uses the ones from [Polyfill](https://github.com/SimonCropp/Polyfill).
@@ -87,18 +95,18 @@ Release build sizes in KB, built with the same settings and without debugging sy
 
 | Assembly | net472 | net10.0 |
 |---|--:|--:|
-| **This fork: OfficeOpenXml** | **8,166** | **8,216** |
+| **This fork: OfficeOpenXml** | **8,164** | **8,214** |
 | Upstream: all four | 8,698 | 8,577 |
 | DocumentFormat.OpenXml | 7,894 | 7,786 |
 | DocumentFormat.OpenXml.Framework | 455 | 455 |
 | DocumentFormat.OpenXml.Features | 27 | 21 |
 | DocumentFormat.OpenXml.Linq | 322 | 316 |
 
-The assembly in the package also contains its symbols, which makes it 10,738 KB on net472 and 10,789 KB on net10.0. Apps published with native AOT don't include them.
+The assembly in the package also contains its symbols, which makes it 10,739 KB on net472 and 10,790 KB on net10.0. Apps published with native AOT don't include them.
 
-[Squash](https://github.com/SimonCropp/Squash) makes it smaller, by trimming internal code that nothing uses, such as most of Polyfill. Without it, the assembly would be 8,985 KB on net472 and 8,913 KB on net10.0.
+[Squash](https://github.com/SimonCropp/Squash) makes it smaller, by trimming internal code that nothing uses, such as most of Polyfill. Without it, the assembly would be 8,983 KB on net472 and 8,911 KB on net10.0.
 
-It is also smaller than upstream's main package with Framework, which that package brings in: by 183 KB on net472 and 25 KB on net10.0. `OfficeOpenXml.Word` and `OfficeOpenXml.Streaming` make up 273 KB of the assembly on net472, which only has the first of them, and 323 KB on net10.0.
+It is also smaller than upstream's main package with Framework, which that package brings in: by 185 KB on net472 and 27 KB on net10.0. `OfficeOpenXml.Word` and `OfficeOpenXml.Streaming` make up 273 KB of the assembly on net472, which only has the first of them, and 323 KB on net10.0.
 
 ## Source and build
 

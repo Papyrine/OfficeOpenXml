@@ -209,14 +209,18 @@ public class ListValue<T> : OpenXmlSimpleType, IEnumerable<T>
         {
             TextValue = value;
             list = null;
+            IsAsLoaded = false;
         }
     }
 
     private protected override OpenXmlSimpleType CloneImpl() => new ListValue<T>(this);
 
-    void CollectionChanged(object? sender, NotifyCollectionChangedEventArgs e) =>
+    void CollectionChanged(object? sender, NotifyCollectionChangedEventArgs e)
+    {
         // clear the TextValue when the collection is changed.
         TextValue = null;
+        IsAsLoaded = false;
+    }
 
     /// <inheritdoc/>
     public IEnumerator<T> GetEnumerator() => Items.GetEnumerator();
