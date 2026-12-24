@@ -14,9 +14,8 @@ record Schematron1_15(ElementReference Type, AttributeReference Attribute1, Attr
     // category 1.15
     // element;attribute;attribute;value1[;value2...]
     // @a and @b!=1 and @b!=2 and @b!=3
-    public static IEnumerable<ISchematron> Parse(SchematronEntry data)
+    public static IEnumerable<ISchematron> Parse(SchematronEntry data, SyntaxTree tree)
     {
-        var tree = SyntaxAnalysor.Analysis(data.Test);
         var paraNodes = tree.PreorderTraverse().Where(n => !n.Children.Any()).ToArray();
 
         var contextElements = ParseContext.ParseContextElement(data.Context, [paraNodes[0].Text, paraNodes[1].Text]);

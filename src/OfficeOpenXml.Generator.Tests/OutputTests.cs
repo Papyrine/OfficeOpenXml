@@ -29,15 +29,22 @@ public class OutputTests
     [Test]
     public async Task UpstreamNamespacesAreRenamed()
     {
-        var files = SampleData.All
-            .Select(_ => new DataFile(_.Type, _.GetText().ToString().Replace("Sample.Main", "DocumentFormat.OpenXml.Main")));
+        var upstream = Generate("DocumentFormat.OpenXml.Main");
 
-        var driver = GeneratorRunner.Run(files, GeneratorRunner.AllSwitches);
-
-        var schema = driver.GetFile("sample_org_main.g.cs");
+        var schema = upstream["sample_org_main.g.cs"];
         await Assert.That(schema).Contains("namespace OfficeOpenXml.Main");
         await Assert.That(schema).Contains("EnumValue<OfficeOpenXml.Main.AlignValues>");
-        await Assert.That(driver.GetResult().GeneratedSources.Where(_ => _.SourceText.ToString().Contains("DocumentFormat"))).IsEmpty();
+        await Assert.That(upstream).IsEquivalentTo(Generate("OfficeOpenXml.Main"));
+
+        static Dictionary<string, string> Generate(string name)
+        {
+            var files = SampleData.All
+                .Select(_ => new DataFile(_.Type, _.GetText().ToString().Replace("Sample.Main", name)));
+
+            return GeneratorRunner.Run(files, GeneratorRunner.AllSwitches)
+                .GetResult().GeneratedSources
+                .ToDictionary(_ => _.HintName, _ => _.SourceText.ToString());
+        }
     }
 
     [Test]

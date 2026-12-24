@@ -18,10 +18,8 @@ public static class CategoryIdentifier
     /// <summary>
     /// Identify category of specified SchematronData
     /// </summary>
-    public static string Identify(string test)
+    public static string Identify(SyntaxTree tree)
     {
-        var tree = SyntaxAnalysor.Analysis(test);
-
         var cur = root;
         foreach (var node in tree.PreorderTraverse())
         {

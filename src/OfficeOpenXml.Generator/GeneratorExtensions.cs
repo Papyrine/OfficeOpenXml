@@ -1,9 +1,11 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
+using System.Buffers;
 using System.Collections.Immutable;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.Diagnostics;
+using Microsoft.CodeAnalysis.Text;
 using OfficeOpenXml.Generator.Models;
 using OfficeOpenXml.Generator.Schematron;
 using IncrementalOpenXmlTextValuesProvider = Microsoft.CodeAnalysis.IncrementalValuesProvider<(Microsoft.CodeAnalysis.AdditionalText Text, string Type)>;
@@ -194,5 +196,23 @@ public static class GeneratorExtensions
         => types.Where(t => string.Equals(t.Type, type, StringComparison.Ordinal)).Select((t, _) => t.Text);
 
     static IncrementalValuesProvider<T> Deserialize<T>(this IncrementalValuesProvider<AdditionalText> texts)
-        => texts.Select((t, token) => OpenXmlGeneratorDataSource.Deserialize<T>(t.GetText(token)?.ToString())).Where(t => t is not null)!;
+        => texts.Select((t, token) => t.GetText(token) is { } text ? text.Deserialize<T>() : default).Where(t => t is not null)!;
+
+    /// <remarks>
+    /// The files are too big for a string each, so they share a buffer.
+    /// </remarks>
+    public static T? Deserialize<T>(this SourceText text)
+    {
+        var buffer = ArrayPool<char>.Shared.Rent(text.Length);
+
+        try
+        {
+            text.CopyTo(0, buffer, 0, text.Length);
+            return OpenXmlGeneratorDataSource.Deserialize<T>(buffer.AsSpan(0, text.Length));
+        }
+        finally
+        {
+            ArrayPool<char>.Shared.Return(buffer);
+        }
+    }
 }

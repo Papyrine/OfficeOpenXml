@@ -14,9 +14,8 @@ record Schematron1_16(ElementReference Type, IReadOnlyCollection<AttributeRefere
     // category 1.16
     // element;attribute1;attribute2[;attribute3...]
     // (@a and @b) or (@a and @c) or (@b and @c)
-    public static IEnumerable<ISchematron> Parse(SchematronEntry data)
+    public static IEnumerable<ISchematron> Parse(SchematronEntry data, SyntaxTree tree)
     {
-        var tree = SyntaxAnalysor.Analysis(data.Test);
         var paraNodes = tree.PreorderTraverse().Where(n => !n.Children.Any()).ToArray();
 
         var contextElements = ParseContext.ParseContextElement(data.Context, [paraNodes[0].Text, paraNodes[1].Text]);

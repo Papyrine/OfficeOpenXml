@@ -16,9 +16,8 @@ record Schematron2_3(ElementReference Type, ElementReference Parent, AttributeRe
     // Unique attribute
     // element;attribute;ancestor;IsCaseSensitive
     // "count(distinct-values(ancestor::scope//element/@id) = count(ancestor::scope//element/@id)"
-    public static IEnumerable<ISchematron> Parse(SchematronEntry data)
+    public static IEnumerable<ISchematron> Parse(SchematronEntry data, SyntaxTree tree)
     {
-        var tree = SyntaxAnalysor.Analysis(data.Test);
         var paraNodes = tree.PreorderTraverse().Where(n => !n.Children.Any()).ToArray();
         var contextElements = ParseContext.ParseContextElement(data.Context, [paraNodes[^1].Text]);
 

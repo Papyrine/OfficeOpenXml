@@ -11,9 +11,23 @@
   <ItemGroup>
     <PackageReference Include="BenchmarkDotNet" />
     <PackageReference Include="BenchmarkDotNet.Diagnostics.Windows" />
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp" />
     <PackageReference Include="ProjectDefaults" PrivateAssets="all" />
     <ProjectReference Include="..\OfficeOpenXml\OfficeOpenXml.csproj" />
+    <ProjectReference Include="..\OfficeOpenXml.Generator\OfficeOpenXml.Generator.csproj" />
+    <ProjectReference Include="..\OfficeOpenXml.Generator.Models\OfficeOpenXml.Generator.Models.csproj" />
     <ProjectReference Include="..\OfficeOpenXml.Tests.Assets\OfficeOpenXml.Tests.Assets.csproj" />
+  </ItemGroup>
+
+  <!-- The generator's input. The folders are the types that SourceGenerator.targets gives the files -->
+  <Import Project="..\..\data\OpenXmlData.targets" />
+  <ItemGroup>
+    <EmbeddedResource Include="@(OpenXmlDataNamespace)" LogicalName="Namespace/%(Filename)%(Extension)" Visible="false" />
+    <EmbeddedResource Include="@(OpenXmlDataSchematron)" LogicalName="Schematron/%(Filename)%(Extension)" Visible="false" />
+    <EmbeddedResource Include="@(OpenXmlDataPart)" LogicalName="Part/%(Filename)%(Extension)" Visible="false" />
+    <EmbeddedResource Include="@(OpenXmlDataSchema)" LogicalName="Schema/%(Filename)%(Extension)" Visible="false" />
+    <EmbeddedResource Include="@(OpenXmlDataTypedNamespace)" LogicalName="TypedNamespace/%(Filename)%(Extension)" Visible="false" />
+    <EmbeddedResource Include="@(OpenXmlDataTypedSchema)" LogicalName="TypedSchema/%(Filename)%(Extension)" Visible="false" />
   </ItemGroup>
 
 </Project>

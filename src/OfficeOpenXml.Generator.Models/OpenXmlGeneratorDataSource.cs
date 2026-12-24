@@ -21,12 +21,39 @@ public record OpenXmlGeneratorDataSource
         },
     };
 
+    /// <summary>
+    /// Reads the JSON of a data file. This changes <paramref name="json"/>.
+    /// </summary>
+    public static T? Deserialize<T>(Span<char> json) =>
+        JsonSerializer.Deserialize<T>(RenameNamespaces(json), _options);
+
     /// <remarks>
     /// The data files are kept the same as upstream's, so they use its namespaces.
+    /// The new name is shorter, so this can move the text that follows it, instead of copying the whole file.
     /// </remarks>
-    public static T? Deserialize<T>(string? content) => content is null
-        ? default
-        : JsonSerializer.Deserialize<T>(content.Replace("DocumentFormat.OpenXml", "OfficeOpenXml"), _options);
+    static Span<char> RenameNamespaces(Span<char> json)
+    {
+        var oldName = "DocumentFormat.OpenXml".AsSpan();
+        var newName = "OfficeOpenXml".AsSpan();
+
+        var remaining = json;
+        var length = 0;
+
+        while (remaining.IndexOf(oldName) is var index and >= 0)
+        {
+            remaining[..index].CopyTo(json[length..]);
+            length += index;
+
+            newName.CopyTo(json[length..]);
+            length += newName.Length;
+
+            remaining = remaining[(index + oldName.Length)..];
+        }
+
+        remaining.CopyTo(json[length..]);
+
+        return json[..(length + remaining.Length)];
+    }
 
     public ImmutableArray<NamespaceInfo> KnownNamespaces { get; init; } = [];
 

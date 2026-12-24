@@ -11,9 +11,8 @@ using OfficeOpenXml.Generator.Schematron;
 /// </summary>
 record Schematron3_3(ElementReference Type, AttributeReference Attribute, bool IsCaseSensitive) : ISchematron
 {
-    public static IEnumerable<ISchematron> Parse(SchematronEntry data)
+    public static IEnumerable<ISchematron> Parse(SchematronEntry data, SyntaxTree tree)
     {
-        var tree = SyntaxAnalysor.Analysis(data.Test);
         var paraNodes = tree.PreorderTraverse().Where(n => !n.Children.Any()).ToArray();
 
         var contextElements = ParseContext.ParseContextElement(data.Context, [paraNodes[2].Text]);

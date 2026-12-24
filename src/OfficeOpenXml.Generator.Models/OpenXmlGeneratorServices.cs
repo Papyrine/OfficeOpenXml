@@ -12,7 +12,8 @@ public class OpenXmlGeneratorServices
     readonly Dictionary<string, NamespaceInfo> _namespacesByPrefix;
     readonly Dictionary<string, NamespaceInfo> _namespacesByUri;
     readonly Dictionary<string, string> _prefixToApi;
-    readonly Dictionary<TypedQName, StronglyTypedElement> _lookup;
+    readonly Dictionary<TypedQName, (string Name, string FullName)> _classNames;
+    readonly ILookup<QName, SchematronEntry> _schematrons;
     readonly Dictionary<(QName Type, string), StronglyTypedElement> _partLookup;
     readonly Dictionary<QName, (SchemaEnum, string)> _enums;
     readonly Dictionary<string, Part> _parts;
@@ -23,7 +24,8 @@ public class OpenXmlGeneratorServices
         _prefixToApi = context.TypedNamespaces.ToDictionary(c => c.Prefix, c => c.Namespace);
         _namespacesByPrefix = context.KnownNamespaces.ToDictionary(i => i.Prefix);
         _namespacesByUri = context.KnownNamespaces.ToDictionary(i => i.Uri);
-        _lookup = context.TypedClasses.ToDictionary(t => t.Name);
+        _classNames = context.TypedClasses.ToDictionary(_ => _.Name, _ => (_.ClassName, GetFullName(_)));
+        _schematrons = context.Schematrons.ToLookup(_ => _.Context);
 
         _types = context.Namespaces
             .SelectMany(t => t.Types)
@@ -68,7 +70,7 @@ public class OpenXmlGeneratorServices
             qname = new("ovml", qname.Name);
         }
 
-        return DataSource.Schematrons.Where(s => s.Context.Equals(qname));
+        return _schematrons[qname];
     }
 
     public SchemaType FindType(TypedQName type) => _types[type];
@@ -97,14 +99,16 @@ public class OpenXmlGeneratorServices
 
     public string FindClassName(TypedQName name, bool fullyQualified = true)
     {
-        var typeInfo = _lookup[name];
+        var className = _classNames[name];
 
-        if (fullyQualified)
-        {
-            var ns = _prefixToApi[string.IsNullOrEmpty(name.QName.Prefix) ? name.Type.Prefix : name.QName.Prefix];
-            return $"{ns}.{typeInfo.ClassName}";
-        }
+        return fullyQualified ? className.FullName : className.Name;
+    }
 
-        return typeInfo.ClassName;
+    string GetFullName(StronglyTypedElement element)
+    {
+        var name = element.Name;
+        var prefix = string.IsNullOrEmpty(name.QName.Prefix) ? name.Type.Prefix : name.QName.Prefix;
+
+        return $"{_prefixToApi[prefix]}.{element.ClassName}";
     }
 }

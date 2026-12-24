@@ -14,9 +14,8 @@ record Schematron3_2(ElementReference Type, AttributeReference Attribute, string
     // index exist
     // element;attribute;part;element;index-base
     // "@w:id < count(document('Part:CommentsPart')//w:comment) +1"
-    public static IEnumerable<ISchematron> Parse(SchematronEntry data)
+    public static IEnumerable<ISchematron> Parse(SchematronEntry data, SyntaxTree tree)
     {
-        var tree = SyntaxAnalysor.Analysis(data.Test);
         var paraNodes = tree.PreorderTraverse().Where(n => !n.Children.Any()).ToArray();
 
         var contextElements = ParseContext.ParseContextElement(data.Context, [paraNodes[0].Text]);

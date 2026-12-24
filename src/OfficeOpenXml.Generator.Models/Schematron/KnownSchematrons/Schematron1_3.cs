@@ -15,9 +15,8 @@ record Schematron1_3(ElementReference Type, AttributeReference Attribute, double
     // min max
     // element;attribute;min;max
     // @w:id >= 1 and @w:id <= 2
-    public static IEnumerable<ISchematron> Parse(SchematronEntry data)
+    public static IEnumerable<ISchematron> Parse(SchematronEntry data, SyntaxTree tree)
     {
-        var tree = SyntaxAnalysor.Analysis(data.Test);
         var paraNodes = tree.PreorderTraverse().Where(n => !n.Children.Any()).ToArray();
 
         var contextElements = ParseContext.ParseContextElement(data.Context, [paraNodes[0].Text]);

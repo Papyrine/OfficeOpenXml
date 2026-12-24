@@ -14,9 +14,8 @@ record Schematron1_19(ElementReference Type, AttributeReference Attribute1, Attr
     // category 1.19
     // element;attribute;value1;value2...;;atribute;value;value;...
     // ((@a=1 or @a=2 or @a=3) and (@b=4 or @b=5 or @b=6)) or (@b!=4 and @b!=5 and @b!=6)
-    public static IEnumerable<ISchematron> Parse(SchematronEntry data)
+    public static IEnumerable<ISchematron> Parse(SchematronEntry data, SyntaxTree tree)
     {
-        var tree = SyntaxAnalysor.Analysis(data.Test);
 
         var firstSubTree = new SyntaxTree
         {

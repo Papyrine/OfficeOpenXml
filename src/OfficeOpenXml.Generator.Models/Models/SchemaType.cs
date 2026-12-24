@@ -35,12 +35,15 @@ public class SchemaType
 
     public IEnumerable<TypedQName> AdditionalElements { get; set; } = [];
 
-    public IEnumerable<TypedQName> KnownChildren => Elements
-        .Select(e => e.Name)
-        .Concat(AdditionalElements)
-        .Distinct()
-        .OrderBy(e => e.Type.Prefix)
-        .ThenBy(e => e.Type.Name);
+    public IEnumerable<TypedQName> KnownChildren => field ??=
+    [
+        .. Elements
+            .Select(e => e.Name)
+            .Concat(AdditionalElements)
+            .Distinct()
+            .OrderBy(e => e.Type.Prefix)
+            .ThenBy(e => e.Type.Name)
+    ];
 
     public IEnumerable<Particle> Elements
     {
