@@ -1,12 +1,9 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System;
-using System.IO;
-using System.Linq;
-using DocumentFormat.OpenXml.Packaging;
+using OfficeOpenXml.Packaging;
 
-namespace DocumentFormat.OpenXml.Tests
+namespace OfficeOpenXml.Tests
 {
     public static class PackageAssert
     {
@@ -24,7 +21,7 @@ namespace DocumentFormat.OpenXml.Tests
         /// <param name="second">The second OpenXmlPackage</param>
         public static async Task NotEqual(OpenXmlPackage first, OpenXmlPackage second) => await Assert.ThrowsAsync<TUnit.Assertions.Exceptions.AssertionException>(() => Validate(first, second));
 
-        private static async Task Validate(OpenXmlPackage first, OpenXmlPackage second)
+        static async Task Validate(OpenXmlPackage first, OpenXmlPackage second)
         {
             bool IsXml(OpenXmlPart part) => part.ContentType.EndsWith("xml", StringComparison.OrdinalIgnoreCase);
 

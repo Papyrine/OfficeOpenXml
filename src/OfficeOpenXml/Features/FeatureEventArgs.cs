@@ -1,10 +1,7 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System;
-using DocumentFormat.OpenXml.Framework;
-
-namespace DocumentFormat.OpenXml.Features
+namespace OfficeOpenXml.Features
 {
     /// <summary>
     /// Holder for feature event args.

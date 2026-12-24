@@ -3,8 +3,8 @@
   <PropertyGroup>
     <TargetFrameworks>$(ProductTargetFrameworks)</TargetFrameworks>
     <NoWarn>$(NoWarn);3003</NoWarn>
-    <IncludeFrameworkShims>true</IncludeFrameworkShims>
-    <IncludeInitShim>$(IsFramework)</IncludeInitShim>
+    <!-- System/ObsoleteAttribute.cs replaces the .NET Framework one -->
+    <NoWarn Condition="$(IsFramework)">$(NoWarn);CS0436</NoWarn>
     <IsTrimmable Condition="$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net6.0'))">true</IsTrimmable>
   </PropertyGroup>
 
@@ -17,11 +17,11 @@
     <EmitCompilerGeneratedFiles>true</EmitCompilerGeneratedFiles>
     <CompilerGeneratedFilesOutputPath>$(MSBuildThisFileDirectory)../../generated/$(MSBuildProjectName)</CompilerGeneratedFilesOutputPath>
     <IncludeSourceGenerator>true</IncludeSourceGenerator>
-    <DocumentFormat_OpenXml_Generator_NamespaceLookup>true</DocumentFormat_OpenXml_Generator_NamespaceLookup>
-    <DocumentFormat_OpenXml_Generator_Parts>true</DocumentFormat_OpenXml_Generator_Parts>
-    <DocumentFormat_OpenXml_Generator_Schemas>true</DocumentFormat_OpenXml_Generator_Schemas>
-    <DocumentFormat_OpenXml_Generator_Factories>true</DocumentFormat_OpenXml_Generator_Factories>
-    <DocumentFormat_OpenXml_Generator_Linq>true</DocumentFormat_OpenXml_Generator_Linq>
+    <OfficeOpenXml_Generator_NamespaceLookup>true</OfficeOpenXml_Generator_NamespaceLookup>
+    <OfficeOpenXml_Generator_Parts>true</OfficeOpenXml_Generator_Parts>
+    <OfficeOpenXml_Generator_Schemas>true</OfficeOpenXml_Generator_Schemas>
+    <OfficeOpenXml_Generator_Factories>true</OfficeOpenXml_Generator_Factories>
+    <OfficeOpenXml_Generator_Linq>true</OfficeOpenXml_Generator_Linq>
   </PropertyGroup>
 
   <PropertyGroup>
@@ -46,6 +46,7 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="Polyfill" PrivateAssets="all" />
     <PackageReference Include="ProjectDefaults" PrivateAssets="all" />
   </ItemGroup>
 
@@ -76,7 +77,7 @@
     <EmbeddedResource Update="Resources\ExceptionMessages.resx">
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>ExceptionMessages.Designer.cs</LastGenOutput>
-      <CustomToolNamespace>DocumentFormat.OpenXml</CustomToolNamespace>
+      <CustomToolNamespace>OfficeOpenXml</CustomToolNamespace>
     </EmbeddedResource>
     <EmbeddedResource Update="Validation\ValidationResources.resx">
       <Generator>ResXFileCodeGenerator</Generator>

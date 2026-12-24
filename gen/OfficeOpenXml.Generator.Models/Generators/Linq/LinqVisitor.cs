@@ -1,15 +1,14 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using DocumentFormat.OpenXml.Generator.Models;
-
-namespace DocumentFormat.OpenXml.Generator;
+using OfficeOpenXml.Generator;
+using OfficeOpenXml.Generator.Models;
 
 internal class LinqVisitor(OpenXmlGeneratorServices services)
 {
-    private readonly Dictionary<QName, FieldInfo> _fields = [];
-    private readonly HashSet<SchemaType> _visitedTypes = [];
-    private readonly HashSet<string> _classNames = [];
+    readonly Dictionary<QName, FieldInfo> _fields = [];
+    readonly HashSet<SchemaType> _visitedTypes = [];
+    readonly HashSet<string> _classNames = [];
 
     public IReadOnlyDictionary<QName, FieldInfo> Visit()
     {
@@ -32,7 +31,7 @@ internal class LinqVisitor(OpenXmlGeneratorServices services)
         }
     }
 
-    private FieldInfo GetInfo(QName qname)
+    FieldInfo GetInfo(QName qname)
     {
         if (!_fields.TryGetValue(qname, out var fieldInfo))
         {
@@ -89,7 +88,7 @@ internal class LinqVisitor(OpenXmlGeneratorServices services)
         }
     }
 
-    private IEnumerable<SchemaType> FindBaseClass(string? className)
+    IEnumerable<SchemaType> FindBaseClass(string? className)
     {
         if (className is { })
         {
@@ -112,7 +111,7 @@ internal class LinqVisitor(OpenXmlGeneratorServices services)
     }
 
     // This is for custom base classes the SDK adds that are not fully in the dataset so that the LINQ generation can pick them up and include them in the output
-    private static readonly Dictionary<string, IEnumerable<TypedQName>> _knownBaseClasses = new()
+    static readonly Dictionary<string, IEnumerable<TypedQName>> _knownBaseClasses = new()
     {
         { "SdtElement", ["w:CT_SdtPr/w:sdtPr", "w:CT_SdtPr/w:sdtEndPr"] },
     };

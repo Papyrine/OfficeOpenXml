@@ -1,0 +1,28 @@
+﻿Office2010: <w:compatSetting w:name="compatibilityMode" w:uri="a" w:val="15" />
+  Valid
+Office2010: <w:compatSetting w:name="compatibilityMode" w:uri="a" w:val="13" />
+  Semantic Sem_AttributeValueConditionToAnother
+    Attribute 'http://schemas.openxmlformats.org/wordprocessingml/2006/main:val' should have value(s) '11', '12', '14' or '15' when attribute 'http://schemas.openxmlformats.org/wordprocessingml/2006/main:name' has value(s) 'compatibilityMode'. Current value of attribute 'http://schemas.openxmlformats.org/wordprocessingml/2006/main:val' is '13'.
+    Node: /w:compatSetting[1]
+Office2010: <w:compatSetting w:name="enableOpenTypeFeatures" w:uri="a" w:val="13" />
+  Valid
+Office2010: <w:compatSetting w:uri="a" w:val="13" />
+  Schema Sch_MissRequiredAttribute
+    The required attribute 'name' is missing.
+    Node: /w:compatSetting[1]
+Office2010: <x:conditionalFormat scope="data" type="all" priority="1"><x:pivotAreas><x:pivotArea /></x:pivotAreas></x:conditionalFormat>
+  Valid
+Office2010: <x:conditionalFormat scope="data" type="row" priority="1"><x:pivotAreas><x:pivotArea /></x:pivotAreas></x:conditionalFormat>
+  Semantic Sem_AttributeValueConditionToAnother
+    Attribute 'type' should have value(s) 'none' or 'all' when attribute 'scope' has value(s) 'data' or 'selection'. Current value of attribute 'type' is 'row'.
+    Node: /x:conditionalFormat[1]
+Office2010: <x:conditionalFormat scope="field" type="row" priority="1"><x:pivotAreas><x:pivotArea /></x:pivotAreas></x:conditionalFormat>
+  Valid
+Office2010: <x:undo index="1" exp="ref" ref3D="0" nf="1" dr="A1" />
+  Valid
+Office2010: <x:undo index="1" exp="ref" ref3D="false" nf="true" dr="A1" />
+  Valid
+Office2010: <x:undo index="1" exp="ref" ref3D="1" nf="1" dr="A1" />
+  Semantic Sem_AttributeValueConditionToAnother
+    Attribute 'ref3D' should have value(s) 'false' when attribute 'nf' has value(s) 'true'. Current value of attribute 'ref3D' is '1'.
+    Node: /x:undo[1]

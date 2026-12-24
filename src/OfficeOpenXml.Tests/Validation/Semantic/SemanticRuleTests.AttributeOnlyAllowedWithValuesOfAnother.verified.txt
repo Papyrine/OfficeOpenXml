@@ -1,0 +1,16 @@
+﻿Office2010: <x:webPublishItem id="1" divId="a" sourceType="range" sourceRef="A1" destinationFile="a" />
+  Valid
+Office2010: <x:webPublishItem id="1" divId="a" sourceType="sheet" sourceRef="A1" destinationFile="a" />
+  Semantic Sem_AttributeAbsentConditionToNonValue
+    Attribute 'sourceRef' should be absent when the value of attribute 'sourceType' is not 'range'.
+    Node: /x:webPublishItem[1]
+Office2010: <x:webPublishItem id="1" divId="a" sourceType="sheet" destinationFile="a" />
+  Valid
+Office2010: <x14:cfRule type="endsWith" text="a" />
+  Valid
+Office2010: <x14:cfRule type="expression" text="a" />
+  Semantic Sem_AttributeAbsentConditionToNonValue
+    Attribute 'text' should be absent when the value of attribute 'type' is not 'beginsWith', 'containsText', 'endsWith' and 'notContainsText'.
+    Node: /x14:cfRule[1]
+Office2010: <x14:cfRule text="a" />
+  Valid

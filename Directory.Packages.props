@@ -19,6 +19,7 @@
     <PackageVersion Include="NuGet.Protocol" Version="6.12.1" />
     <PackageVersion Include="NuGet.Resolver" Version="6.12.1" />
     <PackageVersion Include="ObjectLayoutInspector" Version="0.1.4" />
+    <PackageVersion Include="Polyfill" Version="12.1.0" />
     <PackageVersion Include="ProjectDefaults" Version="1.0.195" />
     <PackageVersion Include="Svg" Version="3.4.7" />
     <PackageVersion Include="System.CodeDom" Version="8.0.0" />

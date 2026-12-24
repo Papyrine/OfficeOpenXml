@@ -3,12 +3,9 @@
 
 #nullable enable
 
-using System.Collections.Generic;
-using System.Linq;
-using DocumentFormat.OpenXml.Builder;
-using DocumentFormat.OpenXml.Packaging;
+using OfficeOpenXml.Packaging;
 
-namespace DocumentFormat.OpenXml.Framework.Tests.Builder;
+namespace OfficeOpenXml.Framework.Tests.Builder;
 
 public class OpenXmlPackageBuilderTests
 {
@@ -239,10 +236,10 @@ public class OpenXmlPackageBuilderTests
         await Assert.That(new[] { 1, 3, 7, 8, 4, 2 }).IsEquivalentTo(GetList(builder3.Build().Open()), CollectionOrdering.Matching);
     }
 
-    private static IEnumerable<int> GetList(OpenXmlPackage package)
+    static IEnumerable<int> GetList(OpenXmlPackage package)
         => package.Features.Get<List<int>>() ?? Enumerable.Empty<int>();
 
-    private static void Add(OpenXmlPackage package, int value)
+    static void Add(OpenXmlPackage package, int value)
     {
         if (package.Features.Get<List<int>>() is { } existing)
         {
@@ -254,7 +251,7 @@ public class OpenXmlPackageBuilderTests
         }
     }
 
-    private sealed class Builder : OpenXmlPackageBuilder<TestPackage>
+    sealed class Builder : OpenXmlPackageBuilder<TestPackage>
     {
         public Builder(Builder? other = null)
             : base(other)
@@ -266,7 +263,7 @@ public class OpenXmlPackageBuilderTests
         public override TestPackage Create() => new();
     }
 
-    private sealed class TestPackage : OpenXmlPackage
+    sealed class TestPackage : OpenXmlPackage
     {
     }
 }

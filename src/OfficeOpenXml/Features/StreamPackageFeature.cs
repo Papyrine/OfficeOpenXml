@@ -1,29 +1,22 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System;
 using System.Diagnostics.CodeAnalysis;
-using System.IO;
 using System.IO.Packaging;
-using DocumentFormat.OpenXml.Builder;
-using DocumentFormat.OpenXml.Framework;
-using DocumentFormat.OpenXml.Packaging;
-
-namespace DocumentFormat.OpenXml.Features;
+using OfficeOpenXml;
+using OfficeOpenXml.Features;
+using OfficeOpenXml.Packaging;
 
 internal class StreamPackageFeature : PackageFeatureBase, IDisposable, IPackageStreamFeature
 {
-    private Package _package;
-    private Stream _stream;
-    private bool _disposedValue;
-    private bool _isOwned;
+    Package _package;
+    Stream _stream;
+    bool _disposedValue;
+    bool _isOwned;
 
     public StreamPackageFeature(Stream stream, PackageOpenMode openMode, bool isOwned = false)
     {
-        if (stream is null)
-        {
-            throw new ArgumentNullException(nameof(stream));
-        }
+        ArgumentNullException.ThrowIfNull(stream);
 
         if (!stream.CanRead)
         {
@@ -89,7 +82,7 @@ internal class StreamPackageFeature : PackageFeatureBase, IDisposable, IPackageS
     }
 
     [MemberNotNull(nameof(_stream))]
-    private bool SetStream(Stream stream)
+    bool SetStream(Stream stream)
     {
         if (ReferenceEquals(_stream, stream))
         {
@@ -114,7 +107,7 @@ internal class StreamPackageFeature : PackageFeatureBase, IDisposable, IPackageS
     protected virtual Stream GetStream(FileMode mode, FileAccess access) => Stream;
 
     [MemberNotNull(nameof(_package))]
-    private void InitializePackage(FileMode? mode = default, FileAccess? access = default)
+    void InitializePackage(FileMode? mode = default, FileAccess? access = default)
     {
         mode ??= Mode;
         access ??= Access;

@@ -1,11 +1,11 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using DocumentFormat.OpenXml.Packaging;
-using Svg;
 using System;
 using System.Drawing.Imaging;
 using System.IO;
+using OfficeOpenXml.Packaging;
+using Svg;
 
 namespace SvgExample
 {

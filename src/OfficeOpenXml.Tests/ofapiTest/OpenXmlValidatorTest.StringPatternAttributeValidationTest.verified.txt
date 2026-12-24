@@ -1,0 +1,38 @@
+﻿Office2007: <vt:cy>.1234</vt:cy>
+  Valid
+Office2007: <vt:cy>.1234 </vt:cy>
+  Valid
+Office2007: <vt:cy> .1234</vt:cy>
+  Valid
+Office2007: <vt:cy>456.1234</vt:cy>
+  Valid
+Office2007: <vt:cy>    0.1234    </vt:cy>
+  Valid
+Office2007: <vt:cy />
+  Schema Sch_ElementValueDataTypeDetailed
+    The element 'http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes:cy' has invalid value ''. The Pattern constraint failed. The expected pattern is \s*[0-9]*\.[0-9]{4}\s*.
+    Node: /vt:cy[1]
+Office2007: <vt:cy>12</vt:cy>
+  Schema Sch_ElementValueDataTypeDetailed
+    The element 'http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes:cy' has invalid value '12'. The Pattern constraint failed. The expected pattern is \s*[0-9]*\.[0-9]{4}\s*.
+    Node: /vt:cy[1]
+Office2007: <vt:cy>12.345</vt:cy>
+  Schema Sch_ElementValueDataTypeDetailed
+    The element 'http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes:cy' has invalid value '12.345'. The Pattern constraint failed. The expected pattern is \s*[0-9]*\.[0-9]{4}\s*.
+    Node: /vt:cy[1]
+Office2007: <vt:cy>12.34567</vt:cy>
+  Schema Sch_ElementValueDataTypeDetailed
+    The element 'http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes:cy' has invalid value '12.34567'. The Pattern constraint failed. The expected pattern is \s*[0-9]*\.[0-9]{4}\s*.
+    Node: /vt:cy[1]
+Office2007: <vt:cy>12. 345</vt:cy>
+  Schema Sch_ElementValueDataTypeDetailed
+    The element 'http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes:cy' has invalid value '12. 345'. The Pattern constraint failed. The expected pattern is \s*[0-9]*\.[0-9]{4}\s*.
+    Node: /vt:cy[1]
+Office2007: <vt:cy>1 2.345</vt:cy>
+  Schema Sch_ElementValueDataTypeDetailed
+    The element 'http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes:cy' has invalid value '1 2.345'. The Pattern constraint failed. The expected pattern is \s*[0-9]*\.[0-9]{4}\s*.
+    Node: /vt:cy[1]
+Office2007: <vt:cy>ABCD</vt:cy>
+  Schema Sch_ElementValueDataTypeDetailed
+    The element 'http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes:cy' has invalid value 'ABCD'. The Pattern constraint failed. The expected pattern is \s*[0-9]*\.[0-9]{4}\s*.
+    Node: /vt:cy[1]

@@ -1,11 +1,11 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-namespace DocumentFormat.OpenXml.Generator.Models;
+namespace OfficeOpenXml.Generator.Models;
 
 public class SchemaAttribute
 {
-    private string? _propertyName;
+    string? _propertyName;
 
     public QName QName { get; set; } = null!;
 
@@ -15,7 +15,7 @@ public class SchemaAttribute
         {
             if (_propertyName is null && QName.Name is not null)
             {
-                _propertyName = QName.Name.Substring(0, 1).ToUpper() + QName.Name.Substring(1);
+                _propertyName = QName.Name[..1].ToUpper() + QName.Name[1..];
             }
 
             return _propertyName ?? string.Empty;

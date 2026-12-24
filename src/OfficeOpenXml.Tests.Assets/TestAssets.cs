@@ -1,12 +1,7 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System;
-using System.IO;
-using System.Linq;
-using System.Reflection;
-
-namespace DocumentFormat.OpenXml.Tests
+namespace OfficeOpenXml.Tests
 {
     public static partial class TestAssets
     {
@@ -44,7 +39,7 @@ namespace DocumentFormat.OpenXml.Tests
         public static Stream GetStream(string name)
         {
             var assembly = typeof(TestFiles).GetTypeInfo().Assembly;
-            var stream = assembly.GetManifestResourceStream($"DocumentFormat.OpenXml.Tests.Assets.assets.{name}");
+            var stream = assembly.GetManifestResourceStream($"OfficeOpenXml.Tests.Assets.assets.{name}");
             var names = assembly.GetManifestResourceNames().OrderBy(t => t).ToList();
 
             if (stream is null)
@@ -88,7 +83,7 @@ namespace DocumentFormat.OpenXml.Tests
             }
         }
 
-        private static Stream AsMemoryStream(this Stream stream)
+        static Stream AsMemoryStream(this Stream stream)
         {
             if (stream is MemoryStream ms)
             {
@@ -105,9 +100,9 @@ namespace DocumentFormat.OpenXml.Tests
             }
         }
 
-        private class MemoryFile : IFile
+        class MemoryFile : IFile
         {
-            private readonly Stream _stream;
+            readonly Stream _stream;
 
             public MemoryFile(Stream stream, string path)
             {
@@ -126,7 +121,7 @@ namespace DocumentFormat.OpenXml.Tests
             public void Dispose() => _stream.Dispose();
         }
 
-        private class CopiedFile : IFile
+        class CopiedFile : IFile
         {
             public CopiedFile(Stream stream, string extension, FileAccess access)
             {

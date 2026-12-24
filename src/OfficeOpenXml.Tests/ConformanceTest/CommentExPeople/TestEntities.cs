@@ -1,21 +1,19 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System.IO;
-using System.Linq;
-using DocumentFormat.OpenXml.Packaging;
-using W15 = DocumentFormat.OpenXml.Office2013.Word;
+using OfficeOpenXml.Packaging;
+using W15 = OfficeOpenXml.Office2013.Word;
 
-namespace DocumentFormat.OpenXml.Tests.CommentExPeople
+namespace OfficeOpenXml.Tests.CommentExPeople
 {
     public class TestEntities
     {
-        private readonly string verifyAuthor = "Masaki Tamura (Pasona Tech)";
-        private readonly string verifyProviderId = "AD";
-        private readonly string verifyUserId = "S-1-5-21-2146773085-903363285-719344707-1318535";
-        private readonly string editAuthor = "Dan Ito";
-        private readonly string editProviderId = "LDAP";
-        private readonly string editUserId = "S-1-5-21-2146773085-903363285-719344707-75298";
+        readonly string verifyAuthor = "Masaki Tamura (Pasona Tech)";
+        readonly string verifyProviderId = "AD";
+        readonly string verifyUserId = "S-1-5-21-2146773085-903363285-719344707-1318535";
+        readonly string editAuthor = "Dan Ito";
+        readonly string editProviderId = "LDAP";
+        readonly string editUserId = "S-1-5-21-2146773085-903363285-719344707-75298";
 
         /// <summary>
         /// Reading of People part element.

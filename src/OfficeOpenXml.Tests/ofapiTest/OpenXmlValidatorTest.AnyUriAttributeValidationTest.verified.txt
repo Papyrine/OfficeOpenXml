@@ -1,0 +1,24 @@
+﻿Office2007: <dgm:cat type="" pri="1" />
+  Valid
+Office2007: <dgm:cat type="http://temp" pri="1" />
+  Valid
+Office2007: <dgm:cat type="http://microsoft.com" pri="1" />
+  Valid
+Office2007: <dgm:cat type="http://a/b/c/d;p?q" pri="1" />
+  Valid
+Office2007: <dgm:cat type="http://a/b/c/g;x?y#s" pri="1" />
+  Valid
+Office2007: <dgm:cat type="&lt;&gt;" pri="1" />
+  Valid
+Office2007: <dgm:cat type="http://a/../../g" pri="1" />
+  Valid
+Office2007: <dgm:cat type="urn:schemas-microsoft-com:office:office" pri="1" />
+  Valid
+Office2007: <dgm:cat type="http://temp##s" pri="1" />
+  Schema Sch_AttributeValueDataTypeDetailed
+    The attribute 'type' has invalid value 'http://temp##s'. The string 'http://temp##s' is not a valid 'Uri' value.
+    Node: /dgm:cat[1]
+Office2007: <dgm:cat type="http:///temp" pri="1" />
+  Schema Sch_AttributeValueDataTypeDetailed
+    The attribute 'type' has invalid value 'http:///temp'. The string 'http:///temp' is not a valid 'Uri' value.
+    Node: /dgm:cat[1]

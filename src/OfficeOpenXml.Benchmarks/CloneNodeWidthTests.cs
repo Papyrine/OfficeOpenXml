@@ -2,9 +2,9 @@
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
 using BenchmarkDotNet.Attributes;
-using DocumentFormat.OpenXml.Wordprocessing;
+using OfficeOpenXml.Wordprocessing;
 
-namespace DocumentFormat.OpenXml.Benchmarks;
+namespace OfficeOpenXml.Benchmarks;
 
 /// <summary>
 /// Benchmarks how <see cref="OpenXmlElement.CloneNode(bool)"/> cost scales with the number of
@@ -14,7 +14,7 @@ namespace DocumentFormat.OpenXml.Benchmarks;
 /// </summary>
 public class CloneNodeWidthTests
 {
-    private Body _body = null!;
+    Body _body = null!;
 
     [Params(0, 1, 10, 100, 1_000)]
     public int ParagraphCount { get; set; }
@@ -28,7 +28,7 @@ public class CloneNodeWidthTests
     [Benchmark]
     public OpenXmlElement Body_ShallowClone() => _body.CloneNode(false);
 
-    private static Body BuildBody(int paragraphCount)
+    static Body BuildBody(int paragraphCount)
     {
         var body = new Body();
 

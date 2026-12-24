@@ -2,22 +2,18 @@
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
 using System.Xml;
-using DocumentFormat.OpenXml.Validation;
 
-namespace DocumentFormat.OpenXml.Framework
+internal class NameProviderValidator : IValidator, INameProvider
 {
-    internal class NameProviderValidator : IValidator, INameProvider
+    readonly IValidator _other;
+
+    public NameProviderValidator(IValidator other, XmlQualifiedName qname)
     {
-        private readonly IValidator _other;
-
-        public NameProviderValidator(IValidator other, XmlQualifiedName qname)
-        {
-            _other = other;
-            QName = qname;
-        }
-
-        public XmlQualifiedName QName { get; }
-
-        public void Validate(ValidationContext context) => _other.Validate(context);
+        _other = other;
+        QName = qname;
     }
+
+    public XmlQualifiedName QName { get; }
+
+    public void Validate(ValidationContext context) => _other.Validate(context);
 }

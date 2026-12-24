@@ -1,13 +1,9 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System;
-using System.IO;
 using System.IO.Packaging;
-using DocumentFormat.OpenXml.Features;
-using DocumentFormat.OpenXml.Packaging;
-
-namespace DocumentFormat.OpenXml.Builder;
+using OfficeOpenXml.Features;
+using OfficeOpenXml.Packaging;
 
 [System.Diagnostics.CodeAnalysis.SuppressMessage("Reliability", "CA2000:Dispose objects before losing scope", Justification = "Disposable is registered with package")]
 internal static class StorageBuilderExtensions
@@ -33,7 +29,7 @@ internal static class StorageBuilderExtensions
         return package;
     }
 
-    private static void SetPackageFeatures(this OpenXmlPackage package, PackageFeatureBase packageFeature)
+    static void SetPackageFeatures(this OpenXmlPackage package, PackageFeatureBase packageFeature)
     {
         var features = package.Features;
 

@@ -1,11 +1,10 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using DocumentFormat.OpenXml.Validation;
+using OfficeOpenXml.Validation;
+using static OfficeOpenXml.Tests.TestAssets;
 
-using static DocumentFormat.OpenXml.Tests.TestAssets;
-
-namespace DocumentFormat.OpenXml.Tests
+namespace OfficeOpenXml.Tests
 {
     /// <summary>
     /// Test for ISO Strict file format on Open XML SDK

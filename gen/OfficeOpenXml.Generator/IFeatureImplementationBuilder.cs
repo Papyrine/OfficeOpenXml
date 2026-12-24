@@ -3,7 +3,7 @@
 
 using System.CodeDom.Compiler;
 
-namespace DocumentFormat.OpenXml.Generator;
+namespace OfficeOpenXml.Generator;
 
 public interface IFeatureImplementationBuilder
 {

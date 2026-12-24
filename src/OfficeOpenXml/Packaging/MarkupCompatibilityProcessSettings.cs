@@ -1,7 +1,7 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-namespace DocumentFormat.OpenXml.Packaging
+namespace OfficeOpenXml.Packaging
 {
     /// <summary>
     /// Represents markup compatibility processing settings.
@@ -29,7 +29,7 @@ namespace DocumentFormat.OpenXml.Packaging
             TargetFileFormatVersions = targetFileFormatVersions;
         }
 
-        private MarkupCompatibilityProcessSettings()
+        MarkupCompatibilityProcessSettings()
         {
             ProcessMode = MarkupCompatibilityProcessMode.NoProcess;
             TargetFileFormatVersions = FileFormatVersions.Office2007;

@@ -3,11 +3,10 @@
 
 #nullable enable
 
-using System.IO;
-using DocumentFormat.OpenXml.Packaging;
-using DocumentFormat.OpenXml.Wordprocessing;
+using OfficeOpenXml.Packaging;
+using OfficeOpenXml.Wordprocessing;
 
-namespace DocumentFormat.OpenXml.Features
+namespace OfficeOpenXml.Features
 {
     public class SharedParagraphIdGeneratorTests
     {

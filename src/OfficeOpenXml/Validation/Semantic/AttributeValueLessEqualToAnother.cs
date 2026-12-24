@@ -1,85 +1,82 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using DocumentFormat.OpenXml.Framework;
+using OfficeOpenXml.Validation;
 
-namespace DocumentFormat.OpenXml.Validation.Semantic
+/// <summary>
+/// 1.17 value of one attribute must be less than or equal another's
+/// </summary>
+internal class AttributeValueLessEqualToAnother : SemanticConstraint
 {
-    /// <summary>
-    /// 1.17 value of one attribute must be less than or equal another's
-    /// </summary>
-    internal class AttributeValueLessEqualToAnother : SemanticConstraint
+    readonly OpenXmlQualifiedName _attribute;
+    readonly OpenXmlQualifiedName _otherAttribute;
+    readonly bool _canEqual;
+
+    public AttributeValueLessEqualToAnother(OpenXmlQualifiedName attribute, OpenXmlQualifiedName otherAttribute, bool canEqual)
+        : base(SemanticValidationLevel.Element)
     {
-        private readonly OpenXmlQualifiedName _attribute;
-        private readonly OpenXmlQualifiedName _otherAttribute;
-        private readonly bool _canEqual;
+        _attribute = attribute;
+        _otherAttribute = otherAttribute;
+        _canEqual = canEqual;
+    }
 
-        public AttributeValueLessEqualToAnother(OpenXmlQualifiedName attribute, OpenXmlQualifiedName otherAttribute, bool canEqual)
-            : base(SemanticValidationLevel.Element)
+    public override ValidationErrorInfo? ValidateCore(ValidationContext context)
+    {
+        var element = context.Stack.Current?.Element;
+
+        if (element is null)
         {
-            _attribute = attribute;
-            _otherAttribute = otherAttribute;
-            _canEqual = canEqual;
+            return null;
         }
 
-        public override ValidationErrorInfo? ValidateCore(ValidationContext context)
+        if (!TryFindAttribute(element, _attribute, out var attribute))
         {
-            var element = context.Stack.Current?.Element;
-
-            if (element is null)
-            {
-                return null;
-            }
-
-            if (!TryFindAttribute(element, _attribute, out var attribute))
-            {
-                return null;
-            }
-
-            if (attribute.Value is null)
-            {
-                return null;
-            }
-
-            if (!GetAttrNumVal(attribute.Value, out var val))
-            {
-                return null;
-            }
-
-            if (!TryFindAttribute(element, _otherAttribute, out var other))
-            {
-                return null;
-            }
-
-            if (other.Value is null)
-            {
-                return null;
-            }
-
-            if (!GetAttrNumVal(other.Value, out var otherVal))
-            {
-                return null;
-            }
-
-            if ((val < otherVal && !_canEqual) || (val <= otherVal && _canEqual))
-            {
-                return null;
-            }
-
-            var format = _canEqual ? ValidationResources.Sem_AttributeValueLessEqualToAnother : ValidationResources.Sem_AttributeValueLessEqualToAnotherEx;
-
-            return new ValidationErrorInfo()
-            {
-                Id = "Sem_AttributeValueLessEqualToAnother",
-                ErrorType = ValidationErrorType.Semantic,
-                Node = element,
-                Description = SR.Format(
-                    format,
-                    attribute.Property.QName,
-                    attribute.Value.InnerText,
-                    other.Property.QName,
-                    other.Value.InnerText),
-            };
+            return null;
         }
+
+        if (attribute.Value is null)
+        {
+            return null;
+        }
+
+        if (!GetAttrNumVal(attribute.Value, out var val))
+        {
+            return null;
+        }
+
+        if (!TryFindAttribute(element, _otherAttribute, out var other))
+        {
+            return null;
+        }
+
+        if (other.Value is null)
+        {
+            return null;
+        }
+
+        if (!GetAttrNumVal(other.Value, out var otherVal))
+        {
+            return null;
+        }
+
+        if ((val < otherVal && !_canEqual) || (val <= otherVal && _canEqual))
+        {
+            return null;
+        }
+
+        var format = _canEqual ? ValidationResources.Sem_AttributeValueLessEqualToAnother : ValidationResources.Sem_AttributeValueLessEqualToAnotherEx;
+
+        return new ValidationErrorInfo()
+        {
+            Id = "Sem_AttributeValueLessEqualToAnother",
+            ErrorType = ValidationErrorType.Semantic,
+            Node = element,
+            Description = SR.Format(
+                format,
+                attribute.Property.QName,
+                attribute.Value.InnerText,
+                other.Property.QName,
+                other.Value.InnerText),
+        };
     }
 }

@@ -1,40 +1,37 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System;
-using System.IO;
-using System.Linq;
-using DocumentFormat.OpenXml.Packaging;
-using DocumentFormat.OpenXml.Spreadsheet;
-using X15 = DocumentFormat.OpenXml.Office2013.Excel;
+using OfficeOpenXml.Packaging;
+using OfficeOpenXml.Spreadsheet;
+using X15 = OfficeOpenXml.Office2013.Excel;
 
-namespace DocumentFormat.OpenXml.Tests.Pivot
+namespace OfficeOpenXml.Tests.Pivot
 {
     public class ConnectionTestEntities
     {
-        private string ConnectionString { get; set; }
+        string ConnectionString { get; set; }
 
-        private string DBCommandText { get; set; }
+        string DBCommandText { get; set; }
 
-        private string ConnectionExtUri { get; set; }
+        string ConnectionExtUri { get; set; }
 
-        private uint ConnectionId { get; set; }
+        uint ConnectionId { get; set; }
 
-        private string ConnectionOdcFile { get; set; }
+        string ConnectionOdcFile { get; set; }
 
-        private string ConnectionName { get; set; }
+        string ConnectionName { get; set; }
 
-        private uint ConnectionType { get; set; }
+        uint ConnectionType { get; set; }
 
-        private byte ConnectionRefreshedVersion { get; set; }
+        byte ConnectionRefreshedVersion { get; set; }
 
-        private byte ConnectionMinRefreshedVersion { get; set; }
+        byte ConnectionMinRefreshedVersion { get; set; }
 
-        private bool ConnectionBackground { get; set; }
+        bool ConnectionBackground { get; set; }
 
-        private string X15ConnectionId { get; set; }
+        string X15ConnectionId { get; set; }
 
-        private bool X15ConnectionAutoDelete { get; set; }
+        bool X15ConnectionAutoDelete { get; set; }
 
         public ConnectionTestEntities(Stream stream)
         {

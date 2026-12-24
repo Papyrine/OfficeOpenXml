@@ -3,7 +3,7 @@
 
 using System.Xml.Linq;
 
-namespace DocumentFormat.OpenXml.Tests
+namespace OfficeOpenXml.Tests
 {
     public static class AttributeExtensions
     {

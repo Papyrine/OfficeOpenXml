@@ -1,29 +1,21 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Linq;
-
-
-using System.Threading;
 using System.Xml;
-using DocumentFormat.OpenXml.Bibliography;
-using DocumentFormat.OpenXml.Drawing;
-using DocumentFormat.OpenXml.Packaging;
-using DocumentFormat.OpenXml.Validation;
-using DocumentFormat.OpenXml.Wordprocessing;
-using static DocumentFormat.OpenXml.Tests.TestAssets;
-using Sources = DocumentFormat.OpenXml.Bibliography.Sources;
+using OfficeOpenXml.Drawing;
+using OfficeOpenXml.Packaging;
+using OfficeOpenXml.Validation;
+using OfficeOpenXml.Wordprocessing;
+using static OfficeOpenXml.Tests.TestAssets;
+using Sources = OfficeOpenXml.Bibliography.Sources;
 
-namespace DocumentFormat.OpenXml.Tests
+namespace OfficeOpenXml.Tests
 {
     public class OpenXmlValidatorTest
     {
-        private OpenXmlValidator O12Validator { get; }
+        OpenXmlValidator O12Validator { get; }
 
-        private OpenXmlValidator O14Validator { get; }
+        OpenXmlValidator O14Validator { get; }
 
         public OpenXmlValidatorTest()
         {
@@ -39,65 +31,47 @@ namespace DocumentFormat.OpenXml.Tests
         [Test]
         public async Task BooleanAttributeValidationTest()
         {
+            var log = new ValidationLog();
+
             // ***** good case ******
             // <xsd:complexType name="CT_Boolean">
             //  <xsd:attribute name="val" type="xsd:boolean" use="optional" default="true">
             // </xsd:complexType>
-            var element = new DocumentFormat.OpenXml.Drawing.Charts.Overlay();
+            var element = new OfficeOpenXml.Drawing.Charts.Overlay();
 
             // ***** good case ******
             element.Val = true;
-            var actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             element.Val = false;
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             element.Val.InnerText = "false";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             element.Val.InnerText = "true";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             element.Val.InnerText = "0";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             element.Val.InnerText = "1";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             // ***** error case ******
             element.Val.InnerText = string.Empty;
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_AttributeValueDataTypeDetailed");
-            await Assert.That(actual.First().Description).EndsWith(" The attribute value cannot be empty.");
+            log.Validate(O12Validator, element);
 
             element.Val.InnerText = "FALSE";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_AttributeValueDataTypeDetailed");
-            await Assert.That(actual.First().Description).IsEqualTo("The attribute 'val' has invalid value 'FALSE'. The string 'FALSE' is not a valid 'Boolean' value.");
+            log.Validate(O12Validator, element);
 
             element.Val.InnerText = "off";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_AttributeValueDataTypeDetailed");
-            await Assert.That(actual.First().Description).IsEqualTo("The attribute 'val' has invalid value 'off'. The string 'off' is not a valid 'Boolean' value.");
+            log.Validate(O12Validator, element);
 
             element.Val.InnerText = "00";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_AttributeValueDataTypeDetailed");
-            await Assert.That(actual.First().Description).IsEqualTo("The attribute 'val' has invalid value '00'. The string '00' is not a valid 'Boolean' value.");
+            log.Validate(O12Validator, element);
+
+            await Verify(log.ToString());
         }
 
         /// <summary>
@@ -106,6 +80,8 @@ namespace DocumentFormat.OpenXml.Tests
         [Test]
         public async Task SByteAttributeValidationTest()
         {
+            var log = new ValidationLog();
+
             // <xsd:simpleType name="ST_RotX">
             //  <xsd:restriction base="xsd:byte">
             //    <xsd:minInclusive value="-90" />
@@ -116,62 +92,40 @@ namespace DocumentFormat.OpenXml.Tests
             // <xsd:complexType name="CT_RotX">
             //  <xsd:attribute name="val" type="ST_RotX" default="0">
             // </xsd:complexType>
-            var element = new DocumentFormat.OpenXml.Drawing.Charts.RotateX();
+            var element = new OfficeOpenXml.Drawing.Charts.RotateX();
 
             // ***** good case ******
             element.Val = 0;
-            var actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             element.Val = -10;
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             element.Val = -90;
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             element.Val = 90;
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             // ***** error case ******
             element.Val.InnerText = "abc";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_AttributeValueDataTypeDetailed");
-            await Assert.That(actual.First().Description).IsEqualTo("The attribute 'val' has invalid value 'abc'. The string 'abc' is not a valid 'SByte' value.");
+            log.Validate(O12Validator, element);
 
             // sbyte overflow
             element.Val.InnerText = "128";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_AttributeValueDataTypeDetailed");
-            await Assert.That(actual.First().Description).IsEqualTo("The attribute 'val' has invalid value '128'. The string '128' is not a valid 'SByte' value.");
+            log.Validate(O12Validator, element);
 
             // sbyte overflow
             element.Val.InnerText = "-129";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_AttributeValueDataTypeDetailed");
-            await Assert.That(actual.First().Description).IsEqualTo("The attribute 'val' has invalid value '-129'. The string '-129' is not a valid 'SByte' value.");
+            log.Validate(O12Validator, element);
 
             element.Val = -91;
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_AttributeValueDataTypeDetailed");
-            await Assert.That(actual.First().Description).EndsWith(" The MinInclusive constraint failed. The value must be greater than or equal to -90.");
+            log.Validate(O12Validator, element);
 
             element.Val = 91;
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_AttributeValueDataTypeDetailed");
-            await Assert.That(actual.First().Description).EndsWith(" The MaxInclusive constraint failed. The value must be less than or equal to 90.");
+            log.Validate(O12Validator, element);
+
+            await Verify(log.ToString());
         }
 
         /// <summary>
@@ -180,6 +134,8 @@ namespace DocumentFormat.OpenXml.Tests
         [Test]
         public async Task ByteAttributeValidationTest()
         {
+            var log = new ValidationLog();
+
             // <xsd:simpleType name="ST_HoleSize">
             //  <xsd:restriction base="xsd:unsignedByte">
             //    <xsd:minInclusive value="10" />
@@ -190,51 +146,32 @@ namespace DocumentFormat.OpenXml.Tests
             // <xsd:complexType name="CT_HoleSize">
             //  <xsd:attribute name="val" type="ST_HoleSize" default="10">
             // </xsd:complexType>
-            var element = new DocumentFormat.OpenXml.Drawing.Charts.HoleSize();
+            var element = new OfficeOpenXml.Drawing.Charts.HoleSize();
 
             // ***** good case ******
             element.Val = 2;
-            var actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            var actual = log.Validate(O12Validator, element);
 
             element.Val = 1;
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            actual = log.Validate(O12Validator, element);
 
             element.Val = 90;
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            actual = log.Validate(O12Validator, element);
 
             // ***** error case ******
             element.Val.InnerText = "abc";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_AttributeValueDataTypeDetailed");
-            await Assert.That(actual.First().Description).IsEqualTo("The attribute 'val' has invalid value 'abc'. The string 'abc' is not a valid 'Byte' value.");
+            actual = log.Validate(O12Validator, element);
 
             // byte overflow
             element.Val.InnerText = "256";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_AttributeValueDataTypeDetailed");
-            await Assert.That(actual.First().Description).IsEqualTo("The attribute 'val' has invalid value '256'. The string '256' is not a valid 'Byte' value.");
+            actual = log.Validate(O12Validator, element);
 
             // byte overflow
             element.Val.InnerText = "-1";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_AttributeValueDataTypeDetailed");
-            await Assert.That(actual.First().Description).IsEqualTo("The attribute 'val' has invalid value '-1'. The string '-1' is not a valid 'Byte' value.");
+            actual = log.Validate(O12Validator, element);
 
             element.Val = 0;
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_AttributeValueDataTypeDetailed");
-            await Assert.That(actual.First().Description).EndsWith(" The MinInclusive constraint failed. The value must be greater than or equal to 1.");
+            actual = log.Validate(O12Validator, element);
 
             // element.Val = 9;
             // actual = O12Validator.Validate(element);
@@ -243,11 +180,9 @@ namespace DocumentFormat.OpenXml.Tests
             // Assert.Equal("Sch_AttributeValueDataTypeDetailed", actual.First().Id);
             // Assert.True(actual.First().Description.EndsWith(" The MinInclusive constraint failed."));
             element.Val = 91;
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_AttributeValueDataTypeDetailed");
-            await Assert.That(actual.First().Description).EndsWith(" The MaxInclusive constraint failed. The value must be less than or equal to 90.");
+            actual = log.Validate(O12Validator, element);
+
+            await Verify(log.ToString());
         }
 
         /// <summary>
@@ -256,54 +191,41 @@ namespace DocumentFormat.OpenXml.Tests
         [Test]
         public async Task Int16ValueValidationTest()
         {
+            var log = new ValidationLog();
+
             // no such attribute in Ecma376
             // only one in element
-            var element = new DocumentFormat.OpenXml.VariantTypes.VTShort();
+            var element = new OfficeOpenXml.VariantTypes.VTShort();
 
             // ***** good case ******
             element.Text = "20";
-            var actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             element.Text = "+20";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             element.Text = "-20";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             element.Text = short.MinValue.ToString();
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             element.Text = short.MaxValue.ToString();
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             // ***** error case ******
             element.Text = "abc";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_ElementValueDataTypeDetailed");
-            await Assert.That(actual.First().Description).IsEqualTo("The element 'http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes:i2' has invalid value 'abc'. The string 'abc' is not a valid 'Int16' value.");
+            log.Validate(O12Validator, element);
 
             // Int16 overflow
             element.Text = "65536";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_ElementValueDataTypeDetailed");
-            await Assert.That(actual.First().Description).IsEqualTo("The element 'http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes:i2' has invalid value '65536'. The string '65536' is not a valid 'Int16' value.");
+            log.Validate(O12Validator, element);
 
             // Int16 overflow
             element.Text = "-65536";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_ElementValueDataTypeDetailed");
-            await Assert.That(actual.First().Description).IsEqualTo("The element 'http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes:i2' has invalid value '-65536'. The string '-65536' is not a valid 'Int16' value.");
+            log.Validate(O12Validator, element);
+
+            await Verify(log.ToString());
         }
 
         /// <summary>
@@ -312,6 +234,8 @@ namespace DocumentFormat.OpenXml.Tests
         [Test]
         public async Task UInt16AttributeValidationTest()
         {
+            var log = new ValidationLog();
+
             // <xsd:simpleType name="ST_HPercent">
             //  <xsd:restriction base="xsd:unsignedShort">
             //    <xsd:minInclusive value="5" />
@@ -321,65 +245,40 @@ namespace DocumentFormat.OpenXml.Tests
             // <xsd:complexType name="CT_HPercent">
             //  <xsd:attribute name="val" type="ST_HPercent" default="100">
             // </xsd:complexType>
-            var element = new DocumentFormat.OpenXml.Drawing.Charts.HeightPercent();
+            var element = new OfficeOpenXml.Drawing.Charts.HeightPercent();
 
             // ***** good case ******
             element.Val = 20;
-            var actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             element.Val = 5;
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             element.Val = 500;
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             // ***** error case ******
             element.Val.InnerText = "abc";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_AttributeValueDataTypeDetailed");
-            await Assert.That(actual.First().Description).IsEqualTo("The attribute 'val' has invalid value 'abc'. The string 'abc' is not a valid 'UInt16' value.");
+            log.Validate(O12Validator, element);
 
             // UInt16 overflow
             element.Val.InnerText = "65536";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_AttributeValueDataTypeDetailed");
-            await Assert.That(actual.First().Description).IsEqualTo("The attribute 'val' has invalid value '65536'. The string '65536' is not a valid 'UInt16' value.");
+            log.Validate(O12Validator, element);
 
             // UInt16 overflow
             element.Val.InnerText = "-1";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_AttributeValueDataTypeDetailed");
-            await Assert.That(actual.First().Description).IsEqualTo("The attribute 'val' has invalid value '-1'. The string '-1' is not a valid 'UInt16' value.");
+            log.Validate(O12Validator, element);
 
             element.Val = 0;
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_AttributeValueDataTypeDetailed");
-            await Assert.That(actual.First().Description).EndsWith(" The MinInclusive constraint failed. The value must be greater than or equal to 5.");
+            log.Validate(O12Validator, element);
 
             element.Val = 4;
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_AttributeValueDataTypeDetailed");
-            await Assert.That(actual.First().Description).EndsWith(" The MinInclusive constraint failed. The value must be greater than or equal to 5.");
+            log.Validate(O12Validator, element);
 
             element.Val = 501;
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_AttributeValueDataTypeDetailed");
-            await Assert.That(actual.First().Description).EndsWith(" The MaxInclusive constraint failed. The value must be less than or equal to 500.");
+            log.Validate(O12Validator, element);
+
+            await Verify(log.ToString());
         }
 
         /// <summary>
@@ -388,6 +287,8 @@ namespace DocumentFormat.OpenXml.Tests
         [Test]
         public async Task Int32AttributeValidationTest()
         {
+            var log = new ValidationLog();
+
             // <xsd:simpleType name="ST_Angle">
             //  <xsd:restriction base="xsd:int" />
             // </xsd:simpleType
@@ -404,66 +305,42 @@ namespace DocumentFormat.OpenXml.Tests
 
             // ***** good case ******
             element.Val = 0;
-            var actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             element.Val = 100;
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             element.Val = 21600000 - 1;
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             element.Val.InnerText = "0";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             element.Val.InnerText = "+0";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             element.Val.InnerText = "-0";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             element.Val.InnerText = "100";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             element.Val.InnerText = "+100";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             // ***** error case ******
             element.Val = new Int32Value();
             element.Val.InnerText = "abc";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_AttributeValueDataTypeDetailed");
-            await Assert.That(actual.First().Description).IsEqualTo("The attribute 'val' has invalid value 'abc'. The string 'abc' is not a valid 'Int32' value.");
+            log.Validate(O12Validator, element);
 
             element.Val = -1;
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_AttributeValueDataTypeDetailed");
-            await Assert.That(actual.First().Description).EndsWith(" The MinInclusive constraint failed. The value must be greater than or equal to 0.");
+            log.Validate(O12Validator, element);
 
             element.Val = 21600000;
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_AttributeValueDataTypeDetailed");
-            await Assert.That(actual.First().Description).EndsWith(" The MaxExclusive constraint failed. The value must be less than 21600000.");
+            log.Validate(O12Validator, element);
 
             element.Val = 21600000 * 2;
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_AttributeValueDataTypeDetailed");
-            await Assert.That(actual.First().Description).EndsWith(" The MaxExclusive constraint failed. The value must be less than 21600000.");
+            log.Validate(O12Validator, element);
 
             // <xsd:simpleType name="ST_FixedAngle">
             //  </xsd:annotation>
@@ -491,46 +368,27 @@ namespace DocumentFormat.OpenXml.Tests
 
             // ***** good case ******
             outerShadow.HorizontalSkew = 0;
-            actual = O12Validator.Validate(outerShadow);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, outerShadow);
 
             outerShadow.HorizontalSkew = -5400000 + 1;
-            actual = O12Validator.Validate(outerShadow);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, outerShadow);
 
             outerShadow.HorizontalSkew = 5400000 - 1;
-            actual = O12Validator.Validate(outerShadow);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, outerShadow);
 
             // ***** error case ******
             outerShadow.HorizontalSkew = new Int32Value();
             outerShadow.HorizontalSkew.InnerText = "abc";
-            actual = O12Validator.Validate(outerShadow);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_AttributeValueDataTypeDetailed");
-            await Assert.That(actual.First().Description).IsEqualTo("The attribute 'kx' has invalid value 'abc'. The string 'abc' is not a valid 'Int32' value.");
+            log.Validate(O12Validator, outerShadow);
 
             outerShadow.HorizontalSkew = -5400000;
-            actual = O12Validator.Validate(outerShadow);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_AttributeValueDataTypeDetailed");
-            await Assert.That(actual.First().Description).EndsWith(" The MinExclusive constraint failed. The value must be greater than -5400000.");
+            log.Validate(O12Validator, outerShadow);
 
             outerShadow.HorizontalSkew = 5400000;
-            actual = O12Validator.Validate(outerShadow);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_AttributeValueDataTypeDetailed");
-            await Assert.That(actual.First().Description).EndsWith(" The MaxExclusive constraint failed. The value must be less than 5400000.");
+            log.Validate(O12Validator, outerShadow);
 
             outerShadow.HorizontalSkew = 5400000 * 2;
-            actual = O12Validator.Validate(outerShadow);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_AttributeValueDataTypeDetailed");
-            await Assert.That(actual.First().Description).EndsWith(" The MaxExclusive constraint failed. The value must be less than 5400000.");
+            log.Validate(O12Validator, outerShadow);
 
             // <xsd:simpleType name="ST_TextBulletStartAtNum">
             //  <xsd:restriction base="xsd:int">
@@ -548,53 +406,32 @@ namespace DocumentFormat.OpenXml.Tests
 
             // ***** good case ******
             autoNum.StartAt = 1;
-            actual = O12Validator.Validate(autoNum);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, autoNum);
 
             autoNum.StartAt = 100;
-            actual = O12Validator.Validate(autoNum);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, autoNum);
 
             autoNum.StartAt = 32767;
-            actual = O12Validator.Validate(autoNum);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, autoNum);
 
             // ***** error case ******
             autoNum.StartAt = new Int32Value();
             autoNum.StartAt.InnerText = "abc";
-            actual = O12Validator.Validate(autoNum);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_AttributeValueDataTypeDetailed");
-            await Assert.That(actual.First().Description).IsEqualTo("The attribute 'startAt' has invalid value 'abc'. The string 'abc' is not a valid 'Int32' value.");
+            log.Validate(O12Validator, autoNum);
 
             autoNum.StartAt = -1;
-            actual = O12Validator.Validate(autoNum);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_AttributeValueDataTypeDetailed");
-            await Assert.That(actual.First().Description).EndsWith(" The MinInclusive constraint failed. The value must be greater than or equal to 1.");
+            log.Validate(O12Validator, autoNum);
 
             autoNum.StartAt = 0;
-            actual = O12Validator.Validate(autoNum);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_AttributeValueDataTypeDetailed");
-            await Assert.That(actual.First().Description).EndsWith(" The MinInclusive constraint failed. The value must be greater than or equal to 1.");
+            log.Validate(O12Validator, autoNum);
 
             autoNum.StartAt = 32767 + 1;
-            actual = O12Validator.Validate(autoNum);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_AttributeValueDataTypeDetailed");
-            await Assert.That(actual.First().Description).EndsWith(" The MaxInclusive constraint failed. The value must be less than or equal to 32767.");
+            log.Validate(O12Validator, autoNum);
 
             autoNum.StartAt = 32767 * 2;
-            actual = O12Validator.Validate(autoNum);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_AttributeValueDataTypeDetailed");
-            await Assert.That(actual.First().Description).EndsWith(" The MaxInclusive constraint failed. The value must be less than or equal to 32767.");
+            log.Validate(O12Validator, autoNum);
+
+            await Verify(log.ToString());
         }
 
         /// <summary>
@@ -603,6 +440,8 @@ namespace DocumentFormat.OpenXml.Tests
         [Test]
         public async Task Int32ValueValidationTest()
         {
+            var log = new ValidationLog();
+
             // <xsd:simpleType name="ST_ColID">
             //    <xsd:restriction base="xsd:int">
             //      <xsd:minInclusive value="0" />
@@ -622,51 +461,36 @@ namespace DocumentFormat.OpenXml.Tests
             //      <xsd:element name="rowOff" type="a:ST_Coordinate">
             //    </xsd:sequence>
             //  </xsd:complexType>
-            var element = new DocumentFormat.OpenXml.Drawing.Spreadsheet.ColumnId();
+            var element = new OfficeOpenXml.Drawing.Spreadsheet.ColumnId();
 
             // ***** good case ******
             element.Text = "0";
-            var actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             element.Text = "-00";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             element.Text = "20";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             element.Text = "+0020";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             element.Text = int.MaxValue.ToString();
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             // ***** error case ******
             element.Text = "abc";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_ElementValueDataTypeDetailed");
-            await Assert.That(actual.First().Description).IsEqualTo("The element 'http://schemas.openxmlformats.org/drawingml/2006/spreadsheetDrawing:col' has invalid value 'abc'. The string 'abc' is not a valid 'Int32' value.");
+            log.Validate(O12Validator, element);
 
             // Int32 overflow
             element.Text = "2147483648";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_ElementValueDataTypeDetailed");
-            await Assert.That(actual.First().Description).IsEqualTo("The element 'http://schemas.openxmlformats.org/drawingml/2006/spreadsheetDrawing:col' has invalid value '2147483648'. The string '2147483648' is not a valid 'Int32' value.");
+            log.Validate(O12Validator, element);
 
             element.Text = "-1";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_ElementValueDataTypeDetailed");
-            await Assert.That(actual.First().Description).EndsWith(" The MinInclusive constraint failed. The value must be greater than or equal to 0.");
+            log.Validate(O12Validator, element);
+
+            await Verify(log.ToString());
         }
 
         /// <summary>
@@ -675,6 +499,8 @@ namespace DocumentFormat.OpenXml.Tests
         [Test]
         public async Task UInt32AttributeValidationTest()
         {
+            var log = new ValidationLog();
+
             // <xsd:simpleType name="ST_BubbleScale">
             //  <xsd:restriction base="xsd:unsignedInt">
             //    <xsd:minInclusive value="0" />
@@ -684,43 +510,30 @@ namespace DocumentFormat.OpenXml.Tests
             // <xsd:complexType name="CT_BubbleScale">
             //  <xsd:attribute name="val" type="ST_BubbleScale" default="100">
             // </xsd:complexType>
-            var element = new DocumentFormat.OpenXml.Drawing.Charts.BubbleScale();
+            var element = new OfficeOpenXml.Drawing.Charts.BubbleScale();
 
             // ***** good case ******
             element.Val = 0;
-            var actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             element.Val = 100;
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             element.Val = 300;
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             // ***** error case ******
             element.Val = new UInt32Value();
             element.Val.InnerText = "abc";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_AttributeValueDataTypeDetailed");
-            await Assert.That(actual.First().Description).IsEqualTo("The attribute 'val' has invalid value 'abc'. The string 'abc' is not a valid 'UInt32' value.");
+            log.Validate(O12Validator, element);
 
             element.Val = 300 + 1;
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_AttributeValueDataTypeDetailed");
-            await Assert.That(actual.First().Description).EndsWith(" The MaxInclusive constraint failed. The value must be less than or equal to 300.");
+            log.Validate(O12Validator, element);
 
             element.Val = 300 * 2;
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_AttributeValueDataTypeDetailed");
-            await Assert.That(actual.First().Description).EndsWith(" The MaxInclusive constraint failed. The value must be less than or equal to 300.");
+            log.Validate(O12Validator, element);
+
+            await Verify(log.ToString());
         }
 
         /// <summary>
@@ -729,6 +542,8 @@ namespace DocumentFormat.OpenXml.Tests
         [Test]
         public async Task Int32AttributeValidationTest2()
         {
+            var log = new ValidationLog();
+
             // <xsd:simpleType name="ST_Coordinate32">
             //  <xsd:restriction base="xsd:int" />
             // </xsd:simpleType>
@@ -751,74 +566,47 @@ namespace DocumentFormat.OpenXml.Tests
             //  <xsd:attribute name="cy" type="ST_SlideSizeCoordinate" use="required">
             //  <xsd:attribute name="type" type="ST_SlideSizeType" use="optional" default="custom">
             // </xsd:complexType>
-            var element = new DocumentFormat.OpenXml.Presentation.SlideSize();
+            var element = new OfficeOpenXml.Presentation.SlideSize();
             element.Cy = 914400;
 
             // ***** good case ******
             element.Cx = 914400 + 914400;
-            var actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             element.Cx = 914400;
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             element.Cx.InnerText = "914400";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             element.Cx.InnerText = "+914400";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             element.Cx = 51206400;
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             // ***** error case ******
             element.Cx.InnerText = "abc";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_AttributeValueDataTypeDetailed");
-            await Assert.That(actual.First().Description).IsEqualTo("The attribute 'cx' has invalid value 'abc'. The string 'abc' is not a valid 'Int32' value.");
+            log.Validate(O12Validator, element);
 
             // Int64 overflow
             element.Cx.InnerText = "9223372036854775808";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_AttributeValueDataTypeDetailed");
-            await Assert.That(actual.First().Description).IsEqualTo("The attribute 'cx' has invalid value '9223372036854775808'. The string '9223372036854775808' is not a valid 'Int32' value.");
+            log.Validate(O12Validator, element);
 
             // INt64 overflow
             element.Cx.InnerText = "-9223372036854775808";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_AttributeValueDataTypeDetailed");
-            await Assert.That(actual.First().Description).IsEqualTo("The attribute 'cx' has invalid value '-9223372036854775808'. The string '-9223372036854775808' is not a valid 'Int32' value.");
+            log.Validate(O12Validator, element);
 
             element.Cx = -1;
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_AttributeValueDataTypeDetailed");
-            await Assert.That(actual.First().Description).EndsWith(" The MinInclusive constraint failed. The value must be greater than or equal to 914400.");
+            log.Validate(O12Validator, element);
 
             element.Cx = 914400 - 1;
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_AttributeValueDataTypeDetailed");
-            await Assert.That(actual.First().Description).EndsWith(" The MinInclusive constraint failed. The value must be greater than or equal to 914400.");
+            log.Validate(O12Validator, element);
 
             element.Cx = 51206400 + 1;
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_AttributeValueDataTypeDetailed");
-            await Assert.That(actual.First().Description).EndsWith(" The MaxInclusive constraint failed. The value must be less than or equal to 51206400.");
+            log.Validate(O12Validator, element);
+
+            await Verify(log.ToString());
         }
 
         /// <summary>
@@ -827,6 +615,8 @@ namespace DocumentFormat.OpenXml.Tests
         [Test]
         public async Task Int64AttributeValidationTest()
         {
+            var log = new ValidationLog();
+
             // <xs:simpleType name="ST_Coordinate">
             //   <xs:restriction base="xsd:long">
             //     <xs:minInclusive value="-27273042329600" />
@@ -853,74 +643,47 @@ namespace DocumentFormat.OpenXml.Tests
             //   <xs:attribute name="cx" type="ST_PositiveCoordinate" use="required">
             //   <xs:attribute name="cy" type="ST_PositiveCoordinate" use="required">
             // </xs:complexType>
-            var element = new DocumentFormat.OpenXml.Drawing.ChildExtents();
+            var element = new OfficeOpenXml.Drawing.ChildExtents();
             element.Cy = 914400;
 
             // ***** good case ******
             element.Cx = 914400 + 914400;
-            var actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             element.Cx = 914400;
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             element.Cx.InnerText = "914400";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             element.Cx.InnerText = "+914400";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             element.Cx = 51206400;
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             // ***** error case ******
             element.Cx.InnerText = "abc";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_AttributeValueDataTypeDetailed");
-            await Assert.That(actual.First().Description).IsEqualTo("The attribute 'cx' has invalid value 'abc'. The string 'abc' is not a valid 'Int64' value.");
+            log.Validate(O12Validator, element);
 
             // Int64 overflow
             element.Cx.InnerText = "9223372036854775808";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_AttributeValueDataTypeDetailed");
-            await Assert.That(actual.First().Description).IsEqualTo("The attribute 'cx' has invalid value '9223372036854775808'. The string '9223372036854775808' is not a valid 'Int64' value.");
+            log.Validate(O12Validator, element);
 
             // INt64 overflow
             element.Cx.InnerText = "-9223372036854775809";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_AttributeValueDataTypeDetailed");
-            await Assert.That(actual.First().Description).IsEqualTo("The attribute 'cx' has invalid value '-9223372036854775809'. The string '-9223372036854775809' is not a valid 'Int64' value.");
+            log.Validate(O12Validator, element);
 
             element.Cx = -2147483647L;
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_AttributeValueDataTypeDetailed");
-            await Assert.That(actual.First().Description).EndsWith(" The MinInclusive constraint failed. The value must be greater than or equal to 0.");
+            log.Validate(O12Validator, element);
 
             element.Cx = 0 - 1;
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_AttributeValueDataTypeDetailed");
-            await Assert.That(actual.First().Description).EndsWith(" The MinInclusive constraint failed. The value must be greater than or equal to 0.");
+            log.Validate(O12Validator, element);
 
             element.Cx = 2147483647L + 1;
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_AttributeValueDataTypeDetailed");
-            await Assert.That(actual.First().Description).EndsWith(" The MaxInclusive constraint failed. The value must be less than or equal to 2147483647.");
+            log.Validate(O12Validator, element);
+
+            await Verify(log.ToString());
         }
 
         /// <summary>
@@ -929,57 +692,41 @@ namespace DocumentFormat.OpenXml.Tests
         [Test]
         public async Task UInt64ValueValidationTest()
         {
+            var log = new ValidationLog();
+
             // only one in element
-            var element = new DocumentFormat.OpenXml.VariantTypes.VTUnsignedInt64();
+            var element = new OfficeOpenXml.VariantTypes.VTUnsignedInt64();
 
             // ***** good case ******
             element.Text = "20";
-            var actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             element.Text = ulong.MinValue.ToString();
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             element.Text = uint.MaxValue.ToString();
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             element.Text = ulong.MaxValue.ToString();
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             // ***** error case ******
             element.Text = "abc";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_ElementValueDataTypeDetailed");
-            await Assert.That(actual.First().Description).IsEqualTo("The element 'http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes:ui8' has invalid value 'abc'. The string 'abc' is not a valid 'UInt64' value.");
+            log.Validate(O12Validator, element);
 
             // UInt64 overflow
             element.Text = "18446744073709551616";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_ElementValueDataTypeDetailed");
-            await Assert.That(actual.First().Description).IsEqualTo("The element 'http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes:ui8' has invalid value '18446744073709551616'. The string '18446744073709551616' is not a valid 'UInt64' value.");
+            log.Validate(O12Validator, element);
 
             // UInt64 overflow
             element.Text = "-1";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_ElementValueDataTypeDetailed");
-            await Assert.That(actual.First().Description).IsEqualTo("The element 'http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes:ui8' has invalid value '-1'. The string '-1' is not a valid 'UInt64' value.");
+            log.Validate(O12Validator, element);
 
             // unsigned int64 can not have "+"
             element.Text = "+20";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_ElementValueDataTypeDetailed");
-            await Assert.That(actual.First().Description).IsEqualTo("The element 'http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes:ui8' has invalid value '+20'. The string '+20' is not a valid 'UInt64' value.");
+            log.Validate(O12Validator, element);
+
+            await Verify(log.ToString());
         }
 
         /// <summary>
@@ -988,70 +735,54 @@ namespace DocumentFormat.OpenXml.Tests
         [Test]
         public async Task FloatAttributeValidationTest()
         {
+            var log = new ValidationLog();
+
             // <xsd:complexType name="CT_TLAnimVariantFloatVal">
             //  <xsd:attribute name="val" type="xsd:float" use="required">
             // </xsd:complexType>
-            var element = new DocumentFormat.OpenXml.Presentation.FloatVariantValue();
+            var element = new OfficeOpenXml.Presentation.FloatVariantValue();
 
             // ***** good case ******
             element.Val = float.MinValue;
-            var actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             element.Val = 10000.001F;
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             element.Val = 10.23e4F;
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             element.Val = float.MaxValue;
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             element.Val = float.Epsilon;
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             element.Val = float.NegativeInfinity;
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             element.Val = float.PositiveInfinity;
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             // NaN (not a number)
             element.Val = float.NaN;
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             // ***** error case ******
             element.Val.InnerText = "abc";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_AttributeValueDataTypeDetailed");
-            await Assert.That(actual.First().Description).IsEqualTo("The attribute 'val' has invalid value 'abc'. The string 'abc' is not a valid 'Single' value.");
+            log.Validate(O12Validator, element);
 
 #if NETFRAMEWORK // Fails due to https://github.com/dotnet/coreclr/issues/27898
             // float overflow
             element.Val.InnerText = "-3.402823e39";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_AttributeValueDataTypeDetailed");
-            await Assert.That(actual.First().Description).IsEqualTo("The attribute 'val' has invalid value '-3.402823e39'. The string '-3.402823e39' is not a valid 'Single' value.");
+            log.Validate(O12Validator, element);
 
             // float overflow
             element.Val.InnerText = "3.402823e39";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_AttributeValueDataTypeDetailed");
-            await Assert.That(actual.First().Description).IsEqualTo("The attribute 'val' has invalid value '3.402823e39'. The string '3.402823e39' is not a valid 'Single' value.");
+            log.Validate(O12Validator, element);
 #endif
+
+            await Verify(log.ToString()).UniqueForRuntime();
         }
 
         /// <summary>
@@ -1060,6 +791,8 @@ namespace DocumentFormat.OpenXml.Tests
         [Test]
         public async Task DoubleAttributeValidationTest()
         {
+            var log = new ValidationLog();
+
             // <xsd:simpleType name="ST_AxisUnit">
             //  <xsd:restriction base="xsd:double">
             //    <xsd:minExclusive value="0" />
@@ -1069,83 +802,50 @@ namespace DocumentFormat.OpenXml.Tests
             // <xsd:complexType name="CT_AxisUnit">
             //  <xsd:attribute name="val" type="ST_AxisUnit" use="required">
             // </xsd:complexType>
-            var element = new DocumentFormat.OpenXml.Drawing.Charts.MajorUnit();
+            var element = new OfficeOpenXml.Drawing.Charts.MajorUnit();
 
             // ***** good case ******
             element.Val = 10000.001;
-            var actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             element.Val = 10.23e4;
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             element.Val = double.MaxValue;
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             element.Val = double.Epsilon;
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             element.Val = double.PositiveInfinity;
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             // ***** error case ******
             element.Val.InnerText = "abc";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_AttributeValueDataTypeDetailed");
-            await Assert.That(actual.First().Description).IsEqualTo("The attribute 'val' has invalid value 'abc'. The string 'abc' is not a valid 'Double' value.");
+            log.Validate(O12Validator, element);
 
 #if NETFRAMEWORK // Fails due to https://github.com/dotnet/coreclr/issues/27898
             // double overflow
             element.Val.InnerText = "-1.79769313486232e309";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_AttributeValueDataTypeDetailed");
-            await Assert.That(actual.First().Description).IsEqualTo("The attribute 'val' has invalid value '-1.79769313486232e309'. The string '-1.79769313486232e309' is not a valid 'Double' value.");
+            log.Validate(O12Validator, element);
 
             // double overflow
             element.Val.InnerText = "1.79769313486232e309";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_AttributeValueDataTypeDetailed");
-            await Assert.That(actual.First().Description).IsEqualTo("The attribute 'val' has invalid value '1.79769313486232e309'. The string '1.79769313486232e309' is not a valid 'Double' value.");
+            log.Validate(O12Validator, element);
 #endif
 
             element.Val = 0;
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_AttributeValueDataTypeDetailed");
-            await Assert.That(actual.First().Description).EndsWith(" The MinExclusive constraint failed. The value must be greater than 0.");
+            log.Validate(O12Validator, element);
 
             element.Val = 0 - double.Epsilon;
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_AttributeValueDataTypeDetailed");
-            await Assert.That(actual.First().Description).EndsWith(" The MinExclusive constraint failed. The value must be greater than 0.");
+            log.Validate(O12Validator, element);
 
             element.Val = double.NegativeInfinity;
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_AttributeValueDataTypeDetailed");
-            await Assert.That(actual.First().Description).EndsWith(" The MinExclusive constraint failed. The value must be greater than 0.");
+            log.Validate(O12Validator, element);
 
             // NaN (not a number)
             element.Val = double.NaN;
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_AttributeValueDataTypeDetailed");
-            await Assert.That(actual.First().Description).EndsWith(" The MinExclusive constraint failed. The value must be greater than 0.");
+            log.Validate(O12Validator, element);
 
             // <xsd:simpleType name="ST_LogBase">
             //  <xsd:restriction base="xsd:double">
@@ -1156,50 +856,33 @@ namespace DocumentFormat.OpenXml.Tests
             // <xsd:complexType name="CT_LogBase">
             //  <xsd:attribute name="val" type="ST_LogBase" use="required">
             // </xsd:complexType>
-            var logBase = new DocumentFormat.OpenXml.Drawing.Charts.LogBase();
+            var logBase = new OfficeOpenXml.Drawing.Charts.LogBase();
 
             // ***** good case ******
             logBase.Val = 2.0;
-            actual = O12Validator.Validate(logBase);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, logBase);
 
             logBase.Val = 200;
-            actual = O12Validator.Validate(logBase);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, logBase);
 
             logBase.Val = 1000.0;
-            actual = O12Validator.Validate(logBase);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, logBase);
 
             // ***** error case ******
             logBase.Val.InnerText = "abc";
-            actual = O12Validator.Validate(logBase);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_AttributeValueDataTypeDetailed");
-            await Assert.That(actual.First().Description).IsEqualTo("The attribute 'val' has invalid value 'abc'. The string 'abc' is not a valid 'Double' value.");
+            log.Validate(O12Validator, logBase);
 
             logBase.Val = -1;
-            actual = O12Validator.Validate(logBase);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_AttributeValueDataTypeDetailed");
-            await Assert.That(actual.First().Description).EndsWith(" The MinInclusive constraint failed. The value must be greater than or equal to 2.");
+            log.Validate(O12Validator, logBase);
 
             // ******************** double.Epsilon is too small so ((double)2.0) - double.Epsilon == 2.0
             logBase.Val = 2.0 - 0.1;
-            actual = O12Validator.Validate(logBase);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_AttributeValueDataTypeDetailed");
-            await Assert.That(actual.First().Description).EndsWith(" The MinInclusive constraint failed. The value must be greater than or equal to 2.");
+            log.Validate(O12Validator, logBase);
 
             logBase.Val = 1000.0 + 0.1;
-            actual = O12Validator.Validate(logBase);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_AttributeValueDataTypeDetailed");
-            await Assert.That(actual.First().Description).EndsWith(" The MaxInclusive constraint failed. The value must be less than or equal to 1000.");
+            log.Validate(O12Validator, logBase);
+
+            await Verify(log.ToString()).UniqueForRuntime();
         }
 
         /// <summary>
@@ -1208,6 +891,8 @@ namespace DocumentFormat.OpenXml.Tests
         [Test]
         public async Task DecimalAttributeValidationTest()
         {
+            var log = new ValidationLog();
+
             // <xsd:complexType name="CT_Arc">
             //  <xsd:sequence>
             //    <xsd:group ref="EG_ShapeElements" minOccurs="0" maxOccurs="unbounded" />
@@ -1217,64 +902,46 @@ namespace DocumentFormat.OpenXml.Tests
             //  <xsd:attribute name="startAngle" type="xsd:decimal" use="optional">
             //  <xsd:attribute name="endAngle" type="xsd:decimal" use="optional">
             // </xsd:complexType>
-            var element = new DocumentFormat.OpenXml.Vml.Arc();
+            var element = new OfficeOpenXml.Vml.Arc();
 
             // ***** good case ******
             element.StartAngle = decimal.MaxValue;
-            var actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             element.StartAngle = 100000.002M;
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             element.StartAngle.InnerText = "+100000.002";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             element.StartAngle.InnerText = "-100000.002";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             element.StartAngle = decimal.MinusOne;
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             element.StartAngle = decimal.MinValue;
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             element.StartAngle = decimal.One;
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             element.StartAngle = decimal.Zero;
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             // ***** error case ******
             element.StartAngle.InnerText = "abc";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_AttributeValueDataTypeDetailed");
-            await Assert.That(actual.First().Description).IsEqualTo("The attribute 'startangle' has invalid value 'abc'. The string 'abc' is not a valid 'Decimal' value.");
+            log.Validate(O12Validator, element);
 
             // decimal overflow
             element.StartAngle.InnerText = "-79228162514264337593543950336";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_AttributeValueDataTypeDetailed");
-            await Assert.That(actual.First().Description).IsEqualTo("The attribute 'startangle' has invalid value '-79228162514264337593543950336'. The string '-79228162514264337593543950336' is not a valid 'Decimal' value.");
+            log.Validate(O12Validator, element);
 
             // decimal overflow
             element.StartAngle.InnerText = "79228162514264337593543950336";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_AttributeValueDataTypeDetailed");
-            await Assert.That(actual.First().Description).IsEqualTo("The attribute 'startangle' has invalid value '79228162514264337593543950336'. The string '79228162514264337593543950336' is not a valid 'Decimal' value.");
+            log.Validate(O12Validator, element);
+
+            await Verify(log.ToString());
         }
 
         /// <summary>
@@ -1283,6 +950,8 @@ namespace DocumentFormat.OpenXml.Tests
         [Test]
         public async Task IntegerAttributeValidationTest()
         {
+            var log = new ValidationLog();
+
             // <xsd:simpleType name="ST_Integer2">
             //  <xsd:restriction base="xsd:integer">
             //    <xsd:minInclusive value="-2" />
@@ -1292,42 +961,29 @@ namespace DocumentFormat.OpenXml.Tests
             // <xsd:complexType name="CT_Integer2">
             //  <xsd:attribute name="val" type="ST_Integer2" use="required">
             // </xsd:complexType>
-            var element = new DocumentFormat.OpenXml.Math.ArgumentSize();
+            var element = new OfficeOpenXml.Math.ArgumentSize();
 
             // ***** good case ******
             element.Val = -2;
-            var actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             element.Val = 2;
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             element.Val = 0;
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             // ***** error case ******
             element.Val.InnerText = "abc";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_AttributeValueDataTypeDetailed");
-            await Assert.That(actual.First().Description).IsEqualTo("The attribute 'http://schemas.openxmlformats.org/officeDocument/2006/math:val' has invalid value 'abc'. The string 'abc' is not a valid 'http://www.w3.org/2001/XMLSchema:integer' value.");
+            log.Validate(O12Validator, element);
 
             element.Val = -3;
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_AttributeValueDataTypeDetailed");
-            await Assert.That(actual.First().Description).EndsWith(" The MinInclusive constraint failed. The value must be greater than or equal to -2.");
+            log.Validate(O12Validator, element);
 
             element.Val = 3;
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_AttributeValueDataTypeDetailed");
-            await Assert.That(actual.First().Description).EndsWith(" The MaxInclusive constraint failed. The value must be less than or equal to 2.");
+            log.Validate(O12Validator, element);
+
+            await Verify(log.ToString());
         }
 
         /// <summary>
@@ -1336,45 +992,36 @@ namespace DocumentFormat.OpenXml.Tests
         [Test]
         public async Task NonNegativeIntegerValueValidationTest()
         {
+            var log = new ValidationLog();
+
             // <xsd:element name="ScriptLanguage" type="xsd:nonNegativeInteger">
-            var element = new DocumentFormat.OpenXml.Vml.Spreadsheet.ScriptLanguage();
+            var element = new OfficeOpenXml.Vml.Spreadsheet.ScriptLanguage();
 
             // ***** good case ******
             element.Text = "20";
-            var actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             element.Text = "+20";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             element.Text = "0";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             element.Text = "-0";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             element.Text = uint.MaxValue.ToString();
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             // ***** error case ******
             element.Text = "abc";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_ElementValueDataTypeDetailed");
-            await Assert.That(actual.First().Description).IsEqualTo("The element 'urn:schemas-microsoft-com:office:excel:ScriptLanguage' has invalid value 'abc'. The string 'abc' is not a valid 'http://www.w3.org/2001/XMLSchema:nonNegativeInteger' value.");
+            log.Validate(O12Validator, element);
 
             // negative integer is error.
             element.Text = "-1";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_ElementValueDataTypeDetailed");
-            await Assert.That(actual.First().Description).IsEqualTo("The element 'urn:schemas-microsoft-com:office:excel:ScriptLanguage' has invalid value '-1'. The string '-1' is not a valid 'http://www.w3.org/2001/XMLSchema:nonNegativeInteger' value.");
+            log.Validate(O12Validator, element);
+
+            await Verify(log.ToString());
         }
 
         /// <summary>
@@ -1383,48 +1030,37 @@ namespace DocumentFormat.OpenXml.Tests
         [Test]
         public async Task PositiveIntegerAttributeValidationTest()
         {
+            var log = new ValidationLog();
+
             // In vml-wordprocessingDrawing
             // <xsd:complexType name="CT_Border">
             //  <xsd:attribute name="type" type="ST_BorderType" use="optional">
             //  <xsd:attribute name="width" type="xsd:positiveInteger" use="optional">
             //  <xsd:attribute name="shadow" type="ST_BorderShadow" use="optional">
             // </xsd:complexType>
-            var element = new DocumentFormat.OpenXml.Vml.Wordprocessing.TopBorder();
+            var element = new OfficeOpenXml.Vml.Wordprocessing.TopBorder();
 
             // ***** good case ******
             element.Width = 1;
-            var actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             element.Width = 2;
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             element.Width = 1000;
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             // ***** error case ******
             element.Width.InnerText = "abc";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_AttributeValueDataTypeDetailed");
-            await Assert.That(actual.First().Description).IsEqualTo("The attribute 'width' has invalid value 'abc'. The string 'abc' is not a valid 'http://www.w3.org/2001/XMLSchema:positiveInteger' value.");
+            log.Validate(O12Validator, element);
 
             element.Width = 0;
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_AttributeValueDataTypeDetailed");
-            await Assert.That(actual.First().Description).IsEqualTo("The attribute 'width' has invalid value '0'. The string '0' is not a valid 'http://www.w3.org/2001/XMLSchema:positiveInteger' value.");
+            log.Validate(O12Validator, element);
 
             element.Width = -3;
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_AttributeValueDataTypeDetailed");
-            await Assert.That(actual.First().Description).IsEqualTo("The attribute 'width' has invalid value '-3'. The string '-3' is not a valid 'http://www.w3.org/2001/XMLSchema:positiveInteger' value.");
+            log.Validate(O12Validator, element);
+
+            await Verify(log.ToString());
         }
 
         /// <summary>
@@ -1433,61 +1069,49 @@ namespace DocumentFormat.OpenXml.Tests
         [Test]
         public async Task DateTimeAttributeValidationTest()
         {
+            var log = new ValidationLog();
+
             // <xsd:simpleType name="ST_DateTime">
             //  <xsd:annotation>
             //    <xsd:documentation>Standard Date and Time Storage Format</xsd:documentation>
             //  </xsd:annotation>
             //  <xsd:restriction base="xsd:dateTime" />
             // </xsd:simpleType>
-            var element = new DocumentFormat.OpenXml.Wordprocessing.SdtContentDate();
+            var element = new OfficeOpenXml.Wordprocessing.SdtContentDate();
 
             // ***** good case ******
             element.FullDate = DateTime.MinValue;
-            var actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             element.FullDate = DateTime.MaxValue;
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             element.FullDate = DateTime.Now;
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            await Assert.That(O12Validator.Validate(element)).IsEmpty();
 
             element.FullDate = DateTime.Today;
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            await Assert.That(O12Validator.Validate(element)).IsEmpty();
 
             element.FullDate = DateTime.UtcNow;
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            await Assert.That(O12Validator.Validate(element)).IsEmpty();
 
             element.FullDate.InnerText = XmlConvert.ToString(DateTime.Now, XmlDateTimeSerializationMode.Local);
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            await Assert.That(O12Validator.Validate(element)).IsEmpty();
 
             element.FullDate.InnerText = XmlConvert.ToString(DateTime.Today, XmlDateTimeSerializationMode.RoundtripKind);
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            await Assert.That(O12Validator.Validate(element)).IsEmpty();
 
             element.FullDate.InnerText = XmlConvert.ToString(DateTime.UtcNow, XmlDateTimeSerializationMode.Utc);
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            await Assert.That(O12Validator.Validate(element)).IsEmpty();
 
             // ***** error case ******
             element.FullDate.InnerText = "abc";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_AttributeValueDataTypeDetailed");
-            await Assert.That(actual.First().Description).IsEqualTo("The attribute 'http://schemas.openxmlformats.org/wordprocessingml/2006/main:fullDate' has invalid value 'abc'. The string 'abc' is not a valid 'DateTime' value.");
+            log.Validate(O12Validator, element);
 
             element.FullDate.InnerText = "123";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_AttributeValueDataTypeDetailed");
-            await Assert.That(actual.First().Description).IsEqualTo("The attribute 'http://schemas.openxmlformats.org/wordprocessingml/2006/main:fullDate' has invalid value '123'. The string '123' is not a valid 'DateTime' value.");
+            log.Validate(O12Validator, element);
+
+            await Verify(log.ToString());
         }
 
         /// <summary>
@@ -1496,6 +1120,8 @@ namespace DocumentFormat.OpenXml.Tests
         [Test]
         public async Task EnumAttributeValidationTest()
         {
+            var log = new ValidationLog();
+
             // <xsd:simpleType name="ST_FontFamily">
             //   <xsd:restriction base="xsd:string">
             //     <xsd:enumeration value="decorative">
@@ -1513,54 +1139,35 @@ namespace DocumentFormat.OpenXml.Tests
 
             // ***** good case ******
             element.Val = FontFamilyValues.Auto;
-            var actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             element.Val = FontFamilyValues.Decorative;
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             element.Val = FontFamilyValues.Modern;
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             element.Val = FontFamilyValues.Roman;
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             element.Val = FontFamilyValues.Script;
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             element.Val = FontFamilyValues.Swiss;
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             // ***** error case ******
             element.Val.InnerText = string.Empty;
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_AttributeValueDataTypeDetailed");
-            await Assert.That(actual.First().Path.XPath).IsEqualTo("/w:family[1]");
-            await Assert.That(actual.First().Description).EndsWith(" The Enumeration constraint failed.");
+            log.Validate(O12Validator, element);
 
             element.Val.InnerText = "Noo";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_AttributeValueDataTypeDetailed");
-            await Assert.That(actual.First().Path.XPath).IsEqualTo("/w:family[1]");
-            await Assert.That(actual.First().Description).EndsWith(" The Enumeration constraint failed.");
+            log.Validate(O12Validator, element);
 
             // Invalid character case.
             element.Val.InnerText = "Auto";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_AttributeValueDataTypeDetailed");
-            await Assert.That(actual.First().Path.XPath).IsEqualTo("/w:family[1]");
-            await Assert.That(actual.First().Description).EndsWith(" The Enumeration constraint failed.");
+            log.Validate(O12Validator, element);
+
+            await Verify(log.ToString());
         }
 
         /// <summary>
@@ -1569,6 +1176,8 @@ namespace DocumentFormat.OpenXml.Tests
         [Test]
         public async Task EnumValueValidationTest()
         {
+            var log = new ValidationLog();
+
             // <xsd:simpleType name="ST_SourceType">
             //  <xsd:restriction base="ST_String255">
             //    <xsd:enumeration value="ArticleInAPeriodical">
@@ -1590,39 +1199,29 @@ namespace DocumentFormat.OpenXml.Tests
             //    <xsd:enumeration value="Misc">
             //  </xsd:restriction>
             // </xsd:simpleType>
-            var element = new DocumentFormat.OpenXml.Bibliography.SourceType();
+            var element = new OfficeOpenXml.Bibliography.SourceType();
 
             // ***** good case ******
             element.Text = "ArticleInAPeriodical";
-            var actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             element.Text = "Art";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             element.Text = "Interview";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             element.Text = "Misc";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             // ***** error case ******
             element.Text = string.Empty;
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_ElementValueDataTypeDetailed");
-            await Assert.That(actual.First().Description).EndsWith(" The Enumeration constraint failed.");
+            log.Validate(O12Validator, element);
 
             element.Text = "abc";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_ElementValueDataTypeDetailed");
-            await Assert.That(actual.First().Description).EndsWith(" The Enumeration constraint failed.");
+            log.Validate(O12Validator, element);
+
+            await Verify(log.ToString());
         }
 
         /// <summary>
@@ -1631,6 +1230,8 @@ namespace DocumentFormat.OpenXml.Tests
         [Test]
         public async Task StringAttributeValidationTest()
         {
+            var log = new ValidationLog();
+
             // <xsd:simpleType name="ST_Cnf">
             //  <xsd:restriction base="xsd:string">
             //    <xsd:length value="12" />
@@ -1646,48 +1247,28 @@ namespace DocumentFormat.OpenXml.Tests
 
             // ***** good case ******
             element.Val = "010101010101";
-            var actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            var actual = log.Validate(O12Validator, element);
 
             // ***** error case ******
             element.Val = null;
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_MissRequiredAttribute");
+            actual = log.Validate(O12Validator, element);
 
             element.Val = string.Empty;
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_AttributeValueDataTypeDetailed");
-            await Assert.That(actual.First().Description).EndsWith(" The attribute value cannot be empty.");
+            actual = log.Validate(O12Validator, element);
 
             element.Val.InnerText = "0101";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_AttributeValueDataTypeDetailed");
-            await Assert.That(actual.First().Description).EndsWith(" The actual length according to data type 'string' is not equal to the specified length. The expected length is 12.");
+            actual = log.Validate(O12Validator, element);
 
             element.Val = "0101010101010";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_AttributeValueDataTypeDetailed");
-            await Assert.That(actual.First().Description).EndsWith(" The actual length according to data type 'string' is not equal to the specified length. The expected length is 12.");
+            actual = log.Validate(O12Validator, element);
 
             // pattern invalid
             element.Val = "010101010102";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_AttributeValueDataTypeDetailed");
-            await Assert.That(actual.First().Description).EndsWith(" The Pattern constraint failed. The expected pattern is [01]*.");
+            actual = log.Validate(O12Validator, element);
 
             // pattern invalid
             element.Val = "invalid";
-            actual = O12Validator.Validate(element);
+            actual = log.Validate(O12Validator, element);
 
             var items = actual.OrderBy(e => e.Description, StringComparer.Ordinal).ToList();
             await Assert.That(items).Count().IsEqualTo(2);
@@ -1718,28 +1299,23 @@ namespace DocumentFormat.OpenXml.Tests
             // ***** good case ******
             var sources = new Sources();
             sources.StyleName = string.Empty;
-            actual = O12Validator.Validate(sources);
-            await Assert.That(actual).IsEmpty();
+            actual = log.Validate(O12Validator, sources);
 
             sources.StyleName = "Style1";
-            actual = O12Validator.Validate(sources);
-            await Assert.That(actual).IsEmpty();
+            actual = log.Validate(O12Validator, sources);
 
             sources.StyleName = "1234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890" +
                                 "1234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890" +
                                 "1234567890123456789012345678901234567890123456789012345";
-            actual = O12Validator.Validate(sources);
-            await Assert.That(actual).IsEmpty();
+            actual = log.Validate(O12Validator, sources);
 
             // ***** error case ******
             sources.StyleName = "1234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890" +
                                 "1234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890" +
                                 "12345678901234567890123456789012345678901234567890123456";
-            actual = O12Validator.Validate(sources);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_AttributeValueDataTypeDetailed");
-            await Assert.That(actual.First().Description).EndsWith(" The actual length according to data type 'string' is greater than the MaxLength value. The length must be smaller than or equal to 255.");
+            actual = log.Validate(O12Validator, sources);
+
+            await Verify(log.ToString());
         }
 
         /// <summary>
@@ -1748,6 +1324,8 @@ namespace DocumentFormat.OpenXml.Tests
         [Test]
         public async Task StringPatternAttributeValidationTest()
         {
+            var log = new ValidationLog();
+
             // <xsd:simpleType name="ST_Cy">
             //  <xsd:annotation>
             //    <xsd:documentation>Currency Simple Type</xsd:documentation>
@@ -1756,79 +1334,49 @@ namespace DocumentFormat.OpenXml.Tests
             //    <xsd:pattern value="\s*[0-9]*\.[0-9]{4}\s*" />
             //  </xsd:restriction>
             // </xsd:simpleType>
-            var element = new DocumentFormat.OpenXml.VariantTypes.VTCurrency();
+            var element = new OfficeOpenXml.VariantTypes.VTCurrency();
 
             // ***** good case ******
             element.Text = ".1234";
-            var actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             element.Text = ".1234 ";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             element.Text = " .1234";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             element.Text = "456.1234";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             element.Text = "    0.1234    ";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             // ***** error case ******
 
             // pattern invalid
             element.Text = string.Empty;
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_ElementValueDataTypeDetailed");
+            log.Validate(O12Validator, element);
 
             element.Text = "12";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_ElementValueDataTypeDetailed");
-            await Assert.That(actual.First().Description).EndsWith(" The Pattern constraint failed. The expected pattern is \\s*[0-9]*\\.[0-9]{4}\\s*.");
+            log.Validate(O12Validator, element);
 
             element.Text = "12.345";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_ElementValueDataTypeDetailed");
-            await Assert.That(actual.First().Description).EndsWith(" The Pattern constraint failed. The expected pattern is \\s*[0-9]*\\.[0-9]{4}\\s*.");
+            log.Validate(O12Validator, element);
 
             element.Text = "12.34567";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_ElementValueDataTypeDetailed");
-            await Assert.That(actual.First().Description).EndsWith(" The Pattern constraint failed. The expected pattern is \\s*[0-9]*\\.[0-9]{4}\\s*.");
+            log.Validate(O12Validator, element);
 
             element.Text = "12. 345";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_ElementValueDataTypeDetailed");
-            await Assert.That(actual.First().Description).EndsWith(" The Pattern constraint failed. The expected pattern is \\s*[0-9]*\\.[0-9]{4}\\s*.");
+            log.Validate(O12Validator, element);
 
             element.Text = "1 2.345";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_ElementValueDataTypeDetailed");
-            await Assert.That(actual.First().Description).EndsWith(" The Pattern constraint failed. The expected pattern is \\s*[0-9]*\\.[0-9]{4}\\s*.");
+            log.Validate(O12Validator, element);
 
             element.Text = "ABCD";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_ElementValueDataTypeDetailed");
-            await Assert.That(actual.First().Description).EndsWith(" The Pattern constraint failed. The expected pattern is \\s*[0-9]*\\.[0-9]{4}\\s*.");
+            log.Validate(O12Validator, element);
+
+            await Verify(log.ToString());
         }
 
         /// <summary>
@@ -1837,6 +1385,8 @@ namespace DocumentFormat.OpenXml.Tests
         [Test]
         public async Task NcnameAttributeValidationTest()
         {
+            var log = new ValidationLog();
+
             // in EcmaD wml.xsd
 
             // <xsd:complexType name="CT_CustomXmlRun">
@@ -1851,24 +1401,17 @@ namespace DocumentFormat.OpenXml.Tests
             // ***** good case ******
             var element = new CustomXmlRun();
             element.Element = "a";
-            var actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             element.Element = "_b";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             element.Element = "_b-a";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             // ***** error case ******
             element.Element = "a:b";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_AttributeValueDataTypeDetailed");
-            await Assert.That(actual.First().Description).IsEqualTo("The attribute 'http://schemas.openxmlformats.org/wordprocessingml/2006/main:element' has invalid value 'a:b'. The string 'a:b' is not a valid 'http://www.w3.org/2001/XMLSchema:NCName' value.");
+            log.Validate(O12Validator, element);
 
             var strBuilder = new System.Text.StringBuilder(256);
             for (var i = 0; i < 256; i++)
@@ -1877,11 +1420,9 @@ namespace DocumentFormat.OpenXml.Tests
             }
 
             element.Element = strBuilder.ToString();
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_AttributeValueDataTypeDetailed");
-            await Assert.That(actual.First().Description).EndsWith("The actual length according to data type 'NCName' is greater than the MaxLength value. The length must be smaller than or equal to 255.");
+            log.Validate(O12Validator, element);
+
+            await Verify(log.ToString());
         }
 
         /// <summary>
@@ -1890,6 +1431,8 @@ namespace DocumentFormat.OpenXml.Tests
         [Test]
         public async Task TokenAttributeValidationTest()
         {
+            var log = new ValidationLog();
+
             // <xsd:simpleType name="ST_Guid">
             //  <xsd:restriction base="xsd:token">
             //    <xsd:pattern value="\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\}" />
@@ -1902,55 +1445,32 @@ namespace DocumentFormat.OpenXml.Tests
             // ***** good case ******
             var element = new DocPartId();
             element.Val = "{6A9B8B6F-5BD2-4BC8-9F70-7020E1357FB2}";
-            var actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             // ***** error case ******
             element.Val = string.Empty;
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_AttributeValueDataTypeDetailed");
-            await Assert.That(actual.First().Description).EndsWith(" The Pattern constraint failed. The expected pattern is \\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}.");
+            log.Validate(O12Validator, element);
 
             // should have no internal sequences of two or more spaces
             element.Val = "{6A9B8B6F-    -4BC8-9F70-7020E1357FB2}";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_AttributeValueDataTypeDetailed");
-            await Assert.That(actual.First().Description).IsEqualTo("The attribute 'http://schemas.openxmlformats.org/wordprocessingml/2006/main:val' has invalid value '{6A9B8B6F-    -4BC8-9F70-7020E1357FB2}'. The string '{6A9B8B6F-    -4BC8-9F70-7020E1357FB2}' is not a valid 'http://www.w3.org/2001/XMLSchema:token' value.");
+            log.Validate(O12Validator, element);
 
             // should have no leading or trailing spaces (#x20)
             element.Val = " 6A9B8B6F-5BD2-4BC8-9F70-7020E1357FB2}";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_AttributeValueDataTypeDetailed");
-            await Assert.That(actual.First().Description).IsEqualTo("The attribute 'http://schemas.openxmlformats.org/wordprocessingml/2006/main:val' has invalid value ' 6A9B8B6F-5BD2-4BC8-9F70-7020E1357FB2}'. The string ' 6A9B8B6F-5BD2-4BC8-9F70-7020E1357FB2}' is not a valid 'http://www.w3.org/2001/XMLSchema:token' value.");
+            log.Validate(O12Validator, element);
 
             // should not contain the carriage return (#xD), line feed (#xA) nor tab (#x9) characters
             element.Val = "{6A9B8B6F-5BD\x9-4BC8-9F70-7020E1357FB2}";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_AttributeValueDataTypeDetailed");
-            await Assert.That(actual.First().Description).IsEqualTo("The attribute 'http://schemas.openxmlformats.org/wordprocessingml/2006/main:val' has invalid value '{6A9B8B6F-5BD\x9-4BC8-9F70-7020E1357FB2}'. The string '{6A9B8B6F-5BD\x9-4BC8-9F70-7020E1357FB2}' is not a valid 'http://www.w3.org/2001/XMLSchema:token' value.");
+            log.Validate(O12Validator, element);
 
             // pattern invalid
             element.Val.InnerText = "1234";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_AttributeValueDataTypeDetailed");
-            await Assert.That(actual.First().Description).EndsWith(" The Pattern constraint failed. The expected pattern is \\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}.");
+            log.Validate(O12Validator, element);
 
             element.Val = "{*A9B8B6F-5BD2-4BC8-9F70-7020E1357FB2}";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_AttributeValueDataTypeDetailed");
-            await Assert.That(actual.First().Description).EndsWith(" The Pattern constraint failed. The expected pattern is \\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}.");
+            log.Validate(O12Validator, element);
+
+            await Verify(log.ToString());
         }
 
         /// <summary>
@@ -1959,6 +1479,8 @@ namespace DocumentFormat.OpenXml.Tests
         [Test]
         public async Task HexBinaryAttributeValidationTest()
         {
+            var log = new ValidationLog();
+
             // <xsd:simpleType name="ST_Panose">
             //  <xsd:restriction base="xsd:hexBinary">
             //    <xsd:length value="10" />
@@ -1971,59 +1493,35 @@ namespace DocumentFormat.OpenXml.Tests
             // ***** good case ******
             var element = new Panose1Number();
             element.Val = "1234567890ABCDEFabcd";
-            var actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             element.Val = "ABCDEFabcdef12345678";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             // ***** error case ******
             element.Val = string.Empty;
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_AttributeValueDataTypeDetailed");
-            await Assert.That(actual.First().Description).EndsWith(" The attribute value cannot be empty.");
+            log.Validate(O12Validator, element);
 
             element.Val.InnerText = "1234";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_AttributeValueDataTypeDetailed");
-            await Assert.That(actual.First().Description).EndsWith(" The actual length according to data type 'hexBinary' is not equal to the specified length. The expected length is 10.");
+            log.Validate(O12Validator, element);
 
             // hexBinary must contain an even number of characters. See bug #648390
             element.Val = "ABCDEFabcdef123456789";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_AttributeValueDataTypeDetailed");
-            await Assert.That(actual.First().Description).IsEqualTo("The attribute 'http://schemas.openxmlformats.org/wordprocessingml/2006/main:val' has invalid value 'ABCDEFabcdef123456789'. The string 'ABCDEFabcdef123456789' is not a valid 'http://www.w3.org/2001/XMLSchema:hexBinary' value.");
+            log.Validate(O12Validator, element);
 
             // too long
             element.Val = "ABCDEFabcdef1234567890";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_AttributeValueDataTypeDetailed");
-            await Assert.That(actual.First().Description).EndsWith(" The actual length according to data type 'hexBinary' is not equal to the specified length. The expected length is 10.");
+            log.Validate(O12Validator, element);
 
             // invalid 'X'
             element.Val.InnerText = "ABCDEFabcdef1234567X";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_AttributeValueDataTypeDetailed");
-            await Assert.That(actual.First().Description).IsEqualTo("The attribute 'http://schemas.openxmlformats.org/wordprocessingml/2006/main:val' has invalid value 'ABCDEFabcdef1234567X'. The string 'ABCDEFabcdef1234567X' is not a valid 'http://www.w3.org/2001/XMLSchema:hexBinary' value.");
+            log.Validate(O12Validator, element);
 
             // invalid 'X'
             element.Val.InnerText = "ABCDEFabcdefX1234567";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_AttributeValueDataTypeDetailed");
-            await Assert.That(actual.First().Description).IsEqualTo("The attribute 'http://schemas.openxmlformats.org/wordprocessingml/2006/main:val' has invalid value 'ABCDEFabcdefX1234567'. The string 'ABCDEFabcdefX1234567' is not a valid 'http://www.w3.org/2001/XMLSchema:hexBinary' value.");
+            log.Validate(O12Validator, element);
+
+            await Verify(log.ToString());
         }
 
         /// <summary>
@@ -2032,41 +1530,30 @@ namespace DocumentFormat.OpenXml.Tests
         [Test]
         public async Task Base64BinaryAttributeValidationTest()
         {
+            var log = new ValidationLog();
+
             // ***** good case ******
             var element = new DocumentProtection();
             element.Hash = string.Empty;
-            var actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             element.Hash = "fUmpYmCMpTxTA4pfvlhKSAgB848=";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             element.Hash = "R3k/CLjN768ujxMXkKZOuw==";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             //// ***** error case ******
             element.Hash = "0";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_AttributeValueDataTypeDetailed");
-            await Assert.That(actual.First().Description).IsEqualTo("The attribute 'http://schemas.openxmlformats.org/wordprocessingml/2006/main:hash' has invalid value '0'. The string '0' is not a valid 'http://www.w3.org/2001/XMLSchema:base64Binary' value.");
+            log.Validate(O12Validator, element);
 
             element.Hash = "R3k/CLjN768ujxMXkKZOuw==$";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_AttributeValueDataTypeDetailed");
-            await Assert.That(actual.First().Description).IsEqualTo("The attribute 'http://schemas.openxmlformats.org/wordprocessingml/2006/main:hash' has invalid value 'R3k/CLjN768ujxMXkKZOuw==$'. The string 'R3k/CLjN768ujxMXkKZOuw==$' is not a valid 'http://www.w3.org/2001/XMLSchema:base64Binary' value.");
+            log.Validate(O12Validator, element);
 
             element.Hash = "*R3k/fUmpYmCMpTxTA4pfvlhKSAgB848=";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_AttributeValueDataTypeDetailed");
-            await Assert.That(actual.First().Description).IsEqualTo("The attribute 'http://schemas.openxmlformats.org/wordprocessingml/2006/main:hash' has invalid value '*R3k/fUmpYmCMpTxTA4pfvlhKSAgB848='. The string '*R3k/fUmpYmCMpTxTA4pfvlhKSAgB848=' is not a valid 'http://www.w3.org/2001/XMLSchema:base64Binary' value.");
+            log.Validate(O12Validator, element);
+
+            await Verify(log.ToString());
         }
 
         /// <summary>
@@ -2075,41 +1562,30 @@ namespace DocumentFormat.OpenXml.Tests
         [Test]
         public async Task Base64BinaryAttributeValidationTest2()
         {
+            var log = new ValidationLog();
+
             // ***** good case ******
             var element = new UniqueTag();
             element.Val = string.Empty;
-            var actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             element.Val = "fUmpYmCMpTxTA4pfvlhKSAgB848=";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             element.Val = "R3k/CLjN768ujxMXkKZOuw==";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             //// ***** error case ******
             element.Val = "0";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_AttributeValueDataTypeDetailed");
-            await Assert.That(actual.First().Description).IsEqualTo("The attribute 'http://schemas.openxmlformats.org/wordprocessingml/2006/main:val' has invalid value '0'. The string '0' is not a valid 'http://www.w3.org/2001/XMLSchema:base64Binary' value.");
+            log.Validate(O12Validator, element);
 
             element.Val = "R3k/CLjN768ujxMXkKZOuw==$";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_AttributeValueDataTypeDetailed");
-            await Assert.That(actual.First().Description).IsEqualTo("The attribute 'http://schemas.openxmlformats.org/wordprocessingml/2006/main:val' has invalid value 'R3k/CLjN768ujxMXkKZOuw==$'. The string 'R3k/CLjN768ujxMXkKZOuw==$' is not a valid 'http://www.w3.org/2001/XMLSchema:base64Binary' value.");
+            log.Validate(O12Validator, element);
 
             element.Val = "*R3k/fUmpYmCMpTxTA4pfvlhKSAgB848=";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_AttributeValueDataTypeDetailed");
-            await Assert.That(actual.First().Description).IsEqualTo("The attribute 'http://schemas.openxmlformats.org/wordprocessingml/2006/main:val' has invalid value '*R3k/fUmpYmCMpTxTA4pfvlhKSAgB848='. The string '*R3k/fUmpYmCMpTxTA4pfvlhKSAgB848=' is not a valid 'http://www.w3.org/2001/XMLSchema:base64Binary' value.");
+            log.Validate(O12Validator, element);
+
+            await Verify(log.ToString());
         }
 
         /// <summary>
@@ -2118,61 +1594,49 @@ namespace DocumentFormat.OpenXml.Tests
         [Test]
         public async Task AnyUriAttributeValidationTest()
         {
+            var log = new ValidationLog();
+
             // <xsd:complexType name="CT_Category">
             //  <xsd:attribute name="type" type="xsd:anyURI" use="required">
             //  <xsd:attribute name="pri" type="xsd:unsignedInt" use="required">
             // </xsd:complexType>
 
             // ***** good case ******
-            var element = new DocumentFormat.OpenXml.Drawing.Diagrams.Category();
+            var element = new OfficeOpenXml.Drawing.Diagrams.Category();
             element.Priority = 1;
 
             element.Type = string.Empty;
-            var actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             element.Type = "http://temp";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             element.Type = "http://microsoft.com";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             element.Type = "http://a/b/c/d;p?q";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             element.Type = "http://a/b/c/g;x?y#s";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             element.Type = "<>";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             element.Type = "http://a/../../g";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             element.Type = "urn:schemas-microsoft-com:office:office";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             // ***** error case ******
             element.Type = "http://temp##s";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_AttributeValueDataTypeDetailed");
-            await Assert.That(actual.First().Description).IsEqualTo("The attribute 'type' has invalid value 'http://temp##s'. The string 'http://temp##s' is not a valid 'Uri' value.");
+            log.Validate(O12Validator, element);
 
             element.Type = "http:///temp";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_AttributeValueDataTypeDetailed");
-            await Assert.That(actual.First().Description).IsEqualTo("The attribute 'type' has invalid value 'http:///temp'. The string 'http:///temp' is not a valid 'Uri' value.");
+            log.Validate(O12Validator, element);
+
+            await Verify(log.ToString());
         }
 
         /// <summary>
@@ -2181,6 +1645,8 @@ namespace DocumentFormat.OpenXml.Tests
         [Test]
         public async Task IdStringAttributeValidationTest()
         {
+            var log = new ValidationLog();
+
             // In customUI.xsd
 
             // <xsd:simpleType name="ST_UniqueID">
@@ -2200,60 +1666,40 @@ namespace DocumentFormat.OpenXml.Tests
             // </xsd:complexType>
 
             // ***** good case ******
-            var element = new DocumentFormat.OpenXml.Office.CustomUI.Item();
+            var element = new OfficeOpenXml.Office.CustomUI.Item();
 
             element.Id = "A";
-            var actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             element.Id = "\x4E00";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             element.Id = "A1";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             element.Id = "_";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             element.Id = "ABCD";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             element.Id = "ABCD_1234-XY.00";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             // ***** error case ******
             element.Id = string.Empty;
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_AttributeValueDataTypeDetailed");
-            await Assert.That(actual.First().Description).IsEqualTo("The attribute 'id' has invalid value ''. The attribute value cannot be empty.");
+            log.Validate(O12Validator, element);
 
             element.Id = "1A";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_AttributeValueDataTypeDetailed");
-            await Assert.That(actual.First().Description).IsEqualTo("The attribute 'id' has invalid value '1A'. The string '1A' is not a valid 'http://www.w3.org/2001/XMLSchema:ID' value.");
+            log.Validate(O12Validator, element);
 
             element.Id = ".B";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_AttributeValueDataTypeDetailed");
-            await Assert.That(actual.First().Description).IsEqualTo("The attribute 'id' has invalid value '.B'. The string '.B' is not a valid 'http://www.w3.org/2001/XMLSchema:ID' value.");
+            log.Validate(O12Validator, element);
 
             element.Id = "http:///temp";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_AttributeValueDataTypeDetailed");
-            await Assert.That(actual.First().Description).IsEqualTo("The attribute 'id' has invalid value 'http:///temp'. The string 'http:///temp' is not a valid 'http://www.w3.org/2001/XMLSchema:ID' value.");
+            log.Validate(O12Validator, element);
+
+            await Verify(log.ToString());
         }
 
         /// <summary>
@@ -2262,6 +1708,8 @@ namespace DocumentFormat.OpenXml.Tests
         [Test]
         public async Task QNameAttributeValidationTest()
         {
+            var log = new ValidationLog();
+
             // In customUI.xsd
 
             // <xsd:simpleType name="ST_QID">
@@ -2284,82 +1732,50 @@ namespace DocumentFormat.OpenXml.Tests
             // </xsd:complexType>
 
             // ***** good case ******
-            var element = new DocumentFormat.OpenXml.Office.CustomUI.QuickAccessToolbarControlClone();
+            var element = new OfficeOpenXml.Office.CustomUI.QuickAccessToolbarControlClone();
             element.AddNamespaceDeclaration("A", "http://test");
 
             element.IdQ = "A";
-            var actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             element.IdQ = "A:b";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             element.IdQ = "A1";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             element.IdQ = "_";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             element.IdQ = "ABCD";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             element.IdQ = "ABCD_1234-XY.00";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             // ***** error case ******
             element.IdQ = string.Empty;
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_AttributeValueDataTypeDetailed");
-            await Assert.That(actual.First().Description).EndsWith(" The attribute value cannot be empty.");
+            log.Validate(O12Validator, element);
 
             element.IdQ = ":";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_AttributeValueDataTypeDetailed");
-            await Assert.That(actual.First().Description).IsEqualTo("The attribute 'idQ' has invalid value ':'. The string ':' is not a valid 'http://www.w3.org/2001/XMLSchema:QName' value.");
+            log.Validate(O12Validator, element);
 
             element.IdQ = ":A";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_AttributeValueDataTypeDetailed");
-            await Assert.That(actual.First().Description).IsEqualTo("The attribute 'idQ' has invalid value ':A'. The string ':A' is not a valid 'http://www.w3.org/2001/XMLSchema:QName' value.");
+            log.Validate(O12Validator, element);
 
             element.IdQ = "A:";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_AttributeValueDataTypeDetailed");
-            await Assert.That(actual.First().Description).IsEqualTo("The attribute 'idQ' has invalid value 'A:'. The string 'A:' is not a valid 'http://www.w3.org/2001/XMLSchema:QName' value.");
+            log.Validate(O12Validator, element);
 
             element.IdQ = "1A";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_AttributeValueDataTypeDetailed");
-            await Assert.That(actual.First().Description).IsEqualTo("The attribute 'idQ' has invalid value '1A'. The string '1A' is not a valid 'http://www.w3.org/2001/XMLSchema:QName' value.");
+            log.Validate(O12Validator, element);
 
             element.IdQ = ".B";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_AttributeValueDataTypeDetailed");
-            await Assert.That(actual.First().Description).IsEqualTo("The attribute 'idQ' has invalid value '.B'. The string '.B' is not a valid 'http://www.w3.org/2001/XMLSchema:QName' value.");
+            log.Validate(O12Validator, element);
 
             element.IdQ = "http:///temp";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_AttributeValueDataTypeDetailed");
-            await Assert.That(actual.First().Description).IsEqualTo("The attribute 'idQ' has invalid value 'http:///temp'. The string 'http:///temp' is not a valid 'http://www.w3.org/2001/XMLSchema:QName' value.");
+            log.Validate(O12Validator, element);
+
+            await Verify(log.ToString());
         }
 
         /// <summary>
@@ -2368,6 +1784,8 @@ namespace DocumentFormat.OpenXml.Tests
         [Test]
         public async Task ListAttributeValidationTest()
         {
+            var log = new ValidationLog();
+
             // ST_AxisType is enum
 
             // <xsd:simpleType name="ST_AxisTypes">
@@ -2376,7 +1794,7 @@ namespace DocumentFormat.OpenXml.Tests
             //  </xsd:annotation>
             //  <xsd:list itemType="ST_AxisType" />
             // </xsd:simpleType>
-            var element = new DocumentFormat.OpenXml.Drawing.Diagrams.PresentationOf();
+            var element = new OfficeOpenXml.Drawing.Diagrams.PresentationOf();
 
             // <xsd:simpleType name="ST_CellSpan">
             //  <xsd:restriction base="xsd:string" />
@@ -2385,44 +1803,31 @@ namespace DocumentFormat.OpenXml.Tests
             // <xsd:simpleType name="ST_CellSpans">
             //  <xsd:list itemType="ST_CellSpan" />
             // </xsd:simpleType>
-            var row = new DocumentFormat.OpenXml.Spreadsheet.Row();
+            var row = new OfficeOpenXml.Spreadsheet.Row();
 
             // ***** good case ******
             row.Spans = new ListValue<StringValue>();
             row.Spans.InnerText = "a";
-            var actual = O12Validator.Validate(row);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, row);
 
             row.Spans.InnerText = "a a";
-            actual = O12Validator.Validate(row);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, row);
 
             row.Spans.InnerText = "abc";
-            actual = O12Validator.Validate(row);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, row);
 
             row.Spans.InnerText = "abc 123";
-            actual = O12Validator.Validate(row);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, row);
 
             row.Spans.InnerText = "abc a  123";
-            actual = O12Validator.Validate(row);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, row);
 
             // ***** error case ******
             row.Spans.InnerText = string.Empty;
-            actual = O12Validator.Validate(row);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_AttributeValueDataTypeDetailed");
-            await Assert.That(actual.First().Description).EndsWith(" The attribute value cannot be empty.");
+            log.Validate(O12Validator, row);
 
             row.Spans.InnerText = " ";
-            actual = O12Validator.Validate(row);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_AttributeValueDataTypeDetailed");
-            await Assert.That(actual.First().Description).IsEqualTo("The attribute 'spans' has invalid value ' '.");
+            log.Validate(O12Validator, row);
 
             // <xsd:simpleType name="ST_Ints">
             //  <xsd:list itemType="xsd:int" />
@@ -2430,60 +1835,37 @@ namespace DocumentFormat.OpenXml.Tests
             // ***** good case ******
             element.Start = new ListValue<Int32Value>();
             element.Start.InnerText = "1";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             element.Start.InnerText = "1 -2";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             element.Start.InnerText = "123";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             element.Start.InnerText = "+123 456";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             element.Start.InnerText = "123 -4  56";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             // ***** error case ******
             element.Start.InnerText = string.Empty;
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_AttributeValueDataTypeDetailed");
-            await Assert.That(actual.First().Description).EndsWith(" The attribute value cannot be empty.");
+            log.Validate(O12Validator, element);
 
             element.Start.InnerText = "a";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_AttributeValueDataTypeDetailed");
-            await Assert.That(actual.First().Description).IsEqualTo("The attribute 'st' has invalid value 'a'.");
+            log.Validate(O12Validator, element);
 
             element.Start.InnerText = "a 1";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_AttributeValueDataTypeDetailed");
-            await Assert.That(actual.First().Description).IsEqualTo("The attribute 'st' has invalid value 'a 1'.");
+            log.Validate(O12Validator, element);
 
             element.Start.InnerText = "1 a";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_AttributeValueDataTypeDetailed");
-            await Assert.That(actual.First().Description).IsEqualTo("The attribute 'st' has invalid value '1 a'.");
+            log.Validate(O12Validator, element);
 
             element.Start.InnerText = "1 23 4a";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_AttributeValueDataTypeDetailed");
-            await Assert.That(actual.First().Description).IsEqualTo("The attribute 'st' has invalid value '1 23 4a'.");
+            log.Validate(O12Validator, element);
+
+            await Verify(log.ToString());
         }
 
         /// <summary>
@@ -2492,6 +1874,8 @@ namespace DocumentFormat.OpenXml.Tests
         [Test]
         public async Task UnionAttributeValidationTest()
         {
+            var log = new ValidationLog();
+
             // <xsd:simpleType name="ST_HexColorAuto">
             //    <xsd:restriction base="xsd:string">
             //      <xsd:enumeration value="auto">
@@ -2512,50 +1896,33 @@ namespace DocumentFormat.OpenXml.Tests
             //    <xsd:attribute name="themeTint" type="ST_UcharHexNumber" use="optional">
             //    <xsd:attribute name="themeShade" type="ST_UcharHexNumber" use="optional">
             //  </xsd:complexType>
-            var element = new DocumentFormat.OpenXml.Wordprocessing.Color();
+            var element = new OfficeOpenXml.Wordprocessing.Color();
             element.Val = new StringValue();
 
             // ***** good case ******
             element.Val.InnerText = "auto";
-            var actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             element.Val.InnerText = "123456";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             element.Val.InnerText = "FF12AB";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             // ***** error case ******
             element.Val.InnerText = string.Empty;
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_AttributeUnionFailedEx");
-            await Assert.That(actual.First().Description).EndsWith("is not valid according to any of the memberTypes of the union.");
+            log.Validate(O12Validator, element);
 
             element.Val.InnerText = "auto1";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_AttributeUnionFailedEx");
-            await Assert.That(actual.First().Description).EndsWith("is not valid according to any of the memberTypes of the union.");
+            log.Validate(O12Validator, element);
 
             element.Val.InnerText = "1234567";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_AttributeUnionFailedEx");
-            await Assert.That(actual.First().Description).EndsWith("is not valid according to any of the memberTypes of the union.");
+            log.Validate(O12Validator, element);
 
             element.Val.InnerText = "1234";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_AttributeUnionFailedEx");
-            await Assert.That(actual.First().Description).EndsWith("is not valid according to any of the memberTypes of the union.");
+            log.Validate(O12Validator, element);
+
+            await Verify(log.ToString());
         }
 
         /// <summary>
@@ -2564,6 +1931,8 @@ namespace DocumentFormat.OpenXml.Tests
         [Test]
         public async Task UnionAttributeValidationTest2()
         {
+            var log = new ValidationLog();
+
             // <xsd:simpleType name="ST_NonZeroDecimalNumber">
             //  <xsd:union memberTypes="ST_UnsignedDecimalNumberMin1 ST_SignedDecimalNumberMax-1" />
             // </xsd:simpleType>
@@ -2580,54 +1949,36 @@ namespace DocumentFormat.OpenXml.Tests
             //    <xsd:maxInclusive value="-1" />
             //  </xsd:restriction>
             // </xsd:simpleType>
-            var element = new DocumentFormat.OpenXml.Wordprocessing.DivId();
+            var element = new OfficeOpenXml.Wordprocessing.DivId();
             element.Val = new StringValue();
 
             // ***** good case ******
             element.Val.InnerText = "1";
-            var actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             element.Val.InnerText = int.MaxValue.ToString();
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             element.Val.InnerText = int.MinValue.ToString();
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             element.Val.InnerText = "-1";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             // ***** error case ******
             element.Val.InnerText = string.Empty;
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_AttributeUnionFailedEx");
-            await Assert.That(actual.First().Description).EndsWith("is not valid according to any of the memberTypes of the union.");
+            log.Validate(O12Validator, element);
 
             element.Val.InnerText = "0";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_AttributeUnionFailedEx");
-            await Assert.That(actual.First().Description).EndsWith("is not valid according to any of the memberTypes of the union.");
+            log.Validate(O12Validator, element);
 
             element.Val.InnerText = "-0";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_AttributeUnionFailedEx");
-            await Assert.That(actual.First().Description).EndsWith("is not valid according to any of the memberTypes of the union.");
+            log.Validate(O12Validator, element);
 
             element.Val.InnerText = "ABC";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_AttributeUnionFailedEx");
-            await Assert.That(actual.First().Description).EndsWith("is not valid according to any of the memberTypes of the union.");
+            log.Validate(O12Validator, element);
+
+            await Verify(log.ToString());
         }
 
         /// <summary>
@@ -2636,79 +1987,50 @@ namespace DocumentFormat.OpenXml.Tests
         [Test]
         public async Task OnOffValueValidationTest2()
         {
+            var log = new ValidationLog();
             var element = new Bold();
 
             // ***** good case ******
-            var actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             element.Val = true;
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             element.Val = false;
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             element.Val.InnerText = "true";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             element.Val.InnerText = "false";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             element.Val.InnerText = "on";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             element.Val.InnerText = "off";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             element.Val.InnerText = "1";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             element.Val.InnerText = "0";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             // ***** error case ******
             element.Val.InnerText = string.Empty;
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_AttributeValueDataTypeDetailed");
-            await Assert.That(actual.First().Path.XPath).IsEqualTo("/w:b[1]");
-            await Assert.That(actual.First().Description).EndsWith(" The attribute value cannot be empty.");
+            log.Validate(O12Validator, element);
 
             element.Val.InnerText = "Noo";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_AttributeValueDataTypeDetailed");
-            await Assert.That(actual.First().Path.XPath).IsEqualTo("/w:b[1]");
-            await Assert.That(actual.First().Description).EndsWith(" The Enumeration constraint failed.");
-            await Assert.That(actual.First().Description).IsEqualTo("The attribute 'http://schemas.openxmlformats.org/wordprocessingml/2006/main:val' has invalid value 'Noo'. The Enumeration constraint failed.");
+            log.Validate(O12Validator, element);
 
             element.Val.InnerText = "On";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_AttributeValueDataTypeDetailed");
-            await Assert.That(actual.First().Path.XPath).IsEqualTo("/w:b[1]");
-            await Assert.That(actual.First().Description).EndsWith(" The Enumeration constraint failed.");
-            await Assert.That(actual.First().Description).IsEqualTo("The attribute 'http://schemas.openxmlformats.org/wordprocessingml/2006/main:val' has invalid value 'On'. The Enumeration constraint failed.");
+            log.Validate(O12Validator, element);
 
             element.Val.InnerText = "False";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_AttributeValueDataTypeDetailed");
-            await Assert.That(actual.First().Path.XPath).IsEqualTo("/w:b[1]");
-            await Assert.That(actual.First().Description).EndsWith(" The Enumeration constraint failed.");
-            await Assert.That(actual.First().Description).IsEqualTo("The attribute 'http://schemas.openxmlformats.org/wordprocessingml/2006/main:val' has invalid value 'False'. The Enumeration constraint failed.");
+            log.Validate(O12Validator, element);
+
+            await Verify(log.ToString());
         }
 
         /// <summary>
@@ -2718,6 +2040,8 @@ namespace DocumentFormat.OpenXml.Tests
         [Test]
         public async Task TrueFalseBlankValueValidationTest2()
         {
+            var log = new ValidationLog();
+
             // <xsd:simpleType name="ST_TrueFalseBlank">
             //  <xsd:annotation>
             //    <xsd:documentation>Boolean Value with Blank [False] State</xsd:documentation>
@@ -2734,67 +2058,43 @@ namespace DocumentFormat.OpenXml.Tests
             //    </xsd:enumeration>
             //  </xsd:restriction>
             // </xsd:simpleType>
-            var element = new DocumentFormat.OpenXml.Vml.ShapeHandle();
+            var element = new OfficeOpenXml.Vml.ShapeHandle();
 
             // ***** good case ******
-            var actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             element.InvertX = true;
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             element.InvertX = false;
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             element.InvertX.InnerText = "true";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             element.InvertX.InnerText = "false";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             element.InvertX.InnerText = "t";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             element.InvertX.InnerText = "f";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             element.InvertX.InnerText = string.Empty;
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
             // ***** error case ******
             element.InvertX.InnerText = "Noo";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_AttributeValueDataTypeDetailed");
-            await Assert.That(actual.First().Path.XPath).IsEqualTo("/v:h[1]");
-            await Assert.That(actual.First().Description).EndsWith(" The Enumeration constraint failed.");
-            await Assert.That(actual.First().Description).IsEqualTo("The attribute 'invx' has invalid value 'Noo'. The Enumeration constraint failed.");
+            log.Validate(O12Validator, element);
 
             element.InvertX.InnerText = "True";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_AttributeValueDataTypeDetailed");
-            await Assert.That(actual.First().Path.XPath).IsEqualTo("/v:h[1]");
-            await Assert.That(actual.First().Description).EndsWith(" The Enumeration constraint failed.");
-            await Assert.That(actual.First().Description).IsEqualTo("The attribute 'invx' has invalid value 'True'. The Enumeration constraint failed.");
+            log.Validate(O12Validator, element);
 
             element.InvertX.InnerText = "F";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_AttributeValueDataTypeDetailed");
-            await Assert.That(actual.First().Path.XPath).IsEqualTo("/v:h[1]");
-            await Assert.That(actual.First().Description).EndsWith(" The Enumeration constraint failed.");
-            await Assert.That(actual.First().Description).IsEqualTo("The attribute 'invx' has invalid value 'F'. The Enumeration constraint failed.");
+            log.Validate(O12Validator, element);
+
+            await Verify(log.ToString());
         }
 
         #endregion
@@ -3029,7 +2329,7 @@ namespace DocumentFormat.OpenXml.Tests
                 using (var testDocument = WordprocessingDocument.Create(stream, WordprocessingDocumentType.Document))
                 {
                     var mainDocPart = testDocument.AddMainDocumentPart();
-                    var paragraph = new DocumentFormat.OpenXml.Wordprocessing.Paragraph(new Body());
+                    var paragraph = new OfficeOpenXml.Wordprocessing.Paragraph(new Body());
                     var document = new Document(new Body(paragraph));
 
                     IEnumerable<ValidationErrorInfo> actual;
@@ -3068,7 +2368,7 @@ namespace DocumentFormat.OpenXml.Tests
                     mainPart.Document.Save();
 
                     var commentsPart = mainPart.AddNewPart<WordprocessingCommentsPart>();
-                    commentsPart.Comments = new DocumentFormat.OpenXml.Wordprocessing.Comments();
+                    commentsPart.Comments = new OfficeOpenXml.Wordprocessing.Comments();
                     commentsPart.Comments.Save();
 
                     var commentsPart2 = mainPart.AddExtendedPart(WordprocessingCommentsPart.RelationshipTypeConstant, WordprocessingCommentsPart.ContentTypeConstant, "xml");
@@ -3103,7 +2403,7 @@ namespace DocumentFormat.OpenXml.Tests
                 using (var pptdoc = PresentationDocument.Create(stream, PresentationDocumentType.Presentation))
                 {
                     var presettationPart = pptdoc.AddPresentationPart();
-                    presettationPart.Presentation = new DocumentFormat.OpenXml.Presentation.Presentation();
+                    presettationPart.Presentation = new OfficeOpenXml.Presentation.Presentation();
                     presettationPart.Presentation.Save();
 
                     // must have a SlideMasterPart.
@@ -3126,6 +2426,7 @@ namespace DocumentFormat.OpenXml.Tests
         [Test]
         public async Task InvalidXmlInPartValidatingTest()
         {
+            var log = new ValidationLog();
             using (var stream = new MemoryStream())
             {
                 using (var wordDoc = WordprocessingDocument.Create(stream, WordprocessingDocumentType.Document))
@@ -3135,7 +2436,7 @@ namespace DocumentFormat.OpenXml.Tests
                     mainPart.Document.Save();
 
                     var commentsPart = mainPart.AddNewPart<WordprocessingCommentsPart>();
-                    var comments = new DocumentFormat.OpenXml.Wordprocessing.Comments();
+                    var comments = new OfficeOpenXml.Wordprocessing.Comments();
 
                     using (var sw = new StreamWriter(commentsPart.GetStream()))
                     {
@@ -3143,8 +2444,7 @@ namespace DocumentFormat.OpenXml.Tests
                     }
 
                     var validator = new OpenXmlValidator();
-                    var errors = validator.Validate(commentsPart);
-                    await Assert.That(errors.Count()).IsEqualTo(2);
+                    var errors = log.Validate(validator, commentsPart);
 
                     commentsPart.UnloadRootElement();
 
@@ -3153,13 +2453,12 @@ namespace DocumentFormat.OpenXml.Tests
                         sw.WriteLine("<w:comments xmlns:w=\"{0}\" ><w:commentX><invalid></w:comment></w:comments>", comments.NamespaceUri);
                     }
 
-                    errors = validator.Validate(commentsPart);
-                    await Assert.That(errors).HasSingleItem();
-                    await Assert.That(errors.First().Part).IsSameReferenceAs(commentsPart);
-                    await Assert.That(errors.First().Id).IsEqualTo("ExceptionError");
+                    errors = log.Validate(validator, commentsPart);
                     await Assert.That(errors.First().Path.PartUri.ToString()).IsEqualTo("/word/comments.xml");
                 }
             }
+
+            await Verify(log.ToString());
         }
 
         /// <summary>
@@ -3168,47 +2467,38 @@ namespace DocumentFormat.OpenXml.Tests
         [Test]
         public async Task MaxErrorsTest()
         {
+            var log = new ValidationLog();
             using (var stream = GetStream(TestFiles._5Errors))
             using (var testDocument = WordprocessingDocument.Open(stream, false))
             {
                 IEnumerable<ValidationErrorInfo> actual;
 
                 // validate the main document part only
-                actual = O12Validator.Validate(testDocument);
-                await Assert.That(actual.Count()).IsEqualTo(5);
-                actual = O12Validator.Validate(testDocument.MainDocumentPart);
-                await Assert.That(actual.Count()).IsEqualTo(2);
-                actual = O12Validator.Validate(testDocument.MainDocumentPart.Document);
-                await Assert.That(actual.Count()).IsEqualTo(2);
+                actual = log.Validate(O12Validator, testDocument);
+                actual = log.Validate(O12Validator, testDocument.MainDocumentPart);
+                actual = log.Validate(O12Validator, testDocument.MainDocumentPart.Document);
 
                 var savedMaxErrors = O12Validator.MaxNumberOfErrors;
 
                 O12Validator.MaxNumberOfErrors = 4;
-                actual = O12Validator.Validate(testDocument);
-                await Assert.That(actual.Count()).IsEqualTo(4);
-                actual = O12Validator.Validate(testDocument.MainDocumentPart);
-                await Assert.That(actual.Count()).IsEqualTo(2);
-                actual = O12Validator.Validate(testDocument.MainDocumentPart.Document);
-                await Assert.That(actual.Count()).IsEqualTo(2);
+                actual = log.Validate(O12Validator, testDocument);
+                actual = log.Validate(O12Validator, testDocument.MainDocumentPart);
+                actual = log.Validate(O12Validator, testDocument.MainDocumentPart.Document);
 
                 O12Validator.MaxNumberOfErrors = 3;
-                actual = O12Validator.Validate(testDocument);
-                await Assert.That(actual.Count()).IsEqualTo(3);
-                actual = O12Validator.Validate(testDocument.MainDocumentPart);
-                await Assert.That(actual.Count()).IsEqualTo(2);
-                actual = O12Validator.Validate(testDocument.MainDocumentPart.Document);
-                await Assert.That(actual.Count()).IsEqualTo(2);
+                actual = log.Validate(O12Validator, testDocument);
+                actual = log.Validate(O12Validator, testDocument.MainDocumentPart);
+                actual = log.Validate(O12Validator, testDocument.MainDocumentPart.Document);
 
                 O12Validator.MaxNumberOfErrors = 1;
-                actual = O12Validator.Validate(testDocument);
-                await Assert.That(actual).HasSingleItem();
-                actual = O12Validator.Validate(testDocument.MainDocumentPart);
-                await Assert.That(actual).HasSingleItem();
-                actual = O12Validator.Validate(testDocument.MainDocumentPart.Document);
-                await Assert.That(actual).HasSingleItem();
+                actual = log.Validate(O12Validator, testDocument);
+                actual = log.Validate(O12Validator, testDocument.MainDocumentPart);
+                actual = log.Validate(O12Validator, testDocument.MainDocumentPart.Document);
 
                 O12Validator.MaxNumberOfErrors = savedMaxErrors;
             }
+
+            await Verify(log.ToString());
         }
 
         #endregion
@@ -3221,12 +2511,12 @@ namespace DocumentFormat.OpenXml.Tests
         [Test]
         public async Task DspInDiagramTest()
         {
-            var element = new DocumentFormat.OpenXml.Office.Drawing.Drawing();
-            element.ShapeTree = new DocumentFormat.OpenXml.Office.Drawing.ShapeTree(
-                                                new DocumentFormat.OpenXml.Office.Drawing.GroupShapeNonVisualProperties(
-                                                        new DocumentFormat.OpenXml.Office.Drawing.NonVisualDrawingProperties() { Id = 0, Name = string.Empty },
-                                                        new DocumentFormat.OpenXml.Office.Drawing.NonVisualGroupDrawingShapeProperties()),
-                                                new DocumentFormat.OpenXml.Office.Drawing.GroupShapeProperties());
+            var element = new OfficeOpenXml.Office.Drawing.Drawing();
+            element.ShapeTree = new OfficeOpenXml.Office.Drawing.ShapeTree(
+                                                new OfficeOpenXml.Office.Drawing.GroupShapeNonVisualProperties(
+                                                        new OfficeOpenXml.Office.Drawing.NonVisualDrawingProperties() { Id = 0, Name = string.Empty },
+                                                        new OfficeOpenXml.Office.Drawing.NonVisualGroupDrawingShapeProperties()),
+                                                new OfficeOpenXml.Office.Drawing.GroupShapeProperties());
 
             // ***** good case ******
             var actual = O14Validator.Validate(element);
@@ -3257,7 +2547,7 @@ namespace DocumentFormat.OpenXml.Tests
         [Test]
         public void ExpectedExceptionOnValidate2Test() => Assert.ThrowsExactly<System.InvalidOperationException>(() =>
                                                                    {
-                                                                       var o14Element = new DocumentFormat.OpenXml.Wordprocessing.StartBorder();
+                                                                       var o14Element = new OfficeOpenXml.Wordprocessing.StartBorder();
                                                                        var actual = O12Validator.Validate(o14Element);
                                                                    });
 
@@ -3267,6 +2557,7 @@ namespace DocumentFormat.OpenXml.Tests
         [Test]
         public async Task O14SchemaConstraintDataTest()
         {
+            var log = new ValidationLog();
             /************************
               <xs:complexType name="CT_TblBorders">
                 <xs:sequence>
@@ -3282,70 +2573,45 @@ namespace DocumentFormat.OpenXml.Tests
               </xs:complexType>
                *********************/
 
-            var borders = new DocumentFormat.OpenXml.Wordprocessing.TableBorders();
-            borders.TopBorder = new DocumentFormat.OpenXml.Wordprocessing.TopBorder() { Val = BorderValues.Apples };
+            var borders = new OfficeOpenXml.Wordprocessing.TableBorders();
+            borders.TopBorder = new OfficeOpenXml.Wordprocessing.TopBorder() { Val = BorderValues.Apples };
 
-            var actual = O12Validator.Validate(borders);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, borders);
 
             // add an O14 child
             borders.StartBorder = new StartBorder() { Val = BorderValues.ArchedScallops };
-            actual = O12Validator.Validate(borders);
+            log.Validate(O12Validator, borders);
 
             // should report error in O12
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().Node).IsSameReferenceAs(borders);
-            await Assert.That(actual.First().RelatedNode).IsSameReferenceAs(borders.StartBorder);
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_UnexpectedElementContentExpectingComplex");
-            await Assert.That(actual.First().Description).DoesNotContain(ValidationErrorStrings.FmtListOfPossibleElements);
 
             // should not report error in O14
-            actual = O14Validator.Validate(borders);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O14Validator, borders);
 
-            borders.RightBorder = new DocumentFormat.OpenXml.Wordprocessing.RightBorder() { Val = BorderValues.BabyPacifier };
+            borders.RightBorder = new OfficeOpenXml.Wordprocessing.RightBorder() { Val = BorderValues.BabyPacifier };
 
-            actual = O12Validator.Validate(borders);
+            log.Validate(O12Validator, borders);
 
             // should report error in O12
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().Node).IsSameReferenceAs(borders);
-            await Assert.That(actual.First().RelatedNode).IsSameReferenceAs(borders.StartBorder);
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_UnexpectedElementContentExpectingComplex");
-            await Assert.That(actual.First().Description).DoesNotContain(ValidationErrorStrings.FmtListOfPossibleElements);
 
             // should not report error in O14
-            actual = O14Validator.Validate(borders);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O14Validator, borders);
 
             borders.EndBorder = new EndBorder() { Val = BorderValues.Cabins };
 
-            actual = O12Validator.Validate(borders);
+            log.Validate(O12Validator, borders);
 
             // should report error in O12
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().Node).IsSameReferenceAs(borders);
-            await Assert.That(actual.First().RelatedNode).IsSameReferenceAs(borders.StartBorder);
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_UnexpectedElementContentExpectingComplex");
-            await Assert.That(actual.First().Description).DoesNotContain(ValidationErrorStrings.FmtListOfPossibleElements);
 
             // should not report error in O14
-            actual = O14Validator.Validate(borders);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O14Validator, borders);
 
             // remove a required attribute from the O14 element.
             borders.EndBorder.Val = null;
 
             // should report attribute error in O14
-            actual = O14Validator.Validate(borders);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().Node).IsSameReferenceAs(borders.EndBorder);
-            await Assert.That(actual.First().RelatedNode).IsNull();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_MissRequiredAttribute");
+            log.Validate(O14Validator, borders);
+
+            await Verify(log.ToString());
         }
 
         /// <summary>
@@ -3354,109 +2620,67 @@ namespace DocumentFormat.OpenXml.Tests
         [Test]
         public async Task EnumValidationO14SupportTest()
         {
-            var element = new DocumentFormat.OpenXml.Wordprocessing.LeftBorder();
+            var log = new ValidationLog();
+            var element = new OfficeOpenXml.Wordprocessing.LeftBorder();
 
             // ***** good case ******
 
             // the following values are valid in both Office2007 and Office2010.
             element.Val = BorderValues.Apples;
-            var actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            var actual = log.Validate(O12Validator, element);
 
-            actual = O14Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            actual = log.Validate(O14Validator, element);
 
             element.Val = BorderValues.BabyPacifier;
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            actual = log.Validate(O12Validator, element);
 
-            actual = O14Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            actual = log.Validate(O14Validator, element);
 
             element.Val = BorderValues.Cabins;
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            actual = log.Validate(O12Validator, element);
 
-            actual = O14Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            actual = log.Validate(O14Validator, element);
 
             element.Val = BorderValues.DashDotStroked;
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            actual = log.Validate(O12Validator, element);
 
-            actual = O14Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            actual = log.Validate(O14Validator, element);
 
             element.Val = BorderValues.Earth1;
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            actual = log.Validate(O12Validator, element);
 
-            actual = O14Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            actual = log.Validate(O14Validator, element);
 
             element.Val = BorderValues.Fans;
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            actual = log.Validate(O12Validator, element);
 
-            actual = O14Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            actual = log.Validate(O14Validator, element);
 
             // ***** error case ******
 
             // following are invalid for both Office2007 and Office2010
             element.Val.InnerText = string.Empty;
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_AttributeValueDataTypeDetailed");
-            await Assert.That(actual.First().Path.XPath).IsEqualTo("/w:left[1]");
-            await Assert.That(actual.First().Description).EndsWith(" The Enumeration constraint failed.");
+            actual = log.Validate(O12Validator, element);
 
-            actual = O14Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_AttributeValueDataTypeDetailed");
-            await Assert.That(actual.First().Path.XPath).IsEqualTo("/w:left[1]");
-            await Assert.That(actual.First().Description).EndsWith(" The Enumeration constraint failed.");
+            actual = log.Validate(O14Validator, element);
 
             element.Val.InnerText = "Noo";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_AttributeValueDataTypeDetailed");
-            await Assert.That(actual.First().Path.XPath).IsEqualTo("/w:left[1]");
-            await Assert.That(actual.First().Description).EndsWith(" The Enumeration constraint failed.");
+            actual = log.Validate(O12Validator, element);
 
-            actual = O14Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_AttributeValueDataTypeDetailed");
-            await Assert.That(actual.First().Path.XPath).IsEqualTo("/w:left[1]");
-            await Assert.That(actual.First().Description).EndsWith(" The Enumeration constraint failed.");
+            actual = log.Validate(O14Validator, element);
 
             // Invalid character case.
             element.Val.InnerText = "Dashed"; // the correct value is "dashed"
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_AttributeValueDataTypeDetailed");
-            await Assert.That(actual.First().Path.XPath).IsEqualTo("/w:left[1]");
-            await Assert.That(actual.First().Description).EndsWith(" The Enumeration constraint failed.");
+            actual = log.Validate(O12Validator, element);
 
-            actual = O14Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_AttributeValueDataTypeDetailed");
-            await Assert.That(actual.First().Path.XPath).IsEqualTo("/w:left[1]");
-            await Assert.That(actual.First().Description).EndsWith(" The Enumeration constraint failed.");
+            actual = log.Validate(O14Validator, element);
 
             //// assign a value which is valid in Office2010, but not in Office2007
             element.Val = BorderValues.TriangleCircle1;
 
             // should report error in O12 validator.
             // In M5, the enum is also available in O12
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            actual = log.Validate(O12Validator, element);
 
             // Assert.Equal(ValidationErrorType.Schema, actual.First().ErrorType);
             // Assert.Equal("Sch_AttributeValueDataTypeDetailed", actual.First().Id);
@@ -3464,8 +2688,9 @@ namespace DocumentFormat.OpenXml.Tests
             // Assert.True(actual.First().Description.EndsWith(" The Enumeration constraint failed."));
 
             // should not report error in O14 validator.
-            actual = O14Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            actual = log.Validate(O14Validator, element);
+
+            await Verify(log.ToString());
         }
 
         /// <summary>
@@ -3474,75 +2699,51 @@ namespace DocumentFormat.OpenXml.Tests
         [Test]
         public async Task AttributeValidationO14SupportTest()
         {
+            var log = new ValidationLog();
             var element = new Indentation();
 
             // ***** good case ******
 
             // the following attributes are valid in both Office2007 and Office2010.
             element.Left = "10";
-            var actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
-            actual = O14Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O14Validator, element);
 
             element.Right = "20";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
-            actual = O14Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O14Validator, element);
 
             // ***** error case ******
 
             // following are invalid for both Office2007 and Office2010
             element.SetAttribute(new OpenXmlAttribute("foo", "bar", "http://foo", "egg"));
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_UndeclaredAttribute");
-            await Assert.That(actual.First().Path.XPath).IsEqualTo("/w:ind[1]");
+            log.Validate(O12Validator, element);
 
-            actual = O14Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_UndeclaredAttribute");
-            await Assert.That(actual.First().Path.XPath).IsEqualTo("/w:ind[1]");
+            log.Validate(O14Validator, element);
             element.RemoveAttribute("bar", "http://foo");
 
             // The w:start only valid in Office2010.
             element.Start = "10";
 
             // should report error in Office2007 validator.
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_UndeclaredAttribute");
-            await Assert.That(actual.First().Path.XPath).IsEqualTo("/w:ind[1]");
-            await Assert.That(actual.First().Description).IsEqualTo("The 'http://schemas.openxmlformats.org/wordprocessingml/2006/main:start' attribute is not declared.");
+            log.Validate(O12Validator, element);
 
             // should NOT report error in Office2010 validator.
-            actual = O14Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O14Validator, element);
 
             // The w:start only valid in Office2010.
             // Also set the value to error.
             element.Start.InnerText = "Foo";
 
             // should report Sch_UndeclaredAttribute error in Office2007 validator.
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_UndeclaredAttribute");
-            await Assert.That(actual.First().Path.XPath).IsEqualTo("/w:ind[1]");
-            await Assert.That(actual.First().Description).IsEqualTo("The 'http://schemas.openxmlformats.org/wordprocessingml/2006/main:start' attribute is not declared.");
+            log.Validate(O12Validator, element);
 
             // should report Sch_AttributeUnionFailedEx error in Office2010 validator.
-            actual = O14Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_AttributeUnionFailedEx");
-            await Assert.That(actual.First().Path.XPath).IsEqualTo("/w:ind[1]");
+            log.Validate(O14Validator, element);
+
+            await Verify(log.ToString());
         }
 
         /// <summary>
@@ -3551,6 +2752,8 @@ namespace DocumentFormat.OpenXml.Tests
         [Test]
         public async Task ChangedAttributeValueTypeValidationO14SupportTest()
         {
+            var log = new ValidationLog();
+
             // <xs:simpleType name="ST_DecimalNumberOrPercent">
             //  <xs:union memberTypes="ST_Percentage ST_DecimalNumber" />
             // </xs:simpleType>
@@ -3566,41 +2769,28 @@ namespace DocumentFormat.OpenXml.Tests
 
             // the following attributes are valid in both Office2007 and Office2010.
             element.Percent = "10";
-            var actual = O12Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O12Validator, element);
 
-            actual = O14Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O14Validator, element);
 
             // ***** error case ******
 
             // following are invalid for both Office2007 and Office2010
             element.Percent = "foo";
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_AttributeValueDataTypeDetailed");
-            await Assert.That(actual.First().Path.XPath).IsEqualTo("/w:zoom[1]");
+            log.Validate(O12Validator, element);
 
-            actual = O14Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_AttributeUnionFailedEx");
-            await Assert.That(actual.First().Path.XPath).IsEqualTo("/w:zoom[1]");
+            log.Validate(O14Validator, element);
 
             // A valid value for Office2010 but is invalid for Office2007.
             element.Percent = "10%";
 
             // should report error in Office2007 validator.
-            actual = O12Validator.Validate(element);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_AttributeValueDataTypeDetailed");
-            await Assert.That(actual.First().Path.XPath).IsEqualTo("/w:zoom[1]");
+            log.Validate(O12Validator, element);
 
             // should NOT report error in Office2010 validator.
-            actual = O14Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            log.Validate(O14Validator, element);
+
+            await Verify(log.ToString());
         }
 
         /// <summary>
@@ -3609,70 +2799,52 @@ namespace DocumentFormat.OpenXml.Tests
         [Test]
         public async Task SchemaValidationO14SupportTest2()
         {
+            var log = new ValidationLog();
             var element = new TableLook();
-            var tblPr = new DocumentFormat.OpenXml.Wordprocessing.TableProperties(element);
+            var tblPr = new OfficeOpenXml.Wordprocessing.TableProperties(element);
 
             // ***** good case ******
 
             // the following attributes are valid in both Office2007 and Office2010.
             element.Val = "FF00";
-            var actual = O12Validator.Validate(tblPr);
-            await Assert.That(actual).IsEmpty();
+            var actual = log.Validate(O12Validator, tblPr);
 
-            actual = O14Validator.Validate(tblPr);
-            await Assert.That(actual).IsEmpty();
+            actual = log.Validate(O14Validator, tblPr);
 
             //// ***** error case ******
 
             //// following are invalid for both Office2007 and Office2010
             element.SetAttribute(new OpenXmlAttribute("foo", "bar", "http://foo", "egg"));
-            actual = O12Validator.Validate(tblPr);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_UndeclaredAttribute");
-            await Assert.That(actual.First().Path.XPath).IsEqualTo("/w:tblPr[1]/w:tblLook[1]");
+            actual = log.Validate(O12Validator, tblPr);
 
-            actual = O14Validator.Validate(tblPr);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_UndeclaredAttribute");
-            await Assert.That(actual.First().Path.XPath).IsEqualTo("/w:tblPr[1]/w:tblLook[1]");
+            actual = log.Validate(O14Validator, tblPr);
             element.RemoveAttribute("bar", "http://foo");
 
             // The w:firstRow only valid in Office2010.
             element.FirstRow = true;
 
             // should report error in Office2007 validator.
-            actual = O12Validator.Validate(tblPr);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_UndeclaredAttribute");
-            await Assert.That(actual.First().Path.XPath).IsEqualTo("/w:tblPr[1]/w:tblLook[1]");
-            await Assert.That(actual.First().Description).IsEqualTo("The 'http://schemas.openxmlformats.org/wordprocessingml/2006/main:firstRow' attribute is not declared.");
+            actual = log.Validate(O12Validator, tblPr);
 
             // should NOT report error in Office2010 validator.
-            actual = O14Validator.Validate(element);
-            await Assert.That(actual).IsEmpty();
+            actual = log.Validate(O14Validator, element);
 
             // ***** good case ******
             var compat = new Compatibility();
 
             compat.AdjustLineHeightInTable = new AdjustLineHeightInTable();
-            actual = O12Validator.Validate(compat);
-            await Assert.That(actual).IsEmpty();
+            actual = log.Validate(O12Validator, compat);
 
-            actual = O14Validator.Validate(compat);
-            await Assert.That(actual).IsEmpty();
+            actual = log.Validate(O14Validator, compat);
 
             //// ***** error case ******
 
             // The CompatibilitySetting only valid in Office2010.
             var o14element = compat.AppendChild(new CompatibilitySetting() { Name = CompatSettingNameValues.CompatibilityMode, Uri = "foo", Val = "12" });
-            actual = O12Validator.Validate(compat);
+            actual = log.Validate(O12Validator, compat);
 
             // should report error in O12
             // In M5, it is also avalilabe in O12, so disable this block
-            await Assert.That(actual).IsEmpty();
 
             // Assert.Same(compat, actual.First().Node);
             // Assert.Same(o14element, actual.First().RelatedNode);
@@ -3680,30 +2852,19 @@ namespace DocumentFormat.OpenXml.Tests
             // Assert.Equal("Sch_UnexpectedElementContentExpectingComplex", actual.First().Id);
 
             // should not report error in O14
-            actual = O14Validator.Validate(compat);
-            await Assert.That(actual).IsEmpty();
+            actual = log.Validate(O14Validator, compat);
 
             // append
             var errorElement = compat.AppendChild(new CachedColumnBalance());
 
-            actual = O12Validator.Validate(compat);
+            actual = log.Validate(O12Validator, compat);
 
             // should report error in O12
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().Node).IsSameReferenceAs(compat);
-            await Assert.That(actual.First().RelatedNode).IsSameReferenceAs(errorElement);
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_UnexpectedElementContentExpectingComplex");
-            await Assert.That(actual.First().Description).DoesNotContain(ValidationErrorStrings.FmtListOfPossibleElements);
 
             // should report error in O14 because the last element is our of order.
-            actual = O14Validator.Validate(compat);
-            await Assert.That(actual).HasSingleItem();
-            await Assert.That(actual.First().Node).IsSameReferenceAs(compat);
-            await Assert.That(actual.First().RelatedNode).IsSameReferenceAs(errorElement);
-            await Assert.That(actual.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(actual.First().Id).IsEqualTo("Sch_UnexpectedElementContentExpectingComplex");
-            await Assert.That(actual.First().Description).DoesNotContain(ValidationErrorStrings.FmtListOfPossibleElements);
+            actual = log.Validate(O14Validator, compat);
+
+            await Verify(log.ToString());
         }
 
         /// <summary>
@@ -3737,7 +2898,7 @@ namespace DocumentFormat.OpenXml.Tests
             "xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\" mc:Ignorable=\"w14\"><w:body><w:p w:rsidR=\"00A35C47\" w14:paraId=\"017B6C57\" w14:editId=\"32F17AD3\" /></w:body></w:document>";
 
             var element = new Document(xml);
-            var p = element.Body.FirstChild as DocumentFormat.OpenXml.Wordprocessing.Paragraph;
+            var p = element.Body.FirstChild as OfficeOpenXml.Wordprocessing.Paragraph;
             await Assert.That(p.ParagraphId).IsNull(); // the w14:paraId in the xml has different namespace than expected.
             await Assert.That(element.OuterXml).IsEqualTo(xml);
 
@@ -3760,7 +2921,7 @@ namespace DocumentFormat.OpenXml.Tests
 
             var outerxml = element.OuterXml;
             var newElement = new Document(outerxml);
-            p = element.Body.FirstChild as DocumentFormat.OpenXml.Wordprocessing.Paragraph;
+            p = element.Body.FirstChild as OfficeOpenXml.Wordprocessing.Paragraph;
             await Assert.That(p.TextId).IsNull();
             await Assert.That(p.ParagraphId).IsNotNull();
 

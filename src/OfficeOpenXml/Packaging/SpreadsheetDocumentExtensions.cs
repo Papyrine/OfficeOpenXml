@@ -1,10 +1,7 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System;
-using DocumentFormat.OpenXml.Features;
-
-namespace DocumentFormat.OpenXml.Packaging;
+namespace OfficeOpenXml.Packaging;
 
 /// <summary>
 /// A collection of extensions for <see cref="SpreadsheetDocument"/>
@@ -16,10 +13,7 @@ public static class SpreadsheetDocumentExtensions
     /// </summary>
     public static void IgnoreCalculationChainPartRelationship(this SpreadsheetDocument spreadsheet)
     {
-        if (spreadsheet is null)
-        {
-            throw new ArgumentNullException(nameof(spreadsheet));
-        }
+        ArgumentNullException.ThrowIfNull(spreadsheet);
 
         spreadsheet.IgnoreRelationship(CalculationChainPart.RelationshipTypeConstant);
     }

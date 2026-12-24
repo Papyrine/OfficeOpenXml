@@ -1,10 +1,7 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System;
-using System.Collections.Generic;
-
-namespace DocumentFormat.OpenXml.Office2021.PowerPoint.Comment
+namespace OfficeOpenXml.Office2021.PowerPoint.Comment
 {
     /// <summary>
     /// <para>Data for the Windows platform..</para>
@@ -14,13 +11,13 @@ namespace DocumentFormat.OpenXml.Office2021.PowerPoint.Comment
     /// <remarks>
     /// <para>The following table lists the possible child types:</para>
     /// <list type="bullet">
-    ///   <item><description><see cref="DocumentFormat.OpenXml.Office.PowerPoint.Y2022.M03.Main.Reactions" /> <c>&lt;p223:reactions></c></description></item>
-    ///   <item><description><see cref="DocumentFormat.OpenXml.Office.PowerPoint.Y2022.M08.Main.TaskDetails" /> <c>&lt;p228:taskDetails></c></description></item>
+    ///   <item><description><see cref="OfficeOpenXml.Office.PowerPoint.Y2022.M03.Main.Reactions" /> <c>&lt;p223:reactions></c></description></item>
+    ///   <item><description><see cref="OfficeOpenXml.Office.PowerPoint.Y2022.M08.Main.TaskDetails" /> <c>&lt;p228:taskDetails></c></description></item>
     /// </list>
     /// </remarks>
-    [Obsolete("Unused type, prefer DocumentFormat.OpenXml.Presentation.CommentPropertiesExtension", true)]
+    [Obsolete("Unused type, prefer OfficeOpenXml.Presentation.CommentPropertiesExtension", true)]
     [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
-    public partial class CommentPropertiesExtension : DocumentFormat.OpenXml.Presentation.CommentPropertiesExtension
+    public partial class CommentPropertiesExtension : OfficeOpenXml.Presentation.CommentPropertiesExtension
     {
         /// <summary>
         /// Initializes a new instance of the CommentPropertiesExtension class.

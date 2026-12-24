@@ -1,15 +1,10 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System;
-using System.Collections;
-using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Collections.Specialized;
-using System.Diagnostics;
-using System.Text;
 
-namespace DocumentFormat.OpenXml
+namespace OfficeOpenXml
 {
     /// <summary>
     /// Represents the list value attributes (xsd:list).
@@ -19,9 +14,9 @@ namespace DocumentFormat.OpenXml
         where T : OpenXmlSimpleType, new()
     {
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private const string _listSeparator = " ";
+        const string _listSeparator = " ";
 
-        private ObservableCollection<T>? _list;
+        ObservableCollection<T>? _list;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="ListValue{T}"/> class.
@@ -38,10 +33,7 @@ namespace DocumentFormat.OpenXml
         public ListValue(IEnumerable<T> list)
             : base()
         {
-            if (list is null)
-            {
-                throw new ArgumentNullException(nameof(list));
-            }
+            ArgumentNullException.ThrowIfNull(list);
 
             _list = new ObservableCollection<T>();
             _list.CollectionChanged += CollectionChanged;
@@ -134,7 +126,7 @@ namespace DocumentFormat.OpenXml
         /// <summary>
         /// Convert the text to meaningful value.
         /// </summary>
-        private void Parse()
+        void Parse()
         {
             _list = new ObservableCollection<T>();
             _list.CollectionChanged += CollectionChanged;
@@ -159,7 +151,7 @@ namespace DocumentFormat.OpenXml
         /// Convert the text to meaningful value.
         /// </summary>
         /// <returns></returns>
-        private bool TryParse()
+        bool TryParse()
         {
             if (!string.IsNullOrEmpty(TextValue))
             {
@@ -222,7 +214,7 @@ namespace DocumentFormat.OpenXml
 
         private protected override OpenXmlSimpleType CloneImpl() => new ListValue<T>(this);
 
-        private void CollectionChanged(object? sender, NotifyCollectionChangedEventArgs e) =>
+        void CollectionChanged(object? sender, NotifyCollectionChangedEventArgs e) =>
             // clear the TextValue when the collection is changed.
             TextValue = null;
 

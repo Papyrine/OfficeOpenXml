@@ -1,10 +1,9 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System.IO;
-using DocumentFormat.OpenXml.Tests.CommentExPeopleClass;
+using OfficeOpenXml.Tests.CommentExPeopleClass;
 
-namespace DocumentFormat.OpenXml.Tests.CommentExPeople
+namespace OfficeOpenXml.Tests.CommentExPeople
 {
     /// <summary>
     /// Test for Comment People part.

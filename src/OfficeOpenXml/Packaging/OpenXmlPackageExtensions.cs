@@ -1,10 +1,7 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System;
-using System.Collections.Generic;
-
-namespace DocumentFormat.OpenXml.Packaging
+namespace OfficeOpenXml.Packaging
 {
     /// <summary>
     /// Extensions for <see cref="OpenXmlPackage"/> type.
@@ -16,10 +13,7 @@ namespace DocumentFormat.OpenXml.Packaging
         /// </summary>
         public static IEnumerable<OpenXmlPart> GetAllParts(this OpenXmlPackage package)
         {
-            if (package is null)
-            {
-                throw new ArgumentNullException(nameof(package));
-            }
+            ArgumentNullException.ThrowIfNull(package);
 
             var visited = new HashSet<OpenXmlPart>();
             var queue = new Queue<OpenXmlPart>();

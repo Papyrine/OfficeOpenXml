@@ -1,0 +1,34 @@
+﻿Office2007: <w:b />
+  Valid
+Office2007: <w:b w:val="true" />
+  Valid
+Office2007: <w:b w:val="false" />
+  Valid
+Office2007: <w:b w:val="true" />
+  Valid
+Office2007: <w:b w:val="false" />
+  Valid
+Office2007: <w:b w:val="on" />
+  Valid
+Office2007: <w:b w:val="off" />
+  Valid
+Office2007: <w:b w:val="1" />
+  Valid
+Office2007: <w:b w:val="0" />
+  Valid
+Office2007: <w:b w:val="" />
+  Schema Sch_AttributeValueDataTypeDetailed
+    The attribute 'http://schemas.openxmlformats.org/wordprocessingml/2006/main:val' has invalid value ''. The attribute value cannot be empty.
+    Node: /w:b[1]
+Office2007: <w:b w:val="Noo" />
+  Schema Sch_AttributeValueDataTypeDetailed
+    The attribute 'http://schemas.openxmlformats.org/wordprocessingml/2006/main:val' has invalid value 'Noo'. The Enumeration constraint failed.
+    Node: /w:b[1]
+Office2007: <w:b w:val="On" />
+  Schema Sch_AttributeValueDataTypeDetailed
+    The attribute 'http://schemas.openxmlformats.org/wordprocessingml/2006/main:val' has invalid value 'On'. The Enumeration constraint failed.
+    Node: /w:b[1]
+Office2007: <w:b w:val="False" />
+  Schema Sch_AttributeValueDataTypeDetailed
+    The attribute 'http://schemas.openxmlformats.org/wordprocessingml/2006/main:val' has invalid value 'False'. The Enumeration constraint failed.
+    Node: /w:b[1]

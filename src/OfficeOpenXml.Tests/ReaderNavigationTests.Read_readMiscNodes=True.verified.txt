@@ -1,0 +1,38 @@
+﻿Read True: start document
+Read True:   start body
+Read True:     misc #comment
+Read True:     start p rsidR=00000001
+Read True:       start pPr
+Read True:         start keepNext
+Read True:         end keepNext
+Read True:       end pPr
+Read True:       start r
+Read True:         start t 'one'
+Read True:         end t
+Read True:       end r
+Read True:     end p
+Read True:     misc #comment
+Read True:     misc target
+Read True:     start p
+Read True:     end p
+Read True:     start AlternateContent
+Read True:       start Choice Requires=w14
+Read True:         start p
+Read True:           start r
+Read True:             start t 'choice'
+Read True:             end t
+Read True:           end r
+Read True:         end p
+Read True:       end Choice
+Read True:       start Fallback
+Read True:         start p
+Read True:         end p
+Read True:       end Fallback
+Read True:     end AlternateContent
+Read True:     start sectPr
+Read True:       start pgSz w=100
+Read True:       end pgSz
+Read True:     end sectPr
+Read True:   end body
+Read True: end document
+Read False: end of document

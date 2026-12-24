@@ -1,17 +1,16 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System;
-using DocumentFormat.OpenXml.Office.Word;
+using OfficeOpenXml.Office.Word;
 
-namespace DocumentFormat.OpenXml.Packaging
+namespace OfficeOpenXml.Packaging
 {
     /// <summary>
     /// Defines MailMergeRecipientDataPart.
     /// </summary>
     public partial class MailMergeRecipientDataPart
     {
-        private OpenXmlPartRootElement? _rootEle;
+        OpenXmlPartRootElement? _rootEle;
 
         /// <inheritdoc/>
         private protected override OpenXmlPartRootElement? InternalRootElement
@@ -50,10 +49,7 @@ namespace DocumentFormat.OpenXml.Packaging
 
             set
             {
-                if (value is null)
-                {
-                    throw new ArgumentNullException(nameof(value));
-                }
+                ArgumentNullException.ThrowIfNull(value);
 
                 if (MailMergeRecipients is not null)
                 {
@@ -78,10 +74,7 @@ namespace DocumentFormat.OpenXml.Packaging
 
             set
             {
-                if (value is null)
-                {
-                    throw new ArgumentNullException(nameof(value));
-                }
+                ArgumentNullException.ThrowIfNull(value);
 
                 if (Recipients is not null)
                 {
@@ -92,7 +85,7 @@ namespace DocumentFormat.OpenXml.Packaging
             }
         }
 
-        private void TryLoadRootElement()
+        void TryLoadRootElement()
         {
             if (_rootEle is null)
             {

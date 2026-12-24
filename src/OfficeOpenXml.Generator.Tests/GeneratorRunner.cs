@@ -2,8 +2,7 @@ using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.Diagnostics;
 using Microsoft.CodeAnalysis.Text;
-
-namespace DocumentFormat.OpenXml.Generator.Tests;
+using OfficeOpenXml.Generator;
 
 /// <summary>
 /// Runs the generator the way a build does: SourceGenerator.targets tags each data file with an OpenXml type, and passes the switches as MSBuild properties.
@@ -49,12 +48,12 @@ internal static class GeneratorRunner
             .SourceText
             .ToString();
 
-    private sealed class OptionsProvider(IReadOnlyDictionary<string, string> switches) : AnalyzerConfigOptionsProvider
+    sealed class OptionsProvider(IReadOnlyDictionary<string, string> switches) : AnalyzerConfigOptionsProvider
     {
-        private static readonly Options _none = new([]);
+        static readonly Options _none = new([]);
 
         public override AnalyzerConfigOptions GlobalOptions { get; } =
-            new Options(switches.ToDictionary(_ => $"build_property.DocumentFormat_OpenXml_Generator_{_.Key}", _ => _.Value));
+            new Options(switches.ToDictionary(_ => $"build_property.OfficeOpenXml_Generator_{_.Key}", _ => _.Value));
 
         public override AnalyzerConfigOptions GetOptions(SyntaxTree tree) => _none;
 
@@ -64,7 +63,7 @@ internal static class GeneratorRunner
                 : _none;
     }
 
-    private sealed class Options(Dictionary<string, string> values) : AnalyzerConfigOptions
+    sealed class Options(Dictionary<string, string> values) : AnalyzerConfigOptions
     {
         public override bool TryGetValue(string key, out string value) =>
             values.TryGetValue(key, out value!);

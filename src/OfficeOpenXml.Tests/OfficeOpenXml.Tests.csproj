@@ -10,8 +10,10 @@
     <PackageReference Include="MarkdownSnippets.MsBuild" PrivateAssets="all" />
     <PackageReference Include="NSubstitute" />
     <PackageReference Include="ObjectLayoutInspector" />
+    <PackageReference Include="Polyfill" PrivateAssets="all" />
     <PackageReference Include="ProjectDefaults" PrivateAssets="all" />
     <PackageReference Include="TUnit" />
+    <PackageReference Include="Verify.TUnit" />
     <ProjectReference Include="..\OfficeOpenXml\OfficeOpenXml.csproj" />
     <ProjectReference Include="..\OfficeOpenXml.Tests.Assets\OfficeOpenXml.Tests.Assets.csproj" />
   </ItemGroup>
@@ -25,11 +27,6 @@
 
   <ItemGroup>
     <Using Include="TUnit.Assertions.Enums" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <EmbeddedResource Include="Framework\ElementChildren.json" />
-    <EmbeddedResource Include="Packaging\data\*.json" />
   </ItemGroup>
 
 </Project>

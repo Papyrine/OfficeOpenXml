@@ -2,18 +2,19 @@
 
 #region Namespaces
 
-using DocumentFormat.OpenXml;
-using DocumentFormat.OpenXml.Linq;
-using DocumentFormat.OpenXml.Packaging;
-using DocumentFormat.OpenXml.Validation;
-using DocumentFormat.OpenXml.Wordprocessing;
+using OfficeOpenXml;
+using OfficeOpenXml.Linq;
+using OfficeOpenXml.Packaging;
+using OfficeOpenXml.Validation;
+using OfficeOpenXml.Wordprocessing;
 
 #endregion
 
-namespace DocumentFormat.OpenXml.Tests.Snippets;
+namespace Snippets;
 
 /// <summary>
 /// The code in readme.md. MarkdownSnippets copies each region into it when this project builds.
+/// This is outside the OfficeOpenXml namespace so that it needs the same usings as the code of a reader.
 /// </summary>
 public class ReadmeSnippets
 {
@@ -38,7 +39,7 @@ public class ReadmeSnippets
         await Assert.That(lines).IsEquivalentTo(["Hello", "Hello"], CollectionOrdering.Matching);
     }
 
-    private static void CreateDocument(string path)
+    static void CreateDocument(string path)
     {
         #region CreateDocument
 
@@ -53,7 +54,7 @@ public class ReadmeSnippets
         #endregion
     }
 
-    private static void ReadDocument(string path)
+    static void ReadDocument(string path)
     {
         #region ReadDocument
 
@@ -67,7 +68,7 @@ public class ReadmeSnippets
         #endregion
     }
 
-    private static void ValidateDocument(string path)
+    static void ValidateDocument(string path)
     {
         #region ValidateDocument
 
@@ -81,7 +82,7 @@ public class ReadmeSnippets
         #endregion
     }
 
-    private static void QueryDocument(string path)
+    static void QueryDocument(string path)
     {
         #region QueryDocument
 

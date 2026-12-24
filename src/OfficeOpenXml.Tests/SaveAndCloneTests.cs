@@ -1,21 +1,16 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System.IO;
 using System.IO.Packaging;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Xml;
 using System.Xml.Linq;
-using DocumentFormat.OpenXml.Features;
-using DocumentFormat.OpenXml.Packaging;
-using DocumentFormat.OpenXml.Wordprocessing;
 using NSubstitute;
-using static DocumentFormat.OpenXml.Tests.TestAssets;
-using Text = DocumentFormat.OpenXml.Wordprocessing.Text;
+using OfficeOpenXml.Packaging;
+using OfficeOpenXml.Wordprocessing;
+using static OfficeOpenXml.Tests.TestAssets;
+using Text = OfficeOpenXml.Wordprocessing.Text;
 
-namespace DocumentFormat.OpenXml.Tests
+namespace OfficeOpenXml.Tests
 {
     public class SaveAndCloneTests
     {

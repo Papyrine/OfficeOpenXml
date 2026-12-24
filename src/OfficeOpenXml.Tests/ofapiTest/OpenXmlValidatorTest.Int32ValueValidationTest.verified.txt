@@ -1,0 +1,22 @@
+﻿Office2007: <xdr:col>0</xdr:col>
+  Valid
+Office2007: <xdr:col>-00</xdr:col>
+  Valid
+Office2007: <xdr:col>20</xdr:col>
+  Valid
+Office2007: <xdr:col>+0020</xdr:col>
+  Valid
+Office2007: <xdr:col>2147483647</xdr:col>
+  Valid
+Office2007: <xdr:col>abc</xdr:col>
+  Schema Sch_ElementValueDataTypeDetailed
+    The element 'http://schemas.openxmlformats.org/drawingml/2006/spreadsheetDrawing:col' has invalid value 'abc'. The string 'abc' is not a valid 'Int32' value.
+    Node: /xdr:col[1]
+Office2007: <xdr:col>2147483648</xdr:col>
+  Schema Sch_ElementValueDataTypeDetailed
+    The element 'http://schemas.openxmlformats.org/drawingml/2006/spreadsheetDrawing:col' has invalid value '2147483648'. The string '2147483648' is not a valid 'Int32' value.
+    Node: /xdr:col[1]
+Office2007: <xdr:col>-1</xdr:col>
+  Schema Sch_ElementValueDataTypeDetailed
+     The MinInclusive constraint failed. The value must be greater than or equal to 0.
+    Node: /xdr:col[1]

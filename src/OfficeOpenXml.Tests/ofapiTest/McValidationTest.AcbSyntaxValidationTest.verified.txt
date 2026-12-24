@@ -1,0 +1,42 @@
+﻿<mc:AlternateContent />
+  MarkupCompatibility Sch_IncompleteContentExpectingComplex
+    The element has incomplete content.An AlternateContent element must contain one or more Choice child elements, optionally followed by a Fallback child element.
+    Node: /w:r[1]/mc:AlternateContent[1]
+<mc:AlternateContent><mc:Choice Requires="o15" /></mc:AlternateContent>
+  Valid
+<mc:AlternateContent><mc:Choice Requires="o14" /><mc:Choice Requires="o15" /></mc:AlternateContent>
+  Valid
+<mc:AlternateContent><mc:Choice Requires="o14" /><mc:Choice Requires="o15" /><mc:Fallback /></mc:AlternateContent>
+  Valid
+<mc:AlternateContent><mc:Choice Requires="o14" /><mc:Choice Requires="o15" /><mc:Fallback /><mc:AlternateContent /></mc:AlternateContent>
+  MarkupCompatibility Sch_InvalidElementContentExpectingComplex
+    The element has invalid child element 'http://schemas.openxmlformats.org/markup-compatibility/2006:AlternateContent'.An AlternateContent element cannot be the child of an AlternateContent element.
+    Node: /w:r[1]/mc:AlternateContent[1]
+<mc:AlternateContent><mc:Choice Requires="o14" /><mc:Choice Requires="o15" /><mc:Fallback /><mc:Fallback /></mc:AlternateContent>
+  MarkupCompatibility Sch_InvalidElementContentExpectingComplex
+    The element has invalid child element 'http://schemas.openxmlformats.org/markup-compatibility/2006:Fallback'.An AlternateContent element must contain one or more Choice child elements, optionally followed by a Fallback child element.
+    Node: /w:r[1]/mc:AlternateContent[1]
+<mc:AlternateContent><mc:Fallback /><mc:Choice Requires="o14" /><mc:Choice Requires="o15" /></mc:AlternateContent>
+  MarkupCompatibility Sch_IncompleteContentExpectingComplex
+    The element has incomplete content.An AlternateContent element must contain one or more Choice child elements, optionally followed by a Fallback child element.
+    Node: /w:r[1]/mc:AlternateContent[1]
+<mc:AlternateContent xml:lang="en-us"><mc:Choice Requires="o14" /><mc:Choice Requires="o15" /><mc:Fallback /></mc:AlternateContent>
+  MarkupCompatibility MC_InvalidXmlAttribute
+    The AlternateContent element should not have an xml:lang or xml:space attribute.
+    Node: /w:r[1]/mc:AlternateContent[1]
+<mc:AlternateContent><mc:Choice Requires="o14" xml:lang="en-us" /><mc:Choice Requires="o15" /><mc:Fallback /></mc:AlternateContent>
+  MarkupCompatibility MC_InvalidXmlAttribute
+    The Choice element should not have an xml:lang or xml:space attribute.
+    Node: /w:r[1]/mc:AlternateContent[1]/mc:Choice[1]
+<mc:AlternateContent><mc:Choice Requires="o14" /><mc:Choice Requires="o15" /><mc:Fallback xml:lang="en-us" /></mc:AlternateContent>
+  MarkupCompatibility MC_InvalidXmlAttribute
+    The Fallback element should not have an xml:lang or xml:space attribute.
+    Node: /w:r[1]/mc:AlternateContent[1]/mc:Fallback[1]
+<mc:AlternateContent><mc:Choice Requires="o17 o15" /><mc:Choice Requires="o15" /><mc:Fallback /></mc:AlternateContent>
+  MarkupCompatibility MC_InvalidRequiresAttribute
+    The Requires attribute is invalid - The value 'o17 o15' contains an invalid prefix that is not defined.
+    Node: /w:r[1]/mc:AlternateContent[1]/mc:Choice[1]
+<mc:AlternateContent><mc:Choice /><mc:Choice Requires="o15" /><mc:Fallback /></mc:AlternateContent>
+  MarkupCompatibility MC_MissedRequiresAttribute
+    All Choice elements must have a Requires attribute whose value contains a whitespace delimited list of namespace prefixes.
+    Node: /w:r[1]/mc:AlternateContent[1]/mc:Choice[1]

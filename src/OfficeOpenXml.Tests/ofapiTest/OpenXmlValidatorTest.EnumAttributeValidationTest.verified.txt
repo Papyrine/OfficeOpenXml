@@ -1,0 +1,24 @@
+﻿Office2007: <w:family w:val="auto" />
+  Valid
+Office2007: <w:family w:val="decorative" />
+  Valid
+Office2007: <w:family w:val="modern" />
+  Valid
+Office2007: <w:family w:val="roman" />
+  Valid
+Office2007: <w:family w:val="script" />
+  Valid
+Office2007: <w:family w:val="swiss" />
+  Valid
+Office2007: <w:family w:val="" />
+  Schema Sch_AttributeValueDataTypeDetailed
+    The attribute 'http://schemas.openxmlformats.org/wordprocessingml/2006/main:val' has invalid value ''. The Enumeration constraint failed.
+    Node: /w:family[1]
+Office2007: <w:family w:val="Noo" />
+  Schema Sch_AttributeValueDataTypeDetailed
+    The attribute 'http://schemas.openxmlformats.org/wordprocessingml/2006/main:val' has invalid value 'Noo'. The Enumeration constraint failed.
+    Node: /w:family[1]
+Office2007: <w:family w:val="Auto" />
+  Schema Sch_AttributeValueDataTypeDetailed
+    The attribute 'http://schemas.openxmlformats.org/wordprocessingml/2006/main:val' has invalid value 'Auto'. The Enumeration constraint failed.
+    Node: /w:family[1]

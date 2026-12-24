@@ -1,26 +1,24 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using DocumentFormat.OpenXml.Packaging;
+using OfficeOpenXml.Features;
+using OfficeOpenXml.Packaging;
 
-namespace DocumentFormat.OpenXml.Features
+internal static class ElementEventFeatureExtensions
 {
-    internal static class ElementEventFeatureExtensions
+    [System.Diagnostics.CodeAnalysis.SuppressMessage("Reliability", "CA2000:Dispose objects before losing scope", Justification = "Registered for disposal")]
+    public static void AddElementEventFeature(this OpenXmlPackage package)
     {
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Reliability", "CA2000:Dispose objects before losing scope", Justification = "Registered for disposal")]
-        public static void AddElementEventFeature(this OpenXmlPackage package)
+        if (package.Features.Get<IElementEventFeature>() is null)
         {
-            if (package.Features.Get<IElementEventFeature>() is null)
-            {
-                package.AddPartRootEventsFeature();
+            package.AddPartRootEventsFeature();
 
-                var rootEvent = package.Features.GetRequired<IPartRootEventsFeature>();
+            var rootEvent = package.Features.GetRequired<IPartRootEventsFeature>();
 
-                var feature = new ElementEventFeature(rootEvent);
+            var feature = new ElementEventFeature(rootEvent);
 
-                package.Features.GetRequired<IDisposableFeature>().Register(feature);
-                package.Features.Set<IElementEventFeature>(feature);
-            }
+            package.Features.GetRequired<IDisposableFeature>().Register(feature);
+            package.Features.Set<IElementEventFeature>(feature);
         }
     }
 }

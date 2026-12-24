@@ -1,27 +1,26 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using DocumentFormat.OpenXml.Generator.Models;
-
-namespace DocumentFormat.OpenXml.Generator;
+using OfficeOpenXml.Generator;
+using OfficeOpenXml.Generator.Models;
 
 /// <summary>
 /// Represents an XName field.
 /// </summary>
 internal class FieldInfo : IComparable<FieldInfo>, IEquatable<FieldInfo>
 {
-    private const string EmptyNamespace = "NoNamespace";
+    const string EmptyNamespace = "NoNamespace";
 
-    private readonly OpenXmlGeneratorServices _services;
+    readonly OpenXmlGeneratorServices _services;
 
-    private readonly HashSet<SchemaType> _elementMetadata = new();
-    private readonly HashSet<SchemaType> _parentMetadata = new();
-    private readonly HashSet<SchemaType> _childMetadata = new();
+    readonly HashSet<SchemaType> _elementMetadata = new();
+    readonly HashSet<SchemaType> _parentMetadata = new();
+    readonly HashSet<SchemaType> _childMetadata = new();
 
-    private readonly HashSet<SchemaType> _attributeContainerMetadata = new();
-    private readonly HashSet<SchemaAttribute> _attributeMetadata = new();
+    readonly HashSet<SchemaType> _attributeContainerMetadata = new();
+    readonly HashSet<SchemaAttribute> _attributeMetadata = new();
 
-    private readonly SortedSet<string> _attributePropertyNames = new();
+    readonly SortedSet<string> _attributePropertyNames = new();
 
     /// <summary>
     /// Initializes a new instance with the given <see cref="QName" />.
@@ -101,21 +100,21 @@ internal class FieldInfo : IComparable<FieldInfo>, IEquatable<FieldInfo>
        _elementMetadata
             .Select(e => _services.FindClassName(e.Name, fullyQualified: false))
             .Distinct()
-            .OrderBy(name => name);
+            .Order();
 
     public IEnumerable<string> AttributePropertyNames => _attributePropertyNames;
 
-    private static string GetQualifiedName(SchemaType metadata)
+    static string GetQualifiedName(SchemaType metadata)
     {
         return GetQualifiedName(metadata.Name.QName);
     }
 
-    private static string GetQualifiedName(SchemaAttribute metadata)
+    static string GetQualifiedName(SchemaAttribute metadata)
     {
         return GetQualifiedName(metadata.QName);
     }
 
-    private static string GetQualifiedName(QName qName)
+    static string GetQualifiedName(QName qName)
         => qName.ToString();
 
     public void AddElementMetadata(SchemaType element)

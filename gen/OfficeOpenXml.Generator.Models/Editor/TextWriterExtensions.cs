@@ -1,10 +1,10 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using DocumentFormat.OpenXml.Generator.Models;
 using System.CodeDom.Compiler;
+using OfficeOpenXml.Generator.Models;
 
-namespace DocumentFormat.OpenXml.Generator.Editor;
+namespace OfficeOpenXml.Generator.Editor;
 
 public static class TextWriterExtensions
 {

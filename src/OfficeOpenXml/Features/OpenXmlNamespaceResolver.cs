@@ -1,23 +1,20 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System.Collections.Generic;
 using System.Xml;
-using DocumentFormat.OpenXml.Framework;
-
-namespace DocumentFormat.OpenXml.Features;
+using OfficeOpenXml;
 
 internal partial class OpenXmlNamespaceResolver : IOpenXmlNamespaceResolver
 {
     // The namespaces listed here are somewhat obsolete ones that we need to support. Before we try to get the index of a namespace,
     // we check if it's in this list to rename to the expected correct namespace.
-    private readonly Dictionary<OpenXmlNamespace, OpenXmlNamespace> _extendedNamespaces;
+    readonly Dictionary<OpenXmlNamespace, OpenXmlNamespace> _extendedNamespaces;
 
     // This dictionary contains the Strict and Transitional namespaces pairs to be interpreted equivalent.
-    private readonly Dictionary<OpenXmlNamespace, OpenXmlNamespace> _strictTransitionalNamespaces;
+    readonly Dictionary<OpenXmlNamespace, OpenXmlNamespace> _strictTransitionalNamespaces;
 
     // This dictionary contains the Strict and Transitional relationship pairs to be interpreted equivalent.
-    private readonly Dictionary<OpenXmlNamespace, OpenXmlNamespace> _strictTransitionalRelationshipPairs;
+    readonly Dictionary<OpenXmlNamespace, OpenXmlNamespace> _strictTransitionalRelationshipPairs;
 
     public OpenXmlNamespaceResolver()
     {
@@ -154,7 +151,7 @@ internal partial class OpenXmlNamespaceResolver : IOpenXmlNamespaceResolver
         };
     }
 
-    private string NormalizeNamespace(in OpenXmlNamespace ns)
+    string NormalizeNamespace(in OpenXmlNamespace ns)
     {
         if (TryGetExtendedNamespace(ns, out var result))
         {

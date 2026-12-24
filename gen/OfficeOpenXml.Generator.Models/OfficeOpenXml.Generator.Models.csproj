@@ -3,13 +3,11 @@
     <TargetFramework>netstandard2.0</TargetFramework>
     <!-- ProjectDefaults turns this off outside packages, but InternalsVisibleTo needs it -->
     <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
-    <IncludeFrameworkShims>true</IncludeFrameworkShims>
-    <IncludeInitShim>true</IncludeInitShim>
-    <IncludeSpanShim>false</IncludeSpanShim>
-    <RootNamespace>DocumentFormat.OpenXml.Generator</RootNamespace>
+    <RootNamespace>OfficeOpenXml.Generator</RootNamespace>
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="System.Text.Json" PrivateAssets="all" />
+    <PackageReference Include="Polyfill" PrivateAssets="all" />
     <PackageReference Include="ProjectDefaults" PrivateAssets="all" />
   </ItemGroup>
   <ItemGroup>

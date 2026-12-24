@@ -1,11 +1,6 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System.Diagnostics;
-using DocumentFormat.OpenXml.Framework.Schema;
-
-namespace DocumentFormat.OpenXml.Framework;
-
 [DebuggerDisplay("[{Type}] - {Path}")]
 internal readonly record struct LookupItem
 {

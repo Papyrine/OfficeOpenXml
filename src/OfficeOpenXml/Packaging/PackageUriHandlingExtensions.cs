@@ -1,25 +1,19 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System;
-using System.Collections.Generic;
-using System.Diagnostics;
-using System.IO;
 using System.IO.Packaging;
 using System.Xml.Linq;
-using DocumentFormat.OpenXml.Features;
-using DocumentFormat.OpenXml.Packaging.Builder;
-
-namespace DocumentFormat.OpenXml.Packaging;
+using OfficeOpenXml.Features;
+using OfficeOpenXml.Packaging;
 
 internal static class PackageUriHandlingExtensions
 {
-    private const string RelationshipsTagName = "Relationships";
-    private const string RelationshipTagName = "Relationship";
-    private const string RelationshipNamespaceUri = "http://schemas.openxmlformats.org/package/2006/relationships";
-    private const string TargetAttributeName = "Target";
-    private const string TargetModeAttributeName = "TargetMode";
-    private const string IdAttributeName = "Id";
+    const string RelationshipsTagName = "Relationships";
+    const string RelationshipTagName = "Relationship";
+    const string RelationshipNamespaceUri = "http://schemas.openxmlformats.org/package/2006/relationships";
+    const string TargetAttributeName = "Target";
+    const string TargetModeAttributeName = "TargetMode";
+    const string IdAttributeName = "Id";
 
     public static void EnableUriHandling(this OpenXmlPackage package)
         => package.Features.EnableUriHandling();
@@ -29,7 +23,7 @@ internal static class PackageUriHandlingExtensions
     {
         var packageFeature = features.GetRequired<IPackageFeature>();
 
-        if (packageFeature.Capabilities.HasFlagFast(PackageCapabilities.MalformedUri))
+        if (packageFeature.Capabilities.HasFlag(PackageCapabilities.MalformedUri))
         {
             return features;
         }
@@ -48,7 +42,7 @@ internal static class PackageUriHandlingExtensions
         return features;
     }
 
-    private static XDocument? WalkRelationships(IPackagePart part, RewrittenUriCollection uris, bool isDisposing)
+    static XDocument? WalkRelationships(IPackagePart part, RewrittenUriCollection uris, bool isDisposing)
     {
         using var stream = part.GetStream(FileMode.Open, FileAccess.Read);
         using var reader = new StreamReader(stream);
@@ -76,7 +70,7 @@ internal static class PackageUriHandlingExtensions
         return changed ? doc : null;
     }
 
-    private static bool Update(XElement child, RewrittenUriCollection uris, bool isDisposing)
+    static bool Update(XElement child, RewrittenUriCollection uris, bool isDisposing)
     {
         if (!Enum.TryParse<TargetMode>(child.Attribute(TargetModeAttributeName)?.Value, out var targetMode))
         {
@@ -117,9 +111,9 @@ internal static class PackageUriHandlingExtensions
         return true;
     }
 
-    private sealed class MalformedUriHandlingPackage : DelegatingPackageFeature, IDisposable
+    sealed class MalformedUriHandlingPackage : DelegatingPackageFeature, IDisposable
     {
-        private readonly Dictionary<Uri, RewrittenUriCollection?> _rewritten = new();
+        readonly Dictionary<Uri, RewrittenUriCollection?> _rewritten = new();
 
         public override PackageCapabilities Capabilities => base.Capabilities | PackageCapabilities.MalformedUri;
 
@@ -131,7 +125,7 @@ internal static class PackageUriHandlingExtensions
         public override IPackagePart GetPart(Uri uriTarget)
              => WrapPartIfNeeded(base.GetPart(uriTarget));
 
-        private IPackagePart WrapPartIfNeeded(IPackagePart part)
+        IPackagePart WrapPartIfNeeded(IPackagePart part)
         {
             var uriTarget = part.Uri;
 
@@ -157,9 +151,9 @@ internal static class PackageUriHandlingExtensions
             return part;
         }
 
-        private void WriteStream(IPackagePart relationshipPart, XDocument doc)
+        void WriteStream(IPackagePart relationshipPart, XDocument doc)
         {
-            var canWrite = Package.FileOpenAccess.HasFlagFast(FileAccess.Write);
+            var canWrite = Package.FileOpenAccess.HasFlag(FileAccess.Write);
 
             if (!canWrite)
             {
@@ -225,7 +219,7 @@ internal static class PackageUriHandlingExtensions
         }
     }
 
-    private sealed class RewrittenUri : Uri
+    sealed class RewrittenUri : Uri
     {
         public RewrittenUri(string uriString, string original)
             : base(uriString) => Target = original;
@@ -237,7 +231,7 @@ internal static class PackageUriHandlingExtensions
         public override string ToString() => Target;
     }
 
-    private class RewrittenUriCollection : Dictionary<string, RewrittenUri>
+    class RewrittenUriCollection : Dictionary<string, RewrittenUri>
     {
         public RewrittenUri Register(string id, string target)
         {

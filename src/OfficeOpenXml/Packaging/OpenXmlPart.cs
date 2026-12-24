@@ -1,16 +1,10 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System;
-using System.Collections.Generic;
-using System.Diagnostics;
 using System.Diagnostics.CodeAnalysis;
-using System.IO;
-using System.Threading;
-using DocumentFormat.OpenXml.Features;
-using DocumentFormat.OpenXml.Framework;
+using OfficeOpenXml.Features;
 
-namespace DocumentFormat.OpenXml.Packaging
+namespace OfficeOpenXml.Packaging
 {
     /// <summary>
     /// Represents an abstract base class for all OpenXml parts.
@@ -19,7 +13,7 @@ namespace DocumentFormat.OpenXml.Packaging
     {
         // Internal so it can be read without checking if the part is disposed
         internal OpenXmlPackage? _openXmlPackage;
-        private bool _isLoading;
+        bool _isLoading;
 
         /// <summary>
         /// Create an instance of <see cref="OpenXmlPart"/>
@@ -31,15 +25,8 @@ namespace DocumentFormat.OpenXml.Packaging
 
         internal void Load(OpenXmlPackage? openXmlPackage, OpenXmlPart? parent, Uri uriTarget, string id)
         {
-            if (uriTarget is null)
-            {
-                throw new ArgumentNullException(nameof(uriTarget));
-            }
-
-            if (id is null)
-            {
-                throw new ArgumentNullException(nameof(id));
-            }
+            ArgumentNullException.ThrowIfNull(uriTarget);
+            ArgumentNullException.ThrowIfNull(id);
 
             SetPackage(openXmlPackage, parent);
 
@@ -96,14 +83,14 @@ namespace DocumentFormat.OpenXml.Packaging
             CreatePart(_openXmlPackage, uri, contentType);
         }
 
-        private void CreatePart(OpenXmlPackage package, Uri uri, string contentType)
+        void CreatePart(OpenXmlPackage package, Uri uri, string contentType)
         {
             var part = package.CreateMetroPart(uri, contentType);
             Features.Set<IPackagePartFeature>(new PackagePartFeature(part));
         }
 
         [MemberNotNull(nameof(_openXmlPackage))]
-        private void SetPackage(OpenXmlPackage? openXmlPackage, OpenXmlPart? parent)
+        void SetPackage(OpenXmlPackage? openXmlPackage, OpenXmlPart? parent)
         {
             if (openXmlPackage is null && parent is null)
             {
@@ -124,7 +111,7 @@ namespace DocumentFormat.OpenXml.Packaging
             RegisterForDisposal(_openXmlPackage, this);
         }
 
-        private static void RegisterForDisposal(OpenXmlPackage package, OpenXmlPart part)
+        static void RegisterForDisposal(OpenXmlPackage package, OpenXmlPart part)
         {
             void Cleanup()
             {
@@ -149,7 +136,7 @@ namespace DocumentFormat.OpenXml.Packaging
             }
         }
 
-        private ITargetFeature GetAndVerifyTargetFeature(string contentType, string? targetExt)
+        ITargetFeature GetAndVerifyTargetFeature(string contentType, string? targetExt)
         {
             var targets = Features.GetRequired<ITargetFeature>();
 
@@ -175,9 +162,9 @@ namespace DocumentFormat.OpenXml.Packaging
             return targets;
         }
 
-        private sealed class UpdatedExtensionTargetFeature : ITargetFeature
+        sealed class UpdatedExtensionTargetFeature : ITargetFeature
         {
-            private readonly ITargetFeature _other;
+            readonly ITargetFeature _other;
 
             public UpdatedExtensionTargetFeature(ITargetFeature other, string extension)
             {
@@ -294,10 +281,7 @@ namespace DocumentFormat.OpenXml.Packaging
         {
             ThrowIfObjectDisposed();
 
-            if (sourceStream is null)
-            {
-                throw new ArgumentNullException(nameof(sourceStream));
-            }
+            ArgumentNullException.ThrowIfNull(sourceStream);
 
             using var targetStream = GetStream(FileMode.Create);
             sourceStream.CopyTo(targetStream);
@@ -412,10 +396,7 @@ namespace DocumentFormat.OpenXml.Packaging
         {
             ThrowIfObjectDisposed();
 
-            if (reachableParts is null)
-            {
-                throw new ArgumentNullException(nameof(reachableParts));
-            }
+            ArgumentNullException.ThrowIfNull(reachableParts);
 
             reachableParts.Add(this, false);
             foreach (var part in ChildrenRelationshipParts.Parts)
@@ -644,11 +625,11 @@ namespace DocumentFormat.OpenXml.Packaging
         /// <summary>
         /// A <see cref="Stream"/> used by <see cref="GetStream(FileMode, FileAccess)" /> to unload the root if updated.
         /// </summary>
-        private sealed class UnloadingRootElementStream : DelegatingStream
+        sealed class UnloadingRootElementStream : DelegatingStream
         {
-            private readonly OpenXmlPart _part;
+            readonly OpenXmlPart _part;
 
-            private bool _hasWritten;
+            bool _hasWritten;
 
             public UnloadingRootElementStream(OpenXmlPart part, Stream innerStream)
                 : base(innerStream) => _part = part;
@@ -701,7 +682,7 @@ namespace DocumentFormat.OpenXml.Packaging
                 return base.BeginWrite(buffer, offset, count, callback, state);
             }
 
-            private void NotifyOfWrite() => _hasWritten = true;
+            void NotifyOfWrite() => _hasWritten = true;
         }
     }
 }

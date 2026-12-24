@@ -1,12 +1,9 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using DocumentFormat.OpenXml.Generator.Models;
-using System;
 using System.Text.Json;
 using System.Text.Json.Serialization;
-
-namespace DocumentFormat.OpenXml.Generator.Converters;
+using OfficeOpenXml.Generator.Models;
 
 internal class QualifiedNameConverter : JsonConverter<QName>
 {

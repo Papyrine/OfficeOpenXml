@@ -3,13 +3,13 @@
 
 using System.CodeDom.Compiler;
 
-namespace DocumentFormat.OpenXml.Generator.Editor;
+namespace OfficeOpenXml.Generator.Editor;
 
 public struct Delimiter
 {
-    private readonly IndentedTextWriter _writer;
-    private readonly int _newLineCount;
-    private readonly string _separator;
+    readonly IndentedTextWriter _writer;
+    readonly int _newLineCount;
+    readonly string _separator;
 
     public Delimiter(IndentedTextWriter writer, string separator, int newLineCount = 0)
     {

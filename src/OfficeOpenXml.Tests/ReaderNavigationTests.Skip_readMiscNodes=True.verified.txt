@@ -1,0 +1,9 @@
+﻿Skip:     start p rsidR=00000001
+Skip:     misc #comment
+Skip:     misc target
+Skip:     start p
+Skip:     start AlternateContent
+Skip:     start sectPr
+Skip:   end body
+Skip: end document
+Skip: end of document

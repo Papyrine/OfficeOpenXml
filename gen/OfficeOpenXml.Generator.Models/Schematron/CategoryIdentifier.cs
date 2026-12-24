@@ -1,18 +1,16 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System.Diagnostics;
-
 #nullable disable
 
-namespace DocumentFormat.OpenXml.Generator.Schematron
+namespace OfficeOpenXml.Generator.Schematron
 {
     /// <summary>
     /// Class for category identification
     /// </summary>
     public static class CategoryIdentifier
     {
-        private static IdentificationTreeNode root;
+        static IdentificationTreeNode root;
 
         static CategoryIdentifier()
         {
@@ -41,7 +39,7 @@ namespace DocumentFormat.OpenXml.Generator.Schematron
             return cur.Category;
         }
 
-        private static void Initialize()
+        static void Initialize()
         {
             root = new IdentificationTreeNode(string.Empty);
 
@@ -113,7 +111,7 @@ namespace DocumentFormat.OpenXml.Generator.Schematron
             // todo: add more category modalities here.
         }
 
-        private static void AddCategoryModality(string category, string[] keywords, params int[] rings)
+        static void AddCategoryModality(string category, string[] keywords, params int[] rings)
         {
             if (rings.Length % 2 != 0)
             {

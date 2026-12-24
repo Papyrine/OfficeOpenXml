@@ -1,77 +1,71 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System;
-using System.Collections.Generic;
-using DocumentFormat.OpenXml.Framework.Schema;
-using DocumentFormat.OpenXml.Validation.Schema;
+using OfficeOpenXml;
 
-namespace DocumentFormat.OpenXml.Framework
+internal class CompiledParticle : IComparer<OpenXmlElement>
 {
-    internal class CompiledParticle : IComparer<OpenXmlElement>
+    readonly Lazy<LookupItem[]> _lookup;
+
+    public CompiledParticle(ParticleConstraint? particle)
     {
-        private readonly Lazy<LookupItem[]> _lookup;
+        Particle = particle;
 
-        public CompiledParticle(ParticleConstraint? particle)
+        if (particle is null)
         {
-            Particle = particle;
-
-            if (particle is null)
-            {
-                _lookup = new Lazy<LookupItem[]>(() => Cached.Array<LookupItem>(), true);
-            }
-            else
-            {
-                _lookup = new Lazy<LookupItem[]>(() => ParticleCompiler.Compile(particle), true);
-            }
+            _lookup = new Lazy<LookupItem[]>(() => [], true);
         }
-
-        public ReadOnlyArray<LookupItem> Lookup => _lookup.Value;
-
-        public ParticleConstraint? Particle { get; }
-
-        public ParticlePath? Find(OpenXmlElement? obj)
-            => Find(obj?.Metadata.Type);
-
-        public ParticlePath? Find(OpenXmlSchemaType? type)
+        else
         {
-            if (type is null)
-            {
-                return null;
-            }
+            _lookup = new Lazy<LookupItem[]>(() => ParticleCompiler.Compile(particle), true);
+        }
+    }
 
-            foreach (var (t, p) in Lookup)
-            {
-                if (t == type)
-                {
-                    return p;
-                }
-            }
+    public ReadOnlyArray<LookupItem> Lookup => _lookup.Value;
 
+    public ParticleConstraint? Particle { get; }
+
+    public ParticlePath? Find(OpenXmlElement? obj)
+        => Find(obj?.Metadata.Type);
+
+    public ParticlePath? Find(OpenXmlSchemaType? type)
+    {
+        if (type is null)
+        {
             return null;
         }
 
-        public int Compare(OpenXmlElement? x, OpenXmlElement? y)
+        foreach (var (t, p) in Lookup)
         {
-            var xPath = Find(x?.Metadata.Type);
-            var yPath = Find(y?.Metadata.Type);
-
-            if (xPath is null && yPath is null)
+            if (t == type)
             {
-                return 0;
+                return p;
             }
-
-            if (xPath is null)
-            {
-                return -1;
-            }
-
-            if (yPath is null)
-            {
-                return 1;
-            }
-
-            return xPath.CompareTo(yPath);
         }
+
+        return null;
+    }
+
+    public int Compare(OpenXmlElement? x, OpenXmlElement? y)
+    {
+        var xPath = Find(x?.Metadata.Type);
+        var yPath = Find(y?.Metadata.Type);
+
+        if (xPath is null && yPath is null)
+        {
+            return 0;
+        }
+
+        if (xPath is null)
+        {
+            return -1;
+        }
+
+        if (yPath is null)
+        {
+            return 1;
+        }
+
+        return xPath.CompareTo(yPath);
     }
 }

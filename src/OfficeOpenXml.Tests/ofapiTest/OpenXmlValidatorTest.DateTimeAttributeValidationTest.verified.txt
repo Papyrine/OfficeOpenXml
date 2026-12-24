@@ -1,0 +1,12 @@
+﻿Office2007: <w:date w:fullDate="0001-01-01T00:00:00" />
+  Valid
+Office2007: <w:date w:fullDate="9999-12-31T23:59:59.9999999" />
+  Valid
+Office2007: <w:date w:fullDate="abc" />
+  Schema Sch_AttributeValueDataTypeDetailed
+    The attribute 'http://schemas.openxmlformats.org/wordprocessingml/2006/main:fullDate' has invalid value 'abc'. The string 'abc' is not a valid 'DateTime' value.
+    Node: /w:date[1]
+Office2007: <w:date w:fullDate="123" />
+  Schema Sch_AttributeValueDataTypeDetailed
+    The attribute 'http://schemas.openxmlformats.org/wordprocessingml/2006/main:fullDate' has invalid value '123'. The string '123' is not a valid 'DateTime' value.
+    Node: /w:date[1]

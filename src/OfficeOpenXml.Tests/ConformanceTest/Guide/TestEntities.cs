@@ -1,52 +1,49 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System;
-using System.IO;
-using System.Linq;
-using DocumentFormat.OpenXml.Packaging;
-using DocumentFormat.OpenXml.Presentation;
-using A = DocumentFormat.OpenXml.Drawing;
-using P15 = DocumentFormat.OpenXml.Office2013.PowerPoint;
+using OfficeOpenXml.Packaging;
+using OfficeOpenXml.Presentation;
+using A = OfficeOpenXml.Drawing;
+using P15 = OfficeOpenXml.Office2013.PowerPoint;
 
-namespace DocumentFormat.OpenXml.Tests.GuideTest
+namespace OfficeOpenXml.Tests.GuideTest
 {
     public class TestEntities
     {
         #region Setting values
 
         // ExtendedGuide RgbColorModelHex values.
-        private const string Color1 = "FF0000";
-        private const string Color2 = "00FF00";
-        private const string Color3 = "0000FF";
-        private const string Color4 = "F0F0F0";
+        const string Color1 = "FF0000";
+        const string Color2 = "00FF00";
+        const string Color3 = "0000FF";
+        const string Color4 = "F0F0F0";
 
         // ExtendedGuide Id values.
-        private const uint Id1 = 1;
-        private const uint Id2 = 2;
-        private const uint Id3 = 3;
-        private const uint Id4 = 4;
+        const uint Id1 = 1;
+        const uint Id2 = 2;
+        const uint Id3 = 3;
+        const uint Id4 = 4;
 
         // sldGuideLst pos attribute values.
-        private readonly int position1 = 1000;
-        private readonly int position2 = 2000;
-        private readonly int position3 = 3000;
-        private readonly int position4 = 4000;
+        readonly int position1 = 1000;
+        readonly int position2 = 2000;
+        readonly int position3 = 3000;
+        readonly int position4 = 4000;
 
         // sldGuideLst orient attribute values.
-        private readonly DirectionValues directionValues1 = DirectionValues.Horizontal;
-        private readonly DirectionValues directionValues2 = DirectionValues.Vertical;
+        readonly DirectionValues directionValues1 = DirectionValues.Horizontal;
+        readonly DirectionValues directionValues2 = DirectionValues.Vertical;
         #endregion
 
         /// <summary>
         /// Gets or sets URI attribute value of PresentationExtension.(Parent of P15.SlideGuideList element)
         /// </summary>
-        private string SldExtUri { get; set; }
+        string SldExtUri { get; set; }
 
         /// <summary>
         /// Gets or sets URI attribute value of PresentationExtension.(Parent of P15.NotesGuideList element)
         /// </summary>
-        private string NotesExtUri { get; set; }
+        string NotesExtUri { get; set; }
 
         /// <summary>
         /// Constructor

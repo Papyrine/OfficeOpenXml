@@ -1,0 +1,80 @@
+﻿Office2007: <a:hue val="0" />
+  Valid
+Office2007: <a:hue val="100" />
+  Valid
+Office2007: <a:hue val="21599999" />
+  Valid
+Office2007: <a:hue val="0" />
+  Valid
+Office2007: <a:hue val="+0" />
+  Valid
+Office2007: <a:hue val="-0" />
+  Valid
+Office2007: <a:hue val="100" />
+  Valid
+Office2007: <a:hue val="+100" />
+  Valid
+Office2007: <a:hue val="abc" />
+  Schema Sch_AttributeValueDataTypeDetailed
+    The attribute 'val' has invalid value 'abc'. The string 'abc' is not a valid 'Int32' value.
+    Node: /a:hue[1]
+Office2007: <a:hue val="-1" />
+  Schema Sch_AttributeValueDataTypeDetailed
+     The MinInclusive constraint failed. The value must be greater than or equal to 0.
+    Node: /a:hue[1]
+Office2007: <a:hue val="21600000" />
+  Schema Sch_AttributeValueDataTypeDetailed
+     The MaxExclusive constraint failed. The value must be less than 21600000.
+    Node: /a:hue[1]
+Office2007: <a:hue val="43200000" />
+  Schema Sch_AttributeValueDataTypeDetailed
+     The MaxExclusive constraint failed. The value must be less than 21600000.
+    Node: /a:hue[1]
+Office2007: <a:outerShdw kx="0"><a:prstClr val="aliceBlue" /></a:outerShdw>
+  Valid
+Office2007: <a:outerShdw kx="-5399999"><a:prstClr val="aliceBlue" /></a:outerShdw>
+  Valid
+Office2007: <a:outerShdw kx="5399999"><a:prstClr val="aliceBlue" /></a:outerShdw>
+  Valid
+Office2007: <a:outerShdw kx="abc"><a:prstClr val="aliceBlue" /></a:outerShdw>
+  Schema Sch_AttributeValueDataTypeDetailed
+    The attribute 'kx' has invalid value 'abc'. The string 'abc' is not a valid 'Int32' value.
+    Node: /a:outerShdw[1]
+Office2007: <a:outerShdw kx="-5400000"><a:prstClr val="aliceBlue" /></a:outerShdw>
+  Schema Sch_AttributeValueDataTypeDetailed
+     The MinExclusive constraint failed. The value must be greater than -5400000.
+    Node: /a:outerShdw[1]
+Office2007: <a:outerShdw kx="5400000"><a:prstClr val="aliceBlue" /></a:outerShdw>
+  Schema Sch_AttributeValueDataTypeDetailed
+     The MaxExclusive constraint failed. The value must be less than 5400000.
+    Node: /a:outerShdw[1]
+Office2007: <a:outerShdw kx="10800000"><a:prstClr val="aliceBlue" /></a:outerShdw>
+  Schema Sch_AttributeValueDataTypeDetailed
+     The MaxExclusive constraint failed. The value must be less than 5400000.
+    Node: /a:outerShdw[1]
+Office2007: <a:buAutoNum type="alphaLcParenBoth" startAt="1" />
+  Valid
+Office2007: <a:buAutoNum type="alphaLcParenBoth" startAt="100" />
+  Valid
+Office2007: <a:buAutoNum type="alphaLcParenBoth" startAt="32767" />
+  Valid
+Office2007: <a:buAutoNum type="alphaLcParenBoth" startAt="abc" />
+  Schema Sch_AttributeValueDataTypeDetailed
+    The attribute 'startAt' has invalid value 'abc'. The string 'abc' is not a valid 'Int32' value.
+    Node: /a:buAutoNum[1]
+Office2007: <a:buAutoNum type="alphaLcParenBoth" startAt="-1" />
+  Schema Sch_AttributeValueDataTypeDetailed
+     The MinInclusive constraint failed. The value must be greater than or equal to 1.
+    Node: /a:buAutoNum[1]
+Office2007: <a:buAutoNum type="alphaLcParenBoth" startAt="0" />
+  Schema Sch_AttributeValueDataTypeDetailed
+     The MinInclusive constraint failed. The value must be greater than or equal to 1.
+    Node: /a:buAutoNum[1]
+Office2007: <a:buAutoNum type="alphaLcParenBoth" startAt="32768" />
+  Schema Sch_AttributeValueDataTypeDetailed
+     The MaxInclusive constraint failed. The value must be less than or equal to 32767.
+    Node: /a:buAutoNum[1]
+Office2007: <a:buAutoNum type="alphaLcParenBoth" startAt="65534" />
+  Schema Sch_AttributeValueDataTypeDetailed
+     The MaxInclusive constraint failed. The value must be less than or equal to 32767.
+    Node: /a:buAutoNum[1]

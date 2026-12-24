@@ -1,0 +1,28 @@
+﻿Office2007: <v:arc startangle="79228162514264337593543950335" />
+  Valid
+Office2007: <v:arc startangle="100000.002" />
+  Valid
+Office2007: <v:arc startangle="+100000.002" />
+  Valid
+Office2007: <v:arc startangle="-100000.002" />
+  Valid
+Office2007: <v:arc startangle="-1" />
+  Valid
+Office2007: <v:arc startangle="-79228162514264337593543950335" />
+  Valid
+Office2007: <v:arc startangle="1" />
+  Valid
+Office2007: <v:arc startangle="0" />
+  Valid
+Office2007: <v:arc startangle="abc" />
+  Schema Sch_AttributeValueDataTypeDetailed
+    The attribute 'startangle' has invalid value 'abc'. The string 'abc' is not a valid 'Decimal' value.
+    Node: /v:arc[1]
+Office2007: <v:arc startangle="-79228162514264337593543950336" />
+  Schema Sch_AttributeValueDataTypeDetailed
+    The attribute 'startangle' has invalid value '-79228162514264337593543950336'. The string '-79228162514264337593543950336' is not a valid 'Decimal' value.
+    Node: /v:arc[1]
+Office2007: <v:arc startangle="79228162514264337593543950336" />
+  Schema Sch_AttributeValueDataTypeDetailed
+    The attribute 'startangle' has invalid value '79228162514264337593543950336'. The string '79228162514264337593543950336' is not a valid 'Decimal' value.
+    Node: /v:arc[1]

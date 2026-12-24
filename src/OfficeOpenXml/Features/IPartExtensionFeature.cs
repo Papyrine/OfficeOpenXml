@@ -3,7 +3,7 @@
 
 using System.Diagnostics.CodeAnalysis;
 
-namespace DocumentFormat.OpenXml.Features;
+namespace OfficeOpenXml.Features;
 
 /// <summary>
 /// A feature that defines what extensions are used for a given part content type

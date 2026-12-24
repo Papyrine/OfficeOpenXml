@@ -1,12 +1,10 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System.IO;
-using System.Linq;
-using DocumentFormat.OpenXml.Packaging;
-using DocumentFormat.OpenXml.Tests.ThemeClass;
+using OfficeOpenXml.Packaging;
+using OfficeOpenXml.Tests.ThemeClass;
 
-namespace DocumentFormat.OpenXml.Tests.Theme
+namespace OfficeOpenXml.Tests.Theme
 {
     public class ThemeTest
     {

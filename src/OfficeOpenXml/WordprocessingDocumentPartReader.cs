@@ -1,18 +1,17 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System.IO;
-using DocumentFormat.OpenXml.Features;
-using DocumentFormat.OpenXml.Packaging;
+using OfficeOpenXml.Features;
+using OfficeOpenXml.Packaging;
 
-namespace DocumentFormat.OpenXml;
+namespace OfficeOpenXml;
 
 /// <summary>
 /// Represents an implementation of <see cref="OpenXmlPartReader"/> that is aware of the strongly typed classes for a <see cref="Wordprocessing"/>.
 /// </summary>
 public sealed class WordprocessingDocumentPartReader : OpenXmlPartReader
 {
-    private static readonly IFeatureCollection _features = new WordprocessingDocument().Features;
+    static readonly IFeatureCollection _features = new WordprocessingDocument().Features;
 
     /// <summary>
     /// Initializes a new instance of the <see cref="WordprocessingDocumentPartReader"/> class.

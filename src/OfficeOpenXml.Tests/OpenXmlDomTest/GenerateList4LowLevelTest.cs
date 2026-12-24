@@ -1,14 +1,11 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using DocumentFormat.OpenXml.Packaging;
-using DocumentFormat.OpenXml.Validation;
-using static DocumentFormat.OpenXml.Tests.TestAssets;
+using OfficeOpenXml.Packaging;
+using OfficeOpenXml.Validation;
+using static OfficeOpenXml.Tests.TestAssets;
 
-namespace DocumentFormat.OpenXml.Tests
+namespace OfficeOpenXml.Tests
 {
     /// <summary>
     /// Generate list of type and associating (attribute/child element) properties for low-level testing.
@@ -253,7 +250,7 @@ namespace DocumentFormat.OpenXml.Tests
                 + "</w:p>\n";
 
             Console.WriteLine(rawxml);
-            var para = new DocumentFormat.OpenXml.Wordprocessing.Paragraph(rawxml);
+            var para = new OfficeOpenXml.Wordprocessing.Paragraph(rawxml);
             await Assert.That(para.NamespaceDeclarations.Count()).IsEqualTo(2);
             var run = para.FirstChild;
             await Assert.That(run.NamespaceDeclarations).HasSingleItem();

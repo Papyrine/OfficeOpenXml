@@ -1,9 +1,9 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using DocumentFormat.OpenXml.Generator.Models;
+using OfficeOpenXml.Generator.Models;
 
-namespace DocumentFormat.OpenXml.Generator.Schematron;
+namespace OfficeOpenXml.Generator.Schematron;
 
 public class SchematronEntry
 {

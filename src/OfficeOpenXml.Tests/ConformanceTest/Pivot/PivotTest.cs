@@ -1,10 +1,9 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System.IO;
-using DocumentFormat.OpenXml.Tests.PivotClass;
+using OfficeOpenXml.Tests.PivotClass;
 
-namespace DocumentFormat.OpenXml.Tests.Pivot
+namespace OfficeOpenXml.Tests.Pivot
 {
     public class PivotTest
     {

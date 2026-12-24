@@ -1,12 +1,10 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using DocumentFormat.OpenXml.Features;
-using DocumentFormat.OpenXml.Validation;
-using DocumentFormat.OpenXml.Validation.Schema;
-using DocumentFormat.OpenXml.Vml;
+using OfficeOpenXml.Validation;
+using OfficeOpenXml.Vml;
 
-namespace DocumentFormat.OpenXml.Tests
+namespace OfficeOpenXml.Tests
 {
     /// <summary>
     /// This is a test class for AnyParticleValidatorTest and is intended
@@ -17,6 +15,7 @@ namespace DocumentFormat.OpenXml.Tests
         [Test]
         public async Task AnyParticleValidateTest()
         {
+            var log = new ValidationLog();
             var validationContext = new ValidationContext(new OpenXmlNamespaceResolver());
             OpenXmlElement errorChild;
 
@@ -24,7 +23,6 @@ namespace DocumentFormat.OpenXml.Tests
             var particleConstraint = textBox.Metadata.Particle.Particle.Build(FileFormatVersions.Office2007);
             var target = particleConstraint.ParticleValidator as ChoiceParticleValidator;
             validationContext.Stack.Push(element: textBox);
-            var expected = textBox;
 
             // <xsd:complexType name="CT_Textbox">
             //  <xsd:choice>
@@ -36,59 +34,33 @@ namespace DocumentFormat.OpenXml.Tests
             // ***** good case ******
 
             // empty is OK
-            target.Validate(validationContext);
-            await Assert.That(validationContext.Valid).IsTrue();
+            log.Validate(target, validationContext);
 
             // any element without namespace is ok
             errorChild = textBox.AppendChild(new OpenXmlUnknownElement("test"));
             await Assert.That(string.IsNullOrEmpty(errorChild.NamespaceUri)).IsTrue();
-            target.Validate(validationContext);
-            await Assert.That(validationContext.Valid).IsTrue();
+            log.Validate(target, validationContext);
             textBox.RemoveChild(errorChild);
 
             // ***** error case ******
 
             // any element with namespace is invalid
             errorChild = textBox.AppendChild(new TextBox());
-            target.Validate(validationContext);
-            await Assert.That(validationContext.Valid).IsFalse();
-            await Assert.That(validationContext.Errors).HasSingleItem();
-            await Assert.That(validationContext.Errors[0].Node).IsSameReferenceAs(expected);
-            await Assert.That(validationContext.Errors[0].RelatedNode).IsSameReferenceAs(errorChild);
-            await Assert.That(validationContext.Errors[0].ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(validationContext.Errors[0].Id).IsEqualTo("Sch_InvalidElementContentExpectingComplex");
-            await Assert.That(validationContext.Errors[0].Description).Contains(":txbxContent");
-            await Assert.That(validationContext.Errors[0].Description).Contains("##local");
+            log.Validate(target, validationContext);
             textBox.RemoveChild(errorChild);
 
             validationContext.Clear();
 
             // any element with namespace is invalid
             errorChild = textBox.AppendChild(new OpenXmlUnknownElement(string.Empty, "test", "http://test"));
-            target.Validate(validationContext);
-            await Assert.That(validationContext.Valid).IsFalse();
-            await Assert.That(validationContext.Errors).HasSingleItem();
-            await Assert.That(validationContext.Errors[0].Node).IsSameReferenceAs(expected);
-            await Assert.That(validationContext.Errors[0].RelatedNode).IsSameReferenceAs(errorChild);
-            await Assert.That(validationContext.Errors[0].ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(validationContext.Errors[0].Id).IsEqualTo("Sch_InvalidElementContentExpectingComplex");
-            await Assert.That(validationContext.Errors[0].Description).Contains(":txbxContent");
-            await Assert.That(validationContext.Errors[0].Description).Contains("##local");
+            log.Validate(target, validationContext);
             textBox.RemoveChild(errorChild);
 
             validationContext.Clear();
 
             // any element with namespace is invalid
             errorChild = textBox.AppendChild(new OpenXmlUnknownElement("t", "test", "http://test"));
-            target.Validate(validationContext);
-            await Assert.That(validationContext.Valid).IsFalse();
-            await Assert.That(validationContext.Errors).HasSingleItem();
-            await Assert.That(validationContext.Errors[0].Node).IsSameReferenceAs(expected);
-            await Assert.That(validationContext.Errors[0].RelatedNode).IsSameReferenceAs(errorChild);
-            await Assert.That(validationContext.Errors[0].ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(validationContext.Errors[0].Id).IsEqualTo("Sch_InvalidElementContentExpectingComplex");
-            await Assert.That(validationContext.Errors[0].Description).Contains(":txbxContent");
-            await Assert.That(validationContext.Errors[0].Description).Contains("##local");
+            log.Validate(target, validationContext);
             textBox.RemoveChild(errorChild);
 
             validationContext.Clear();
@@ -96,14 +68,7 @@ namespace DocumentFormat.OpenXml.Tests
             // only one element without namespace is allowed
             textBox.AppendChild(new OpenXmlUnknownElement("test"));
             errorChild = textBox.AppendChild(new OpenXmlUnknownElement("errorElement"));
-            target.Validate(validationContext);
-            await Assert.That(validationContext.Valid).IsFalse();
-            await Assert.That(validationContext.Errors).HasSingleItem();
-            await Assert.That(validationContext.Errors[0].Node).IsSameReferenceAs(expected);
-            await Assert.That(validationContext.Errors[0].RelatedNode).IsSameReferenceAs(errorChild);
-            await Assert.That(validationContext.Errors[0].ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(validationContext.Errors[0].Id).IsEqualTo("Sch_InvalidElementContentExpectingComplex");
-            await Assert.That(validationContext.Errors[0].Description).DoesNotContain(ValidationErrorStrings.FmtListOfPossibleElements);
+            log.Validate(target, validationContext);
             textBox.RemoveAllChildren();
 
             validationContext.Clear();
@@ -111,15 +76,10 @@ namespace DocumentFormat.OpenXml.Tests
             // only one element without namespace is allowed
             textBox.AppendChild(new OpenXmlUnknownElement("test"));
             errorChild = textBox.AppendChild(new OpenXmlUnknownElement("test"));
-            target.Validate(validationContext);
-            await Assert.That(validationContext.Valid).IsFalse();
-            await Assert.That(validationContext.Errors).HasSingleItem();
-            await Assert.That(validationContext.Errors[0].Node).IsSameReferenceAs(expected);
-            await Assert.That(validationContext.Errors[0].RelatedNode).IsSameReferenceAs(errorChild);
-            await Assert.That(validationContext.Errors[0].ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(validationContext.Errors[0].Id).IsEqualTo("Sch_InvalidElementContentExpectingComplex");
-            await Assert.That(validationContext.Errors[0].Description).DoesNotContain(ValidationErrorStrings.FmtListOfPossibleElements);
+            log.Validate(target, validationContext);
             textBox.RemoveAllChildren();
+
+            await Verify(log.ToString());
         }
     }
 }

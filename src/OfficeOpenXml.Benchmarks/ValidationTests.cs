@@ -1,17 +1,16 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System.IO;
 using BenchmarkDotNet.Attributes;
-using DocumentFormat.OpenXml.Packaging;
-using DocumentFormat.OpenXml.Tests;
-using DocumentFormat.OpenXml.Validation;
+using OfficeOpenXml.Packaging;
+using OfficeOpenXml.Tests;
+using OfficeOpenXml.Validation;
 
-namespace DocumentFormat.OpenXml.Benchmarks
+namespace OfficeOpenXml.Benchmarks
 {
     public class ValidationTests
     {
-        private byte[] _file;
+        byte[] _file;
 
         [GlobalSetup]
         public void SetupFile()

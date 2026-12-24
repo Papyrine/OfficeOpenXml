@@ -1,21 +1,20 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using DocumentFormat.OpenXml.ExtendedProperties;
-using DocumentFormat.OpenXml.Features;
-using DocumentFormat.OpenXml.Validation;
-using DocumentFormat.OpenXml.Validation.Schema;
-using DocumentFormat.OpenXml.Vml.Office;
+using OfficeOpenXml.ExtendedProperties;
+using OfficeOpenXml.Validation;
+using OfficeOpenXml.Vml.Office;
 
-namespace DocumentFormat.OpenXml.Tests
+namespace OfficeOpenXml.Tests
 {
     public class AllParticleValidatorTest
     {
-        private const FileFormatVersions Version = FileFormatVersions.Office2007;
+        const FileFormatVersions Version = FileFormatVersions.Office2007;
 
         [Test]
         public async Task TestSimpleAll()
         {
+            var log = new ValidationLog();
             var validationContext = new ValidationContext(new OpenXmlNamespaceResolver());
             OpenXmlElement errorChild;
 
@@ -23,7 +22,6 @@ namespace DocumentFormat.OpenXml.Tests
             var particleConstraint = properties.Metadata.Particle.Particle.Build(Version);
             var target = particleConstraint.ParticleValidator as AllParticleValidator;
             validationContext.Stack.Push(element: properties);
-            var expected = properties;
 
             // <xsd:complexType name="CT_Properties">
             //  <xsd:all>
@@ -60,57 +58,36 @@ namespace DocumentFormat.OpenXml.Tests
             // ***** good case ******
 
             // empty is OK
-            target.Validate(validationContext);
-            await Assert.That(validationContext.Valid).IsTrue();
+            log.Validate(target, validationContext);
 
             // any one is ok
             properties.AppendChild(new Company());
-            target.Validate(validationContext);
-            await Assert.That(validationContext.Valid).IsTrue();
+            log.Validate(target, validationContext);
 
             // any order is ok
             properties.AppendChild(new Template());
-            target.Validate(validationContext);
-            await Assert.That(validationContext.Valid).IsTrue();
+            log.Validate(target, validationContext);
 
             // any order is ok
             properties.AppendChild(new DocumentSecurity());
-            target.Validate(validationContext);
-            await Assert.That(validationContext.Valid).IsTrue();
+            log.Validate(target, validationContext);
 
             // any order is ok
             properties.AppendChild(new HyperlinkBase());
-            target.Validate(validationContext);
-            await Assert.That(validationContext.Valid).IsTrue();
+            log.Validate(target, validationContext);
 
             // ***** error case ******
 
             // first is invalid
             errorChild = properties.PrependChild(new Properties());
-            target.Validate(validationContext);
-            await Assert.That(validationContext.Valid).IsFalse();
-            await Assert.That(validationContext.Errors).HasSingleItem();
-            await Assert.That(validationContext.Errors[0].Node).IsSameReferenceAs(expected);
-            await Assert.That(validationContext.Errors[0].RelatedNode).IsSameReferenceAs(errorChild);
-            await Assert.That(validationContext.Errors[0].ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(validationContext.Errors[0].Id).IsEqualTo("Sch_InvalidElementContentExpectingComplex");
-            await Assert.That(validationContext.Errors[0].Description).Contains(":Template");
-            await Assert.That(validationContext.Errors[0].Description).Contains(":DocSecurity");
+            log.Validate(target, validationContext);
             properties.RemoveChild(errorChild);
 
             validationContext.Clear();
 
             // invalid child in middle
             errorChild = properties.InsertBefore(new Properties(), properties.LastChild);
-            target.Validate(validationContext);
-            await Assert.That(validationContext.Valid).IsFalse();
-            await Assert.That(validationContext.Errors).HasSingleItem();
-            await Assert.That(validationContext.Errors[0].Node).IsSameReferenceAs(expected);
-            await Assert.That(validationContext.Errors[0].RelatedNode).IsSameReferenceAs(errorChild);
-            await Assert.That(validationContext.Errors[0].ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(validationContext.Errors[0].Id).IsEqualTo("Sch_InvalidElementContentExpectingComplex");
-            await Assert.That(validationContext.Errors[0].Description).DoesNotContain(":Template");
-            await Assert.That(validationContext.Errors[0].Description).Contains(":AppVersion");
+            log.Validate(target, validationContext);
             properties.RemoveChild(errorChild);
 
             validationContext.Clear();
@@ -118,20 +95,16 @@ namespace DocumentFormat.OpenXml.Tests
             // dup
             errorChild = properties.FirstChild;
             properties.PrependChild(new Company());
-            target.Validate(validationContext);
-            await Assert.That(validationContext.Valid).IsFalse();
-            await Assert.That(validationContext.Errors).HasSingleItem();
-            await Assert.That(validationContext.Errors[0].Node).IsSameReferenceAs(expected);
-            await Assert.That(validationContext.Errors[0].RelatedNode).IsSameReferenceAs(errorChild);
-            await Assert.That(validationContext.Errors[0].ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(validationContext.Errors[0].Id).IsEqualTo("Sch_AllElement");
-            await Assert.That(validationContext.Errors[0].Description).DoesNotContain(ValidationErrorStrings.FmtListOfPossibleElements);
+            log.Validate(target, validationContext);
             properties.RemoveChild(errorChild);
+
+            await Verify(log.ToString());
         }
 
         [Test]
         public async Task TestSimpleAll2()
         {
+            var log = new ValidationLog();
             var validationContext = new ValidationContext(new OpenXmlNamespaceResolver());
             OpenXmlElement errorChild;
 
@@ -139,7 +112,6 @@ namespace DocumentFormat.OpenXml.Tests
             var particleConstraint = shapeLayout.Metadata.Particle.Particle.Build(Version);
             var target = particleConstraint.ParticleValidator as AllParticleValidator;
             validationContext.Stack.Push(element: shapeLayout);
-            var expected = shapeLayout;
 
             // <xsd:complexType name="CT_ShapeLayout">
             //  <xsd:all>
@@ -153,51 +125,32 @@ namespace DocumentFormat.OpenXml.Tests
             // ***** good case ******
 
             // empty is ok
-            target.Validate(validationContext);
-            await Assert.That(validationContext.Valid).IsTrue();
+            log.Validate(target, validationContext);
 
             // any one is ok
             shapeLayout.AppendChild(new RegroupTable());
-            target.Validate(validationContext);
-            await Assert.That(validationContext.Valid).IsTrue();
+            log.Validate(target, validationContext);
 
             // any order is ok
             shapeLayout.AppendChild(new ShapeIdMap());
-            target.Validate(validationContext);
-            await Assert.That(validationContext.Valid).IsTrue();
+            log.Validate(target, validationContext);
 
             // any order is ok
             shapeLayout.AppendChild(new Rules());
-            target.Validate(validationContext);
-            await Assert.That(validationContext.Valid).IsTrue();
+            log.Validate(target, validationContext);
 
             // ***** error case ******
 
             // first is invalid
             errorChild = shapeLayout.PrependChild(new Paragraphs());
-            target.Validate(validationContext);
-            await Assert.That(validationContext.Valid).IsFalse();
-            await Assert.That(validationContext.Errors).HasSingleItem();
-            await Assert.That(validationContext.Errors[0].Node).IsSameReferenceAs(expected);
-            await Assert.That(validationContext.Errors[0].RelatedNode).IsSameReferenceAs(errorChild);
-            await Assert.That(validationContext.Errors[0].ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(validationContext.Errors[0].Id).IsEqualTo("Sch_InvalidElementContentExpectingComplex");
-            await Assert.That(validationContext.Errors[0].Description).Contains(":idmap");
-            await Assert.That(validationContext.Errors[0].Description).Contains(":rules");
+            log.Validate(target, validationContext);
             shapeLayout.RemoveChild(errorChild);
 
             validationContext.Clear();
 
             // invalid child in middle
             errorChild = shapeLayout.InsertBefore(new Paragraphs(), shapeLayout.LastChild);
-            target.Validate(validationContext);
-            await Assert.That(validationContext.Valid).IsFalse();
-            await Assert.That(validationContext.Errors).HasSingleItem();
-            await Assert.That(validationContext.Errors[0].Node).IsSameReferenceAs(expected);
-            await Assert.That(validationContext.Errors[0].RelatedNode).IsSameReferenceAs(errorChild);
-            await Assert.That(validationContext.Errors[0].ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(validationContext.Errors[0].Id).IsEqualTo("Sch_InvalidElementContentExpectingComplex");
-            await Assert.That(validationContext.Errors[0].Description).Contains(":rules");
+            log.Validate(target, validationContext);
             shapeLayout.RemoveChild(errorChild);
 
             validationContext.Clear();
@@ -205,14 +158,10 @@ namespace DocumentFormat.OpenXml.Tests
             // dup
             errorChild = shapeLayout.FirstChild;
             shapeLayout.PrependChild(new RegroupTable());
-            target.Validate(validationContext);
-            await Assert.That(validationContext.Valid).IsFalse();
-            await Assert.That(validationContext.Errors).HasSingleItem();
-            await Assert.That(validationContext.Errors[0].Node).IsSameReferenceAs(expected);
-            await Assert.That(validationContext.Errors[0].ErrorType).IsEqualTo(ValidationErrorType.Schema);
-            await Assert.That(validationContext.Errors[0].Id).IsEqualTo("Sch_AllElement");
-            await Assert.That(validationContext.Errors[0].RelatedNode).IsSameReferenceAs(errorChild);
+            log.Validate(target, validationContext);
             shapeLayout.RemoveChild(errorChild);
+
+            await Verify(log.ToString());
         }
     }
 }

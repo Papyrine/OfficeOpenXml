@@ -1,16 +1,15 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using DocumentFormat.OpenXml;
-using DocumentFormat.OpenXml.Office2016.Drawing;
-using DocumentFormat.OpenXml.Office2019.Drawing.SVG;
-using DocumentFormat.OpenXml.Packaging;
 using System;
 using System.IO;
 using System.Linq;
-
-using Drawing = DocumentFormat.OpenXml.Drawing;
-using Presentation = DocumentFormat.OpenXml.Presentation;
+using OfficeOpenXml;
+using OfficeOpenXml.Office2016.Drawing;
+using OfficeOpenXml.Office2019.Drawing.SVG;
+using OfficeOpenXml.Packaging;
+using Drawing = OfficeOpenXml.Drawing;
+using Presentation = OfficeOpenXml.Presentation;
 
 namespace SvgExample
 {

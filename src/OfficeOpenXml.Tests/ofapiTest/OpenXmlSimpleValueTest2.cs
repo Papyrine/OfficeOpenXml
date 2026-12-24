@@ -1,16 +1,15 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using DocumentFormat.OpenXml.Wordprocessing;
-using System;
 using System.Globalization;
+using OfficeOpenXml.Wordprocessing;
 
 #pragma warning disable CS8981
-using M = DocumentFormat.OpenXml.Math;
-using xvml = DocumentFormat.OpenXml.Vml.Spreadsheet;
+using M = OfficeOpenXml.Math;
+using xvml = OfficeOpenXml.Vml.Spreadsheet;
 #pragma warning restore CS8981
 
-namespace DocumentFormat.OpenXml.Tests
+namespace OfficeOpenXml.Tests
 {
     /// <summary>
     /// This is a test class for BooleanValueTest and is intended
@@ -601,19 +600,19 @@ namespace DocumentFormat.OpenXml.Tests
             await Assert.That((bool)b.Val).IsFalse();
 
             var sd =
-                new DocumentFormat.OpenXml.Vml.Office.ShapeDefaults();
+                new OfficeOpenXml.Vml.Office.ShapeDefaults();
             sd.BeFilled = true;
             await Assert.That((bool)sd.BeFilled).IsTrue();
             sd.BeFilled.InnerText = "f";
             await Assert.That((bool)sd.BeFilled).IsFalse();
 
-            var h = new DocumentFormat.OpenXml.Vml.ShapeHandle();
+            var h = new OfficeOpenXml.Vml.ShapeHandle();
             h.Switch = true;
             await Assert.That((bool)h.Switch).IsTrue();
             h.Switch.InnerText = string.Empty;
             await Assert.That((bool)h.Switch).IsFalse();
 
-            var p = new DocumentFormat.OpenXml.Vml.Office.Proxy();
+            var p = new OfficeOpenXml.Vml.Office.Proxy();
             p.Start = true;
             await Assert.That((bool)p.Start).IsTrue();
             p.Start.InnerText = "false";

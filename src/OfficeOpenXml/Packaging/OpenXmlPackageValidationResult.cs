@@ -2,12 +2,12 @@
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
 using System.Globalization;
-
-namespace DocumentFormat.OpenXml.Packaging;
+using OfficeOpenXml;
+using OfficeOpenXml.Packaging;
 
 internal sealed class OpenXmlPackageValidationResult
 {
-    private string? _message;
+    string? _message;
 
     /// <summary>
     /// Gets or sets the message string of the event.

@@ -3,13 +3,10 @@
 
 #nullable enable
 
-using System;
-using System.IO;
-using System.Text;
-using DocumentFormat.OpenXml.Features;
 using NSubstitute;
+using OfficeOpenXml.Features;
 
-namespace DocumentFormat.OpenXml.Packaging.Tests;
+namespace OfficeOpenXml.Packaging.Tests;
 
 public class OpenXmlPartReaderTests
 {

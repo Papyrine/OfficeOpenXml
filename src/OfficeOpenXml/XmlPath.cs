@@ -1,18 +1,10 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Diagnostics;
-using System.Diagnostics.CodeAnalysis;
-using System.Linq;
-using System.Text;
 using System.Xml;
-using DocumentFormat.OpenXml.Framework;
-using DocumentFormat.OpenXml.Packaging;
+using OfficeOpenXml.Packaging;
 
-namespace DocumentFormat.OpenXml
+namespace OfficeOpenXml
 {
     /// <summary>
     /// Defines XPath like information for OpenXmlElement.
@@ -29,10 +21,7 @@ namespace DocumentFormat.OpenXml
         /// </param>
         public XmlPath(OpenXmlElement element)
         {
-            if (element is null)
-            {
-                throw new ArgumentNullException(nameof(element));
-            }
+            ArgumentNullException.ThrowIfNull(element);
 
             PartUri = element.GetPartUri();
             XPath = TryBuildXPath(GetElements(element), out var namespaces);
@@ -54,10 +43,7 @@ namespace DocumentFormat.OpenXml
         /// <param name="part">The <see cref="OpenXmlPart"/>.</param>
         public XmlPath(OpenXmlPart part)
         {
-            if (part is null)
-            {
-                throw new ArgumentNullException(nameof(part));
-            }
+            ArgumentNullException.ThrowIfNull(part);
 
             PartUri = part.Uri;
             XPath = string.Empty;
@@ -105,7 +91,7 @@ namespace DocumentFormat.OpenXml
             return new XmlPath(part);
         }
 
-        private static string TryBuildXPath(Stack<OpenXmlElement> elements, out XmlNamespaceManager? namespaces)
+        static string TryBuildXPath(Stack<OpenXmlElement> elements, out XmlNamespaceManager? namespaces)
         {
             if (elements.Count == 0)
             {
@@ -155,7 +141,7 @@ namespace DocumentFormat.OpenXml
             return xpath.ToString();
         }
 
-        private static Stack<OpenXmlElement> GetElements(OpenXmlElement? element)
+        static Stack<OpenXmlElement> GetElements(OpenXmlElement? element)
         {
             var elements = new Stack<OpenXmlElement>();
 
@@ -168,9 +154,9 @@ namespace DocumentFormat.OpenXml
             return elements;
         }
 
-        private class ReadOnlyWrapper : IXmlNamespaceResolver
+        class ReadOnlyWrapper : IXmlNamespaceResolver
         {
-            private readonly IXmlNamespaceResolver _other;
+            readonly IXmlNamespaceResolver _other;
 
             public static IXmlNamespaceResolver Instance { get; } = new ReadOnlyWrapper(new XmlNamespaceManager(new NameTable()));
 

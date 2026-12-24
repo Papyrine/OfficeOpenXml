@@ -1,12 +1,9 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System;
-using System.Collections;
-using System.Collections.Generic;
-using DocumentFormat.OpenXml.Packaging;
+using OfficeOpenXml.Packaging;
 
-namespace DocumentFormat.OpenXml.Features
+namespace OfficeOpenXml.Features
 {
     /// <summary>
     /// A collection of extensions that will add support for shared <see cref="IParagraphIdCollectionFeature"/> instances among multiple documents.
@@ -20,10 +17,7 @@ namespace DocumentFormat.OpenXml.Features
         /// <returns>The existing or new shared collection.</returns>
         public static ISharedFeature<IParagraphIdCollectionFeature> AddSharedParagraphIdFeature(this WordprocessingDocument doc)
         {
-            if (doc is null)
-            {
-                throw new ArgumentNullException(nameof(doc));
-            }
+            ArgumentNullException.ThrowIfNull(doc);
 
             var existingShared = doc.Features.Get<ISharedFeature<IParagraphIdCollectionFeature>>();
 
@@ -54,15 +48,8 @@ namespace DocumentFormat.OpenXml.Features
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Reliability", "CA2000:Dispose objects before losing scope", Justification = "Registered for disposal")]
         public static ISharedFeature<IParagraphIdCollectionFeature> Add(this ISharedFeature<IParagraphIdCollectionFeature> shared, WordprocessingDocument doc)
         {
-            if (shared is null)
-            {
-                throw new ArgumentNullException(nameof(shared));
-            }
-
-            if (doc is null)
-            {
-                throw new ArgumentNullException(nameof(doc));
-            }
+            ArgumentNullException.ThrowIfNull(shared);
+            ArgumentNullException.ThrowIfNull(doc);
 
             doc.AddPackageEventsFeature();
             doc.AddParagraphIdFeature();
@@ -86,15 +73,8 @@ namespace DocumentFormat.OpenXml.Features
         /// <returns></returns>
         public static ISharedFeature<IParagraphIdCollectionFeature> Add(this ISharedFeature<IParagraphIdCollectionFeature> shared, IEnumerable<string> paragraphIds)
         {
-            if (shared is null)
-            {
-                throw new ArgumentNullException(nameof(shared));
-            }
-
-            if (paragraphIds is null)
-            {
-                throw new ArgumentNullException(nameof(paragraphIds));
-            }
+            ArgumentNullException.ThrowIfNull(shared);
+            ArgumentNullException.ThrowIfNull(paragraphIds);
 
             shared.Add(new ParagraphIdCollectionFeature(paragraphIds));
             return shared;
@@ -102,7 +82,7 @@ namespace DocumentFormat.OpenXml.Features
 
         internal sealed class SharedParagraphIdCollectionFeature : IParagraphIdCollectionFeature, ISharedFeature<IParagraphIdCollectionFeature>
         {
-            private readonly List<IParagraphIdCollectionFeature> _others = new();
+            readonly List<IParagraphIdCollectionFeature> _others = new();
 
             public void Add(IParagraphIdCollectionFeature other) => _others.Add(other);
 
@@ -153,11 +133,11 @@ namespace DocumentFormat.OpenXml.Features
             IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
         }
 
-        private sealed class ParagraphIdSnapshotGenerator : IDisposable
+        sealed class ParagraphIdSnapshotGenerator : IDisposable
         {
-            private readonly IParagraphIdCollectionFeature _collection;
-            private readonly ISharedFeature<IParagraphIdCollectionFeature> _shared;
-            private readonly IPackageEventsFeature _events;
+            readonly IParagraphIdCollectionFeature _collection;
+            readonly ISharedFeature<IParagraphIdCollectionFeature> _shared;
+            readonly IPackageEventsFeature _events;
 
             public ParagraphIdSnapshotGenerator(
                 IParagraphIdCollectionFeature collection,
@@ -171,7 +151,7 @@ namespace DocumentFormat.OpenXml.Features
                 _events.Change += PackageChangeEvent;
             }
 
-            private void PackageChangeEvent(FeatureEventArgs<OpenXmlPackage> obj)
+            void PackageChangeEvent(FeatureEventArgs<OpenXmlPackage> obj)
             {
                 if (obj.Type == EventType.Closing)
                 {

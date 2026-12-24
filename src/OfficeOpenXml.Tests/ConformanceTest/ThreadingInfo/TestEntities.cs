@@ -1,20 +1,16 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Linq;
-using DocumentFormat.OpenXml.Packaging;
-using DocumentFormat.OpenXml.Presentation;
-using P15 = DocumentFormat.OpenXml.Office2013.PowerPoint;
+using OfficeOpenXml.Packaging;
+using OfficeOpenXml.Presentation;
+using P15 = OfficeOpenXml.Office2013.PowerPoint;
 
-namespace DocumentFormat.OpenXml.Tests.ThreadingInfo
+namespace OfficeOpenXml.Tests.ThreadingInfo
 {
     public class TestEntities
     {
         #region Setting values
-        private readonly int timeZoneBiasValue = 60;
+        readonly int timeZoneBiasValue = 60;
         #endregion
 
         #region Property
@@ -22,7 +18,7 @@ namespace DocumentFormat.OpenXml.Tests.ThreadingInfo
         /// <summary>
         /// URI attribute value of PresentationExtension.(Parent of P15.ThreadingInfo element)
         /// </summary>
-        private string ThreadingInfoExtUri { get; set; }
+        string ThreadingInfoExtUri { get; set; }
         #endregion
 
         /// <summary>
@@ -151,7 +147,7 @@ namespace DocumentFormat.OpenXml.Tests.ThreadingInfo
         /// <param name="slideParts">slideParts</param>
         /// <param name="commentId">comment Id</param>
         /// <returns>Comment</returns>
-        private Comment GetComment(IEnumerable<SlidePart> slideParts, int commentId)
+        Comment GetComment(IEnumerable<SlidePart> slideParts, int commentId)
         {
             Comment returnComment = null;
 

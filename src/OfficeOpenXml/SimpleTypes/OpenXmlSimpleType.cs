@@ -1,9 +1,7 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System;
-
-namespace DocumentFormat.OpenXml
+namespace OfficeOpenXml
 {
     /// <summary>
     /// Represents the abstract base class for all simple types that are used in attributes.
@@ -23,10 +21,7 @@ namespace DocumentFormat.OpenXml
         /// <param name="source">The source OpenXmlSimpleType.</param>
         protected OpenXmlSimpleType(OpenXmlSimpleType source)
         {
-            if (source is null)
-            {
-                throw new ArgumentNullException(nameof(source));
-            }
+            ArgumentNullException.ThrowIfNull(source);
 
             TextValue = source.TextValue;
         }

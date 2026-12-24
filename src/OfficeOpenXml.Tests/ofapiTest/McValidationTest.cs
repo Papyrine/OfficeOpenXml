@@ -1,12 +1,10 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using DocumentFormat.OpenXml.Features;
-using DocumentFormat.OpenXml.Validation;
-using DocumentFormat.OpenXml.Validation.Schema;
-using DocumentFormat.OpenXml.Wordprocessing;
+using OfficeOpenXml.Validation;
+using OfficeOpenXml.Wordprocessing;
 
-namespace DocumentFormat.OpenXml.Tests
+namespace OfficeOpenXml.Tests
 {
     /// <summary>
     /// Summary description for McValidationTest
@@ -19,102 +17,67 @@ namespace DocumentFormat.OpenXml.Tests
         [Test]
         public async Task AcbSyntaxValidationTest()
         {
+            var log = new ValidationLog();
             var validator = new DocumentValidator(new ValidationCache(FileFormatVersions.Office2007));
             var element = new Run();
             var acFallback = new AlternateContentFallback();
             var ac = element.AppendChild(new AlternateContent());
-            var errors = validator.Validate(ac);
+            log.Validate(validator, ac);
 
             // Error case: must have one choice, can not have AlternateContent as ID
-            await Assert.That(errors).HasSingleItem();
-            await Assert.That(errors[0].Id).IsEqualTo("Sch_IncompleteContentExpectingComplex");
 
             ac.AddNamespaceDeclaration("o15", "http://o15.com");
 
             // ac.NamespaceDeclarations
             ac.AppendChild(new AlternateContentChoice() { Requires = "o15" });
-            errors = validator.Validate(ac);
-            await Assert.That(errors).IsEmpty();
+            log.Validate(validator, ac);
 
             ac.AddNamespaceDeclaration("o14", "http://o14.com");
             ac.PrependChild(new AlternateContentChoice() { Requires = "o14" });
-            errors = validator.Validate(ac);
-            await Assert.That(errors).IsEmpty();
+            log.Validate(validator, ac);
 
             ac.AppendChild(acFallback);
-            errors = validator.Validate(ac);
-            await Assert.That(errors).IsEmpty();
+            log.Validate(validator, ac);
 
             // Error case: should not contains AlternateContent directly as child.
             ac.AppendChild(new AlternateContent());
-            errors = validator.Validate(ac);
-            await Assert.That(errors).HasSingleItem();
-            await Assert.That(errors[0].ErrorType).IsEqualTo(ValidationErrorType.MarkupCompatibility);
-            await Assert.That(errors[0].Id).IsEqualTo("Sch_InvalidElementContentExpectingComplex");
+            log.Validate(validator, ac);
             ac.RemoveChild(ac.LastChild);
 
             // Error case: can only contains one Fallback.
             ac.AppendChild(new AlternateContentFallback());
-            errors = validator.Validate(ac);
-            await Assert.That(errors).HasSingleItem();
-            await Assert.That(errors[0].ErrorType).IsEqualTo(ValidationErrorType.MarkupCompatibility);
-            await Assert.That(errors[0].Id).IsEqualTo("Sch_InvalidElementContentExpectingComplex");
+            log.Validate(validator, ac);
             ac.RemoveChild(ac.LastChild);
 
             ac.RemoveChild(acFallback);
 
             // Error case: wrong sequence
             ac.PrependChild(acFallback);
-            errors = validator.Validate(ac);
-            await Assert.That(errors).HasSingleItem();
-            await Assert.That(errors[0].ErrorType).IsEqualTo(ValidationErrorType.MarkupCompatibility);
-            await Assert.That(errors[0].Id).IsEqualTo("Sch_IncompleteContentExpectingComplex");
+            log.Validate(validator, ac);
             ac.RemoveChild(acFallback);
             ac.Append(acFallback);
 
             var langAttribute = new OpenXmlAttribute("xml:lang", "http://www.w3.org/XML/1998/namespace", "en-us");
             ac.SetAttribute(langAttribute);
-            errors = validator.Validate(ac);
-            await Assert.That(errors).HasSingleItem();
-            await Assert.That(errors[0].ErrorType).IsEqualTo(ValidationErrorType.MarkupCompatibility);
-            await Assert.That(errors[0].Id).IsEqualTo("MC_InvalidXmlAttribute");
-            await Assert.That(errors[0].Description).IsEqualTo("The AlternateContent element should not have an xml:lang or xml:space attribute.");
+            log.Validate(validator, ac);
             ac.RemoveAttribute(langAttribute.LocalName, langAttribute.NamespaceUri);
 
             ac.FirstChild.SetAttribute(langAttribute);
-            errors = validator.Validate(ac);
-            await Assert.That(errors).HasSingleItem();
-            await Assert.That(errors[0].Node).IsSameReferenceAs(ac.FirstChild);
-            await Assert.That(errors[0].ErrorType).IsEqualTo(ValidationErrorType.MarkupCompatibility);
-            await Assert.That(errors[0].Id).IsEqualTo("MC_InvalidXmlAttribute");
-            await Assert.That(errors[0].Description).IsEqualTo("The Choice element should not have an xml:lang or xml:space attribute.");
+            log.Validate(validator, ac);
             ac.FirstChild.RemoveAttribute(langAttribute.LocalName, langAttribute.NamespaceUri);
 
             ac.LastChild.SetAttribute(langAttribute);
-            errors = validator.Validate(ac);
-            await Assert.That(errors).HasSingleItem();
-            await Assert.That(errors[0].Node).IsSameReferenceAs(ac.LastChild);
-            await Assert.That(errors[0].ErrorType).IsEqualTo(ValidationErrorType.MarkupCompatibility);
-            await Assert.That(errors[0].Id).IsEqualTo("MC_InvalidXmlAttribute");
-            await Assert.That(errors[0].Description).IsEqualTo("The Fallback element should not have an xml:lang or xml:space attribute.");
+            log.Validate(validator, ac);
             ac.LastChild.RemoveAttribute(langAttribute.LocalName, langAttribute.NamespaceUri);
 
             var choice1 = ac.FirstChild as AlternateContentChoice;
             choice1.Requires = "o17 o15";
-            errors = validator.Validate(ac);
-            await Assert.That(errors).HasSingleItem();
-            await Assert.That(errors[0].ErrorType).IsEqualTo(ValidationErrorType.MarkupCompatibility);
-            await Assert.That(errors[0].Node).IsSameReferenceAs(choice1);
-            await Assert.That(errors[0].Id).IsEqualTo("MC_InvalidRequiresAttribute");
-            await Assert.That(errors[0].Description).IsEqualTo("The Requires attribute is invalid - The value 'o17 o15' contains an invalid prefix that is not defined.");
+            log.Validate(validator, ac);
 
             choice1.Requires = null;
-            errors = validator.Validate(ac);
-            await Assert.That(errors[0].ErrorType).IsEqualTo(ValidationErrorType.MarkupCompatibility);
-            await Assert.That(errors).HasSingleItem();
-            await Assert.That(errors[0].Node).IsSameReferenceAs(choice1);
-            await Assert.That(errors[0].Id).IsEqualTo("MC_MissedRequiresAttribute");
-            await Assert.That(errors[0].Description).IsEqualTo("All Choice elements must have a Requires attribute whose value contains a whitespace delimited list of namespace prefixes.");
+            log.Validate(validator, ac);
+
+            await Verify(log.ToString());
         }
 
         /// <summary>
@@ -123,92 +86,69 @@ namespace DocumentFormat.OpenXml.Tests
         [Test]
         public async Task CompatibilityRuleAttributesValidationTest()
         {
+            var log = new ValidationLog();
             var validator = new DocumentValidator(new ValidationCache(FileFormatVersions.Office2007));
             var element = new Paragraph();
             var run = new Run();
 
             element.AppendChild(run);
 
-            var result = validator.Validate(element);
-            await Assert.That(result).IsEmpty();
+            log.Validate(validator, element);
 
             element.AddNamespaceDeclaration("o15", "http://o15.com");
-            result = validator.Validate(element);
-            await Assert.That(result).IsEmpty();
+            log.Validate(validator, element);
 
             run.MCAttributes = new MarkupCompatibilityAttributes();
             run.MCAttributes.Ignorable = "o15";
-            result = validator.Validate(element);
-            await Assert.That(result).IsEmpty();
+            log.Validate(validator, element);
 
             run.AddNamespaceDeclaration("w15", "http://w15.com");
-            result = validator.Validate(element);
-            await Assert.That(result).IsEmpty();
+            log.Validate(validator, element);
 
             run.MCAttributes.Ignorable = "o15 w15";
-            result = validator.Validate(element);
-            await Assert.That(result).IsEmpty();
+            log.Validate(validator, element);
 
             run.MCAttributes.PreserveAttributes = "  o15:id w15:*";
             run.MCAttributes.PreserveElements = "o15:*  w15:*  ";
             run.MCAttributes.ProcessContent = "  o15:newE   w15:newW  ";
-            result = validator.Validate(element);
-            await Assert.That(result).IsEmpty();
+            log.Validate(validator, element);
 
             run.MCAttributes.PreserveElements = "x15:* ";
-            result = validator.Validate(element);
-            await Assert.That(result).HasSingleItem();
-            await Assert.That(result[0].ErrorType).IsEqualTo(ValidationErrorType.MarkupCompatibility);
-            await Assert.That(result[0].Id).IsEqualTo("MC_InvalidPreserveElementsAttribute");
+            log.Validate(validator, element);
 
             run.MCAttributes.Ignorable = null;
             run.MCAttributes.PreserveAttributes = null;
             run.MCAttributes.PreserveElements = "w15:*";
             run.MCAttributes.ProcessContent = string.Empty;
-            result = validator.Validate(element);
-            await Assert.That(result).HasSingleItem();
-            await Assert.That(result[0].ErrorType).IsEqualTo(ValidationErrorType.MarkupCompatibility);
-            await Assert.That(result[0].Id).IsEqualTo("MC_InvalidPreserveElementsAttribute");
+            log.Validate(validator, element);
 
             run.MCAttributes.Ignorable = "o15";
             run.MCAttributes.PreserveAttributes = string.Empty;
             run.MCAttributes.PreserveElements = "w15:*";
-            result = validator.Validate(element);
-            await Assert.That(result).HasSingleItem();
-            await Assert.That(result[0].ErrorType).IsEqualTo(ValidationErrorType.MarkupCompatibility);
-            await Assert.That(result[0].Id).IsEqualTo("MC_InvalidPreserveElementsAttribute");
+            log.Validate(validator, element);
             run.MCAttributes.PreserveElements = null;
 
             run.MCAttributes.ProcessContent = "w14:newW";
-            result = validator.Validate(element);
-            await Assert.That(result).HasSingleItem();
-            await Assert.That(result[0].ErrorType).IsEqualTo(ValidationErrorType.MarkupCompatibility);
-            await Assert.That(result[0].Id).IsEqualTo("MC_InvalidProcessContentAttribute");
+            log.Validate(validator, element);
             run.MCAttributes.ProcessContent = null;
 
             var spaceAttribute = new OpenXmlAttribute("xml:space", "http://www.w3.org/XML/1998/namespace", "preserve");
             run.MCAttributes.ProcessContent = "o15:newP";
             run.SetAttribute(spaceAttribute);
-            result = validator.Validate(element);
-            await Assert.That(result).HasSingleItem();
-            await Assert.That(result[0].ErrorType).IsEqualTo(ValidationErrorType.MarkupCompatibility);
-            await Assert.That(result[0].Id).IsEqualTo("MC_InvalidXmlAttributeWithProcessContent");
+            log.Validate(validator, element);
             run.MCAttributes.ProcessContent = null;
 
             run.SetAttribute(new OpenXmlAttribute("o15:id", "http://o15.com", "1"));
-            result = validator.Validate(element);
-            await Assert.That(result).IsEmpty();
+            log.Validate(validator, element);
 
             run.MCAttributes.Ignorable = "o15 w15 x15";
-            result = validator.Validate(element);
-            await Assert.That(result).HasSingleItem();
-            await Assert.That(result[0].ErrorType).IsEqualTo(ValidationErrorType.MarkupCompatibility);
-            await Assert.That(result[0].Id).IsEqualTo("MC_InvalidIgnorableAttribute");
+            log.Validate(validator, element);
 
             run.MCAttributes.Ignorable = "o15 w15";
             run.SetAttribute(new OpenXmlAttribute("x15:id", "http://x15.com", "1"));
-            result = validator.Validate(element);
-            await Assert.That(result).HasSingleItem();
+            log.Validate(validator, element);
+
+            await Verify(log.ToString());
         }
 
         /// <summary>

@@ -1,11 +1,11 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using DocumentFormat.OpenXml.Packaging;
+using OfficeOpenXml.Packaging;
 
 #pragma warning disable CA1724
 
-namespace DocumentFormat.OpenXml.Bibliography
+namespace OfficeOpenXml.Bibliography
 {
     /// <summary>
     /// Defines Sources.

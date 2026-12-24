@@ -1,10 +1,9 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System;
-using DocumentFormat.OpenXml.Packaging;
+using OfficeOpenXml.Packaging;
 
-namespace DocumentFormat.OpenXml.Features
+namespace OfficeOpenXml.Features
 {
     /// <summary>
     /// Extensions to add events around parts.
@@ -17,10 +16,7 @@ namespace DocumentFormat.OpenXml.Features
         /// <param name="package">Package to add the feature to.</param>
         public static void AddPartEventsFeature(this OpenXmlPackage package)
         {
-            if (package is null)
-            {
-                throw new ArgumentNullException(nameof(package));
-            }
+            ArgumentNullException.ThrowIfNull(package);
 
             if (package.Features.Get<IPartEventsFeature>() is null)
             {
@@ -36,7 +32,7 @@ namespace DocumentFormat.OpenXml.Features
             }
         }
 
-        private class PartEventsFeature : FeatureEvent<OpenXmlPart>, IPartEventsFeature
+        class PartEventsFeature : FeatureEvent<OpenXmlPart>, IPartEventsFeature
         {
         }
     }

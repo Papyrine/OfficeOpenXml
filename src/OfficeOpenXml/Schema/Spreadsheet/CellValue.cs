@@ -1,18 +1,17 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System;
 using System.Globalization;
 
-namespace DocumentFormat.OpenXml.Spreadsheet
+namespace OfficeOpenXml.Spreadsheet
 {
     /// <summary>
     /// This provides additional constructors than in the generated files.
     /// </summary>
     public partial class CellValue
     {
-        private const string DateTimeFormatString = "yyyy'-'MM'-'dd'T'HH':'mm':'ss'.'fff";
-        private const string DateTimeOffsetFormatString = DateTimeFormatString + "zzz";
+        const string DateTimeFormatString = "yyyy'-'MM'-'dd'T'HH':'mm':'ss'.'fff";
+        const string DateTimeOffsetFormatString = DateTimeFormatString + "zzz";
 
         /// <summary>
         /// Instantiates an instance of <see cref="CellValue"/> for a <see cref="DateTime"/>. Dates must
@@ -133,10 +132,10 @@ namespace DocumentFormat.OpenXml.Spreadsheet
             }
         }
 
-        private static string ToCellFormat(DateTime dateTime)
+        static string ToCellFormat(DateTime dateTime)
             => dateTime.ToString(DateTimeFormatString, CultureInfo.InvariantCulture);
 
-        private static string ToCellFormat(DateTimeOffset dateTime)
+        static string ToCellFormat(DateTimeOffset dateTime)
             => dateTime.ToString(DateTimeOffsetFormatString, CultureInfo.InvariantCulture);
     }
 }

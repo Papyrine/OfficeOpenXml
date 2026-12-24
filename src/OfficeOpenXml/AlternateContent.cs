@@ -1,14 +1,7 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using DocumentFormat.OpenXml.Features;
-using DocumentFormat.OpenXml.Framework;
-using DocumentFormat.OpenXml.Framework.Metadata;
-
-namespace DocumentFormat.OpenXml
+namespace OfficeOpenXml
 {
     /// <summary>
     /// Represents the mc:AlternateContent element of markup
@@ -79,7 +72,7 @@ namespace DocumentFormat.OpenXml
         public override string LocalName => ElementQName.Name;
 
         /// <summary>
-        /// Appends a new child of type T:DocumentFormat.OpenXml.AlternateContentChoice
+        /// Appends a new child of type T:OfficeOpenXml.AlternateContentChoice
         ///  to the current element.
         /// </summary>
         /// <returns>
@@ -92,7 +85,7 @@ namespace DocumentFormat.OpenXml
         }
 
         /// <summary>
-        /// Appends a new child of type T:DocumentFormat.OpenXml.AlternateContentFallback
+        /// Appends a new child of type T:OfficeOpenXml.AlternateContentFallback
         ///  to the current element.
         /// </summary>
         /// <returns>

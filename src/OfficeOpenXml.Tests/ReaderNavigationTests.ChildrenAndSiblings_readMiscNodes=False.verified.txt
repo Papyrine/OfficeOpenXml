@@ -1,0 +1,11 @@
+﻿ReadFirstChild True:   start body
+ReadFirstChild True:     start p rsidR=00000001
+ReadNextSibling True:     start p
+ReadNextSibling True:     start AlternateContent
+ReadNextSibling True:     start sectPr
+ReadNextSibling False:   end body
+ReadFirstChild False:   end body
+ReadNextSibling False: end document
+Read False: end of document
+ReadFirstChild False: end of document
+ReadNextSibling False: end of document

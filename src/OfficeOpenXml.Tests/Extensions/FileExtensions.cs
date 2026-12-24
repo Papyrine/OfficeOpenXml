@@ -1,16 +1,13 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System;
-using System.Collections.Generic;
-using System.IO;
-using DocumentFormat.OpenXml.Packaging;
+using OfficeOpenXml.Packaging;
 
-namespace DocumentFormat.OpenXml.Tests
+namespace OfficeOpenXml.Tests
 {
     public static class FileExtensions
     {
-        private static readonly HashSet<string> _wordprocessingExtension = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
+        static readonly HashSet<string> _wordprocessingExtension = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
         {
             ".docx",
             ".docm",
@@ -18,7 +15,7 @@ namespace DocumentFormat.OpenXml.Tests
             ".dotm",
         };
 
-        private static readonly HashSet<string> _spreadsheetExtension = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
+        static readonly HashSet<string> _spreadsheetExtension = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
         {
             ".xlam",
             ".xltm",
@@ -27,7 +24,7 @@ namespace DocumentFormat.OpenXml.Tests
             ".xlsx",
         };
 
-        private static readonly HashSet<string> _presentationExtension = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
+        static readonly HashSet<string> _presentationExtension = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
         {
             ".ppam",
             ".pptm",

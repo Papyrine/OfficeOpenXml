@@ -1,13 +1,7 @@
 // Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
-using DocumentFormat.OpenXml;
-using DocumentFormat.OpenXml.Office2013.ExcelAc;
-using DocumentFormat.OpenXml.Office2021.Excel.NamedSheetViews;
-using DocumentFormat.OpenXml.Packaging;
-using DocumentFormat.OpenXml.Spreadsheet;
-using System;
-using System.IO;
-using System.Linq;
+using OfficeOpenXml.Office2021.Excel.NamedSheetViews;
+using OfficeOpenXml.Packaging;
 
 namespace AddNamedSheetView
 {

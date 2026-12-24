@@ -1,14 +1,12 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using DocumentFormat.OpenXml.Generator.Editor;
+using System.CodeDom.Compiler;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
-using System.CodeDom.Compiler;
-using System.Text;
-
-namespace DocumentFormat.OpenXml.Generator;
+using OfficeOpenXml.Generator;
+using OfficeOpenXml.Generator.Editor;
 
 internal static class PackageGeneratorExtensions
 {
@@ -21,8 +19,6 @@ internal static class PackageGeneratorExtensions
             context.AddSource("Attributes.g.cs", """
             using System;
 
-            namespace DocumentFormat.OpenXml.Generator;
-            
             [AttributeUsage(AttributeTargets.Class)]
             internal sealed class OpenXmlPackageAttribute : Attribute
             {
@@ -35,7 +31,7 @@ internal static class PackageGeneratorExtensions
 
         var package = context.SyntaxProvider
           .ForAttributeWithMetadataName(
-              "DocumentFormat.OpenXml.Generator.OpenXmlPackageAttribute",
+              "OpenXmlPackageAttribute",
               (node, token) => node.IsKind(SyntaxKind.ClassDeclaration),
               (context, token) =>
               {
@@ -54,13 +50,12 @@ internal static class PackageGeneratorExtensions
 
         var namespaces = new[]
         {
-            "DocumentFormat.OpenXml",
-            "DocumentFormat.OpenXml.Features",
-            "DocumentFormat.OpenXml.Framework",
+            "OfficeOpenXml",
+            "OfficeOpenXml.Features",
             "System",
             "System.Collections.Generic",
             "System.Diagnostics.CodeAnalysis",
-        }.OrderBy(t => t).ToArray();
+        }.Order().ToArray();
 
         context.RegisterSourceOutput(package.Combine(services), (context, data) =>
         {
@@ -140,9 +135,9 @@ internal static class PackageGeneratorExtensions
         return builder;
     }
 
-    private sealed class Builder : IFeatureImplementationBuilder
+    sealed class Builder : IFeatureImplementationBuilder
     {
-        private readonly List<(string, Func<OpenXmlGeneratorContext, bool>, Action<IndentedTextWriter, OpenXmlGeneratorContext>)> _list = new();
+        readonly List<(string, Func<OpenXmlGeneratorContext, bool>, Action<IndentedTextWriter, OpenXmlGeneratorContext>)> _list = new();
 
         IFeatureImplementationBuilder IFeatureImplementationBuilder.AddFeature(string name, Func<OpenXmlGeneratorContext, bool> isApplicable, Action<IndentedTextWriter, OpenXmlGeneratorContext> action)
         {
@@ -162,5 +157,5 @@ internal static class PackageGeneratorExtensions
         }
     }
 
-    private sealed record class DefinedPackage(string PackageName, string Namespace, ParentClass Chain);
+    sealed record class DefinedPackage(string PackageName, string Namespace, ParentClass Chain);
 }

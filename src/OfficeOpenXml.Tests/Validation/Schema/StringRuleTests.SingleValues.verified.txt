@@ -1,0 +1,92 @@
+﻿Office2007: <w:Token value="a b" />
+  Valid
+Office2007: <w:Token value=" a" />
+  Schema Sch_AttributeValueDataTypeDetailed
+    The attribute 'value' has invalid value ' a'. The string ' a' is not a valid 'http://www.w3.org/2001/XMLSchema:token' value.
+    Node: /w:Token[1]
+Office2007: <w:Token value="a  b" />
+  Schema Sch_AttributeValueDataTypeDetailed
+    The attribute 'value' has invalid value 'a  b'. The string 'a  b' is not a valid 'http://www.w3.org/2001/XMLSchema:token' value.
+    Node: /w:Token[1]
+Office2007: <w:Token value="" />
+  Valid
+Office2007: <w:Id value="a1" />
+  Valid
+Office2007: <w:Id value="1a" />
+  Schema Sch_AttributeValueDataTypeDetailed
+    The attribute 'value' has invalid value '1a'. The string '1a' is not a valid 'http://www.w3.org/2001/XMLSchema:ID' value.
+    Node: /w:Id[1]
+Office2007: <w:Id value="" />
+  Schema Sch_AttributeValueDataTypeDetailed
+    The attribute 'value' has invalid value ''. The attribute value cannot be empty.
+    Node: /w:Id[1]
+Office2007: <w:NcName value="a1" />
+  Valid
+Office2007: <w:NcName value="a:b" />
+  Schema Sch_AttributeValueDataTypeDetailed
+    The attribute 'value' has invalid value 'a:b'. The string 'a:b' is not a valid 'http://www.w3.org/2001/XMLSchema:NCName' value.
+    Node: /w:NcName[1]
+Office2007: <w:NcName value="" />
+  Schema Sch_AttributeValueDataTypeDetailed
+    The attribute 'value' has invalid value ''. The attribute value cannot be empty.
+    Node: /w:NcName[1]
+Office2007: <w:NcName value="aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" />
+  Valid
+Office2007: <w:NcName value="aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" />
+  Schema Sch_AttributeValueDataTypeDetailed
+     The actual length according to data type 'NCName' is greater than the MaxLength value. The length must be smaller than or equal to 255.
+    Node: /w:NcName[1]
+Office2007: <w:QName value="a:b" />
+  Valid
+Office2007: <w:QName value="a" />
+  Valid
+Office2007: <w:QName value="a:b:c" />
+  Schema Sch_AttributeValueDataTypeDetailed
+    The attribute 'value' has invalid value 'a:b:c'. The string 'a:b:c' is not a valid 'http://www.w3.org/2001/XMLSchema:QName' value.
+    Node: /w:QName[1]
+Office2007: <w:QName value="" />
+  Schema Sch_AttributeValueDataTypeDetailed
+    The attribute 'value' has invalid value ''. The attribute value cannot be empty.
+    Node: /w:QName[1]
+Office2007: <w:Address value="http://localhost/a" />
+  Valid
+Office2007: <w:Address value="http://" />
+  Schema Sch_AttributeValueDataTypeDetailed
+    The attribute 'value' has invalid value 'http://'. The string 'http://' is not a valid 'Uri' value.
+    Node: /w:Address[1]
+Office2007: <w:Address value="" />
+  Valid
+Office2007: <w:Pattern value="12" />
+  Valid
+Office2007: <w:Pattern value="1a" />
+  Schema Sch_AttributeValueDataTypeDetailed
+    The attribute 'value' has invalid value '1a'. The Pattern constraint failed. The expected pattern is [0-9]+.
+    Node: /w:Pattern[1]
+Office2007: <w:Pattern value="" />
+  Schema Sch_AttributeValueDataTypeDetailed
+    The attribute 'value' has invalid value ''. The Pattern constraint failed. The expected pattern is [0-9]+.
+    Node: /w:Pattern[1]
+Office2007: <w:Length value="ab" />
+  Valid
+Office2007: <w:Length value="abc" />
+  Schema Sch_AttributeValueDataTypeDetailed
+    The attribute 'value' has invalid value 'abc'. The actual length according to data type 'string' is not equal to the specified length. The expected length is 2.
+    Node: /w:Length[1]
+Office2007: <w:Length value="" />
+  Schema Sch_AttributeValueDataTypeDetailed
+     The attribute value cannot be empty.
+    Node: /w:Length[1]
+Office2007: <w:MinAndMaxLength value="ab" />
+  Valid
+Office2007: <w:MinAndMaxLength value="abcd" />
+  Schema Sch_AttributeValueDataTypeDetailed
+    The attribute 'value' has invalid value 'abcd'. The actual length according to data type 'string' is greater than the MaxLength value. The length must be smaller than or equal to 3.
+    Node: /w:MinAndMaxLength[1]
+Office2007: <w:MinAndMaxLength value="a" />
+  Schema Sch_AttributeValueDataTypeDetailed
+    The attribute 'value' has invalid value 'a'. The actual length according to data type 'string' is less than the MinLength value. The length must be bigger than or equal to 2.
+    Node: /w:MinAndMaxLength[1]
+Office2007: <w:MinAndMaxLength value="" />
+  Schema Sch_AttributeValueDataTypeDetailed
+    The attribute 'value' has invalid value ''. The attribute value cannot be empty.
+    Node: /w:MinAndMaxLength[1]

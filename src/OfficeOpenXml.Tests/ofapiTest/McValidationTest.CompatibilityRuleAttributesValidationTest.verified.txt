@@ -1,0 +1,42 @@
+﻿<w:p><w:r /></w:p>
+  Valid
+<w:p><w:r /></w:p>
+  Valid
+<w:p><w:r mc:Ignorable="o15" /></w:p>
+  Valid
+<w:p><w:r mc:Ignorable="o15" /></w:p>
+  Valid
+<w:p><w:r mc:Ignorable="o15 w15" /></w:p>
+  Valid
+<w:p><w:r mc:Ignorable="o15 w15" mc:ProcessContent="  o15:newE   w15:newW  " mc:PreserveElements="o15:*  w15:*  " mc:PreserveAttributes="  o15:id w15:*" /></w:p>
+  Valid
+<w:p><w:r mc:Ignorable="o15 w15" mc:ProcessContent="  o15:newE   w15:newW  " mc:PreserveElements="x15:* " mc:PreserveAttributes="  o15:id w15:*" /></w:p>
+  MarkupCompatibility MC_InvalidPreserveElementsAttribute
+    The PreserveElements attribute is invalid - The value 'x15:* ' contains invalid qualified names. The PreserveElements attribute value cannot reference any element name that does not belong to a namespace that is identified by the Ignorable attribute of the same element.
+    Node: /w:p[1]/w:r[1]
+<w:p><w:r mc:ProcessContent="" mc:PreserveElements="w15:*" /></w:p>
+  MarkupCompatibility MC_InvalidPreserveElementsAttribute
+    The PreserveElements attribute is invalid - The value 'w15:*' contains invalid qualified names. The PreserveElements attribute value cannot reference any element name that does not belong to a namespace that is identified by the Ignorable attribute of the same element.
+    Node: /w:p[1]/w:r[1]
+<w:p><w:r mc:Ignorable="o15" mc:ProcessContent="" mc:PreserveElements="w15:*" mc:PreserveAttributes="" /></w:p>
+  MarkupCompatibility MC_InvalidPreserveElementsAttribute
+    The PreserveElements attribute is invalid - The value 'w15:*' contains invalid qualified names. The PreserveElements attribute value cannot reference any element name that does not belong to a namespace that is identified by the Ignorable attribute of the same element.
+    Node: /w:p[1]/w:r[1]
+<w:p><w:r mc:Ignorable="o15" mc:ProcessContent="w14:newW" mc:PreserveAttributes="" /></w:p>
+  MarkupCompatibility MC_InvalidProcessContentAttribute
+    The ProcessContent attribute is invalid - The value 'w14:newW' contains invalid qualified names. The ProcessContent attribute value cannot reference any element name that does not belong to a namespace that is identified by the Ignorable attribute of the same element.
+    Node: /w:p[1]/w:r[1]
+<w:p><w:r xml:space="preserve" mc:Ignorable="o15" mc:ProcessContent="o15:newP" mc:PreserveAttributes="" /></w:p>
+  MarkupCompatibility MC_InvalidXmlAttributeWithProcessContent
+    An element should not have an xml:lang or xml:space attribute and also be identified by a ProcessContent attribute.
+    Node: /w:p[1]/w:r[1]
+<w:p><w:r xml:space="preserve" o15:id="1" mc:Ignorable="o15" mc:PreserveAttributes="" /></w:p>
+  Valid
+<w:p><w:r xml:space="preserve" o15:id="1" mc:Ignorable="o15 w15 x15" mc:PreserveAttributes="" /></w:p>
+  MarkupCompatibility MC_InvalidIgnorableAttribute
+    The Ignorable attribute is invalid - The value 'o15 w15 x15' contains an invalid prefix that is not defined.
+    Node: /w:p[1]/w:r[1]
+<w:p><w:r xml:space="preserve" o15:id="1" x15:id="1" mc:Ignorable="o15 w15" mc:PreserveAttributes="" /></w:p>
+  Schema Sch_UndeclaredAttribute
+    The 'http://x15.com:id' attribute is not declared.
+    Node: /w:p[1]/w:r[1]

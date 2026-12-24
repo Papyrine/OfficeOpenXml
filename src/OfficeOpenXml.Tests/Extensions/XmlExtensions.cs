@@ -1,29 +1,19 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System;
-using System.Collections.Generic;
-using System.Linq;
 using System.Xml.Linq;
 
-namespace DocumentFormat.OpenXml.Tests
+namespace OfficeOpenXml.Tests
 {
     public static class XmlExtensions
     {
-        private static readonly HashSet<string> True = new HashSet<string>(StringComparer.OrdinalIgnoreCase) { "1", "TRUE", "ON", "T" };
-        private static readonly HashSet<string> False = new HashSet<string>(StringComparer.OrdinalIgnoreCase) { "0", "FALSE", "OFF", "F" };
+        static readonly HashSet<string> True = new HashSet<string>(StringComparer.OrdinalIgnoreCase) { "1", "TRUE", "ON", "T" };
+        static readonly HashSet<string> False = new HashSet<string>(StringComparer.OrdinalIgnoreCase) { "0", "FALSE", "OFF", "F" };
 
         public static bool Compare(this XElement left, XElement right)
         {
-            if (left is null)
-            {
-                throw new ArgumentNullException(nameof(left));
-            }
-
-            if (right is null)
-            {
-                throw new ArgumentNullException(nameof(right));
-            }
+            ArgumentNullException.ThrowIfNull(left);
+            ArgumentNullException.ThrowIfNull(right);
 
             // Verify namespace
             if (left.Name.Namespace != right.Name.Namespace || left.Name.LocalName != right.Name.LocalName)
@@ -76,7 +66,7 @@ namespace DocumentFormat.OpenXml.Tests
             return true;
         }
 
-        private static bool SpecialAttrValueCompare(XAttribute source, XAttribute target)
+        static bool SpecialAttrValueCompare(XAttribute source, XAttribute target)
         {
             if (True.Contains(source.Value) && True.Contains(target.Value))
             {

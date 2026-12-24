@@ -1,19 +1,17 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System.Diagnostics;
-
 #nullable disable
 
-namespace DocumentFormat.OpenXml.Generator.Schematron
+namespace OfficeOpenXml.Generator.Schematron
 {
     /// <summary>
     /// Class for schematron statement analysis
     /// </summary>
     public static class SyntaxAnalysor
     {
-        private static readonly Dictionary<char, string[]> _keyWorDictionary = new Dictionary<char, string[]>();
-        private static readonly Dictionary<string, int> _WeightDictionary = new Dictionary<string, int>();
+        static readonly Dictionary<char, string[]> _keyWorDictionary = new Dictionary<char, string[]>();
+        static readonly Dictionary<string, int> _WeightDictionary = new Dictionary<string, int>();
 
         /// <summary>
         /// Static constructor
@@ -41,7 +39,7 @@ namespace DocumentFormat.OpenXml.Generator.Schematron
         /// <summary>
         /// List all key word of schematron operator here
         /// </summary>
-        private static void InitializeKeyWordDictionary()
+        static void InitializeKeyWordDictionary()
         {
             _keyWorDictionary.Add('=', new string[] { "=" });
             _keyWorDictionary.Add('!', new string[] { "!=" });
@@ -60,7 +58,7 @@ namespace DocumentFormat.OpenXml.Generator.Schematron
         /// Give each operator a weight.
         /// Bigger weight means lower precedence.
         /// </summary>
-        private static void InitializeWeightDictionary()
+        static void InitializeWeightDictionary()
         {
             _WeightDictionary.Add("*", 2);
             _WeightDictionary.Add(" div ", 2);
@@ -94,7 +92,7 @@ namespace DocumentFormat.OpenXml.Generator.Schematron
         /// </param>
         /// <param name="keywordCandidates">Keyword candidates.</param>
         /// <returns></returns>
-        private static string IdentifyKeyWord(string text, ref int pos, string[] keywordCandidates)
+        static string IdentifyKeyWord(string text, ref int pos, string[] keywordCandidates)
         {
             if (string.IsNullOrEmpty(text))
             {
@@ -151,7 +149,7 @@ namespace DocumentFormat.OpenXml.Generator.Schematron
         /// </summary>
         /// <param name="text"></param>
         /// <returns></returns>
-        private static string ConvertSpecialWords(string text)
+        static string ConvertSpecialWords(string text)
         {
             var result = text.Replace("&gt;", ">");
             result = result.Replace("&lt;", "<");
@@ -165,7 +163,7 @@ namespace DocumentFormat.OpenXml.Generator.Schematron
         /// </summary>
         /// <param name="text"></param>
         /// <returns></returns>
-        private static SyntaxTree Run(string text)
+        static SyntaxTree Run(string text)
         {
             var syntaxTree = new SyntaxTree() { Root = new SyntaxTreeNode() { Text = "()", Weight = 6 } };
             var nodeStack = new Stack<SyntaxTreeNode>();
@@ -324,7 +322,7 @@ namespace DocumentFormat.OpenXml.Generator.Schematron
         /// Remove all "()" nodes in syntax tree.
         /// </summary>
         /// <param name="tree"></param>
-        private static void AdjustSyntaxTree(SyntaxTree tree)
+        static void AdjustSyntaxTree(SyntaxTree tree)
         {
             while (tree.Root.Text == "()")
             {
@@ -337,7 +335,7 @@ namespace DocumentFormat.OpenXml.Generator.Schematron
             AdjustSyntaxTreeNode(tree.Root);
         }
 
-        private static void AdjustSyntaxTreeNode(SyntaxTreeNode node)
+        static void AdjustSyntaxTreeNode(SyntaxTreeNode node)
         {
             if (node.Text == "()")
             {

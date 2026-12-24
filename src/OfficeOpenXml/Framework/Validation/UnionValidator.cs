@@ -1,55 +1,51 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System.Collections.Generic;
-using DocumentFormat.OpenXml.Validation;
+using OfficeOpenXml.Validation;
 
-namespace DocumentFormat.OpenXml.Framework
+internal class UnionValidator : IValidator
 {
-    internal class UnionValidator : IValidator
+    readonly ReadOnlyArray<IValidator> _others;
+
+    public UnionValidator(ReadOnlyArray<IValidator> others, byte id)
     {
-        private readonly ReadOnlyArray<IValidator> _others;
+        _others = others;
+        Id = id;
+    }
 
-        public UnionValidator(ReadOnlyArray<IValidator> others, byte id)
+    public byte Id { get; }
+
+    public IEnumerable<IValidator> Validators => _others;
+
+    public void Validate(ValidationContext context)
+    {
+        var current = context.Stack.Current;
+
+        if (current?.Property is null)
         {
-            _others = others;
-            Id = id;
+            return;
         }
 
-        public byte Id { get; }
+        var errorRaised = false;
 
-        public IEnumerable<IValidator> Validators => _others;
-
-        public void Validate(ValidationContext context)
+        using (context.Stack.Push(_ => errorRaised = true))
         {
-            var current = context.Stack.Current;
-
-            if (current?.Property is null)
+            foreach (var other in _others)
             {
-                return;
-            }
+                other.Validate(context);
 
-            var errorRaised = false;
-
-            using (context.Stack.Push(_ => errorRaised = true))
-            {
-                foreach (var other in _others)
+                if (!errorRaised)
                 {
-                    other.Validate(context);
-
-                    if (!errorRaised)
-                    {
-                        return;
-                    }
-
-                    errorRaised = false;
+                    return;
                 }
-            }
 
-            context.CreateError(
-                id: "Sch_AttributeUnionFailedEx",
-                description: SR.Format(ValidationResources.Sch_AttributeUnionFailedEx, current.Property.QName, current.Value),
-                errorType: ValidationErrorType.Schema);
+                errorRaised = false;
+            }
         }
+
+        context.CreateError(
+            id: "Sch_AttributeUnionFailedEx",
+            description: SR.Format(ValidationResources.Sch_AttributeUnionFailedEx, current.Property.QName, current.Value),
+            errorType: ValidationErrorType.Schema);
     }
 }

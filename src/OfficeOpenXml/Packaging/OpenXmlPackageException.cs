@@ -1,10 +1,9 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System;
 using System.Runtime.Serialization;
 
-namespace DocumentFormat.OpenXml.Packaging
+namespace OfficeOpenXml.Packaging
 {
     /// <summary>
     /// Represents an Open XML package exception class for errors.
@@ -34,7 +33,7 @@ namespace DocumentFormat.OpenXml.Packaging
         /// </summary>
         /// <param name="info">The serialized object data about the exception being thrown.</param>
         /// <param name="context">The contextual information about the source or destination.</param>
-        private OpenXmlPackageException(SerializationInfo info, StreamingContext context)
+        OpenXmlPackageException(SerializationInfo info, StreamingContext context)
             : base(info, context)
         {
         }

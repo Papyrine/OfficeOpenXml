@@ -1,12 +1,10 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System.IO;
 using System.IO.Packaging;
 using System.Xml.Linq;
-using DocumentFormat.OpenXml.Builder;
 
-namespace DocumentFormat.OpenXml.Packaging;
+namespace OfficeOpenXml.Packaging;
 
 /// <summary>
 /// Defines WordprocessingDocument - an OpenXmlPackage represents a Word document.

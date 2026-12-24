@@ -3,17 +3,12 @@
 
 #nullable enable
 
-using System;
-using System.IO;
 using System.IO.Packaging;
-using System.Linq;
-using DocumentFormat.OpenXml.Builder;
-using DocumentFormat.OpenXml.Framework;
-using DocumentFormat.OpenXml.Packaging;
 using NSubstitute;
-using static DocumentFormat.OpenXml.Tests.TestAssets;
+using OfficeOpenXml.Packaging;
+using static OfficeOpenXml.Tests.TestAssets;
 
-namespace DocumentFormat.OpenXml.Features.Tests;
+namespace OfficeOpenXml.Features.Tests;
 
 public class StreamPackageFeatureTests
 {
@@ -76,10 +71,10 @@ public class StreamPackageFeatureTests
         // Act/Assert
         await Assert.That(package.Stream.CanWrite).IsEqualTo(canSave);
         await Assert.That(asPackage.FileOpenAccess).IsEqualTo(access);
-        await Assert.That(asFeature.Capabilities.HasFlagFast(PackageCapabilities.Save)).IsEqualTo(canSaveExpected);
-        await Assert.That(asFeature.Capabilities.HasFlagFast(PackageCapabilities.Cached)).IsTrue();
-        await Assert.That(asFeature.Capabilities.HasFlagFast(PackageCapabilities.Reload)).IsTrue();
-        await Assert.That(asFeature.Capabilities.HasFlagFast(PackageCapabilities.LargePartStreams)).IsEqualTo(largeParts);
+        await Assert.That(asFeature.Capabilities.HasFlag(PackageCapabilities.Save)).IsEqualTo(canSaveExpected);
+        await Assert.That(asFeature.Capabilities.HasFlag(PackageCapabilities.Cached)).IsTrue();
+        await Assert.That(asFeature.Capabilities.HasFlag(PackageCapabilities.Reload)).IsTrue();
+        await Assert.That(asFeature.Capabilities.HasFlag(PackageCapabilities.LargePartStreams)).IsEqualTo(largeParts);
     }
 
     [Test]
@@ -246,6 +241,26 @@ public class StreamPackageFeatureTests
     }
 
     [Test]
+    public async Task PartsMissingFromNewStreamAreRemoved()
+    {
+        // Arrange
+        using var stream = CreateSimplePackage();
+        using var streamFeature = new StreamPackageFeature(stream, PackageOpenMode.Read);
+        var feature = (IPackageFeature)streamFeature;
+        await Assert.That(feature.Package.GetParts().Count()).IsGreaterThan(1);
+
+        var emptyStream = new MemoryStream();
+        Package.Open(emptyStream, FileMode.CreateNew).Close();
+
+        // Act
+        streamFeature.Stream = emptyStream;
+
+        // Assert
+        await Assert.That(feature.Package.GetParts()).IsEmpty();
+        await Assert.That(feature.Package.PartExists(Part1.Uri)).IsFalse();
+    }
+
+    [Test]
     public async Task PackagePartReloadingWhenPacakgeIsCreated()
     {
         // Arrange
@@ -392,7 +407,7 @@ public class StreamPackageFeatureTests
         await Assert.That(stream.IsDisposed).IsEqualTo(isOwned);
     }
 
-    private sealed class DisposingWatcherInvalidStream : DelegatingStream
+    sealed class DisposingWatcherInvalidStream : DelegatingStream
     {
         public DisposingWatcherInvalidStream(byte[] bytes)
             : base(new MemoryStream(bytes))
@@ -419,20 +434,20 @@ public class StreamPackageFeatureTests
         }
     }
 
-    private static readonly PartInfo Part1 = new(new("/part1", UriKind.Relative), "type1/content");
-    private static readonly PartInfo Part2 = new(new("/part2", UriKind.Relative), "type2/content");
-    private static readonly PartInfo PartRels = new(new("/_rels/.rels", UriKind.Relative), "application/vnd.openxmlformats-package.relationships+xml");
-    private static readonly PartInfo Part1Rels = new(new("/_rels/part1.rels", UriKind.Relative), "application/vnd.openxmlformats-package.relationships+xml");
+    static readonly PartInfo Part1 = new(new("/part1", UriKind.Relative), "type1/content");
+    static readonly PartInfo Part2 = new(new("/part2", UriKind.Relative), "type2/content");
+    static readonly PartInfo PartRels = new(new("/_rels/.rels", UriKind.Relative), "application/vnd.openxmlformats-package.relationships+xml");
+    static readonly PartInfo Part1Rels = new(new("/_rels/part1.rels", UriKind.Relative), "application/vnd.openxmlformats-package.relationships+xml");
 
-    private static readonly RelationshipInfo Relationship1 = new(new("/relationship1", UriKind.Relative), TargetMode.Internal, "relationship1", "id1");
-    private static readonly RelationshipInfo Relationship2 = new(new("/relationship2", UriKind.Relative), TargetMode.Internal, "relationship2", "id2");
-    private static readonly RelationshipInfo Part1Relationship1 = new(new("/part1Relationship1", UriKind.Relative), TargetMode.Internal, "p1relationship2", "p1id2");
+    static readonly RelationshipInfo Relationship1 = new(new("/relationship1", UriKind.Relative), TargetMode.Internal, "relationship1", "id1");
+    static readonly RelationshipInfo Relationship2 = new(new("/relationship2", UriKind.Relative), TargetMode.Internal, "relationship2", "id2");
+    static readonly RelationshipInfo Part1Relationship1 = new(new("/part1Relationship1", UriKind.Relative), TargetMode.Internal, "p1relationship2", "p1id2");
 
-    private record PartInfo(Uri Uri, string ContentType);
+    record PartInfo(Uri Uri, string ContentType);
 
-    private record RelationshipInfo(Uri TargetUri, TargetMode Mode, string Relationship, string Id);
+    record RelationshipInfo(Uri TargetUri, TargetMode Mode, string Relationship, string Id);
 
-    private static Stream CreateSimplePackage()
+    static Stream CreateSimplePackage()
     {
         var stream = new MemoryStream();
         var package = Package.Open(stream, FileMode.CreateNew);

@@ -1,10 +1,9 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System;
 using System.IO.Packaging;
 
-namespace DocumentFormat.OpenXml.Packaging
+namespace OfficeOpenXml.Packaging
 {
     /// <summary>
     /// Defines a reference relationship. A reference relationship can be internal or external.
@@ -17,10 +16,7 @@ namespace DocumentFormat.OpenXml.Packaging
         /// <param name="packageRelationship">The source PackageRelationship.</param>
         internal protected ReferenceRelationship(PackageRelationship packageRelationship)
         {
-            if (packageRelationship is null)
-            {
-                throw new ArgumentNullException(nameof(packageRelationship));
-            }
+            ArgumentNullException.ThrowIfNull(packageRelationship);
 
             RelationshipType = packageRelationship.RelationshipType;
             Uri = packageRelationship.TargetUri;

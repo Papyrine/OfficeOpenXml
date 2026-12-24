@@ -1,0 +1,52 @@
+﻿Office2007: <c:majorUnit val="10000.001" />
+  Valid
+Office2007: <c:majorUnit val="102300" />
+  Valid
+Office2007: <c:majorUnit val="1.7976931348623157E+308" />
+  Valid
+Office2007: <c:majorUnit val="5E-324" />
+  Valid
+Office2007: <c:majorUnit val="INF" />
+  Valid
+Office2007: <c:majorUnit val="abc" />
+  Schema Sch_AttributeValueDataTypeDetailed
+    The attribute 'val' has invalid value 'abc'. The string 'abc' is not a valid 'Double' value.
+    Node: /c:majorUnit[1]
+Office2007: <c:majorUnit val="0" />
+  Schema Sch_AttributeValueDataTypeDetailed
+     The MinExclusive constraint failed. The value must be greater than 0.
+    Node: /c:majorUnit[1]
+Office2007: <c:majorUnit val="-5E-324" />
+  Schema Sch_AttributeValueDataTypeDetailed
+     The MinExclusive constraint failed. The value must be greater than 0.
+    Node: /c:majorUnit[1]
+Office2007: <c:majorUnit val="-INF" />
+  Schema Sch_AttributeValueDataTypeDetailed
+     The MinExclusive constraint failed. The value must be greater than 0.
+    Node: /c:majorUnit[1]
+Office2007: <c:majorUnit val="NaN" />
+  Schema Sch_AttributeValueDataTypeDetailed
+     The MinExclusive constraint failed. The value must be greater than 0.
+    Node: /c:majorUnit[1]
+Office2007: <c:logBase val="2" />
+  Valid
+Office2007: <c:logBase val="200" />
+  Valid
+Office2007: <c:logBase val="1000" />
+  Valid
+Office2007: <c:logBase val="abc" />
+  Schema Sch_AttributeValueDataTypeDetailed
+    The attribute 'val' has invalid value 'abc'. The string 'abc' is not a valid 'Double' value.
+    Node: /c:logBase[1]
+Office2007: <c:logBase val="-1" />
+  Schema Sch_AttributeValueDataTypeDetailed
+     The MinInclusive constraint failed. The value must be greater than or equal to 2.
+    Node: /c:logBase[1]
+Office2007: <c:logBase val="1.9" />
+  Schema Sch_AttributeValueDataTypeDetailed
+     The MinInclusive constraint failed. The value must be greater than or equal to 2.
+    Node: /c:logBase[1]
+Office2007: <c:logBase val="1000.1" />
+  Schema Sch_AttributeValueDataTypeDetailed
+     The MaxInclusive constraint failed. The value must be less than or equal to 1000.
+    Node: /c:logBase[1]

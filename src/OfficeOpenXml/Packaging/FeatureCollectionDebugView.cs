@@ -1,19 +1,12 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System;
-using System.Collections.Generic;
-using System.Diagnostics;
 using System.Diagnostics.CodeAnalysis;
-using System.Linq;
-using System.Reflection;
-using DocumentFormat.OpenXml.Features;
-
-namespace DocumentFormat.OpenXml.Packaging;
+using OfficeOpenXml.Features;
 
 internal sealed class FeatureCollectionDebugView
 {
-    private readonly IFeatureCollection _features;
+    readonly IFeatureCollection _features;
 
     public FeatureCollectionDebugView(IFeatureCollection features) => _features = features;
 
@@ -39,7 +32,7 @@ internal sealed class FeatureCollectionDebugView
         public object Value { get; }
     }
 
-    private sealed class FeatureItemDebugView
+    sealed class FeatureItemDebugView
     {
         [DebuggerDisplay("{Value}", Name = "{Name,nq}", Type = "{Type.ToString(),nq}")]
         internal readonly struct Member
@@ -59,13 +52,13 @@ internal sealed class FeatureCollectionDebugView
         }
 
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private readonly object _target;
+        readonly object _target;
 
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private readonly Type _type;
+        readonly Type _type;
 
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private Member[]? _memberList;
+        Member[]? _memberList;
 
         [DebuggerBrowsable(DebuggerBrowsableState.RootHidden)]
         internal Member[] Items => _memberList ??= BuildMemberList().ToArray();
@@ -76,10 +69,8 @@ internal sealed class FeatureCollectionDebugView
             _type = view.Type;
         }
 
-#if NET
         [UnconditionalSuppressMessage("ReflectionAnalysis", "IL2080", Justification = "This is only required for debug views")]
-#endif
-        private List<Member> BuildMemberList()
+        List<Member> BuildMemberList()
         {
             var list = new List<Member>();
 

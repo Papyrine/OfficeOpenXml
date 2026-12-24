@@ -1,10 +1,10 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using DocumentFormat.OpenXml.Spreadsheet;
-using DocumentFormat.OpenXml.Validation;
+using OfficeOpenXml.Spreadsheet;
+using OfficeOpenXml.Validation;
 
-namespace DocumentFormat.OpenXml.Tests
+namespace OfficeOpenXml.Tests
 {
     public class CellTests
     {
@@ -60,7 +60,7 @@ namespace DocumentFormat.OpenXml.Tests
             }
         }
 
-        private static CellValues GetCellValue(Value value) => value switch
+        static CellValues GetCellValue(Value value) => value switch
         {
             Value.Number => CellValues.Number,
             Value.Boolean => CellValues.Boolean,

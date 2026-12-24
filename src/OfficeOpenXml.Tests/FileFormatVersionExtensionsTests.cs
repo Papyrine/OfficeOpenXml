@@ -1,14 +1,10 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using DocumentFormat.OpenXml.Framework.Metadata;
-using DocumentFormat.OpenXml.Packaging;
 using NSubstitute;
+using OfficeOpenXml.Packaging;
 
-namespace DocumentFormat.OpenXml.Tests
+namespace OfficeOpenXml.Tests
 {
     public class FileFormatVersionExtensionsTests
     {
@@ -45,6 +41,22 @@ namespace DocumentFormat.OpenXml.Tests
         [Arguments(FileFormatVersions.Office2007 | FileFormatVersions.Office2010 | FileFormatVersions.Office2013 | FileFormatVersions.Office2016 | FileFormatVersions.Office2019 | FileFormatVersions.Office2021 | FileFormatVersions.Microsoft365, true)]
         [Test]
         public async Task CheckAll(FileFormatVersions version, bool expected) => await Assert.That(version.All()).IsEqualTo(expected);
+
+        [Test]
+        public async Task AndLater()
+        {
+            var versions = Enum.GetValues(typeof(FileFormatVersions))
+                .Cast<FileFormatVersions>()
+                .Where(_ => _ != FileFormatVersions.None)
+                .OrderBy(_ => _)
+                .ToList();
+
+            await Assert.That(versions).Count().IsEqualTo(7);
+            for (var i = 0; i < versions.Count; i++)
+            {
+                await Assert.That(versions[i].AndLater()).IsEqualTo(versions.Skip(i).Aggregate((all, version) => all | version));
+            }
+        }
 
         [Arguments(FileFormatVersions.None)]
         [Arguments(FileFormatVersions.Office2007 | FileFormatVersions.Office2010)]
@@ -163,12 +175,12 @@ namespace DocumentFormat.OpenXml.Tests
                 .Cast<FileFormatVersions>()
                 .Where(_ => _ != FileFormatVersions.None);
 
-        private class OfficeNonElement : MockedOpenXmlElement
+        class OfficeNonElement : MockedOpenXmlElement
         {
             internal override void ConfigureMetadata(ElementMetadata.Builder builder) => builder.Availability = FileFormatVersions.None;
         }
 
-        private class Office2007Element : MockedOpenXmlElement
+        class Office2007Element : MockedOpenXmlElement
         {
             internal override void ConfigureMetadata(ElementMetadata.Builder builder) => builder.Availability = FileFormatVersions.Office2007;
         }

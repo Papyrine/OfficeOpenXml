@@ -1,16 +1,12 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System;
-using System.Collections.Generic;
 using System.Collections.ObjectModel;
-using System.Diagnostics;
 using System.Diagnostics.CodeAnalysis;
-using System.Linq;
 using System.Xml;
-using DocumentFormat.OpenXml.Features;
+using OfficeOpenXml.Features;
 
-namespace DocumentFormat.OpenXml.Packaging
+namespace OfficeOpenXml.Packaging
 {
     /// <summary>
     /// Defines the base class for OpenXmlPackage and OpenXmlPart.
@@ -57,10 +53,7 @@ namespace DocumentFormat.OpenXml.Packaging
         {
             ThrowIfObjectDisposed();
 
-            if (referenceRelationship is null)
-            {
-                throw new ArgumentNullException(nameof(referenceRelationship));
-            }
+            ArgumentNullException.ThrowIfNull(referenceRelationship);
 
             if (referenceRelationship.Id is null || referenceRelationship.Container != this)
             {
@@ -87,10 +80,7 @@ namespace DocumentFormat.OpenXml.Packaging
         {
             ThrowIfObjectDisposed();
 
-            if (id is null)
-            {
-                throw new ArgumentNullException(nameof(id));
-            }
+            ArgumentNullException.ThrowIfNull(id);
 
             if (Features.GetRequired<IReferenceRelationshipsFeature>().Remove(id))
             {
@@ -111,10 +101,7 @@ namespace DocumentFormat.OpenXml.Packaging
         {
             ThrowIfObjectDisposed();
 
-            if (id is null)
-            {
-                throw new ArgumentNullException(nameof(id));
-            }
+            ArgumentNullException.ThrowIfNull(id);
 
             if (Features.GetRequired<IReferenceRelationshipsFeature>().TryGetRelationship(id, out var existing))
             {
@@ -153,15 +140,8 @@ namespace DocumentFormat.OpenXml.Packaging
         {
             ThrowIfObjectDisposed();
 
-            if (relationshipType is null)
-            {
-                throw new ArgumentNullException(nameof(relationshipType));
-            }
-
-            if (externalUri is null)
-            {
-                throw new ArgumentNullException(nameof(externalUri));
-            }
+            ArgumentNullException.ThrowIfNull(relationshipType);
+            ArgumentNullException.ThrowIfNull(externalUri);
 
             if (relationshipType == HyperlinkRelationship.RelationshipTypeConst)
             {
@@ -185,20 +165,9 @@ namespace DocumentFormat.OpenXml.Packaging
         {
             ThrowIfObjectDisposed();
 
-            if (relationshipType is null)
-            {
-                throw new ArgumentNullException(nameof(relationshipType));
-            }
-
-            if (externalUri is null)
-            {
-                throw new ArgumentNullException(nameof(externalUri));
-            }
-
-            if (id is null)
-            {
-                throw new ArgumentNullException(nameof(id));
-            }
+            ArgumentNullException.ThrowIfNull(relationshipType);
+            ArgumentNullException.ThrowIfNull(externalUri);
+            ArgumentNullException.ThrowIfNull(id);
 
             if (relationshipType == HyperlinkRelationship.RelationshipTypeConst)
             {
@@ -218,10 +187,7 @@ namespace DocumentFormat.OpenXml.Packaging
         {
             ThrowIfObjectDisposed();
 
-            if (externalRelationship is null)
-            {
-                throw new ArgumentNullException(nameof(externalRelationship));
-            }
+            ArgumentNullException.ThrowIfNull(externalRelationship);
 
             if (externalRelationship.Id is null || externalRelationship.Container != this)
             {
@@ -244,10 +210,7 @@ namespace DocumentFormat.OpenXml.Packaging
         /// <exception cref="KeyNotFoundException">Thrown when there is no ExternalRelationship with the specified relationship ID.</exception>
         public void DeleteExternalRelationship(string id)
         {
-            if (id is null)
-            {
-                throw new ArgumentNullException(nameof(id));
-            }
+            ArgumentNullException.ThrowIfNull(id);
 
             if (Features.GetRequired<IReferenceRelationshipsFeature>().Remove(id))
             {
@@ -267,13 +230,10 @@ namespace DocumentFormat.OpenXml.Packaging
         public ExternalRelationship GetExternalRelationship(string id)
             => GetRelationship<ExternalRelationship>(id, ExceptionMessages.NoSpecifiedExternalRelationship);
 
-        private T GetRelationship<T>(string? id, string errorMessage)
+        T GetRelationship<T>(string? id, string errorMessage)
             where T : ReferenceRelationship
         {
-            if (id is null)
-            {
-                throw new ArgumentNullException(nameof(id));
-            }
+            ArgumentNullException.ThrowIfNull(id);
 
             if (Features.GetRequired<IReferenceRelationshipsFeature>().TryGetRelationship(id, out var existing))
             {
@@ -313,10 +273,7 @@ namespace DocumentFormat.OpenXml.Packaging
         {
             ThrowIfObjectDisposed();
 
-            if (hyperlinkUri is null)
-            {
-                throw new ArgumentNullException(nameof(hyperlinkUri));
-            }
+            ArgumentNullException.ThrowIfNull(hyperlinkUri);
 
             return Features.GetRequired<IReferenceRelationshipsFeature>().CreateHyperLink(hyperlinkUri, isExternal);
         }
@@ -333,15 +290,8 @@ namespace DocumentFormat.OpenXml.Packaging
         {
             ThrowIfObjectDisposed();
 
-            if (hyperlinkUri is null)
-            {
-                throw new ArgumentNullException(nameof(hyperlinkUri));
-            }
-
-            if (id is null)
-            {
-                throw new ArgumentNullException(nameof(id));
-            }
+            ArgumentNullException.ThrowIfNull(hyperlinkUri);
+            ArgumentNullException.ThrowIfNull(id);
 
             return Features.GetRequired<IReferenceRelationshipsFeature>().CreateHyperLink(hyperlinkUri, isExternal, id);
         }
@@ -374,10 +324,7 @@ namespace DocumentFormat.OpenXml.Packaging
         {
             ThrowIfObjectDisposed();
 
-            if (mediaDataPart is null)
-            {
-                throw new ArgumentNullException(nameof(mediaDataPart));
-            }
+            ArgumentNullException.ThrowIfNull(mediaDataPart);
 
             if (mediaDataPart.OpenXmlPackage != InternalOpenXmlPackage)
             {
@@ -401,15 +348,8 @@ namespace DocumentFormat.OpenXml.Packaging
         {
             ThrowIfObjectDisposed();
 
-            if (mediaDataPart is null)
-            {
-                throw new ArgumentNullException(nameof(mediaDataPart));
-            }
-
-            if (id is null)
-            {
-                throw new ArgumentNullException(nameof(id));
-            }
+            ArgumentNullException.ThrowIfNull(mediaDataPart);
+            ArgumentNullException.ThrowIfNull(id);
 
             if (mediaDataPart.OpenXmlPackage != InternalOpenXmlPackage)
             {
@@ -419,7 +359,7 @@ namespace DocumentFormat.OpenXml.Packaging
             return AddDataPartReferenceRelationshipInternal<T>(mediaDataPart, id);
         }
 
-        private T AddDataPartReferenceRelationshipInternal<T>(MediaDataPart mediaDataPart, string? id = null)
+        T AddDataPartReferenceRelationshipInternal<T>(MediaDataPart mediaDataPart, string? id = null)
             where T : DataPartReferenceRelationship
         {
             var relationshipType = DataPartReferenceRelationship.GetRelationshipType<T>();
@@ -434,10 +374,7 @@ namespace DocumentFormat.OpenXml.Packaging
         /// <exception cref="ArgumentNullException">Thrown when <paramref name="dataPartReferenceRelationship"/> is null reference.</exception>
         internal DataPartReferenceRelationship AddDataPartReferenceRelationship(DataPartReferenceRelationship dataPartReferenceRelationship)
         {
-            if (dataPartReferenceRelationship is null)
-            {
-                throw new ArgumentNullException(nameof(dataPartReferenceRelationship));
-            }
+            ArgumentNullException.ThrowIfNull(dataPartReferenceRelationship);
 
             var dataPart = dataPartReferenceRelationship.DataPart;
 
@@ -475,10 +412,7 @@ namespace DocumentFormat.OpenXml.Packaging
         {
             ThrowIfObjectDisposed();
 
-            if (id is null)
-            {
-                throw new ArgumentNullException(nameof(id));
-            }
+            ArgumentNullException.ThrowIfNull(id);
 
             if (ChildrenRelationshipParts.TryGetPart(id, out var part))
             {
@@ -501,10 +435,7 @@ namespace DocumentFormat.OpenXml.Packaging
         {
             ThrowIfObjectDisposed();
 
-            if (id is null)
-            {
-                throw new ArgumentNullException(nameof(id));
-            }
+            ArgumentNullException.ThrowIfNull(id);
 
             return ChildrenRelationshipParts.TryGetPart(id, out part);
         }
@@ -520,10 +451,7 @@ namespace DocumentFormat.OpenXml.Packaging
         {
             ThrowIfObjectDisposed();
 
-            if (part is null)
-            {
-                throw new ArgumentNullException(nameof(part));
-            }
+            ArgumentNullException.ThrowIfNull(part);
 
             if (ChildrenRelationshipParts.Contains(part))
             {
@@ -552,15 +480,8 @@ namespace DocumentFormat.OpenXml.Packaging
         {
             ThrowIfObjectDisposed();
 
-            if (part is null)
-            {
-                throw new ArgumentNullException(nameof(part));
-            }
-
-            if (newRelationshipId is null)
-            {
-                throw new ArgumentNullException(nameof(newRelationshipId));
-            }
+            ArgumentNullException.ThrowIfNull(part);
+            ArgumentNullException.ThrowIfNull(newRelationshipId);
 
             if (newRelationshipId.Length == 0)
             {
@@ -631,10 +552,7 @@ namespace DocumentFormat.OpenXml.Packaging
         public virtual T AddPart<T>(T part, string id)
             where T : OpenXmlPart
         {
-            if (id is null)
-            {
-                throw new ArgumentNullException(nameof(id));
-            }
+            ArgumentNullException.ThrowIfNull(id);
 
             return (T)AddPartFrom(part, id);
         }
@@ -650,10 +568,7 @@ namespace DocumentFormat.OpenXml.Packaging
         /// <exception cref="InvalidOperationException">Thrown when the <paramref name="targetPart"/> and this part are not in the same OpenXmlPackage.</exception>
         public string CreateRelationshipToPart(OpenXmlPart targetPart)
         {
-            if (targetPart is null)
-            {
-                throw new ArgumentNullException(nameof(targetPart));
-            }
+            ArgumentNullException.ThrowIfNull(targetPart);
 
             if (!IsInSamePackage(targetPart))
             {
@@ -678,15 +593,8 @@ namespace DocumentFormat.OpenXml.Packaging
         /// <exception cref="InvalidOperationException">Thrown when the <paramref name="targetPart"/> and this part are not in the same OpenXmlPackage.</exception>
         public string CreateRelationshipToPart(OpenXmlPart targetPart, string id)
         {
-            if (targetPart is null)
-            {
-                throw new ArgumentNullException(nameof(targetPart));
-            }
-
-            if (id is null)
-            {
-                throw new ArgumentNullException(nameof(id));
-            }
+            ArgumentNullException.ThrowIfNull(targetPart);
+            ArgumentNullException.ThrowIfNull(id);
 
             if (!IsInSamePackage(targetPart))
             {
@@ -734,10 +642,7 @@ namespace DocumentFormat.OpenXml.Packaging
         public virtual T AddNewPart<T>(string contentType, string? id = null)
             where T : OpenXmlPart
         {
-            if (contentType is null)
-            {
-                throw new ArgumentNullException(nameof(contentType));
-            }
+            ArgumentNullException.ThrowIfNull(contentType);
 
             return AddNewPartInternal<T>(contentType, id);
         }
@@ -763,20 +668,9 @@ namespace DocumentFormat.OpenXml.Packaging
         {
             ThrowIfObjectDisposed();
 
-            if (relationshipType is null)
-            {
-                throw new ArgumentNullException(nameof(relationshipType));
-            }
-
-            if (contentType is null)
-            {
-                throw new ArgumentNullException(nameof(contentType));
-            }
-
-            if (targetExt is null)
-            {
-                throw new ArgumentNullException(nameof(targetExt));
-            }
+            ArgumentNullException.ThrowIfNull(relationshipType);
+            ArgumentNullException.ThrowIfNull(contentType);
+            ArgumentNullException.ThrowIfNull(targetExt);
 
             var child = new ExtendedPart(relationshipType);
 
@@ -797,10 +691,7 @@ namespace DocumentFormat.OpenXml.Packaging
         {
             ThrowIfObjectDisposed();
 
-            if (id is null)
-            {
-                throw new ArgumentNullException(nameof(id));
-            }
+            ArgumentNullException.ThrowIfNull(id);
 
             return DeletePartCore(id);
         }
@@ -845,10 +736,7 @@ namespace DocumentFormat.OpenXml.Packaging
         {
             ThrowIfObjectDisposed();
 
-            if (partsToBeDeleted is null)
-            {
-                throw new ArgumentNullException(nameof(partsToBeDeleted));
-            }
+            ArgumentNullException.ThrowIfNull(partsToBeDeleted);
 
             var relationshipIds = new List<string>();
 
@@ -1061,10 +949,7 @@ namespace DocumentFormat.OpenXml.Packaging
         {
             ThrowIfObjectDisposed();
 
-            if (contentType is null)
-            {
-                throw new ArgumentNullException(nameof(contentType));
-            }
+            ArgumentNullException.ThrowIfNull(contentType);
 
             if (contentType.Length == 0)
             {
@@ -1113,10 +998,7 @@ namespace DocumentFormat.OpenXml.Packaging
         {
             ThrowIfObjectDisposed();
 
-            if (subPart is null)
-            {
-                throw new ArgumentNullException(nameof(subPart));
-            }
+            ArgumentNullException.ThrowIfNull(subPart);
 
             if (subPart.OpenXmlPackage == InternalOpenXmlPackage)
             {
@@ -1182,10 +1064,7 @@ namespace DocumentFormat.OpenXml.Packaging
         /// <returns>The part added to the parent. Different with the passed in part.</returns>
         internal OpenXmlPart SetSubPart(OpenXmlPart part, string? rId)
         {
-            if (part is null)
-            {
-                throw new ArgumentNullException(nameof(part));
-            }
+            ArgumentNullException.ThrowIfNull(part);
 
             // only one part has the same relationshipType allowed
             // delete the old one
@@ -1208,10 +1087,7 @@ namespace DocumentFormat.OpenXml.Packaging
         /// <returns>The part added to the parent. Different with the passed in part.</returns>
         internal OpenXmlPart AddSubPart(OpenXmlPart part, string? rId)
         {
-            if (part is null)
-            {
-                throw new ArgumentNullException(nameof(part));
-            }
+            ArgumentNullException.ThrowIfNull(part);
 
             // check if part is shared
             if (part.OpenXmlPackage == InternalOpenXmlPackage)
@@ -1241,16 +1117,13 @@ namespace DocumentFormat.OpenXml.Packaging
         // Add part which is from other package to this package
         // All child parts will also be added
         // partDictionary used to map new part from the source part and to detect cycle reference in source part
-        private OpenXmlPart AddSubPartFromOtherPackage(OpenXmlPart part, IDictionary<OpenXmlPart, OpenXmlPart> partDictionary,
+        OpenXmlPart AddSubPartFromOtherPackage(OpenXmlPart part, IDictionary<OpenXmlPart, OpenXmlPart> partDictionary,
                                                        Dictionary<DataPart, DataPart?> dataPartsDictionary,
                                                        bool keepIdAndUri, string? rId)
         {
             if (keepIdAndUri)
             {
-                if (rId is null)
-                {
-                    throw new ArgumentNullException(nameof(rId));
-                }
+                ArgumentNullException.ThrowIfNull(rId);
             }
 
             if (partDictionary.TryGetValue(part, out var child))
@@ -1333,12 +1206,10 @@ namespace DocumentFormat.OpenXml.Packaging
             }
         }
 
-        // Updates of existing dictionary keys during enumeration are only allowed after net 5.0.
-        // Before that we need a temporary dictionary to store the updated values for the keys.
-#if NET
-        private void UpdateDataParts(Dictionary<DataPart, DataPart?> dataPartsDictionary)
+        void UpdateDataParts(Dictionary<DataPart, DataPart?> dataPartsDictionary)
         {
-            foreach (var (key, value) in dataPartsDictionary)
+            // A copy, because .NET Framework can't set items while enumerating
+            foreach (var (key, value) in dataPartsDictionary.ToList())
             {
                 if (value is null)
                 {
@@ -1355,35 +1226,6 @@ namespace DocumentFormat.OpenXml.Packaging
                 }
             }
         }
-#else
-        private void UpdateDataParts(Dictionary<DataPart, DataPart?> dataPartsDictionary)
-        {
-            var updatedParts = new Dictionary<DataPart, DataPart>();
-            foreach (var item in dataPartsDictionary)
-            {
-                var key = item.Key;
-                var value = item.Value;
-                if (value is null)
-                {
-                    var newDataPart = new MediaDataPart(InternalOpenXmlPackage, key.ContentType, key.Uri);
-
-                    // copy the stream
-                    using (var stream = key.GetStream())
-                    {
-                        newDataPart.FeedData(stream);
-                    }
-
-                    InternalOpenXmlPackage.AddDataPartToList(newDataPart);
-                    updatedParts.Add(key, newDataPart);
-                }
-            }
-
-            foreach (var updatedItem in updatedParts)
-            {
-                dataPartsDictionary[updatedItem.Key] = updatedItem.Value;
-            }
-        }
-#endif
 
         /// <summary>
         /// Deletes the specified part in the package root layer.
@@ -1483,12 +1325,24 @@ namespace DocumentFormat.OpenXml.Packaging
         {
             ThrowIfObjectDisposed();
 
+            DeletePartsRecursivelyOfTypeBase<T>(new());
+        }
+
+        void DeletePartsRecursivelyOfTypeBase<T>(HashSet<OpenXmlPartContainer> visited)
+            where T : OpenXmlPart
+        {
+            // Parts can refer to each other, as slide masters and layouts do
+            if (!visited.Add(this))
+            {
+                return;
+            }
+
             DeletePartsOfType<T>();
 
             // remove recursively
             foreach (var child in ChildrenRelationshipParts.Parts)
             {
-                child.DeletePartsRecursivelyOfTypeBase<T>();
+                child.DeletePartsRecursivelyOfTypeBase<T>(visited);
             }
         }
 
@@ -1547,10 +1401,7 @@ namespace DocumentFormat.OpenXml.Packaging
         {
             ThrowIfObjectDisposed();
 
-            if (relationshipType is null)
-            {
-                throw new ArgumentNullException(nameof(relationshipType));
-            }
+            ArgumentNullException.ThrowIfNull(relationshipType);
 
             // there should be only one part of this type
             foreach (var part in ChildrenRelationshipParts.Parts)
@@ -1584,10 +1435,7 @@ namespace DocumentFormat.OpenXml.Packaging
         {
             ThrowIfObjectDisposed();
 
-            if (part is null)
-            {
-                throw new ArgumentNullException(nameof(part));
-            }
+            ArgumentNullException.ThrowIfNull(part);
 
             if (part.OpenXmlPackage != InternalOpenXmlPackage)
             {
@@ -1630,7 +1478,7 @@ namespace DocumentFormat.OpenXml.Packaging
         #endregion
 
         // Checks if the target part is in the same OpenXmlPackage as this part.
-        private bool IsInSamePackage(OpenXmlPart targetPart) => InternalOpenXmlPackage is not null &&
+        bool IsInSamePackage(OpenXmlPart targetPart) => InternalOpenXmlPackage is not null &&
                 targetPart.OpenXmlPackage is not null &&
                 targetPart.OpenXmlPackage == InternalOpenXmlPackage;
 

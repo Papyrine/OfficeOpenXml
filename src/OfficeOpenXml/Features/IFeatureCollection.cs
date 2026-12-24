@@ -3,10 +3,7 @@
 
 #pragma warning disable CA1716 // Identifiers should not match keywords
 
-using System;
-using System.Collections.Generic;
-
-namespace DocumentFormat.OpenXml.Features;
+namespace OfficeOpenXml.Features;
 
 /// <summary>
 /// Represents a collection of features.

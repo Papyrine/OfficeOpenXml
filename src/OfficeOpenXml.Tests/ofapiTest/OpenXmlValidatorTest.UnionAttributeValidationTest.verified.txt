@@ -1,0 +1,22 @@
+﻿Office2007: <w:color w:val="auto" />
+  Valid
+Office2007: <w:color w:val="123456" />
+  Valid
+Office2007: <w:color w:val="FF12AB" />
+  Valid
+Office2007: <w:color w:val="" />
+  Schema Sch_AttributeUnionFailedEx
+    The 'http://schemas.openxmlformats.org/wordprocessingml/2006/main:val' attribute is invalid - The value '' is not valid according to any of the memberTypes of the union.
+    Node: /w:color[1]
+Office2007: <w:color w:val="auto1" />
+  Schema Sch_AttributeUnionFailedEx
+    The 'http://schemas.openxmlformats.org/wordprocessingml/2006/main:val' attribute is invalid - The value 'auto1' is not valid according to any of the memberTypes of the union.
+    Node: /w:color[1]
+Office2007: <w:color w:val="1234567" />
+  Schema Sch_AttributeUnionFailedEx
+    The 'http://schemas.openxmlformats.org/wordprocessingml/2006/main:val' attribute is invalid - The value '1234567' is not valid according to any of the memberTypes of the union.
+    Node: /w:color[1]
+Office2007: <w:color w:val="1234" />
+  Schema Sch_AttributeUnionFailedEx
+    The 'http://schemas.openxmlformats.org/wordprocessingml/2006/main:val' attribute is invalid - The value '1234' is not valid according to any of the memberTypes of the union.
+    Node: /w:color[1]

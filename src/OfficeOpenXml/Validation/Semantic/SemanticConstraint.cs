@@ -1,277 +1,270 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System;
-using System.Collections.Generic;
-using System.Diagnostics;
 using System.Globalization;
-using System.Linq;
-using DocumentFormat.OpenXml.Features;
-using DocumentFormat.OpenXml.Framework;
-using DocumentFormat.OpenXml.Framework.Metadata;
-using DocumentFormat.OpenXml.Packaging;
+using OfficeOpenXml;
+using OfficeOpenXml.Features;
+using OfficeOpenXml.Packaging;
+using OfficeOpenXml.Validation;
 
-namespace DocumentFormat.OpenXml.Validation.Semantic
+/// <summary>
+/// Base class for each semantic constraint category.
+/// </summary>
+internal abstract class SemanticConstraint : IValidator
 {
-    /// <summary>
-    /// Base class for each semantic constraint category.
-    /// </summary>
-    internal abstract class SemanticConstraint : IValidator
+    public SemanticConstraint(SemanticValidationLevel level) => SemanticValidationLevel = level;
+
+    public SemanticValidationLevel SemanticValidationLevel { get; }
+
+    public virtual SemanticValidationLevel StateScope => SemanticValidationLevel;
+
+    public ApplicationType Application { get; set; } = ApplicationType.All;
+
+    public FileFormatVersions Version { get; set; } = FileFormatVersions.Office2007;
+
+    protected static bool TryFindAttribute(OpenXmlElement element, OpenXmlQualifiedName attribute, out AttributeCollection.AttributeEntry result)
     {
-        public SemanticConstraint(SemanticValidationLevel level) => SemanticValidationLevel = level;
+        result = default;
 
-        public SemanticValidationLevel SemanticValidationLevel { get; }
-
-        public virtual SemanticValidationLevel StateScope => SemanticValidationLevel;
-
-        public ApplicationType Application { get; set; } = ApplicationType.All;
-
-        public FileFormatVersions Version { get; set; } = FileFormatVersions.Office2007;
-
-        protected static bool TryFindAttribute(OpenXmlElement element, OpenXmlQualifiedName attribute, out AttributeCollection.AttributeEntry result)
+        foreach (var entry in element.ParsedState.Attributes)
         {
-            result = default;
-
-            foreach (var entry in element.ParsedState.Attributes)
+            // Some schematron expressions don't have the right namespace, so we'll allow that if there's no exact match
+            if (string.Equals(entry.Property.QName.Name, attribute.Name, StringComparison.Ordinal))
             {
-                // Some schematron expressions don't have the right namespace, so we'll allow that if there's no exact match
-                if (string.Equals(entry.Property.QName.Name, attribute.Name, StringComparison.Ordinal))
+                result = entry;
+
+                if (entry.Property.QName.Namespace.Equals(attribute.Namespace))
                 {
-                    result = entry;
-
-                    if (entry.Property.QName.Namespace.Equals(attribute.Namespace))
-                    {
-                        return true;
-                    }
-                }
-            }
-
-            return !result.IsNil;
-        }
-
-        /// <summary>
-        /// Semantic validation logic
-        /// </summary>
-        /// <param name="context">return null if validation succeed</param>
-        public void Validate(ValidationContext context)
-        {
-            Get(context, out var level, out var type);
-
-            if ((SemanticValidationLevel & level) == level)
-            {
-                if (context.FileFormat.AtLeast(Version) && (Application & type) == type)
-                {
-                    var err = ValidateCore(context);
-
-                    if (err is not null)
-                    {
-                        context.AddError(err);
-                    }
+                    return true;
                 }
             }
         }
 
-        public abstract ValidationErrorInfo? ValidateCore(ValidationContext context);
+        return !result.IsNil;
+    }
 
-        private static void Get(ValidationContext context, out SemanticValidationLevel level, out ApplicationType type)
+    /// <summary>
+    /// Semantic validation logic
+    /// </summary>
+    /// <param name="context">return null if validation succeed</param>
+    public void Validate(ValidationContext context)
+    {
+        Get(context, out var level, out var type);
+
+        if ((SemanticValidationLevel & level) == level)
         {
-            var current = context.Stack.Current;
+            if (context.FileFormat.AtLeast(Version) && (Application & type) == type)
+            {
+                var err = ValidateCore(context);
 
-            if (current is null)
-            {
-                throw new InvalidOperationException();
-            }
-
-            if (current.Package is not null)
-            {
-                level = SemanticValidationLevel.Package;
-                type = current.Package.Features.GetRequired<IApplicationTypeFeature>().Type;
-            }
-            else if (current.Part is not null)
-            {
-                level = SemanticValidationLevel.Part;
-                type = current.Part.Features.GetRequired<IApplicationTypeFeature>().Type;
-            }
-            else
-            {
-                level = SemanticValidationLevel.Element;
-                type = ApplicationType.All;
+                if (err is not null)
+                {
+                    context.AddError(err);
+                }
             }
         }
+    }
 
-        protected static OpenXmlPart? GetReferencedPart(ValidationContext context, string path)
+    public abstract ValidationErrorInfo? ValidateCore(ValidationContext context);
+
+    static void Get(ValidationContext context, out SemanticValidationLevel level, out ApplicationType type)
+    {
+        var current = context.Stack.Current;
+
+        if (current is null)
         {
-            var current = context.Stack.Current;
-
-            if (current is null || current.Part is null)
-            {
-                return null;
-            }
-
-            if (path == ".")
-            {
-                return current.Part;
-            }
-
-            if (current.Package is null)
-            {
-                return null;
-            }
-
-            var parts = path.Split('/');
-
-            if (string.IsNullOrEmpty(parts[0]))
-            {
-                return GetPartThroughPartPath(current.Package.Parts, parts.Skip(1)); // absolute path
-            }
-            else if (parts[0] == "..")
-            {
-                return current.Package
-                    .GetAllParts()
-                    .First(p => p.Parts.Any(r => r.OpenXmlPart.PackagePart.Uri == current.Part.PackagePart.Uri));
-            }
-            else
-            {
-                return GetPartThroughPartPath(current.Part.Parts, parts); // relative path
-            }
+            throw new InvalidOperationException();
         }
 
-        protected static OpenXmlQualifiedName GetAttributeQualifiedName(OpenXmlElement element, byte attributeID) => element.ParsedState.Attributes[attributeID].Property.QName;
-
-        private static bool CompareBooleanValue(bool value1, string value2)
+        if (current.Package is not null)
         {
-            if (bool.TryParse(value2, out var parsedValue))
+            level = SemanticValidationLevel.Package;
+            type = current.Package.Features.GetRequired<IApplicationTypeFeature>().Type;
+        }
+        else if (current.Part is not null)
+        {
+            level = SemanticValidationLevel.Part;
+            type = current.Part.Features.GetRequired<IApplicationTypeFeature>().Type;
+        }
+        else
+        {
+            level = SemanticValidationLevel.Element;
+            type = ApplicationType.All;
+        }
+    }
+
+    protected static OpenXmlPart? GetReferencedPart(ValidationContext context, string path)
+    {
+        var current = context.Stack.Current;
+
+        if (current is null || current.Part is null)
+        {
+            return null;
+        }
+
+        if (path == ".")
+        {
+            return current.Part;
+        }
+
+        if (current.Package is null)
+        {
+            return null;
+        }
+
+        var parts = path.Split('/');
+
+        if (string.IsNullOrEmpty(parts[0]))
+        {
+            return GetPartThroughPartPath(current.Package.Parts, parts.Skip(1)); // absolute path
+        }
+        else if (parts[0] == "..")
+        {
+            return current.Package
+                .GetAllParts()
+                .First(p => p.Parts.Any(r => r.OpenXmlPart.PackagePart.Uri == current.Part.PackagePart.Uri));
+        }
+        else
+        {
+            return GetPartThroughPartPath(current.Part.Parts, parts); // relative path
+        }
+    }
+
+    protected static OpenXmlQualifiedName GetAttributeQualifiedName(OpenXmlElement element, byte attributeID) => element.ParsedState.Attributes[attributeID].Property.QName;
+
+    static bool CompareBooleanValue(bool value1, string value2)
+    {
+        if (bool.TryParse(value2, out var parsedValue))
+        {
+            return value1 == parsedValue;
+        }
+        else
+        {
+            return false;
+        }
+    }
+
+    protected static bool AttributeValueEquals(OpenXmlSimpleType type, string value, bool ignoreCase)
+    {
+        if (type is HexBinaryValue hexValue)
+        {
+            if (!hexValue.HasValue)
             {
-                return value1 == parsedValue;
+                return true;
             }
-            else
+
+            return Convert.ToInt64(hexValue.Value, 16) == Convert.ToInt64(value, 16);
+        }
+
+        if (type is BooleanValue boolValue)
+        {
+            if (!boolValue.HasValue)
             {
                 return false;
             }
+
+            if (CompareBooleanValue(boolValue.Value, value))
+            {
+                return true;
+            }
         }
 
-        protected static bool AttributeValueEquals(OpenXmlSimpleType type, string value, bool ignoreCase)
+        if (type is OnOffValue onOffValue)
         {
-            if (type is HexBinaryValue hexValue)
+            if (!onOffValue.HasValue)
             {
-                if (!hexValue.HasValue)
-                {
-                    return true;
-                }
-
-                return Convert.ToInt64(hexValue.Value, 16) == Convert.ToInt64(value, 16);
+                return false;
             }
 
-            if (type is BooleanValue boolValue)
+            if (CompareBooleanValue(onOffValue.Value, value))
             {
-                if (!boolValue.HasValue)
-                {
-                    return false;
-                }
-
-                if (CompareBooleanValue(boolValue.Value, value))
-                {
-                    return true;
-                }
-            }
-
-            if (type is OnOffValue onOffValue)
-            {
-                if (!onOffValue.HasValue)
-                {
-                    return false;
-                }
-
-                if (CompareBooleanValue(onOffValue.Value, value))
-                {
-                    return true;
-                }
-            }
-
-            if (type is TrueFalseValue trueFalseValue)
-            {
-                if (!trueFalseValue.HasValue)
-                {
-                    return false;
-                }
-
-                if (CompareBooleanValue(trueFalseValue.Value, value))
-                {
-                    return true;
-                }
-            }
-
-            if (type is TrueFalseBlankValue trueFalseBlankValue)
-            {
-                if (!trueFalseBlankValue.HasValue)
-                {
-                    return false;
-                }
-
-                if (CompareBooleanValue(trueFalseBlankValue.Value, value))
-                {
-                    return true;
-                }
-            }
-
-            if (ignoreCase)
-            {
-                return string.Equals(value, type.InnerText, StringComparison.OrdinalIgnoreCase);
-            }
-            else
-            {
-                return string.Equals(value, type.InnerText, StringComparison.Ordinal);
+                return true;
             }
         }
 
-        protected static bool GetAttrNumVal(OpenXmlSimpleType attributeValue, out double value)
+        if (type is TrueFalseValue trueFalseValue)
         {
-            if (attributeValue is HexBinaryValue hexBinaryValue)
+            if (!trueFalseValue.HasValue)
             {
-                var result = long.TryParse(hexBinaryValue.Value, NumberStyles.HexNumber, CultureInfo.InvariantCulture, out var val);
-                value = val;
-                return result;
+                return false;
             }
 
-            return double.TryParse(attributeValue.InnerText, NumberStyles.AllowDecimalPoint,
-                CultureInfo.InvariantCulture, out value);
+            if (CompareBooleanValue(trueFalseValue.Value, value))
+            {
+                return true;
+            }
         }
 
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Performance", "CA1851:Possible multiple enumerations of 'IEnumerable' collection", Justification = "We're resetting the parts variable, but the analyzer doesn't realize that")]
-        private static OpenXmlPart? GetPartThroughPartPath(IEnumerable<IdPartPair> pairs, IEnumerable<string> path)
+        if (type is TrueFalseBlankValue trueFalseBlankValue)
         {
-            var foundPart = default(OpenXmlPart);
-            var parts = pairs;
-
-            foreach (var pathPart in path)
+            if (!trueFalseBlankValue.HasValue)
             {
-                foundPart = parts
-                    .Where(p => p.OpenXmlPart.GetType().Name == pathPart)
-                    .Select(t => t.OpenXmlPart)
-                    .SingleOrDefault();
-
-                if (foundPart is not { })
-                {
-                    return null;
-                }
-
-                parts = foundPart.Parts;
+                return false;
             }
 
-            return foundPart;
+            if (CompareBooleanValue(trueFalseBlankValue.Value, value))
+            {
+                return true;
+            }
         }
 
-        protected readonly struct PartHolder<T>
+        if (ignoreCase)
         {
-            public PartHolder(T item, OpenXmlPart? part)
+            return string.Equals(value, type.InnerText, StringComparison.OrdinalIgnoreCase);
+        }
+        else
+        {
+            return string.Equals(value, type.InnerText, StringComparison.Ordinal);
+        }
+    }
+
+    protected static bool GetAttrNumVal(OpenXmlSimpleType attributeValue, out double value)
+    {
+        if (attributeValue is HexBinaryValue hexBinaryValue)
+        {
+            var result = long.TryParse(hexBinaryValue.Value, NumberStyles.HexNumber, CultureInfo.InvariantCulture, out var val);
+            value = val;
+            return result;
+        }
+
+        return double.TryParse(attributeValue.InnerText, NumberStyles.AllowDecimalPoint,
+            CultureInfo.InvariantCulture, out value);
+    }
+
+    [System.Diagnostics.CodeAnalysis.SuppressMessage("Performance", "CA1851:Possible multiple enumerations of 'IEnumerable' collection", Justification = "We're resetting the parts variable, but the analyzer doesn't realize that")]
+    static OpenXmlPart? GetPartThroughPartPath(IEnumerable<IdPartPair> pairs, IEnumerable<string> path)
+    {
+        var foundPart = default(OpenXmlPart);
+        var parts = pairs;
+
+        foreach (var pathPart in path)
+        {
+            foundPart = parts
+                .Where(p => p.OpenXmlPart.GetType().Name == pathPart)
+                .Select(t => t.OpenXmlPart)
+                .SingleOrDefault();
+
+            if (foundPart is not { })
             {
-                Item = item;
-                Part = part;
+                return null;
             }
 
-            public T Item { get; }
-
-            public OpenXmlPart? Part { get; }
+            parts = foundPart.Parts;
         }
+
+        return foundPart;
+    }
+
+    protected readonly struct PartHolder<T>
+    {
+        public PartHolder(T item, OpenXmlPart? part)
+        {
+            Item = item;
+            Part = part;
+        }
+
+        public T Item { get; }
+
+        public OpenXmlPart? Part { get; }
     }
 }

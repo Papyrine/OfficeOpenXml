@@ -1,11 +1,9 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-namespace DocumentFormat.OpenXml.Generator.Editor;
-
 internal class DocumentCommentOptions
 {
-    private Parameters? _parameters;
+    Parameters? _parameters;
 
     public Paragraphs? Summary { get; set; }
 

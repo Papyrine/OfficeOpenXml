@@ -1,20 +1,18 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System;
 using System.Xml;
-using DocumentFormat.OpenXml.Features;
 using NSubstitute;
 
-namespace DocumentFormat.OpenXml.Tests
+namespace OfficeOpenXml.Tests
 {
     public class XmlConvertingReaderTests
     {
-        private const string TranslationalNamespaceExample1 = "http://purl.oclc.org/ooxml/descriptions/base";
-        private const string TranslationalNamespaceExample1Result = "http://descriptions.openxmlformats.org/description/base";
-        private const string ExtendedNamespace1 = "http://schemas.openxmlformats.org/wordprocessingml/2006/3/main";
-        private const string ExtendedNamespace1Result = "http://schemas.openxmlformats.org/wordprocessingml/2006/main";
-        private const string RandomNamespace = "NotKnownNamespace";
+        const string TranslationalNamespaceExample1 = "http://purl.oclc.org/ooxml/descriptions/base";
+        const string TranslationalNamespaceExample1Result = "http://descriptions.openxmlformats.org/description/base";
+        const string ExtendedNamespace1 = "http://schemas.openxmlformats.org/wordprocessingml/2006/3/main";
+        const string ExtendedNamespace1Result = "http://schemas.openxmlformats.org/wordprocessingml/2006/main";
+        const string RandomNamespace = "NotKnownNamespace";
 
         [Test]
         public void ThrowsOnNullReader()
@@ -109,7 +107,7 @@ namespace DocumentFormat.OpenXml.Tests
             }
         }
 
-        private class AccessBaseReader : XmlConvertingReader
+        class AccessBaseReader : XmlConvertingReader
         {
             public AccessBaseReader(XmlReader baseReader, bool strictRelationshipFound)
                 : base(baseReader, new OpenXmlNamespaceResolver(), strictRelationshipFound)

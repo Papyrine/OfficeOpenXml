@@ -1,0 +1,11 @@
+﻿Office2007: /word/comments.xml
+  Schema Sch_MissRequiredAttribute
+    The required attribute 'author' is missing.
+    Node: /word/comments.xml/w:comments[1]/w:comment[1]
+  Schema Sch_MissRequiredAttribute
+    The required attribute 'id' is missing.
+    Node: /word/comments.xml/w:comments[1]/w:comment[1]
+Office2007: /word/comments.xml
+  Schema ExceptionError
+    Inner exception: The 'invalid' start tag on line 1 position 98 does not match the end tag of 'w:comment'. Line 1, position 108..
+    Node: /word/comments.xml

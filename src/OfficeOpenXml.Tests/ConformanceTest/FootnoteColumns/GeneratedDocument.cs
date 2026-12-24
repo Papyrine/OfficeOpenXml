@@ -1,20 +1,18 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using DocumentFormat.OpenXml.Packaging;
-using DocumentFormat.OpenXml.Wordprocessing;
-using System.IO;
 using System.Xml;
+using OfficeOpenXml.Packaging;
+using OfficeOpenXml.Wordprocessing;
+using A = OfficeOpenXml.Drawing;
+using Ap = OfficeOpenXml.ExtendedProperties;
+using Ds = OfficeOpenXml.CustomXmlDataProperties;
+using M = OfficeOpenXml.Math;
+using Ovml = OfficeOpenXml.Vml.Office;
+using V = OfficeOpenXml.Vml;
+using W15 = OfficeOpenXml.Office2013.Word;
 
-using A = DocumentFormat.OpenXml.Drawing;
-using Ap = DocumentFormat.OpenXml.ExtendedProperties;
-using Ds = DocumentFormat.OpenXml.CustomXmlDataProperties;
-using M = DocumentFormat.OpenXml.Math;
-using Ovml = DocumentFormat.OpenXml.Vml.Office;
-using V = DocumentFormat.OpenXml.Vml;
-using W15 = DocumentFormat.OpenXml.Office2013.Word;
-
-namespace DocumentFormat.OpenXml.Tests.FootnoteColumnsClass
+namespace OfficeOpenXml.Tests.FootnoteColumnsClass
 {
     public class GeneratedDocument : IGeneratedDocument
     {
@@ -27,7 +25,7 @@ namespace DocumentFormat.OpenXml.Tests.FootnoteColumnsClass
         }
 
         // Adds child parts and generates content of the specified part.
-        private void CreateParts(WordprocessingDocument document)
+        void CreateParts(WordprocessingDocument document)
         {
             ExtendedFilePropertiesPart extendedFilePropertiesPart1 = document.AddNewPart<ExtendedFilePropertiesPart>("rId3");
             GenerateExtendedFilePropertiesPart1Content(extendedFilePropertiesPart1);
@@ -66,7 +64,7 @@ namespace DocumentFormat.OpenXml.Tests.FootnoteColumnsClass
         }
 
         // Generates content of extendedFilePropertiesPart1.
-        private void GenerateExtendedFilePropertiesPart1Content(ExtendedFilePropertiesPart extendedFilePropertiesPart1)
+        void GenerateExtendedFilePropertiesPart1Content(ExtendedFilePropertiesPart extendedFilePropertiesPart1)
         {
             Ap.Properties properties1 = new Ap.Properties();
             properties1.AddNamespaceDeclaration("vt", "http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes");
@@ -124,7 +122,7 @@ namespace DocumentFormat.OpenXml.Tests.FootnoteColumnsClass
         }
 
         // Generates content of mainDocumentPart1.
-        private void GenerateMainDocumentPart1Content(MainDocumentPart mainDocumentPart1)
+        void GenerateMainDocumentPart1Content(MainDocumentPart mainDocumentPart1)
         {
             Document document1 = new Document() { MCAttributes = new MarkupCompatibilityAttributes() { Ignorable = "w14 w15 wp14" } };
             document1.AddNamespaceDeclaration("wpc", "http://schemas.microsoft.com/office/word/2010/wordprocessingCanvas");
@@ -264,7 +262,7 @@ namespace DocumentFormat.OpenXml.Tests.FootnoteColumnsClass
         }
 
         // Generates content of themePart1.
-        private void GenerateThemePart1Content(ThemePart themePart1)
+        void GenerateThemePart1Content(ThemePart themePart1)
         {
             A.Theme theme1 = new A.Theme() { Name = "Office Theme" };
             theme1.AddNamespaceDeclaration("a", "http://schemas.openxmlformats.org/drawingml/2006/main");
@@ -834,7 +832,7 @@ namespace DocumentFormat.OpenXml.Tests.FootnoteColumnsClass
         }
 
         // Generates content of documentSettingsPart1.
-        private void GenerateDocumentSettingsPart1Content(DocumentSettingsPart documentSettingsPart1)
+        void GenerateDocumentSettingsPart1Content(DocumentSettingsPart documentSettingsPart1)
         {
             Settings settings1 = new Settings() { MCAttributes = new MarkupCompatibilityAttributes() { Ignorable = "w14 w15" } };
             settings1.AddNamespaceDeclaration("mc", "http://schemas.openxmlformats.org/markup-compatibility/2006");
@@ -1123,7 +1121,7 @@ namespace DocumentFormat.OpenXml.Tests.FootnoteColumnsClass
         }
 
         // Generates content of fontTablePart1.
-        private void GenerateFontTablePart1Content(FontTablePart fontTablePart1)
+        void GenerateFontTablePart1Content(FontTablePart fontTablePart1)
         {
             Fonts fonts1 = new Fonts() { MCAttributes = new MarkupCompatibilityAttributes() { Ignorable = "w14 w15" } };
             fonts1.AddNamespaceDeclaration("mc", "http://schemas.openxmlformats.org/markup-compatibility/2006");
@@ -1211,7 +1209,7 @@ namespace DocumentFormat.OpenXml.Tests.FootnoteColumnsClass
         }
 
         // Generates content of styleDefinitionsPart1.
-        private void GenerateStyleDefinitionsPart1Content(StyleDefinitionsPart styleDefinitionsPart1)
+        void GenerateStyleDefinitionsPart1Content(StyleDefinitionsPart styleDefinitionsPart1)
         {
             Styles styles1 = new Styles() { MCAttributes = new MarkupCompatibilityAttributes() { Ignorable = "w14 w15" } };
             styles1.AddNamespaceDeclaration("mc", "http://schemas.openxmlformats.org/markup-compatibility/2006");
@@ -2281,7 +2279,7 @@ namespace DocumentFormat.OpenXml.Tests.FootnoteColumnsClass
         }
 
         // Generates content of customXmlPart1.
-        private void GenerateCustomXmlPart1Content(CustomXmlPart customXmlPart1)
+        void GenerateCustomXmlPart1Content(CustomXmlPart customXmlPart1)
         {
             using (XmlWriter writer = XmlWriter.Create(customXmlPart1.GetStream(System.IO.FileMode.Create)))
             {
@@ -2290,7 +2288,7 @@ namespace DocumentFormat.OpenXml.Tests.FootnoteColumnsClass
         }
 
         // Generates content of customXmlPropertiesPart1.
-        private void GenerateCustomXmlPropertiesPart1Content(CustomXmlPropertiesPart customXmlPropertiesPart1)
+        void GenerateCustomXmlPropertiesPart1Content(CustomXmlPropertiesPart customXmlPropertiesPart1)
         {
             Ds.DataStoreItem dataStoreItem1 = new Ds.DataStoreItem() { ItemId = "{1D2F5147-EC4D-44A2-96EF-C7B0FEF84898}" };
             dataStoreItem1.AddNamespaceDeclaration("ds", "http://schemas.openxmlformats.org/officeDocument/2006/customXml");
@@ -2306,7 +2304,7 @@ namespace DocumentFormat.OpenXml.Tests.FootnoteColumnsClass
         }
 
         // Generates content of endnotesPart1.
-        private void GenerateEndnotesPart1Content(EndnotesPart endnotesPart1)
+        void GenerateEndnotesPart1Content(EndnotesPart endnotesPart1)
         {
             Endnotes endnotes1 = new Endnotes() { MCAttributes = new MarkupCompatibilityAttributes() { Ignorable = "w14 w15 wp14" } };
             endnotes1.AddNamespaceDeclaration("wpc", "http://schemas.microsoft.com/office/word/2010/wordprocessingCanvas");
@@ -2359,7 +2357,7 @@ namespace DocumentFormat.OpenXml.Tests.FootnoteColumnsClass
         }
 
         // Generates content of footnotesPart1.
-        private void GenerateFootnotesPart1Content(FootnotesPart footnotesPart1)
+        void GenerateFootnotesPart1Content(FootnotesPart footnotesPart1)
         {
             Footnotes footnotes1 = new Footnotes() { MCAttributes = new MarkupCompatibilityAttributes() { Ignorable = "w14 w15 wp14" } };
             footnotes1.AddNamespaceDeclaration("wpc", "http://schemas.microsoft.com/office/word/2010/wordprocessingCanvas");
@@ -2550,7 +2548,7 @@ namespace DocumentFormat.OpenXml.Tests.FootnoteColumnsClass
         }
 
         // Generates content of webSettingsPart1.
-        private void GenerateWebSettingsPart1Content(WebSettingsPart webSettingsPart1)
+        void GenerateWebSettingsPart1Content(WebSettingsPart webSettingsPart1)
         {
             WebSettings webSettings1 = new WebSettings() { MCAttributes = new MarkupCompatibilityAttributes() { Ignorable = "w14 w15" } };
             webSettings1.AddNamespaceDeclaration("mc", "http://schemas.openxmlformats.org/markup-compatibility/2006");
@@ -2569,7 +2567,7 @@ namespace DocumentFormat.OpenXml.Tests.FootnoteColumnsClass
             webSettingsPart1.WebSettings = webSettings1;
         }
 
-        private void SetPackageProperties(OpenXmlPackage document)
+        void SetPackageProperties(OpenXmlPackage document)
         {
             document.PackageProperties.Creator = "Dan Ito";
             document.PackageProperties.Revision = "7";

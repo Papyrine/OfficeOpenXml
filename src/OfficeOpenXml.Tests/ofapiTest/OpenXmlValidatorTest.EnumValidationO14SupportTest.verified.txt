@@ -1,0 +1,52 @@
+﻿Office2007: <w:left w:val="apples" />
+  Valid
+Office2010: <w:left w:val="apples" />
+  Valid
+Office2007: <w:left w:val="babyPacifier" />
+  Valid
+Office2010: <w:left w:val="babyPacifier" />
+  Valid
+Office2007: <w:left w:val="cabins" />
+  Valid
+Office2010: <w:left w:val="cabins" />
+  Valid
+Office2007: <w:left w:val="dashDotStroked" />
+  Valid
+Office2010: <w:left w:val="dashDotStroked" />
+  Valid
+Office2007: <w:left w:val="earth1" />
+  Valid
+Office2010: <w:left w:val="earth1" />
+  Valid
+Office2007: <w:left w:val="fans" />
+  Valid
+Office2010: <w:left w:val="fans" />
+  Valid
+Office2007: <w:left w:val="" />
+  Schema Sch_AttributeValueDataTypeDetailed
+    The attribute 'http://schemas.openxmlformats.org/wordprocessingml/2006/main:val' has invalid value ''. The Enumeration constraint failed.
+    Node: /w:left[1]
+Office2010: <w:left w:val="" />
+  Schema Sch_AttributeValueDataTypeDetailed
+    The attribute 'http://schemas.openxmlformats.org/wordprocessingml/2006/main:val' has invalid value ''. The Enumeration constraint failed.
+    Node: /w:left[1]
+Office2007: <w:left w:val="Noo" />
+  Schema Sch_AttributeValueDataTypeDetailed
+    The attribute 'http://schemas.openxmlformats.org/wordprocessingml/2006/main:val' has invalid value 'Noo'. The Enumeration constraint failed.
+    Node: /w:left[1]
+Office2010: <w:left w:val="Noo" />
+  Schema Sch_AttributeValueDataTypeDetailed
+    The attribute 'http://schemas.openxmlformats.org/wordprocessingml/2006/main:val' has invalid value 'Noo'. The Enumeration constraint failed.
+    Node: /w:left[1]
+Office2007: <w:left w:val="Dashed" />
+  Schema Sch_AttributeValueDataTypeDetailed
+    The attribute 'http://schemas.openxmlformats.org/wordprocessingml/2006/main:val' has invalid value 'Dashed'. The Enumeration constraint failed.
+    Node: /w:left[1]
+Office2010: <w:left w:val="Dashed" />
+  Schema Sch_AttributeValueDataTypeDetailed
+    The attribute 'http://schemas.openxmlformats.org/wordprocessingml/2006/main:val' has invalid value 'Dashed'. The Enumeration constraint failed.
+    Node: /w:left[1]
+Office2007: <w:left w:val="triangleCircle1" />
+  Valid
+Office2010: <w:left w:val="triangleCircle1" />
+  Valid

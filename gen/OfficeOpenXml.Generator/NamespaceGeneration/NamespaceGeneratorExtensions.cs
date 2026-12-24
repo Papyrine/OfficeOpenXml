@@ -1,11 +1,9 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using DocumentFormat.OpenXml.Generator.Editor;
-using DocumentFormat.OpenXml.Generator.Models;
 using System.CodeDom.Compiler;
-
-namespace DocumentFormat.OpenXml.Generator.NamespaceGeneration;
+using OfficeOpenXml.Generator.Editor;
+using OfficeOpenXml.Generator.Models;
 
 internal static class NamespaceGeneratorExtensions
 {
@@ -15,9 +13,8 @@ internal static class NamespaceGeneratorExtensions
         var writer = new IndentedTextWriter(sb);
 
         writer.WriteFileHeader();
+        writer.WriteLine("using OfficeOpenXml;");
         writer.WriteLine("using System.Collections.Generic;");
-        writer.WriteLine();
-        writer.WriteLine("namespace DocumentFormat.OpenXml.Features;");
         writer.WriteLine();
         writer.WriteLine("internal partial class OpenXmlNamespaceResolver");
 

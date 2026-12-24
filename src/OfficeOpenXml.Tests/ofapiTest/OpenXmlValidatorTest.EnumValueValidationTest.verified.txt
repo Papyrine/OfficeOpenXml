@@ -1,0 +1,16 @@
+﻿Office2007: <b:SourceType>ArticleInAPeriodical</b:SourceType>
+  Valid
+Office2007: <b:SourceType>Art</b:SourceType>
+  Valid
+Office2007: <b:SourceType>Interview</b:SourceType>
+  Valid
+Office2007: <b:SourceType>Misc</b:SourceType>
+  Valid
+Office2007: <b:SourceType />
+  Schema Sch_ElementValueDataTypeDetailed
+    The element 'http://schemas.openxmlformats.org/officeDocument/2006/bibliography:SourceType' has invalid value ''. The Enumeration constraint failed.
+    Node: /b:SourceType[1]
+Office2007: <b:SourceType>abc</b:SourceType>
+  Schema Sch_ElementValueDataTypeDetailed
+    The element 'http://schemas.openxmlformats.org/officeDocument/2006/bibliography:SourceType' has invalid value 'abc'. The Enumeration constraint failed.
+    Node: /b:SourceType[1]

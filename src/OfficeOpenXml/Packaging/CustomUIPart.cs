@@ -1,9 +1,7 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System;
-
-namespace DocumentFormat.OpenXml.Packaging
+namespace OfficeOpenXml.Packaging
 {
     /// <summary>
     /// Defines CustomUiPart. The CustomUiPart served as the base class of RibbonExtensibilityPart and QuickAccessToolbarCustomizationsPart.
@@ -11,7 +9,7 @@ namespace DocumentFormat.OpenXml.Packaging
     public abstract partial class CustomUIPart : OpenXmlPart
     {
         [System.Diagnostics.DebuggerBrowsable(System.Diagnostics.DebuggerBrowsableState.Never)]
-        private Office.CustomUI.CustomUI? _rootEle;
+        Office.CustomUI.CustomUI? _rootEle;
 
         /// <inheritdoc/>
         private protected override OpenXmlPartRootElement? InternalRootElement
@@ -41,10 +39,7 @@ namespace DocumentFormat.OpenXml.Packaging
 
             set
             {
-                if (value is null)
-                {
-                    throw new ArgumentNullException(nameof(value));
-                }
+                ArgumentNullException.ThrowIfNull(value);
 
                 SetDomTree(value);
             }

@@ -1,13 +1,11 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System;
 using System.Diagnostics.CodeAnalysis;
-using System.IO;
 using System.IO.Packaging;
-using DocumentFormat.OpenXml.Features;
-
-namespace DocumentFormat.OpenXml.Packaging;
+using OfficeOpenXml;
+using OfficeOpenXml.Features;
+using OfficeOpenXml.Packaging;
 
 /// <summary>
 /// An implementation of <see cref="OpenXmlPackage"/> that provides strongly-typed services.
@@ -20,7 +18,7 @@ internal abstract partial class TypedPackageFeatureCollection<TDocumentType, TMa
     where TDocumentType : struct, Enum
     where TMainPart : OpenXmlPart
 {
-    private TDocumentType? _documentType;
+    TDocumentType? _documentType;
 
     protected TypedPackageFeatureCollection(OpenXmlPackage package)
         : base(package)
@@ -32,7 +30,7 @@ internal abstract partial class TypedPackageFeatureCollection<TDocumentType, TMa
     string IMainPartFeature.ContentType => GetContentType(EnsureDocumentType())!;
 
     [MemberNotNull(nameof(_documentType))]
-    private TDocumentType EnsureDocumentType()
+    TDocumentType EnsureDocumentType()
     {
         if (_documentType is { } existing)
         {

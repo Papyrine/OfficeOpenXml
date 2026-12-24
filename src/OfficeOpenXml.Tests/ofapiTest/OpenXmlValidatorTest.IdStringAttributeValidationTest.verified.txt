@@ -1,0 +1,28 @@
+﻿Office2007: <mso:item id="A" />
+  Valid
+Office2007: <mso:item id="一" />
+  Valid
+Office2007: <mso:item id="A1" />
+  Valid
+Office2007: <mso:item id="_" />
+  Valid
+Office2007: <mso:item id="ABCD" />
+  Valid
+Office2007: <mso:item id="ABCD_1234-XY.00" />
+  Valid
+Office2007: <mso:item id="" />
+  Schema Sch_AttributeValueDataTypeDetailed
+    The attribute 'id' has invalid value ''. The attribute value cannot be empty.
+    Node: /mso:item[1]
+Office2007: <mso:item id="1A" />
+  Schema Sch_AttributeValueDataTypeDetailed
+    The attribute 'id' has invalid value '1A'. The string '1A' is not a valid 'http://www.w3.org/2001/XMLSchema:ID' value.
+    Node: /mso:item[1]
+Office2007: <mso:item id=".B" />
+  Schema Sch_AttributeValueDataTypeDetailed
+    The attribute 'id' has invalid value '.B'. The string '.B' is not a valid 'http://www.w3.org/2001/XMLSchema:ID' value.
+    Node: /mso:item[1]
+Office2007: <mso:item id="http:///temp" />
+  Schema Sch_AttributeValueDataTypeDetailed
+    The attribute 'id' has invalid value 'http:///temp'. The string 'http:///temp' is not a valid 'http://www.w3.org/2001/XMLSchema:ID' value.
+    Node: /mso:item[1]

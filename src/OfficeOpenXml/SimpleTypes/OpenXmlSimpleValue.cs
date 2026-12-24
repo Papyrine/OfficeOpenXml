@@ -1,11 +1,9 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System;
-using System.Diagnostics;
 using System.Diagnostics.CodeAnalysis;
 
-namespace DocumentFormat.OpenXml
+namespace OfficeOpenXml
 {
     /// <summary>
     /// Represents a generic value for simple value types (such as <see cref="int"/> , <see cref="uint"/>, <see cref="byte"/>, etc).

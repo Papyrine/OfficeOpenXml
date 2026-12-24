@@ -1,17 +1,9 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System;
-using System.Diagnostics;
 using System.Diagnostics.CodeAnalysis;
-using System.Globalization;
-using DocumentFormat.OpenXml.Framework;
 
-#if NETFRAMEWORK
-using System.Text;
-#endif
-
-namespace DocumentFormat.OpenXml
+namespace OfficeOpenXml
 {
     /// <summary>
     /// Represent the xsd:hexBinary value for attributes.
@@ -100,73 +92,35 @@ namespace DocumentFormat.OpenXml
         /// <returns>Whether bytes where successfully written.</returns>
         public bool TryGetBytes([MaybeNullWhen(false)] out byte[] bytes)
         {
-            if (InnerText is null || InnerText.Length % 2 != 0)
+            if (!IsValid)
             {
                 bytes = null;
                 return false;
             }
 
-            var length = InnerText.Length;
-
-            if (length == 0)
-            {
-                bytes = Cached.Array<byte>();
-                return true;
-            }
-
-            bytes = new byte[length / 2];
-
-            return TryWriteBytes(bytes.AsSpan());
+            bytes = Convert.FromHexString(InnerText!);
+            return true;
         }
+
+#if NET
 
         /// <summary>
         /// Attempts to write the bytes associated with this <see cref="HexBinaryValue"/> if available.
         /// </summary>
         /// <param name="bytes">A buffer to write to</param>
         /// <returns>Whether bytes where successfully written.</returns>
-#if NET
-        public
-#else
-        internal
-#endif
-            bool TryWriteBytes(Span<byte> bytes)
-        {
-            if (InnerText is null)
-            {
-                return false;
-            }
-
-            if (InnerText.Length % 2 != 0 || bytes.Length != InnerText.Length / 2)
-            {
-                return false;
-            }
-
-            for (var i = 0; i < InnerText.Length; i += 2)
-            {
-                if (byte.TryParse(InnerText.AsSpan().Slice(i, 2), NumberStyles.HexNumber, null, out var result))
-                {
-                    bytes[i / 2] = result;
-                }
-                else
-                {
-                    return false;
-                }
-            }
-
-            return true;
-        }
+        public bool TryWriteBytes(Span<byte> bytes)
+            => IsValid
+                && bytes.Length == Length
+                && Convert.FromHexString(InnerText!, bytes, out _, out _) == System.Buffers.OperationStatus.Done;
 
         /// <summary>
         /// Returns a new <see cref="HexBinaryValue"/> object that was created from <paramref name="bytes"/>.
         /// </summary>
         /// <param name="bytes">A byte array to use to create a new <see cref="HexBinaryValue"/> object.</param>
         /// <returns>A <see cref="HexBinaryValue"/> object that corresponds to the value parameter.</returns>
-#if NET
-        public
-#else
-        internal
+        public static HexBinaryValue Create(ReadOnlySpan<byte> bytes) => new(Convert.ToHexString(bytes));
 #endif
-        static HexBinaryValue Create(ReadOnlySpan<byte> bytes) => new(HexStringFactory.Create(bytes));
 
         /// <summary>
         /// Returns a new <see cref="HexBinaryValue"/> object that was created from <paramref name="bytes"/>.
@@ -174,7 +128,7 @@ namespace DocumentFormat.OpenXml
         /// <param name="bytes">A byte array to use to create a new <see cref="HexBinaryValue"/> object.</param>
         /// <returns>A <see cref="HexBinaryValue"/> object that corresponds to the value parameter.</returns>
         public static HexBinaryValue Create(params byte[] bytes)
-            => Create(bytes.AsSpan());
+            => new(Convert.ToHexString(bytes ?? []));
 
         /// <summary>
         /// Implicitly converts the specified value to a <see cref="string"/> value.

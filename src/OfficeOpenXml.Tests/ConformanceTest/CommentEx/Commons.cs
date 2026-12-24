@@ -1,12 +1,11 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System.Linq;
-using DocumentFormat.OpenXml.Packaging;
-using DocumentFormat.OpenXml.Wordprocessing;
-using W15 = DocumentFormat.OpenXml.Office2013.Word;
+using OfficeOpenXml.Packaging;
+using OfficeOpenXml.Wordprocessing;
+using W15 = OfficeOpenXml.Office2013.Word;
 
-namespace DocumentFormat.OpenXml.Tests.CommentEx
+namespace OfficeOpenXml.Tests.CommentEx
 {
     /// <summary>
     /// Comment and CommentEx, Get support class.
@@ -21,10 +20,7 @@ namespace DocumentFormat.OpenXml.Tests.CommentEx
         /// <returns>Comment Object</returns>
         public static Comment GetComment(WordprocessingCommentsPart commentsPart, string commentID)
         {
-            if (commentsPart is null)
-            {
-                throw new System.ArgumentNullException(nameof(commentsPart));
-            }
+            ArgumentNullException.ThrowIfNull(commentsPart);
 
             return commentsPart.Comments.Descendants<Comment>().Where(e => e.Id == commentID).Single();
         }

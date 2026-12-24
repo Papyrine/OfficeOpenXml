@@ -1,11 +1,10 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System;
-using DocumentFormat.OpenXml.Packaging;
-using DocumentFormat.OpenXml.Wordprocessing;
+using OfficeOpenXml.Packaging;
+using OfficeOpenXml.Wordprocessing;
 
-namespace DocumentFormat.OpenXml.Features
+namespace OfficeOpenXml.Features
 {
     /// <summary>
     /// Extensions to add paragraph id generation to a document
@@ -48,10 +47,7 @@ namespace DocumentFormat.OpenXml.Features
         /// <param name="doc">Document to add generator to.</param>
         public static void AddParagraphIdGeneratorFeature(this WordprocessingDocument doc)
         {
-            if (doc is null)
-            {
-                throw new ArgumentNullException(nameof(doc));
-            }
+            ArgumentNullException.ThrowIfNull(doc);
 
             if (doc.Features.Get<IParagraphIdGeneratorFeature>() is null)
             {

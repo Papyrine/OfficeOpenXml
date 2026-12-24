@@ -1,18 +1,14 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System.Collections.Generic;
-using DocumentFormat.OpenXml.Framework;
-using DocumentFormat.OpenXml.Framework.Metadata;
-
-namespace DocumentFormat.OpenXml
+namespace OfficeOpenXml
 {
     /// <summary>
     /// Defines a mc:Fallback element in mc:AlternateContent.
     /// </summary>
     public class AlternateContentFallback : OpenXmlCompositeElement
     {
-        private const string Name = "Fallback";
+        const string Name = "Fallback";
 
         internal static readonly OpenXmlQualifiedName ElementQName = new(AlternateContent.ElementQName.Namespace.Uri, Name);
         internal static readonly OpenXmlSchemaType ElementType = new(ElementQName, default);

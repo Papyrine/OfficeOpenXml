@@ -1,5 +1,3 @@
-namespace DocumentFormat.OpenXml.Generator.Tests;
-
 /// <summary>
 /// A tiny made-up schema in the same format as the files in the data folder.
 /// </summary>

@@ -3,8 +3,7 @@
 
 #nullable enable
 
-
-namespace DocumentFormat.OpenXml.Framework.Tests
+namespace OfficeOpenXml.Framework.Tests
 {
     public class ReadOnlyArrayTests
     {

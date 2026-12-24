@@ -1,12 +1,11 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using DocumentFormat.OpenXml.Packaging;
-using DocumentFormat.OpenXml.Validation;
+using OfficeOpenXml.Packaging;
+using OfficeOpenXml.Validation;
+using static OfficeOpenXml.Tests.TestAssets;
 
-using static DocumentFormat.OpenXml.Tests.TestAssets;
-
-namespace DocumentFormat.OpenXml.Tests
+namespace OfficeOpenXml.Tests
 {
     public class Robustness
     {

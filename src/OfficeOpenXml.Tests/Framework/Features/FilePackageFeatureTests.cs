@@ -3,10 +3,7 @@
 
 #nullable enable
 
-using System.IO;
-using DocumentFormat.OpenXml.Builder;
-
-namespace DocumentFormat.OpenXml.Features.Tests;
+namespace OfficeOpenXml.Features.Tests;
 
 public class FilePackageFeatureTests
 {

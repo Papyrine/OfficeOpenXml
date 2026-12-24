@@ -1,12 +1,11 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using DocumentFormat.OpenXml.Packaging;
-using DocumentFormat.OpenXml.Tests.FootnoteColumnsClass;
+using OfficeOpenXml.Packaging;
+using OfficeOpenXml.Tests.FootnoteColumnsClass;
+using W15 = OfficeOpenXml.Office2013.Word;
 
-using W15 = DocumentFormat.OpenXml.Office2013.Word;
-
-namespace DocumentFormat.OpenXml.Tests.FootnoteColumns
+namespace OfficeOpenXml.Tests.FootnoteColumns
 {
     /// <summary>
     /// Test for Footnote Column
@@ -14,8 +13,8 @@ namespace DocumentFormat.OpenXml.Tests.FootnoteColumns
     public class FootnoteColumnsTest :
         ConformanceTestBase<GeneratedDocument, WordprocessingDocument, W15.FootnoteColumns>
     {
-        private const int OriginalValue = 4;
-        private const int ModifiedValue = 99;
+        const int OriginalValue = 4;
+        const int ModifiedValue = 99;
 
         /// <summary>
         /// Document Read/Write Test for FootnoteColumns

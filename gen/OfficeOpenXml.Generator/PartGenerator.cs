@@ -1,13 +1,12 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using DocumentFormat.OpenXml.Generator.Editor;
-using DocumentFormat.OpenXml.Generator.Generators.Parts;
-using Microsoft.CodeAnalysis;
 using System.CodeDom.Compiler;
-using System.Text;
+using Microsoft.CodeAnalysis;
+using OfficeOpenXml.Generator.Editor;
+using OfficeOpenXml.Generator.Generators.Parts;
 
-namespace DocumentFormat.OpenXml.Generator;
+namespace OfficeOpenXml.Generator;
 
 public static class PartGenerator
 {

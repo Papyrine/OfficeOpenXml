@@ -1,0 +1,36 @@
+﻿Office2007: <w:tblPr><w:tblLook w:val="FF00" /></w:tblPr>
+  Valid
+Office2010: <w:tblPr><w:tblLook w:val="FF00" /></w:tblPr>
+  Valid
+Office2007: <w:tblPr><w:tblLook w:val="FF00" foo:bar="egg" /></w:tblPr>
+  Schema Sch_UndeclaredAttribute
+    The 'http://foo:bar' attribute is not declared.
+    Node: /w:tblPr[1]/w:tblLook[1]
+Office2010: <w:tblPr><w:tblLook w:val="FF00" foo:bar="egg" /></w:tblPr>
+  Schema Sch_UndeclaredAttribute
+    The 'http://foo:bar' attribute is not declared.
+    Node: /w:tblPr[1]/w:tblLook[1]
+Office2007: <w:tblPr><w:tblLook w:val="FF00" w:firstRow="true" /></w:tblPr>
+  Schema Sch_UndeclaredAttribute
+    The 'http://schemas.openxmlformats.org/wordprocessingml/2006/main:firstRow' attribute is not declared.
+    Node: /w:tblPr[1]/w:tblLook[1]
+Office2010: <w:tblLook w:val="FF00" w:firstRow="true" />
+  Valid
+Office2007: <w:compat><w:adjustLineHeightInTable /></w:compat>
+  Valid
+Office2010: <w:compat><w:adjustLineHeightInTable /></w:compat>
+  Valid
+Office2007: <w:compat><w:adjustLineHeightInTable /><w:compatSetting w:name="compatibilityMode" w:uri="foo" w:val="12" /></w:compat>
+  Valid
+Office2010: <w:compat><w:adjustLineHeightInTable /><w:compatSetting w:name="compatibilityMode" w:uri="foo" w:val="12" /></w:compat>
+  Valid
+Office2007: <w:compat><w:adjustLineHeightInTable /><w:compatSetting w:name="compatibilityMode" w:uri="foo" w:val="12" /><w:cachedColBalance /></w:compat>
+  Schema Sch_UnexpectedElementContentExpectingComplex
+    The element has unexpected child element 'http://schemas.openxmlformats.org/wordprocessingml/2006/main:cachedColBalance'.
+    Node: /w:compat[1]
+    Related: /w:compat[1]/w:cachedColBalance[1]
+Office2010: <w:compat><w:adjustLineHeightInTable /><w:compatSetting w:name="compatibilityMode" w:uri="foo" w:val="12" /><w:cachedColBalance /></w:compat>
+  Schema Sch_UnexpectedElementContentExpectingComplex
+    The element has unexpected child element 'http://schemas.openxmlformats.org/wordprocessingml/2006/main:cachedColBalance'.
+    Node: /w:compat[1]
+    Related: /w:compat[1]/w:cachedColBalance[1]

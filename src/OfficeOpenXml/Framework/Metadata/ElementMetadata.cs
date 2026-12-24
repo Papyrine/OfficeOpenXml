@@ -1,155 +1,147 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System;
-using System.Collections.Generic;
-using System.Linq;
 using System.Linq.Expressions;
-using DocumentFormat.OpenXml.Features;
-using DocumentFormat.OpenXml.Validation.Schema;
-using DocumentFormat.OpenXml.Validation.Semantic;
+using OfficeOpenXml;
 
-namespace DocumentFormat.OpenXml.Framework.Metadata
+internal class ElementMetadata : IElementMetadata
 {
-    internal class ElementMetadata : IElementMetadata
+    public static readonly ElementMetadata None = new();
+
+    readonly Lazy<ElementFactoryCollection>? _children;
+
+    internal ElementMetadata(
+        OpenXmlSchemaType type,
+        ReadOnlyArray<AttributeMetadata> attributes,
+        ReadOnlyArray<IValidator> validators,
+        ReadOnlyArray<IValidator> constraints,
+        FileFormatVersions version,
+        CompiledParticle? particle,
+        Lazy<ElementFactoryCollection> lookup)
     {
-        public static readonly ElementMetadata None = new();
+        Type = type;
+        Attributes = attributes;
+        Validators = validators;
+        Constraints = constraints;
+        Availability = version;
+        Particle = particle;
+        _children = lookup;
+    }
 
-        private readonly Lazy<ElementFactoryCollection>? _children;
+    internal ElementMetadata()
+    {
+    }
 
-        internal ElementMetadata(
-            OpenXmlSchemaType type,
-            ReadOnlyArray<AttributeMetadata> attributes,
-            ReadOnlyArray<IValidator> validators,
-            ReadOnlyArray<IValidator> constraints,
-            FileFormatVersions version,
-            CompiledParticle? particle,
-            Lazy<ElementFactoryCollection> lookup)
+    public OpenXmlSchemaType Type { get; }
+
+    public ReadOnlyArray<AttributeMetadata> Attributes { get; }
+
+    public ElementFactoryCollection Children => _children?.Value ?? ElementFactoryCollection.Empty;
+
+    public ReadOnlyArray<IValidator> Validators { get; }
+
+    public ReadOnlyArray<IValidator> Constraints { get; }
+
+    public FileFormatVersions Availability { get; }
+
+    public CompiledParticle? Particle { get; }
+
+    public class Builder : ValidatorBuilder
+    {
+        static readonly Lazy<ElementFactoryCollection> _lazy = new Lazy<ElementFactoryCollection>(() => ElementFactoryCollection.Empty, true);
+
+        readonly IOpenXmlNamespaceResolver _resolver;
+
+        List<IMetadataBuilder<AttributeMetadata>>? _attributes;
+        List<ElementFactory>? _children;
+        List<IValidator>? _constraints;
+        OpenXmlSchemaType _type;
+
+        public Builder(IOpenXmlNamespaceResolver resolver) => _resolver = resolver;
+
+        public Builder<TElement> AddElement<TElement>()
+            where TElement : OpenXmlElement => new Builder<TElement>(this);
+
+        public void AddConstraint(SemanticConstraint constraint)
         {
-            Type = type;
-            Attributes = attributes;
-            Validators = validators;
-            Constraints = constraints;
-            Availability = version;
-            Particle = particle;
-            _children = lookup;
+            _constraints ??= new List<IValidator>();
+
+            _constraints.Add(constraint);
         }
 
-        internal ElementMetadata()
+        public CompositeParticle? Particle { get; set; }
+
+        public OpenXmlQualifiedName CreateQName(string qname)
+            => _resolver.ParseQName(qname);
+
+        public void SetSchema(in OpenXmlSchemaType type)
+            => _type = type;
+
+        public void AddChild(in OpenXmlSchemaType type, Func<OpenXmlElement> activator)
         {
+            _children ??= [];
+
+            _children.Add(new ElementFactory(type, activator));
         }
 
-        public OpenXmlSchemaType Type { get; }
+        public FileFormatVersions Availability { get; set; } = FileFormatVersions.Office2007;
 
-        public ReadOnlyArray<AttributeMetadata> Attributes { get; }
-
-        public ElementFactoryCollection Children => _children?.Value ?? ElementFactoryCollection.Empty;
-
-        public ReadOnlyArray<IValidator> Validators { get; }
-
-        public ReadOnlyArray<IValidator> Constraints { get; }
-
-        public FileFormatVersions Availability { get; }
-
-        public CompiledParticle? Particle { get; }
-
-        public class Builder : ValidatorBuilder
+        public void Add(IMetadataBuilder<AttributeMetadata> builder)
         {
-            private static readonly Lazy<ElementFactoryCollection> _lazy = new Lazy<ElementFactoryCollection>(() => ElementFactoryCollection.Empty, true);
+            _attributes ??= new List<IMetadataBuilder<AttributeMetadata>>();
 
-            private readonly IOpenXmlNamespaceResolver _resolver;
-
-            private List<IMetadataBuilder<AttributeMetadata>>? _attributes;
-            private List<ElementFactory>? _children;
-            private List<IValidator>? _constraints;
-            private OpenXmlSchemaType _type;
-
-            public Builder(IOpenXmlNamespaceResolver resolver) => _resolver = resolver;
-
-            public Builder<TElement> AddElement<TElement>()
-                where TElement : OpenXmlElement => new Builder<TElement>(this);
-
-            public void AddConstraint(SemanticConstraint constraint)
-            {
-                _constraints ??= new List<IValidator>();
-
-                _constraints.Add(constraint);
-            }
-
-            public CompositeParticle? Particle { get; set; }
-
-            public OpenXmlQualifiedName CreateQName(string qname)
-                => _resolver.ParseQName(qname);
-
-            public void SetSchema(in OpenXmlSchemaType type)
-                => _type = type;
-
-            public void AddChild(in OpenXmlSchemaType type, Func<OpenXmlElement> activator)
-            {
-                _children ??= [];
-
-                _children.Add(new ElementFactory(type, activator));
-            }
-
-            public FileFormatVersions Availability { get; set; } = FileFormatVersions.Office2007;
-
-            public void Add(IMetadataBuilder<AttributeMetadata> builder)
-            {
-                _attributes ??= new List<IMetadataBuilder<AttributeMetadata>>();
-
-                _attributes.Add(builder);
-            }
-
-            public ElementMetadata Build()
-            {
-                var lookup = _children is null ? _lazy : new Lazy<ElementFactoryCollection>(() => new ElementFactoryCollection(_children), true);
-
-                return new ElementMetadata(_type, BuildAttributes(), GetValidators(), _constraints?.ToArray(), Availability, Particle.Compile(), lookup);
-            }
-
-            private AttributeMetadata[]? BuildAttributes()
-            {
-                if (_attributes is null)
-                {
-                    return default;
-                }
-
-                var attributes = new AttributeMetadata[_attributes.Count];
-
-                for (var i = 0; i < attributes.Length; i++)
-                {
-                    attributes[i] = _attributes[i].Build();
-                }
-
-                return attributes;
-            }
+            _attributes.Add(builder);
         }
 
-        public class Builder<TElement> : ValidatorBuilder
-          where TElement : OpenXmlElement
+        public ElementMetadata Build()
         {
-            private readonly Builder _builder;
+            var lookup = _children is null ? _lazy : new Lazy<ElementFactoryCollection>(() => new ElementFactoryCollection(_children), true);
 
-            public Builder(Builder builder) => _builder = builder;
+            return new ElementMetadata(_type, BuildAttributes(), GetValidators(), _constraints?.ToArray(), Availability, Particle.Compile(), lookup);
+        }
 
-            public Builder<TElement> AddAttribute<TSimpleType>(string name, Expression<Func<TElement, TSimpleType?>> expression, Action<AttributeMetadata.Builder<TSimpleType>>? action = null)
-                where TSimpleType : OpenXmlSimpleType, new()
+        AttributeMetadata[]? BuildAttributes()
+        {
+            if (_attributes is null)
             {
-                if (expression.Body is MemberExpression member)
-                {
-                    var qname = _builder.CreateQName(name);
-                    var builder = new AttributeMetadata.Builder<TSimpleType>(qname, member.Member.Name);
+                return default;
+            }
 
-                    action?.Invoke(builder);
+            var attributes = new AttributeMetadata[_attributes.Count];
 
-                    _builder.Add(builder);
+            for (var i = 0; i < attributes.Length; i++)
+            {
+                attributes[i] = _attributes[i].Build();
+            }
 
-                    return this;
-                }
-                else
-                {
-                    throw new InvalidOperationException();
-                }
+            return attributes;
+        }
+    }
+
+    public class Builder<TElement> : ValidatorBuilder
+      where TElement : OpenXmlElement
+    {
+        readonly Builder _builder;
+
+        public Builder(Builder builder) => _builder = builder;
+
+        public Builder<TElement> AddAttribute<TSimpleType>(string name, Expression<Func<TElement, TSimpleType?>> expression, Action<AttributeMetadata.Builder<TSimpleType>>? action = null)
+            where TSimpleType : OpenXmlSimpleType, new()
+        {
+            if (expression.Body is MemberExpression member)
+            {
+                var qname = _builder.CreateQName(name);
+                var builder = new AttributeMetadata.Builder<TSimpleType>(qname, member.Member.Name);
+
+                action?.Invoke(builder);
+
+                _builder.Add(builder);
+
+                return this;
+            }
+            else
+            {
+                throw new InvalidOperationException();
             }
         }
     }

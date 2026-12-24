@@ -3,16 +3,14 @@
 
 #nullable disable
 
-using DocumentFormat;
-
-namespace DocumentFormat.OpenXml.Generator.Schematron
+namespace OfficeOpenXml.Generator.Schematron
 {
     /// <summary>
     /// Syntax tree node
     /// </summary>
     public class SyntaxTreeNode
     {
-        private readonly List<SyntaxTreeNode> _children = new List<SyntaxTreeNode>();
+        readonly List<SyntaxTreeNode> _children = new List<SyntaxTreeNode>();
 
         public SyntaxTreeNode Parent { get; set; }
 

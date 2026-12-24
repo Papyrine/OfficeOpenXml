@@ -1,12 +1,7 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System;
-using System.Collections;
-using System.Collections.Generic;
-using DocumentFormat.OpenXml.Framework;
-
-namespace DocumentFormat.OpenXml;
+namespace OfficeOpenXml;
 
 /// <summary>
 /// A struct that helps enumerate the child elements of an <see cref="OpenXmlElement"/>
@@ -15,7 +10,7 @@ public readonly record struct OpenXmlElementList :
     IReadOnlyList<OpenXmlElement>,
     IEnumerable<OpenXmlElement>
 {
-    private readonly OpenXmlElement _container;
+    readonly OpenXmlElement _container;
 
     /// <summary>
     /// Creates an instance of <see cref="OpenXmlElementList"/>.
@@ -104,7 +99,7 @@ public readonly record struct OpenXmlElementList :
     }
 
     /// <inheritdoc/>
-    public override int GetHashCode() => _container.HasChildren ? _container.GetHashCode() : Cached.Array<OpenXmlElement>().GetHashCode();
+    public override int GetHashCode() => _container.HasChildren ? _container.GetHashCode() : Array.Empty<OpenXmlElement>().GetHashCode();
 
     IEnumerator<OpenXmlElement> IEnumerable<OpenXmlElement>.GetEnumerator() => GetEnumerator();
 
@@ -115,8 +110,8 @@ public readonly record struct OpenXmlElementList :
     /// </summary>
     public struct Enumerator : IEnumerator<OpenXmlElement>
     {
-        private OpenXmlElement? _element;
-        private OpenXmlElement? _current;
+        OpenXmlElement? _element;
+        OpenXmlElement? _current;
 
         internal Enumerator(OpenXmlElement element)
         {

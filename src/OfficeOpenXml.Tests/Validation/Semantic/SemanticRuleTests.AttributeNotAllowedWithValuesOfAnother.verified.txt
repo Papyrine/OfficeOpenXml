@@ -1,0 +1,18 @@
+﻿Office2010: <x:tableColumn id="1" name="a" totalsRowFunction="sum" totalsRowLabel="a" />
+  Valid
+Office2010: <x:tableColumn id="1" name="a" totalsRowFunction="custom" totalsRowLabel="a" />
+  Semantic Sem_AttributeAbsentConditionToValue
+    Attribute 'totalsRowLabel' should be absent when the value of attribute 'totalsRowFunction' is 'custom'.
+    Node: /x:tableColumn[1]
+Office2010: <x:tableColumn id="1" name="a" totalsRowLabel="a" />
+  Valid
+Office2010: <x14:sortCondition sortBy="cellColor" ref="A1" dxfId="1" />
+  Valid
+Office2010: <x14:sortCondition sortBy="icon" ref="A1" dxfId="1" />
+  Semantic Sem_AttributeAbsentConditionToValue
+    Attribute 'dxfId' should be absent when the value of attribute 'sortBy' is 'icon' or 'value'.
+    Node: /x14:sortCondition[1]
+Office2010: <x14:sortCondition sortBy="value" ref="A1" dxfId="1" />
+  Semantic Sem_AttributeAbsentConditionToValue
+    Attribute 'dxfId' should be absent when the value of attribute 'sortBy' is 'icon' or 'value'.
+    Node: /x14:sortCondition[1]

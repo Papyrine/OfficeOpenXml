@@ -1,0 +1,18 @@
+﻿Office2007: <w:zoom w:percent="10" />
+  Valid
+Office2010: <w:zoom w:percent="10" />
+  Valid
+Office2007: <w:zoom w:percent="foo" />
+  Schema Sch_AttributeValueDataTypeDetailed
+    The attribute 'http://schemas.openxmlformats.org/wordprocessingml/2006/main:percent' has invalid value 'foo'. The string 'foo' is not a valid 'Int32' value.
+    Node: /w:zoom[1]
+Office2010: <w:zoom w:percent="foo" />
+  Schema Sch_AttributeUnionFailedEx
+    The 'http://schemas.openxmlformats.org/wordprocessingml/2006/main:percent' attribute is invalid - The value 'foo' is not valid according to any of the memberTypes of the union.
+    Node: /w:zoom[1]
+Office2007: <w:zoom w:percent="10%" />
+  Schema Sch_AttributeValueDataTypeDetailed
+    The attribute 'http://schemas.openxmlformats.org/wordprocessingml/2006/main:percent' has invalid value '10%'. The string '10%' is not a valid 'Int32' value.
+    Node: /w:zoom[1]
+Office2010: <w:zoom w:percent="10%" />
+  Valid

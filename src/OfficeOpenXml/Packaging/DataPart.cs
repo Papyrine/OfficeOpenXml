@@ -1,16 +1,10 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System;
-using System.Collections.Generic;
-using System.Diagnostics;
 using System.Diagnostics.CodeAnalysis;
-using System.IO;
-using System.IO.Packaging;
-using System.Linq;
-using DocumentFormat.OpenXml.Features;
+using OfficeOpenXml.Features;
 
-namespace DocumentFormat.OpenXml.Packaging
+namespace OfficeOpenXml.Packaging
 {
     /// <summary>
     /// Represents the type of part referenced by a <see cref="DataPartReferenceRelationship"/>.
@@ -18,18 +12,18 @@ namespace DocumentFormat.OpenXml.Packaging
     public class DataPart
     {
         #region private data members
-        private const string DefaultTargetPart = "data";
-        private const string DefaultTargetName = "data";
-        private const string DefaultTargetExt = ".bin";
+        const string DefaultTargetPart = "data";
+        const string DefaultTargetName = "data";
+        const string DefaultTargetExt = ".bin";
 
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private readonly IPackagePart _metroPart;
+        readonly IPackagePart _metroPart;
 
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private readonly Uri _uri;
+        readonly Uri _uri;
 
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private OpenXmlPackage? _openXmlPackage;
+        OpenXmlPackage? _openXmlPackage;
 
         #endregion
 
@@ -137,10 +131,7 @@ namespace DocumentFormat.OpenXml.Packaging
         {
             ThrowIfObjectDisposed();
 
-            if (sourceStream is null)
-            {
-                throw new ArgumentNullException(nameof(sourceStream));
-            }
+            ArgumentNullException.ThrowIfNull(sourceStream);
 
             using (var targetStream = GetStream(FileMode.Create))
             {
@@ -256,7 +247,7 @@ namespace DocumentFormat.OpenXml.Packaging
             _metroPart = _openXmlPackage.CreateMetroPart(_uri, contentType);
         }
 
-        private Uri NewPartUri(OpenXmlPackage openXmlPackage, string contentType, string? extension)
+        Uri NewPartUri(OpenXmlPackage openXmlPackage, string contentType, string? extension)
         {
             string? targetFileExt;
 

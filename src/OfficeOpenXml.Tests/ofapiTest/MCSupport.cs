@@ -1,14 +1,11 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System.Collections.Generic;
-using System.IO;
-using System.Linq;
-using DocumentFormat.OpenXml.Packaging;
-using DocumentFormat.OpenXml.Wordprocessing;
-using static DocumentFormat.OpenXml.Tests.TestAssets;
+using OfficeOpenXml.Packaging;
+using OfficeOpenXml.Wordprocessing;
+using static OfficeOpenXml.Tests.TestAssets;
 
-namespace DocumentFormat.OpenXml.Tests
+namespace OfficeOpenXml.Tests
 {
     public class MCSupport
     {

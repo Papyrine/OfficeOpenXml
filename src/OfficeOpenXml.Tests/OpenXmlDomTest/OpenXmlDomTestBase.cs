@@ -1,19 +1,13 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Reflection;
-using System.Text;
 using System.Xml;
 using System.Xml.Linq;
-using DocumentFormat.OpenXml;
-using DocumentFormat.OpenXml.Packaging;
-using DocumentFormat.OpenXml.Spreadsheet;
-using DocumentFormat.OpenXml.Wordprocessing;
+using OfficeOpenXml.Packaging;
+using OfficeOpenXml.Spreadsheet;
+using OfficeOpenXml.Wordprocessing;
 
-namespace DocumentFormat.OpenXml.Tests
+namespace OfficeOpenXml.Tests
 {
     /// <summary>
     /// The OpenXmlDom test framework. It contains help methods for testing OpenXmlDom Classes
@@ -43,13 +37,10 @@ namespace DocumentFormat.OpenXml.Tests
         /// </summary>
         /// <param name="element">the element need to calculate</param>
         /// <returns>the path of the passed-in element</returns>
-        private static string GetElementPath(OpenXmlElement element)
+        static string GetElementPath(OpenXmlElement element)
         {
             // Log.Comment("get the current element position path");
-            if (element is null)
-            {
-                throw new ArgumentNullException(nameof(element));
-            }
+            ArgumentNullException.ThrowIfNull(element);
 
             var path = new StringBuilder();
 
@@ -69,7 +60,7 @@ namespace DocumentFormat.OpenXml.Tests
         /// </summary>
         /// <param name="element">the element to be calculated</param>
         /// <param name="path">the result element path</param>
-        private static void GetSameLevelPath(OpenXmlElement element, ref StringBuilder path)
+        static void GetSameLevelPath(OpenXmlElement element, ref StringBuilder path)
         {
             if (element is null || path is null)
             {
@@ -95,12 +86,9 @@ namespace DocumentFormat.OpenXml.Tests
         /// <param name="element">the root </param>
         /// <param name="Path">the path used to find the target element</param>
         /// <returns>The <see cref="XElement"/> retrieved from the path</returns>
-        private static XElement GetXmlElement(string path, OpenXmlPart part)
+        static XElement GetXmlElement(string path, OpenXmlPart part)
         {
-            if (part is null)
-            {
-                throw new ArgumentNullException(nameof(part));
-            }
+            ArgumentNullException.ThrowIfNull(part);
 
             if (string.IsNullOrEmpty(path))
             {
@@ -278,9 +266,9 @@ namespace DocumentFormat.OpenXml.Tests
 
         /// <summary>Gets paragraph with text run only.</summary>
         internal GetTargetElement GetTextParagraph =>
-            e => e.Descendants<DocumentFormat.OpenXml.Wordprocessing.Paragraph>()
-                .Where(p => p.ChildElements.Count(c => !(c is DocumentFormat.OpenXml.Wordprocessing.ParagraphProperties)) == 1)
-                .Where(p => p.Descendants<DocumentFormat.OpenXml.Wordprocessing.Text>().Count() == 1)
+            e => e.Descendants<OfficeOpenXml.Wordprocessing.Paragraph>()
+                .Where(p => p.ChildElements.Count(c => !(c is OfficeOpenXml.Wordprocessing.ParagraphProperties)) == 1)
+                .Where(p => p.Descendants<OfficeOpenXml.Wordprocessing.Text>().Count() == 1)
                 .PickSecond();
 
         /// <summary>Gets descendant element of pass-in OpenXmlElement that has both leaf and composite child elements</summary>
@@ -358,12 +346,12 @@ namespace DocumentFormat.OpenXml.Tests
 
         /// <summary>Gets any TextBody of given slide.</summary>
         internal GetTargetElement GetSlideTextBody =>
-            e => e.Descendants<DocumentFormat.OpenXml.Presentation.TextBody>().PickSecond();
+            e => e.Descendants<OfficeOpenXml.Presentation.TextBody>().PickSecond();
 
         /// <summary>Gets any Paragraph of any TextBody.</summary>
         internal GetTargetElement GetSlideTextParagraph =>
-            e => e.Descendants<DocumentFormat.OpenXml.Presentation.TextBody>().PickSecond()
-            .Descendants<DocumentFormat.OpenXml.Drawing.Paragraph>().PickSecond();
+            e => e.Descendants<OfficeOpenXml.Presentation.TextBody>().PickSecond()
+            .Descendants<OfficeOpenXml.Drawing.Paragraph>().PickSecond();
 
         /// <summary>Gets any SheetData of given worksheet.</summary>
         internal GetTargetElement GetSheetData =>
@@ -402,7 +390,7 @@ namespace DocumentFormat.OpenXml.Tests
             }
         }
 
-        private async Task AppendCollection(OpenXmlPart hostPart, GetTargetElement getHost,
+        async Task AppendCollection(OpenXmlPart hostPart, GetTargetElement getHost,
             OpenXmlPart srcPart, GetTargetElement getImportee, AppendCollectionType operationType)
         {
             Console.WriteLine("Loading root element from hosting part...");
@@ -503,7 +491,7 @@ namespace DocumentFormat.OpenXml.Tests
         /// <param name="srcPart">Source Part to import content from</param>
         /// <param name="getImportee">Delegate method to find specific OpenXmlElment in source part</param>
         /// <param name="operationType">Append or Prepend</param>
-        private async Task PendTestBody(OpenXmlPart hostPart, GetTargetElement getHost,
+        async Task PendTestBody(OpenXmlPart hostPart, GetTargetElement getHost,
             OpenXmlPart srcPart, GetTargetElement getImportee, PendType operationType)
         {
             Console.WriteLine("Loading root element from hosting part...");
@@ -572,10 +560,7 @@ namespace DocumentFormat.OpenXml.Tests
         /// <returns>Return value of <paramref name="PendOp"/></returns>
         internal async Task<OpenXmlElement> PendOperation(PendChild<OpenXmlElement> pendOp, OpenXmlElement pendee)
         {
-            if (pendOp is null)
-            {
-                throw new ArgumentNullException(nameof(pendOp));
-            }
+            ArgumentNullException.ThrowIfNull(pendOp);
 
             Console.WriteLine("Pending child with {0}...", pendOp.GetMethodInfo().Name);
             var result = pendOp(pendee);
@@ -622,7 +607,7 @@ namespace DocumentFormat.OpenXml.Tests
         /// <param name="srcPart">source part to import element from</param>
         /// <param name="getImportee">delegate to find specific element in source part</param>
         /// <param name="type">the type of inserting to perform</param>
-        private async Task InsertTest(OpenXmlPart hostPart, GetTargetElement getHost,
+        async Task InsertTest(OpenXmlPart hostPart, GetTargetElement getHost,
             OpenXmlPart srcPart, GetTargetElement getImportee, GetTargetElement getRef, InsertType type)
         {
             Console.WriteLine("Loading root element from hosting part...");
@@ -751,7 +736,7 @@ namespace DocumentFormat.OpenXml.Tests
             }
         }
 
-        private async Task InsertAt(OpenXmlPart hostPart, GetTargetElement getHost,
+        async Task InsertAt(OpenXmlPart hostPart, GetTargetElement getHost,
             OpenXmlPart srcPart, GetTargetElement getImportee, InsertAtPosition posType)
         {
             Console.WriteLine("Loading root element from hosting part...");
@@ -851,7 +836,7 @@ namespace DocumentFormat.OpenXml.Tests
             }
         }
 
-        private async Task InsertRelative(OpenXmlPart hostPart, GetTargetElement getHost,
+        async Task InsertRelative(OpenXmlPart hostPart, GetTargetElement getHost,
             OpenXmlPart srcPart, GetTargetElement getImportee, InsertRel posType)
         {
             Console.WriteLine("Loading root element from hosting part...");
@@ -926,7 +911,7 @@ namespace DocumentFormat.OpenXml.Tests
             }
         }
 
-        private async Task RemoveAllChildren(OpenXmlPart hostPart, GetTargetElement getHost)
+        async Task RemoveAllChildren(OpenXmlPart hostPart, GetTargetElement getHost)
         {
             Console.WriteLine("Loading root element in {0}...", hostPart.GetType().Name);
             var main = hostPart.RootElement();
@@ -970,7 +955,7 @@ namespace DocumentFormat.OpenXml.Tests
             }
         }
 
-        private async Task RemoveAllTypedChildren(OpenXmlPart hostPart, GetTargetElement getHost, Type deleteType)
+        async Task RemoveAllTypedChildren(OpenXmlPart hostPart, GetTargetElement getHost, Type deleteType)
         {
             Console.WriteLine("Loading root element in {0}...", hostPart.GetType().Name);
             var main = hostPart.RootElement();
@@ -1044,7 +1029,7 @@ namespace DocumentFormat.OpenXml.Tests
         /// <param name="doc">host part of an existing package</param>
         /// <param name="getTarget">delegate to return target element, which will perform the remove operation</param>
         /// <param name="getDelete">delegate to return the element to be removed</param>
-        private async Task RemoveChild(OpenXmlPart hostPart, GetTargetElement getHost, GetTargetElement getDelete)
+        async Task RemoveChild(OpenXmlPart hostPart, GetTargetElement getHost, GetTargetElement getDelete)
         {
             Console.WriteLine("Loading root element of {0}...", hostPart.GetType().Name);
             var main = hostPart.RootElement();
@@ -1102,7 +1087,7 @@ namespace DocumentFormat.OpenXml.Tests
         /// </summary>
         /// <param name="hostPart">host part of an existing package</param>
         /// <param name="getTarget">delegate to return target element, which will perform the remove operation</param>
-        private async Task Remove(OpenXmlPart hostPart, GetTargetElement getTarget)
+        async Task Remove(OpenXmlPart hostPart, GetTargetElement getTarget)
         {
             Console.WriteLine("Loading root element of {0}...", hostPart.GetType().Name);
             var main = hostPart.RootElement();
@@ -1163,7 +1148,7 @@ namespace DocumentFormat.OpenXml.Tests
             }
         }
 
-        private async Task ReplaceChild(OpenXmlPart hostPart, GetTargetElement getHost, GetTargetElement getTarget,
+        async Task ReplaceChild(OpenXmlPart hostPart, GetTargetElement getHost, GetTargetElement getTarget,
             OpenXmlPart srcPart, GetTargetElement getReplace, Type replaceType)
         {
             Console.WriteLine("Loading root element from hosting part...");
@@ -1314,7 +1299,7 @@ namespace DocumentFormat.OpenXml.Tests
             }
         }
 
-        private async Task GetAttribute(OpenXmlPart hostPart, GetTargetElement getHost)
+        async Task GetAttribute(OpenXmlPart hostPart, GetTargetElement getHost)
         {
             Console.WriteLine("Loading root element from hosting part...");
             var main = hostPart.RootElement();
@@ -1358,7 +1343,7 @@ namespace DocumentFormat.OpenXml.Tests
             }
         }
 
-        private async Task GetAttributes(OpenXmlPart hostPart, GetTargetElement getHost)
+        async Task GetAttributes(OpenXmlPart hostPart, GetTargetElement getHost)
         {
             Console.WriteLine("Loading root element from hosting part...");
             var main = hostPart.RootElement();
@@ -1417,7 +1402,7 @@ namespace DocumentFormat.OpenXml.Tests
             }
         }
 
-        private async Task SetAttribute(OpenXmlPart hostPart, GetTargetElement getHost,
+        async Task SetAttribute(OpenXmlPart hostPart, GetTargetElement getHost,
             OpenXmlPart srcPart, GetTargetElement getImportee, GetTargetAttribute getAttribute)
         {
             Console.WriteLine("Loading root element from hosting part...");
@@ -1487,7 +1472,7 @@ namespace DocumentFormat.OpenXml.Tests
             }
         }
 
-        private async Task SetAttributes(OpenXmlPart hostPart, GetTargetElement getHost,
+        async Task SetAttributes(OpenXmlPart hostPart, GetTargetElement getHost,
             OpenXmlPart srcPart, GetTargetElement getImportee)
         {
             Console.WriteLine("Loading root element from hosting part...");
@@ -1561,7 +1546,7 @@ namespace DocumentFormat.OpenXml.Tests
             }
         }
 
-        private async Task RemoveAttribute(OpenXmlPart hostPart, GetTargetElement getHost, GetTargetAttribute getRemoveAttribute)
+        async Task RemoveAttribute(OpenXmlPart hostPart, GetTargetElement getHost, GetTargetAttribute getRemoveAttribute)
         {
             Console.WriteLine("Loading root element from hosting part...");
             var main = hostPart.RootElement();
@@ -1628,7 +1613,7 @@ namespace DocumentFormat.OpenXml.Tests
             }
         }
 
-        private async Task ClearAllAttributes(OpenXmlPart hostPart, GetTargetElement getHost)
+        async Task ClearAllAttributes(OpenXmlPart hostPart, GetTargetElement getHost)
         {
             Console.WriteLine("Loading root element from hosting part...");
             var main = hostPart.RootElement();
@@ -1686,7 +1671,7 @@ namespace DocumentFormat.OpenXml.Tests
             }
         }
 
-        private async Task AddNamespaceDeclaration(OpenXmlPart hostPart, GetTargetElement getHost,
+        async Task AddNamespaceDeclaration(OpenXmlPart hostPart, GetTargetElement getHost,
             OpenXmlPart srcPart, GetTargetElement getImportee, GetTargetNamespaceDeclaration getNamespaceDeclaration)
         {
             Console.WriteLine("Loading root element from hosting part...");
@@ -1775,7 +1760,7 @@ namespace DocumentFormat.OpenXml.Tests
             }
         }
 
-        private async Task RemoveNamespaceDeclaration(OpenXmlPart hostPart, GetTargetElement getHost, GetTargetNamespaceDeclaration getRemoveNS)
+        async Task RemoveNamespaceDeclaration(OpenXmlPart hostPart, GetTargetElement getHost, GetTargetNamespaceDeclaration getRemoveNS)
         {
             Console.WriteLine("Loading root element from hosting part...");
             var main = hostPart.RootElement();
@@ -1852,7 +1837,7 @@ namespace DocumentFormat.OpenXml.Tests
             }
         }
 
-        private async Task NamespaceDeclarations(OpenXmlPart hostPart, GetTargetElement getHost)
+        async Task NamespaceDeclarations(OpenXmlPart hostPart, GetTargetElement getHost)
         {
             Console.WriteLine("Loading root element from hosting part...");
             var main = hostPart.RootElement();
@@ -1918,7 +1903,7 @@ namespace DocumentFormat.OpenXml.Tests
             }
         }
 
-        private async Task GetOuterXml(OpenXmlPart hostPart, GetTargetElement getHost)
+        async Task GetOuterXml(OpenXmlPart hostPart, GetTargetElement getHost)
         {
             Console.WriteLine("Loading root element from hosting part...");
             var main = hostPart.RootElement();
@@ -1963,7 +1948,7 @@ namespace DocumentFormat.OpenXml.Tests
             }
         }
 
-        private async Task Clone(OpenXmlPart hostPart, GetTargetElement getHost)
+        async Task Clone(OpenXmlPart hostPart, GetTargetElement getHost)
         {
             Console.WriteLine("Loading root element from hosting part...");
             var main = hostPart.RootElement();
@@ -2009,7 +1994,7 @@ namespace DocumentFormat.OpenXml.Tests
             }
         }
 
-        private async Task CloneNodeFalse(OpenXmlPart hostPart, GetTargetElement getHost)
+        async Task CloneNodeFalse(OpenXmlPart hostPart, GetTargetElement getHost)
         {
             Console.WriteLine("Loading root element from hosting part...");
             var main = hostPart.RootElement();
@@ -2068,7 +2053,7 @@ namespace DocumentFormat.OpenXml.Tests
             }
         }
 
-        private async Task GetInnerXml(OpenXmlPart hostPart, GetTargetElement getHost)
+        async Task GetInnerXml(OpenXmlPart hostPart, GetTargetElement getHost)
         {
             Console.WriteLine("Loading root element from hosting part...");
             var main = hostPart.RootElement();
@@ -2118,7 +2103,7 @@ namespace DocumentFormat.OpenXml.Tests
             }
         }
 
-        private async Task SetInnerXml(OpenXmlPart hostPart, GetTargetElement getHost,
+        async Task SetInnerXml(OpenXmlPart hostPart, GetTargetElement getHost,
             OpenXmlPart srcPart, GetTargetElement getImportee)
         {
             Console.WriteLine("Loading root element from hosting part...");
@@ -2207,7 +2192,7 @@ namespace DocumentFormat.OpenXml.Tests
             }
         }
 
-        private async Task WriteTo(OpenXmlPart hostPart, GetTargetElement getHost)
+        async Task WriteTo(OpenXmlPart hostPart, GetTargetElement getHost)
         {
             Console.WriteLine("Loading root element from hosting part...");
             var main = hostPart.RootElement();
@@ -2284,7 +2269,7 @@ namespace DocumentFormat.OpenXml.Tests
         }
 
         // The events are raised synchronously, so their handlers can't use awaited assertions.
-        private void ExpectedElementInserting(object sender, ElementEventArgs args)
+        void ExpectedElementInserting(object sender, ElementEventArgs args)
         {
             Console.WriteLine("ElementInserting event caught.");
             Console.WriteLine("[ElementInserting] Inserting {0} to {1}...", args.Element.GetFullName(), args.ParentElement.GetFullName());
@@ -2296,10 +2281,10 @@ namespace DocumentFormat.OpenXml.Tests
             SyncAssert.True(!ReferenceEquals(sender, args.Element.OpenXmlElementContext), "The element has the same context");
         }
 
-        private void SurprisingElementInserting(object sender, ElementEventArgs args) =>
+        void SurprisingElementInserting(object sender, ElementEventArgs args) =>
             Assert.Fail("ElementInserting event caught.");
 
-        private void ExpectedElementInserted(object sender, ElementEventArgs args)
+        void ExpectedElementInserted(object sender, ElementEventArgs args)
         {
             Console.WriteLine("ElementInserted event caught.");
             Console.WriteLine("[ElementInserted] Inserted {0} to {1}...", args.Element.GetFullName(), args.ParentElement.GetFullName());
@@ -2311,10 +2296,10 @@ namespace DocumentFormat.OpenXml.Tests
             SyncAssert.True(ReferenceEquals(sender, args.Element.OpenXmlElementContext), "The element has a different context");
         }
 
-        private void SurprisingElementInserted(object sender, ElementEventArgs args) =>
+        void SurprisingElementInserted(object sender, ElementEventArgs args) =>
             Assert.Fail("ElementInserted event caught.");
 
-        private void ExpectedElementRemoving(object sender, ElementEventArgs args)
+        void ExpectedElementRemoving(object sender, ElementEventArgs args)
         {
             Console.WriteLine("ElementRemoving event caught.");
             Console.WriteLine("[ElementRemoving] Removing {0} from {1}...", args.Element.GetFullName(), args.ParentElement.GetFullName());
@@ -2327,10 +2312,10 @@ namespace DocumentFormat.OpenXml.Tests
             SyncAssert.True(ReferenceEquals(sender, args.Element.OpenXmlElementContext), "The element has a different context");
         }
 
-        private void SurprisingElementRemoving(object sender, ElementEventArgs args) =>
+        void SurprisingElementRemoving(object sender, ElementEventArgs args) =>
             Assert.Fail("ElementRemoving event caught.");
 
-        private void ExpectedElementRemoved(object sender, ElementEventArgs args)
+        void ExpectedElementRemoved(object sender, ElementEventArgs args)
         {
             Console.WriteLine("ElementRemoved event caught.");
             Console.WriteLine("[ElementRemoved] Removed {0} from {1}...", args.Element.GetFullName(), args.ParentElement.GetFullName());
@@ -2342,7 +2327,7 @@ namespace DocumentFormat.OpenXml.Tests
             SyncAssert.True(!ReferenceEquals(sender, args.Element.OpenXmlElementContext), "The element has the same context");
         }
 
-        private void SurprisingElementRemoved(object sender, ElementEventArgs args) =>
+        void SurprisingElementRemoved(object sender, ElementEventArgs args) =>
             Assert.Fail("ElementRemoved event caught.");
 
         #endregion EventHandlers
@@ -2582,10 +2567,7 @@ namespace DocumentFormat.OpenXml.Tests
         /// <param name="targetElement">the element to be checked</param>
         internal async Task VerifyNoChildren(XElement targetElement)
         {
-            if (targetElement is null)
-            {
-                throw new ArgumentNullException(nameof(targetElement));
-            }
+            ArgumentNullException.ThrowIfNull(targetElement);
 
             Console.WriteLine("check if the current element has no children");
             await Assert.That(targetElement.HasElements).IsFalse().Because("Not all children are removed");
@@ -2718,10 +2700,7 @@ namespace DocumentFormat.OpenXml.Tests
                 throw new ArgumentNullException("resultElement|originalElement");
             }
 
-            if (childrenPosition is null)
-            {
-                throw new ArgumentNullException(nameof(childrenPosition));
-            }
+            ArgumentNullException.ThrowIfNull(childrenPosition);
 
             if (childrenPosition.Min() < 0 || childrenPosition.Max() >= originalElement.Elements().Count())
             {

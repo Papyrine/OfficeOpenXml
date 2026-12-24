@@ -1,11 +1,8 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System;
-using System.Collections.Generic;
-using DocumentFormat.OpenXml.Packaging;
-
-namespace DocumentFormat.OpenXml.Features;
+using OfficeOpenXml.Features;
+using OfficeOpenXml.Packaging;
 
 internal static class RelationshipFilterExtensions
 {
@@ -28,7 +25,7 @@ internal static class RelationshipFilterExtensions
         relationships.Add(relationshipType);
     }
 
-    private sealed class Relationships : HashSet<string>
+    sealed class Relationships : HashSet<string>
     {
         public Relationships()
             : base(StringComparer.OrdinalIgnoreCase)

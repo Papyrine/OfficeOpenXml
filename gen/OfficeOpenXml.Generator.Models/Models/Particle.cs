@@ -1,11 +1,11 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-namespace DocumentFormat.OpenXml.Generator.Models;
+namespace OfficeOpenXml.Generator.Models;
 
 public class Particle
 {
-    private static readonly IEnumerable<ParticleVersion> _defaultOccurs = new[]
+    static readonly IEnumerable<ParticleVersion> _defaultOccurs = new[]
     {
         new ParticleVersion() { Max = 1, Min = 1 },
     };

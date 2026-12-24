@@ -1,10 +1,9 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System;
 using System.Xml.Linq;
 
-namespace DocumentFormat.OpenXml.Linq
+namespace OfficeOpenXml.Linq
 {
     public static partial class P188
     {
@@ -19,7 +18,7 @@ namespace DocumentFormat.OpenXml.Linq
         /// <item><description>corresponds to the following strongly-typed classes: CommentPropertiesExtension.</description></item>
         /// </list>
         /// </remarks>
-        [Obsolete("Unused property, prefer DocumentFormat.OpenXml.Linq.P.ext", true)]
+        [Obsolete("Unused property, prefer OfficeOpenXml.Linq.P.ext", true)]
         [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
         public static readonly XName ext = p188 + "ext";
     }

@@ -2,14 +2,13 @@
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
 using BenchmarkDotNet.Attributes;
-using DocumentFormat.OpenXml.Framework.Metadata;
 
-namespace DocumentFormat.OpenXml.Benchmarks
+namespace OfficeOpenXml.Benchmarks
 {
     public class ElementMetadataTests
     {
-        private OpenXmlElement _element;
-        private ElementMetadataFactoryFeature _provider;
+        OpenXmlElement _element;
+        ElementMetadataFactoryFeature _provider;
 
         [GlobalSetup]
         public void Setup()

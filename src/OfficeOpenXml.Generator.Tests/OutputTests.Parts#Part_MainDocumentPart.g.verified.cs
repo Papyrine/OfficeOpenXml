@@ -7,13 +7,12 @@
 #nullable enable
 #pragma warning disable CS0618
 
-using DocumentFormat.OpenXml.Features;
-using DocumentFormat.OpenXml.Framework;
+using OfficeOpenXml.Features;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 
-namespace DocumentFormat.OpenXml.Packaging
+namespace OfficeOpenXml.Packaging
 {
     /// <summary>
     /// Defines the MainDocumentPart
@@ -53,11 +52,7 @@ namespace DocumentFormat.OpenXml.Packaging
 
             set
             {
-                if (value is null)
-                {
-                    throw new ArgumentNullException(nameof(value));
-                }
-
+                ArgumentNullException.ThrowIfNull(value);
                 SetDomTree(value);
             }
         }

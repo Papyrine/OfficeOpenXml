@@ -1,0 +1,30 @@
+﻿Office2007: <c:hPercent val="20" />
+  Valid
+Office2007: <c:hPercent val="5" />
+  Valid
+Office2007: <c:hPercent val="500" />
+  Valid
+Office2007: <c:hPercent val="abc" />
+  Schema Sch_AttributeValueDataTypeDetailed
+    The attribute 'val' has invalid value 'abc'. The string 'abc' is not a valid 'UInt16' value.
+    Node: /c:hPercent[1]
+Office2007: <c:hPercent val="65536" />
+  Schema Sch_AttributeValueDataTypeDetailed
+    The attribute 'val' has invalid value '65536'. The string '65536' is not a valid 'UInt16' value.
+    Node: /c:hPercent[1]
+Office2007: <c:hPercent val="-1" />
+  Schema Sch_AttributeValueDataTypeDetailed
+    The attribute 'val' has invalid value '-1'. The string '-1' is not a valid 'UInt16' value.
+    Node: /c:hPercent[1]
+Office2007: <c:hPercent val="0" />
+  Schema Sch_AttributeValueDataTypeDetailed
+     The MinInclusive constraint failed. The value must be greater than or equal to 5.
+    Node: /c:hPercent[1]
+Office2007: <c:hPercent val="4" />
+  Schema Sch_AttributeValueDataTypeDetailed
+     The MinInclusive constraint failed. The value must be greater than or equal to 5.
+    Node: /c:hPercent[1]
+Office2007: <c:hPercent val="501" />
+  Schema Sch_AttributeValueDataTypeDetailed
+     The MaxInclusive constraint failed. The value must be less than or equal to 500.
+    Node: /c:hPercent[1]

@@ -1,14 +1,7 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System;
-using System.Collections;
-using System.Collections.Generic;
-using System.Diagnostics;
-using System.Linq;
-using DocumentFormat.OpenXml.Packaging;
-
-namespace DocumentFormat.OpenXml.Features;
+namespace OfficeOpenXml.Features;
 
 /// <summary>
 /// Represents a collection of features.
@@ -17,9 +10,9 @@ namespace DocumentFormat.OpenXml.Features;
 [DebuggerTypeProxy(typeof(FeatureCollectionDebugView))]
 public class FeatureCollection : IFeatureCollection
 {
-    private readonly IFeatureCollection? _defaults;
+    readonly IFeatureCollection? _defaults;
 
-    private FeatureContainer _container;
+    FeatureContainer _container;
 
     /// <summary>
     /// Initializes a new instance of <see cref="FeatureCollection"/>.
@@ -73,7 +66,7 @@ public class FeatureCollection : IFeatureCollection
     /// <inheritdoc/>
     public IEnumerator<KeyValuePair<Type, object>> GetEnumerator() => CreateEnumerator(this, Enumerable.Empty<Type>(), _container, _defaults);
 
-    private int GetCount() => this.Count();
+    int GetCount() => this.Count();
 
     internal static IEnumerator<KeyValuePair<Type, object>> CreateEnumerator(IFeatureCollection features, IEnumerable<Type> types, FeatureContainer container, params IFeatureCollection?[] others)
     {

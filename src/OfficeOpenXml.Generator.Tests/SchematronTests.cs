@@ -1,6 +1,6 @@
 using System.Text.Json;
 
-namespace DocumentFormat.OpenXml.Generator.Tests;
+namespace OfficeOpenXml.Generator.Tests;
 
 /// <summary>
 /// How schematron rules are translated to validation constraints. The rules have the shapes that the real data uses.
@@ -52,7 +52,7 @@ public class SchematronTests
         await Assert.That(GetConstraints("@s:start < @s:end", application, version))
             .IsEquivalentTo([$"    builder.AddConstraint(new AttributeValueLessEqualToAnother(builder.CreateQName(\"s:start\"), builder.CreateQName(\"s:end\"), false){expected});"]);
 
-    private static IEnumerable<string> GetConstraints(string rule, string application = "All", string version = "Office2007")
+    static IEnumerable<string> GetConstraints(string rule, string application = "All", string version = "Office2007")
     {
         var schematron = new DataFile(
             "Schematron",

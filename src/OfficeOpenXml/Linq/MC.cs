@@ -5,7 +5,7 @@ using System.Xml.Linq;
 
 #pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
 
-namespace DocumentFormat.OpenXml.Linq
+namespace OfficeOpenXml.Linq
 {
     /// <summary>
     /// Declares XNamespace and XName fields for the xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" namespace.

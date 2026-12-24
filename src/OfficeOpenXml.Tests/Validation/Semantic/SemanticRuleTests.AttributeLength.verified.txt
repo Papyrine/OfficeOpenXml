@@ -1,0 +1,12 @@
+﻿Office2010: <x14:slicerStyles defaultSlicerStyle="a" />
+  Valid
+Office2010: <x14:slicerStyles defaultSlicerStyle="" />
+  Schema Sem_AttributeValueDataTypeDetailed
+    The attribute 'defaultSlicerStyle' has invalid value ''. The actual length is less than the MinLength value. The length must be bigger than or equal to 1.
+    Node: /x14:slicerStyles[1]
+Office2010: <x14:slicerStyles defaultSlicerStyle="aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" />
+  Valid
+Office2010: <x14:slicerStyles defaultSlicerStyle="aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" />
+  Schema Sem_AttributeValueDataTypeDetailed
+    The attribute 'defaultSlicerStyle' has invalid value 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'. The actual length is greater than the MaxLength value. The length must be smaller than or equal to 255.
+    Node: /x14:slicerStyles[1]

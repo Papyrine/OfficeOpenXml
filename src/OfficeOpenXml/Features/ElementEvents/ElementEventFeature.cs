@@ -1,114 +1,111 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System;
-using System.Collections.Generic;
-using DocumentFormat.OpenXml.Packaging;
+using OfficeOpenXml;
+using OfficeOpenXml.Features;
+using OfficeOpenXml.Packaging;
 
-namespace DocumentFormat.OpenXml.Features
+internal sealed class ElementEventFeature : IDisposable, IElementEventFeature
 {
-    internal sealed class ElementEventFeature : IDisposable, IElementEventFeature
+    readonly Dictionary<OpenXmlPart, ElementContextHolder> _rootElements = new();
+    readonly IPartRootEventsFeature _rootEvents;
+
+    public ElementEventFeature(IPartRootEventsFeature rootEvents)
     {
-        private readonly Dictionary<OpenXmlPart, ElementContextHolder> _rootElements = new();
-        private readonly IPartRootEventsFeature _rootEvents;
+        _rootEvents = rootEvents;
 
-        public ElementEventFeature(IPartRootEventsFeature rootEvents)
+        _rootEvents.Change += RootEventsChange;
+    }
+
+    public event Action<FeatureEventArgs<PartElementEventArgs>>? Change;
+
+    void RootEventsChange(FeatureEventArgs<OpenXmlPart> obj)
+    {
+        if (obj.Type == EventType.Created)
         {
-            _rootEvents = rootEvents;
-
-            _rootEvents.Change += RootEventsChange;
+            Register(obj.Argument);
         }
-
-        public event Action<FeatureEventArgs<PartElementEventArgs>>? Change;
-
-        private void RootEventsChange(FeatureEventArgs<OpenXmlPart> obj)
+        else if (obj.Type == EventType.Removed)
         {
-            if (obj.Type == EventType.Created)
+            if (_rootElements.Remove(obj.Argument, out var existing))
             {
-                Register(obj.Argument);
-            }
-            else if (obj.Type == EventType.Removed)
-            {
-                if (_rootElements.Remove(obj.Argument, out var existing))
-                {
-                    // Unregister events
-                    existing.Dispose();
-                }
+                // Unregister events
+                existing.Dispose();
             }
         }
+    }
 
-        private void Register(OpenXmlPart part)
+    void Register(OpenXmlPart part)
+    {
+        if (part.RootElement?.OpenXmlElementContext is not OpenXmlElementContext context)
         {
-            if (part.RootElement?.OpenXmlElementContext is not OpenXmlElementContext context)
+            return;
+        }
+
+        if (_rootElements.TryGetValue(part, out var existing))
+        {
+            if (ReferenceEquals(existing.Context, context))
             {
                 return;
             }
 
-            if (_rootElements.TryGetValue(part, out var existing))
-            {
-                if (ReferenceEquals(existing.Context, context))
-                {
-                    return;
-                }
+            // Unregister events
+            existing.Dispose();
 
-                // Unregister events
-                existing.Dispose();
-
-                _rootElements.Remove(part);
-            }
-
-            context.ElementInserting += ContextElementInserting;
-            context.ElementInserted += ContextElementInserted;
-            context.ElementRemoved += ContextElementRemoved;
-            context.ElementRemoving += ContextElementRemoving;
-
-            _rootElements.Add(part, new(context, Dispose));
-
-            RaiseOnLoad(part);
-
-            void ContextElementInserting(object? sender, ElementEventArgs e) => Change?.Invoke(new FeatureEventArgs<PartElementEventArgs>(EventType.Adding, new PartElementEventArgs(part, e)));
-
-            void ContextElementInserted(object? sender, ElementEventArgs e) => Change?.Invoke(new FeatureEventArgs<PartElementEventArgs>(EventType.Added, new PartElementEventArgs(part, e)));
-
-            void ContextElementRemoved(object? sender, ElementEventArgs e) => Change?.Invoke(new FeatureEventArgs<PartElementEventArgs>(EventType.Removed, new PartElementEventArgs(part, e)));
-
-            void ContextElementRemoving(object? sender, ElementEventArgs e) => Change?.Invoke(new FeatureEventArgs<PartElementEventArgs>(EventType.Removing, new PartElementEventArgs(part, e)));
-
-            void Dispose()
-            {
-                context.ElementInserting -= ContextElementInserting;
-                context.ElementInserted -= ContextElementInserted;
-                context.ElementRemoved -= ContextElementRemoved;
-                context.ElementRemoving -= ContextElementRemoving;
-            }
+            _rootElements.Remove(part);
         }
 
-        private void RaiseOnLoad(OpenXmlPart part)
+        context.ElementInserting += ContextElementInserting;
+        context.ElementInserted += ContextElementInserted;
+        context.ElementRemoved += ContextElementRemoved;
+        context.ElementRemoving += ContextElementRemoving;
+
+        _rootElements.Add(part, new(context, Dispose));
+
+        RaiseOnLoad(part);
+
+        void ContextElementInserting(object? sender, ElementEventArgs e) => Change?.Invoke(new FeatureEventArgs<PartElementEventArgs>(EventType.Adding, new PartElementEventArgs(part, e)));
+
+        void ContextElementInserted(object? sender, ElementEventArgs e) => Change?.Invoke(new FeatureEventArgs<PartElementEventArgs>(EventType.Added, new PartElementEventArgs(part, e)));
+
+        void ContextElementRemoved(object? sender, ElementEventArgs e) => Change?.Invoke(new FeatureEventArgs<PartElementEventArgs>(EventType.Removed, new PartElementEventArgs(part, e)));
+
+        void ContextElementRemoving(object? sender, ElementEventArgs e) => Change?.Invoke(new FeatureEventArgs<PartElementEventArgs>(EventType.Removing, new PartElementEventArgs(part, e)));
+
+        void Dispose()
         {
-            if (part.RootElement is not null && Change is Action<FeatureEventArgs<PartElementEventArgs>> onChange)
-            {
-                foreach (var element in part.RootElement.Descendants())
-                {
-                    onChange(new FeatureEventArgs<PartElementEventArgs>(EventType.Reloading, new PartElementEventArgs(part, element, null)));
-                }
-            }
+            context.ElementInserting -= ContextElementInserting;
+            context.ElementInserted -= ContextElementInserted;
+            context.ElementRemoved -= ContextElementRemoved;
+            context.ElementRemoving -= ContextElementRemoving;
         }
+    }
 
-        public void Dispose() => _rootEvents.Change -= RootEventsChange;
-
-        private readonly struct ElementContextHolder
+    void RaiseOnLoad(OpenXmlPart part)
+    {
+        if (part.RootElement is not null && Change is Action<FeatureEventArgs<PartElementEventArgs>> onChange)
         {
-            private readonly Action _action;
-
-            public ElementContextHolder(OpenXmlElementContext context, Action action)
+            foreach (var element in part.RootElement.Descendants())
             {
-                Context = context;
-                _action = action;
+                onChange(new FeatureEventArgs<PartElementEventArgs>(EventType.Reloading, new PartElementEventArgs(part, element, null)));
             }
-
-            public OpenXmlElementContext Context { get; }
-
-            public void Dispose() => _action();
         }
+    }
+
+    public void Dispose() => _rootEvents.Change -= RootEventsChange;
+
+    readonly struct ElementContextHolder
+    {
+        readonly Action _action;
+
+        public ElementContextHolder(OpenXmlElementContext context, Action action)
+        {
+            Context = context;
+            _action = action;
+        }
+
+        public OpenXmlElementContext Context { get; }
+
+        public void Dispose() => _action();
     }
 }

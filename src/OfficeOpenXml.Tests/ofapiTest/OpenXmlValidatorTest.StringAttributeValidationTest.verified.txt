@@ -1,0 +1,39 @@
+﻿Office2007: <w:cnfStyle w:val="010101010101" />
+  Valid
+Office2007: <w:cnfStyle />
+  Schema Sch_MissRequiredAttribute
+    The required attribute 'val' is missing.
+    Node: /w:cnfStyle[1]
+Office2007: <w:cnfStyle w:val="" />
+  Schema Sch_AttributeValueDataTypeDetailed
+     The attribute value cannot be empty.
+    Node: /w:cnfStyle[1]
+Office2007: <w:cnfStyle w:val="0101" />
+  Schema Sch_AttributeValueDataTypeDetailed
+    The attribute 'http://schemas.openxmlformats.org/wordprocessingml/2006/main:val' has invalid value '0101'. The actual length according to data type 'string' is not equal to the specified length. The expected length is 12.
+    Node: /w:cnfStyle[1]
+Office2007: <w:cnfStyle w:val="0101010101010" />
+  Schema Sch_AttributeValueDataTypeDetailed
+    The attribute 'http://schemas.openxmlformats.org/wordprocessingml/2006/main:val' has invalid value '0101010101010'. The actual length according to data type 'string' is not equal to the specified length. The expected length is 12.
+    Node: /w:cnfStyle[1]
+Office2007: <w:cnfStyle w:val="010101010102" />
+  Schema Sch_AttributeValueDataTypeDetailed
+    The attribute 'http://schemas.openxmlformats.org/wordprocessingml/2006/main:val' has invalid value '010101010102'. The Pattern constraint failed. The expected pattern is [01]*.
+    Node: /w:cnfStyle[1]
+Office2007: <w:cnfStyle w:val="invalid" />
+  Schema Sch_AttributeValueDataTypeDetailed
+    The attribute 'http://schemas.openxmlformats.org/wordprocessingml/2006/main:val' has invalid value 'invalid'. The Pattern constraint failed. The expected pattern is [01]*.
+    Node: /w:cnfStyle[1]
+  Schema Sch_AttributeValueDataTypeDetailed
+    The attribute 'http://schemas.openxmlformats.org/wordprocessingml/2006/main:val' has invalid value 'invalid'. The actual length according to data type 'string' is not equal to the specified length. The expected length is 12.
+    Node: /w:cnfStyle[1]
+Office2007: <b:Sources StyleName="" />
+  Valid
+Office2007: <b:Sources StyleName="Style1" />
+  Valid
+Office2007: <b:Sources StyleName="123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345" />
+  Valid
+Office2007: <b:Sources StyleName="1234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456" />
+  Schema Sch_AttributeValueDataTypeDetailed
+    The attribute 'StyleName' has invalid value '1234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456'. The actual length according to data type 'string' is greater than the MaxLength value. The length must be smaller than or equal to 255.
+    Node: /b:Sources[1]

@@ -1,10 +1,9 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System;
 using System.Runtime.Serialization;
 
-namespace DocumentFormat.OpenXml
+namespace OfficeOpenXml
 {
     /// <summary>
     /// The exception that is thrown for Markup Compatibility content errors.
@@ -34,7 +33,7 @@ namespace DocumentFormat.OpenXml
         /// </summary>
         /// <param name="info">The SerializationInfo that holds the serialized object data about the exception being thrown.</param>
         /// <param name="context">The StreamingContext that contains contextual information about the source or destination.</param>
-        private NamespaceNotUnderstandException(SerializationInfo info, StreamingContext context)
+        NamespaceNotUnderstandException(SerializationInfo info, StreamingContext context)
             : base(info, context)
         {
         }

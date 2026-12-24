@@ -1,23 +1,16 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using DocumentFormat.OpenXml.Packaging;
-using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Text;
-#if NET
-using System.Threading.Tasks;
-#endif
+using OfficeOpenXml.Packaging;
 
-namespace DocumentFormat.OpenXml
+namespace OfficeOpenXml
 {
     /// <summary>
     /// Defines the OpenXmlWriter.
     /// </summary>
     public abstract class OpenXmlWriter : IDisposable
     {
-        private bool _disposed;
+        bool _disposed;
 
         /// <summary>
         /// Initializes a new instance of the OpenXmlWriter.
@@ -225,13 +218,8 @@ namespace DocumentFormat.OpenXml
         /// <summary>
         /// Throw if object is disposed.
         /// </summary>
-        protected virtual void ThrowIfObjectDisposed()
-        {
-            if (_disposed)
-            {
-                throw new ObjectDisposedException(GetType().Name);
-            }
-        }
+        protected virtual void ThrowIfObjectDisposed() =>
+            ObjectDisposedException.ThrowIf(_disposed, this);
 
         /// <summary>
         /// Closes the reader, and releases all resources.

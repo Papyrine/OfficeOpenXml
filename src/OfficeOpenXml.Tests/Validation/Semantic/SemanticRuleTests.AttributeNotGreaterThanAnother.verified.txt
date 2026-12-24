@@ -1,0 +1,18 @@
+﻿Office2010: <p:sldRg st="1" end="2" />
+  Valid
+Office2010: <p:sldRg st="2" end="2" />
+  Valid
+Office2010: <p:sldRg st="3" end="2" />
+  Semantic Sem_AttributeValueLessEqualToAnother
+    Attribute 'st' has value '3'. It should be less than or equal to the value of attribute 'end' which is '2'.
+    Node: /p:sldRg[1]
+Office2010: <x:rangePr startNum="1" endNum="1.5" />
+  Valid
+Office2010: <x:rangePr startNum="1.5" endNum="1.5" />
+  Semantic Sem_AttributeValueLessEqualToAnother
+    Attribute 'startNum' has value '1.5'. It should be less than the value of attribute 'endNum' which is '1.5'.
+    Node: /x:rangePr[1]
+Office2010: <x:rangePr startNum="1" />
+  Valid
+Office2010: <x:rangePr endNum="1" />
+  Valid

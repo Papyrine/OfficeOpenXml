@@ -1,0 +1,48 @@
+﻿Office2007: <x:row spans="a" />
+  Valid
+Office2007: <x:row spans="a a" />
+  Valid
+Office2007: <x:row spans="abc" />
+  Valid
+Office2007: <x:row spans="abc 123" />
+  Valid
+Office2007: <x:row spans="abc a  123" />
+  Valid
+Office2007: <x:row spans="" />
+  Schema Sch_AttributeValueDataTypeDetailed
+    The attribute 'spans' has invalid value ''. The attribute value cannot be empty.
+    Node: /x:row[1]
+Office2007: <x:row spans=" " />
+  Schema Sch_AttributeValueDataTypeDetailed
+    The attribute 'spans' has invalid value ' '.
+    Node: /x:row[1]
+Office2007: <dgm:presOf st="1" />
+  Valid
+Office2007: <dgm:presOf st="1 -2" />
+  Valid
+Office2007: <dgm:presOf st="123" />
+  Valid
+Office2007: <dgm:presOf st="+123 456" />
+  Valid
+Office2007: <dgm:presOf st="123 -4  56" />
+  Valid
+Office2007: <dgm:presOf st="" />
+  Schema Sch_AttributeValueDataTypeDetailed
+    The attribute 'st' has invalid value ''. The attribute value cannot be empty.
+    Node: /dgm:presOf[1]
+Office2007: <dgm:presOf st="a" />
+  Schema Sch_AttributeValueDataTypeDetailed
+    The attribute 'st' has invalid value 'a'.
+    Node: /dgm:presOf[1]
+Office2007: <dgm:presOf st="a 1" />
+  Schema Sch_AttributeValueDataTypeDetailed
+    The attribute 'st' has invalid value 'a 1'.
+    Node: /dgm:presOf[1]
+Office2007: <dgm:presOf st="1 a" />
+  Schema Sch_AttributeValueDataTypeDetailed
+    The attribute 'st' has invalid value '1 a'.
+    Node: /dgm:presOf[1]
+Office2007: <dgm:presOf st="1 23 4a" />
+  Schema Sch_AttributeValueDataTypeDetailed
+    The attribute 'st' has invalid value '1 23 4a'.
+    Node: /dgm:presOf[1]

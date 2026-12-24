@@ -1,13 +1,12 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System.Linq;
-using DocumentFormat.OpenXml.Packaging;
-using DocumentFormat.OpenXml.Wordprocessing;
-using static DocumentFormat.OpenXml.Tests.TestAssets;
-using Dr = DocumentFormat.OpenXml.Drawing;
+using OfficeOpenXml.Packaging;
+using OfficeOpenXml.Wordprocessing;
+using static OfficeOpenXml.Tests.TestAssets;
+using Dr = OfficeOpenXml.Drawing;
 
-namespace DocumentFormat.OpenXml.Tests
+namespace OfficeOpenXml.Tests
 {
     public class CodeGenSanityTest : OpenXmlDomTestBase
     {
@@ -170,7 +169,7 @@ namespace DocumentFormat.OpenXml.Tests
             }
         }
 
-        private enum RootElementConstructors
+        enum RootElementConstructors
         {
             DefaultConstructor,
             IEnumerable,
@@ -178,7 +177,7 @@ namespace DocumentFormat.OpenXml.Tests
             OuterXml,
         }
 
-        private Dr.Theme BuildRootElementFromPart(ThemePart part, RootElementConstructors buildWay)
+        Dr.Theme BuildRootElementFromPart(ThemePart part, RootElementConstructors buildWay)
         {
             Dr.Theme root = null;
             switch (buildWay)

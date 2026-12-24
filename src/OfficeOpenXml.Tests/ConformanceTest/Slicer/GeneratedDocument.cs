@@ -1,26 +1,24 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using DocumentFormat.OpenXml.Packaging;
-using DocumentFormat.OpenXml.Spreadsheet;
-using System.IO;
+using OfficeOpenXml.Packaging;
+using OfficeOpenXml.Spreadsheet;
+using A = OfficeOpenXml.Drawing;
+using Ap = OfficeOpenXml.ExtendedProperties;
+using S = OfficeOpenXml.Spreadsheet;
+using Sle = OfficeOpenXml.Office2010.Drawing.Slicer;
+using Thm15 = OfficeOpenXml.Office2013.Theme;
+using Vt = OfficeOpenXml.VariantTypes;
+using X14 = OfficeOpenXml.Office2010.Excel;
+using X15 = OfficeOpenXml.Office2013.Excel;
+using X15ac = OfficeOpenXml.Office2013.ExcelAc;
+using Xdr = OfficeOpenXml.Drawing.Spreadsheet;
 
-using A = DocumentFormat.OpenXml.Drawing;
-using Ap = DocumentFormat.OpenXml.ExtendedProperties;
-using S = DocumentFormat.OpenXml.Spreadsheet;
-using Sle = DocumentFormat.OpenXml.Office2010.Drawing.Slicer;
-using Thm15 = DocumentFormat.OpenXml.Office2013.Theme;
-using Vt = DocumentFormat.OpenXml.VariantTypes;
-using X14 = DocumentFormat.OpenXml.Office2010.Excel;
-using X15 = DocumentFormat.OpenXml.Office2013.Excel;
-using X15ac = DocumentFormat.OpenXml.Office2013.ExcelAc;
-using Xdr = DocumentFormat.OpenXml.Drawing.Spreadsheet;
-
-namespace DocumentFormat.OpenXml.Tests.SlicerClass
+namespace OfficeOpenXml.Tests.SlicerClass
 {
     public class GeneratedDocument
     {
-        private GeneratedDocument()
+        GeneratedDocument()
         {
         }
 
@@ -34,7 +32,7 @@ namespace DocumentFormat.OpenXml.Tests.SlicerClass
         }
 
         // Adds child parts and generates content of the specified part.
-        private void CreateParts(SpreadsheetDocument document)
+        void CreateParts(SpreadsheetDocument document)
         {
             ExtendedFilePropertiesPart extendedFilePropertiesPart1 = document.AddNewPart<ExtendedFilePropertiesPart>("rId3");
             GenerateExtendedFilePropertiesPart1Content(extendedFilePropertiesPart1);
@@ -79,7 +77,7 @@ namespace DocumentFormat.OpenXml.Tests.SlicerClass
         }
 
         // Generates content of extendedFilePropertiesPart1.
-        private void GenerateExtendedFilePropertiesPart1Content(ExtendedFilePropertiesPart extendedFilePropertiesPart1)
+        void GenerateExtendedFilePropertiesPart1Content(ExtendedFilePropertiesPart extendedFilePropertiesPart1)
         {
             Ap.Properties properties1 = new Ap.Properties();
             properties1.AddNamespaceDeclaration("vt", "http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes");
@@ -143,7 +141,7 @@ namespace DocumentFormat.OpenXml.Tests.SlicerClass
         }
 
         // Generates content of workbookPart1.
-        private void GenerateWorkbookPart1Content(WorkbookPart workbookPart1)
+        void GenerateWorkbookPart1Content(WorkbookPart workbookPart1)
         {
             Workbook workbook1 = new Workbook() { MCAttributes = new MarkupCompatibilityAttributes() { Ignorable = "x15" } };
             workbook1.AddNamespaceDeclaration("r", "http://schemas.openxmlformats.org/officeDocument/2006/relationships");
@@ -233,7 +231,7 @@ namespace DocumentFormat.OpenXml.Tests.SlicerClass
         }
 
         // Generates content of slicerCachePart1.
-        private void GenerateSlicerCachePart1Content(SlicerCachePart slicerCachePart1)
+        void GenerateSlicerCachePart1Content(SlicerCachePart slicerCachePart1)
         {
             X14.SlicerCacheDefinition slicerCacheDefinition1 = new X14.SlicerCacheDefinition() { Name = "Slicer_Column2", SourceName = "Column2", MCAttributes = new MarkupCompatibilityAttributes() { Ignorable = "x" } };
             slicerCacheDefinition1.AddNamespaceDeclaration("mc", "http://schemas.openxmlformats.org/markup-compatibility/2006");
@@ -255,7 +253,7 @@ namespace DocumentFormat.OpenXml.Tests.SlicerClass
         }
 
         // Generates content of sharedStringTablePart1.
-        private void GenerateSharedStringTablePart1Content(SharedStringTablePart sharedStringTablePart1)
+        void GenerateSharedStringTablePart1Content(SharedStringTablePart sharedStringTablePart1)
         {
             SharedStringTable sharedStringTable1 = new SharedStringTable() { Count = 18U, UniqueCount = 15U };
 
@@ -393,7 +391,7 @@ namespace DocumentFormat.OpenXml.Tests.SlicerClass
         }
 
         // Generates content of slicerCachePart2.
-        private void GenerateSlicerCachePart2Content(SlicerCachePart slicerCachePart2)
+        void GenerateSlicerCachePart2Content(SlicerCachePart slicerCachePart2)
         {
             X14.SlicerCacheDefinition slicerCacheDefinition2 = new X14.SlicerCacheDefinition() { Name = "Slicer_Column1", SourceName = "Column1", MCAttributes = new MarkupCompatibilityAttributes() { Ignorable = "x" } };
             slicerCacheDefinition2.AddNamespaceDeclaration("mc", "http://schemas.openxmlformats.org/markup-compatibility/2006");
@@ -415,7 +413,7 @@ namespace DocumentFormat.OpenXml.Tests.SlicerClass
         }
 
         // Generates content of worksheetPart1.
-        private void GenerateWorksheetPart1Content(WorksheetPart worksheetPart1)
+        void GenerateWorksheetPart1Content(WorksheetPart worksheetPart1)
         {
             Worksheet worksheet1 = new Worksheet() { MCAttributes = new MarkupCompatibilityAttributes() { Ignorable = "x14ac" } };
             worksheet1.AddNamespaceDeclaration("r", "http://schemas.openxmlformats.org/officeDocument/2006/relationships");
@@ -663,7 +661,7 @@ namespace DocumentFormat.OpenXml.Tests.SlicerClass
         }
 
         // Generates content of tableDefinitionPart1.
-        private void GenerateTableDefinitionPart1Content(TableDefinitionPart tableDefinitionPart1)
+        void GenerateTableDefinitionPart1Content(TableDefinitionPart tableDefinitionPart1)
         {
             Table table1 = new Table() { Id = 2U, Name = "Table2", DisplayName = "Table2", Reference = "E1:G4", TotalsRowShown = false };
             AutoFilter autoFilter1 = new AutoFilter() { Reference = "E1:G4" };
@@ -686,7 +684,7 @@ namespace DocumentFormat.OpenXml.Tests.SlicerClass
         }
 
         // Generates content of tableDefinitionPart2.
-        private void GenerateTableDefinitionPart2Content(TableDefinitionPart tableDefinitionPart2)
+        void GenerateTableDefinitionPart2Content(TableDefinitionPart tableDefinitionPart2)
         {
             Table table2 = new Table() { Id = 1U, Name = "Table1", DisplayName = "Table1", Reference = "A1:C4", TotalsRowShown = false };
             AutoFilter autoFilter2 = new AutoFilter() { Reference = "A1:C4" };
@@ -709,7 +707,7 @@ namespace DocumentFormat.OpenXml.Tests.SlicerClass
         }
 
         // Generates content of drawingsPart1.
-        private void GenerateDrawingsPart1Content(DrawingsPart drawingsPart1)
+        void GenerateDrawingsPart1Content(DrawingsPart drawingsPart1)
         {
             Xdr.WorksheetDrawing worksheetDrawing1 = new Xdr.WorksheetDrawing();
             worksheetDrawing1.AddNamespaceDeclaration("xdr", "http://schemas.openxmlformats.org/drawingml/2006/spreadsheetDrawing");
@@ -1185,7 +1183,7 @@ namespace DocumentFormat.OpenXml.Tests.SlicerClass
         }
 
         // Generates content of slicersPart1.
-        private void GenerateSlicersPart1Content(SlicersPart slicersPart1)
+        void GenerateSlicersPart1Content(SlicersPart slicersPart1)
         {
             X14.Slicers slicers1 = new X14.Slicers() { MCAttributes = new MarkupCompatibilityAttributes() { Ignorable = "x" } };
             slicers1.AddNamespaceDeclaration("mc", "http://schemas.openxmlformats.org/markup-compatibility/2006");
@@ -1202,7 +1200,7 @@ namespace DocumentFormat.OpenXml.Tests.SlicerClass
         }
 
         // Generates content of workbookStylesPart1.
-        private void GenerateWorkbookStylesPart1Content(WorkbookStylesPart workbookStylesPart1)
+        void GenerateWorkbookStylesPart1Content(WorkbookStylesPart workbookStylesPart1)
         {
             Stylesheet stylesheet1 = new Stylesheet() { MCAttributes = new MarkupCompatibilityAttributes() { Ignorable = "x14ac" } };
             stylesheet1.AddNamespaceDeclaration("mc", "http://schemas.openxmlformats.org/markup-compatibility/2006");
@@ -1329,7 +1327,7 @@ namespace DocumentFormat.OpenXml.Tests.SlicerClass
         }
 
         // Generates content of themePart1.
-        private void GenerateThemePart1Content(ThemePart themePart1)
+        void GenerateThemePart1Content(ThemePart themePart1)
         {
             A.Theme theme1 = new A.Theme() { Name = "Office Theme" };
             theme1.AddNamespaceDeclaration("a", "http://schemas.openxmlformats.org/drawingml/2006/main");
@@ -1853,7 +1851,7 @@ namespace DocumentFormat.OpenXml.Tests.SlicerClass
         }
 
         // Generates content of slicerCachePart3.
-        private void GenerateSlicerCachePart3Content(SlicerCachePart slicerCachePart3)
+        void GenerateSlicerCachePart3Content(SlicerCachePart slicerCachePart3)
         {
             X14.SlicerCacheDefinition slicerCacheDefinition3 = new X14.SlicerCacheDefinition() { Name = "Slicer_Column3", SourceName = "Column3", MCAttributes = new MarkupCompatibilityAttributes() { Ignorable = "x" } };
             slicerCacheDefinition3.AddNamespaceDeclaration("mc", "http://schemas.openxmlformats.org/markup-compatibility/2006");
@@ -1874,7 +1872,7 @@ namespace DocumentFormat.OpenXml.Tests.SlicerClass
             slicerCachePart3.SlicerCacheDefinition = slicerCacheDefinition3;
         }
 
-        private void SetPackageProperties(OpenXmlPackage document)
+        void SetPackageProperties(OpenXmlPackage document)
         {
             document.PackageProperties.Creator = "Masaki Tamura (Pasona Tech)";
             document.PackageProperties.Created = System.Xml.XmlConvert.ToDateTime("2012-02-06T03:18:17Z", System.Xml.XmlDateTimeSerializationMode.RoundtripKind);

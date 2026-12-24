@@ -3,12 +3,9 @@
 
 #nullable enable
 
-using System;
-using System.Collections.Generic;
-using System.IO;
 using System.IO.Packaging;
 
-namespace DocumentFormat.OpenXml.Packaging.Tests
+namespace OfficeOpenXml.Packaging.Tests
 {
     public class PartUriHelperTests
     {

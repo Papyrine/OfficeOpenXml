@@ -1,0 +1,18 @@
+﻿Office2007: <xvml:ScriptLanguage>20</xvml:ScriptLanguage>
+  Valid
+Office2007: <xvml:ScriptLanguage>+20</xvml:ScriptLanguage>
+  Valid
+Office2007: <xvml:ScriptLanguage>0</xvml:ScriptLanguage>
+  Valid
+Office2007: <xvml:ScriptLanguage>-0</xvml:ScriptLanguage>
+  Valid
+Office2007: <xvml:ScriptLanguage>4294967295</xvml:ScriptLanguage>
+  Valid
+Office2007: <xvml:ScriptLanguage>abc</xvml:ScriptLanguage>
+  Schema Sch_ElementValueDataTypeDetailed
+    The element 'urn:schemas-microsoft-com:office:excel:ScriptLanguage' has invalid value 'abc'. The string 'abc' is not a valid 'http://www.w3.org/2001/XMLSchema:nonNegativeInteger' value.
+    Node: /xvml:ScriptLanguage[1]
+Office2007: <xvml:ScriptLanguage>-1</xvml:ScriptLanguage>
+  Schema Sch_ElementValueDataTypeDetailed
+    The element 'urn:schemas-microsoft-com:office:excel:ScriptLanguage' has invalid value '-1'. The string '-1' is not a valid 'http://www.w3.org/2001/XMLSchema:nonNegativeInteger' value.
+    Node: /xvml:ScriptLanguage[1]

@@ -1,15 +1,11 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System;
-using System.Collections.Generic;
-using DocumentFormat.OpenXml.Framework;
-
-namespace DocumentFormat.OpenXml.Wordprocessing
+namespace OfficeOpenXml.Wordprocessing
 {
     public partial class Justification
     {
-        private static readonly Dictionary<string, string> AttributeMap = new Dictionary<string, string>(StringComparer.Ordinal)
+        static readonly Dictionary<string, string> AttributeMap = new Dictionary<string, string>(StringComparer.Ordinal)
         {
             { "start", "left" },
             { "end", "right" },

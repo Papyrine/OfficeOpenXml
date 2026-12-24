@@ -1,11 +1,10 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using DocumentFormat.OpenXml.Generator.Editor;
-using DocumentFormat.OpenXml.Generator.Models;
 using System.CodeDom.Compiler;
-
-namespace DocumentFormat.OpenXml.Generator.Generators.Elements;
+using OfficeOpenXml.Generator;
+using OfficeOpenXml.Generator.Editor;
+using OfficeOpenXml.Generator.Models;
 
 internal static class ParticleWriterExtensions
 {
@@ -14,7 +13,7 @@ internal static class ParticleWriterExtensions
         writer.WriteItemNode(services, containingType, particle);
     }
 
-    private static void WriteArgumentList(this IndentedTextWriter writer, Particle p, ParticleVersion v, Action<IndentedTextWriter>? arg = null)
+    static void WriteArgumentList(this IndentedTextWriter writer, Particle p, ParticleVersion v, Action<IndentedTextWriter>? arg = null)
     {
         var args = writer.TrackDelimiter();
 
@@ -50,7 +49,7 @@ internal static class ParticleWriterExtensions
         }
     }
 
-    private static void WriteCompositeObject(this IndentedTextWriter writer, OpenXmlGeneratorServices services, SchemaType containingType, string type, Particle p)
+    static void WriteCompositeObject(this IndentedTextWriter writer, OpenXmlGeneratorServices services, SchemaType containingType, string type, Particle p)
     {
         writer.WriteObject("CompositeParticle.Builder", p, w => w.Write($"ParticleType.{type}"), block: writer =>
         {
@@ -69,7 +68,7 @@ internal static class ParticleWriterExtensions
         });
     }
 
-    private static void WriteObject(this IndentedTextWriter writer, string name, Particle p, Action<IndentedTextWriter>? arg = null, Action<IndentedTextWriter>? block = null)
+    static void WriteObject(this IndentedTextWriter writer, string name, Particle p, Action<IndentedTextWriter>? arg = null, Action<IndentedTextWriter>? block = null)
     {
         var list = writer.TrackDelimiter(newLineCount: 1);
 
@@ -91,7 +90,7 @@ internal static class ParticleWriterExtensions
         }
     }
 
-    private static void WriteItemNode(this IndentedTextWriter writer, OpenXmlGeneratorServices services, SchemaType containingType, Particle particle)
+    static void WriteItemNode(this IndentedTextWriter writer, OpenXmlGeneratorServices services, SchemaType containingType, Particle particle)
     {
         if (particle.Kind == ParticleType.Element)
         {

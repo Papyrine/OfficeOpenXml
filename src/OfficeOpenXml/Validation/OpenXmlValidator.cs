@@ -1,12 +1,9 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System;
-using System.Collections.Generic;
-using System.Threading;
-using DocumentFormat.OpenXml.Packaging;
+using OfficeOpenXml.Packaging;
 
-namespace DocumentFormat.OpenXml.Validation
+namespace OfficeOpenXml.Validation
 {
     /// <summary>
     /// Defines the OpenXmlValidator.
@@ -14,9 +11,9 @@ namespace DocumentFormat.OpenXml.Validation
     [System.Diagnostics.CodeAnalysis.SuppressMessage("Performance", "CA1859:Use concrete types when possible for improved performance", Justification = "There are some target frameworks where visibility changes")]
     public class OpenXmlValidator
     {
-        private readonly ValidationSettings _settings;
-        private readonly ValidationCache _cache;
-        private readonly DocumentValidator _documentValidator;
+        readonly ValidationSettings _settings;
+        readonly ValidationCache _cache;
+        readonly DocumentValidator _documentValidator;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="OpenXmlValidator"/>.
@@ -59,10 +56,7 @@ namespace DocumentFormat.OpenXml.Validation
 
             set
             {
-                if (value < 0)
-                {
-                    throw new ArgumentOutOfRangeException(nameof(value));
-                }
+                ArgumentOutOfRangeException.ThrowIfNegative(value);
 
                 _settings.MaxNumberOfErrors = value;
             }
@@ -86,10 +80,7 @@ namespace DocumentFormat.OpenXml.Validation
         /// <exception cref="ArgumentNullException">Thrown when the <paramref name="openXmlPackage"/> parameter is null.</exception>
         public IEnumerable<ValidationErrorInfo> Validate(OpenXmlPackage openXmlPackage, CancellationToken token = default)
         {
-            if (openXmlPackage is null)
-            {
-                throw new ArgumentNullException(nameof(openXmlPackage));
-            }
+            ArgumentNullException.ThrowIfNull(openXmlPackage);
 
             if (openXmlPackage.OpenSettings.MarkupCompatibilityProcessSettings.ProcessMode != MarkupCompatibilityProcessMode.NoProcess &&
                 openXmlPackage.OpenSettings.MarkupCompatibilityProcessSettings.TargetFileFormatVersions != FileFormat)
@@ -125,10 +116,7 @@ namespace DocumentFormat.OpenXml.Validation
         /// <exception cref="InvalidOperationException">Throw when the specified part is not a defined part in the specified <see cref="FileFormat"/> version.</exception>
         public IEnumerable<ValidationErrorInfo> Validate(OpenXmlPart openXmlPart, CancellationToken token = default)
         {
-            if (openXmlPart is null)
-            {
-                throw new ArgumentNullException(nameof(openXmlPart));
-            }
+            ArgumentNullException.ThrowIfNull(openXmlPart);
 
             var openXmlPackage = openXmlPart.OpenXmlPackage;
             if (openXmlPackage.OpenSettings.MarkupCompatibilityProcessSettings.ProcessMode != MarkupCompatibilityProcessMode.NoProcess &&
@@ -169,10 +157,7 @@ namespace DocumentFormat.OpenXml.Validation
         /// <exception cref="InvalidOperationException">Thrown when the <paramref name="openXmlElement"/> is not defined in the specified <see cref="FileFormat"/>.</exception>
         public IEnumerable<ValidationErrorInfo> Validate(OpenXmlElement openXmlElement, CancellationToken token = default)
         {
-            if (openXmlElement is null)
-            {
-                throw new ArgumentNullException(nameof(openXmlElement));
-            }
+            ArgumentNullException.ThrowIfNull(openXmlElement);
 
             if (openXmlElement is OpenXmlUnknownElement)
             {

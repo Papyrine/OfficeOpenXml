@@ -1,11 +1,10 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System;
 using System.Security.Cryptography;
-using DocumentFormat.OpenXml.Packaging;
+using OfficeOpenXml.Packaging;
 
-namespace DocumentFormat.OpenXml.Features
+namespace OfficeOpenXml.Features
 {
     /// <summary>
     /// Extensions to add a random number generator to a feature set.
@@ -18,10 +17,7 @@ namespace DocumentFormat.OpenXml.Features
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Reliability", "CA2000:Dispose objects before losing scope", Justification = "Registered for disposable on package")]
         public static void AddRandomNumberGeneratorFeature(this OpenXmlPackage package)
         {
-            if (package is null)
-            {
-                throw new ArgumentNullException(nameof(package));
-            }
+            ArgumentNullException.ThrowIfNull(package);
 
             if (package.Features.Get<IRandomNumberGeneratorFeature>() is null)
             {
@@ -31,9 +27,9 @@ namespace DocumentFormat.OpenXml.Features
             }
         }
 
-        private sealed class RandomNumberGeneratorFeature : IRandomNumberGeneratorFeature, IDisposable
+        sealed class RandomNumberGeneratorFeature : IRandomNumberGeneratorFeature, IDisposable
         {
-            private readonly RandomNumberGenerator _generator = RandomNumberGenerator.Create();
+            readonly RandomNumberGenerator _generator = RandomNumberGenerator.Create();
 
             public void Dispose() => _generator.Dispose();
 

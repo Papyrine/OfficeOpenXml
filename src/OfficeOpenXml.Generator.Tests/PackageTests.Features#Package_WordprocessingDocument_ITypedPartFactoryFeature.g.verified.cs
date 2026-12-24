@@ -7,9 +7,8 @@
 #nullable enable
 #pragma warning disable CS0618
 
-using DocumentFormat.OpenXml;
-using DocumentFormat.OpenXml.Features;
-using DocumentFormat.OpenXml.Framework;
+using OfficeOpenXml;
+using OfficeOpenXml.Features;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;

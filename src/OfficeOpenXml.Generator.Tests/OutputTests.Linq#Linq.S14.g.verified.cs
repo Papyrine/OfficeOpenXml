@@ -4,7 +4,7 @@
 
 using System.Xml.Linq;
 
-namespace DocumentFormat.OpenXml.Linq
+namespace OfficeOpenXml.Linq
 {
     /// <summary>
     /// Declares XNamespace and XName fields for the xmlns:s14="urn:sample-org:extra" namespace.

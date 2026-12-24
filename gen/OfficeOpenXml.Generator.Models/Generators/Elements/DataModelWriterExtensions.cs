@@ -1,15 +1,11 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using DocumentFormat.OpenXml.Generator.Editor;
-using DocumentFormat.OpenXml.Generator.Models;
-using DocumentFormat.OpenXml.Generator.Schematron;
 using System.CodeDom.Compiler;
-using System.Runtime.CompilerServices;
-using System.Text;
-using System.Xml.Linq;
+using OfficeOpenXml.Generator.Editor;
+using OfficeOpenXml.Generator.Models;
 
-namespace DocumentFormat.OpenXml.Generator.Generators.Elements;
+namespace OfficeOpenXml.Generator.Generators.Elements;
 
 public static class DataModelWriterExtensions
 {
@@ -26,26 +22,26 @@ public static class DataModelWriterExtensions
         public const string EditorBrowsableNever = "[System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)] ";
     }
 
-    private static readonly List<string> ObsoletePropertyWarnList =
+    static readonly List<string> ObsoletePropertyWarnList =
     [
         AttributeStrings.ObsoletePropertyWarn,
         AttributeStrings.EditorBrowsableNever,
     ];
 
-    private static readonly List<string> ObsoleteClassErrorList =
+    static readonly List<string> ObsoleteClassErrorList =
     [
         AttributeStrings.ObsoleteClassWarn,
         AttributeStrings.EditorBrowsableNever,
     ];
 
-    private static readonly List<string> ObsoleteChildWarnList =
+    static readonly List<string> ObsoleteChildWarnList =
     [
         AttributeStrings.ObsoleteChildWarn,
         AttributeStrings.EditorBrowsableNever,
     ];
 
     // Use this dictionary to add attributes like ObsoleteAttribute or other directives to classes, child elements or attributes.
-    private static readonly Dictionary<TypedQName, Dictionary<TypedQName, List<string>>> _attributeData =
+    static readonly Dictionary<TypedQName, Dictionary<TypedQName, List<string>>> _attributeData =
         new Dictionary<TypedQName, Dictionary<TypedQName, List<string>>>()
         {
             // Example with annotations:
@@ -165,7 +161,7 @@ public static class DataModelWriterExtensions
 
     public static bool GetDataModelSyntax(this IndentedTextWriter writer, OpenXmlGeneratorServices services, SchemaNamespace model)
     {
-        foreach (var ns in GetNamespaces(model, services).Distinct().OrderBy(n => n))
+        foreach (var ns in GetNamespaces(model, services).Distinct().Order())
         {
             writer.Write("using ");
             writer.Write(ns);
@@ -205,7 +201,7 @@ public static class DataModelWriterExtensions
         return delimiter.Count > 0;
     }
 
-    private static string GetBaseName(SchemaType type)
+    static string GetBaseName(SchemaType type)
     {
         if (type.IsPart)
         {
@@ -215,7 +211,7 @@ public static class DataModelWriterExtensions
         return type.BaseClass;
     }
 
-    private static void WriteTypeDetails(this IndentedTextWriter writer, OpenXmlGeneratorServices services, SchemaType element)
+    static void WriteTypeDetails(this IndentedTextWriter writer, OpenXmlGeneratorServices services, SchemaType element)
     {
         // Since some types will not be shadowing an existing static type, it's easier to just disable the warning
         writer.WriteLine("#pragma warning disable CS0109");
@@ -231,7 +227,7 @@ public static class DataModelWriterExtensions
         writer.WriteLine("#pragma warning restore CS0109");
     }
 
-    private static void WriteType(this IndentedTextWriter writer, OpenXmlGeneratorServices services, SchemaType element)
+    static void WriteType(this IndentedTextWriter writer, OpenXmlGeneratorServices services, SchemaType element)
     {
         writer.WriteDocumentationComment(BuildTypeComments(services, element));
 
@@ -362,7 +358,7 @@ public static class DataModelWriterExtensions
         }
     }
 
-    private static void WriteMetadata(this IndentedTextWriter writer, OpenXmlGeneratorServices services, SchemaType containingType)
+    static void WriteMetadata(this IndentedTextWriter writer, OpenXmlGeneratorServices services, SchemaType containingType)
     {
         var attributes = containingType.Attributes;
 
@@ -503,7 +499,7 @@ public static class DataModelWriterExtensions
         }
     }
 
-    private static void WriteElement(this IndentedTextWriter writer, OpenXmlGeneratorServices services, SchemaType parent, SchemaElement element, ref Delimiter delimiter, List<string>? attributeStrings = null)
+    static void WriteElement(this IndentedTextWriter writer, OpenXmlGeneratorServices services, SchemaType parent, SchemaElement element, ref Delimiter delimiter, List<string>? attributeStrings = null)
     {
         if (string.IsNullOrEmpty(element.PropertyName))
         {
@@ -552,7 +548,7 @@ public static class DataModelWriterExtensions
         }
     }
 
-    private static void WriteQName(this IndentedTextWriter writer, OpenXmlGeneratorServices services, QName qname)
+    static void WriteQName(this IndentedTextWriter writer, OpenXmlGeneratorServices services, QName qname)
     {
         writer.Write("new(");
         writer.WriteString(services.GetNamespaceInfo(qname.Prefix).Uri);
@@ -570,7 +566,7 @@ public static class DataModelWriterExtensions
         writer.Write(")");
     }
 
-    private static void WriteAttributeProperty(this IndentedTextWriter writer, OpenXmlGeneratorServices services, SchemaAttribute attribute, List<string>? attributeStrings = null)
+    static void WriteAttributeProperty(this IndentedTextWriter writer, OpenXmlGeneratorServices services, SchemaAttribute attribute, List<string>? attributeStrings = null)
     {
         var remarks = default(string);
         var info = services.GetNamespaceInfo(attribute.QName.Prefix);
@@ -616,7 +612,7 @@ public static class DataModelWriterExtensions
         }
     }
 
-    private static string? IfAvailable(this OfficeVersion version, OfficeVersion? other = OfficeVersion.Office2007, bool isProperty = false)
+    static string? IfAvailable(this OfficeVersion version, OfficeVersion? other = OfficeVersion.Office2007, bool isProperty = false)
     {
         if (version is OfficeVersion.None || other is OfficeVersion.None)
         {
@@ -646,7 +642,7 @@ public static class DataModelWriterExtensions
         return null;
     }
 
-    private static void WriteEnumType(this IndentedTextWriter writer, SchemaEnum som)
+    static void WriteEnumType(this IndentedTextWriter writer, SchemaEnum som)
     {
         writer.WriteDocumentationComment(som.Summary);
         writer.Write("public readonly record struct ");
@@ -746,7 +742,7 @@ public static class DataModelWriterExtensions
         }
     }
 
-    private static void GetPartLoadMethods(this IndentedTextWriter writer, SchemaType type, string className, ref Delimiter delimiter)
+    static void GetPartLoadMethods(this IndentedTextWriter writer, SchemaType type, string className, ref Delimiter delimiter)
     {
         delimiter.AddDelimiter();
 
@@ -812,7 +808,7 @@ public static class DataModelWriterExtensions
         }
     }
 
-    private static void WriteConstructors(this IndentedTextWriter writer, OpenXmlGeneratorServices services, SchemaType element, ref Delimiter delimiter)
+    static void WriteConstructors(this IndentedTextWriter writer, OpenXmlGeneratorServices services, SchemaType element, ref Delimiter delimiter)
     {
         var className = services.FindClassName(element.Name, fullyQualified: false);
 
@@ -899,27 +895,17 @@ public static class DataModelWriterExtensions
         }
     }
 
-    private static string GetAccessibility(this SchemaType element)
+    static string GetAccessibility(this SchemaType element)
         => element.IsAbstract ? "protected" : "public";
 
-    private static IEnumerable<string> GetNamespaces(SchemaNamespace model, OpenXmlGeneratorServices services)
+    static IEnumerable<string> GetNamespaces(SchemaNamespace model, OpenXmlGeneratorServices services)
     {
         yield return "System";
         yield return "System.Collections.Generic";
         yield return "System.IO.Packaging";
-        yield return "DocumentFormat.OpenXml.Framework";
-        yield return "DocumentFormat.OpenXml.Framework.Metadata";
-        yield return "DocumentFormat.OpenXml.Packaging";
-        yield return "DocumentFormat.OpenXml.Validation.Schema";
+        yield return "OfficeOpenXml.Packaging";
 
-        var hasSchematrons = model.Types.SelectMany(t => services.GetSchematrons(t.Name.QName)).Any();
-
-        if (hasSchematrons)
-        {
-            yield return "DocumentFormat.OpenXml.Validation.Semantic";
-        }
-
-        yield return "DocumentFormat.OpenXml";
+        yield return "OfficeOpenXml";
 
         var set = new HashSet<string>();
 

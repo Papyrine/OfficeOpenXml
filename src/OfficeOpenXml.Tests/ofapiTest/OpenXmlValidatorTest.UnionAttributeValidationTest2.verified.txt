@@ -1,0 +1,24 @@
+﻿Office2007: <w:divId w:val="1" />
+  Valid
+Office2007: <w:divId w:val="2147483647" />
+  Valid
+Office2007: <w:divId w:val="-2147483648" />
+  Valid
+Office2007: <w:divId w:val="-1" />
+  Valid
+Office2007: <w:divId w:val="" />
+  Schema Sch_AttributeUnionFailedEx
+    The 'http://schemas.openxmlformats.org/wordprocessingml/2006/main:val' attribute is invalid - The value '' is not valid according to any of the memberTypes of the union.
+    Node: /w:divId[1]
+Office2007: <w:divId w:val="0" />
+  Schema Sch_AttributeUnionFailedEx
+    The 'http://schemas.openxmlformats.org/wordprocessingml/2006/main:val' attribute is invalid - The value '0' is not valid according to any of the memberTypes of the union.
+    Node: /w:divId[1]
+Office2007: <w:divId w:val="-0" />
+  Schema Sch_AttributeUnionFailedEx
+    The 'http://schemas.openxmlformats.org/wordprocessingml/2006/main:val' attribute is invalid - The value '-0' is not valid according to any of the memberTypes of the union.
+    Node: /w:divId[1]
+Office2007: <w:divId w:val="ABC" />
+  Schema Sch_AttributeUnionFailedEx
+    The 'http://schemas.openxmlformats.org/wordprocessingml/2006/main:val' attribute is invalid - The value 'ABC' is not valid according to any of the memberTypes of the union.
+    Node: /w:divId[1]

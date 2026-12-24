@@ -1,0 +1,34 @@
+﻿Office2007: <p:sldSz cx="1828800" cy="914400" />
+  Valid
+Office2007: <p:sldSz cx="914400" cy="914400" />
+  Valid
+Office2007: <p:sldSz cx="914400" cy="914400" />
+  Valid
+Office2007: <p:sldSz cx="+914400" cy="914400" />
+  Valid
+Office2007: <p:sldSz cx="51206400" cy="914400" />
+  Valid
+Office2007: <p:sldSz cx="abc" cy="914400" />
+  Schema Sch_AttributeValueDataTypeDetailed
+    The attribute 'cx' has invalid value 'abc'. The string 'abc' is not a valid 'Int32' value.
+    Node: /p:sldSz[1]
+Office2007: <p:sldSz cx="9223372036854775808" cy="914400" />
+  Schema Sch_AttributeValueDataTypeDetailed
+    The attribute 'cx' has invalid value '9223372036854775808'. The string '9223372036854775808' is not a valid 'Int32' value.
+    Node: /p:sldSz[1]
+Office2007: <p:sldSz cx="-9223372036854775808" cy="914400" />
+  Schema Sch_AttributeValueDataTypeDetailed
+    The attribute 'cx' has invalid value '-9223372036854775808'. The string '-9223372036854775808' is not a valid 'Int32' value.
+    Node: /p:sldSz[1]
+Office2007: <p:sldSz cx="-1" cy="914400" />
+  Schema Sch_AttributeValueDataTypeDetailed
+     The MinInclusive constraint failed. The value must be greater than or equal to 914400.
+    Node: /p:sldSz[1]
+Office2007: <p:sldSz cx="914399" cy="914400" />
+  Schema Sch_AttributeValueDataTypeDetailed
+     The MinInclusive constraint failed. The value must be greater than or equal to 914400.
+    Node: /p:sldSz[1]
+Office2007: <p:sldSz cx="51206401" cy="914400" />
+  Schema Sch_AttributeValueDataTypeDetailed
+     The MaxInclusive constraint failed. The value must be less than or equal to 51206400.
+    Node: /p:sldSz[1]

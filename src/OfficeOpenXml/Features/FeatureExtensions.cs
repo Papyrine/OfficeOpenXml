@@ -1,9 +1,7 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System;
-
-namespace DocumentFormat.OpenXml.Features
+namespace OfficeOpenXml.Features
 {
     /// <summary>
     /// Methods to help with using <see cref="IFeatureCollection"/>.
@@ -18,10 +16,7 @@ namespace DocumentFormat.OpenXml.Features
         /// <returns>The available feature.</returns>
         public static TFeature GetRequired<TFeature>(this IFeatureCollection features)
         {
-            if (features is null)
-            {
-                throw new ArgumentNullException(nameof(features));
-            }
+            ArgumentNullException.ThrowIfNull(features);
 
             if (features.Get<TFeature>() is TFeature feature)
             {

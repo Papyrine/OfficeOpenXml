@@ -1,11 +1,9 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-namespace DocumentFormat.OpenXml.Generator;
-
 internal class ValidIdentifierHelper
 {
-    private static readonly HashSet<string> Keywords = new HashSet<string>()
+    static readonly HashSet<string> Keywords = new HashSet<string>()
     {
         "as",
         "do",

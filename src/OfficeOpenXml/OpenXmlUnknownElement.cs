@@ -1,26 +1,19 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System;
-using System.Diagnostics;
-using System.IO;
 using System.Xml;
-using DocumentFormat.OpenXml.Features;
-using DocumentFormat.OpenXml.Framework;
-using DocumentFormat.OpenXml.Framework.Metadata;
-using DocumentFormat.OpenXml.Packaging;
 
-namespace DocumentFormat.OpenXml
+namespace OfficeOpenXml
 {
     /// <summary>
     /// Represents elements that are not defined in the Office Open XML ECMA standard.
     /// </summary>
     public class OpenXmlUnknownElement : OpenXmlCompositeElement
     {
-        private string _namespaceUri;
-        private string _tagName;
-        private string _prefix;
-        private string _text;
+        string _namespaceUri;
+        string _tagName;
+        string _prefix;
+        string _text;
 
         /// <summary>
         /// OpenXmlUnknownElement constructor
@@ -44,10 +37,7 @@ namespace DocumentFormat.OpenXml
         public OpenXmlUnknownElement(string name)
             : this()
         {
-            if (name is null)
-            {
-                throw new ArgumentNullException(nameof(name));
-            }
+            ArgumentNullException.ThrowIfNull(name);
 
             var parsed = PrefixName.Parse(name);
 
@@ -64,10 +54,7 @@ namespace DocumentFormat.OpenXml
         public OpenXmlUnknownElement(string qualifiedName, string namespaceUri)
             : this()
         {
-            if (qualifiedName is null)
-            {
-                throw new ArgumentNullException(nameof(qualifiedName));
-            }
+            ArgumentNullException.ThrowIfNull(qualifiedName);
 
             var parsed = PrefixName.Parse(qualifiedName);
 
@@ -91,10 +78,7 @@ namespace DocumentFormat.OpenXml
         public OpenXmlUnknownElement(string prefix, string localName, string namespaceUri)
             : this()
         {
-            if (localName is null)
-            {
-                throw new ArgumentNullException(nameof(localName));
-            }
+            ArgumentNullException.ThrowIfNull(localName);
 
             prefix ??= string.Empty;
 
@@ -183,10 +167,7 @@ namespace DocumentFormat.OpenXml
         /// <inheritdoc/>
         public override void WriteTo(XmlWriter xmlWriter)
         {
-            if (xmlWriter is null)
-            {
-                throw new ArgumentNullException(nameof(xmlWriter));
-            }
+            ArgumentNullException.ThrowIfNull(xmlWriter);
 
             if (XmlParsed)
             {

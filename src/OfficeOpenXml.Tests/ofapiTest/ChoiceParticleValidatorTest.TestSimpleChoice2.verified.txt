@@ -1,0 +1,18 @@
+﻿<p:bldSub><a:bldChart /></p:bldSub>
+  Valid
+<p:bldSub><a:bldDgm /></p:bldSub>
+  Valid
+<p:bldSub />
+  Schema Sch_IncompleteContentExpectingComplex
+    The element has incomplete content. List of possible elements expected: <http://schemas.openxmlformats.org/drawingml/2006/main:bldChart>,<http://schemas.openxmlformats.org/drawingml/2006/main:bldDgm>.
+    Node: /p:bldSub[1]
+<p:bldSub><a:bldChart /><a:bldDgm /></p:bldSub>
+  Schema Sch_UnexpectedElementContentExpectingComplex
+    The element has unexpected child element 'http://schemas.openxmlformats.org/drawingml/2006/main:bldDgm'.
+    Node: /p:bldSub[1]
+    Related: /p:bldSub[1]/a:bldDgm[1]
+<p:bldSub><w:p /><a:bldChart /><a:bldDgm /></p:bldSub>
+  Schema Sch_InvalidElementContentExpectingComplex
+    The element has invalid child element 'http://schemas.openxmlformats.org/wordprocessingml/2006/main:p'. List of possible elements expected: <http://schemas.openxmlformats.org/drawingml/2006/main:bldChart>,<http://schemas.openxmlformats.org/drawingml/2006/main:bldDgm>.
+    Node: /p:bldSub[1]
+    Related: /p:bldSub[1]/w:p[1]

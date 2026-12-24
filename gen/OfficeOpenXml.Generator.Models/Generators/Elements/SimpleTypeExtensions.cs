@@ -1,33 +1,32 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using DocumentFormat.OpenXml.Generator.Models;
-
-namespace DocumentFormat.OpenXml.Generator.Generators.Elements;
+using OfficeOpenXml.Generator;
+using OfficeOpenXml.Generator.Models;
 
 internal static class SimpleTypeExtensions
 {
-    private const string StringValue = "StringValue";
-    private const string Int32Value = "Int32Value";
-    private const string DoubleValue = "DoubleValue";
-    private const string Uint32Value = "UInt32Value";
-    private const string HexBinaryValue = "HexBinaryValue";
-    private const string TrueFalseBlankValue = "TrueFalseBlankValue";
-    private const string Base64BinaryValue = "Base64BinaryValue";
-    private const string BooleanValue = "BooleanValue";
-    private const string DateTimeValue = "DateTimeValue";
-    private const string UInt64Value = "UInt64Value";
-    private const string IntegerValue = "IntegerValue";
-    private const string SByteValue = "SByteValue";
-    private const string UInt16Value = "UInt16Value";
-    private const string UInt32Value = "UInt32Value";
-    private const string DecimalValue = "DecimalValue";
-    private const string SingleValue = "SingleValue";
-    private const string ByteValue = "ByteValue";
-    private const string Int16Value = "Int16Value";
-    private const string Int64Value = "Int64Value";
+    const string StringValue = "StringValue";
+    const string Int32Value = "Int32Value";
+    const string DoubleValue = "DoubleValue";
+    const string Uint32Value = "UInt32Value";
+    const string HexBinaryValue = "HexBinaryValue";
+    const string TrueFalseBlankValue = "TrueFalseBlankValue";
+    const string Base64BinaryValue = "Base64BinaryValue";
+    const string BooleanValue = "BooleanValue";
+    const string DateTimeValue = "DateTimeValue";
+    const string UInt64Value = "UInt64Value";
+    const string IntegerValue = "IntegerValue";
+    const string SByteValue = "SByteValue";
+    const string UInt16Value = "UInt16Value";
+    const string UInt32Value = "UInt32Value";
+    const string DecimalValue = "DecimalValue";
+    const string SingleValue = "SingleValue";
+    const string ByteValue = "ByteValue";
+    const string Int16Value = "Int16Value";
+    const string Int64Value = "Int64Value";
 
-    private static readonly Dictionary<string, string> _mapping = new Dictionary<string, string>()
+    static readonly Dictionary<string, string> _mapping = new Dictionary<string, string>()
     {
         { "a:ST_Guid", StringValue },
         { "xsd:string", StringValue },
@@ -129,7 +128,7 @@ internal static class SimpleTypeExtensions
         return isList ? $"ListValue<{type}>" : type;
     }
 
-    private static string GetSimpleTypeInternal(this OpenXmlGeneratorServices services, QName qname)
+    static string GetSimpleTypeInternal(this OpenXmlGeneratorServices services, QName qname)
     {
         if (_mapping.TryGetValue(qname, out var mapped))
         {

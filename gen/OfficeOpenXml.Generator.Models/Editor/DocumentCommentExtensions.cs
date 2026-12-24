@@ -1,8 +1,6 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-namespace DocumentFormat.OpenXml.Generator.Editor;
-
 internal static class DocumentCommentExtensions
 {
     public static void WriteInheritDoc(this TextWriter writer)
@@ -33,7 +31,7 @@ internal static class DocumentCommentExtensions
         }
     }
 
-    private static void AddParagraphs(string prefix, TextWriter writer, Paragraphs? paragraphs)
+    static void AddParagraphs(string prefix, TextWriter writer, Paragraphs? paragraphs)
     {
         if (paragraphs is null || paragraphs.Count == 0)
         {

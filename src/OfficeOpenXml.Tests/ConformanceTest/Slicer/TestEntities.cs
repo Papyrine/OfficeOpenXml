@@ -1,21 +1,19 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System.IO;
-using System.Linq;
-using DocumentFormat.OpenXml.Packaging;
-using DocumentFormat.OpenXml.Spreadsheet;
-using X14 = DocumentFormat.OpenXml.Office2010.Excel;
-using X15 = DocumentFormat.OpenXml.Office2013.Excel;
+using OfficeOpenXml.Packaging;
+using OfficeOpenXml.Spreadsheet;
+using X14 = OfficeOpenXml.Office2010.Excel;
+using X15 = OfficeOpenXml.Office2013.Excel;
 
-namespace DocumentFormat.OpenXml.Tests.Slicer
+namespace OfficeOpenXml.Tests.Slicer
 {
     public class TestEntities
     {
         // Slicer names
-        private const string Slicer1 = "Slicer_1";
-        private const string Slicer2 = "Slicer_2";
-        private const string Slicer3 = "Slicer_3";
+        const string Slicer1 = "Slicer_1";
+        const string Slicer2 = "Slicer_2";
+        const string Slicer3 = "Slicer_3";
 
         /// <summary>
         /// Edit Slicer element
@@ -176,7 +174,7 @@ namespace DocumentFormat.OpenXml.Tests.Slicer
         /// <param name="workbookPart">Including SlicerCachePart in WorkbookPart</param>
         /// <param name="slicerName">Slicer is name</param>
         /// <returns>SlicerName match SlicerCachePart</returns>
-        private SlicerCachePart GetSlicerCachePart(WorkbookPart workbookPart, string slicerName)
+        SlicerCachePart GetSlicerCachePart(WorkbookPart workbookPart, string slicerName)
         {
             SlicerCachePart returnSlicerCachePart = null;
             string slicerCacheName = null;

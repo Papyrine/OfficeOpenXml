@@ -1,26 +1,22 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System;
-using System.Diagnostics;
-using System.IO;
 using System.Xml;
-
 using static System.FormattableString;
 
-namespace DocumentFormat.OpenXml
+namespace OfficeOpenXml
 {
     /// <summary>
     /// Represents an Open XML non element node (i.e. PT, Comments, Entity, Notation, XmlDeclaration).
     /// </summary>
     public class OpenXmlMiscNode : OpenXmlElement
     {
-        private const string StrCDataSectionName = "#cdata-section";
-        private const string StrCommentName = "#comment";
-        private const string StrTextName = "#text";
-        private const string StrNonSignificantWhitespaceName = "#whitespace";
-        private const string StrSignificantWhitespaceName = "#significant-whitespace";
-        private const string StrXmlDeclaration = "xml-declaration";
+        const string StrCDataSectionName = "#cdata-section";
+        const string StrCommentName = "#comment";
+        const string StrTextName = "#text";
+        const string StrNonSignificantWhitespaceName = "#whitespace";
+        const string StrSignificantWhitespaceName = "#significant-whitespace";
+        const string StrXmlDeclaration = "xml-declaration";
 
         /// <summary>
         /// Initializes a new instance of the OpenXmlMiscNode class using the
@@ -199,10 +195,7 @@ namespace DocumentFormat.OpenXml
         /// <inheritdoc/>
         public override void WriteTo(XmlWriter xmlWriter)
         {
-            if (xmlWriter is null)
-            {
-                throw new ArgumentNullException(nameof(xmlWriter));
-            }
+            ArgumentNullException.ThrowIfNull(xmlWriter);
 
             // write out the raw xml
             xmlWriter.WriteRaw(RawOuterXml);

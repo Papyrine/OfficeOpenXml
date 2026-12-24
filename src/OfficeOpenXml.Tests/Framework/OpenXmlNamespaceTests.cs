@@ -3,9 +3,7 @@
 
 #nullable enable
 
-using DocumentFormat.OpenXml.Features;
-
-namespace DocumentFormat.OpenXml.Framework.Tests
+namespace OfficeOpenXml.Framework.Tests
 {
     public class OpenXmlNamespaceTests
     {

@@ -23,11 +23,11 @@ The examples use these namespaces:
 <!-- snippet: Namespaces -->
 <a id='snippet-Namespaces'></a>
 ```cs
-using DocumentFormat.OpenXml;
-using DocumentFormat.OpenXml.Linq;
-using DocumentFormat.OpenXml.Packaging;
-using DocumentFormat.OpenXml.Validation;
-using DocumentFormat.OpenXml.Wordprocessing;
+using OfficeOpenXml;
+using OfficeOpenXml.Linq;
+using OfficeOpenXml.Packaging;
+using OfficeOpenXml.Validation;
+using OfficeOpenXml.Wordprocessing;
 ```
 <sup><a href='/src/OfficeOpenXml.Tests/Snippets/ReadmeSnippets.cs#L3-L11' title='Snippet source file'>snippet source</a> | <a href='#snippet-Namespaces' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
@@ -46,7 +46,7 @@ mainPart.Document = new Document(
             new Run(
                 new Text("Hello")))));
 ```
-<sup><a href='/src/OfficeOpenXml.Tests/Snippets/ReadmeSnippets.cs#L43-L53' title='Snippet source file'>snippet source</a> | <a href='#snippet-CreateDocument' title='Start of snippet'>anchor</a></sup>
+<sup><a href='/src/OfficeOpenXml.Tests/Snippets/ReadmeSnippets.cs#L44-L54' title='Snippet source file'>snippet source</a> | <a href='#snippet-CreateDocument' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 
@@ -62,7 +62,7 @@ foreach (var paragraph in body.Elements<Paragraph>())
     Console.WriteLine(paragraph.InnerText);
 }
 ```
-<sup><a href='/src/OfficeOpenXml.Tests/Snippets/ReadmeSnippets.cs#L58-L67' title='Snippet source file'>snippet source</a> | <a href='#snippet-ReadDocument' title='Start of snippet'>anchor</a></sup>
+<sup><a href='/src/OfficeOpenXml.Tests/Snippets/ReadmeSnippets.cs#L59-L68' title='Snippet source file'>snippet source</a> | <a href='#snippet-ReadDocument' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 
@@ -80,7 +80,7 @@ foreach (var error in validator.Validate(document))
     Console.WriteLine($"{error.Path?.XPath}: {error.Description}");
 }
 ```
-<sup><a href='/src/OfficeOpenXml.Tests/Snippets/ReadmeSnippets.cs#L72-L81' title='Snippet source file'>snippet source</a> | <a href='#snippet-ValidateDocument' title='Start of snippet'>anchor</a></sup>
+<sup><a href='/src/OfficeOpenXml.Tests/Snippets/ReadmeSnippets.cs#L73-L82' title='Snippet source file'>snippet source</a> | <a href='#snippet-ValidateDocument' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 
@@ -98,7 +98,7 @@ foreach (var text in xml.Descendants(W.t))
     Console.WriteLine(text.Value);
 }
 ```
-<sup><a href='/src/OfficeOpenXml.Tests/Snippets/ReadmeSnippets.cs#L86-L95' title='Snippet source file'>snippet source</a> | <a href='#snippet-QueryDocument' title='Start of snippet'>anchor</a></sup>
+<sup><a href='/src/OfficeOpenXml.Tests/Snippets/ReadmeSnippets.cs#L87-L96' title='Snippet source file'>snippet source</a> | <a href='#snippet-QueryDocument' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 For more, see the [samples](samples).
@@ -106,19 +106,21 @@ For more, see the [samples](samples).
 
 ## Moving from the Open XML SDK
 
-Replace all of the `DocumentFormat.OpenXml` package references with `OfficeOpenXml`, which also includes the Framework, Features and Linq packages. The namespaces and types have the same names, so code should not need to change.
+1. Replace all of the `DocumentFormat.OpenXml` package references with `OfficeOpenXml`, which also includes the Framework, Features and Linq packages.
+1. Replace `DocumentFormat.OpenXml` with `OfficeOpenXml` in the code. The rest of each namespace is the same, and so are the type names. For example, `DocumentFormat.OpenXml.Packaging` is now `OfficeOpenXml.Packaging`.
 
 Check these first:
 
 * .NET 8, .NET 9 and .NET Standard are not supported.
-* If another package in the project depends on `DocumentFormat.OpenXml`, every type exists twice and the project won't compile. There is [a workaround](docs/Differences.md#packages-and-assemblies).
+* Other packages that depend on `DocumentFormat.OpenXml` can be used in the same project, but they won't accept objects from this library, such as a `WordprocessingDocument`.
+* [EPPlus](https://github.com/EPPlusSoftware/EPPlus) also uses the `OfficeOpenXml` namespace, so some type names could be ambiguous in a project that uses both.
 
 [Differences from Open-XML-SDK](docs/Differences.md) has the full list.
 
 
 ## Documentation
 
-* [Microsoft's Open XML SDK documentation](https://learn.microsoft.com/en-us/office/open-xml/open-xml-sdk) also applies to this fork, apart from the package names. It has how-to guides for [Word](https://learn.microsoft.com/en-us/office/open-xml/word/overview), [Excel](https://learn.microsoft.com/en-us/office/open-xml/spreadsheet/overview) and [PowerPoint](https://learn.microsoft.com/en-us/office/open-xml/presentation/overview).
+* [Microsoft's Open XML SDK documentation](https://learn.microsoft.com/en-us/office/open-xml/open-xml-sdk) also applies to this fork, apart from the package names and namespaces. It has how-to guides for [Word](https://learn.microsoft.com/en-us/office/open-xml/word/overview), [Excel](https://learn.microsoft.com/en-us/office/open-xml/spreadsheet/overview) and [PowerPoint](https://learn.microsoft.com/en-us/office/open-xml/presentation/overview).
 * [Features](docs/Features.md) explains how to extend documents and parts with custom behavior.
 * [Diagnostics](docs/Diagnostics.md) lists the warnings for experimental APIs.
 

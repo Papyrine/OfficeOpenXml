@@ -1,13 +1,9 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System.Collections;
-
-namespace DocumentFormat.OpenXml.Generator.Editor;
-
 internal class Paragraphs : IEnumerable<object>
 {
-    private readonly List<object> _paragraphs = new();
+    readonly List<object> _paragraphs = new();
 
     public Paragraphs(bool includeTagOnFirstItem = true)
     {

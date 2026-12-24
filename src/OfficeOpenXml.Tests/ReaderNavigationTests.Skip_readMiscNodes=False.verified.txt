@@ -1,0 +1,6 @@
+﻿Skip:     start p
+Skip:     start AlternateContent
+Skip:     start sectPr
+Skip:   end body
+Skip: end document
+Skip: end of document

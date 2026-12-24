@@ -1,12 +1,9 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using DocumentFormat.OpenXml.Generator.Editor;
-using DocumentFormat.OpenXml.Generator.Models;
-using Microsoft.CodeAnalysis;
 using System.CodeDom.Compiler;
-
-namespace DocumentFormat.OpenXml.Generator.Generators.Elements;
+using OfficeOpenXml.Generator.Editor;
+using OfficeOpenXml.Generator.Models;
 
 internal static class ValidatorWriterExtensions
 {
@@ -81,7 +78,7 @@ internal static class ValidatorWriterExtensions
         }
     }
 
-    private static void WriteArgument(this IndentedTextWriter writer, Argument arg)
+    static void WriteArgument(this IndentedTextWriter writer, Argument arg)
     {
         if (arg.Type == ArgumentType.Type)
         {

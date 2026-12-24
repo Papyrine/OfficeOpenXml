@@ -1,51 +1,50 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-namespace DocumentFormat.OpenXml.Validation.Semantic
+using OfficeOpenXml.Validation;
+
+/// <summary>
+/// Two attributes of one element must appear as a pair.
+/// </summary>
+internal class AttributePairConstraint : SemanticConstraint
 {
-    /// <summary>
-    /// Two attributes of one element must appear as a pair.
-    /// </summary>
-    internal class AttributePairConstraint : SemanticConstraint
+    readonly string _attribute1LocalName;
+    readonly string _attribute1Namespace;
+    readonly string _attribute2LocalName;
+    readonly string _attribute2Namespace;
+
+    public AttributePairConstraint(string attribute1Namespace, string attribute1LocalName, string attribute2Namespace, string attribute2LocalName)
+        : base(SemanticValidationLevel.Element)
     {
-        private readonly string _attribute1LocalName;
-        private readonly string _attribute1Namespace;
-        private readonly string _attribute2LocalName;
-        private readonly string _attribute2Namespace;
+        _attribute1Namespace = attribute1Namespace;
+        _attribute1LocalName = attribute1LocalName;
+        _attribute2Namespace = attribute2Namespace;
+        _attribute2LocalName = attribute2LocalName;
+    }
 
-        public AttributePairConstraint(string attribute1Namespace, string attribute1LocalName, string attribute2Namespace, string attribute2LocalName)
-            : base(SemanticValidationLevel.Element)
+    public override ValidationErrorInfo? ValidateCore(ValidationContext context)
+    {
+        var element = context.Stack.Current?.Element;
+
+        if (element is null)
         {
-            _attribute1Namespace = attribute1Namespace;
-            _attribute1LocalName = attribute1LocalName;
-            _attribute2Namespace = attribute2Namespace;
-            _attribute2LocalName = attribute2LocalName;
+            return null;
         }
 
-        public override ValidationErrorInfo? ValidateCore(ValidationContext context)
+        var attribute1Exist = element.GetAttributeValueEx(_attribute1LocalName, _attribute1Namespace) is not null;
+        var attribute2Exist = element.GetAttributeValueEx(_attribute2LocalName, _attribute2Namespace) is not null;
+
+        if (!(attribute1Exist ^ attribute2Exist))
         {
-            var element = context.Stack.Current?.Element;
-
-            if (element is null)
-            {
-                return null;
-            }
-
-            var attribute1Exist = element.GetAttributeValueEx(_attribute1LocalName, _attribute1Namespace) is not null;
-            var attribute2Exist = element.GetAttributeValueEx(_attribute2LocalName, _attribute2Namespace) is not null;
-
-            if (!(attribute1Exist ^ attribute2Exist))
-            {
-                return null;
-            }
-
-            return new ValidationErrorInfo
-            {
-                Id = string.Empty,
-                ErrorType = ValidationErrorType.Semantic,
-                Node = element,
-                Description = string.Empty,
-            };
+            return null;
         }
+
+        return new ValidationErrorInfo
+        {
+            Id = string.Empty,
+            ErrorType = ValidationErrorType.Semantic,
+            Node = element,
+            Description = string.Empty,
+        };
     }
 }

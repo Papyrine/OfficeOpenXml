@@ -5,13 +5,11 @@
 
 #if NET
 
-using System;
-using System.Collections.Generic;
 using System.Xml;
-using DocumentFormat.OpenXml.Packaging;
+using OfficeOpenXml.Packaging;
 using ObjectLayoutInspector;
 
-namespace DocumentFormat.OpenXml.Framework.Tests;
+namespace OfficeOpenXml.Framework.Tests;
 
 public class ObjectSizeTests
 {
@@ -42,9 +40,9 @@ public class ObjectSizeTests
         await Assert.That(layout.Fields.Length).IsEqualTo(fieldCount);
     }
 
-    private static string GetTypeName(Type type) => type.FullName!.Substring(type.FullName.IndexOf('+') + 1).Replace('+', '.');
+    static string GetTypeName(Type type) => type.FullName!.Substring(type.FullName.IndexOf('+') + 1).Replace('+', '.');
 
-    private sealed class TestOpenXmlElement : OpenXmlElement
+    sealed class TestOpenXmlElement : OpenXmlElement
     {
         public override bool HasChildren => throw new NotImplementedException();
 
@@ -63,7 +61,7 @@ public class ObjectSizeTests
         }
     }
 
-    private sealed class TestOpenXmlPackage : OpenXmlPackage
+    sealed class TestOpenXmlPackage : OpenXmlPackage
     {
         internal sealed class FeatureCollection : PackageFeatureCollection
         {
@@ -74,7 +72,7 @@ public class ObjectSizeTests
         }
     }
 
-    private sealed class TestOpenXmlPart : OpenXmlPart
+    sealed class TestOpenXmlPart : OpenXmlPart
     {
         public override string RelationshipType => throw new NotImplementedException();
 
@@ -87,7 +85,7 @@ public class ObjectSizeTests
         }
     }
 
-    private sealed class TestOpenXmlPartContainer : OpenXmlPartContainer
+    sealed class TestOpenXmlPartContainer : OpenXmlPartContainer
     {
         internal override OpenXmlPackage InternalOpenXmlPackage => throw new NotImplementedException();
 
@@ -100,15 +98,15 @@ public class ObjectSizeTests
         internal override void FindAllReachableParts(IDictionary<OpenXmlPart, bool> reachableParts) => throw new NotImplementedException();
     }
 
-    private sealed class TestOpenXmlCompositeElement : OpenXmlCompositeElement
+    sealed class TestOpenXmlCompositeElement : OpenXmlCompositeElement
     {
     }
 
-    private sealed class TestOpenXmlLeafElement : OpenXmlLeafElement
+    sealed class TestOpenXmlLeafElement : OpenXmlLeafElement
     {
     }
 
-    private sealed class TestOpenXmlLeafTextElement : OpenXmlLeafTextElement
+    sealed class TestOpenXmlLeafTextElement : OpenXmlLeafTextElement
     {
     }
 }

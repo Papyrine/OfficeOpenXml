@@ -1,0 +1,27 @@
+﻿Office2007: <w:tblBorders><w:top w:val="apples" /></w:tblBorders>
+  Valid
+Office2007: <w:tblBorders><w:top w:val="apples" /><w:start w:val="archedScallops" /></w:tblBorders>
+  Schema Sch_UnexpectedElementContentExpectingComplex
+    The element has unexpected child element 'http://schemas.openxmlformats.org/wordprocessingml/2006/main:start'.
+    Node: /w:tblBorders[1]
+    Related: /w:tblBorders[1]/w:start[1]
+Office2010: <w:tblBorders><w:top w:val="apples" /><w:start w:val="archedScallops" /></w:tblBorders>
+  Valid
+Office2007: <w:tblBorders><w:top w:val="apples" /><w:start w:val="archedScallops" /><w:right w:val="babyPacifier" /></w:tblBorders>
+  Schema Sch_UnexpectedElementContentExpectingComplex
+    The element has unexpected child element 'http://schemas.openxmlformats.org/wordprocessingml/2006/main:start'.
+    Node: /w:tblBorders[1]
+    Related: /w:tblBorders[1]/w:start[1]
+Office2010: <w:tblBorders><w:top w:val="apples" /><w:start w:val="archedScallops" /><w:right w:val="babyPacifier" /></w:tblBorders>
+  Valid
+Office2007: <w:tblBorders><w:top w:val="apples" /><w:start w:val="archedScallops" /><w:right w:val="babyPacifier" /><w:end w:val="cabins" /></w:tblBorders>
+  Schema Sch_UnexpectedElementContentExpectingComplex
+    The element has unexpected child element 'http://schemas.openxmlformats.org/wordprocessingml/2006/main:start'.
+    Node: /w:tblBorders[1]
+    Related: /w:tblBorders[1]/w:start[1]
+Office2010: <w:tblBorders><w:top w:val="apples" /><w:start w:val="archedScallops" /><w:right w:val="babyPacifier" /><w:end w:val="cabins" /></w:tblBorders>
+  Valid
+Office2010: <w:tblBorders><w:top w:val="apples" /><w:start w:val="archedScallops" /><w:right w:val="babyPacifier" /><w:end /></w:tblBorders>
+  Schema Sch_MissRequiredAttribute
+    The required attribute 'val' is missing.
+    Node: /w:tblBorders[1]/w:end[1]

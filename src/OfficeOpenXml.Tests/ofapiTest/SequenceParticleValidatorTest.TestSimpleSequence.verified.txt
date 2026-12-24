@@ -1,0 +1,40 @@
+﻿<w:ddList />
+  Valid
+<w:ddList><w:result /></w:ddList>
+  Valid
+<w:ddList><w:result /><w:default /></w:ddList>
+  Valid
+<w:ddList><w:result /><w:default /><w:listEntry /></w:ddList>
+  Valid
+<w:ddList><w:result /><w:default /><w:listEntry /><w:listEntry /></w:ddList>
+  Valid
+<w:ddList><w:p /></w:ddList>
+  Schema Sch_InvalidElementContentExpectingComplex
+    The element has invalid child element 'http://schemas.openxmlformats.org/wordprocessingml/2006/main:p'. List of possible elements expected: <http://schemas.openxmlformats.org/wordprocessingml/2006/main:result>.
+    Node: /w:ddList[1]
+    Related: /w:ddList[1]/w:p[1]
+<w:ddList><w:result /><w:p /></w:ddList>
+  Schema Sch_InvalidElementContentExpectingComplex
+    The element has invalid child element 'http://schemas.openxmlformats.org/wordprocessingml/2006/main:p'.
+    Node: /w:ddList[1]
+    Related: /w:ddList[1]/w:p[1]
+<w:ddList><w:default /><w:result /><w:p /></w:ddList>
+  Schema Sch_UnexpectedElementContentExpectingComplex
+    The element has unexpected child element 'http://schemas.openxmlformats.org/wordprocessingml/2006/main:result'.
+    Node: /w:ddList[1]
+    Related: /w:ddList[1]/w:result[1]
+<w:ddList><w:default /><w:default /><w:result /><w:p /></w:ddList>
+  Schema Sch_UnexpectedElementContentExpectingComplex
+    The element has unexpected child element 'http://schemas.openxmlformats.org/wordprocessingml/2006/main:default'.
+    Node: /w:ddList[1]
+    Related: /w:ddList[1]/w:default[2]
+<w:ddList><w:result /><w:default /><w:default /><w:result /><w:p /></w:ddList>
+  Schema Sch_UnexpectedElementContentExpectingComplex
+    The element has unexpected child element 'http://schemas.openxmlformats.org/wordprocessingml/2006/main:default'.
+    Node: /w:ddList[1]
+    Related: /w:ddList[1]/w:default[2]
+<w:ddList><w:result /><w:default /><w:default /><w:listEntry /><w:result /><w:p /></w:ddList>
+  Schema Sch_UnexpectedElementContentExpectingComplex
+    The element has unexpected child element 'http://schemas.openxmlformats.org/wordprocessingml/2006/main:default'.
+    Node: /w:ddList[1]
+    Related: /w:ddList[1]/w:default[2]

@@ -1,0 +1,33 @@
+﻿<dgm:catLst />
+  Valid
+<dgm:catLst><dgm:cat /></dgm:catLst>
+  Valid
+<dgm:catLst><dgm:cat /><dgm:cat /></dgm:catLst>
+  Valid
+<dgm:catLst><dgm:cat /><dgm:cat /><dgm:cat /></dgm:catLst>
+  Valid
+<dgm:catLst><w:p /><dgm:cat /><dgm:cat /><dgm:cat /></dgm:catLst>
+  Schema Sch_InvalidElementContentExpectingComplex
+    The element has invalid child element 'http://schemas.openxmlformats.org/wordprocessingml/2006/main:p'. List of possible elements expected: <http://schemas.openxmlformats.org/drawingml/2006/diagram:cat>.
+    Node: /dgm:catLst[1]
+    Related: /dgm:catLst[1]/w:p[1]
+<dgm:catLst><dgm:cat /><dgm:cat /><dgm:cat /><w:p /></dgm:catLst>
+  Schema Sch_InvalidElementContentExpectingComplex
+    The element has invalid child element 'http://schemas.openxmlformats.org/wordprocessingml/2006/main:p'. List of possible elements expected: <http://schemas.openxmlformats.org/drawingml/2006/diagram:cat>.
+    Node: /dgm:catLst[1]
+    Related: /dgm:catLst[1]/w:p[1]
+<dgm:catLst><dgm:cat /><w:p /><dgm:cat /><dgm:cat /></dgm:catLst>
+  Schema Sch_InvalidElementContentExpectingComplex
+    The element has invalid child element 'http://schemas.openxmlformats.org/wordprocessingml/2006/main:p'. List of possible elements expected: <http://schemas.openxmlformats.org/drawingml/2006/diagram:cat>.
+    Node: /dgm:catLst[1]
+    Related: /dgm:catLst[1]/w:p[1]
+<dgm:catLst><dgm:cat /><dgm:cat /><w:p /><dgm:cat /></dgm:catLst>
+  Schema Sch_InvalidElementContentExpectingComplex
+    The element has invalid child element 'http://schemas.openxmlformats.org/wordprocessingml/2006/main:p'. List of possible elements expected: <http://schemas.openxmlformats.org/drawingml/2006/diagram:cat>.
+    Node: /dgm:catLst[1]
+    Related: /dgm:catLst[1]/w:p[1]
+<dgm:catLst><w:p /></dgm:catLst>
+  Schema Sch_InvalidElementContentExpectingComplex
+    The element has invalid child element 'http://schemas.openxmlformats.org/wordprocessingml/2006/main:p'. List of possible elements expected: <http://schemas.openxmlformats.org/drawingml/2006/diagram:cat>.
+    Node: /dgm:catLst[1]
+    Related: /dgm:catLst[1]/w:p[1]

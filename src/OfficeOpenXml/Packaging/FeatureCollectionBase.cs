@@ -1,31 +1,22 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System;
-using System.Collections;
-using System.Collections.Generic;
-using System.Diagnostics;
 using System.Diagnostics.CodeAnalysis;
-using System.Linq;
-using DocumentFormat.OpenXml.Features;
-
-namespace DocumentFormat.OpenXml.Packaging;
+using OfficeOpenXml.Features;
 
 [DebuggerDisplay("Count = {GetCount()}")]
 [DebuggerTypeProxy(typeof(FeatureCollectionDebugView))]
-#if NET
 [DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.Interfaces)]
-#endif
 internal abstract class FeatureCollectionBase : IFeatureCollection
 {
-    private static readonly HashSet<Type> Ignored = new HashSet<Type>(new[]
+    static readonly HashSet<Type> Ignored = new HashSet<Type>(new[]
     {
         typeof(IFeatureCollection),
         typeof(IEnumerable),
         typeof(IEnumerable<KeyValuePair<Type, object>>),
     });
 
-    private FeatureContainer _container;
+    FeatureContainer _container;
 
     public FeatureCollectionBase(IFeatureCollection? parent = null) => Parent = parent;
 
@@ -71,7 +62,7 @@ internal abstract class FeatureCollectionBase : IFeatureCollection
 
     public void Set<TFeature>(TFeature? instance) => this[typeof(TFeature)] = instance;
 
-    private IEnumerable<Type> FeatureTypes
+    IEnumerable<Type> FeatureTypes
     {
         get
         {
@@ -92,5 +83,5 @@ internal abstract class FeatureCollectionBase : IFeatureCollection
 
     IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
 
-    private int GetCount() => this.Count();
+    int GetCount() => this.Count();
 }

@@ -1,0 +1,22 @@
+﻿Office2007: <vt:i2>20</vt:i2>
+  Valid
+Office2007: <vt:i2>+20</vt:i2>
+  Valid
+Office2007: <vt:i2>-20</vt:i2>
+  Valid
+Office2007: <vt:i2>-32768</vt:i2>
+  Valid
+Office2007: <vt:i2>32767</vt:i2>
+  Valid
+Office2007: <vt:i2>abc</vt:i2>
+  Schema Sch_ElementValueDataTypeDetailed
+    The element 'http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes:i2' has invalid value 'abc'. The string 'abc' is not a valid 'Int16' value.
+    Node: /vt:i2[1]
+Office2007: <vt:i2>65536</vt:i2>
+  Schema Sch_ElementValueDataTypeDetailed
+    The element 'http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes:i2' has invalid value '65536'. The string '65536' is not a valid 'Int16' value.
+    Node: /vt:i2[1]
+Office2007: <vt:i2>-65536</vt:i2>
+  Schema Sch_ElementValueDataTypeDetailed
+    The element 'http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes:i2' has invalid value '-65536'. The string '-65536' is not a valid 'Int16' value.
+    Node: /vt:i2[1]

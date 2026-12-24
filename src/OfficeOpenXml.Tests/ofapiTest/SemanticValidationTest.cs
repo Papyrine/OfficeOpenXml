@@ -1,18 +1,17 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System.Collections.Generic;
-using DocumentFormat.OpenXml.Spreadsheet;
-using DocumentFormat.OpenXml.Validation;
+using OfficeOpenXml.Spreadsheet;
+using OfficeOpenXml.Validation;
 
-namespace DocumentFormat.OpenXml.Tests
+namespace OfficeOpenXml.Tests
 {
     /// <summary>
     /// SemanticValidationTest
     /// </summary>
     public class SemanticValidationTest
     {
-        private static bool ErrorShowsUp(IEnumerable<ValidationErrorInfo> errors, string errorDescription)
+        static bool ErrorShowsUp(IEnumerable<ValidationErrorInfo> errors, string errorDescription)
         {
             var errShowsUp = false;
             foreach (var error in errors)
@@ -53,7 +52,7 @@ namespace DocumentFormat.OpenXml.Tests
         [Test]
         public async Task UT4Bug683087()
         {
-            var sf = new DocumentFormat.OpenXml.Spreadsheet.ServerFormat();
+            var sf = new OfficeOpenXml.Spreadsheet.ServerFormat();
             sf.Culture = "test";
             sf.Format = "test";
             var errors = new OpenXmlValidator(FileFormatVersions.Office2010).Validate(sf);

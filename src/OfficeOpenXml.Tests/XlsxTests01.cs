@@ -1,15 +1,13 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System.IO;
 using System.IO.Packaging;
-using System.Linq;
-using DocumentFormat.OpenXml.Packaging;
-using DocumentFormat.OpenXml.Validation;
-using static DocumentFormat.OpenXml.Tests.TestAssets;
-using S = DocumentFormat.OpenXml.Spreadsheet;
+using OfficeOpenXml.Packaging;
+using OfficeOpenXml.Validation;
+using static OfficeOpenXml.Tests.TestAssets;
+using S = OfficeOpenXml.Spreadsheet;
 
-namespace DocumentFormat.OpenXml.Tests
+namespace OfficeOpenXml.Tests
 {
     public class XlsxTests01
     {
@@ -259,7 +257,7 @@ namespace DocumentFormat.OpenXml.Tests
             }
         }
 
-        private static async Task XlsxValidationHelper(Stream stream, int expectedErrorCount, int expectedErrorCount2)
+        static async Task XlsxValidationHelper(Stream stream, int expectedErrorCount, int expectedErrorCount2)
         {
             using (var doc = SpreadsheetDocument.Open(stream, false))
             {

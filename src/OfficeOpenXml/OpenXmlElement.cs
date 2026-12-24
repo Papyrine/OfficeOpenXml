@@ -1,23 +1,14 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System;
-using System.Collections;
-using System.Collections.Generic;
-using System.Diagnostics;
 using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
-using System.IO;
-using System.Linq;
-using System.Runtime.CompilerServices;
 using System.Xml;
 using System.Xml.Linq;
-using DocumentFormat.OpenXml.Features;
-using DocumentFormat.OpenXml.Framework;
-using DocumentFormat.OpenXml.Framework.Metadata;
-using DocumentFormat.OpenXml.Packaging;
+using OfficeOpenXml.Features;
+using OfficeOpenXml.Packaging;
 
-namespace DocumentFormat.OpenXml
+namespace OfficeOpenXml
 {
     /// <summary>
     /// Represents a base class that all elements in an Office Open XML document derive from.
@@ -27,14 +18,14 @@ namespace DocumentFormat.OpenXml
     /// </remarks>
     public abstract partial class OpenXmlElement : IEnumerable<OpenXmlElement>, ICloneable
     {
-        private IFeatureCollection? _features;
+        IFeatureCollection? _features;
 
-        private string _rawOuterXml = string.Empty;
+        string _rawOuterXml = string.Empty;
 
         internal MiscAttrContainer? MiscAttrContainer { get; set; }
 
         // attributes not defined in schema
-        private List<OpenXmlAttribute>? ExtendedAttributesField
+        List<OpenXmlAttribute>? ExtendedAttributesField
         {
             get
             {
@@ -71,7 +62,7 @@ namespace DocumentFormat.OpenXml
 
         private protected virtual IFeatureCollection CreateFeatures() => new ElementFeatureCollection(this);
 
-        private MarkupCompatibilityAttributes? McAttributesFiled
+        MarkupCompatibilityAttributes? McAttributesFiled
         {
             get
             {
@@ -162,19 +153,19 @@ namespace DocumentFormat.OpenXml
             set => _rawOuterXml = value ?? string.Empty;
         }
 
-        private Framework.Metadata.ElementState _state;
+        ElementMetadataState _state;
 
         /// <summary>
         /// Gets an array of fixed attributes (attributes that are defined in the schema) without forcing any parsing of the element.
         /// If parsing is required, please use <see cref="ParsedState"/>
         /// </summary>
-        private protected Framework.Metadata.ElementState RawState
+        private protected ElementMetadataState RawState
         {
             get
             {
                 if (_state.IsEmpty)
                 {
-                    _state = new Framework.Metadata.ElementState(Metadata);
+                    _state = new ElementMetadataState(Metadata);
                 }
 
                 return _state;
@@ -187,7 +178,7 @@ namespace DocumentFormat.OpenXml
         /// Gets an array of fixed attributes which will be parsed out if they are not yet parsed. If parsing is not required, please
         /// use <see cref="RawState"/>.
         /// </summary>
-        internal Framework.Metadata.ElementState ParsedState
+        internal ElementMetadataState ParsedState
         {
             get
             {
@@ -471,10 +462,7 @@ namespace DocumentFormat.OpenXml
         /// <exception cref="KeyNotFoundException">When the element does not have the specified attribute.</exception>
         public OpenXmlAttribute GetAttribute(string localName, string namespaceUri)
         {
-            if (localName is null)
-            {
-                throw new ArgumentNullException(nameof(localName));
-            }
+            ArgumentNullException.ThrowIfNull(localName);
 
             // treat null string as empty.
             namespaceUri ??= string.Empty;
@@ -487,7 +475,7 @@ namespace DocumentFormat.OpenXml
             return GetAttribute(new(namespaceUri, localName));
         }
 
-        private OpenXmlAttribute GetAttribute(in OpenXmlQualifiedName qname)
+        OpenXmlAttribute GetAttribute(in OpenXmlQualifiedName qname)
         {
             if (HasAttributes)
             {
@@ -551,7 +539,7 @@ namespace DocumentFormat.OpenXml
             }
             else
             {
-                return Cached.Array<OpenXmlAttribute>();
+                return Array.Empty<OpenXmlAttribute>();
             }
         }
 
@@ -619,10 +607,7 @@ namespace DocumentFormat.OpenXml
         /// <exception cref="ArgumentOutOfRangeException">Thrown when the localName is empty.</exception>
         public void RemoveAttribute(string localName, string namespaceUri)
         {
-            if (localName is null)
-            {
-                throw new ArgumentNullException(nameof(localName));
-            }
+            ArgumentNullException.ThrowIfNull(localName);
 
             // treat null string as empty.
             namespaceUri ??= string.Empty;
@@ -635,7 +620,7 @@ namespace DocumentFormat.OpenXml
             RemoveAttribute(new(namespaceUri, localName));
         }
 
-        private void RemoveAttribute(in OpenXmlQualifiedName qname)
+        void RemoveAttribute(in OpenXmlQualifiedName qname)
         {
             if (HasAttributes)
             {
@@ -679,10 +664,7 @@ namespace DocumentFormat.OpenXml
         /// <param name="openXmlAttributes">The attributes to be set on the element.</param>
         public void SetAttributes(IEnumerable<OpenXmlAttribute> openXmlAttributes)
         {
-            if (openXmlAttributes is null)
-            {
-                throw new ArgumentNullException(nameof(openXmlAttributes));
-            }
+            ArgumentNullException.ThrowIfNull(openXmlAttributes);
 
             foreach (var attribute in openXmlAttributes)
             {
@@ -1052,10 +1034,7 @@ namespace DocumentFormat.OpenXml
         /// <param name="xmlWriter">The XmlWriter to which to save the current node. </param>
         public virtual void WriteTo(XmlWriter xmlWriter)
         {
-            if (xmlWriter is null)
-            {
-                throw new ArgumentNullException(nameof(xmlWriter));
-            }
+            ArgumentNullException.ThrowIfNull(xmlWriter);
 
             if (XmlParsed)
             {
@@ -1092,10 +1071,7 @@ namespace DocumentFormat.OpenXml
         /// <param name="newChildren">The list that contains the OpenXmlElement elements to be appended.</param>
         public void Append(IEnumerable<OpenXmlElement> newChildren)
         {
-            if (newChildren is null)
-            {
-                throw new ArgumentNullException(nameof(newChildren));
-            }
+            ArgumentNullException.ThrowIfNull(newChildren);
 
             foreach (var child in newChildren)
             {
@@ -1160,10 +1136,7 @@ namespace DocumentFormat.OpenXml
         public T InsertAfterSelf<T>(T newElement)
             where T : OpenXmlElement
         {
-            if (newElement is null)
-            {
-                throw new ArgumentNullException(nameof(newElement));
-            }
+            ArgumentNullException.ThrowIfNull(newElement);
 
             if (Parent is null)
             {
@@ -1183,10 +1156,7 @@ namespace DocumentFormat.OpenXml
         public T InsertBeforeSelf<T>(T newElement)
             where T : OpenXmlElement
         {
-            if (newElement is null)
-            {
-                throw new ArgumentNullException(nameof(newElement));
-            }
+            ArgumentNullException.ThrowIfNull(newElement);
 
             if (Parent is null)
             {
@@ -1286,10 +1256,7 @@ namespace DocumentFormat.OpenXml
         /// <returns>Returns true if the current element appears after the specified element in document order; otherwise returns false.</returns>
         public bool IsAfter(OpenXmlElement element)
         {
-            if (element is null)
-            {
-                throw new ArgumentNullException(nameof(element));
-            }
+            ArgumentNullException.ThrowIfNull(element);
 
             return GetOrder(this, element) == ElementOrder.After;
         }
@@ -1301,15 +1268,12 @@ namespace DocumentFormat.OpenXml
         /// <returns>Returns true if the current element appears before the specified element in document order; otherwise returns false.</returns>
         public bool IsBefore(OpenXmlElement element)
         {
-            if (element is null)
-            {
-                throw new ArgumentNullException(nameof(element));
-            }
+            ArgumentNullException.ThrowIfNull(element);
 
             return GetOrder(this, element) == ElementOrder.Before;
         }
 
-        private enum ElementOrder
+        enum ElementOrder
         {
             Same, // same element
             Before,
@@ -1323,7 +1287,7 @@ namespace DocumentFormat.OpenXml
         /// <param name="element1">The first element to compare for order.</param>
         /// <param name="element2">The second element to compare for order.</param>
         /// <returns></returns>
-        private static ElementOrder GetOrder(OpenXmlElement element1, OpenXmlElement element2)
+        static ElementOrder GetOrder(OpenXmlElement element1, OpenXmlElement element2)
         {
             if (element1.Parent is null && element2.Parent is null)
             {
@@ -1391,7 +1355,7 @@ namespace DocumentFormat.OpenXml
             }
         }
 
-        private static ElementOrder GetSiblingOrder(OpenXmlElement element1, OpenXmlElement element2)
+        static ElementOrder GetSiblingOrder(OpenXmlElement element1, OpenXmlElement element2)
         {
             Debug.Assert(element1.Parent == element2.Parent);
 
@@ -1864,7 +1828,7 @@ namespace DocumentFormat.OpenXml
         // Clone the source MCAttributes and returns the copy
         // Remark: If properties of MCAttributes are changed,
         // this method should be modified up-to-date.
-        private static MarkupCompatibilityAttributes CloneMCAttributes(MarkupCompatibilityAttributes source)
+        static MarkupCompatibilityAttributes CloneMCAttributes(MarkupCompatibilityAttributes source)
         {
             var target = new MarkupCompatibilityAttributes();
 
@@ -2038,7 +2002,7 @@ namespace DocumentFormat.OpenXml
             return false;
         }
 
-        private bool ValidOuterXml(string outerXml, string namespaceURI, string localName)
+        bool ValidOuterXml(string outerXml, string namespaceURI, string localName)
         {
             using (var xmlReader = CreateXmlReader(outerXml))
             {
@@ -2081,7 +2045,7 @@ namespace DocumentFormat.OpenXml
             }
         }
 
-        private bool LoadMCAttribute(string localName, string? value)
+        bool LoadMCAttribute(string localName, string? value)
         {
             // Do not call this.MCAttributes as this method is called on xml parsing.
             McAttributesFiled ??= new MarkupCompatibilityAttributes();
@@ -2124,7 +2088,7 @@ namespace DocumentFormat.OpenXml
         /// This xmlReader will keeps on the element start after this method.
         /// </summary>
         /// <param name="xmlReader">This method screen all attribute from xmlReader, and then set the xmlReader back to the element start.</param>
-        private static MarkupCompatibilityAttributes? LoadMCAttribute(XmlReader xmlReader)
+        static MarkupCompatibilityAttributes? LoadMCAttribute(XmlReader xmlReader)
         {
             var mcAttributes = default(MarkupCompatibilityAttributes);
 
@@ -2172,7 +2136,7 @@ namespace DocumentFormat.OpenXml
             return mcAttributes;
         }
 
-        private bool RemoveMCAttribute(string localName)
+        bool RemoveMCAttribute(string localName)
         {
             if (MCAttributes is null)
             {
@@ -2216,7 +2180,7 @@ namespace DocumentFormat.OpenXml
         /// Adds the MC attributes to the "attributes" collection.
         /// </summary>
         /// <param name="attributes"></param>
-        private void AddMCAttributes(List<OpenXmlAttribute> attributes)
+        void AddMCAttributes(List<OpenXmlAttribute> attributes)
         {
             var mcPrefix = LookupPrefix(AlternateContent.MarkupCompatibilityNamespace);
 
@@ -2261,7 +2225,7 @@ namespace DocumentFormat.OpenXml
         /// </summary>
         /// <param name="localName"></param>
         /// <returns></returns>
-        private OpenXmlAttribute GetMCAttribute(string localName)
+        OpenXmlAttribute GetMCAttribute(string localName)
         {
             if (MCAttributes is null)
             {
@@ -2302,7 +2266,7 @@ namespace DocumentFormat.OpenXml
             throw new KeyNotFoundException(ExceptionMessages.CannotFindAttribute);
         }
 
-        private void WriteMCAttribute(XmlWriter xmlWriter)
+        void WriteMCAttribute(XmlWriter xmlWriter)
         {
             if (MCAttributes is null)
             {
@@ -2341,7 +2305,7 @@ namespace DocumentFormat.OpenXml
             }
         }
 
-        private string MCPrefix
+        string MCPrefix
         {
             get
             {
@@ -2351,7 +2315,7 @@ namespace DocumentFormat.OpenXml
             }
         }
 
-        private int MCAttributeCount()
+        int MCAttributeCount()
         {
             if (MCAttributes is null)
             {
@@ -2472,10 +2436,7 @@ namespace DocumentFormat.OpenXml
         /// <returns>The resolved namespace. Returns null (Nothing in Visual Basic) if the prefix cannot be resolved.</returns>
         public string? LookupNamespace(string prefix)
         {
-            if (prefix is null)
-            {
-                throw new ArgumentNullException(nameof(prefix));
-            }
+            ArgumentNullException.ThrowIfNull(prefix);
 
             // first, lookup whether the prefix is defined on itself and any ancestor elements.
             var node = this;
@@ -2583,10 +2544,10 @@ namespace DocumentFormat.OpenXml
         [DebuggerTypeProxy(typeof(FeatureCollectionDebugView))]
         internal class ElementFeatureCollection : IFeatureCollection
         {
-            private readonly OpenXmlElement _owner;
+            readonly OpenXmlElement _owner;
 
-            private AnnotationsFeature? _annotationsFeature;
-            private IElementMetadata? _elementMetadataFeature;
+            AnnotationsFeature? _annotationsFeature;
+            IElementMetadata? _elementMetadataFeature;
 
             public ElementFeatureCollection(OpenXmlElement owner) => _owner = owner;
 
@@ -2616,11 +2577,11 @@ namespace DocumentFormat.OpenXml
                 set => throw new NotImplementedException();
             }
 
-            private int GetCount() => this.Count();
+            int GetCount() => this.Count();
 
-            private IFeatureCollection? GetPartFeatures() => _owner.GetPart()?.Features;
+            IFeatureCollection? GetPartFeatures() => _owner.GetPart()?.Features;
 
-            private IElementMetadata CreateMetadata() => this.GetRequired<IElementMetadataFactoryFeature>().GetMetadata(_owner);
+            IElementMetadata CreateMetadata() => this.GetRequired<IElementMetadataFactoryFeature>().GetMetadata(_owner);
 
             public void Set<TFeature>(TFeature? instance) => this[typeof(TFeature)] = instance;
 

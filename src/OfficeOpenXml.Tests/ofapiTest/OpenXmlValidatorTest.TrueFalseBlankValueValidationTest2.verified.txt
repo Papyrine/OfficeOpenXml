@@ -1,0 +1,28 @@
+﻿Office2007: <v:h />
+  Valid
+Office2007: <v:h invx="true" />
+  Valid
+Office2007: <v:h invx="false" />
+  Valid
+Office2007: <v:h invx="true" />
+  Valid
+Office2007: <v:h invx="false" />
+  Valid
+Office2007: <v:h invx="t" />
+  Valid
+Office2007: <v:h invx="f" />
+  Valid
+Office2007: <v:h invx="" />
+  Valid
+Office2007: <v:h invx="Noo" />
+  Schema Sch_AttributeValueDataTypeDetailed
+    The attribute 'invx' has invalid value 'Noo'. The Enumeration constraint failed.
+    Node: /v:h[1]
+Office2007: <v:h invx="True" />
+  Schema Sch_AttributeValueDataTypeDetailed
+    The attribute 'invx' has invalid value 'True'. The Enumeration constraint failed.
+    Node: /v:h[1]
+Office2007: <v:h invx="F" />
+  Schema Sch_AttributeValueDataTypeDetailed
+    The attribute 'invx' has invalid value 'F'. The Enumeration constraint failed.
+    Node: /v:h[1]

@@ -1,9 +1,7 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System;
-
-namespace DocumentFormat.OpenXml.Tests.SimpleTypes
+namespace OfficeOpenXml.Tests.SimpleTypes
 {
     public abstract class OpenXmlComparableSimpleValueTests<T>
         where T : struct, IComparable, IComparable<T>, IEquatable<T>, IConvertible
@@ -142,6 +140,38 @@ namespace DocumentFormat.OpenXml.Tests.SimpleTypes
 
         [Test]
         public async Task GetHashCode_EqualValues_HashCodesAreEqual() => await Assert.That(SmallValue2.GetHashCode()).IsEqualTo(SmallValue1.GetHashCode());
+
+        [Test]
+        public async Task Operators_Equality()
+        {
+            OpenXmlComparableSimpleValue<T> nothing = null;
+
+            await Assert.That(SmallValue1 == SmallValue2).IsTrue();
+            await Assert.That(SmallValue1 == LargeValue).IsFalse();
+            await Assert.That(SmallValue1 == nothing).IsFalse();
+            await Assert.That(nothing == SmallValue1).IsFalse();
+
+            await Assert.That(SmallValue1 != SmallValue2).IsFalse();
+            await Assert.That(SmallValue1 != LargeValue).IsTrue();
+            await Assert.That(nothing != SmallValue1).IsTrue();
+
+            await Assert.That(nothing < SmallValue1).IsTrue();
+            await Assert.That(nothing <= SmallValue1).IsTrue();
+            await Assert.That(nothing > SmallValue1).IsFalse();
+            await Assert.That(nothing >= SmallValue1).IsFalse();
+        }
+
+        [Test]
+        public async Task Equals_Object()
+        {
+            await Assert.That(SmallValue1.Equals((object)SmallValue1)).IsTrue();
+            await Assert.That(SmallValue1.Equals((object)SmallValue2)).IsTrue();
+            await Assert.That(SmallValue1.Equals((object)LargeValue)).IsFalse();
+            await Assert.That(SmallValue1.Equals((object)SmallValue2.Value)).IsTrue();
+            await Assert.That(SmallValue1.Equals((object)LargeValue.Value)).IsFalse();
+            await Assert.That(SmallValue1.Equals((object)null)).IsFalse();
+            await Assert.That(SmallValue1.Equals(new object())).IsFalse();
+        }
 
         [Test]
         public async Task Operators_ValidValues_CorrectComparisons()

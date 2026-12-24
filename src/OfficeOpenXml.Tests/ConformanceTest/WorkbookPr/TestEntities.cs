@@ -1,21 +1,18 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System;
-using System.IO;
-using System.Linq;
-using DocumentFormat.OpenXml.Packaging;
-using DocumentFormat.OpenXml.Spreadsheet;
-using X15 = DocumentFormat.OpenXml.Office2013.Excel;
-using X15ac = DocumentFormat.OpenXml.Office2013.ExcelAc;
+using OfficeOpenXml.Packaging;
+using OfficeOpenXml.Spreadsheet;
+using X15 = OfficeOpenXml.Office2013.Excel;
+using X15ac = OfficeOpenXml.Office2013.ExcelAc;
 
-namespace DocumentFormat.OpenXml.Tests.WorkBookPr
+namespace OfficeOpenXml.Tests.WorkBookPr
 {
     public class TestEntities
     {
-        private string WorkbookPrExtUri { get; set; }
+        string WorkbookPrExtUri { get; set; }
 
-        private string AbsolutePathUri { get; set; }
+        string AbsolutePathUri { get; set; }
 
         public TestEntities(Stream stream)
         {

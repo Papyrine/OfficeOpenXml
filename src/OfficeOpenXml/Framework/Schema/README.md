@@ -26,10 +26,10 @@ private static readonly CompiledParticle _constraint = new CompositeParticle(Par
     {
         new CompositeParticle(ParticleType.Choice, 0, 1)
         {
-            new ElementParticle(typeof(DocumentFormat.OpenXml.Office.CustomUI.VisibleButton), 1, 1),
-            new ElementParticle(typeof(DocumentFormat.OpenXml.Office.CustomUI.VisibleToggleButton), 1, 1)
+            new ElementParticle(typeof(OfficeOpenXml.Office.CustomUI.VisibleButton), 1, 1),
+            new ElementParticle(typeof(OfficeOpenXml.Office.CustomUI.VisibleToggleButton), 1, 1)
         },
-        new ElementParticle(typeof(DocumentFormat.OpenXml.Office.CustomUI.UnsizedMenu), 1, 1)
+        new ElementParticle(typeof(OfficeOpenXml.Office.CustomUI.UnsizedMenu), 1, 1)
     }
 }.Compile();
 ```

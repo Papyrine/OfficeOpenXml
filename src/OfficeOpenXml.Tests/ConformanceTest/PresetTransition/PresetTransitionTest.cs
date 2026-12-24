@@ -1,18 +1,17 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using DocumentFormat.OpenXml.Packaging;
-using DocumentFormat.OpenXml.Tests.PresetTransitionClass;
+using OfficeOpenXml.Packaging;
+using OfficeOpenXml.Tests.PresetTransitionClass;
+using P15 = OfficeOpenXml.Office2013.PowerPoint;
 
-using P15 = DocumentFormat.OpenXml.Office2013.PowerPoint;
-
-namespace DocumentFormat.OpenXml.Tests.PresetTransition
+namespace OfficeOpenXml.Tests.PresetTransition
 {
     public class PresetTransitionTest :
         ConformanceTestBase<GeneratedDocument, PresentationDocument, P15.PresetTransition>
     {
-        private const string OriginalPresetTransition = "pageCurlDouble";
-        private const string ModifiedPresetTransition = "pageCurlSingle";
+        const string OriginalPresetTransition = "pageCurlDouble";
+        const string ModifiedPresetTransition = "pageCurlSingle";
 
         #region Test Methods
 

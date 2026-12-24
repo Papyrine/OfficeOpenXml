@@ -5,12 +5,12 @@
 
 #if NETFRAMEWORK
 
-namespace DocumentFormat.OpenXml.Framework.Tests
+namespace OfficeOpenXml.Framework.Tests
 {
     public class HashCodeTests
     {
-        private const int Seed = 23;
-        private const int Combinator = 37;
+        const int Seed = 23;
+        const int Combinator = 37;
 
         [Test]
         public async Task NoValue() => await Assert.That(default(HashCode).ToHashCode()).IsEqualTo(0);
@@ -65,7 +65,7 @@ namespace DocumentFormat.OpenXml.Framework.Tests
         public async Task Comparer()
         {
             var comparer = System.StringComparer.Ordinal;
-            var input = "DocumentFormat.OpenXml";
+            var input = "OfficeOpenXml";
 
             var expected = (Seed * Combinator) + comparer.GetHashCode(input);
 

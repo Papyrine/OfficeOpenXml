@@ -2,15 +2,13 @@
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
 using BenchmarkDotNet.Attributes;
-using DocumentFormat.OpenXml.Builder;
-using DocumentFormat.OpenXml.Features;
-using DocumentFormat.OpenXml.Packaging;
+using OfficeOpenXml.Packaging;
 
-namespace DocumentFormat.OpenXml.Benchmarks
+namespace OfficeOpenXml.Benchmarks
 {
     public class BuilderBenchmarks
     {
-        private TestBuilder _builder;
+        TestBuilder _builder;
 
         [GlobalSetup]
         public void Setup() => _builder = (TestBuilder) CreateBuilder();
@@ -63,7 +61,7 @@ namespace DocumentFormat.OpenXml.Benchmarks
         [Benchmark]
         public object SubsequentCall() => _builder.OpenEmpty();
 
-        private class TestBuilder : OpenXmlPackageBuilder<MyPackage>
+        class TestBuilder : OpenXmlPackageBuilder<MyPackage>
         {
             public TestBuilder(TestBuilder builder = null)
                 : base(builder)
@@ -82,7 +80,7 @@ namespace DocumentFormat.OpenXml.Benchmarks
             }
         }
 
-        private sealed class MyPackage : OpenXmlPackage, IPackageInitializer
+        sealed class MyPackage : OpenXmlPackage, IPackageInitializer
         {
             public int Count { get; set; }
 

@@ -1,14 +1,13 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-
-namespace DocumentFormat.OpenXml.Tests.SimpleTypes
+namespace OfficeOpenXml.Tests.SimpleTypes
 {
     [InheritsTests]
     public class HexBinaryValueTests : OpenXmlComparableSimpleReferenceTests<string>
     {
-        private const string SmallHexBinary = "12345678";
-        private const string LargeHexBinary = "FEDCBA98";
+        const string SmallHexBinary = "12345678";
+        const string LargeHexBinary = "FEDCBA98";
 
         public HexBinaryValueTests()
         {
@@ -77,17 +76,39 @@ namespace DocumentFormat.OpenXml.Tests.SimpleTypes
         }
 
         [Test]
-        public async Task TryWriteBytesWithOddLengthReturnsFalse()
+        [Arguments("zz")]
+        [Arguments("00zz")]
+        [Arguments(" A")]
+        [Arguments("0x")]
+        public async Task GetBytesOfInvalidValue(string value)
         {
-            // InnerText has odd length (3 chars). Integer division means
-            // InnerText.Length / 2 == 1, so a 1-byte buffer "matches" the
-            // truncated size. The guard on line 142 uses && instead of ||,
-            // so it falls through and the loop throws on the last Slice.
-            HexBinaryValue type = new("FFF");
-            var buffer = new byte[1]; // InnerText.Length / 2 with integer division
-
-            await Assert.That(type.TryWriteBytes(buffer)).IsFalse();
+            await Assert.That(new HexBinaryValue(value).TryGetBytes(out var bytes)).IsFalse();
+            await Assert.That(bytes).IsNull();
         }
+
+#if NET
+        [Test]
+        [Arguments("", 0, true)]
+        [Arguments("FF01", 2, true)]
+        [Arguments("ff01", 2, true)]
+        [Arguments("FF01", 1, false)]
+        [Arguments("FF01", 3, false)]
+        [Arguments("zz", 1, false)]
+        // Half of an odd length rounds down, so the buffer looks like the right size
+        [Arguments("FFF", 1, false)]
+        [Arguments(null, 0, false)]
+        public async Task TryWriteBytes(string value, int length, bool expected)
+        {
+            var buffer = new byte[length];
+
+            await Assert.That(new HexBinaryValue(value).TryWriteBytes(buffer)).IsEqualTo(expected);
+
+            if (expected)
+            {
+                await Assert.That(Convert.ToHexString(buffer)).IsEqualTo(value.ToUpperInvariant());
+            }
+        }
+#endif
 
         [Test]
         public async Task CreateFromBytes()
@@ -97,6 +118,7 @@ namespace DocumentFormat.OpenXml.Tests.SimpleTypes
             await Assert.That(HexBinaryValue.Create(1).Value).IsEqualTo("01");
             await Assert.That(HexBinaryValue.Create(0xFF).Value).IsEqualTo("FF");
             await Assert.That(HexBinaryValue.Create(0xFF, 0x01).Value).IsEqualTo("FF01");
+            await Assert.That(HexBinaryValue.Create((byte[]) null).Value).IsEqualTo(string.Empty);
         }
     }
 }

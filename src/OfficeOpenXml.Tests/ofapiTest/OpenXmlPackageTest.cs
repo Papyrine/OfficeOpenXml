@@ -1,23 +1,19 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using DocumentFormat.OpenXml.Packaging;
-using DocumentFormat.OpenXml.Wordprocessing;
-using System;
-using System.IO;
-using System.Linq;
-
-using static DocumentFormat.OpenXml.Tests.TestAssets;
+using OfficeOpenXml.Packaging;
+using OfficeOpenXml.Wordprocessing;
+using static OfficeOpenXml.Tests.TestAssets;
 
 #pragma warning disable CS8981
-using a = DocumentFormat.OpenXml.Drawing;
-using pic = DocumentFormat.OpenXml.Drawing.Pictures;
-using w = DocumentFormat.OpenXml.Wordprocessing;
-using wp = DocumentFormat.OpenXml.Drawing.Wordprocessing;
-using x = DocumentFormat.OpenXml.Spreadsheet;
+using a = OfficeOpenXml.Drawing;
+using pic = OfficeOpenXml.Drawing.Pictures;
+using w = OfficeOpenXml.Wordprocessing;
+using wp = OfficeOpenXml.Drawing.Wordprocessing;
+using x = OfficeOpenXml.Spreadsheet;
 #pragma warning restore CS8981
 
-namespace DocumentFormat.OpenXml.Tests
+namespace OfficeOpenXml.Tests
 {
     /// <summary>
     /// Summary description for OpenXmlPackageTest
@@ -124,7 +120,7 @@ namespace DocumentFormat.OpenXml.Tests
         public async Task AutoSaveTestCreate()
         {
             // Create with a memory stream
-            using (var document = WordprocessingDocument.Create(new MemoryStream(), DocumentFormat.OpenXml.WordprocessingDocumentType.Document))
+            using (var document = WordprocessingDocument.Create(new MemoryStream(), OfficeOpenXml.WordprocessingDocumentType.Document))
             {
                 document.AddMainDocumentPart();
                 document.MainDocumentPart.Document = new Document();
@@ -783,7 +779,7 @@ namespace DocumentFormat.OpenXml.Tests
         }
 
         // TODO: Remove test copy
-        private void PrepareTestFile(string testFile, byte[] source)
+        void PrepareTestFile(string testFile, byte[] source)
         {
             if (File.Exists(testFile))
             {

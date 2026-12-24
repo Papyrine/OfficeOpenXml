@@ -1,26 +1,18 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using DocumentFormat.OpenXml.Packaging;
-using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Text;
-#if NET
-using DocumentFormat.OpenXml.Framework;
-using System.Threading.Tasks;
-#endif
 using System.Xml;
+using OfficeOpenXml.Packaging;
 
-namespace DocumentFormat.OpenXml
+namespace OfficeOpenXml
 {
     /// <summary>
     /// Defines the OpenXmlPartWriter.
     /// </summary>
     public class OpenXmlPartWriter : OpenXmlWriter
     {
-        private readonly XmlWriter _xmlWriter;
-        private bool _isLeafTextElementStart; // default is false
+        readonly XmlWriter _xmlWriter;
+        bool _isLeafTextElementStart; // default is false
 
         // private Stack<OpenXmlElement> _elementStack;
 
@@ -40,15 +32,8 @@ namespace DocumentFormat.OpenXml
         /// <param name="encoding">The encoding for the XML stream.</param>
         public OpenXmlPartWriter(OpenXmlPart openXmlPart, Encoding encoding)
         {
-            if (openXmlPart is null)
-            {
-                throw new ArgumentNullException(nameof(openXmlPart));
-            }
-
-            if (encoding is null)
-            {
-                throw new ArgumentNullException(nameof(encoding));
-            }
+            ArgumentNullException.ThrowIfNull(openXmlPart);
+            ArgumentNullException.ThrowIfNull(encoding);
 
             var partStream = openXmlPart.GetStream(FileMode.Create);
             var settings = new XmlWriterSettings
@@ -67,15 +52,8 @@ namespace DocumentFormat.OpenXml
         /// <param name="settings">The settings for the OpenXmlPartWriter.</param>
         public OpenXmlPartWriter(OpenXmlPart openXmlPart, OpenXmlPartWriterSettings settings)
         {
-            if (openXmlPart is null)
-            {
-                throw new ArgumentNullException(nameof(openXmlPart));
-            }
-
-            if (settings is null)
-            {
-                throw new ArgumentNullException(nameof(settings));
-            }
+            ArgumentNullException.ThrowIfNull(openXmlPart);
+            ArgumentNullException.ThrowIfNull(settings);
 
             var partStream = openXmlPart.GetStream(FileMode.Create);
             XmlWriterSettings xmlWriterSettings = new()
@@ -106,15 +84,8 @@ namespace DocumentFormat.OpenXml
         /// <param name="encoding">The encoding for the XML stream.</param>
         public OpenXmlPartWriter(Stream partStream, Encoding encoding)
         {
-            if (partStream is null)
-            {
-                throw new ArgumentNullException(nameof(partStream));
-            }
-
-            if (encoding is null)
-            {
-                throw new ArgumentNullException(nameof(encoding));
-            }
+            ArgumentNullException.ThrowIfNull(partStream);
+            ArgumentNullException.ThrowIfNull(encoding);
 
             var settings = new XmlWriterSettings
             {
@@ -132,15 +103,8 @@ namespace DocumentFormat.OpenXml
         /// <param name="settings">The settings for the OpenXmlPartWriter.</param>
         public OpenXmlPartWriter(Stream partStream, OpenXmlPartWriterSettings settings)
         {
-            if (partStream is null)
-            {
-                throw new ArgumentNullException(nameof(partStream));
-            }
-
-            if (settings is null)
-            {
-                throw new ArgumentNullException(nameof(settings));
-            }
+            ArgumentNullException.ThrowIfNull(partStream);
+            ArgumentNullException.ThrowIfNull(settings);
 
             XmlWriterSettings xmlWriterSettings = new()
             {
@@ -183,10 +147,7 @@ namespace DocumentFormat.OpenXml
         /// <param name="elementReader">The OpenXmlReader to read from. </param>
         public override void WriteStartElement(OpenXmlReader elementReader)
         {
-            if (elementReader is null)
-            {
-                throw new ArgumentNullException(nameof(elementReader));
-            }
+            ArgumentNullException.ThrowIfNull(elementReader);
 
             WriteStartElement(elementReader, elementReader.Attributes, elementReader.NamespaceDeclarations);
         }
@@ -198,10 +159,7 @@ namespace DocumentFormat.OpenXml
         /// <param name="attributes">The attributes to be written, can be null if no attributes.</param>
         public override void WriteStartElement(OpenXmlReader elementReader, IEnumerable<OpenXmlAttribute> attributes)
         {
-            if (elementReader is null)
-            {
-                throw new ArgumentNullException(nameof(elementReader));
-            }
+            ArgumentNullException.ThrowIfNull(elementReader);
 
             WriteStartElement(elementReader, attributes, elementReader.NamespaceDeclarations);
         }
@@ -214,10 +172,7 @@ namespace DocumentFormat.OpenXml
         /// <param name="namespaceDeclarations">The namespace declarations to be written, can be null if no namespace declarations.</param>
         public override void WriteStartElement(OpenXmlReader elementReader, IEnumerable<OpenXmlAttribute> attributes, IEnumerable<KeyValuePair<string, string>> namespaceDeclarations)
         {
-            if (elementReader is null)
-            {
-                throw new ArgumentNullException(nameof(elementReader));
-            }
+            ArgumentNullException.ThrowIfNull(elementReader);
 
             if (elementReader.IsEndElement)
             {
@@ -267,10 +222,7 @@ namespace DocumentFormat.OpenXml
         /// <param name="elementObject">The OpenXmlElement object to be written.</param>
         public override void WriteStartElement(OpenXmlElement elementObject)
         {
-            if (elementObject is null)
-            {
-                throw new ArgumentNullException(nameof(elementObject));
-            }
+            ArgumentNullException.ThrowIfNull(elementObject);
 
             if (elementObject is OpenXmlMiscNode)
             {
@@ -307,10 +259,7 @@ namespace DocumentFormat.OpenXml
         /// <param name="attributes">The attributes to be written.</param>
         public override void WriteStartElement(OpenXmlElement elementObject, IEnumerable<OpenXmlAttribute> attributes)
         {
-            if (elementObject is null)
-            {
-                throw new ArgumentNullException(nameof(elementObject));
-            }
+            ArgumentNullException.ThrowIfNull(elementObject);
 
             WriteStartElement(elementObject, attributes, elementObject.NamespaceDeclarations);
         }
@@ -323,10 +272,7 @@ namespace DocumentFormat.OpenXml
         /// <param name="namespaceDeclarations">The namespace declarations to be written, can be null if no namespace declarations.</param>
         public override void WriteStartElement(OpenXmlElement elementObject, IEnumerable<OpenXmlAttribute> attributes, IEnumerable<KeyValuePair<string, string>> namespaceDeclarations)
         {
-            if (elementObject is null)
-            {
-                throw new ArgumentNullException(nameof(elementObject));
-            }
+            ArgumentNullException.ThrowIfNull(elementObject);
 
             if (elementObject is OpenXmlMiscNode)
             {
@@ -402,10 +348,7 @@ namespace DocumentFormat.OpenXml
         /// <param name="elementObject">The OpenXmlElement object to be written.</param>
         public override void WriteElement(OpenXmlElement elementObject)
         {
-            if (elementObject is null)
-            {
-                throw new ArgumentNullException(nameof(elementObject));
-            }
+            ArgumentNullException.ThrowIfNull(elementObject);
 
             ThrowIfObjectDisposed();
 
@@ -455,10 +398,7 @@ namespace DocumentFormat.OpenXml
         /// <param name="elementObject">The OpenXmlElement object to be written.</param>
         public async override Task WriteStartElementAsync(OpenXmlElement elementObject)
         {
-            if (elementObject is null)
-            {
-                throw new ArgumentNullException(nameof(elementObject));
-            }
+            ArgumentNullException.ThrowIfNull(elementObject);
 
             if (elementObject is OpenXmlMiscNode)
             {
@@ -495,10 +435,7 @@ namespace DocumentFormat.OpenXml
         /// <param name="attributes">The attributes to be written.</param>
         public override Task WriteStartElementAsync(OpenXmlElement elementObject, IEnumerable<OpenXmlAttribute> attributes)
         {
-            if (elementObject is null)
-            {
-                throw new ArgumentNullException(nameof(elementObject));
-            }
+            ArgumentNullException.ThrowIfNull(elementObject);
 
             return WriteStartElementAsync(elementObject, attributes, elementObject.NamespaceDeclarations);
         }
@@ -511,10 +448,7 @@ namespace DocumentFormat.OpenXml
         /// <param name="namespaceDeclarations">The namespace declarations to be written, can be null if no namespace declarations.</param>
         public async override Task WriteStartElementAsync(OpenXmlElement elementObject, IEnumerable<OpenXmlAttribute> attributes, IEnumerable<KeyValuePair<string, string>> namespaceDeclarations)
         {
-            if (elementObject is null)
-            {
-                throw new ArgumentNullException(nameof(elementObject));
-            }
+            ArgumentNullException.ThrowIfNull(elementObject);
 
             if (elementObject is OpenXmlMiscNode)
             {
@@ -570,10 +504,7 @@ namespace DocumentFormat.OpenXml
         /// <param name="elementObject">The OpenXmlElement object to be written.</param>
         public async override Task WriteElementAsync(OpenXmlElement elementObject)
         {
-            if (elementObject is null)
-            {
-                throw new ArgumentNullException(nameof(elementObject));
-            }
+            ArgumentNullException.ThrowIfNull(elementObject);
 
             ThrowIfObjectDisposed();
 

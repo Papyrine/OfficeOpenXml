@@ -1,0 +1,33 @@
+﻿<w:fldChar />
+  Valid
+<w:fldChar><w:fldData /></w:fldChar>
+  Valid
+<w:fldChar><w:ffData /></w:fldChar>
+  Valid
+<w:fldChar><w:numberingChange /></w:fldChar>
+  Valid
+<w:fldChar><w:p /><w:numberingChange /></w:fldChar>
+  Schema Sch_InvalidElementContentExpectingComplex
+    The element has invalid child element 'http://schemas.openxmlformats.org/wordprocessingml/2006/main:p'. List of possible elements expected: <http://schemas.openxmlformats.org/wordprocessingml/2006/main:ffData>,<http://schemas.openxmlformats.org/wordprocessingml/2006/main:fldData>,<http://schemas.openxmlformats.org/wordprocessingml/2006/main:numberingChange>.
+    Node: /w:fldChar[1]
+    Related: /w:fldChar[1]/w:p[1]
+<w:fldChar><w:numberingChange /><w:p /></w:fldChar>
+  Schema Sch_InvalidElementContentExpectingComplex
+    The element has invalid child element 'http://schemas.openxmlformats.org/wordprocessingml/2006/main:p'.
+    Node: /w:fldChar[1]
+    Related: /w:fldChar[1]/w:p[1]
+<w:fldChar><w:fldData /><w:fldData /></w:fldChar>
+  Schema Sch_UnexpectedElementContentExpectingComplex
+    The element has unexpected child element 'http://schemas.openxmlformats.org/wordprocessingml/2006/main:fldData'.
+    Node: /w:fldChar[1]
+    Related: /w:fldChar[1]/w:fldData[2]
+<w:fldChar><w:fldData /><w:ffData /></w:fldChar>
+  Schema Sch_UnexpectedElementContentExpectingComplex
+    The element has unexpected child element 'http://schemas.openxmlformats.org/wordprocessingml/2006/main:ffData'.
+    Node: /w:fldChar[1]
+    Related: /w:fldChar[1]/w:ffData[1]
+<w:fldChar><w:ffData /><w:fldData /></w:fldChar>
+  Schema Sch_UnexpectedElementContentExpectingComplex
+    The element has unexpected child element 'http://schemas.openxmlformats.org/wordprocessingml/2006/main:fldData'.
+    Node: /w:fldChar[1]
+    Related: /w:fldChar[1]/w:fldData[1]

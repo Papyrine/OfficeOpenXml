@@ -4,8 +4,7 @@
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
-
-namespace DocumentFormat.OpenXml.Generator;
+using OfficeOpenXml.Generator;
 
 internal static class RoslynExtensions
 {
@@ -56,7 +55,7 @@ internal static class RoslynExtensions
     }
 
     // We can only be nested in class/struct/record
-    private static bool IsAllowedKind(SyntaxKind kind) =>
+    static bool IsAllowedKind(SyntaxKind kind) =>
         kind == SyntaxKind.ClassDeclaration ||
         kind == SyntaxKind.StructDeclaration ||
                  kind == SyntaxKind.RecordDeclaration;

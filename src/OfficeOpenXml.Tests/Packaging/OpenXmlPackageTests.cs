@@ -3,35 +3,31 @@
 
 #nullable enable
 
-using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Linq;
 using System.Xml.Linq;
-using DocumentFormat.OpenXml.Presentation;
-using DocumentFormat.OpenXml.Wordprocessing;
-using static DocumentFormat.OpenXml.Tests.TestAssets;
-using Run = DocumentFormat.OpenXml.Wordprocessing.Run;
-using Text = DocumentFormat.OpenXml.Wordprocessing.Text;
+using OfficeOpenXml.Presentation;
+using OfficeOpenXml.Wordprocessing;
+using static OfficeOpenXml.Tests.TestAssets;
+using Run = OfficeOpenXml.Wordprocessing.Run;
+using Text = OfficeOpenXml.Wordprocessing.Text;
 
-namespace DocumentFormat.OpenXml.Packaging.Tests
+namespace OfficeOpenXml.Packaging.Tests
 {
     public class OpenXmlPackageTests
     {
         // Type of WordprocessingDocuments to be created for unit tests.
-        private const WordprocessingDocumentType Document = WordprocessingDocumentType.Document;
+        const WordprocessingDocumentType Document = WordprocessingDocumentType.Document;
 
         // The following are some of the content types of AlternativeFormatInputParts.
         // Note that all of those end in "xml" or even "+xml". And note that the content
         // type of AlternativeFormatInputParts containing WordprocessingML documents is
         // identical to the content type of the MainDocumentPart.
-        private const string XhtmlContentType = "application/xhtml+xml";
-        private const string XmlContentType = "application/xml";
-        private const string WordprocessingMLContentType =
+        const string XhtmlContentType = "application/xhtml+xml";
+        const string XmlContentType = "application/xml";
+        const string WordprocessingMLContentType =
             "application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml";
 
         // Contents of the application/xhtml+xml altChunk part.
-        private const string XhtmlString =
+        const string XhtmlString =
             @"<!DOCTYPE html PUBLIC ""-//W3C//DTD XHTML 1.0 Transitional//EN"" ""http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"">
 <html xmlns=""http://www.w3.org/1999/xhtml"">
 <head>
@@ -44,16 +40,16 @@ namespace DocumentFormat.OpenXml.Packaging.Tests
 </html>";
 
         // Contents of the application/xml altChunk part.
-        private const string XmlString =
+        const string XmlString =
             @"<?xml version=""1.0"" encoding=""UTF-8"" standalone=""yes""?><root><element>Some text</element></root>";
 
         // XML namespace of Flat OPC documents.
-        private static readonly XNamespace Pkg = "http://schemas.microsoft.com/office/2006/xmlPackage";
+        static readonly XNamespace Pkg = "http://schemas.microsoft.com/office/2006/xmlPackage";
 
         // Contents of the WordprocessingML altChunk part.
-        private static readonly byte[] WordprocessingMLBytes = CreateWordprocessingMLBytes();
+        static readonly byte[] WordprocessingMLBytes = CreateWordprocessingMLBytes();
 
-        private static byte[] CreateWordprocessingMLBytes()
+        static byte[] CreateWordprocessingMLBytes()
         {
             var stream = new MemoryStream();
 
@@ -71,7 +67,7 @@ namespace DocumentFormat.OpenXml.Packaging.Tests
             return stream.ToArray();
         }
 
-        private static MemoryStream CreateWordprocessingDocumentWithAltChunks()
+        static MemoryStream CreateWordprocessingDocumentWithAltChunks()
         {
             var stream = new MemoryStream();
 
@@ -90,7 +86,7 @@ namespace DocumentFormat.OpenXml.Packaging.Tests
             return stream;
         }
 
-        private static AltChunk CreateWordprocessingMLAltChunk(WordprocessingDocument wordDocument)
+        static AltChunk CreateWordprocessingMLAltChunk(WordprocessingDocument wordDocument)
         {
             var altChunkId = "BinaryAltChunkId-" + Guid.NewGuid();
             var chunk = wordDocument.MainDocumentPart.AddAlternativeFormatImportPart(
@@ -105,11 +101,11 @@ namespace DocumentFormat.OpenXml.Packaging.Tests
             return new AltChunk { Id = altChunkId };
         }
 
-        private static AltChunk CreateXhtmlAltChunk(WordprocessingDocument wordDocument) => CreateAltChunkWithXmlContent(wordDocument, AlternativeFormatImportPartType.Xhtml, XhtmlString);
+        static AltChunk CreateXhtmlAltChunk(WordprocessingDocument wordDocument) => CreateAltChunkWithXmlContent(wordDocument, AlternativeFormatImportPartType.Xhtml, XhtmlString);
 
-        private static AltChunk CreateXmlAltChunk(WordprocessingDocument wordDocument) => CreateAltChunkWithXmlContent(wordDocument, AlternativeFormatImportPartType.Xml, XmlString);
+        static AltChunk CreateXmlAltChunk(WordprocessingDocument wordDocument) => CreateAltChunkWithXmlContent(wordDocument, AlternativeFormatImportPartType.Xml, XmlString);
 
-        private static AltChunk CreateAltChunkWithXmlContent(
+        static AltChunk CreateAltChunkWithXmlContent(
             WordprocessingDocument wordDocument,
             PartTypeInfo partType,
             string xmlContent)
@@ -127,7 +123,7 @@ namespace DocumentFormat.OpenXml.Packaging.Tests
             return new AltChunk { Id = altChunkId };
         }
 
-        private static async Task AssertXmlContentEquals(OpenXmlPart part, string expected)
+        static async Task AssertXmlContentEquals(OpenXmlPart part, string expected)
         {
             using (var stream = part.GetStream(FileMode.Open))
             using (var reader = new StreamReader(stream))
@@ -136,7 +132,7 @@ namespace DocumentFormat.OpenXml.Packaging.Tests
             }
         }
 
-        private static async Task AssertBinaryContentEquals(OpenXmlPart part, byte[] expected)
+        static async Task AssertBinaryContentEquals(OpenXmlPart part, byte[] expected)
         {
             using (var stream = part.GetStream(FileMode.Open))
             {
@@ -211,7 +207,7 @@ namespace DocumentFormat.OpenXml.Packaging.Tests
             }
         }
 
-        private static MemoryStream CreatePresentationDocumentWithDataReference()
+        static MemoryStream CreatePresentationDocumentWithDataReference()
         {
             var stream = new MemoryStream();
 
@@ -367,7 +363,7 @@ namespace DocumentFormat.OpenXml.Packaging.Tests
             Assert.ThrowsExactly<ArgumentException>(() => OpenXmlPackage.IsEncryptedOfficeFile(unseekable));
         }
 
-        private class UnseekableStream : MemoryStream
+        class UnseekableStream : MemoryStream
         {
             public override bool CanSeek => false;
         }

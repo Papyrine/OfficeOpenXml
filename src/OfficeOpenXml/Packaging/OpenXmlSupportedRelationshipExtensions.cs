@@ -1,23 +1,19 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System;
-using DocumentFormat.OpenXml.Features;
+using OfficeOpenXml.Features;
 
-namespace DocumentFormat.OpenXml.Packaging;
+namespace OfficeOpenXml.Packaging;
 
 /// <summary>
 /// Defines extensions for part relationships
 /// </summary>
 public static class OpenXmlSupportedRelationshipExtensions
 {
-    private static TChild InitPart<TChild>(this OpenXmlPartContainer? parent, TChild childPart, PartTypeInfo partType, string? relId = null)
+    static TChild InitPart<TChild>(this OpenXmlPartContainer? parent, TChild childPart, PartTypeInfo partType, string? relId = null)
         where TChild : OpenXmlPart
     {
-        if (parent == null)
-        {
-            throw new ArgumentNullException(paramName: nameof(parent));
-        }
+        ArgumentNullException.ThrowIfNull(parent);
 
         var contentType = partType.ContentType;
 
@@ -33,13 +29,10 @@ public static class OpenXmlSupportedRelationshipExtensions
         return childPart;
     }
 
-    private static T DoInitPart<T>(OpenXmlPartContainer parent, T childPart, string contentType, string? id = null)
+    static T DoInitPart<T>(OpenXmlPartContainer parent, T childPart, string contentType, string? id = null)
         where T : OpenXmlPart
     {
-        if (parent == null)
-        {
-            throw new ArgumentNullException(nameof(parent));
-        }
+        ArgumentNullException.ThrowIfNull(parent);
 
         parent.InitPart(childPart, contentType, id);
 

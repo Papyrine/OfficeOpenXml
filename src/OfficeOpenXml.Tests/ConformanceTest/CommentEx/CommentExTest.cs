@@ -1,13 +1,12 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System.IO;
-using DocumentFormat.OpenXml.Packaging;
-using DocumentFormat.OpenXml.Tests.CommentExClass;
-using DocumentFormat.OpenXml.Validation;
-using static DocumentFormat.OpenXml.Tests.TestAssets;
+using OfficeOpenXml.Packaging;
+using OfficeOpenXml.Tests.CommentExClass;
+using OfficeOpenXml.Validation;
+using static OfficeOpenXml.Tests.TestAssets;
 
-namespace DocumentFormat.OpenXml.Tests.CommentEx
+namespace OfficeOpenXml.Tests.CommentEx
 {
     public class CommentExTest
     {

@@ -1,21 +1,16 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System;
-using System.Collections.Generic;
-using System.IO;
 using System.IO.Packaging;
-using System.Linq;
-using DocumentFormat.OpenXml.CustomProperties;
-using DocumentFormat.OpenXml.Packaging;
-using DocumentFormat.OpenXml.Validation;
-using static DocumentFormat.OpenXml.Tests.TestAssets;
-using A = DocumentFormat.OpenXml.Drawing;
-using DW = DocumentFormat.OpenXml.Drawing.Wordprocessing;
-using PIC = DocumentFormat.OpenXml.Drawing.Pictures;
-using W = DocumentFormat.OpenXml.Wordprocessing;
+using OfficeOpenXml.Packaging;
+using OfficeOpenXml.Validation;
+using static OfficeOpenXml.Tests.TestAssets;
+using A = OfficeOpenXml.Drawing;
+using DW = OfficeOpenXml.Drawing.Wordprocessing;
+using PIC = OfficeOpenXml.Drawing.Pictures;
+using W = OfficeOpenXml.Wordprocessing;
 
-namespace DocumentFormat.OpenXml.Tests
+namespace OfficeOpenXml.Tests
 {
     public class DocxTests01
     {
@@ -58,7 +53,7 @@ namespace DocumentFormat.OpenXml.Tests
             await ValidateRelationshipTypes(stream);
         }
 
-        private async Task ValidateRelationshipTypes(Stream stream)
+        async Task ValidateRelationshipTypes(Stream stream)
         {
             using (var package = Package.Open(stream))
             {
@@ -1027,7 +1022,7 @@ namespace DocumentFormat.OpenXml.Tests
             }
         }
 
-        private void AddImageToBody(WordprocessingDocument wordDoc, string relationshipId)
+        void AddImageToBody(WordprocessingDocument wordDoc, string relationshipId)
         {
             // Define the reference of the image.
             var element =

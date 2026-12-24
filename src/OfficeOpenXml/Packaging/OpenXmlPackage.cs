@@ -1,15 +1,10 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System;
-using System.Collections.Generic;
-using System.IO;
 using System.IO.Packaging;
-using System.Linq;
-using DocumentFormat.OpenXml;
-using DocumentFormat.OpenXml.Features;
+using OfficeOpenXml.Features;
 
-namespace DocumentFormat.OpenXml.Packaging
+namespace OfficeOpenXml.Packaging
 {
     /// <summary>
     /// Represents a base class for strong typed Open XML document classes.
@@ -18,8 +13,8 @@ namespace DocumentFormat.OpenXml.Packaging
     {
         internal static Uri Uri { get; } = new Uri("/", UriKind.Relative);
 
-        private bool _isDisposed;
-        private OpenSettings? _settings;
+        bool _isDisposed;
+        OpenSettings? _settings;
 
         /// <summary>
         /// Initializes a new instance of the OpenXmlPackage class.
@@ -82,7 +77,7 @@ namespace DocumentFormat.OpenXml.Packaging
         /// Gets a value indicating whether saving the package is supported by calling <see cref="Save"/>. Some platforms (such as .NET Core), have limited support for saving.
         /// If <c>false</c>, in order to save, the document and/or package needs to be fully closed and disposed and then reopened.
         /// </summary>
-        public bool CanSave => Features.GetRequired<IPackageFeature>().Capabilities.HasFlagFast(PackageCapabilities.Save);
+        public bool CanSave => Features.GetRequired<IPackageFeature>().Capabilities.HasFlag(PackageCapabilities.Save);
 
         /// <summary>
         /// Gets all the <see cref="DataPart"/> parts in the document package.
@@ -120,10 +115,7 @@ namespace DocumentFormat.OpenXml.Packaging
         {
             ThrowIfObjectDisposed();
 
-            if (part is null)
-            {
-                throw new ArgumentNullException(nameof(part));
-            }
+            ArgumentNullException.ThrowIfNull(part);
 
             if (Features.Get<IMainPartFeature>() is { } mainPart && part.RelationshipType == mainPart.RelationshipType && part.ContentType != mainPart.ContentType)
             {
@@ -155,10 +147,7 @@ namespace DocumentFormat.OpenXml.Packaging
         {
             ThrowIfObjectDisposed();
 
-            if (contentType is null)
-            {
-                throw new ArgumentNullException(nameof(contentType));
-            }
+            ArgumentNullException.ThrowIfNull(contentType);
 
             var mediaDataPart = new MediaDataPart(InternalOpenXmlPackage, contentType, extension: null);
 
@@ -179,15 +168,8 @@ namespace DocumentFormat.OpenXml.Packaging
         {
             ThrowIfObjectDisposed();
 
-            if (contentType is null)
-            {
-                throw new ArgumentNullException(nameof(contentType));
-            }
-
-            if (extension is null)
-            {
-                throw new ArgumentNullException(nameof(extension));
-            }
+            ArgumentNullException.ThrowIfNull(contentType);
+            ArgumentNullException.ThrowIfNull(extension);
 
             var mediaDataPart = new MediaDataPart(InternalOpenXmlPackage, contentType, extension);
 
@@ -222,10 +204,7 @@ namespace DocumentFormat.OpenXml.Packaging
         {
             ThrowIfObjectDisposed();
 
-            if (dataPart is null)
-            {
-                throw new ArgumentNullException(nameof(dataPart));
-            }
+            ArgumentNullException.ThrowIfNull(dataPart);
 
             if (dataPart.OpenXmlPackage != this)
             {
@@ -253,13 +232,8 @@ namespace DocumentFormat.OpenXml.Packaging
         /// <summary>
         /// Thrown if an object is disposed.
         /// </summary>
-        protected override void ThrowIfObjectDisposed()
-        {
-            if (_isDisposed)
-            {
-                throw new ObjectDisposedException(GetType().Name);
-            }
-        }
+        protected override void ThrowIfObjectDisposed() =>
+            ObjectDisposedException.ThrowIf(_isDisposed, this);
 
         /// <summary>
         /// Flushes the content, closes the document, and releases all resources. If the <see cref="OpenXmlPackage.AutoSave" /> property is <c>true</c>, the content will be saved before closing.
@@ -328,7 +302,7 @@ namespace DocumentFormat.OpenXml.Packaging
         /// </summary>
         public bool AutoSave => OpenSettings.AutoSave;
 
-        private void SavePartContents(bool save)
+        void SavePartContents(bool save)
         {
             if (Features.Get<IPackageFeature>() is { Package: { } package })
             {
@@ -357,7 +331,7 @@ namespace DocumentFormat.OpenXml.Packaging
         }
 
         // Check if the part content changed and save it if yes.
-        private static void TrySavePartContent(OpenXmlPart part)
+        static void TrySavePartContent(OpenXmlPart part)
         {
             // If StrictRelationshipFound is true, we need to update the part anyway.
             if (part.OpenXmlPackage.StrictRelationshipFound)
@@ -376,7 +350,7 @@ namespace DocumentFormat.OpenXml.Packaging
         }
 
         // Check if the content of a part is changed.
-        private static bool IsPartContentChanged(OpenXmlPart part)
+        static bool IsPartContentChanged(OpenXmlPart part)
         {
             // If the root element of the part is loaded,
             // consider the part changed and should be saved.
@@ -499,10 +473,7 @@ namespace DocumentFormat.OpenXml.Packaging
         {
             ThrowIfObjectDisposed();
 
-            if (reachableParts is null)
-            {
-                throw new ArgumentNullException(nameof(reachableParts));
-            }
+            ArgumentNullException.ThrowIfNull(reachableParts);
 
             foreach (var part in ChildrenRelationshipParts.Parts)
             {
@@ -520,12 +491,12 @@ namespace DocumentFormat.OpenXml.Packaging
 
         #region methods on DataPart
 
-        private static bool IsOrphanDataPart(DataPart dataPart) => !dataPart.GetDataPartReferenceRelationships().Any();
+        static bool IsOrphanDataPart(DataPart dataPart) => !dataPart.GetDataPartReferenceRelationships().Any();
 
         /// <summary>
         /// Deletes all DataParts that are not referenced by any media, audio, or video reference relationships.
         /// </summary>
-        private void DeleteUnusedDataPartOnClose()
+        void DeleteUnusedDataPartOnClose()
         {
             var dataParts = Features.GetRequired<IDataPartsFeature>();
 
@@ -617,10 +588,7 @@ namespace DocumentFormat.OpenXml.Packaging
         /// </remarks>
         public static bool IsEncryptedOfficeFile(Stream inputStream)
         {
-            if (inputStream is null)
-            {
-                throw new ArgumentNullException(nameof(inputStream));
-            }
+            ArgumentNullException.ThrowIfNull(inputStream);
 
             if (!inputStream.CanSeek)
             {
@@ -682,10 +650,7 @@ namespace DocumentFormat.OpenXml.Packaging
         /// </remarks>
         public static bool IsEncryptedOfficeFile(string filePath)
         {
-            if (filePath is null)
-            {
-                throw new ArgumentNullException(nameof(filePath));
-            }
+            ArgumentNullException.ThrowIfNull(filePath);
 
             using (var fileStream = File.Open(filePath, FileMode.Open, FileAccess.Read, FileShare.Read))
             {

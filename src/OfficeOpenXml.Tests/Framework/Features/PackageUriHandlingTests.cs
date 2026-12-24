@@ -3,17 +3,12 @@
 
 #nullable enable
 
-using System;
-using System.IO;
 using System.IO.Packaging;
-using System.Text;
-using DocumentFormat.OpenXml.Builder;
-using DocumentFormat.OpenXml.Features;
-using DocumentFormat.OpenXml.Packaging;
-using DocumentFormat.OpenXml.Packaging.Builder;
 using NSubstitute;
+using OfficeOpenXml.Features;
+using OfficeOpenXml.Packaging;
 
-namespace DocumentFormat.OpenXml.Framework.Tests.Features;
+namespace OfficeOpenXml.Framework.Tests.Features;
 
 public class PackageUriHandlingTests
 {
@@ -90,7 +85,7 @@ public class PackageUriHandlingTests
 
         var package = AddPackage(features, isReadOnly)
             .GetRequired<IPackageFeature>();
-        var expected = package.Capabilities.HasFlagFast(PackageCapabilities.MalformedUri);
+        var expected = package.Capabilities.HasFlag(PackageCapabilities.MalformedUri);
 
         // Act/Assert
         var part = package.Package.GetPart(Part1.Uri);
@@ -164,7 +159,7 @@ public class PackageUriHandlingTests
         await Assert.That(contents.Replace("\r\n", "\n")).IsEqualTo(expected.Replace("\r\n", "\n"));
     }
 
-    private string GetPartContents(Stream stream, Uri uri)
+    string GetPartContents(Stream stream, Uri uri)
     {
         stream.Position = 0;
 
@@ -175,25 +170,25 @@ public class PackageUriHandlingTests
         return reader.ReadToEnd();
     }
 
-    private static readonly PartInfo Part1 = new(new("/part1", UriKind.Relative), "type1/content");
-    private static readonly PartInfo Part2 = new(new("/part2", UriKind.Relative), "type2/content");
+    static readonly PartInfo Part1 = new(new("/part1", UriKind.Relative), "type1/content");
+    static readonly PartInfo Part2 = new(new("/part2", UriKind.Relative), "type2/content");
 
-    private static readonly RelationshipInfo Relationship1 = new("mailto:test@", TargetMode.External, "relationship1", "id1");
+    static readonly RelationshipInfo Relationship1 = new("mailto:test@", TargetMode.External, "relationship1", "id1");
 
-    private record PartInfo(Uri Uri, string ContentType);
+    record PartInfo(Uri Uri, string ContentType);
 
-    private record RelationshipInfo(string Target, TargetMode Mode, string Relationship, string Id)
+    record RelationshipInfo(string Target, TargetMode Mode, string Relationship, string Id)
     {
         public Uri TargetUri => new Uri(Target, UriKind.RelativeOrAbsolute);
     }
 
-    private static IFeatureCollection AddPackage(IFeatureCollection features, bool isReadOnly)
+    static IFeatureCollection AddPackage(IFeatureCollection features, bool isReadOnly)
     {
         var stream = new MemoryStream();
         return AddPackage(features, stream, isReadOnly);
     }
 
-    private static IFeatureCollection AddPackage(IFeatureCollection features, Stream stream, bool isReadOnly)
+    static IFeatureCollection AddPackage(IFeatureCollection features, Stream stream, bool isReadOnly)
     {
         CreateSimplePackage(stream);
         AddProblemRelationships(stream);
@@ -206,7 +201,7 @@ public class PackageUriHandlingTests
         return features.EnableSavePackage();
     }
 
-    private static void CreateSimplePackage(Stream stream)
+    static void CreateSimplePackage(Stream stream)
     {
         var package = Package.Open(stream, FileMode.CreateNew);
 
@@ -218,7 +213,7 @@ public class PackageUriHandlingTests
         stream.Position = 0;
     }
 
-    private static void AddProblemRelationships(Stream stream)
+    static void AddProblemRelationships(Stream stream)
     {
         using var package = Package.Open(stream, FileMode.Open);
         var part = package.CreatePart(PackUriHelper.GetRelationshipPartUri(Part1.Uri), "application/vnd.openxmlformats-package.relationships+xml");
@@ -232,16 +227,16 @@ public class PackageUriHandlingTests
         stream.Position = 0;
     }
 
-    private static string GetRelationshipContents(RelationshipInfo relationship) => $"""
+    static string GetRelationshipContents(RelationshipInfo relationship) => $"""
             <?xml version="1.0" encoding="utf-8"?>
             <Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
               <Relationship Type="{relationship.Relationship}" TargetMode="{relationship.Mode}" Target="{relationship.Target}" Id="{relationship.Id}" />
             </Relationships>
             """;
 
-    private sealed class DisposableFeature : IDisposableFeature, IDisposable
+    sealed class DisposableFeature : IDisposableFeature, IDisposable
     {
-        private Action? _dispose;
+        Action? _dispose;
 
         void IDisposable.Dispose() => _dispose?.Invoke();
 

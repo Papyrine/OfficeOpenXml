@@ -1,13 +1,8 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System;
-using System.Collections.Generic;
-using System.IO;
 using System.IO.Packaging;
-using DocumentFormat.OpenXml.Features;
-
-namespace DocumentFormat.OpenXml.Packaging.Builder;
+using OfficeOpenXml.Packaging;
 
 internal abstract class DelegatingPackageFeature : IPackage, IPackageFeature
 {

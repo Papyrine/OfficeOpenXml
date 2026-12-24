@@ -1,12 +1,7 @@
 // Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System;
-using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
-using DocumentFormat.OpenXml.Framework;
-
-namespace DocumentFormat.OpenXml.Features;
 
 /// <summary>
 /// Feature to describe the schema elements that have been used.

@@ -1,0 +1,20 @@
+﻿Office2007: <p:fltVal val="-3.4028235E+38" />
+  Valid
+Office2007: <p:fltVal val="10000.001" />
+  Valid
+Office2007: <p:fltVal val="102300" />
+  Valid
+Office2007: <p:fltVal val="3.4028235E+38" />
+  Valid
+Office2007: <p:fltVal val="1E-45" />
+  Valid
+Office2007: <p:fltVal val="-INF" />
+  Valid
+Office2007: <p:fltVal val="INF" />
+  Valid
+Office2007: <p:fltVal val="NaN" />
+  Valid
+Office2007: <p:fltVal val="abc" />
+  Schema Sch_AttributeValueDataTypeDetailed
+    The attribute 'val' has invalid value 'abc'. The string 'abc' is not a valid 'Single' value.
+    Node: /p:fltVal[1]

@@ -1,33 +1,30 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System;
-using System.Collections;
-using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.IO.Packaging;
-using DocumentFormat.OpenXml.Features;
-
-namespace DocumentFormat.OpenXml.Packaging;
+using OfficeOpenXml;
+using OfficeOpenXml.Features;
+using OfficeOpenXml.Packaging;
 
 internal sealed class PartRelationshipsFeature :
     IPartRelationshipsFeature,
     IReferenceRelationshipsFeature
 {
-    private readonly OpenXmlPartContainer _owner;
+    readonly OpenXmlPartContainer _owner;
 
-    private Dictionary<string, OpenXmlPart>? _parts;
-    private Dictionary<string, ReferenceRelationship>? _referenceRelationships;
+    Dictionary<string, OpenXmlPart>? _parts;
+    Dictionary<string, ReferenceRelationship>? _referenceRelationships;
 
     public PartRelationshipsFeature(OpenXmlPartContainer owner) => _owner = owner;
 
-    private IPartEventsFeature? Events => _owner.Features.Get<IPartEventsFeature>();
+    IPartEventsFeature? Events => _owner.Features.Get<IPartEventsFeature>();
 
     IEnumerable<OpenXmlPart> IPartRelationshipsFeature.Parts => RelationshipMap.Values;
 
-    private IDataPartsFeature LoadedDataParts => _owner.Features.GetRequired<IDataPartsFeature>();
+    IDataPartsFeature LoadedDataParts => _owner.Features.GetRequired<IDataPartsFeature>();
 
-    private IPartsFeature LoadedParts => _owner.Features.GetRequired<IPartsFeature>();
+    IPartsFeature LoadedParts => _owner.Features.GetRequired<IPartsFeature>();
 
     void IPartRelationshipsFeature.Add(OpenXmlPart part, string? id)
     {
@@ -51,7 +48,7 @@ internal sealed class PartRelationshipsFeature :
         Events?.OnChange(part, EventType.Created);
     }
 
-    private void Add(Dictionary<string, OpenXmlPart> parts, string uri, OpenXmlPart part)
+    void Add(Dictionary<string, OpenXmlPart> parts, string uri, OpenXmlPart part)
     {
         Events?.OnChange(part, EventType.Creating);
 
@@ -64,23 +61,13 @@ internal sealed class PartRelationshipsFeature :
     {
         if (Events is IPartEventsFeature events)
         {
-            // On .NET 5.0 and later, we can remove keys while enumerating. Before that, it would throw at runtime.
-#if NET
-            foreach (var kv in RelationshipMap)
+            // A copy, because .NET Framework can't remove items while enumerating
+            foreach (var (id, part) in RelationshipMap.ToList())
             {
-                events.OnChange(kv.Value, EventType.Removing);
-                RelationshipMap.Remove(kv.Key);
-                events.OnChange(kv.Value, EventType.Removed);
+                events.OnChange(part, EventType.Removing);
+                RelationshipMap.Remove(id);
+                events.OnChange(part, EventType.Removed);
             }
-#else
-            var parts = RelationshipMap;
-
-            foreach (var kv in parts)
-            {
-                events.OnChange(kv.Value, EventType.Removing);
-                events.OnChange(kv.Value, EventType.Removed);
-            }
-#endif
         }
 
         RelationshipMap.Clear();
@@ -95,7 +82,7 @@ internal sealed class PartRelationshipsFeature :
     bool IPartRelationshipsFeature.TryGetPart(string id, [MaybeNullWhen(false)] out OpenXmlPart part)
         => RelationshipMap.TryGetValue(id, out part);
 
-    private Dictionary<string, OpenXmlPart> RelationshipMap
+    Dictionary<string, OpenXmlPart> RelationshipMap
     {
         get
         {
@@ -212,10 +199,10 @@ internal sealed class PartRelationshipsFeature :
         }
     }
 
-    private OpenXmlPart CreateOpenXmlPart(string relationshipType)
+    OpenXmlPart CreateOpenXmlPart(string relationshipType)
         => _owner.Features.GetRequired<IPartFactoryFeature>().Create(relationshipType) ?? new ExtendedPart(relationshipType);
 
-    private Dictionary<string, ReferenceRelationship> ReferenceRelationships
+    Dictionary<string, ReferenceRelationship> ReferenceRelationships
     {
         get
         {
@@ -263,7 +250,7 @@ internal sealed class PartRelationshipsFeature :
         return external;
     }
 
-    private IPackageRelationship CreateRelationship(string relationshipType, Uri externalUri, TargetMode mode, string? id)
+    IPackageRelationship CreateRelationship(string relationshipType, Uri externalUri, TargetMode mode, string? id)
     {
         if (_owner is OpenXmlPart part)
         {
@@ -279,7 +266,7 @@ internal sealed class PartRelationshipsFeature :
         }
     }
 
-    private bool DeleteRelationship(string id)
+    bool DeleteRelationship(string id)
     {
         if (ReferenceRelationships.TryGetValue(id, out var existing))
         {

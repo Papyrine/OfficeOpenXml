@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 A fork of [dotnet/Open-XML-SDK](https://github.com/dotnet/Open-XML-SDK) (the `upstream` remote): strongly-typed .NET classes for reading, writing and validating Word, Excel and PowerPoint files.
 
-It ships as one package and assembly, `OfficeOpenXml`, built from `src/OfficeOpenXml`. The projects and folders use that name too, but the code is still in the `DocumentFormat.OpenXml` namespaces. `Directory.Build.props` sets `RootNamespace` to match.
+It ships as one package and assembly, `OfficeOpenXml`, built from `src/OfficeOpenXml`. The namespaces start with `OfficeOpenXml` too, where upstream's start with `DocumentFormat.OpenXml`.
 
 ## Differences from upstream
 
@@ -36,7 +36,9 @@ dotnet run --project src/OfficeOpenXml.Benchmarks -c Release -f net10.0 -- --fil
 - Tests are TUnit on Microsoft.Testing.Platform, so narrow with `--treenode-filter "/assembly/namespace/class/method"`, not VSTest's `--filter`.
 - TUnit assertions only run when awaited. In callbacks that can't be async, such as event handlers, use `SyncAssert`.
 - TUnit runs all tests in parallel. Mark tests that change shared state with `[NotInParallel]`.
-- `src/OfficeOpenXml.Generator.Tests` covers both generator projects. It runs the generator on the small made-up schema in `SampleData.cs` and compares the output with `*.verified.*` files using [Verify](https://github.com/VerifyTests/Verify). When a change to the output is intended, review the `*.received.*` files and rename them over the verified ones. The `.DotNet10_0` part of the received name is dropped, because both frameworks share one verified file.
+- Snapshot tests use [Verify](https://github.com/VerifyTests/Verify). When a change to the output is intended, review the `*.received.*` files and rename them over the `*.verified.*` ones. Both frameworks normally share one verified file, so drop the `.DotNet10_0` or `.Net4_7` part of the received name.
+- For tests that validate something in several steps, record the results with `ValidationLog` and verify them once at the end.
+- `src/OfficeOpenXml.Generator.Tests` covers both generator projects. It runs the generator on the small made-up schema in `SampleData.cs`.
 - Building needs the .NET 11 SDK, because the MarkdownSnippets build task only runs on it.
 - The solution has to stay in `src`: ProjectDefaults writes `.editorconfig` to the folder above the solution.
 - Tests run on net10.0, plus net472 on Windows. Packages that .NET already includes must only be referenced for net472, or restore fails on Ubuntu (NU1510) but not on Windows. To check locally, restore a separate copy with `-p:TestTargetFrameworks=net10.0 -p:Configuration=Release`.
@@ -55,9 +57,9 @@ dotnet run --project src/OfficeOpenXml.Benchmarks -c Release -f net10.0 -- --fil
 
 The element and part classes come from a Roslyn source generator, not from files in `src`:
 
-1. `data/` holds JSON describing the schemas, parts, namespaces and schematron rules. Its readme says it is produced by a separate Microsoft back end and shouldn't be edited by hand.
+1. `data/` holds JSON describing the schemas, parts, namespaces and schematron rules. Its readme says it is produced by a separate Microsoft back end and shouldn't be edited by hand. It is kept the same as upstream's, so it uses their namespaces. `OpenXmlGeneratorDataSource.Deserialize` renames them as it reads.
 2. `gen/OfficeOpenXml.Generator` is the source generator. The models and code writers it uses are in `gen/OfficeOpenXml.Generator.Models`.
-3. `DocumentFormat_OpenXml_Generator_*` properties in the csproj pick what to generate.
+3. `OfficeOpenXml_Generator_*` properties in the csproj pick what to generate.
 4. `generated/` is a copy of the output, written when `src/OfficeOpenXml` builds. It is not compiled, but it is committed so changes can be reviewed.
 
 Never edit `generated/`. After changing `gen/` or `data/`, build and commit the updated files: CI deletes them, rebuilds and fails if anything differs. To add members to a generated class, write a partial class under `src/OfficeOpenXml/Schema` or `Packaging` (`TableRow.cs` is a small example).
@@ -72,7 +74,7 @@ Upstream's projects are named `DocumentFormat.OpenXml*`, with separate ones for 
 
 Their tests, and `Packaging.Tests`, are in the `Framework`, `Features`, `Linq` and `Packaging` folders of `src/OfficeOpenXml.Tests`. Those files need `#nullable enable` at the top, because that project has it off.
 
-When merging from upstream, check that new files in the old folders end up in the new ones.
+When merging from upstream, check that new files in the old folders end up in the new ones, and change `DocumentFormat.OpenXml` to `OfficeOpenXml` in the new code. Leave `data/` as it is.
 
 ### Element metadata
 
@@ -91,16 +93,17 @@ Opening a document runs a middleware-style pipeline of `Use(...)` steps that set
 ## Constraints
 
 - The library targets net472 and net10.0, set in the root `Directory.Build.props`. For code that differs between them, use `#if NET` or `#if NETFRAMEWORK`.
-- Polyfills are in `src/common`. The generator uses some of them too, and it has to stay on netstandard2.0 because the compiler loads it.
+- [Polyfill](https://github.com/SimonCropp/Polyfill) supplies newer .NET APIs on net472 and in the generator, which has to stay on netstandard2.0 because the compiler loads it. The package has no dependencies on net472, so APIs that need `System.Memory` are only there on .NET. `HashCode` and `ObsoleteAttribute` have their own copies in `src/OfficeOpenXml`, because Polyfill doesn't have them.
+- Internal types aren't in a namespace. The exception is the `ObsoleteAttribute` copy, which compilers find by its full name.
 - This will ship as a new package starting at 1.0.0, so nothing checks it for breaking changes against upstream's packages. Once 1.0.0 is published, set `PackageValidationBaselineVersion` in `src/OfficeOpenXml/OfficeOpenXml.csproj`.
-- CI gets the version from `next-version` in `GitVersion.yml`. Don't push upstream's tags to `origin`: GitVersion would pick up `v3.5.1` instead.
-- Schema changes also affect the expected data in `ElementChildren.json`, `Particles.json` and `PartConstraintData.json` under `src/OfficeOpenXml.Tests`.
+- The version is set in `Directory.Build.props`.
+- Schema changes also change the `*.verified.json` files in `src/OfficeOpenXml.Tests`, which list the children, particles and part constraints of the whole schema.
 - Experimental APIs are marked with `OOXML000x` diagnostics ([docs/Diagnostics.md](docs/Diagnostics.md)).
 
 ## CI
 
-- Upstream's signing, NuGet release, code coverage and agentic workflows are removed, and Dependabot is paused in `.github/dependabot.yml`.
-- Build tests Release on Windows (net472 and net10.0) and Ubuntu (net10.0), plus one Debug job on Windows because the library's assertions only run in Debug. The Ubuntu job also checks `generated/`.
+- Upstream's signing, NuGet release, code coverage, CodeQL and agentic workflows are removed, and Dependabot is paused in `.github/dependabot.yml`.
+- Build tests Release on Windows (net472 and net10.0) and Ubuntu (net10.0), plus one Debug job on Windows because the library's assertions only run in Debug. The Ubuntu job also checks `generated/`, and the Windows Release job uploads the package. TUnit writes the test results to the summary of each run, and snapshots that don't match are uploaded.
 - Benchmarks only run when started by hand: `gh workflow run benchmarks.yml`.
 - Pushes that only touch `docs/` or markdown files only start `on-push-do-docs.yml`, which commits any snippet changes to the branch.
 - The AOT workflow sets `SamplesPublishAot`, not `PublishAot`, because the netstandard2.0 generator projects can't be AOT compiled.

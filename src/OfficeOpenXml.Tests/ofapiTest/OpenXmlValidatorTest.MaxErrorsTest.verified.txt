@@ -1,0 +1,120 @@
+﻿Office2007: WordprocessingDocument
+  Schema Sch_UnexpectedElementContentExpectingComplex
+    The element has unexpected child element 'http://schemas.openxmlformats.org/wordprocessingml/2006/main:rPr'.
+    Node: /word/document.xml/w:document[1]/w:body[1]/w:p[1]/w:r[1]
+    Related: /w:document[1]/w:body[1]/w:p[1]/w:r[1]/w:rPr[2]
+  Schema Sch_InvalidElementContentExpectingComplex
+    The element has invalid child element 'http://schemas.openxmlformats.org/wordprocessingml/2006/main:pPr'. List of possible elements expected: <http://schemas.openxmlformats.org/wordprocessingml/2006/main:pStyle>.
+    Node: /word/document.xml/w:document[1]/w:body[1]/w:p[1]/w:pPr[1]
+    Related: /w:document[1]/w:body[1]/w:p[1]/w:pPr[1]/w:pPr[1]
+  Semantic Sem_MissingReferenceElement
+    Element 'w:comment' referenced by 'commentReference@http://schemas.openxmlformats.org/wordprocessingml/2006/main:id' does not exist in part '/word/comments.xml'. The reference value is '1'.
+    Node: /word/document.xml/w:document[1]/w:body[1]/w:p[2]/w:r[3]/w:commentReference[1]
+    Related: /word/comments.xml
+  Semantic Sem_MissingReferenceElement
+    Element 'w:comment' referenced by 'commentRangeEnd@http://schemas.openxmlformats.org/wordprocessingml/2006/main:id' does not exist in part '/word/comments.xml'. The reference value is '1'.
+    Node: /word/document.xml/w:document[1]/w:body[1]/w:p[2]/w:commentRangeEnd[1]
+    Related: /word/comments.xml
+  Semantic Sem_MissingReferenceElement
+    Element 'w:comment' referenced by 'commentRangeStart@http://schemas.openxmlformats.org/wordprocessingml/2006/main:id' does not exist in part '/word/comments.xml'. The reference value is '1'.
+    Node: /word/document.xml/w:document[1]/w:body[1]/w:p[2]/w:commentRangeStart[1]
+    Related: /word/comments.xml
+Office2007: /word/document.xml
+  Schema Sch_UnexpectedElementContentExpectingComplex
+    The element has unexpected child element 'http://schemas.openxmlformats.org/wordprocessingml/2006/main:rPr'.
+    Node: /word/document.xml/w:document[1]/w:body[1]/w:p[1]/w:r[1]
+    Related: /w:document[1]/w:body[1]/w:p[1]/w:r[1]/w:rPr[2]
+  Schema Sch_InvalidElementContentExpectingComplex
+    The element has invalid child element 'http://schemas.openxmlformats.org/wordprocessingml/2006/main:pPr'. List of possible elements expected: <http://schemas.openxmlformats.org/wordprocessingml/2006/main:pStyle>.
+    Node: /word/document.xml/w:document[1]/w:body[1]/w:p[1]/w:pPr[1]
+    Related: /w:document[1]/w:body[1]/w:p[1]/w:pPr[1]/w:pPr[1]
+Office2007: <w:document><w:body><w:p w:rsidR="00FE1317" w:rsidRDefault="004A2391"><w:pPr><w:pPr /><w:rPr><w:rFonts w:hint="eastAsia" /></w:rPr></w:pPr><w:proofErr w:type="gramStart" /><w:r><w:rPr /><w:rPr><w:rFonts w:hint="eastAsia" /></w:rPr><w:t>A test file</w:t></w:r><w:proofErr w:type="gramEnd" /><w:r><w:rPr><w:rFonts w:hint="eastAsia" /></w:rPr><w:t xml:space="preserve"> with </w:t></w:r><w:r w:rsidR="0066452D"><w:t>several</w:t></w:r><w:r><w:rPr><w:rFonts w:hint="eastAsia" /></w:rPr><w:t xml:space="preserve"> </w:t></w:r><w:commentRangeStart w:id="0" /><w:r><w:rPr><w:rFonts w:hint="eastAsia" /></w:rPr><w:t xml:space="preserve">validation </w:t></w:r><w:commentRangeEnd w:id="0" /><w:r w:rsidR="0066452D"><w:rPr><w:rStyle w:val="CommentReference" /></w:rPr><w:commentReference w:id="0" /></w:r><w:r><w:rPr><w:rFonts w:hint="eastAsia" /></w:rPr><w:t>errors.</w:t></w:r></w:p><w:p w:rsidR="004A2391" w:rsidRDefault="0066452D"><w:pPr><w:rPr><w:rFonts w:hint="eastAsia" /></w:rPr></w:pPr><w:proofErr w:type="gramStart" /><w:r><w:rPr><w:rFonts w:hint="eastAsia" /></w:rPr><w:t xml:space="preserve">Second </w:t></w:r><w:commentRangeStart w:id="1" /><w:r><w:rPr><w:rFonts w:hint="eastAsia" /></w:rPr><w:t>paragraph</w:t></w:r><w:commentRangeEnd w:id="1" /><w:r><w:rPr><w:rStyle w:val="CommentReference" /></w:rPr><w:commentReference w:id="1" /></w:r><w:r><w:rPr><w:rFonts w:hint="eastAsia" /></w:rPr><w:t>.</w:t></w:r><w:proofErr w:type="gramEnd" /></w:p><w:p w:rsidR="0066452D" w:rsidRDefault="0066452D" /><w:sectPr w:rsidR="0066452D" w:rsidSect="00FE1317"><w:pgSz w:w="11906" w:h="16838" /><w:pgMar w:top="1440" w:right="1800" w:bottom="1440" w:left="1800" w:header="851" w:footer="992" w:gutter="0" /><w:cols w:space="425" /><w:docGrid w:type="lines" w:linePitch="312" /></w:sectPr></w:body></w:document>
+  Schema Sch_UnexpectedElementContentExpectingComplex
+    The element has unexpected child element 'http://schemas.openxmlformats.org/wordprocessingml/2006/main:rPr'.
+    Node: /word/document.xml/w:document[1]/w:body[1]/w:p[1]/w:r[1]
+    Related: /w:document[1]/w:body[1]/w:p[1]/w:r[1]/w:rPr[2]
+  Schema Sch_InvalidElementContentExpectingComplex
+    The element has invalid child element 'http://schemas.openxmlformats.org/wordprocessingml/2006/main:pPr'. List of possible elements expected: <http://schemas.openxmlformats.org/wordprocessingml/2006/main:pStyle>.
+    Node: /word/document.xml/w:document[1]/w:body[1]/w:p[1]/w:pPr[1]
+    Related: /w:document[1]/w:body[1]/w:p[1]/w:pPr[1]/w:pPr[1]
+Office2007: WordprocessingDocument
+  Schema Sch_UnexpectedElementContentExpectingComplex
+    The element has unexpected child element 'http://schemas.openxmlformats.org/wordprocessingml/2006/main:rPr'.
+    Node: /word/document.xml/w:document[1]/w:body[1]/w:p[1]/w:r[1]
+    Related: /w:document[1]/w:body[1]/w:p[1]/w:r[1]/w:rPr[2]
+  Schema Sch_InvalidElementContentExpectingComplex
+    The element has invalid child element 'http://schemas.openxmlformats.org/wordprocessingml/2006/main:pPr'. List of possible elements expected: <http://schemas.openxmlformats.org/wordprocessingml/2006/main:pStyle>.
+    Node: /word/document.xml/w:document[1]/w:body[1]/w:p[1]/w:pPr[1]
+    Related: /w:document[1]/w:body[1]/w:p[1]/w:pPr[1]/w:pPr[1]
+  Semantic Sem_MissingReferenceElement
+    Element 'w:comment' referenced by 'commentReference@http://schemas.openxmlformats.org/wordprocessingml/2006/main:id' does not exist in part '/word/comments.xml'. The reference value is '1'.
+    Node: /word/document.xml/w:document[1]/w:body[1]/w:p[2]/w:r[3]/w:commentReference[1]
+    Related: /word/comments.xml
+  Semantic Sem_MissingReferenceElement
+    Element 'w:comment' referenced by 'commentRangeEnd@http://schemas.openxmlformats.org/wordprocessingml/2006/main:id' does not exist in part '/word/comments.xml'. The reference value is '1'.
+    Node: /word/document.xml/w:document[1]/w:body[1]/w:p[2]/w:commentRangeEnd[1]
+    Related: /word/comments.xml
+Office2007: /word/document.xml
+  Schema Sch_UnexpectedElementContentExpectingComplex
+    The element has unexpected child element 'http://schemas.openxmlformats.org/wordprocessingml/2006/main:rPr'.
+    Node: /word/document.xml/w:document[1]/w:body[1]/w:p[1]/w:r[1]
+    Related: /w:document[1]/w:body[1]/w:p[1]/w:r[1]/w:rPr[2]
+  Schema Sch_InvalidElementContentExpectingComplex
+    The element has invalid child element 'http://schemas.openxmlformats.org/wordprocessingml/2006/main:pPr'. List of possible elements expected: <http://schemas.openxmlformats.org/wordprocessingml/2006/main:pStyle>.
+    Node: /word/document.xml/w:document[1]/w:body[1]/w:p[1]/w:pPr[1]
+    Related: /w:document[1]/w:body[1]/w:p[1]/w:pPr[1]/w:pPr[1]
+Office2007: <w:document><w:body><w:p w:rsidR="00FE1317" w:rsidRDefault="004A2391"><w:pPr><w:pPr /><w:rPr><w:rFonts w:hint="eastAsia" /></w:rPr></w:pPr><w:proofErr w:type="gramStart" /><w:r><w:rPr /><w:rPr><w:rFonts w:hint="eastAsia" /></w:rPr><w:t>A test file</w:t></w:r><w:proofErr w:type="gramEnd" /><w:r><w:rPr><w:rFonts w:hint="eastAsia" /></w:rPr><w:t xml:space="preserve"> with </w:t></w:r><w:r w:rsidR="0066452D"><w:t>several</w:t></w:r><w:r><w:rPr><w:rFonts w:hint="eastAsia" /></w:rPr><w:t xml:space="preserve"> </w:t></w:r><w:commentRangeStart w:id="0" /><w:r><w:rPr><w:rFonts w:hint="eastAsia" /></w:rPr><w:t xml:space="preserve">validation </w:t></w:r><w:commentRangeEnd w:id="0" /><w:r w:rsidR="0066452D"><w:rPr><w:rStyle w:val="CommentReference" /></w:rPr><w:commentReference w:id="0" /></w:r><w:r><w:rPr><w:rFonts w:hint="eastAsia" /></w:rPr><w:t>errors.</w:t></w:r></w:p><w:p w:rsidR="004A2391" w:rsidRDefault="0066452D"><w:pPr><w:rPr><w:rFonts w:hint="eastAsia" /></w:rPr></w:pPr><w:proofErr w:type="gramStart" /><w:r><w:rPr><w:rFonts w:hint="eastAsia" /></w:rPr><w:t xml:space="preserve">Second </w:t></w:r><w:commentRangeStart w:id="1" /><w:r><w:rPr><w:rFonts w:hint="eastAsia" /></w:rPr><w:t>paragraph</w:t></w:r><w:commentRangeEnd w:id="1" /><w:r><w:rPr><w:rStyle w:val="CommentReference" /></w:rPr><w:commentReference w:id="1" /></w:r><w:r><w:rPr><w:rFonts w:hint="eastAsia" /></w:rPr><w:t>.</w:t></w:r><w:proofErr w:type="gramEnd" /></w:p><w:p w:rsidR="0066452D" w:rsidRDefault="0066452D" /><w:sectPr w:rsidR="0066452D" w:rsidSect="00FE1317"><w:pgSz w:w="11906" w:h="16838" /><w:pgMar w:top="1440" w:right="1800" w:bottom="1440" w:left="1800" w:header="851" w:footer="992" w:gutter="0" /><w:cols w:space="425" /><w:docGrid w:type="lines" w:linePitch="312" /></w:sectPr></w:body></w:document>
+  Schema Sch_UnexpectedElementContentExpectingComplex
+    The element has unexpected child element 'http://schemas.openxmlformats.org/wordprocessingml/2006/main:rPr'.
+    Node: /word/document.xml/w:document[1]/w:body[1]/w:p[1]/w:r[1]
+    Related: /w:document[1]/w:body[1]/w:p[1]/w:r[1]/w:rPr[2]
+  Schema Sch_InvalidElementContentExpectingComplex
+    The element has invalid child element 'http://schemas.openxmlformats.org/wordprocessingml/2006/main:pPr'. List of possible elements expected: <http://schemas.openxmlformats.org/wordprocessingml/2006/main:pStyle>.
+    Node: /word/document.xml/w:document[1]/w:body[1]/w:p[1]/w:pPr[1]
+    Related: /w:document[1]/w:body[1]/w:p[1]/w:pPr[1]/w:pPr[1]
+Office2007: WordprocessingDocument
+  Schema Sch_UnexpectedElementContentExpectingComplex
+    The element has unexpected child element 'http://schemas.openxmlformats.org/wordprocessingml/2006/main:rPr'.
+    Node: /word/document.xml/w:document[1]/w:body[1]/w:p[1]/w:r[1]
+    Related: /w:document[1]/w:body[1]/w:p[1]/w:r[1]/w:rPr[2]
+  Schema Sch_InvalidElementContentExpectingComplex
+    The element has invalid child element 'http://schemas.openxmlformats.org/wordprocessingml/2006/main:pPr'. List of possible elements expected: <http://schemas.openxmlformats.org/wordprocessingml/2006/main:pStyle>.
+    Node: /word/document.xml/w:document[1]/w:body[1]/w:p[1]/w:pPr[1]
+    Related: /w:document[1]/w:body[1]/w:p[1]/w:pPr[1]/w:pPr[1]
+  Semantic Sem_MissingReferenceElement
+    Element 'w:comment' referenced by 'commentReference@http://schemas.openxmlformats.org/wordprocessingml/2006/main:id' does not exist in part '/word/comments.xml'. The reference value is '1'.
+    Node: /word/document.xml/w:document[1]/w:body[1]/w:p[2]/w:r[3]/w:commentReference[1]
+    Related: /word/comments.xml
+Office2007: /word/document.xml
+  Schema Sch_UnexpectedElementContentExpectingComplex
+    The element has unexpected child element 'http://schemas.openxmlformats.org/wordprocessingml/2006/main:rPr'.
+    Node: /word/document.xml/w:document[1]/w:body[1]/w:p[1]/w:r[1]
+    Related: /w:document[1]/w:body[1]/w:p[1]/w:r[1]/w:rPr[2]
+  Schema Sch_InvalidElementContentExpectingComplex
+    The element has invalid child element 'http://schemas.openxmlformats.org/wordprocessingml/2006/main:pPr'. List of possible elements expected: <http://schemas.openxmlformats.org/wordprocessingml/2006/main:pStyle>.
+    Node: /word/document.xml/w:document[1]/w:body[1]/w:p[1]/w:pPr[1]
+    Related: /w:document[1]/w:body[1]/w:p[1]/w:pPr[1]/w:pPr[1]
+Office2007: <w:document><w:body><w:p w:rsidR="00FE1317" w:rsidRDefault="004A2391"><w:pPr><w:pPr /><w:rPr><w:rFonts w:hint="eastAsia" /></w:rPr></w:pPr><w:proofErr w:type="gramStart" /><w:r><w:rPr /><w:rPr><w:rFonts w:hint="eastAsia" /></w:rPr><w:t>A test file</w:t></w:r><w:proofErr w:type="gramEnd" /><w:r><w:rPr><w:rFonts w:hint="eastAsia" /></w:rPr><w:t xml:space="preserve"> with </w:t></w:r><w:r w:rsidR="0066452D"><w:t>several</w:t></w:r><w:r><w:rPr><w:rFonts w:hint="eastAsia" /></w:rPr><w:t xml:space="preserve"> </w:t></w:r><w:commentRangeStart w:id="0" /><w:r><w:rPr><w:rFonts w:hint="eastAsia" /></w:rPr><w:t xml:space="preserve">validation </w:t></w:r><w:commentRangeEnd w:id="0" /><w:r w:rsidR="0066452D"><w:rPr><w:rStyle w:val="CommentReference" /></w:rPr><w:commentReference w:id="0" /></w:r><w:r><w:rPr><w:rFonts w:hint="eastAsia" /></w:rPr><w:t>errors.</w:t></w:r></w:p><w:p w:rsidR="004A2391" w:rsidRDefault="0066452D"><w:pPr><w:rPr><w:rFonts w:hint="eastAsia" /></w:rPr></w:pPr><w:proofErr w:type="gramStart" /><w:r><w:rPr><w:rFonts w:hint="eastAsia" /></w:rPr><w:t xml:space="preserve">Second </w:t></w:r><w:commentRangeStart w:id="1" /><w:r><w:rPr><w:rFonts w:hint="eastAsia" /></w:rPr><w:t>paragraph</w:t></w:r><w:commentRangeEnd w:id="1" /><w:r><w:rPr><w:rStyle w:val="CommentReference" /></w:rPr><w:commentReference w:id="1" /></w:r><w:r><w:rPr><w:rFonts w:hint="eastAsia" /></w:rPr><w:t>.</w:t></w:r><w:proofErr w:type="gramEnd" /></w:p><w:p w:rsidR="0066452D" w:rsidRDefault="0066452D" /><w:sectPr w:rsidR="0066452D" w:rsidSect="00FE1317"><w:pgSz w:w="11906" w:h="16838" /><w:pgMar w:top="1440" w:right="1800" w:bottom="1440" w:left="1800" w:header="851" w:footer="992" w:gutter="0" /><w:cols w:space="425" /><w:docGrid w:type="lines" w:linePitch="312" /></w:sectPr></w:body></w:document>
+  Schema Sch_UnexpectedElementContentExpectingComplex
+    The element has unexpected child element 'http://schemas.openxmlformats.org/wordprocessingml/2006/main:rPr'.
+    Node: /word/document.xml/w:document[1]/w:body[1]/w:p[1]/w:r[1]
+    Related: /w:document[1]/w:body[1]/w:p[1]/w:r[1]/w:rPr[2]
+  Schema Sch_InvalidElementContentExpectingComplex
+    The element has invalid child element 'http://schemas.openxmlformats.org/wordprocessingml/2006/main:pPr'. List of possible elements expected: <http://schemas.openxmlformats.org/wordprocessingml/2006/main:pStyle>.
+    Node: /word/document.xml/w:document[1]/w:body[1]/w:p[1]/w:pPr[1]
+    Related: /w:document[1]/w:body[1]/w:p[1]/w:pPr[1]/w:pPr[1]
+Office2007: WordprocessingDocument
+  Schema Sch_UnexpectedElementContentExpectingComplex
+    The element has unexpected child element 'http://schemas.openxmlformats.org/wordprocessingml/2006/main:rPr'.
+    Node: /word/document.xml/w:document[1]/w:body[1]/w:p[1]/w:r[1]
+    Related: /w:document[1]/w:body[1]/w:p[1]/w:r[1]/w:rPr[2]
+Office2007: /word/document.xml
+  Schema Sch_UnexpectedElementContentExpectingComplex
+    The element has unexpected child element 'http://schemas.openxmlformats.org/wordprocessingml/2006/main:rPr'.
+    Node: /word/document.xml/w:document[1]/w:body[1]/w:p[1]/w:r[1]
+    Related: /w:document[1]/w:body[1]/w:p[1]/w:r[1]/w:rPr[2]
+Office2007: <w:document><w:body><w:p w:rsidR="00FE1317" w:rsidRDefault="004A2391"><w:pPr><w:pPr /><w:rPr><w:rFonts w:hint="eastAsia" /></w:rPr></w:pPr><w:proofErr w:type="gramStart" /><w:r><w:rPr /><w:rPr><w:rFonts w:hint="eastAsia" /></w:rPr><w:t>A test file</w:t></w:r><w:proofErr w:type="gramEnd" /><w:r><w:rPr><w:rFonts w:hint="eastAsia" /></w:rPr><w:t xml:space="preserve"> with </w:t></w:r><w:r w:rsidR="0066452D"><w:t>several</w:t></w:r><w:r><w:rPr><w:rFonts w:hint="eastAsia" /></w:rPr><w:t xml:space="preserve"> </w:t></w:r><w:commentRangeStart w:id="0" /><w:r><w:rPr><w:rFonts w:hint="eastAsia" /></w:rPr><w:t xml:space="preserve">validation </w:t></w:r><w:commentRangeEnd w:id="0" /><w:r w:rsidR="0066452D"><w:rPr><w:rStyle w:val="CommentReference" /></w:rPr><w:commentReference w:id="0" /></w:r><w:r><w:rPr><w:rFonts w:hint="eastAsia" /></w:rPr><w:t>errors.</w:t></w:r></w:p><w:p w:rsidR="004A2391" w:rsidRDefault="0066452D"><w:pPr><w:rPr><w:rFonts w:hint="eastAsia" /></w:rPr></w:pPr><w:proofErr w:type="gramStart" /><w:r><w:rPr><w:rFonts w:hint="eastAsia" /></w:rPr><w:t xml:space="preserve">Second </w:t></w:r><w:commentRangeStart w:id="1" /><w:r><w:rPr><w:rFonts w:hint="eastAsia" /></w:rPr><w:t>paragraph</w:t></w:r><w:commentRangeEnd w:id="1" /><w:r><w:rPr><w:rStyle w:val="CommentReference" /></w:rPr><w:commentReference w:id="1" /></w:r><w:r><w:rPr><w:rFonts w:hint="eastAsia" /></w:rPr><w:t>.</w:t></w:r><w:proofErr w:type="gramEnd" /></w:p><w:p w:rsidR="0066452D" w:rsidRDefault="0066452D" /><w:sectPr w:rsidR="0066452D" w:rsidSect="00FE1317"><w:pgSz w:w="11906" w:h="16838" /><w:pgMar w:top="1440" w:right="1800" w:bottom="1440" w:left="1800" w:header="851" w:footer="992" w:gutter="0" /><w:cols w:space="425" /><w:docGrid w:type="lines" w:linePitch="312" /></w:sectPr></w:body></w:document>
+  Schema Sch_UnexpectedElementContentExpectingComplex
+    The element has unexpected child element 'http://schemas.openxmlformats.org/wordprocessingml/2006/main:rPr'.
+    Node: /word/document.xml/w:document[1]/w:body[1]/w:p[1]/w:r[1]
+    Related: /w:document[1]/w:body[1]/w:p[1]/w:r[1]/w:rPr[2]

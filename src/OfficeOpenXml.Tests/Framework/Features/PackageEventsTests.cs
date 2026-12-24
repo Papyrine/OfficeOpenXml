@@ -3,11 +3,9 @@
 
 #nullable enable
 
-using System.Collections.Generic;
-using System.IO;
-using DocumentFormat.OpenXml.Packaging;
+using OfficeOpenXml.Packaging;
 
-namespace DocumentFormat.OpenXml.Features.Tests
+namespace OfficeOpenXml.Features.Tests
 {
     public class PackageEventsTests
     {

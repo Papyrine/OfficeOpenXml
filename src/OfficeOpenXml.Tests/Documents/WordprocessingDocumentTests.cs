@@ -1,14 +1,12 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System.IO;
 using System.IO.Packaging;
-using System.Linq;
 using System.Xml.Linq;
-using DocumentFormat.OpenXml.Packaging;
-using DocumentFormat.OpenXml.Wordprocessing;
+using OfficeOpenXml.Packaging;
+using OfficeOpenXml.Wordprocessing;
 
-namespace DocumentFormat.OpenXml.Tests
+namespace OfficeOpenXml.Tests
 {
     [InheritsTests]
     public class WordprocessingDocumentTests : DocumentTests<WordprocessingDocument>
@@ -23,10 +21,7 @@ namespace DocumentFormat.OpenXml.Tests
 
         protected override void DuplicateMainPart(WordprocessingDocument source, WordprocessingDocument result)
         {
-            if (source is null)
-            {
-                throw new System.ArgumentNullException(nameof(source));
-            }
+            ArgumentNullException.ThrowIfNull(source);
 
             var part = result.AddMainDocumentPart();
             part.Document = (Document)source.MainDocumentPart.Document.CloneNode(true);

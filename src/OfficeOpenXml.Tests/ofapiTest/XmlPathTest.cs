@@ -1,14 +1,11 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System;
-using System.Collections.Generic;
-using System.IO;
 using System.Xml;
-using DocumentFormat.OpenXml.Packaging;
-using DocumentFormat.OpenXml.Wordprocessing;
+using OfficeOpenXml.Packaging;
+using OfficeOpenXml.Wordprocessing;
 
-namespace DocumentFormat.OpenXml.Tests
+namespace OfficeOpenXml.Tests
 {
     public class XmlPathTest
     {
@@ -121,7 +118,7 @@ namespace DocumentFormat.OpenXml.Tests
             }
         }
 
-        private readonly struct NS
+        readonly struct NS
         {
             public NS(string prefix, string ns)
             {
@@ -136,9 +133,9 @@ namespace DocumentFormat.OpenXml.Tests
             public KeyValuePair<string, string> ToPair() => new KeyValuePair<string, string>(Prefix, Namespace);
         }
 
-        private static async Task AssertNamespace(XmlPath xmlPath, string uri, params NS[] namespaces) => await AssertNamespace(xmlPath, null, uri, namespaces);
+        static async Task AssertNamespace(XmlPath xmlPath, string uri, params NS[] namespaces) => await AssertNamespace(xmlPath, null, uri, namespaces);
 
-        private static async Task AssertNamespace(XmlPath xmlPath, Uri partUri, string uri, params NS[] namespaces)
+        static async Task AssertNamespace(XmlPath xmlPath, Uri partUri, string uri, params NS[] namespaces)
         {
             await Assert.That(xmlPath.PartUri).IsEqualTo(partUri);
             await Assert.That(xmlPath.XPath).IsEqualTo(uri);

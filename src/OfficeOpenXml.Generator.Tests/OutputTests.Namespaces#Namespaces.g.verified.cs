@@ -7,9 +7,8 @@
 #nullable enable
 #pragma warning disable CS0618
 
+using OfficeOpenXml;
 using System.Collections.Generic;
-
-namespace DocumentFormat.OpenXml.Features;
 
 internal partial class OpenXmlNamespaceResolver
 {

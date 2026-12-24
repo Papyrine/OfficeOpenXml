@@ -1,10 +1,7 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System;
-using System.Diagnostics;
-
-namespace DocumentFormat.OpenXml
+namespace OfficeOpenXml
 {
     /// <summary>
     /// Defines an <see cref="OnOffValue"/> data type for attributes that have enum values that are <see cref="bool"/> values that represent: 'true' or 'false', 'on' or 'off', or '0' or '1'.
@@ -68,10 +65,7 @@ namespace DocumentFormat.OpenXml
         /// <returns>The converted <see cref="bool"/> value.</returns>
         public static implicit operator bool(OnOffValue value)
         {
-            if (value is null)
-            {
-                throw new ArgumentNullException(nameof(value));
-            }
+            ArgumentNullException.ThrowIfNull(value);
 
             return ToBoolean(value);
         }

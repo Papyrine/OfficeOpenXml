@@ -1,17 +1,11 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System;
-using System.Collections.Generic;
-using System.Diagnostics;
 using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
-using System.IO;
-using System.Text;
 using System.Xml;
-using DocumentFormat.OpenXml.Framework;
 
-namespace DocumentFormat.OpenXml
+namespace OfficeOpenXml
 {
     /// <summary>
     /// Represents the base class for composite elements.
@@ -20,7 +14,7 @@ namespace DocumentFormat.OpenXml
     {
         private protected const string UseGenericVersion = "Should use the generic version of this. This overload will be removed in a future version.";
 
-        private OpenXmlElement? _lastChild;
+        OpenXmlElement? _lastChild;
 
         /// <summary>
         /// Initializes a new instance of the OpenXmlCompositeElement class.
@@ -46,10 +40,7 @@ namespace DocumentFormat.OpenXml
         protected OpenXmlCompositeElement(IEnumerable<OpenXmlElement> childrenElements)
             : this()
         {
-            if (childrenElements is null)
-            {
-                throw new ArgumentNullException(nameof(childrenElements));
-            }
+            ArgumentNullException.ThrowIfNull(childrenElements);
 
             foreach (var child in childrenElements)
             {
@@ -64,10 +55,7 @@ namespace DocumentFormat.OpenXml
         protected OpenXmlCompositeElement(params OpenXmlElement[] childrenElements)
             : this()
         {
-            if (childrenElements is null)
-            {
-                throw new ArgumentNullException(nameof(childrenElements));
-            }
+            ArgumentNullException.ThrowIfNull(childrenElements);
 
             foreach (var child in childrenElements)
             {
@@ -510,10 +498,7 @@ namespace DocumentFormat.OpenXml
                 return null;
             }
 
-            if (newChild is null)
-            {
-                throw new ArgumentNullException(nameof(newChild));
-            }
+            ArgumentNullException.ThrowIfNull(newChild);
 
             if (oldChild.Parent != this)
             {
@@ -578,25 +563,25 @@ namespace DocumentFormat.OpenXml
         /// Fires the ElementInserting event.
         /// </summary>
         /// <param name="element">The OpenXmlElement element to insert.</param>
-        private void ElementInsertingEvent(OpenXmlElement element) => OpenXmlElementContext?.ElementInsertingEvent(element, this);
+        void ElementInsertingEvent(OpenXmlElement element) => OpenXmlElementContext?.ElementInsertingEvent(element, this);
 
         /// <summary>
         /// Fires the ElementInserted event.
         /// </summary>
         /// <param name="element">The OpenXmlElement element to insert.</param>
-        private void ElementInsertedEvent(OpenXmlElement element) => OpenXmlElementContext?.ElementInsertedEvent(element, this);
+        void ElementInsertedEvent(OpenXmlElement element) => OpenXmlElementContext?.ElementInsertedEvent(element, this);
 
         /// <summary>
         /// Fires the ElementRemoving event.
         /// </summary>
         /// <param name="element">The OpenXmlElement element to remove.</param>
-        private void ElementRemovingEvent(OpenXmlElement element) => OpenXmlElementContext?.ElementRemovingEvent(element, this);
+        void ElementRemovingEvent(OpenXmlElement element) => OpenXmlElementContext?.ElementRemovingEvent(element, this);
 
         /// <summary>
         /// Fires the ElementRemoved event.
         /// </summary>
         /// <param name="element">The OpenXmlElement element to be removed.</param>
-        private void ElementRemovedEvent(OpenXmlElement element) => OpenXmlElementContext?.ElementRemovedEvent(element, this);
+        void ElementRemovedEvent(OpenXmlElement element) => OpenXmlElementContext?.ElementRemovedEvent(element, this);
 
         /// <summary>
         /// Populates the XML into a strong typed DOM tree.
@@ -646,7 +631,7 @@ namespace DocumentFormat.OpenXml
 
                     // Process the element according to the MC behavior
                     var action = ElementAction.Normal;
-                    if (OpenXmlElementContext is not null && OpenXmlElementContext.MCSettings.ProcessMode != DocumentFormat.OpenXml.Packaging.MarkupCompatibilityProcessMode.NoProcess)
+                    if (OpenXmlElementContext is not null && OpenXmlElementContext.MCSettings.ProcessMode != OfficeOpenXml.Packaging.MarkupCompatibilityProcessMode.NoProcess)
                     {
                         action = OpenXmlElementContext.MCContext.GetElementAction(element, OpenXmlElementContext.MCSettings.TargetFileFormatVersions);
                     }
@@ -761,7 +746,7 @@ namespace DocumentFormat.OpenXml
             RawOuterXml = string.Empty;
         }
 
-        private static void RemoveUnnecessaryExtAttr(OpenXmlElement node, OpenXmlElement newnode)
+        static void RemoveUnnecessaryExtAttr(OpenXmlElement node, OpenXmlElement newnode)
         {
             // Reconstruct the _nsMappings for the new node based on the original node
             node.MakeSureParsed();
@@ -777,7 +762,7 @@ namespace DocumentFormat.OpenXml
         private protected bool SetElement(OpenXmlElement? value, OpenXmlSchemaType type)
             => Metadata.Particle.Set(this, value, type);
 
-        private void AddANode(OpenXmlElement node)
+        void AddANode(OpenXmlElement node)
         {
             node.Parent = this;
             if (_lastChild is null)

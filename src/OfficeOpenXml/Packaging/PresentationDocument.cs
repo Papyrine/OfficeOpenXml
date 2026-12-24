@@ -1,15 +1,11 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System;
 using System.Diagnostics.CodeAnalysis;
-using System.IO;
 using System.IO.Packaging;
-using System.Reflection;
-using DocumentFormat.OpenXml.Builder;
-using DocumentFormat.OpenXml.Features;
+using OfficeOpenXml.Features;
 
-namespace DocumentFormat.OpenXml.Packaging
+namespace OfficeOpenXml.Packaging
 {
     /// <summary>
     /// Defines PresentationDocument - an OpenXmlPackage represents a Presentation document
@@ -22,7 +18,7 @@ namespace DocumentFormat.OpenXml.Packaging
         {
         }
 
-        private static readonly IPackageBuilder<PresentationDocument> DefaultBuilder = new Builder().UseDefaultBehaviorAndLockBuilder();
+        static readonly IPackageBuilder<PresentationDocument> DefaultBuilder = new Builder().UseDefaultBehaviorAndLockBuilder();
 
         /// <summary>
         /// Creates a default builder for <see cref="PresentationDocument"/>
@@ -47,7 +43,7 @@ namespace DocumentFormat.OpenXml.Packaging
         [Obsolete(ExperimentalApis.Message, DiagnosticId = ExperimentalApis.PackageBuilder, UrlFormat = ExperimentalApis.UrlFormat)]
         internal static IPackageFactory<PresentationDocument> DefaultFactory { get; } = DefaultBuilder.Build();
 
-        private sealed class Builder : OpenXmlPackageBuilder<PresentationDocument>
+        sealed class Builder : OpenXmlPackageBuilder<PresentationDocument>
         {
             public Builder(Builder? builder = null)
                 : base(builder)
@@ -173,10 +169,7 @@ namespace DocumentFormat.OpenXml.Packaging
         /// <returns>The new PresentationDocument based on the template.</returns>
         public static PresentationDocument CreateFromTemplate(string path)
         {
-            if (path is null)
-            {
-                throw new ArgumentNullException(nameof(path));
-            }
+            ArgumentNullException.ThrowIfNull(path);
 
             return CreateDefaultBuilder()
                 .Build()
@@ -346,10 +339,7 @@ namespace DocumentFormat.OpenXml.Packaging
         /// <remarks>Mainly used for adding not-fixed content type part - ImagePart, etc.</remarks>
         public override T AddNewPart<T>(string contentType, string? id)
         {
-            if (contentType is null)
-            {
-                throw new ArgumentNullException(nameof(contentType));
-            }
+            ArgumentNullException.ThrowIfNull(contentType);
 
             if (typeof(PresentationPart).GetTypeInfo().IsAssignableFrom(typeof(T).GetTypeInfo()) && contentType != Features.GetRequired<IMainPartFeature>().ContentType)
             {
@@ -472,8 +462,8 @@ namespace DocumentFormat.OpenXml.Packaging
         /// <inheritdoc/>
         public override IFeatureCollection Features => _features ??= new PresentationDocumentFeatures(this);
 
-        [DocumentFormat.OpenXml.Generator.OpenXmlPackage("PresentationDocument")]
-        private partial class PresentationDocumentFeatures : TypedPackageFeatureCollection<PresentationDocumentType, PresentationPart>,
+        [OpenXmlPackage("PresentationDocument")]
+        partial class PresentationDocumentFeatures : TypedPackageFeatureCollection<PresentationDocumentType, PresentationPart>,
             IApplicationTypeFeature,
             IMainPartFeature,
             IProgrammaticIdentifierFeature

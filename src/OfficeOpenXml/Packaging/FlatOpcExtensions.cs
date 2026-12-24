@@ -1,31 +1,24 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System;
-using System.Collections.Generic;
-using System.IO;
 using System.IO.Packaging;
-using System.Linq;
-using System.Text;
 using System.Xml;
 using System.Xml.Linq;
-using DocumentFormat.OpenXml.Builder;
-using DocumentFormat.OpenXml.Features;
-using DocumentFormat.OpenXml.Framework;
+using OfficeOpenXml.Features;
 
-namespace DocumentFormat.OpenXml.Packaging;
+namespace OfficeOpenXml.Packaging;
 
 /// <summary>
 /// Extensions to convert to and from FlatOpc
 /// </summary>
 public static class FlatOpcExtensions
 {
-    private const string RelationshipContentType = "application/vnd.openxmlformats-package.relationships+xml";
+    const string RelationshipContentType = "application/vnd.openxmlformats-package.relationships+xml";
 
-    private const string AltChunkRelationshipType =
+    const string AltChunkRelationshipType =
         "http://schemas.openxmlformats.org/officeDocument/2006/relationships/aFChunk";
 
-    private static readonly XNamespace Pkg = "http://schemas.microsoft.com/office/2006/xmlPackage";
+    static readonly XNamespace Pkg = "http://schemas.microsoft.com/office/2006/xmlPackage";
 
     /// <summary>
     /// Converts an OpenXml package in OPC format to string in Flat OPC format.
@@ -40,10 +33,7 @@ public static class FlatOpcExtensions
     /// </summary>
     public static XDocument ToFlatOpcDocument(this OpenXmlPackage openXmlPackage)
     {
-        if (openXmlPackage is null)
-        {
-            throw new ArgumentNullException(nameof(openXmlPackage));
-        }
+        ArgumentNullException.ThrowIfNull(openXmlPackage);
 
         XProcessingInstruction? instruction = default;
 
@@ -88,7 +78,7 @@ public static class FlatOpcExtensions
     /// <param name="part">The package part.</param>
     /// <param name="altChunkPartUris">The collection of AlternativeFormatInputPart URIs.</param>
     /// <returns>The corresponding <see cref="XElement"/>.</returns>
-    private static XElement GetContentsAsXml(IPackagePart part, HashSet<Uri> altChunkPartUris)
+    static XElement GetContentsAsXml(IPackagePart part, HashSet<Uri> altChunkPartUris)
     {
         var settings = new XmlReaderSettings
         {
@@ -116,24 +106,24 @@ public static class FlatOpcExtensions
         return GetBinaryPartContentsAsXml(part);
     }
 
-    private static XElement GetBinaryPartContentsAsXml(IPackagePart part) => new XElement(
+    static XElement GetBinaryPartContentsAsXml(IPackagePart part) => new XElement(
             Pkg + "part",
             new XAttribute(Pkg + "name", part.Uri),
             new XAttribute(Pkg + "contentType", part.ContentType),
             new XAttribute(Pkg + "compression", "store"),
             new XElement(Pkg + "binaryData", ToChunkedBase64String(part)));
 
-    private static string ToChunkedBase64String(IPackagePart part)
+    static string ToChunkedBase64String(IPackagePart part)
     {
         using var stream = part.GetStream();
         var size = checked((int)stream.Length);
         var buffer = new byte[size];
-        stream.ReadExactly(buffer);
+        stream.ReadExactly(buffer, 0, size);
 
         return ToChunkedBase64String(buffer);
     }
 
-    private static string ToChunkedBase64String(byte[] byteArray)
+    static string ToChunkedBase64String(byte[] byteArray)
         => Convert.ToBase64String(byteArray, Base64FormattingOptions.InsertLineBreaks);
 
     internal static IPackageFactory<TPackage> WithFlatOpcTemplate<TPackage>(this IPackageFactory<TPackage> builder, string text, bool? isEditable = default)
@@ -173,7 +163,7 @@ public static class FlatOpcExtensions
         return builder;
     }
 
-    private static void AddPackageParts(XElement flatOpcPackage, IPackage package)
+    static void AddPackageParts(XElement flatOpcPackage, IPackage package)
     {
         foreach (var flatOpcPart in flatOpcPackage.Elements())
         {
@@ -194,7 +184,7 @@ public static class FlatOpcExtensions
         }
     }
 
-    private static void AddXmlPackagePart(XElement flatOpcPart, IPackage package)
+    static void AddXmlPackagePart(XElement flatOpcPart, IPackage package)
     {
         var part = CreatePackagePart(flatOpcPart, package);
 
@@ -205,7 +195,7 @@ public static class FlatOpcExtensions
         rootElement.WriteTo(xmlWriter);
     }
 
-    private static void AddBinaryPackagePart(XElement flatOpcPart, IPackage package)
+    static void AddBinaryPackagePart(XElement flatOpcPart, IPackage package)
     {
         var part = CreatePackagePart(flatOpcPart, package);
 
@@ -217,7 +207,7 @@ public static class FlatOpcExtensions
         binaryWriter.Write(byteArray);
     }
 
-    private static IPackagePart CreatePackagePart(XElement flatOpcPart, IPackage package)
+    static IPackagePart CreatePackagePart(XElement flatOpcPart, IPackage package)
     {
         var name = flatOpcPart.Attribute(Pkg + "name")?.Value;
         var contentType = flatOpcPart.Attribute(Pkg + "contentType")?.Value;
@@ -231,11 +221,11 @@ public static class FlatOpcExtensions
         return package.CreatePart(uri, contentType, CompressionOption.SuperFast);
     }
 
-    private static byte[] FromChunkedBase64String(string? chunkedBase64String)
+    static byte[] FromChunkedBase64String(string? chunkedBase64String)
     {
         if (chunkedBase64String is null)
         {
-            return Cached.Array<byte>();
+            return [];
         }
 
         return Convert.FromBase64String(chunkedBase64String);

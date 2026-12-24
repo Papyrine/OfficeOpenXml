@@ -3,35 +3,32 @@
 
 #nullable enable
 
-using System;
-using System.IO;
-using System.Linq;
 using System.Xml.Linq;
-using DocumentFormat.OpenXml.Packaging;
-using DocumentFormat.OpenXml.Wordprocessing;
+using OfficeOpenXml.Packaging;
+using OfficeOpenXml.Wordprocessing;
 
-namespace DocumentFormat.OpenXml.Linq.Tests
+namespace OfficeOpenXml.Linq.Tests
 {
     public class OpenXmlPartRootXElementExtensionsTests
     {
-        private const string HelloWorld = "Hello World!";
+        const string HelloWorld = "Hello World!";
 
-        private static readonly XAttribute XmlnsW = new(XNamespace.Xmlns + "w", W.w);
+        static readonly XAttribute XmlnsW = new(XNamespace.Xmlns + "w", W.w);
 
-        private static XElement HelloWorldXElement =>
+        static XElement HelloWorldXElement =>
             new(W.document, XmlnsW,
                 new XElement(W.body,
                     new XElement(W.p,
                         new XElement(W.r,
                             new XElement(W.t, "Hello World!")))));
 
-        private static XDocument HelloWorldXDocument =>
+        static XDocument HelloWorldXDocument =>
             new(new XDeclaration("1.0", "UTF-8", "yes"), HelloWorldXElement);
 
-        private static Document HelloWordDocument =>
+        static Document HelloWordDocument =>
             new(new Body(new Paragraph(new Run(new Text(HelloWorld)))));
 
-        private static readonly string HelloWorldXmlString =
+        static readonly string HelloWorldXmlString =
             HelloWorldXElement.ToString(SaveOptions.DisableFormatting);
 
         [Test]

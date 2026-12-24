@@ -1,20 +1,17 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using DocumentFormat.OpenXml.Wordprocessing;
+using OfficeOpenXml.Wordprocessing;
 
-namespace DocumentFormat.OpenXml.Tests
+namespace OfficeOpenXml.Tests
 {
     // OpenXmlSimpleType
-    //   DocumentFormat.OpenXml.EnumValue<T>
-    //   DocumentFormat.OpenXml.ListValue<T>
-    //   DocumentFormat.OpenXml.StringValue
-    //   DocumentFormat.OpenXml.Base64BinaryValue
-    //   DocumentFormat.OpenXml.HexBinaryValue
-    //   DocumentFormat.OpenXml.OpenXmlSimpleValue<T>
+    //   OfficeOpenXml.EnumValue<T>
+    //   OfficeOpenXml.ListValue<T>
+    //   OfficeOpenXml.StringValue
+    //   OfficeOpenXml.Base64BinaryValue
+    //   OfficeOpenXml.HexBinaryValue
+    //   OfficeOpenXml.OpenXmlSimpleValue<T>
     public class OpenXmlSimpleTypeTest : OpenXmlDomTestBase
     {
         #region EnumValue
@@ -22,8 +19,8 @@ namespace DocumentFormat.OpenXml.Tests
         [Test]
         public async Task EnumValueTest()
         {
-            var tablecellmar = new DocumentFormat.OpenXml.Wordprocessing.TableCellMarginDefault();
-            tablecellmar.AppendChild(new DocumentFormat.OpenXml.Wordprocessing.LeftMargin());
+            var tablecellmar = new OfficeOpenXml.Wordprocessing.TableCellMarginDefault();
+            tablecellmar.AppendChild(new OfficeOpenXml.Wordprocessing.LeftMargin());
             var leftmar = tablecellmar.TableCellLeftMargin;
 
             var defaultValue = default(HeaderFooterValues);
@@ -173,7 +170,7 @@ namespace DocumentFormat.OpenXml.Tests
             await InvalidOperation(objA, invalidString2, (a, expectedValue) => ActionOfCompare(a, expectedValue));
         }
 
-        private async Task InvalidOperation<T1, T2>(EnumValue<T1> a, T2 expectedValue, Func<EnumValue<T1>, T2, Task> action)
+        async Task InvalidOperation<T1, T2>(EnumValue<T1> a, T2 expectedValue, Func<EnumValue<T1>, T2, Task> action)
             where T1 : struct, IEnumValue, IEnumValueFactory<T1>
         {
             try
@@ -188,7 +185,7 @@ namespace DocumentFormat.OpenXml.Tests
             }
         }
 
-        private async Task ActionOfCompare<T1, T2>(EnumValue<T1> a, T2 expectedValue)
+        async Task ActionOfCompare<T1, T2>(EnumValue<T1> a, T2 expectedValue)
             where T1 : struct, IEnumValue, IEnumValueFactory<T1>
         {
             Console.WriteLine(string.Format("ObjectA {0} value.", a.HasValue ? "HAS" : "has NO"));
@@ -196,7 +193,7 @@ namespace DocumentFormat.OpenXml.Tests
             await Assert.That(expectedValue.Equals(a.Value)).IsTrue().Because("Instance constructed with invalid value CAN parse without error!");
         }
 
-        private async Task SimpleValueValidTest<T>(EnumValue<T> oxObj, T expectedValue, string expectedText)
+        async Task SimpleValueValidTest<T>(EnumValue<T> oxObj, T expectedValue, string expectedText)
             where T : struct, IEnumValue, IEnumValueFactory<T>
         {
             Console.WriteLine("Entering Non-Generic Test Method...");
@@ -276,7 +273,7 @@ namespace DocumentFormat.OpenXml.Tests
             await InvalidOperation(objA, objB, (a, b) => { b = new ListValue<StringValue>(a); return Task.CompletedTask; });
         }
 
-        private async Task InvalidOperation<T1, T2>(ListValue<T1> a, T2 b, Func<ListValue<T1>, T2, Task> action)
+        async Task InvalidOperation<T1, T2>(ListValue<T1> a, T2 b, Func<ListValue<T1>, T2, Task> action)
             where T1 : OpenXmlSimpleType, new()
         {
             try
@@ -291,7 +288,7 @@ namespace DocumentFormat.OpenXml.Tests
             }
         }
 
-        private async Task InvalidOperation<T1, T2, T3>(ListValue<T1> a, T2 b, T3 c, Func<ListValue<T1>, T2, T3, Task> action)
+        async Task InvalidOperation<T1, T2, T3>(ListValue<T1> a, T2 b, T3 c, Func<ListValue<T1>, T2, T3, Task> action)
             where T1 : OpenXmlSimpleType, new()
         {
             try
@@ -306,7 +303,7 @@ namespace DocumentFormat.OpenXml.Tests
             }
         }
 
-        private async Task ActionOfCompare1<T1>(ListValue<T1> a, IEnumerable<T1> expectedValue, string expectedText)
+        async Task ActionOfCompare1<T1>(ListValue<T1> a, IEnumerable<T1> expectedValue, string expectedText)
             where T1 : OpenXmlSimpleType, new()
         {
             Console.WriteLine(string.Format("ObjectA {0} value.", a.HasValue ? "HAS" : "has NO"));
@@ -314,7 +311,7 @@ namespace DocumentFormat.OpenXml.Tests
             await Assert.That(IsSequenceEqual(a.Items, expectedValue)).IsTrue().Because("Instance constructed with invalid value CAN parse without error!");
         }
 
-        private async Task SimpleValueValidTest1<T>(ListValue<T> oxObj, IEnumerable<T> expectedValue, string expectedText)
+        async Task SimpleValueValidTest1<T>(ListValue<T> oxObj, IEnumerable<T> expectedValue, string expectedText)
             where T : OpenXmlSimpleType, new()
         {
             Console.WriteLine("Entering Non-Generic Test Method...");
@@ -334,18 +331,11 @@ namespace DocumentFormat.OpenXml.Tests
             Console.WriteLine("Leaving Non-Generic Test Method...");
         }
 
-        private bool IsSequenceEqual<T1>(ICollection<T1> items, IEnumerable<T1> listB)
+        bool IsSequenceEqual<T1>(ICollection<T1> items, IEnumerable<T1> listB)
             where T1 : OpenXmlSimpleType, new()
         {
-            if (items is null)
-            {
-                throw new ArgumentNullException(nameof(items));
-            }
-
-            if (listB is null)
-            {
-                throw new ArgumentNullException(nameof(listB));
-            }
+            ArgumentNullException.ThrowIfNull(items);
+            ArgumentNullException.ThrowIfNull(listB);
 
             return items.Select(i => i.ToString()).SequenceEqual(listB.Select(t => t.ToString()));
         }
@@ -428,7 +418,7 @@ namespace DocumentFormat.OpenXml.Tests
             }
         }
 
-        private async Task InvalidOperation<T>(
+        async Task InvalidOperation<T>(
             StringValue a, T expectedValue,
             Func<StringValue, T, Task> action)
         {
@@ -444,14 +434,14 @@ namespace DocumentFormat.OpenXml.Tests
             }
         }
 
-        private async Task ActionOfCompare1<T>(StringValue a, T expectedValue)
+        async Task ActionOfCompare1<T>(StringValue a, T expectedValue)
         {
             Console.WriteLine(string.Format("ObjectA {0} value.", a.HasValue ? "HAS" : "has NO"));
             await Assert.That(expectedValue.Equals(a.InnerText)).IsTrue().Because("Instance constructed with invalid value does NOT keep the text.");
             await Assert.That(expectedValue.Equals(a.Value)).IsTrue().Because("Instance constructed with invalid value CAN parse without error!");
         }
 
-        private async Task SimpleValueValidTest1(StringValue oxObj, string expectedValue, string expectedText)
+        async Task SimpleValueValidTest1(StringValue oxObj, string expectedValue, string expectedText)
         {
             Console.WriteLine("Entering Non-Generic Test Method...");
 
@@ -546,7 +536,7 @@ namespace DocumentFormat.OpenXml.Tests
             await InvalidOperation(objA, objB, (a, expectedValue) => { expectedValue = new Base64BinaryValue(a); return Task.CompletedTask; });
         }
 
-        private async Task InvalidOperation<T>(
+        async Task InvalidOperation<T>(
             Base64BinaryValue a, T expectedValue,
             Func<Base64BinaryValue, T, Task> action)
         {
@@ -562,14 +552,14 @@ namespace DocumentFormat.OpenXml.Tests
             }
         }
 
-        private async Task ActionOfCompare1<T>(Base64BinaryValue a, T expectedValue)
+        async Task ActionOfCompare1<T>(Base64BinaryValue a, T expectedValue)
         {
             Console.WriteLine(string.Format("ObjectA {0} value.", a.HasValue ? "HAS" : "has NO"));
             await Assert.That(expectedValue.Equals(a.InnerText)).IsTrue().Because("Instance constructed with invalid value does NOT keep the text.");
             await Assert.That(expectedValue.Equals(a.Value)).IsTrue().Because("Instance constructed with invalid value CAN parse without error!");
         }
 
-        private async Task SimpleValueValidTest1(Base64BinaryValue oxObj, string expectedValue, string expectedText)
+        async Task SimpleValueValidTest1(Base64BinaryValue oxObj, string expectedValue, string expectedText)
         {
             Console.WriteLine("Entering Non-Generic Test Method...");
 
@@ -664,7 +654,7 @@ namespace DocumentFormat.OpenXml.Tests
             await InvalidOperation(objA, objB, (a, expectedValue) => { expectedValue = new HexBinaryValue(a); return Task.CompletedTask; });
         }
 
-        private async Task InvalidOperation<T>(
+        async Task InvalidOperation<T>(
             HexBinaryValue a, T expectedValue,
             Func<HexBinaryValue, T, Task> action)
         {
@@ -680,7 +670,7 @@ namespace DocumentFormat.OpenXml.Tests
             }
         }
 
-        private async Task SimpleValueValidTest(HexBinaryValue oxObj, string expectedValue, string expectedText)
+        async Task SimpleValueValidTest(HexBinaryValue oxObj, string expectedValue, string expectedText)
         {
             Console.WriteLine("Entering Non-Generic Test Method...");
 
@@ -931,7 +921,7 @@ namespace DocumentFormat.OpenXml.Tests
             await InvalidOperation(objA, invalidValue3, (a, b) => ActionOfCompare1(a, b));
         }
 
-        private async Task SimpleTypeValueValidTest(OpenXmlSimpleType oxObj, bool expectedValue, string expectedText)
+        async Task SimpleTypeValueValidTest(OpenXmlSimpleType oxObj, bool expectedValue, string expectedText)
         {
             Console.WriteLine("Entering Non-Generic Test Method...");
 
@@ -967,7 +957,7 @@ namespace DocumentFormat.OpenXml.Tests
             Console.WriteLine("Leaving Non-Generic Test Method...");
         }
 
-        private async Task SimpleTypeValueValidTest(TrueFalseBlankValue oxObj, bool expectedValue, string expectedText)
+        async Task SimpleTypeValueValidTest(TrueFalseBlankValue oxObj, bool expectedValue, string expectedText)
         {
             Console.WriteLine("Entering Non-Generic Test Method...");
 
@@ -989,7 +979,7 @@ namespace DocumentFormat.OpenXml.Tests
             Console.WriteLine("Leaving Non-Generic Test Method...");
         }
 
-        private async Task InvalidOperation<T>(
+        async Task InvalidOperation<T>(
             OnOffValue a, T expectedValue,
             Func<OnOffValue, T, Task> action)
         {
@@ -1005,7 +995,7 @@ namespace DocumentFormat.OpenXml.Tests
             }
         }
 
-        private async Task InvalidOperation<T>(
+        async Task InvalidOperation<T>(
           TrueFalseBlankValue a, T expectedValue,
           Func<TrueFalseBlankValue, T, Task> action)
         {
@@ -1021,14 +1011,14 @@ namespace DocumentFormat.OpenXml.Tests
             }
         }
 
-        private async Task ActionOfCompare1<T>(OnOffValue a, T expectedValue)
+        async Task ActionOfCompare1<T>(OnOffValue a, T expectedValue)
         {
             Console.WriteLine(string.Format("ObjectA {0} value.", a.HasValue ? "HAS" : "has NO"));
             await Assert.That(expectedValue.ToString().Equals(a.InnerText)).IsTrue().Because("Instance constructed with invalid value does NOT keep the text.");
             await Assert.That(expectedValue.Equals(a.Value)).IsTrue().Because("Instance constructed with invalid value CAN parse without error!");
         }
 
-        private async Task ActionOfCompare1<T>(TrueFalseBlankValue a, T expectedValue)
+        async Task ActionOfCompare1<T>(TrueFalseBlankValue a, T expectedValue)
         {
             Console.WriteLine(string.Format("ObjectA {0} value.", a.HasValue ? "HAS" : "has NO"));
             await Assert.That(expectedValue.ToString().Equals(a.InnerText)).IsTrue().Because("Instance constructed with invalid value does NOT keep the text.");

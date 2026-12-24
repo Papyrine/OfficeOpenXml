@@ -1,13 +1,11 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System.Linq;
-using System.Text;
-using DocumentFormat.OpenXml.Packaging;
-using DocumentFormat.OpenXml.Validation;
-using static DocumentFormat.OpenXml.Tests.TestAssets;
+using OfficeOpenXml.Packaging;
+using OfficeOpenXml.Validation;
+using static OfficeOpenXml.Tests.TestAssets;
 
-namespace DocumentFormat.OpenXml.Tests
+namespace OfficeOpenXml.Tests
 {
     public class TestOffice2016
     {
@@ -37,7 +35,7 @@ namespace DocumentFormat.OpenXml.Tests
                 var extChartPart = mainDocPart.ExtendedChartParts.First();
                 var chartSpace = extChartPart.ChartSpace;
 
-                await Assert.That(chartSpace.GetType().ToString()).IsEqualTo("DocumentFormat.OpenXml.Office2016.Drawing.ChartDrawing.ChartSpace");
+                await Assert.That(chartSpace.GetType().ToString()).IsEqualTo("OfficeOpenXml.Office2016.Drawing.ChartDrawing.ChartSpace");
 
                 var hasUnknownElement = TestIfHasUnknownElement(chartSpace);
                 if (hasUnknownElement)
@@ -64,7 +62,7 @@ namespace DocumentFormat.OpenXml.Tests
                 var mainDocPart = wDoc.MainDocumentPart;
                 var extChartPart = mainDocPart.ExtendedChartParts.First();
                 var chartSpace = extChartPart.ChartSpace;
-                await Assert.That(chartSpace.GetType().ToString()).IsEqualTo("DocumentFormat.OpenXml.Office2016.Drawing.ChartDrawing.ChartSpace");
+                await Assert.That(chartSpace.GetType().ToString()).IsEqualTo("OfficeOpenXml.Office2016.Drawing.ChartDrawing.ChartSpace");
                 var hasUnknownElement = TestIfHasUnknownElement(chartSpace);
                 if (hasUnknownElement)
                 {
@@ -153,7 +151,7 @@ namespace DocumentFormat.OpenXml.Tests
             }
         }
 
-        private bool TestIfHasUnknownElement(OpenXmlElement element)
+        bool TestIfHasUnknownElement(OpenXmlElement element)
         {
             if (element.GetType().ToString().Contains("OpenXmlUnknownElement"))
             {
@@ -171,7 +169,7 @@ namespace DocumentFormat.OpenXml.Tests
             return false;
         }
 
-        private static string DumpOpenXmlObjectTree(OpenXmlElement startElement)
+        static string DumpOpenXmlObjectTree(OpenXmlElement startElement)
         {
             void DumpOpenXmlObjectTreeRecursive(OpenXmlElement element, StringBuilder sb)
             {

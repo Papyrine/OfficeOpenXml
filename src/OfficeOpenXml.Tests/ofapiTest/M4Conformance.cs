@@ -1,12 +1,11 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System.Linq;
-using DocumentFormat.OpenXml.Packaging;
-using DocumentFormat.OpenXml.Wordprocessing;
-using static DocumentFormat.OpenXml.Tests.TestAssets;
+using OfficeOpenXml.Packaging;
+using OfficeOpenXml.Wordprocessing;
+using static OfficeOpenXml.Tests.TestAssets;
 
-namespace DocumentFormat.OpenXml.Tests
+namespace OfficeOpenXml.Tests
 {
     public class M4Conformance
     {
@@ -46,7 +45,7 @@ namespace DocumentFormat.OpenXml.Tests
             using (var doc = SpreadsheetDocument.Open(stream, false))
             {
                 var ele14 = doc.WorkbookPart.RootElement.LastChild.First().First();
-                await Assert.That(ele14 is DocumentFormat.OpenXml.Office2010.Excel.WorkbookProperties).IsTrue();
+                await Assert.That(ele14 is OfficeOpenXml.Office2010.Excel.WorkbookProperties).IsTrue();
             }
         }
 
@@ -57,11 +56,11 @@ namespace DocumentFormat.OpenXml.Tests
             using (var doc = SpreadsheetDocument.Open(stream, false))
             {
                 var ele14 = doc.WorkbookPart.GetPartById("rId1").GetPartById("rId2").GetPartById("rId1").RootElement.LastChild.FirstChild.FirstChild;
-                await Assert.That(ele14 is DocumentFormat.OpenXml.Office2010.Drawing.Charts.PivotOptions).IsTrue();
+                await Assert.That(ele14 is OfficeOpenXml.Office2010.Drawing.Charts.PivotOptions).IsTrue();
             }
         }
 
-        private void CopyFileStream(byte[] srcBuffer, string fileName)
+        void CopyFileStream(byte[] srcBuffer, string fileName)
         {
             using (var target = System.IO.File.Create(fileName))
             {

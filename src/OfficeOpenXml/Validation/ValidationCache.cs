@@ -1,48 +1,44 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System.Collections.Concurrent;
-using DocumentFormat.OpenXml.Validation.Schema;
+using OfficeOpenXml;
 
-namespace DocumentFormat.OpenXml.Validation
+internal class ValidationCache
 {
-    internal class ValidationCache
+    readonly ConcurrentDictionary<ParticleConstraint, ParticleConstraint?> _constraints;
+
+    public ValidationCache(FileFormatVersions version)
     {
-        private readonly ConcurrentDictionary<ParticleConstraint, ParticleConstraint?> _constraints;
+        Version = version;
 
-        public ValidationCache(FileFormatVersions version)
+        _constraints = new ConcurrentDictionary<ParticleConstraint, ParticleConstraint?>();
+    }
+
+    public FileFormatVersions Version { get; }
+
+    public ParticleConstraint? GetConstraint(OpenXmlElement element)
+    {
+        var constraint = element.Metadata.Particle?.Particle;
+
+        if (constraint is null)
         {
-            Version = version;
-
-            _constraints = new ConcurrentDictionary<ParticleConstraint, ParticleConstraint?>();
+            return null;
         }
 
-        public FileFormatVersions Version { get; }
-
-        public ParticleConstraint? GetConstraint(OpenXmlElement element)
+        if (_constraints.TryGetValue(constraint, out var result))
         {
-            var constraint = element.Metadata.Particle?.Particle;
-
-            if (constraint is null)
-            {
-                return null;
-            }
-
-            if (_constraints.TryGetValue(constraint, out var result))
-            {
-                return result;
-            }
-
-            var built = constraint.Build(Version);
-
-            if (built == constraint)
-            {
-                return constraint;
-            }
-
-            _constraints.TryAdd(constraint, built);
-
-            return built;
+            return result;
         }
+
+        var built = constraint.Build(Version);
+
+        if (built == constraint)
+        {
+            return constraint;
+        }
+
+        _constraints.TryAdd(constraint, built);
+
+        return built;
     }
 }

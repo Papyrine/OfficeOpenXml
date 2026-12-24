@@ -1,26 +1,25 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System;
 using System.Globalization;
 
-namespace DocumentFormat.OpenXml.Tests
+namespace OfficeOpenXml.Tests
 {
-    // DocumentFormat.OpenXml.OpenXmlSimpleValue<T>
-    //       DocumentFormat.OpenXml.BooleanValue
-    //       DocumentFormat.OpenXml.ByteValue
-    //       DocumentFormat.OpenXml.DateTimeValue
-    //       DocumentFormat.OpenXml.DecimalValue
-    //       DocumentFormat.OpenXml.DoubleValue
-    //       DocumentFormat.OpenXml.Int16Value
-    //       DocumentFormat.OpenXml.Int32Value
-    //       DocumentFormat.OpenXml.Int64Value
-    //       DocumentFormat.OpenXml.IntegerValue
-    //       DocumentFormat.OpenXml.SByteValue
-    //       DocumentFormat.OpenXml.SingleValue
-    //       DocumentFormat.OpenXml.UInt16Value
-    //       DocumentFormat.OpenXml.UInt32Value
-    //       DocumentFormat.OpenXml.UInt64Value
+    // OfficeOpenXml.OpenXmlSimpleValue<T>
+    //       OfficeOpenXml.BooleanValue
+    //       OfficeOpenXml.ByteValue
+    //       OfficeOpenXml.DateTimeValue
+    //       OfficeOpenXml.DecimalValue
+    //       OfficeOpenXml.DoubleValue
+    //       OfficeOpenXml.Int16Value
+    //       OfficeOpenXml.Int32Value
+    //       OfficeOpenXml.Int64Value
+    //       OfficeOpenXml.IntegerValue
+    //       OfficeOpenXml.SByteValue
+    //       OfficeOpenXml.SingleValue
+    //       OfficeOpenXml.UInt16Value
+    //       OfficeOpenXml.UInt32Value
+    //       OfficeOpenXml.UInt64Value
     public class OpenXmlSimpleValueTest : OpenXmlDomTestBase
     {
         [Test]
@@ -1117,7 +1116,7 @@ namespace DocumentFormat.OpenXml.Tests
 
         #region Common Functions
 
-        private async Task InvalidOperation<T>(OpenXmlSimpleValue<T> a, OpenXmlSimpleValue<T> b,
+        async Task InvalidOperation<T>(OpenXmlSimpleValue<T> a, OpenXmlSimpleValue<T> b,
             Func<OpenXmlSimpleValue<T>, OpenXmlSimpleValue<T>, Task> action)
             where T : struct
         {
@@ -1133,7 +1132,7 @@ namespace DocumentFormat.OpenXml.Tests
             }
         }
 
-        private async Task InvalidOperation<T1, T2>(
+        async Task InvalidOperation<T1, T2>(
             OpenXmlSimpleValue<T1> a, T2 b,
             Func<OpenXmlSimpleValue<T1>, T2, Task> action)
             where T1 : struct
@@ -1150,7 +1149,7 @@ namespace DocumentFormat.OpenXml.Tests
             }
         }
 
-        private async Task ActionOfCompare<T>(OpenXmlSimpleValue<T> a, OpenXmlSimpleValue<T> b)
+        async Task ActionOfCompare<T>(OpenXmlSimpleValue<T> a, OpenXmlSimpleValue<T> b)
             where T : struct
         {
             Console.WriteLine(string.Format("ObjectA {0} value.", a.HasValue ? "HAS" : "has NO"));
@@ -1159,7 +1158,7 @@ namespace DocumentFormat.OpenXml.Tests
             await Assert.That(b.Equals(a.Value)).IsTrue().Because("Instance constructed with invalid value CAN parse without error!");
         }
 
-        private async Task ActionOfCompare<T1, T2>(OpenXmlSimpleValue<T1> a, T2 b)
+        async Task ActionOfCompare<T1, T2>(OpenXmlSimpleValue<T1> a, T2 b)
             where T1 : struct
         {
             Console.WriteLine(string.Format("ObjectA {0} value.", a.HasValue ? "HAS" : "has NO"));
@@ -1167,7 +1166,7 @@ namespace DocumentFormat.OpenXml.Tests
             await Assert.That(b.Equals(a.Value)).IsTrue().Because("Instance constructed with invalid value CAN parse without error!");
         }
 
-        private async Task SimpleValueValidTest<T>(OpenXmlSimpleValue<T> oxObj, T expectedValue, string expectedText)
+        async Task SimpleValueValidTest<T>(OpenXmlSimpleValue<T> oxObj, T expectedValue, string expectedText)
             where T : struct
         {
             Console.WriteLine("Entering Generic Test Method...");
@@ -1193,7 +1192,7 @@ namespace DocumentFormat.OpenXml.Tests
             Console.WriteLine("Leaving Generic Test Method...");
         }
 
-        private async Task SimpleValueValidTestNonGeneric(Int32Value oxObj, int expectedValue, string expectedText)
+        async Task SimpleValueValidTestNonGeneric(Int32Value oxObj, int expectedValue, string expectedText)
         {
             Console.WriteLine("Entering Non-Generic Test Method...");
 

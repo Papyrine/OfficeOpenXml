@@ -1,17 +1,16 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using DocumentFormat.OpenXml.Packaging;
-using DocumentFormat.OpenXml.Presentation;
+using OfficeOpenXml.Packaging;
+using OfficeOpenXml.Presentation;
+using A = OfficeOpenXml.Drawing;
+using Ap = OfficeOpenXml.ExtendedProperties;
+using P = OfficeOpenXml.Presentation;
+using P14 = OfficeOpenXml.Office2010.PowerPoint;
+using P15 = OfficeOpenXml.Office2013.PowerPoint;
+using Vt = OfficeOpenXml.VariantTypes;
 
-using A = DocumentFormat.OpenXml.Drawing;
-using Ap = DocumentFormat.OpenXml.ExtendedProperties;
-using P = DocumentFormat.OpenXml.Presentation;
-using P14 = DocumentFormat.OpenXml.Office2010.PowerPoint;
-using P15 = DocumentFormat.OpenXml.Office2013.PowerPoint;
-using Vt = DocumentFormat.OpenXml.VariantTypes;
-
-namespace DocumentFormat.OpenXml.Tests.ThreadingInfoClass
+namespace OfficeOpenXml.Tests.ThreadingInfoClass
 {
     public class GeneratedDocument
     {
@@ -25,7 +24,7 @@ namespace DocumentFormat.OpenXml.Tests.ThreadingInfoClass
         }
 
         // Adds child parts and generates content of the specified part.
-        private void CreateParts(PresentationDocument document)
+        void CreateParts(PresentationDocument document)
         {
             ThumbnailPart thumbnailPart1 = document.AddNewPart<ThumbnailPart>("image/jpeg", "rId2");
             GenerateThumbnailPart1Content(thumbnailPart1);
@@ -136,7 +135,7 @@ namespace DocumentFormat.OpenXml.Tests.ThreadingInfoClass
         }
 
         // Generates content of thumbnailPart1.
-        private void GenerateThumbnailPart1Content(ThumbnailPart thumbnailPart1)
+        void GenerateThumbnailPart1Content(ThumbnailPart thumbnailPart1)
         {
             using (System.IO.Stream data = GetBinaryDataStream(thumbnailPart1Data))
             {
@@ -145,7 +144,7 @@ namespace DocumentFormat.OpenXml.Tests.ThreadingInfoClass
         }
 
         // Generates content of presentationPart1.
-        private void GeneratePresentationPart1Content(PresentationPart presentationPart1)
+        void GeneratePresentationPart1Content(PresentationPart presentationPart1)
         {
             P.Presentation presentation1 = new P.Presentation() { SaveSubsetFonts = true };
             presentation1.AddNamespaceDeclaration("a", "http://schemas.openxmlformats.org/drawingml/2006/main");
@@ -402,7 +401,7 @@ namespace DocumentFormat.OpenXml.Tests.ThreadingInfoClass
         }
 
         // Generates content of tableStylesPart1.
-        private void GenerateTableStylesPart1Content(TableStylesPart tableStylesPart1)
+        void GenerateTableStylesPart1Content(TableStylesPart tableStylesPart1)
         {
             A.TableStyleList tableStyleList1 = new A.TableStyleList() { Default = "{5C22544A-7EE6-4342-B048-85BDC9FD1C3A}" };
             tableStyleList1.AddNamespaceDeclaration("a", "http://schemas.openxmlformats.org/drawingml/2006/main");
@@ -411,7 +410,7 @@ namespace DocumentFormat.OpenXml.Tests.ThreadingInfoClass
         }
 
         // Generates content of notesMasterPart1.
-        private void GenerateNotesMasterPart1Content(NotesMasterPart notesMasterPart1)
+        void GenerateNotesMasterPart1Content(NotesMasterPart notesMasterPart1)
         {
             NotesMaster notesMaster1 = new NotesMaster();
             notesMaster1.AddNamespaceDeclaration("a", "http://schemas.openxmlformats.org/drawingml/2006/main");
@@ -1140,7 +1139,7 @@ namespace DocumentFormat.OpenXml.Tests.ThreadingInfoClass
         }
 
         // Generates content of themePart1.
-        private void GenerateThemePart1Content(ThemePart themePart1)
+        void GenerateThemePart1Content(ThemePart themePart1)
         {
             A.Theme theme1 = new A.Theme() { Name = "Office Theme" };
             theme1.AddNamespaceDeclaration("a", "http://schemas.openxmlformats.org/drawingml/2006/main");
@@ -1706,7 +1705,7 @@ namespace DocumentFormat.OpenXml.Tests.ThreadingInfoClass
         }
 
         // Generates content of themePart2.
-        private void GenerateThemePart2Content(ThemePart themePart2)
+        void GenerateThemePart2Content(ThemePart themePart2)
         {
             A.Theme theme2 = new A.Theme() { Name = "Office Theme" };
             theme2.AddNamespaceDeclaration("a", "http://schemas.openxmlformats.org/drawingml/2006/main");
@@ -2272,7 +2271,7 @@ namespace DocumentFormat.OpenXml.Tests.ThreadingInfoClass
         }
 
         // Generates content of slidePart1.
-        private void GenerateSlidePart1Content(SlidePart slidePart1)
+        void GenerateSlidePart1Content(SlidePart slidePart1)
         {
             Slide slide1 = new Slide();
             slide1.AddNamespaceDeclaration("a", "http://schemas.openxmlformats.org/drawingml/2006/main");
@@ -2400,7 +2399,7 @@ namespace DocumentFormat.OpenXml.Tests.ThreadingInfoClass
         }
 
         // Generates content of slideCommentsPart1.
-        private void GenerateSlideCommentsPart1Content(SlideCommentsPart slideCommentsPart1)
+        void GenerateSlideCommentsPart1Content(SlideCommentsPart slideCommentsPart1)
         {
             CommentList commentList1 = new CommentList();
             commentList1.AddNamespaceDeclaration("a", "http://schemas.openxmlformats.org/drawingml/2006/main");
@@ -2454,7 +2453,7 @@ namespace DocumentFormat.OpenXml.Tests.ThreadingInfoClass
         }
 
         // Generates content of notesSlidePart1.
-        private void GenerateNotesSlidePart1Content(NotesSlidePart notesSlidePart1)
+        void GenerateNotesSlidePart1Content(NotesSlidePart notesSlidePart1)
         {
             NotesSlide notesSlide1 = new NotesSlide();
             notesSlide1.AddNamespaceDeclaration("a", "http://schemas.openxmlformats.org/drawingml/2006/main");
@@ -2633,7 +2632,7 @@ namespace DocumentFormat.OpenXml.Tests.ThreadingInfoClass
         }
 
         // Generates content of slideLayoutPart1.
-        private void GenerateSlideLayoutPart1Content(SlideLayoutPart slideLayoutPart1)
+        void GenerateSlideLayoutPart1Content(SlideLayoutPart slideLayoutPart1)
         {
             SlideLayout slideLayout1 = new SlideLayout() { Type = SlideLayoutValues.Title, Preserve = true };
             slideLayout1.AddNamespaceDeclaration("a", "http://schemas.openxmlformats.org/drawingml/2006/main");
@@ -3121,7 +3120,7 @@ namespace DocumentFormat.OpenXml.Tests.ThreadingInfoClass
         }
 
         // Generates content of slideMasterPart1.
-        private void GenerateSlideMasterPart1Content(SlideMasterPart slideMasterPart1)
+        void GenerateSlideMasterPart1Content(SlideMasterPart slideMasterPart1)
         {
             SlideMaster slideMaster1 = new SlideMaster();
             slideMaster1.AddNamespaceDeclaration("a", "http://schemas.openxmlformats.org/drawingml/2006/main");
@@ -4169,7 +4168,7 @@ namespace DocumentFormat.OpenXml.Tests.ThreadingInfoClass
         }
 
         // Generates content of slideLayoutPart2.
-        private void GenerateSlideLayoutPart2Content(SlideLayoutPart slideLayoutPart2)
+        void GenerateSlideLayoutPart2Content(SlideLayoutPart slideLayoutPart2)
         {
             SlideLayout slideLayout2 = new SlideLayout() { Type = SlideLayoutValues.ObjectText, Preserve = true };
             slideLayout2.AddNamespaceDeclaration("a", "http://schemas.openxmlformats.org/drawingml/2006/main");
@@ -4742,7 +4741,7 @@ namespace DocumentFormat.OpenXml.Tests.ThreadingInfoClass
         }
 
         // Generates content of slideLayoutPart3.
-        private void GenerateSlideLayoutPart3Content(SlideLayoutPart slideLayoutPart3)
+        void GenerateSlideLayoutPart3Content(SlideLayoutPart slideLayoutPart3)
         {
             SlideLayout slideLayout3 = new SlideLayout() { Type = SlideLayoutValues.SectionHeader, Preserve = true };
             slideLayout3.AddNamespaceDeclaration("a", "http://schemas.openxmlformats.org/drawingml/2006/main");
@@ -5238,7 +5237,7 @@ namespace DocumentFormat.OpenXml.Tests.ThreadingInfoClass
         }
 
         // Generates content of slideLayoutPart4.
-        private void GenerateSlideLayoutPart4Content(SlideLayoutPart slideLayoutPart4)
+        void GenerateSlideLayoutPart4Content(SlideLayoutPart slideLayoutPart4)
         {
             SlideLayout slideLayout4 = new SlideLayout() { Type = SlideLayoutValues.Blank, Preserve = true };
             slideLayout4.AddNamespaceDeclaration("a", "http://schemas.openxmlformats.org/drawingml/2006/main");
@@ -5426,7 +5425,7 @@ namespace DocumentFormat.OpenXml.Tests.ThreadingInfoClass
         }
 
         // Generates content of slideLayoutPart5.
-        private void GenerateSlideLayoutPart5Content(SlideLayoutPart slideLayoutPart5)
+        void GenerateSlideLayoutPart5Content(SlideLayoutPart slideLayoutPart5)
         {
             SlideLayout slideLayout5 = new SlideLayout() { Type = SlideLayoutValues.Object, Preserve = true };
             slideLayout5.AddNamespaceDeclaration("a", "http://schemas.openxmlformats.org/drawingml/2006/main");
@@ -5782,7 +5781,7 @@ namespace DocumentFormat.OpenXml.Tests.ThreadingInfoClass
         }
 
         // Generates content of slideLayoutPart6.
-        private void GenerateSlideLayoutPart6Content(SlideLayoutPart slideLayoutPart6)
+        void GenerateSlideLayoutPart6Content(SlideLayoutPart slideLayoutPart6)
         {
             SlideLayout slideLayout6 = new SlideLayout() { Type = SlideLayoutValues.TitleOnly, Preserve = true };
             slideLayout6.AddNamespaceDeclaration("a", "http://schemas.openxmlformats.org/drawingml/2006/main");
@@ -6019,7 +6018,7 @@ namespace DocumentFormat.OpenXml.Tests.ThreadingInfoClass
         }
 
         // Generates content of slideLayoutPart7.
-        private void GenerateSlideLayoutPart7Content(SlideLayoutPart slideLayoutPart7)
+        void GenerateSlideLayoutPart7Content(SlideLayoutPart slideLayoutPart7)
         {
             SlideLayout slideLayout7 = new SlideLayout() { Type = SlideLayoutValues.VerticalTitleAndText, Preserve = true };
             slideLayout7.AddNamespaceDeclaration("a", "http://schemas.openxmlformats.org/drawingml/2006/main");
@@ -6395,7 +6394,7 @@ namespace DocumentFormat.OpenXml.Tests.ThreadingInfoClass
         }
 
         // Generates content of slideLayoutPart8.
-        private void GenerateSlideLayoutPart8Content(SlideLayoutPart slideLayoutPart8)
+        void GenerateSlideLayoutPart8Content(SlideLayoutPart slideLayoutPart8)
         {
             SlideLayout slideLayout8 = new SlideLayout() { Type = SlideLayoutValues.TwoTextAndTwoObjects, Preserve = true };
             slideLayout8.AddNamespaceDeclaration("a", "http://schemas.openxmlformats.org/drawingml/2006/main");
@@ -7276,7 +7275,7 @@ namespace DocumentFormat.OpenXml.Tests.ThreadingInfoClass
         }
 
         // Generates content of slideLayoutPart9.
-        private void GenerateSlideLayoutPart9Content(SlideLayoutPart slideLayoutPart9)
+        void GenerateSlideLayoutPart9Content(SlideLayoutPart slideLayoutPart9)
         {
             SlideLayout slideLayout9 = new SlideLayout() { Type = SlideLayoutValues.VerticalText, Preserve = true };
             slideLayout9.AddNamespaceDeclaration("a", "http://schemas.openxmlformats.org/drawingml/2006/main");
@@ -7632,7 +7631,7 @@ namespace DocumentFormat.OpenXml.Tests.ThreadingInfoClass
         }
 
         // Generates content of slideLayoutPart10.
-        private void GenerateSlideLayoutPart10Content(SlideLayoutPart slideLayoutPart10)
+        void GenerateSlideLayoutPart10Content(SlideLayoutPart slideLayoutPart10)
         {
             SlideLayout slideLayout10 = new SlideLayout() { Type = SlideLayoutValues.TwoObjects, Preserve = true };
             slideLayout10.AddNamespaceDeclaration("a", "http://schemas.openxmlformats.org/drawingml/2006/main");
@@ -8239,7 +8238,7 @@ namespace DocumentFormat.OpenXml.Tests.ThreadingInfoClass
         }
 
         // Generates content of slideLayoutPart11.
-        private void GenerateSlideLayoutPart11Content(SlideLayoutPart slideLayoutPart11)
+        void GenerateSlideLayoutPart11Content(SlideLayoutPart slideLayoutPart11)
         {
             SlideLayout slideLayout11 = new SlideLayout() { Type = SlideLayoutValues.PictureText, Preserve = true };
             slideLayout11.AddNamespaceDeclaration("a", "http://schemas.openxmlformats.org/drawingml/2006/main");
@@ -8749,7 +8748,7 @@ namespace DocumentFormat.OpenXml.Tests.ThreadingInfoClass
         }
 
         // Generates content of viewPropertiesPart1.
-        private void GenerateViewPropertiesPart1Content(ViewPropertiesPart viewPropertiesPart1)
+        void GenerateViewPropertiesPart1Content(ViewPropertiesPart viewPropertiesPart1)
         {
             ViewProperties viewProperties1 = new ViewProperties();
             viewProperties1.AddNamespaceDeclaration("a", "http://schemas.openxmlformats.org/drawingml/2006/main");
@@ -8819,7 +8818,7 @@ namespace DocumentFormat.OpenXml.Tests.ThreadingInfoClass
         }
 
         // Generates content of presentationPropertiesPart1.
-        private void GeneratePresentationPropertiesPart1Content(PresentationPropertiesPart presentationPropertiesPart1)
+        void GeneratePresentationPropertiesPart1Content(PresentationPropertiesPart presentationPropertiesPart1)
         {
             PresentationProperties presentationProperties1 = new PresentationProperties();
             presentationProperties1.AddNamespaceDeclaration("a", "http://schemas.openxmlformats.org/drawingml/2006/main");
@@ -8859,7 +8858,7 @@ namespace DocumentFormat.OpenXml.Tests.ThreadingInfoClass
         }
 
         // Generates content of commentAuthorsPart1.
-        private void GenerateCommentAuthorsPart1Content(CommentAuthorsPart commentAuthorsPart1)
+        void GenerateCommentAuthorsPart1Content(CommentAuthorsPart commentAuthorsPart1)
         {
             CommentAuthorList commentAuthorList1 = new CommentAuthorList();
             commentAuthorList1.AddNamespaceDeclaration("a", "http://schemas.openxmlformats.org/drawingml/2006/main");
@@ -8873,7 +8872,7 @@ namespace DocumentFormat.OpenXml.Tests.ThreadingInfoClass
         }
 
         // Generates content of extendedFilePropertiesPart1.
-        private void GenerateExtendedFilePropertiesPart1Content(ExtendedFilePropertiesPart extendedFilePropertiesPart1)
+        void GenerateExtendedFilePropertiesPart1Content(ExtendedFilePropertiesPart extendedFilePropertiesPart1)
         {
             Ap.Properties properties1 = new Ap.Properties();
             properties1.AddNamespaceDeclaration("vt", "http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes");
@@ -8997,7 +8996,7 @@ namespace DocumentFormat.OpenXml.Tests.ThreadingInfoClass
             extendedFilePropertiesPart1.Properties = properties1;
         }
 
-        private void SetPackageProperties(OpenXmlPackage document)
+        void SetPackageProperties(OpenXmlPackage document)
         {
             document.PackageProperties.Creator = "aanchals";
             document.PackageProperties.Title = "Slide 1";
@@ -9008,9 +9007,9 @@ namespace DocumentFormat.OpenXml.Tests.ThreadingInfoClass
         }
 
         #region Binary Data
-        private string thumbnailPart1Data = "/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDAAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQH/2wBDAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQH/wAARCADAAQADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD+/iiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAP/ZaDBgKmgwYCpoMGAqaDBgKmgwYCpoMGAqaDBgKmgwYCpoMGAqaDBgKmgwYCpoMGAqaDBgKmgwYCpoMGAqaDBgKmgwYCpoMGAqaDBgKmgwYCpoMGAqaDBgKmgwYCpoMGAqaDBgKmgwYCpoMGAqaDBgKmgwYCpoMGAqaDBgKmgwYCpoMGAqaDBgKmgwYCpoMGAqaDBgKmgwYCpoMGAqaDBgKmgwYCpoMGAqaDBgKmgwYCpoMGAqaDBgKmgwYCpoMGAqaDBgKmgwYCpoMGAqaDBgKmgwYCpoMGAqaDBgKmgwYCpoMGAqaDBgKmgwYCpoMGAqaDBgKmgwYCpoMGAqaDBgKmgwYCpoMGAqaDBgKmgwYCpoMGAqaDBgKmgwYCpoMGAqaDBgKmgwYCpoMGAqaDBgKmgwYCpoMGAqaDBgKmgwYCpoMGAqaDBgKmgwYCpoMGAqaDBgKmgwYCpoMGAqaDBgKmgwYCpoMGAqaDBgKmgwYCpoMGAqaDBgKmgwYCpoMGAqaDBgKmgwYCpoMGAqaEzC+AIAAAAAAAAAAAAAAADWCwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABMAAAAAiq8CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAKiCKmgAwPgCAAAAAAAAAAA=";
+        string thumbnailPart1Data = "/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDAAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQH/2wBDAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQH/wAARCADAAQADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD+/iiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAP/ZaDBgKmgwYCpoMGAqaDBgKmgwYCpoMGAqaDBgKmgwYCpoMGAqaDBgKmgwYCpoMGAqaDBgKmgwYCpoMGAqaDBgKmgwYCpoMGAqaDBgKmgwYCpoMGAqaDBgKmgwYCpoMGAqaDBgKmgwYCpoMGAqaDBgKmgwYCpoMGAqaDBgKmgwYCpoMGAqaDBgKmgwYCpoMGAqaDBgKmgwYCpoMGAqaDBgKmgwYCpoMGAqaDBgKmgwYCpoMGAqaDBgKmgwYCpoMGAqaDBgKmgwYCpoMGAqaDBgKmgwYCpoMGAqaDBgKmgwYCpoMGAqaDBgKmgwYCpoMGAqaDBgKmgwYCpoMGAqaDBgKmgwYCpoMGAqaDBgKmgwYCpoMGAqaDBgKmgwYCpoMGAqaDBgKmgwYCpoMGAqaDBgKmgwYCpoMGAqaDBgKmgwYCpoMGAqaDBgKmgwYCpoMGAqaDBgKmgwYCpoMGAqaDBgKmgwYCpoMGAqaDBgKmgwYCpoMGAqaDBgKmgwYCpoMGAqaDBgKmgwYCpoMGAqaEzC+AIAAAAAAAAAAAAAAADWCwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABMAAAAAiq8CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAKiCKmgAwPgCAAAAAAAAAAA=";
 
-        private System.IO.Stream GetBinaryDataStream(string base64String)
+        System.IO.Stream GetBinaryDataStream(string base64String)
         {
             return new System.IO.MemoryStream(System.Convert.FromBase64String(base64String));
         }

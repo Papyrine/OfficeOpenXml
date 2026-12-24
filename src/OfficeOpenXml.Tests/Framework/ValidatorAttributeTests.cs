@@ -3,11 +3,9 @@
 
 #nullable enable
 
-using System;
 using System.Xml;
-using DocumentFormat.OpenXml.Framework.Metadata;
 
-namespace DocumentFormat.OpenXml.Framework.Tests
+namespace OfficeOpenXml.Framework.Tests
 {
     public class ValidatorAttributeTests
     {
@@ -53,7 +51,7 @@ namespace DocumentFormat.OpenXml.Framework.Tests
             await Assert.That(errors[1]).IsTypeOf<StringValidator>();
         }
 
-        private class NoValidatorsElement : BaseElement
+        class NoValidatorsElement : BaseElement
         {
             public StringValue? Val { get; set; }
 
@@ -61,7 +59,7 @@ namespace DocumentFormat.OpenXml.Framework.Tests
                 .AddAttribute("val", a => a.Val);
         }
 
-        private class ContainsRequiredValidator : BaseElement
+        class ContainsRequiredValidator : BaseElement
         {
             public StringValue? Val { get; set; }
 
@@ -72,7 +70,7 @@ namespace DocumentFormat.OpenXml.Framework.Tests
                 });
         }
 
-        private class JustUnionValidator : BaseElement
+        class JustUnionValidator : BaseElement
         {
             public StringValue? Val { get; set; }
 
@@ -87,7 +85,7 @@ namespace DocumentFormat.OpenXml.Framework.Tests
                 });
         }
 
-        private class BaseElement : OpenXmlElement
+        class BaseElement : OpenXmlElement
         {
             public override bool HasChildren => throw new NotImplementedException();
 

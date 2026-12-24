@@ -4,7 +4,7 @@
 
 using System.Xml.Linq;
 
-namespace DocumentFormat.OpenXml.Linq
+namespace OfficeOpenXml.Linq
 {
     /// <summary>
     /// Declares XName fields for the empty namespace.

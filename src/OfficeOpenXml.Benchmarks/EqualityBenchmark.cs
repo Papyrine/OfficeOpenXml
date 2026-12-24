@@ -1,29 +1,27 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System;
-using System.Collections.Generic;
 using BenchmarkDotNet.Attributes;
-using DocumentFormat.OpenXml.Drawing;
-using DocumentFormat.OpenXml.Spreadsheet;
+using OfficeOpenXml.Drawing;
+using OfficeOpenXml.Spreadsheet;
 
-namespace DocumentFormat.OpenXml.Benchmarks
+namespace OfficeOpenXml.Benchmarks
 {
     public class EqualityBenchmark
     {
-        private const string FontXml = "<x:font xmlns:x=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\"><x:sz val=\"11\" /><x:name val=\"Calibri\" /><x:family val=\"2\" /><x:scheme val=\"minor\" /></x:font>";
+        const string FontXml = "<x:font xmlns:x=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\"><x:sz val=\"11\" /><x:name val=\"Calibri\" /><x:family val=\"2\" /><x:scheme val=\"minor\" /></x:font>";
 
-        private readonly IEqualityComparer<OpenXmlElement> _defaultEqualityComparer = OpenXmlElementComparers.Default;
-        private readonly IEqualityComparer<OpenXmlElement> _skipPrefixComparer = OpenXmlElementComparers.Create(new OpenXmlElementEqualityOptions() { SkipPrefixComparison = true });
+        readonly IEqualityComparer<OpenXmlElement> _defaultEqualityComparer = OpenXmlElementComparers.Default;
+        readonly IEqualityComparer<OpenXmlElement> _skipPrefixComparer = OpenXmlElementComparers.Create(new OpenXmlElementEqualityOptions() { SkipPrefixComparison = true });
 
-        private OpenXmlElement _largeElement;
-        private OpenXmlElement _largeElement2;
+        OpenXmlElement _largeElement;
+        OpenXmlElement _largeElement2;
 
-        private OpenXmlElement _smallElementUnParsed;
-        private OpenXmlElement _smallElement2UnParsed;
+        OpenXmlElement _smallElementUnParsed;
+        OpenXmlElement _smallElement2UnParsed;
 
-        private OpenXmlElement _smallElementParsed;
-        private OpenXmlElement _smallElement2Parsed;
+        OpenXmlElement _smallElementParsed;
+        OpenXmlElement _smallElement2Parsed;
 
         [GlobalSetup]
         public void Setup()

@@ -2,13 +2,9 @@
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
 #nullable enable
-using DocumentFormat.OpenXml;
-using DocumentFormat.OpenXml.Packaging;
-using DocumentFormat.OpenXml.Spreadsheet;
-using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Linq;
+using OfficeOpenXml;
+using OfficeOpenXml.Packaging;
+using OfficeOpenXml.Spreadsheet;
 
 namespace Common
 {
@@ -185,7 +181,7 @@ namespace Common
             return worksheetPart;
         }
 
-        private static int InsertSharedStringItem(string text, SharedStringTablePart? shareStringPart)
+        static int InsertSharedStringItem(string text, SharedStringTablePart? shareStringPart)
         {
             // If the part does not contain a SharedStringTable, create one.
             if (shareStringPart != null && shareStringPart.SharedStringTable == null)
@@ -209,14 +205,14 @@ namespace Common
                 }
 
                 // The text does not exist in the part. Create the SharedStringItem and return its index.
-                shareStringPart.SharedStringTable.AppendChild(new SharedStringItem(new DocumentFormat.OpenXml.Spreadsheet.Text(text)));
+                shareStringPart.SharedStringTable.AppendChild(new SharedStringItem(new OfficeOpenXml.Spreadsheet.Text(text)));
                 shareStringPart.SharedStringTable.Save();
             }
 
             return i;
         }
 
-        private static Cell InsertCellInWorksheet(string columnName, uint rowIndex, WorksheetPart worksheetPart)
+        static Cell InsertCellInWorksheet(string columnName, uint rowIndex, WorksheetPart worksheetPart)
         {
             if (worksheetPart.Worksheet is null)
             {

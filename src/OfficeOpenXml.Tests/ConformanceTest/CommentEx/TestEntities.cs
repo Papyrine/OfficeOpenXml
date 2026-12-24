@@ -1,14 +1,11 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System;
-using System.IO;
-using System.Linq;
-using DocumentFormat.OpenXml.Packaging;
-using DocumentFormat.OpenXml.Wordprocessing;
-using W15 = DocumentFormat.OpenXml.Office2013.Word;
+using OfficeOpenXml.Packaging;
+using OfficeOpenXml.Wordprocessing;
+using W15 = OfficeOpenXml.Office2013.Word;
 
-namespace DocumentFormat.OpenXml.Tests.CommentEx
+namespace OfficeOpenXml.Tests.CommentEx
 {
     public static class TestEntities
     {
@@ -227,7 +224,7 @@ namespace DocumentFormat.OpenXml.Tests.CommentEx
         /// <param name="commentsPart">Target comment include commentsPart</param>
         /// <param name="commentID">Comment ID</param>
         /// <returns>Comment Object</returns>
-        private static Comment GetComment(WordprocessingCommentsPart commentsPart, string commentID) => commentsPart.Comments.Descendants<Comment>().Where(e => e.Id == commentID).Single();
+        static Comment GetComment(WordprocessingCommentsPart commentsPart, string commentID) => commentsPart.Comments.Descendants<Comment>().Where(e => e.Id == commentID).Single();
 
         /// <summary>
         /// CommentEx object, Get support mothod.
@@ -236,7 +233,7 @@ namespace DocumentFormat.OpenXml.Tests.CommentEx
         /// <param name="commentsExPart">Target comment include commentsExPart</param>
         /// <param name="commentID">Comment ID</param>
         /// <returns>CommentEx Object</returns>
-        private static W15.CommentEx GetCommentEx(WordprocessingCommentsPart commentsPart, WordprocessingCommentsExPart commentsExPart, string commentID)
+        static W15.CommentEx GetCommentEx(WordprocessingCommentsPart commentsPart, WordprocessingCommentsExPart commentsExPart, string commentID)
         {
             var comment = GetComment(commentsPart, commentID);
             var p = comment.Descendants<Paragraph>().First();

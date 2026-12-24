@@ -1,18 +1,14 @@
 // Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using DocumentFormat.OpenXml;
-using DocumentFormat.OpenXml.Office2019.Excel.RichData;
-using DocumentFormat.OpenXml.Office2019.Excel.RichData2;
-using DocumentFormat.OpenXml.Office2021.Excel.RichDataWebImage;
-using DocumentFormat.OpenXml.Packaging;
-using DocumentFormat.OpenXml.Spreadsheet;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-
-using NumberingFormat = DocumentFormat.OpenXml.Spreadsheet.NumberingFormat;
-using Value = DocumentFormat.OpenXml.Office2019.Excel.RichData.Value;
+using OfficeOpenXml;
+using OfficeOpenXml.Office2019.Excel.RichData;
+using OfficeOpenXml.Office2019.Excel.RichData2;
+using OfficeOpenXml.Office2021.Excel.RichDataWebImage;
+using OfficeOpenXml.Packaging;
+using OfficeOpenXml.Spreadsheet;
+using NumberingFormat = OfficeOpenXml.Spreadsheet.NumberingFormat;
+using Value = OfficeOpenXml.Office2019.Excel.RichData.Value;
 
 namespace RichData
 {
@@ -71,7 +67,7 @@ namespace RichData
             }
         }
 
-        private static void AddRdRichValueWebImagePart(WorkbookPart workbookPart)
+        static void AddRdRichValueWebImagePart(WorkbookPart workbookPart)
         {
             // Add the RdRichValueWebImagePart
             var rdRichValueWebImagePart = workbookPart.RdRichValueWebImagePart ?? workbookPart.AddNewPart<RdRichValueWebImagePart>();
@@ -88,7 +84,7 @@ namespace RichData
             webImageSupportingRichData.AppendChild(new MoreImagesAddressWebImageSupportingRichDataRelationship() { Id = hyperLinkRel2.Id });
         }
 
-        private static void AddRdRichValuePart(WorkbookPart workbookPart)
+        static void AddRdRichValuePart(WorkbookPart workbookPart)
         {
             // Add the RdRichValuePart
             var rdRichValuePart = workbookPart.AddNewPart<RdRichValuePart>();
@@ -196,7 +192,7 @@ namespace RichData
             { Count = 14 };
         }
 
-        private static void AddRdRichValueStructurePart(WorkbookPart workbookPart)
+        static void AddRdRichValueStructurePart(WorkbookPart workbookPart)
         {
             // Add the RdRichValueStructurePart
             var rdRichValueStructurePart = workbookPart.AddNewPart<RdRichValueStructurePart>();
@@ -259,21 +255,21 @@ namespace RichData
             { Count = 6 };
         }
 
-        private static void AddRdArrayPart(WorkbookPart workbookPart)
+        static void AddRdArrayPart(WorkbookPart workbookPart)
         {
             var rdArrayPart = workbookPart.AddNewPart<RdArrayPart>();
 
             rdArrayPart.ArrayData = new ArrayData(
-                new DocumentFormat.OpenXml.Office2019.Excel.RichData2.Array(
+                new OfficeOpenXml.Office2019.Excel.RichData2.Array(
                     new ArrayValue("7") { T = ArrayValueType.R })
                 { R = 1 },
-                new DocumentFormat.OpenXml.Office2019.Excel.RichData2.Array(
+                new OfficeOpenXml.Office2019.Excel.RichData2.Array(
                     new ArrayValue("Pacific Time Zone") { T = ArrayValueType.S })
                 { R = 1 })
             { Count = 2 };
         }
 
-        private static void AddRichStylesPart(WorkbookPart workbookPart)
+        static void AddRichStylesPart(WorkbookPart workbookPart)
         {
             var richStylesPart = workbookPart.AddNewPart<RichStylesPart>();
 
@@ -309,7 +305,7 @@ namespace RichData
                     { Dxfid = 1 }));
         }
 
-        private static void AddRdSupportingPropertyBagStructurePart(WorkbookPart workbookPart)
+        static void AddRdSupportingPropertyBagStructurePart(WorkbookPart workbookPart)
         {
             var rdSupportingPropertyBagStructurePart = workbookPart.AddNewPart<RdSupportingPropertyBagStructurePart>();
 
@@ -360,7 +356,7 @@ namespace RichData
             { Count = 10 };
         }
 
-        private static void AddRdSupportingPropertyBagPart(WorkbookPart workbookPart)
+        static void AddRdSupportingPropertyBagPart(WorkbookPart workbookPart)
         {
             var rdSupportingPropertyBagPart = workbookPart.AddNewPart<RdSupportingPropertyBagPart>();
 
@@ -493,7 +489,7 @@ namespace RichData
                     { Count = 17 });
         }
 
-        private static void AddRdRichValueTypesPart(WorkbookPart workbookPart)
+        static void AddRdRichValueTypesPart(WorkbookPart workbookPart)
         {
             var rdRichValueTypesPart = workbookPart.AddNewPart<RdRichValueTypesPart>();
 
@@ -648,7 +644,7 @@ namespace RichData
             rdRichValueTypesPart.RichValueTypesInfo.AddNamespaceDeclaration("x", "http://schemas.openxmlformats.org/spreadsheetml/2006/main");
         }
 
-        private static void AddSheetData(SpreadsheetDocument spreadsheetDocument)
+        static void AddSheetData(SpreadsheetDocument spreadsheetDocument)
         {
             if (!spreadsheetDocument.WorkbookPart.GetPartsOfType<SharedStringTablePart>().Any())
             {
@@ -685,7 +681,7 @@ namespace RichData
             }
         }
 
-        private static void AddMetaDataPart(WorkbookPart workbookPart)
+        static void AddMetaDataPart(WorkbookPart workbookPart)
         {
             if (workbookPart.CellMetadataPart is null)
             {

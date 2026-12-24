@@ -1,10 +1,9 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System;
-using DocumentFormat.OpenXml.Packaging;
+using OfficeOpenXml.Packaging;
 
-namespace DocumentFormat.OpenXml.Features
+namespace OfficeOpenXml.Features
 {
     /// <summary>
     /// Extensions to add events around part roots.
@@ -17,10 +16,7 @@ namespace DocumentFormat.OpenXml.Features
         /// <param name="container">Container to add the feature to.</param>
         public static void AddPartRootEventsFeature(this OpenXmlPartContainer container)
         {
-            if (container is null)
-            {
-                throw new ArgumentNullException(nameof(container));
-            }
+            ArgumentNullException.ThrowIfNull(container);
 
             if (container.Features.Get<IPartRootEventsFeature>() is null)
             {
@@ -36,7 +32,7 @@ namespace DocumentFormat.OpenXml.Features
             }
         }
 
-        private class PartRootEventsFeature : FeatureEvent<OpenXmlPart>, IPartRootEventsFeature
+        class PartRootEventsFeature : FeatureEvent<OpenXmlPart>, IPartRootEventsFeature
         {
         }
     }

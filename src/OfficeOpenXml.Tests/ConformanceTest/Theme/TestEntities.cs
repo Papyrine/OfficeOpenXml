@@ -1,17 +1,15 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System.IO;
-using System.Linq;
-using DocumentFormat.OpenXml.Packaging;
+using OfficeOpenXml.Packaging;
 
-namespace DocumentFormat.OpenXml.Tests.Theme
+namespace OfficeOpenXml.Tests.Theme
 {
     public class TestEntities
     {
         // Theme ID values
-        private const string ThemeId1 = "{BBB17459-96FE-44C7-A45E-966A49711E99}";
-        private const string ThemeId2 = "{E13D3DE1-D0A1-4459-9464-6F999792E799}";
+        const string ThemeId1 = "{BBB17459-96FE-44C7-A45E-966A49711E99}";
+        const string ThemeId2 = "{E13D3DE1-D0A1-4459-9464-6F999792E799}";
 
         /// <summary>
         /// Editing theme id attribute

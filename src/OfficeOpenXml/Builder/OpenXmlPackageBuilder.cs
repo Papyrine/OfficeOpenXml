@@ -1,21 +1,16 @@
 // Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System;
-using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
-using DocumentFormat.OpenXml.Features;
-using DocumentFormat.OpenXml.Packaging;
-
-namespace DocumentFormat.OpenXml.Builder;
+using OfficeOpenXml.Packaging;
 
 internal abstract class OpenXmlPackageBuilder<TPackage> : IPackageBuilder<TPackage>
     where TPackage : OpenXmlPackage
 {
-    private Dictionary<string, object?>? _properties;
-    private PackageDelegate<TPackage>? _pipeline;
-    private bool _isLocked;
-    private List<Func<PackageDelegate<TPackage>, PackageDelegate<TPackage>>>? _middleware;
+    Dictionary<string, object?>? _properties;
+    PackageDelegate<TPackage>? _pipeline;
+    bool _isLocked;
+    List<Func<PackageDelegate<TPackage>, PackageDelegate<TPackage>>>? _middleware;
 
     public IDictionary<string, object?> Properties => _properties ??= new();
 
@@ -58,7 +53,7 @@ internal abstract class OpenXmlPackageBuilder<TPackage> : IPackageBuilder<TPacka
     public IPackageFactory<TPackage> Build() => new Factory(Create, BuildPipeline());
 
     [MemberNotNull(nameof(_pipeline))]
-    private PackageDelegate<TPackage> BuildPipeline()
+    PackageDelegate<TPackage> BuildPipeline()
     {
         _isLocked = true;
 
@@ -81,10 +76,10 @@ internal abstract class OpenXmlPackageBuilder<TPackage> : IPackageBuilder<TPacka
         return _pipeline = pipeline;
     }
 
-    private sealed class Factory : IPackageFactory<TPackage>
+    sealed class Factory : IPackageFactory<TPackage>
     {
-        private readonly Func<TPackage> _package;
-        private readonly PackageDelegate<TPackage> _pipeline;
+        readonly Func<TPackage> _package;
+        readonly PackageDelegate<TPackage> _pipeline;
 
         public Factory(Func<TPackage> package, PackageDelegate<TPackage> pipeline)
         {
@@ -110,9 +105,9 @@ internal abstract class OpenXmlPackageBuilder<TPackage> : IPackageBuilder<TPacka
         }
     }
 
-    private sealed class PackageFactoryFeature : IPackageFactoryFeature<TPackage>
+    sealed class PackageFactoryFeature : IPackageFactoryFeature<TPackage>
     {
-        private readonly IPackageBuilder<TPackage> _builder;
+        readonly IPackageBuilder<TPackage> _builder;
 
         public PackageFactoryFeature(IPackageBuilder<TPackage> builder) => _builder = builder;
 
@@ -129,9 +124,9 @@ internal abstract class OpenXmlPackageBuilder<TPackage> : IPackageBuilder<TPacka
         }
     }
 
-    private sealed class TemplateFeature
+    sealed class TemplateFeature
     {
-        private readonly PackageDelegate<TPackage>? _initializer;
+        readonly PackageDelegate<TPackage>? _initializer;
 
         public TemplateFeature(PackageDelegate<TPackage>? initializer) => _initializer = initializer;
 

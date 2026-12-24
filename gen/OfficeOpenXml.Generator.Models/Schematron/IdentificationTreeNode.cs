@@ -1,38 +1,33 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System.Diagnostics;
-
 #nullable disable
 
-namespace DocumentFormat.OpenXml.Generator.Schematron
+internal class IdentificationTreeNode
 {
-    internal class IdentificationTreeNode
+    public string Text { get; set; }
+
+    public List<IdentificationTreeNode> Children { get; set; }
+
+    public string Category { get; set; }
+
+    public IdentificationTreeNode(string text)
     {
-        public string Text { get; set; }
+        Text = text;
+        Children = new List<IdentificationTreeNode>();
+    }
 
-        public List<IdentificationTreeNode> Children { get; set; }
+    public IdentificationTreeNode GetChildByText(string text)
+    {
+        var nodes = Children.Where(c => c.Text == text.Trim());
 
-        public string Category { get; set; }
-
-        public IdentificationTreeNode(string text)
+        if (!nodes.Any())
         {
-            Text = text;
-            Children = new List<IdentificationTreeNode>();
+            return null;
         }
 
-        public IdentificationTreeNode GetChildByText(string text)
-        {
-            var nodes = Children.Where(c => c.Text == text.Trim());
+        Debug.Assert(nodes.Count() == 1);
 
-            if (!nodes.Any())
-            {
-                return null;
-            }
-
-            Debug.Assert(nodes.Count() == 1);
-
-            return nodes.First();
-        }
+        return nodes.First();
     }
 }

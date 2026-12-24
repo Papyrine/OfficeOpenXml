@@ -3,14 +3,11 @@
 
 #nullable enable
 
-using System;
 using System.Xml;
-using DocumentFormat.OpenXml.Features;
-using DocumentFormat.OpenXml.Framework.Metadata;
 
 #pragma warning disable CA1812
 
-namespace DocumentFormat.OpenXml.Framework.Tests
+namespace OfficeOpenXml.Framework.Tests
 {
     public class PropertyBuilderTests
     {
@@ -24,7 +21,7 @@ namespace DocumentFormat.OpenXml.Framework.Tests
                 });
             var data = builder.Build();
 
-            var element = new Metadata.ElementState(data);
+            var element = new ElementMetadataState(data);
 
             await Assert.That(element.Attributes.GetProperty(nameof(SomeElement.Str)).Value).IsNull();
 
@@ -54,7 +51,7 @@ namespace DocumentFormat.OpenXml.Framework.Tests
             await Assert.That(errors[1]).IsTypeOf<StringValidator>();
         }
 
-        private class SomeElement : OpenXmlElement
+        class SomeElement : OpenXmlElement
         {
             public StringValue? Str { get; set; }
 

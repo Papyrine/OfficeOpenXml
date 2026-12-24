@@ -1,23 +1,21 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using DocumentFormat.OpenXml.Packaging;
-using DocumentFormat.OpenXml.Spreadsheet;
-using System.IO;
+using OfficeOpenXml.Packaging;
+using OfficeOpenXml.Spreadsheet;
+using A = OfficeOpenXml.Drawing;
+using Ap = OfficeOpenXml.ExtendedProperties;
+using Thm15 = OfficeOpenXml.Office2013.Theme;
+using Vt = OfficeOpenXml.VariantTypes;
+using X14 = OfficeOpenXml.Office2010.Excel;
+using X15 = OfficeOpenXml.Office2013.Excel;
+using X15ac = OfficeOpenXml.Office2013.ExcelAc;
 
-using A = DocumentFormat.OpenXml.Drawing;
-using Ap = DocumentFormat.OpenXml.ExtendedProperties;
-using Thm15 = DocumentFormat.OpenXml.Office2013.Theme;
-using Vt = DocumentFormat.OpenXml.VariantTypes;
-using X14 = DocumentFormat.OpenXml.Office2010.Excel;
-using X15 = DocumentFormat.OpenXml.Office2013.Excel;
-using X15ac = DocumentFormat.OpenXml.Office2013.ExcelAc;
-
-namespace DocumentFormat.OpenXml.Tests.WorkBookPrClass
+namespace OfficeOpenXml.Tests.WorkBookPrClass
 {
     public class GeneratedDocument
     {
-        private GeneratedDocument()
+        GeneratedDocument()
         {
         }
 
@@ -31,7 +29,7 @@ namespace DocumentFormat.OpenXml.Tests.WorkBookPrClass
         }
 
         // Adds child parts and generates content of the specified part.
-        private void CreateParts(SpreadsheetDocument document)
+        void CreateParts(SpreadsheetDocument document)
         {
             ExtendedFilePropertiesPart extendedFilePropertiesPart1 = document.AddNewPart<ExtendedFilePropertiesPart>("rId3");
             GenerateExtendedFilePropertiesPart1Content(extendedFilePropertiesPart1);
@@ -52,7 +50,7 @@ namespace DocumentFormat.OpenXml.Tests.WorkBookPrClass
         }
 
         // Generates content of extendedFilePropertiesPart1.
-        private void GenerateExtendedFilePropertiesPart1Content(ExtendedFilePropertiesPart extendedFilePropertiesPart1)
+        void GenerateExtendedFilePropertiesPart1Content(ExtendedFilePropertiesPart extendedFilePropertiesPart1)
         {
             Ap.Properties properties1 = new Ap.Properties();
             properties1.AddNamespaceDeclaration("vt", "http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes");
@@ -116,7 +114,7 @@ namespace DocumentFormat.OpenXml.Tests.WorkBookPrClass
         }
 
         // Generates content of workbookPart1.
-        private void GenerateWorkbookPart1Content(WorkbookPart workbookPart1)
+        void GenerateWorkbookPart1Content(WorkbookPart workbookPart1)
         {
             Workbook workbook1 = new Workbook() { MCAttributes = new MarkupCompatibilityAttributes() { Ignorable = "x15" } };
             workbook1.AddNamespaceDeclaration("r", "http://schemas.openxmlformats.org/officeDocument/2006/relationships");
@@ -170,7 +168,7 @@ namespace DocumentFormat.OpenXml.Tests.WorkBookPrClass
         }
 
         // Generates content of workbookStylesPart1.
-        private void GenerateWorkbookStylesPart1Content(WorkbookStylesPart workbookStylesPart1)
+        void GenerateWorkbookStylesPart1Content(WorkbookStylesPart workbookStylesPart1)
         {
             Stylesheet stylesheet1 = new Stylesheet() { MCAttributes = new MarkupCompatibilityAttributes() { Ignorable = "x14ac" } };
             stylesheet1.AddNamespaceDeclaration("mc", "http://schemas.openxmlformats.org/markup-compatibility/2006");
@@ -297,7 +295,7 @@ namespace DocumentFormat.OpenXml.Tests.WorkBookPrClass
         }
 
         // Generates content of themePart1.
-        private void GenerateThemePart1Content(ThemePart themePart1)
+        void GenerateThemePart1Content(ThemePart themePart1)
         {
             A.Theme theme1 = new A.Theme() { Name = "Office Theme" };
             theme1.AddNamespaceDeclaration("a", "http://schemas.openxmlformats.org/drawingml/2006/main");
@@ -821,7 +819,7 @@ namespace DocumentFormat.OpenXml.Tests.WorkBookPrClass
         }
 
         // Generates content of worksheetPart1.
-        private void GenerateWorksheetPart1Content(WorksheetPart worksheetPart1)
+        void GenerateWorksheetPart1Content(WorksheetPart worksheetPart1)
         {
             Worksheet worksheet1 = new Worksheet() { MCAttributes = new MarkupCompatibilityAttributes() { Ignorable = "x14ac" } };
             worksheet1.AddNamespaceDeclaration("r", "http://schemas.openxmlformats.org/officeDocument/2006/relationships");
@@ -848,7 +846,7 @@ namespace DocumentFormat.OpenXml.Tests.WorkBookPrClass
             worksheetPart1.Worksheet = worksheet1;
         }
 
-        private void SetPackageProperties(OpenXmlPackage document)
+        void SetPackageProperties(OpenXmlPackage document)
         {
             document.PackageProperties.Creator = "Masaki Tamura (Pasona Tech)";
             document.PackageProperties.Created = System.Xml.XmlConvert.ToDateTime("2012-01-25T05:39:43Z", System.Xml.XmlDateTimeSerializationMode.RoundtripKind);

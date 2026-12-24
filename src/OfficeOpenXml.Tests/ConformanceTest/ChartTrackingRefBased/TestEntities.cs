@@ -1,21 +1,18 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System;
-using System.IO;
-using System.Linq;
-using DocumentFormat.OpenXml.Packaging;
-using DocumentFormat.OpenXml.Presentation;
-using P15 = DocumentFormat.OpenXml.Office2013.PowerPoint;
+using OfficeOpenXml.Packaging;
+using OfficeOpenXml.Presentation;
+using P15 = OfficeOpenXml.Office2013.PowerPoint;
 
-namespace DocumentFormat.OpenXml.Tests.ChartTrackingRefBased
+namespace OfficeOpenXml.Tests.ChartTrackingRefBased
 {
     public class TestEntities
     {
         /// <summary>
         /// Gets or sets URI attribute value of PresentationPropertiesExtension
         /// </summary>
-        private string ChartTrackingReferenceBasedExtUri { get; set; }
+        string ChartTrackingReferenceBasedExtUri { get; set; }
 
         /// <summary>
         /// Constructor

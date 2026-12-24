@@ -1,0 +1,28 @@
+﻿Office2007: <c:rotX val="0" />
+  Valid
+Office2007: <c:rotX val="-10" />
+  Valid
+Office2007: <c:rotX val="-90" />
+  Valid
+Office2007: <c:rotX val="90" />
+  Valid
+Office2007: <c:rotX val="abc" />
+  Schema Sch_AttributeValueDataTypeDetailed
+    The attribute 'val' has invalid value 'abc'. The string 'abc' is not a valid 'SByte' value.
+    Node: /c:rotX[1]
+Office2007: <c:rotX val="128" />
+  Schema Sch_AttributeValueDataTypeDetailed
+    The attribute 'val' has invalid value '128'. The string '128' is not a valid 'SByte' value.
+    Node: /c:rotX[1]
+Office2007: <c:rotX val="-129" />
+  Schema Sch_AttributeValueDataTypeDetailed
+    The attribute 'val' has invalid value '-129'. The string '-129' is not a valid 'SByte' value.
+    Node: /c:rotX[1]
+Office2007: <c:rotX val="-91" />
+  Schema Sch_AttributeValueDataTypeDetailed
+     The MinInclusive constraint failed. The value must be greater than or equal to -90.
+    Node: /c:rotX[1]
+Office2007: <c:rotX val="91" />
+  Schema Sch_AttributeValueDataTypeDetailed
+     The MaxInclusive constraint failed. The value must be less than or equal to 90.
+    Node: /c:rotX[1]

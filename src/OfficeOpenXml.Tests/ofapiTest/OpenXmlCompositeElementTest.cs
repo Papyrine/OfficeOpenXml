@@ -1,12 +1,11 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using DocumentFormat.OpenXml.Packaging;
-using DocumentFormat.OpenXml.Wordprocessing;
+using OfficeOpenXml.Packaging;
+using OfficeOpenXml.Wordprocessing;
+using W = OfficeOpenXml.Wordprocessing;
 
-using W = DocumentFormat.OpenXml.Wordprocessing;
-
-namespace DocumentFormat.OpenXml.Tests
+namespace OfficeOpenXml.Tests
 {
     /// <summary>
     /// This is a test class for OpenXmlCompositeElementTest and is intended
@@ -99,16 +98,16 @@ namespace DocumentFormat.OpenXml.Tests
 
             var drawing = new W.Drawing(outerXml);
 
-            await Assert.That(drawing.FirstChild).IsTypeOf<DocumentFormat.OpenXml.Drawing.Wordprocessing.Inline>();
-            await Assert.That(drawing.FirstChild.FirstChild).IsTypeOf<DocumentFormat.OpenXml.Drawing.Graphic>();
-            await Assert.That(drawing.FirstChild.FirstChild.FirstChild).IsTypeOf<DocumentFormat.OpenXml.Drawing.GraphicData>();
-            await Assert.That(drawing.FirstChild.FirstChild.FirstChild.FirstChild).IsTypeOf<DocumentFormat.OpenXml.Drawing.LockedCanvas.LockedCanvas>();
+            await Assert.That(drawing.FirstChild).IsTypeOf<OfficeOpenXml.Drawing.Wordprocessing.Inline>();
+            await Assert.That(drawing.FirstChild.FirstChild).IsTypeOf<OfficeOpenXml.Drawing.Graphic>();
+            await Assert.That(drawing.FirstChild.FirstChild.FirstChild).IsTypeOf<OfficeOpenXml.Drawing.GraphicData>();
+            await Assert.That(drawing.FirstChild.FirstChild.FirstChild.FirstChild).IsTypeOf<OfficeOpenXml.Drawing.LockedCanvas.LockedCanvas>();
 
-            var lockedCanvas = drawing.FirstChild.FirstChild.FirstChild.FirstChild as DocumentFormat.OpenXml.Drawing.LockedCanvas.LockedCanvas;
+            var lockedCanvas = drawing.FirstChild.FirstChild.FirstChild.FirstChild as OfficeOpenXml.Drawing.LockedCanvas.LockedCanvas;
 
-            await Assert.That(lockedCanvas.FirstChild.FirstChild.FirstChild.FirstChild.FirstChild).IsTypeOf<DocumentFormat.OpenXml.Drawing.Run>();
+            await Assert.That(lockedCanvas.FirstChild.FirstChild.FirstChild.FirstChild.FirstChild).IsTypeOf<OfficeOpenXml.Drawing.Run>();
 
-            var run = lockedCanvas.FirstChild.FirstChild.FirstChild.FirstChild.FirstChild as DocumentFormat.OpenXml.Drawing.Run;
+            var run = lockedCanvas.FirstChild.FirstChild.FirstChild.FirstChild.FirstChild as OfficeOpenXml.Drawing.Run;
 
             await Assert.That(run.Text.Text).IsEqualTo("Text in drawing.");
             await Assert.That(run.InnerText).IsEqualTo("Text in drawing.");
@@ -183,12 +182,12 @@ namespace DocumentFormat.OpenXml.Tests
                                         "</ap:TitlesOfParts>" +
                                     "</ap:Properties>";
 
-            var properties = new DocumentFormat.OpenXml.ExtendedProperties.Properties();
-            var property = properties.AppendChild(new DocumentFormat.OpenXml.ExtendedProperties.TitlesOfParts());
-            property.VTVector = new DocumentFormat.OpenXml.VariantTypes.VTVector();
-            property.VTVector.BaseType = DocumentFormat.OpenXml.VariantTypes.VectorBaseValues.Lpstr;
+            var properties = new OfficeOpenXml.ExtendedProperties.Properties();
+            var property = properties.AppendChild(new OfficeOpenXml.ExtendedProperties.TitlesOfParts());
+            property.VTVector = new OfficeOpenXml.VariantTypes.VTVector();
+            property.VTVector.BaseType = OfficeOpenXml.VariantTypes.VectorBaseValues.Lpstr;
             property.VTVector.Size = 1;
-            property.VTVector.AppendChild(new DocumentFormat.OpenXml.VariantTypes.VTLPSTR());
+            property.VTVector.AppendChild(new OfficeOpenXml.VariantTypes.VTLPSTR());
 
             await Assert.That(properties.OuterXml).IsEqualTo(propertiesXml);
 
@@ -198,8 +197,8 @@ namespace DocumentFormat.OpenXml.Tests
                             "</op:property>" +
                             "</op:Properties>";
 
-            var customProperties = new DocumentFormat.OpenXml.CustomProperties.Properties();
-            var foo = new DocumentFormat.OpenXml.CustomProperties.CustomDocumentProperty();
+            var customProperties = new OfficeOpenXml.CustomProperties.Properties();
+            var foo = new OfficeOpenXml.CustomProperties.CustomDocumentProperty();
             foo.Name = "crap";
 
             // format id is required, i copied this from a Word document.
@@ -207,7 +206,7 @@ namespace DocumentFormat.OpenXml.Tests
 
             // property id is required.
             foo.PropertyId = 2;
-            foo.VTBool = new DocumentFormat.OpenXml.VariantTypes.VTBool("true");
+            foo.VTBool = new OfficeOpenXml.VariantTypes.VTBool("true");
             customProperties.AppendChild(foo);
 
             await Assert.That(customProperties.OuterXml).IsEqualTo(propertiesXml);

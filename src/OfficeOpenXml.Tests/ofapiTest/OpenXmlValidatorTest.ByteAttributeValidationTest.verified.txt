@@ -1,0 +1,26 @@
+﻿Office2007: <c:holeSize val="2" />
+  Valid
+Office2007: <c:holeSize val="1" />
+  Valid
+Office2007: <c:holeSize val="90" />
+  Valid
+Office2007: <c:holeSize val="abc" />
+  Schema Sch_AttributeValueDataTypeDetailed
+    The attribute 'val' has invalid value 'abc'. The string 'abc' is not a valid 'Byte' value.
+    Node: /c:holeSize[1]
+Office2007: <c:holeSize val="256" />
+  Schema Sch_AttributeValueDataTypeDetailed
+    The attribute 'val' has invalid value '256'. The string '256' is not a valid 'Byte' value.
+    Node: /c:holeSize[1]
+Office2007: <c:holeSize val="-1" />
+  Schema Sch_AttributeValueDataTypeDetailed
+    The attribute 'val' has invalid value '-1'. The string '-1' is not a valid 'Byte' value.
+    Node: /c:holeSize[1]
+Office2007: <c:holeSize val="0" />
+  Schema Sch_AttributeValueDataTypeDetailed
+     The MinInclusive constraint failed. The value must be greater than or equal to 1.
+    Node: /c:holeSize[1]
+Office2007: <c:holeSize val="91" />
+  Schema Sch_AttributeValueDataTypeDetailed
+     The MaxInclusive constraint failed. The value must be less than or equal to 90.
+    Node: /c:holeSize[1]

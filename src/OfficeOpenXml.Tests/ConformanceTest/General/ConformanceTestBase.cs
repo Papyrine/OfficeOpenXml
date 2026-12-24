@@ -1,13 +1,9 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Linq;
-using DocumentFormat.OpenXml.Packaging;
+using OfficeOpenXml.Packaging;
 
-namespace DocumentFormat.OpenXml.Tests
+namespace OfficeOpenXml.Tests
 {
     public abstract class ConformanceTestBase
 <TGeneratedCode, TPackage, TElement>         where TElement : OpenXmlElement
@@ -52,7 +48,7 @@ namespace DocumentFormat.OpenXml.Tests
             {
                 MarkupCompatibilityProcessSettings = new MarkupCompatibilityProcessSettings(
                         MarkupCompatibilityProcessMode.ProcessAllParts,
-                        DocumentFormat.OpenXml.FileFormatVersions.Office2013),
+                        OfficeOpenXml.FileFormatVersions.Office2013),
             };
 
             if (typeof(TPackage) == typeof(WordprocessingDocument))

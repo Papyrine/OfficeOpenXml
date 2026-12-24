@@ -1,10 +1,7 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System;
 using System.Diagnostics.CodeAnalysis;
-
-namespace DocumentFormat.OpenXml.Framework;
 
 /// <summary>
 /// A structure that defines a namespace.
@@ -13,7 +10,7 @@ namespace DocumentFormat.OpenXml.Framework;
 [Obsolete(ExperimentalApis.Message, DiagnosticId = ExperimentalApis.Framework, UrlFormat = ExperimentalApis.UrlFormat)]
 internal readonly partial struct OpenXmlNamespace : IComparable<OpenXmlNamespace>, IEquatable<OpenXmlNamespace>
 {
-    private readonly string? _uri;
+    readonly string? _uri;
 
     /// <summary>
     /// Initializes a new instance of the <see cref="OpenXmlNamespace"/> struct.

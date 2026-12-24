@@ -1,10 +1,7 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using DocumentFormat.OpenXml.Framework;
-using System.Net.NetworkInformation;
-
-namespace DocumentFormat.OpenXml.Generator.Models;
+namespace OfficeOpenXml.Generator.Models;
 
 public sealed record class QName : IComparable<QName>
 {
@@ -34,15 +31,7 @@ public sealed record class QName : IComparable<QName>
             && string.Equals(Name, other.Name, StringComparison.Ordinal);
     }
 
-    public override int GetHashCode()
-    {
-        var hash = default(HashCode);
-
-        hash.Add(Prefix, StringComparer.Ordinal);
-        hash.Add(Name, StringComparer.Ordinal);
-
-        return hash.ToHashCode();
-    }
+    public override int GetHashCode() => (Prefix, Name).GetHashCode();
 
     public static QName Parse(string input)
     {
@@ -53,7 +42,7 @@ public sealed record class QName : IComparable<QName>
             return new(string.Empty, input);
         }
 
-        return new(input.Substring(0, idx), input.Substring(idx + 1));
+        return new(input[..idx], input[(idx + 1)..]);
     }
 
     public int CompareTo(QName other)

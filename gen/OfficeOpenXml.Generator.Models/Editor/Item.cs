@@ -3,6 +3,4 @@
 
 using System.CodeDom.Compiler;
 
-namespace DocumentFormat.OpenXml.Generator.Editor;
-
 internal record Item(ItemType Type, string Name, Action<IndentedTextWriter> Action);

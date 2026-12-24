@@ -3,13 +3,11 @@
 
 #nullable enable
 
-using System.IO;
-using DocumentFormat.OpenXml.Features;
-using DocumentFormat.OpenXml.Packaging;
-using DocumentFormat.OpenXml.Packaging.Builder;
 using NSubstitute;
+using OfficeOpenXml.Features;
+using OfficeOpenXml.Packaging;
 
-namespace DocumentFormat.OpenXml.Framework.Tests.Features;
+namespace OfficeOpenXml.Framework.Tests.Features;
 
 public class SaveablePackageTests
 {

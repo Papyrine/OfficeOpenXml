@@ -1,10 +1,9 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System;
-using DocumentFormat.OpenXml.Features;
+using OfficeOpenXml.Features;
 
-namespace DocumentFormat.OpenXml.Packaging
+namespace OfficeOpenXml.Packaging
 {
     /// <summary>
     /// Defines a class for all extended parts (Application specific part).
@@ -41,10 +40,7 @@ namespace DocumentFormat.OpenXml.Packaging
         {
             ThrowIfObjectDisposed();
 
-            if (subPart is null)
-            {
-                throw new ArgumentNullException(nameof(subPart));
-            }
+            ArgumentNullException.ThrowIfNull(subPart);
 
             if (subPart.OpenXmlPackage == InternalOpenXmlPackage)
             {
@@ -77,10 +73,7 @@ namespace DocumentFormat.OpenXml.Packaging
         {
             ThrowIfObjectDisposed();
 
-            if (contentType is null)
-            {
-                throw new ArgumentNullException(nameof(contentType));
-            }
+            ArgumentNullException.ThrowIfNull(contentType);
 
             if (contentType.Length == 0)
             {
@@ -95,7 +88,7 @@ namespace DocumentFormat.OpenXml.Packaging
         /// <inheritdoc/>
         public override IFeatureCollection Features => _features ??= new ExtendPartFeatures(this);
 
-        private sealed class ExtendPartFeatures : PartFeatureCollection, ITargetFeature
+        sealed class ExtendPartFeatures : PartFeatureCollection, ITargetFeature
         {
             public ExtendPartFeatures(OpenXmlPart part)
                 : base(part)

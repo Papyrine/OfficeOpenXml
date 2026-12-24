@@ -3,10 +3,7 @@
 
 using System.Xml;
 
-namespace DocumentFormat.OpenXml.Framework
+internal interface INameProvider
 {
-    internal interface INameProvider
-    {
-        XmlQualifiedName? QName { get; }
-    }
+    XmlQualifiedName? QName { get; }
 }

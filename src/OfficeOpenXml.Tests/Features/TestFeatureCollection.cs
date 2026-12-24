@@ -3,36 +3,31 @@
 
 #nullable enable
 
-using System;
-using System.Collections;
-using System.Collections.Generic;
 using NSubstitute;
+using OfficeOpenXml.Features;
 
-namespace DocumentFormat.OpenXml.Features.Tests
+internal class TestFeatureCollection : IFeatureCollection
 {
-    internal class TestFeatureCollection : IFeatureCollection
+    readonly Dictionary<Type, object?> _types = new();
+
+    public object? this[Type key]
     {
-        private readonly Dictionary<Type, object?> _types = new();
-
-        public object? this[Type key]
-        {
-            get => _types.TryGetValue(key, out var result) ? result : null;
-            set => _types[key] = value;
-        }
-
-        public bool IsReadOnly => false;
-
-        public int Revision => 0;
-
-        public TFeature? Get<TFeature>() => (TFeature?)this[typeof(TFeature)];
-
-        public void AddMock<T>()
-            where T : class => Set(Substitute.For<T>());
-
-        public void Set<TFeature>(TFeature? instance) => this[typeof(TFeature)] = instance;
-
-        public IEnumerator<KeyValuePair<Type, object>> GetEnumerator() => _types.GetEnumerator();
-
-        IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
+        get => _types.TryGetValue(key, out var result) ? result : null;
+        set => _types[key] = value;
     }
+
+    public bool IsReadOnly => false;
+
+    public int Revision => 0;
+
+    public TFeature? Get<TFeature>() => (TFeature?)this[typeof(TFeature)];
+
+    public void AddMock<T>()
+        where T : class => Set(Substitute.For<T>());
+
+    public void Set<TFeature>(TFeature? instance) => this[typeof(TFeature)] = instance;
+
+    public IEnumerator<KeyValuePair<Type, object>> GetEnumerator() => _types.GetEnumerator();
+
+    IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
 }

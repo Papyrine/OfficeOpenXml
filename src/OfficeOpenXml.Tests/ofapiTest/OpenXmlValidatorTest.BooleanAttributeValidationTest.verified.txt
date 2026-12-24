@@ -1,0 +1,28 @@
+﻿Office2007: <c:overlay val="1" />
+  Valid
+Office2007: <c:overlay val="0" />
+  Valid
+Office2007: <c:overlay val="false" />
+  Valid
+Office2007: <c:overlay val="true" />
+  Valid
+Office2007: <c:overlay val="0" />
+  Valid
+Office2007: <c:overlay val="1" />
+  Valid
+Office2007: <c:overlay val="" />
+  Schema Sch_AttributeValueDataTypeDetailed
+    The attribute 'val' has invalid value ''. The attribute value cannot be empty.
+    Node: /c:overlay[1]
+Office2007: <c:overlay val="FALSE" />
+  Schema Sch_AttributeValueDataTypeDetailed
+    The attribute 'val' has invalid value 'FALSE'. The string 'FALSE' is not a valid 'Boolean' value.
+    Node: /c:overlay[1]
+Office2007: <c:overlay val="off" />
+  Schema Sch_AttributeValueDataTypeDetailed
+    The attribute 'val' has invalid value 'off'. The string 'off' is not a valid 'Boolean' value.
+    Node: /c:overlay[1]
+Office2007: <c:overlay val="00" />
+  Schema Sch_AttributeValueDataTypeDetailed
+    The attribute 'val' has invalid value '00'. The string '00' is not a valid 'Boolean' value.
+    Node: /c:overlay[1]

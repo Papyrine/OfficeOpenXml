@@ -1,19 +1,17 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using DocumentFormat.OpenXml.Packaging;
-using DocumentFormat.OpenXml.Wordprocessing;
-using System.IO;
 using System.Xml;
+using OfficeOpenXml.Packaging;
+using OfficeOpenXml.Wordprocessing;
+using A = OfficeOpenXml.Drawing;
+using Ap = OfficeOpenXml.ExtendedProperties;
+using Ds = OfficeOpenXml.CustomXmlDataProperties;
+using M = OfficeOpenXml.Math;
+using Ovml = OfficeOpenXml.Vml.Office;
+using V = OfficeOpenXml.Vml;
 
-using A = DocumentFormat.OpenXml.Drawing;
-using Ap = DocumentFormat.OpenXml.ExtendedProperties;
-using Ds = DocumentFormat.OpenXml.CustomXmlDataProperties;
-using M = DocumentFormat.OpenXml.Math;
-using Ovml = DocumentFormat.OpenXml.Vml.Office;
-using V = DocumentFormat.OpenXml.Vml;
-
-namespace DocumentFormat.OpenXml.Tests
+namespace OfficeOpenXml.Tests
 {
     public class GeneratedClass003
     {
@@ -27,7 +25,7 @@ namespace DocumentFormat.OpenXml.Tests
         }
 
         // Adds child parts and generates content of the specified part.
-        private void CreateParts(WordprocessingDocument document)
+        void CreateParts(WordprocessingDocument document)
         {
             ExtendedFilePropertiesPart extendedFilePropertiesPart1 = document.AddNewPart<ExtendedFilePropertiesPart>("rId3");
             GenerateExtendedFilePropertiesPart1Content(extendedFilePropertiesPart1);
@@ -75,7 +73,7 @@ namespace DocumentFormat.OpenXml.Tests
         }
 
         // Generates content of extendedFilePropertiesPart1.
-        private void GenerateExtendedFilePropertiesPart1Content(ExtendedFilePropertiesPart extendedFilePropertiesPart1)
+        void GenerateExtendedFilePropertiesPart1Content(ExtendedFilePropertiesPart extendedFilePropertiesPart1)
         {
             Ap.Properties properties1 = new Ap.Properties();
             properties1.AddNamespaceDeclaration("vt", "http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes");
@@ -133,7 +131,7 @@ namespace DocumentFormat.OpenXml.Tests
         }
 
         // Generates content of mainDocumentPart1.
-        private void GenerateMainDocumentPart1Content(MainDocumentPart mainDocumentPart1)
+        void GenerateMainDocumentPart1Content(MainDocumentPart mainDocumentPart1)
         {
             Document document1 = new Document();
             document1.AddNamespaceDeclaration("ve", "http://schemas.openxmlformats.org/markup-compatibility/2006");
@@ -726,7 +724,7 @@ namespace DocumentFormat.OpenXml.Tests
         }
 
         // Generates content of webSettingsPart1.
-        private void GenerateWebSettingsPart1Content(WebSettingsPart webSettingsPart1)
+        void GenerateWebSettingsPart1Content(WebSettingsPart webSettingsPart1)
         {
             WebSettings webSettings1 = new WebSettings();
             webSettings1.AddNamespaceDeclaration("r", "http://schemas.openxmlformats.org/officeDocument/2006/relationships");
@@ -739,7 +737,7 @@ namespace DocumentFormat.OpenXml.Tests
         }
 
         // Generates content of documentSettingsPart1.
-        private void GenerateDocumentSettingsPart1Content(DocumentSettingsPart documentSettingsPart1)
+        void GenerateDocumentSettingsPart1Content(DocumentSettingsPart documentSettingsPart1)
         {
             Settings settings1 = new Settings();
             settings1.AddNamespaceDeclaration("o", "urn:schemas-microsoft-com:office:office");
@@ -831,7 +829,7 @@ namespace DocumentFormat.OpenXml.Tests
         }
 
         // Generates content of styleDefinitionsPart1.
-        private void GenerateStyleDefinitionsPart1Content(StyleDefinitionsPart styleDefinitionsPart1)
+        void GenerateStyleDefinitionsPart1Content(StyleDefinitionsPart styleDefinitionsPart1)
         {
             Styles styles1 = new Styles();
             styles1.AddNamespaceDeclaration("r", "http://schemas.openxmlformats.org/officeDocument/2006/relationships");
@@ -1348,7 +1346,7 @@ namespace DocumentFormat.OpenXml.Tests
         }
 
         // Generates content of themePart1.
-        private void GenerateThemePart1Content(ThemePart themePart1)
+        void GenerateThemePart1Content(ThemePart themePart1)
         {
             A.Theme theme1 = new A.Theme() { Name = "Office Theme" };
             theme1.AddNamespaceDeclaration("a", "http://schemas.openxmlformats.org/drawingml/2006/main");
@@ -1914,7 +1912,7 @@ namespace DocumentFormat.OpenXml.Tests
         }
 
         // Generates content of glossaryDocumentPart1.
-        private void GenerateGlossaryDocumentPart1Content(GlossaryDocumentPart glossaryDocumentPart1)
+        void GenerateGlossaryDocumentPart1Content(GlossaryDocumentPart glossaryDocumentPart1)
         {
             GlossaryDocument glossaryDocument1 = new GlossaryDocument();
             glossaryDocument1.AddNamespaceDeclaration("ve", "http://schemas.openxmlformats.org/markup-compatibility/2006");
@@ -1989,7 +1987,7 @@ namespace DocumentFormat.OpenXml.Tests
         }
 
         // Generates content of webSettingsPart2.
-        private void GenerateWebSettingsPart2Content(WebSettingsPart webSettingsPart2)
+        void GenerateWebSettingsPart2Content(WebSettingsPart webSettingsPart2)
         {
             WebSettings webSettings2 = new WebSettings();
             webSettings2.AddNamespaceDeclaration("r", "http://schemas.openxmlformats.org/officeDocument/2006/relationships");
@@ -2002,7 +2000,7 @@ namespace DocumentFormat.OpenXml.Tests
         }
 
         // Generates content of documentSettingsPart2.
-        private void GenerateDocumentSettingsPart2Content(DocumentSettingsPart documentSettingsPart2)
+        void GenerateDocumentSettingsPart2Content(DocumentSettingsPart documentSettingsPart2)
         {
             Settings settings2 = new Settings();
             settings2.AddNamespaceDeclaration("o", "urn:schemas-microsoft-com:office:office");
@@ -2078,7 +2076,7 @@ namespace DocumentFormat.OpenXml.Tests
         }
 
         // Generates content of styleDefinitionsPart2.
-        private void GenerateStyleDefinitionsPart2Content(StyleDefinitionsPart styleDefinitionsPart2)
+        void GenerateStyleDefinitionsPart2Content(StyleDefinitionsPart styleDefinitionsPart2)
         {
             Styles styles2 = new Styles();
             styles2.AddNamespaceDeclaration("r", "http://schemas.openxmlformats.org/officeDocument/2006/relationships");
@@ -2483,7 +2481,7 @@ namespace DocumentFormat.OpenXml.Tests
         }
 
         // Generates content of fontTablePart1.
-        private void GenerateFontTablePart1Content(FontTablePart fontTablePart1)
+        void GenerateFontTablePart1Content(FontTablePart fontTablePart1)
         {
             Fonts fonts1 = new Fonts();
             fonts1.AddNamespaceDeclaration("r", "http://schemas.openxmlformats.org/officeDocument/2006/relationships");
@@ -2552,7 +2550,7 @@ namespace DocumentFormat.OpenXml.Tests
         }
 
         // Generates content of fontTablePart2.
-        private void GenerateFontTablePart2Content(FontTablePart fontTablePart2)
+        void GenerateFontTablePart2Content(FontTablePart fontTablePart2)
         {
             Fonts fonts2 = new Fonts();
             fonts2.AddNamespaceDeclaration("r", "http://schemas.openxmlformats.org/officeDocument/2006/relationships");
@@ -2621,7 +2619,7 @@ namespace DocumentFormat.OpenXml.Tests
         }
 
         // Generates content of customXmlPart1.
-        private void GenerateCustomXmlPart1Content(CustomXmlPart customXmlPart1)
+        void GenerateCustomXmlPart1Content(CustomXmlPart customXmlPart1)
         {
             using (XmlWriter writer = XmlWriter.Create(customXmlPart1.GetStream(System.IO.FileMode.Create)))
             {
@@ -2630,7 +2628,7 @@ namespace DocumentFormat.OpenXml.Tests
         }
 
         // Generates content of customXmlPropertiesPart1.
-        private void GenerateCustomXmlPropertiesPart1Content(CustomXmlPropertiesPart customXmlPropertiesPart1)
+        void GenerateCustomXmlPropertiesPart1Content(CustomXmlPropertiesPart customXmlPropertiesPart1)
         {
             Ds.DataStoreItem dataStoreItem1 = new Ds.DataStoreItem() { ItemId = "{7776B924-6173-4963-94EF-05AF7A57A4C4}" };
             dataStoreItem1.AddNamespaceDeclaration("ds", "http://schemas.openxmlformats.org/officeDocument/2006/customXml");
@@ -2641,7 +2639,7 @@ namespace DocumentFormat.OpenXml.Tests
             customXmlPropertiesPart1.DataStoreItem = dataStoreItem1;
         }
 
-        private void SetPackageProperties(OpenXmlPackage document)
+        void SetPackageProperties(OpenXmlPackage document)
         {
             document.PackageProperties.Creator = "Eric White (DPE)";
             document.PackageProperties.Revision = "3";

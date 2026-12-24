@@ -1,23 +1,17 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System;
-using System.Collections;
-using System.Collections.Generic;
-using System.Diagnostics;
 using System.Diagnostics.CodeAnalysis;
-using System.IO;
 using System.IO.Packaging;
-using DocumentFormat.OpenXml.Packaging;
-using DocumentFormat.OpenXml.Packaging.Builder;
-
-namespace DocumentFormat.OpenXml.Features;
+using OfficeOpenXml;
+using OfficeOpenXml.Features;
+using OfficeOpenXml.Packaging;
 
 internal abstract class PackageFeatureBase : IPackage, IPackageFeature, IRelationshipFilterFeature, IPackageProperties, IPackageInitializer
 {
-    private RelationshipCollection? _relationships;
-    private Action<PackageRelationshipBuilder>? _relationshipFilter;
-    private Dictionary<Uri, PackagePart>? _parts;
+    RelationshipCollection? _relationships;
+    Action<PackageRelationshipBuilder>? _relationshipFilter;
+    Dictionary<Uri, PackagePart>? _parts;
 
     protected PackageFeatureBase()
     {
@@ -25,7 +19,7 @@ internal abstract class PackageFeatureBase : IPackage, IPackageFeature, IRelatio
 
     protected abstract Package Package { get; }
 
-    private PackagePart GetOrCreatePart(System.IO.Packaging.PackagePart part)
+    PackagePart GetOrCreatePart(System.IO.Packaging.PackagePart part)
     {
         if (_parts is not null && _parts.TryGetValue(part.Uri, out var existing))
         {
@@ -47,34 +41,17 @@ internal abstract class PackageFeatureBase : IPackage, IPackageFeature, IRelatio
             return;
         }
 
-#if NETFRAMEWORK
-        List<Uri>? unused = null;
-#endif
-
-        foreach (var part in _parts)
+        // A copy, because .NET Framework can't remove items while enumerating
+        foreach (var (uri, part) in _parts.ToList())
         {
-            if (Package.PartExists(part.Key))
+            if (Package.PartExists(uri))
             {
-                part.Value.Part = Package.GetPart(part.Key);
+                part.Part = Package.GetPart(uri);
             }
             else
             {
-#if NET
-                _parts.Remove(part.Key);
-#else
-                (unused ??= new()).Add(part.Key);
-#endif
+                _parts.Remove(uri);
             }
-
-#if NETFRAMEWORK
-            if (unused is not null)
-            {
-                foreach (var uri in unused)
-                {
-                    _parts.Remove(uri);
-                }
-            }
-#endif
         }
     }
 
@@ -112,7 +89,7 @@ internal abstract class PackageFeatureBase : IPackage, IPackageFeature, IRelatio
         {
             // ZipArchive.Flush only exists on .NET Framework (https://github.com/dotnet/runtime/issues/24149)
 #if NETFRAMEWORK
-            var canSave = Package.FileOpenAccess.HasFlagFast(FileAccess.Write) ? PackageCapabilities.Save : PackageCapabilities.None;
+            var canSave = Package.FileOpenAccess.HasFlag(FileAccess.Write) ? PackageCapabilities.Save : PackageCapabilities.None;
             var uriSupport = GetSupportsMalformedUri() ? PackageCapabilities.MalformedUri : PackageCapabilities.None;
 
             return canSave | uriSupport | PackageCapabilities.Cached | PackageCapabilities.LargePartStreams;
@@ -125,7 +102,7 @@ internal abstract class PackageFeatureBase : IPackage, IPackageFeature, IRelatio
     IRelationshipCollection IPackage.Relationships => _relationships ??= new PackageRelationshipCollection(this);
 
 #if NETFRAMEWORK
-    private static bool GetSupportsMalformedUri()
+    static bool GetSupportsMalformedUri()
         => Uri.TryCreate("mailto:one@", UriKind.RelativeOrAbsolute, out _);
 #endif
 
@@ -179,9 +156,9 @@ internal abstract class PackageFeatureBase : IPackage, IPackageFeature, IRelatio
 
     string? IPackageProperties.ContentStatus { get => Package.PackageProperties.ContentStatus; set => Package.PackageProperties.ContentStatus = value; }
 
-    private sealed class PackagePart : IPackagePart
+    sealed class PackagePart : IPackagePart
     {
-        private readonly PartRelationshipCollection _relationships;
+        readonly PartRelationshipCollection _relationships;
 
         public PackagePart(PackageFeatureBase package, System.IO.Packaging.PackagePart part)
         {
@@ -204,7 +181,7 @@ internal abstract class PackageFeatureBase : IPackage, IPackageFeature, IRelatio
             => Part.GetStream(open, write);
     }
 
-    private sealed class PackageRelationshipCollection : RelationshipCollection
+    sealed class PackageRelationshipCollection : RelationshipCollection
     {
         public PackageRelationshipCollection(PackageFeatureBase feature)
             : base(feature)
@@ -223,7 +200,7 @@ internal abstract class PackageFeatureBase : IPackage, IPackageFeature, IRelatio
             => Feature.Package.GetRelationships();
     }
 
-    private sealed class PartRelationshipCollection : RelationshipCollection
+    sealed class PartRelationshipCollection : RelationshipCollection
     {
         public PartRelationshipCollection(PackageFeatureBase feature, Uri uri)
             : base(feature) => Uri = uri;
@@ -249,13 +226,13 @@ internal abstract class PackageFeatureBase : IPackage, IPackageFeature, IRelatio
         }
     }
 
-    private abstract class RelationshipCollection : IRelationshipCollection
+    abstract class RelationshipCollection : IRelationshipCollection
     {
-        private Dictionary<string, PackageRelationshipBuilder>? _relationships;
+        Dictionary<string, PackageRelationshipBuilder>? _relationships;
 
         public RelationshipCollection(PackageFeatureBase feature) => Feature = feature;
 
-        private Dictionary<string, PackageRelationshipBuilder> Relationships
+        Dictionary<string, PackageRelationshipBuilder> Relationships
         {
             get
             {
@@ -266,7 +243,7 @@ internal abstract class PackageFeatureBase : IPackage, IPackageFeature, IRelatio
         }
 
         [MemberNotNull(nameof(_relationships))]
-        private void Load()
+        void Load()
         {
             if (_relationships is null)
             {

@@ -2,9 +2,9 @@
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
 using BenchmarkDotNet.Attributes;
-using DocumentFormat.OpenXml.Wordprocessing;
+using OfficeOpenXml.Wordprocessing;
 
-namespace DocumentFormat.OpenXml.Benchmarks;
+namespace OfficeOpenXml.Benchmarks;
 
 /// <summary>
 /// Benchmarks <see cref="OpenXmlElement.CloneNode(bool)"/> across several representative element
@@ -14,12 +14,12 @@ namespace DocumentFormat.OpenXml.Benchmarks;
 /// </summary>
 public class CloneNodeTests
 {
-    private Text _text = null!;
-    private Run _runWithFormatting = null!;
-    private Paragraph _simpleParagraph = null!;
-    private Paragraph _formattedParagraph = null!;
-    private Body _bodyOfTen = null!;
-    private Body _bodyOfHundred = null!;
+    Text _text = null!;
+    Run _runWithFormatting = null!;
+    Paragraph _simpleParagraph = null!;
+    Paragraph _formattedParagraph = null!;
+    Body _bodyOfTen = null!;
+    Body _bodyOfHundred = null!;
 
     [GlobalSetup]
     public void Setup()
@@ -79,7 +79,7 @@ public class CloneNodeTests
     [Benchmark]
     public OpenXmlElement Body_HundredParagraphs_Deep() => _bodyOfHundred.CloneNode(true);
 
-    private static Body BuildBody(int paragraphCount)
+    static Body BuildBody(int paragraphCount)
     {
         var body = new Body();
         for (var i = 0; i < paragraphCount; i++)

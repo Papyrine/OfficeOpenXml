@@ -3,23 +3,14 @@
 
 #nullable enable
 
-using System;
-using System.Collections;
-using System.Collections.Generic;
-using System.IO;
-using System.Linq;
-using System.Reflection;
 using System.Text.Json;
 using System.Text.Json.Serialization;
-using DocumentFormat.OpenXml.Framework;
-using DocumentFormat.OpenXml.Framework.Tests;
-using DocumentFormat.OpenXml.Validation.Schema;
 
-namespace DocumentFormat.OpenXml.Packaging.Tests
+namespace OfficeOpenXml.Packaging.Tests
 {
     public class ParticleTests
     {
-        private readonly OpenXmlSchemaType _type = new(new OpenXmlQualifiedName("Test", "http://test.com"), new OpenXmlQualifiedName("Test", "http://test.com"));
+        readonly OpenXmlSchemaType _type = new(new OpenXmlQualifiedName("Test", "http://test.com"), new OpenXmlQualifiedName("Test", "http://test.com"));
 
         public static IEnumerable<FileFormatVersions> Versions() => FileFormatVersionExtensions.AllVersions;
 
@@ -169,7 +160,7 @@ namespace DocumentFormat.OpenXml.Packaging.Tests
             {
                 foreach (var type in elements)
                 {
-                    var constructor = type.GetConstructor(Cached.Array<Type>());
+                    var constructor = type.GetConstructor(Array.Empty<Type>());
 
                     if (constructor is not null)
                     {
@@ -195,10 +186,10 @@ namespace DocumentFormat.OpenXml.Packaging.Tests
                 }
             }
 
-            await AssertEqual(constraints);
+            await Verify(Serialize(constraints), "json");
         }
 
-        private async Task AssertEqual(Dictionary<Type, VersionCollection<ParticleConstraint>> constraints)
+        static string Serialize(Dictionary<Type, VersionCollection<ParticleConstraint>> constraints)
         {
             var options = new JsonSerializerOptions
             {
@@ -214,37 +205,24 @@ namespace DocumentFormat.OpenXml.Packaging.Tests
                 },
             };
 
-            var tmp = Path.GetTempFileName();
+            var orderedData = constraints.OrderBy(t => t.Key.FullName, StringComparer.Ordinal);
 
-            Console.WriteLine($"Writing output to {tmp}");
-            Console.WriteLine(@"Expected output in data\Particles.json");
-
-            using (var fs = File.OpenWrite(tmp))
+            using var stream = new MemoryStream();
+            using (var writer = new Utf8JsonWriter(stream, new JsonWriterOptions
             {
-                fs.SetLength(0);
-
-                var orderedData = constraints.OrderBy(t => t.Key.FullName, StringComparer.Ordinal);
-
-                using var writer = new Utf8JsonWriter(fs, new JsonWriterOptions
-                {
-                    Indented = true,
-                    IndentSize = 1,
-                });
-
+                Indented = true,
+                IndentSize = 1,
+            }))
+            {
                 JsonSerializer.Serialize(writer, orderedData, options);
             }
 
-            using (var expectedStream = typeof(ParticleTests).GetTypeInfo().Assembly.GetManifestResourceStream("DocumentFormat.OpenXml.Tests.Packaging.data.Particles.json"))
-            using (var actualStream = File.OpenRead(tmp))
-            {
-                await Assert.That(expectedStream).IsNotNull();
-                await TestUtility.ValidateJsonFileContentsAreEqual(expectedStream, actualStream);
-            }
+            return Encoding.UTF8.GetString(stream.ToArray());
         }
 
-        private class VersionCollection<T> : IEnumerable<KeyValuePair<FileFormatVersions, T>>
+        class VersionCollection<T> : IEnumerable<KeyValuePair<FileFormatVersions, T>>
         {
-            private readonly List<KeyValuePair<FileFormatVersions, T>> _dic = new List<KeyValuePair<FileFormatVersions, T>>();
+            readonly List<KeyValuePair<FileFormatVersions, T>> _dic = new List<KeyValuePair<FileFormatVersions, T>>();
 
             public VersionCollection()
             {
@@ -278,7 +256,7 @@ namespace DocumentFormat.OpenXml.Packaging.Tests
             IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
         }
 
-        private sealed class TypeNameConverter : JsonConverter<Type>
+        sealed class TypeNameConverter : JsonConverter<Type>
         {
 
             public override Type? Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options) => throw new NotImplementedException();
@@ -286,14 +264,14 @@ namespace DocumentFormat.OpenXml.Packaging.Tests
             public override void Write(Utf8JsonWriter writer, Type value, JsonSerializerOptions options) => writer.WriteStringValue(value.FullName);
         }
 
-        private sealed class QNameConverter : JsonConverter<OpenXmlQualifiedName>
+        sealed class QNameConverter : JsonConverter<OpenXmlQualifiedName>
         {
             public override OpenXmlQualifiedName Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options) => throw new NotImplementedException();
 
             public override void Write(Utf8JsonWriter writer, OpenXmlQualifiedName value, JsonSerializerOptions options) => writer.WriteStringValue(value.ToString());
         }
 
-        private sealed class ParticleConstraintConverter : JsonConverter<ParticleConstraint>
+        sealed class ParticleConstraintConverter : JsonConverter<ParticleConstraint>
         {
             public override ParticleConstraint? Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options) => throw new NotImplementedException();
 

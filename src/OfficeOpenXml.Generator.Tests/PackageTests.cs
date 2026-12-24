@@ -1,4 +1,4 @@
-namespace DocumentFormat.OpenXml.Generator.Tests;
+namespace OfficeOpenXml.Generator.Tests;
 
 /// <summary>
 /// The features generated for classes with [OpenXmlPackage], which don't depend on any switch.
@@ -11,15 +11,15 @@ public class PackageTests
 
         public partial class WordprocessingDocument
         {
-            [DocumentFormat.OpenXml.Generator.OpenXmlPackage("WordprocessingDocument")]
+            [OpenXmlPackage("WordprocessingDocument")]
             private partial class PackageFeatures
             {
             }
         }
         """;
 
-    private const string PartFactory = "Package_WordprocessingDocument_IPartFactoryFeature.g.cs";
-    private const string RootElements = "Package_WordprocessingDocument_IRootElementFeature.g.cs";
+    const string PartFactory = "Package_WordprocessingDocument_IPartFactoryFeature.g.cs";
+    const string RootElements = "Package_WordprocessingDocument_IRootElementFeature.g.cs";
 
     [Test]
     public async Task Features() =>
@@ -44,7 +44,7 @@ public class PackageTests
                         {
                             public partial record Third
                             {
-                                [DocumentFormat.OpenXml.Generator.OpenXmlPackage("WordprocessingDocument")]
+                                [OpenXmlPackage("WordprocessingDocument")]
                                 private partial class Fourth<TKey, TValue>
                                     where TKey : struct
                                     where TValue : new()

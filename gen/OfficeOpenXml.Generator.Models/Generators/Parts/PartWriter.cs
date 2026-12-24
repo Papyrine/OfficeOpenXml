@@ -1,36 +1,35 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using DocumentFormat.OpenXml.Generator.Editor;
-using DocumentFormat.OpenXml.Generator.Models;
 using System.CodeDom.Compiler;
+using OfficeOpenXml.Generator.Editor;
+using OfficeOpenXml.Generator.Models;
 
-namespace DocumentFormat.OpenXml.Generator.Generators.Parts;
+namespace OfficeOpenXml.Generator.Generators.Parts;
 
 public static class PartWriter
 {
-    private static readonly HashSet<string> ParameterlessTypes = new()
+    static readonly HashSet<string> ParameterlessTypes = new()
     {
         "CustomXmlPart",
         "CustomPropertyPart",
         "EmbeddedControlPersistenceBinaryDataPart",
     };
 
-    private static readonly string[] _usings = new[]
+    static readonly string[] _usings = new[]
     {
-        "DocumentFormat.OpenXml.Features",
-        "DocumentFormat.OpenXml.Framework",
+        "OfficeOpenXml.Features",
         "System",
         "System.Collections.Generic",
         "System.Diagnostics.CodeAnalysis",
     };
 
-    private static readonly BlockOptions _options = new()
+    static readonly BlockOptions _options = new()
     {
         IncludeTrailingNewline = false,
     };
 
-    private static IEnumerable<string> GetInterfaces(Part type)
+    static IEnumerable<string> GetInterfaces(Part type)
     {
         if (type.HasFixedContent)
         {
@@ -56,7 +55,7 @@ public static class PartWriter
 
         writer.WriteLine();
 
-        writer.WriteLine("namespace DocumentFormat.OpenXml.Packaging");
+        writer.WriteLine("namespace OfficeOpenXml.Packaging");
         using (writer.AddBlock(_options with { AddNewLineBeforeClosing = true }))
         {
             writer.WriteDocumentationComment($"Defines the {type.Name}");
@@ -68,7 +67,7 @@ public static class PartWriter
 
             writer.Indent++;
 
-            foreach (var i in GetInterfaces(type).OrderBy(i => i))
+            foreach (var i in GetInterfaces(type).Order())
             {
                 writer.WriteLine(",");
                 writer.Write(i);
@@ -176,7 +175,7 @@ public static class PartWriter
         writer.WriteLine();
     }
 
-    private static void WriteDataPartConstraints(this IndentedTextWriter writer, OpenXmlGeneratorServices services, Part part)
+    static void WriteDataPartConstraints(this IndentedTextWriter writer, OpenXmlGeneratorServices services, Part part)
     {
         writer.Write("bool IKnownDataPartFeature.IsKnown(string relationshipId) => relationshipId is ");
 
@@ -197,7 +196,7 @@ public static class PartWriter
         writer.WriteLine(";");
     }
 
-    private static void WritePartConstraints(this IndentedTextWriter writer, OpenXmlGeneratorServices services, Part type)
+    static void WritePartConstraints(this IndentedTextWriter writer, OpenXmlGeneratorServices services, Part type)
     {
         writer.WriteLine("private static readonly PartConstraints _partConstraints = new ()");
 
@@ -226,14 +225,14 @@ public static class PartWriter
         writer.WriteLine("IEnumerable<PartConstraintRule> IPartConstraintFeature.Rules => _partConstraints.Rules;");
     }
 
-    private static IEnumerable<Item> GetMembers(OpenXmlGeneratorServices services, Part type)
+    static IEnumerable<Item> GetMembers(OpenXmlGeneratorServices services, Part type)
      => BuildMembers(services, type)
          .SelectMany(i => i)
          .Where(i => i != null)
          .OrderBy(i => i!.Type)
          .ThenBy(i => i!.Name)!;
 
-    private static IEnumerable<IEnumerable<Item?>> BuildMembers(OpenXmlGeneratorServices services, Part type)
+    static IEnumerable<IEnumerable<Item?>> BuildMembers(OpenXmlGeneratorServices services, Part type)
     {
         yield return GetConstants(type);
         yield return GetConstructors(type);
@@ -244,7 +243,7 @@ public static class PartWriter
         yield return GetSchemaTypedParts(services, type);
     }
 
-    private static IEnumerable<Item> GetConstants(Part type)
+    static IEnumerable<Item> GetConstants(Part type)
     {
         if (type.ContentType is not null)
         {
@@ -267,7 +266,7 @@ public static class PartWriter
         }
     }
 
-    private static void WriteTargetPaths(IndentedTextWriter writer, OpenXmlGeneratorServices services, Part type)
+    static void WriteTargetPaths(IndentedTextWriter writer, OpenXmlGeneratorServices services, Part type)
     {
         if (type.Extension is not null)
         {
@@ -338,7 +337,7 @@ public static class PartWriter
         }
     }
 
-    private static IEnumerable<Item> GetStronglyTypedProperties(Part type)
+    static IEnumerable<Item> GetStronglyTypedProperties(Part type)
     {
         if (type.ContentType is not null)
         {
@@ -359,7 +358,7 @@ public static class PartWriter
         }
     }
 
-    private static IEnumerable<Item> GetSchemaTypedParts(OpenXmlGeneratorServices services, Part type)
+    static IEnumerable<Item> GetSchemaTypedParts(OpenXmlGeneratorServices services, Part type)
     {
         if (!services.TryGetPartClassName(type.Root, type.RootElement, out var api))
         {
@@ -437,15 +436,7 @@ public static class PartWriter
 
                 using (writer.AddPropertyAccessor("set", _options))
                 {
-                    writer.WriteLine("if (value is null)");
-
-                    using (writer.AddBlock(_options))
-                    {
-                        writer.WriteLine("throw new ArgumentNullException(nameof(value));");
-                    }
-
-                    writer.WriteLineNoTabs();
-                    writer.WriteLine();
+                    writer.WriteLine("ArgumentNullException.ThrowIfNull(value);");
                     writer.WriteLine("SetDomTree(value);");
                 }
 
@@ -454,7 +445,7 @@ public static class PartWriter
         });
     }
 
-    private static IEnumerable<Item> GetInVersionMethod(Part type)
+    static IEnumerable<Item> GetInVersionMethod(Part type)
     {
         if (type.Version == OfficeVersion.Office2007)
         {
@@ -474,7 +465,7 @@ public static class PartWriter
         });
     }
 
-    private static IEnumerable<Item> GetTypedPartProperties(Part type) => type.Children
+    static IEnumerable<Item> GetTypedPartProperties(Part type) => type.Children
         .Where(i => !i.IsDataPartReference)
         .Select(p =>
         {
@@ -495,7 +486,7 @@ public static class PartWriter
             });
         });
 
-    private static IEnumerable<Item> GetConstructors(Part type)
+    static IEnumerable<Item> GetConstructors(Part type)
     {
         yield return new(ItemType.Constructor, string.Empty, writer =>
         {
@@ -508,7 +499,7 @@ public static class PartWriter
         });
     }
 
-    private static IEnumerable<Item> GetAddPartMethods(Part type)
+    static IEnumerable<Item> GetAddPartMethods(Part type)
     {
         IEnumerable<Item> CreatePartMethods(PartChild p)
         {
@@ -524,14 +515,14 @@ public static class PartWriter
             .SelectMany(CreatePartMethods);
     }
 
-    private enum AddPartParameter
+    enum AddPartParameter
     {
         ContentType,
         PartType,
         MediaDataPart,
     }
 
-    private static void GenerateAddPartMethod(IndentedTextWriter writer, Part type, PartChild p, AddPartParameter partParameter, bool hasId)
+    static void GenerateAddPartMethod(IndentedTextWriter writer, Part type, PartChild p, AddPartParameter partParameter, bool hasId)
     {
         const string ContentTypeParameterName = "contentType";
         const string MediaPartParameterName = "mediaDataPart";

@@ -1,18 +1,15 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System;
-using System.Collections.Generic;
-using System.IO;
-using DocumentFormat.OpenXml.Packaging;
-using DocumentFormat.OpenXml.Tests.WebExtensionClass;
-using DocumentFormat.OpenXml.Validation;
-using static DocumentFormat.OpenXml.Tests.TestAssets;
-using A = DocumentFormat.OpenXml.Drawing;
-using We = DocumentFormat.OpenXml.Office2013.WebExtension;
-using Wetp = DocumentFormat.OpenXml.Office2013.WebExtentionPane;
+using OfficeOpenXml.Packaging;
+using OfficeOpenXml.Tests.WebExtensionClass;
+using OfficeOpenXml.Validation;
+using static OfficeOpenXml.Tests.TestAssets;
+using A = OfficeOpenXml.Drawing;
+using We = OfficeOpenXml.Office2013.WebExtension;
+using Wetp = OfficeOpenXml.Office2013.WebExtentionPane;
 
-namespace DocumentFormat.OpenXml.Tests.WebExtension
+namespace OfficeOpenXml.Tests.WebExtension
 {
     public class WebExtensionTest
     {
@@ -141,7 +138,7 @@ namespace DocumentFormat.OpenXml.Tests.WebExtension
         /// <param name="svCallback"></param>
         /// <param name="dblCallback"></param>
         /// <param name="uint32Callback"></param>
-        private void Walker_WebExtentionPane(
+        void Walker_WebExtentionPane(
             Wetp.Taskpanes tps,
             Func<StringValue, StringValue> svCallback,
             Func<DoubleValue, DoubleValue> dblCallback,
@@ -168,7 +165,7 @@ namespace DocumentFormat.OpenXml.Tests.WebExtension
         /// <param name="wep">WebExtensionPart the element to be walked</param>
         /// <param name="svCallback">StringValueFoo delegate to be called for StringValues</param>
         /// <param name="int32Callback">Int32ValueFoo delegate to be called for Int32Values</param>
-        private void WalkWep(WebExtensionPart wep, Func<StringValue, StringValue> svCallback, Func<Int32Value, Int32Value> int32Callback)
+        void WalkWep(WebExtensionPart wep, Func<StringValue, StringValue> svCallback, Func<Int32Value, Int32Value> int32Callback)
         {
             var we = wep.WebExtension;
 
@@ -234,7 +231,7 @@ namespace DocumentFormat.OpenXml.Tests.WebExtension
         /// <summary>
         /// Verify that OOXML SDK can read OOXML files containing MOE (WebExtension) feature
         /// </summary>
-        private async Task VerifyReadWebExtension(Stream stream)
+        async Task VerifyReadWebExtension(Stream stream)
         {
             using (var package = SpreadsheetDocument.Open(stream, false))
             {
@@ -252,7 +249,7 @@ namespace DocumentFormat.OpenXml.Tests.WebExtension
             }
         }
 
-        private async Task VerifyWriteRead<T>(Stream stream, Action<T> elemFixer, Func<T, Task> elemTester)
+        async Task VerifyWriteRead<T>(Stream stream, Action<T> elemFixer, Func<T, Task> elemTester)
             where T : class
         {
             // Open OOXML File with writable mode
@@ -277,7 +274,7 @@ namespace DocumentFormat.OpenXml.Tests.WebExtension
         /// <summary>
         /// Verify that OOXML SDK can properly validate an OOXML file
         /// </summary>
-        private async Task VerifyValidator(Stream stream)
+        async Task VerifyValidator(Stream stream)
         {
             using (OpenXmlPackage package = SpreadsheetDocument.Open(stream, true))
             {
@@ -294,7 +291,7 @@ namespace DocumentFormat.OpenXml.Tests.WebExtension
         /// 2. Wetp.Taskpanes
         /// </summary>
         /// <typeparam name="T">one of the types supported</typeparam>
-        private IEnumerable<T> FetchSections<T>(SpreadsheetDocument xl)
+        IEnumerable<T> FetchSections<T>(SpreadsheetDocument xl)
             where T : class
         {
             if (typeof(T) == typeof(WebExtensionPart))

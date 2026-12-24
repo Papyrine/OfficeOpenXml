@@ -1,24 +1,19 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Text;
 using System.Xml;
-using DocumentFormat.OpenXml.Features;
-using DocumentFormat.OpenXml.Framework;
-using DocumentFormat.OpenXml.Packaging;
+using OfficeOpenXml.Features;
+using OfficeOpenXml.Packaging;
 
-namespace DocumentFormat.OpenXml
+namespace OfficeOpenXml
 {
     /// <summary>
     /// Represents a base class for all root elements.
     /// </summary>
     public abstract class OpenXmlPartRootElement : OpenXmlCompositeElement
     {
-        private OpenXmlElementContext? _context;
-        private bool? _standaloneDeclaration;
+        OpenXmlElementContext? _context;
+        bool? _standaloneDeclaration;
 
         /// <summary>
         /// Initializes a new instance of the OpenXmlPartRootElement class.
@@ -33,10 +28,7 @@ namespace DocumentFormat.OpenXml
         /// <param name="openXmlPart">The OpenXmlPart class.</param>
         protected OpenXmlPartRootElement(OpenXmlPart openXmlPart)
         {
-            if (openXmlPart is null)
-            {
-                throw new ArgumentNullException(nameof(openXmlPart));
-            }
+            ArgumentNullException.ThrowIfNull(openXmlPart);
 
             LoadFromPart(openXmlPart);
         }
@@ -80,10 +72,7 @@ namespace DocumentFormat.OpenXml
         /// <exception cref="InvalidDataException">Thrown when the part contains an incorrect root element.</exception>
         internal void LoadFromPart(OpenXmlPart openXmlPart)
         {
-            if (openXmlPart is null)
-            {
-                throw new ArgumentNullException(nameof(openXmlPart));
-            }
+            ArgumentNullException.ThrowIfNull(openXmlPart);
 
             // Accessed before stream as it may cause the stream to reload
             var strictRelationshipFound = openXmlPart.OpenXmlPackage.StrictRelationshipFound;
@@ -182,10 +171,7 @@ namespace DocumentFormat.OpenXml
         /// </summary>
         internal void SaveToPart(OpenXmlPart openXmlPart)
         {
-            if (openXmlPart is null)
-            {
-                throw new ArgumentNullException(nameof(openXmlPart));
-            }
+            ArgumentNullException.ThrowIfNull(openXmlPart);
 
             // If we're saving the existing root to the the part, we don't need to unload the root as they're already equal
             using var partStream = openXmlPart.GetStream(FileMode.Create, unloadRootOnChange: !ReferenceEquals(this, openXmlPart.PartRootElement));
@@ -283,10 +269,7 @@ namespace DocumentFormat.OpenXml
         /// </param>
         public override void WriteTo(XmlWriter xmlWriter)
         {
-            if (xmlWriter is null)
-            {
-                throw new ArgumentNullException(nameof(xmlWriter));
-            }
+            ArgumentNullException.ThrowIfNull(xmlWriter);
 
             if (XmlParsed)
             {
@@ -328,7 +311,7 @@ namespace DocumentFormat.OpenXml
             }
         }
 
-        private void WriteNamespaceAtributes(XmlWriter xmlWrite)
+        void WriteNamespaceAtributes(XmlWriter xmlWrite)
         {
             if (WriteAllNamespaceOnRoot)
             {

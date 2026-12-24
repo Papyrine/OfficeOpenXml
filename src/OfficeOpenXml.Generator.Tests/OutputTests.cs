@@ -1,6 +1,6 @@
 using Microsoft.CodeAnalysis;
 
-namespace DocumentFormat.OpenXml.Generator.Tests;
+namespace OfficeOpenXml.Generator.Tests;
 
 /// <summary>
 /// What each kind of output looks like, and what turns it on.
@@ -19,9 +19,26 @@ public class OutputTests
     [Test]
     public async Task Linq() => await VerifyOutput("Linq");
 
-    private static SettingsTask VerifyOutput(string name) =>
+    static SettingsTask VerifyOutput(string name) =>
         Verify(GeneratorRunner.Run(SampleData.All, [name]))
             .IgnoreGeneratedResult(_ => _.HintName == GeneratorRunner.AttributeFile);
+
+    /// <summary>
+    /// The files in the data folder come from upstream, so they use its namespaces.
+    /// </summary>
+    [Test]
+    public async Task UpstreamNamespacesAreRenamed()
+    {
+        var files = SampleData.All
+            .Select(_ => new DataFile(_.Type, _.GetText().ToString().Replace("Sample.Main", "DocumentFormat.OpenXml.Main")));
+
+        var driver = GeneratorRunner.Run(files, GeneratorRunner.AllSwitches);
+
+        var schema = driver.GetFile("sample_org_main.g.cs");
+        await Assert.That(schema).Contains("namespace OfficeOpenXml.Main");
+        await Assert.That(schema).Contains("EnumValue<OfficeOpenXml.Main.AlignValues>");
+        await Assert.That(driver.GetResult().GeneratedSources.Where(_ => _.SourceText.ToString().Contains("DocumentFormat"))).IsEmpty();
+    }
 
     [Test]
     public async Task OnlyTheAttributeIsGeneratedByDefault()

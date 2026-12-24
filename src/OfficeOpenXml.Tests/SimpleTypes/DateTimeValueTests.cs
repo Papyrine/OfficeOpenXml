@@ -1,9 +1,7 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System;
-
-namespace DocumentFormat.OpenXml.Tests.SimpleTypes
+namespace OfficeOpenXml.Tests.SimpleTypes
 {
     [InheritsTests]
     public class DateTimeValueTests : OpenXmlComparableSimpleValueTests<DateTime>

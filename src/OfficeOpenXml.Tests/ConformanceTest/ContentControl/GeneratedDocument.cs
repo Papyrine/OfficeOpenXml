@@ -1,24 +1,22 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using DocumentFormat.OpenXml.Packaging;
-using DocumentFormat.OpenXml.Wordprocessing;
-using System.IO;
+using OfficeOpenXml.Packaging;
+using OfficeOpenXml.Wordprocessing;
+using A = OfficeOpenXml.Drawing;
+using Ap = OfficeOpenXml.ExtendedProperties;
+using Lock = OfficeOpenXml.Wordprocessing.Lock;
+using M = OfficeOpenXml.Math;
+using Ovml = OfficeOpenXml.Vml.Office;
+using V = OfficeOpenXml.Vml;
+using Vt = OfficeOpenXml.VariantTypes;
+using W15 = OfficeOpenXml.Office2013.Word;
 
-using A = DocumentFormat.OpenXml.Drawing;
-using Ap = DocumentFormat.OpenXml.ExtendedProperties;
-using M = DocumentFormat.OpenXml.Math;
-using Ovml = DocumentFormat.OpenXml.Vml.Office;
-using V = DocumentFormat.OpenXml.Vml;
-using Vt = DocumentFormat.OpenXml.VariantTypes;
-using W15 = DocumentFormat.OpenXml.Office2013.Word;
-using Lock = DocumentFormat.OpenXml.Wordprocessing.Lock;
-
-namespace DocumentFormat.OpenXml.Tests.ContentControlClass
+namespace OfficeOpenXml.Tests.ContentControlClass
 {
     public class GeneratedDocument
     {
-        private GeneratedDocument()
+        GeneratedDocument()
         {
         }
 
@@ -32,7 +30,7 @@ namespace DocumentFormat.OpenXml.Tests.ContentControlClass
         }
 
         // Adds child parts and generates content of the specified part.
-        private void CreateParts(WordprocessingDocument document)
+        void CreateParts(WordprocessingDocument document)
         {
             ExtendedFilePropertiesPart extendedFilePropertiesPart1 = document.AddNewPart<ExtendedFilePropertiesPart>("rId3");
             GenerateExtendedFilePropertiesPart1Content(extendedFilePropertiesPart1);
@@ -86,7 +84,7 @@ namespace DocumentFormat.OpenXml.Tests.ContentControlClass
         }
 
         // Generates content of extendedFilePropertiesPart1.
-        private void GenerateExtendedFilePropertiesPart1Content(ExtendedFilePropertiesPart extendedFilePropertiesPart1)
+        void GenerateExtendedFilePropertiesPart1Content(ExtendedFilePropertiesPart extendedFilePropertiesPart1)
         {
             Ap.Properties properties1 = new Ap.Properties();
             properties1.AddNamespaceDeclaration("vt", "http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes");
@@ -177,7 +175,7 @@ namespace DocumentFormat.OpenXml.Tests.ContentControlClass
         }
 
         // Generates content of mainDocumentPart1.
-        private void GenerateMainDocumentPart1Content(MainDocumentPart mainDocumentPart1)
+        void GenerateMainDocumentPart1Content(MainDocumentPart mainDocumentPart1)
         {
             Document document1 = new Document() { MCAttributes = new MarkupCompatibilityAttributes() { Ignorable = "w14 w15 wp14" } };
             document1.AddNamespaceDeclaration("wpc", "http://schemas.microsoft.com/office/word/2010/wordprocessingCanvas");
@@ -1452,7 +1450,7 @@ namespace DocumentFormat.OpenXml.Tests.ContentControlClass
         }
 
         // Generates content of glossaryDocumentPart1.
-        private void GenerateGlossaryDocumentPart1Content(GlossaryDocumentPart glossaryDocumentPart1)
+        void GenerateGlossaryDocumentPart1Content(GlossaryDocumentPart glossaryDocumentPart1)
         {
             GlossaryDocument glossaryDocument1 = new GlossaryDocument() { MCAttributes = new MarkupCompatibilityAttributes() { Ignorable = "w14 w15 wp14" } };
             glossaryDocument1.AddNamespaceDeclaration("wpc", "http://schemas.microsoft.com/office/word/2010/wordprocessingCanvas");
@@ -1705,7 +1703,7 @@ namespace DocumentFormat.OpenXml.Tests.ContentControlClass
         }
 
         // Generates content of documentSettingsPart1.
-        private void GenerateDocumentSettingsPart1Content(DocumentSettingsPart documentSettingsPart1)
+        void GenerateDocumentSettingsPart1Content(DocumentSettingsPart documentSettingsPart1)
         {
             Settings settings1 = new Settings() { MCAttributes = new MarkupCompatibilityAttributes() { Ignorable = "w14 w15" } };
             settings1.AddNamespaceDeclaration("mc", "http://schemas.openxmlformats.org/markup-compatibility/2006");
@@ -1824,7 +1822,7 @@ namespace DocumentFormat.OpenXml.Tests.ContentControlClass
         }
 
         // Generates content of stylesWithEffectsPart1.
-        private void GenerateStylesWithEffectsPart1Content(StylesWithEffectsPart stylesWithEffectsPart1)
+        void GenerateStylesWithEffectsPart1Content(StylesWithEffectsPart stylesWithEffectsPart1)
         {
             Styles styles1 = new Styles() { MCAttributes = new MarkupCompatibilityAttributes() { Ignorable = "w14 w15 wp14" } };
             styles1.AddNamespaceDeclaration("wpc", "http://schemas.microsoft.com/office/word/2010/wordprocessingCanvas");
@@ -2321,7 +2319,7 @@ namespace DocumentFormat.OpenXml.Tests.ContentControlClass
         }
 
         // Generates content of styleDefinitionsPart1.
-        private void GenerateStyleDefinitionsPart1Content(StyleDefinitionsPart styleDefinitionsPart1)
+        void GenerateStyleDefinitionsPart1Content(StyleDefinitionsPart styleDefinitionsPart1)
         {
             Styles styles2 = new Styles() { MCAttributes = new MarkupCompatibilityAttributes() { Ignorable = "w14 w15" } };
             styles2.AddNamespaceDeclaration("mc", "http://schemas.openxmlformats.org/markup-compatibility/2006");
@@ -2807,7 +2805,7 @@ namespace DocumentFormat.OpenXml.Tests.ContentControlClass
         }
 
         // Generates content of fontTablePart1.
-        private void GenerateFontTablePart1Content(FontTablePart fontTablePart1)
+        void GenerateFontTablePart1Content(FontTablePart fontTablePart1)
         {
             Fonts fonts1 = new Fonts() { MCAttributes = new MarkupCompatibilityAttributes() { Ignorable = "w14 w15" } };
             fonts1.AddNamespaceDeclaration("mc", "http://schemas.openxmlformats.org/markup-compatibility/2006");
@@ -2895,7 +2893,7 @@ namespace DocumentFormat.OpenXml.Tests.ContentControlClass
         }
 
         // Generates content of webSettingsPart1.
-        private void GenerateWebSettingsPart1Content(WebSettingsPart webSettingsPart1)
+        void GenerateWebSettingsPart1Content(WebSettingsPart webSettingsPart1)
         {
             WebSettings webSettings1 = new WebSettings() { MCAttributes = new MarkupCompatibilityAttributes() { Ignorable = "w14 w15" } };
             webSettings1.AddNamespaceDeclaration("mc", "http://schemas.openxmlformats.org/markup-compatibility/2006");
@@ -2913,7 +2911,7 @@ namespace DocumentFormat.OpenXml.Tests.ContentControlClass
         }
 
         // Generates content of documentSettingsPart2.
-        private void GenerateDocumentSettingsPart2Content(DocumentSettingsPart documentSettingsPart2)
+        void GenerateDocumentSettingsPart2Content(DocumentSettingsPart documentSettingsPart2)
         {
             Settings settings2 = new Settings() { MCAttributes = new MarkupCompatibilityAttributes() { Ignorable = "w14 w15" } };
             settings2.AddNamespaceDeclaration("mc", "http://schemas.openxmlformats.org/markup-compatibility/2006");
@@ -3088,7 +3086,7 @@ namespace DocumentFormat.OpenXml.Tests.ContentControlClass
         }
 
         // Generates content of fontTablePart2.
-        private void GenerateFontTablePart2Content(FontTablePart fontTablePart2)
+        void GenerateFontTablePart2Content(FontTablePart fontTablePart2)
         {
             Fonts fonts2 = new Fonts() { MCAttributes = new MarkupCompatibilityAttributes() { Ignorable = "w14 w15" } };
             fonts2.AddNamespaceDeclaration("mc", "http://schemas.openxmlformats.org/markup-compatibility/2006");
@@ -3176,7 +3174,7 @@ namespace DocumentFormat.OpenXml.Tests.ContentControlClass
         }
 
         // Generates content of stylesWithEffectsPart2.
-        private void GenerateStylesWithEffectsPart2Content(StylesWithEffectsPart stylesWithEffectsPart2)
+        void GenerateStylesWithEffectsPart2Content(StylesWithEffectsPart stylesWithEffectsPart2)
         {
             Styles styles3 = new Styles() { MCAttributes = new MarkupCompatibilityAttributes() { Ignorable = "w14 w15 wp14" } };
             styles3.AddNamespaceDeclaration("wpc", "http://schemas.microsoft.com/office/word/2010/wordprocessingCanvas");
@@ -3681,7 +3679,7 @@ namespace DocumentFormat.OpenXml.Tests.ContentControlClass
         }
 
         // Generates content of styleDefinitionsPart2.
-        private void GenerateStyleDefinitionsPart2Content(StyleDefinitionsPart styleDefinitionsPart2)
+        void GenerateStyleDefinitionsPart2Content(StyleDefinitionsPart styleDefinitionsPart2)
         {
             Styles styles4 = new Styles() { MCAttributes = new MarkupCompatibilityAttributes() { Ignorable = "w14 w15" } };
             styles4.AddNamespaceDeclaration("mc", "http://schemas.openxmlformats.org/markup-compatibility/2006");
@@ -4175,7 +4173,7 @@ namespace DocumentFormat.OpenXml.Tests.ContentControlClass
         }
 
         // Generates content of endnotesPart1.
-        private void GenerateEndnotesPart1Content(EndnotesPart endnotesPart1)
+        void GenerateEndnotesPart1Content(EndnotesPart endnotesPart1)
         {
             Endnotes endnotes1 = new Endnotes() { MCAttributes = new MarkupCompatibilityAttributes() { Ignorable = "w14 w15 wp14" } };
             endnotes1.AddNamespaceDeclaration("wpc", "http://schemas.microsoft.com/office/word/2010/wordprocessingCanvas");
@@ -4228,7 +4226,7 @@ namespace DocumentFormat.OpenXml.Tests.ContentControlClass
         }
 
         // Generates content of footnotesPart1.
-        private void GenerateFootnotesPart1Content(FootnotesPart footnotesPart1)
+        void GenerateFootnotesPart1Content(FootnotesPart footnotesPart1)
         {
             Footnotes footnotes1 = new Footnotes() { MCAttributes = new MarkupCompatibilityAttributes() { Ignorable = "w14 w15 wp14" } };
             footnotes1.AddNamespaceDeclaration("wpc", "http://schemas.microsoft.com/office/word/2010/wordprocessingCanvas");
@@ -4281,7 +4279,7 @@ namespace DocumentFormat.OpenXml.Tests.ContentControlClass
         }
 
         // Generates content of webSettingsPart2.
-        private void GenerateWebSettingsPart2Content(WebSettingsPart webSettingsPart2)
+        void GenerateWebSettingsPart2Content(WebSettingsPart webSettingsPart2)
         {
             WebSettings webSettings2 = new WebSettings() { MCAttributes = new MarkupCompatibilityAttributes() { Ignorable = "w14 w15" } };
             webSettings2.AddNamespaceDeclaration("mc", "http://schemas.openxmlformats.org/markup-compatibility/2006");
@@ -4299,7 +4297,7 @@ namespace DocumentFormat.OpenXml.Tests.ContentControlClass
         }
 
         // Generates content of themePart1.
-        private void GenerateThemePart1Content(ThemePart themePart1)
+        void GenerateThemePart1Content(ThemePart themePart1)
         {
             A.Theme theme1 = new A.Theme() { Name = "Office Theme", ThemeId = "{62F939B6-93AF-4DB8-9C6B-D6C7DFDC589F}", MCAttributes = new MarkupCompatibilityAttributes() { Ignorable = "thm15" } };
             theme1.AddNamespaceDeclaration("a", "http://schemas.openxmlformats.org/drawingml/2006/main");
@@ -4806,7 +4804,7 @@ namespace DocumentFormat.OpenXml.Tests.ContentControlClass
             themePart1.Theme = theme1;
         }
 
-        private void SetPackageProperties(OpenXmlPackage document)
+        void SetPackageProperties(OpenXmlPackage document)
         {
             document.PackageProperties.Creator = "Masaki Tamura (Pasona Tech)";
             document.PackageProperties.Revision = "5";

@@ -1,24 +1,19 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System;
-using System.Collections.Generic;
 using System.Collections.ObjectModel;
-using System.Diagnostics;
-using System.Linq;
-using DocumentFormat.OpenXml.Framework;
 
-namespace DocumentFormat.OpenXml
+namespace OfficeOpenXml
 {
     /// <summary>
     /// Represents the Open XML document reader class.
     /// </summary>
     public class OpenXmlDomReader : OpenXmlReader
     {
-        private readonly Stack<OpenXmlElement> _elementStack;
+        readonly Stack<OpenXmlElement> _elementStack;
 
-        private OpenXmlElement _rootElement;
-        private ElementState _elementState;
+        OpenXmlElement _rootElement;
+        ElementState _elementState;
 
         /// <summary>
         /// Initializes a new instance of the OpenXmlDomReader class.
@@ -27,10 +22,7 @@ namespace DocumentFormat.OpenXml
         public OpenXmlDomReader(OpenXmlElement openXmlElement)
             : base()
         {
-            if (openXmlElement is null)
-            {
-                throw new ArgumentNullException(nameof(openXmlElement));
-            }
+            ArgumentNullException.ThrowIfNull(openXmlElement);
 
             _rootElement = openXmlElement;
             _elementState = ElementState.Null;
@@ -47,10 +39,7 @@ namespace DocumentFormat.OpenXml
         public OpenXmlDomReader(OpenXmlElement openXmlElement, bool readMiscNodes)
             : base(readMiscNodes)
         {
-            if (openXmlElement is null)
-            {
-                throw new ArgumentNullException(nameof(openXmlElement));
-            }
+            ArgumentNullException.ThrowIfNull(openXmlElement);
 
             _rootElement = openXmlElement;
             _elementState = ElementState.Null;
@@ -80,7 +69,7 @@ namespace DocumentFormat.OpenXml
                 }
                 else
                 {
-                    return Cached.ReadOnlyCollection<OpenXmlAttribute>();
+                    return NoAttributes;
                 }
             }
         }
@@ -323,7 +312,7 @@ namespace DocumentFormat.OpenXml
         /// Move to next element
         /// </summary>
         /// <returns>true if the next element was read successfully; false if there are no more elements to read. </returns>
-        private bool MoveToNextElement()
+        bool MoveToNextElement()
         {
             if (_elementState == ElementState.Null)
             {
@@ -413,7 +402,7 @@ namespace DocumentFormat.OpenXml
         /// </summary>
         /// <returns>true if the first child element was read successfully; false if there are no child elements to read. </returns>
         /// <remarks>Only can be called on element start. Current will move to the end tag if no child element.</remarks>
-        private bool MoveToFirstChild()
+        bool MoveToFirstChild()
         {
             ThrowIfNull();
 
@@ -450,7 +439,7 @@ namespace DocumentFormat.OpenXml
         /// </summary>
         /// <returns>true if the next sibling element was read successfully; false if there are no more sibling elements to read. </returns>
         /// <remarks>Current will move to the end tag of the parent if no more sibling element.</remarks>
-        private bool MoveToNextSibling()
+        bool MoveToNextSibling()
         {
             if (_elementState == ElementState.EOF)
             {
@@ -509,7 +498,7 @@ namespace DocumentFormat.OpenXml
         /// <summary>
         /// Skips the children of the current node.
         /// </summary>
-        private void InnerSkip()
+        void InnerSkip()
         {
             switch (_elementState)
             {
@@ -598,7 +587,7 @@ namespace DocumentFormat.OpenXml
 
         #region private methods
 
-        private bool ReadRoot()
+        bool ReadRoot()
         {
             _elementStack.Push(_rootElement);
             if (_rootElement is OpenXmlMiscNode)
@@ -613,7 +602,7 @@ namespace DocumentFormat.OpenXml
             return true;
         }
 
-        private void ThrowIfNull()
+        void ThrowIfNull()
         {
             if (_elementState == ElementState.Null)
             {
@@ -621,7 +610,7 @@ namespace DocumentFormat.OpenXml
             }
         }
 
-        private void ThrowIfEof()
+        void ThrowIfEof()
         {
             if (_elementState == ElementState.EOF || _elementStack.Count <= 0)
             {

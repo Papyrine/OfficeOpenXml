@@ -1,15 +1,12 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System;
-using System.IO;
-using System.Runtime.CompilerServices;
-using DocumentFormat.OpenXml.Packaging;
-using DocumentFormat.OpenXml.Spreadsheet;
-using DocumentFormat.OpenXml.Validation;
-using DocumentFormat.OpenXml.Wordprocessing;
+using OfficeOpenXml.Packaging;
+using OfficeOpenXml.Spreadsheet;
+using OfficeOpenXml.Validation;
+using OfficeOpenXml.Wordprocessing;
 
-namespace DocumentFormat.OpenXml.Tests.Validation
+namespace OfficeOpenXml.Tests.Validation
 {
     /// <summary>
     /// The OpenXmlValidator caches some items, and at one point cached the documents themselves which we do not want them to do
@@ -47,7 +44,7 @@ namespace DocumentFormat.OpenXml.Tests.Validation
         }
 
         [MethodImpl(MethodImplOptions.NoInlining)]
-        private WeakReference RunWordprocessing(OpenXmlValidator validator)
+        WeakReference RunWordprocessing(OpenXmlValidator validator)
         {
             using (var ms = new MemoryStream())
             {
@@ -67,7 +64,7 @@ namespace DocumentFormat.OpenXml.Tests.Validation
         }
 
         [MethodImpl(MethodImplOptions.NoInlining)]
-        private WeakReference RunSpreadsheet(OpenXmlValidator validator)
+        WeakReference RunSpreadsheet(OpenXmlValidator validator)
         {
             using (var ms = new MemoryStream())
             {
@@ -87,7 +84,7 @@ namespace DocumentFormat.OpenXml.Tests.Validation
         }
 
         [MethodImpl(MethodImplOptions.NoInlining)]
-        private WeakReference RunPresentation(OpenXmlValidator validator)
+        WeakReference RunPresentation(OpenXmlValidator validator)
         {
             using (var ms = new MemoryStream())
             {

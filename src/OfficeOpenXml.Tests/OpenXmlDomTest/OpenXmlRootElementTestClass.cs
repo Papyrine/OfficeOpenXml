@@ -1,11 +1,9 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System.Linq;
+using static OfficeOpenXml.Tests.TestAssets;
 
-using static DocumentFormat.OpenXml.Tests.TestAssets;
-
-namespace DocumentFormat.OpenXml.Tests
+namespace OfficeOpenXml.Tests
 {
     public class OpenXmlRootElementTestClass
     {

@@ -1,12 +1,10 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System.Collections.Generic;
-using System.Linq;
 using BenchmarkDotNet.Attributes;
-using DocumentFormat.OpenXml.Drawing;
+using OfficeOpenXml.Drawing;
 
-namespace DocumentFormat.OpenXml.Benchmarks
+namespace OfficeOpenXml.Benchmarks
 {
     public class OpenXmlElementDescendantsTests
     {
@@ -31,6 +29,6 @@ namespace DocumentFormat.OpenXml.Benchmarks
         [Benchmark]
         public List<OpenXmlElement> Descendants() => _element.Descendants().ToList();
 
-        private OpenXmlElement _element;
+        OpenXmlElement _element;
     }
 }

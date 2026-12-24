@@ -1,0 +1,33 @@
+﻿<w:ffData />
+  Valid
+<w:ffData><w:name /></w:ffData>
+  Valid
+<w:ffData><w:name /><w:name /></w:ffData>
+  Valid
+<w:ffData><w:statusText /></w:ffData>
+  Valid
+<w:ffData><w:statusText /><w:helpText /></w:ffData>
+  Valid
+<w:ffData><w:statusText /><w:helpText /><w:helpText /></w:ffData>
+  Valid
+<w:ffData><w:statusText /><w:helpText /><w:helpText /><w:enabled /></w:ffData>
+  Valid
+<w:ffData><w:statusText /><w:helpText /><w:helpText /><w:enabled /><w:checkBox /></w:ffData>
+  Valid
+<w:ffData><w:statusText /><w:helpText /><w:helpText /><w:enabled /><w:checkBox /><w:textInput /></w:ffData>
+  Valid
+<w:ffData><w:p /><w:helpText /><w:checkBox /></w:ffData>
+  Schema Sch_InvalidElementContentExpectingComplex
+    The element has invalid child element 'http://schemas.openxmlformats.org/wordprocessingml/2006/main:p'. List of possible elements expected: <http://schemas.openxmlformats.org/wordprocessingml/2006/main:calcOnExit>,<http://schemas.openxmlformats.org/wordprocessingml/2006/main:checkBox>,<http://schemas.openxmlformats.org/wordprocessingml/2006/main:ddList>,<http://schemas.openxmlformats.org/wordprocessingml/2006/main:enabled>,<http://schemas.openxmlformats.org/wordprocessingml/2006/main:entryMacro>,<http://schemas.openxmlformats.org/wordprocessingml/2006/main:exitMacro>,<http://schemas.openxmlformats.org/wordprocessingml/2006/main:helpText>,<http://schemas.openxmlformats.org/wordprocessingml/2006/main:name>,<http://schemas.openxmlformats.org/wordprocessingml/2006/main:statusText>,<http://schemas.openxmlformats.org/wordprocessingml/2006/main:textInput>.
+    Node: /w:ffData[1]
+    Related: /w:ffData[1]/w:p[1]
+<w:ffData><w:helpText /><w:p /><w:checkBox /></w:ffData>
+  Schema Sch_InvalidElementContentExpectingComplex
+    The element has invalid child element 'http://schemas.openxmlformats.org/wordprocessingml/2006/main:p'. List of possible elements expected: <http://schemas.openxmlformats.org/wordprocessingml/2006/main:calcOnExit>,<http://schemas.openxmlformats.org/wordprocessingml/2006/main:checkBox>,<http://schemas.openxmlformats.org/wordprocessingml/2006/main:ddList>,<http://schemas.openxmlformats.org/wordprocessingml/2006/main:enabled>,<http://schemas.openxmlformats.org/wordprocessingml/2006/main:entryMacro>,<http://schemas.openxmlformats.org/wordprocessingml/2006/main:exitMacro>,<http://schemas.openxmlformats.org/wordprocessingml/2006/main:helpText>,<http://schemas.openxmlformats.org/wordprocessingml/2006/main:name>,<http://schemas.openxmlformats.org/wordprocessingml/2006/main:statusText>,<http://schemas.openxmlformats.org/wordprocessingml/2006/main:textInput>.
+    Node: /w:ffData[1]
+    Related: /w:ffData[1]/w:p[1]
+<w:ffData><w:helpText /><w:checkBox /><w:p /></w:ffData>
+  Schema Sch_InvalidElementContentExpectingComplex
+    The element has invalid child element 'http://schemas.openxmlformats.org/wordprocessingml/2006/main:p'. List of possible elements expected: <http://schemas.openxmlformats.org/wordprocessingml/2006/main:calcOnExit>,<http://schemas.openxmlformats.org/wordprocessingml/2006/main:checkBox>,<http://schemas.openxmlformats.org/wordprocessingml/2006/main:ddList>,<http://schemas.openxmlformats.org/wordprocessingml/2006/main:enabled>,<http://schemas.openxmlformats.org/wordprocessingml/2006/main:entryMacro>,<http://schemas.openxmlformats.org/wordprocessingml/2006/main:exitMacro>,<http://schemas.openxmlformats.org/wordprocessingml/2006/main:helpText>,<http://schemas.openxmlformats.org/wordprocessingml/2006/main:name>,<http://schemas.openxmlformats.org/wordprocessingml/2006/main:statusText>,<http://schemas.openxmlformats.org/wordprocessingml/2006/main:textInput>.
+    Node: /w:ffData[1]
+    Related: /w:ffData[1]/w:p[1]

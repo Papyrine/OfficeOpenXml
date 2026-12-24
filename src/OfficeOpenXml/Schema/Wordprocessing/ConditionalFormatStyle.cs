@@ -1,15 +1,11 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System;
-using System.Collections.Generic;
-using DocumentFormat.OpenXml.Framework;
-
-namespace DocumentFormat.OpenXml.Wordprocessing
+namespace OfficeOpenXml.Wordprocessing
 {
     public partial class ConditionalFormatStyle
     {
-        private static readonly Dictionary<string, long> AttributeMap = new Dictionary<string, long>(StringComparer.Ordinal)
+        static readonly Dictionary<string, long> AttributeMap = new Dictionary<string, long>(StringComparer.Ordinal)
         {
             { "firstRow", 0x800 },
             { "lastRow", 0x400 },
@@ -58,9 +54,9 @@ namespace DocumentFormat.OpenXml.Wordprocessing
         /// <remarks>
         /// §14.11.9 of ISO/IEC 29500-4 specifies that this must be 12 characters, so it is padded with 0 on the left
         /// </remarks>
-        private static string ValueToString(long value) => Convert.ToString(value, 2).PadLeft(12, '0');
+        static string ValueToString(long value) => Convert.ToString(value, 2).PadLeft(12, '0');
 
-        private static long StringToValue(string? str)
+        static long StringToValue(string? str)
         {
             if (str is null)
             {

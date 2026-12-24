@@ -1,15 +1,12 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System;
-using System.Linq;
-using System.Xml.Linq;
-using DocumentFormat.OpenXml.Packaging;
-using DocumentFormat.OpenXml.Presentation;
-using DocumentFormat.OpenXml.Spreadsheet;
-using DocumentFormat.OpenXml.Wordprocessing;
+using OfficeOpenXml.Packaging;
+using OfficeOpenXml.Presentation;
+using OfficeOpenXml.Spreadsheet;
+using OfficeOpenXml.Wordprocessing;
 
-namespace DocumentFormat.OpenXml.Tests
+namespace OfficeOpenXml.Tests
 {
     public class DocumentTraverseTest : OpenXmlDomTestBase
     {
@@ -19,7 +16,7 @@ namespace DocumentFormat.OpenXml.Tests
         /// <typeparam name="T">the PartRootElement</typeparam>
         /// <param name="part">the openXmlPart which the root element existed on</param>
         /// <param name="root">the loaded part root element to be traversed</param>
-        private async Task TestTraverseUp<T>(OpenXmlPart part, OpenXmlElement root)
+        async Task TestTraverseUp<T>(OpenXmlPart part, OpenXmlElement root)
             where T : OpenXmlElement
         {
             var uTagName = (Activator.CreateInstance(typeof(T)) as OpenXmlElement).LocalName;
@@ -48,7 +45,7 @@ namespace DocumentFormat.OpenXml.Tests
         /// <typeparam name="T">The specified child type need to be traversed</typeparam>
         /// <param name="part">the OpenXmlPart in which the element exists</param>
         /// <param name="root">the OpenXmlElement need to be traversed</param>
-        private async Task TestTraverseDown<T>(OpenXmlPart part, OpenXmlElement root)
+        async Task TestTraverseDown<T>(OpenXmlPart part, OpenXmlElement root)
             where T : OpenXmlElement
         {
             var uTagName = (Activator.CreateInstance(typeof(T)) as OpenXmlElement).LocalName;
@@ -147,7 +144,7 @@ namespace DocumentFormat.OpenXml.Tests
         /// <typeparam name="T">Type of the sibling used by generic traversing method</typeparam>
         /// <param name="part">the OpenXmlPart in which the element exists</param>
         /// <param name="element">the OpenXmlElement need to be traversed</param>
-        private async Task TestTraverseSibling<T>(OpenXmlPart part, OpenXmlElement element)
+        async Task TestTraverseSibling<T>(OpenXmlPart part, OpenXmlElement element)
             where T : OpenXmlElement
         {
             var uTagName = (Activator.CreateInstance(typeof(T)) as OpenXmlElement).LocalName;
@@ -283,7 +280,7 @@ namespace DocumentFormat.OpenXml.Tests
                 await TestTraverseDown<Paragraph>(doc.MainDocumentPart, body);
 
                 Console.WriteLine("      <<<<<< traversing Paragraph >>>>>>");
-                await TestTraverseDown<DocumentFormat.OpenXml.Wordprocessing.Run>(doc.MainDocumentPart, body.GetFirstChild<Paragraph>());
+                await TestTraverseDown<OfficeOpenXml.Wordprocessing.Run>(doc.MainDocumentPart, body.GetFirstChild<Paragraph>());
 
                 Console.WriteLine("<<<<<<<<<<<< Traverse Up >>>>>>>>>>>>>>");
                 await TestTraverseUp<Paragraph>(doc.MainDocumentPart, body.LastChild);

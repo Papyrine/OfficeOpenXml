@@ -1,0 +1,24 @@
+﻿<a:blip />
+  Valid
+<a:blip><a:lum /></a:blip>
+  Valid
+<a:blip><a:lum /><a:lum /></a:blip>
+  Valid
+<a:blip><a:lum /><a:lum /><a:alphaBiLevel /></a:blip>
+  Valid
+<a:blip><a:lum /><a:lum /><a:alphaBiLevel /><a:blur /></a:blip>
+  Valid
+<a:blip><a:lum /><a:lum /><a:alphaBiLevel /><a:blur /><a:biLevel /></a:blip>
+  Valid
+<a:blip><a:lum /><a:lum /><a:alphaBiLevel /><a:blur /><a:biLevel /><a:extLst /></a:blip>
+  Valid
+<a:blip><a:extLst /><a:lum /><a:lum /><a:alphaBiLevel /><a:blur /><a:biLevel /><a:extLst /></a:blip>
+  Schema Sch_UnexpectedElementContentExpectingComplex
+    The element has unexpected child element 'http://schemas.openxmlformats.org/drawingml/2006/main:lum'.
+    Node: /a:blip[1]
+    Related: /a:blip[1]/a:lum[1]
+<a:blip><a:lum /><a:lum /><a:alphaBiLevel /><a:blur /><a:biLevel /><a:extLst /><a:extLst /></a:blip>
+  Schema Sch_UnexpectedElementContentExpectingComplex
+    The element has unexpected child element 'http://schemas.openxmlformats.org/drawingml/2006/main:extLst'.
+    Node: /a:blip[1]
+    Related: /a:blip[1]/a:extLst[2]

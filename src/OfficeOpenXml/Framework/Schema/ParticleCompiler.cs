@@ -1,92 +1,86 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using DocumentFormat.OpenXml.Validation.Schema;
+using OfficeOpenXml;
 
-namespace DocumentFormat.OpenXml.Framework.Schema
+internal class ParticleCompiler
 {
-    internal class ParticleCompiler
+    readonly Stack<ParticlePathItem> _values;
+    readonly List<LookupItem> _path;
+
+    ParticleCompiler()
     {
-        private readonly Stack<ParticlePathItem> _values;
-        private readonly List<LookupItem> _path;
+        _path = new List<LookupItem>();
+        _values = new Stack<ParticlePathItem>(4);
+    }
 
-        private ParticleCompiler()
+    public static LookupItem[] Compile(ParticleConstraint particle)
+    {
+        var instance = new ParticleCompiler();
+        instance.Visit(particle);
+
+        var result = new LookupItem[instance._path.Count];
+        instance._path.CopyTo(result);
+
+        return result;
+    }
+
+    void Visit(ParticleConstraint particle)
+    {
+        switch (particle)
         {
-            _path = new List<LookupItem>();
-            _values = new Stack<ParticlePathItem>(4);
+            case ElementParticle element:
+                {
+                    Visit(element);
+                    break;
+                }
+
+            case CompositeParticle any when any.ParticleType == ParticleType.Any:
+                {
+                    throw new NotSupportedException(ExceptionMessages.AnyParticleTypeNotSupported);
+                }
+
+            case CompositeParticle composite:
+                {
+                    VisitComposite(composite);
+                    break;
+                }
         }
+    }
 
-        public static LookupItem[] Compile(ParticleConstraint particle)
+    void Visit(ElementParticle element)
+    {
+        var newValues = new ParticlePathItem[_values.Count];
+        _values.CopyTo(newValues, 0);
+        Array.Reverse(newValues);
+
+        var particlePath = ParticlePath.Create(newValues);
+
+        _path.Add(new LookupItem(element.Type, particlePath));
+    }
+
+    void VisitComposite(CompositeParticle seq)
+    {
+        var stack = new Stack<ParticleConstraint>(seq.ChildrenParticles.Reverse());
+        byte count = 0;
+
+        while (stack.Count > 0)
         {
-            var instance = new ParticleCompiler();
-            instance.Visit(particle);
+            var item = stack.Pop();
 
-            var result = new LookupItem[instance._path.Count];
-            instance._path.CopyTo(result);
-
-            return result;
-        }
-
-        private void Visit(ParticleConstraint particle)
-        {
-            switch (particle)
+            if (item.ParticleType == ParticleType.Group && item is CompositeParticle group)
             {
-                case ElementParticle element:
-                    {
-                        Visit(element);
-                        break;
-                    }
-
-                case CompositeParticle any when any.ParticleType == ParticleType.Any:
-                    {
-                        throw new NotSupportedException(ExceptionMessages.AnyParticleTypeNotSupported);
-                    }
-
-                case CompositeParticle composite:
-                    {
-                        VisitComposite(composite);
-                        break;
-                    }
+                foreach (var child in group.ChildrenParticles)
+                {
+                    stack.Push(child);
+                }
             }
-        }
-
-        private void Visit(ElementParticle element)
-        {
-            var newValues = new ParticlePathItem[_values.Count];
-            _values.CopyTo(newValues, 0);
-            Array.Reverse(newValues);
-
-            var particlePath = ParticlePath.Create(newValues);
-
-            _path.Add(new LookupItem(element.Type, particlePath));
-        }
-
-        private void VisitComposite(CompositeParticle seq)
-        {
-            var stack = new Stack<ParticleConstraint>(seq.ChildrenParticles.Reverse());
-            byte count = 0;
-
-            while (stack.Count > 0)
+            else
             {
-                var item = stack.Pop();
-
-                if (item.ParticleType == ParticleType.Group && item is CompositeParticle group)
-                {
-                    foreach (var child in group.ChildrenParticles)
-                    {
-                        stack.Push(child);
-                    }
-                }
-                else
-                {
-                    _values.Push(ParticlePathItem.Create(seq, count));
-                    count++;
-                    Visit(item);
-                    _values.Pop();
-                }
+                _values.Push(ParticlePathItem.Create(seq, count));
+                count++;
+                Visit(item);
+                _values.Pop();
             }
         }
     }

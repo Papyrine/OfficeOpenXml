@@ -1,100 +1,97 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System.Diagnostics;
+using OfficeOpenXml;
 
-namespace DocumentFormat.OpenXml.Validation.Schema
+/// <summary>
+/// Information about particle match.
+/// </summary>
+[DebuggerDisplay("Match={Match}")]
+internal class ParticleMatchInfo
 {
+    ExpectedChildren? _expectedChildren;
+
     /// <summary>
-    /// Information about particle match.
+    /// Initializes a new instance of the ParticleMatchInfo.
     /// </summary>
-    [DebuggerDisplay("Match={Match}")]
-    internal class ParticleMatchInfo
+    internal ParticleMatchInfo() => Match = ParticleMatch.Nomatch;
+
+    /// <summary>
+    /// Initializes a new instance of the ParticleMatchInfo.
+    /// </summary>
+    /// <param name="startElement"></param>
+    internal ParticleMatchInfo(OpenXmlElement startElement)
     {
-        private ExpectedChildren? _expectedChildren;
+        Match = ParticleMatch.Nomatch;
+        StartElement = startElement;
+    }
 
-        /// <summary>
-        /// Initializes a new instance of the ParticleMatchInfo.
-        /// </summary>
-        internal ParticleMatchInfo() => Match = ParticleMatch.Nomatch;
+    /// <summary>
+    /// Gets or sets particle match result.
+    /// </summary>
+    internal ParticleMatch Match { get; set; }
 
-        /// <summary>
-        /// Initializes a new instance of the ParticleMatchInfo.
-        /// </summary>
-        /// <param name="startElement"></param>
-        internal ParticleMatchInfo(OpenXmlElement startElement)
+    /// <summary>
+    /// Gets the start element to be matched by a particle rule.
+    /// </summary>
+    internal OpenXmlElement? StartElement { get; private set; }
+
+    /// <summary>
+    /// Gets or sets the last element matched by the particle match.
+    /// </summary>
+    internal OpenXmlElement? LastMatchedElement { get; set; }
+
+    /// <summary>
+    /// Gets or sets message on match error
+    /// </summary>
+    /// <remarks>
+    /// TODO: how can this be decoupled from the validator?
+    /// </remarks>
+    internal string? ErrorMessage { get; set; }
+
+    /// <summary>
+    /// Gets the element type ids of expected children.
+    /// Fill this field on partial match.
+    /// </summary>
+    /// <remarks>
+    /// Will be null if matched or not matched.
+    /// Will contains the expected child element types if partial match.
+    /// </remarks>
+    internal ExpectedChildren ExpectedChildren
+    {
+        get
         {
-            Match = ParticleMatch.Nomatch;
-            StartElement = startElement;
+            _expectedChildren ??= new ExpectedChildren();
+
+            return _expectedChildren;
         }
+    }
 
-        /// <summary>
-        /// Gets or sets particle match result.
-        /// </summary>
-        internal ParticleMatch Match { get; set; }
-
-        /// <summary>
-        /// Gets the start element to be matched by a particle rule.
-        /// </summary>
-        internal OpenXmlElement? StartElement { get; private set; }
-
-        /// <summary>
-        /// Gets or sets the last element matched by the particle match.
-        /// </summary>
-        internal OpenXmlElement? LastMatchedElement { get; set; }
-
-        /// <summary>
-        /// Gets or sets message on match error
-        /// </summary>
-        /// <remarks>
-        /// TODO: how can this be decoupled from the validator?
-        /// </remarks>
-        internal string? ErrorMessage { get; set; }
-
-        /// <summary>
-        /// Gets the element type ids of expected children.
-        /// Fill this field on partial match.
-        /// </summary>
-        /// <remarks>
-        /// Will be null if matched or not matched.
-        /// Will contains the expected child element types if partial match.
-        /// </remarks>
-        internal ExpectedChildren ExpectedChildren
+    /// <summary>
+    /// Purpose:
+    /// Reuse this.ExpectedChildren data field.
+    /// Avoid this.ExpectedChildren be referenced by more than one object (so "this.ExpectedChildren = other.ExpectedChildren" is not allowed).
+    /// </summary>
+    /// <param name="expectedChildren"></param>
+    internal void SetExpectedChildren(ExpectedChildren expectedChildren)
+    {
+        if (expectedChildren is null || expectedChildren.Count == 0)
         {
-            get
-            {
-                _expectedChildren ??= new ExpectedChildren();
-
-                return _expectedChildren;
-            }
+            ExpectedChildren.Clear();
         }
-
-        /// <summary>
-        /// Purpose:
-        /// Reuse this.ExpectedChildren data field.
-        /// Avoid this.ExpectedChildren be referenced by more than one object (so "this.ExpectedChildren = other.ExpectedChildren" is not allowed).
-        /// </summary>
-        /// <param name="expectedChildren"></param>
-        internal void SetExpectedChildren(ExpectedChildren expectedChildren)
+        else
         {
-            if (expectedChildren is null || expectedChildren.Count == 0)
-            {
-                ExpectedChildren.Clear();
-            }
-            else
-            {
-                ExpectedChildren.Clear();
-                ExpectedChildren.Add(expectedChildren);
-            }
+            ExpectedChildren.Clear();
+            ExpectedChildren.Add(expectedChildren);
         }
+    }
 
-        internal void Reset(OpenXmlElement? startElement)
-        {
-            StartElement = startElement;
-            Match = ParticleMatch.Nomatch;
-            LastMatchedElement = null;
-            ErrorMessage = null;
-            ExpectedChildren?.Clear();
-        }
+    internal void Reset(OpenXmlElement? startElement)
+    {
+        StartElement = startElement;
+        Match = ParticleMatch.Nomatch;
+        LastMatchedElement = null;
+        ErrorMessage = null;
+        ExpectedChildren?.Clear();
     }
 }

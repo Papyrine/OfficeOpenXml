@@ -1,14 +1,12 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System.IO;
-using System.Linq;
-using DocumentFormat.OpenXml.Packaging;
-using DocumentFormat.OpenXml.Validation;
-using DocumentFormat.OpenXml.Wordprocessing;
-using static DocumentFormat.OpenXml.Tests.TestAssets;
+using OfficeOpenXml.Packaging;
+using OfficeOpenXml.Validation;
+using OfficeOpenXml.Wordprocessing;
+using static OfficeOpenXml.Tests.TestAssets;
 
-namespace DocumentFormat.OpenXml.Tests
+namespace OfficeOpenXml.Tests
 {
     /// <summary>
     /// This is a test class for OpenXmlPartTest and is intended
@@ -99,7 +97,7 @@ namespace DocumentFormat.OpenXml.Tests
                 using (var testDocument = WordprocessingDocument.Create(stream, WordprocessingDocumentType.Document))
                 {
                     var mainPart = testDocument.AddMainDocumentPart();
-                    var paragraph = new DocumentFormat.OpenXml.Wordprocessing.Paragraph(new Body());
+                    var paragraph = new OfficeOpenXml.Wordprocessing.Paragraph(new Body());
                     mainPart.Document = new Document(new Body(paragraph));
                     mainPart.Document.Save();
 

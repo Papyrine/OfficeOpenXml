@@ -3,34 +3,21 @@
 
 #nullable enable
 
-using System;
-using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
-using System.IO;
-using System.Linq;
-using System.Reflection;
-using DocumentFormat.OpenXml.Features;
-using DocumentFormat.OpenXml.Framework.Metadata;
-using DocumentFormat.OpenXml.Packaging;
-using DocumentFormat.OpenXml.Tests;
-using static DocumentFormat.OpenXml.Framework.Tests.TestUtility;
+using OfficeOpenXml.Features;
+using OfficeOpenXml.Packaging;
+using static TestUtility;
 
-namespace DocumentFormat.OpenXml.Framework.Tests
+namespace OfficeOpenXml.Framework.Tests
 {
     public class ElementLookupTests
     {
+        /// <summary>
+        /// Every element, with the children it can have.
+        /// </summary>
         [Test]
-        public async Task BuiltInOpenXmlElements()
-        {
-            var elements = GetBuiltIn();
-#if DEBUG
-            TestOutput.WriteObjectToTempFile("built in elements", elements);
-#endif
-            var expected = Deserialize<LookupData[]>("ElementChildren.json");
-            var actual = GetBuiltIn().ToArray();
-
-            await Assert.That(actual).IsEquivalentTo(expected!, CollectionOrdering.Matching);
-        }
+        public async Task BuiltInOpenXmlElements() =>
+            await Verify(Serialize(GetBuiltIn()), "json");
 
         [Test]
         public async Task VerifyTypedRootsCanBeCreatedWord()
@@ -59,16 +46,7 @@ namespace DocumentFormat.OpenXml.Framework.Tests
             }
         }
 
-        [Test]
-        public async Task DumpBuiltInOpenXmlElements()
-        {
-            // This should align with the text in ElementChildren.json
-            var expected = Serialize(GetBuiltIn());
-
-            await Assert.That(expected).IsNotNull();
-        }
-
-        private static readonly Type[] TypesFromFramework = new[]
+        static readonly Type[] TypesFromFramework = new[]
         {
             typeof(OpenXmlPartRootElement),
             typeof(AlternateContent),
@@ -78,16 +56,16 @@ namespace DocumentFormat.OpenXml.Framework.Tests
             typeof(OpenXmlUnknownElement),
         };
 
-        private static IEnumerable<LookupData> GetBuiltIn() => typeof(SpreadsheetDocument).GetTypeInfo().Assembly.GetTypes()
+        static IEnumerable<LookupData> GetBuiltIn() => typeof(SpreadsheetDocument).GetTypeInfo().Assembly.GetTypes()
                 .Where(t => !t.GetTypeInfo().IsAbstract && typeof(OpenXmlElement).GetTypeInfo().IsAssignableFrom(t))
                 .Concat(TypesFromFramework)
                 .Distinct()
                 .OrderBy(type => type.FullName, StringComparer.Ordinal)
                 .Select(type => new LookupData(type));
 
-        private sealed class CompositeRootElementFeature : IRootElementFeature
+        sealed class CompositeRootElementFeature : IRootElementFeature
         {
-            private readonly IRootElementFeature[] _features;
+            readonly IRootElementFeature[] _features;
 
             public CompositeRootElementFeature(params OpenXmlPackage[] package) =>
                 _features = package.Select(p => p.Features.GetRequired<IRootElementFeature>()).ToArray();
@@ -107,19 +85,15 @@ namespace DocumentFormat.OpenXml.Framework.Tests
             }
         }
 
-        private class LookupData : IEquatable<LookupData>
+        class LookupData
         {
-            public LookupData()
-            {
-            }
-
             public LookupData(Type type)
             {
                 Element = type.FullName;
 
                 ElementFactoryCollection GetLookup()
                 {
-                    if (type.GetConstructor(Cached.Array<Type>()) is not null)
+                    if (type.GetConstructor(Array.Empty<Type>()) is not null)
                     {
 #nullable disable
                         var instance = (OpenXmlElement)Activator.CreateInstance(type);
@@ -135,56 +109,22 @@ namespace DocumentFormat.OpenXml.Framework.Tests
                 Children = GetLookup().Elements.Select(t => new OpenXmlTypeProxy(t.Type));
             }
 
-            public string? Element { get; set; }
+            public string? Element { get; }
 
-            public IEnumerable<OpenXmlTypeProxy>? Children { get; set; }
-
-            public override bool Equals(object? obj) => Equals(obj as LookupData);
-
-            public bool Equals(LookupData? other)
-            {
-                if ((other is null) || (other.Children is null) || (Children is null))
-                {
-                    return false;
-                }
-
-                if (!string.Equals(Element, other.Element, StringComparison.Ordinal) || !Children.SequenceEqual(other.Children))
-                {
-                    var c1 = Children.ToList();
-                    var c2 = other.Children.ToList();
-                    System.Diagnostics.Debugger.Break();
-                }
-
-                return string.Equals(Element, other.Element, StringComparison.Ordinal)
-                    && Children.SequenceEqual(other.Children);
-            }
-
-            public override int GetHashCode() => throw new NotImplementedException();
+            public IEnumerable<OpenXmlTypeProxy> Children { get; }
         }
 
-        private class OpenXmlTypeProxy : IEquatable<OpenXmlTypeProxy>
+        class OpenXmlTypeProxy
         {
-            public OpenXmlTypeProxy()
-            {
-            }
-
             public OpenXmlTypeProxy(OpenXmlSchemaType type)
             {
                 Name = type.Name;
                 Type = type.Type;
             }
 
-            public OpenXmlQualifiedName Name { get; set; }
+            public OpenXmlQualifiedName Name { get; }
 
-            public OpenXmlQualifiedName Type { get; set; }
-
-            public bool Equals(OpenXmlTypeProxy? other) => other is not null && Name.Equals(other.Name) && Type.Equals(other.Type);
-
-            public override bool Equals(object? obj) => obj is OpenXmlTypeProxy other && Equals(other);
-
-            public override int GetHashCode() => Name.GetHashCode() ^ Type.GetHashCode();
-
-            public override string ToString() => $"{Type}/{Name}";
+            public OpenXmlQualifiedName Type { get; }
         }
     }
 }

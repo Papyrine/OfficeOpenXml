@@ -1,0 +1,18 @@
+﻿Office2007: <c:bubbleScale val="0" />
+  Valid
+Office2007: <c:bubbleScale val="100" />
+  Valid
+Office2007: <c:bubbleScale val="300" />
+  Valid
+Office2007: <c:bubbleScale val="abc" />
+  Schema Sch_AttributeValueDataTypeDetailed
+    The attribute 'val' has invalid value 'abc'. The string 'abc' is not a valid 'UInt32' value.
+    Node: /c:bubbleScale[1]
+Office2007: <c:bubbleScale val="301" />
+  Schema Sch_AttributeValueDataTypeDetailed
+     The MaxInclusive constraint failed. The value must be less than or equal to 300.
+    Node: /c:bubbleScale[1]
+Office2007: <c:bubbleScale val="600" />
+  Schema Sch_AttributeValueDataTypeDetailed
+     The MaxInclusive constraint failed. The value must be less than or equal to 300.
+    Node: /c:bubbleScale[1]

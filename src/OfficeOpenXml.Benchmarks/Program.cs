@@ -1,25 +1,20 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System.Linq;
 using BenchmarkDotNet.Configs;
 using BenchmarkDotNet.Diagnosers;
 using BenchmarkDotNet.Exporters;
 using BenchmarkDotNet.Exporters.Json;
-using BenchmarkDotNet.Jobs;
 using BenchmarkDotNet.Loggers;
 using BenchmarkDotNet.Running;
 
-namespace DocumentFormat.OpenXml.Benchmarks
+namespace OfficeOpenXml.Benchmarks
 {
     public static class Program
     {
         public static void Main(string[] input)
         {
-            if (input is null)
-            {
-                throw new System.ArgumentNullException(nameof(input));
-            }
+            ArgumentNullException.ThrowIfNull(input);
 
             var switcher = new BenchmarkSwitcher(typeof(Program).Assembly);
             var config = new CustomConfig();
@@ -29,7 +24,7 @@ namespace DocumentFormat.OpenXml.Benchmarks
             switcher.Run(args, config);
         }
 
-        private class CustomConfig : ManualConfig
+        class CustomConfig : ManualConfig
         {
             public CustomConfig()
             {

@@ -1,23 +1,22 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System;
-using System.Collections.Generic;
 using System.Collections.ObjectModel;
-using System.IO;
 using System.Xml;
-using DocumentFormat.OpenXml.Packaging;
+using OfficeOpenXml.Packaging;
 
-namespace DocumentFormat.OpenXml
+namespace OfficeOpenXml
 {
     /// <summary>
     /// Represents the Open XML reader class.
     /// </summary>
     public abstract class OpenXmlReader : IDisposable
     {
-        private readonly bool _readMiscNodes;
+        private protected static readonly ReadOnlyCollection<OpenXmlAttribute> NoAttributes = new([]);
 
-        private bool _disposed;
+        readonly bool _readMiscNodes;
+
+        bool _disposed;
 
         /// <summary>
         /// Initializes a new instance of the OpenXmlReader class.
@@ -235,13 +234,8 @@ namespace DocumentFormat.OpenXml
         /// <summary>
         /// Thrown if the object is disposed.
         /// </summary>
-        protected virtual void ThrowIfObjectDisposed()
-        {
-            if (_disposed)
-            {
-                throw new ObjectDisposedException(GetType().Name);
-            }
-        }
+        protected virtual void ThrowIfObjectDisposed() =>
+            ObjectDisposedException.ThrowIf(_disposed, this);
 
         /// <summary>
         /// Closes the reader, and releases all resources.

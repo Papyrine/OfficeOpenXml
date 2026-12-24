@@ -3,19 +3,17 @@
 
 #nullable enable
 
-using System.IO;
-using DocumentFormat.OpenXml.Builder;
-using DocumentFormat.OpenXml.Packaging;
-using DocumentFormat.OpenXml.Wordprocessing;
 using NSubstitute;
+using OfficeOpenXml.Packaging;
+using OfficeOpenXml.Wordprocessing;
 
-namespace DocumentFormat.OpenXml.Features.Tests
+namespace OfficeOpenXml.Features.Tests
 {
     public class FeaturesInOpenXmlPartContainerTests
     {
-        private const string RelationshipType = "relationshipType";
-        private const string ContentType = "content/type";
-        private const string TargetExt = ".ext";
+        const string RelationshipType = "relationshipType";
+        const string ContentType = "content/type";
+        const string TargetExt = ".ext";
 
         [Test]
         public async Task FeaturesPropogateThroughContainer()
@@ -135,7 +133,7 @@ namespace DocumentFormat.OpenXml.Features.Tests
             await Assert.That(element.Features.Get<Feature>()).IsSameReferenceAs(feature2);
         }
 
-        private class Feature
+        class Feature
         {
         }
     }

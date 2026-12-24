@@ -1,23 +1,22 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using DocumentFormat.OpenXml.Generator.Models;
-using DocumentFormat.OpenXml.Generator.Schematron;
-using System.Diagnostics;
 using System.Diagnostics.CodeAnalysis;
+using OfficeOpenXml.Generator.Models;
+using OfficeOpenXml.Generator.Schematron;
 
-namespace DocumentFormat.OpenXml.Generator;
+namespace OfficeOpenXml.Generator;
 
 public class OpenXmlGeneratorServices
 {
-    private readonly Dictionary<string, NamespaceInfo> _namespacesByPrefix;
-    private readonly Dictionary<string, NamespaceInfo> _namespacesByUri;
-    private readonly Dictionary<string, string> _prefixToApi;
-    private readonly Dictionary<TypedQName, StronglyTypedElement> _lookup;
-    private readonly Dictionary<(QName Type, string), StronglyTypedElement> _partLookup;
-    private readonly Dictionary<QName, (SchemaEnum, string)> _enums;
-    private readonly Dictionary<string, Part> _parts;
-    private readonly Dictionary<TypedQName, SchemaType> _types;
+    readonly Dictionary<string, NamespaceInfo> _namespacesByPrefix;
+    readonly Dictionary<string, NamespaceInfo> _namespacesByUri;
+    readonly Dictionary<string, string> _prefixToApi;
+    readonly Dictionary<TypedQName, StronglyTypedElement> _lookup;
+    readonly Dictionary<(QName Type, string), StronglyTypedElement> _partLookup;
+    readonly Dictionary<QName, (SchemaEnum, string)> _enums;
+    readonly Dictionary<string, Part> _parts;
+    readonly Dictionary<TypedQName, SchemaType> _types;
 
     public OpenXmlGeneratorServices(OpenXmlGeneratorDataSource context)
     {

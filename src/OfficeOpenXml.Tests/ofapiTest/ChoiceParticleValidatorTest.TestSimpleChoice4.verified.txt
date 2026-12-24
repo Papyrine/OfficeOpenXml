@@ -1,0 +1,25 @@
+﻿<x:rrc />
+  Valid
+<x:rrc><x:rcc /></x:rrc>
+  Valid
+<x:rrc><x:rcc /><x:rcc /></x:rrc>
+  Valid
+<x:rrc><x:rcc /><x:rcc /><x:rfmt /></x:rrc>
+  Valid
+<x:rrc><x:rcc /><x:rcc /><x:rfmt /><x:undo /></x:rrc>
+  Valid
+<x:rrc><w:p /><x:rcc /><x:rcc /><x:rfmt /><x:undo /></x:rrc>
+  Schema Sch_InvalidElementContentExpectingComplex
+    The element has invalid child element 'http://schemas.openxmlformats.org/wordprocessingml/2006/main:p'. List of possible elements expected: <http://schemas.openxmlformats.org/spreadsheetml/2006/main:rcc>,<http://schemas.openxmlformats.org/spreadsheetml/2006/main:rfmt>,<http://schemas.openxmlformats.org/spreadsheetml/2006/main:undo>.
+    Node: /x:rrc[1]
+    Related: /x:rrc[1]/w:p[1]
+<x:rrc><x:rcc /><x:rcc /><x:rfmt /><w:p /><x:undo /></x:rrc>
+  Schema Sch_InvalidElementContentExpectingComplex
+    The element has invalid child element 'http://schemas.openxmlformats.org/wordprocessingml/2006/main:p'. List of possible elements expected: <http://schemas.openxmlformats.org/spreadsheetml/2006/main:rcc>,<http://schemas.openxmlformats.org/spreadsheetml/2006/main:rfmt>,<http://schemas.openxmlformats.org/spreadsheetml/2006/main:undo>.
+    Node: /x:rrc[1]
+    Related: /x:rrc[1]/w:p[1]
+<x:rrc><x:rcc /><x:rcc /><x:rfmt /><x:undo /><w:p /></x:rrc>
+  Schema Sch_InvalidElementContentExpectingComplex
+    The element has invalid child element 'http://schemas.openxmlformats.org/wordprocessingml/2006/main:p'. List of possible elements expected: <http://schemas.openxmlformats.org/spreadsheetml/2006/main:rcc>,<http://schemas.openxmlformats.org/spreadsheetml/2006/main:rfmt>,<http://schemas.openxmlformats.org/spreadsheetml/2006/main:undo>.
+    Node: /x:rrc[1]
+    Related: /x:rrc[1]/w:p[1]

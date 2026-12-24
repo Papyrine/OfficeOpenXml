@@ -1,14 +1,10 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using DocumentFormat.OpenXml.Features;
-using DocumentFormat.OpenXml.Validation;
-using DocumentFormat.OpenXml.Validation.Semantic;
+using Excel = OfficeOpenXml.Spreadsheet;
+using Word = OfficeOpenXml.Wordprocessing;
 
-using Excel = DocumentFormat.OpenXml.Spreadsheet;
-using Word = DocumentFormat.OpenXml.Wordprocessing;
-
-namespace DocumentFormat.OpenXml.Tests
+namespace OfficeOpenXml.Tests
 {
     public class SemanticConstraintTest
     {

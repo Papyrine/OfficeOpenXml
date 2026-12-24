@@ -3,9 +3,7 @@
 
 #if NET
 using System.Diagnostics.CodeAnalysis;
-using DocumentFormat.OpenXml.Packaging;
-
-namespace DocumentFormat.OpenXml.Builder;
+using OfficeOpenXml.Packaging;
 
 /// <summary>
 /// An interface that exposes ability to create a builder for <typeparamref name="TPackage"/>.

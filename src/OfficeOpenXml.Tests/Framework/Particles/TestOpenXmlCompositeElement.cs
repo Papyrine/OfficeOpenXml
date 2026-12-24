@@ -3,9 +3,8 @@
 
 #nullable enable
 
-namespace DocumentFormat.OpenXml.Framework.Tests
+using OfficeOpenXml;
+
+internal class TestOpenXmlCompositeElement : OpenXmlCompositeElement
 {
-    internal class TestOpenXmlCompositeElement : OpenXmlCompositeElement
-    {
-    }
 }

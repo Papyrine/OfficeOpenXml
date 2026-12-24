@@ -1,0 +1,4 @@
+﻿Load <w:p w:rsidR="00000001"><w:pPr><w:keepNext /></w:pPr><w:r><w:t>one</w:t></w:r></w:p>:     end p
+Load <w:p />:     end p
+Load <mc:AlternateContent><mc:Choice Requires="w14"><w:p><w:r><w:t>choice</w:t></w:r></w:p></mc:Choice><mc:Fallback><w:p /></mc:Fallback></mc:AlternateContent>:     end AlternateContent
+Load <w:sectPr><w:pgSz w:w="100" /></w:sectPr>:     end sectPr

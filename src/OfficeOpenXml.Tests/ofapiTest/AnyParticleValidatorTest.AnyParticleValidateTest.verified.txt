@@ -1,0 +1,29 @@
+﻿<v:textbox />
+  Valid
+<v:textbox><test /></v:textbox>
+  Valid
+<v:textbox><v:textbox /></v:textbox>
+  Schema Sch_InvalidElementContentExpectingComplex
+    The element has invalid child element 'urn:schemas-microsoft-com:vml:textbox'. List of possible elements expected: <http://schemas.openxmlformats.org/wordprocessingml/2006/main:txbxContent>,any element in namespace '##local'.
+    Node: /v:textbox[1]
+    Related: /v:textbox[1]/v:textbox[1]
+<v:textbox><test /></v:textbox>
+  Schema Sch_InvalidElementContentExpectingComplex
+    The element has invalid child element 'http://test:test'. List of possible elements expected: <http://schemas.openxmlformats.org/wordprocessingml/2006/main:txbxContent>,any element in namespace '##local'.
+    Node: /v:textbox[1]
+    Related: /v:textbox[1]/http://test:test[1]
+<v:textbox><t:test /></v:textbox>
+  Schema Sch_InvalidElementContentExpectingComplex
+    The element has invalid child element 'http://test:test'. List of possible elements expected: <http://schemas.openxmlformats.org/wordprocessingml/2006/main:txbxContent>,any element in namespace '##local'.
+    Node: /v:textbox[1]
+    Related: /v:textbox[1]/t:test[1]
+<v:textbox><test /><errorElement /></v:textbox>
+  Schema Sch_InvalidElementContentExpectingComplex
+    The element has invalid child element 'errorElement'.
+    Node: /v:textbox[1]
+    Related: /v:textbox[1]/errorElement[1]
+<v:textbox><test /><test /></v:textbox>
+  Schema Sch_InvalidElementContentExpectingComplex
+    The element has invalid child element 'test'.
+    Node: /v:textbox[1]
+    Related: /v:textbox[1]/test[2]

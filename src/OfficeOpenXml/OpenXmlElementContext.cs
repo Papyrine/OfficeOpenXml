@@ -1,13 +1,11 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System;
 using System.Diagnostics.CodeAnalysis;
 using System.Xml;
-using DocumentFormat.OpenXml.Features;
-using DocumentFormat.OpenXml.Packaging;
+using OfficeOpenXml.Packaging;
 
-namespace DocumentFormat.OpenXml
+namespace OfficeOpenXml
 {
     /// <summary>
     /// Represents the OpenXml loading context.
@@ -17,7 +15,7 @@ namespace DocumentFormat.OpenXml
         internal const string XmlnsUri = @"http://www.w3.org/2000/xmlns/";
         internal const string XmlnsPrefix = "xmlns";
 
-        private MarkupCompatibilityProcessSettings? _mcSettings;
+        MarkupCompatibilityProcessSettings? _mcSettings;
 
         [AllowNull]
         internal MarkupCompatibilityProcessSettings MCSettings

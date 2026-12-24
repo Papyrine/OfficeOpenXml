@@ -7,12 +7,8 @@
 #nullable enable
 #pragma warning disable CS0618
 
-using DocumentFormat.OpenXml;
-using DocumentFormat.OpenXml.Framework;
-using DocumentFormat.OpenXml.Framework.Metadata;
-using DocumentFormat.OpenXml.Packaging;
-using DocumentFormat.OpenXml.Validation.Schema;
-using DocumentFormat.OpenXml.Validation.Semantic;
+using OfficeOpenXml;
+using OfficeOpenXml.Packaging;
 using Sample.Extra;
 using System;
 using System.Collections.Generic;

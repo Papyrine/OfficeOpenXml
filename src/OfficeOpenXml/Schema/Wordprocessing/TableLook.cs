@@ -1,17 +1,13 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System;
-using System.Collections.Generic;
-using DocumentFormat.OpenXml.Framework;
-
-namespace DocumentFormat.OpenXml.Wordprocessing
+namespace OfficeOpenXml.Wordprocessing
 {
     public partial class TableLook
     {
-        private const string StrictTranslationLocalName = "val";
+        const string StrictTranslationLocalName = "val";
 
-        private static readonly Dictionary<string, long> AttributeMap = new Dictionary<string, long>(StringComparer.Ordinal)
+        static readonly Dictionary<string, long> AttributeMap = new Dictionary<string, long>(StringComparer.Ordinal)
         {
             { "firstRow", 0x0020 },
             { "lastRow", 0x040 },
@@ -54,9 +50,9 @@ namespace DocumentFormat.OpenXml.Wordprocessing
         /// <remarks>
         /// According to §14.4.11 of ISO/IEC 29500-4, the string representation of the value must conform to ST_ShortHexNumber as described in §17.18.79 of ISO/IEC 29500-1
         /// </remarks>
-        private static string ValueToString(long value) => Convert.ToString(value, 16).PadLeft(4, '0');
+        static string ValueToString(long value) => Convert.ToString(value, 16).PadLeft(4, '0');
 
-        private static long StringToValue(string? str)
+        static long StringToValue(string? str)
         {
             if (str is null)
             {

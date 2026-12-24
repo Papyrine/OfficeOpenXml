@@ -1,13 +1,8 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System;
-using System.Collections.Generic;
-using DocumentFormat.OpenXml.Framework;
-using DocumentFormat.OpenXml.Packaging;
-using DocumentFormat.OpenXml.Packaging.Builder;
-
-namespace DocumentFormat.OpenXml.Features;
+using OfficeOpenXml.Features;
+using OfficeOpenXml.Packaging;
 
 internal static class StrictNamespaceExtensions
 {
@@ -79,9 +74,9 @@ internal static class StrictNamespaceExtensions
         }
     }
 
-    private sealed class StrictNamespaceFeature : IStrictNamespaceFeature
+    sealed class StrictNamespaceFeature : IStrictNamespaceFeature
     {
-        private OpenXmlPackage? _package;
+        OpenXmlPackage? _package;
 
         public StrictNamespaceFeature(OpenXmlPackage package) => _package = package;
 

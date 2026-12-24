@@ -1,14 +1,9 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System;
 using System.Diagnostics.CodeAnalysis;
-using System.IO;
-using DocumentFormat.OpenXml.Features;
-using DocumentFormat.OpenXml.Packaging;
-using DocumentFormat.OpenXml.Packaging.Builder;
-
-namespace DocumentFormat.OpenXml.Builder;
+using OfficeOpenXml;
+using OfficeOpenXml.Packaging;
 
 /// <summary>
 /// A collection of extension methods for opening packages
@@ -24,10 +19,7 @@ internal static class OpenXmlPackageBuilderExtensions
     public static TPackage Open<TPackage>(this IPackageFactory<TPackage> builder, Stream stream, PackageOpenMode mode)
         where TPackage : OpenXmlPackage
     {
-        if (builder is null)
-        {
-            throw new ArgumentNullException(nameof(builder));
-        }
+        ArgumentNullException.ThrowIfNull(builder);
 
         return builder.Create(new StreamPackageFeature(stream, mode));
     }
@@ -39,10 +31,7 @@ internal static class OpenXmlPackageBuilderExtensions
     public static TPackage Open<TPackage>(this IPackageFactory<TPackage> builder, string file, PackageOpenMode mode)
         where TPackage : OpenXmlPackage
     {
-        if (builder is null)
-        {
-            throw new ArgumentNullException(nameof(builder));
-        }
+        ArgumentNullException.ThrowIfNull(builder);
 
         return builder.Create(new FilePackageFeature(file, mode));
     }
@@ -53,10 +42,7 @@ internal static class OpenXmlPackageBuilderExtensions
     public static TPackage Open<TPackage>(this IPackageFactory<TPackage> builder, System.IO.Packaging.Package package)
         where TPackage : OpenXmlPackage
     {
-        if (builder is null)
-        {
-            throw new ArgumentNullException(nameof(builder));
-        }
+        ArgumentNullException.ThrowIfNull(builder);
 
         return builder.Create(new PackageFeature(package));
     }
@@ -95,15 +81,8 @@ internal static class OpenXmlPackageBuilderExtensions
     public static IPackageBuilder<TPackage> Use<TPackage>(this IPackageBuilder<TPackage> builder, Action<TPackage, PackageDelegate<TPackage>> middleware)
         where TPackage : OpenXmlPackage
     {
-        if (builder is null)
-        {
-            throw new ArgumentNullException(nameof(builder));
-        }
-
-        if (middleware is null)
-        {
-            throw new ArgumentNullException(nameof(middleware));
-        }
+        ArgumentNullException.ThrowIfNull(builder);
+        ArgumentNullException.ThrowIfNull(middleware);
 
         return builder.Use(next => package => middleware(package, next));
     }
@@ -145,7 +124,7 @@ internal static class OpenXmlPackageBuilderExtensions
         return builder;
     }
 
-    private static void ValidateSettings(OpenXmlPackage package)
+    static void ValidateSettings(OpenXmlPackage package)
     {
         if (package.OpenSettings is { } settings &&
              settings.MarkupCompatibilityProcessSettings.ProcessMode != MarkupCompatibilityProcessMode.NoProcess &&

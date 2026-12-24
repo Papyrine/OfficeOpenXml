@@ -1,10 +1,9 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System.IO;
-using DocumentFormat.OpenXml.Tests.TimelineClass;
+using OfficeOpenXml.Tests.TimelineClass;
 
-namespace DocumentFormat.OpenXml.Tests.TimeLine
+namespace OfficeOpenXml.Tests.TimeLine
 {
     public class TimeLineTest
     {

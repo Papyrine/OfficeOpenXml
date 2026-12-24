@@ -1,12 +1,12 @@
 #nullable enable
 
 using System.Xml.Linq;
-using DocumentFormat.OpenXml.Features;
-using DocumentFormat.OpenXml.Linq;
-using DocumentFormat.OpenXml.Packaging;
-using DocumentFormat.OpenXml.Wordprocessing;
+using OfficeOpenXml.Features;
+using OfficeOpenXml.Linq;
+using OfficeOpenXml.Packaging;
+using OfficeOpenXml.Wordprocessing;
 
-namespace DocumentFormat.OpenXml.Tests.Snippets;
+namespace OfficeOpenXml.Tests.Snippets;
 
 /// <summary>
 /// The code in docs/Features.md. MarkdownSnippets copies each region into it when this project builds.
@@ -177,6 +177,6 @@ public class FeatureSnippets
         await Assert.That(part.Document!.InnerText).IsEqualTo("Hello World!");
     }
 
-    private static WordprocessingDocument CreateDocument() =>
+    static WordprocessingDocument CreateDocument() =>
         WordprocessingDocument.Create(new MemoryStream(), WordprocessingDocumentType.Document);
 }

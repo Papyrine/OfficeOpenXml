@@ -1,11 +1,9 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System.IO;
-using System.Text;
-using DocumentFormat.OpenXml.Wordprocessing;
+using OfficeOpenXml.Wordprocessing;
 
-namespace DocumentFormat.OpenXml.Tests
+namespace OfficeOpenXml.Tests
 {
     /// <summary>
     /// This is a test class for OpenXmlReaderTest and is intended
@@ -645,7 +643,7 @@ namespace DocumentFormat.OpenXml.Tests
         /// <summary>
         /// TestReaderOnPragraph.
         /// </summary>
-        private async Task TestReaderOnParagraph(OpenXmlReader targetReader)
+        async Task TestReaderOnParagraph(OpenXmlReader targetReader)
         {
             var moved = false;
 

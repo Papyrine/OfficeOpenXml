@@ -1,44 +1,38 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System;
-using System.Collections.Concurrent;
-using System.Collections.Generic;
-using DocumentFormat.OpenXml.Features;
+using OfficeOpenXml;
 
-namespace DocumentFormat.OpenXml.Framework.Metadata
+internal class ElementMetadataFactoryFeature : IElementMetadataFactoryFeature
 {
-    internal class ElementMetadataFactoryFeature : IElementMetadataFactoryFeature
+    readonly ConcurrentDictionary<Type, ElementMetadata> _lookup = new(new[]
     {
-        private readonly ConcurrentDictionary<Type, ElementMetadata> _lookup = new(new[]
+        new KeyValuePair<Type, ElementMetadata>(typeof(OpenXmlUnknownElement), new ElementMetadata()),
+        new KeyValuePair<Type, ElementMetadata>(typeof(OpenXmlMiscNode), new ElementMetadata()),
+    });
+
+    public IElementMetadata GetMetadata(OpenXmlElement element)
+    {
+        var type = element.GetType();
+
+        // Use TryGetValue first for the common case of already existing types to limit number of allocations
+        if (_lookup.TryGetValue(type, out var result))
         {
-            new KeyValuePair<Type, ElementMetadata>(typeof(OpenXmlUnknownElement), new ElementMetadata()),
-            new KeyValuePair<Type, ElementMetadata>(typeof(OpenXmlMiscNode), new ElementMetadata()),
-        });
-
-        public IElementMetadata GetMetadata(OpenXmlElement element)
-        {
-            var type = element.GetType();
-
-            // Use TryGetValue first for the common case of already existing types to limit number of allocations
-            if (_lookup.TryGetValue(type, out var result))
-            {
-                return result;
-            }
-
-            var metadata = CreateMetadata(element);
-
-            // Another thread may have added it first. Validation compares constraint instances, so every element must use the same one.
-            return _lookup.GetOrAdd(type, metadata);
+            return result;
         }
 
-        private static ElementMetadata CreateMetadata(OpenXmlElement element)
-        {
-            var builder = new ElementMetadata.Builder(element.Features.GetNamespaceResolver());
+        var metadata = CreateMetadata(element);
 
-            element.ConfigureMetadata(builder);
+        // Another thread may have added it first. Validation compares constraint instances, so every element must use the same one.
+        return _lookup.GetOrAdd(type, metadata);
+    }
 
-            return builder.Build();
-        }
+    static ElementMetadata CreateMetadata(OpenXmlElement element)
+    {
+        var builder = new ElementMetadata.Builder(element.Features.GetNamespaceResolver());
+
+        element.ConfigureMetadata(builder);
+
+        return builder.Build();
     }
 }

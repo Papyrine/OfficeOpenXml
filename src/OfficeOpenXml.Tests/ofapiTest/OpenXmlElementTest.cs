@@ -1,16 +1,12 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Linq;
 using System.Xml;
-using DocumentFormat.OpenXml.Packaging;
-using DocumentFormat.OpenXml.Wordprocessing;
-using static DocumentFormat.OpenXml.Tests.TestAssets;
+using OfficeOpenXml.Packaging;
+using OfficeOpenXml.Wordprocessing;
+using static OfficeOpenXml.Tests.TestAssets;
 
-namespace DocumentFormat.OpenXml.Tests
+namespace OfficeOpenXml.Tests
 {
     /// <summary>
     /// This is a test class for OpenXmlElementTest and is intended
@@ -406,7 +402,7 @@ namespace DocumentFormat.OpenXml.Tests
         [Test]
         public async Task PrefixTest()
         {
-            var target = new DocumentFormat.OpenXml.Vml.Wordprocessing.TextWrap();
+            var target = new OfficeOpenXml.Vml.Wordprocessing.TextWrap();
 
             await Assert.That(target.NamespaceUri).IsEqualTo("urn:schemas-microsoft-com:office:word");
             await Assert.That(target.Prefix).IsEqualTo("w10");
@@ -614,17 +610,17 @@ namespace DocumentFormat.OpenXml.Tests
         {
             // Check bug #484153.
             var outerXmlWithXmlDecl = "<?xml version=\"1.0\" encoding=\"utf-8\"?><customUI  xmlns=\"http://schemas.microsoft.com/office/2006/01/customui\"></customUI>";
-            var ex1 = Assert.ThrowsExactly<ArgumentException>(() => new DocumentFormat.OpenXml.Office.CustomUI.CustomUI(outerXmlWithXmlDecl));
+            var ex1 = Assert.ThrowsExactly<ArgumentException>(() => new OfficeOpenXml.Office.CustomUI.CustomUI(outerXmlWithXmlDecl));
             await Assert.That(ex1.Message).StartsWith(ExceptionMessages.InvalidOuterXml);
 
             // Valid outer xml
             var validOuterXml = "<customUI  xmlns=\"http://schemas.microsoft.com/office/2006/01/customui\"></customUI>";
-            var cUi2 = new DocumentFormat.OpenXml.Office.CustomUI.CustomUI(validOuterXml);
+            var cUi2 = new OfficeOpenXml.Office.CustomUI.CustomUI(validOuterXml);
             await Assert.That(cUi2.OuterXml).IsEqualTo(validOuterXml);
 
             // Valid outer xml but starting with whitespace.
             var validOuterXmlWithWhitespaces = "     <customUI  xmlns=\"http://schemas.microsoft.com/office/2006/01/customui\"></customUI>";
-            var cUi3 = new DocumentFormat.OpenXml.Office.CustomUI.CustomUI(validOuterXmlWithWhitespaces);
+            var cUi3 = new OfficeOpenXml.Office.CustomUI.CustomUI(validOuterXmlWithWhitespaces);
 
             // The whitespace should be trimmed when getting OuterXml.
             await Assert.That(cUi2.OuterXml).IsEqualTo(validOuterXml);
@@ -915,7 +911,7 @@ namespace DocumentFormat.OpenXml.Tests
                 // Well, if CommentEx is not integrated in the SDK, we can't even compile this unit test project...
 
                 // Check if CommentEx is available.
-                var commentEx = new DocumentFormat.OpenXml.Office2013.Word.CommentEx();
+                var commentEx = new OfficeOpenXml.Office2013.Word.CommentEx();
                 await Assert.That(commentEx).IsNotNull();
             }
             catch

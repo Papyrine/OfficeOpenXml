@@ -1,38 +1,32 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System;
-using System.Collections.Generic;
 using System.Collections.ObjectModel;
-using System.Diagnostics;
-using System.IO;
-using System.Linq;
 using System.Xml;
-using DocumentFormat.OpenXml.Features;
-using DocumentFormat.OpenXml.Framework;
-using DocumentFormat.OpenXml.Packaging;
+using OfficeOpenXml.Features;
+using OfficeOpenXml.Packaging;
 
-namespace DocumentFormat.OpenXml
+namespace OfficeOpenXml
 {
     /// <summary>
     /// Represents the Open XML part reader class.
     /// </summary>
     public class OpenXmlPartReader : OpenXmlReader
     {
-        private readonly IRootElementFeature _rootElements;
-        private readonly IOpenXmlNamespaceResolver _resolver;
-        private readonly XmlReader _xmlReader;
-        private readonly List<OpenXmlAttribute> _attributeList = new List<OpenXmlAttribute>();
-        private readonly List<KeyValuePair<string, string>> _nsDecls = new List<KeyValuePair<string, string>>();
-        private readonly Stack<OpenXmlElement> _elementStack = new Stack<OpenXmlElement>();
+        readonly IRootElementFeature _rootElements;
+        readonly IOpenXmlNamespaceResolver _resolver;
+        readonly XmlReader _xmlReader;
+        readonly List<OpenXmlAttribute> _attributeList = new List<OpenXmlAttribute>();
+        readonly List<KeyValuePair<string, string>> _nsDecls = new List<KeyValuePair<string, string>>();
+        readonly Stack<OpenXmlElement> _elementStack = new Stack<OpenXmlElement>();
 
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private readonly string? _encoding;
+        readonly string? _encoding;
 
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private readonly bool? _standalone;
+        readonly bool? _standalone;
 
-        private ElementState _elementState;
+        ElementState _elementState;
 
         /// <summary>
         /// Initializes a new instance of the OpenXmlPartReader class using the supplied OpenXmlPart class.
@@ -53,12 +47,9 @@ namespace DocumentFormat.OpenXml
         {
         }
 
-        private static Stream GetPartStream(OpenXmlPart? openXmlPart)
+        static Stream GetPartStream(OpenXmlPart? openXmlPart)
         {
-            if (openXmlPart is null)
-            {
-                throw new ArgumentNullException(nameof(openXmlPart));
-            }
+            ArgumentNullException.ThrowIfNull(openXmlPart);
 
             return openXmlPart.GetStream(FileMode.Open);
         }
@@ -93,10 +84,7 @@ namespace DocumentFormat.OpenXml
         public OpenXmlPartReader(Stream partStream, IFeatureCollection features, OpenXmlPartReaderOptions options)
             : base(options.ReadMiscellaneousNodes)
         {
-            if (partStream is null)
-            {
-                throw new ArgumentNullException(nameof(partStream));
-            }
+            ArgumentNullException.ThrowIfNull(partStream);
 
             _resolver = features.GetRequired<IOpenXmlNamespaceResolver>();
             _rootElements = features.GetRequired<IRootElementFeature>();
@@ -153,7 +141,7 @@ namespace DocumentFormat.OpenXml
                 }
                 else
                 {
-                    return Cached.ReadOnlyCollection<OpenXmlAttribute>();
+                    return NoAttributes;
                 }
             }
         }
@@ -400,7 +388,7 @@ namespace DocumentFormat.OpenXml
         /// Moves to next element
         /// </summary>
         /// <returns>true if the next element was read successfully; false if there are no more elements to read. </returns>
-        private bool MoveToNextElement()
+        bool MoveToNextElement()
         {
             switch (_elementState)
             {
@@ -470,7 +458,7 @@ namespace DocumentFormat.OpenXml
         /// </summary>
         /// <returns>true if the first child element was read successfully; false if there are no child elements to read. </returns>
         /// <remarks>Only can be called on element start. Current will move to the end tag if no child element.</remarks>
-        private bool MoveToFirstChild()
+        bool MoveToFirstChild()
         {
             switch (_elementState)
             {
@@ -519,7 +507,7 @@ namespace DocumentFormat.OpenXml
         /// </summary>
         /// <returns>true if the next sibling element was read successfully; false if there are no more sibling elements to read. </returns>
         /// <remarks>Current will move to the end tag of the parent if no more sibling element.</remarks>
-        private bool MoveToNextSibling()
+        bool MoveToNextSibling()
         {
             Debug.Assert(_xmlReader is not null);
 
@@ -547,7 +535,7 @@ namespace DocumentFormat.OpenXml
         /// <summary>
         /// Skips the children of the current node.
         /// </summary>
-        private void InnerSkip()
+        void InnerSkip()
         {
             switch (_elementState)
             {
@@ -667,7 +655,7 @@ namespace DocumentFormat.OpenXml
             _xmlReader.Close();
         }
 
-        private XmlReader CreateReader(Stream partStream, bool closeInput, long maxCharactersInPart, bool ignoreWhitespace, out bool? standalone, out string? encoding)
+        XmlReader CreateReader(Stream partStream, bool closeInput, long maxCharactersInPart, bool ignoreWhitespace, out bool? standalone, out string? encoding)
         {
             var settings = new XmlReaderSettings
             {
@@ -709,7 +697,7 @@ namespace DocumentFormat.OpenXml
             return xmlReader;
         }
 
-        private bool ReadRoot()
+        bool ReadRoot()
         {
             Debug.Assert(_elementState == ElementState.Null);
             Debug.Assert(_elementStack.Count == 0);
@@ -753,7 +741,7 @@ namespace DocumentFormat.OpenXml
             return true;
         }
 
-        private OpenXmlElement CreateElement(in OpenXmlQualifiedName qname)
+        OpenXmlElement CreateElement(in OpenXmlQualifiedName qname)
         {
             if (_rootElements.TryCreate(qname, out var element))
             {
@@ -764,7 +752,7 @@ namespace DocumentFormat.OpenXml
             return new OpenXmlUnknownElement(_xmlReader.Prefix, _xmlReader.LocalName, _xmlReader.NamespaceURI);
         }
 
-        private void LoadAttributes()
+        void LoadAttributes()
         {
             _attributeList.Clear();
             _nsDecls.Clear();
@@ -789,7 +777,7 @@ namespace DocumentFormat.OpenXml
             }
         }
 
-        private void GetElementInformation()
+        void GetElementInformation()
         {
             if (_xmlReader.EOF)
             {
@@ -846,7 +834,7 @@ namespace DocumentFormat.OpenXml
             }
         }
 
-        private OpenXmlElement CreateChildElement()
+        OpenXmlElement CreateChildElement()
         {
             Debug.Assert(_elementStack.Count > 0);
 
@@ -877,7 +865,7 @@ namespace DocumentFormat.OpenXml
             return element.ElementFactory(_xmlReader);
         }
 
-        private void ThrowIfNull()
+        void ThrowIfNull()
         {
             if (_elementState == ElementState.Null)
             {
@@ -885,7 +873,7 @@ namespace DocumentFormat.OpenXml
             }
         }
 
-        private void ThrowIfEof()
+        void ThrowIfEof()
         {
             if (_elementState == ElementState.EOF || _elementStack.Count <= 0)
             {

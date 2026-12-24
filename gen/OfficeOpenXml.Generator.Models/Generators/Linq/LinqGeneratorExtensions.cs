@@ -1,16 +1,16 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using DocumentFormat.OpenXml.Generator.Models;
+using OfficeOpenXml.Generator.Models;
 
-namespace DocumentFormat.OpenXml.Generator;
+namespace OfficeOpenXml.Generator;
 
 /// <summary>
 /// Code generator for the namespace-related Linq-to-Xml classes.
 /// </summary>
 public static class LinqGeneratorExtensions
 {
-    private const string EmptyNamespace = "NoNamespace";
+    const string EmptyNamespace = "NoNamespace";
 
     public static IEnumerable<(string ClassName, string Contents)> GenerateLinqFiles(this OpenXmlGeneratorServices services)
     {
@@ -70,12 +70,12 @@ public static class LinqGeneratorExtensions
         }
     }
 
-    private static string GetClassName(string prefix)
+    static string GetClassName(string prefix)
     {
         return string.IsNullOrEmpty(prefix) ? EmptyNamespace : prefix.ToUpperInvariant();
     }
 
-    private static void GenerateClassFilePreamble(TextWriter output)
+    static void GenerateClassFilePreamble(TextWriter output)
     {
         output.WriteLine("// Copyright (c) Microsoft. All rights reserved.");
         output.WriteLine("// Licensed under the MIT license. See LICENSE file in the project root for full license information.");
@@ -83,17 +83,17 @@ public static class LinqGeneratorExtensions
         output.WriteLine("using System.Xml.Linq;");
 
         output.WriteLine();
-        output.WriteLine("namespace DocumentFormat.OpenXml.Linq");
+        output.WriteLine("namespace OfficeOpenXml.Linq");
         output.WriteLine("{");
     }
 
-    private static void GenerateClassFilePostamble(TextWriter output)
+    static void GenerateClassFilePostamble(TextWriter output)
     {
         // End namespace.
         output.WriteLine("}");
     }
 
-    private static void GenerateClass(
+    static void GenerateClass(
         TextWriter output,
         string prefix,
         string namespaceName,

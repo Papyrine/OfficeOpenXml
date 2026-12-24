@@ -3,10 +3,9 @@
 
 #nullable enable
 
-using System;
-using DocumentFormat.OpenXml.Features;
+using OfficeOpenXml.Features;
 
-namespace DocumentFormat.OpenXml.Packaging.Tests
+namespace OfficeOpenXml.Packaging.Tests
 {
     public class PartExtensionProviderTests
     {

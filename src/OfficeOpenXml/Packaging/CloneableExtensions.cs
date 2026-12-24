@@ -1,13 +1,10 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System;
-using System.IO;
 using System.IO.Packaging;
-using DocumentFormat.OpenXml.Builder;
-using DocumentFormat.OpenXml.Features;
+using OfficeOpenXml.Features;
 
-namespace DocumentFormat.OpenXml.Packaging;
+namespace OfficeOpenXml.Packaging;
 
 /// <summary>
 /// Extensions to enable package cloning.
@@ -35,15 +32,8 @@ public static class CloneableExtensions
     public static TPackage Clone<TPackage>(this TPackage openXmlPackage, Stream stream)
         where TPackage : OpenXmlPackage
     {
-        if (openXmlPackage is null)
-        {
-            throw new ArgumentNullException(nameof(openXmlPackage));
-        }
-
-        if (stream is null)
-        {
-            throw new ArgumentNullException(nameof(stream));
-        }
+        ArgumentNullException.ThrowIfNull(openXmlPackage);
+        ArgumentNullException.ThrowIfNull(stream);
 
         return openXmlPackage.Clone(stream, openXmlPackage.FileOpenAccess == FileAccess.ReadWrite, openXmlPackage.OpenSettings);
     }
@@ -60,15 +50,8 @@ public static class CloneableExtensions
     public static TPackage Clone<TPackage>(this TPackage openXmlPackage, Stream stream, bool isEditable)
         where TPackage : OpenXmlPackage
     {
-        if (openXmlPackage is null)
-        {
-            throw new ArgumentNullException(nameof(openXmlPackage));
-        }
-
-        if (stream is null)
-        {
-            throw new ArgumentNullException(nameof(stream));
-        }
+        ArgumentNullException.ThrowIfNull(openXmlPackage);
+        ArgumentNullException.ThrowIfNull(stream);
 
         return openXmlPackage.Clone(stream, isEditable, openXmlPackage.OpenSettings);
     }
@@ -84,15 +67,8 @@ public static class CloneableExtensions
     public static TPackage Clone<TPackage>(this TPackage openXmlPackage, Stream stream, bool isEditable, OpenSettings openSettings)
         where TPackage : OpenXmlPackage
     {
-        if (openXmlPackage is null)
-        {
-            throw new ArgumentNullException(nameof(openXmlPackage));
-        }
-
-        if (stream is null)
-        {
-            throw new ArgumentNullException(nameof(stream));
-        }
+        ArgumentNullException.ThrowIfNull(openXmlPackage);
+        ArgumentNullException.ThrowIfNull(stream);
 
         return openXmlPackage.Features.GetRequired<IPackageFactoryFeature<TPackage>>()
             .Create()
@@ -119,10 +95,7 @@ public static class CloneableExtensions
     public static TPackage Clone<TPackage>(this TPackage openXmlPackage, string path)
         where TPackage : OpenXmlPackage
     {
-        if (openXmlPackage is null)
-        {
-            throw new ArgumentNullException(nameof(openXmlPackage));
-        }
+        ArgumentNullException.ThrowIfNull(openXmlPackage);
 
         if (string.IsNullOrEmpty(path))
         {
@@ -145,10 +118,7 @@ public static class CloneableExtensions
     public static TPackage Clone<TPackage>(this TPackage openXmlPackage, string path, bool isEditable)
         where TPackage : OpenXmlPackage
     {
-        if (openXmlPackage is null)
-        {
-            throw new ArgumentNullException(nameof(openXmlPackage));
-        }
+        ArgumentNullException.ThrowIfNull(openXmlPackage);
 
         if (string.IsNullOrEmpty(path))
         {
@@ -170,15 +140,8 @@ public static class CloneableExtensions
     public static TPackage Clone<TPackage>(this TPackage openXmlPackage, string path, bool isEditable, OpenSettings? openSettings)
         where TPackage : OpenXmlPackage
     {
-        if (openXmlPackage is null)
-        {
-            throw new ArgumentNullException(nameof(openXmlPackage));
-        }
-
-        if (path is null)
-        {
-            throw new ArgumentNullException(nameof(path));
-        }
+        ArgumentNullException.ThrowIfNull(openXmlPackage);
+        ArgumentNullException.ThrowIfNull(path);
 
         return openXmlPackage.Features.GetRequired<IPackageFactoryFeature<TPackage>>()
               .Create()
@@ -200,15 +163,8 @@ public static class CloneableExtensions
     public static TPackage Clone<TPackage>(this TPackage openXmlPackage, Package package)
         where TPackage : OpenXmlPackage
     {
-        if (openXmlPackage is null)
-        {
-            throw new ArgumentNullException(nameof(openXmlPackage));
-        }
-
-        if (package is null)
-        {
-            throw new ArgumentNullException(nameof(package));
-        }
+        ArgumentNullException.ThrowIfNull(openXmlPackage);
+        ArgumentNullException.ThrowIfNull(package);
 
         return openXmlPackage.Clone(package, openXmlPackage.OpenSettings);
     }
@@ -224,15 +180,8 @@ public static class CloneableExtensions
     public static TPackage Clone<TPackage>(this TPackage openXmlPackage, Package package, OpenSettings openSettings)
         where TPackage : OpenXmlPackage
     {
-        if (openXmlPackage is null)
-        {
-            throw new ArgumentNullException(nameof(openXmlPackage));
-        }
-
-        if (package is null)
-        {
-            throw new ArgumentNullException(nameof(package));
-        }
+        ArgumentNullException.ThrowIfNull(openXmlPackage);
+        ArgumentNullException.ThrowIfNull(package);
 
         return openXmlPackage.Features.GetRequired<IPackageFactoryFeature<TPackage>>()
               .Create()
@@ -242,7 +191,7 @@ public static class CloneableExtensions
               .CopyFrom(openXmlPackage);
     }
 
-    private static TPackage CopyFrom<TPackage>(this TPackage destination, TPackage source, OpenSettings? settings = null)
+    static TPackage CopyFrom<TPackage>(this TPackage destination, TPackage source, OpenSettings? settings = null)
         where TPackage : OpenXmlPackage
     {
         lock (source.Features.GetRequired<ILockFeature>().SyncLock)
@@ -268,7 +217,7 @@ public static class CloneableExtensions
     internal static TPackage Reload<TPackage>(this TPackage openXmlPackage, bool? isEditable = default)
         where TPackage : OpenXmlPackage
     {
-        if (openXmlPackage.Features.Get<IPackageFeature>() is { } package && package.Capabilities.HasFlagFast(PackageCapabilities.Reload))
+        if (openXmlPackage.Features.Get<IPackageFeature>() is { } package && package.Capabilities.HasFlag(PackageCapabilities.Reload))
         {
             if (isEditable.HasValue)
             {
@@ -283,9 +232,9 @@ public static class CloneableExtensions
         return openXmlPackage;
     }
 
-    private sealed class CloningFeatures : IPartUriFeature
+    sealed class CloningFeatures : IPartUriFeature
     {
-        private readonly IPartUriFeature _other;
+        readonly IPartUriFeature _other;
 
         public CloningFeatures(IPartUriFeature other) => _other = other;
 

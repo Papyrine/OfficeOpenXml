@@ -1,0 +1,30 @@
+﻿Office2007: <w:ind w:left="10" />
+  Valid
+Office2010: <w:ind w:left="10" />
+  Valid
+Office2007: <w:ind w:left="10" w:right="20" />
+  Valid
+Office2010: <w:ind w:left="10" w:right="20" />
+  Valid
+Office2007: <w:ind w:left="10" w:right="20" foo:bar="egg" />
+  Schema Sch_UndeclaredAttribute
+    The 'http://foo:bar' attribute is not declared.
+    Node: /w:ind[1]
+Office2010: <w:ind w:left="10" w:right="20" foo:bar="egg" />
+  Schema Sch_UndeclaredAttribute
+    The 'http://foo:bar' attribute is not declared.
+    Node: /w:ind[1]
+Office2007: <w:ind w:left="10" w:start="10" w:right="20" />
+  Schema Sch_UndeclaredAttribute
+    The 'http://schemas.openxmlformats.org/wordprocessingml/2006/main:start' attribute is not declared.
+    Node: /w:ind[1]
+Office2010: <w:ind w:left="10" w:start="10" w:right="20" />
+  Valid
+Office2007: <w:ind w:left="10" w:start="Foo" w:right="20" />
+  Schema Sch_UndeclaredAttribute
+    The 'http://schemas.openxmlformats.org/wordprocessingml/2006/main:start' attribute is not declared.
+    Node: /w:ind[1]
+Office2010: <w:ind w:left="10" w:start="Foo" w:right="20" />
+  Schema Sch_AttributeUnionFailedEx
+    The 'http://schemas.openxmlformats.org/wordprocessingml/2006/main:start' attribute is invalid - The value 'Foo' is not valid according to any of the memberTypes of the union.
+    Node: /w:ind[1]

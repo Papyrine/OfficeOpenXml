@@ -1,12 +1,9 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System;
-using System.Collections.Generic;
-using System.Linq;
 using System.Xml.Linq;
 
-namespace DocumentFormat.OpenXml.Tests
+namespace OfficeOpenXml.Tests
 {
     public static class OpenXmlElementExtensions
     {
@@ -31,10 +28,7 @@ namespace DocumentFormat.OpenXml.Tests
         /// <returns>Part root element of current element, null if root element is not of OpenXmlPartRootElement.</returns>
         public static OpenXmlPartRootElement PartRootElement(this OpenXmlElement element)
         {
-            if (element is null)
-            {
-                throw new ArgumentNullException(nameof(element));
-            }
+            ArgumentNullException.ThrowIfNull(element);
 
             if (element is OpenXmlPartRootElement)
             {
@@ -51,10 +45,7 @@ namespace DocumentFormat.OpenXml.Tests
         /// <returns>index of pass-in element, 0 for root/orphan element</returns>
         public static int Index(this OpenXmlElement element)
         {
-            if (element is null)
-            {
-                throw new ArgumentNullException(nameof(element));
-            }
+            ArgumentNullException.ThrowIfNull(element);
 
             // root/orphan element itself
             if (element.Parent is null)
@@ -72,10 +63,7 @@ namespace DocumentFormat.OpenXml.Tests
         /// <returns>path to specified element</returns>
         public static string Path(this OpenXmlElement element)
         {
-            if (element is null)
-            {
-                throw new ArgumentNullException(nameof(element));
-            }
+            ArgumentNullException.ThrowIfNull(element);
 
             var path = string.Format(@"/{0}@{1}", element.LocalName, element.Index());
 
@@ -89,10 +77,7 @@ namespace DocumentFormat.OpenXml.Tests
         /// <returns>name of element in <w:p> format</returns>
         public static string GetFullName(this OpenXmlElement element)
         {
-            if (element is null)
-            {
-                throw new ArgumentNullException(nameof(element));
-            }
+            ArgumentNullException.ThrowIfNull(element);
 
             if (string.IsNullOrEmpty(element.Prefix))
             {
@@ -130,10 +115,7 @@ namespace DocumentFormat.OpenXml.Tests
         /// <returns>XName of pass-in OpenXmlElement</returns>
         public static XName GetXName(this OpenXmlElement element)
         {
-            if (element is null)
-            {
-                throw new ArgumentNullException(nameof(element));
-            }
+            ArgumentNullException.ThrowIfNull(element);
 
             XNamespace xns = element.NamespaceUri;
             return xns + element.LocalName;
@@ -146,20 +128,14 @@ namespace DocumentFormat.OpenXml.Tests
         /// <returns>XElement for specified OpenXmlElement</returns>
         public static XElement ToXElement(this OpenXmlElement element)
         {
-            if (element is null)
-            {
-                throw new ArgumentNullException(nameof(element));
-            }
+            ArgumentNullException.ThrowIfNull(element);
 
             return XElement.Parse(element.OuterXml);
         }
 
         public static OpenXmlElement SetIgnorable(this OpenXmlElement element, string prefix)
         {
-            if (element is null)
-            {
-                throw new ArgumentNullException(nameof(element));
-            }
+            ArgumentNullException.ThrowIfNull(element);
 
             var mc = element.MCAttributes;
             mc ??= new MarkupCompatibilityAttributes();
@@ -179,10 +155,7 @@ namespace DocumentFormat.OpenXml.Tests
 
         public static OpenXmlElement SetMustUnderstand(this OpenXmlElement element, string prefix)
         {
-            if (element is null)
-            {
-                throw new ArgumentNullException(nameof(element));
-            }
+            ArgumentNullException.ThrowIfNull(element);
 
             var mc = element.MCAttributes;
             mc ??= new MarkupCompatibilityAttributes();
@@ -202,10 +175,7 @@ namespace DocumentFormat.OpenXml.Tests
 
         public static OpenXmlElement SetPreserveAttributes(this OpenXmlElement element, string qualified)
         {
-            if (element is null)
-            {
-                throw new ArgumentNullException(nameof(element));
-            }
+            ArgumentNullException.ThrowIfNull(element);
 
             var mc = element.MCAttributes;
             mc ??= new MarkupCompatibilityAttributes();
@@ -225,10 +195,7 @@ namespace DocumentFormat.OpenXml.Tests
 
         public static OpenXmlElement SetPreserveElements(this OpenXmlElement element, string qualified)
         {
-            if (element is null)
-            {
-                throw new ArgumentNullException(nameof(element));
-            }
+            ArgumentNullException.ThrowIfNull(element);
 
             var mc = element.MCAttributes;
             mc ??= new MarkupCompatibilityAttributes();
@@ -248,10 +215,7 @@ namespace DocumentFormat.OpenXml.Tests
 
         public static OpenXmlElement SetProcessContent(this OpenXmlElement element, string qualified)
         {
-            if (element is null)
-            {
-                throw new ArgumentNullException(nameof(element));
-            }
+            ArgumentNullException.ThrowIfNull(element);
 
             var mc = element.MCAttributes;
             mc ??= new MarkupCompatibilityAttributes();
@@ -271,10 +235,7 @@ namespace DocumentFormat.OpenXml.Tests
 
         public static AlternateContentChoice SetRequires(this AlternateContentChoice choice, string prefix)
         {
-            if (choice is null)
-            {
-                throw new ArgumentNullException(nameof(choice));
-            }
+            ArgumentNullException.ThrowIfNull(choice);
 
             if (choice.Requires is null)
             {

@@ -1,21 +1,10 @@
 // Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using DocumentFormat.OpenXml.Features;
-using DocumentFormat.OpenXml.Framework;
-using DocumentFormat.OpenXml.Packaging;
-using System;
-using System.Collections.Generic;
-
 using System.Diagnostics.CodeAnalysis;
-
-#if NET
-using System.Collections.Immutable;
-#else
-using System.Linq;
-#endif
-
-namespace DocumentFormat.OpenXml.Builder;
+using OfficeOpenXml;
+using OfficeOpenXml.Features;
+using OfficeOpenXml.Packaging;
 
 /// <summary>
 /// A collection of extension methods to track schema usage
@@ -24,7 +13,7 @@ namespace DocumentFormat.OpenXml.Builder;
 [Obsolete(ExperimentalApis.Message, DiagnosticId = ExperimentalApis.AOT, UrlFormat = ExperimentalApis.UrlFormat)]
 internal static class SchemaTrackingExtensions
 {
-    private const string Key = "__SchemaTracker";
+    const string Key = "__SchemaTracker";
 
     /// <summary>
     /// This method enables tracking ability to see what parts and roots are created. In order to better support AOT scenarios,
@@ -34,10 +23,7 @@ internal static class SchemaTrackingExtensions
     public static IPackageBuilder<T> UseSchemaTracker<T>(this IPackageBuilder<T> builder)
         where T : OpenXmlPackage
     {
-        if (builder is null)
-        {
-            throw new ArgumentNullException(nameof(builder));
-        }
+        ArgumentNullException.ThrowIfNull(builder);
 
         var tracker = builder.GetSchemaTracker();
 
@@ -62,10 +48,7 @@ internal static class SchemaTrackingExtensions
     public static ISchemaTrackingFeature GetSchemaTracker<T>(this IPackageBuilder<T> builder)
         where T : OpenXmlPackage
     {
-        if (builder is null)
-        {
-            throw new ArgumentNullException(nameof(builder));
-        }
+        ArgumentNullException.ThrowIfNull(builder);
 
         if (builder.Properties.TryGetValue(Key, out var existing) && existing is ISchemaTrackingFeature feature)
         {
@@ -77,18 +60,18 @@ internal static class SchemaTrackingExtensions
         return feature;
     }
 
-    private sealed class SchemaTrackingFeature : ISchemaTrackingFeature
+    sealed class SchemaTrackingFeature : ISchemaTrackingFeature
     {
         public ICollection<OpenXmlQualifiedName> RootElements { get; } = new ThreadSafeSet<OpenXmlQualifiedName>();
 
         public ICollection<string> Relationships { get; } = new ThreadSafeSet<string>();
     }
 
-    private sealed class PerPackageSchemaTrackingFeature : IRootElementFeature, IPartFactoryFeature
+    sealed class PerPackageSchemaTrackingFeature : IRootElementFeature, IPartFactoryFeature
     {
-        private readonly IRootElementFeature _rootElementFeature;
-        private readonly IPartFactoryFeature _partFactoryFeature;
-        private readonly ISchemaTrackingFeature _info;
+        readonly IRootElementFeature _rootElementFeature;
+        readonly IPartFactoryFeature _partFactoryFeature;
+        readonly ISchemaTrackingFeature _info;
 
         public PerPackageSchemaTrackingFeature(ISchemaTrackingFeature info, IRootElementFeature rootElementFeature, IPartFactoryFeature partFactoryFeature)
         {
@@ -110,39 +93,16 @@ internal static class SchemaTrackingExtensions
         }
     }
 
-#if NET
-    private sealed class ThreadSafeSet<T> : ICollection<T>
+    sealed class ThreadSafeSet<T> : ICollection<T>
     {
-        private ImmutableHashSet<T> _set = ImmutableHashSet.Create<T>();
-
-        public int Count => _set.Count;
-
-        public bool IsReadOnly => false;
-
-        public void Add(T item) => ImmutableInterlocked.Update(ref _set, static (collection, item) => collection.Add(item), item);
-
-        public void Clear() => ImmutableInterlocked.Update(ref _set, static collection => collection.Clear());
-
-        public bool Contains(T item) => _set.Contains(item);
-
-        public void CopyTo(T[] array, int arrayIndex) => ((ICollection<T>)_set).CopyTo(array, arrayIndex);
-
-        public IEnumerator<T> GetEnumerator() => _set.GetEnumerator();
-
-        public bool Remove(T item) => ImmutableInterlocked.Update(ref _set, static (collection, item) => collection.Remove(item), item);
-
-        System.Collections.IEnumerator System.Collections.IEnumerable.GetEnumerator() => GetEnumerator();
-    }
-#else
-    private sealed class ThreadSafeSet<T> : ICollection<T>
-    {
-        private readonly HashSet<T> _set = new();
+        readonly Lock _lock = new();
+        readonly HashSet<T> _set = new();
 
         public int Count
         {
             get
             {
-                lock (_set)
+                lock (_lock)
                 {
                     return _set.Count;
                 }
@@ -153,7 +113,7 @@ internal static class SchemaTrackingExtensions
 
         public void Add(T item)
         {
-            lock (_set)
+            lock (_lock)
             {
                 _set.Add(item);
             }
@@ -161,7 +121,7 @@ internal static class SchemaTrackingExtensions
 
         public void Clear()
         {
-            lock (_set)
+            lock (_lock)
             {
                 _set.Clear();
             }
@@ -169,7 +129,7 @@ internal static class SchemaTrackingExtensions
 
         public bool Contains(T item)
         {
-            lock (_set)
+            lock (_lock)
             {
                 return _set.Contains(item);
             }
@@ -177,7 +137,7 @@ internal static class SchemaTrackingExtensions
 
         public void CopyTo(T[] array, int arrayIndex)
         {
-            lock (_set)
+            lock (_lock)
             {
                 _set.CopyTo(array, arrayIndex);
             }
@@ -185,7 +145,7 @@ internal static class SchemaTrackingExtensions
 
         public IEnumerator<T> GetEnumerator()
         {
-            lock (_set)
+            lock (_lock)
             {
                 return ((IEnumerable<T>)_set.ToArray()).GetEnumerator();
             }
@@ -193,7 +153,7 @@ internal static class SchemaTrackingExtensions
 
         public bool Remove(T item)
         {
-            lock (_set)
+            lock (_lock)
             {
                 return _set.Remove(item);
             }
@@ -201,5 +161,4 @@ internal static class SchemaTrackingExtensions
 
         System.Collections.IEnumerator System.Collections.IEnumerable.GetEnumerator() => GetEnumerator();
     }
-#endif
 }

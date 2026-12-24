@@ -1,13 +1,9 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System;
-using System.Collections;
-using System.Collections.Generic;
-using System.Linq;
-using DocumentFormat.OpenXml.Packaging;
+using OfficeOpenXml.Packaging;
 
-namespace DocumentFormat.OpenXml.Tests
+namespace OfficeOpenXml.Tests
 {
     public static class TestPackageExtensions
     {
@@ -18,10 +14,7 @@ namespace DocumentFormat.OpenXml.Tests
         /// <returns>Return main part of current package, null if not exist.</returns>
         public static OpenXmlPart MainPart(this OpenXmlPackage package)
         {
-            if (package is null)
-            {
-                throw new ArgumentNullException(nameof(package));
-            }
+            ArgumentNullException.ThrowIfNull(package);
 
             if (package is WordprocessingDocument word)
             {
@@ -61,9 +54,9 @@ namespace DocumentFormat.OpenXml.Tests
         /// Enumeration of all parts contained in an <see cref="OpenXmlPackage" />
         /// rather than just the direct relationship targets.
         /// </summary>
-        private class OpenXmlParts : IEnumerable<OpenXmlPart>
+        class OpenXmlParts : IEnumerable<OpenXmlPart>
         {
-            private readonly OpenXmlPackage _package;
+            readonly OpenXmlPackage _package;
 
             /// <summary>
             /// Initializes a new instance of the OpenXmlPackagePartIterator class using the supplied OpenXmlPackage class.

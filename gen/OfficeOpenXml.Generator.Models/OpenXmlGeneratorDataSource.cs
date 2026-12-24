@@ -1,18 +1,17 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using DocumentFormat.OpenXml.Generator.Converters;
-using DocumentFormat.OpenXml.Generator.Models;
-using DocumentFormat.OpenXml.Generator.Schematron;
 using System.Collections.Immutable;
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using OfficeOpenXml.Generator.Models;
+using OfficeOpenXml.Generator.Schematron;
 
-namespace DocumentFormat.OpenXml.Generator;
+namespace OfficeOpenXml.Generator;
 
 public record OpenXmlGeneratorDataSource
 {
-    private static readonly JsonSerializerOptions _options = new()
+    static readonly JsonSerializerOptions _options = new()
     {
         Converters =
         {
@@ -22,7 +21,12 @@ public record OpenXmlGeneratorDataSource
         },
     };
 
-    public static T? Deserialize<T>(string? content) => content is null ? default : JsonSerializer.Deserialize<T>(content, _options);
+    /// <remarks>
+    /// The data files are kept the same as upstream's, so they use its namespaces.
+    /// </remarks>
+    public static T? Deserialize<T>(string? content) => content is null
+        ? default
+        : JsonSerializer.Deserialize<T>(content.Replace("DocumentFormat.OpenXml", "OfficeOpenXml"), _options);
 
     public ImmutableArray<NamespaceInfo> KnownNamespaces { get; init; } = ImmutableArray.Create<NamespaceInfo>();
 

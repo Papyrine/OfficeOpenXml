@@ -1,10 +1,8 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System.IO;
-using DocumentFormat.OpenXml.Features;
-
-namespace DocumentFormat.OpenXml.Packaging.Builder;
+using OfficeOpenXml.Features;
+using OfficeOpenXml.Packaging;
 
 internal static class SavePackageExtensions
 {
@@ -23,7 +21,7 @@ internal static class SavePackageExtensions
 
         var capabilities = feature.Capabilities;
 
-        if (!capabilities.HasFlagFast(PackageCapabilities.Save) && capabilities.HasFlagFast(PackageCapabilities.Reload))
+        if (!capabilities.HasFlag(PackageCapabilities.Save) && capabilities.HasFlag(PackageCapabilities.Reload))
         {
             features.Set<IPackageFeature>(new SaveablePackage(feature));
         }
@@ -31,7 +29,7 @@ internal static class SavePackageExtensions
         return features;
     }
 
-    private sealed class SaveablePackage : DelegatingPackageFeature
+    sealed class SaveablePackage : DelegatingPackageFeature
     {
         public SaveablePackage(IPackageFeature package)
             : base(package)

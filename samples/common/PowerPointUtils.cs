@@ -1,14 +1,12 @@
 // Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using DocumentFormat.OpenXml;
-using DocumentFormat.OpenXml.Drawing;
-using DocumentFormat.OpenXml.Packaging;
-using DocumentFormat.OpenXml.Presentation;
-using System;
-
-using D = DocumentFormat.OpenXml.Drawing;
-using P = DocumentFormat.OpenXml.Presentation;
+using OfficeOpenXml;
+using OfficeOpenXml.Drawing;
+using OfficeOpenXml.Packaging;
+using OfficeOpenXml.Presentation;
+using D = OfficeOpenXml.Drawing;
+using P = OfficeOpenXml.Presentation;
 
 namespace Common
 {
@@ -35,7 +33,7 @@ namespace Common
             return presentationDoc;
         }
 
-        private static void CreatePresentationParts(PresentationPart presentationPart)
+        static void CreatePresentationParts(PresentationPart presentationPart)
         {
             var slideMasterIdList1 = new SlideMasterIdList(new SlideMasterId() { Id = (UInt32Value)2147483648U, RelationshipId = "rId1" });
             var slideIdList1 = new SlideIdList(new SlideId() { Id = (UInt32Value)256U, RelationshipId = "rId2" });
@@ -65,7 +63,7 @@ namespace Common
             presentationPart.AddPart(themePart1, "rId5");
         }
 
-        private static SlidePart CreateSlidePart(PresentationPart presentationPart)
+        static SlidePart CreateSlidePart(PresentationPart presentationPart)
         {
             var slidePart1 = presentationPart.AddNewPart<SlidePart>("rId2");
             slidePart1.Slide = new Slide(
@@ -90,7 +88,7 @@ namespace Common
             return slidePart1;
         }
 
-        private static SlideLayoutPart CreateSlideLayoutPart(SlidePart slidePart1)
+        static SlideLayoutPart CreateSlideLayoutPart(SlidePart slidePart1)
         {
             var slideLayoutPart1 = slidePart1.AddNewPart<SlideLayoutPart>("rId1");
             var slideLayout = new SlideLayout(
@@ -115,7 +113,7 @@ namespace Common
             return slideLayoutPart1;
         }
 
-        private static SlideMasterPart CreateSlideMasterPart(SlideLayoutPart slideLayoutPart1)
+        static SlideMasterPart CreateSlideMasterPart(SlideLayoutPart slideLayoutPart1)
         {
             var slideMasterPart1 = slideLayoutPart1.AddNewPart<SlideMasterPart>("rId1");
             var slideMaster = new SlideMaster(
@@ -143,7 +141,7 @@ namespace Common
             return slideMasterPart1;
         }
 
-        private static ThemePart CreateTheme(SlideMasterPart slideMasterPart1)
+        static ThemePart CreateTheme(SlideMasterPart slideMasterPart1)
         {
             var themePart1 = slideMasterPart1.AddNewPart<ThemePart>("rId5");
             var theme1 = new D.Theme() { Name = "Office Theme" };

@@ -2,10 +2,9 @@
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
 using System.Globalization;
-using DocumentFormat.OpenXml.Framework;
-using DocumentFormat.OpenXml.Validation;
+using OfficeOpenXml.Validation;
 
-namespace DocumentFormat.OpenXml.Spreadsheet
+namespace OfficeOpenXml.Spreadsheet
 {
     public partial class CellType : IValidator
     {

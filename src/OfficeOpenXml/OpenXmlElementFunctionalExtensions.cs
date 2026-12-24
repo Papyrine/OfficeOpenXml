@@ -1,10 +1,7 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System;
-using System.Collections;
-
-namespace DocumentFormat.OpenXml
+namespace OfficeOpenXml
 {
     /// <summary>
     /// Provides extension methods for pure functional transformations.
@@ -31,16 +28,13 @@ namespace DocumentFormat.OpenXml
         public static TElement With<TElement>(this TElement element, object content)
             where TElement : OpenXmlElement
         {
-            if (element is null)
-            {
-                throw new ArgumentNullException(nameof(element));
-            }
+            ArgumentNullException.ThrowIfNull(element);
 
             AddContent(element, content);
             return element;
         }
 
-        private static void AddContent(OpenXmlElement element, object content)
+        static void AddContent(OpenXmlElement element, object content)
         {
             switch (content)
             {

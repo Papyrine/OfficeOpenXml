@@ -1,18 +1,13 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using DocumentFormat.OpenXml.Framework;
-
-namespace DocumentFormat.OpenXml.Wordprocessing
+namespace OfficeOpenXml.Wordprocessing
 {
     public partial class StylePaneSortMethods
     {
-        private const string StrictTranslationLocalName = "val";
+        const string StrictTranslationLocalName = "val";
 
-        private static readonly Dictionary<string, string> AttributeMap = new Dictionary<string, string>(StringComparer.Ordinal)
+        static readonly Dictionary<string, string> AttributeMap = new Dictionary<string, string>(StringComparer.Ordinal)
         {
             { "name", "0000" },
             { "priority", "0001" },

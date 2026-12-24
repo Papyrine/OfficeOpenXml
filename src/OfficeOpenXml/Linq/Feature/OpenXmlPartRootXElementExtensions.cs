@@ -1,11 +1,10 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System;
 using System.Xml.Linq;
-using DocumentFormat.OpenXml.Features;
+using OfficeOpenXml.Features;
 
-namespace DocumentFormat.OpenXml.Packaging
+namespace OfficeOpenXml.Packaging
 {
     /// <summary>
     /// Extensions to access the <see cref="XElement"/> representation of an <see cref="OpenXmlPart"/>'s
@@ -62,10 +61,7 @@ namespace DocumentFormat.OpenXml.Packaging
         /// <seealso cref="SaveXDocument"/>
         public static XDocument GetXDocument(this OpenXmlPart part)
         {
-            if (part is null)
-            {
-                throw new ArgumentNullException(nameof(part));
-            }
+            ArgumentNullException.ThrowIfNull(part);
 
             return part.GetOpenXmlPartRootXElementFeature().Document;
         }
@@ -93,10 +89,7 @@ namespace DocumentFormat.OpenXml.Packaging
         /// <seealso cref="SaveXElement"/>
         public static XElement? GetXElement(this OpenXmlPart part)
         {
-            if (part is null)
-            {
-                throw new ArgumentNullException(nameof(part));
-            }
+            ArgumentNullException.ThrowIfNull(part);
 
             return part.GetOpenXmlPartRootXElementFeature().Root;
         }
@@ -112,10 +105,7 @@ namespace DocumentFormat.OpenXml.Packaging
         /// </returns>
         public static bool IsRootXElementLoaded(this OpenXmlPart part)
         {
-            if (part is null)
-            {
-                throw new ArgumentNullException(nameof(part));
-            }
+            ArgumentNullException.ThrowIfNull(part);
 
             return part.GetOpenXmlPartRootXElementFeature().IsRootXElementLoaded;
         }
@@ -131,10 +121,7 @@ namespace DocumentFormat.OpenXml.Packaging
         /// <seealso cref="SaveXDocument"/>
         public static void SetXDocument(this OpenXmlPart part, XDocument document)
         {
-            if (part is null)
-            {
-                throw new ArgumentNullException(nameof(part));
-            }
+            ArgumentNullException.ThrowIfNull(part);
 
             part.GetOpenXmlPartRootXElementFeature().Document = document;
         }
@@ -154,10 +141,7 @@ namespace DocumentFormat.OpenXml.Packaging
         /// <seealso cref="SaveXElement"/>
         public static void SetXElement(this OpenXmlPart part, XElement element)
         {
-            if (part is null)
-            {
-                throw new ArgumentNullException(nameof(part));
-            }
+            ArgumentNullException.ThrowIfNull(part);
 
             part.GetOpenXmlPartRootXElementFeature().Root = element;
         }
@@ -178,10 +162,7 @@ namespace DocumentFormat.OpenXml.Packaging
         /// </returns>
         public static bool SaveXDocument(this OpenXmlPart part)
         {
-            if (part is null)
-            {
-                throw new ArgumentNullException(nameof(part));
-            }
+            ArgumentNullException.ThrowIfNull(part);
 
             return part.GetOpenXmlPartRootXElementFeature().Save();
         }
@@ -202,10 +183,7 @@ namespace DocumentFormat.OpenXml.Packaging
         /// </returns>
         public static bool SaveXElement(this OpenXmlPart part)
         {
-            if (part is null)
-            {
-                throw new ArgumentNullException(nameof(part));
-            }
+            ArgumentNullException.ThrowIfNull(part);
 
             return part.GetOpenXmlPartRootXElementFeature().Save();
         }

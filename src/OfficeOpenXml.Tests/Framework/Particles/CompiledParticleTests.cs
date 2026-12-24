@@ -3,12 +3,9 @@
 
 #nullable enable
 
-using System.Linq;
 using System.Xml;
-using DocumentFormat.OpenXml.Framework.Metadata;
-using DocumentFormat.OpenXml.Validation.Schema;
 
-namespace DocumentFormat.OpenXml.Framework.Tests
+namespace OfficeOpenXml.Framework.Tests
 {
     public class CompiledParticleTests
     {
@@ -481,37 +478,37 @@ namespace DocumentFormat.OpenXml.Framework.Tests
             await Assert.That(items8[1]).IsSameReferenceAs(t3);
         }
 
-        private class T1() : TestOpenXmlElement(ElementType)
+        class T1() : TestOpenXmlElement(ElementType)
         {
             internal static OpenXmlSchemaType ElementType { get; } = new(new("ns", "name1"), new("ns", $"CT_name1"));
         }
 
-        private class T2() : TestOpenXmlElement(ElementType)
+        class T2() : TestOpenXmlElement(ElementType)
         {
             internal static OpenXmlSchemaType ElementType { get; } = new(new("ns", "name2"), new("ns", $"CT_name2"));
         }
 
-        private class T3() : TestOpenXmlElement(ElementType)
+        class T3() : TestOpenXmlElement(ElementType)
         {
             internal static OpenXmlSchemaType ElementType { get; } = new(new("ns", "name3"), new("ns", $"CT_name3"));
         }
 
-        private class T4() : TestOpenXmlElement(ElementType)
+        class T4() : TestOpenXmlElement(ElementType)
         {
             internal static OpenXmlSchemaType ElementType { get; } = new(new("ns", "name4"), new("ns", $"CT_name4"));
         }
 
-        private class T5() : TestOpenXmlElement(ElementType)
+        class T5() : TestOpenXmlElement(ElementType)
         {
             internal static OpenXmlSchemaType ElementType { get; } = new(new("ns", "name5"), new("ns", $"CT_name5"));
         }
 
-        private class T6() : TestOpenXmlElement(ElementType)
+        class T6() : TestOpenXmlElement(ElementType)
         {
             internal static OpenXmlSchemaType ElementType { get; } = new(new("ns", "name6"), new("ns", $"CT_name6"));
         }
 
-        private abstract class TestOpenXmlElement(OpenXmlSchemaType type) : OpenXmlElement
+        abstract class TestOpenXmlElement(OpenXmlSchemaType type) : OpenXmlElement
         {
             public override bool HasChildren => false;
 

@@ -1,32 +1,31 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using DocumentFormat.OpenXml.Generator.Models;
-using DocumentFormat.OpenXml.Generator.Schematron;
+using System.Collections.Immutable;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.Diagnostics;
-using System.Collections.Immutable;
-
+using OfficeOpenXml.Generator.Models;
+using OfficeOpenXml.Generator.Schematron;
 using IncrementalOpenXmlTextValuesProvider = Microsoft.CodeAnalysis.IncrementalValuesProvider<(Microsoft.CodeAnalysis.AdditionalText Text, string Type)>;
 
-namespace DocumentFormat.OpenXml.Generator;
+namespace OfficeOpenXml.Generator;
 
 public static class GeneratorExtensions
 {
     // NOTE: These must align with the metadata defined in SourceGenerator.targets
-    private const string AdditionalFileNamespace = "Namespace";
-    private const string AdditionalFilePart = "Part";
-    private const string AdditionalFileSchema = "Schema";
-    private const string AdditionalFileSchematron = "Schematron";
-    private const string AdditionalFileTypedSchema = "TypedSchema";
-    private const string AdditionalFileTypedNamespace = "TypedNamespace";
+    const string AdditionalFileNamespace = "Namespace";
+    const string AdditionalFilePart = "Part";
+    const string AdditionalFileSchema = "Schema";
+    const string AdditionalFileSchematron = "Schematron";
+    const string AdditionalFileTypedSchema = "TypedSchema";
+    const string AdditionalFileTypedNamespace = "TypedNamespace";
 
-    private const string OptionsPrefix = "build_property.DocumentFormat_OpenXml_Generator_";
-    private const string OptionsGenerateNamespace = $"{OptionsPrefix}NamespaceLookup";
-    private const string OptionsGeneratePart = $"{OptionsPrefix}Parts";
-    private const string OptionsGenerateSchemas = $"{OptionsPrefix}Schemas";
-    private const string OptionsGenerateFactories = $"{OptionsPrefix}Factories";
-    private const string OptionsGenerateLinq = $"{OptionsPrefix}Linq";
+    const string OptionsPrefix = "build_property.OfficeOpenXml_Generator_";
+    const string OptionsGenerateNamespace = $"{OptionsPrefix}NamespaceLookup";
+    const string OptionsGeneratePart = $"{OptionsPrefix}Parts";
+    const string OptionsGenerateSchemas = $"{OptionsPrefix}Schemas";
+    const string OptionsGenerateFactories = $"{OptionsPrefix}Factories";
+    const string OptionsGenerateLinq = $"{OptionsPrefix}Linq";
 
     public static IncrementalValueProvider<T?> When<T>(this IncrementalValueProvider<T> services, IncrementalValueProvider<OpenXmlGeneratorOptions> options, Func<OpenXmlGeneratorOptions, bool> predicate)
         where T : class
@@ -129,7 +128,7 @@ public static class GeneratorExtensions
                 .Where(args => args != default);
 
     // Some parts serve in multiple places and end up getting pulled in here unintentionally
-    private static readonly Dictionary<string, HashSet<string>> _invalidParts = new Dictionary<string, HashSet<string>>()
+    static readonly Dictionary<string, HashSet<string>> _invalidParts = new Dictionary<string, HashSet<string>>()
     {
         { "PresentationDocument", new() { "WorksheetCommentsPart", "SpreadsheetPrinterSettingsPart" } },
         { "SpreadsheetDocument", new() { "SlideCommentsPart" } },
@@ -191,9 +190,9 @@ public static class GeneratorExtensions
             return result.ToImmutable();
         });
 
-    private static IncrementalValuesProvider<AdditionalText> IsOpenXmlType(this IncrementalOpenXmlTextValuesProvider types, string type)
+    static IncrementalValuesProvider<AdditionalText> IsOpenXmlType(this IncrementalOpenXmlTextValuesProvider types, string type)
         => types.Where(t => string.Equals(t.Type, type, StringComparison.Ordinal)).Select((t, _) => t.Text);
 
-    private static IncrementalValuesProvider<T> Deserialize<T>(this IncrementalValuesProvider<AdditionalText> texts)
+    static IncrementalValuesProvider<T> Deserialize<T>(this IncrementalValuesProvider<AdditionalText> texts)
         => texts.Select((t, token) => OpenXmlGeneratorDataSource.Deserialize<T>(t.GetText(token)?.ToString())).Where(t => t is not null)!;
 }

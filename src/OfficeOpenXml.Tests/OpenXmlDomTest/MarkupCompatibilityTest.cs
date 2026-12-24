@@ -1,14 +1,11 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using DocumentFormat.OpenXml.Packaging;
-using DocumentFormat.OpenXml.Validation;
-using static DocumentFormat.OpenXml.Tests.TestAssets;
+using OfficeOpenXml.Packaging;
+using OfficeOpenXml.Validation;
+using static OfficeOpenXml.Tests.TestAssets;
 
-namespace DocumentFormat.OpenXml.Tests
+namespace OfficeOpenXml.Tests
 {
     /// <summary>
     /// Summary description for MarkupCompatibilityTest
@@ -16,22 +13,22 @@ namespace DocumentFormat.OpenXml.Tests
     public class MarkupCompatibilityTest : OpenXmlDomTestBase
     {
         #region Private Fields
-        private static string xmlNS = "http://www.w3.org/XML/1998/namespace";
+        static string xmlNS = "http://www.w3.org/XML/1998/namespace";
 
-        private static string nsUnknown1 = "http://test.openxmlsdk.microsoft.com/unknownns1";
-        private static string prefixUnknown1 = "uns1";
-        private static string a1Unknown1 = "a1uk1";
-        private static string a2Unknown1 = "a2uk1";
-        private OpenXmlAttribute unknownAttribute11 = new OpenXmlAttribute(prefixUnknown1, a1Unknown1, nsUnknown1, "attribute1 from unknown namespace1.");
-        private OpenXmlAttribute unknownAttribute12 = new OpenXmlAttribute(prefixUnknown1, a2Unknown1, nsUnknown1, "attribute2 from unknown namespace1.");
-        private static string e1Unknown1 = "e1uk1";
-        private static string e2Unknown1 = "e2uk1";
-        private OpenXmlElement unknownElement11 = new OpenXmlUnknownElement(prefixUnknown1, e1Unknown1, nsUnknown1);
-        private OpenXmlElement unknownElement12 = new OpenXmlUnknownElement(prefixUnknown1, e2Unknown1, nsUnknown1);
+        static string nsUnknown1 = "http://test.openxmlsdk.microsoft.com/unknownns1";
+        static string prefixUnknown1 = "uns1";
+        static string a1Unknown1 = "a1uk1";
+        static string a2Unknown1 = "a2uk1";
+        OpenXmlAttribute unknownAttribute11 = new OpenXmlAttribute(prefixUnknown1, a1Unknown1, nsUnknown1, "attribute1 from unknown namespace1.");
+        OpenXmlAttribute unknownAttribute12 = new OpenXmlAttribute(prefixUnknown1, a2Unknown1, nsUnknown1, "attribute2 from unknown namespace1.");
+        static string e1Unknown1 = "e1uk1";
+        static string e2Unknown1 = "e2uk1";
+        OpenXmlElement unknownElement11 = new OpenXmlUnknownElement(prefixUnknown1, e1Unknown1, nsUnknown1);
+        OpenXmlElement unknownElement12 = new OpenXmlUnknownElement(prefixUnknown1, e2Unknown1, nsUnknown1);
 
-        private OpenXmlAttribute unprefixedAttribute = new OpenXmlAttribute(string.Empty, "name", null, "unprefixed attributes");
+        OpenXmlAttribute unprefixedAttribute = new OpenXmlAttribute(string.Empty, "name", null, "unprefixed attributes");
 
-        private delegate void ActionOnElement(OpenXmlElement e);
+        delegate void ActionOnElement(OpenXmlElement e);
 
         #endregion Private Fields
 
@@ -3650,7 +3647,7 @@ namespace DocumentFormat.OpenXml.Tests
             }
         }
 
-        private AlternateContent AppendEmptyChildACB(OpenXmlElement e, List<OpenXmlElement> children)
+        AlternateContent AppendEmptyChildACB(OpenXmlElement e, List<OpenXmlElement> children)
         {
             foreach (var c in e.ChildElements)
             {
@@ -3662,7 +3659,7 @@ namespace DocumentFormat.OpenXml.Tests
             return e.AppendChild(acb);
         }
 
-        private AlternateContent WrapWithChoice(OpenXmlElement e, List<OpenXmlElement> children)
+        AlternateContent WrapWithChoice(OpenXmlElement e, List<OpenXmlElement> children)
         {
             Console.WriteLine("Appending child elements to Choice...");
             var choice = new AlternateContentChoice();
@@ -3685,7 +3682,7 @@ namespace DocumentFormat.OpenXml.Tests
             return e.AppendChild(acb);
         }
 
-        private AlternateContent WrapEachChildWithChoice_NoFallback(OpenXmlElement e, List<OpenXmlElement> children)
+        AlternateContent WrapEachChildWithChoice_NoFallback(OpenXmlElement e, List<OpenXmlElement> children)
         {
             var acb = new AlternateContent();
             foreach (var c in e.ChildElements)
@@ -3704,7 +3701,7 @@ namespace DocumentFormat.OpenXml.Tests
             return e.AppendChild(acb);
         }
 
-        private AlternateContent WrapEachChildWithUnselectableChoice_NoFallback(OpenXmlElement e, List<OpenXmlElement> children)
+        AlternateContent WrapEachChildWithUnselectableChoice_NoFallback(OpenXmlElement e, List<OpenXmlElement> children)
         {
             var acb = new AlternateContent();
             foreach (var c in e.ChildElements)
@@ -3725,7 +3722,7 @@ namespace DocumentFormat.OpenXml.Tests
             return e.AppendChild(acb);
         }
 
-        private AlternateContent WrapEachChildWithChoice_OneFallback(OpenXmlElement e, List<OpenXmlElement> children)
+        AlternateContent WrapEachChildWithChoice_OneFallback(OpenXmlElement e, List<OpenXmlElement> children)
         {
             var acb = new AlternateContent();
             var fallback = new AlternateContentFallback();
@@ -3750,7 +3747,7 @@ namespace DocumentFormat.OpenXml.Tests
             return e.AppendChild(acb);
         }
 
-        private AlternateContent WrapEachChildWithUnselectableChoice_OneFallback(OpenXmlElement e, List<OpenXmlElement> children)
+        AlternateContent WrapEachChildWithUnselectableChoice_OneFallback(OpenXmlElement e, List<OpenXmlElement> children)
         {
             var acb = new AlternateContent();
             var fallback = new AlternateContentFallback();
@@ -3777,7 +3774,7 @@ namespace DocumentFormat.OpenXml.Tests
             return e.AppendChild(acb);
         }
 
-        private AlternateContent WrapEachChildWithChoice_LeadingFallback(OpenXmlElement e, List<OpenXmlElement> children)
+        AlternateContent WrapEachChildWithChoice_LeadingFallback(OpenXmlElement e, List<OpenXmlElement> children)
         {
             var acb = new AlternateContent();
             Console.WriteLine("Appending fallback to Alternate Content element...");
@@ -3802,7 +3799,7 @@ namespace DocumentFormat.OpenXml.Tests
             return e.AppendChild(acb);
         }
 
-        private AlternateContent WrapEachChildWithFallback_OneChoice(OpenXmlElement e)
+        AlternateContent WrapEachChildWithFallback_OneChoice(OpenXmlElement e)
         {
             var acb = new AlternateContent();
             var choice = new AlternateContentChoice();
@@ -3836,9 +3833,9 @@ namespace DocumentFormat.OpenXml.Tests
 
         #region Helpers
 
-        private async Task<OpenXmlElement> LocateElements(OpenXmlPackage package, Uri partUri, string hostPath) => (await LocateElements(package, partUri, hostPath, null)).Host;
+        async Task<OpenXmlElement> LocateElements(OpenXmlPackage package, Uri partUri, string hostPath) => (await LocateElements(package, partUri, hostPath, null)).Host;
 
-        private async Task<(OpenXmlElement Host, OpenXmlElement Target)> LocateElements(OpenXmlPackage package, Uri partUri, string hostPath, string targetPath)
+        async Task<(OpenXmlElement Host, OpenXmlElement Target)> LocateElements(OpenXmlPackage package, Uri partUri, string hostPath, string targetPath)
         {
             var part = package
                 .DescendantParts()
@@ -3872,7 +3869,7 @@ namespace DocumentFormat.OpenXml.Tests
             return (host, target);
         }
 
-        private OpenXmlElement ChooseElementBetween(OpenXmlElement target, string startPath, string endPath)
+        OpenXmlElement ChooseElementBetween(OpenXmlElement target, string startPath, string endPath)
         {
             OpenXmlElement pchost = null;
             if (startPath == endPath)
@@ -3887,7 +3884,7 @@ namespace DocumentFormat.OpenXml.Tests
             return pchost;
         }
 
-        private void WrapChildrenWithElement(OpenXmlElement host, OpenXmlElement wrapper, List<OpenXmlElement> children)
+        void WrapChildrenWithElement(OpenXmlElement host, OpenXmlElement wrapper, List<OpenXmlElement> children)
         {
             Console.WriteLine("Moving child elements from {0} to {1}...", host.Path(), wrapper.Path());
             foreach (var d in host.ChildElements)
@@ -3900,7 +3897,7 @@ namespace DocumentFormat.OpenXml.Tests
             host.AppendChild(wrapper);
         }
 
-        private async Task ValidateMarkupCompatibility(OpenXmlPackage package, FileFormatVersions fileformat, int expectedErrors)
+        async Task ValidateMarkupCompatibility(OpenXmlPackage package, FileFormatVersions fileformat, int expectedErrors)
         {
             var validator = new OpenXmlValidator(fileformat);
             var errors = validator.Validate(package)
@@ -3910,7 +3907,7 @@ namespace DocumentFormat.OpenXml.Tests
             await Assert.That(errors.Count).IsEqualTo(expectedErrors);
         }
 
-        private async Task ValidateMarkupCompatibility(OpenXmlPackage package, FileFormatVersions fileformat, string path, int expectedCount)
+        async Task ValidateMarkupCompatibility(OpenXmlPackage package, FileFormatVersions fileformat, string path, int expectedCount)
         {
             var validator = new OpenXmlValidator(fileformat);
             var errors = validator.Validate(package)
@@ -3923,7 +3920,7 @@ namespace DocumentFormat.OpenXml.Tests
 
         #region Verify Methods
 
-        private void VerifyMcAttribute(OpenXmlElement host, string mcName, string expectedValue)
+        void VerifyMcAttribute(OpenXmlElement host, string mcName, string expectedValue)
         {
             Console.WriteLine("Verifying {0} attribute is set correctly.", mcName);
             var hasAttribute = host.GetAttributes().Where(a => a.LocalName == mcName && a.Value == expectedValue).FirstOrDefault() != default(OpenXmlAttribute);
@@ -3937,7 +3934,7 @@ namespace DocumentFormat.OpenXml.Tests
             }
         }
 
-        private void VerifyNoMcAttribute(OpenXmlElement host, string mcName, string expectedValue)
+        void VerifyNoMcAttribute(OpenXmlElement host, string mcName, string expectedValue)
         {
             Console.WriteLine("Verifing {0} attribute is filtered out...", mcName);
             var hasAttribute = host.GetAttributes().Where(a => a.LocalName == "Ignorable" && a.Value == expectedValue).FirstOrDefault() != default(OpenXmlAttribute);
@@ -3951,7 +3948,7 @@ namespace DocumentFormat.OpenXml.Tests
             }
         }
 
-        private async Task VerifyAttribute(OpenXmlElement host, OpenXmlAttribute expectedAttribute)
+        async Task VerifyAttribute(OpenXmlElement host, OpenXmlAttribute expectedAttribute)
         {
             var verified = host
                 .GetAttributes()
@@ -3961,7 +3958,7 @@ namespace DocumentFormat.OpenXml.Tests
             await Assert.That(verified).IsNotEqualTo(default(OpenXmlAttribute));
         }
 
-        private void VerifyNoAttribute(OpenXmlElement host, OpenXmlAttribute expectedAttribute)
+        void VerifyNoAttribute(OpenXmlElement host, OpenXmlAttribute expectedAttribute)
         {
             Console.WriteLine("Verifying attribute {0} does NOT exist....", expectedAttribute.GetFullName());
             var exist = host.GetAttributes().Any(a => a == expectedAttribute);
@@ -3975,7 +3972,7 @@ namespace DocumentFormat.OpenXml.Tests
             }
         }
 
-        private void VerifyExtendedAttribute(OpenXmlElement host, OpenXmlAttribute expectedAttribute)
+        void VerifyExtendedAttribute(OpenXmlElement host, OpenXmlAttribute expectedAttribute)
         {
             Console.WriteLine("Verifying unknown attribute is loaded as extended...");
             if (host.ExtendedAttributes.Any(ea => ea == expectedAttribute))
@@ -3988,7 +3985,7 @@ namespace DocumentFormat.OpenXml.Tests
             }
         }
 
-        private void VerifyNoExtendedAttribute(OpenXmlElement host, OpenXmlAttribute expectedAttribute)
+        void VerifyNoExtendedAttribute(OpenXmlElement host, OpenXmlAttribute expectedAttribute)
         {
             Console.WriteLine("Verifying unknown attribute is ignored...");
             var verified = !host.ExtendedAttributes.Any(ea => ea == expectedAttribute);
@@ -4002,7 +3999,7 @@ namespace DocumentFormat.OpenXml.Tests
             }
         }
 
-        private void VerifyKnownAttribute(OpenXmlElement host, OpenXmlAttribute expectedAttribute)
+        void VerifyKnownAttribute(OpenXmlElement host, OpenXmlAttribute expectedAttribute)
         {
             Console.WriteLine("Verifying known attribute is loaded as built-in attribute...");
             var verified = (host.GetAttributes().First() == expectedAttribute) && host.ExtendedAttributes.All(ea => ea != expectedAttribute);
@@ -4016,13 +4013,13 @@ namespace DocumentFormat.OpenXml.Tests
             }
         }
 
-        private async Task VerifyUnknownElement(OpenXmlElement host, OpenXmlElement expectedElement)
+        async Task VerifyUnknownElement(OpenXmlElement host, OpenXmlElement expectedElement)
         {
             await Assert.That(host).IsTypeOf<OpenXmlUnknownElement>();
             await Assert.That(host.ToXElement().Compare(expectedElement.ToXElement())).IsTrue();
         }
 
-        private void VerifyNoUnknownElement(OpenXmlElement host, OpenXmlElement expectedElement)
+        void VerifyNoUnknownElement(OpenXmlElement host, OpenXmlElement expectedElement)
         {
             Console.WriteLine("Verifying unknown element is ignored...");
             var unknown = (host is OpenXmlUnknownElement) && host.ToXElement().Compare(expectedElement.ToXElement());
@@ -4036,7 +4033,7 @@ namespace DocumentFormat.OpenXml.Tests
             }
         }
 
-        private void VerifyKnownElement(OpenXmlElement host, OpenXmlElement expectedElement)
+        void VerifyKnownElement(OpenXmlElement host, OpenXmlElement expectedElement)
         {
             Console.WriteLine("Verifying known element is loaded as strongly typed...");
             var known = !(host is OpenXmlUnknownElement) && host.ToXElement().Compare(expectedElement.ToXElement());
@@ -4050,7 +4047,7 @@ namespace DocumentFormat.OpenXml.Tests
             }
         }
 
-        private void VerifyUnknownChildren(OpenXmlElement host, List<OpenXmlElement> children)
+        void VerifyUnknownChildren(OpenXmlElement host, List<OpenXmlElement> children)
         {
             if (host is OpenXmlUnknownElement)
             {
@@ -4071,7 +4068,7 @@ namespace DocumentFormat.OpenXml.Tests
             }
         }
 
-        private void VerifyKnownChildren(OpenXmlElement parent, List<OpenXmlElement> children)
+        void VerifyKnownChildren(OpenXmlElement parent, List<OpenXmlElement> children)
         {
             Console.WriteLine("Verifying each child element is loaded as strongly typed element...");
             for (var i = 0; i < children.Count; i++)
@@ -4087,7 +4084,7 @@ namespace DocumentFormat.OpenXml.Tests
             }
         }
 
-        private void VerifyNoUnkownChild(OpenXmlElement host, string qualified)
+        void VerifyNoUnkownChild(OpenXmlElement host, string qualified)
         {
             Console.WriteLine("Verifying NO unknown child element exist...");
             var hasUnknown = host.ChildElements.Any(c => (c is OpenXmlUnknownElement) && (c.GetFullName() == qualified));

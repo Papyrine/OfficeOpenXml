@@ -1,12 +1,7 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System.Collections.Generic;
-using System.Linq;
-using DocumentFormat.OpenXml.Features;
-using DocumentFormat.OpenXml.Framework;
-
-namespace DocumentFormat.OpenXml.Packaging;
+using OfficeOpenXml.Packaging;
 
 /// <summary>
 /// An implementation that is used to provide information for strongly typed <see cref="OpenXmlPart"/>.

@@ -1,0 +1,24 @@
+﻿Office2007: <vt:ui8>20</vt:ui8>
+  Valid
+Office2007: <vt:ui8>0</vt:ui8>
+  Valid
+Office2007: <vt:ui8>4294967295</vt:ui8>
+  Valid
+Office2007: <vt:ui8>18446744073709551615</vt:ui8>
+  Valid
+Office2007: <vt:ui8>abc</vt:ui8>
+  Schema Sch_ElementValueDataTypeDetailed
+    The element 'http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes:ui8' has invalid value 'abc'. The string 'abc' is not a valid 'UInt64' value.
+    Node: /vt:ui8[1]
+Office2007: <vt:ui8>18446744073709551616</vt:ui8>
+  Schema Sch_ElementValueDataTypeDetailed
+    The element 'http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes:ui8' has invalid value '18446744073709551616'. The string '18446744073709551616' is not a valid 'UInt64' value.
+    Node: /vt:ui8[1]
+Office2007: <vt:ui8>-1</vt:ui8>
+  Schema Sch_ElementValueDataTypeDetailed
+    The element 'http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes:ui8' has invalid value '-1'. The string '-1' is not a valid 'UInt64' value.
+    Node: /vt:ui8[1]
+Office2007: <vt:ui8>+20</vt:ui8>
+  Schema Sch_ElementValueDataTypeDetailed
+    The element 'http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes:ui8' has invalid value '+20'. The string '+20' is not a valid 'UInt64' value.
+    Node: /vt:ui8[1]

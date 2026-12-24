@@ -2,9 +2,9 @@
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
 using BenchmarkDotNet.Attributes;
-using DocumentFormat.OpenXml.Drawing.ChartDrawing;
+using OfficeOpenXml.Drawing.ChartDrawing;
 
-namespace DocumentFormat.OpenXml.Benchmarks
+namespace OfficeOpenXml.Benchmarks
 {
     public class OpenXmlElementAddNamespaceDeclarationTests
     {
@@ -14,6 +14,6 @@ namespace DocumentFormat.OpenXml.Benchmarks
         [Benchmark]
         public void AddNamespaceDeclaration() => _element.AddNamespaceDeclaration("test", "test");
 
-        private OpenXmlElement _element;
+        OpenXmlElement _element;
     }
 }

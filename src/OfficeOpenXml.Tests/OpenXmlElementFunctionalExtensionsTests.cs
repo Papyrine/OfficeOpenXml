@@ -1,48 +1,45 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using DocumentFormat.OpenXml.Wordprocessing;
+using OfficeOpenXml.Wordprocessing;
 
-namespace DocumentFormat.OpenXml.Tests
+namespace OfficeOpenXml.Tests
 {
     public class OpenXmlElementFunctionalExtensionsTests
     {
-        private const string NamespaceUriW14 = "http://schemas.microsoft.com/office/word/2010/wordml";
+        const string NamespaceUriW14 = "http://schemas.microsoft.com/office/word/2010/wordml";
 
 
-        private static object[] GetElementArray()
+        static object[] GetElementArray()
  => new object[]
             {
                 new Run(new Text("A")),
                 new Run(new Text("B")),
             };
 
-        private static List<object> GetElementList() => new List<object>
+        static List<object> GetElementList() => new List<object>
             {
                 new Run(new Text("C")),
                 new Run(new Text("D")),
             };
 
-        private static List<object> GetNestedElementList() => new List<object>
+        static List<object> GetNestedElementList() => new List<object>
             {
                 GetElementArray(),
                 GetElementList(),
             };
 
 
-        private static List<OpenXmlAttribute> GetParagraphAttributes()
+        static List<OpenXmlAttribute> GetParagraphAttributes()
  => new List<OpenXmlAttribute>
             {
                 GetParagraphId(),
                 GetTextId(),
             };
 
-        private static OpenXmlAttribute GetParagraphId() => new OpenXmlAttribute("w14", "paraId", NamespaceUriW14, "3BA40FC3");
+        static OpenXmlAttribute GetParagraphId() => new OpenXmlAttribute("w14", "paraId", NamespaceUriW14, "3BA40FC3");
 
-        private static OpenXmlAttribute GetTextId() => new OpenXmlAttribute("w14", "textId", NamespaceUriW14, "2E22A1BE");
+        static OpenXmlAttribute GetTextId() => new OpenXmlAttribute("w14", "textId", NamespaceUriW14, "2E22A1BE");
 
         [Test]
         public async Task With_AttributeList_Success()

@@ -4,32 +4,39 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
-  deployments: write
+  contents: read
+
+env:
+  DOTNET_CLI_TELEMETRY_OPTOUT: true
+  DOTNET_SKIP_FIRST_TIME_EXPERIENCE: true
+  DOTNET_NOLOGO: true
 
 jobs:
   benchmark:
     name: Run
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-dotnet@v6
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v6
         with:
           global-json-file: global.json
+          # The benchmarks run on it
           dotnet-version: 10.0.x
-      - name: Build benchmarks
-        run: cd src/OfficeOpenXml.Benchmarks; dotnet build -c RELEASE
-        shell: pwsh
+
       - name: Run benchmarks
-        run: cd src/OfficeOpenXml.Benchmarks; dotnet run -c RELEASE -f net10.0
-        shell: pwsh
+        working-directory: src/OfficeOpenXml.Benchmarks
+        run: dotnet run -c Release -f net10.0
+
       - name: Write summary
         shell: pwsh
         run: |
           $files = gci src/OfficeOpenXml.Benchmarks/BenchmarkDotNet.Artifacts/results/*-report-github.md
 
           foreach ($file in $files){
-            $name = $file.Name.Replace("-report-github.md", "").Replace("DocumentFormat.OpenXml.Benchmarks.", "")
+            $name = $file.Name.Replace("-report-github.md", "").Replace("OfficeOpenXml.Benchmarks.", "")
             "## $name" >> $env:GITHUB_STEP_SUMMARY
             gc $file >> $env:GITHUB_STEP_SUMMARY
           }

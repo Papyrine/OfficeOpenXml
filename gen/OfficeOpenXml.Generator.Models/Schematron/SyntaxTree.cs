@@ -3,9 +3,7 @@
 
 #nullable disable
 
-using DocumentFormat;
-
-namespace DocumentFormat.OpenXml.Generator.Schematron
+namespace OfficeOpenXml.Generator.Schematron
 {
     /// <summary>
     /// Syntax tree
@@ -23,7 +21,7 @@ namespace DocumentFormat.OpenXml.Generator.Schematron
             return list;
         }
 
-        private void PreorderTraverseNode(SyntaxTreeNode node, List<SyntaxTreeNode> list)
+        void PreorderTraverseNode(SyntaxTreeNode node, List<SyntaxTreeNode> list)
         {
             list.Add(node);
 

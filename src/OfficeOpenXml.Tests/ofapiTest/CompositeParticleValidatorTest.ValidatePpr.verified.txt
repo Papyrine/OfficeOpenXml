@@ -1,0 +1,28 @@
+﻿<w:pPr />
+  Valid
+<w:pPr><w:keepLines /></w:pPr>
+  Valid
+<w:pPr><w:keepLines /><w:tabs /></w:pPr>
+  Valid
+<w:pPr><w:keepLines /><w:tabs /><w:kinsoku /></w:pPr>
+  Valid
+<w:pPr><w:keepLines /><w:tabs /><w:kinsoku /><w:outlineLvl /></w:pPr>
+  Valid
+<w:pPr><w:keepLines /><w:tabs /><w:kinsoku /><w:outlineLvl /><w:cnfStyle /></w:pPr>
+  Valid
+<w:pPr><w:keepLines /><w:tabs /><w:kinsoku /><w:outlineLvl /><w:cnfStyle /><w:rPr /></w:pPr>
+  Valid
+<w:pPr><w:keepLines /><w:tabs /><w:kinsoku /><w:outlineLvl /><w:cnfStyle /><w:rPr /><w:sectPr /></w:pPr>
+  Valid
+<w:pPr><w:keepLines /><w:tabs /><w:kinsoku /><w:outlineLvl /><w:cnfStyle /><w:rPr /><w:sectPr /><w:pPrChange /></w:pPr>
+  Valid
+<w:pPr><w:keepLines /><w:tabs /><w:kinsoku /><w:outlineLvl /><w:cnfStyle /><w:rPr /><w:sectPr /><w:pPrChange /><w:sectPr /></w:pPr>
+  Schema Sch_UnexpectedElementContentExpectingComplex
+    The element has unexpected child element 'http://schemas.openxmlformats.org/wordprocessingml/2006/main:sectPr'.
+    Node: /w:pPr[1]
+    Related: /w:pPr[1]/w:sectPr[2]
+<w:pPr><w:sectPr /><w:keepLines /><w:tabs /><w:kinsoku /><w:outlineLvl /><w:cnfStyle /><w:rPr /><w:sectPr /><w:pPrChange /></w:pPr>
+  Schema Sch_UnexpectedElementContentExpectingComplex
+    The element has unexpected child element 'http://schemas.openxmlformats.org/wordprocessingml/2006/main:keepLines'.
+    Node: /w:pPr[1]
+    Related: /w:pPr[1]/w:keepLines[1]

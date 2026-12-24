@@ -1,7 +1,7 @@
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 
-namespace DocumentFormat.OpenXml.Generator.Tests;
+namespace OfficeOpenXml.Generator.Tests;
 
 /// <summary>
 /// The generator runs on every key press in an IDE, so it must only do work when its input changes.
@@ -36,10 +36,10 @@ public class IncrementalTests
         await Assert.That(GetReasons(driver)).Contains(IncrementalStepRunReason.Modified);
     }
 
-    private static GeneratorDriver CreateDriver() =>
+    static GeneratorDriver CreateDriver() =>
         GeneratorRunner.CreateDriver(SampleData.All, GeneratorRunner.AllSwitches.ToDictionary(_ => _, _ => "true"));
 
-    private static IEnumerable<IncrementalStepRunReason> GetReasons(GeneratorDriver driver) =>
+    static IEnumerable<IncrementalStepRunReason> GetReasons(GeneratorDriver driver) =>
         driver.GetResult().TrackedOutputSteps
             .SelectMany(_ => _.Value)
             .SelectMany(_ => _.Outputs)

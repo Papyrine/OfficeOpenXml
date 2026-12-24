@@ -3,17 +3,14 @@
 
 #nullable enable
 
-using System.Collections.Generic;
-using System.IO;
-using System.Linq;
-using DocumentFormat.OpenXml.Packaging;
-using DocumentFormat.OpenXml.Wordprocessing;
+using OfficeOpenXml.Packaging;
+using OfficeOpenXml.Wordprocessing;
 
-namespace DocumentFormat.OpenXml.Features
+namespace OfficeOpenXml.Features
 {
     public class RandomParagraphIdGeneratorTests
     {
-        private static async Task<int> CreateTestDocument(Stream stream, int count)
+        static async Task<int> CreateTestDocument(Stream stream, int count)
         {
             using var wordDocument = WordprocessingDocument.Create(stream, WordprocessingDocumentType.Document);
             wordDocument.AddParagraphIdFeature();
@@ -37,7 +34,7 @@ namespace DocumentFormat.OpenXml.Features
             return count;
         }
 
-        private static async Task<int> UpdateTestDocument(Stream stream, int start, int end)
+        static async Task<int> UpdateTestDocument(Stream stream, int start, int end)
         {
             using var wordDocument = WordprocessingDocument.Open(stream, true);
             wordDocument.AddParagraphIdFeature();
@@ -63,7 +60,7 @@ namespace DocumentFormat.OpenXml.Features
             return end - start;
         }
 
-        private static int AddOtherParts(Stream stream, int count)
+        static int AddOtherParts(Stream stream, int count)
         {
             const int firstId = 0;
 
@@ -141,7 +138,7 @@ namespace DocumentFormat.OpenXml.Features
 
             for (var i = 0; i < count; i++)
             {
-                var paragraphId = HexStringFactory.Create(0x00, 0x00, 0x00, (byte)(i % divisor))!;
+                var paragraphId = Convert.ToHexString([0x00, 0x00, 0x00, (byte)(i % divisor)]);
                 body.AppendChild(new Paragraph(new Run(new Text(paragraphId))) { ParagraphId = paragraphId });
             }
 

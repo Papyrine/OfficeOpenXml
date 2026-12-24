@@ -1,0 +1,12 @@
+﻿Office2010: <o:callout type="oneSegment" />
+  Valid
+Office2010: <o:callout type="fiveSegment" />
+  Schema Sem_AttributeValueDataTypeDetailed
+    The attribute 'type' has invalid value 'fiveSegment'. The Enumeration constraint failed.
+    Node: /o:callout[1]
+Office2010: <c:crossesAt val="1" />
+  Valid
+Office2010: <c:crossesAt val="NaN" />
+  Schema Sem_AttributeValueDataTypeDetailed
+    The attribute 'val' has invalid value 'NaN'. The Enumeration constraint failed.
+    Node: /c:crossesAt[1]

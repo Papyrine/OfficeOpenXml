@@ -1,40 +1,35 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System.Collections.Generic;
-using System.Diagnostics;
-using DocumentFormat.OpenXml.Features;
-using DocumentFormat.OpenXml.Validation;
+using OfficeOpenXml;
+using OfficeOpenXml.Validation;
 
-namespace DocumentFormat.OpenXml.Tests
+internal static class ValidatorExtension
 {
-    internal static class ValidatorExtension
+    /// <summary>
+    /// Validate the DOM tree under the specified OpenXmlElement.
+    /// </summary>
+    /// <param name="schemaValidator">The schemaValidator.</param>
+    /// <param name="openXmlElement">The root of the sub tree.</param>
+    /// <returns>Returns the validation result in ValidationResult.</returns>
+    /// <remarks>
+    /// Only schema validating.
+    /// </remarks>
+    public static List<ValidationErrorInfo> Validate(this DocumentValidator schemaValidator, OpenXmlElement openXmlElement)
     {
-        /// <summary>
-        /// Validate the DOM tree under the specified OpenXmlElement.
-        /// </summary>
-        /// <param name="schemaValidator">The schemaValidator.</param>
-        /// <param name="openXmlElement">The root of the sub tree.</param>
-        /// <returns>Returns the validation result in ValidationResult.</returns>
-        /// <remarks>
-        /// Only schema validating.
-        /// </remarks>
-        public static List<ValidationErrorInfo> Validate(this DocumentValidator schemaValidator, OpenXmlElement openXmlElement)
-        {
-            Debug.Assert(openXmlElement is not null);
+        Debug.Assert(openXmlElement is not null);
 
-            Debug.Assert(!(openXmlElement is OpenXmlUnknownElement || openXmlElement is OpenXmlMiscNode));
+        Debug.Assert(!(openXmlElement is OpenXmlUnknownElement || openXmlElement is OpenXmlMiscNode));
 
-            // Can not just validate AlternateContent / Choice / Fallback
-            Debug.Assert(!(openXmlElement is AlternateContentChoice || openXmlElement is AlternateContentFallback));
+        // Can not just validate AlternateContent / Choice / Fallback
+        Debug.Assert(!(openXmlElement is AlternateContentChoice || openXmlElement is AlternateContentFallback));
 
-            var validationContext = new ValidationContext(new OpenXmlNamespaceResolver());
+        var validationContext = new ValidationContext(new OpenXmlNamespaceResolver());
 
-            validationContext.Stack.Push(element: openXmlElement);
+        validationContext.Stack.Push(element: openXmlElement);
 
-            schemaValidator.Validate(validationContext);
+        schemaValidator.Validate(validationContext);
 
-            return validationContext.Errors;
-        }
+        return validationContext.Errors;
     }
 }

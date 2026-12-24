@@ -1,18 +1,12 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Reflection;
-using System.Text;
 using System.Xml;
 using System.Xml.Linq;
-using DocumentFormat.OpenXml.Bibliography;
-using DocumentFormat.OpenXml.Packaging;
-using Sources = DocumentFormat.OpenXml.Bibliography.Sources;
+using OfficeOpenXml.Packaging;
+using Sources = OfficeOpenXml.Bibliography.Sources;
 
-namespace DocumentFormat.OpenXml.Tests
+namespace OfficeOpenXml.Tests
 {
     public static partial class OpenXmlPartExtensions
     {
@@ -98,10 +92,7 @@ namespace DocumentFormat.OpenXml.Tests
         /// <returns>IEnumerable<OpenXmlPart> of parts in the pass-in <paramref name="root"/>.</returns>
         public static IEnumerable<OpenXmlPart> DescendantParts(this OpenXmlPartContainer root)
         {
-            if (root is null)
-            {
-                throw new ArgumentNullException(nameof(root));
-            }
+            ArgumentNullException.ThrowIfNull(root);
 
             var parts = new List<OpenXmlPart>();
             var uriList = new List<string>();
@@ -111,7 +102,7 @@ namespace DocumentFormat.OpenXml.Tests
             return parts;
         }
 
-        private static void AddChildParts(IList<OpenXmlPart> list, List<string> uriList, OpenXmlPartContainer root)
+        static void AddChildParts(IList<OpenXmlPart> list, List<string> uriList, OpenXmlPartContainer root)
         {
             foreach (var ip in root.Parts)
             {
@@ -124,7 +115,7 @@ namespace DocumentFormat.OpenXml.Tests
             }
         }
 
-        private static void AddChildIdPartPairs(IList<IdPartPair> list, OpenXmlPartContainer root)
+        static void AddChildIdPartPairs(IList<IdPartPair> list, OpenXmlPartContainer root)
         {
             foreach (var idPartPair in root.Parts)
             {
@@ -143,10 +134,7 @@ namespace DocumentFormat.OpenXml.Tests
         /// <returns>return true if it has non-null root element, otherwise return false.</returns>
         public static bool IsReflectable(this OpenXmlPart part)
         {
-            if (part is null)
-            {
-                throw new ArgumentNullException(nameof(part));
-            }
+            ArgumentNullException.ThrowIfNull(part);
 
             if (part.IsBibliographyPart() || part.IsAdditionalCharacteristicsPart() || part.IsInkPart())
             {
@@ -167,10 +155,7 @@ namespace DocumentFormat.OpenXml.Tests
         /// <returns>Return Root element of the pass-in part</returns>
         public static OpenXmlPartRootElement RootElement(this OpenXmlPart part)
         {
-            if (part is null)
-            {
-                throw new ArgumentNullException(nameof(part));
-            }
+            ArgumentNullException.ThrowIfNull(part);
 
             if (part is CustomXmlPart)
             {
@@ -223,7 +208,7 @@ namespace DocumentFormat.OpenXml.Tests
             return sourcePart.CompareDescendentsAndSelf(targetPart, comparedParts);
         }
 
-        private static bool CompareDescendentsAndSelf(this OpenXmlPart sourcePart, OpenXmlPart targetPart, HashSet<Uri> comparedPart)
+        static bool CompareDescendentsAndSelf(this OpenXmlPart sourcePart, OpenXmlPart targetPart, HashSet<Uri> comparedPart)
         {
             // if two parts have the same reference, return true;
             if (sourcePart == targetPart)

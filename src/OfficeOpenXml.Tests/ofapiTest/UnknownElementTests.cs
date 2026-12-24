@@ -1,12 +1,10 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System;
-using DocumentFormat.OpenXml.Features;
-using DocumentFormat.OpenXml.Packaging;
 using NSubstitute;
+using OfficeOpenXml.Packaging;
 
-namespace DocumentFormat.OpenXml.Tests;
+namespace OfficeOpenXml.Tests;
 
 public class UnknownElementTests
 {
@@ -102,7 +100,7 @@ public class UnknownElementTests
         await Assert.That(clonedElement.FirstChild).IsNull();
     }
 
-    private OpenXmlPartContainer GetContainer()
+    OpenXmlPartContainer GetContainer()
     {
         var container = Substitute.ForPartsOf<OpenXmlPartContainer>();
 

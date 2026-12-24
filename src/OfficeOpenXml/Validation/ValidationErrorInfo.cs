@@ -1,10 +1,9 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System.Diagnostics;
-using DocumentFormat.OpenXml.Packaging;
+using OfficeOpenXml.Packaging;
 
-namespace DocumentFormat.OpenXml.Validation
+namespace OfficeOpenXml.Validation
 {
     /// <summary>
     /// Defines the ValidationErrorInfo.
@@ -12,9 +11,9 @@ namespace DocumentFormat.OpenXml.Validation
     [DebuggerDisplay("Description={Description}")]
     public class ValidationErrorInfo
     {
-        private XmlPath? _xmlPath;
-        private OpenXmlElement? _element;
-        private OpenXmlPart? _part;
+        XmlPath? _xmlPath;
+        OpenXmlElement? _element;
+        OpenXmlPart? _part;
 
         /// <summary>
         /// Gets the unique identifier of this error.

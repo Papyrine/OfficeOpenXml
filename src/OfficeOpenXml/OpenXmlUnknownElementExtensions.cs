@@ -1,13 +1,11 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System;
-using System.IO;
 using System.Xml;
-using DocumentFormat.OpenXml.Features;
-using DocumentFormat.OpenXml.Packaging;
+using OfficeOpenXml.Features;
+using OfficeOpenXml.Packaging;
 
-namespace DocumentFormat.OpenXml;
+namespace OfficeOpenXml;
 
 /// <summary>
 /// Extension methods for managing unknown elements
@@ -22,10 +20,7 @@ public static class OpenXmlUnknownElementExtensions
     /// <returns>A new OpenXmlUnknownElement class.</returns>
     public static OpenXmlUnknownElement CreateUnknownElement(this OpenXmlPartContainer container, string outerXml)
     {
-        if (container is null)
-        {
-            throw new ArgumentNullException(nameof(container));
-        }
+        ArgumentNullException.ThrowIfNull(container);
 
         return CreateOpenXmlUnknownElement(container.Features, outerXml);
     }

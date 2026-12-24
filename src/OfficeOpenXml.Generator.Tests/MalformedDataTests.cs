@@ -1,7 +1,7 @@
 using System.Text.Json;
 using Microsoft.CodeAnalysis;
 
-namespace DocumentFormat.OpenXml.Generator.Tests;
+namespace OfficeOpenXml.Generator.Tests;
 
 /// <summary>
 /// Mistakes in the data files have to be reported, instead of leaving code out without saying so.
@@ -91,7 +91,7 @@ public class MalformedDataTests
         await AssertFailed<InvalidOperationException>(driver);
     }
 
-    private static async Task<TException> AssertFailed<TException>(GeneratorDriver driver)
+    static async Task<TException> AssertFailed<TException>(GeneratorDriver driver)
         where TException : Exception
     {
         var result = driver.GetResult();

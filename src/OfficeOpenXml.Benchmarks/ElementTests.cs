@@ -4,7 +4,7 @@
 using System.Xml;
 using BenchmarkDotNet.Attributes;
 
-namespace DocumentFormat.OpenXml.Benchmarks;
+namespace OfficeOpenXml.Benchmarks;
 
 public class ElementTests
 {
@@ -17,7 +17,7 @@ public class ElementTests
         return element.Features;
     }
 
-    private class TestElement : OpenXmlElement
+    class TestElement : OpenXmlElement
     {
         public override bool HasChildren => throw new System.NotImplementedException();
 

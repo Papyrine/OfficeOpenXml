@@ -1,20 +1,18 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using DocumentFormat.OpenXml.Packaging;
-using DocumentFormat.OpenXml.Presentation;
-using System.IO;
+using OfficeOpenXml.Packaging;
+using OfficeOpenXml.Presentation;
+using A = OfficeOpenXml.Drawing;
+using Ap = OfficeOpenXml.ExtendedProperties;
+using P = OfficeOpenXml.Presentation;
+using P14 = OfficeOpenXml.Office2010.PowerPoint;
+using P15 = OfficeOpenXml.Office2013.PowerPoint;
+using Thm15 = OfficeOpenXml.Office2013.Theme;
+using Timing = OfficeOpenXml.Presentation.Timing;
+using Vt = OfficeOpenXml.VariantTypes;
 
-using A = DocumentFormat.OpenXml.Drawing;
-using Ap = DocumentFormat.OpenXml.ExtendedProperties;
-using P = DocumentFormat.OpenXml.Presentation;
-using P14 = DocumentFormat.OpenXml.Office2010.PowerPoint;
-using P15 = DocumentFormat.OpenXml.Office2013.PowerPoint;
-using Thm15 = DocumentFormat.OpenXml.Office2013.Theme;
-using Vt = DocumentFormat.OpenXml.VariantTypes;
-using Timing = DocumentFormat.OpenXml.Presentation.Timing;
-
-namespace DocumentFormat.OpenXml.Tests.PresetTransitionClass
+namespace OfficeOpenXml.Tests.PresetTransitionClass
 {
     public class GeneratedDocument : IGeneratedDocument
     {
@@ -27,7 +25,7 @@ namespace DocumentFormat.OpenXml.Tests.PresetTransitionClass
         }
 
         // Adds child parts and generates content of the specified part.
-        private void CreateParts(PresentationDocument document)
+        void CreateParts(PresentationDocument document)
         {
             ThumbnailPart thumbnailPart1 = document.AddNewPart<ThumbnailPart>("image/jpeg", "rId2");
             GenerateThumbnailPart1Content(thumbnailPart1);
@@ -149,7 +147,7 @@ namespace DocumentFormat.OpenXml.Tests.PresetTransitionClass
         }
 
         // Generates content of thumbnailPart1.
-        private void GenerateThumbnailPart1Content(ThumbnailPart thumbnailPart1)
+        void GenerateThumbnailPart1Content(ThumbnailPart thumbnailPart1)
         {
             using (System.IO.Stream data = GetBinaryDataStream(thumbnailPart1Data))
             {
@@ -158,7 +156,7 @@ namespace DocumentFormat.OpenXml.Tests.PresetTransitionClass
         }
 
         // Generates content of presentationPart1.
-        private void GeneratePresentationPart1Content(PresentationPart presentationPart1)
+        void GeneratePresentationPart1Content(PresentationPart presentationPart1)
         {
             P.Presentation presentation1 = new P.Presentation() { SaveSubsetFonts = true };
             presentation1.AddNamespaceDeclaration("a", "http://schemas.openxmlformats.org/drawingml/2006/main");
@@ -388,7 +386,7 @@ namespace DocumentFormat.OpenXml.Tests.PresetTransitionClass
         }
 
         // Generates content of presentationPropertiesPart1.
-        private void GeneratePresentationPropertiesPart1Content(PresentationPropertiesPart presentationPropertiesPart1)
+        void GeneratePresentationPropertiesPart1Content(PresentationPropertiesPart presentationPropertiesPart1)
         {
             PresentationProperties presentationProperties1 = new PresentationProperties();
             presentationProperties1.AddNamespaceDeclaration("a", "http://schemas.openxmlformats.org/drawingml/2006/main");
@@ -428,7 +426,7 @@ namespace DocumentFormat.OpenXml.Tests.PresetTransitionClass
         }
 
         // Generates content of slidePart1.
-        private void GenerateSlidePart1Content(SlidePart slidePart1)
+        void GenerateSlidePart1Content(SlidePart slidePart1)
         {
             Slide slide1 = new Slide();
             slide1.AddNamespaceDeclaration("a", "http://schemas.openxmlformats.org/drawingml/2006/main");
@@ -642,7 +640,7 @@ namespace DocumentFormat.OpenXml.Tests.PresetTransitionClass
         }
 
         // Generates content of slideLayoutPart1.
-        private void GenerateSlideLayoutPart1Content(SlideLayoutPart slideLayoutPart1)
+        void GenerateSlideLayoutPart1Content(SlideLayoutPart slideLayoutPart1)
         {
             SlideLayout slideLayout1 = new SlideLayout() { Type = SlideLayoutValues.Title, Preserve = true };
             slideLayout1.AddNamespaceDeclaration("a", "http://schemas.openxmlformats.org/drawingml/2006/main");
@@ -1526,7 +1524,7 @@ namespace DocumentFormat.OpenXml.Tests.PresetTransitionClass
         }
 
         // Generates content of slideMasterPart1.
-        private void GenerateSlideMasterPart1Content(SlideMasterPart slideMasterPart1)
+        void GenerateSlideMasterPart1Content(SlideMasterPart slideMasterPart1)
         {
             SlideMaster slideMaster1 = new SlideMaster();
             slideMaster1.AddNamespaceDeclaration("a", "http://schemas.openxmlformats.org/drawingml/2006/main");
@@ -2860,7 +2858,7 @@ namespace DocumentFormat.OpenXml.Tests.PresetTransitionClass
         }
 
         // Generates content of slideLayoutPart2.
-        private void GenerateSlideLayoutPart2Content(SlideLayoutPart slideLayoutPart2)
+        void GenerateSlideLayoutPart2Content(SlideLayoutPart slideLayoutPart2)
         {
             SlideLayout slideLayout2 = new SlideLayout() { Type = SlideLayoutValues.ObjectText, Preserve = true };
             slideLayout2.AddNamespaceDeclaration("a", "http://schemas.openxmlformats.org/drawingml/2006/main");
@@ -3821,7 +3819,7 @@ namespace DocumentFormat.OpenXml.Tests.PresetTransitionClass
         }
 
         // Generates content of slideLayoutPart3.
-        private void GenerateSlideLayoutPart3Content(SlideLayoutPart slideLayoutPart3)
+        void GenerateSlideLayoutPart3Content(SlideLayoutPart slideLayoutPart3)
         {
             SlideLayout slideLayout3 = new SlideLayout() { Type = SlideLayoutValues.SectionHeader, Preserve = true };
             slideLayout3.AddNamespaceDeclaration("a", "http://schemas.openxmlformats.org/drawingml/2006/main");
@@ -4701,7 +4699,7 @@ namespace DocumentFormat.OpenXml.Tests.PresetTransitionClass
         }
 
         // Generates content of themePart1.
-        private void GenerateThemePart1Content(ThemePart themePart1)
+        void GenerateThemePart1Content(ThemePart themePart1)
         {
             A.Theme theme1 = new A.Theme() { Name = "Slice" };
             theme1.AddNamespaceDeclaration("a", "http://schemas.openxmlformats.org/drawingml/2006/main");
@@ -5131,7 +5129,7 @@ namespace DocumentFormat.OpenXml.Tests.PresetTransitionClass
         }
 
         // Generates content of slideLayoutPart4.
-        private void GenerateSlideLayoutPart4Content(SlideLayoutPart slideLayoutPart4)
+        void GenerateSlideLayoutPart4Content(SlideLayoutPart slideLayoutPart4)
         {
             SlideLayout slideLayout4 = new SlideLayout() { Type = SlideLayoutValues.SectionHeader, Preserve = true };
             slideLayout4.AddNamespaceDeclaration("a", "http://schemas.openxmlformats.org/drawingml/2006/main");
@@ -6011,7 +6009,7 @@ namespace DocumentFormat.OpenXml.Tests.PresetTransitionClass
         }
 
         // Generates content of slideLayoutPart5.
-        private void GenerateSlideLayoutPart5Content(SlideLayoutPart slideLayoutPart5)
+        void GenerateSlideLayoutPart5Content(SlideLayoutPart slideLayoutPart5)
         {
             SlideLayout slideLayout5 = new SlideLayout() { Type = SlideLayoutValues.Blank, Preserve = true };
             slideLayout5.AddNamespaceDeclaration("a", "http://schemas.openxmlformats.org/drawingml/2006/main");
@@ -6575,7 +6573,7 @@ namespace DocumentFormat.OpenXml.Tests.PresetTransitionClass
         }
 
         // Generates content of slideLayoutPart6.
-        private void GenerateSlideLayoutPart6Content(SlideLayoutPart slideLayoutPart6)
+        void GenerateSlideLayoutPart6Content(SlideLayoutPart slideLayoutPart6)
         {
             SlideLayout slideLayout6 = new SlideLayout() { Preserve = true };
             slideLayout6.AddNamespaceDeclaration("a", "http://schemas.openxmlformats.org/drawingml/2006/main");
@@ -8078,7 +8076,7 @@ namespace DocumentFormat.OpenXml.Tests.PresetTransitionClass
         }
 
         // Generates content of slideLayoutPart7.
-        private void GenerateSlideLayoutPart7Content(SlideLayoutPart slideLayoutPart7)
+        void GenerateSlideLayoutPart7Content(SlideLayoutPart slideLayoutPart7)
         {
             SlideLayout slideLayout7 = new SlideLayout() { Type = SlideLayoutValues.VerticalTitleAndText, Preserve = true };
             slideLayout7.AddNamespaceDeclaration("a", "http://schemas.openxmlformats.org/drawingml/2006/main");
@@ -8830,7 +8828,7 @@ namespace DocumentFormat.OpenXml.Tests.PresetTransitionClass
         }
 
         // Generates content of slideLayoutPart8.
-        private void GenerateSlideLayoutPart8Content(SlideLayoutPart slideLayoutPart8)
+        void GenerateSlideLayoutPart8Content(SlideLayoutPart slideLayoutPart8)
         {
             SlideLayout slideLayout8 = new SlideLayout() { Type = SlideLayoutValues.Object, Preserve = true };
             slideLayout8.AddNamespaceDeclaration("a", "http://schemas.openxmlformats.org/drawingml/2006/main");
@@ -9562,7 +9560,7 @@ namespace DocumentFormat.OpenXml.Tests.PresetTransitionClass
         }
 
         // Generates content of slideLayoutPart9.
-        private void GenerateSlideLayoutPart9Content(SlideLayoutPart slideLayoutPart9)
+        void GenerateSlideLayoutPart9Content(SlideLayoutPart slideLayoutPart9)
         {
             SlideLayout slideLayout9 = new SlideLayout() { Type = SlideLayoutValues.VerticalText, Preserve = true };
             slideLayout9.AddNamespaceDeclaration("a", "http://schemas.openxmlformats.org/drawingml/2006/main");
@@ -10334,7 +10332,7 @@ namespace DocumentFormat.OpenXml.Tests.PresetTransitionClass
         }
 
         // Generates content of slideLayoutPart10.
-        private void GenerateSlideLayoutPart10Content(SlideLayoutPart slideLayoutPart10)
+        void GenerateSlideLayoutPart10Content(SlideLayoutPart slideLayoutPart10)
         {
             SlideLayout slideLayout10 = new SlideLayout() { Type = SlideLayoutValues.TitleOnly, Preserve = true };
             slideLayout10.AddNamespaceDeclaration("a", "http://schemas.openxmlformats.org/drawingml/2006/main");
@@ -10947,7 +10945,7 @@ namespace DocumentFormat.OpenXml.Tests.PresetTransitionClass
         }
 
         // Generates content of slideLayoutPart11.
-        private void GenerateSlideLayoutPart11Content(SlideLayoutPart slideLayoutPart11)
+        void GenerateSlideLayoutPart11Content(SlideLayoutPart slideLayoutPart11)
         {
             SlideLayout slideLayout11 = new SlideLayout() { Type = SlideLayoutValues.SectionHeader, Preserve = true };
             slideLayout11.AddNamespaceDeclaration("a", "http://schemas.openxmlformats.org/drawingml/2006/main");
@@ -11827,7 +11825,7 @@ namespace DocumentFormat.OpenXml.Tests.PresetTransitionClass
         }
 
         // Generates content of slideLayoutPart12.
-        private void GenerateSlideLayoutPart12Content(SlideLayoutPart slideLayoutPart12)
+        void GenerateSlideLayoutPart12Content(SlideLayoutPart slideLayoutPart12)
         {
             SlideLayout slideLayout12 = new SlideLayout() { Type = SlideLayoutValues.TwoTextAndTwoObjects, Preserve = true };
             slideLayout12.AddNamespaceDeclaration("a", "http://schemas.openxmlformats.org/drawingml/2006/main");
@@ -13116,7 +13114,7 @@ namespace DocumentFormat.OpenXml.Tests.PresetTransitionClass
         }
 
         // Generates content of slideLayoutPart13.
-        private void GenerateSlideLayoutPart13Content(SlideLayoutPart slideLayoutPart13)
+        void GenerateSlideLayoutPart13Content(SlideLayoutPart slideLayoutPart13)
         {
             SlideLayout slideLayout13 = new SlideLayout() { Preserve = true };
             slideLayout13.AddNamespaceDeclaration("a", "http://schemas.openxmlformats.org/drawingml/2006/main");
@@ -14102,7 +14100,7 @@ namespace DocumentFormat.OpenXml.Tests.PresetTransitionClass
         }
 
         // Generates content of slideLayoutPart14.
-        private void GenerateSlideLayoutPart14Content(SlideLayoutPart slideLayoutPart14)
+        void GenerateSlideLayoutPart14Content(SlideLayoutPart slideLayoutPart14)
         {
             SlideLayout slideLayout14 = new SlideLayout() { Preserve = true };
             slideLayout14.AddNamespaceDeclaration("a", "http://schemas.openxmlformats.org/drawingml/2006/main");
@@ -15007,7 +15005,7 @@ namespace DocumentFormat.OpenXml.Tests.PresetTransitionClass
         }
 
         // Generates content of slideLayoutPart15.
-        private void GenerateSlideLayoutPart15Content(SlideLayoutPart slideLayoutPart15)
+        void GenerateSlideLayoutPart15Content(SlideLayoutPart slideLayoutPart15)
         {
             SlideLayout slideLayout15 = new SlideLayout() { Type = SlideLayoutValues.TwoObjects, Preserve = true };
             slideLayout15.AddNamespaceDeclaration("a", "http://schemas.openxmlformats.org/drawingml/2006/main");
@@ -15998,7 +15996,7 @@ namespace DocumentFormat.OpenXml.Tests.PresetTransitionClass
         }
 
         // Generates content of slideLayoutPart16.
-        private void GenerateSlideLayoutPart16Content(SlideLayoutPart slideLayoutPart16)
+        void GenerateSlideLayoutPart16Content(SlideLayoutPart slideLayoutPart16)
         {
             SlideLayout slideLayout16 = new SlideLayout() { Preserve = true };
             slideLayout16.AddNamespaceDeclaration("a", "http://schemas.openxmlformats.org/drawingml/2006/main");
@@ -16947,7 +16945,7 @@ namespace DocumentFormat.OpenXml.Tests.PresetTransitionClass
         }
 
         // Generates content of slideLayoutPart17.
-        private void GenerateSlideLayoutPart17Content(SlideLayoutPart slideLayoutPart17)
+        void GenerateSlideLayoutPart17Content(SlideLayoutPart slideLayoutPart17)
         {
             SlideLayout slideLayout17 = new SlideLayout() { Preserve = true };
             slideLayout17.AddNamespaceDeclaration("a", "http://schemas.openxmlformats.org/drawingml/2006/main");
@@ -18443,7 +18441,7 @@ namespace DocumentFormat.OpenXml.Tests.PresetTransitionClass
         }
 
         // Generates content of tableStylesPart1.
-        private void GenerateTableStylesPart1Content(TableStylesPart tableStylesPart1)
+        void GenerateTableStylesPart1Content(TableStylesPart tableStylesPart1)
         {
             A.TableStyleList tableStyleList1 = new A.TableStyleList() { Default = "{5C22544A-7EE6-4342-B048-85BDC9FD1C3A}" };
             tableStyleList1.AddNamespaceDeclaration("a", "http://schemas.openxmlformats.org/drawingml/2006/main");
@@ -18452,7 +18450,7 @@ namespace DocumentFormat.OpenXml.Tests.PresetTransitionClass
         }
 
         // Generates content of viewPropertiesPart1.
-        private void GenerateViewPropertiesPart1Content(ViewPropertiesPart viewPropertiesPart1)
+        void GenerateViewPropertiesPart1Content(ViewPropertiesPart viewPropertiesPart1)
         {
             ViewProperties viewProperties1 = new ViewProperties();
             viewProperties1.AddNamespaceDeclaration("a", "http://schemas.openxmlformats.org/drawingml/2006/main");
@@ -18516,7 +18514,7 @@ namespace DocumentFormat.OpenXml.Tests.PresetTransitionClass
         }
 
         // Generates content of extendedFilePropertiesPart1.
-        private void GenerateExtendedFilePropertiesPart1Content(ExtendedFilePropertiesPart extendedFilePropertiesPart1)
+        void GenerateExtendedFilePropertiesPart1Content(ExtendedFilePropertiesPart extendedFilePropertiesPart1)
         {
             Ap.Properties properties1 = new Ap.Properties();
             properties1.AddNamespaceDeclaration("vt", "http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes");
@@ -18646,7 +18644,7 @@ namespace DocumentFormat.OpenXml.Tests.PresetTransitionClass
             extendedFilePropertiesPart1.Properties = properties1;
         }
 
-        private void SetPackageProperties(OpenXmlPackage document)
+        void SetPackageProperties(OpenXmlPackage document)
         {
             document.PackageProperties.Creator = "Dan Ito";
             document.PackageProperties.Title = "PowerPoint プレゼンテーション";
@@ -18657,9 +18655,9 @@ namespace DocumentFormat.OpenXml.Tests.PresetTransitionClass
         }
 
         #region Binary Data
-        private string thumbnailPart1Data = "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";
+        string thumbnailPart1Data = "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";
 
-        private System.IO.Stream GetBinaryDataStream(string base64String)
+        System.IO.Stream GetBinaryDataStream(string base64String)
         {
             return new System.IO.MemoryStream(System.Convert.FromBase64String(base64String));
         }

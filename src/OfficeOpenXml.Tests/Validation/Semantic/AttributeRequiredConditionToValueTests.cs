@@ -1,17 +1,15 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using DocumentFormat.OpenXml.Framework.Metadata;
-using DocumentFormat.OpenXml.Validation;
-using DocumentFormat.OpenXml.Validation.Semantic;
+using OfficeOpenXml.Validation;
 
-namespace DocumentFormat.OpenXml.Tests.Validation.Semantic
+namespace OfficeOpenXml.Tests.Validation.Semantic
 {
     public class AttributeRequiredConditionToValueTests
     {
-        private const string RequiredValue = "requiredValue";
-        private const string ExpectedConditionValue = "hello";
-        private const string UnexpectedConditionValue = "helloWorld!";
+        const string RequiredValue = "requiredValue";
+        const string ExpectedConditionValue = "hello";
+        const string UnexpectedConditionValue = "helloWorld!";
 
         [Test]
         [Arguments(null, null)]
@@ -54,7 +52,7 @@ namespace DocumentFormat.OpenXml.Tests.Validation.Semantic
             await Assert.That(error.ErrorType).IsEqualTo(ValidationErrorType.Semantic);
         }
 
-        private class TestElement : OpenXmlCompositeElement
+        class TestElement : OpenXmlCompositeElement
         {
             public StringValue Required
             {

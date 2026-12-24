@@ -1,48 +1,44 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System;
-using DocumentFormat.OpenXml.Features;
+using OfficeOpenXml.Packaging;
 
-namespace DocumentFormat.OpenXml.Packaging
+internal sealed class PackagePartUriHelper : IPartUriFeature
 {
-    internal sealed class PackagePartUriHelper : IPartUriFeature
+    readonly PartUriHelper _other;
+    readonly IPackage _package;
+
+    public PackagePartUriHelper(IPackage package)
     {
-        private readonly PartUriHelper _other;
-        private readonly IPackage _package;
-
-        public PackagePartUriHelper(IPackage package)
-        {
-            _other = new PartUriHelper();
-            _package = package;
-        }
-
-        public Uri CreatePartUri(string contentType, Uri parentUri, string targetPath, string targetName, string targetExt, bool forceUnique = true)
-        {
-            Uri partUri;
-
-            do
-            {
-                partUri = _other.CreatePartUri(contentType, parentUri, targetPath, targetName, targetExt, forceUnique);
-            }
-            while (_package.PartExists(partUri));
-
-            return partUri;
-        }
-
-        public Uri EnsureUniquePartUri(string contentType, Uri parentUri, Uri targetUri)
-        {
-            Uri partUri;
-
-            do
-            {
-                partUri = _other.EnsureUniquePartUri(contentType, parentUri, targetUri);
-            }
-            while (_package.PartExists(partUri));
-
-            return partUri;
-        }
-
-        public void ReserveUri(string contentType, Uri partUri) => _other.ReserveUri(contentType, partUri);
+        _other = new PartUriHelper();
+        _package = package;
     }
+
+    public Uri CreatePartUri(string contentType, Uri parentUri, string targetPath, string targetName, string targetExt, bool forceUnique = true)
+    {
+        Uri partUri;
+
+        do
+        {
+            partUri = _other.CreatePartUri(contentType, parentUri, targetPath, targetName, targetExt, forceUnique);
+        }
+        while (_package.PartExists(partUri));
+
+        return partUri;
+    }
+
+    public Uri EnsureUniquePartUri(string contentType, Uri parentUri, Uri targetUri)
+    {
+        Uri partUri;
+
+        do
+        {
+            partUri = _other.EnsureUniquePartUri(contentType, parentUri, targetUri);
+        }
+        while (_package.PartExists(partUri));
+
+        return partUri;
+    }
+
+    public void ReserveUri(string contentType, Uri partUri) => _other.ReserveUri(contentType, partUri);
 }

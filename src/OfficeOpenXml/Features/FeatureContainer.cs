@@ -1,24 +1,15 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System;
-using System.Collections.Generic;
-using System.Linq;
-
-namespace DocumentFormat.OpenXml.Features;
-
 internal struct FeatureContainer
 {
-    private readonly int _initialCapacity = 2;
-    private Dictionary<Type, object>? _features;
-    private volatile int _containerRevision;
+    readonly int _initialCapacity = 2;
+    Dictionary<Type, object>? _features;
+    volatile int _containerRevision;
 
     public FeatureContainer(int initialCapacity = 2)
     {
-        if (initialCapacity < 0)
-        {
-            throw new ArgumentOutOfRangeException(nameof(initialCapacity));
-        }
+        ArgumentOutOfRangeException.ThrowIfNegative(initialCapacity);
 
         _initialCapacity = initialCapacity;
         _features = null;

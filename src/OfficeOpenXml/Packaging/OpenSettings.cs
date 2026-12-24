@@ -1,17 +1,15 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System;
-
-namespace DocumentFormat.OpenXml.Packaging
+namespace OfficeOpenXml.Packaging
 {
     /// <summary>
     /// Represents the settings when opening a document.
     /// </summary>
     public class OpenSettings
     {
-        private MarkupCompatibilityProcessSettings? _mcSettings;
-        private CompatibilityLevel _compatibilityLevel;
+        MarkupCompatibilityProcessSettings? _mcSettings;
+        CompatibilityLevel _compatibilityLevel;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="OpenSettings"/> class.

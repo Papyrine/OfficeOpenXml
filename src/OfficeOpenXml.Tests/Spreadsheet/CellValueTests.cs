@@ -1,12 +1,10 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System;
-using System.Collections.Generic;
 using System.Globalization;
-using DocumentFormat.OpenXml.Spreadsheet;
+using OfficeOpenXml.Spreadsheet;
 
-namespace DocumentFormat.OpenXml.Tests
+namespace OfficeOpenXml.Tests
 {
     public class CellValueTests
     {
@@ -266,7 +264,7 @@ namespace DocumentFormat.OpenXml.Tests
             await Assert.That(value.TryGetBoolean(out _)).IsFalse();
         }
 
-        private static readonly decimal[] _decimalValues = new decimal[]
+        static readonly decimal[] _decimalValues = new decimal[]
         {
             decimal.MinValue,
             decimal.MinValue + 1,

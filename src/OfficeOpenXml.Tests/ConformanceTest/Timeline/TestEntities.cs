@@ -1,47 +1,44 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System;
-using System.IO;
-using System.Linq;
-using DocumentFormat.OpenXml.Office2013.Excel;
-using DocumentFormat.OpenXml.Packaging;
-using DocumentFormat.OpenXml.Spreadsheet;
+using OfficeOpenXml.Office2013.Excel;
+using OfficeOpenXml.Packaging;
+using OfficeOpenXml.Spreadsheet;
 
-namespace DocumentFormat.OpenXml.Tests.TimeLine
+namespace OfficeOpenXml.Tests.TimeLine
 {
     public class TestEntities
     {
         // TimeLine names
-        private const string TileLine01 = "DeliveryDate 10";
-        private const string TileLine02 = "DeliveryDate 11";
-        private const string TileLine03 = "Date";
-        private const string TileLine04 = "Date 1";
-        private const string TileLine05 = "DeliveryDate 8";
-        private const string TileLine06 = "DeliveryDate 9";
-        private const string TileLine07 = "DeliveryDate 6";
-        private const string TileLine08 = "DeliveryDate 7";
-        private const string TileLine09 = "DeliveryDate 16";
-        private const string TileLine10 = "DeliveryDate 17";
-        private const string TileLine11 = "DeliveryDate 4";
-        private const string TileLine12 = "DeliveryDate 5";
-        private const string TileLine13 = "DeliveryDate 14";
-        private const string TileLine14 = "DeliveryDate 15";
-        private const string TileLine15 = "DeliveryDate";
-        private const string TileLine16 = "DeliveryDate 1";
-        private const string TileLine17 = "DeliveryDate 2";
-        private const string TileLine18 = "DeliveryDate 3";
-        private const string TileLine19 = "DeliveryDate 12";
-        private const string TileLine20 = "DeliveryDate 13";
+        const string TileLine01 = "DeliveryDate 10";
+        const string TileLine02 = "DeliveryDate 11";
+        const string TileLine03 = "Date";
+        const string TileLine04 = "Date 1";
+        const string TileLine05 = "DeliveryDate 8";
+        const string TileLine06 = "DeliveryDate 9";
+        const string TileLine07 = "DeliveryDate 6";
+        const string TileLine08 = "DeliveryDate 7";
+        const string TileLine09 = "DeliveryDate 16";
+        const string TileLine10 = "DeliveryDate 17";
+        const string TileLine11 = "DeliveryDate 4";
+        const string TileLine12 = "DeliveryDate 5";
+        const string TileLine13 = "DeliveryDate 14";
+        const string TileLine14 = "DeliveryDate 15";
+        const string TileLine15 = "DeliveryDate";
+        const string TileLine16 = "DeliveryDate 1";
+        const string TileLine17 = "DeliveryDate 2";
+        const string TileLine18 = "DeliveryDate 3";
+        const string TileLine19 = "DeliveryDate 12";
+        const string TileLine20 = "DeliveryDate 13";
 
         // TimeLine Style Names
-        private const string TimelineStyleName2 = "TimeSlicerStyleLight2";
-        private const string TimelineStyleName3 = "TimeSlicerStyleLight3";
+        const string TimelineStyleName2 = "TimeSlicerStyleLight2";
+        const string TimelineStyleName3 = "TimeSlicerStyleLight3";
 
         /// <summary>
         /// URI attribute value of PresentationExtension.(Parent of TimelineStyles element)
         /// </summary>
-        private readonly string _stylesheetExtensionUri;
+        readonly string _stylesheetExtensionUri;
 
         public TestEntities(Stream stream)
         {
@@ -227,7 +224,7 @@ namespace DocumentFormat.OpenXml.Tests.TimeLine
         /// <param name="workbookPart">Including Timeline in WorkbookPart</param>
         /// <param name="slicerName">Timeline name</param>
         /// <returns>Timeline name match Timeline</returns>
-        private Timeline GetTimeLine(WorkbookPart workbookPart, string tileLineName)
+        Timeline GetTimeLine(WorkbookPart workbookPart, string tileLineName)
         {
             foreach (var worksheetPart in workbookPart.WorksheetParts)
             {

@@ -1,10 +1,7 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System;
 using System.Diagnostics.CodeAnalysis;
-
-namespace DocumentFormat.OpenXml.Framework;
 
 /// <summary>
 /// A structure that defines a fully qualified name with a namespace and name.
@@ -13,7 +10,7 @@ namespace DocumentFormat.OpenXml.Framework;
 [Obsolete(ExperimentalApis.Message, DiagnosticId = ExperimentalApis.Framework, UrlFormat = ExperimentalApis.UrlFormat)]
 internal readonly struct OpenXmlQualifiedName : IComparable<OpenXmlQualifiedName>, IEquatable<OpenXmlQualifiedName>
 {
-    private readonly string? _name;
+    readonly string? _name;
 
     internal OpenXmlQualifiedName(in OpenXmlNamespace ns, string name)
     {

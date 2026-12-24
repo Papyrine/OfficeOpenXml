@@ -1,16 +1,12 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System;
 using System.Diagnostics.CodeAnalysis;
-using System.IO;
 using System.IO.Packaging;
-using System.Reflection;
-using DocumentFormat.OpenXml.Builder;
-using DocumentFormat.OpenXml.Features;
-using DocumentFormat.OpenXml.Wordprocessing;
+using OfficeOpenXml.Features;
+using OfficeOpenXml.Wordprocessing;
 
-namespace DocumentFormat.OpenXml.Packaging
+namespace OfficeOpenXml.Packaging
 {
     /// <summary>
     /// Defines WordprocessingDocument - an OpenXmlPackage represents a Word document.
@@ -23,7 +19,7 @@ namespace DocumentFormat.OpenXml.Packaging
         {
         }
 
-        private static readonly IPackageBuilder<WordprocessingDocument> DefaultBuilder = new Builder().UseDefaultBehaviorAndLockBuilder();
+        static readonly IPackageBuilder<WordprocessingDocument> DefaultBuilder = new Builder().UseDefaultBehaviorAndLockBuilder();
 
         /// <summary>
         /// Creates a default builder for <see cref="WordprocessingDocument"/>
@@ -48,7 +44,7 @@ namespace DocumentFormat.OpenXml.Packaging
         [Obsolete(ExperimentalApis.Message, DiagnosticId = ExperimentalApis.PackageBuilder, UrlFormat = ExperimentalApis.UrlFormat)]
         internal static IPackageFactory<WordprocessingDocument> DefaultFactory { get; } = DefaultBuilder.Build();
 
-        private sealed class Builder : OpenXmlPackageBuilder<WordprocessingDocument>
+        sealed class Builder : OpenXmlPackageBuilder<WordprocessingDocument>
         {
             public Builder(Builder? builder = null)
                 : base(builder)
@@ -197,10 +193,7 @@ namespace DocumentFormat.OpenXml.Packaging
         /// <returns>The new WordprocessingDocument based on and linked to the template.</returns>
         public static WordprocessingDocument CreateFromTemplate(string path, bool isTemplateAttached)
         {
-            if (path is null)
-            {
-                throw new ArgumentNullException(nameof(path));
-            }
+            ArgumentNullException.ThrowIfNull(path);
 
             var factory = DefaultBuilder
                 .Build()
@@ -335,10 +328,7 @@ namespace DocumentFormat.OpenXml.Packaging
         /// <remarks>Mainly used for adding not-fixed content type part - ImagePart, etc</remarks>
         public override T AddNewPart<T>(string contentType, string? id)
         {
-            if (contentType is null)
-            {
-                throw new ArgumentNullException(nameof(contentType));
-            }
+            ArgumentNullException.ThrowIfNull(contentType);
 
             if (typeof(MainDocumentPart).GetTypeInfo().IsAssignableFrom(typeof(T).GetTypeInfo()) && contentType != Features.GetRequired<IMainPartFeature>().ContentType)
             {
@@ -516,8 +506,8 @@ namespace DocumentFormat.OpenXml.Packaging
         /// <inheritdoc/>
         public override IFeatureCollection Features => _features ??= new WordprocessingDocumentFeatures(this);
 
-        [DocumentFormat.OpenXml.Generator.OpenXmlPackage("WordprocessingDocument")]
-        private partial class WordprocessingDocumentFeatures : TypedPackageFeatureCollection<WordprocessingDocumentType, MainDocumentPart>,
+        [OpenXmlPackage("WordprocessingDocument")]
+        partial class WordprocessingDocumentFeatures : TypedPackageFeatureCollection<WordprocessingDocumentType, MainDocumentPart>,
             IApplicationTypeFeature,
             IMainPartFeature,
             IProgrammaticIdentifierFeature

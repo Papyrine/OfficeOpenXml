@@ -7,7 +7,8 @@
   </PropertyGroup>
 
   <PropertyGroup>
-    <NoWarn>$(NoWarn);CS0436</NoWarn>
+    <!-- PolyfillTargetsForNuget: net48 and net11.0 would let apps on them use the built-in APIs, but each framework adds a copy of the assembly -->
+    <NoWarn>$(NoWarn);PolyfillTargetsForNuget</NoWarn>
 
     <!-- We want to use experimental APIs internally -->
     <NoWarn>$(NoWarn);OOXML0001;OOXML0002;OOXML0003;OOXML0004</NoWarn>
@@ -23,6 +24,12 @@
   </PropertyGroup>
 
   <PropertyGroup>
+    <!-- Stops the polyfills in one project clashing with the ones in a project that can see its internal types -->
+    <PolyUseEmbeddedAttribute>true</PolyUseEmbeddedAttribute>
+    <PolyArgumentExceptions>true</PolyArgumentExceptions>
+  </PropertyGroup>
+
+  <PropertyGroup>
     <IncludeSourceGenerator>false</IncludeSourceGenerator>
   </PropertyGroup>
 
@@ -31,10 +38,8 @@
   </PropertyGroup>
 
   <PropertyGroup>
-    <InformationalVersion>$(GitVersion_InformationalVersion)</InformationalVersion>
-    <FileVersion>$(GitVersion_MajorMinorPatch)</FileVersion>
-    <AssemblyVersion>$(GitVersion_AssemblySemVer)</AssemblyVersion>
-    <Version>$(GitVersion_NuGetVersionV2)</Version>
+    <Version>1.0.0</Version>
+    <AssemblyVersion>1.0.0</AssemblyVersion>
   </PropertyGroup>
 
   <PropertyGroup>
@@ -52,11 +57,6 @@
 
   <PropertyGroup Condition=" '$(Configuration)' == 'Release' ">
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
-  </PropertyGroup>
-
-  <PropertyGroup>
-    <!-- The namespaces still start with DocumentFormat.OpenXml. Embedded resource names depend on this too. -->
-    <RootNamespace>$(MSBuildProjectName.Replace('OfficeOpenXml', 'DocumentFormat.OpenXml'))</RootNamespace>
   </PropertyGroup>
 
   <PropertyGroup Condition=" '$(MSBuildProjectName)' != 'OfficeOpenXml' ">

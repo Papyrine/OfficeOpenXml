@@ -1,0 +1,23 @@
+﻿<o:shapelayout />
+  Valid
+<o:shapelayout><o:regrouptable /></o:shapelayout>
+  Valid
+<o:shapelayout><o:regrouptable /><o:idmap /></o:shapelayout>
+  Valid
+<o:shapelayout><o:regrouptable /><o:idmap /><o:rules /></o:shapelayout>
+  Valid
+<o:shapelayout><ap:Paragraphs /><o:regrouptable /><o:idmap /><o:rules /></o:shapelayout>
+  Schema Sch_InvalidElementContentExpectingComplex
+    The element has invalid child element 'http://schemas.openxmlformats.org/officeDocument/2006/extended-properties:Paragraphs'. List of possible elements expected: <urn:schemas-microsoft-com:office:office:idmap>,<urn:schemas-microsoft-com:office:office:regrouptable>,<urn:schemas-microsoft-com:office:office:rules>.
+    Node: /o:shapelayout[1]
+    Related: /o:shapelayout[1]/ap:Paragraphs[1]
+<o:shapelayout><o:regrouptable /><o:idmap /><ap:Paragraphs /><o:rules /></o:shapelayout>
+  Schema Sch_InvalidElementContentExpectingComplex
+    The element has invalid child element 'http://schemas.openxmlformats.org/officeDocument/2006/extended-properties:Paragraphs'. List of possible elements expected: <urn:schemas-microsoft-com:office:office:rules>.
+    Node: /o:shapelayout[1]
+    Related: /o:shapelayout[1]/ap:Paragraphs[1]
+<o:shapelayout><o:regrouptable /><o:regrouptable /><o:idmap /><o:rules /></o:shapelayout>
+  Schema Sch_AllElement
+    Element 'urn:schemas-microsoft-com:office:office:regrouptable' cannot appear more than once if content model type is "all".
+    Node: /o:shapelayout[1]
+    Related: /o:shapelayout[1]/o:regrouptable[2]

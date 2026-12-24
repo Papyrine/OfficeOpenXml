@@ -1,0 +1,34 @@
+﻿<w:ruby><w:rubyPr /><w:rt /><w:rubyBase /></w:ruby>
+  Valid
+<w:ruby><w:rubyPr /><w:rt /></w:ruby>
+  Schema Sch_IncompleteContentExpectingComplex
+    The element has incomplete content. List of possible elements expected: <http://schemas.openxmlformats.org/wordprocessingml/2006/main:rubyBase>.
+    Node: /w:ruby[1]
+<w:ruby><w:rubyPr /></w:ruby>
+  Schema Sch_IncompleteContentExpectingComplex
+    The element has incomplete content. List of possible elements expected: <http://schemas.openxmlformats.org/wordprocessingml/2006/main:rt>.
+    Node: /w:ruby[1]
+<w:ruby />
+  Schema Sch_IncompleteContentExpectingComplex
+    The element has incomplete content. List of possible elements expected: <http://schemas.openxmlformats.org/wordprocessingml/2006/main:rubyPr>.
+    Node: /w:ruby[1]
+<w:ruby><w:rubyPr /><w:rubyBase /></w:ruby>
+  Schema Sch_UnexpectedElementContentExpectingComplex
+    The element has unexpected child element 'http://schemas.openxmlformats.org/wordprocessingml/2006/main:rubyBase'. List of possible elements expected: <http://schemas.openxmlformats.org/wordprocessingml/2006/main:rt>.
+    Node: /w:ruby[1]
+    Related: /w:ruby[1]/w:rubyBase[1]
+<w:ruby><w:rt /><w:rubyBase /></w:ruby>
+  Schema Sch_UnexpectedElementContentExpectingComplex
+    The element has unexpected child element 'http://schemas.openxmlformats.org/wordprocessingml/2006/main:rt'. List of possible elements expected: <http://schemas.openxmlformats.org/wordprocessingml/2006/main:rubyPr>.
+    Node: /w:ruby[1]
+    Related: /w:ruby[1]/w:rt[1]
+<w:ruby><w:rt /><w:rt /><w:rubyBase /></w:ruby>
+  Schema Sch_UnexpectedElementContentExpectingComplex
+    The element has unexpected child element 'http://schemas.openxmlformats.org/wordprocessingml/2006/main:rt'. List of possible elements expected: <http://schemas.openxmlformats.org/wordprocessingml/2006/main:rubyPr>.
+    Node: /w:ruby[1]
+    Related: /w:ruby[1]/w:rt[1]
+<w:ruby><w:rubyPr /><w:rt /><w:rt /><w:rubyBase /></w:ruby>
+  Schema Sch_UnexpectedElementContentExpectingComplex
+    The element has unexpected child element 'http://schemas.openxmlformats.org/wordprocessingml/2006/main:rt'. List of possible elements expected: <http://schemas.openxmlformats.org/wordprocessingml/2006/main:rubyBase>.
+    Node: /w:ruby[1]
+    Related: /w:ruby[1]/w:rt[2]

@@ -1,14 +1,12 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System.IO;
-using System.Linq;
-using DocumentFormat.OpenXml.Packaging;
-using DocumentFormat.OpenXml.Wordprocessing;
-using ConstStr = DocumentFormat.OpenXml.Tests.ContentControl.ConstantStrings;
-using W15 = DocumentFormat.OpenXml.Office2013.Word;
+using OfficeOpenXml.Packaging;
+using OfficeOpenXml.Wordprocessing;
+using ConstStr = OfficeOpenXml.Tests.ContentControl.ConstantStrings;
+using W15 = OfficeOpenXml.Office2013.Word;
 
-namespace DocumentFormat.OpenXml.Tests.ContentControl
+namespace OfficeOpenXml.Tests.ContentControl
 {
     public static class EditElement
     {

@@ -1,15 +1,10 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System;
-using System.IO;
-using DocumentFormat.OpenXml.Framework;
-using DocumentFormat.OpenXml.Framework.Metadata;
-using DocumentFormat.OpenXml.Packaging;
-using DocumentFormat.OpenXml.Validation.Schema;
-using DocumentFormat.OpenXml.Wordprocessing;
+using OfficeOpenXml.Packaging;
+using OfficeOpenXml.Wordprocessing;
 
-namespace DocumentFormat.OpenXml.Tests
+namespace OfficeOpenXml.Tests
 {
     public class OpenXmlElementTest2
     {
@@ -196,7 +191,7 @@ namespace DocumentFormat.OpenXml.Tests
             await Assert.That(cell.Child).IsNull();
         }
 
-        private class WithChildElement : OpenXmlCompositeElement
+        class WithChildElement : OpenXmlCompositeElement
         {
             public ChildElement Child
             {
@@ -210,7 +205,7 @@ namespace DocumentFormat.OpenXml.Tests
                 };
         }
 
-        private class ChildElement : OpenXmlLeafElement
+        class ChildElement : OpenXmlLeafElement
         {
             public static OpenXmlSchemaType ElementType => new(new("http://testns", "child"), new("http://testns", "child"));
 

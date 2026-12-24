@@ -1,13 +1,9 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System;
-using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
-using System.Linq;
-using DocumentFormat.OpenXml.Features;
-
-namespace DocumentFormat.OpenXml.Packaging;
+using OfficeOpenXml.Features;
+using OfficeOpenXml.Packaging;
 
 internal partial class PackageFeatureCollection :
     FeatureCollectionBase,
@@ -21,16 +17,16 @@ internal partial class PackageFeatureCollection :
     IPartsFeature,
     ILockFeature
 {
-    private Action<OpenXmlPartContainer>? _save;
-    private Action? _disposable;
-    private LinkedList<DataPart>? _dataParts;
-    private Dictionary<Uri, OpenXmlPart>? _parts;
+    Action<OpenXmlPartContainer>? _save;
+    Action? _disposable;
+    LinkedList<DataPart>? _dataParts;
+    Dictionary<Uri, OpenXmlPart>? _parts;
 
-    private IPartUriFeature? _partUriFeature;
-    private AnnotationsFeature? _annotationFeature;
-    private IPartExtensionFeature? _partExtensionFeature;
+    IPartUriFeature? _partUriFeature;
+    AnnotationsFeature? _annotationFeature;
+    IPartExtensionFeature? _partExtensionFeature;
 
-    private static readonly Type[] _known = new[] { typeof(IPartUriFeature), typeof(AnnotationsFeature), typeof(IPartExtensionFeature) };
+    static readonly Type[] _known = new[] { typeof(IPartUriFeature), typeof(AnnotationsFeature), typeof(IPartExtensionFeature) };
 
     public PackageFeatureCollection(OpenXmlPackage package)
         : base(FeatureCollection.Default) => Package = package;
@@ -99,7 +95,7 @@ internal partial class PackageFeatureCollection :
 
     int IDataPartsFeature.Count => _dataParts?.Count ?? 0;
 
-    object ILockFeature.SyncLock { get; } = new();
+    Lock ILockFeature.SyncLock { get; } = new();
 
     void IDataPartsFeature.Add(DataPart dataPart)
         => (_dataParts ??= new()).AddLast(dataPart);

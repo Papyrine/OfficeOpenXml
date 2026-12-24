@@ -3,14 +3,14 @@
 
 using System.CodeDom.Compiler;
 
-namespace DocumentFormat.OpenXml.Generator.Editor;
+namespace OfficeOpenXml.Generator.Editor;
 
 public readonly struct Indentation : IDisposable
 {
-    private static readonly BlockOptions _defaultOptions = new();
+    static readonly BlockOptions _defaultOptions = new();
 
-    private readonly IndentedTextWriter _writer;
-    private readonly BlockOptions _options;
+    readonly IndentedTextWriter _writer;
+    readonly BlockOptions _options;
 
     public Indentation(IndentedTextWriter writer, BlockOptions? options = null)
     {

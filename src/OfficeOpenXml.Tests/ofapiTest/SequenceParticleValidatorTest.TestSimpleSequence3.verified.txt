@@ -1,0 +1,35 @@
+﻿<w:divs><w:div /></w:divs>
+  Valid
+<w:divs><w:div /><w:div /></w:divs>
+  Valid
+<w:divs><w:div /><w:div /><w:div /></w:divs>
+  Valid
+<w:divs><w:p /><w:div /><w:div /><w:div /></w:divs>
+  Schema Sch_InvalidElementContentExpectingComplex
+    The element has invalid child element 'http://schemas.openxmlformats.org/wordprocessingml/2006/main:p'. List of possible elements expected: <http://schemas.openxmlformats.org/wordprocessingml/2006/main:div>.
+    Node: /w:divs[1]
+    Related: /w:divs[1]/w:p[1]
+<w:divs><w:div /><w:div /><w:div /><w:p /></w:divs>
+  Schema Sch_InvalidElementContentExpectingComplex
+    The element has invalid child element 'http://schemas.openxmlformats.org/wordprocessingml/2006/main:p'. List of possible elements expected: <http://schemas.openxmlformats.org/wordprocessingml/2006/main:div>.
+    Node: /w:divs[1]
+    Related: /w:divs[1]/w:p[1]
+<w:divs><w:div /><w:p /><w:div /><w:div /></w:divs>
+  Schema Sch_InvalidElementContentExpectingComplex
+    The element has invalid child element 'http://schemas.openxmlformats.org/wordprocessingml/2006/main:p'. List of possible elements expected: <http://schemas.openxmlformats.org/wordprocessingml/2006/main:div>.
+    Node: /w:divs[1]
+    Related: /w:divs[1]/w:p[1]
+<w:divs><w:div /><w:div /><w:p /><w:div /></w:divs>
+  Schema Sch_InvalidElementContentExpectingComplex
+    The element has invalid child element 'http://schemas.openxmlformats.org/wordprocessingml/2006/main:p'. List of possible elements expected: <http://schemas.openxmlformats.org/wordprocessingml/2006/main:div>.
+    Node: /w:divs[1]
+    Related: /w:divs[1]/w:p[1]
+<w:divs />
+  Schema Sch_IncompleteContentExpectingComplex
+    The element has incomplete content. List of possible elements expected: <http://schemas.openxmlformats.org/wordprocessingml/2006/main:div>.
+    Node: /w:divs[1]
+<w:divs><w:p /></w:divs>
+  Schema Sch_InvalidElementContentExpectingComplex
+    The element has invalid child element 'http://schemas.openxmlformats.org/wordprocessingml/2006/main:p'. List of possible elements expected: <http://schemas.openxmlformats.org/wordprocessingml/2006/main:div>.
+    Node: /w:divs[1]
+    Related: /w:divs[1]/w:p[1]

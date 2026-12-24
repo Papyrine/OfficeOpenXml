@@ -1,14 +1,12 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System.Text;
-
-namespace DocumentFormat.OpenXml.Generator.Models;
+namespace OfficeOpenXml.Generator.Models;
 
 public class SchemaEnumFacet
 {
-    private string? _comments;
-    private string? _name;
+    string? _comments;
+    string? _name;
 
     public OfficeVersion Version { get; set; }
 
@@ -26,7 +24,7 @@ public class SchemaEnumFacet
         set => _name = value;
     }
 
-    private static string CreateName(string value)
+    static string CreateName(string value)
     {
         var sb = new StringBuilder();
 
