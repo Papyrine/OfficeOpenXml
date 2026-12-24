@@ -14,6 +14,7 @@ It shares nothing with `OfficeOpenXml.Word`. It takes ordinary elements, and wri
 - **`BufferedWriteStream.Flush` does nothing, and has to.** `XmlWriter` and `ZipArchive` call it at the end of every part, so passing it on would be a synchronous write to the target, which ASP.NET Core refuses. `AsyncOnlyTargetTests` pins that.
 - Its array is rented from `ArrayPool<byte>.Shared` and **isn't returned after a failure**, because a cancelled write can still be reading it. The pool rounds the length up, so the buffer is emptied at the size that was asked for, not at the length of the array.
 - **The asynchronous methods write to the target asynchronously, but serialize synchronously**, because elements can only do that. Each one runs its synchronous counterpart through `OpenXmlPackageWriter.WriteAsync`, so there is one implementation of each part.
+- **Elements are written through `XmlDOMTextWriter`, not a plain `XmlWriter`.** It is what saving a document uses. An element with empty text writes an empty string, which makes a plain `XmlWriter` write `<t></t>`, and this one drops it, so the result is `<t />`. A streamed part is then the same as a saved one.
 
 
 ## The builders
