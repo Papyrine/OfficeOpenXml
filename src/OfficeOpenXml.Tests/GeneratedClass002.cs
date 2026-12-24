@@ -124,7 +124,11 @@ namespace OfficeOpenXml.Tests
 
             Ap.HeadingPairs headingPairs1 = new Ap.HeadingPairs();
 
-            Vt.VTVector vTVector1 = new Vt.VTVector() { BaseType = Vt.VectorBaseValues.Variant, Size = 2U };
+            Vt.VTVector vTVector1 = new Vt.VTVector
+            {
+                BaseType = Vt.VectorBaseValues.Variant,
+                Size = 2U
+            };
 
             Vt.Variant variant1 = new Vt.Variant();
             Vt.VTLPSTR vTLPSTR1 = new Vt.VTLPSTR();
@@ -145,7 +149,11 @@ namespace OfficeOpenXml.Tests
 
             Ap.TitlesOfParts titlesOfParts1 = new Ap.TitlesOfParts();
 
-            Vt.VTVector vTVector2 = new Vt.VTVector() { BaseType = Vt.VectorBaseValues.Lpstr, Size = 2U };
+            Vt.VTVector vTVector2 = new Vt.VTVector
+            {
+                BaseType = Vt.VectorBaseValues.Lpstr,
+                Size = 2U
+            };
             Vt.VTLPSTR vTLPSTR2 = new Vt.VTLPSTR();
             vTLPSTR2.Text = "Sheet1";
             Vt.VTLPSTR vTLPSTR3 = new Vt.VTLPSTR();
@@ -183,25 +191,60 @@ namespace OfficeOpenXml.Tests
         // Generates content of workbookPart1.
         void GenerateWorkbookPart1Content(WorkbookPart workbookPart1)
         {
-            Workbook workbook1 = new Workbook() { MCAttributes = new MarkupCompatibilityAttributes() { Ignorable = "x15" } };
+            Workbook workbook1 = new Workbook
+            {
+                MCAttributes = new MarkupCompatibilityAttributes
+                {
+                    Ignorable = "x15"
+                }
+            };
             workbook1.AddNamespaceDeclaration("r", "http://schemas.openxmlformats.org/officeDocument/2006/relationships");
             workbook1.AddNamespaceDeclaration("mc", "http://schemas.openxmlformats.org/markup-compatibility/2006");
             workbook1.AddNamespaceDeclaration("x15", "http://schemas.microsoft.com/office/spreadsheetml/2010/11/main");
-            FileVersion fileVersion1 = new FileVersion() { ApplicationName = "xl", LastEdited = "6", LowestEdited = "4", BuildVersion = "14420" };
-            WorkbookProperties workbookProperties1 = new WorkbookProperties() { FilterPrivacy = true, DefaultThemeVersion = 124226U };
+            FileVersion fileVersion1 = new FileVersion
+            {
+                ApplicationName = "xl",
+                LastEdited = "6",
+                LowestEdited = "4",
+                BuildVersion = "14420"
+            };
+            WorkbookProperties workbookProperties1 = new WorkbookProperties
+            {
+                FilterPrivacy = true,
+                DefaultThemeVersion = 124226U
+            };
 
             BookViews bookViews1 = new BookViews();
-            WorkbookView workbookView1 = new WorkbookView() { XWindow = 240, YWindow = 105, WindowWidth = 14805U, WindowHeight = 8010U };
+            WorkbookView workbookView1 = new WorkbookView
+            {
+                XWindow = 240,
+                YWindow = 105,
+                WindowWidth = 14805U,
+                WindowHeight = 8010U
+            };
 
             bookViews1.Append(workbookView1);
 
             Sheets sheets1 = new Sheets();
-            Sheet sheet1 = new Sheet() { Name = "Sheet1", SheetId = 1U, Id = "rId1" };
-            Sheet sheet2 = new Sheet() { Name = "Sheet2", SheetId = 2U, Id = "rId2" };
+            Sheet sheet1 = new Sheet
+            {
+                Name = "Sheet1",
+                SheetId = 1U,
+                Id = "rId1"
+            };
+            Sheet sheet2 = new Sheet
+            {
+                Name = "Sheet2",
+                SheetId = 2U,
+                Id = "rId2"
+            };
 
             sheets1.Append(sheet1);
             sheets1.Append(sheet2);
-            CalculationProperties calculationProperties1 = new CalculationProperties() { CalculationId = 152511U };
+            CalculationProperties calculationProperties1 = new CalculationProperties
+            {
+                CalculationId = 152511U
+            };
 
             workbook1.Append(fileVersion1);
             workbook1.Append(workbookProperties1);
@@ -215,70 +258,114 @@ namespace OfficeOpenXml.Tests
         // Generates content of themePart1.
         void GenerateThemePart1Content(ThemePart themePart1)
         {
-            A.Theme theme1 = new A.Theme() { Name = "Office Theme" };
+            A.Theme theme1 = new A.Theme
+            {
+                Name = "Office Theme"
+            };
             theme1.AddNamespaceDeclaration("a", "http://schemas.openxmlformats.org/drawingml/2006/main");
 
             A.ThemeElements themeElements1 = new A.ThemeElements();
 
-            A.ColorScheme colorScheme1 = new A.ColorScheme() { Name = "Office" };
+            A.ColorScheme colorScheme1 = new A.ColorScheme
+            {
+                Name = "Office"
+            };
 
             A.Dark1Color dark1Color1 = new A.Dark1Color();
-            A.SystemColor systemColor1 = new A.SystemColor() { Val = A.SystemColorValues.WindowText, LastColor = "000000" };
+            A.SystemColor systemColor1 = new A.SystemColor
+            {
+                Val = A.SystemColorValues.WindowText,
+                LastColor = "000000"
+            };
 
             dark1Color1.Append(systemColor1);
 
             A.Light1Color light1Color1 = new A.Light1Color();
-            A.SystemColor systemColor2 = new A.SystemColor() { Val = A.SystemColorValues.Window, LastColor = "FFFFFF" };
+            A.SystemColor systemColor2 = new A.SystemColor
+            {
+                Val = A.SystemColorValues.Window,
+                LastColor = "FFFFFF"
+            };
 
             light1Color1.Append(systemColor2);
 
             A.Dark2Color dark2Color1 = new A.Dark2Color();
-            A.RgbColorModelHex rgbColorModelHex1 = new A.RgbColorModelHex() { Val = "1F497D" };
+            A.RgbColorModelHex rgbColorModelHex1 = new A.RgbColorModelHex
+            {
+                Val = "1F497D"
+            };
 
             dark2Color1.Append(rgbColorModelHex1);
 
             A.Light2Color light2Color1 = new A.Light2Color();
-            A.RgbColorModelHex rgbColorModelHex2 = new A.RgbColorModelHex() { Val = "EEECE1" };
+            A.RgbColorModelHex rgbColorModelHex2 = new A.RgbColorModelHex
+            {
+                Val = "EEECE1"
+            };
 
             light2Color1.Append(rgbColorModelHex2);
 
             A.Accent1Color accent1Color1 = new A.Accent1Color();
-            A.RgbColorModelHex rgbColorModelHex3 = new A.RgbColorModelHex() { Val = "4F81BD" };
+            A.RgbColorModelHex rgbColorModelHex3 = new A.RgbColorModelHex
+            {
+                Val = "4F81BD"
+            };
 
             accent1Color1.Append(rgbColorModelHex3);
 
             A.Accent2Color accent2Color1 = new A.Accent2Color();
-            A.RgbColorModelHex rgbColorModelHex4 = new A.RgbColorModelHex() { Val = "C0504D" };
+            A.RgbColorModelHex rgbColorModelHex4 = new A.RgbColorModelHex
+            {
+                Val = "C0504D"
+            };
 
             accent2Color1.Append(rgbColorModelHex4);
 
             A.Accent3Color accent3Color1 = new A.Accent3Color();
-            A.RgbColorModelHex rgbColorModelHex5 = new A.RgbColorModelHex() { Val = "9BBB59" };
+            A.RgbColorModelHex rgbColorModelHex5 = new A.RgbColorModelHex
+            {
+                Val = "9BBB59"
+            };
 
             accent3Color1.Append(rgbColorModelHex5);
 
             A.Accent4Color accent4Color1 = new A.Accent4Color();
-            A.RgbColorModelHex rgbColorModelHex6 = new A.RgbColorModelHex() { Val = "8064A2" };
+            A.RgbColorModelHex rgbColorModelHex6 = new A.RgbColorModelHex
+            {
+                Val = "8064A2"
+            };
 
             accent4Color1.Append(rgbColorModelHex6);
 
             A.Accent5Color accent5Color1 = new A.Accent5Color();
-            A.RgbColorModelHex rgbColorModelHex7 = new A.RgbColorModelHex() { Val = "4BACC6" };
+            A.RgbColorModelHex rgbColorModelHex7 = new A.RgbColorModelHex
+            {
+                Val = "4BACC6"
+            };
 
             accent5Color1.Append(rgbColorModelHex7);
 
             A.Accent6Color accent6Color1 = new A.Accent6Color();
-            A.RgbColorModelHex rgbColorModelHex8 = new A.RgbColorModelHex() { Val = "F79646" };
+            A.RgbColorModelHex rgbColorModelHex8 = new A.RgbColorModelHex
+            {
+                Val = "F79646"
+            };
 
             accent6Color1.Append(rgbColorModelHex8);
 
             A.Hyperlink hyperlink1 = new A.Hyperlink();
-            A.RgbColorModelHex rgbColorModelHex9 = new A.RgbColorModelHex() { Val = "0000FF" };
+            A.RgbColorModelHex rgbColorModelHex9 = new A.RgbColorModelHex
+            {
+                Val = "0000FF"
+            };
 
             hyperlink1.Append(rgbColorModelHex9);
 
             A.FollowedHyperlinkColor followedHyperlinkColor1 = new A.FollowedHyperlinkColor();
-            A.RgbColorModelHex rgbColorModelHex10 = new A.RgbColorModelHex() { Val = "800080" };
+            A.RgbColorModelHex rgbColorModelHex10 = new A.RgbColorModelHex
+            {
+                Val = "800080"
+            };
 
             followedHyperlinkColor1.Append(rgbColorModelHex10);
 
@@ -295,42 +382,175 @@ namespace OfficeOpenXml.Tests
             colorScheme1.Append(hyperlink1);
             colorScheme1.Append(followedHyperlinkColor1);
 
-            A.FontScheme fontScheme1 = new A.FontScheme() { Name = "Office" };
+            A.FontScheme fontScheme1 = new A.FontScheme
+            {
+                Name = "Office"
+            };
 
             A.MajorFont majorFont1 = new A.MajorFont();
-            A.LatinFont latinFont1 = new A.LatinFont() { Typeface = "Cambria", Panose = "020F0302020204030204" };
-            A.EastAsianFont eastAsianFont1 = new A.EastAsianFont() { Typeface = string.Empty };
-            A.ComplexScriptFont complexScriptFont1 = new A.ComplexScriptFont() { Typeface = string.Empty };
-            A.SupplementalFont supplementalFont1 = new A.SupplementalFont() { Script = "Jpan", Typeface = "ＭＳ Ｐゴシック" };
-            A.SupplementalFont supplementalFont2 = new A.SupplementalFont() { Script = "Hang", Typeface = "맑은 고딕" };
-            A.SupplementalFont supplementalFont3 = new A.SupplementalFont() { Script = "Hans", Typeface = "宋体" };
-            A.SupplementalFont supplementalFont4 = new A.SupplementalFont() { Script = "Hant", Typeface = "新細明體" };
-            A.SupplementalFont supplementalFont5 = new A.SupplementalFont() { Script = "Arab", Typeface = "Times New Roman" };
-            A.SupplementalFont supplementalFont6 = new A.SupplementalFont() { Script = "Hebr", Typeface = "Times New Roman" };
-            A.SupplementalFont supplementalFont7 = new A.SupplementalFont() { Script = "Thai", Typeface = "Tahoma" };
-            A.SupplementalFont supplementalFont8 = new A.SupplementalFont() { Script = "Ethi", Typeface = "Nyala" };
-            A.SupplementalFont supplementalFont9 = new A.SupplementalFont() { Script = "Beng", Typeface = "Vrinda" };
-            A.SupplementalFont supplementalFont10 = new A.SupplementalFont() { Script = "Gujr", Typeface = "Shruti" };
-            A.SupplementalFont supplementalFont11 = new A.SupplementalFont() { Script = "Khmr", Typeface = "MoolBoran" };
-            A.SupplementalFont supplementalFont12 = new A.SupplementalFont() { Script = "Knda", Typeface = "Tunga" };
-            A.SupplementalFont supplementalFont13 = new A.SupplementalFont() { Script = "Guru", Typeface = "Raavi" };
-            A.SupplementalFont supplementalFont14 = new A.SupplementalFont() { Script = "Cans", Typeface = "Euphemia" };
-            A.SupplementalFont supplementalFont15 = new A.SupplementalFont() { Script = "Cher", Typeface = "Plantagenet Cherokee" };
-            A.SupplementalFont supplementalFont16 = new A.SupplementalFont() { Script = "Yiii", Typeface = "Microsoft Yi Baiti" };
-            A.SupplementalFont supplementalFont17 = new A.SupplementalFont() { Script = "Tibt", Typeface = "Microsoft Himalaya" };
-            A.SupplementalFont supplementalFont18 = new A.SupplementalFont() { Script = "Thaa", Typeface = "MV Boli" };
-            A.SupplementalFont supplementalFont19 = new A.SupplementalFont() { Script = "Deva", Typeface = "Mangal" };
-            A.SupplementalFont supplementalFont20 = new A.SupplementalFont() { Script = "Telu", Typeface = "Gautami" };
-            A.SupplementalFont supplementalFont21 = new A.SupplementalFont() { Script = "Taml", Typeface = "Latha" };
-            A.SupplementalFont supplementalFont22 = new A.SupplementalFont() { Script = "Syrc", Typeface = "Estrangelo Edessa" };
-            A.SupplementalFont supplementalFont23 = new A.SupplementalFont() { Script = "Orya", Typeface = "Kalinga" };
-            A.SupplementalFont supplementalFont24 = new A.SupplementalFont() { Script = "Mlym", Typeface = "Kartika" };
-            A.SupplementalFont supplementalFont25 = new A.SupplementalFont() { Script = "Laoo", Typeface = "DokChampa" };
-            A.SupplementalFont supplementalFont26 = new A.SupplementalFont() { Script = "Sinh", Typeface = "Iskoola Pota" };
-            A.SupplementalFont supplementalFont27 = new A.SupplementalFont() { Script = "Mong", Typeface = "Mongolian Baiti" };
-            A.SupplementalFont supplementalFont28 = new A.SupplementalFont() { Script = "Viet", Typeface = "Times New Roman" };
-            A.SupplementalFont supplementalFont29 = new A.SupplementalFont() { Script = "Uigh", Typeface = "Microsoft Uighur" };
-            A.SupplementalFont supplementalFont30 = new A.SupplementalFont() { Script = "Geor", Typeface = "Sylfaen" };
+            A.LatinFont latinFont1 = new A.LatinFont
+            {
+                Typeface = "Cambria",
+                Panose = "020F0302020204030204"
+            };
+            A.EastAsianFont eastAsianFont1 = new A.EastAsianFont
+            {
+                Typeface = string.Empty
+            };
+            A.ComplexScriptFont complexScriptFont1 = new A.ComplexScriptFont
+            {
+                Typeface = string.Empty
+            };
+            A.SupplementalFont supplementalFont1 = new A.SupplementalFont
+            {
+                Script = "Jpan",
+                Typeface = "ＭＳ Ｐゴシック"
+            };
+            A.SupplementalFont supplementalFont2 = new A.SupplementalFont
+            {
+                Script = "Hang",
+                Typeface = "맑은 고딕"
+            };
+            A.SupplementalFont supplementalFont3 = new A.SupplementalFont
+            {
+                Script = "Hans",
+                Typeface = "宋体"
+            };
+            A.SupplementalFont supplementalFont4 = new A.SupplementalFont
+            {
+                Script = "Hant",
+                Typeface = "新細明體"
+            };
+            A.SupplementalFont supplementalFont5 = new A.SupplementalFont
+            {
+                Script = "Arab",
+                Typeface = "Times New Roman"
+            };
+            A.SupplementalFont supplementalFont6 = new A.SupplementalFont
+            {
+                Script = "Hebr",
+                Typeface = "Times New Roman"
+            };
+            A.SupplementalFont supplementalFont7 = new A.SupplementalFont
+            {
+                Script = "Thai",
+                Typeface = "Tahoma"
+            };
+            A.SupplementalFont supplementalFont8 = new A.SupplementalFont
+            {
+                Script = "Ethi",
+                Typeface = "Nyala"
+            };
+            A.SupplementalFont supplementalFont9 = new A.SupplementalFont
+            {
+                Script = "Beng",
+                Typeface = "Vrinda"
+            };
+            A.SupplementalFont supplementalFont10 = new A.SupplementalFont
+            {
+                Script = "Gujr",
+                Typeface = "Shruti"
+            };
+            A.SupplementalFont supplementalFont11 = new A.SupplementalFont
+            {
+                Script = "Khmr",
+                Typeface = "MoolBoran"
+            };
+            A.SupplementalFont supplementalFont12 = new A.SupplementalFont
+            {
+                Script = "Knda",
+                Typeface = "Tunga"
+            };
+            A.SupplementalFont supplementalFont13 = new A.SupplementalFont
+            {
+                Script = "Guru",
+                Typeface = "Raavi"
+            };
+            A.SupplementalFont supplementalFont14 = new A.SupplementalFont
+            {
+                Script = "Cans",
+                Typeface = "Euphemia"
+            };
+            A.SupplementalFont supplementalFont15 = new A.SupplementalFont
+            {
+                Script = "Cher",
+                Typeface = "Plantagenet Cherokee"
+            };
+            A.SupplementalFont supplementalFont16 = new A.SupplementalFont
+            {
+                Script = "Yiii",
+                Typeface = "Microsoft Yi Baiti"
+            };
+            A.SupplementalFont supplementalFont17 = new A.SupplementalFont
+            {
+                Script = "Tibt",
+                Typeface = "Microsoft Himalaya"
+            };
+            A.SupplementalFont supplementalFont18 = new A.SupplementalFont
+            {
+                Script = "Thaa",
+                Typeface = "MV Boli"
+            };
+            A.SupplementalFont supplementalFont19 = new A.SupplementalFont
+            {
+                Script = "Deva",
+                Typeface = "Mangal"
+            };
+            A.SupplementalFont supplementalFont20 = new A.SupplementalFont
+            {
+                Script = "Telu",
+                Typeface = "Gautami"
+            };
+            A.SupplementalFont supplementalFont21 = new A.SupplementalFont
+            {
+                Script = "Taml",
+                Typeface = "Latha"
+            };
+            A.SupplementalFont supplementalFont22 = new A.SupplementalFont
+            {
+                Script = "Syrc",
+                Typeface = "Estrangelo Edessa"
+            };
+            A.SupplementalFont supplementalFont23 = new A.SupplementalFont
+            {
+                Script = "Orya",
+                Typeface = "Kalinga"
+            };
+            A.SupplementalFont supplementalFont24 = new A.SupplementalFont
+            {
+                Script = "Mlym",
+                Typeface = "Kartika"
+            };
+            A.SupplementalFont supplementalFont25 = new A.SupplementalFont
+            {
+                Script = "Laoo",
+                Typeface = "DokChampa"
+            };
+            A.SupplementalFont supplementalFont26 = new A.SupplementalFont
+            {
+                Script = "Sinh",
+                Typeface = "Iskoola Pota"
+            };
+            A.SupplementalFont supplementalFont27 = new A.SupplementalFont
+            {
+                Script = "Mong",
+                Typeface = "Mongolian Baiti"
+            };
+            A.SupplementalFont supplementalFont28 = new A.SupplementalFont
+            {
+                Script = "Viet",
+                Typeface = "Times New Roman"
+            };
+            A.SupplementalFont supplementalFont29 = new A.SupplementalFont
+            {
+                Script = "Uigh",
+                Typeface = "Microsoft Uighur"
+            };
+            A.SupplementalFont supplementalFont30 = new A.SupplementalFont
+            {
+                Script = "Geor",
+                Typeface = "Sylfaen"
+            };
 
             majorFont1.Append(latinFont1);
             majorFont1.Append(eastAsianFont1);
@@ -367,39 +587,169 @@ namespace OfficeOpenXml.Tests
             majorFont1.Append(supplementalFont30);
 
             A.MinorFont minorFont1 = new A.MinorFont();
-            A.LatinFont latinFont2 = new A.LatinFont() { Typeface = "Calibri", Panose = "020F0502020204030204" };
-            A.EastAsianFont eastAsianFont2 = new A.EastAsianFont() { Typeface = string.Empty };
-            A.ComplexScriptFont complexScriptFont2 = new A.ComplexScriptFont() { Typeface = string.Empty };
-            A.SupplementalFont supplementalFont31 = new A.SupplementalFont() { Script = "Jpan", Typeface = "ＭＳ Ｐゴシック" };
-            A.SupplementalFont supplementalFont32 = new A.SupplementalFont() { Script = "Hang", Typeface = "맑은 고딕" };
-            A.SupplementalFont supplementalFont33 = new A.SupplementalFont() { Script = "Hans", Typeface = "宋体" };
-            A.SupplementalFont supplementalFont34 = new A.SupplementalFont() { Script = "Hant", Typeface = "新細明體" };
-            A.SupplementalFont supplementalFont35 = new A.SupplementalFont() { Script = "Arab", Typeface = "Arial" };
-            A.SupplementalFont supplementalFont36 = new A.SupplementalFont() { Script = "Hebr", Typeface = "Arial" };
-            A.SupplementalFont supplementalFont37 = new A.SupplementalFont() { Script = "Thai", Typeface = "Tahoma" };
-            A.SupplementalFont supplementalFont38 = new A.SupplementalFont() { Script = "Ethi", Typeface = "Nyala" };
-            A.SupplementalFont supplementalFont39 = new A.SupplementalFont() { Script = "Beng", Typeface = "Vrinda" };
-            A.SupplementalFont supplementalFont40 = new A.SupplementalFont() { Script = "Gujr", Typeface = "Shruti" };
-            A.SupplementalFont supplementalFont41 = new A.SupplementalFont() { Script = "Khmr", Typeface = "DaunPenh" };
-            A.SupplementalFont supplementalFont42 = new A.SupplementalFont() { Script = "Knda", Typeface = "Tunga" };
-            A.SupplementalFont supplementalFont43 = new A.SupplementalFont() { Script = "Guru", Typeface = "Raavi" };
-            A.SupplementalFont supplementalFont44 = new A.SupplementalFont() { Script = "Cans", Typeface = "Euphemia" };
-            A.SupplementalFont supplementalFont45 = new A.SupplementalFont() { Script = "Cher", Typeface = "Plantagenet Cherokee" };
-            A.SupplementalFont supplementalFont46 = new A.SupplementalFont() { Script = "Yiii", Typeface = "Microsoft Yi Baiti" };
-            A.SupplementalFont supplementalFont47 = new A.SupplementalFont() { Script = "Tibt", Typeface = "Microsoft Himalaya" };
-            A.SupplementalFont supplementalFont48 = new A.SupplementalFont() { Script = "Thaa", Typeface = "MV Boli" };
-            A.SupplementalFont supplementalFont49 = new A.SupplementalFont() { Script = "Deva", Typeface = "Mangal" };
-            A.SupplementalFont supplementalFont50 = new A.SupplementalFont() { Script = "Telu", Typeface = "Gautami" };
-            A.SupplementalFont supplementalFont51 = new A.SupplementalFont() { Script = "Taml", Typeface = "Latha" };
-            A.SupplementalFont supplementalFont52 = new A.SupplementalFont() { Script = "Syrc", Typeface = "Estrangelo Edessa" };
-            A.SupplementalFont supplementalFont53 = new A.SupplementalFont() { Script = "Orya", Typeface = "Kalinga" };
-            A.SupplementalFont supplementalFont54 = new A.SupplementalFont() { Script = "Mlym", Typeface = "Kartika" };
-            A.SupplementalFont supplementalFont55 = new A.SupplementalFont() { Script = "Laoo", Typeface = "DokChampa" };
-            A.SupplementalFont supplementalFont56 = new A.SupplementalFont() { Script = "Sinh", Typeface = "Iskoola Pota" };
-            A.SupplementalFont supplementalFont57 = new A.SupplementalFont() { Script = "Mong", Typeface = "Mongolian Baiti" };
-            A.SupplementalFont supplementalFont58 = new A.SupplementalFont() { Script = "Viet", Typeface = "Arial" };
-            A.SupplementalFont supplementalFont59 = new A.SupplementalFont() { Script = "Uigh", Typeface = "Microsoft Uighur" };
-            A.SupplementalFont supplementalFont60 = new A.SupplementalFont() { Script = "Geor", Typeface = "Sylfaen" };
+            A.LatinFont latinFont2 = new A.LatinFont
+            {
+                Typeface = "Calibri",
+                Panose = "020F0502020204030204"
+            };
+            A.EastAsianFont eastAsianFont2 = new A.EastAsianFont
+            {
+                Typeface = string.Empty
+            };
+            A.ComplexScriptFont complexScriptFont2 = new A.ComplexScriptFont
+            {
+                Typeface = string.Empty
+            };
+            A.SupplementalFont supplementalFont31 = new A.SupplementalFont
+            {
+                Script = "Jpan",
+                Typeface = "ＭＳ Ｐゴシック"
+            };
+            A.SupplementalFont supplementalFont32 = new A.SupplementalFont
+            {
+                Script = "Hang",
+                Typeface = "맑은 고딕"
+            };
+            A.SupplementalFont supplementalFont33 = new A.SupplementalFont
+            {
+                Script = "Hans",
+                Typeface = "宋体"
+            };
+            A.SupplementalFont supplementalFont34 = new A.SupplementalFont
+            {
+                Script = "Hant",
+                Typeface = "新細明體"
+            };
+            A.SupplementalFont supplementalFont35 = new A.SupplementalFont
+            {
+                Script = "Arab",
+                Typeface = "Arial"
+            };
+            A.SupplementalFont supplementalFont36 = new A.SupplementalFont
+            {
+                Script = "Hebr",
+                Typeface = "Arial"
+            };
+            A.SupplementalFont supplementalFont37 = new A.SupplementalFont
+            {
+                Script = "Thai",
+                Typeface = "Tahoma"
+            };
+            A.SupplementalFont supplementalFont38 = new A.SupplementalFont
+            {
+                Script = "Ethi",
+                Typeface = "Nyala"
+            };
+            A.SupplementalFont supplementalFont39 = new A.SupplementalFont
+            {
+                Script = "Beng",
+                Typeface = "Vrinda"
+            };
+            A.SupplementalFont supplementalFont40 = new A.SupplementalFont
+            {
+                Script = "Gujr",
+                Typeface = "Shruti"
+            };
+            A.SupplementalFont supplementalFont41 = new A.SupplementalFont
+            {
+                Script = "Khmr",
+                Typeface = "DaunPenh"
+            };
+            A.SupplementalFont supplementalFont42 = new A.SupplementalFont
+            {
+                Script = "Knda",
+                Typeface = "Tunga"
+            };
+            A.SupplementalFont supplementalFont43 = new A.SupplementalFont
+            {
+                Script = "Guru",
+                Typeface = "Raavi"
+            };
+            A.SupplementalFont supplementalFont44 = new A.SupplementalFont
+            {
+                Script = "Cans",
+                Typeface = "Euphemia"
+            };
+            A.SupplementalFont supplementalFont45 = new A.SupplementalFont
+            {
+                Script = "Cher",
+                Typeface = "Plantagenet Cherokee"
+            };
+            A.SupplementalFont supplementalFont46 = new A.SupplementalFont
+            {
+                Script = "Yiii",
+                Typeface = "Microsoft Yi Baiti"
+            };
+            A.SupplementalFont supplementalFont47 = new A.SupplementalFont
+            {
+                Script = "Tibt",
+                Typeface = "Microsoft Himalaya"
+            };
+            A.SupplementalFont supplementalFont48 = new A.SupplementalFont
+            {
+                Script = "Thaa",
+                Typeface = "MV Boli"
+            };
+            A.SupplementalFont supplementalFont49 = new A.SupplementalFont
+            {
+                Script = "Deva",
+                Typeface = "Mangal"
+            };
+            A.SupplementalFont supplementalFont50 = new A.SupplementalFont
+            {
+                Script = "Telu",
+                Typeface = "Gautami"
+            };
+            A.SupplementalFont supplementalFont51 = new A.SupplementalFont
+            {
+                Script = "Taml",
+                Typeface = "Latha"
+            };
+            A.SupplementalFont supplementalFont52 = new A.SupplementalFont
+            {
+                Script = "Syrc",
+                Typeface = "Estrangelo Edessa"
+            };
+            A.SupplementalFont supplementalFont53 = new A.SupplementalFont
+            {
+                Script = "Orya",
+                Typeface = "Kalinga"
+            };
+            A.SupplementalFont supplementalFont54 = new A.SupplementalFont
+            {
+                Script = "Mlym",
+                Typeface = "Kartika"
+            };
+            A.SupplementalFont supplementalFont55 = new A.SupplementalFont
+            {
+                Script = "Laoo",
+                Typeface = "DokChampa"
+            };
+            A.SupplementalFont supplementalFont56 = new A.SupplementalFont
+            {
+                Script = "Sinh",
+                Typeface = "Iskoola Pota"
+            };
+            A.SupplementalFont supplementalFont57 = new A.SupplementalFont
+            {
+                Script = "Mong",
+                Typeface = "Mongolian Baiti"
+            };
+            A.SupplementalFont supplementalFont58 = new A.SupplementalFont
+            {
+                Script = "Viet",
+                Typeface = "Arial"
+            };
+            A.SupplementalFont supplementalFont59 = new A.SupplementalFont
+            {
+                Script = "Uigh",
+                Typeface = "Microsoft Uighur"
+            };
+            A.SupplementalFont supplementalFont60 = new A.SupplementalFont
+            {
+                Script = "Geor",
+                Typeface = "Sylfaen"
+            };
 
             minorFont1.Append(latinFont2);
             minorFont1.Append(eastAsianFont2);
@@ -438,46 +788,91 @@ namespace OfficeOpenXml.Tests
             fontScheme1.Append(majorFont1);
             fontScheme1.Append(minorFont1);
 
-            A.FormatScheme formatScheme1 = new A.FormatScheme() { Name = "Office" };
+            A.FormatScheme formatScheme1 = new A.FormatScheme
+            {
+                Name = "Office"
+            };
 
             A.FillStyleList fillStyleList1 = new A.FillStyleList();
 
             A.SolidFill solidFill1 = new A.SolidFill();
-            A.SchemeColor schemeColor1 = new A.SchemeColor() { Val = A.SchemeColorValues.PhColor };
+            A.SchemeColor schemeColor1 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.PhColor
+            };
 
             solidFill1.Append(schemeColor1);
 
-            A.GradientFill gradientFill1 = new A.GradientFill() { RotateWithShape = true };
+            A.GradientFill gradientFill1 = new A.GradientFill
+            {
+                RotateWithShape = true
+            };
 
             A.GradientStopList gradientStopList1 = new A.GradientStopList();
 
-            A.GradientStop gradientStop1 = new A.GradientStop() { Position = 0 };
+            A.GradientStop gradientStop1 = new A.GradientStop
+            {
+                Position = 0
+            };
 
-            A.SchemeColor schemeColor2 = new A.SchemeColor() { Val = A.SchemeColorValues.PhColor };
-            A.Tint tint1 = new A.Tint() { Val = 50000 };
-            A.SaturationModulation saturationModulation1 = new A.SaturationModulation() { Val = 300000 };
+            A.SchemeColor schemeColor2 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.PhColor
+            };
+            A.Tint tint1 = new A.Tint
+            {
+                Val = 50000
+            };
+            A.SaturationModulation saturationModulation1 = new A.SaturationModulation
+            {
+                Val = 300000
+            };
 
             schemeColor2.Append(tint1);
             schemeColor2.Append(saturationModulation1);
 
             gradientStop1.Append(schemeColor2);
 
-            A.GradientStop gradientStop2 = new A.GradientStop() { Position = 35000 };
+            A.GradientStop gradientStop2 = new A.GradientStop
+            {
+                Position = 35000
+            };
 
-            A.SchemeColor schemeColor3 = new A.SchemeColor() { Val = A.SchemeColorValues.PhColor };
-            A.Tint tint2 = new A.Tint() { Val = 37000 };
-            A.SaturationModulation saturationModulation2 = new A.SaturationModulation() { Val = 300000 };
+            A.SchemeColor schemeColor3 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.PhColor
+            };
+            A.Tint tint2 = new A.Tint
+            {
+                Val = 37000
+            };
+            A.SaturationModulation saturationModulation2 = new A.SaturationModulation
+            {
+                Val = 300000
+            };
 
             schemeColor3.Append(tint2);
             schemeColor3.Append(saturationModulation2);
 
             gradientStop2.Append(schemeColor3);
 
-            A.GradientStop gradientStop3 = new A.GradientStop() { Position = 100000 };
+            A.GradientStop gradientStop3 = new A.GradientStop
+            {
+                Position = 100000
+            };
 
-            A.SchemeColor schemeColor4 = new A.SchemeColor() { Val = A.SchemeColorValues.PhColor };
-            A.Tint tint3 = new A.Tint() { Val = 15000 };
-            A.SaturationModulation saturationModulation3 = new A.SaturationModulation() { Val = 350000 };
+            A.SchemeColor schemeColor4 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.PhColor
+            };
+            A.Tint tint3 = new A.Tint
+            {
+                Val = 15000
+            };
+            A.SaturationModulation saturationModulation3 = new A.SaturationModulation
+            {
+                Val = 350000
+            };
 
             schemeColor4.Append(tint3);
             schemeColor4.Append(saturationModulation3);
@@ -487,42 +882,85 @@ namespace OfficeOpenXml.Tests
             gradientStopList1.Append(gradientStop1);
             gradientStopList1.Append(gradientStop2);
             gradientStopList1.Append(gradientStop3);
-            A.LinearGradientFill linearGradientFill1 = new A.LinearGradientFill() { Angle = 16200000, Scaled = true };
+            A.LinearGradientFill linearGradientFill1 = new A.LinearGradientFill
+            {
+                Angle = 16200000,
+                Scaled = true
+            };
 
             gradientFill1.Append(gradientStopList1);
             gradientFill1.Append(linearGradientFill1);
 
-            A.GradientFill gradientFill2 = new A.GradientFill() { RotateWithShape = true };
+            A.GradientFill gradientFill2 = new A.GradientFill
+            {
+                RotateWithShape = true
+            };
 
             A.GradientStopList gradientStopList2 = new A.GradientStopList();
 
-            A.GradientStop gradientStop4 = new A.GradientStop() { Position = 0 };
+            A.GradientStop gradientStop4 = new A.GradientStop
+            {
+                Position = 0
+            };
 
-            A.SchemeColor schemeColor5 = new A.SchemeColor() { Val = A.SchemeColorValues.PhColor };
-            A.Shade shade1 = new A.Shade() { Val = 51000 };
-            A.SaturationModulation saturationModulation4 = new A.SaturationModulation() { Val = 130000 };
+            A.SchemeColor schemeColor5 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.PhColor
+            };
+            A.Shade shade1 = new A.Shade
+            {
+                Val = 51000
+            };
+            A.SaturationModulation saturationModulation4 = new A.SaturationModulation
+            {
+                Val = 130000
+            };
 
             schemeColor5.Append(shade1);
             schemeColor5.Append(saturationModulation4);
 
             gradientStop4.Append(schemeColor5);
 
-            A.GradientStop gradientStop5 = new A.GradientStop() { Position = 80000 };
+            A.GradientStop gradientStop5 = new A.GradientStop
+            {
+                Position = 80000
+            };
 
-            A.SchemeColor schemeColor6 = new A.SchemeColor() { Val = A.SchemeColorValues.PhColor };
-            A.Shade shade2 = new A.Shade() { Val = 93000 };
-            A.SaturationModulation saturationModulation5 = new A.SaturationModulation() { Val = 130000 };
+            A.SchemeColor schemeColor6 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.PhColor
+            };
+            A.Shade shade2 = new A.Shade
+            {
+                Val = 93000
+            };
+            A.SaturationModulation saturationModulation5 = new A.SaturationModulation
+            {
+                Val = 130000
+            };
 
             schemeColor6.Append(shade2);
             schemeColor6.Append(saturationModulation5);
 
             gradientStop5.Append(schemeColor6);
 
-            A.GradientStop gradientStop6 = new A.GradientStop() { Position = 100000 };
+            A.GradientStop gradientStop6 = new A.GradientStop
+            {
+                Position = 100000
+            };
 
-            A.SchemeColor schemeColor7 = new A.SchemeColor() { Val = A.SchemeColorValues.PhColor };
-            A.Shade shade3 = new A.Shade() { Val = 94000 };
-            A.SaturationModulation saturationModulation6 = new A.SaturationModulation() { Val = 135000 };
+            A.SchemeColor schemeColor7 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.PhColor
+            };
+            A.Shade shade3 = new A.Shade
+            {
+                Val = 94000
+            };
+            A.SaturationModulation saturationModulation6 = new A.SaturationModulation
+            {
+                Val = 135000
+            };
 
             schemeColor7.Append(shade3);
             schemeColor7.Append(saturationModulation6);
@@ -532,7 +970,11 @@ namespace OfficeOpenXml.Tests
             gradientStopList2.Append(gradientStop4);
             gradientStopList2.Append(gradientStop5);
             gradientStopList2.Append(gradientStop6);
-            A.LinearGradientFill linearGradientFill2 = new A.LinearGradientFill() { Angle = 16200000, Scaled = false };
+            A.LinearGradientFill linearGradientFill2 = new A.LinearGradientFill
+            {
+                Angle = 16200000,
+                Scaled = false
+            };
 
             gradientFill2.Append(gradientStopList2);
             gradientFill2.Append(linearGradientFill2);
@@ -543,41 +985,83 @@ namespace OfficeOpenXml.Tests
 
             A.LineStyleList lineStyleList1 = new A.LineStyleList();
 
-            A.Outline outline1 = new A.Outline() { Width = 9525, CapType = A.LineCapValues.Flat, CompoundLineType = A.CompoundLineValues.Single, Alignment = A.PenAlignmentValues.Center };
+            A.Outline outline1 = new A.Outline
+            {
+                Width = 9525,
+                CapType = A.LineCapValues.Flat,
+                CompoundLineType = A.CompoundLineValues.Single,
+                Alignment = A.PenAlignmentValues.Center
+            };
 
             A.SolidFill solidFill2 = new A.SolidFill();
 
-            A.SchemeColor schemeColor8 = new A.SchemeColor() { Val = A.SchemeColorValues.PhColor };
-            A.Shade shade4 = new A.Shade() { Val = 95000 };
-            A.SaturationModulation saturationModulation7 = new A.SaturationModulation() { Val = 105000 };
+            A.SchemeColor schemeColor8 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.PhColor
+            };
+            A.Shade shade4 = new A.Shade
+            {
+                Val = 95000
+            };
+            A.SaturationModulation saturationModulation7 = new A.SaturationModulation
+            {
+                Val = 105000
+            };
 
             schemeColor8.Append(shade4);
             schemeColor8.Append(saturationModulation7);
 
             solidFill2.Append(schemeColor8);
-            A.PresetDash presetDash1 = new A.PresetDash() { Val = A.PresetLineDashValues.Solid };
+            A.PresetDash presetDash1 = new A.PresetDash
+            {
+                Val = A.PresetLineDashValues.Solid
+            };
 
             outline1.Append(solidFill2);
             outline1.Append(presetDash1);
 
-            A.Outline outline2 = new A.Outline() { Width = 25400, CapType = A.LineCapValues.Flat, CompoundLineType = A.CompoundLineValues.Single, Alignment = A.PenAlignmentValues.Center };
+            A.Outline outline2 = new A.Outline
+            {
+                Width = 25400,
+                CapType = A.LineCapValues.Flat,
+                CompoundLineType = A.CompoundLineValues.Single,
+                Alignment = A.PenAlignmentValues.Center
+            };
 
             A.SolidFill solidFill3 = new A.SolidFill();
-            A.SchemeColor schemeColor9 = new A.SchemeColor() { Val = A.SchemeColorValues.PhColor };
+            A.SchemeColor schemeColor9 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.PhColor
+            };
 
             solidFill3.Append(schemeColor9);
-            A.PresetDash presetDash2 = new A.PresetDash() { Val = A.PresetLineDashValues.Solid };
+            A.PresetDash presetDash2 = new A.PresetDash
+            {
+                Val = A.PresetLineDashValues.Solid
+            };
 
             outline2.Append(solidFill3);
             outline2.Append(presetDash2);
 
-            A.Outline outline3 = new A.Outline() { Width = 38100, CapType = A.LineCapValues.Flat, CompoundLineType = A.CompoundLineValues.Single, Alignment = A.PenAlignmentValues.Center };
+            A.Outline outline3 = new A.Outline
+            {
+                Width = 38100,
+                CapType = A.LineCapValues.Flat,
+                CompoundLineType = A.CompoundLineValues.Single,
+                Alignment = A.PenAlignmentValues.Center
+            };
 
             A.SolidFill solidFill4 = new A.SolidFill();
-            A.SchemeColor schemeColor10 = new A.SchemeColor() { Val = A.SchemeColorValues.PhColor };
+            A.SchemeColor schemeColor10 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.PhColor
+            };
 
             solidFill4.Append(schemeColor10);
-            A.PresetDash presetDash3 = new A.PresetDash() { Val = A.PresetLineDashValues.Solid };
+            A.PresetDash presetDash3 = new A.PresetDash
+            {
+                Val = A.PresetLineDashValues.Solid
+            };
 
             outline3.Append(solidFill4);
             outline3.Append(presetDash3);
@@ -592,10 +1076,22 @@ namespace OfficeOpenXml.Tests
 
             A.EffectList effectList1 = new A.EffectList();
 
-            A.OuterShadow outerShadow1 = new A.OuterShadow() { BlurRadius = 40000L, Distance = 20000L, Direction = 5400000, RotateWithShape = false };
+            A.OuterShadow outerShadow1 = new A.OuterShadow
+            {
+                BlurRadius = 40000L,
+                Distance = 20000L,
+                Direction = 5400000,
+                RotateWithShape = false
+            };
 
-            A.RgbColorModelHex rgbColorModelHex11 = new A.RgbColorModelHex() { Val = "000000" };
-            A.Alpha alpha1 = new A.Alpha() { Val = 38000 };
+            A.RgbColorModelHex rgbColorModelHex11 = new A.RgbColorModelHex
+            {
+                Val = "000000"
+            };
+            A.Alpha alpha1 = new A.Alpha
+            {
+                Val = 38000
+            };
 
             rgbColorModelHex11.Append(alpha1);
 
@@ -609,10 +1105,22 @@ namespace OfficeOpenXml.Tests
 
             A.EffectList effectList2 = new A.EffectList();
 
-            A.OuterShadow outerShadow2 = new A.OuterShadow() { BlurRadius = 40000L, Distance = 23000L, Direction = 5400000, RotateWithShape = false };
+            A.OuterShadow outerShadow2 = new A.OuterShadow
+            {
+                BlurRadius = 40000L,
+                Distance = 23000L,
+                Direction = 5400000,
+                RotateWithShape = false
+            };
 
-            A.RgbColorModelHex rgbColorModelHex12 = new A.RgbColorModelHex() { Val = "000000" };
-            A.Alpha alpha2 = new A.Alpha() { Val = 35000 };
+            A.RgbColorModelHex rgbColorModelHex12 = new A.RgbColorModelHex
+            {
+                Val = "000000"
+            };
+            A.Alpha alpha2 = new A.Alpha
+            {
+                Val = 35000
+            };
 
             rgbColorModelHex12.Append(alpha2);
 
@@ -626,10 +1134,22 @@ namespace OfficeOpenXml.Tests
 
             A.EffectList effectList3 = new A.EffectList();
 
-            A.OuterShadow outerShadow3 = new A.OuterShadow() { BlurRadius = 40000L, Distance = 23000L, Direction = 5400000, RotateWithShape = false };
+            A.OuterShadow outerShadow3 = new A.OuterShadow
+            {
+                BlurRadius = 40000L,
+                Distance = 23000L,
+                Direction = 5400000,
+                RotateWithShape = false
+            };
 
-            A.RgbColorModelHex rgbColorModelHex13 = new A.RgbColorModelHex() { Val = "000000" };
-            A.Alpha alpha3 = new A.Alpha() { Val = 35000 };
+            A.RgbColorModelHex rgbColorModelHex13 = new A.RgbColorModelHex
+            {
+                Val = "000000"
+            };
+            A.Alpha alpha3 = new A.Alpha
+            {
+                Val = 35000
+            };
 
             rgbColorModelHex13.Append(alpha3);
 
@@ -639,13 +1159,30 @@ namespace OfficeOpenXml.Tests
 
             A.Scene3DType scene3DType1 = new A.Scene3DType();
 
-            A.Camera camera1 = new A.Camera() { Preset = A.PresetCameraValues.OrthographicFront };
-            A.Rotation rotation1 = new A.Rotation() { Latitude = 0, Longitude = 0, Revolution = 0 };
+            A.Camera camera1 = new A.Camera
+            {
+                Preset = A.PresetCameraValues.OrthographicFront
+            };
+            A.Rotation rotation1 = new A.Rotation
+            {
+                Latitude = 0,
+                Longitude = 0,
+                Revolution = 0
+            };
 
             camera1.Append(rotation1);
 
-            A.LightRig lightRig1 = new A.LightRig() { Rig = A.LightRigValues.ThreePoints, Direction = A.LightRigDirectionValues.Top };
-            A.Rotation rotation2 = new A.Rotation() { Latitude = 0, Longitude = 0, Revolution = 1200000 };
+            A.LightRig lightRig1 = new A.LightRig
+            {
+                Rig = A.LightRigValues.ThreePoints,
+                Direction = A.LightRigDirectionValues.Top
+            };
+            A.Rotation rotation2 = new A.Rotation
+            {
+                Latitude = 0,
+                Longitude = 0,
+                Revolution = 1200000
+            };
 
             lightRig1.Append(rotation2);
 
@@ -653,7 +1190,11 @@ namespace OfficeOpenXml.Tests
             scene3DType1.Append(lightRig1);
 
             A.Shape3DType shape3DType1 = new A.Shape3DType();
-            A.BevelTop bevelTop1 = new A.BevelTop() { Width = 63500L, Height = 25400L };
+            A.BevelTop bevelTop1 = new A.BevelTop
+            {
+                Width = 63500L,
+                Height = 25400L
+            };
 
             shape3DType1.Append(bevelTop1);
 
@@ -668,31 +1209,64 @@ namespace OfficeOpenXml.Tests
             A.BackgroundFillStyleList backgroundFillStyleList1 = new A.BackgroundFillStyleList();
 
             A.SolidFill solidFill5 = new A.SolidFill();
-            A.SchemeColor schemeColor11 = new A.SchemeColor() { Val = A.SchemeColorValues.PhColor };
+            A.SchemeColor schemeColor11 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.PhColor
+            };
 
             solidFill5.Append(schemeColor11);
 
-            A.GradientFill gradientFill3 = new A.GradientFill() { RotateWithShape = true };
+            A.GradientFill gradientFill3 = new A.GradientFill
+            {
+                RotateWithShape = true
+            };
 
             A.GradientStopList gradientStopList3 = new A.GradientStopList();
 
-            A.GradientStop gradientStop7 = new A.GradientStop() { Position = 0 };
+            A.GradientStop gradientStop7 = new A.GradientStop
+            {
+                Position = 0
+            };
 
-            A.SchemeColor schemeColor12 = new A.SchemeColor() { Val = A.SchemeColorValues.PhColor };
-            A.Tint tint4 = new A.Tint() { Val = 40000 };
-            A.SaturationModulation saturationModulation8 = new A.SaturationModulation() { Val = 350000 };
+            A.SchemeColor schemeColor12 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.PhColor
+            };
+            A.Tint tint4 = new A.Tint
+            {
+                Val = 40000
+            };
+            A.SaturationModulation saturationModulation8 = new A.SaturationModulation
+            {
+                Val = 350000
+            };
 
             schemeColor12.Append(tint4);
             schemeColor12.Append(saturationModulation8);
 
             gradientStop7.Append(schemeColor12);
 
-            A.GradientStop gradientStop8 = new A.GradientStop() { Position = 40000 };
+            A.GradientStop gradientStop8 = new A.GradientStop
+            {
+                Position = 40000
+            };
 
-            A.SchemeColor schemeColor13 = new A.SchemeColor() { Val = A.SchemeColorValues.PhColor };
-            A.Tint tint5 = new A.Tint() { Val = 45000 };
-            A.Shade shade5 = new A.Shade() { Val = 99000 };
-            A.SaturationModulation saturationModulation9 = new A.SaturationModulation() { Val = 350000 };
+            A.SchemeColor schemeColor13 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.PhColor
+            };
+            A.Tint tint5 = new A.Tint
+            {
+                Val = 45000
+            };
+            A.Shade shade5 = new A.Shade
+            {
+                Val = 99000
+            };
+            A.SaturationModulation saturationModulation9 = new A.SaturationModulation
+            {
+                Val = 350000
+            };
 
             schemeColor13.Append(tint5);
             schemeColor13.Append(shade5);
@@ -700,11 +1274,23 @@ namespace OfficeOpenXml.Tests
 
             gradientStop8.Append(schemeColor13);
 
-            A.GradientStop gradientStop9 = new A.GradientStop() { Position = 100000 };
+            A.GradientStop gradientStop9 = new A.GradientStop
+            {
+                Position = 100000
+            };
 
-            A.SchemeColor schemeColor14 = new A.SchemeColor() { Val = A.SchemeColorValues.PhColor };
-            A.Shade shade6 = new A.Shade() { Val = 20000 };
-            A.SaturationModulation saturationModulation10 = new A.SaturationModulation() { Val = 255000 };
+            A.SchemeColor schemeColor14 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.PhColor
+            };
+            A.Shade shade6 = new A.Shade
+            {
+                Val = 20000
+            };
+            A.SaturationModulation saturationModulation10 = new A.SaturationModulation
+            {
+                Val = 255000
+            };
 
             schemeColor14.Append(shade6);
             schemeColor14.Append(saturationModulation10);
@@ -715,34 +1301,70 @@ namespace OfficeOpenXml.Tests
             gradientStopList3.Append(gradientStop8);
             gradientStopList3.Append(gradientStop9);
 
-            A.PathGradientFill pathGradientFill1 = new A.PathGradientFill() { Path = A.PathShadeValues.Circle };
-            A.FillToRectangle fillToRectangle1 = new A.FillToRectangle() { Left = 50000, Top = -80000, Right = 50000, Bottom = 180000 };
+            A.PathGradientFill pathGradientFill1 = new A.PathGradientFill
+            {
+                Path = A.PathShadeValues.Circle
+            };
+            A.FillToRectangle fillToRectangle1 = new A.FillToRectangle
+            {
+                Left = 50000,
+                Top = -80000,
+                Right = 50000,
+                Bottom = 180000
+            };
 
             pathGradientFill1.Append(fillToRectangle1);
 
             gradientFill3.Append(gradientStopList3);
             gradientFill3.Append(pathGradientFill1);
 
-            A.GradientFill gradientFill4 = new A.GradientFill() { RotateWithShape = true };
+            A.GradientFill gradientFill4 = new A.GradientFill
+            {
+                RotateWithShape = true
+            };
 
             A.GradientStopList gradientStopList4 = new A.GradientStopList();
 
-            A.GradientStop gradientStop10 = new A.GradientStop() { Position = 0 };
+            A.GradientStop gradientStop10 = new A.GradientStop
+            {
+                Position = 0
+            };
 
-            A.SchemeColor schemeColor15 = new A.SchemeColor() { Val = A.SchemeColorValues.PhColor };
-            A.Tint tint6 = new A.Tint() { Val = 80000 };
-            A.SaturationModulation saturationModulation11 = new A.SaturationModulation() { Val = 300000 };
+            A.SchemeColor schemeColor15 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.PhColor
+            };
+            A.Tint tint6 = new A.Tint
+            {
+                Val = 80000
+            };
+            A.SaturationModulation saturationModulation11 = new A.SaturationModulation
+            {
+                Val = 300000
+            };
 
             schemeColor15.Append(tint6);
             schemeColor15.Append(saturationModulation11);
 
             gradientStop10.Append(schemeColor15);
 
-            A.GradientStop gradientStop11 = new A.GradientStop() { Position = 100000 };
+            A.GradientStop gradientStop11 = new A.GradientStop
+            {
+                Position = 100000
+            };
 
-            A.SchemeColor schemeColor16 = new A.SchemeColor() { Val = A.SchemeColorValues.PhColor };
-            A.Shade shade7 = new A.Shade() { Val = 30000 };
-            A.SaturationModulation saturationModulation12 = new A.SaturationModulation() { Val = 200000 };
+            A.SchemeColor schemeColor16 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.PhColor
+            };
+            A.Shade shade7 = new A.Shade
+            {
+                Val = 30000
+            };
+            A.SaturationModulation saturationModulation12 = new A.SaturationModulation
+            {
+                Val = 200000
+            };
 
             schemeColor16.Append(shade7);
             schemeColor16.Append(saturationModulation12);
@@ -752,8 +1374,17 @@ namespace OfficeOpenXml.Tests
             gradientStopList4.Append(gradientStop10);
             gradientStopList4.Append(gradientStop11);
 
-            A.PathGradientFill pathGradientFill2 = new A.PathGradientFill() { Path = A.PathShadeValues.Circle };
-            A.FillToRectangle fillToRectangle2 = new A.FillToRectangle() { Left = 50000, Top = 50000, Right = 50000, Bottom = 50000 };
+            A.PathGradientFill pathGradientFill2 = new A.PathGradientFill
+            {
+                Path = A.PathShadeValues.Circle
+            };
+            A.FillToRectangle fillToRectangle2 = new A.FillToRectangle
+            {
+                Left = 50000,
+                Top = 50000,
+                Right = 50000,
+                Bottom = 50000
+            };
 
             pathGradientFill2.Append(fillToRectangle2);
 
@@ -785,27 +1416,62 @@ namespace OfficeOpenXml.Tests
         // Generates content of worksheetPart1.
         void GenerateWorksheetPart1Content(WorksheetPart worksheetPart1)
         {
-            Worksheet worksheet1 = new Worksheet() { MCAttributes = new MarkupCompatibilityAttributes() { Ignorable = "x14ac" } };
+            Worksheet worksheet1 = new Worksheet
+            {
+                MCAttributes = new MarkupCompatibilityAttributes
+                {
+                    Ignorable = "x14ac"
+                }
+            };
             worksheet1.AddNamespaceDeclaration("r", "http://schemas.openxmlformats.org/officeDocument/2006/relationships");
             worksheet1.AddNamespaceDeclaration("mc", "http://schemas.openxmlformats.org/markup-compatibility/2006");
             worksheet1.AddNamespaceDeclaration("x14ac", "http://schemas.microsoft.com/office/spreadsheetml/2009/9/ac");
-            SheetDimension sheetDimension1 = new SheetDimension() { Reference = "A1" };
+            SheetDimension sheetDimension1 = new SheetDimension
+            {
+                Reference = "A1"
+            };
 
             SheetViews sheetViews1 = new SheetViews();
 
-            SheetView sheetView1 = new SheetView() { WorkbookViewId = 0U };
-            Selection selection1 = new Selection() { ActiveCell = "O9", SequenceOfReferences = new ListValue<StringValue>() { InnerText = "O9" } };
+            SheetView sheetView1 = new SheetView
+            {
+                WorkbookViewId = 0U
+            };
+            Selection selection1 = new Selection
+            {
+                ActiveCell = "O9",
+                SequenceOfReferences = new ListValue<StringValue>
+                {
+                    InnerText = "O9"
+                }
+            };
 
             sheetView1.Append(selection1);
 
             sheetViews1.Append(sheetView1);
-            SheetFormatProperties sheetFormatProperties1 = new SheetFormatProperties() { DefaultRowHeight = 15D, DyDescent = 0.25D };
+            SheetFormatProperties sheetFormatProperties1 = new SheetFormatProperties
+            {
+                DefaultRowHeight = 15D,
+                DyDescent = 0.25D
+            };
 
             SheetData sheetData1 = new SheetData();
 
-            Row row1 = new Row() { RowIndex = 1U, Spans = new ListValue<StringValue>() { InnerText = "1:1" }, DyDescent = 0.25D };
+            Row row1 = new Row
+            {
+                RowIndex = 1U,
+                Spans = new ListValue<StringValue>
+                {
+                    InnerText = "1:1"
+                },
+                DyDescent = 0.25D
+            };
 
-            Cell cell1 = new Cell() { CellReference = "A1", DataType = CellValues.SharedString };
+            Cell cell1 = new Cell
+            {
+                CellReference = "A1",
+                DataType = CellValues.SharedString
+            };
             CellValue cellValue1 = new CellValue();
             cellValue1.Text = "2";
 
@@ -814,8 +1480,19 @@ namespace OfficeOpenXml.Tests
             row1.Append(cell1);
 
             sheetData1.Append(row1);
-            PageMargins pageMargins1 = new PageMargins() { Left = 0.7D, Right = 0.7D, Top = 0.75D, Bottom = 0.75D, Header = 0.3D, Footer = 0.3D };
-            S.Drawing drawing1 = new S.Drawing() { Id = "rId1" };
+            PageMargins pageMargins1 = new PageMargins
+            {
+                Left = 0.7D,
+                Right = 0.7D,
+                Top = 0.75D,
+                Bottom = 0.75D,
+                Header = 0.3D,
+                Footer = 0.3D
+            };
+            S.Drawing drawing1 = new S.Drawing
+            {
+                Id = "rId1"
+            };
 
             worksheet1.Append(sheetDimension1);
             worksheet1.Append(sheetViews1);
@@ -866,27 +1543,51 @@ namespace OfficeOpenXml.Tests
             toMarker1.Append(rowId2);
             toMarker1.Append(rowOffset2);
 
-            Xdr.GraphicFrame graphicFrame1 = new Xdr.GraphicFrame() { Macro = string.Empty };
+            Xdr.GraphicFrame graphicFrame1 = new Xdr.GraphicFrame
+            {
+                Macro = string.Empty
+            };
 
             Xdr.NonVisualGraphicFrameProperties nonVisualGraphicFrameProperties1 = new Xdr.NonVisualGraphicFrameProperties();
-            Xdr.NonVisualDrawingProperties nonVisualDrawingProperties1 = new Xdr.NonVisualDrawingProperties() { Id = 2U, Name = "Diagram 1" };
+            Xdr.NonVisualDrawingProperties nonVisualDrawingProperties1 = new Xdr.NonVisualDrawingProperties
+            {
+                Id = 2U,
+                Name = "Diagram 1"
+            };
             Xdr.NonVisualGraphicFrameDrawingProperties nonVisualGraphicFrameDrawingProperties1 = new Xdr.NonVisualGraphicFrameDrawingProperties();
 
             nonVisualGraphicFrameProperties1.Append(nonVisualDrawingProperties1);
             nonVisualGraphicFrameProperties1.Append(nonVisualGraphicFrameDrawingProperties1);
 
             Xdr.Transform transform1 = new Xdr.Transform();
-            A.Offset offset1 = new A.Offset() { X = 0L, Y = 0L };
-            A.Extents extents1 = new A.Extents() { Cx = 0L, Cy = 0L };
+            A.Offset offset1 = new A.Offset
+            {
+                X = 0L,
+                Y = 0L
+            };
+            A.Extents extents1 = new A.Extents
+            {
+                Cx = 0L,
+                Cy = 0L
+            };
 
             transform1.Append(offset1);
             transform1.Append(extents1);
 
             A.Graphic graphic1 = new A.Graphic();
 
-            A.GraphicData graphicData1 = new A.GraphicData() { Uri = "http://schemas.openxmlformats.org/drawingml/2006/diagram" };
+            A.GraphicData graphicData1 = new A.GraphicData
+            {
+                Uri = "http://schemas.openxmlformats.org/drawingml/2006/diagram"
+            };
 
-            Dgm.RelationshipIds relationshipIds1 = new Dgm.RelationshipIds() { DataPart = "rId1", LayoutPart = "rId2", StylePart = "rId3", ColorPart = "rId4" };
+            Dgm.RelationshipIds relationshipIds1 = new Dgm.RelationshipIds
+            {
+                DataPart = "rId1",
+                LayoutPart = "rId2",
+                StylePart = "rId3",
+                ColorPart = "rId4"
+            };
             relationshipIds1.AddNamespaceDeclaration("dgm", "http://schemas.openxmlformats.org/drawingml/2006/diagram");
             relationshipIds1.AddNamespaceDeclaration("r", "http://schemas.openxmlformats.org/officeDocument/2006/relationships");
 
@@ -936,10 +1637,18 @@ namespace OfficeOpenXml.Tests
             toMarker2.Append(rowId4);
             toMarker2.Append(rowOffset4);
 
-            Xdr.Shape shape1 = new Xdr.Shape() { Macro = string.Empty, TextLink = string.Empty };
+            Xdr.Shape shape1 = new Xdr.Shape
+            {
+                Macro = string.Empty,
+                TextLink = string.Empty
+            };
 
             Xdr.NonVisualShapeProperties nonVisualShapeProperties1 = new Xdr.NonVisualShapeProperties();
-            Xdr.NonVisualDrawingProperties nonVisualDrawingProperties2 = new Xdr.NonVisualDrawingProperties() { Id = 3U, Name = "Rectangle 2" };
+            Xdr.NonVisualDrawingProperties nonVisualDrawingProperties2 = new Xdr.NonVisualDrawingProperties
+            {
+                Id = 3U,
+                Name = "Rectangle 2"
+            };
             Xdr.NonVisualShapeDrawingProperties nonVisualShapeDrawingProperties1 = new Xdr.NonVisualShapeDrawingProperties();
 
             nonVisualShapeProperties1.Append(nonVisualDrawingProperties2);
@@ -948,13 +1657,24 @@ namespace OfficeOpenXml.Tests
             Xdr.ShapeProperties shapeProperties1 = new Xdr.ShapeProperties();
 
             A.Transform2D transform2D1 = new A.Transform2D();
-            A.Offset offset2 = new A.Offset() { X = 2352675L, Y = 1123950L };
-            A.Extents extents2 = new A.Extents() { Cx = 1362075L, Cy = 1114425L };
+            A.Offset offset2 = new A.Offset
+            {
+                X = 2352675L,
+                Y = 1123950L
+            };
+            A.Extents extents2 = new A.Extents
+            {
+                Cx = 1362075L,
+                Cy = 1114425L
+            };
 
             transform2D1.Append(offset2);
             transform2D1.Append(extents2);
 
-            A.PresetGeometry presetGeometry1 = new A.PresetGeometry() { Preset = A.ShapeTypeValues.Rectangle };
+            A.PresetGeometry presetGeometry1 = new A.PresetGeometry
+            {
+                Preset = A.ShapeTypeValues.Rectangle
+            };
             A.AdjustValueList adjustValueList1 = new A.AdjustValueList();
 
             presetGeometry1.Append(adjustValueList1);
@@ -964,27 +1684,54 @@ namespace OfficeOpenXml.Tests
 
             Xdr.ShapeStyle shapeStyle1 = new Xdr.ShapeStyle();
 
-            A.LineReference lineReference1 = new A.LineReference() { Index = 2U };
+            A.LineReference lineReference1 = new A.LineReference
+            {
+                Index = 2U
+            };
 
-            A.SchemeColor schemeColor17 = new A.SchemeColor() { Val = A.SchemeColorValues.Accent1 };
-            A.Shade shade8 = new A.Shade() { Val = 50000 };
+            A.SchemeColor schemeColor17 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Accent1
+            };
+            A.Shade shade8 = new A.Shade
+            {
+                Val = 50000
+            };
 
             schemeColor17.Append(shade8);
 
             lineReference1.Append(schemeColor17);
 
-            A.FillReference fillReference1 = new A.FillReference() { Index = 1U };
-            A.SchemeColor schemeColor18 = new A.SchemeColor() { Val = A.SchemeColorValues.Accent1 };
+            A.FillReference fillReference1 = new A.FillReference
+            {
+                Index = 1U
+            };
+            A.SchemeColor schemeColor18 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Accent1
+            };
 
             fillReference1.Append(schemeColor18);
 
-            A.EffectReference effectReference1 = new A.EffectReference() { Index = 0U };
-            A.SchemeColor schemeColor19 = new A.SchemeColor() { Val = A.SchemeColorValues.Accent1 };
+            A.EffectReference effectReference1 = new A.EffectReference
+            {
+                Index = 0U
+            };
+            A.SchemeColor schemeColor19 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Accent1
+            };
 
             effectReference1.Append(schemeColor19);
 
-            A.FontReference fontReference1 = new A.FontReference() { Index = A.FontCollectionIndexValues.Minor };
-            A.SchemeColor schemeColor20 = new A.SchemeColor() { Val = A.SchemeColorValues.Light1 };
+            A.FontReference fontReference1 = new A.FontReference
+            {
+                Index = A.FontCollectionIndexValues.Minor
+            };
+            A.SchemeColor schemeColor20 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Light1
+            };
 
             fontReference1.Append(schemeColor20);
 
@@ -994,12 +1741,25 @@ namespace OfficeOpenXml.Tests
             shapeStyle1.Append(fontReference1);
 
             Xdr.TextBody textBody1 = new Xdr.TextBody();
-            A.BodyProperties bodyProperties1 = new A.BodyProperties() { VerticalOverflow = A.TextVerticalOverflowValues.Clip, HorizontalOverflow = A.TextHorizontalOverflowValues.Clip, RightToLeftColumns = false, Anchor = A.TextAnchoringTypeValues.Top };
+            A.BodyProperties bodyProperties1 = new A.BodyProperties
+            {
+                VerticalOverflow = A.TextVerticalOverflowValues.Clip,
+                HorizontalOverflow = A.TextHorizontalOverflowValues.Clip,
+                RightToLeftColumns = false,
+                Anchor = A.TextAnchoringTypeValues.Top
+            };
             A.ListStyle listStyle1 = new A.ListStyle();
 
             A.Paragraph paragraph1 = new A.Paragraph();
-            A.ParagraphProperties paragraphProperties1 = new A.ParagraphProperties() { Alignment = A.TextAlignmentTypeValues.Left };
-            A.EndParagraphRunProperties endParagraphRunProperties1 = new A.EndParagraphRunProperties() { Language = "en-US", FontSize = 1100 };
+            A.ParagraphProperties paragraphProperties1 = new A.ParagraphProperties
+            {
+                Alignment = A.TextAlignmentTypeValues.Left
+            };
+            A.EndParagraphRunProperties endParagraphRunProperties1 = new A.EndParagraphRunProperties
+            {
+                Language = "en-US",
+                FontSize = 1100
+            };
 
             paragraph1.Append(paragraphProperties1);
             paragraph1.Append(endParagraphRunProperties1);
@@ -1051,11 +1811,22 @@ namespace OfficeOpenXml.Tests
             toMarker3.Append(rowId6);
             toMarker3.Append(rowOffset6);
 
-            Xdr.Shape shape2 = new Xdr.Shape() { Macro = string.Empty, TextLink = string.Empty };
+            Xdr.Shape shape2 = new Xdr.Shape
+            {
+                Macro = string.Empty,
+                TextLink = string.Empty
+            };
 
             Xdr.NonVisualShapeProperties nonVisualShapeProperties2 = new Xdr.NonVisualShapeProperties();
-            Xdr.NonVisualDrawingProperties nonVisualDrawingProperties3 = new Xdr.NonVisualDrawingProperties() { Id = 4U, Name = "TextBox 3" };
-            Xdr.NonVisualShapeDrawingProperties nonVisualShapeDrawingProperties2 = new Xdr.NonVisualShapeDrawingProperties() { TextBox = true };
+            Xdr.NonVisualDrawingProperties nonVisualDrawingProperties3 = new Xdr.NonVisualDrawingProperties
+            {
+                Id = 4U,
+                Name = "TextBox 3"
+            };
+            Xdr.NonVisualShapeDrawingProperties nonVisualShapeDrawingProperties2 = new Xdr.NonVisualShapeDrawingProperties
+            {
+                TextBox = true
+            };
 
             nonVisualShapeProperties2.Append(nonVisualDrawingProperties3);
             nonVisualShapeProperties2.Append(nonVisualShapeDrawingProperties2);
@@ -1063,28 +1834,52 @@ namespace OfficeOpenXml.Tests
             Xdr.ShapeProperties shapeProperties2 = new Xdr.ShapeProperties();
 
             A.Transform2D transform2D2 = new A.Transform2D();
-            A.Offset offset3 = new A.Offset() { X = 4552950L, Y = 390525L };
-            A.Extents extents3 = new A.Extents() { Cx = 2924175L, Cy = 1666875L };
+            A.Offset offset3 = new A.Offset
+            {
+                X = 4552950L,
+                Y = 390525L
+            };
+            A.Extents extents3 = new A.Extents
+            {
+                Cx = 2924175L,
+                Cy = 1666875L
+            };
 
             transform2D2.Append(offset3);
             transform2D2.Append(extents3);
 
-            A.PresetGeometry presetGeometry2 = new A.PresetGeometry() { Preset = A.ShapeTypeValues.Rectangle };
+            A.PresetGeometry presetGeometry2 = new A.PresetGeometry
+            {
+                Preset = A.ShapeTypeValues.Rectangle
+            };
             A.AdjustValueList adjustValueList2 = new A.AdjustValueList();
 
             presetGeometry2.Append(adjustValueList2);
 
             A.SolidFill solidFill6 = new A.SolidFill();
-            A.SchemeColor schemeColor21 = new A.SchemeColor() { Val = A.SchemeColorValues.Light1 };
+            A.SchemeColor schemeColor21 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Light1
+            };
 
             solidFill6.Append(schemeColor21);
 
-            A.Outline outline4 = new A.Outline() { Width = 9525, CompoundLineType = A.CompoundLineValues.Single };
+            A.Outline outline4 = new A.Outline
+            {
+                Width = 9525,
+                CompoundLineType = A.CompoundLineValues.Single
+            };
 
             A.SolidFill solidFill7 = new A.SolidFill();
 
-            A.SchemeColor schemeColor22 = new A.SchemeColor() { Val = A.SchemeColorValues.Light1 };
-            A.Shade shade9 = new A.Shade() { Val = 50000 };
+            A.SchemeColor schemeColor22 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Light1
+            };
+            A.Shade shade9 = new A.Shade
+            {
+                Val = 50000
+            };
 
             schemeColor22.Append(shade9);
 
@@ -1099,23 +1894,53 @@ namespace OfficeOpenXml.Tests
 
             Xdr.ShapeStyle shapeStyle2 = new Xdr.ShapeStyle();
 
-            A.LineReference lineReference2 = new A.LineReference() { Index = 0U };
-            A.RgbColorModelPercentage rgbColorModelPercentage1 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.LineReference lineReference2 = new A.LineReference
+            {
+                Index = 0U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage1 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             lineReference2.Append(rgbColorModelPercentage1);
 
-            A.FillReference fillReference2 = new A.FillReference() { Index = 0U };
-            A.RgbColorModelPercentage rgbColorModelPercentage2 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.FillReference fillReference2 = new A.FillReference
+            {
+                Index = 0U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage2 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             fillReference2.Append(rgbColorModelPercentage2);
 
-            A.EffectReference effectReference2 = new A.EffectReference() { Index = 0U };
-            A.RgbColorModelPercentage rgbColorModelPercentage3 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.EffectReference effectReference2 = new A.EffectReference
+            {
+                Index = 0U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage3 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             effectReference2.Append(rgbColorModelPercentage3);
 
-            A.FontReference fontReference2 = new A.FontReference() { Index = A.FontCollectionIndexValues.Minor };
-            A.SchemeColor schemeColor23 = new A.SchemeColor() { Val = A.SchemeColorValues.Dark1 };
+            A.FontReference fontReference2 = new A.FontReference
+            {
+                Index = A.FontCollectionIndexValues.Minor
+            };
+            A.SchemeColor schemeColor23 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Dark1
+            };
 
             fontReference2.Append(schemeColor23);
 
@@ -1125,13 +1950,24 @@ namespace OfficeOpenXml.Tests
             shapeStyle2.Append(fontReference2);
 
             Xdr.TextBody textBody2 = new Xdr.TextBody();
-            A.BodyProperties bodyProperties2 = new A.BodyProperties() { VerticalOverflow = A.TextVerticalOverflowValues.Clip, HorizontalOverflow = A.TextHorizontalOverflowValues.Clip, Wrap = A.TextWrappingValues.Square, RightToLeftColumns = false, Anchor = A.TextAnchoringTypeValues.Top };
+            A.BodyProperties bodyProperties2 = new A.BodyProperties
+            {
+                VerticalOverflow = A.TextVerticalOverflowValues.Clip,
+                HorizontalOverflow = A.TextHorizontalOverflowValues.Clip,
+                Wrap = A.TextWrappingValues.Square,
+                RightToLeftColumns = false,
+                Anchor = A.TextAnchoringTypeValues.Top
+            };
             A.ListStyle listStyle2 = new A.ListStyle();
 
             A.Paragraph paragraph2 = new A.Paragraph();
 
             A.Run run1 = new A.Run();
-            A.RunProperties runProperties1 = new A.RunProperties() { Language = "en-US", FontSize = 1100 };
+            A.RunProperties runProperties1 = new A.RunProperties
+            {
+                Language = "en-US",
+                FontSize = 1100
+            };
             A.Text text1 = new A.Text();
             text1.Text = "Text box";
 
@@ -1155,7 +1991,10 @@ namespace OfficeOpenXml.Tests
             twoCellAnchor3.Append(shape2);
             twoCellAnchor3.Append(clientData3);
 
-            Xdr.TwoCellAnchor twoCellAnchor4 = new Xdr.TwoCellAnchor() { EditAs = Xdr.EditAsValues.OneCell };
+            Xdr.TwoCellAnchor twoCellAnchor4 = new Xdr.TwoCellAnchor
+            {
+                EditAs = Xdr.EditAsValues.OneCell
+            };
 
             Xdr.FromMarker fromMarker4 = new Xdr.FromMarker();
             Xdr.ColumnId columnId7 = new Xdr.ColumnId();
@@ -1190,10 +2029,18 @@ namespace OfficeOpenXml.Tests
             Xdr.Picture picture1 = new Xdr.Picture();
 
             Xdr.NonVisualPictureProperties nonVisualPictureProperties1 = new Xdr.NonVisualPictureProperties();
-            Xdr.NonVisualDrawingProperties nonVisualDrawingProperties4 = new Xdr.NonVisualDrawingProperties() { Id = 7U, Name = "Picture 6", Description = "Screen Clipping" };
+            Xdr.NonVisualDrawingProperties nonVisualDrawingProperties4 = new Xdr.NonVisualDrawingProperties
+            {
+                Id = 7U,
+                Name = "Picture 6",
+                Description = "Screen Clipping"
+            };
 
             Xdr.NonVisualPictureDrawingProperties nonVisualPictureDrawingProperties1 = new Xdr.NonVisualPictureDrawingProperties();
-            A.PictureLocks pictureLocks1 = new A.PictureLocks() { NoChangeAspect = true };
+            A.PictureLocks pictureLocks1 = new A.PictureLocks
+            {
+                NoChangeAspect = true
+            };
 
             nonVisualPictureDrawingProperties1.Append(pictureLocks1);
 
@@ -1202,15 +2049,30 @@ namespace OfficeOpenXml.Tests
 
             Xdr.BlipFill blipFill1 = new Xdr.BlipFill();
 
-            A.Blip blip1 = new A.Blip() { Embed = "rId6" };
+            A.Blip blip1 = new A.Blip
+            {
+                Embed = "rId6"
+            };
             blip1.AddNamespaceDeclaration("r", "http://schemas.openxmlformats.org/officeDocument/2006/relationships");
 
             A.Duotone duotone1 = new A.Duotone();
-            A.PresetColor presetColor1 = new A.PresetColor() { Val = A.PresetColorValues.Black };
+            A.PresetColor presetColor1 = new A.PresetColor
+            {
+                Val = A.PresetColorValues.Black
+            };
 
-            A.SchemeColor schemeColor24 = new A.SchemeColor() { Val = A.SchemeColorValues.Accent2 };
-            A.Tint tint7 = new A.Tint() { Val = 45000 };
-            A.SaturationModulation saturationModulation13 = new A.SaturationModulation() { Val = 400000 };
+            A.SchemeColor schemeColor24 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Accent2
+            };
+            A.Tint tint7 = new A.Tint
+            {
+                Val = 45000
+            };
+            A.SaturationModulation saturationModulation13 = new A.SaturationModulation
+            {
+                Val = 400000
+            };
 
             schemeColor24.Append(tint7);
             schemeColor24.Append(saturationModulation13);
@@ -1220,15 +2082,27 @@ namespace OfficeOpenXml.Tests
 
             A.BlipExtensionList blipExtensionList1 = new A.BlipExtensionList();
 
-            A.BlipExtension blipExtension1 = new A.BlipExtension() { Uri = "{BEBA8EAE-BF5A-486C-A8C5-ECC9F3942E4B}" };
+            A.BlipExtension blipExtension1 = new A.BlipExtension
+            {
+                Uri = "{BEBA8EAE-BF5A-486C-A8C5-ECC9F3942E4B}"
+            };
 
             A14.ImageProperties imageProperties1 = new A14.ImageProperties();
             imageProperties1.AddNamespaceDeclaration("a14", "http://schemas.microsoft.com/office/drawing/2010/main");
 
-            A14.ImageLayer imageLayer1 = new A14.ImageLayer() { Embed = "rId7" };
+            A14.ImageLayer imageLayer1 = new A14.ImageLayer
+            {
+                Embed = "rId7"
+            };
 
             A14.ImageEffect imageEffect1 = new A14.ImageEffect();
-            A14.BackgroundRemoval backgroundRemoval1 = new A14.BackgroundRemoval() { MarqueeTop = 10000, MarqueeBottom = 90000, MarqueeLeft = 10000, MarqueeRight = 90000 };
+            A14.BackgroundRemoval backgroundRemoval1 = new A14.BackgroundRemoval
+            {
+                MarqueeTop = 10000,
+                MarqueeBottom = 90000,
+                MarqueeLeft = 10000,
+                MarqueeRight = 90000
+            };
 
             imageEffect1.Append(backgroundRemoval1);
 
@@ -1244,9 +2118,15 @@ namespace OfficeOpenXml.Tests
 
             blipExtension1.Append(imageProperties1);
 
-            A.BlipExtension blipExtension2 = new A.BlipExtension() { Uri = "{28A0092B-C50C-407E-A947-70E740481C1C}" };
+            A.BlipExtension blipExtension2 = new A.BlipExtension
+            {
+                Uri = "{28A0092B-C50C-407E-A947-70E740481C1C}"
+            };
 
-            A14.UseLocalDpi useLocalDpi1 = new A14.UseLocalDpi() { Val = false };
+            A14.UseLocalDpi useLocalDpi1 = new A14.UseLocalDpi
+            {
+                Val = false
+            };
             useLocalDpi1.AddNamespaceDeclaration("a14", "http://schemas.microsoft.com/office/drawing/2010/main");
 
             blipExtension2.Append(useLocalDpi1);
@@ -1268,13 +2148,24 @@ namespace OfficeOpenXml.Tests
             Xdr.ShapeProperties shapeProperties3 = new Xdr.ShapeProperties();
 
             A.Transform2D transform2D3 = new A.Transform2D();
-            A.Offset offset4 = new A.Offset() { X = 12144375L, Y = 666750L };
-            A.Extents extents4 = new A.Extents() { Cx = 2505425L, Cy = 5134692L };
+            A.Offset offset4 = new A.Offset
+            {
+                X = 12144375L,
+                Y = 666750L
+            };
+            A.Extents extents4 = new A.Extents
+            {
+                Cx = 2505425L,
+                Cy = 5134692L
+            };
 
             transform2D3.Append(offset4);
             transform2D3.Append(extents4);
 
-            A.PresetGeometry presetGeometry3 = new A.PresetGeometry() { Preset = A.ShapeTypeValues.Rectangle };
+            A.PresetGeometry presetGeometry3 = new A.PresetGeometry
+            {
+                Preset = A.ShapeTypeValues.Rectangle
+            };
             A.AdjustValueList adjustValueList3 = new A.AdjustValueList();
 
             presetGeometry3.Append(adjustValueList3);
@@ -1303,29 +2194,59 @@ namespace OfficeOpenXml.Tests
         // Generates content of diagramStylePart1.
         void GenerateDiagramStylePart1Content(DiagramStylePart diagramStylePart1)
         {
-            Dgm.StyleDefinition styleDefinition1 = new Dgm.StyleDefinition() { UniqueId = "urn:microsoft.com/office/officeart/2005/8/quickstyle/simple1" };
+            Dgm.StyleDefinition styleDefinition1 = new Dgm.StyleDefinition
+            {
+                UniqueId = "urn:microsoft.com/office/officeart/2005/8/quickstyle/simple1"
+            };
             styleDefinition1.AddNamespaceDeclaration("dgm", "http://schemas.openxmlformats.org/drawingml/2006/diagram");
             styleDefinition1.AddNamespaceDeclaration("a", "http://schemas.openxmlformats.org/drawingml/2006/main");
-            Dgm.StyleDefinitionTitle styleDefinitionTitle1 = new Dgm.StyleDefinitionTitle() { Val = string.Empty };
-            Dgm.StyleLabelDescription styleLabelDescription1 = new Dgm.StyleLabelDescription() { Val = string.Empty };
+            Dgm.StyleDefinitionTitle styleDefinitionTitle1 = new Dgm.StyleDefinitionTitle
+            {
+                Val = string.Empty
+            };
+            Dgm.StyleLabelDescription styleLabelDescription1 = new Dgm.StyleLabelDescription
+            {
+                Val = string.Empty
+            };
 
             Dgm.StyleDisplayCategories styleDisplayCategories1 = new Dgm.StyleDisplayCategories();
-            Dgm.StyleDisplayCategory styleDisplayCategory1 = new Dgm.StyleDisplayCategory() { Type = "simple", Priority = 10100U };
+            Dgm.StyleDisplayCategory styleDisplayCategory1 = new Dgm.StyleDisplayCategory
+            {
+                Type = "simple",
+                Priority = 10100U
+            };
 
             styleDisplayCategories1.Append(styleDisplayCategory1);
 
             Dgm.Scene3D scene3D1 = new Dgm.Scene3D();
-            A.Camera camera2 = new A.Camera() { Preset = A.PresetCameraValues.OrthographicFront };
-            A.LightRig lightRig2 = new A.LightRig() { Rig = A.LightRigValues.ThreePoints, Direction = A.LightRigDirectionValues.Top };
+            A.Camera camera2 = new A.Camera
+            {
+                Preset = A.PresetCameraValues.OrthographicFront
+            };
+            A.LightRig lightRig2 = new A.LightRig
+            {
+                Rig = A.LightRigValues.ThreePoints,
+                Direction = A.LightRigDirectionValues.Top
+            };
 
             scene3D1.Append(camera2);
             scene3D1.Append(lightRig2);
 
-            Dgm.StyleLabel styleLabel1 = new Dgm.StyleLabel() { Name = "node0" };
+            Dgm.StyleLabel styleLabel1 = new Dgm.StyleLabel
+            {
+                Name = "node0"
+            };
 
             Dgm.Scene3D scene3D2 = new Dgm.Scene3D();
-            A.Camera camera3 = new A.Camera() { Preset = A.PresetCameraValues.OrthographicFront };
-            A.LightRig lightRig3 = new A.LightRig() { Rig = A.LightRigValues.ThreePoints, Direction = A.LightRigDirectionValues.Top };
+            A.Camera camera3 = new A.Camera
+            {
+                Preset = A.PresetCameraValues.OrthographicFront
+            };
+            A.LightRig lightRig3 = new A.LightRig
+            {
+                Rig = A.LightRigValues.ThreePoints,
+                Direction = A.LightRigDirectionValues.Top
+            };
 
             scene3D2.Append(camera3);
             scene3D2.Append(lightRig3);
@@ -1334,23 +2255,53 @@ namespace OfficeOpenXml.Tests
 
             Dgm.Style style1 = new Dgm.Style();
 
-            A.LineReference lineReference3 = new A.LineReference() { Index = 2U };
-            A.RgbColorModelPercentage rgbColorModelPercentage4 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.LineReference lineReference3 = new A.LineReference
+            {
+                Index = 2U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage4 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             lineReference3.Append(rgbColorModelPercentage4);
 
-            A.FillReference fillReference3 = new A.FillReference() { Index = 1U };
-            A.RgbColorModelPercentage rgbColorModelPercentage5 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.FillReference fillReference3 = new A.FillReference
+            {
+                Index = 1U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage5 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             fillReference3.Append(rgbColorModelPercentage5);
 
-            A.EffectReference effectReference3 = new A.EffectReference() { Index = 0U };
-            A.RgbColorModelPercentage rgbColorModelPercentage6 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.EffectReference effectReference3 = new A.EffectReference
+            {
+                Index = 0U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage6 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             effectReference3.Append(rgbColorModelPercentage6);
 
-            A.FontReference fontReference3 = new A.FontReference() { Index = A.FontCollectionIndexValues.Minor };
-            A.SchemeColor schemeColor25 = new A.SchemeColor() { Val = A.SchemeColorValues.Light1 };
+            A.FontReference fontReference3 = new A.FontReference
+            {
+                Index = A.FontCollectionIndexValues.Minor
+            };
+            A.SchemeColor schemeColor25 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Light1
+            };
 
             fontReference3.Append(schemeColor25);
 
@@ -1364,11 +2315,21 @@ namespace OfficeOpenXml.Tests
             styleLabel1.Append(textProperties1);
             styleLabel1.Append(style1);
 
-            Dgm.StyleLabel styleLabel2 = new Dgm.StyleLabel() { Name = "lnNode1" };
+            Dgm.StyleLabel styleLabel2 = new Dgm.StyleLabel
+            {
+                Name = "lnNode1"
+            };
 
             Dgm.Scene3D scene3D3 = new Dgm.Scene3D();
-            A.Camera camera4 = new A.Camera() { Preset = A.PresetCameraValues.OrthographicFront };
-            A.LightRig lightRig4 = new A.LightRig() { Rig = A.LightRigValues.ThreePoints, Direction = A.LightRigDirectionValues.Top };
+            A.Camera camera4 = new A.Camera
+            {
+                Preset = A.PresetCameraValues.OrthographicFront
+            };
+            A.LightRig lightRig4 = new A.LightRig
+            {
+                Rig = A.LightRigValues.ThreePoints,
+                Direction = A.LightRigDirectionValues.Top
+            };
 
             scene3D3.Append(camera4);
             scene3D3.Append(lightRig4);
@@ -1377,23 +2338,53 @@ namespace OfficeOpenXml.Tests
 
             Dgm.Style style2 = new Dgm.Style();
 
-            A.LineReference lineReference4 = new A.LineReference() { Index = 2U };
-            A.RgbColorModelPercentage rgbColorModelPercentage7 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.LineReference lineReference4 = new A.LineReference
+            {
+                Index = 2U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage7 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             lineReference4.Append(rgbColorModelPercentage7);
 
-            A.FillReference fillReference4 = new A.FillReference() { Index = 1U };
-            A.RgbColorModelPercentage rgbColorModelPercentage8 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.FillReference fillReference4 = new A.FillReference
+            {
+                Index = 1U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage8 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             fillReference4.Append(rgbColorModelPercentage8);
 
-            A.EffectReference effectReference4 = new A.EffectReference() { Index = 0U };
-            A.RgbColorModelPercentage rgbColorModelPercentage9 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.EffectReference effectReference4 = new A.EffectReference
+            {
+                Index = 0U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage9 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             effectReference4.Append(rgbColorModelPercentage9);
 
-            A.FontReference fontReference4 = new A.FontReference() { Index = A.FontCollectionIndexValues.Minor };
-            A.SchemeColor schemeColor26 = new A.SchemeColor() { Val = A.SchemeColorValues.Light1 };
+            A.FontReference fontReference4 = new A.FontReference
+            {
+                Index = A.FontCollectionIndexValues.Minor
+            };
+            A.SchemeColor schemeColor26 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Light1
+            };
 
             fontReference4.Append(schemeColor26);
 
@@ -1407,11 +2398,21 @@ namespace OfficeOpenXml.Tests
             styleLabel2.Append(textProperties2);
             styleLabel2.Append(style2);
 
-            Dgm.StyleLabel styleLabel3 = new Dgm.StyleLabel() { Name = "vennNode1" };
+            Dgm.StyleLabel styleLabel3 = new Dgm.StyleLabel
+            {
+                Name = "vennNode1"
+            };
 
             Dgm.Scene3D scene3D4 = new Dgm.Scene3D();
-            A.Camera camera5 = new A.Camera() { Preset = A.PresetCameraValues.OrthographicFront };
-            A.LightRig lightRig5 = new A.LightRig() { Rig = A.LightRigValues.ThreePoints, Direction = A.LightRigDirectionValues.Top };
+            A.Camera camera5 = new A.Camera
+            {
+                Preset = A.PresetCameraValues.OrthographicFront
+            };
+            A.LightRig lightRig5 = new A.LightRig
+            {
+                Rig = A.LightRigValues.ThreePoints,
+                Direction = A.LightRigDirectionValues.Top
+            };
 
             scene3D4.Append(camera5);
             scene3D4.Append(lightRig5);
@@ -1420,23 +2421,53 @@ namespace OfficeOpenXml.Tests
 
             Dgm.Style style3 = new Dgm.Style();
 
-            A.LineReference lineReference5 = new A.LineReference() { Index = 2U };
-            A.RgbColorModelPercentage rgbColorModelPercentage10 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.LineReference lineReference5 = new A.LineReference
+            {
+                Index = 2U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage10 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             lineReference5.Append(rgbColorModelPercentage10);
 
-            A.FillReference fillReference5 = new A.FillReference() { Index = 1U };
-            A.RgbColorModelPercentage rgbColorModelPercentage11 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.FillReference fillReference5 = new A.FillReference
+            {
+                Index = 1U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage11 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             fillReference5.Append(rgbColorModelPercentage11);
 
-            A.EffectReference effectReference5 = new A.EffectReference() { Index = 0U };
-            A.RgbColorModelPercentage rgbColorModelPercentage12 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.EffectReference effectReference5 = new A.EffectReference
+            {
+                Index = 0U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage12 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             effectReference5.Append(rgbColorModelPercentage12);
 
-            A.FontReference fontReference5 = new A.FontReference() { Index = A.FontCollectionIndexValues.Minor };
-            A.SchemeColor schemeColor27 = new A.SchemeColor() { Val = A.SchemeColorValues.Text1 };
+            A.FontReference fontReference5 = new A.FontReference
+            {
+                Index = A.FontCollectionIndexValues.Minor
+            };
+            A.SchemeColor schemeColor27 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Text1
+            };
 
             fontReference5.Append(schemeColor27);
 
@@ -1450,11 +2481,21 @@ namespace OfficeOpenXml.Tests
             styleLabel3.Append(textProperties3);
             styleLabel3.Append(style3);
 
-            Dgm.StyleLabel styleLabel4 = new Dgm.StyleLabel() { Name = "alignNode1" };
+            Dgm.StyleLabel styleLabel4 = new Dgm.StyleLabel
+            {
+                Name = "alignNode1"
+            };
 
             Dgm.Scene3D scene3D5 = new Dgm.Scene3D();
-            A.Camera camera6 = new A.Camera() { Preset = A.PresetCameraValues.OrthographicFront };
-            A.LightRig lightRig6 = new A.LightRig() { Rig = A.LightRigValues.ThreePoints, Direction = A.LightRigDirectionValues.Top };
+            A.Camera camera6 = new A.Camera
+            {
+                Preset = A.PresetCameraValues.OrthographicFront
+            };
+            A.LightRig lightRig6 = new A.LightRig
+            {
+                Rig = A.LightRigValues.ThreePoints,
+                Direction = A.LightRigDirectionValues.Top
+            };
 
             scene3D5.Append(camera6);
             scene3D5.Append(lightRig6);
@@ -1463,23 +2504,53 @@ namespace OfficeOpenXml.Tests
 
             Dgm.Style style4 = new Dgm.Style();
 
-            A.LineReference lineReference6 = new A.LineReference() { Index = 2U };
-            A.RgbColorModelPercentage rgbColorModelPercentage13 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.LineReference lineReference6 = new A.LineReference
+            {
+                Index = 2U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage13 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             lineReference6.Append(rgbColorModelPercentage13);
 
-            A.FillReference fillReference6 = new A.FillReference() { Index = 1U };
-            A.RgbColorModelPercentage rgbColorModelPercentage14 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.FillReference fillReference6 = new A.FillReference
+            {
+                Index = 1U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage14 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             fillReference6.Append(rgbColorModelPercentage14);
 
-            A.EffectReference effectReference6 = new A.EffectReference() { Index = 0U };
-            A.RgbColorModelPercentage rgbColorModelPercentage15 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.EffectReference effectReference6 = new A.EffectReference
+            {
+                Index = 0U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage15 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             effectReference6.Append(rgbColorModelPercentage15);
 
-            A.FontReference fontReference6 = new A.FontReference() { Index = A.FontCollectionIndexValues.Minor };
-            A.SchemeColor schemeColor28 = new A.SchemeColor() { Val = A.SchemeColorValues.Light1 };
+            A.FontReference fontReference6 = new A.FontReference
+            {
+                Index = A.FontCollectionIndexValues.Minor
+            };
+            A.SchemeColor schemeColor28 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Light1
+            };
 
             fontReference6.Append(schemeColor28);
 
@@ -1493,11 +2564,21 @@ namespace OfficeOpenXml.Tests
             styleLabel4.Append(textProperties4);
             styleLabel4.Append(style4);
 
-            Dgm.StyleLabel styleLabel5 = new Dgm.StyleLabel() { Name = "node1" };
+            Dgm.StyleLabel styleLabel5 = new Dgm.StyleLabel
+            {
+                Name = "node1"
+            };
 
             Dgm.Scene3D scene3D6 = new Dgm.Scene3D();
-            A.Camera camera7 = new A.Camera() { Preset = A.PresetCameraValues.OrthographicFront };
-            A.LightRig lightRig7 = new A.LightRig() { Rig = A.LightRigValues.ThreePoints, Direction = A.LightRigDirectionValues.Top };
+            A.Camera camera7 = new A.Camera
+            {
+                Preset = A.PresetCameraValues.OrthographicFront
+            };
+            A.LightRig lightRig7 = new A.LightRig
+            {
+                Rig = A.LightRigValues.ThreePoints,
+                Direction = A.LightRigDirectionValues.Top
+            };
 
             scene3D6.Append(camera7);
             scene3D6.Append(lightRig7);
@@ -1506,23 +2587,53 @@ namespace OfficeOpenXml.Tests
 
             Dgm.Style style5 = new Dgm.Style();
 
-            A.LineReference lineReference7 = new A.LineReference() { Index = 2U };
-            A.RgbColorModelPercentage rgbColorModelPercentage16 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.LineReference lineReference7 = new A.LineReference
+            {
+                Index = 2U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage16 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             lineReference7.Append(rgbColorModelPercentage16);
 
-            A.FillReference fillReference7 = new A.FillReference() { Index = 1U };
-            A.RgbColorModelPercentage rgbColorModelPercentage17 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.FillReference fillReference7 = new A.FillReference
+            {
+                Index = 1U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage17 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             fillReference7.Append(rgbColorModelPercentage17);
 
-            A.EffectReference effectReference7 = new A.EffectReference() { Index = 0U };
-            A.RgbColorModelPercentage rgbColorModelPercentage18 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.EffectReference effectReference7 = new A.EffectReference
+            {
+                Index = 0U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage18 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             effectReference7.Append(rgbColorModelPercentage18);
 
-            A.FontReference fontReference7 = new A.FontReference() { Index = A.FontCollectionIndexValues.Minor };
-            A.SchemeColor schemeColor29 = new A.SchemeColor() { Val = A.SchemeColorValues.Light1 };
+            A.FontReference fontReference7 = new A.FontReference
+            {
+                Index = A.FontCollectionIndexValues.Minor
+            };
+            A.SchemeColor schemeColor29 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Light1
+            };
 
             fontReference7.Append(schemeColor29);
 
@@ -1536,11 +2647,21 @@ namespace OfficeOpenXml.Tests
             styleLabel5.Append(textProperties5);
             styleLabel5.Append(style5);
 
-            Dgm.StyleLabel styleLabel6 = new Dgm.StyleLabel() { Name = "node2" };
+            Dgm.StyleLabel styleLabel6 = new Dgm.StyleLabel
+            {
+                Name = "node2"
+            };
 
             Dgm.Scene3D scene3D7 = new Dgm.Scene3D();
-            A.Camera camera8 = new A.Camera() { Preset = A.PresetCameraValues.OrthographicFront };
-            A.LightRig lightRig8 = new A.LightRig() { Rig = A.LightRigValues.ThreePoints, Direction = A.LightRigDirectionValues.Top };
+            A.Camera camera8 = new A.Camera
+            {
+                Preset = A.PresetCameraValues.OrthographicFront
+            };
+            A.LightRig lightRig8 = new A.LightRig
+            {
+                Rig = A.LightRigValues.ThreePoints,
+                Direction = A.LightRigDirectionValues.Top
+            };
 
             scene3D7.Append(camera8);
             scene3D7.Append(lightRig8);
@@ -1549,23 +2670,53 @@ namespace OfficeOpenXml.Tests
 
             Dgm.Style style6 = new Dgm.Style();
 
-            A.LineReference lineReference8 = new A.LineReference() { Index = 2U };
-            A.RgbColorModelPercentage rgbColorModelPercentage19 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.LineReference lineReference8 = new A.LineReference
+            {
+                Index = 2U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage19 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             lineReference8.Append(rgbColorModelPercentage19);
 
-            A.FillReference fillReference8 = new A.FillReference() { Index = 1U };
-            A.RgbColorModelPercentage rgbColorModelPercentage20 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.FillReference fillReference8 = new A.FillReference
+            {
+                Index = 1U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage20 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             fillReference8.Append(rgbColorModelPercentage20);
 
-            A.EffectReference effectReference8 = new A.EffectReference() { Index = 0U };
-            A.RgbColorModelPercentage rgbColorModelPercentage21 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.EffectReference effectReference8 = new A.EffectReference
+            {
+                Index = 0U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage21 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             effectReference8.Append(rgbColorModelPercentage21);
 
-            A.FontReference fontReference8 = new A.FontReference() { Index = A.FontCollectionIndexValues.Minor };
-            A.SchemeColor schemeColor30 = new A.SchemeColor() { Val = A.SchemeColorValues.Light1 };
+            A.FontReference fontReference8 = new A.FontReference
+            {
+                Index = A.FontCollectionIndexValues.Minor
+            };
+            A.SchemeColor schemeColor30 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Light1
+            };
 
             fontReference8.Append(schemeColor30);
 
@@ -1579,11 +2730,21 @@ namespace OfficeOpenXml.Tests
             styleLabel6.Append(textProperties6);
             styleLabel6.Append(style6);
 
-            Dgm.StyleLabel styleLabel7 = new Dgm.StyleLabel() { Name = "node3" };
+            Dgm.StyleLabel styleLabel7 = new Dgm.StyleLabel
+            {
+                Name = "node3"
+            };
 
             Dgm.Scene3D scene3D8 = new Dgm.Scene3D();
-            A.Camera camera9 = new A.Camera() { Preset = A.PresetCameraValues.OrthographicFront };
-            A.LightRig lightRig9 = new A.LightRig() { Rig = A.LightRigValues.ThreePoints, Direction = A.LightRigDirectionValues.Top };
+            A.Camera camera9 = new A.Camera
+            {
+                Preset = A.PresetCameraValues.OrthographicFront
+            };
+            A.LightRig lightRig9 = new A.LightRig
+            {
+                Rig = A.LightRigValues.ThreePoints,
+                Direction = A.LightRigDirectionValues.Top
+            };
 
             scene3D8.Append(camera9);
             scene3D8.Append(lightRig9);
@@ -1592,23 +2753,53 @@ namespace OfficeOpenXml.Tests
 
             Dgm.Style style7 = new Dgm.Style();
 
-            A.LineReference lineReference9 = new A.LineReference() { Index = 2U };
-            A.RgbColorModelPercentage rgbColorModelPercentage22 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.LineReference lineReference9 = new A.LineReference
+            {
+                Index = 2U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage22 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             lineReference9.Append(rgbColorModelPercentage22);
 
-            A.FillReference fillReference9 = new A.FillReference() { Index = 1U };
-            A.RgbColorModelPercentage rgbColorModelPercentage23 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.FillReference fillReference9 = new A.FillReference
+            {
+                Index = 1U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage23 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             fillReference9.Append(rgbColorModelPercentage23);
 
-            A.EffectReference effectReference9 = new A.EffectReference() { Index = 0U };
-            A.RgbColorModelPercentage rgbColorModelPercentage24 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.EffectReference effectReference9 = new A.EffectReference
+            {
+                Index = 0U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage24 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             effectReference9.Append(rgbColorModelPercentage24);
 
-            A.FontReference fontReference9 = new A.FontReference() { Index = A.FontCollectionIndexValues.Minor };
-            A.SchemeColor schemeColor31 = new A.SchemeColor() { Val = A.SchemeColorValues.Light1 };
+            A.FontReference fontReference9 = new A.FontReference
+            {
+                Index = A.FontCollectionIndexValues.Minor
+            };
+            A.SchemeColor schemeColor31 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Light1
+            };
 
             fontReference9.Append(schemeColor31);
 
@@ -1622,11 +2813,21 @@ namespace OfficeOpenXml.Tests
             styleLabel7.Append(textProperties7);
             styleLabel7.Append(style7);
 
-            Dgm.StyleLabel styleLabel8 = new Dgm.StyleLabel() { Name = "node4" };
+            Dgm.StyleLabel styleLabel8 = new Dgm.StyleLabel
+            {
+                Name = "node4"
+            };
 
             Dgm.Scene3D scene3D9 = new Dgm.Scene3D();
-            A.Camera camera10 = new A.Camera() { Preset = A.PresetCameraValues.OrthographicFront };
-            A.LightRig lightRig10 = new A.LightRig() { Rig = A.LightRigValues.ThreePoints, Direction = A.LightRigDirectionValues.Top };
+            A.Camera camera10 = new A.Camera
+            {
+                Preset = A.PresetCameraValues.OrthographicFront
+            };
+            A.LightRig lightRig10 = new A.LightRig
+            {
+                Rig = A.LightRigValues.ThreePoints,
+                Direction = A.LightRigDirectionValues.Top
+            };
 
             scene3D9.Append(camera10);
             scene3D9.Append(lightRig10);
@@ -1635,23 +2836,53 @@ namespace OfficeOpenXml.Tests
 
             Dgm.Style style8 = new Dgm.Style();
 
-            A.LineReference lineReference10 = new A.LineReference() { Index = 2U };
-            A.RgbColorModelPercentage rgbColorModelPercentage25 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.LineReference lineReference10 = new A.LineReference
+            {
+                Index = 2U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage25 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             lineReference10.Append(rgbColorModelPercentage25);
 
-            A.FillReference fillReference10 = new A.FillReference() { Index = 1U };
-            A.RgbColorModelPercentage rgbColorModelPercentage26 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.FillReference fillReference10 = new A.FillReference
+            {
+                Index = 1U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage26 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             fillReference10.Append(rgbColorModelPercentage26);
 
-            A.EffectReference effectReference10 = new A.EffectReference() { Index = 0U };
-            A.RgbColorModelPercentage rgbColorModelPercentage27 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.EffectReference effectReference10 = new A.EffectReference
+            {
+                Index = 0U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage27 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             effectReference10.Append(rgbColorModelPercentage27);
 
-            A.FontReference fontReference10 = new A.FontReference() { Index = A.FontCollectionIndexValues.Minor };
-            A.SchemeColor schemeColor32 = new A.SchemeColor() { Val = A.SchemeColorValues.Light1 };
+            A.FontReference fontReference10 = new A.FontReference
+            {
+                Index = A.FontCollectionIndexValues.Minor
+            };
+            A.SchemeColor schemeColor32 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Light1
+            };
 
             fontReference10.Append(schemeColor32);
 
@@ -1665,11 +2896,21 @@ namespace OfficeOpenXml.Tests
             styleLabel8.Append(textProperties8);
             styleLabel8.Append(style8);
 
-            Dgm.StyleLabel styleLabel9 = new Dgm.StyleLabel() { Name = "fgImgPlace1" };
+            Dgm.StyleLabel styleLabel9 = new Dgm.StyleLabel
+            {
+                Name = "fgImgPlace1"
+            };
 
             Dgm.Scene3D scene3D10 = new Dgm.Scene3D();
-            A.Camera camera11 = new A.Camera() { Preset = A.PresetCameraValues.OrthographicFront };
-            A.LightRig lightRig11 = new A.LightRig() { Rig = A.LightRigValues.ThreePoints, Direction = A.LightRigDirectionValues.Top };
+            A.Camera camera11 = new A.Camera
+            {
+                Preset = A.PresetCameraValues.OrthographicFront
+            };
+            A.LightRig lightRig11 = new A.LightRig
+            {
+                Rig = A.LightRigValues.ThreePoints,
+                Direction = A.LightRigDirectionValues.Top
+            };
 
             scene3D10.Append(camera11);
             scene3D10.Append(lightRig11);
@@ -1678,21 +2919,48 @@ namespace OfficeOpenXml.Tests
 
             Dgm.Style style9 = new Dgm.Style();
 
-            A.LineReference lineReference11 = new A.LineReference() { Index = 2U };
-            A.RgbColorModelPercentage rgbColorModelPercentage28 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.LineReference lineReference11 = new A.LineReference
+            {
+                Index = 2U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage28 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             lineReference11.Append(rgbColorModelPercentage28);
 
-            A.FillReference fillReference11 = new A.FillReference() { Index = 1U };
-            A.RgbColorModelPercentage rgbColorModelPercentage29 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.FillReference fillReference11 = new A.FillReference
+            {
+                Index = 1U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage29 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             fillReference11.Append(rgbColorModelPercentage29);
 
-            A.EffectReference effectReference11 = new A.EffectReference() { Index = 0U };
-            A.RgbColorModelPercentage rgbColorModelPercentage30 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.EffectReference effectReference11 = new A.EffectReference
+            {
+                Index = 0U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage30 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             effectReference11.Append(rgbColorModelPercentage30);
-            A.FontReference fontReference11 = new A.FontReference() { Index = A.FontCollectionIndexValues.Minor };
+            A.FontReference fontReference11 = new A.FontReference
+            {
+                Index = A.FontCollectionIndexValues.Minor
+            };
 
             style9.Append(lineReference11);
             style9.Append(fillReference11);
@@ -1704,11 +2972,21 @@ namespace OfficeOpenXml.Tests
             styleLabel9.Append(textProperties9);
             styleLabel9.Append(style9);
 
-            Dgm.StyleLabel styleLabel10 = new Dgm.StyleLabel() { Name = "alignImgPlace1" };
+            Dgm.StyleLabel styleLabel10 = new Dgm.StyleLabel
+            {
+                Name = "alignImgPlace1"
+            };
 
             Dgm.Scene3D scene3D11 = new Dgm.Scene3D();
-            A.Camera camera12 = new A.Camera() { Preset = A.PresetCameraValues.OrthographicFront };
-            A.LightRig lightRig12 = new A.LightRig() { Rig = A.LightRigValues.ThreePoints, Direction = A.LightRigDirectionValues.Top };
+            A.Camera camera12 = new A.Camera
+            {
+                Preset = A.PresetCameraValues.OrthographicFront
+            };
+            A.LightRig lightRig12 = new A.LightRig
+            {
+                Rig = A.LightRigValues.ThreePoints,
+                Direction = A.LightRigDirectionValues.Top
+            };
 
             scene3D11.Append(camera12);
             scene3D11.Append(lightRig12);
@@ -1717,21 +2995,48 @@ namespace OfficeOpenXml.Tests
 
             Dgm.Style style10 = new Dgm.Style();
 
-            A.LineReference lineReference12 = new A.LineReference() { Index = 2U };
-            A.RgbColorModelPercentage rgbColorModelPercentage31 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.LineReference lineReference12 = new A.LineReference
+            {
+                Index = 2U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage31 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             lineReference12.Append(rgbColorModelPercentage31);
 
-            A.FillReference fillReference12 = new A.FillReference() { Index = 1U };
-            A.RgbColorModelPercentage rgbColorModelPercentage32 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.FillReference fillReference12 = new A.FillReference
+            {
+                Index = 1U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage32 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             fillReference12.Append(rgbColorModelPercentage32);
 
-            A.EffectReference effectReference12 = new A.EffectReference() { Index = 0U };
-            A.RgbColorModelPercentage rgbColorModelPercentage33 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.EffectReference effectReference12 = new A.EffectReference
+            {
+                Index = 0U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage33 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             effectReference12.Append(rgbColorModelPercentage33);
-            A.FontReference fontReference12 = new A.FontReference() { Index = A.FontCollectionIndexValues.Minor };
+            A.FontReference fontReference12 = new A.FontReference
+            {
+                Index = A.FontCollectionIndexValues.Minor
+            };
 
             style10.Append(lineReference12);
             style10.Append(fillReference12);
@@ -1743,11 +3048,21 @@ namespace OfficeOpenXml.Tests
             styleLabel10.Append(textProperties10);
             styleLabel10.Append(style10);
 
-            Dgm.StyleLabel styleLabel11 = new Dgm.StyleLabel() { Name = "bgImgPlace1" };
+            Dgm.StyleLabel styleLabel11 = new Dgm.StyleLabel
+            {
+                Name = "bgImgPlace1"
+            };
 
             Dgm.Scene3D scene3D12 = new Dgm.Scene3D();
-            A.Camera camera13 = new A.Camera() { Preset = A.PresetCameraValues.OrthographicFront };
-            A.LightRig lightRig13 = new A.LightRig() { Rig = A.LightRigValues.ThreePoints, Direction = A.LightRigDirectionValues.Top };
+            A.Camera camera13 = new A.Camera
+            {
+                Preset = A.PresetCameraValues.OrthographicFront
+            };
+            A.LightRig lightRig13 = new A.LightRig
+            {
+                Rig = A.LightRigValues.ThreePoints,
+                Direction = A.LightRigDirectionValues.Top
+            };
 
             scene3D12.Append(camera13);
             scene3D12.Append(lightRig13);
@@ -1756,21 +3071,48 @@ namespace OfficeOpenXml.Tests
 
             Dgm.Style style11 = new Dgm.Style();
 
-            A.LineReference lineReference13 = new A.LineReference() { Index = 2U };
-            A.RgbColorModelPercentage rgbColorModelPercentage34 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.LineReference lineReference13 = new A.LineReference
+            {
+                Index = 2U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage34 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             lineReference13.Append(rgbColorModelPercentage34);
 
-            A.FillReference fillReference13 = new A.FillReference() { Index = 1U };
-            A.RgbColorModelPercentage rgbColorModelPercentage35 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.FillReference fillReference13 = new A.FillReference
+            {
+                Index = 1U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage35 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             fillReference13.Append(rgbColorModelPercentage35);
 
-            A.EffectReference effectReference13 = new A.EffectReference() { Index = 0U };
-            A.RgbColorModelPercentage rgbColorModelPercentage36 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.EffectReference effectReference13 = new A.EffectReference
+            {
+                Index = 0U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage36 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             effectReference13.Append(rgbColorModelPercentage36);
-            A.FontReference fontReference13 = new A.FontReference() { Index = A.FontCollectionIndexValues.Minor };
+            A.FontReference fontReference13 = new A.FontReference
+            {
+                Index = A.FontCollectionIndexValues.Minor
+            };
 
             style11.Append(lineReference13);
             style11.Append(fillReference13);
@@ -1782,11 +3124,21 @@ namespace OfficeOpenXml.Tests
             styleLabel11.Append(textProperties11);
             styleLabel11.Append(style11);
 
-            Dgm.StyleLabel styleLabel12 = new Dgm.StyleLabel() { Name = "sibTrans2D1" };
+            Dgm.StyleLabel styleLabel12 = new Dgm.StyleLabel
+            {
+                Name = "sibTrans2D1"
+            };
 
             Dgm.Scene3D scene3D13 = new Dgm.Scene3D();
-            A.Camera camera14 = new A.Camera() { Preset = A.PresetCameraValues.OrthographicFront };
-            A.LightRig lightRig14 = new A.LightRig() { Rig = A.LightRigValues.ThreePoints, Direction = A.LightRigDirectionValues.Top };
+            A.Camera camera14 = new A.Camera
+            {
+                Preset = A.PresetCameraValues.OrthographicFront
+            };
+            A.LightRig lightRig14 = new A.LightRig
+            {
+                Rig = A.LightRigValues.ThreePoints,
+                Direction = A.LightRigDirectionValues.Top
+            };
 
             scene3D13.Append(camera14);
             scene3D13.Append(lightRig14);
@@ -1795,23 +3147,53 @@ namespace OfficeOpenXml.Tests
 
             Dgm.Style style12 = new Dgm.Style();
 
-            A.LineReference lineReference14 = new A.LineReference() { Index = 0U };
-            A.RgbColorModelPercentage rgbColorModelPercentage37 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.LineReference lineReference14 = new A.LineReference
+            {
+                Index = 0U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage37 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             lineReference14.Append(rgbColorModelPercentage37);
 
-            A.FillReference fillReference14 = new A.FillReference() { Index = 1U };
-            A.RgbColorModelPercentage rgbColorModelPercentage38 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.FillReference fillReference14 = new A.FillReference
+            {
+                Index = 1U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage38 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             fillReference14.Append(rgbColorModelPercentage38);
 
-            A.EffectReference effectReference14 = new A.EffectReference() { Index = 0U };
-            A.RgbColorModelPercentage rgbColorModelPercentage39 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.EffectReference effectReference14 = new A.EffectReference
+            {
+                Index = 0U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage39 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             effectReference14.Append(rgbColorModelPercentage39);
 
-            A.FontReference fontReference14 = new A.FontReference() { Index = A.FontCollectionIndexValues.Minor };
-            A.SchemeColor schemeColor33 = new A.SchemeColor() { Val = A.SchemeColorValues.Light1 };
+            A.FontReference fontReference14 = new A.FontReference
+            {
+                Index = A.FontCollectionIndexValues.Minor
+            };
+            A.SchemeColor schemeColor33 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Light1
+            };
 
             fontReference14.Append(schemeColor33);
 
@@ -1825,11 +3207,21 @@ namespace OfficeOpenXml.Tests
             styleLabel12.Append(textProperties12);
             styleLabel12.Append(style12);
 
-            Dgm.StyleLabel styleLabel13 = new Dgm.StyleLabel() { Name = "fgSibTrans2D1" };
+            Dgm.StyleLabel styleLabel13 = new Dgm.StyleLabel
+            {
+                Name = "fgSibTrans2D1"
+            };
 
             Dgm.Scene3D scene3D14 = new Dgm.Scene3D();
-            A.Camera camera15 = new A.Camera() { Preset = A.PresetCameraValues.OrthographicFront };
-            A.LightRig lightRig15 = new A.LightRig() { Rig = A.LightRigValues.ThreePoints, Direction = A.LightRigDirectionValues.Top };
+            A.Camera camera15 = new A.Camera
+            {
+                Preset = A.PresetCameraValues.OrthographicFront
+            };
+            A.LightRig lightRig15 = new A.LightRig
+            {
+                Rig = A.LightRigValues.ThreePoints,
+                Direction = A.LightRigDirectionValues.Top
+            };
 
             scene3D14.Append(camera15);
             scene3D14.Append(lightRig15);
@@ -1838,23 +3230,53 @@ namespace OfficeOpenXml.Tests
 
             Dgm.Style style13 = new Dgm.Style();
 
-            A.LineReference lineReference15 = new A.LineReference() { Index = 0U };
-            A.RgbColorModelPercentage rgbColorModelPercentage40 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.LineReference lineReference15 = new A.LineReference
+            {
+                Index = 0U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage40 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             lineReference15.Append(rgbColorModelPercentage40);
 
-            A.FillReference fillReference15 = new A.FillReference() { Index = 1U };
-            A.RgbColorModelPercentage rgbColorModelPercentage41 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.FillReference fillReference15 = new A.FillReference
+            {
+                Index = 1U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage41 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             fillReference15.Append(rgbColorModelPercentage41);
 
-            A.EffectReference effectReference15 = new A.EffectReference() { Index = 0U };
-            A.RgbColorModelPercentage rgbColorModelPercentage42 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.EffectReference effectReference15 = new A.EffectReference
+            {
+                Index = 0U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage42 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             effectReference15.Append(rgbColorModelPercentage42);
 
-            A.FontReference fontReference15 = new A.FontReference() { Index = A.FontCollectionIndexValues.Minor };
-            A.SchemeColor schemeColor34 = new A.SchemeColor() { Val = A.SchemeColorValues.Light1 };
+            A.FontReference fontReference15 = new A.FontReference
+            {
+                Index = A.FontCollectionIndexValues.Minor
+            };
+            A.SchemeColor schemeColor34 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Light1
+            };
 
             fontReference15.Append(schemeColor34);
 
@@ -1868,11 +3290,21 @@ namespace OfficeOpenXml.Tests
             styleLabel13.Append(textProperties13);
             styleLabel13.Append(style13);
 
-            Dgm.StyleLabel styleLabel14 = new Dgm.StyleLabel() { Name = "bgSibTrans2D1" };
+            Dgm.StyleLabel styleLabel14 = new Dgm.StyleLabel
+            {
+                Name = "bgSibTrans2D1"
+            };
 
             Dgm.Scene3D scene3D15 = new Dgm.Scene3D();
-            A.Camera camera16 = new A.Camera() { Preset = A.PresetCameraValues.OrthographicFront };
-            A.LightRig lightRig16 = new A.LightRig() { Rig = A.LightRigValues.ThreePoints, Direction = A.LightRigDirectionValues.Top };
+            A.Camera camera16 = new A.Camera
+            {
+                Preset = A.PresetCameraValues.OrthographicFront
+            };
+            A.LightRig lightRig16 = new A.LightRig
+            {
+                Rig = A.LightRigValues.ThreePoints,
+                Direction = A.LightRigDirectionValues.Top
+            };
 
             scene3D15.Append(camera16);
             scene3D15.Append(lightRig16);
@@ -1881,23 +3313,53 @@ namespace OfficeOpenXml.Tests
 
             Dgm.Style style14 = new Dgm.Style();
 
-            A.LineReference lineReference16 = new A.LineReference() { Index = 0U };
-            A.RgbColorModelPercentage rgbColorModelPercentage43 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.LineReference lineReference16 = new A.LineReference
+            {
+                Index = 0U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage43 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             lineReference16.Append(rgbColorModelPercentage43);
 
-            A.FillReference fillReference16 = new A.FillReference() { Index = 1U };
-            A.RgbColorModelPercentage rgbColorModelPercentage44 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.FillReference fillReference16 = new A.FillReference
+            {
+                Index = 1U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage44 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             fillReference16.Append(rgbColorModelPercentage44);
 
-            A.EffectReference effectReference16 = new A.EffectReference() { Index = 0U };
-            A.RgbColorModelPercentage rgbColorModelPercentage45 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.EffectReference effectReference16 = new A.EffectReference
+            {
+                Index = 0U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage45 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             effectReference16.Append(rgbColorModelPercentage45);
 
-            A.FontReference fontReference16 = new A.FontReference() { Index = A.FontCollectionIndexValues.Minor };
-            A.SchemeColor schemeColor35 = new A.SchemeColor() { Val = A.SchemeColorValues.Light1 };
+            A.FontReference fontReference16 = new A.FontReference
+            {
+                Index = A.FontCollectionIndexValues.Minor
+            };
+            A.SchemeColor schemeColor35 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Light1
+            };
 
             fontReference16.Append(schemeColor35);
 
@@ -1911,11 +3373,21 @@ namespace OfficeOpenXml.Tests
             styleLabel14.Append(textProperties14);
             styleLabel14.Append(style14);
 
-            Dgm.StyleLabel styleLabel15 = new Dgm.StyleLabel() { Name = "sibTrans1D1" };
+            Dgm.StyleLabel styleLabel15 = new Dgm.StyleLabel
+            {
+                Name = "sibTrans1D1"
+            };
 
             Dgm.Scene3D scene3D16 = new Dgm.Scene3D();
-            A.Camera camera17 = new A.Camera() { Preset = A.PresetCameraValues.OrthographicFront };
-            A.LightRig lightRig17 = new A.LightRig() { Rig = A.LightRigValues.ThreePoints, Direction = A.LightRigDirectionValues.Top };
+            A.Camera camera17 = new A.Camera
+            {
+                Preset = A.PresetCameraValues.OrthographicFront
+            };
+            A.LightRig lightRig17 = new A.LightRig
+            {
+                Rig = A.LightRigValues.ThreePoints,
+                Direction = A.LightRigDirectionValues.Top
+            };
 
             scene3D16.Append(camera17);
             scene3D16.Append(lightRig17);
@@ -1924,21 +3396,48 @@ namespace OfficeOpenXml.Tests
 
             Dgm.Style style15 = new Dgm.Style();
 
-            A.LineReference lineReference17 = new A.LineReference() { Index = 1U };
-            A.RgbColorModelPercentage rgbColorModelPercentage46 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.LineReference lineReference17 = new A.LineReference
+            {
+                Index = 1U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage46 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             lineReference17.Append(rgbColorModelPercentage46);
 
-            A.FillReference fillReference17 = new A.FillReference() { Index = 0U };
-            A.RgbColorModelPercentage rgbColorModelPercentage47 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.FillReference fillReference17 = new A.FillReference
+            {
+                Index = 0U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage47 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             fillReference17.Append(rgbColorModelPercentage47);
 
-            A.EffectReference effectReference17 = new A.EffectReference() { Index = 0U };
-            A.RgbColorModelPercentage rgbColorModelPercentage48 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.EffectReference effectReference17 = new A.EffectReference
+            {
+                Index = 0U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage48 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             effectReference17.Append(rgbColorModelPercentage48);
-            A.FontReference fontReference17 = new A.FontReference() { Index = A.FontCollectionIndexValues.Minor };
+            A.FontReference fontReference17 = new A.FontReference
+            {
+                Index = A.FontCollectionIndexValues.Minor
+            };
 
             style15.Append(lineReference17);
             style15.Append(fillReference17);
@@ -1950,11 +3449,21 @@ namespace OfficeOpenXml.Tests
             styleLabel15.Append(textProperties15);
             styleLabel15.Append(style15);
 
-            Dgm.StyleLabel styleLabel16 = new Dgm.StyleLabel() { Name = "callout" };
+            Dgm.StyleLabel styleLabel16 = new Dgm.StyleLabel
+            {
+                Name = "callout"
+            };
 
             Dgm.Scene3D scene3D17 = new Dgm.Scene3D();
-            A.Camera camera18 = new A.Camera() { Preset = A.PresetCameraValues.OrthographicFront };
-            A.LightRig lightRig18 = new A.LightRig() { Rig = A.LightRigValues.ThreePoints, Direction = A.LightRigDirectionValues.Top };
+            A.Camera camera18 = new A.Camera
+            {
+                Preset = A.PresetCameraValues.OrthographicFront
+            };
+            A.LightRig lightRig18 = new A.LightRig
+            {
+                Rig = A.LightRigValues.ThreePoints,
+                Direction = A.LightRigDirectionValues.Top
+            };
 
             scene3D17.Append(camera18);
             scene3D17.Append(lightRig18);
@@ -1963,21 +3472,48 @@ namespace OfficeOpenXml.Tests
 
             Dgm.Style style16 = new Dgm.Style();
 
-            A.LineReference lineReference18 = new A.LineReference() { Index = 2U };
-            A.RgbColorModelPercentage rgbColorModelPercentage49 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.LineReference lineReference18 = new A.LineReference
+            {
+                Index = 2U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage49 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             lineReference18.Append(rgbColorModelPercentage49);
 
-            A.FillReference fillReference18 = new A.FillReference() { Index = 1U };
-            A.RgbColorModelPercentage rgbColorModelPercentage50 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.FillReference fillReference18 = new A.FillReference
+            {
+                Index = 1U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage50 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             fillReference18.Append(rgbColorModelPercentage50);
 
-            A.EffectReference effectReference18 = new A.EffectReference() { Index = 0U };
-            A.RgbColorModelPercentage rgbColorModelPercentage51 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.EffectReference effectReference18 = new A.EffectReference
+            {
+                Index = 0U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage51 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             effectReference18.Append(rgbColorModelPercentage51);
-            A.FontReference fontReference18 = new A.FontReference() { Index = A.FontCollectionIndexValues.Minor };
+            A.FontReference fontReference18 = new A.FontReference
+            {
+                Index = A.FontCollectionIndexValues.Minor
+            };
 
             style16.Append(lineReference18);
             style16.Append(fillReference18);
@@ -1989,11 +3525,21 @@ namespace OfficeOpenXml.Tests
             styleLabel16.Append(textProperties16);
             styleLabel16.Append(style16);
 
-            Dgm.StyleLabel styleLabel17 = new Dgm.StyleLabel() { Name = "asst0" };
+            Dgm.StyleLabel styleLabel17 = new Dgm.StyleLabel
+            {
+                Name = "asst0"
+            };
 
             Dgm.Scene3D scene3D18 = new Dgm.Scene3D();
-            A.Camera camera19 = new A.Camera() { Preset = A.PresetCameraValues.OrthographicFront };
-            A.LightRig lightRig19 = new A.LightRig() { Rig = A.LightRigValues.ThreePoints, Direction = A.LightRigDirectionValues.Top };
+            A.Camera camera19 = new A.Camera
+            {
+                Preset = A.PresetCameraValues.OrthographicFront
+            };
+            A.LightRig lightRig19 = new A.LightRig
+            {
+                Rig = A.LightRigValues.ThreePoints,
+                Direction = A.LightRigDirectionValues.Top
+            };
 
             scene3D18.Append(camera19);
             scene3D18.Append(lightRig19);
@@ -2002,23 +3548,53 @@ namespace OfficeOpenXml.Tests
 
             Dgm.Style style17 = new Dgm.Style();
 
-            A.LineReference lineReference19 = new A.LineReference() { Index = 2U };
-            A.RgbColorModelPercentage rgbColorModelPercentage52 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.LineReference lineReference19 = new A.LineReference
+            {
+                Index = 2U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage52 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             lineReference19.Append(rgbColorModelPercentage52);
 
-            A.FillReference fillReference19 = new A.FillReference() { Index = 1U };
-            A.RgbColorModelPercentage rgbColorModelPercentage53 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.FillReference fillReference19 = new A.FillReference
+            {
+                Index = 1U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage53 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             fillReference19.Append(rgbColorModelPercentage53);
 
-            A.EffectReference effectReference19 = new A.EffectReference() { Index = 0U };
-            A.RgbColorModelPercentage rgbColorModelPercentage54 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.EffectReference effectReference19 = new A.EffectReference
+            {
+                Index = 0U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage54 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             effectReference19.Append(rgbColorModelPercentage54);
 
-            A.FontReference fontReference19 = new A.FontReference() { Index = A.FontCollectionIndexValues.Minor };
-            A.SchemeColor schemeColor36 = new A.SchemeColor() { Val = A.SchemeColorValues.Light1 };
+            A.FontReference fontReference19 = new A.FontReference
+            {
+                Index = A.FontCollectionIndexValues.Minor
+            };
+            A.SchemeColor schemeColor36 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Light1
+            };
 
             fontReference19.Append(schemeColor36);
 
@@ -2032,11 +3608,21 @@ namespace OfficeOpenXml.Tests
             styleLabel17.Append(textProperties17);
             styleLabel17.Append(style17);
 
-            Dgm.StyleLabel styleLabel18 = new Dgm.StyleLabel() { Name = "asst1" };
+            Dgm.StyleLabel styleLabel18 = new Dgm.StyleLabel
+            {
+                Name = "asst1"
+            };
 
             Dgm.Scene3D scene3D19 = new Dgm.Scene3D();
-            A.Camera camera20 = new A.Camera() { Preset = A.PresetCameraValues.OrthographicFront };
-            A.LightRig lightRig20 = new A.LightRig() { Rig = A.LightRigValues.ThreePoints, Direction = A.LightRigDirectionValues.Top };
+            A.Camera camera20 = new A.Camera
+            {
+                Preset = A.PresetCameraValues.OrthographicFront
+            };
+            A.LightRig lightRig20 = new A.LightRig
+            {
+                Rig = A.LightRigValues.ThreePoints,
+                Direction = A.LightRigDirectionValues.Top
+            };
 
             scene3D19.Append(camera20);
             scene3D19.Append(lightRig20);
@@ -2045,23 +3631,53 @@ namespace OfficeOpenXml.Tests
 
             Dgm.Style style18 = new Dgm.Style();
 
-            A.LineReference lineReference20 = new A.LineReference() { Index = 2U };
-            A.RgbColorModelPercentage rgbColorModelPercentage55 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.LineReference lineReference20 = new A.LineReference
+            {
+                Index = 2U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage55 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             lineReference20.Append(rgbColorModelPercentage55);
 
-            A.FillReference fillReference20 = new A.FillReference() { Index = 1U };
-            A.RgbColorModelPercentage rgbColorModelPercentage56 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.FillReference fillReference20 = new A.FillReference
+            {
+                Index = 1U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage56 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             fillReference20.Append(rgbColorModelPercentage56);
 
-            A.EffectReference effectReference20 = new A.EffectReference() { Index = 0U };
-            A.RgbColorModelPercentage rgbColorModelPercentage57 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.EffectReference effectReference20 = new A.EffectReference
+            {
+                Index = 0U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage57 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             effectReference20.Append(rgbColorModelPercentage57);
 
-            A.FontReference fontReference20 = new A.FontReference() { Index = A.FontCollectionIndexValues.Minor };
-            A.SchemeColor schemeColor37 = new A.SchemeColor() { Val = A.SchemeColorValues.Light1 };
+            A.FontReference fontReference20 = new A.FontReference
+            {
+                Index = A.FontCollectionIndexValues.Minor
+            };
+            A.SchemeColor schemeColor37 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Light1
+            };
 
             fontReference20.Append(schemeColor37);
 
@@ -2075,11 +3691,21 @@ namespace OfficeOpenXml.Tests
             styleLabel18.Append(textProperties18);
             styleLabel18.Append(style18);
 
-            Dgm.StyleLabel styleLabel19 = new Dgm.StyleLabel() { Name = "asst2" };
+            Dgm.StyleLabel styleLabel19 = new Dgm.StyleLabel
+            {
+                Name = "asst2"
+            };
 
             Dgm.Scene3D scene3D20 = new Dgm.Scene3D();
-            A.Camera camera21 = new A.Camera() { Preset = A.PresetCameraValues.OrthographicFront };
-            A.LightRig lightRig21 = new A.LightRig() { Rig = A.LightRigValues.ThreePoints, Direction = A.LightRigDirectionValues.Top };
+            A.Camera camera21 = new A.Camera
+            {
+                Preset = A.PresetCameraValues.OrthographicFront
+            };
+            A.LightRig lightRig21 = new A.LightRig
+            {
+                Rig = A.LightRigValues.ThreePoints,
+                Direction = A.LightRigDirectionValues.Top
+            };
 
             scene3D20.Append(camera21);
             scene3D20.Append(lightRig21);
@@ -2088,23 +3714,53 @@ namespace OfficeOpenXml.Tests
 
             Dgm.Style style19 = new Dgm.Style();
 
-            A.LineReference lineReference21 = new A.LineReference() { Index = 2U };
-            A.RgbColorModelPercentage rgbColorModelPercentage58 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.LineReference lineReference21 = new A.LineReference
+            {
+                Index = 2U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage58 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             lineReference21.Append(rgbColorModelPercentage58);
 
-            A.FillReference fillReference21 = new A.FillReference() { Index = 1U };
-            A.RgbColorModelPercentage rgbColorModelPercentage59 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.FillReference fillReference21 = new A.FillReference
+            {
+                Index = 1U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage59 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             fillReference21.Append(rgbColorModelPercentage59);
 
-            A.EffectReference effectReference21 = new A.EffectReference() { Index = 0U };
-            A.RgbColorModelPercentage rgbColorModelPercentage60 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.EffectReference effectReference21 = new A.EffectReference
+            {
+                Index = 0U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage60 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             effectReference21.Append(rgbColorModelPercentage60);
 
-            A.FontReference fontReference21 = new A.FontReference() { Index = A.FontCollectionIndexValues.Minor };
-            A.SchemeColor schemeColor38 = new A.SchemeColor() { Val = A.SchemeColorValues.Light1 };
+            A.FontReference fontReference21 = new A.FontReference
+            {
+                Index = A.FontCollectionIndexValues.Minor
+            };
+            A.SchemeColor schemeColor38 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Light1
+            };
 
             fontReference21.Append(schemeColor38);
 
@@ -2118,11 +3774,21 @@ namespace OfficeOpenXml.Tests
             styleLabel19.Append(textProperties19);
             styleLabel19.Append(style19);
 
-            Dgm.StyleLabel styleLabel20 = new Dgm.StyleLabel() { Name = "asst3" };
+            Dgm.StyleLabel styleLabel20 = new Dgm.StyleLabel
+            {
+                Name = "asst3"
+            };
 
             Dgm.Scene3D scene3D21 = new Dgm.Scene3D();
-            A.Camera camera22 = new A.Camera() { Preset = A.PresetCameraValues.OrthographicFront };
-            A.LightRig lightRig22 = new A.LightRig() { Rig = A.LightRigValues.ThreePoints, Direction = A.LightRigDirectionValues.Top };
+            A.Camera camera22 = new A.Camera
+            {
+                Preset = A.PresetCameraValues.OrthographicFront
+            };
+            A.LightRig lightRig22 = new A.LightRig
+            {
+                Rig = A.LightRigValues.ThreePoints,
+                Direction = A.LightRigDirectionValues.Top
+            };
 
             scene3D21.Append(camera22);
             scene3D21.Append(lightRig22);
@@ -2131,23 +3797,53 @@ namespace OfficeOpenXml.Tests
 
             Dgm.Style style20 = new Dgm.Style();
 
-            A.LineReference lineReference22 = new A.LineReference() { Index = 2U };
-            A.RgbColorModelPercentage rgbColorModelPercentage61 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.LineReference lineReference22 = new A.LineReference
+            {
+                Index = 2U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage61 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             lineReference22.Append(rgbColorModelPercentage61);
 
-            A.FillReference fillReference22 = new A.FillReference() { Index = 1U };
-            A.RgbColorModelPercentage rgbColorModelPercentage62 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.FillReference fillReference22 = new A.FillReference
+            {
+                Index = 1U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage62 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             fillReference22.Append(rgbColorModelPercentage62);
 
-            A.EffectReference effectReference22 = new A.EffectReference() { Index = 0U };
-            A.RgbColorModelPercentage rgbColorModelPercentage63 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.EffectReference effectReference22 = new A.EffectReference
+            {
+                Index = 0U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage63 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             effectReference22.Append(rgbColorModelPercentage63);
 
-            A.FontReference fontReference22 = new A.FontReference() { Index = A.FontCollectionIndexValues.Minor };
-            A.SchemeColor schemeColor39 = new A.SchemeColor() { Val = A.SchemeColorValues.Light1 };
+            A.FontReference fontReference22 = new A.FontReference
+            {
+                Index = A.FontCollectionIndexValues.Minor
+            };
+            A.SchemeColor schemeColor39 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Light1
+            };
 
             fontReference22.Append(schemeColor39);
 
@@ -2161,11 +3857,21 @@ namespace OfficeOpenXml.Tests
             styleLabel20.Append(textProperties20);
             styleLabel20.Append(style20);
 
-            Dgm.StyleLabel styleLabel21 = new Dgm.StyleLabel() { Name = "asst4" };
+            Dgm.StyleLabel styleLabel21 = new Dgm.StyleLabel
+            {
+                Name = "asst4"
+            };
 
             Dgm.Scene3D scene3D22 = new Dgm.Scene3D();
-            A.Camera camera23 = new A.Camera() { Preset = A.PresetCameraValues.OrthographicFront };
-            A.LightRig lightRig23 = new A.LightRig() { Rig = A.LightRigValues.ThreePoints, Direction = A.LightRigDirectionValues.Top };
+            A.Camera camera23 = new A.Camera
+            {
+                Preset = A.PresetCameraValues.OrthographicFront
+            };
+            A.LightRig lightRig23 = new A.LightRig
+            {
+                Rig = A.LightRigValues.ThreePoints,
+                Direction = A.LightRigDirectionValues.Top
+            };
 
             scene3D22.Append(camera23);
             scene3D22.Append(lightRig23);
@@ -2174,23 +3880,53 @@ namespace OfficeOpenXml.Tests
 
             Dgm.Style style21 = new Dgm.Style();
 
-            A.LineReference lineReference23 = new A.LineReference() { Index = 2U };
-            A.RgbColorModelPercentage rgbColorModelPercentage64 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.LineReference lineReference23 = new A.LineReference
+            {
+                Index = 2U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage64 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             lineReference23.Append(rgbColorModelPercentage64);
 
-            A.FillReference fillReference23 = new A.FillReference() { Index = 1U };
-            A.RgbColorModelPercentage rgbColorModelPercentage65 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.FillReference fillReference23 = new A.FillReference
+            {
+                Index = 1U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage65 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             fillReference23.Append(rgbColorModelPercentage65);
 
-            A.EffectReference effectReference23 = new A.EffectReference() { Index = 0U };
-            A.RgbColorModelPercentage rgbColorModelPercentage66 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.EffectReference effectReference23 = new A.EffectReference
+            {
+                Index = 0U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage66 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             effectReference23.Append(rgbColorModelPercentage66);
 
-            A.FontReference fontReference23 = new A.FontReference() { Index = A.FontCollectionIndexValues.Minor };
-            A.SchemeColor schemeColor40 = new A.SchemeColor() { Val = A.SchemeColorValues.Light1 };
+            A.FontReference fontReference23 = new A.FontReference
+            {
+                Index = A.FontCollectionIndexValues.Minor
+            };
+            A.SchemeColor schemeColor40 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Light1
+            };
 
             fontReference23.Append(schemeColor40);
 
@@ -2204,11 +3940,21 @@ namespace OfficeOpenXml.Tests
             styleLabel21.Append(textProperties21);
             styleLabel21.Append(style21);
 
-            Dgm.StyleLabel styleLabel22 = new Dgm.StyleLabel() { Name = "parChTrans2D1" };
+            Dgm.StyleLabel styleLabel22 = new Dgm.StyleLabel
+            {
+                Name = "parChTrans2D1"
+            };
 
             Dgm.Scene3D scene3D23 = new Dgm.Scene3D();
-            A.Camera camera24 = new A.Camera() { Preset = A.PresetCameraValues.OrthographicFront };
-            A.LightRig lightRig24 = new A.LightRig() { Rig = A.LightRigValues.ThreePoints, Direction = A.LightRigDirectionValues.Top };
+            A.Camera camera24 = new A.Camera
+            {
+                Preset = A.PresetCameraValues.OrthographicFront
+            };
+            A.LightRig lightRig24 = new A.LightRig
+            {
+                Rig = A.LightRigValues.ThreePoints,
+                Direction = A.LightRigDirectionValues.Top
+            };
 
             scene3D23.Append(camera24);
             scene3D23.Append(lightRig24);
@@ -2217,23 +3963,53 @@ namespace OfficeOpenXml.Tests
 
             Dgm.Style style22 = new Dgm.Style();
 
-            A.LineReference lineReference24 = new A.LineReference() { Index = 2U };
-            A.RgbColorModelPercentage rgbColorModelPercentage67 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.LineReference lineReference24 = new A.LineReference
+            {
+                Index = 2U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage67 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             lineReference24.Append(rgbColorModelPercentage67);
 
-            A.FillReference fillReference24 = new A.FillReference() { Index = 1U };
-            A.RgbColorModelPercentage rgbColorModelPercentage68 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.FillReference fillReference24 = new A.FillReference
+            {
+                Index = 1U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage68 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             fillReference24.Append(rgbColorModelPercentage68);
 
-            A.EffectReference effectReference24 = new A.EffectReference() { Index = 0U };
-            A.RgbColorModelPercentage rgbColorModelPercentage69 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.EffectReference effectReference24 = new A.EffectReference
+            {
+                Index = 0U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage69 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             effectReference24.Append(rgbColorModelPercentage69);
 
-            A.FontReference fontReference24 = new A.FontReference() { Index = A.FontCollectionIndexValues.Minor };
-            A.SchemeColor schemeColor41 = new A.SchemeColor() { Val = A.SchemeColorValues.Light1 };
+            A.FontReference fontReference24 = new A.FontReference
+            {
+                Index = A.FontCollectionIndexValues.Minor
+            };
+            A.SchemeColor schemeColor41 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Light1
+            };
 
             fontReference24.Append(schemeColor41);
 
@@ -2247,11 +4023,21 @@ namespace OfficeOpenXml.Tests
             styleLabel22.Append(textProperties22);
             styleLabel22.Append(style22);
 
-            Dgm.StyleLabel styleLabel23 = new Dgm.StyleLabel() { Name = "parChTrans2D2" };
+            Dgm.StyleLabel styleLabel23 = new Dgm.StyleLabel
+            {
+                Name = "parChTrans2D2"
+            };
 
             Dgm.Scene3D scene3D24 = new Dgm.Scene3D();
-            A.Camera camera25 = new A.Camera() { Preset = A.PresetCameraValues.OrthographicFront };
-            A.LightRig lightRig25 = new A.LightRig() { Rig = A.LightRigValues.ThreePoints, Direction = A.LightRigDirectionValues.Top };
+            A.Camera camera25 = new A.Camera
+            {
+                Preset = A.PresetCameraValues.OrthographicFront
+            };
+            A.LightRig lightRig25 = new A.LightRig
+            {
+                Rig = A.LightRigValues.ThreePoints,
+                Direction = A.LightRigDirectionValues.Top
+            };
 
             scene3D24.Append(camera25);
             scene3D24.Append(lightRig25);
@@ -2260,23 +4046,53 @@ namespace OfficeOpenXml.Tests
 
             Dgm.Style style23 = new Dgm.Style();
 
-            A.LineReference lineReference25 = new A.LineReference() { Index = 2U };
-            A.RgbColorModelPercentage rgbColorModelPercentage70 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.LineReference lineReference25 = new A.LineReference
+            {
+                Index = 2U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage70 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             lineReference25.Append(rgbColorModelPercentage70);
 
-            A.FillReference fillReference25 = new A.FillReference() { Index = 1U };
-            A.RgbColorModelPercentage rgbColorModelPercentage71 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.FillReference fillReference25 = new A.FillReference
+            {
+                Index = 1U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage71 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             fillReference25.Append(rgbColorModelPercentage71);
 
-            A.EffectReference effectReference25 = new A.EffectReference() { Index = 0U };
-            A.RgbColorModelPercentage rgbColorModelPercentage72 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.EffectReference effectReference25 = new A.EffectReference
+            {
+                Index = 0U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage72 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             effectReference25.Append(rgbColorModelPercentage72);
 
-            A.FontReference fontReference25 = new A.FontReference() { Index = A.FontCollectionIndexValues.Minor };
-            A.SchemeColor schemeColor42 = new A.SchemeColor() { Val = A.SchemeColorValues.Light1 };
+            A.FontReference fontReference25 = new A.FontReference
+            {
+                Index = A.FontCollectionIndexValues.Minor
+            };
+            A.SchemeColor schemeColor42 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Light1
+            };
 
             fontReference25.Append(schemeColor42);
 
@@ -2290,11 +4106,21 @@ namespace OfficeOpenXml.Tests
             styleLabel23.Append(textProperties23);
             styleLabel23.Append(style23);
 
-            Dgm.StyleLabel styleLabel24 = new Dgm.StyleLabel() { Name = "parChTrans2D3" };
+            Dgm.StyleLabel styleLabel24 = new Dgm.StyleLabel
+            {
+                Name = "parChTrans2D3"
+            };
 
             Dgm.Scene3D scene3D25 = new Dgm.Scene3D();
-            A.Camera camera26 = new A.Camera() { Preset = A.PresetCameraValues.OrthographicFront };
-            A.LightRig lightRig26 = new A.LightRig() { Rig = A.LightRigValues.ThreePoints, Direction = A.LightRigDirectionValues.Top };
+            A.Camera camera26 = new A.Camera
+            {
+                Preset = A.PresetCameraValues.OrthographicFront
+            };
+            A.LightRig lightRig26 = new A.LightRig
+            {
+                Rig = A.LightRigValues.ThreePoints,
+                Direction = A.LightRigDirectionValues.Top
+            };
 
             scene3D25.Append(camera26);
             scene3D25.Append(lightRig26);
@@ -2303,23 +4129,53 @@ namespace OfficeOpenXml.Tests
 
             Dgm.Style style24 = new Dgm.Style();
 
-            A.LineReference lineReference26 = new A.LineReference() { Index = 2U };
-            A.RgbColorModelPercentage rgbColorModelPercentage73 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.LineReference lineReference26 = new A.LineReference
+            {
+                Index = 2U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage73 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             lineReference26.Append(rgbColorModelPercentage73);
 
-            A.FillReference fillReference26 = new A.FillReference() { Index = 1U };
-            A.RgbColorModelPercentage rgbColorModelPercentage74 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.FillReference fillReference26 = new A.FillReference
+            {
+                Index = 1U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage74 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             fillReference26.Append(rgbColorModelPercentage74);
 
-            A.EffectReference effectReference26 = new A.EffectReference() { Index = 0U };
-            A.RgbColorModelPercentage rgbColorModelPercentage75 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.EffectReference effectReference26 = new A.EffectReference
+            {
+                Index = 0U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage75 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             effectReference26.Append(rgbColorModelPercentage75);
 
-            A.FontReference fontReference26 = new A.FontReference() { Index = A.FontCollectionIndexValues.Minor };
-            A.SchemeColor schemeColor43 = new A.SchemeColor() { Val = A.SchemeColorValues.Light1 };
+            A.FontReference fontReference26 = new A.FontReference
+            {
+                Index = A.FontCollectionIndexValues.Minor
+            };
+            A.SchemeColor schemeColor43 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Light1
+            };
 
             fontReference26.Append(schemeColor43);
 
@@ -2333,11 +4189,21 @@ namespace OfficeOpenXml.Tests
             styleLabel24.Append(textProperties24);
             styleLabel24.Append(style24);
 
-            Dgm.StyleLabel styleLabel25 = new Dgm.StyleLabel() { Name = "parChTrans2D4" };
+            Dgm.StyleLabel styleLabel25 = new Dgm.StyleLabel
+            {
+                Name = "parChTrans2D4"
+            };
 
             Dgm.Scene3D scene3D26 = new Dgm.Scene3D();
-            A.Camera camera27 = new A.Camera() { Preset = A.PresetCameraValues.OrthographicFront };
-            A.LightRig lightRig27 = new A.LightRig() { Rig = A.LightRigValues.ThreePoints, Direction = A.LightRigDirectionValues.Top };
+            A.Camera camera27 = new A.Camera
+            {
+                Preset = A.PresetCameraValues.OrthographicFront
+            };
+            A.LightRig lightRig27 = new A.LightRig
+            {
+                Rig = A.LightRigValues.ThreePoints,
+                Direction = A.LightRigDirectionValues.Top
+            };
 
             scene3D26.Append(camera27);
             scene3D26.Append(lightRig27);
@@ -2346,23 +4212,53 @@ namespace OfficeOpenXml.Tests
 
             Dgm.Style style25 = new Dgm.Style();
 
-            A.LineReference lineReference27 = new A.LineReference() { Index = 2U };
-            A.RgbColorModelPercentage rgbColorModelPercentage76 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.LineReference lineReference27 = new A.LineReference
+            {
+                Index = 2U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage76 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             lineReference27.Append(rgbColorModelPercentage76);
 
-            A.FillReference fillReference27 = new A.FillReference() { Index = 1U };
-            A.RgbColorModelPercentage rgbColorModelPercentage77 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.FillReference fillReference27 = new A.FillReference
+            {
+                Index = 1U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage77 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             fillReference27.Append(rgbColorModelPercentage77);
 
-            A.EffectReference effectReference27 = new A.EffectReference() { Index = 0U };
-            A.RgbColorModelPercentage rgbColorModelPercentage78 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.EffectReference effectReference27 = new A.EffectReference
+            {
+                Index = 0U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage78 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             effectReference27.Append(rgbColorModelPercentage78);
 
-            A.FontReference fontReference27 = new A.FontReference() { Index = A.FontCollectionIndexValues.Minor };
-            A.SchemeColor schemeColor44 = new A.SchemeColor() { Val = A.SchemeColorValues.Light1 };
+            A.FontReference fontReference27 = new A.FontReference
+            {
+                Index = A.FontCollectionIndexValues.Minor
+            };
+            A.SchemeColor schemeColor44 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Light1
+            };
 
             fontReference27.Append(schemeColor44);
 
@@ -2376,11 +4272,21 @@ namespace OfficeOpenXml.Tests
             styleLabel25.Append(textProperties25);
             styleLabel25.Append(style25);
 
-            Dgm.StyleLabel styleLabel26 = new Dgm.StyleLabel() { Name = "parChTrans1D1" };
+            Dgm.StyleLabel styleLabel26 = new Dgm.StyleLabel
+            {
+                Name = "parChTrans1D1"
+            };
 
             Dgm.Scene3D scene3D27 = new Dgm.Scene3D();
-            A.Camera camera28 = new A.Camera() { Preset = A.PresetCameraValues.OrthographicFront };
-            A.LightRig lightRig28 = new A.LightRig() { Rig = A.LightRigValues.ThreePoints, Direction = A.LightRigDirectionValues.Top };
+            A.Camera camera28 = new A.Camera
+            {
+                Preset = A.PresetCameraValues.OrthographicFront
+            };
+            A.LightRig lightRig28 = new A.LightRig
+            {
+                Rig = A.LightRigValues.ThreePoints,
+                Direction = A.LightRigDirectionValues.Top
+            };
 
             scene3D27.Append(camera28);
             scene3D27.Append(lightRig28);
@@ -2389,21 +4295,48 @@ namespace OfficeOpenXml.Tests
 
             Dgm.Style style26 = new Dgm.Style();
 
-            A.LineReference lineReference28 = new A.LineReference() { Index = 2U };
-            A.RgbColorModelPercentage rgbColorModelPercentage79 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.LineReference lineReference28 = new A.LineReference
+            {
+                Index = 2U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage79 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             lineReference28.Append(rgbColorModelPercentage79);
 
-            A.FillReference fillReference28 = new A.FillReference() { Index = 0U };
-            A.RgbColorModelPercentage rgbColorModelPercentage80 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.FillReference fillReference28 = new A.FillReference
+            {
+                Index = 0U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage80 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             fillReference28.Append(rgbColorModelPercentage80);
 
-            A.EffectReference effectReference28 = new A.EffectReference() { Index = 0U };
-            A.RgbColorModelPercentage rgbColorModelPercentage81 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.EffectReference effectReference28 = new A.EffectReference
+            {
+                Index = 0U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage81 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             effectReference28.Append(rgbColorModelPercentage81);
-            A.FontReference fontReference28 = new A.FontReference() { Index = A.FontCollectionIndexValues.Minor };
+            A.FontReference fontReference28 = new A.FontReference
+            {
+                Index = A.FontCollectionIndexValues.Minor
+            };
 
             style26.Append(lineReference28);
             style26.Append(fillReference28);
@@ -2415,11 +4348,21 @@ namespace OfficeOpenXml.Tests
             styleLabel26.Append(textProperties26);
             styleLabel26.Append(style26);
 
-            Dgm.StyleLabel styleLabel27 = new Dgm.StyleLabel() { Name = "parChTrans1D2" };
+            Dgm.StyleLabel styleLabel27 = new Dgm.StyleLabel
+            {
+                Name = "parChTrans1D2"
+            };
 
             Dgm.Scene3D scene3D28 = new Dgm.Scene3D();
-            A.Camera camera29 = new A.Camera() { Preset = A.PresetCameraValues.OrthographicFront };
-            A.LightRig lightRig29 = new A.LightRig() { Rig = A.LightRigValues.ThreePoints, Direction = A.LightRigDirectionValues.Top };
+            A.Camera camera29 = new A.Camera
+            {
+                Preset = A.PresetCameraValues.OrthographicFront
+            };
+            A.LightRig lightRig29 = new A.LightRig
+            {
+                Rig = A.LightRigValues.ThreePoints,
+                Direction = A.LightRigDirectionValues.Top
+            };
 
             scene3D28.Append(camera29);
             scene3D28.Append(lightRig29);
@@ -2428,21 +4371,48 @@ namespace OfficeOpenXml.Tests
 
             Dgm.Style style27 = new Dgm.Style();
 
-            A.LineReference lineReference29 = new A.LineReference() { Index = 2U };
-            A.RgbColorModelPercentage rgbColorModelPercentage82 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.LineReference lineReference29 = new A.LineReference
+            {
+                Index = 2U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage82 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             lineReference29.Append(rgbColorModelPercentage82);
 
-            A.FillReference fillReference29 = new A.FillReference() { Index = 0U };
-            A.RgbColorModelPercentage rgbColorModelPercentage83 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.FillReference fillReference29 = new A.FillReference
+            {
+                Index = 0U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage83 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             fillReference29.Append(rgbColorModelPercentage83);
 
-            A.EffectReference effectReference29 = new A.EffectReference() { Index = 0U };
-            A.RgbColorModelPercentage rgbColorModelPercentage84 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.EffectReference effectReference29 = new A.EffectReference
+            {
+                Index = 0U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage84 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             effectReference29.Append(rgbColorModelPercentage84);
-            A.FontReference fontReference29 = new A.FontReference() { Index = A.FontCollectionIndexValues.Minor };
+            A.FontReference fontReference29 = new A.FontReference
+            {
+                Index = A.FontCollectionIndexValues.Minor
+            };
 
             style27.Append(lineReference29);
             style27.Append(fillReference29);
@@ -2454,11 +4424,21 @@ namespace OfficeOpenXml.Tests
             styleLabel27.Append(textProperties27);
             styleLabel27.Append(style27);
 
-            Dgm.StyleLabel styleLabel28 = new Dgm.StyleLabel() { Name = "parChTrans1D3" };
+            Dgm.StyleLabel styleLabel28 = new Dgm.StyleLabel
+            {
+                Name = "parChTrans1D3"
+            };
 
             Dgm.Scene3D scene3D29 = new Dgm.Scene3D();
-            A.Camera camera30 = new A.Camera() { Preset = A.PresetCameraValues.OrthographicFront };
-            A.LightRig lightRig30 = new A.LightRig() { Rig = A.LightRigValues.ThreePoints, Direction = A.LightRigDirectionValues.Top };
+            A.Camera camera30 = new A.Camera
+            {
+                Preset = A.PresetCameraValues.OrthographicFront
+            };
+            A.LightRig lightRig30 = new A.LightRig
+            {
+                Rig = A.LightRigValues.ThreePoints,
+                Direction = A.LightRigDirectionValues.Top
+            };
 
             scene3D29.Append(camera30);
             scene3D29.Append(lightRig30);
@@ -2467,21 +4447,48 @@ namespace OfficeOpenXml.Tests
 
             Dgm.Style style28 = new Dgm.Style();
 
-            A.LineReference lineReference30 = new A.LineReference() { Index = 2U };
-            A.RgbColorModelPercentage rgbColorModelPercentage85 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.LineReference lineReference30 = new A.LineReference
+            {
+                Index = 2U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage85 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             lineReference30.Append(rgbColorModelPercentage85);
 
-            A.FillReference fillReference30 = new A.FillReference() { Index = 0U };
-            A.RgbColorModelPercentage rgbColorModelPercentage86 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.FillReference fillReference30 = new A.FillReference
+            {
+                Index = 0U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage86 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             fillReference30.Append(rgbColorModelPercentage86);
 
-            A.EffectReference effectReference30 = new A.EffectReference() { Index = 0U };
-            A.RgbColorModelPercentage rgbColorModelPercentage87 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.EffectReference effectReference30 = new A.EffectReference
+            {
+                Index = 0U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage87 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             effectReference30.Append(rgbColorModelPercentage87);
-            A.FontReference fontReference30 = new A.FontReference() { Index = A.FontCollectionIndexValues.Minor };
+            A.FontReference fontReference30 = new A.FontReference
+            {
+                Index = A.FontCollectionIndexValues.Minor
+            };
 
             style28.Append(lineReference30);
             style28.Append(fillReference30);
@@ -2493,11 +4500,21 @@ namespace OfficeOpenXml.Tests
             styleLabel28.Append(textProperties28);
             styleLabel28.Append(style28);
 
-            Dgm.StyleLabel styleLabel29 = new Dgm.StyleLabel() { Name = "parChTrans1D4" };
+            Dgm.StyleLabel styleLabel29 = new Dgm.StyleLabel
+            {
+                Name = "parChTrans1D4"
+            };
 
             Dgm.Scene3D scene3D30 = new Dgm.Scene3D();
-            A.Camera camera31 = new A.Camera() { Preset = A.PresetCameraValues.OrthographicFront };
-            A.LightRig lightRig31 = new A.LightRig() { Rig = A.LightRigValues.ThreePoints, Direction = A.LightRigDirectionValues.Top };
+            A.Camera camera31 = new A.Camera
+            {
+                Preset = A.PresetCameraValues.OrthographicFront
+            };
+            A.LightRig lightRig31 = new A.LightRig
+            {
+                Rig = A.LightRigValues.ThreePoints,
+                Direction = A.LightRigDirectionValues.Top
+            };
 
             scene3D30.Append(camera31);
             scene3D30.Append(lightRig31);
@@ -2506,21 +4523,48 @@ namespace OfficeOpenXml.Tests
 
             Dgm.Style style29 = new Dgm.Style();
 
-            A.LineReference lineReference31 = new A.LineReference() { Index = 2U };
-            A.RgbColorModelPercentage rgbColorModelPercentage88 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.LineReference lineReference31 = new A.LineReference
+            {
+                Index = 2U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage88 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             lineReference31.Append(rgbColorModelPercentage88);
 
-            A.FillReference fillReference31 = new A.FillReference() { Index = 0U };
-            A.RgbColorModelPercentage rgbColorModelPercentage89 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.FillReference fillReference31 = new A.FillReference
+            {
+                Index = 0U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage89 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             fillReference31.Append(rgbColorModelPercentage89);
 
-            A.EffectReference effectReference31 = new A.EffectReference() { Index = 0U };
-            A.RgbColorModelPercentage rgbColorModelPercentage90 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.EffectReference effectReference31 = new A.EffectReference
+            {
+                Index = 0U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage90 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             effectReference31.Append(rgbColorModelPercentage90);
-            A.FontReference fontReference31 = new A.FontReference() { Index = A.FontCollectionIndexValues.Minor };
+            A.FontReference fontReference31 = new A.FontReference
+            {
+                Index = A.FontCollectionIndexValues.Minor
+            };
 
             style29.Append(lineReference31);
             style29.Append(fillReference31);
@@ -2532,11 +4576,21 @@ namespace OfficeOpenXml.Tests
             styleLabel29.Append(textProperties29);
             styleLabel29.Append(style29);
 
-            Dgm.StyleLabel styleLabel30 = new Dgm.StyleLabel() { Name = "fgAcc1" };
+            Dgm.StyleLabel styleLabel30 = new Dgm.StyleLabel
+            {
+                Name = "fgAcc1"
+            };
 
             Dgm.Scene3D scene3D31 = new Dgm.Scene3D();
-            A.Camera camera32 = new A.Camera() { Preset = A.PresetCameraValues.OrthographicFront };
-            A.LightRig lightRig32 = new A.LightRig() { Rig = A.LightRigValues.ThreePoints, Direction = A.LightRigDirectionValues.Top };
+            A.Camera camera32 = new A.Camera
+            {
+                Preset = A.PresetCameraValues.OrthographicFront
+            };
+            A.LightRig lightRig32 = new A.LightRig
+            {
+                Rig = A.LightRigValues.ThreePoints,
+                Direction = A.LightRigDirectionValues.Top
+            };
 
             scene3D31.Append(camera32);
             scene3D31.Append(lightRig32);
@@ -2545,21 +4599,48 @@ namespace OfficeOpenXml.Tests
 
             Dgm.Style style30 = new Dgm.Style();
 
-            A.LineReference lineReference32 = new A.LineReference() { Index = 2U };
-            A.RgbColorModelPercentage rgbColorModelPercentage91 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.LineReference lineReference32 = new A.LineReference
+            {
+                Index = 2U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage91 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             lineReference32.Append(rgbColorModelPercentage91);
 
-            A.FillReference fillReference32 = new A.FillReference() { Index = 1U };
-            A.RgbColorModelPercentage rgbColorModelPercentage92 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.FillReference fillReference32 = new A.FillReference
+            {
+                Index = 1U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage92 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             fillReference32.Append(rgbColorModelPercentage92);
 
-            A.EffectReference effectReference32 = new A.EffectReference() { Index = 0U };
-            A.RgbColorModelPercentage rgbColorModelPercentage93 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.EffectReference effectReference32 = new A.EffectReference
+            {
+                Index = 0U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage93 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             effectReference32.Append(rgbColorModelPercentage93);
-            A.FontReference fontReference32 = new A.FontReference() { Index = A.FontCollectionIndexValues.Minor };
+            A.FontReference fontReference32 = new A.FontReference
+            {
+                Index = A.FontCollectionIndexValues.Minor
+            };
 
             style30.Append(lineReference32);
             style30.Append(fillReference32);
@@ -2571,11 +4652,21 @@ namespace OfficeOpenXml.Tests
             styleLabel30.Append(textProperties30);
             styleLabel30.Append(style30);
 
-            Dgm.StyleLabel styleLabel31 = new Dgm.StyleLabel() { Name = "conFgAcc1" };
+            Dgm.StyleLabel styleLabel31 = new Dgm.StyleLabel
+            {
+                Name = "conFgAcc1"
+            };
 
             Dgm.Scene3D scene3D32 = new Dgm.Scene3D();
-            A.Camera camera33 = new A.Camera() { Preset = A.PresetCameraValues.OrthographicFront };
-            A.LightRig lightRig33 = new A.LightRig() { Rig = A.LightRigValues.ThreePoints, Direction = A.LightRigDirectionValues.Top };
+            A.Camera camera33 = new A.Camera
+            {
+                Preset = A.PresetCameraValues.OrthographicFront
+            };
+            A.LightRig lightRig33 = new A.LightRig
+            {
+                Rig = A.LightRigValues.ThreePoints,
+                Direction = A.LightRigDirectionValues.Top
+            };
 
             scene3D32.Append(camera33);
             scene3D32.Append(lightRig33);
@@ -2584,21 +4675,48 @@ namespace OfficeOpenXml.Tests
 
             Dgm.Style style31 = new Dgm.Style();
 
-            A.LineReference lineReference33 = new A.LineReference() { Index = 2U };
-            A.RgbColorModelPercentage rgbColorModelPercentage94 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.LineReference lineReference33 = new A.LineReference
+            {
+                Index = 2U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage94 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             lineReference33.Append(rgbColorModelPercentage94);
 
-            A.FillReference fillReference33 = new A.FillReference() { Index = 1U };
-            A.RgbColorModelPercentage rgbColorModelPercentage95 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.FillReference fillReference33 = new A.FillReference
+            {
+                Index = 1U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage95 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             fillReference33.Append(rgbColorModelPercentage95);
 
-            A.EffectReference effectReference33 = new A.EffectReference() { Index = 0U };
-            A.RgbColorModelPercentage rgbColorModelPercentage96 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.EffectReference effectReference33 = new A.EffectReference
+            {
+                Index = 0U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage96 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             effectReference33.Append(rgbColorModelPercentage96);
-            A.FontReference fontReference33 = new A.FontReference() { Index = A.FontCollectionIndexValues.Minor };
+            A.FontReference fontReference33 = new A.FontReference
+            {
+                Index = A.FontCollectionIndexValues.Minor
+            };
 
             style31.Append(lineReference33);
             style31.Append(fillReference33);
@@ -2610,11 +4728,21 @@ namespace OfficeOpenXml.Tests
             styleLabel31.Append(textProperties31);
             styleLabel31.Append(style31);
 
-            Dgm.StyleLabel styleLabel32 = new Dgm.StyleLabel() { Name = "alignAcc1" };
+            Dgm.StyleLabel styleLabel32 = new Dgm.StyleLabel
+            {
+                Name = "alignAcc1"
+            };
 
             Dgm.Scene3D scene3D33 = new Dgm.Scene3D();
-            A.Camera camera34 = new A.Camera() { Preset = A.PresetCameraValues.OrthographicFront };
-            A.LightRig lightRig34 = new A.LightRig() { Rig = A.LightRigValues.ThreePoints, Direction = A.LightRigDirectionValues.Top };
+            A.Camera camera34 = new A.Camera
+            {
+                Preset = A.PresetCameraValues.OrthographicFront
+            };
+            A.LightRig lightRig34 = new A.LightRig
+            {
+                Rig = A.LightRigValues.ThreePoints,
+                Direction = A.LightRigDirectionValues.Top
+            };
 
             scene3D33.Append(camera34);
             scene3D33.Append(lightRig34);
@@ -2623,21 +4751,48 @@ namespace OfficeOpenXml.Tests
 
             Dgm.Style style32 = new Dgm.Style();
 
-            A.LineReference lineReference34 = new A.LineReference() { Index = 2U };
-            A.RgbColorModelPercentage rgbColorModelPercentage97 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.LineReference lineReference34 = new A.LineReference
+            {
+                Index = 2U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage97 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             lineReference34.Append(rgbColorModelPercentage97);
 
-            A.FillReference fillReference34 = new A.FillReference() { Index = 1U };
-            A.RgbColorModelPercentage rgbColorModelPercentage98 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.FillReference fillReference34 = new A.FillReference
+            {
+                Index = 1U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage98 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             fillReference34.Append(rgbColorModelPercentage98);
 
-            A.EffectReference effectReference34 = new A.EffectReference() { Index = 0U };
-            A.RgbColorModelPercentage rgbColorModelPercentage99 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.EffectReference effectReference34 = new A.EffectReference
+            {
+                Index = 0U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage99 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             effectReference34.Append(rgbColorModelPercentage99);
-            A.FontReference fontReference34 = new A.FontReference() { Index = A.FontCollectionIndexValues.Minor };
+            A.FontReference fontReference34 = new A.FontReference
+            {
+                Index = A.FontCollectionIndexValues.Minor
+            };
 
             style32.Append(lineReference34);
             style32.Append(fillReference34);
@@ -2649,11 +4804,21 @@ namespace OfficeOpenXml.Tests
             styleLabel32.Append(textProperties32);
             styleLabel32.Append(style32);
 
-            Dgm.StyleLabel styleLabel33 = new Dgm.StyleLabel() { Name = "trAlignAcc1" };
+            Dgm.StyleLabel styleLabel33 = new Dgm.StyleLabel
+            {
+                Name = "trAlignAcc1"
+            };
 
             Dgm.Scene3D scene3D34 = new Dgm.Scene3D();
-            A.Camera camera35 = new A.Camera() { Preset = A.PresetCameraValues.OrthographicFront };
-            A.LightRig lightRig35 = new A.LightRig() { Rig = A.LightRigValues.ThreePoints, Direction = A.LightRigDirectionValues.Top };
+            A.Camera camera35 = new A.Camera
+            {
+                Preset = A.PresetCameraValues.OrthographicFront
+            };
+            A.LightRig lightRig35 = new A.LightRig
+            {
+                Rig = A.LightRigValues.ThreePoints,
+                Direction = A.LightRigDirectionValues.Top
+            };
 
             scene3D34.Append(camera35);
             scene3D34.Append(lightRig35);
@@ -2662,21 +4827,48 @@ namespace OfficeOpenXml.Tests
 
             Dgm.Style style33 = new Dgm.Style();
 
-            A.LineReference lineReference35 = new A.LineReference() { Index = 1U };
-            A.RgbColorModelPercentage rgbColorModelPercentage100 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.LineReference lineReference35 = new A.LineReference
+            {
+                Index = 1U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage100 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             lineReference35.Append(rgbColorModelPercentage100);
 
-            A.FillReference fillReference35 = new A.FillReference() { Index = 1U };
-            A.RgbColorModelPercentage rgbColorModelPercentage101 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.FillReference fillReference35 = new A.FillReference
+            {
+                Index = 1U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage101 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             fillReference35.Append(rgbColorModelPercentage101);
 
-            A.EffectReference effectReference35 = new A.EffectReference() { Index = 0U };
-            A.RgbColorModelPercentage rgbColorModelPercentage102 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.EffectReference effectReference35 = new A.EffectReference
+            {
+                Index = 0U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage102 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             effectReference35.Append(rgbColorModelPercentage102);
-            A.FontReference fontReference35 = new A.FontReference() { Index = A.FontCollectionIndexValues.Minor };
+            A.FontReference fontReference35 = new A.FontReference
+            {
+                Index = A.FontCollectionIndexValues.Minor
+            };
 
             style33.Append(lineReference35);
             style33.Append(fillReference35);
@@ -2688,11 +4880,21 @@ namespace OfficeOpenXml.Tests
             styleLabel33.Append(textProperties33);
             styleLabel33.Append(style33);
 
-            Dgm.StyleLabel styleLabel34 = new Dgm.StyleLabel() { Name = "bgAcc1" };
+            Dgm.StyleLabel styleLabel34 = new Dgm.StyleLabel
+            {
+                Name = "bgAcc1"
+            };
 
             Dgm.Scene3D scene3D35 = new Dgm.Scene3D();
-            A.Camera camera36 = new A.Camera() { Preset = A.PresetCameraValues.OrthographicFront };
-            A.LightRig lightRig36 = new A.LightRig() { Rig = A.LightRigValues.ThreePoints, Direction = A.LightRigDirectionValues.Top };
+            A.Camera camera36 = new A.Camera
+            {
+                Preset = A.PresetCameraValues.OrthographicFront
+            };
+            A.LightRig lightRig36 = new A.LightRig
+            {
+                Rig = A.LightRigValues.ThreePoints,
+                Direction = A.LightRigDirectionValues.Top
+            };
 
             scene3D35.Append(camera36);
             scene3D35.Append(lightRig36);
@@ -2701,21 +4903,48 @@ namespace OfficeOpenXml.Tests
 
             Dgm.Style style34 = new Dgm.Style();
 
-            A.LineReference lineReference36 = new A.LineReference() { Index = 2U };
-            A.RgbColorModelPercentage rgbColorModelPercentage103 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.LineReference lineReference36 = new A.LineReference
+            {
+                Index = 2U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage103 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             lineReference36.Append(rgbColorModelPercentage103);
 
-            A.FillReference fillReference36 = new A.FillReference() { Index = 1U };
-            A.RgbColorModelPercentage rgbColorModelPercentage104 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.FillReference fillReference36 = new A.FillReference
+            {
+                Index = 1U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage104 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             fillReference36.Append(rgbColorModelPercentage104);
 
-            A.EffectReference effectReference36 = new A.EffectReference() { Index = 0U };
-            A.RgbColorModelPercentage rgbColorModelPercentage105 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.EffectReference effectReference36 = new A.EffectReference
+            {
+                Index = 0U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage105 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             effectReference36.Append(rgbColorModelPercentage105);
-            A.FontReference fontReference36 = new A.FontReference() { Index = A.FontCollectionIndexValues.Minor };
+            A.FontReference fontReference36 = new A.FontReference
+            {
+                Index = A.FontCollectionIndexValues.Minor
+            };
 
             style34.Append(lineReference36);
             style34.Append(fillReference36);
@@ -2727,11 +4956,21 @@ namespace OfficeOpenXml.Tests
             styleLabel34.Append(textProperties34);
             styleLabel34.Append(style34);
 
-            Dgm.StyleLabel styleLabel35 = new Dgm.StyleLabel() { Name = "solidFgAcc1" };
+            Dgm.StyleLabel styleLabel35 = new Dgm.StyleLabel
+            {
+                Name = "solidFgAcc1"
+            };
 
             Dgm.Scene3D scene3D36 = new Dgm.Scene3D();
-            A.Camera camera37 = new A.Camera() { Preset = A.PresetCameraValues.OrthographicFront };
-            A.LightRig lightRig37 = new A.LightRig() { Rig = A.LightRigValues.ThreePoints, Direction = A.LightRigDirectionValues.Top };
+            A.Camera camera37 = new A.Camera
+            {
+                Preset = A.PresetCameraValues.OrthographicFront
+            };
+            A.LightRig lightRig37 = new A.LightRig
+            {
+                Rig = A.LightRigValues.ThreePoints,
+                Direction = A.LightRigDirectionValues.Top
+            };
 
             scene3D36.Append(camera37);
             scene3D36.Append(lightRig37);
@@ -2740,21 +4979,48 @@ namespace OfficeOpenXml.Tests
 
             Dgm.Style style35 = new Dgm.Style();
 
-            A.LineReference lineReference37 = new A.LineReference() { Index = 2U };
-            A.RgbColorModelPercentage rgbColorModelPercentage106 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.LineReference lineReference37 = new A.LineReference
+            {
+                Index = 2U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage106 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             lineReference37.Append(rgbColorModelPercentage106);
 
-            A.FillReference fillReference37 = new A.FillReference() { Index = 1U };
-            A.RgbColorModelPercentage rgbColorModelPercentage107 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.FillReference fillReference37 = new A.FillReference
+            {
+                Index = 1U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage107 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             fillReference37.Append(rgbColorModelPercentage107);
 
-            A.EffectReference effectReference37 = new A.EffectReference() { Index = 0U };
-            A.RgbColorModelPercentage rgbColorModelPercentage108 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.EffectReference effectReference37 = new A.EffectReference
+            {
+                Index = 0U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage108 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             effectReference37.Append(rgbColorModelPercentage108);
-            A.FontReference fontReference37 = new A.FontReference() { Index = A.FontCollectionIndexValues.Minor };
+            A.FontReference fontReference37 = new A.FontReference
+            {
+                Index = A.FontCollectionIndexValues.Minor
+            };
 
             style35.Append(lineReference37);
             style35.Append(fillReference37);
@@ -2766,11 +5032,21 @@ namespace OfficeOpenXml.Tests
             styleLabel35.Append(textProperties35);
             styleLabel35.Append(style35);
 
-            Dgm.StyleLabel styleLabel36 = new Dgm.StyleLabel() { Name = "solidAlignAcc1" };
+            Dgm.StyleLabel styleLabel36 = new Dgm.StyleLabel
+            {
+                Name = "solidAlignAcc1"
+            };
 
             Dgm.Scene3D scene3D37 = new Dgm.Scene3D();
-            A.Camera camera38 = new A.Camera() { Preset = A.PresetCameraValues.OrthographicFront };
-            A.LightRig lightRig38 = new A.LightRig() { Rig = A.LightRigValues.ThreePoints, Direction = A.LightRigDirectionValues.Top };
+            A.Camera camera38 = new A.Camera
+            {
+                Preset = A.PresetCameraValues.OrthographicFront
+            };
+            A.LightRig lightRig38 = new A.LightRig
+            {
+                Rig = A.LightRigValues.ThreePoints,
+                Direction = A.LightRigDirectionValues.Top
+            };
 
             scene3D37.Append(camera38);
             scene3D37.Append(lightRig38);
@@ -2779,21 +5055,48 @@ namespace OfficeOpenXml.Tests
 
             Dgm.Style style36 = new Dgm.Style();
 
-            A.LineReference lineReference38 = new A.LineReference() { Index = 2U };
-            A.RgbColorModelPercentage rgbColorModelPercentage109 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.LineReference lineReference38 = new A.LineReference
+            {
+                Index = 2U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage109 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             lineReference38.Append(rgbColorModelPercentage109);
 
-            A.FillReference fillReference38 = new A.FillReference() { Index = 1U };
-            A.RgbColorModelPercentage rgbColorModelPercentage110 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.FillReference fillReference38 = new A.FillReference
+            {
+                Index = 1U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage110 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             fillReference38.Append(rgbColorModelPercentage110);
 
-            A.EffectReference effectReference38 = new A.EffectReference() { Index = 0U };
-            A.RgbColorModelPercentage rgbColorModelPercentage111 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.EffectReference effectReference38 = new A.EffectReference
+            {
+                Index = 0U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage111 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             effectReference38.Append(rgbColorModelPercentage111);
-            A.FontReference fontReference38 = new A.FontReference() { Index = A.FontCollectionIndexValues.Minor };
+            A.FontReference fontReference38 = new A.FontReference
+            {
+                Index = A.FontCollectionIndexValues.Minor
+            };
 
             style36.Append(lineReference38);
             style36.Append(fillReference38);
@@ -2805,11 +5108,21 @@ namespace OfficeOpenXml.Tests
             styleLabel36.Append(textProperties36);
             styleLabel36.Append(style36);
 
-            Dgm.StyleLabel styleLabel37 = new Dgm.StyleLabel() { Name = "solidBgAcc1" };
+            Dgm.StyleLabel styleLabel37 = new Dgm.StyleLabel
+            {
+                Name = "solidBgAcc1"
+            };
 
             Dgm.Scene3D scene3D38 = new Dgm.Scene3D();
-            A.Camera camera39 = new A.Camera() { Preset = A.PresetCameraValues.OrthographicFront };
-            A.LightRig lightRig39 = new A.LightRig() { Rig = A.LightRigValues.ThreePoints, Direction = A.LightRigDirectionValues.Top };
+            A.Camera camera39 = new A.Camera
+            {
+                Preset = A.PresetCameraValues.OrthographicFront
+            };
+            A.LightRig lightRig39 = new A.LightRig
+            {
+                Rig = A.LightRigValues.ThreePoints,
+                Direction = A.LightRigDirectionValues.Top
+            };
 
             scene3D38.Append(camera39);
             scene3D38.Append(lightRig39);
@@ -2818,21 +5131,48 @@ namespace OfficeOpenXml.Tests
 
             Dgm.Style style37 = new Dgm.Style();
 
-            A.LineReference lineReference39 = new A.LineReference() { Index = 2U };
-            A.RgbColorModelPercentage rgbColorModelPercentage112 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.LineReference lineReference39 = new A.LineReference
+            {
+                Index = 2U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage112 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             lineReference39.Append(rgbColorModelPercentage112);
 
-            A.FillReference fillReference39 = new A.FillReference() { Index = 1U };
-            A.RgbColorModelPercentage rgbColorModelPercentage113 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.FillReference fillReference39 = new A.FillReference
+            {
+                Index = 1U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage113 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             fillReference39.Append(rgbColorModelPercentage113);
 
-            A.EffectReference effectReference39 = new A.EffectReference() { Index = 0U };
-            A.RgbColorModelPercentage rgbColorModelPercentage114 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.EffectReference effectReference39 = new A.EffectReference
+            {
+                Index = 0U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage114 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             effectReference39.Append(rgbColorModelPercentage114);
-            A.FontReference fontReference39 = new A.FontReference() { Index = A.FontCollectionIndexValues.Minor };
+            A.FontReference fontReference39 = new A.FontReference
+            {
+                Index = A.FontCollectionIndexValues.Minor
+            };
 
             style37.Append(lineReference39);
             style37.Append(fillReference39);
@@ -2844,11 +5184,21 @@ namespace OfficeOpenXml.Tests
             styleLabel37.Append(textProperties37);
             styleLabel37.Append(style37);
 
-            Dgm.StyleLabel styleLabel38 = new Dgm.StyleLabel() { Name = "fgAccFollowNode1" };
+            Dgm.StyleLabel styleLabel38 = new Dgm.StyleLabel
+            {
+                Name = "fgAccFollowNode1"
+            };
 
             Dgm.Scene3D scene3D39 = new Dgm.Scene3D();
-            A.Camera camera40 = new A.Camera() { Preset = A.PresetCameraValues.OrthographicFront };
-            A.LightRig lightRig40 = new A.LightRig() { Rig = A.LightRigValues.ThreePoints, Direction = A.LightRigDirectionValues.Top };
+            A.Camera camera40 = new A.Camera
+            {
+                Preset = A.PresetCameraValues.OrthographicFront
+            };
+            A.LightRig lightRig40 = new A.LightRig
+            {
+                Rig = A.LightRigValues.ThreePoints,
+                Direction = A.LightRigDirectionValues.Top
+            };
 
             scene3D39.Append(camera40);
             scene3D39.Append(lightRig40);
@@ -2857,21 +5207,48 @@ namespace OfficeOpenXml.Tests
 
             Dgm.Style style38 = new Dgm.Style();
 
-            A.LineReference lineReference40 = new A.LineReference() { Index = 2U };
-            A.RgbColorModelPercentage rgbColorModelPercentage115 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.LineReference lineReference40 = new A.LineReference
+            {
+                Index = 2U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage115 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             lineReference40.Append(rgbColorModelPercentage115);
 
-            A.FillReference fillReference40 = new A.FillReference() { Index = 1U };
-            A.RgbColorModelPercentage rgbColorModelPercentage116 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.FillReference fillReference40 = new A.FillReference
+            {
+                Index = 1U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage116 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             fillReference40.Append(rgbColorModelPercentage116);
 
-            A.EffectReference effectReference40 = new A.EffectReference() { Index = 0U };
-            A.RgbColorModelPercentage rgbColorModelPercentage117 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.EffectReference effectReference40 = new A.EffectReference
+            {
+                Index = 0U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage117 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             effectReference40.Append(rgbColorModelPercentage117);
-            A.FontReference fontReference40 = new A.FontReference() { Index = A.FontCollectionIndexValues.Minor };
+            A.FontReference fontReference40 = new A.FontReference
+            {
+                Index = A.FontCollectionIndexValues.Minor
+            };
 
             style38.Append(lineReference40);
             style38.Append(fillReference40);
@@ -2883,11 +5260,21 @@ namespace OfficeOpenXml.Tests
             styleLabel38.Append(textProperties38);
             styleLabel38.Append(style38);
 
-            Dgm.StyleLabel styleLabel39 = new Dgm.StyleLabel() { Name = "alignAccFollowNode1" };
+            Dgm.StyleLabel styleLabel39 = new Dgm.StyleLabel
+            {
+                Name = "alignAccFollowNode1"
+            };
 
             Dgm.Scene3D scene3D40 = new Dgm.Scene3D();
-            A.Camera camera41 = new A.Camera() { Preset = A.PresetCameraValues.OrthographicFront };
-            A.LightRig lightRig41 = new A.LightRig() { Rig = A.LightRigValues.ThreePoints, Direction = A.LightRigDirectionValues.Top };
+            A.Camera camera41 = new A.Camera
+            {
+                Preset = A.PresetCameraValues.OrthographicFront
+            };
+            A.LightRig lightRig41 = new A.LightRig
+            {
+                Rig = A.LightRigValues.ThreePoints,
+                Direction = A.LightRigDirectionValues.Top
+            };
 
             scene3D40.Append(camera41);
             scene3D40.Append(lightRig41);
@@ -2896,21 +5283,48 @@ namespace OfficeOpenXml.Tests
 
             Dgm.Style style39 = new Dgm.Style();
 
-            A.LineReference lineReference41 = new A.LineReference() { Index = 2U };
-            A.RgbColorModelPercentage rgbColorModelPercentage118 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.LineReference lineReference41 = new A.LineReference
+            {
+                Index = 2U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage118 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             lineReference41.Append(rgbColorModelPercentage118);
 
-            A.FillReference fillReference41 = new A.FillReference() { Index = 1U };
-            A.RgbColorModelPercentage rgbColorModelPercentage119 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.FillReference fillReference41 = new A.FillReference
+            {
+                Index = 1U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage119 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             fillReference41.Append(rgbColorModelPercentage119);
 
-            A.EffectReference effectReference41 = new A.EffectReference() { Index = 0U };
-            A.RgbColorModelPercentage rgbColorModelPercentage120 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.EffectReference effectReference41 = new A.EffectReference
+            {
+                Index = 0U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage120 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             effectReference41.Append(rgbColorModelPercentage120);
-            A.FontReference fontReference41 = new A.FontReference() { Index = A.FontCollectionIndexValues.Minor };
+            A.FontReference fontReference41 = new A.FontReference
+            {
+                Index = A.FontCollectionIndexValues.Minor
+            };
 
             style39.Append(lineReference41);
             style39.Append(fillReference41);
@@ -2922,11 +5336,21 @@ namespace OfficeOpenXml.Tests
             styleLabel39.Append(textProperties39);
             styleLabel39.Append(style39);
 
-            Dgm.StyleLabel styleLabel40 = new Dgm.StyleLabel() { Name = "bgAccFollowNode1" };
+            Dgm.StyleLabel styleLabel40 = new Dgm.StyleLabel
+            {
+                Name = "bgAccFollowNode1"
+            };
 
             Dgm.Scene3D scene3D41 = new Dgm.Scene3D();
-            A.Camera camera42 = new A.Camera() { Preset = A.PresetCameraValues.OrthographicFront };
-            A.LightRig lightRig42 = new A.LightRig() { Rig = A.LightRigValues.ThreePoints, Direction = A.LightRigDirectionValues.Top };
+            A.Camera camera42 = new A.Camera
+            {
+                Preset = A.PresetCameraValues.OrthographicFront
+            };
+            A.LightRig lightRig42 = new A.LightRig
+            {
+                Rig = A.LightRigValues.ThreePoints,
+                Direction = A.LightRigDirectionValues.Top
+            };
 
             scene3D41.Append(camera42);
             scene3D41.Append(lightRig42);
@@ -2935,21 +5359,48 @@ namespace OfficeOpenXml.Tests
 
             Dgm.Style style40 = new Dgm.Style();
 
-            A.LineReference lineReference42 = new A.LineReference() { Index = 2U };
-            A.RgbColorModelPercentage rgbColorModelPercentage121 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.LineReference lineReference42 = new A.LineReference
+            {
+                Index = 2U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage121 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             lineReference42.Append(rgbColorModelPercentage121);
 
-            A.FillReference fillReference42 = new A.FillReference() { Index = 1U };
-            A.RgbColorModelPercentage rgbColorModelPercentage122 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.FillReference fillReference42 = new A.FillReference
+            {
+                Index = 1U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage122 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             fillReference42.Append(rgbColorModelPercentage122);
 
-            A.EffectReference effectReference42 = new A.EffectReference() { Index = 0U };
-            A.RgbColorModelPercentage rgbColorModelPercentage123 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.EffectReference effectReference42 = new A.EffectReference
+            {
+                Index = 0U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage123 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             effectReference42.Append(rgbColorModelPercentage123);
-            A.FontReference fontReference42 = new A.FontReference() { Index = A.FontCollectionIndexValues.Minor };
+            A.FontReference fontReference42 = new A.FontReference
+            {
+                Index = A.FontCollectionIndexValues.Minor
+            };
 
             style40.Append(lineReference42);
             style40.Append(fillReference42);
@@ -2961,11 +5412,21 @@ namespace OfficeOpenXml.Tests
             styleLabel40.Append(textProperties40);
             styleLabel40.Append(style40);
 
-            Dgm.StyleLabel styleLabel41 = new Dgm.StyleLabel() { Name = "fgAcc0" };
+            Dgm.StyleLabel styleLabel41 = new Dgm.StyleLabel
+            {
+                Name = "fgAcc0"
+            };
 
             Dgm.Scene3D scene3D42 = new Dgm.Scene3D();
-            A.Camera camera43 = new A.Camera() { Preset = A.PresetCameraValues.OrthographicFront };
-            A.LightRig lightRig43 = new A.LightRig() { Rig = A.LightRigValues.ThreePoints, Direction = A.LightRigDirectionValues.Top };
+            A.Camera camera43 = new A.Camera
+            {
+                Preset = A.PresetCameraValues.OrthographicFront
+            };
+            A.LightRig lightRig43 = new A.LightRig
+            {
+                Rig = A.LightRigValues.ThreePoints,
+                Direction = A.LightRigDirectionValues.Top
+            };
 
             scene3D42.Append(camera43);
             scene3D42.Append(lightRig43);
@@ -2974,21 +5435,48 @@ namespace OfficeOpenXml.Tests
 
             Dgm.Style style41 = new Dgm.Style();
 
-            A.LineReference lineReference43 = new A.LineReference() { Index = 2U };
-            A.RgbColorModelPercentage rgbColorModelPercentage124 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.LineReference lineReference43 = new A.LineReference
+            {
+                Index = 2U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage124 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             lineReference43.Append(rgbColorModelPercentage124);
 
-            A.FillReference fillReference43 = new A.FillReference() { Index = 1U };
-            A.RgbColorModelPercentage rgbColorModelPercentage125 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.FillReference fillReference43 = new A.FillReference
+            {
+                Index = 1U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage125 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             fillReference43.Append(rgbColorModelPercentage125);
 
-            A.EffectReference effectReference43 = new A.EffectReference() { Index = 0U };
-            A.RgbColorModelPercentage rgbColorModelPercentage126 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.EffectReference effectReference43 = new A.EffectReference
+            {
+                Index = 0U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage126 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             effectReference43.Append(rgbColorModelPercentage126);
-            A.FontReference fontReference43 = new A.FontReference() { Index = A.FontCollectionIndexValues.Minor };
+            A.FontReference fontReference43 = new A.FontReference
+            {
+                Index = A.FontCollectionIndexValues.Minor
+            };
 
             style41.Append(lineReference43);
             style41.Append(fillReference43);
@@ -3000,11 +5488,21 @@ namespace OfficeOpenXml.Tests
             styleLabel41.Append(textProperties41);
             styleLabel41.Append(style41);
 
-            Dgm.StyleLabel styleLabel42 = new Dgm.StyleLabel() { Name = "fgAcc2" };
+            Dgm.StyleLabel styleLabel42 = new Dgm.StyleLabel
+            {
+                Name = "fgAcc2"
+            };
 
             Dgm.Scene3D scene3D43 = new Dgm.Scene3D();
-            A.Camera camera44 = new A.Camera() { Preset = A.PresetCameraValues.OrthographicFront };
-            A.LightRig lightRig44 = new A.LightRig() { Rig = A.LightRigValues.ThreePoints, Direction = A.LightRigDirectionValues.Top };
+            A.Camera camera44 = new A.Camera
+            {
+                Preset = A.PresetCameraValues.OrthographicFront
+            };
+            A.LightRig lightRig44 = new A.LightRig
+            {
+                Rig = A.LightRigValues.ThreePoints,
+                Direction = A.LightRigDirectionValues.Top
+            };
 
             scene3D43.Append(camera44);
             scene3D43.Append(lightRig44);
@@ -3013,21 +5511,48 @@ namespace OfficeOpenXml.Tests
 
             Dgm.Style style42 = new Dgm.Style();
 
-            A.LineReference lineReference44 = new A.LineReference() { Index = 2U };
-            A.RgbColorModelPercentage rgbColorModelPercentage127 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.LineReference lineReference44 = new A.LineReference
+            {
+                Index = 2U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage127 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             lineReference44.Append(rgbColorModelPercentage127);
 
-            A.FillReference fillReference44 = new A.FillReference() { Index = 1U };
-            A.RgbColorModelPercentage rgbColorModelPercentage128 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.FillReference fillReference44 = new A.FillReference
+            {
+                Index = 1U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage128 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             fillReference44.Append(rgbColorModelPercentage128);
 
-            A.EffectReference effectReference44 = new A.EffectReference() { Index = 0U };
-            A.RgbColorModelPercentage rgbColorModelPercentage129 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.EffectReference effectReference44 = new A.EffectReference
+            {
+                Index = 0U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage129 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             effectReference44.Append(rgbColorModelPercentage129);
-            A.FontReference fontReference44 = new A.FontReference() { Index = A.FontCollectionIndexValues.Minor };
+            A.FontReference fontReference44 = new A.FontReference
+            {
+                Index = A.FontCollectionIndexValues.Minor
+            };
 
             style42.Append(lineReference44);
             style42.Append(fillReference44);
@@ -3039,11 +5564,21 @@ namespace OfficeOpenXml.Tests
             styleLabel42.Append(textProperties42);
             styleLabel42.Append(style42);
 
-            Dgm.StyleLabel styleLabel43 = new Dgm.StyleLabel() { Name = "fgAcc3" };
+            Dgm.StyleLabel styleLabel43 = new Dgm.StyleLabel
+            {
+                Name = "fgAcc3"
+            };
 
             Dgm.Scene3D scene3D44 = new Dgm.Scene3D();
-            A.Camera camera45 = new A.Camera() { Preset = A.PresetCameraValues.OrthographicFront };
-            A.LightRig lightRig45 = new A.LightRig() { Rig = A.LightRigValues.ThreePoints, Direction = A.LightRigDirectionValues.Top };
+            A.Camera camera45 = new A.Camera
+            {
+                Preset = A.PresetCameraValues.OrthographicFront
+            };
+            A.LightRig lightRig45 = new A.LightRig
+            {
+                Rig = A.LightRigValues.ThreePoints,
+                Direction = A.LightRigDirectionValues.Top
+            };
 
             scene3D44.Append(camera45);
             scene3D44.Append(lightRig45);
@@ -3052,21 +5587,48 @@ namespace OfficeOpenXml.Tests
 
             Dgm.Style style43 = new Dgm.Style();
 
-            A.LineReference lineReference45 = new A.LineReference() { Index = 2U };
-            A.RgbColorModelPercentage rgbColorModelPercentage130 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.LineReference lineReference45 = new A.LineReference
+            {
+                Index = 2U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage130 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             lineReference45.Append(rgbColorModelPercentage130);
 
-            A.FillReference fillReference45 = new A.FillReference() { Index = 1U };
-            A.RgbColorModelPercentage rgbColorModelPercentage131 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.FillReference fillReference45 = new A.FillReference
+            {
+                Index = 1U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage131 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             fillReference45.Append(rgbColorModelPercentage131);
 
-            A.EffectReference effectReference45 = new A.EffectReference() { Index = 0U };
-            A.RgbColorModelPercentage rgbColorModelPercentage132 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.EffectReference effectReference45 = new A.EffectReference
+            {
+                Index = 0U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage132 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             effectReference45.Append(rgbColorModelPercentage132);
-            A.FontReference fontReference45 = new A.FontReference() { Index = A.FontCollectionIndexValues.Minor };
+            A.FontReference fontReference45 = new A.FontReference
+            {
+                Index = A.FontCollectionIndexValues.Minor
+            };
 
             style43.Append(lineReference45);
             style43.Append(fillReference45);
@@ -3078,11 +5640,21 @@ namespace OfficeOpenXml.Tests
             styleLabel43.Append(textProperties43);
             styleLabel43.Append(style43);
 
-            Dgm.StyleLabel styleLabel44 = new Dgm.StyleLabel() { Name = "fgAcc4" };
+            Dgm.StyleLabel styleLabel44 = new Dgm.StyleLabel
+            {
+                Name = "fgAcc4"
+            };
 
             Dgm.Scene3D scene3D45 = new Dgm.Scene3D();
-            A.Camera camera46 = new A.Camera() { Preset = A.PresetCameraValues.OrthographicFront };
-            A.LightRig lightRig46 = new A.LightRig() { Rig = A.LightRigValues.ThreePoints, Direction = A.LightRigDirectionValues.Top };
+            A.Camera camera46 = new A.Camera
+            {
+                Preset = A.PresetCameraValues.OrthographicFront
+            };
+            A.LightRig lightRig46 = new A.LightRig
+            {
+                Rig = A.LightRigValues.ThreePoints,
+                Direction = A.LightRigDirectionValues.Top
+            };
 
             scene3D45.Append(camera46);
             scene3D45.Append(lightRig46);
@@ -3091,21 +5663,48 @@ namespace OfficeOpenXml.Tests
 
             Dgm.Style style44 = new Dgm.Style();
 
-            A.LineReference lineReference46 = new A.LineReference() { Index = 2U };
-            A.RgbColorModelPercentage rgbColorModelPercentage133 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.LineReference lineReference46 = new A.LineReference
+            {
+                Index = 2U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage133 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             lineReference46.Append(rgbColorModelPercentage133);
 
-            A.FillReference fillReference46 = new A.FillReference() { Index = 1U };
-            A.RgbColorModelPercentage rgbColorModelPercentage134 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.FillReference fillReference46 = new A.FillReference
+            {
+                Index = 1U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage134 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             fillReference46.Append(rgbColorModelPercentage134);
 
-            A.EffectReference effectReference46 = new A.EffectReference() { Index = 0U };
-            A.RgbColorModelPercentage rgbColorModelPercentage135 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.EffectReference effectReference46 = new A.EffectReference
+            {
+                Index = 0U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage135 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             effectReference46.Append(rgbColorModelPercentage135);
-            A.FontReference fontReference46 = new A.FontReference() { Index = A.FontCollectionIndexValues.Minor };
+            A.FontReference fontReference46 = new A.FontReference
+            {
+                Index = A.FontCollectionIndexValues.Minor
+            };
 
             style44.Append(lineReference46);
             style44.Append(fillReference46);
@@ -3117,11 +5716,21 @@ namespace OfficeOpenXml.Tests
             styleLabel44.Append(textProperties44);
             styleLabel44.Append(style44);
 
-            Dgm.StyleLabel styleLabel45 = new Dgm.StyleLabel() { Name = "bgShp" };
+            Dgm.StyleLabel styleLabel45 = new Dgm.StyleLabel
+            {
+                Name = "bgShp"
+            };
 
             Dgm.Scene3D scene3D46 = new Dgm.Scene3D();
-            A.Camera camera47 = new A.Camera() { Preset = A.PresetCameraValues.OrthographicFront };
-            A.LightRig lightRig47 = new A.LightRig() { Rig = A.LightRigValues.ThreePoints, Direction = A.LightRigDirectionValues.Top };
+            A.Camera camera47 = new A.Camera
+            {
+                Preset = A.PresetCameraValues.OrthographicFront
+            };
+            A.LightRig lightRig47 = new A.LightRig
+            {
+                Rig = A.LightRigValues.ThreePoints,
+                Direction = A.LightRigDirectionValues.Top
+            };
 
             scene3D46.Append(camera47);
             scene3D46.Append(lightRig47);
@@ -3130,21 +5739,48 @@ namespace OfficeOpenXml.Tests
 
             Dgm.Style style45 = new Dgm.Style();
 
-            A.LineReference lineReference47 = new A.LineReference() { Index = 0U };
-            A.RgbColorModelPercentage rgbColorModelPercentage136 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.LineReference lineReference47 = new A.LineReference
+            {
+                Index = 0U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage136 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             lineReference47.Append(rgbColorModelPercentage136);
 
-            A.FillReference fillReference47 = new A.FillReference() { Index = 1U };
-            A.RgbColorModelPercentage rgbColorModelPercentage137 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.FillReference fillReference47 = new A.FillReference
+            {
+                Index = 1U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage137 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             fillReference47.Append(rgbColorModelPercentage137);
 
-            A.EffectReference effectReference47 = new A.EffectReference() { Index = 0U };
-            A.RgbColorModelPercentage rgbColorModelPercentage138 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.EffectReference effectReference47 = new A.EffectReference
+            {
+                Index = 0U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage138 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             effectReference47.Append(rgbColorModelPercentage138);
-            A.FontReference fontReference47 = new A.FontReference() { Index = A.FontCollectionIndexValues.Minor };
+            A.FontReference fontReference47 = new A.FontReference
+            {
+                Index = A.FontCollectionIndexValues.Minor
+            };
 
             style45.Append(lineReference47);
             style45.Append(fillReference47);
@@ -3156,11 +5792,21 @@ namespace OfficeOpenXml.Tests
             styleLabel45.Append(textProperties45);
             styleLabel45.Append(style45);
 
-            Dgm.StyleLabel styleLabel46 = new Dgm.StyleLabel() { Name = "dkBgShp" };
+            Dgm.StyleLabel styleLabel46 = new Dgm.StyleLabel
+            {
+                Name = "dkBgShp"
+            };
 
             Dgm.Scene3D scene3D47 = new Dgm.Scene3D();
-            A.Camera camera48 = new A.Camera() { Preset = A.PresetCameraValues.OrthographicFront };
-            A.LightRig lightRig48 = new A.LightRig() { Rig = A.LightRigValues.ThreePoints, Direction = A.LightRigDirectionValues.Top };
+            A.Camera camera48 = new A.Camera
+            {
+                Preset = A.PresetCameraValues.OrthographicFront
+            };
+            A.LightRig lightRig48 = new A.LightRig
+            {
+                Rig = A.LightRigValues.ThreePoints,
+                Direction = A.LightRigDirectionValues.Top
+            };
 
             scene3D47.Append(camera48);
             scene3D47.Append(lightRig48);
@@ -3169,21 +5815,48 @@ namespace OfficeOpenXml.Tests
 
             Dgm.Style style46 = new Dgm.Style();
 
-            A.LineReference lineReference48 = new A.LineReference() { Index = 0U };
-            A.RgbColorModelPercentage rgbColorModelPercentage139 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.LineReference lineReference48 = new A.LineReference
+            {
+                Index = 0U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage139 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             lineReference48.Append(rgbColorModelPercentage139);
 
-            A.FillReference fillReference48 = new A.FillReference() { Index = 1U };
-            A.RgbColorModelPercentage rgbColorModelPercentage140 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.FillReference fillReference48 = new A.FillReference
+            {
+                Index = 1U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage140 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             fillReference48.Append(rgbColorModelPercentage140);
 
-            A.EffectReference effectReference48 = new A.EffectReference() { Index = 0U };
-            A.RgbColorModelPercentage rgbColorModelPercentage141 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.EffectReference effectReference48 = new A.EffectReference
+            {
+                Index = 0U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage141 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             effectReference48.Append(rgbColorModelPercentage141);
-            A.FontReference fontReference48 = new A.FontReference() { Index = A.FontCollectionIndexValues.Minor };
+            A.FontReference fontReference48 = new A.FontReference
+            {
+                Index = A.FontCollectionIndexValues.Minor
+            };
 
             style46.Append(lineReference48);
             style46.Append(fillReference48);
@@ -3195,11 +5868,21 @@ namespace OfficeOpenXml.Tests
             styleLabel46.Append(textProperties46);
             styleLabel46.Append(style46);
 
-            Dgm.StyleLabel styleLabel47 = new Dgm.StyleLabel() { Name = "trBgShp" };
+            Dgm.StyleLabel styleLabel47 = new Dgm.StyleLabel
+            {
+                Name = "trBgShp"
+            };
 
             Dgm.Scene3D scene3D48 = new Dgm.Scene3D();
-            A.Camera camera49 = new A.Camera() { Preset = A.PresetCameraValues.OrthographicFront };
-            A.LightRig lightRig49 = new A.LightRig() { Rig = A.LightRigValues.ThreePoints, Direction = A.LightRigDirectionValues.Top };
+            A.Camera camera49 = new A.Camera
+            {
+                Preset = A.PresetCameraValues.OrthographicFront
+            };
+            A.LightRig lightRig49 = new A.LightRig
+            {
+                Rig = A.LightRigValues.ThreePoints,
+                Direction = A.LightRigDirectionValues.Top
+            };
 
             scene3D48.Append(camera49);
             scene3D48.Append(lightRig49);
@@ -3208,21 +5891,48 @@ namespace OfficeOpenXml.Tests
 
             Dgm.Style style47 = new Dgm.Style();
 
-            A.LineReference lineReference49 = new A.LineReference() { Index = 0U };
-            A.RgbColorModelPercentage rgbColorModelPercentage142 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.LineReference lineReference49 = new A.LineReference
+            {
+                Index = 0U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage142 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             lineReference49.Append(rgbColorModelPercentage142);
 
-            A.FillReference fillReference49 = new A.FillReference() { Index = 1U };
-            A.RgbColorModelPercentage rgbColorModelPercentage143 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.FillReference fillReference49 = new A.FillReference
+            {
+                Index = 1U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage143 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             fillReference49.Append(rgbColorModelPercentage143);
 
-            A.EffectReference effectReference49 = new A.EffectReference() { Index = 0U };
-            A.RgbColorModelPercentage rgbColorModelPercentage144 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.EffectReference effectReference49 = new A.EffectReference
+            {
+                Index = 0U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage144 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             effectReference49.Append(rgbColorModelPercentage144);
-            A.FontReference fontReference49 = new A.FontReference() { Index = A.FontCollectionIndexValues.Minor };
+            A.FontReference fontReference49 = new A.FontReference
+            {
+                Index = A.FontCollectionIndexValues.Minor
+            };
 
             style47.Append(lineReference49);
             style47.Append(fillReference49);
@@ -3234,11 +5944,21 @@ namespace OfficeOpenXml.Tests
             styleLabel47.Append(textProperties47);
             styleLabel47.Append(style47);
 
-            Dgm.StyleLabel styleLabel48 = new Dgm.StyleLabel() { Name = "fgShp" };
+            Dgm.StyleLabel styleLabel48 = new Dgm.StyleLabel
+            {
+                Name = "fgShp"
+            };
 
             Dgm.Scene3D scene3D49 = new Dgm.Scene3D();
-            A.Camera camera50 = new A.Camera() { Preset = A.PresetCameraValues.OrthographicFront };
-            A.LightRig lightRig50 = new A.LightRig() { Rig = A.LightRigValues.ThreePoints, Direction = A.LightRigDirectionValues.Top };
+            A.Camera camera50 = new A.Camera
+            {
+                Preset = A.PresetCameraValues.OrthographicFront
+            };
+            A.LightRig lightRig50 = new A.LightRig
+            {
+                Rig = A.LightRigValues.ThreePoints,
+                Direction = A.LightRigDirectionValues.Top
+            };
 
             scene3D49.Append(camera50);
             scene3D49.Append(lightRig50);
@@ -3247,21 +5967,48 @@ namespace OfficeOpenXml.Tests
 
             Dgm.Style style48 = new Dgm.Style();
 
-            A.LineReference lineReference50 = new A.LineReference() { Index = 2U };
-            A.RgbColorModelPercentage rgbColorModelPercentage145 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.LineReference lineReference50 = new A.LineReference
+            {
+                Index = 2U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage145 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             lineReference50.Append(rgbColorModelPercentage145);
 
-            A.FillReference fillReference50 = new A.FillReference() { Index = 1U };
-            A.RgbColorModelPercentage rgbColorModelPercentage146 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.FillReference fillReference50 = new A.FillReference
+            {
+                Index = 1U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage146 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             fillReference50.Append(rgbColorModelPercentage146);
 
-            A.EffectReference effectReference50 = new A.EffectReference() { Index = 0U };
-            A.RgbColorModelPercentage rgbColorModelPercentage147 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.EffectReference effectReference50 = new A.EffectReference
+            {
+                Index = 0U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage147 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             effectReference50.Append(rgbColorModelPercentage147);
-            A.FontReference fontReference50 = new A.FontReference() { Index = A.FontCollectionIndexValues.Minor };
+            A.FontReference fontReference50 = new A.FontReference
+            {
+                Index = A.FontCollectionIndexValues.Minor
+            };
 
             style48.Append(lineReference50);
             style48.Append(fillReference50);
@@ -3273,11 +6020,21 @@ namespace OfficeOpenXml.Tests
             styleLabel48.Append(textProperties48);
             styleLabel48.Append(style48);
 
-            Dgm.StyleLabel styleLabel49 = new Dgm.StyleLabel() { Name = "revTx" };
+            Dgm.StyleLabel styleLabel49 = new Dgm.StyleLabel
+            {
+                Name = "revTx"
+            };
 
             Dgm.Scene3D scene3D50 = new Dgm.Scene3D();
-            A.Camera camera51 = new A.Camera() { Preset = A.PresetCameraValues.OrthographicFront };
-            A.LightRig lightRig51 = new A.LightRig() { Rig = A.LightRigValues.ThreePoints, Direction = A.LightRigDirectionValues.Top };
+            A.Camera camera51 = new A.Camera
+            {
+                Preset = A.PresetCameraValues.OrthographicFront
+            };
+            A.LightRig lightRig51 = new A.LightRig
+            {
+                Rig = A.LightRigValues.ThreePoints,
+                Direction = A.LightRigDirectionValues.Top
+            };
 
             scene3D50.Append(camera51);
             scene3D50.Append(lightRig51);
@@ -3286,21 +6043,48 @@ namespace OfficeOpenXml.Tests
 
             Dgm.Style style49 = new Dgm.Style();
 
-            A.LineReference lineReference51 = new A.LineReference() { Index = 0U };
-            A.RgbColorModelPercentage rgbColorModelPercentage148 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.LineReference lineReference51 = new A.LineReference
+            {
+                Index = 0U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage148 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             lineReference51.Append(rgbColorModelPercentage148);
 
-            A.FillReference fillReference51 = new A.FillReference() { Index = 0U };
-            A.RgbColorModelPercentage rgbColorModelPercentage149 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.FillReference fillReference51 = new A.FillReference
+            {
+                Index = 0U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage149 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             fillReference51.Append(rgbColorModelPercentage149);
 
-            A.EffectReference effectReference51 = new A.EffectReference() { Index = 0U };
-            A.RgbColorModelPercentage rgbColorModelPercentage150 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.EffectReference effectReference51 = new A.EffectReference
+            {
+                Index = 0U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage150 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             effectReference51.Append(rgbColorModelPercentage150);
-            A.FontReference fontReference51 = new A.FontReference() { Index = A.FontCollectionIndexValues.Minor };
+            A.FontReference fontReference51 = new A.FontReference
+            {
+                Index = A.FontCollectionIndexValues.Minor
+            };
 
             style49.Append(lineReference51);
             style49.Append(fillReference51);
@@ -3381,14 +6165,27 @@ namespace OfficeOpenXml.Tests
         // Generates content of diagramLayoutDefinitionPart1.
         void GenerateDiagramLayoutDefinitionPart1Content(DiagramLayoutDefinitionPart diagramLayoutDefinitionPart1)
         {
-            Dgm.LayoutDefinition layoutDefinition1 = new Dgm.LayoutDefinition() { UniqueId = "urn:microsoft.com/office/officeart/2005/8/layout/default" };
+            Dgm.LayoutDefinition layoutDefinition1 = new Dgm.LayoutDefinition
+            {
+                UniqueId = "urn:microsoft.com/office/officeart/2005/8/layout/default"
+            };
             layoutDefinition1.AddNamespaceDeclaration("dgm", "http://schemas.openxmlformats.org/drawingml/2006/diagram");
             layoutDefinition1.AddNamespaceDeclaration("a", "http://schemas.openxmlformats.org/drawingml/2006/main");
-            Dgm.Title title1 = new Dgm.Title() { Val = string.Empty };
-            Dgm.Description description1 = new Dgm.Description() { Val = string.Empty };
+            Dgm.Title title1 = new Dgm.Title
+            {
+                Val = string.Empty
+            };
+            Dgm.Description description1 = new Dgm.Description
+            {
+                Val = string.Empty
+            };
 
             Dgm.CategoryList categoryList1 = new Dgm.CategoryList();
-            Dgm.Category category1 = new Dgm.Category() { Type = "list", Priority = 400U };
+            Dgm.Category category1 = new Dgm.Category
+            {
+                Type = "list",
+                Priority = 400U
+            };
 
             categoryList1.Append(category1);
 
@@ -3397,30 +6194,64 @@ namespace OfficeOpenXml.Tests
             Dgm.DataModel dataModel1 = new Dgm.DataModel();
 
             Dgm.PointList pointList1 = new Dgm.PointList();
-            Dgm.Point point1 = new Dgm.Point() { ModelId = "0", Type = Dgm.PointValues.Document };
+            Dgm.Point point1 = new Dgm.Point
+            {
+                ModelId = "0",
+                Type = Dgm.PointValues.Document
+            };
 
-            Dgm.Point point2 = new Dgm.Point() { ModelId = "1" };
-            Dgm.PropertySet propertySet1 = new Dgm.PropertySet() { Placeholder = true };
+            Dgm.Point point2 = new Dgm.Point
+            {
+                ModelId = "1"
+            };
+            Dgm.PropertySet propertySet1 = new Dgm.PropertySet
+            {
+                Placeholder = true
+            };
 
             point2.Append(propertySet1);
 
-            Dgm.Point point3 = new Dgm.Point() { ModelId = "2" };
-            Dgm.PropertySet propertySet2 = new Dgm.PropertySet() { Placeholder = true };
+            Dgm.Point point3 = new Dgm.Point
+            {
+                ModelId = "2"
+            };
+            Dgm.PropertySet propertySet2 = new Dgm.PropertySet
+            {
+                Placeholder = true
+            };
 
             point3.Append(propertySet2);
 
-            Dgm.Point point4 = new Dgm.Point() { ModelId = "3" };
-            Dgm.PropertySet propertySet3 = new Dgm.PropertySet() { Placeholder = true };
+            Dgm.Point point4 = new Dgm.Point
+            {
+                ModelId = "3"
+            };
+            Dgm.PropertySet propertySet3 = new Dgm.PropertySet
+            {
+                Placeholder = true
+            };
 
             point4.Append(propertySet3);
 
-            Dgm.Point point5 = new Dgm.Point() { ModelId = "4" };
-            Dgm.PropertySet propertySet4 = new Dgm.PropertySet() { Placeholder = true };
+            Dgm.Point point5 = new Dgm.Point
+            {
+                ModelId = "4"
+            };
+            Dgm.PropertySet propertySet4 = new Dgm.PropertySet
+            {
+                Placeholder = true
+            };
 
             point5.Append(propertySet4);
 
-            Dgm.Point point6 = new Dgm.Point() { ModelId = "5" };
-            Dgm.PropertySet propertySet5 = new Dgm.PropertySet() { Placeholder = true };
+            Dgm.Point point6 = new Dgm.Point
+            {
+                ModelId = "5"
+            };
+            Dgm.PropertySet propertySet5 = new Dgm.PropertySet
+            {
+                Placeholder = true
+            };
 
             point6.Append(propertySet5);
 
@@ -3432,11 +6263,46 @@ namespace OfficeOpenXml.Tests
             pointList1.Append(point6);
 
             Dgm.ConnectionList connectionList1 = new Dgm.ConnectionList();
-            Dgm.Connection connection1 = new Dgm.Connection() { ModelId = "6", SourceId = "0", DestinationId = "1", SourcePosition = 0U, DestinationPosition = 0U };
-            Dgm.Connection connection2 = new Dgm.Connection() { ModelId = "7", SourceId = "0", DestinationId = "2", SourcePosition = 1U, DestinationPosition = 0U };
-            Dgm.Connection connection3 = new Dgm.Connection() { ModelId = "8", SourceId = "0", DestinationId = "3", SourcePosition = 2U, DestinationPosition = 0U };
-            Dgm.Connection connection4 = new Dgm.Connection() { ModelId = "9", SourceId = "0", DestinationId = "4", SourcePosition = 3U, DestinationPosition = 0U };
-            Dgm.Connection connection5 = new Dgm.Connection() { ModelId = "10", SourceId = "0", DestinationId = "5", SourcePosition = 4U, DestinationPosition = 0U };
+            Dgm.Connection connection1 = new Dgm.Connection
+            {
+                ModelId = "6",
+                SourceId = "0",
+                DestinationId = "1",
+                SourcePosition = 0U,
+                DestinationPosition = 0U
+            };
+            Dgm.Connection connection2 = new Dgm.Connection
+            {
+                ModelId = "7",
+                SourceId = "0",
+                DestinationId = "2",
+                SourcePosition = 1U,
+                DestinationPosition = 0U
+            };
+            Dgm.Connection connection3 = new Dgm.Connection
+            {
+                ModelId = "8",
+                SourceId = "0",
+                DestinationId = "3",
+                SourcePosition = 2U,
+                DestinationPosition = 0U
+            };
+            Dgm.Connection connection4 = new Dgm.Connection
+            {
+                ModelId = "9",
+                SourceId = "0",
+                DestinationId = "4",
+                SourcePosition = 3U,
+                DestinationPosition = 0U
+            };
+            Dgm.Connection connection5 = new Dgm.Connection
+            {
+                ModelId = "10",
+                SourceId = "0",
+                DestinationId = "5",
+                SourcePosition = 4U,
+                DestinationPosition = 0U
+            };
 
             connectionList1.Append(connection1);
             connectionList1.Append(connection2);
@@ -3458,17 +6324,41 @@ namespace OfficeOpenXml.Tests
             Dgm.DataModel dataModel2 = new Dgm.DataModel();
 
             Dgm.PointList pointList2 = new Dgm.PointList();
-            Dgm.Point point7 = new Dgm.Point() { ModelId = "0", Type = Dgm.PointValues.Document };
-            Dgm.Point point8 = new Dgm.Point() { ModelId = "1" };
-            Dgm.Point point9 = new Dgm.Point() { ModelId = "2" };
+            Dgm.Point point7 = new Dgm.Point
+            {
+                ModelId = "0",
+                Type = Dgm.PointValues.Document
+            };
+            Dgm.Point point8 = new Dgm.Point
+            {
+                ModelId = "1"
+            };
+            Dgm.Point point9 = new Dgm.Point
+            {
+                ModelId = "2"
+            };
 
             pointList2.Append(point7);
             pointList2.Append(point8);
             pointList2.Append(point9);
 
             Dgm.ConnectionList connectionList2 = new Dgm.ConnectionList();
-            Dgm.Connection connection6 = new Dgm.Connection() { ModelId = "3", SourceId = "0", DestinationId = "1", SourcePosition = 0U, DestinationPosition = 0U };
-            Dgm.Connection connection7 = new Dgm.Connection() { ModelId = "4", SourceId = "0", DestinationId = "2", SourcePosition = 1U, DestinationPosition = 0U };
+            Dgm.Connection connection6 = new Dgm.Connection
+            {
+                ModelId = "3",
+                SourceId = "0",
+                DestinationId = "1",
+                SourcePosition = 0U,
+                DestinationPosition = 0U
+            };
+            Dgm.Connection connection7 = new Dgm.Connection
+            {
+                ModelId = "4",
+                SourceId = "0",
+                DestinationId = "2",
+                SourcePosition = 1U,
+                DestinationPosition = 0U
+            };
 
             connectionList2.Append(connection6);
             connectionList2.Append(connection7);
@@ -3487,13 +6377,35 @@ namespace OfficeOpenXml.Tests
             Dgm.DataModel dataModel3 = new Dgm.DataModel();
 
             Dgm.PointList pointList3 = new Dgm.PointList();
-            Dgm.Point point10 = new Dgm.Point() { ModelId = "0", Type = Dgm.PointValues.Document };
-            Dgm.Point point11 = new Dgm.Point() { ModelId = "1" };
-            Dgm.Point point12 = new Dgm.Point() { ModelId = "2" };
-            Dgm.Point point13 = new Dgm.Point() { ModelId = "3" };
-            Dgm.Point point14 = new Dgm.Point() { ModelId = "4" };
-            Dgm.Point point15 = new Dgm.Point() { ModelId = "5" };
-            Dgm.Point point16 = new Dgm.Point() { ModelId = "6" };
+            Dgm.Point point10 = new Dgm.Point
+            {
+                ModelId = "0",
+                Type = Dgm.PointValues.Document
+            };
+            Dgm.Point point11 = new Dgm.Point
+            {
+                ModelId = "1"
+            };
+            Dgm.Point point12 = new Dgm.Point
+            {
+                ModelId = "2"
+            };
+            Dgm.Point point13 = new Dgm.Point
+            {
+                ModelId = "3"
+            };
+            Dgm.Point point14 = new Dgm.Point
+            {
+                ModelId = "4"
+            };
+            Dgm.Point point15 = new Dgm.Point
+            {
+                ModelId = "5"
+            };
+            Dgm.Point point16 = new Dgm.Point
+            {
+                ModelId = "6"
+            };
 
             pointList3.Append(point10);
             pointList3.Append(point11);
@@ -3504,12 +6416,54 @@ namespace OfficeOpenXml.Tests
             pointList3.Append(point16);
 
             Dgm.ConnectionList connectionList3 = new Dgm.ConnectionList();
-            Dgm.Connection connection8 = new Dgm.Connection() { ModelId = "7", SourceId = "0", DestinationId = "1", SourcePosition = 0U, DestinationPosition = 0U };
-            Dgm.Connection connection9 = new Dgm.Connection() { ModelId = "8", SourceId = "0", DestinationId = "2", SourcePosition = 1U, DestinationPosition = 0U };
-            Dgm.Connection connection10 = new Dgm.Connection() { ModelId = "9", SourceId = "0", DestinationId = "3", SourcePosition = 2U, DestinationPosition = 0U };
-            Dgm.Connection connection11 = new Dgm.Connection() { ModelId = "10", SourceId = "0", DestinationId = "4", SourcePosition = 3U, DestinationPosition = 0U };
-            Dgm.Connection connection12 = new Dgm.Connection() { ModelId = "11", SourceId = "0", DestinationId = "5", SourcePosition = 4U, DestinationPosition = 0U };
-            Dgm.Connection connection13 = new Dgm.Connection() { ModelId = "12", SourceId = "0", DestinationId = "6", SourcePosition = 5U, DestinationPosition = 0U };
+            Dgm.Connection connection8 = new Dgm.Connection
+            {
+                ModelId = "7",
+                SourceId = "0",
+                DestinationId = "1",
+                SourcePosition = 0U,
+                DestinationPosition = 0U
+            };
+            Dgm.Connection connection9 = new Dgm.Connection
+            {
+                ModelId = "8",
+                SourceId = "0",
+                DestinationId = "2",
+                SourcePosition = 1U,
+                DestinationPosition = 0U
+            };
+            Dgm.Connection connection10 = new Dgm.Connection
+            {
+                ModelId = "9",
+                SourceId = "0",
+                DestinationId = "3",
+                SourcePosition = 2U,
+                DestinationPosition = 0U
+            };
+            Dgm.Connection connection11 = new Dgm.Connection
+            {
+                ModelId = "10",
+                SourceId = "0",
+                DestinationId = "4",
+                SourcePosition = 3U,
+                DestinationPosition = 0U
+            };
+            Dgm.Connection connection12 = new Dgm.Connection
+            {
+                ModelId = "11",
+                SourceId = "0",
+                DestinationId = "5",
+                SourcePosition = 4U,
+                DestinationPosition = 0U
+            };
+            Dgm.Connection connection13 = new Dgm.Connection
+            {
+                ModelId = "12",
+                SourceId = "0",
+                DestinationId = "6",
+                SourcePosition = 5U,
+                DestinationPosition = 0U
+            };
 
             connectionList3.Append(connection8);
             connectionList3.Append(connection9);
@@ -3527,24 +6481,59 @@ namespace OfficeOpenXml.Tests
 
             colorData1.Append(dataModel3);
 
-            Dgm.LayoutNode layoutNode1 = new Dgm.LayoutNode() { Name = "diagram" };
+            Dgm.LayoutNode layoutNode1 = new Dgm.LayoutNode
+            {
+                Name = "diagram"
+            };
 
             Dgm.VariableList variableList1 = new Dgm.VariableList();
             Dgm.Direction direction1 = new Dgm.Direction();
-            Dgm.ResizeHandles resizeHandles1 = new Dgm.ResizeHandles() { Val = Dgm.ResizeHandlesStringValues.Exact };
+            Dgm.ResizeHandles resizeHandles1 = new Dgm.ResizeHandles
+            {
+                Val = Dgm.ResizeHandlesStringValues.Exact
+            };
 
             variableList1.Append(direction1);
             variableList1.Append(resizeHandles1);
 
-            Dgm.Choose choose1 = new Dgm.Choose() { Name = "Name0" };
+            Dgm.Choose choose1 = new Dgm.Choose
+            {
+                Name = "Name0"
+            };
 
-            Dgm.DiagramChooseIf diagramChooseIf1 = new Dgm.DiagramChooseIf() { Name = "Name1", Function = Dgm.FunctionValues.Variable, Argument = "dir", Operator = Dgm.FunctionOperatorValues.Equal, Val = "norm" };
+            Dgm.DiagramChooseIf diagramChooseIf1 = new Dgm.DiagramChooseIf
+            {
+                Name = "Name1",
+                Function = Dgm.FunctionValues.Variable,
+                Argument = "dir",
+                Operator = Dgm.FunctionOperatorValues.Equal,
+                Val = "norm"
+            };
 
-            Dgm.Algorithm algorithm1 = new Dgm.Algorithm() { Type = Dgm.AlgorithmValues.Snake };
-            Dgm.Parameter parameter1 = new Dgm.Parameter() { Type = Dgm.ParameterIdValues.GrowDirection, Val = "tL" };
-            Dgm.Parameter parameter2 = new Dgm.Parameter() { Type = Dgm.ParameterIdValues.FlowDirection, Val = "row" };
-            Dgm.Parameter parameter3 = new Dgm.Parameter() { Type = Dgm.ParameterIdValues.ContinueDirection, Val = "sameDir" };
-            Dgm.Parameter parameter4 = new Dgm.Parameter() { Type = Dgm.ParameterIdValues.Offset, Val = "ctr" };
+            Dgm.Algorithm algorithm1 = new Dgm.Algorithm
+            {
+                Type = Dgm.AlgorithmValues.Snake
+            };
+            Dgm.Parameter parameter1 = new Dgm.Parameter
+            {
+                Type = Dgm.ParameterIdValues.GrowDirection,
+                Val = "tL"
+            };
+            Dgm.Parameter parameter2 = new Dgm.Parameter
+            {
+                Type = Dgm.ParameterIdValues.FlowDirection,
+                Val = "row"
+            };
+            Dgm.Parameter parameter3 = new Dgm.Parameter
+            {
+                Type = Dgm.ParameterIdValues.ContinueDirection,
+                Val = "sameDir"
+            };
+            Dgm.Parameter parameter4 = new Dgm.Parameter
+            {
+                Type = Dgm.ParameterIdValues.Offset,
+                Val = "ctr"
+            };
 
             algorithm1.Append(parameter1);
             algorithm1.Append(parameter2);
@@ -3553,13 +6542,35 @@ namespace OfficeOpenXml.Tests
 
             diagramChooseIf1.Append(algorithm1);
 
-            Dgm.DiagramChooseElse diagramChooseElse1 = new Dgm.DiagramChooseElse() { Name = "Name2" };
+            Dgm.DiagramChooseElse diagramChooseElse1 = new Dgm.DiagramChooseElse
+            {
+                Name = "Name2"
+            };
 
-            Dgm.Algorithm algorithm2 = new Dgm.Algorithm() { Type = Dgm.AlgorithmValues.Snake };
-            Dgm.Parameter parameter5 = new Dgm.Parameter() { Type = Dgm.ParameterIdValues.GrowDirection, Val = "tR" };
-            Dgm.Parameter parameter6 = new Dgm.Parameter() { Type = Dgm.ParameterIdValues.FlowDirection, Val = "row" };
-            Dgm.Parameter parameter7 = new Dgm.Parameter() { Type = Dgm.ParameterIdValues.ContinueDirection, Val = "sameDir" };
-            Dgm.Parameter parameter8 = new Dgm.Parameter() { Type = Dgm.ParameterIdValues.Offset, Val = "ctr" };
+            Dgm.Algorithm algorithm2 = new Dgm.Algorithm
+            {
+                Type = Dgm.AlgorithmValues.Snake
+            };
+            Dgm.Parameter parameter5 = new Dgm.Parameter
+            {
+                Type = Dgm.ParameterIdValues.GrowDirection,
+                Val = "tR"
+            };
+            Dgm.Parameter parameter6 = new Dgm.Parameter
+            {
+                Type = Dgm.ParameterIdValues.FlowDirection,
+                Val = "row"
+            };
+            Dgm.Parameter parameter7 = new Dgm.Parameter
+            {
+                Type = Dgm.ParameterIdValues.ContinueDirection,
+                Val = "sameDir"
+            };
+            Dgm.Parameter parameter8 = new Dgm.Parameter
+            {
+                Type = Dgm.ParameterIdValues.Offset,
+                Val = "ctr"
+            };
 
             algorithm2.Append(parameter5);
             algorithm2.Append(parameter6);
@@ -3571,7 +6582,10 @@ namespace OfficeOpenXml.Tests
             choose1.Append(diagramChooseIf1);
             choose1.Append(diagramChooseElse1);
 
-            Dgm.Shape shape3 = new Dgm.Shape() { Blip = string.Empty };
+            Dgm.Shape shape3 = new Dgm.Shape
+            {
+                Blip = string.Empty
+            };
             shape3.AddNamespaceDeclaration("r", "http://schemas.openxmlformats.org/officeDocument/2006/relationships");
             Dgm.AdjustList adjustList1 = new Dgm.AdjustList();
 
@@ -3579,11 +6593,48 @@ namespace OfficeOpenXml.Tests
             Dgm.PresentationOf presentationOf1 = new Dgm.PresentationOf();
 
             Dgm.Constraints constraints1 = new Dgm.Constraints();
-            Dgm.Constraint constraint1 = new Dgm.Constraint() { Type = Dgm.ConstraintValues.Width, For = Dgm.ConstraintRelationshipValues.Child, ForName = "node", ReferenceType = Dgm.ConstraintValues.Width };
-            Dgm.Constraint constraint2 = new Dgm.Constraint() { Type = Dgm.ConstraintValues.Height, For = Dgm.ConstraintRelationshipValues.Child, ForName = "node", ReferenceType = Dgm.ConstraintValues.Width, ReferenceFor = Dgm.ConstraintRelationshipValues.Child, ReferenceForName = "node", Fact = 0.6D };
-            Dgm.Constraint constraint3 = new Dgm.Constraint() { Type = Dgm.ConstraintValues.Width, For = Dgm.ConstraintRelationshipValues.Child, ForName = "sibTrans", ReferenceType = Dgm.ConstraintValues.Width, ReferenceFor = Dgm.ConstraintRelationshipValues.Child, ReferenceForName = "node", Fact = 0.1D };
-            Dgm.Constraint constraint4 = new Dgm.Constraint() { Type = Dgm.ConstraintValues.Spacing, ReferenceType = Dgm.ConstraintValues.Width, ReferenceFor = Dgm.ConstraintRelationshipValues.Child, ReferenceForName = "sibTrans" };
-            Dgm.Constraint constraint5 = new Dgm.Constraint() { Type = Dgm.ConstraintValues.PrimaryFontSize, For = Dgm.ConstraintRelationshipValues.Child, ForName = "node", Operator = Dgm.BoolOperatorValues.Equal, Val = 65D };
+            Dgm.Constraint constraint1 = new Dgm.Constraint
+            {
+                Type = Dgm.ConstraintValues.Width,
+                For = Dgm.ConstraintRelationshipValues.Child,
+                ForName = "node",
+                ReferenceType = Dgm.ConstraintValues.Width
+            };
+            Dgm.Constraint constraint2 = new Dgm.Constraint
+            {
+                Type = Dgm.ConstraintValues.Height,
+                For = Dgm.ConstraintRelationshipValues.Child,
+                ForName = "node",
+                ReferenceType = Dgm.ConstraintValues.Width,
+                ReferenceFor = Dgm.ConstraintRelationshipValues.Child,
+                ReferenceForName = "node",
+                Fact = 0.6D
+            };
+            Dgm.Constraint constraint3 = new Dgm.Constraint
+            {
+                Type = Dgm.ConstraintValues.Width,
+                For = Dgm.ConstraintRelationshipValues.Child,
+                ForName = "sibTrans",
+                ReferenceType = Dgm.ConstraintValues.Width,
+                ReferenceFor = Dgm.ConstraintRelationshipValues.Child,
+                ReferenceForName = "node",
+                Fact = 0.1D
+            };
+            Dgm.Constraint constraint4 = new Dgm.Constraint
+            {
+                Type = Dgm.ConstraintValues.Spacing,
+                ReferenceType = Dgm.ConstraintValues.Width,
+                ReferenceFor = Dgm.ConstraintRelationshipValues.Child,
+                ReferenceForName = "sibTrans"
+            };
+            Dgm.Constraint constraint5 = new Dgm.Constraint
+            {
+                Type = Dgm.ConstraintValues.PrimaryFontSize,
+                For = Dgm.ConstraintRelationshipValues.Child,
+                ForName = "node",
+                Operator = Dgm.BoolOperatorValues.Equal,
+                Val = 65D
+            };
 
             constraints1.Append(constraint1);
             constraints1.Append(constraint2);
@@ -3592,28 +6643,82 @@ namespace OfficeOpenXml.Tests
             constraints1.Append(constraint5);
             Dgm.RuleList ruleList1 = new Dgm.RuleList();
 
-            Dgm.ForEach forEach1 = new Dgm.ForEach() { Name = "Name3", Axis = new ListValue<EnumValue<Drawing.Diagrams.AxisValues>> { InnerText = "ch" }, PointType = new ListValue<EnumValue<Drawing.Diagrams.ElementValues>> { InnerText = "node" } };
+            Dgm.ForEach forEach1 = new Dgm.ForEach
+            {
+                Name = "Name3",
+                Axis = new ListValue<EnumValue<Drawing.Diagrams.AxisValues>>
+                {
+                    InnerText = "ch"
+                },
+                PointType = new ListValue<EnumValue<Drawing.Diagrams.ElementValues>>
+                {
+                    InnerText = "node"
+                }
+            };
 
-            Dgm.LayoutNode layoutNode2 = new Dgm.LayoutNode() { Name = "node" };
+            Dgm.LayoutNode layoutNode2 = new Dgm.LayoutNode
+            {
+                Name = "node"
+            };
 
             Dgm.VariableList variableList2 = new Dgm.VariableList();
-            Dgm.BulletEnabled bulletEnabled1 = new Dgm.BulletEnabled() { Val = true };
+            Dgm.BulletEnabled bulletEnabled1 = new Dgm.BulletEnabled
+            {
+                Val = true
+            };
 
             variableList2.Append(bulletEnabled1);
-            Dgm.Algorithm algorithm3 = new Dgm.Algorithm() { Type = Dgm.AlgorithmValues.Text };
+            Dgm.Algorithm algorithm3 = new Dgm.Algorithm
+            {
+                Type = Dgm.AlgorithmValues.Text
+            };
 
-            Dgm.Shape shape4 = new Dgm.Shape() { Type = "rect", Blip = string.Empty };
+            Dgm.Shape shape4 = new Dgm.Shape
+            {
+                Type = "rect",
+                Blip = string.Empty
+            };
             shape4.AddNamespaceDeclaration("r", "http://schemas.openxmlformats.org/officeDocument/2006/relationships");
             Dgm.AdjustList adjustList2 = new Dgm.AdjustList();
 
             shape4.Append(adjustList2);
-            Dgm.PresentationOf presentationOf2 = new Dgm.PresentationOf() { Axis = new ListValue<EnumValue<Drawing.Diagrams.AxisValues>> { InnerText = "desOrSelf" }, PointType = new ListValue<EnumValue<Drawing.Diagrams.ElementValues>> { InnerText = "node" } };
+            Dgm.PresentationOf presentationOf2 = new Dgm.PresentationOf
+            {
+                Axis = new ListValue<EnumValue<Drawing.Diagrams.AxisValues>>
+                {
+                    InnerText = "desOrSelf"
+                },
+                PointType = new ListValue<EnumValue<Drawing.Diagrams.ElementValues>>
+                {
+                    InnerText = "node"
+                }
+            };
 
             Dgm.Constraints constraints2 = new Dgm.Constraints();
-            Dgm.Constraint constraint6 = new Dgm.Constraint() { Type = Dgm.ConstraintValues.LeftMargin, ReferenceType = Dgm.ConstraintValues.PrimaryFontSize, Fact = 0.3D };
-            Dgm.Constraint constraint7 = new Dgm.Constraint() { Type = Dgm.ConstraintValues.RightMargin, ReferenceType = Dgm.ConstraintValues.PrimaryFontSize, Fact = 0.3D };
-            Dgm.Constraint constraint8 = new Dgm.Constraint() { Type = Dgm.ConstraintValues.TopMargin, ReferenceType = Dgm.ConstraintValues.PrimaryFontSize, Fact = 0.3D };
-            Dgm.Constraint constraint9 = new Dgm.Constraint() { Type = Dgm.ConstraintValues.BottomMargin, ReferenceType = Dgm.ConstraintValues.PrimaryFontSize, Fact = 0.3D };
+            Dgm.Constraint constraint6 = new Dgm.Constraint
+            {
+                Type = Dgm.ConstraintValues.LeftMargin,
+                ReferenceType = Dgm.ConstraintValues.PrimaryFontSize,
+                Fact = 0.3D
+            };
+            Dgm.Constraint constraint7 = new Dgm.Constraint
+            {
+                Type = Dgm.ConstraintValues.RightMargin,
+                ReferenceType = Dgm.ConstraintValues.PrimaryFontSize,
+                Fact = 0.3D
+            };
+            Dgm.Constraint constraint8 = new Dgm.Constraint
+            {
+                Type = Dgm.ConstraintValues.TopMargin,
+                ReferenceType = Dgm.ConstraintValues.PrimaryFontSize,
+                Fact = 0.3D
+            };
+            Dgm.Constraint constraint9 = new Dgm.Constraint
+            {
+                Type = Dgm.ConstraintValues.BottomMargin,
+                ReferenceType = Dgm.ConstraintValues.PrimaryFontSize,
+                Fact = 0.3D
+            };
 
             constraints2.Append(constraint6);
             constraints2.Append(constraint7);
@@ -3621,7 +6726,19 @@ namespace OfficeOpenXml.Tests
             constraints2.Append(constraint9);
 
             Dgm.RuleList ruleList2 = new Dgm.RuleList();
-            Dgm.Rule rule1 = new Dgm.Rule() { Type = Dgm.ConstraintValues.PrimaryFontSize, Val = 5D, Fact = new DoubleValue() { InnerText = "NaN" }, Max = new DoubleValue() { InnerText = "NaN" } };
+            Dgm.Rule rule1 = new Dgm.Rule
+            {
+                Type = Dgm.ConstraintValues.PrimaryFontSize,
+                Val = 5D,
+                Fact = new DoubleValue
+                {
+                    InnerText = "NaN"
+                },
+                Max = new DoubleValue
+                {
+                    InnerText = "NaN"
+                }
+            };
 
             ruleList2.Append(rule1);
 
@@ -3632,12 +6749,36 @@ namespace OfficeOpenXml.Tests
             layoutNode2.Append(constraints2);
             layoutNode2.Append(ruleList2);
 
-            Dgm.ForEach forEach2 = new Dgm.ForEach() { Name = "Name4", Axis = new ListValue<EnumValue<Drawing.Diagrams.AxisValues>> { InnerText = "followSib" }, PointType = new ListValue<EnumValue<Drawing.Diagrams.ElementValues>> { InnerText = "sibTrans" }, Count = new ListValue<UInt32Value>() { InnerText = "1" } };
+            Dgm.ForEach forEach2 = new Dgm.ForEach
+            {
+                Name = "Name4",
+                Axis = new ListValue<EnumValue<Drawing.Diagrams.AxisValues>>
+                {
+                    InnerText = "followSib"
+                },
+                PointType = new ListValue<EnumValue<Drawing.Diagrams.ElementValues>>
+                {
+                    InnerText = "sibTrans"
+                },
+                Count = new ListValue<UInt32Value>
+                {
+                    InnerText = "1"
+                }
+            };
 
-            Dgm.LayoutNode layoutNode3 = new Dgm.LayoutNode() { Name = "sibTrans" };
-            Dgm.Algorithm algorithm4 = new Dgm.Algorithm() { Type = Dgm.AlgorithmValues.Space };
+            Dgm.LayoutNode layoutNode3 = new Dgm.LayoutNode
+            {
+                Name = "sibTrans"
+            };
+            Dgm.Algorithm algorithm4 = new Dgm.Algorithm
+            {
+                Type = Dgm.AlgorithmValues.Space
+            };
 
-            Dgm.Shape shape5 = new Dgm.Shape() { Blip = string.Empty };
+            Dgm.Shape shape5 = new Dgm.Shape
+            {
+                Blip = string.Empty
+            };
             shape5.AddNamespaceDeclaration("r", "http://schemas.openxmlformats.org/officeDocument/2006/relationships");
             Dgm.AdjustList adjustList3 = new Dgm.AdjustList();
 
@@ -3685,8 +6826,21 @@ namespace OfficeOpenXml.Tests
 
             Dgm.PointList pointList4 = new Dgm.PointList();
 
-            Dgm.Point point17 = new Dgm.Point() { ModelId = "{76276689-9900-42A4-A97D-05C094E9F959}", Type = Dgm.PointValues.Document };
-            Dgm.PropertySet propertySet6 = new Dgm.PropertySet() { LayoutTypeId = "urn:microsoft.com/office/officeart/2005/8/layout/default", LayoutCategoryId = "list", QuickStyleTypeId = "urn:microsoft.com/office/officeart/2005/8/quickstyle/simple1", QuickStyleCategoryId = "simple", ColorType = "urn:microsoft.com/office/officeart/2005/8/colors/accent1_2", ColorCategoryId = "accent1", Placeholder = true };
+            Dgm.Point point17 = new Dgm.Point
+            {
+                ModelId = "{76276689-9900-42A4-A97D-05C094E9F959}",
+                Type = Dgm.PointValues.Document
+            };
+            Dgm.PropertySet propertySet6 = new Dgm.PropertySet
+            {
+                LayoutTypeId = "urn:microsoft.com/office/officeart/2005/8/layout/default",
+                LayoutCategoryId = "list",
+                QuickStyleTypeId = "urn:microsoft.com/office/officeart/2005/8/quickstyle/simple1",
+                QuickStyleCategoryId = "simple",
+                ColorType = "urn:microsoft.com/office/officeart/2005/8/colors/accent1_2",
+                ColorCategoryId = "accent1",
+                Placeholder = true
+            };
             Dgm.ShapeProperties shapeProperties4 = new Dgm.ShapeProperties();
 
             Dgm.TextBody textBody3 = new Dgm.TextBody();
@@ -3694,7 +6848,10 @@ namespace OfficeOpenXml.Tests
             A.ListStyle listStyle3 = new A.ListStyle();
 
             A.Paragraph paragraph3 = new A.Paragraph();
-            A.EndParagraphRunProperties endParagraphRunProperties2 = new A.EndParagraphRunProperties() { Language = "en-US" };
+            A.EndParagraphRunProperties endParagraphRunProperties2 = new A.EndParagraphRunProperties
+            {
+                Language = "en-US"
+            };
 
             paragraph3.Append(endParagraphRunProperties2);
 
@@ -3706,8 +6863,14 @@ namespace OfficeOpenXml.Tests
             point17.Append(shapeProperties4);
             point17.Append(textBody3);
 
-            Dgm.Point point18 = new Dgm.Point() { ModelId = "{24A56972-A9C2-4839-AA8F-5B6BFC85A347}" };
-            Dgm.PropertySet propertySet7 = new Dgm.PropertySet() { PlaceholderText = "[Text]" };
+            Dgm.Point point18 = new Dgm.Point
+            {
+                ModelId = "{24A56972-A9C2-4839-AA8F-5B6BFC85A347}"
+            };
+            Dgm.PropertySet propertySet7 = new Dgm.PropertySet
+            {
+                PlaceholderText = "[Text]"
+            };
             Dgm.ShapeProperties shapeProperties5 = new Dgm.ShapeProperties();
 
             Dgm.TextBody textBody4 = new Dgm.TextBody();
@@ -3717,7 +6880,10 @@ namespace OfficeOpenXml.Tests
             A.Paragraph paragraph4 = new A.Paragraph();
 
             A.Run run2 = new A.Run();
-            A.RunProperties runProperties2 = new A.RunProperties() { Language = "en-US" };
+            A.RunProperties runProperties2 = new A.RunProperties
+            {
+                Language = "en-US"
+            };
             A.Text text2 = new A.Text();
             text2.Text = "aaa";
 
@@ -3734,7 +6900,12 @@ namespace OfficeOpenXml.Tests
             point18.Append(shapeProperties5);
             point18.Append(textBody4);
 
-            Dgm.Point point19 = new Dgm.Point() { ModelId = "{73900160-B91A-4A09-B72D-828900B9ADBE}", Type = Dgm.PointValues.ParentTransition, ConnectionId = "{630264D5-870C-4FBD-A19B-4435858E7932}" };
+            Dgm.Point point19 = new Dgm.Point
+            {
+                ModelId = "{73900160-B91A-4A09-B72D-828900B9ADBE}",
+                Type = Dgm.PointValues.ParentTransition,
+                ConnectionId = "{630264D5-870C-4FBD-A19B-4435858E7932}"
+            };
             Dgm.PropertySet propertySet8 = new Dgm.PropertySet();
             Dgm.ShapeProperties shapeProperties6 = new Dgm.ShapeProperties();
 
@@ -3743,7 +6914,10 @@ namespace OfficeOpenXml.Tests
             A.ListStyle listStyle5 = new A.ListStyle();
 
             A.Paragraph paragraph5 = new A.Paragraph();
-            A.EndParagraphRunProperties endParagraphRunProperties3 = new A.EndParagraphRunProperties() { Language = "en-US" };
+            A.EndParagraphRunProperties endParagraphRunProperties3 = new A.EndParagraphRunProperties
+            {
+                Language = "en-US"
+            };
 
             paragraph5.Append(endParagraphRunProperties3);
 
@@ -3755,7 +6929,12 @@ namespace OfficeOpenXml.Tests
             point19.Append(shapeProperties6);
             point19.Append(textBody5);
 
-            Dgm.Point point20 = new Dgm.Point() { ModelId = "{5151A5B8-05A2-4B76-8432-CE8F03D77B23}", Type = Dgm.PointValues.SiblingTransition, ConnectionId = "{630264D5-870C-4FBD-A19B-4435858E7932}" };
+            Dgm.Point point20 = new Dgm.Point
+            {
+                ModelId = "{5151A5B8-05A2-4B76-8432-CE8F03D77B23}",
+                Type = Dgm.PointValues.SiblingTransition,
+                ConnectionId = "{630264D5-870C-4FBD-A19B-4435858E7932}"
+            };
             Dgm.PropertySet propertySet9 = new Dgm.PropertySet();
             Dgm.ShapeProperties shapeProperties7 = new Dgm.ShapeProperties();
 
@@ -3764,7 +6943,10 @@ namespace OfficeOpenXml.Tests
             A.ListStyle listStyle6 = new A.ListStyle();
 
             A.Paragraph paragraph6 = new A.Paragraph();
-            A.EndParagraphRunProperties endParagraphRunProperties4 = new A.EndParagraphRunProperties() { Language = "en-US" };
+            A.EndParagraphRunProperties endParagraphRunProperties4 = new A.EndParagraphRunProperties
+            {
+                Language = "en-US"
+            };
 
             paragraph6.Append(endParagraphRunProperties4);
 
@@ -3776,8 +6958,14 @@ namespace OfficeOpenXml.Tests
             point20.Append(shapeProperties7);
             point20.Append(textBody6);
 
-            Dgm.Point point21 = new Dgm.Point() { ModelId = "{AEE67C22-2EC3-42B5-B77D-F6AAD29ECA58}" };
-            Dgm.PropertySet propertySet10 = new Dgm.PropertySet() { PlaceholderText = "[Text]" };
+            Dgm.Point point21 = new Dgm.Point
+            {
+                ModelId = "{AEE67C22-2EC3-42B5-B77D-F6AAD29ECA58}"
+            };
+            Dgm.PropertySet propertySet10 = new Dgm.PropertySet
+            {
+                PlaceholderText = "[Text]"
+            };
             Dgm.ShapeProperties shapeProperties8 = new Dgm.ShapeProperties();
 
             Dgm.TextBody textBody7 = new Dgm.TextBody();
@@ -3787,7 +6975,10 @@ namespace OfficeOpenXml.Tests
             A.Paragraph paragraph7 = new A.Paragraph();
 
             A.Run run3 = new A.Run();
-            A.RunProperties runProperties3 = new A.RunProperties() { Language = "en-US" };
+            A.RunProperties runProperties3 = new A.RunProperties
+            {
+                Language = "en-US"
+            };
             A.Text text3 = new A.Text();
             text3.Text = "bbb";
 
@@ -3804,7 +6995,12 @@ namespace OfficeOpenXml.Tests
             point21.Append(shapeProperties8);
             point21.Append(textBody7);
 
-            Dgm.Point point22 = new Dgm.Point() { ModelId = "{0313F5DA-872C-4335-AC72-CDB146044DA3}", Type = Dgm.PointValues.ParentTransition, ConnectionId = "{A39C2535-B3E1-45CB-89C6-442BE8E5C6FA}" };
+            Dgm.Point point22 = new Dgm.Point
+            {
+                ModelId = "{0313F5DA-872C-4335-AC72-CDB146044DA3}",
+                Type = Dgm.PointValues.ParentTransition,
+                ConnectionId = "{A39C2535-B3E1-45CB-89C6-442BE8E5C6FA}"
+            };
             Dgm.PropertySet propertySet11 = new Dgm.PropertySet();
             Dgm.ShapeProperties shapeProperties9 = new Dgm.ShapeProperties();
 
@@ -3813,7 +7009,10 @@ namespace OfficeOpenXml.Tests
             A.ListStyle listStyle8 = new A.ListStyle();
 
             A.Paragraph paragraph8 = new A.Paragraph();
-            A.EndParagraphRunProperties endParagraphRunProperties5 = new A.EndParagraphRunProperties() { Language = "en-US" };
+            A.EndParagraphRunProperties endParagraphRunProperties5 = new A.EndParagraphRunProperties
+            {
+                Language = "en-US"
+            };
 
             paragraph8.Append(endParagraphRunProperties5);
 
@@ -3825,7 +7024,12 @@ namespace OfficeOpenXml.Tests
             point22.Append(shapeProperties9);
             point22.Append(textBody8);
 
-            Dgm.Point point23 = new Dgm.Point() { ModelId = "{6C18367E-FE2E-4ABA-BA1C-0EF67AA08FB2}", Type = Dgm.PointValues.SiblingTransition, ConnectionId = "{A39C2535-B3E1-45CB-89C6-442BE8E5C6FA}" };
+            Dgm.Point point23 = new Dgm.Point
+            {
+                ModelId = "{6C18367E-FE2E-4ABA-BA1C-0EF67AA08FB2}",
+                Type = Dgm.PointValues.SiblingTransition,
+                ConnectionId = "{A39C2535-B3E1-45CB-89C6-442BE8E5C6FA}"
+            };
             Dgm.PropertySet propertySet12 = new Dgm.PropertySet();
             Dgm.ShapeProperties shapeProperties10 = new Dgm.ShapeProperties();
 
@@ -3834,7 +7038,10 @@ namespace OfficeOpenXml.Tests
             A.ListStyle listStyle9 = new A.ListStyle();
 
             A.Paragraph paragraph9 = new A.Paragraph();
-            A.EndParagraphRunProperties endParagraphRunProperties6 = new A.EndParagraphRunProperties() { Language = "en-US" };
+            A.EndParagraphRunProperties endParagraphRunProperties6 = new A.EndParagraphRunProperties
+            {
+                Language = "en-US"
+            };
 
             paragraph9.Append(endParagraphRunProperties6);
 
@@ -3846,8 +7053,14 @@ namespace OfficeOpenXml.Tests
             point23.Append(shapeProperties10);
             point23.Append(textBody9);
 
-            Dgm.Point point24 = new Dgm.Point() { ModelId = "{51989711-6971-484B-8F00-0EDFAF5CF595}" };
-            Dgm.PropertySet propertySet13 = new Dgm.PropertySet() { PlaceholderText = "[Text]" };
+            Dgm.Point point24 = new Dgm.Point
+            {
+                ModelId = "{51989711-6971-484B-8F00-0EDFAF5CF595}"
+            };
+            Dgm.PropertySet propertySet13 = new Dgm.PropertySet
+            {
+                PlaceholderText = "[Text]"
+            };
             Dgm.ShapeProperties shapeProperties11 = new Dgm.ShapeProperties();
 
             Dgm.TextBody textBody10 = new Dgm.TextBody();
@@ -3857,7 +7070,10 @@ namespace OfficeOpenXml.Tests
             A.Paragraph paragraph10 = new A.Paragraph();
 
             A.Run run4 = new A.Run();
-            A.RunProperties runProperties4 = new A.RunProperties() { Language = "en-US" };
+            A.RunProperties runProperties4 = new A.RunProperties
+            {
+                Language = "en-US"
+            };
             A.Text text4 = new A.Text();
             text4.Text = "ccc";
 
@@ -3874,7 +7090,12 @@ namespace OfficeOpenXml.Tests
             point24.Append(shapeProperties11);
             point24.Append(textBody10);
 
-            Dgm.Point point25 = new Dgm.Point() { ModelId = "{A10673CB-995A-4DF1-84C3-C36E248DF4C5}", Type = Dgm.PointValues.ParentTransition, ConnectionId = "{84A5AE2E-4F93-4316-82FB-5409D1887BC9}" };
+            Dgm.Point point25 = new Dgm.Point
+            {
+                ModelId = "{A10673CB-995A-4DF1-84C3-C36E248DF4C5}",
+                Type = Dgm.PointValues.ParentTransition,
+                ConnectionId = "{84A5AE2E-4F93-4316-82FB-5409D1887BC9}"
+            };
             Dgm.PropertySet propertySet14 = new Dgm.PropertySet();
             Dgm.ShapeProperties shapeProperties12 = new Dgm.ShapeProperties();
 
@@ -3883,7 +7104,10 @@ namespace OfficeOpenXml.Tests
             A.ListStyle listStyle11 = new A.ListStyle();
 
             A.Paragraph paragraph11 = new A.Paragraph();
-            A.EndParagraphRunProperties endParagraphRunProperties7 = new A.EndParagraphRunProperties() { Language = "en-US" };
+            A.EndParagraphRunProperties endParagraphRunProperties7 = new A.EndParagraphRunProperties
+            {
+                Language = "en-US"
+            };
 
             paragraph11.Append(endParagraphRunProperties7);
 
@@ -3895,7 +7119,12 @@ namespace OfficeOpenXml.Tests
             point25.Append(shapeProperties12);
             point25.Append(textBody11);
 
-            Dgm.Point point26 = new Dgm.Point() { ModelId = "{3224F8ED-552E-4AB6-B17E-C86DD70DF1AE}", Type = Dgm.PointValues.SiblingTransition, ConnectionId = "{84A5AE2E-4F93-4316-82FB-5409D1887BC9}" };
+            Dgm.Point point26 = new Dgm.Point
+            {
+                ModelId = "{3224F8ED-552E-4AB6-B17E-C86DD70DF1AE}",
+                Type = Dgm.PointValues.SiblingTransition,
+                ConnectionId = "{84A5AE2E-4F93-4316-82FB-5409D1887BC9}"
+            };
             Dgm.PropertySet propertySet15 = new Dgm.PropertySet();
             Dgm.ShapeProperties shapeProperties13 = new Dgm.ShapeProperties();
 
@@ -3904,7 +7133,10 @@ namespace OfficeOpenXml.Tests
             A.ListStyle listStyle12 = new A.ListStyle();
 
             A.Paragraph paragraph12 = new A.Paragraph();
-            A.EndParagraphRunProperties endParagraphRunProperties8 = new A.EndParagraphRunProperties() { Language = "en-US" };
+            A.EndParagraphRunProperties endParagraphRunProperties8 = new A.EndParagraphRunProperties
+            {
+                Language = "en-US"
+            };
 
             paragraph12.Append(endParagraphRunProperties8);
 
@@ -3916,8 +7148,14 @@ namespace OfficeOpenXml.Tests
             point26.Append(shapeProperties13);
             point26.Append(textBody12);
 
-            Dgm.Point point27 = new Dgm.Point() { ModelId = "{0C2711C0-DA30-4AF1-A0EF-D7150EE0C6D2}" };
-            Dgm.PropertySet propertySet16 = new Dgm.PropertySet() { PlaceholderText = "[Text]" };
+            Dgm.Point point27 = new Dgm.Point
+            {
+                ModelId = "{0C2711C0-DA30-4AF1-A0EF-D7150EE0C6D2}"
+            };
+            Dgm.PropertySet propertySet16 = new Dgm.PropertySet
+            {
+                PlaceholderText = "[Text]"
+            };
             Dgm.ShapeProperties shapeProperties14 = new Dgm.ShapeProperties();
 
             Dgm.TextBody textBody13 = new Dgm.TextBody();
@@ -3927,7 +7165,10 @@ namespace OfficeOpenXml.Tests
             A.Paragraph paragraph13 = new A.Paragraph();
 
             A.Run run5 = new A.Run();
-            A.RunProperties runProperties5 = new A.RunProperties() { Language = "en-US" };
+            A.RunProperties runProperties5 = new A.RunProperties
+            {
+                Language = "en-US"
+            };
             A.Text text5 = new A.Text();
             text5.Text = "ddd";
 
@@ -3944,7 +7185,12 @@ namespace OfficeOpenXml.Tests
             point27.Append(shapeProperties14);
             point27.Append(textBody13);
 
-            Dgm.Point point28 = new Dgm.Point() { ModelId = "{CD16F249-3124-489E-9272-845A4AB97747}", Type = Dgm.PointValues.ParentTransition, ConnectionId = "{F8E7D8CA-5798-4D0F-95D3-2328DC70D76A}" };
+            Dgm.Point point28 = new Dgm.Point
+            {
+                ModelId = "{CD16F249-3124-489E-9272-845A4AB97747}",
+                Type = Dgm.PointValues.ParentTransition,
+                ConnectionId = "{F8E7D8CA-5798-4D0F-95D3-2328DC70D76A}"
+            };
             Dgm.PropertySet propertySet17 = new Dgm.PropertySet();
             Dgm.ShapeProperties shapeProperties15 = new Dgm.ShapeProperties();
 
@@ -3953,7 +7199,10 @@ namespace OfficeOpenXml.Tests
             A.ListStyle listStyle14 = new A.ListStyle();
 
             A.Paragraph paragraph14 = new A.Paragraph();
-            A.EndParagraphRunProperties endParagraphRunProperties9 = new A.EndParagraphRunProperties() { Language = "en-US" };
+            A.EndParagraphRunProperties endParagraphRunProperties9 = new A.EndParagraphRunProperties
+            {
+                Language = "en-US"
+            };
 
             paragraph14.Append(endParagraphRunProperties9);
 
@@ -3965,7 +7214,12 @@ namespace OfficeOpenXml.Tests
             point28.Append(shapeProperties15);
             point28.Append(textBody14);
 
-            Dgm.Point point29 = new Dgm.Point() { ModelId = "{093079ED-8DDC-4757-88A2-73185BE415ED}", Type = Dgm.PointValues.SiblingTransition, ConnectionId = "{F8E7D8CA-5798-4D0F-95D3-2328DC70D76A}" };
+            Dgm.Point point29 = new Dgm.Point
+            {
+                ModelId = "{093079ED-8DDC-4757-88A2-73185BE415ED}",
+                Type = Dgm.PointValues.SiblingTransition,
+                ConnectionId = "{F8E7D8CA-5798-4D0F-95D3-2328DC70D76A}"
+            };
             Dgm.PropertySet propertySet18 = new Dgm.PropertySet();
             Dgm.ShapeProperties shapeProperties16 = new Dgm.ShapeProperties();
 
@@ -3974,7 +7228,10 @@ namespace OfficeOpenXml.Tests
             A.ListStyle listStyle15 = new A.ListStyle();
 
             A.Paragraph paragraph15 = new A.Paragraph();
-            A.EndParagraphRunProperties endParagraphRunProperties10 = new A.EndParagraphRunProperties() { Language = "en-US" };
+            A.EndParagraphRunProperties endParagraphRunProperties10 = new A.EndParagraphRunProperties
+            {
+                Language = "en-US"
+            };
 
             paragraph15.Append(endParagraphRunProperties10);
 
@@ -3986,8 +7243,14 @@ namespace OfficeOpenXml.Tests
             point29.Append(shapeProperties16);
             point29.Append(textBody15);
 
-            Dgm.Point point30 = new Dgm.Point() { ModelId = "{059BF96D-A4B1-47E0-87F5-0DF76D31608F}" };
-            Dgm.PropertySet propertySet19 = new Dgm.PropertySet() { PlaceholderText = "[Text]" };
+            Dgm.Point point30 = new Dgm.Point
+            {
+                ModelId = "{059BF96D-A4B1-47E0-87F5-0DF76D31608F}"
+            };
+            Dgm.PropertySet propertySet19 = new Dgm.PropertySet
+            {
+                PlaceholderText = "[Text]"
+            };
             Dgm.ShapeProperties shapeProperties17 = new Dgm.ShapeProperties();
 
             Dgm.TextBody textBody16 = new Dgm.TextBody();
@@ -3997,7 +7260,10 @@ namespace OfficeOpenXml.Tests
             A.Paragraph paragraph16 = new A.Paragraph();
 
             A.Run run6 = new A.Run();
-            A.RunProperties runProperties6 = new A.RunProperties() { Language = "en-US" };
+            A.RunProperties runProperties6 = new A.RunProperties
+            {
+                Language = "en-US"
+            };
             A.Text text6 = new A.Text();
             text6.Text = "eee";
 
@@ -4014,7 +7280,12 @@ namespace OfficeOpenXml.Tests
             point30.Append(shapeProperties17);
             point30.Append(textBody16);
 
-            Dgm.Point point31 = new Dgm.Point() { ModelId = "{1D7C5792-DE6D-408D-9762-1ADCE028AF45}", Type = Dgm.PointValues.ParentTransition, ConnectionId = "{546C2A0F-E51B-41AE-A9F1-D980CEEB6CF8}" };
+            Dgm.Point point31 = new Dgm.Point
+            {
+                ModelId = "{1D7C5792-DE6D-408D-9762-1ADCE028AF45}",
+                Type = Dgm.PointValues.ParentTransition,
+                ConnectionId = "{546C2A0F-E51B-41AE-A9F1-D980CEEB6CF8}"
+            };
             Dgm.PropertySet propertySet20 = new Dgm.PropertySet();
             Dgm.ShapeProperties shapeProperties18 = new Dgm.ShapeProperties();
 
@@ -4023,7 +7294,10 @@ namespace OfficeOpenXml.Tests
             A.ListStyle listStyle17 = new A.ListStyle();
 
             A.Paragraph paragraph17 = new A.Paragraph();
-            A.EndParagraphRunProperties endParagraphRunProperties11 = new A.EndParagraphRunProperties() { Language = "en-US" };
+            A.EndParagraphRunProperties endParagraphRunProperties11 = new A.EndParagraphRunProperties
+            {
+                Language = "en-US"
+            };
 
             paragraph17.Append(endParagraphRunProperties11);
 
@@ -4035,7 +7309,12 @@ namespace OfficeOpenXml.Tests
             point31.Append(shapeProperties18);
             point31.Append(textBody17);
 
-            Dgm.Point point32 = new Dgm.Point() { ModelId = "{2895CC02-3413-4741-AED1-284981706D82}", Type = Dgm.PointValues.SiblingTransition, ConnectionId = "{546C2A0F-E51B-41AE-A9F1-D980CEEB6CF8}" };
+            Dgm.Point point32 = new Dgm.Point
+            {
+                ModelId = "{2895CC02-3413-4741-AED1-284981706D82}",
+                Type = Dgm.PointValues.SiblingTransition,
+                ConnectionId = "{546C2A0F-E51B-41AE-A9F1-D980CEEB6CF8}"
+            };
             Dgm.PropertySet propertySet21 = new Dgm.PropertySet();
             Dgm.ShapeProperties shapeProperties19 = new Dgm.ShapeProperties();
 
@@ -4044,7 +7323,10 @@ namespace OfficeOpenXml.Tests
             A.ListStyle listStyle18 = new A.ListStyle();
 
             A.Paragraph paragraph18 = new A.Paragraph();
-            A.EndParagraphRunProperties endParagraphRunProperties12 = new A.EndParagraphRunProperties() { Language = "en-US" };
+            A.EndParagraphRunProperties endParagraphRunProperties12 = new A.EndParagraphRunProperties
+            {
+                Language = "en-US"
+            };
 
             paragraph18.Append(endParagraphRunProperties12);
 
@@ -4056,13 +7338,25 @@ namespace OfficeOpenXml.Tests
             point32.Append(shapeProperties19);
             point32.Append(textBody18);
 
-            Dgm.Point point33 = new Dgm.Point() { ModelId = "{01CC94B2-8F5E-44C3-AA4D-D3B80D755733}", Type = Dgm.PointValues.Presentation };
+            Dgm.Point point33 = new Dgm.Point
+            {
+                ModelId = "{01CC94B2-8F5E-44C3-AA4D-D3B80D755733}",
+                Type = Dgm.PointValues.Presentation
+            };
 
-            Dgm.PropertySet propertySet22 = new Dgm.PropertySet() { PresentationElementId = "{76276689-9900-42A4-A97D-05C094E9F959}", PresentationName = "diagram", PresentationStyleCount = 0 };
+            Dgm.PropertySet propertySet22 = new Dgm.PropertySet
+            {
+                PresentationElementId = "{76276689-9900-42A4-A97D-05C094E9F959}",
+                PresentationName = "diagram",
+                PresentationStyleCount = 0
+            };
 
             Dgm.PresentationLayoutVariables presentationLayoutVariables1 = new Dgm.PresentationLayoutVariables();
             Dgm.Direction direction2 = new Dgm.Direction();
-            Dgm.ResizeHandles resizeHandles2 = new Dgm.ResizeHandles() { Val = Dgm.ResizeHandlesStringValues.Exact };
+            Dgm.ResizeHandles resizeHandles2 = new Dgm.ResizeHandles
+            {
+                Val = Dgm.ResizeHandlesStringValues.Exact
+            };
 
             presentationLayoutVariables1.Append(direction2);
             presentationLayoutVariables1.Append(resizeHandles2);
@@ -4073,12 +7367,26 @@ namespace OfficeOpenXml.Tests
             point33.Append(propertySet22);
             point33.Append(shapeProperties20);
 
-            Dgm.Point point34 = new Dgm.Point() { ModelId = "{B9B6AF63-CBEE-495A-9B14-DABB8AC30D78}", Type = Dgm.PointValues.Presentation };
+            Dgm.Point point34 = new Dgm.Point
+            {
+                ModelId = "{B9B6AF63-CBEE-495A-9B14-DABB8AC30D78}",
+                Type = Dgm.PointValues.Presentation
+            };
 
-            Dgm.PropertySet propertySet23 = new Dgm.PropertySet() { PresentationElementId = "{24A56972-A9C2-4839-AA8F-5B6BFC85A347}", PresentationName = "node", PresentationStyleLabel = "node1", PresentationStyleIndex = 0, PresentationStyleCount = 5 };
+            Dgm.PropertySet propertySet23 = new Dgm.PropertySet
+            {
+                PresentationElementId = "{24A56972-A9C2-4839-AA8F-5B6BFC85A347}",
+                PresentationName = "node",
+                PresentationStyleLabel = "node1",
+                PresentationStyleIndex = 0,
+                PresentationStyleCount = 5
+            };
 
             Dgm.PresentationLayoutVariables presentationLayoutVariables2 = new Dgm.PresentationLayoutVariables();
-            Dgm.BulletEnabled bulletEnabled2 = new Dgm.BulletEnabled() { Val = true };
+            Dgm.BulletEnabled bulletEnabled2 = new Dgm.BulletEnabled
+            {
+                Val = true
+            };
 
             presentationLayoutVariables2.Append(bulletEnabled2);
 
@@ -4088,19 +7396,42 @@ namespace OfficeOpenXml.Tests
             point34.Append(propertySet23);
             point34.Append(shapeProperties21);
 
-            Dgm.Point point35 = new Dgm.Point() { ModelId = "{42680A7F-4A8B-4E70-8AFB-AD2745B006E5}", Type = Dgm.PointValues.Presentation };
-            Dgm.PropertySet propertySet24 = new Dgm.PropertySet() { PresentationElementId = "{5151A5B8-05A2-4B76-8432-CE8F03D77B23}", PresentationName = "sibTrans", PresentationStyleCount = 0 };
+            Dgm.Point point35 = new Dgm.Point
+            {
+                ModelId = "{42680A7F-4A8B-4E70-8AFB-AD2745B006E5}",
+                Type = Dgm.PointValues.Presentation
+            };
+            Dgm.PropertySet propertySet24 = new Dgm.PropertySet
+            {
+                PresentationElementId = "{5151A5B8-05A2-4B76-8432-CE8F03D77B23}",
+                PresentationName = "sibTrans",
+                PresentationStyleCount = 0
+            };
             Dgm.ShapeProperties shapeProperties22 = new Dgm.ShapeProperties();
 
             point35.Append(propertySet24);
             point35.Append(shapeProperties22);
 
-            Dgm.Point point36 = new Dgm.Point() { ModelId = "{74F2756F-474D-46D1-9293-5E8A451D94BC}", Type = Dgm.PointValues.Presentation };
+            Dgm.Point point36 = new Dgm.Point
+            {
+                ModelId = "{74F2756F-474D-46D1-9293-5E8A451D94BC}",
+                Type = Dgm.PointValues.Presentation
+            };
 
-            Dgm.PropertySet propertySet25 = new Dgm.PropertySet() { PresentationElementId = "{AEE67C22-2EC3-42B5-B77D-F6AAD29ECA58}", PresentationName = "node", PresentationStyleLabel = "node1", PresentationStyleIndex = 1, PresentationStyleCount = 5 };
+            Dgm.PropertySet propertySet25 = new Dgm.PropertySet
+            {
+                PresentationElementId = "{AEE67C22-2EC3-42B5-B77D-F6AAD29ECA58}",
+                PresentationName = "node",
+                PresentationStyleLabel = "node1",
+                PresentationStyleIndex = 1,
+                PresentationStyleCount = 5
+            };
 
             Dgm.PresentationLayoutVariables presentationLayoutVariables3 = new Dgm.PresentationLayoutVariables();
-            Dgm.BulletEnabled bulletEnabled3 = new Dgm.BulletEnabled() { Val = true };
+            Dgm.BulletEnabled bulletEnabled3 = new Dgm.BulletEnabled
+            {
+                Val = true
+            };
 
             presentationLayoutVariables3.Append(bulletEnabled3);
 
@@ -4110,19 +7441,42 @@ namespace OfficeOpenXml.Tests
             point36.Append(propertySet25);
             point36.Append(shapeProperties23);
 
-            Dgm.Point point37 = new Dgm.Point() { ModelId = "{82B33301-6F4B-4372-9CA8-27A4D1954ECC}", Type = Dgm.PointValues.Presentation };
-            Dgm.PropertySet propertySet26 = new Dgm.PropertySet() { PresentationElementId = "{6C18367E-FE2E-4ABA-BA1C-0EF67AA08FB2}", PresentationName = "sibTrans", PresentationStyleCount = 0 };
+            Dgm.Point point37 = new Dgm.Point
+            {
+                ModelId = "{82B33301-6F4B-4372-9CA8-27A4D1954ECC}",
+                Type = Dgm.PointValues.Presentation
+            };
+            Dgm.PropertySet propertySet26 = new Dgm.PropertySet
+            {
+                PresentationElementId = "{6C18367E-FE2E-4ABA-BA1C-0EF67AA08FB2}",
+                PresentationName = "sibTrans",
+                PresentationStyleCount = 0
+            };
             Dgm.ShapeProperties shapeProperties24 = new Dgm.ShapeProperties();
 
             point37.Append(propertySet26);
             point37.Append(shapeProperties24);
 
-            Dgm.Point point38 = new Dgm.Point() { ModelId = "{0E25295C-9B60-450E-BEE9-54F1BADAE0D5}", Type = Dgm.PointValues.Presentation };
+            Dgm.Point point38 = new Dgm.Point
+            {
+                ModelId = "{0E25295C-9B60-450E-BEE9-54F1BADAE0D5}",
+                Type = Dgm.PointValues.Presentation
+            };
 
-            Dgm.PropertySet propertySet27 = new Dgm.PropertySet() { PresentationElementId = "{51989711-6971-484B-8F00-0EDFAF5CF595}", PresentationName = "node", PresentationStyleLabel = "node1", PresentationStyleIndex = 2, PresentationStyleCount = 5 };
+            Dgm.PropertySet propertySet27 = new Dgm.PropertySet
+            {
+                PresentationElementId = "{51989711-6971-484B-8F00-0EDFAF5CF595}",
+                PresentationName = "node",
+                PresentationStyleLabel = "node1",
+                PresentationStyleIndex = 2,
+                PresentationStyleCount = 5
+            };
 
             Dgm.PresentationLayoutVariables presentationLayoutVariables4 = new Dgm.PresentationLayoutVariables();
-            Dgm.BulletEnabled bulletEnabled4 = new Dgm.BulletEnabled() { Val = true };
+            Dgm.BulletEnabled bulletEnabled4 = new Dgm.BulletEnabled
+            {
+                Val = true
+            };
 
             presentationLayoutVariables4.Append(bulletEnabled4);
 
@@ -4132,19 +7486,42 @@ namespace OfficeOpenXml.Tests
             point38.Append(propertySet27);
             point38.Append(shapeProperties25);
 
-            Dgm.Point point39 = new Dgm.Point() { ModelId = "{81348272-3E3E-44C9-A0E3-2A26CD79A21A}", Type = Dgm.PointValues.Presentation };
-            Dgm.PropertySet propertySet28 = new Dgm.PropertySet() { PresentationElementId = "{3224F8ED-552E-4AB6-B17E-C86DD70DF1AE}", PresentationName = "sibTrans", PresentationStyleCount = 0 };
+            Dgm.Point point39 = new Dgm.Point
+            {
+                ModelId = "{81348272-3E3E-44C9-A0E3-2A26CD79A21A}",
+                Type = Dgm.PointValues.Presentation
+            };
+            Dgm.PropertySet propertySet28 = new Dgm.PropertySet
+            {
+                PresentationElementId = "{3224F8ED-552E-4AB6-B17E-C86DD70DF1AE}",
+                PresentationName = "sibTrans",
+                PresentationStyleCount = 0
+            };
             Dgm.ShapeProperties shapeProperties26 = new Dgm.ShapeProperties();
 
             point39.Append(propertySet28);
             point39.Append(shapeProperties26);
 
-            Dgm.Point point40 = new Dgm.Point() { ModelId = "{216E7A5E-38CD-46ED-97BD-9B59E6A10E61}", Type = Dgm.PointValues.Presentation };
+            Dgm.Point point40 = new Dgm.Point
+            {
+                ModelId = "{216E7A5E-38CD-46ED-97BD-9B59E6A10E61}",
+                Type = Dgm.PointValues.Presentation
+            };
 
-            Dgm.PropertySet propertySet29 = new Dgm.PropertySet() { PresentationElementId = "{0C2711C0-DA30-4AF1-A0EF-D7150EE0C6D2}", PresentationName = "node", PresentationStyleLabel = "node1", PresentationStyleIndex = 3, PresentationStyleCount = 5 };
+            Dgm.PropertySet propertySet29 = new Dgm.PropertySet
+            {
+                PresentationElementId = "{0C2711C0-DA30-4AF1-A0EF-D7150EE0C6D2}",
+                PresentationName = "node",
+                PresentationStyleLabel = "node1",
+                PresentationStyleIndex = 3,
+                PresentationStyleCount = 5
+            };
 
             Dgm.PresentationLayoutVariables presentationLayoutVariables5 = new Dgm.PresentationLayoutVariables();
-            Dgm.BulletEnabled bulletEnabled5 = new Dgm.BulletEnabled() { Val = true };
+            Dgm.BulletEnabled bulletEnabled5 = new Dgm.BulletEnabled
+            {
+                Val = true
+            };
 
             presentationLayoutVariables5.Append(bulletEnabled5);
 
@@ -4154,19 +7531,42 @@ namespace OfficeOpenXml.Tests
             point40.Append(propertySet29);
             point40.Append(shapeProperties27);
 
-            Dgm.Point point41 = new Dgm.Point() { ModelId = "{309C9358-B0AC-4D13-BBC3-A4613A1E66EA}", Type = Dgm.PointValues.Presentation };
-            Dgm.PropertySet propertySet30 = new Dgm.PropertySet() { PresentationElementId = "{093079ED-8DDC-4757-88A2-73185BE415ED}", PresentationName = "sibTrans", PresentationStyleCount = 0 };
+            Dgm.Point point41 = new Dgm.Point
+            {
+                ModelId = "{309C9358-B0AC-4D13-BBC3-A4613A1E66EA}",
+                Type = Dgm.PointValues.Presentation
+            };
+            Dgm.PropertySet propertySet30 = new Dgm.PropertySet
+            {
+                PresentationElementId = "{093079ED-8DDC-4757-88A2-73185BE415ED}",
+                PresentationName = "sibTrans",
+                PresentationStyleCount = 0
+            };
             Dgm.ShapeProperties shapeProperties28 = new Dgm.ShapeProperties();
 
             point41.Append(propertySet30);
             point41.Append(shapeProperties28);
 
-            Dgm.Point point42 = new Dgm.Point() { ModelId = "{06938A85-ABE7-4259-8535-52632AD9121B}", Type = Dgm.PointValues.Presentation };
+            Dgm.Point point42 = new Dgm.Point
+            {
+                ModelId = "{06938A85-ABE7-4259-8535-52632AD9121B}",
+                Type = Dgm.PointValues.Presentation
+            };
 
-            Dgm.PropertySet propertySet31 = new Dgm.PropertySet() { PresentationElementId = "{059BF96D-A4B1-47E0-87F5-0DF76D31608F}", PresentationName = "node", PresentationStyleLabel = "node1", PresentationStyleIndex = 4, PresentationStyleCount = 5 };
+            Dgm.PropertySet propertySet31 = new Dgm.PropertySet
+            {
+                PresentationElementId = "{059BF96D-A4B1-47E0-87F5-0DF76D31608F}",
+                PresentationName = "node",
+                PresentationStyleLabel = "node1",
+                PresentationStyleIndex = 4,
+                PresentationStyleCount = 5
+            };
 
             Dgm.PresentationLayoutVariables presentationLayoutVariables6 = new Dgm.PresentationLayoutVariables();
-            Dgm.BulletEnabled bulletEnabled6 = new Dgm.BulletEnabled() { Val = true };
+            Dgm.BulletEnabled bulletEnabled6 = new Dgm.BulletEnabled
+            {
+                Val = true
+            };
 
             presentationLayoutVariables6.Append(bulletEnabled6);
 
@@ -4204,26 +7604,206 @@ namespace OfficeOpenXml.Tests
             pointList4.Append(point42);
 
             Dgm.ConnectionList connectionList4 = new Dgm.ConnectionList();
-            Dgm.Connection connection14 = new Dgm.Connection() { ModelId = "{630264D5-870C-4FBD-A19B-4435858E7932}", SourceId = "{76276689-9900-42A4-A97D-05C094E9F959}", DestinationId = "{24A56972-A9C2-4839-AA8F-5B6BFC85A347}", SourcePosition = 0U, DestinationPosition = 0U, ParentTransitionId = "{73900160-B91A-4A09-B72D-828900B9ADBE}", SiblingTransitionId = "{5151A5B8-05A2-4B76-8432-CE8F03D77B23}" };
-            Dgm.Connection connection15 = new Dgm.Connection() { ModelId = "{DDA37086-27D4-4E94-8E74-5DFDE689E59E}", Type = Dgm.ConnectionValues.PresentationOf, SourceId = "{24A56972-A9C2-4839-AA8F-5B6BFC85A347}", DestinationId = "{B9B6AF63-CBEE-495A-9B14-DABB8AC30D78}", SourcePosition = 0U, DestinationPosition = 0U, PresentationId = "urn:microsoft.com/office/officeart/2005/8/layout/default" };
-            Dgm.Connection connection16 = new Dgm.Connection() { ModelId = "{546C2A0F-E51B-41AE-A9F1-D980CEEB6CF8}", SourceId = "{76276689-9900-42A4-A97D-05C094E9F959}", DestinationId = "{059BF96D-A4B1-47E0-87F5-0DF76D31608F}", SourcePosition = 4U, DestinationPosition = 0U, ParentTransitionId = "{1D7C5792-DE6D-408D-9762-1ADCE028AF45}", SiblingTransitionId = "{2895CC02-3413-4741-AED1-284981706D82}" };
-            Dgm.Connection connection17 = new Dgm.Connection() { ModelId = "{A39C2535-B3E1-45CB-89C6-442BE8E5C6FA}", SourceId = "{76276689-9900-42A4-A97D-05C094E9F959}", DestinationId = "{AEE67C22-2EC3-42B5-B77D-F6AAD29ECA58}", SourcePosition = 1U, DestinationPosition = 0U, ParentTransitionId = "{0313F5DA-872C-4335-AC72-CDB146044DA3}", SiblingTransitionId = "{6C18367E-FE2E-4ABA-BA1C-0EF67AA08FB2}" };
-            Dgm.Connection connection18 = new Dgm.Connection() { ModelId = "{7F65C362-EC51-4ED8-9998-AF15232E7787}", Type = Dgm.ConnectionValues.PresentationOf, SourceId = "{AEE67C22-2EC3-42B5-B77D-F6AAD29ECA58}", DestinationId = "{74F2756F-474D-46D1-9293-5E8A451D94BC}", SourcePosition = 0U, DestinationPosition = 0U, PresentationId = "urn:microsoft.com/office/officeart/2005/8/layout/default" };
-            Dgm.Connection connection19 = new Dgm.Connection() { ModelId = "{2AB0C361-FF8B-4C4C-BC68-0AEDA6A5EC71}", Type = Dgm.ConnectionValues.PresentationOf, SourceId = "{76276689-9900-42A4-A97D-05C094E9F959}", DestinationId = "{01CC94B2-8F5E-44C3-AA4D-D3B80D755733}", SourcePosition = 0U, DestinationPosition = 0U, PresentationId = "urn:microsoft.com/office/officeart/2005/8/layout/default" };
-            Dgm.Connection connection20 = new Dgm.Connection() { ModelId = "{F506F795-2140-42BF-9F90-8EE28673E84A}", Type = Dgm.ConnectionValues.PresentationOf, SourceId = "{51989711-6971-484B-8F00-0EDFAF5CF595}", DestinationId = "{0E25295C-9B60-450E-BEE9-54F1BADAE0D5}", SourcePosition = 0U, DestinationPosition = 0U, PresentationId = "urn:microsoft.com/office/officeart/2005/8/layout/default" };
-            Dgm.Connection connection21 = new Dgm.Connection() { ModelId = "{F6BDDE80-08E0-4C46-AEF2-40E7971FB968}", Type = Dgm.ConnectionValues.PresentationOf, SourceId = "{059BF96D-A4B1-47E0-87F5-0DF76D31608F}", DestinationId = "{06938A85-ABE7-4259-8535-52632AD9121B}", SourcePosition = 0U, DestinationPosition = 0U, PresentationId = "urn:microsoft.com/office/officeart/2005/8/layout/default" };
-            Dgm.Connection connection22 = new Dgm.Connection() { ModelId = "{37D51693-1E05-415E-918A-C7F45D25552C}", Type = Dgm.ConnectionValues.PresentationOf, SourceId = "{0C2711C0-DA30-4AF1-A0EF-D7150EE0C6D2}", DestinationId = "{216E7A5E-38CD-46ED-97BD-9B59E6A10E61}", SourcePosition = 0U, DestinationPosition = 0U, PresentationId = "urn:microsoft.com/office/officeart/2005/8/layout/default" };
-            Dgm.Connection connection23 = new Dgm.Connection() { ModelId = "{84A5AE2E-4F93-4316-82FB-5409D1887BC9}", SourceId = "{76276689-9900-42A4-A97D-05C094E9F959}", DestinationId = "{51989711-6971-484B-8F00-0EDFAF5CF595}", SourcePosition = 2U, DestinationPosition = 0U, ParentTransitionId = "{A10673CB-995A-4DF1-84C3-C36E248DF4C5}", SiblingTransitionId = "{3224F8ED-552E-4AB6-B17E-C86DD70DF1AE}" };
-            Dgm.Connection connection24 = new Dgm.Connection() { ModelId = "{F8E7D8CA-5798-4D0F-95D3-2328DC70D76A}", SourceId = "{76276689-9900-42A4-A97D-05C094E9F959}", DestinationId = "{0C2711C0-DA30-4AF1-A0EF-D7150EE0C6D2}", SourcePosition = 3U, DestinationPosition = 0U, ParentTransitionId = "{CD16F249-3124-489E-9272-845A4AB97747}", SiblingTransitionId = "{093079ED-8DDC-4757-88A2-73185BE415ED}" };
-            Dgm.Connection connection25 = new Dgm.Connection() { ModelId = "{4A74D137-753B-4BBB-A732-C5BFBBD7D035}", Type = Dgm.ConnectionValues.PresentationParentOf, SourceId = "{01CC94B2-8F5E-44C3-AA4D-D3B80D755733}", DestinationId = "{B9B6AF63-CBEE-495A-9B14-DABB8AC30D78}", SourcePosition = 0U, DestinationPosition = 0U, PresentationId = "urn:microsoft.com/office/officeart/2005/8/layout/default" };
-            Dgm.Connection connection26 = new Dgm.Connection() { ModelId = "{DEAF4355-9B79-4AEA-A280-E81F6294558C}", Type = Dgm.ConnectionValues.PresentationParentOf, SourceId = "{01CC94B2-8F5E-44C3-AA4D-D3B80D755733}", DestinationId = "{42680A7F-4A8B-4E70-8AFB-AD2745B006E5}", SourcePosition = 1U, DestinationPosition = 0U, PresentationId = "urn:microsoft.com/office/officeart/2005/8/layout/default" };
-            Dgm.Connection connection27 = new Dgm.Connection() { ModelId = "{D9D379F1-4060-4AE5-838F-6305923C14D8}", Type = Dgm.ConnectionValues.PresentationParentOf, SourceId = "{01CC94B2-8F5E-44C3-AA4D-D3B80D755733}", DestinationId = "{74F2756F-474D-46D1-9293-5E8A451D94BC}", SourcePosition = 2U, DestinationPosition = 0U, PresentationId = "urn:microsoft.com/office/officeart/2005/8/layout/default" };
-            Dgm.Connection connection28 = new Dgm.Connection() { ModelId = "{3EACF65C-AE35-47EC-A243-3D5C2704388F}", Type = Dgm.ConnectionValues.PresentationParentOf, SourceId = "{01CC94B2-8F5E-44C3-AA4D-D3B80D755733}", DestinationId = "{82B33301-6F4B-4372-9CA8-27A4D1954ECC}", SourcePosition = 3U, DestinationPosition = 0U, PresentationId = "urn:microsoft.com/office/officeart/2005/8/layout/default" };
-            Dgm.Connection connection29 = new Dgm.Connection() { ModelId = "{46D1E78A-99B9-44CD-A6C1-E2EED8A211E4}", Type = Dgm.ConnectionValues.PresentationParentOf, SourceId = "{01CC94B2-8F5E-44C3-AA4D-D3B80D755733}", DestinationId = "{0E25295C-9B60-450E-BEE9-54F1BADAE0D5}", SourcePosition = 4U, DestinationPosition = 0U, PresentationId = "urn:microsoft.com/office/officeart/2005/8/layout/default" };
-            Dgm.Connection connection30 = new Dgm.Connection() { ModelId = "{2D258B7B-D720-4CF7-9BFC-68E3AF3B7D8E}", Type = Dgm.ConnectionValues.PresentationParentOf, SourceId = "{01CC94B2-8F5E-44C3-AA4D-D3B80D755733}", DestinationId = "{81348272-3E3E-44C9-A0E3-2A26CD79A21A}", SourcePosition = 5U, DestinationPosition = 0U, PresentationId = "urn:microsoft.com/office/officeart/2005/8/layout/default" };
-            Dgm.Connection connection31 = new Dgm.Connection() { ModelId = "{B86736BF-D450-427C-AA98-4C389307DF54}", Type = Dgm.ConnectionValues.PresentationParentOf, SourceId = "{01CC94B2-8F5E-44C3-AA4D-D3B80D755733}", DestinationId = "{216E7A5E-38CD-46ED-97BD-9B59E6A10E61}", SourcePosition = 6U, DestinationPosition = 0U, PresentationId = "urn:microsoft.com/office/officeart/2005/8/layout/default" };
-            Dgm.Connection connection32 = new Dgm.Connection() { ModelId = "{E3F09948-09B3-4482-A860-C7AB91C6D439}", Type = Dgm.ConnectionValues.PresentationParentOf, SourceId = "{01CC94B2-8F5E-44C3-AA4D-D3B80D755733}", DestinationId = "{309C9358-B0AC-4D13-BBC3-A4613A1E66EA}", SourcePosition = 7U, DestinationPosition = 0U, PresentationId = "urn:microsoft.com/office/officeart/2005/8/layout/default" };
-            Dgm.Connection connection33 = new Dgm.Connection() { ModelId = "{DF0B24A1-55B3-4A87-BB6C-9AD00EDC4A36}", Type = Dgm.ConnectionValues.PresentationParentOf, SourceId = "{01CC94B2-8F5E-44C3-AA4D-D3B80D755733}", DestinationId = "{06938A85-ABE7-4259-8535-52632AD9121B}", SourcePosition = 8U, DestinationPosition = 0U, PresentationId = "urn:microsoft.com/office/officeart/2005/8/layout/default" };
+            Dgm.Connection connection14 = new Dgm.Connection
+            {
+                ModelId = "{630264D5-870C-4FBD-A19B-4435858E7932}",
+                SourceId = "{76276689-9900-42A4-A97D-05C094E9F959}",
+                DestinationId = "{24A56972-A9C2-4839-AA8F-5B6BFC85A347}",
+                SourcePosition = 0U,
+                DestinationPosition = 0U,
+                ParentTransitionId = "{73900160-B91A-4A09-B72D-828900B9ADBE}",
+                SiblingTransitionId = "{5151A5B8-05A2-4B76-8432-CE8F03D77B23}"
+            };
+            Dgm.Connection connection15 = new Dgm.Connection
+            {
+                ModelId = "{DDA37086-27D4-4E94-8E74-5DFDE689E59E}",
+                Type = Dgm.ConnectionValues.PresentationOf,
+                SourceId = "{24A56972-A9C2-4839-AA8F-5B6BFC85A347}",
+                DestinationId = "{B9B6AF63-CBEE-495A-9B14-DABB8AC30D78}",
+                SourcePosition = 0U,
+                DestinationPosition = 0U,
+                PresentationId = "urn:microsoft.com/office/officeart/2005/8/layout/default"
+            };
+            Dgm.Connection connection16 = new Dgm.Connection
+            {
+                ModelId = "{546C2A0F-E51B-41AE-A9F1-D980CEEB6CF8}",
+                SourceId = "{76276689-9900-42A4-A97D-05C094E9F959}",
+                DestinationId = "{059BF96D-A4B1-47E0-87F5-0DF76D31608F}",
+                SourcePosition = 4U,
+                DestinationPosition = 0U,
+                ParentTransitionId = "{1D7C5792-DE6D-408D-9762-1ADCE028AF45}",
+                SiblingTransitionId = "{2895CC02-3413-4741-AED1-284981706D82}"
+            };
+            Dgm.Connection connection17 = new Dgm.Connection
+            {
+                ModelId = "{A39C2535-B3E1-45CB-89C6-442BE8E5C6FA}",
+                SourceId = "{76276689-9900-42A4-A97D-05C094E9F959}",
+                DestinationId = "{AEE67C22-2EC3-42B5-B77D-F6AAD29ECA58}",
+                SourcePosition = 1U,
+                DestinationPosition = 0U,
+                ParentTransitionId = "{0313F5DA-872C-4335-AC72-CDB146044DA3}",
+                SiblingTransitionId = "{6C18367E-FE2E-4ABA-BA1C-0EF67AA08FB2}"
+            };
+            Dgm.Connection connection18 = new Dgm.Connection
+            {
+                ModelId = "{7F65C362-EC51-4ED8-9998-AF15232E7787}",
+                Type = Dgm.ConnectionValues.PresentationOf,
+                SourceId = "{AEE67C22-2EC3-42B5-B77D-F6AAD29ECA58}",
+                DestinationId = "{74F2756F-474D-46D1-9293-5E8A451D94BC}",
+                SourcePosition = 0U,
+                DestinationPosition = 0U,
+                PresentationId = "urn:microsoft.com/office/officeart/2005/8/layout/default"
+            };
+            Dgm.Connection connection19 = new Dgm.Connection
+            {
+                ModelId = "{2AB0C361-FF8B-4C4C-BC68-0AEDA6A5EC71}",
+                Type = Dgm.ConnectionValues.PresentationOf,
+                SourceId = "{76276689-9900-42A4-A97D-05C094E9F959}",
+                DestinationId = "{01CC94B2-8F5E-44C3-AA4D-D3B80D755733}",
+                SourcePosition = 0U,
+                DestinationPosition = 0U,
+                PresentationId = "urn:microsoft.com/office/officeart/2005/8/layout/default"
+            };
+            Dgm.Connection connection20 = new Dgm.Connection
+            {
+                ModelId = "{F506F795-2140-42BF-9F90-8EE28673E84A}",
+                Type = Dgm.ConnectionValues.PresentationOf,
+                SourceId = "{51989711-6971-484B-8F00-0EDFAF5CF595}",
+                DestinationId = "{0E25295C-9B60-450E-BEE9-54F1BADAE0D5}",
+                SourcePosition = 0U,
+                DestinationPosition = 0U,
+                PresentationId = "urn:microsoft.com/office/officeart/2005/8/layout/default"
+            };
+            Dgm.Connection connection21 = new Dgm.Connection
+            {
+                ModelId = "{F6BDDE80-08E0-4C46-AEF2-40E7971FB968}",
+                Type = Dgm.ConnectionValues.PresentationOf,
+                SourceId = "{059BF96D-A4B1-47E0-87F5-0DF76D31608F}",
+                DestinationId = "{06938A85-ABE7-4259-8535-52632AD9121B}",
+                SourcePosition = 0U,
+                DestinationPosition = 0U,
+                PresentationId = "urn:microsoft.com/office/officeart/2005/8/layout/default"
+            };
+            Dgm.Connection connection22 = new Dgm.Connection
+            {
+                ModelId = "{37D51693-1E05-415E-918A-C7F45D25552C}",
+                Type = Dgm.ConnectionValues.PresentationOf,
+                SourceId = "{0C2711C0-DA30-4AF1-A0EF-D7150EE0C6D2}",
+                DestinationId = "{216E7A5E-38CD-46ED-97BD-9B59E6A10E61}",
+                SourcePosition = 0U,
+                DestinationPosition = 0U,
+                PresentationId = "urn:microsoft.com/office/officeart/2005/8/layout/default"
+            };
+            Dgm.Connection connection23 = new Dgm.Connection
+            {
+                ModelId = "{84A5AE2E-4F93-4316-82FB-5409D1887BC9}",
+                SourceId = "{76276689-9900-42A4-A97D-05C094E9F959}",
+                DestinationId = "{51989711-6971-484B-8F00-0EDFAF5CF595}",
+                SourcePosition = 2U,
+                DestinationPosition = 0U,
+                ParentTransitionId = "{A10673CB-995A-4DF1-84C3-C36E248DF4C5}",
+                SiblingTransitionId = "{3224F8ED-552E-4AB6-B17E-C86DD70DF1AE}"
+            };
+            Dgm.Connection connection24 = new Dgm.Connection
+            {
+                ModelId = "{F8E7D8CA-5798-4D0F-95D3-2328DC70D76A}",
+                SourceId = "{76276689-9900-42A4-A97D-05C094E9F959}",
+                DestinationId = "{0C2711C0-DA30-4AF1-A0EF-D7150EE0C6D2}",
+                SourcePosition = 3U,
+                DestinationPosition = 0U,
+                ParentTransitionId = "{CD16F249-3124-489E-9272-845A4AB97747}",
+                SiblingTransitionId = "{093079ED-8DDC-4757-88A2-73185BE415ED}"
+            };
+            Dgm.Connection connection25 = new Dgm.Connection
+            {
+                ModelId = "{4A74D137-753B-4BBB-A732-C5BFBBD7D035}",
+                Type = Dgm.ConnectionValues.PresentationParentOf,
+                SourceId = "{01CC94B2-8F5E-44C3-AA4D-D3B80D755733}",
+                DestinationId = "{B9B6AF63-CBEE-495A-9B14-DABB8AC30D78}",
+                SourcePosition = 0U,
+                DestinationPosition = 0U,
+                PresentationId = "urn:microsoft.com/office/officeart/2005/8/layout/default"
+            };
+            Dgm.Connection connection26 = new Dgm.Connection
+            {
+                ModelId = "{DEAF4355-9B79-4AEA-A280-E81F6294558C}",
+                Type = Dgm.ConnectionValues.PresentationParentOf,
+                SourceId = "{01CC94B2-8F5E-44C3-AA4D-D3B80D755733}",
+                DestinationId = "{42680A7F-4A8B-4E70-8AFB-AD2745B006E5}",
+                SourcePosition = 1U,
+                DestinationPosition = 0U,
+                PresentationId = "urn:microsoft.com/office/officeart/2005/8/layout/default"
+            };
+            Dgm.Connection connection27 = new Dgm.Connection
+            {
+                ModelId = "{D9D379F1-4060-4AE5-838F-6305923C14D8}",
+                Type = Dgm.ConnectionValues.PresentationParentOf,
+                SourceId = "{01CC94B2-8F5E-44C3-AA4D-D3B80D755733}",
+                DestinationId = "{74F2756F-474D-46D1-9293-5E8A451D94BC}",
+                SourcePosition = 2U,
+                DestinationPosition = 0U,
+                PresentationId = "urn:microsoft.com/office/officeart/2005/8/layout/default"
+            };
+            Dgm.Connection connection28 = new Dgm.Connection
+            {
+                ModelId = "{3EACF65C-AE35-47EC-A243-3D5C2704388F}",
+                Type = Dgm.ConnectionValues.PresentationParentOf,
+                SourceId = "{01CC94B2-8F5E-44C3-AA4D-D3B80D755733}",
+                DestinationId = "{82B33301-6F4B-4372-9CA8-27A4D1954ECC}",
+                SourcePosition = 3U,
+                DestinationPosition = 0U,
+                PresentationId = "urn:microsoft.com/office/officeart/2005/8/layout/default"
+            };
+            Dgm.Connection connection29 = new Dgm.Connection
+            {
+                ModelId = "{46D1E78A-99B9-44CD-A6C1-E2EED8A211E4}",
+                Type = Dgm.ConnectionValues.PresentationParentOf,
+                SourceId = "{01CC94B2-8F5E-44C3-AA4D-D3B80D755733}",
+                DestinationId = "{0E25295C-9B60-450E-BEE9-54F1BADAE0D5}",
+                SourcePosition = 4U,
+                DestinationPosition = 0U,
+                PresentationId = "urn:microsoft.com/office/officeart/2005/8/layout/default"
+            };
+            Dgm.Connection connection30 = new Dgm.Connection
+            {
+                ModelId = "{2D258B7B-D720-4CF7-9BFC-68E3AF3B7D8E}",
+                Type = Dgm.ConnectionValues.PresentationParentOf,
+                SourceId = "{01CC94B2-8F5E-44C3-AA4D-D3B80D755733}",
+                DestinationId = "{81348272-3E3E-44C9-A0E3-2A26CD79A21A}",
+                SourcePosition = 5U,
+                DestinationPosition = 0U,
+                PresentationId = "urn:microsoft.com/office/officeart/2005/8/layout/default"
+            };
+            Dgm.Connection connection31 = new Dgm.Connection
+            {
+                ModelId = "{B86736BF-D450-427C-AA98-4C389307DF54}",
+                Type = Dgm.ConnectionValues.PresentationParentOf,
+                SourceId = "{01CC94B2-8F5E-44C3-AA4D-D3B80D755733}",
+                DestinationId = "{216E7A5E-38CD-46ED-97BD-9B59E6A10E61}",
+                SourcePosition = 6U,
+                DestinationPosition = 0U,
+                PresentationId = "urn:microsoft.com/office/officeart/2005/8/layout/default"
+            };
+            Dgm.Connection connection32 = new Dgm.Connection
+            {
+                ModelId = "{E3F09948-09B3-4482-A860-C7AB91C6D439}",
+                Type = Dgm.ConnectionValues.PresentationParentOf,
+                SourceId = "{01CC94B2-8F5E-44C3-AA4D-D3B80D755733}",
+                DestinationId = "{309C9358-B0AC-4D13-BBC3-A4613A1E66EA}",
+                SourcePosition = 7U,
+                DestinationPosition = 0U,
+                PresentationId = "urn:microsoft.com/office/officeart/2005/8/layout/default"
+            };
+            Dgm.Connection connection33 = new Dgm.Connection
+            {
+                ModelId = "{DF0B24A1-55B3-4A87-BB6C-9AD00EDC4A36}",
+                Type = Dgm.ConnectionValues.PresentationParentOf,
+                SourceId = "{01CC94B2-8F5E-44C3-AA4D-D3B80D755733}",
+                DestinationId = "{06938A85-ABE7-4259-8535-52632AD9121B}",
+                SourcePosition = 8U,
+                DestinationPosition = 0U,
+                PresentationId = "urn:microsoft.com/office/officeart/2005/8/layout/default"
+            };
 
             connectionList4.Append(connection14);
             connectionList4.Append(connection15);
@@ -4250,9 +7830,16 @@ namespace OfficeOpenXml.Tests
 
             Dgm.DataModelExtensionList dataModelExtensionList1 = new Dgm.DataModelExtensionList();
 
-            A.DataModelExtension dataModelExtension1 = new A.DataModelExtension() { Uri = "http://schemas.microsoft.com/office/drawing/2008/diagram" };
+            A.DataModelExtension dataModelExtension1 = new A.DataModelExtension
+            {
+                Uri = "http://schemas.microsoft.com/office/drawing/2008/diagram"
+            };
 
-            Dsp.DataModelExtensionBlock dataModelExtensionBlock1 = new Dsp.DataModelExtensionBlock() { RelId = "rId5", MinVer = "http://schemas.openxmlformats.org/drawingml/2006/diagram" };
+            Dsp.DataModelExtensionBlock dataModelExtensionBlock1 = new Dsp.DataModelExtensionBlock
+            {
+                RelId = "rId5",
+                MinVer = "http://schemas.openxmlformats.org/drawingml/2006/diagram"
+            };
             dataModelExtensionBlock1.AddNamespaceDeclaration("dsp", "http://schemas.microsoft.com/office/drawing/2008/diagram");
 
             dataModelExtension1.Append(dataModelExtensionBlock1);
@@ -4288,17 +7875,28 @@ namespace OfficeOpenXml.Tests
             Dsp.ShapeTree shapeTree1 = new Dsp.ShapeTree();
 
             Dsp.GroupShapeNonVisualProperties groupShapeNonVisualProperties1 = new Dsp.GroupShapeNonVisualProperties();
-            Dsp.NonVisualDrawingProperties nonVisualDrawingProperties5 = new Dsp.NonVisualDrawingProperties() { Id = 0U, Name = string.Empty };
+            Dsp.NonVisualDrawingProperties nonVisualDrawingProperties5 = new Dsp.NonVisualDrawingProperties
+            {
+                Id = 0U,
+                Name = string.Empty
+            };
             Dsp.NonVisualGroupDrawingShapeProperties nonVisualGroupDrawingShapeProperties1 = new Dsp.NonVisualGroupDrawingShapeProperties();
 
             groupShapeNonVisualProperties1.Append(nonVisualDrawingProperties5);
             groupShapeNonVisualProperties1.Append(nonVisualGroupDrawingShapeProperties1);
             Dsp.GroupShapeProperties groupShapeProperties1 = new Dsp.GroupShapeProperties();
 
-            Dsp.Shape shape6 = new Dsp.Shape() { ModelId = "{B9B6AF63-CBEE-495A-9B14-DABB8AC30D78}" };
+            Dsp.Shape shape6 = new Dsp.Shape
+            {
+                ModelId = "{B9B6AF63-CBEE-495A-9B14-DABB8AC30D78}"
+            };
 
             Dsp.ShapeNonVisualProperties shapeNonVisualProperties1 = new Dsp.ShapeNonVisualProperties();
-            Dsp.NonVisualDrawingProperties nonVisualDrawingProperties6 = new Dsp.NonVisualDrawingProperties() { Id = 0U, Name = string.Empty };
+            Dsp.NonVisualDrawingProperties nonVisualDrawingProperties6 = new Dsp.NonVisualDrawingProperties
+            {
+                Id = 0U,
+                Name = string.Empty
+            };
             Dsp.NonVisualDrawingShapeProperties nonVisualDrawingShapeProperties1 = new Dsp.NonVisualDrawingShapeProperties();
 
             shapeNonVisualProperties1.Append(nonVisualDrawingProperties6);
@@ -4307,24 +7905,50 @@ namespace OfficeOpenXml.Tests
             Dsp.ShapeProperties shapeProperties30 = new Dsp.ShapeProperties();
 
             A.Transform2D transform2D4 = new A.Transform2D();
-            A.Offset offset5 = new A.Offset() { X = 0L, Y = 442912L };
-            A.Extents extents5 = new A.Extents() { Cx = 1428749L, Cy = 857250L };
+            A.Offset offset5 = new A.Offset
+            {
+                X = 0L,
+                Y = 442912L
+            };
+            A.Extents extents5 = new A.Extents
+            {
+                Cx = 1428749L,
+                Cy = 857250L
+            };
 
             transform2D4.Append(offset5);
             transform2D4.Append(extents5);
 
-            A.PresetGeometry presetGeometry4 = new A.PresetGeometry() { Preset = A.ShapeTypeValues.Rectangle };
+            A.PresetGeometry presetGeometry4 = new A.PresetGeometry
+            {
+                Preset = A.ShapeTypeValues.Rectangle
+            };
             A.AdjustValueList adjustValueList4 = new A.AdjustValueList();
 
             presetGeometry4.Append(adjustValueList4);
 
             A.SolidFill solidFill8 = new A.SolidFill();
 
-            A.SchemeColor schemeColor45 = new A.SchemeColor() { Val = A.SchemeColorValues.Accent1 };
-            A.HueOffset hueOffset1 = new A.HueOffset() { Val = 0 };
-            A.SaturationOffset saturationOffset1 = new A.SaturationOffset() { Val = 0 };
-            A.LuminanceOffset luminanceOffset1 = new A.LuminanceOffset() { Val = 0 };
-            A.AlphaOffset alphaOffset1 = new A.AlphaOffset() { Val = 0 };
+            A.SchemeColor schemeColor45 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Accent1
+            };
+            A.HueOffset hueOffset1 = new A.HueOffset
+            {
+                Val = 0
+            };
+            A.SaturationOffset saturationOffset1 = new A.SaturationOffset
+            {
+                Val = 0
+            };
+            A.LuminanceOffset luminanceOffset1 = new A.LuminanceOffset
+            {
+                Val = 0
+            };
+            A.AlphaOffset alphaOffset1 = new A.AlphaOffset
+            {
+                Val = 0
+            };
 
             schemeColor45.Append(hueOffset1);
             schemeColor45.Append(saturationOffset1);
@@ -4333,15 +7957,36 @@ namespace OfficeOpenXml.Tests
 
             solidFill8.Append(schemeColor45);
 
-            A.Outline outline5 = new A.Outline() { Width = 25400, CapType = A.LineCapValues.Flat, CompoundLineType = A.CompoundLineValues.Single, Alignment = A.PenAlignmentValues.Center };
+            A.Outline outline5 = new A.Outline
+            {
+                Width = 25400,
+                CapType = A.LineCapValues.Flat,
+                CompoundLineType = A.CompoundLineValues.Single,
+                Alignment = A.PenAlignmentValues.Center
+            };
 
             A.SolidFill solidFill9 = new A.SolidFill();
 
-            A.SchemeColor schemeColor46 = new A.SchemeColor() { Val = A.SchemeColorValues.Light1 };
-            A.HueOffset hueOffset2 = new A.HueOffset() { Val = 0 };
-            A.SaturationOffset saturationOffset2 = new A.SaturationOffset() { Val = 0 };
-            A.LuminanceOffset luminanceOffset2 = new A.LuminanceOffset() { Val = 0 };
-            A.AlphaOffset alphaOffset2 = new A.AlphaOffset() { Val = 0 };
+            A.SchemeColor schemeColor46 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Light1
+            };
+            A.HueOffset hueOffset2 = new A.HueOffset
+            {
+                Val = 0
+            };
+            A.SaturationOffset saturationOffset2 = new A.SaturationOffset
+            {
+                Val = 0
+            };
+            A.LuminanceOffset luminanceOffset2 = new A.LuminanceOffset
+            {
+                Val = 0
+            };
+            A.AlphaOffset alphaOffset2 = new A.AlphaOffset
+            {
+                Val = 0
+            };
 
             schemeColor46.Append(hueOffset2);
             schemeColor46.Append(saturationOffset2);
@@ -4349,7 +7994,10 @@ namespace OfficeOpenXml.Tests
             schemeColor46.Append(alphaOffset2);
 
             solidFill9.Append(schemeColor46);
-            A.PresetDash presetDash4 = new A.PresetDash() { Val = A.PresetLineDashValues.Solid };
+            A.PresetDash presetDash4 = new A.PresetDash
+            {
+                Val = A.PresetLineDashValues.Solid
+            };
 
             outline5.Append(solidFill9);
             outline5.Append(presetDash4);
@@ -4363,23 +8011,53 @@ namespace OfficeOpenXml.Tests
 
             Dsp.ShapeStyle shapeStyle3 = new Dsp.ShapeStyle();
 
-            A.LineReference lineReference52 = new A.LineReference() { Index = 2U };
-            A.RgbColorModelPercentage rgbColorModelPercentage151 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.LineReference lineReference52 = new A.LineReference
+            {
+                Index = 2U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage151 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             lineReference52.Append(rgbColorModelPercentage151);
 
-            A.FillReference fillReference52 = new A.FillReference() { Index = 1U };
-            A.RgbColorModelPercentage rgbColorModelPercentage152 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.FillReference fillReference52 = new A.FillReference
+            {
+                Index = 1U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage152 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             fillReference52.Append(rgbColorModelPercentage152);
 
-            A.EffectReference effectReference52 = new A.EffectReference() { Index = 0U };
-            A.RgbColorModelPercentage rgbColorModelPercentage153 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.EffectReference effectReference52 = new A.EffectReference
+            {
+                Index = 0U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage153 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             effectReference52.Append(rgbColorModelPercentage153);
 
-            A.FontReference fontReference52 = new A.FontReference() { Index = A.FontCollectionIndexValues.Minor };
-            A.SchemeColor schemeColor47 = new A.SchemeColor() { Val = A.SchemeColorValues.Light1 };
+            A.FontReference fontReference52 = new A.FontReference
+            {
+                Index = A.FontCollectionIndexValues.Minor
+            };
+            A.SchemeColor schemeColor47 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Light1
+            };
 
             fontReference52.Append(schemeColor47);
 
@@ -4390,7 +8068,20 @@ namespace OfficeOpenXml.Tests
 
             Dsp.TextBody textBody19 = new Dsp.TextBody();
 
-            A.BodyProperties bodyProperties19 = new A.BodyProperties() { UseParagraphSpacing = false, Vertical = A.TextVerticalValues.Horizontal, Wrap = A.TextWrappingValues.Square, LeftInset = 148590, TopInset = 148590, RightInset = 148590, BottomInset = 148590, ColumnCount = 1, ColumnSpacing = 1270, Anchor = A.TextAnchoringTypeValues.Center, AnchorCenter = false };
+            A.BodyProperties bodyProperties19 = new A.BodyProperties
+            {
+                UseParagraphSpacing = false,
+                Vertical = A.TextVerticalValues.Horizontal,
+                Wrap = A.TextWrappingValues.Square,
+                LeftInset = 148590,
+                TopInset = 148590,
+                RightInset = 148590,
+                BottomInset = 148590,
+                ColumnCount = 1,
+                ColumnSpacing = 1270,
+                Anchor = A.TextAnchoringTypeValues.Center,
+                AnchorCenter = false
+            };
             A.NoAutoFit noAutoFit1 = new A.NoAutoFit();
 
             bodyProperties19.Append(noAutoFit1);
@@ -4398,20 +8089,34 @@ namespace OfficeOpenXml.Tests
 
             A.Paragraph paragraph19 = new A.Paragraph();
 
-            A.ParagraphProperties paragraphProperties2 = new A.ParagraphProperties() { Level = 0, Alignment = A.TextAlignmentTypeValues.Center, DefaultTabSize = 1733550 };
+            A.ParagraphProperties paragraphProperties2 = new A.ParagraphProperties
+            {
+                Level = 0,
+                Alignment = A.TextAlignmentTypeValues.Center,
+                DefaultTabSize = 1733550
+            };
 
             A.LineSpacing lineSpacing1 = new A.LineSpacing();
-            A.SpacingPercent spacingPercent1 = new A.SpacingPercent() { Val = 90000 };
+            A.SpacingPercent spacingPercent1 = new A.SpacingPercent
+            {
+                Val = 90000
+            };
 
             lineSpacing1.Append(spacingPercent1);
 
             A.SpaceBefore spaceBefore1 = new A.SpaceBefore();
-            A.SpacingPercent spacingPercent2 = new A.SpacingPercent() { Val = 0 };
+            A.SpacingPercent spacingPercent2 = new A.SpacingPercent
+            {
+                Val = 0
+            };
 
             spaceBefore1.Append(spacingPercent2);
 
             A.SpaceAfter spaceAfter1 = new A.SpaceAfter();
-            A.SpacingPercent spacingPercent3 = new A.SpacingPercent() { Val = 35000 };
+            A.SpacingPercent spacingPercent3 = new A.SpacingPercent
+            {
+                Val = 35000
+            };
 
             spaceAfter1.Append(spacingPercent3);
 
@@ -4420,7 +8125,12 @@ namespace OfficeOpenXml.Tests
             paragraphProperties2.Append(spaceAfter1);
 
             A.Run run7 = new A.Run();
-            A.RunProperties runProperties7 = new A.RunProperties() { Language = "en-US", FontSize = 3900, Kerning = 1200 };
+            A.RunProperties runProperties7 = new A.RunProperties
+            {
+                Language = "en-US",
+                FontSize = 3900,
+                Kerning = 1200
+            };
             A.Text text7 = new A.Text();
             text7.Text = "aaa";
 
@@ -4435,8 +8145,16 @@ namespace OfficeOpenXml.Tests
             textBody19.Append(paragraph19);
 
             Dsp.Transform2D transform2D5 = new Dsp.Transform2D();
-            A.Offset offset6 = new A.Offset() { X = 0L, Y = 442912L };
-            A.Extents extents6 = new A.Extents() { Cx = 1428749L, Cy = 857250L };
+            A.Offset offset6 = new A.Offset
+            {
+                X = 0L,
+                Y = 442912L
+            };
+            A.Extents extents6 = new A.Extents
+            {
+                Cx = 1428749L,
+                Cy = 857250L
+            };
 
             transform2D5.Append(offset6);
             transform2D5.Append(extents6);
@@ -4447,10 +8165,17 @@ namespace OfficeOpenXml.Tests
             shape6.Append(textBody19);
             shape6.Append(transform2D5);
 
-            Dsp.Shape shape7 = new Dsp.Shape() { ModelId = "{74F2756F-474D-46D1-9293-5E8A451D94BC}" };
+            Dsp.Shape shape7 = new Dsp.Shape
+            {
+                ModelId = "{74F2756F-474D-46D1-9293-5E8A451D94BC}"
+            };
 
             Dsp.ShapeNonVisualProperties shapeNonVisualProperties2 = new Dsp.ShapeNonVisualProperties();
-            Dsp.NonVisualDrawingProperties nonVisualDrawingProperties7 = new Dsp.NonVisualDrawingProperties() { Id = 0U, Name = string.Empty };
+            Dsp.NonVisualDrawingProperties nonVisualDrawingProperties7 = new Dsp.NonVisualDrawingProperties
+            {
+                Id = 0U,
+                Name = string.Empty
+            };
             Dsp.NonVisualDrawingShapeProperties nonVisualDrawingShapeProperties2 = new Dsp.NonVisualDrawingShapeProperties();
 
             shapeNonVisualProperties2.Append(nonVisualDrawingProperties7);
@@ -4459,24 +8184,50 @@ namespace OfficeOpenXml.Tests
             Dsp.ShapeProperties shapeProperties31 = new Dsp.ShapeProperties();
 
             A.Transform2D transform2D6 = new A.Transform2D();
-            A.Offset offset7 = new A.Offset() { X = 1571625L, Y = 442912L };
-            A.Extents extents7 = new A.Extents() { Cx = 1428749L, Cy = 857250L };
+            A.Offset offset7 = new A.Offset
+            {
+                X = 1571625L,
+                Y = 442912L
+            };
+            A.Extents extents7 = new A.Extents
+            {
+                Cx = 1428749L,
+                Cy = 857250L
+            };
 
             transform2D6.Append(offset7);
             transform2D6.Append(extents7);
 
-            A.PresetGeometry presetGeometry5 = new A.PresetGeometry() { Preset = A.ShapeTypeValues.Rectangle };
+            A.PresetGeometry presetGeometry5 = new A.PresetGeometry
+            {
+                Preset = A.ShapeTypeValues.Rectangle
+            };
             A.AdjustValueList adjustValueList5 = new A.AdjustValueList();
 
             presetGeometry5.Append(adjustValueList5);
 
             A.SolidFill solidFill10 = new A.SolidFill();
 
-            A.SchemeColor schemeColor48 = new A.SchemeColor() { Val = A.SchemeColorValues.Accent1 };
-            A.HueOffset hueOffset3 = new A.HueOffset() { Val = 0 };
-            A.SaturationOffset saturationOffset3 = new A.SaturationOffset() { Val = 0 };
-            A.LuminanceOffset luminanceOffset3 = new A.LuminanceOffset() { Val = 0 };
-            A.AlphaOffset alphaOffset3 = new A.AlphaOffset() { Val = 0 };
+            A.SchemeColor schemeColor48 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Accent1
+            };
+            A.HueOffset hueOffset3 = new A.HueOffset
+            {
+                Val = 0
+            };
+            A.SaturationOffset saturationOffset3 = new A.SaturationOffset
+            {
+                Val = 0
+            };
+            A.LuminanceOffset luminanceOffset3 = new A.LuminanceOffset
+            {
+                Val = 0
+            };
+            A.AlphaOffset alphaOffset3 = new A.AlphaOffset
+            {
+                Val = 0
+            };
 
             schemeColor48.Append(hueOffset3);
             schemeColor48.Append(saturationOffset3);
@@ -4485,15 +8236,36 @@ namespace OfficeOpenXml.Tests
 
             solidFill10.Append(schemeColor48);
 
-            A.Outline outline6 = new A.Outline() { Width = 25400, CapType = A.LineCapValues.Flat, CompoundLineType = A.CompoundLineValues.Single, Alignment = A.PenAlignmentValues.Center };
+            A.Outline outline6 = new A.Outline
+            {
+                Width = 25400,
+                CapType = A.LineCapValues.Flat,
+                CompoundLineType = A.CompoundLineValues.Single,
+                Alignment = A.PenAlignmentValues.Center
+            };
 
             A.SolidFill solidFill11 = new A.SolidFill();
 
-            A.SchemeColor schemeColor49 = new A.SchemeColor() { Val = A.SchemeColorValues.Light1 };
-            A.HueOffset hueOffset4 = new A.HueOffset() { Val = 0 };
-            A.SaturationOffset saturationOffset4 = new A.SaturationOffset() { Val = 0 };
-            A.LuminanceOffset luminanceOffset4 = new A.LuminanceOffset() { Val = 0 };
-            A.AlphaOffset alphaOffset4 = new A.AlphaOffset() { Val = 0 };
+            A.SchemeColor schemeColor49 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Light1
+            };
+            A.HueOffset hueOffset4 = new A.HueOffset
+            {
+                Val = 0
+            };
+            A.SaturationOffset saturationOffset4 = new A.SaturationOffset
+            {
+                Val = 0
+            };
+            A.LuminanceOffset luminanceOffset4 = new A.LuminanceOffset
+            {
+                Val = 0
+            };
+            A.AlphaOffset alphaOffset4 = new A.AlphaOffset
+            {
+                Val = 0
+            };
 
             schemeColor49.Append(hueOffset4);
             schemeColor49.Append(saturationOffset4);
@@ -4501,7 +8273,10 @@ namespace OfficeOpenXml.Tests
             schemeColor49.Append(alphaOffset4);
 
             solidFill11.Append(schemeColor49);
-            A.PresetDash presetDash5 = new A.PresetDash() { Val = A.PresetLineDashValues.Solid };
+            A.PresetDash presetDash5 = new A.PresetDash
+            {
+                Val = A.PresetLineDashValues.Solid
+            };
 
             outline6.Append(solidFill11);
             outline6.Append(presetDash5);
@@ -4515,23 +8290,53 @@ namespace OfficeOpenXml.Tests
 
             Dsp.ShapeStyle shapeStyle4 = new Dsp.ShapeStyle();
 
-            A.LineReference lineReference53 = new A.LineReference() { Index = 2U };
-            A.RgbColorModelPercentage rgbColorModelPercentage154 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.LineReference lineReference53 = new A.LineReference
+            {
+                Index = 2U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage154 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             lineReference53.Append(rgbColorModelPercentage154);
 
-            A.FillReference fillReference53 = new A.FillReference() { Index = 1U };
-            A.RgbColorModelPercentage rgbColorModelPercentage155 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.FillReference fillReference53 = new A.FillReference
+            {
+                Index = 1U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage155 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             fillReference53.Append(rgbColorModelPercentage155);
 
-            A.EffectReference effectReference53 = new A.EffectReference() { Index = 0U };
-            A.RgbColorModelPercentage rgbColorModelPercentage156 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.EffectReference effectReference53 = new A.EffectReference
+            {
+                Index = 0U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage156 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             effectReference53.Append(rgbColorModelPercentage156);
 
-            A.FontReference fontReference53 = new A.FontReference() { Index = A.FontCollectionIndexValues.Minor };
-            A.SchemeColor schemeColor50 = new A.SchemeColor() { Val = A.SchemeColorValues.Light1 };
+            A.FontReference fontReference53 = new A.FontReference
+            {
+                Index = A.FontCollectionIndexValues.Minor
+            };
+            A.SchemeColor schemeColor50 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Light1
+            };
 
             fontReference53.Append(schemeColor50);
 
@@ -4542,7 +8347,20 @@ namespace OfficeOpenXml.Tests
 
             Dsp.TextBody textBody20 = new Dsp.TextBody();
 
-            A.BodyProperties bodyProperties20 = new A.BodyProperties() { UseParagraphSpacing = false, Vertical = A.TextVerticalValues.Horizontal, Wrap = A.TextWrappingValues.Square, LeftInset = 148590, TopInset = 148590, RightInset = 148590, BottomInset = 148590, ColumnCount = 1, ColumnSpacing = 1270, Anchor = A.TextAnchoringTypeValues.Center, AnchorCenter = false };
+            A.BodyProperties bodyProperties20 = new A.BodyProperties
+            {
+                UseParagraphSpacing = false,
+                Vertical = A.TextVerticalValues.Horizontal,
+                Wrap = A.TextWrappingValues.Square,
+                LeftInset = 148590,
+                TopInset = 148590,
+                RightInset = 148590,
+                BottomInset = 148590,
+                ColumnCount = 1,
+                ColumnSpacing = 1270,
+                Anchor = A.TextAnchoringTypeValues.Center,
+                AnchorCenter = false
+            };
             A.NoAutoFit noAutoFit2 = new A.NoAutoFit();
 
             bodyProperties20.Append(noAutoFit2);
@@ -4550,20 +8368,34 @@ namespace OfficeOpenXml.Tests
 
             A.Paragraph paragraph20 = new A.Paragraph();
 
-            A.ParagraphProperties paragraphProperties3 = new A.ParagraphProperties() { Level = 0, Alignment = A.TextAlignmentTypeValues.Center, DefaultTabSize = 1733550 };
+            A.ParagraphProperties paragraphProperties3 = new A.ParagraphProperties
+            {
+                Level = 0,
+                Alignment = A.TextAlignmentTypeValues.Center,
+                DefaultTabSize = 1733550
+            };
 
             A.LineSpacing lineSpacing2 = new A.LineSpacing();
-            A.SpacingPercent spacingPercent4 = new A.SpacingPercent() { Val = 90000 };
+            A.SpacingPercent spacingPercent4 = new A.SpacingPercent
+            {
+                Val = 90000
+            };
 
             lineSpacing2.Append(spacingPercent4);
 
             A.SpaceBefore spaceBefore2 = new A.SpaceBefore();
-            A.SpacingPercent spacingPercent5 = new A.SpacingPercent() { Val = 0 };
+            A.SpacingPercent spacingPercent5 = new A.SpacingPercent
+            {
+                Val = 0
+            };
 
             spaceBefore2.Append(spacingPercent5);
 
             A.SpaceAfter spaceAfter2 = new A.SpaceAfter();
-            A.SpacingPercent spacingPercent6 = new A.SpacingPercent() { Val = 35000 };
+            A.SpacingPercent spacingPercent6 = new A.SpacingPercent
+            {
+                Val = 35000
+            };
 
             spaceAfter2.Append(spacingPercent6);
 
@@ -4572,7 +8404,12 @@ namespace OfficeOpenXml.Tests
             paragraphProperties3.Append(spaceAfter2);
 
             A.Run run8 = new A.Run();
-            A.RunProperties runProperties8 = new A.RunProperties() { Language = "en-US", FontSize = 3900, Kerning = 1200 };
+            A.RunProperties runProperties8 = new A.RunProperties
+            {
+                Language = "en-US",
+                FontSize = 3900,
+                Kerning = 1200
+            };
             A.Text text8 = new A.Text();
             text8.Text = "bbb";
 
@@ -4587,8 +8424,16 @@ namespace OfficeOpenXml.Tests
             textBody20.Append(paragraph20);
 
             Dsp.Transform2D transform2D7 = new Dsp.Transform2D();
-            A.Offset offset8 = new A.Offset() { X = 1571625L, Y = 442912L };
-            A.Extents extents8 = new A.Extents() { Cx = 1428749L, Cy = 857250L };
+            A.Offset offset8 = new A.Offset
+            {
+                X = 1571625L,
+                Y = 442912L
+            };
+            A.Extents extents8 = new A.Extents
+            {
+                Cx = 1428749L,
+                Cy = 857250L
+            };
 
             transform2D7.Append(offset8);
             transform2D7.Append(extents8);
@@ -4599,10 +8444,17 @@ namespace OfficeOpenXml.Tests
             shape7.Append(textBody20);
             shape7.Append(transform2D7);
 
-            Dsp.Shape shape8 = new Dsp.Shape() { ModelId = "{0E25295C-9B60-450E-BEE9-54F1BADAE0D5}" };
+            Dsp.Shape shape8 = new Dsp.Shape
+            {
+                ModelId = "{0E25295C-9B60-450E-BEE9-54F1BADAE0D5}"
+            };
 
             Dsp.ShapeNonVisualProperties shapeNonVisualProperties3 = new Dsp.ShapeNonVisualProperties();
-            Dsp.NonVisualDrawingProperties nonVisualDrawingProperties8 = new Dsp.NonVisualDrawingProperties() { Id = 0U, Name = string.Empty };
+            Dsp.NonVisualDrawingProperties nonVisualDrawingProperties8 = new Dsp.NonVisualDrawingProperties
+            {
+                Id = 0U,
+                Name = string.Empty
+            };
             Dsp.NonVisualDrawingShapeProperties nonVisualDrawingShapeProperties3 = new Dsp.NonVisualDrawingShapeProperties();
 
             shapeNonVisualProperties3.Append(nonVisualDrawingProperties8);
@@ -4611,24 +8463,50 @@ namespace OfficeOpenXml.Tests
             Dsp.ShapeProperties shapeProperties32 = new Dsp.ShapeProperties();
 
             A.Transform2D transform2D8 = new A.Transform2D();
-            A.Offset offset9 = new A.Offset() { X = 3143250L, Y = 442912L };
-            A.Extents extents9 = new A.Extents() { Cx = 1428749L, Cy = 857250L };
+            A.Offset offset9 = new A.Offset
+            {
+                X = 3143250L,
+                Y = 442912L
+            };
+            A.Extents extents9 = new A.Extents
+            {
+                Cx = 1428749L,
+                Cy = 857250L
+            };
 
             transform2D8.Append(offset9);
             transform2D8.Append(extents9);
 
-            A.PresetGeometry presetGeometry6 = new A.PresetGeometry() { Preset = A.ShapeTypeValues.Rectangle };
+            A.PresetGeometry presetGeometry6 = new A.PresetGeometry
+            {
+                Preset = A.ShapeTypeValues.Rectangle
+            };
             A.AdjustValueList adjustValueList6 = new A.AdjustValueList();
 
             presetGeometry6.Append(adjustValueList6);
 
             A.SolidFill solidFill12 = new A.SolidFill();
 
-            A.SchemeColor schemeColor51 = new A.SchemeColor() { Val = A.SchemeColorValues.Accent1 };
-            A.HueOffset hueOffset5 = new A.HueOffset() { Val = 0 };
-            A.SaturationOffset saturationOffset5 = new A.SaturationOffset() { Val = 0 };
-            A.LuminanceOffset luminanceOffset5 = new A.LuminanceOffset() { Val = 0 };
-            A.AlphaOffset alphaOffset5 = new A.AlphaOffset() { Val = 0 };
+            A.SchemeColor schemeColor51 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Accent1
+            };
+            A.HueOffset hueOffset5 = new A.HueOffset
+            {
+                Val = 0
+            };
+            A.SaturationOffset saturationOffset5 = new A.SaturationOffset
+            {
+                Val = 0
+            };
+            A.LuminanceOffset luminanceOffset5 = new A.LuminanceOffset
+            {
+                Val = 0
+            };
+            A.AlphaOffset alphaOffset5 = new A.AlphaOffset
+            {
+                Val = 0
+            };
 
             schemeColor51.Append(hueOffset5);
             schemeColor51.Append(saturationOffset5);
@@ -4637,15 +8515,36 @@ namespace OfficeOpenXml.Tests
 
             solidFill12.Append(schemeColor51);
 
-            A.Outline outline7 = new A.Outline() { Width = 25400, CapType = A.LineCapValues.Flat, CompoundLineType = A.CompoundLineValues.Single, Alignment = A.PenAlignmentValues.Center };
+            A.Outline outline7 = new A.Outline
+            {
+                Width = 25400,
+                CapType = A.LineCapValues.Flat,
+                CompoundLineType = A.CompoundLineValues.Single,
+                Alignment = A.PenAlignmentValues.Center
+            };
 
             A.SolidFill solidFill13 = new A.SolidFill();
 
-            A.SchemeColor schemeColor52 = new A.SchemeColor() { Val = A.SchemeColorValues.Light1 };
-            A.HueOffset hueOffset6 = new A.HueOffset() { Val = 0 };
-            A.SaturationOffset saturationOffset6 = new A.SaturationOffset() { Val = 0 };
-            A.LuminanceOffset luminanceOffset6 = new A.LuminanceOffset() { Val = 0 };
-            A.AlphaOffset alphaOffset6 = new A.AlphaOffset() { Val = 0 };
+            A.SchemeColor schemeColor52 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Light1
+            };
+            A.HueOffset hueOffset6 = new A.HueOffset
+            {
+                Val = 0
+            };
+            A.SaturationOffset saturationOffset6 = new A.SaturationOffset
+            {
+                Val = 0
+            };
+            A.LuminanceOffset luminanceOffset6 = new A.LuminanceOffset
+            {
+                Val = 0
+            };
+            A.AlphaOffset alphaOffset6 = new A.AlphaOffset
+            {
+                Val = 0
+            };
 
             schemeColor52.Append(hueOffset6);
             schemeColor52.Append(saturationOffset6);
@@ -4653,7 +8552,10 @@ namespace OfficeOpenXml.Tests
             schemeColor52.Append(alphaOffset6);
 
             solidFill13.Append(schemeColor52);
-            A.PresetDash presetDash6 = new A.PresetDash() { Val = A.PresetLineDashValues.Solid };
+            A.PresetDash presetDash6 = new A.PresetDash
+            {
+                Val = A.PresetLineDashValues.Solid
+            };
 
             outline7.Append(solidFill13);
             outline7.Append(presetDash6);
@@ -4667,23 +8569,53 @@ namespace OfficeOpenXml.Tests
 
             Dsp.ShapeStyle shapeStyle5 = new Dsp.ShapeStyle();
 
-            A.LineReference lineReference54 = new A.LineReference() { Index = 2U };
-            A.RgbColorModelPercentage rgbColorModelPercentage157 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.LineReference lineReference54 = new A.LineReference
+            {
+                Index = 2U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage157 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             lineReference54.Append(rgbColorModelPercentage157);
 
-            A.FillReference fillReference54 = new A.FillReference() { Index = 1U };
-            A.RgbColorModelPercentage rgbColorModelPercentage158 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.FillReference fillReference54 = new A.FillReference
+            {
+                Index = 1U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage158 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             fillReference54.Append(rgbColorModelPercentage158);
 
-            A.EffectReference effectReference54 = new A.EffectReference() { Index = 0U };
-            A.RgbColorModelPercentage rgbColorModelPercentage159 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.EffectReference effectReference54 = new A.EffectReference
+            {
+                Index = 0U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage159 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             effectReference54.Append(rgbColorModelPercentage159);
 
-            A.FontReference fontReference54 = new A.FontReference() { Index = A.FontCollectionIndexValues.Minor };
-            A.SchemeColor schemeColor53 = new A.SchemeColor() { Val = A.SchemeColorValues.Light1 };
+            A.FontReference fontReference54 = new A.FontReference
+            {
+                Index = A.FontCollectionIndexValues.Minor
+            };
+            A.SchemeColor schemeColor53 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Light1
+            };
 
             fontReference54.Append(schemeColor53);
 
@@ -4694,7 +8626,20 @@ namespace OfficeOpenXml.Tests
 
             Dsp.TextBody textBody21 = new Dsp.TextBody();
 
-            A.BodyProperties bodyProperties21 = new A.BodyProperties() { UseParagraphSpacing = false, Vertical = A.TextVerticalValues.Horizontal, Wrap = A.TextWrappingValues.Square, LeftInset = 148590, TopInset = 148590, RightInset = 148590, BottomInset = 148590, ColumnCount = 1, ColumnSpacing = 1270, Anchor = A.TextAnchoringTypeValues.Center, AnchorCenter = false };
+            A.BodyProperties bodyProperties21 = new A.BodyProperties
+            {
+                UseParagraphSpacing = false,
+                Vertical = A.TextVerticalValues.Horizontal,
+                Wrap = A.TextWrappingValues.Square,
+                LeftInset = 148590,
+                TopInset = 148590,
+                RightInset = 148590,
+                BottomInset = 148590,
+                ColumnCount = 1,
+                ColumnSpacing = 1270,
+                Anchor = A.TextAnchoringTypeValues.Center,
+                AnchorCenter = false
+            };
             A.NoAutoFit noAutoFit3 = new A.NoAutoFit();
 
             bodyProperties21.Append(noAutoFit3);
@@ -4702,20 +8647,34 @@ namespace OfficeOpenXml.Tests
 
             A.Paragraph paragraph21 = new A.Paragraph();
 
-            A.ParagraphProperties paragraphProperties4 = new A.ParagraphProperties() { Level = 0, Alignment = A.TextAlignmentTypeValues.Center, DefaultTabSize = 1733550 };
+            A.ParagraphProperties paragraphProperties4 = new A.ParagraphProperties
+            {
+                Level = 0,
+                Alignment = A.TextAlignmentTypeValues.Center,
+                DefaultTabSize = 1733550
+            };
 
             A.LineSpacing lineSpacing3 = new A.LineSpacing();
-            A.SpacingPercent spacingPercent7 = new A.SpacingPercent() { Val = 90000 };
+            A.SpacingPercent spacingPercent7 = new A.SpacingPercent
+            {
+                Val = 90000
+            };
 
             lineSpacing3.Append(spacingPercent7);
 
             A.SpaceBefore spaceBefore3 = new A.SpaceBefore();
-            A.SpacingPercent spacingPercent8 = new A.SpacingPercent() { Val = 0 };
+            A.SpacingPercent spacingPercent8 = new A.SpacingPercent
+            {
+                Val = 0
+            };
 
             spaceBefore3.Append(spacingPercent8);
 
             A.SpaceAfter spaceAfter3 = new A.SpaceAfter();
-            A.SpacingPercent spacingPercent9 = new A.SpacingPercent() { Val = 35000 };
+            A.SpacingPercent spacingPercent9 = new A.SpacingPercent
+            {
+                Val = 35000
+            };
 
             spaceAfter3.Append(spacingPercent9);
 
@@ -4724,7 +8683,12 @@ namespace OfficeOpenXml.Tests
             paragraphProperties4.Append(spaceAfter3);
 
             A.Run run9 = new A.Run();
-            A.RunProperties runProperties9 = new A.RunProperties() { Language = "en-US", FontSize = 3900, Kerning = 1200 };
+            A.RunProperties runProperties9 = new A.RunProperties
+            {
+                Language = "en-US",
+                FontSize = 3900,
+                Kerning = 1200
+            };
             A.Text text9 = new A.Text();
             text9.Text = "ccc";
 
@@ -4739,8 +8703,16 @@ namespace OfficeOpenXml.Tests
             textBody21.Append(paragraph21);
 
             Dsp.Transform2D transform2D9 = new Dsp.Transform2D();
-            A.Offset offset10 = new A.Offset() { X = 3143250L, Y = 442912L };
-            A.Extents extents10 = new A.Extents() { Cx = 1428749L, Cy = 857250L };
+            A.Offset offset10 = new A.Offset
+            {
+                X = 3143250L,
+                Y = 442912L
+            };
+            A.Extents extents10 = new A.Extents
+            {
+                Cx = 1428749L,
+                Cy = 857250L
+            };
 
             transform2D9.Append(offset10);
             transform2D9.Append(extents10);
@@ -4751,10 +8723,17 @@ namespace OfficeOpenXml.Tests
             shape8.Append(textBody21);
             shape8.Append(transform2D9);
 
-            Dsp.Shape shape9 = new Dsp.Shape() { ModelId = "{216E7A5E-38CD-46ED-97BD-9B59E6A10E61}" };
+            Dsp.Shape shape9 = new Dsp.Shape
+            {
+                ModelId = "{216E7A5E-38CD-46ED-97BD-9B59E6A10E61}"
+            };
 
             Dsp.ShapeNonVisualProperties shapeNonVisualProperties4 = new Dsp.ShapeNonVisualProperties();
-            Dsp.NonVisualDrawingProperties nonVisualDrawingProperties9 = new Dsp.NonVisualDrawingProperties() { Id = 0U, Name = string.Empty };
+            Dsp.NonVisualDrawingProperties nonVisualDrawingProperties9 = new Dsp.NonVisualDrawingProperties
+            {
+                Id = 0U,
+                Name = string.Empty
+            };
             Dsp.NonVisualDrawingShapeProperties nonVisualDrawingShapeProperties4 = new Dsp.NonVisualDrawingShapeProperties();
 
             shapeNonVisualProperties4.Append(nonVisualDrawingProperties9);
@@ -4763,24 +8742,50 @@ namespace OfficeOpenXml.Tests
             Dsp.ShapeProperties shapeProperties33 = new Dsp.ShapeProperties();
 
             A.Transform2D transform2D10 = new A.Transform2D();
-            A.Offset offset11 = new A.Offset() { X = 785812L, Y = 1443037L };
-            A.Extents extents11 = new A.Extents() { Cx = 1428749L, Cy = 857250L };
+            A.Offset offset11 = new A.Offset
+            {
+                X = 785812L,
+                Y = 1443037L
+            };
+            A.Extents extents11 = new A.Extents
+            {
+                Cx = 1428749L,
+                Cy = 857250L
+            };
 
             transform2D10.Append(offset11);
             transform2D10.Append(extents11);
 
-            A.PresetGeometry presetGeometry7 = new A.PresetGeometry() { Preset = A.ShapeTypeValues.Rectangle };
+            A.PresetGeometry presetGeometry7 = new A.PresetGeometry
+            {
+                Preset = A.ShapeTypeValues.Rectangle
+            };
             A.AdjustValueList adjustValueList7 = new A.AdjustValueList();
 
             presetGeometry7.Append(adjustValueList7);
 
             A.SolidFill solidFill14 = new A.SolidFill();
 
-            A.SchemeColor schemeColor54 = new A.SchemeColor() { Val = A.SchemeColorValues.Accent1 };
-            A.HueOffset hueOffset7 = new A.HueOffset() { Val = 0 };
-            A.SaturationOffset saturationOffset7 = new A.SaturationOffset() { Val = 0 };
-            A.LuminanceOffset luminanceOffset7 = new A.LuminanceOffset() { Val = 0 };
-            A.AlphaOffset alphaOffset7 = new A.AlphaOffset() { Val = 0 };
+            A.SchemeColor schemeColor54 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Accent1
+            };
+            A.HueOffset hueOffset7 = new A.HueOffset
+            {
+                Val = 0
+            };
+            A.SaturationOffset saturationOffset7 = new A.SaturationOffset
+            {
+                Val = 0
+            };
+            A.LuminanceOffset luminanceOffset7 = new A.LuminanceOffset
+            {
+                Val = 0
+            };
+            A.AlphaOffset alphaOffset7 = new A.AlphaOffset
+            {
+                Val = 0
+            };
 
             schemeColor54.Append(hueOffset7);
             schemeColor54.Append(saturationOffset7);
@@ -4789,15 +8794,36 @@ namespace OfficeOpenXml.Tests
 
             solidFill14.Append(schemeColor54);
 
-            A.Outline outline8 = new A.Outline() { Width = 25400, CapType = A.LineCapValues.Flat, CompoundLineType = A.CompoundLineValues.Single, Alignment = A.PenAlignmentValues.Center };
+            A.Outline outline8 = new A.Outline
+            {
+                Width = 25400,
+                CapType = A.LineCapValues.Flat,
+                CompoundLineType = A.CompoundLineValues.Single,
+                Alignment = A.PenAlignmentValues.Center
+            };
 
             A.SolidFill solidFill15 = new A.SolidFill();
 
-            A.SchemeColor schemeColor55 = new A.SchemeColor() { Val = A.SchemeColorValues.Light1 };
-            A.HueOffset hueOffset8 = new A.HueOffset() { Val = 0 };
-            A.SaturationOffset saturationOffset8 = new A.SaturationOffset() { Val = 0 };
-            A.LuminanceOffset luminanceOffset8 = new A.LuminanceOffset() { Val = 0 };
-            A.AlphaOffset alphaOffset8 = new A.AlphaOffset() { Val = 0 };
+            A.SchemeColor schemeColor55 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Light1
+            };
+            A.HueOffset hueOffset8 = new A.HueOffset
+            {
+                Val = 0
+            };
+            A.SaturationOffset saturationOffset8 = new A.SaturationOffset
+            {
+                Val = 0
+            };
+            A.LuminanceOffset luminanceOffset8 = new A.LuminanceOffset
+            {
+                Val = 0
+            };
+            A.AlphaOffset alphaOffset8 = new A.AlphaOffset
+            {
+                Val = 0
+            };
 
             schemeColor55.Append(hueOffset8);
             schemeColor55.Append(saturationOffset8);
@@ -4805,7 +8831,10 @@ namespace OfficeOpenXml.Tests
             schemeColor55.Append(alphaOffset8);
 
             solidFill15.Append(schemeColor55);
-            A.PresetDash presetDash7 = new A.PresetDash() { Val = A.PresetLineDashValues.Solid };
+            A.PresetDash presetDash7 = new A.PresetDash
+            {
+                Val = A.PresetLineDashValues.Solid
+            };
 
             outline8.Append(solidFill15);
             outline8.Append(presetDash7);
@@ -4819,23 +8848,53 @@ namespace OfficeOpenXml.Tests
 
             Dsp.ShapeStyle shapeStyle6 = new Dsp.ShapeStyle();
 
-            A.LineReference lineReference55 = new A.LineReference() { Index = 2U };
-            A.RgbColorModelPercentage rgbColorModelPercentage160 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.LineReference lineReference55 = new A.LineReference
+            {
+                Index = 2U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage160 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             lineReference55.Append(rgbColorModelPercentage160);
 
-            A.FillReference fillReference55 = new A.FillReference() { Index = 1U };
-            A.RgbColorModelPercentage rgbColorModelPercentage161 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.FillReference fillReference55 = new A.FillReference
+            {
+                Index = 1U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage161 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             fillReference55.Append(rgbColorModelPercentage161);
 
-            A.EffectReference effectReference55 = new A.EffectReference() { Index = 0U };
-            A.RgbColorModelPercentage rgbColorModelPercentage162 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.EffectReference effectReference55 = new A.EffectReference
+            {
+                Index = 0U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage162 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             effectReference55.Append(rgbColorModelPercentage162);
 
-            A.FontReference fontReference55 = new A.FontReference() { Index = A.FontCollectionIndexValues.Minor };
-            A.SchemeColor schemeColor56 = new A.SchemeColor() { Val = A.SchemeColorValues.Light1 };
+            A.FontReference fontReference55 = new A.FontReference
+            {
+                Index = A.FontCollectionIndexValues.Minor
+            };
+            A.SchemeColor schemeColor56 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Light1
+            };
 
             fontReference55.Append(schemeColor56);
 
@@ -4846,7 +8905,20 @@ namespace OfficeOpenXml.Tests
 
             Dsp.TextBody textBody22 = new Dsp.TextBody();
 
-            A.BodyProperties bodyProperties22 = new A.BodyProperties() { UseParagraphSpacing = false, Vertical = A.TextVerticalValues.Horizontal, Wrap = A.TextWrappingValues.Square, LeftInset = 148590, TopInset = 148590, RightInset = 148590, BottomInset = 148590, ColumnCount = 1, ColumnSpacing = 1270, Anchor = A.TextAnchoringTypeValues.Center, AnchorCenter = false };
+            A.BodyProperties bodyProperties22 = new A.BodyProperties
+            {
+                UseParagraphSpacing = false,
+                Vertical = A.TextVerticalValues.Horizontal,
+                Wrap = A.TextWrappingValues.Square,
+                LeftInset = 148590,
+                TopInset = 148590,
+                RightInset = 148590,
+                BottomInset = 148590,
+                ColumnCount = 1,
+                ColumnSpacing = 1270,
+                Anchor = A.TextAnchoringTypeValues.Center,
+                AnchorCenter = false
+            };
             A.NoAutoFit noAutoFit4 = new A.NoAutoFit();
 
             bodyProperties22.Append(noAutoFit4);
@@ -4854,20 +8926,34 @@ namespace OfficeOpenXml.Tests
 
             A.Paragraph paragraph22 = new A.Paragraph();
 
-            A.ParagraphProperties paragraphProperties5 = new A.ParagraphProperties() { Level = 0, Alignment = A.TextAlignmentTypeValues.Center, DefaultTabSize = 1733550 };
+            A.ParagraphProperties paragraphProperties5 = new A.ParagraphProperties
+            {
+                Level = 0,
+                Alignment = A.TextAlignmentTypeValues.Center,
+                DefaultTabSize = 1733550
+            };
 
             A.LineSpacing lineSpacing4 = new A.LineSpacing();
-            A.SpacingPercent spacingPercent10 = new A.SpacingPercent() { Val = 90000 };
+            A.SpacingPercent spacingPercent10 = new A.SpacingPercent
+            {
+                Val = 90000
+            };
 
             lineSpacing4.Append(spacingPercent10);
 
             A.SpaceBefore spaceBefore4 = new A.SpaceBefore();
-            A.SpacingPercent spacingPercent11 = new A.SpacingPercent() { Val = 0 };
+            A.SpacingPercent spacingPercent11 = new A.SpacingPercent
+            {
+                Val = 0
+            };
 
             spaceBefore4.Append(spacingPercent11);
 
             A.SpaceAfter spaceAfter4 = new A.SpaceAfter();
-            A.SpacingPercent spacingPercent12 = new A.SpacingPercent() { Val = 35000 };
+            A.SpacingPercent spacingPercent12 = new A.SpacingPercent
+            {
+                Val = 35000
+            };
 
             spaceAfter4.Append(spacingPercent12);
 
@@ -4876,7 +8962,12 @@ namespace OfficeOpenXml.Tests
             paragraphProperties5.Append(spaceAfter4);
 
             A.Run run10 = new A.Run();
-            A.RunProperties runProperties10 = new A.RunProperties() { Language = "en-US", FontSize = 3900, Kerning = 1200 };
+            A.RunProperties runProperties10 = new A.RunProperties
+            {
+                Language = "en-US",
+                FontSize = 3900,
+                Kerning = 1200
+            };
             A.Text text10 = new A.Text();
             text10.Text = "ddd";
 
@@ -4891,8 +8982,16 @@ namespace OfficeOpenXml.Tests
             textBody22.Append(paragraph22);
 
             Dsp.Transform2D transform2D11 = new Dsp.Transform2D();
-            A.Offset offset12 = new A.Offset() { X = 785812L, Y = 1443037L };
-            A.Extents extents12 = new A.Extents() { Cx = 1428749L, Cy = 857250L };
+            A.Offset offset12 = new A.Offset
+            {
+                X = 785812L,
+                Y = 1443037L
+            };
+            A.Extents extents12 = new A.Extents
+            {
+                Cx = 1428749L,
+                Cy = 857250L
+            };
 
             transform2D11.Append(offset12);
             transform2D11.Append(extents12);
@@ -4903,10 +9002,17 @@ namespace OfficeOpenXml.Tests
             shape9.Append(textBody22);
             shape9.Append(transform2D11);
 
-            Dsp.Shape shape10 = new Dsp.Shape() { ModelId = "{06938A85-ABE7-4259-8535-52632AD9121B}" };
+            Dsp.Shape shape10 = new Dsp.Shape
+            {
+                ModelId = "{06938A85-ABE7-4259-8535-52632AD9121B}"
+            };
 
             Dsp.ShapeNonVisualProperties shapeNonVisualProperties5 = new Dsp.ShapeNonVisualProperties();
-            Dsp.NonVisualDrawingProperties nonVisualDrawingProperties10 = new Dsp.NonVisualDrawingProperties() { Id = 0U, Name = string.Empty };
+            Dsp.NonVisualDrawingProperties nonVisualDrawingProperties10 = new Dsp.NonVisualDrawingProperties
+            {
+                Id = 0U,
+                Name = string.Empty
+            };
             Dsp.NonVisualDrawingShapeProperties nonVisualDrawingShapeProperties5 = new Dsp.NonVisualDrawingShapeProperties();
 
             shapeNonVisualProperties5.Append(nonVisualDrawingProperties10);
@@ -4915,24 +9021,50 @@ namespace OfficeOpenXml.Tests
             Dsp.ShapeProperties shapeProperties34 = new Dsp.ShapeProperties();
 
             A.Transform2D transform2D12 = new A.Transform2D();
-            A.Offset offset13 = new A.Offset() { X = 2357437L, Y = 1443037L };
-            A.Extents extents13 = new A.Extents() { Cx = 1428749L, Cy = 857250L };
+            A.Offset offset13 = new A.Offset
+            {
+                X = 2357437L,
+                Y = 1443037L
+            };
+            A.Extents extents13 = new A.Extents
+            {
+                Cx = 1428749L,
+                Cy = 857250L
+            };
 
             transform2D12.Append(offset13);
             transform2D12.Append(extents13);
 
-            A.PresetGeometry presetGeometry8 = new A.PresetGeometry() { Preset = A.ShapeTypeValues.Rectangle };
+            A.PresetGeometry presetGeometry8 = new A.PresetGeometry
+            {
+                Preset = A.ShapeTypeValues.Rectangle
+            };
             A.AdjustValueList adjustValueList8 = new A.AdjustValueList();
 
             presetGeometry8.Append(adjustValueList8);
 
             A.SolidFill solidFill16 = new A.SolidFill();
 
-            A.SchemeColor schemeColor57 = new A.SchemeColor() { Val = A.SchemeColorValues.Accent1 };
-            A.HueOffset hueOffset9 = new A.HueOffset() { Val = 0 };
-            A.SaturationOffset saturationOffset9 = new A.SaturationOffset() { Val = 0 };
-            A.LuminanceOffset luminanceOffset9 = new A.LuminanceOffset() { Val = 0 };
-            A.AlphaOffset alphaOffset9 = new A.AlphaOffset() { Val = 0 };
+            A.SchemeColor schemeColor57 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Accent1
+            };
+            A.HueOffset hueOffset9 = new A.HueOffset
+            {
+                Val = 0
+            };
+            A.SaturationOffset saturationOffset9 = new A.SaturationOffset
+            {
+                Val = 0
+            };
+            A.LuminanceOffset luminanceOffset9 = new A.LuminanceOffset
+            {
+                Val = 0
+            };
+            A.AlphaOffset alphaOffset9 = new A.AlphaOffset
+            {
+                Val = 0
+            };
 
             schemeColor57.Append(hueOffset9);
             schemeColor57.Append(saturationOffset9);
@@ -4941,15 +9073,36 @@ namespace OfficeOpenXml.Tests
 
             solidFill16.Append(schemeColor57);
 
-            A.Outline outline9 = new A.Outline() { Width = 25400, CapType = A.LineCapValues.Flat, CompoundLineType = A.CompoundLineValues.Single, Alignment = A.PenAlignmentValues.Center };
+            A.Outline outline9 = new A.Outline
+            {
+                Width = 25400,
+                CapType = A.LineCapValues.Flat,
+                CompoundLineType = A.CompoundLineValues.Single,
+                Alignment = A.PenAlignmentValues.Center
+            };
 
             A.SolidFill solidFill17 = new A.SolidFill();
 
-            A.SchemeColor schemeColor58 = new A.SchemeColor() { Val = A.SchemeColorValues.Light1 };
-            A.HueOffset hueOffset10 = new A.HueOffset() { Val = 0 };
-            A.SaturationOffset saturationOffset10 = new A.SaturationOffset() { Val = 0 };
-            A.LuminanceOffset luminanceOffset10 = new A.LuminanceOffset() { Val = 0 };
-            A.AlphaOffset alphaOffset10 = new A.AlphaOffset() { Val = 0 };
+            A.SchemeColor schemeColor58 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Light1
+            };
+            A.HueOffset hueOffset10 = new A.HueOffset
+            {
+                Val = 0
+            };
+            A.SaturationOffset saturationOffset10 = new A.SaturationOffset
+            {
+                Val = 0
+            };
+            A.LuminanceOffset luminanceOffset10 = new A.LuminanceOffset
+            {
+                Val = 0
+            };
+            A.AlphaOffset alphaOffset10 = new A.AlphaOffset
+            {
+                Val = 0
+            };
 
             schemeColor58.Append(hueOffset10);
             schemeColor58.Append(saturationOffset10);
@@ -4957,7 +9110,10 @@ namespace OfficeOpenXml.Tests
             schemeColor58.Append(alphaOffset10);
 
             solidFill17.Append(schemeColor58);
-            A.PresetDash presetDash8 = new A.PresetDash() { Val = A.PresetLineDashValues.Solid };
+            A.PresetDash presetDash8 = new A.PresetDash
+            {
+                Val = A.PresetLineDashValues.Solid
+            };
 
             outline9.Append(solidFill17);
             outline9.Append(presetDash8);
@@ -4971,23 +9127,53 @@ namespace OfficeOpenXml.Tests
 
             Dsp.ShapeStyle shapeStyle7 = new Dsp.ShapeStyle();
 
-            A.LineReference lineReference56 = new A.LineReference() { Index = 2U };
-            A.RgbColorModelPercentage rgbColorModelPercentage163 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.LineReference lineReference56 = new A.LineReference
+            {
+                Index = 2U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage163 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             lineReference56.Append(rgbColorModelPercentage163);
 
-            A.FillReference fillReference56 = new A.FillReference() { Index = 1U };
-            A.RgbColorModelPercentage rgbColorModelPercentage164 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.FillReference fillReference56 = new A.FillReference
+            {
+                Index = 1U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage164 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             fillReference56.Append(rgbColorModelPercentage164);
 
-            A.EffectReference effectReference56 = new A.EffectReference() { Index = 0U };
-            A.RgbColorModelPercentage rgbColorModelPercentage165 = new A.RgbColorModelPercentage() { RedPortion = 0, GreenPortion = 0, BluePortion = 0 };
+            A.EffectReference effectReference56 = new A.EffectReference
+            {
+                Index = 0U
+            };
+            A.RgbColorModelPercentage rgbColorModelPercentage165 = new A.RgbColorModelPercentage
+            {
+                RedPortion = 0,
+                GreenPortion = 0,
+                BluePortion = 0
+            };
 
             effectReference56.Append(rgbColorModelPercentage165);
 
-            A.FontReference fontReference56 = new A.FontReference() { Index = A.FontCollectionIndexValues.Minor };
-            A.SchemeColor schemeColor59 = new A.SchemeColor() { Val = A.SchemeColorValues.Light1 };
+            A.FontReference fontReference56 = new A.FontReference
+            {
+                Index = A.FontCollectionIndexValues.Minor
+            };
+            A.SchemeColor schemeColor59 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Light1
+            };
 
             fontReference56.Append(schemeColor59);
 
@@ -4998,7 +9184,20 @@ namespace OfficeOpenXml.Tests
 
             Dsp.TextBody textBody23 = new Dsp.TextBody();
 
-            A.BodyProperties bodyProperties23 = new A.BodyProperties() { UseParagraphSpacing = false, Vertical = A.TextVerticalValues.Horizontal, Wrap = A.TextWrappingValues.Square, LeftInset = 148590, TopInset = 148590, RightInset = 148590, BottomInset = 148590, ColumnCount = 1, ColumnSpacing = 1270, Anchor = A.TextAnchoringTypeValues.Center, AnchorCenter = false };
+            A.BodyProperties bodyProperties23 = new A.BodyProperties
+            {
+                UseParagraphSpacing = false,
+                Vertical = A.TextVerticalValues.Horizontal,
+                Wrap = A.TextWrappingValues.Square,
+                LeftInset = 148590,
+                TopInset = 148590,
+                RightInset = 148590,
+                BottomInset = 148590,
+                ColumnCount = 1,
+                ColumnSpacing = 1270,
+                Anchor = A.TextAnchoringTypeValues.Center,
+                AnchorCenter = false
+            };
             A.NoAutoFit noAutoFit5 = new A.NoAutoFit();
 
             bodyProperties23.Append(noAutoFit5);
@@ -5006,20 +9205,34 @@ namespace OfficeOpenXml.Tests
 
             A.Paragraph paragraph23 = new A.Paragraph();
 
-            A.ParagraphProperties paragraphProperties6 = new A.ParagraphProperties() { Level = 0, Alignment = A.TextAlignmentTypeValues.Center, DefaultTabSize = 1733550 };
+            A.ParagraphProperties paragraphProperties6 = new A.ParagraphProperties
+            {
+                Level = 0,
+                Alignment = A.TextAlignmentTypeValues.Center,
+                DefaultTabSize = 1733550
+            };
 
             A.LineSpacing lineSpacing5 = new A.LineSpacing();
-            A.SpacingPercent spacingPercent13 = new A.SpacingPercent() { Val = 90000 };
+            A.SpacingPercent spacingPercent13 = new A.SpacingPercent
+            {
+                Val = 90000
+            };
 
             lineSpacing5.Append(spacingPercent13);
 
             A.SpaceBefore spaceBefore5 = new A.SpaceBefore();
-            A.SpacingPercent spacingPercent14 = new A.SpacingPercent() { Val = 0 };
+            A.SpacingPercent spacingPercent14 = new A.SpacingPercent
+            {
+                Val = 0
+            };
 
             spaceBefore5.Append(spacingPercent14);
 
             A.SpaceAfter spaceAfter5 = new A.SpaceAfter();
-            A.SpacingPercent spacingPercent15 = new A.SpacingPercent() { Val = 35000 };
+            A.SpacingPercent spacingPercent15 = new A.SpacingPercent
+            {
+                Val = 35000
+            };
 
             spaceAfter5.Append(spacingPercent15);
 
@@ -5028,7 +9241,12 @@ namespace OfficeOpenXml.Tests
             paragraphProperties6.Append(spaceAfter5);
 
             A.Run run11 = new A.Run();
-            A.RunProperties runProperties11 = new A.RunProperties() { Language = "en-US", FontSize = 3900, Kerning = 1200 };
+            A.RunProperties runProperties11 = new A.RunProperties
+            {
+                Language = "en-US",
+                FontSize = 3900,
+                Kerning = 1200
+            };
             A.Text text11 = new A.Text();
             text11.Text = "eee";
 
@@ -5043,8 +9261,16 @@ namespace OfficeOpenXml.Tests
             textBody23.Append(paragraph23);
 
             Dsp.Transform2D transform2D13 = new Dsp.Transform2D();
-            A.Offset offset14 = new A.Offset() { X = 2357437L, Y = 1443037L };
-            A.Extents extents14 = new A.Extents() { Cx = 1428749L, Cy = 857250L };
+            A.Offset offset14 = new A.Offset
+            {
+                X = 2357437L,
+                Y = 1443037L
+            };
+            A.Extents extents14 = new A.Extents
+            {
+                Cx = 1428749L,
+                Cy = 857250L
+            };
 
             transform2D13.Append(offset14);
             transform2D13.Append(extents14);
@@ -5071,26 +9297,54 @@ namespace OfficeOpenXml.Tests
         // Generates content of diagramColorsPart1.
         void GenerateDiagramColorsPart1Content(DiagramColorsPart diagramColorsPart1)
         {
-            Dgm.ColorsDefinition colorsDefinition1 = new Dgm.ColorsDefinition() { UniqueId = "urn:microsoft.com/office/officeart/2005/8/colors/accent1_2" };
+            Dgm.ColorsDefinition colorsDefinition1 = new Dgm.ColorsDefinition
+            {
+                UniqueId = "urn:microsoft.com/office/officeart/2005/8/colors/accent1_2"
+            };
             colorsDefinition1.AddNamespaceDeclaration("dgm", "http://schemas.openxmlformats.org/drawingml/2006/diagram");
             colorsDefinition1.AddNamespaceDeclaration("a", "http://schemas.openxmlformats.org/drawingml/2006/main");
-            Dgm.ColorDefinitionTitle colorDefinitionTitle1 = new Dgm.ColorDefinitionTitle() { Val = string.Empty };
-            Dgm.ColorTransformDescription colorTransformDescription1 = new Dgm.ColorTransformDescription() { Val = string.Empty };
+            Dgm.ColorDefinitionTitle colorDefinitionTitle1 = new Dgm.ColorDefinitionTitle
+            {
+                Val = string.Empty
+            };
+            Dgm.ColorTransformDescription colorTransformDescription1 = new Dgm.ColorTransformDescription
+            {
+                Val = string.Empty
+            };
 
             Dgm.ColorTransformCategories colorTransformCategories1 = new Dgm.ColorTransformCategories();
-            Dgm.ColorTransformCategory colorTransformCategory1 = new Dgm.ColorTransformCategory() { Type = "accent1", Priority = 11200U };
+            Dgm.ColorTransformCategory colorTransformCategory1 = new Dgm.ColorTransformCategory
+            {
+                Type = "accent1",
+                Priority = 11200U
+            };
 
             colorTransformCategories1.Append(colorTransformCategory1);
 
-            Dgm.ColorTransformStyleLabel colorTransformStyleLabel1 = new Dgm.ColorTransformStyleLabel() { Name = "node0" };
+            Dgm.ColorTransformStyleLabel colorTransformStyleLabel1 = new Dgm.ColorTransformStyleLabel
+            {
+                Name = "node0"
+            };
 
-            Dgm.FillColorList fillColorList1 = new Dgm.FillColorList() { Method = Dgm.ColorApplicationMethodValues.Repeat };
-            A.SchemeColor schemeColor60 = new A.SchemeColor() { Val = A.SchemeColorValues.Accent1 };
+            Dgm.FillColorList fillColorList1 = new Dgm.FillColorList
+            {
+                Method = Dgm.ColorApplicationMethodValues.Repeat
+            };
+            A.SchemeColor schemeColor60 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Accent1
+            };
 
             fillColorList1.Append(schemeColor60);
 
-            Dgm.LineColorList lineColorList1 = new Dgm.LineColorList() { Method = Dgm.ColorApplicationMethodValues.Repeat };
-            A.SchemeColor schemeColor61 = new A.SchemeColor() { Val = A.SchemeColorValues.Light1 };
+            Dgm.LineColorList lineColorList1 = new Dgm.LineColorList
+            {
+                Method = Dgm.ColorApplicationMethodValues.Repeat
+            };
+            A.SchemeColor schemeColor61 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Light1
+            };
 
             lineColorList1.Append(schemeColor61);
             Dgm.EffectColorList effectColorList1 = new Dgm.EffectColorList();
@@ -5105,15 +9359,30 @@ namespace OfficeOpenXml.Tests
             colorTransformStyleLabel1.Append(textFillColorList1);
             colorTransformStyleLabel1.Append(textEffectColorList1);
 
-            Dgm.ColorTransformStyleLabel colorTransformStyleLabel2 = new Dgm.ColorTransformStyleLabel() { Name = "alignNode1" };
+            Dgm.ColorTransformStyleLabel colorTransformStyleLabel2 = new Dgm.ColorTransformStyleLabel
+            {
+                Name = "alignNode1"
+            };
 
-            Dgm.FillColorList fillColorList2 = new Dgm.FillColorList() { Method = Dgm.ColorApplicationMethodValues.Repeat };
-            A.SchemeColor schemeColor62 = new A.SchemeColor() { Val = A.SchemeColorValues.Accent1 };
+            Dgm.FillColorList fillColorList2 = new Dgm.FillColorList
+            {
+                Method = Dgm.ColorApplicationMethodValues.Repeat
+            };
+            A.SchemeColor schemeColor62 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Accent1
+            };
 
             fillColorList2.Append(schemeColor62);
 
-            Dgm.LineColorList lineColorList2 = new Dgm.LineColorList() { Method = Dgm.ColorApplicationMethodValues.Repeat };
-            A.SchemeColor schemeColor63 = new A.SchemeColor() { Val = A.SchemeColorValues.Accent1 };
+            Dgm.LineColorList lineColorList2 = new Dgm.LineColorList
+            {
+                Method = Dgm.ColorApplicationMethodValues.Repeat
+            };
+            A.SchemeColor schemeColor63 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Accent1
+            };
 
             lineColorList2.Append(schemeColor63);
             Dgm.EffectColorList effectColorList2 = new Dgm.EffectColorList();
@@ -5128,15 +9397,30 @@ namespace OfficeOpenXml.Tests
             colorTransformStyleLabel2.Append(textFillColorList2);
             colorTransformStyleLabel2.Append(textEffectColorList2);
 
-            Dgm.ColorTransformStyleLabel colorTransformStyleLabel3 = new Dgm.ColorTransformStyleLabel() { Name = "node1" };
+            Dgm.ColorTransformStyleLabel colorTransformStyleLabel3 = new Dgm.ColorTransformStyleLabel
+            {
+                Name = "node1"
+            };
 
-            Dgm.FillColorList fillColorList3 = new Dgm.FillColorList() { Method = Dgm.ColorApplicationMethodValues.Repeat };
-            A.SchemeColor schemeColor64 = new A.SchemeColor() { Val = A.SchemeColorValues.Accent1 };
+            Dgm.FillColorList fillColorList3 = new Dgm.FillColorList
+            {
+                Method = Dgm.ColorApplicationMethodValues.Repeat
+            };
+            A.SchemeColor schemeColor64 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Accent1
+            };
 
             fillColorList3.Append(schemeColor64);
 
-            Dgm.LineColorList lineColorList3 = new Dgm.LineColorList() { Method = Dgm.ColorApplicationMethodValues.Repeat };
-            A.SchemeColor schemeColor65 = new A.SchemeColor() { Val = A.SchemeColorValues.Light1 };
+            Dgm.LineColorList lineColorList3 = new Dgm.LineColorList
+            {
+                Method = Dgm.ColorApplicationMethodValues.Repeat
+            };
+            A.SchemeColor schemeColor65 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Light1
+            };
 
             lineColorList3.Append(schemeColor65);
             Dgm.EffectColorList effectColorList3 = new Dgm.EffectColorList();
@@ -5151,15 +9435,30 @@ namespace OfficeOpenXml.Tests
             colorTransformStyleLabel3.Append(textFillColorList3);
             colorTransformStyleLabel3.Append(textEffectColorList3);
 
-            Dgm.ColorTransformStyleLabel colorTransformStyleLabel4 = new Dgm.ColorTransformStyleLabel() { Name = "lnNode1" };
+            Dgm.ColorTransformStyleLabel colorTransformStyleLabel4 = new Dgm.ColorTransformStyleLabel
+            {
+                Name = "lnNode1"
+            };
 
-            Dgm.FillColorList fillColorList4 = new Dgm.FillColorList() { Method = Dgm.ColorApplicationMethodValues.Repeat };
-            A.SchemeColor schemeColor66 = new A.SchemeColor() { Val = A.SchemeColorValues.Accent1 };
+            Dgm.FillColorList fillColorList4 = new Dgm.FillColorList
+            {
+                Method = Dgm.ColorApplicationMethodValues.Repeat
+            };
+            A.SchemeColor schemeColor66 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Accent1
+            };
 
             fillColorList4.Append(schemeColor66);
 
-            Dgm.LineColorList lineColorList4 = new Dgm.LineColorList() { Method = Dgm.ColorApplicationMethodValues.Repeat };
-            A.SchemeColor schemeColor67 = new A.SchemeColor() { Val = A.SchemeColorValues.Light1 };
+            Dgm.LineColorList lineColorList4 = new Dgm.LineColorList
+            {
+                Method = Dgm.ColorApplicationMethodValues.Repeat
+            };
+            A.SchemeColor schemeColor67 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Light1
+            };
 
             lineColorList4.Append(schemeColor67);
             Dgm.EffectColorList effectColorList4 = new Dgm.EffectColorList();
@@ -5174,19 +9473,37 @@ namespace OfficeOpenXml.Tests
             colorTransformStyleLabel4.Append(textFillColorList4);
             colorTransformStyleLabel4.Append(textEffectColorList4);
 
-            Dgm.ColorTransformStyleLabel colorTransformStyleLabel5 = new Dgm.ColorTransformStyleLabel() { Name = "vennNode1" };
+            Dgm.ColorTransformStyleLabel colorTransformStyleLabel5 = new Dgm.ColorTransformStyleLabel
+            {
+                Name = "vennNode1"
+            };
 
-            Dgm.FillColorList fillColorList5 = new Dgm.FillColorList() { Method = Dgm.ColorApplicationMethodValues.Repeat };
+            Dgm.FillColorList fillColorList5 = new Dgm.FillColorList
+            {
+                Method = Dgm.ColorApplicationMethodValues.Repeat
+            };
 
-            A.SchemeColor schemeColor68 = new A.SchemeColor() { Val = A.SchemeColorValues.Accent1 };
-            A.Alpha alpha4 = new A.Alpha() { Val = 50000 };
+            A.SchemeColor schemeColor68 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Accent1
+            };
+            A.Alpha alpha4 = new A.Alpha
+            {
+                Val = 50000
+            };
 
             schemeColor68.Append(alpha4);
 
             fillColorList5.Append(schemeColor68);
 
-            Dgm.LineColorList lineColorList5 = new Dgm.LineColorList() { Method = Dgm.ColorApplicationMethodValues.Repeat };
-            A.SchemeColor schemeColor69 = new A.SchemeColor() { Val = A.SchemeColorValues.Light1 };
+            Dgm.LineColorList lineColorList5 = new Dgm.LineColorList
+            {
+                Method = Dgm.ColorApplicationMethodValues.Repeat
+            };
+            A.SchemeColor schemeColor69 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Light1
+            };
 
             lineColorList5.Append(schemeColor69);
             Dgm.EffectColorList effectColorList5 = new Dgm.EffectColorList();
@@ -5201,15 +9518,30 @@ namespace OfficeOpenXml.Tests
             colorTransformStyleLabel5.Append(textFillColorList5);
             colorTransformStyleLabel5.Append(textEffectColorList5);
 
-            Dgm.ColorTransformStyleLabel colorTransformStyleLabel6 = new Dgm.ColorTransformStyleLabel() { Name = "node2" };
+            Dgm.ColorTransformStyleLabel colorTransformStyleLabel6 = new Dgm.ColorTransformStyleLabel
+            {
+                Name = "node2"
+            };
 
-            Dgm.FillColorList fillColorList6 = new Dgm.FillColorList() { Method = Dgm.ColorApplicationMethodValues.Repeat };
-            A.SchemeColor schemeColor70 = new A.SchemeColor() { Val = A.SchemeColorValues.Accent1 };
+            Dgm.FillColorList fillColorList6 = new Dgm.FillColorList
+            {
+                Method = Dgm.ColorApplicationMethodValues.Repeat
+            };
+            A.SchemeColor schemeColor70 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Accent1
+            };
 
             fillColorList6.Append(schemeColor70);
 
-            Dgm.LineColorList lineColorList6 = new Dgm.LineColorList() { Method = Dgm.ColorApplicationMethodValues.Repeat };
-            A.SchemeColor schemeColor71 = new A.SchemeColor() { Val = A.SchemeColorValues.Light1 };
+            Dgm.LineColorList lineColorList6 = new Dgm.LineColorList
+            {
+                Method = Dgm.ColorApplicationMethodValues.Repeat
+            };
+            A.SchemeColor schemeColor71 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Light1
+            };
 
             lineColorList6.Append(schemeColor71);
             Dgm.EffectColorList effectColorList6 = new Dgm.EffectColorList();
@@ -5224,15 +9556,30 @@ namespace OfficeOpenXml.Tests
             colorTransformStyleLabel6.Append(textFillColorList6);
             colorTransformStyleLabel6.Append(textEffectColorList6);
 
-            Dgm.ColorTransformStyleLabel colorTransformStyleLabel7 = new Dgm.ColorTransformStyleLabel() { Name = "node3" };
+            Dgm.ColorTransformStyleLabel colorTransformStyleLabel7 = new Dgm.ColorTransformStyleLabel
+            {
+                Name = "node3"
+            };
 
-            Dgm.FillColorList fillColorList7 = new Dgm.FillColorList() { Method = Dgm.ColorApplicationMethodValues.Repeat };
-            A.SchemeColor schemeColor72 = new A.SchemeColor() { Val = A.SchemeColorValues.Accent1 };
+            Dgm.FillColorList fillColorList7 = new Dgm.FillColorList
+            {
+                Method = Dgm.ColorApplicationMethodValues.Repeat
+            };
+            A.SchemeColor schemeColor72 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Accent1
+            };
 
             fillColorList7.Append(schemeColor72);
 
-            Dgm.LineColorList lineColorList7 = new Dgm.LineColorList() { Method = Dgm.ColorApplicationMethodValues.Repeat };
-            A.SchemeColor schemeColor73 = new A.SchemeColor() { Val = A.SchemeColorValues.Light1 };
+            Dgm.LineColorList lineColorList7 = new Dgm.LineColorList
+            {
+                Method = Dgm.ColorApplicationMethodValues.Repeat
+            };
+            A.SchemeColor schemeColor73 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Light1
+            };
 
             lineColorList7.Append(schemeColor73);
             Dgm.EffectColorList effectColorList7 = new Dgm.EffectColorList();
@@ -5247,15 +9594,30 @@ namespace OfficeOpenXml.Tests
             colorTransformStyleLabel7.Append(textFillColorList7);
             colorTransformStyleLabel7.Append(textEffectColorList7);
 
-            Dgm.ColorTransformStyleLabel colorTransformStyleLabel8 = new Dgm.ColorTransformStyleLabel() { Name = "node4" };
+            Dgm.ColorTransformStyleLabel colorTransformStyleLabel8 = new Dgm.ColorTransformStyleLabel
+            {
+                Name = "node4"
+            };
 
-            Dgm.FillColorList fillColorList8 = new Dgm.FillColorList() { Method = Dgm.ColorApplicationMethodValues.Repeat };
-            A.SchemeColor schemeColor74 = new A.SchemeColor() { Val = A.SchemeColorValues.Accent1 };
+            Dgm.FillColorList fillColorList8 = new Dgm.FillColorList
+            {
+                Method = Dgm.ColorApplicationMethodValues.Repeat
+            };
+            A.SchemeColor schemeColor74 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Accent1
+            };
 
             fillColorList8.Append(schemeColor74);
 
-            Dgm.LineColorList lineColorList8 = new Dgm.LineColorList() { Method = Dgm.ColorApplicationMethodValues.Repeat };
-            A.SchemeColor schemeColor75 = new A.SchemeColor() { Val = A.SchemeColorValues.Light1 };
+            Dgm.LineColorList lineColorList8 = new Dgm.LineColorList
+            {
+                Method = Dgm.ColorApplicationMethodValues.Repeat
+            };
+            A.SchemeColor schemeColor75 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Light1
+            };
 
             lineColorList8.Append(schemeColor75);
             Dgm.EffectColorList effectColorList8 = new Dgm.EffectColorList();
@@ -5270,26 +9632,50 @@ namespace OfficeOpenXml.Tests
             colorTransformStyleLabel8.Append(textFillColorList8);
             colorTransformStyleLabel8.Append(textEffectColorList8);
 
-            Dgm.ColorTransformStyleLabel colorTransformStyleLabel9 = new Dgm.ColorTransformStyleLabel() { Name = "fgImgPlace1" };
+            Dgm.ColorTransformStyleLabel colorTransformStyleLabel9 = new Dgm.ColorTransformStyleLabel
+            {
+                Name = "fgImgPlace1"
+            };
 
-            Dgm.FillColorList fillColorList9 = new Dgm.FillColorList() { Method = Dgm.ColorApplicationMethodValues.Repeat };
+            Dgm.FillColorList fillColorList9 = new Dgm.FillColorList
+            {
+                Method = Dgm.ColorApplicationMethodValues.Repeat
+            };
 
-            A.SchemeColor schemeColor76 = new A.SchemeColor() { Val = A.SchemeColorValues.Accent1 };
-            A.Tint tint8 = new A.Tint() { Val = 50000 };
+            A.SchemeColor schemeColor76 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Accent1
+            };
+            A.Tint tint8 = new A.Tint
+            {
+                Val = 50000
+            };
 
             schemeColor76.Append(tint8);
 
             fillColorList9.Append(schemeColor76);
 
-            Dgm.LineColorList lineColorList9 = new Dgm.LineColorList() { Method = Dgm.ColorApplicationMethodValues.Repeat };
-            A.SchemeColor schemeColor77 = new A.SchemeColor() { Val = A.SchemeColorValues.Light1 };
+            Dgm.LineColorList lineColorList9 = new Dgm.LineColorList
+            {
+                Method = Dgm.ColorApplicationMethodValues.Repeat
+            };
+            A.SchemeColor schemeColor77 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Light1
+            };
 
             lineColorList9.Append(schemeColor77);
             Dgm.EffectColorList effectColorList9 = new Dgm.EffectColorList();
             Dgm.TextLineColorList textLineColorList9 = new Dgm.TextLineColorList();
 
-            Dgm.TextFillColorList textFillColorList9 = new Dgm.TextFillColorList() { Method = Dgm.ColorApplicationMethodValues.Repeat };
-            A.SchemeColor schemeColor78 = new A.SchemeColor() { Val = A.SchemeColorValues.Light1 };
+            Dgm.TextFillColorList textFillColorList9 = new Dgm.TextFillColorList
+            {
+                Method = Dgm.ColorApplicationMethodValues.Repeat
+            };
+            A.SchemeColor schemeColor78 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Light1
+            };
 
             textFillColorList9.Append(schemeColor78);
             Dgm.TextEffectColorList textEffectColorList9 = new Dgm.TextEffectColorList();
@@ -5301,26 +9687,50 @@ namespace OfficeOpenXml.Tests
             colorTransformStyleLabel9.Append(textFillColorList9);
             colorTransformStyleLabel9.Append(textEffectColorList9);
 
-            Dgm.ColorTransformStyleLabel colorTransformStyleLabel10 = new Dgm.ColorTransformStyleLabel() { Name = "alignImgPlace1" };
+            Dgm.ColorTransformStyleLabel colorTransformStyleLabel10 = new Dgm.ColorTransformStyleLabel
+            {
+                Name = "alignImgPlace1"
+            };
 
-            Dgm.FillColorList fillColorList10 = new Dgm.FillColorList() { Method = Dgm.ColorApplicationMethodValues.Repeat };
+            Dgm.FillColorList fillColorList10 = new Dgm.FillColorList
+            {
+                Method = Dgm.ColorApplicationMethodValues.Repeat
+            };
 
-            A.SchemeColor schemeColor79 = new A.SchemeColor() { Val = A.SchemeColorValues.Accent1 };
-            A.Tint tint9 = new A.Tint() { Val = 50000 };
+            A.SchemeColor schemeColor79 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Accent1
+            };
+            A.Tint tint9 = new A.Tint
+            {
+                Val = 50000
+            };
 
             schemeColor79.Append(tint9);
 
             fillColorList10.Append(schemeColor79);
 
-            Dgm.LineColorList lineColorList10 = new Dgm.LineColorList() { Method = Dgm.ColorApplicationMethodValues.Repeat };
-            A.SchemeColor schemeColor80 = new A.SchemeColor() { Val = A.SchemeColorValues.Light1 };
+            Dgm.LineColorList lineColorList10 = new Dgm.LineColorList
+            {
+                Method = Dgm.ColorApplicationMethodValues.Repeat
+            };
+            A.SchemeColor schemeColor80 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Light1
+            };
 
             lineColorList10.Append(schemeColor80);
             Dgm.EffectColorList effectColorList10 = new Dgm.EffectColorList();
             Dgm.TextLineColorList textLineColorList10 = new Dgm.TextLineColorList();
 
-            Dgm.TextFillColorList textFillColorList10 = new Dgm.TextFillColorList() { Method = Dgm.ColorApplicationMethodValues.Repeat };
-            A.SchemeColor schemeColor81 = new A.SchemeColor() { Val = A.SchemeColorValues.Light1 };
+            Dgm.TextFillColorList textFillColorList10 = new Dgm.TextFillColorList
+            {
+                Method = Dgm.ColorApplicationMethodValues.Repeat
+            };
+            A.SchemeColor schemeColor81 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Light1
+            };
 
             textFillColorList10.Append(schemeColor81);
             Dgm.TextEffectColorList textEffectColorList10 = new Dgm.TextEffectColorList();
@@ -5332,26 +9742,50 @@ namespace OfficeOpenXml.Tests
             colorTransformStyleLabel10.Append(textFillColorList10);
             colorTransformStyleLabel10.Append(textEffectColorList10);
 
-            Dgm.ColorTransformStyleLabel colorTransformStyleLabel11 = new Dgm.ColorTransformStyleLabel() { Name = "bgImgPlace1" };
+            Dgm.ColorTransformStyleLabel colorTransformStyleLabel11 = new Dgm.ColorTransformStyleLabel
+            {
+                Name = "bgImgPlace1"
+            };
 
-            Dgm.FillColorList fillColorList11 = new Dgm.FillColorList() { Method = Dgm.ColorApplicationMethodValues.Repeat };
+            Dgm.FillColorList fillColorList11 = new Dgm.FillColorList
+            {
+                Method = Dgm.ColorApplicationMethodValues.Repeat
+            };
 
-            A.SchemeColor schemeColor82 = new A.SchemeColor() { Val = A.SchemeColorValues.Accent1 };
-            A.Tint tint10 = new A.Tint() { Val = 50000 };
+            A.SchemeColor schemeColor82 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Accent1
+            };
+            A.Tint tint10 = new A.Tint
+            {
+                Val = 50000
+            };
 
             schemeColor82.Append(tint10);
 
             fillColorList11.Append(schemeColor82);
 
-            Dgm.LineColorList lineColorList11 = new Dgm.LineColorList() { Method = Dgm.ColorApplicationMethodValues.Repeat };
-            A.SchemeColor schemeColor83 = new A.SchemeColor() { Val = A.SchemeColorValues.Light1 };
+            Dgm.LineColorList lineColorList11 = new Dgm.LineColorList
+            {
+                Method = Dgm.ColorApplicationMethodValues.Repeat
+            };
+            A.SchemeColor schemeColor83 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Light1
+            };
 
             lineColorList11.Append(schemeColor83);
             Dgm.EffectColorList effectColorList11 = new Dgm.EffectColorList();
             Dgm.TextLineColorList textLineColorList11 = new Dgm.TextLineColorList();
 
-            Dgm.TextFillColorList textFillColorList11 = new Dgm.TextFillColorList() { Method = Dgm.ColorApplicationMethodValues.Repeat };
-            A.SchemeColor schemeColor84 = new A.SchemeColor() { Val = A.SchemeColorValues.Light1 };
+            Dgm.TextFillColorList textFillColorList11 = new Dgm.TextFillColorList
+            {
+                Method = Dgm.ColorApplicationMethodValues.Repeat
+            };
+            A.SchemeColor schemeColor84 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Light1
+            };
 
             textFillColorList11.Append(schemeColor84);
             Dgm.TextEffectColorList textEffectColorList11 = new Dgm.TextEffectColorList();
@@ -5363,21 +9797,42 @@ namespace OfficeOpenXml.Tests
             colorTransformStyleLabel11.Append(textFillColorList11);
             colorTransformStyleLabel11.Append(textEffectColorList11);
 
-            Dgm.ColorTransformStyleLabel colorTransformStyleLabel12 = new Dgm.ColorTransformStyleLabel() { Name = "sibTrans2D1" };
+            Dgm.ColorTransformStyleLabel colorTransformStyleLabel12 = new Dgm.ColorTransformStyleLabel
+            {
+                Name = "sibTrans2D1"
+            };
 
-            Dgm.FillColorList fillColorList12 = new Dgm.FillColorList() { Method = Dgm.ColorApplicationMethodValues.Repeat };
+            Dgm.FillColorList fillColorList12 = new Dgm.FillColorList
+            {
+                Method = Dgm.ColorApplicationMethodValues.Repeat
+            };
 
-            A.SchemeColor schemeColor85 = new A.SchemeColor() { Val = A.SchemeColorValues.Accent1 };
-            A.Tint tint11 = new A.Tint() { Val = 60000 };
+            A.SchemeColor schemeColor85 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Accent1
+            };
+            A.Tint tint11 = new A.Tint
+            {
+                Val = 60000
+            };
 
             schemeColor85.Append(tint11);
 
             fillColorList12.Append(schemeColor85);
 
-            Dgm.LineColorList lineColorList12 = new Dgm.LineColorList() { Method = Dgm.ColorApplicationMethodValues.Repeat };
+            Dgm.LineColorList lineColorList12 = new Dgm.LineColorList
+            {
+                Method = Dgm.ColorApplicationMethodValues.Repeat
+            };
 
-            A.SchemeColor schemeColor86 = new A.SchemeColor() { Val = A.SchemeColorValues.Accent1 };
-            A.Tint tint12 = new A.Tint() { Val = 60000 };
+            A.SchemeColor schemeColor86 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Accent1
+            };
+            A.Tint tint12 = new A.Tint
+            {
+                Val = 60000
+            };
 
             schemeColor86.Append(tint12);
 
@@ -5394,21 +9849,42 @@ namespace OfficeOpenXml.Tests
             colorTransformStyleLabel12.Append(textFillColorList12);
             colorTransformStyleLabel12.Append(textEffectColorList12);
 
-            Dgm.ColorTransformStyleLabel colorTransformStyleLabel13 = new Dgm.ColorTransformStyleLabel() { Name = "fgSibTrans2D1" };
+            Dgm.ColorTransformStyleLabel colorTransformStyleLabel13 = new Dgm.ColorTransformStyleLabel
+            {
+                Name = "fgSibTrans2D1"
+            };
 
-            Dgm.FillColorList fillColorList13 = new Dgm.FillColorList() { Method = Dgm.ColorApplicationMethodValues.Repeat };
+            Dgm.FillColorList fillColorList13 = new Dgm.FillColorList
+            {
+                Method = Dgm.ColorApplicationMethodValues.Repeat
+            };
 
-            A.SchemeColor schemeColor87 = new A.SchemeColor() { Val = A.SchemeColorValues.Accent1 };
-            A.Tint tint13 = new A.Tint() { Val = 60000 };
+            A.SchemeColor schemeColor87 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Accent1
+            };
+            A.Tint tint13 = new A.Tint
+            {
+                Val = 60000
+            };
 
             schemeColor87.Append(tint13);
 
             fillColorList13.Append(schemeColor87);
 
-            Dgm.LineColorList lineColorList13 = new Dgm.LineColorList() { Method = Dgm.ColorApplicationMethodValues.Repeat };
+            Dgm.LineColorList lineColorList13 = new Dgm.LineColorList
+            {
+                Method = Dgm.ColorApplicationMethodValues.Repeat
+            };
 
-            A.SchemeColor schemeColor88 = new A.SchemeColor() { Val = A.SchemeColorValues.Accent1 };
-            A.Tint tint14 = new A.Tint() { Val = 60000 };
+            A.SchemeColor schemeColor88 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Accent1
+            };
+            A.Tint tint14 = new A.Tint
+            {
+                Val = 60000
+            };
 
             schemeColor88.Append(tint14);
 
@@ -5425,21 +9901,42 @@ namespace OfficeOpenXml.Tests
             colorTransformStyleLabel13.Append(textFillColorList13);
             colorTransformStyleLabel13.Append(textEffectColorList13);
 
-            Dgm.ColorTransformStyleLabel colorTransformStyleLabel14 = new Dgm.ColorTransformStyleLabel() { Name = "bgSibTrans2D1" };
+            Dgm.ColorTransformStyleLabel colorTransformStyleLabel14 = new Dgm.ColorTransformStyleLabel
+            {
+                Name = "bgSibTrans2D1"
+            };
 
-            Dgm.FillColorList fillColorList14 = new Dgm.FillColorList() { Method = Dgm.ColorApplicationMethodValues.Repeat };
+            Dgm.FillColorList fillColorList14 = new Dgm.FillColorList
+            {
+                Method = Dgm.ColorApplicationMethodValues.Repeat
+            };
 
-            A.SchemeColor schemeColor89 = new A.SchemeColor() { Val = A.SchemeColorValues.Accent1 };
-            A.Tint tint15 = new A.Tint() { Val = 60000 };
+            A.SchemeColor schemeColor89 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Accent1
+            };
+            A.Tint tint15 = new A.Tint
+            {
+                Val = 60000
+            };
 
             schemeColor89.Append(tint15);
 
             fillColorList14.Append(schemeColor89);
 
-            Dgm.LineColorList lineColorList14 = new Dgm.LineColorList() { Method = Dgm.ColorApplicationMethodValues.Repeat };
+            Dgm.LineColorList lineColorList14 = new Dgm.LineColorList
+            {
+                Method = Dgm.ColorApplicationMethodValues.Repeat
+            };
 
-            A.SchemeColor schemeColor90 = new A.SchemeColor() { Val = A.SchemeColorValues.Accent1 };
-            A.Tint tint16 = new A.Tint() { Val = 60000 };
+            A.SchemeColor schemeColor90 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Accent1
+            };
+            A.Tint tint16 = new A.Tint
+            {
+                Val = 60000
+            };
 
             schemeColor90.Append(tint16);
 
@@ -5456,22 +9953,43 @@ namespace OfficeOpenXml.Tests
             colorTransformStyleLabel14.Append(textFillColorList14);
             colorTransformStyleLabel14.Append(textEffectColorList14);
 
-            Dgm.ColorTransformStyleLabel colorTransformStyleLabel15 = new Dgm.ColorTransformStyleLabel() { Name = "sibTrans1D1" };
+            Dgm.ColorTransformStyleLabel colorTransformStyleLabel15 = new Dgm.ColorTransformStyleLabel
+            {
+                Name = "sibTrans1D1"
+            };
 
-            Dgm.FillColorList fillColorList15 = new Dgm.FillColorList() { Method = Dgm.ColorApplicationMethodValues.Repeat };
-            A.SchemeColor schemeColor91 = new A.SchemeColor() { Val = A.SchemeColorValues.Accent1 };
+            Dgm.FillColorList fillColorList15 = new Dgm.FillColorList
+            {
+                Method = Dgm.ColorApplicationMethodValues.Repeat
+            };
+            A.SchemeColor schemeColor91 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Accent1
+            };
 
             fillColorList15.Append(schemeColor91);
 
-            Dgm.LineColorList lineColorList15 = new Dgm.LineColorList() { Method = Dgm.ColorApplicationMethodValues.Repeat };
-            A.SchemeColor schemeColor92 = new A.SchemeColor() { Val = A.SchemeColorValues.Accent1 };
+            Dgm.LineColorList lineColorList15 = new Dgm.LineColorList
+            {
+                Method = Dgm.ColorApplicationMethodValues.Repeat
+            };
+            A.SchemeColor schemeColor92 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Accent1
+            };
 
             lineColorList15.Append(schemeColor92);
             Dgm.EffectColorList effectColorList15 = new Dgm.EffectColorList();
             Dgm.TextLineColorList textLineColorList15 = new Dgm.TextLineColorList();
 
-            Dgm.TextFillColorList textFillColorList15 = new Dgm.TextFillColorList() { Method = Dgm.ColorApplicationMethodValues.Repeat };
-            A.SchemeColor schemeColor93 = new A.SchemeColor() { Val = A.SchemeColorValues.Text1 };
+            Dgm.TextFillColorList textFillColorList15 = new Dgm.TextFillColorList
+            {
+                Method = Dgm.ColorApplicationMethodValues.Repeat
+            };
+            A.SchemeColor schemeColor93 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Text1
+            };
 
             textFillColorList15.Append(schemeColor93);
             Dgm.TextEffectColorList textEffectColorList15 = new Dgm.TextEffectColorList();
@@ -5483,17 +10001,35 @@ namespace OfficeOpenXml.Tests
             colorTransformStyleLabel15.Append(textFillColorList15);
             colorTransformStyleLabel15.Append(textEffectColorList15);
 
-            Dgm.ColorTransformStyleLabel colorTransformStyleLabel16 = new Dgm.ColorTransformStyleLabel() { Name = "callout" };
+            Dgm.ColorTransformStyleLabel colorTransformStyleLabel16 = new Dgm.ColorTransformStyleLabel
+            {
+                Name = "callout"
+            };
 
-            Dgm.FillColorList fillColorList16 = new Dgm.FillColorList() { Method = Dgm.ColorApplicationMethodValues.Repeat };
-            A.SchemeColor schemeColor94 = new A.SchemeColor() { Val = A.SchemeColorValues.Accent1 };
+            Dgm.FillColorList fillColorList16 = new Dgm.FillColorList
+            {
+                Method = Dgm.ColorApplicationMethodValues.Repeat
+            };
+            A.SchemeColor schemeColor94 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Accent1
+            };
 
             fillColorList16.Append(schemeColor94);
 
-            Dgm.LineColorList lineColorList16 = new Dgm.LineColorList() { Method = Dgm.ColorApplicationMethodValues.Repeat };
+            Dgm.LineColorList lineColorList16 = new Dgm.LineColorList
+            {
+                Method = Dgm.ColorApplicationMethodValues.Repeat
+            };
 
-            A.SchemeColor schemeColor95 = new A.SchemeColor() { Val = A.SchemeColorValues.Accent1 };
-            A.Tint tint17 = new A.Tint() { Val = 50000 };
+            A.SchemeColor schemeColor95 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Accent1
+            };
+            A.Tint tint17 = new A.Tint
+            {
+                Val = 50000
+            };
 
             schemeColor95.Append(tint17);
 
@@ -5501,8 +10037,14 @@ namespace OfficeOpenXml.Tests
             Dgm.EffectColorList effectColorList16 = new Dgm.EffectColorList();
             Dgm.TextLineColorList textLineColorList16 = new Dgm.TextLineColorList();
 
-            Dgm.TextFillColorList textFillColorList16 = new Dgm.TextFillColorList() { Method = Dgm.ColorApplicationMethodValues.Repeat };
-            A.SchemeColor schemeColor96 = new A.SchemeColor() { Val = A.SchemeColorValues.Text1 };
+            Dgm.TextFillColorList textFillColorList16 = new Dgm.TextFillColorList
+            {
+                Method = Dgm.ColorApplicationMethodValues.Repeat
+            };
+            A.SchemeColor schemeColor96 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Text1
+            };
 
             textFillColorList16.Append(schemeColor96);
             Dgm.TextEffectColorList textEffectColorList16 = new Dgm.TextEffectColorList();
@@ -5514,15 +10056,30 @@ namespace OfficeOpenXml.Tests
             colorTransformStyleLabel16.Append(textFillColorList16);
             colorTransformStyleLabel16.Append(textEffectColorList16);
 
-            Dgm.ColorTransformStyleLabel colorTransformStyleLabel17 = new Dgm.ColorTransformStyleLabel() { Name = "asst0" };
+            Dgm.ColorTransformStyleLabel colorTransformStyleLabel17 = new Dgm.ColorTransformStyleLabel
+            {
+                Name = "asst0"
+            };
 
-            Dgm.FillColorList fillColorList17 = new Dgm.FillColorList() { Method = Dgm.ColorApplicationMethodValues.Repeat };
-            A.SchemeColor schemeColor97 = new A.SchemeColor() { Val = A.SchemeColorValues.Accent1 };
+            Dgm.FillColorList fillColorList17 = new Dgm.FillColorList
+            {
+                Method = Dgm.ColorApplicationMethodValues.Repeat
+            };
+            A.SchemeColor schemeColor97 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Accent1
+            };
 
             fillColorList17.Append(schemeColor97);
 
-            Dgm.LineColorList lineColorList17 = new Dgm.LineColorList() { Method = Dgm.ColorApplicationMethodValues.Repeat };
-            A.SchemeColor schemeColor98 = new A.SchemeColor() { Val = A.SchemeColorValues.Light1 };
+            Dgm.LineColorList lineColorList17 = new Dgm.LineColorList
+            {
+                Method = Dgm.ColorApplicationMethodValues.Repeat
+            };
+            A.SchemeColor schemeColor98 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Light1
+            };
 
             lineColorList17.Append(schemeColor98);
             Dgm.EffectColorList effectColorList17 = new Dgm.EffectColorList();
@@ -5537,15 +10094,30 @@ namespace OfficeOpenXml.Tests
             colorTransformStyleLabel17.Append(textFillColorList17);
             colorTransformStyleLabel17.Append(textEffectColorList17);
 
-            Dgm.ColorTransformStyleLabel colorTransformStyleLabel18 = new Dgm.ColorTransformStyleLabel() { Name = "asst1" };
+            Dgm.ColorTransformStyleLabel colorTransformStyleLabel18 = new Dgm.ColorTransformStyleLabel
+            {
+                Name = "asst1"
+            };
 
-            Dgm.FillColorList fillColorList18 = new Dgm.FillColorList() { Method = Dgm.ColorApplicationMethodValues.Repeat };
-            A.SchemeColor schemeColor99 = new A.SchemeColor() { Val = A.SchemeColorValues.Accent1 };
+            Dgm.FillColorList fillColorList18 = new Dgm.FillColorList
+            {
+                Method = Dgm.ColorApplicationMethodValues.Repeat
+            };
+            A.SchemeColor schemeColor99 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Accent1
+            };
 
             fillColorList18.Append(schemeColor99);
 
-            Dgm.LineColorList lineColorList18 = new Dgm.LineColorList() { Method = Dgm.ColorApplicationMethodValues.Repeat };
-            A.SchemeColor schemeColor100 = new A.SchemeColor() { Val = A.SchemeColorValues.Light1 };
+            Dgm.LineColorList lineColorList18 = new Dgm.LineColorList
+            {
+                Method = Dgm.ColorApplicationMethodValues.Repeat
+            };
+            A.SchemeColor schemeColor100 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Light1
+            };
 
             lineColorList18.Append(schemeColor100);
             Dgm.EffectColorList effectColorList18 = new Dgm.EffectColorList();
@@ -5560,15 +10132,30 @@ namespace OfficeOpenXml.Tests
             colorTransformStyleLabel18.Append(textFillColorList18);
             colorTransformStyleLabel18.Append(textEffectColorList18);
 
-            Dgm.ColorTransformStyleLabel colorTransformStyleLabel19 = new Dgm.ColorTransformStyleLabel() { Name = "asst2" };
+            Dgm.ColorTransformStyleLabel colorTransformStyleLabel19 = new Dgm.ColorTransformStyleLabel
+            {
+                Name = "asst2"
+            };
 
-            Dgm.FillColorList fillColorList19 = new Dgm.FillColorList() { Method = Dgm.ColorApplicationMethodValues.Repeat };
-            A.SchemeColor schemeColor101 = new A.SchemeColor() { Val = A.SchemeColorValues.Accent1 };
+            Dgm.FillColorList fillColorList19 = new Dgm.FillColorList
+            {
+                Method = Dgm.ColorApplicationMethodValues.Repeat
+            };
+            A.SchemeColor schemeColor101 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Accent1
+            };
 
             fillColorList19.Append(schemeColor101);
 
-            Dgm.LineColorList lineColorList19 = new Dgm.LineColorList() { Method = Dgm.ColorApplicationMethodValues.Repeat };
-            A.SchemeColor schemeColor102 = new A.SchemeColor() { Val = A.SchemeColorValues.Light1 };
+            Dgm.LineColorList lineColorList19 = new Dgm.LineColorList
+            {
+                Method = Dgm.ColorApplicationMethodValues.Repeat
+            };
+            A.SchemeColor schemeColor102 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Light1
+            };
 
             lineColorList19.Append(schemeColor102);
             Dgm.EffectColorList effectColorList19 = new Dgm.EffectColorList();
@@ -5583,15 +10170,30 @@ namespace OfficeOpenXml.Tests
             colorTransformStyleLabel19.Append(textFillColorList19);
             colorTransformStyleLabel19.Append(textEffectColorList19);
 
-            Dgm.ColorTransformStyleLabel colorTransformStyleLabel20 = new Dgm.ColorTransformStyleLabel() { Name = "asst3" };
+            Dgm.ColorTransformStyleLabel colorTransformStyleLabel20 = new Dgm.ColorTransformStyleLabel
+            {
+                Name = "asst3"
+            };
 
-            Dgm.FillColorList fillColorList20 = new Dgm.FillColorList() { Method = Dgm.ColorApplicationMethodValues.Repeat };
-            A.SchemeColor schemeColor103 = new A.SchemeColor() { Val = A.SchemeColorValues.Accent1 };
+            Dgm.FillColorList fillColorList20 = new Dgm.FillColorList
+            {
+                Method = Dgm.ColorApplicationMethodValues.Repeat
+            };
+            A.SchemeColor schemeColor103 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Accent1
+            };
 
             fillColorList20.Append(schemeColor103);
 
-            Dgm.LineColorList lineColorList20 = new Dgm.LineColorList() { Method = Dgm.ColorApplicationMethodValues.Repeat };
-            A.SchemeColor schemeColor104 = new A.SchemeColor() { Val = A.SchemeColorValues.Light1 };
+            Dgm.LineColorList lineColorList20 = new Dgm.LineColorList
+            {
+                Method = Dgm.ColorApplicationMethodValues.Repeat
+            };
+            A.SchemeColor schemeColor104 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Light1
+            };
 
             lineColorList20.Append(schemeColor104);
             Dgm.EffectColorList effectColorList20 = new Dgm.EffectColorList();
@@ -5606,15 +10208,30 @@ namespace OfficeOpenXml.Tests
             colorTransformStyleLabel20.Append(textFillColorList20);
             colorTransformStyleLabel20.Append(textEffectColorList20);
 
-            Dgm.ColorTransformStyleLabel colorTransformStyleLabel21 = new Dgm.ColorTransformStyleLabel() { Name = "asst4" };
+            Dgm.ColorTransformStyleLabel colorTransformStyleLabel21 = new Dgm.ColorTransformStyleLabel
+            {
+                Name = "asst4"
+            };
 
-            Dgm.FillColorList fillColorList21 = new Dgm.FillColorList() { Method = Dgm.ColorApplicationMethodValues.Repeat };
-            A.SchemeColor schemeColor105 = new A.SchemeColor() { Val = A.SchemeColorValues.Accent1 };
+            Dgm.FillColorList fillColorList21 = new Dgm.FillColorList
+            {
+                Method = Dgm.ColorApplicationMethodValues.Repeat
+            };
+            A.SchemeColor schemeColor105 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Accent1
+            };
 
             fillColorList21.Append(schemeColor105);
 
-            Dgm.LineColorList lineColorList21 = new Dgm.LineColorList() { Method = Dgm.ColorApplicationMethodValues.Repeat };
-            A.SchemeColor schemeColor106 = new A.SchemeColor() { Val = A.SchemeColorValues.Light1 };
+            Dgm.LineColorList lineColorList21 = new Dgm.LineColorList
+            {
+                Method = Dgm.ColorApplicationMethodValues.Repeat
+            };
+            A.SchemeColor schemeColor106 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Light1
+            };
 
             lineColorList21.Append(schemeColor106);
             Dgm.EffectColorList effectColorList21 = new Dgm.EffectColorList();
@@ -5629,21 +10246,42 @@ namespace OfficeOpenXml.Tests
             colorTransformStyleLabel21.Append(textFillColorList21);
             colorTransformStyleLabel21.Append(textEffectColorList21);
 
-            Dgm.ColorTransformStyleLabel colorTransformStyleLabel22 = new Dgm.ColorTransformStyleLabel() { Name = "parChTrans2D1" };
+            Dgm.ColorTransformStyleLabel colorTransformStyleLabel22 = new Dgm.ColorTransformStyleLabel
+            {
+                Name = "parChTrans2D1"
+            };
 
-            Dgm.FillColorList fillColorList22 = new Dgm.FillColorList() { Method = Dgm.ColorApplicationMethodValues.Repeat };
+            Dgm.FillColorList fillColorList22 = new Dgm.FillColorList
+            {
+                Method = Dgm.ColorApplicationMethodValues.Repeat
+            };
 
-            A.SchemeColor schemeColor107 = new A.SchemeColor() { Val = A.SchemeColorValues.Accent1 };
-            A.Tint tint18 = new A.Tint() { Val = 60000 };
+            A.SchemeColor schemeColor107 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Accent1
+            };
+            A.Tint tint18 = new A.Tint
+            {
+                Val = 60000
+            };
 
             schemeColor107.Append(tint18);
 
             fillColorList22.Append(schemeColor107);
 
-            Dgm.LineColorList lineColorList22 = new Dgm.LineColorList() { Method = Dgm.ColorApplicationMethodValues.Repeat };
+            Dgm.LineColorList lineColorList22 = new Dgm.LineColorList
+            {
+                Method = Dgm.ColorApplicationMethodValues.Repeat
+            };
 
-            A.SchemeColor schemeColor108 = new A.SchemeColor() { Val = A.SchemeColorValues.Accent1 };
-            A.Tint tint19 = new A.Tint() { Val = 60000 };
+            A.SchemeColor schemeColor108 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Accent1
+            };
+            A.Tint tint19 = new A.Tint
+            {
+                Val = 60000
+            };
 
             schemeColor108.Append(tint19);
 
@@ -5651,8 +10289,14 @@ namespace OfficeOpenXml.Tests
             Dgm.EffectColorList effectColorList22 = new Dgm.EffectColorList();
             Dgm.TextLineColorList textLineColorList22 = new Dgm.TextLineColorList();
 
-            Dgm.TextFillColorList textFillColorList22 = new Dgm.TextFillColorList() { Method = Dgm.ColorApplicationMethodValues.Repeat };
-            A.SchemeColor schemeColor109 = new A.SchemeColor() { Val = A.SchemeColorValues.Light1 };
+            Dgm.TextFillColorList textFillColorList22 = new Dgm.TextFillColorList
+            {
+                Method = Dgm.ColorApplicationMethodValues.Repeat
+            };
+            A.SchemeColor schemeColor109 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Light1
+            };
 
             textFillColorList22.Append(schemeColor109);
             Dgm.TextEffectColorList textEffectColorList22 = new Dgm.TextEffectColorList();
@@ -5664,22 +10308,43 @@ namespace OfficeOpenXml.Tests
             colorTransformStyleLabel22.Append(textFillColorList22);
             colorTransformStyleLabel22.Append(textEffectColorList22);
 
-            Dgm.ColorTransformStyleLabel colorTransformStyleLabel23 = new Dgm.ColorTransformStyleLabel() { Name = "parChTrans2D2" };
+            Dgm.ColorTransformStyleLabel colorTransformStyleLabel23 = new Dgm.ColorTransformStyleLabel
+            {
+                Name = "parChTrans2D2"
+            };
 
-            Dgm.FillColorList fillColorList23 = new Dgm.FillColorList() { Method = Dgm.ColorApplicationMethodValues.Repeat };
-            A.SchemeColor schemeColor110 = new A.SchemeColor() { Val = A.SchemeColorValues.Accent1 };
+            Dgm.FillColorList fillColorList23 = new Dgm.FillColorList
+            {
+                Method = Dgm.ColorApplicationMethodValues.Repeat
+            };
+            A.SchemeColor schemeColor110 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Accent1
+            };
 
             fillColorList23.Append(schemeColor110);
 
-            Dgm.LineColorList lineColorList23 = new Dgm.LineColorList() { Method = Dgm.ColorApplicationMethodValues.Repeat };
-            A.SchemeColor schemeColor111 = new A.SchemeColor() { Val = A.SchemeColorValues.Accent1 };
+            Dgm.LineColorList lineColorList23 = new Dgm.LineColorList
+            {
+                Method = Dgm.ColorApplicationMethodValues.Repeat
+            };
+            A.SchemeColor schemeColor111 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Accent1
+            };
 
             lineColorList23.Append(schemeColor111);
             Dgm.EffectColorList effectColorList23 = new Dgm.EffectColorList();
             Dgm.TextLineColorList textLineColorList23 = new Dgm.TextLineColorList();
 
-            Dgm.TextFillColorList textFillColorList23 = new Dgm.TextFillColorList() { Method = Dgm.ColorApplicationMethodValues.Repeat };
-            A.SchemeColor schemeColor112 = new A.SchemeColor() { Val = A.SchemeColorValues.Light1 };
+            Dgm.TextFillColorList textFillColorList23 = new Dgm.TextFillColorList
+            {
+                Method = Dgm.ColorApplicationMethodValues.Repeat
+            };
+            A.SchemeColor schemeColor112 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Light1
+            };
 
             textFillColorList23.Append(schemeColor112);
             Dgm.TextEffectColorList textEffectColorList23 = new Dgm.TextEffectColorList();
@@ -5691,22 +10356,43 @@ namespace OfficeOpenXml.Tests
             colorTransformStyleLabel23.Append(textFillColorList23);
             colorTransformStyleLabel23.Append(textEffectColorList23);
 
-            Dgm.ColorTransformStyleLabel colorTransformStyleLabel24 = new Dgm.ColorTransformStyleLabel() { Name = "parChTrans2D3" };
+            Dgm.ColorTransformStyleLabel colorTransformStyleLabel24 = new Dgm.ColorTransformStyleLabel
+            {
+                Name = "parChTrans2D3"
+            };
 
-            Dgm.FillColorList fillColorList24 = new Dgm.FillColorList() { Method = Dgm.ColorApplicationMethodValues.Repeat };
-            A.SchemeColor schemeColor113 = new A.SchemeColor() { Val = A.SchemeColorValues.Accent1 };
+            Dgm.FillColorList fillColorList24 = new Dgm.FillColorList
+            {
+                Method = Dgm.ColorApplicationMethodValues.Repeat
+            };
+            A.SchemeColor schemeColor113 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Accent1
+            };
 
             fillColorList24.Append(schemeColor113);
 
-            Dgm.LineColorList lineColorList24 = new Dgm.LineColorList() { Method = Dgm.ColorApplicationMethodValues.Repeat };
-            A.SchemeColor schemeColor114 = new A.SchemeColor() { Val = A.SchemeColorValues.Accent1 };
+            Dgm.LineColorList lineColorList24 = new Dgm.LineColorList
+            {
+                Method = Dgm.ColorApplicationMethodValues.Repeat
+            };
+            A.SchemeColor schemeColor114 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Accent1
+            };
 
             lineColorList24.Append(schemeColor114);
             Dgm.EffectColorList effectColorList24 = new Dgm.EffectColorList();
             Dgm.TextLineColorList textLineColorList24 = new Dgm.TextLineColorList();
 
-            Dgm.TextFillColorList textFillColorList24 = new Dgm.TextFillColorList() { Method = Dgm.ColorApplicationMethodValues.Repeat };
-            A.SchemeColor schemeColor115 = new A.SchemeColor() { Val = A.SchemeColorValues.Light1 };
+            Dgm.TextFillColorList textFillColorList24 = new Dgm.TextFillColorList
+            {
+                Method = Dgm.ColorApplicationMethodValues.Repeat
+            };
+            A.SchemeColor schemeColor115 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Light1
+            };
 
             textFillColorList24.Append(schemeColor115);
             Dgm.TextEffectColorList textEffectColorList24 = new Dgm.TextEffectColorList();
@@ -5718,22 +10404,43 @@ namespace OfficeOpenXml.Tests
             colorTransformStyleLabel24.Append(textFillColorList24);
             colorTransformStyleLabel24.Append(textEffectColorList24);
 
-            Dgm.ColorTransformStyleLabel colorTransformStyleLabel25 = new Dgm.ColorTransformStyleLabel() { Name = "parChTrans2D4" };
+            Dgm.ColorTransformStyleLabel colorTransformStyleLabel25 = new Dgm.ColorTransformStyleLabel
+            {
+                Name = "parChTrans2D4"
+            };
 
-            Dgm.FillColorList fillColorList25 = new Dgm.FillColorList() { Method = Dgm.ColorApplicationMethodValues.Repeat };
-            A.SchemeColor schemeColor116 = new A.SchemeColor() { Val = A.SchemeColorValues.Accent1 };
+            Dgm.FillColorList fillColorList25 = new Dgm.FillColorList
+            {
+                Method = Dgm.ColorApplicationMethodValues.Repeat
+            };
+            A.SchemeColor schemeColor116 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Accent1
+            };
 
             fillColorList25.Append(schemeColor116);
 
-            Dgm.LineColorList lineColorList25 = new Dgm.LineColorList() { Method = Dgm.ColorApplicationMethodValues.Repeat };
-            A.SchemeColor schemeColor117 = new A.SchemeColor() { Val = A.SchemeColorValues.Accent1 };
+            Dgm.LineColorList lineColorList25 = new Dgm.LineColorList
+            {
+                Method = Dgm.ColorApplicationMethodValues.Repeat
+            };
+            A.SchemeColor schemeColor117 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Accent1
+            };
 
             lineColorList25.Append(schemeColor117);
             Dgm.EffectColorList effectColorList25 = new Dgm.EffectColorList();
             Dgm.TextLineColorList textLineColorList25 = new Dgm.TextLineColorList();
 
-            Dgm.TextFillColorList textFillColorList25 = new Dgm.TextFillColorList() { Method = Dgm.ColorApplicationMethodValues.Repeat };
-            A.SchemeColor schemeColor118 = new A.SchemeColor() { Val = A.SchemeColorValues.Light1 };
+            Dgm.TextFillColorList textFillColorList25 = new Dgm.TextFillColorList
+            {
+                Method = Dgm.ColorApplicationMethodValues.Repeat
+            };
+            A.SchemeColor schemeColor118 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Light1
+            };
 
             textFillColorList25.Append(schemeColor118);
             Dgm.TextEffectColorList textEffectColorList25 = new Dgm.TextEffectColorList();
@@ -5745,17 +10452,35 @@ namespace OfficeOpenXml.Tests
             colorTransformStyleLabel25.Append(textFillColorList25);
             colorTransformStyleLabel25.Append(textEffectColorList25);
 
-            Dgm.ColorTransformStyleLabel colorTransformStyleLabel26 = new Dgm.ColorTransformStyleLabel() { Name = "parChTrans1D1" };
+            Dgm.ColorTransformStyleLabel colorTransformStyleLabel26 = new Dgm.ColorTransformStyleLabel
+            {
+                Name = "parChTrans1D1"
+            };
 
-            Dgm.FillColorList fillColorList26 = new Dgm.FillColorList() { Method = Dgm.ColorApplicationMethodValues.Repeat };
-            A.SchemeColor schemeColor119 = new A.SchemeColor() { Val = A.SchemeColorValues.Accent1 };
+            Dgm.FillColorList fillColorList26 = new Dgm.FillColorList
+            {
+                Method = Dgm.ColorApplicationMethodValues.Repeat
+            };
+            A.SchemeColor schemeColor119 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Accent1
+            };
 
             fillColorList26.Append(schemeColor119);
 
-            Dgm.LineColorList lineColorList26 = new Dgm.LineColorList() { Method = Dgm.ColorApplicationMethodValues.Repeat };
+            Dgm.LineColorList lineColorList26 = new Dgm.LineColorList
+            {
+                Method = Dgm.ColorApplicationMethodValues.Repeat
+            };
 
-            A.SchemeColor schemeColor120 = new A.SchemeColor() { Val = A.SchemeColorValues.Accent1 };
-            A.Shade shade10 = new A.Shade() { Val = 60000 };
+            A.SchemeColor schemeColor120 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Accent1
+            };
+            A.Shade shade10 = new A.Shade
+            {
+                Val = 60000
+            };
 
             schemeColor120.Append(shade10);
 
@@ -5763,8 +10488,14 @@ namespace OfficeOpenXml.Tests
             Dgm.EffectColorList effectColorList26 = new Dgm.EffectColorList();
             Dgm.TextLineColorList textLineColorList26 = new Dgm.TextLineColorList();
 
-            Dgm.TextFillColorList textFillColorList26 = new Dgm.TextFillColorList() { Method = Dgm.ColorApplicationMethodValues.Repeat };
-            A.SchemeColor schemeColor121 = new A.SchemeColor() { Val = A.SchemeColorValues.Text1 };
+            Dgm.TextFillColorList textFillColorList26 = new Dgm.TextFillColorList
+            {
+                Method = Dgm.ColorApplicationMethodValues.Repeat
+            };
+            A.SchemeColor schemeColor121 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Text1
+            };
 
             textFillColorList26.Append(schemeColor121);
             Dgm.TextEffectColorList textEffectColorList26 = new Dgm.TextEffectColorList();
@@ -5776,17 +10507,35 @@ namespace OfficeOpenXml.Tests
             colorTransformStyleLabel26.Append(textFillColorList26);
             colorTransformStyleLabel26.Append(textEffectColorList26);
 
-            Dgm.ColorTransformStyleLabel colorTransformStyleLabel27 = new Dgm.ColorTransformStyleLabel() { Name = "parChTrans1D2" };
+            Dgm.ColorTransformStyleLabel colorTransformStyleLabel27 = new Dgm.ColorTransformStyleLabel
+            {
+                Name = "parChTrans1D2"
+            };
 
-            Dgm.FillColorList fillColorList27 = new Dgm.FillColorList() { Method = Dgm.ColorApplicationMethodValues.Repeat };
-            A.SchemeColor schemeColor122 = new A.SchemeColor() { Val = A.SchemeColorValues.Accent1 };
+            Dgm.FillColorList fillColorList27 = new Dgm.FillColorList
+            {
+                Method = Dgm.ColorApplicationMethodValues.Repeat
+            };
+            A.SchemeColor schemeColor122 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Accent1
+            };
 
             fillColorList27.Append(schemeColor122);
 
-            Dgm.LineColorList lineColorList27 = new Dgm.LineColorList() { Method = Dgm.ColorApplicationMethodValues.Repeat };
+            Dgm.LineColorList lineColorList27 = new Dgm.LineColorList
+            {
+                Method = Dgm.ColorApplicationMethodValues.Repeat
+            };
 
-            A.SchemeColor schemeColor123 = new A.SchemeColor() { Val = A.SchemeColorValues.Accent1 };
-            A.Shade shade11 = new A.Shade() { Val = 60000 };
+            A.SchemeColor schemeColor123 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Accent1
+            };
+            A.Shade shade11 = new A.Shade
+            {
+                Val = 60000
+            };
 
             schemeColor123.Append(shade11);
 
@@ -5794,8 +10543,14 @@ namespace OfficeOpenXml.Tests
             Dgm.EffectColorList effectColorList27 = new Dgm.EffectColorList();
             Dgm.TextLineColorList textLineColorList27 = new Dgm.TextLineColorList();
 
-            Dgm.TextFillColorList textFillColorList27 = new Dgm.TextFillColorList() { Method = Dgm.ColorApplicationMethodValues.Repeat };
-            A.SchemeColor schemeColor124 = new A.SchemeColor() { Val = A.SchemeColorValues.Text1 };
+            Dgm.TextFillColorList textFillColorList27 = new Dgm.TextFillColorList
+            {
+                Method = Dgm.ColorApplicationMethodValues.Repeat
+            };
+            A.SchemeColor schemeColor124 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Text1
+            };
 
             textFillColorList27.Append(schemeColor124);
             Dgm.TextEffectColorList textEffectColorList27 = new Dgm.TextEffectColorList();
@@ -5807,17 +10562,35 @@ namespace OfficeOpenXml.Tests
             colorTransformStyleLabel27.Append(textFillColorList27);
             colorTransformStyleLabel27.Append(textEffectColorList27);
 
-            Dgm.ColorTransformStyleLabel colorTransformStyleLabel28 = new Dgm.ColorTransformStyleLabel() { Name = "parChTrans1D3" };
+            Dgm.ColorTransformStyleLabel colorTransformStyleLabel28 = new Dgm.ColorTransformStyleLabel
+            {
+                Name = "parChTrans1D3"
+            };
 
-            Dgm.FillColorList fillColorList28 = new Dgm.FillColorList() { Method = Dgm.ColorApplicationMethodValues.Repeat };
-            A.SchemeColor schemeColor125 = new A.SchemeColor() { Val = A.SchemeColorValues.Accent1 };
+            Dgm.FillColorList fillColorList28 = new Dgm.FillColorList
+            {
+                Method = Dgm.ColorApplicationMethodValues.Repeat
+            };
+            A.SchemeColor schemeColor125 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Accent1
+            };
 
             fillColorList28.Append(schemeColor125);
 
-            Dgm.LineColorList lineColorList28 = new Dgm.LineColorList() { Method = Dgm.ColorApplicationMethodValues.Repeat };
+            Dgm.LineColorList lineColorList28 = new Dgm.LineColorList
+            {
+                Method = Dgm.ColorApplicationMethodValues.Repeat
+            };
 
-            A.SchemeColor schemeColor126 = new A.SchemeColor() { Val = A.SchemeColorValues.Accent1 };
-            A.Shade shade12 = new A.Shade() { Val = 80000 };
+            A.SchemeColor schemeColor126 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Accent1
+            };
+            A.Shade shade12 = new A.Shade
+            {
+                Val = 80000
+            };
 
             schemeColor126.Append(shade12);
 
@@ -5825,8 +10598,14 @@ namespace OfficeOpenXml.Tests
             Dgm.EffectColorList effectColorList28 = new Dgm.EffectColorList();
             Dgm.TextLineColorList textLineColorList28 = new Dgm.TextLineColorList();
 
-            Dgm.TextFillColorList textFillColorList28 = new Dgm.TextFillColorList() { Method = Dgm.ColorApplicationMethodValues.Repeat };
-            A.SchemeColor schemeColor127 = new A.SchemeColor() { Val = A.SchemeColorValues.Text1 };
+            Dgm.TextFillColorList textFillColorList28 = new Dgm.TextFillColorList
+            {
+                Method = Dgm.ColorApplicationMethodValues.Repeat
+            };
+            A.SchemeColor schemeColor127 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Text1
+            };
 
             textFillColorList28.Append(schemeColor127);
             Dgm.TextEffectColorList textEffectColorList28 = new Dgm.TextEffectColorList();
@@ -5838,17 +10617,35 @@ namespace OfficeOpenXml.Tests
             colorTransformStyleLabel28.Append(textFillColorList28);
             colorTransformStyleLabel28.Append(textEffectColorList28);
 
-            Dgm.ColorTransformStyleLabel colorTransformStyleLabel29 = new Dgm.ColorTransformStyleLabel() { Name = "parChTrans1D4" };
+            Dgm.ColorTransformStyleLabel colorTransformStyleLabel29 = new Dgm.ColorTransformStyleLabel
+            {
+                Name = "parChTrans1D4"
+            };
 
-            Dgm.FillColorList fillColorList29 = new Dgm.FillColorList() { Method = Dgm.ColorApplicationMethodValues.Repeat };
-            A.SchemeColor schemeColor128 = new A.SchemeColor() { Val = A.SchemeColorValues.Accent1 };
+            Dgm.FillColorList fillColorList29 = new Dgm.FillColorList
+            {
+                Method = Dgm.ColorApplicationMethodValues.Repeat
+            };
+            A.SchemeColor schemeColor128 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Accent1
+            };
 
             fillColorList29.Append(schemeColor128);
 
-            Dgm.LineColorList lineColorList29 = new Dgm.LineColorList() { Method = Dgm.ColorApplicationMethodValues.Repeat };
+            Dgm.LineColorList lineColorList29 = new Dgm.LineColorList
+            {
+                Method = Dgm.ColorApplicationMethodValues.Repeat
+            };
 
-            A.SchemeColor schemeColor129 = new A.SchemeColor() { Val = A.SchemeColorValues.Accent1 };
-            A.Shade shade13 = new A.Shade() { Val = 80000 };
+            A.SchemeColor schemeColor129 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Accent1
+            };
+            A.Shade shade13 = new A.Shade
+            {
+                Val = 80000
+            };
 
             schemeColor129.Append(shade13);
 
@@ -5856,8 +10653,14 @@ namespace OfficeOpenXml.Tests
             Dgm.EffectColorList effectColorList29 = new Dgm.EffectColorList();
             Dgm.TextLineColorList textLineColorList29 = new Dgm.TextLineColorList();
 
-            Dgm.TextFillColorList textFillColorList29 = new Dgm.TextFillColorList() { Method = Dgm.ColorApplicationMethodValues.Repeat };
-            A.SchemeColor schemeColor130 = new A.SchemeColor() { Val = A.SchemeColorValues.Text1 };
+            Dgm.TextFillColorList textFillColorList29 = new Dgm.TextFillColorList
+            {
+                Method = Dgm.ColorApplicationMethodValues.Repeat
+            };
+            A.SchemeColor schemeColor130 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Text1
+            };
 
             textFillColorList29.Append(schemeColor130);
             Dgm.TextEffectColorList textEffectColorList29 = new Dgm.TextEffectColorList();
@@ -5869,26 +10672,50 @@ namespace OfficeOpenXml.Tests
             colorTransformStyleLabel29.Append(textFillColorList29);
             colorTransformStyleLabel29.Append(textEffectColorList29);
 
-            Dgm.ColorTransformStyleLabel colorTransformStyleLabel30 = new Dgm.ColorTransformStyleLabel() { Name = "fgAcc1" };
+            Dgm.ColorTransformStyleLabel colorTransformStyleLabel30 = new Dgm.ColorTransformStyleLabel
+            {
+                Name = "fgAcc1"
+            };
 
-            Dgm.FillColorList fillColorList30 = new Dgm.FillColorList() { Method = Dgm.ColorApplicationMethodValues.Repeat };
+            Dgm.FillColorList fillColorList30 = new Dgm.FillColorList
+            {
+                Method = Dgm.ColorApplicationMethodValues.Repeat
+            };
 
-            A.SchemeColor schemeColor131 = new A.SchemeColor() { Val = A.SchemeColorValues.Light1 };
-            A.Alpha alpha5 = new A.Alpha() { Val = 90000 };
+            A.SchemeColor schemeColor131 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Light1
+            };
+            A.Alpha alpha5 = new A.Alpha
+            {
+                Val = 90000
+            };
 
             schemeColor131.Append(alpha5);
 
             fillColorList30.Append(schemeColor131);
 
-            Dgm.LineColorList lineColorList30 = new Dgm.LineColorList() { Method = Dgm.ColorApplicationMethodValues.Repeat };
-            A.SchemeColor schemeColor132 = new A.SchemeColor() { Val = A.SchemeColorValues.Accent1 };
+            Dgm.LineColorList lineColorList30 = new Dgm.LineColorList
+            {
+                Method = Dgm.ColorApplicationMethodValues.Repeat
+            };
+            A.SchemeColor schemeColor132 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Accent1
+            };
 
             lineColorList30.Append(schemeColor132);
             Dgm.EffectColorList effectColorList30 = new Dgm.EffectColorList();
             Dgm.TextLineColorList textLineColorList30 = new Dgm.TextLineColorList();
 
-            Dgm.TextFillColorList textFillColorList30 = new Dgm.TextFillColorList() { Method = Dgm.ColorApplicationMethodValues.Repeat };
-            A.SchemeColor schemeColor133 = new A.SchemeColor() { Val = A.SchemeColorValues.Dark1 };
+            Dgm.TextFillColorList textFillColorList30 = new Dgm.TextFillColorList
+            {
+                Method = Dgm.ColorApplicationMethodValues.Repeat
+            };
+            A.SchemeColor schemeColor133 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Dark1
+            };
 
             textFillColorList30.Append(schemeColor133);
             Dgm.TextEffectColorList textEffectColorList30 = new Dgm.TextEffectColorList();
@@ -5900,26 +10727,50 @@ namespace OfficeOpenXml.Tests
             colorTransformStyleLabel30.Append(textFillColorList30);
             colorTransformStyleLabel30.Append(textEffectColorList30);
 
-            Dgm.ColorTransformStyleLabel colorTransformStyleLabel31 = new Dgm.ColorTransformStyleLabel() { Name = "conFgAcc1" };
+            Dgm.ColorTransformStyleLabel colorTransformStyleLabel31 = new Dgm.ColorTransformStyleLabel
+            {
+                Name = "conFgAcc1"
+            };
 
-            Dgm.FillColorList fillColorList31 = new Dgm.FillColorList() { Method = Dgm.ColorApplicationMethodValues.Repeat };
+            Dgm.FillColorList fillColorList31 = new Dgm.FillColorList
+            {
+                Method = Dgm.ColorApplicationMethodValues.Repeat
+            };
 
-            A.SchemeColor schemeColor134 = new A.SchemeColor() { Val = A.SchemeColorValues.Light1 };
-            A.Alpha alpha6 = new A.Alpha() { Val = 90000 };
+            A.SchemeColor schemeColor134 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Light1
+            };
+            A.Alpha alpha6 = new A.Alpha
+            {
+                Val = 90000
+            };
 
             schemeColor134.Append(alpha6);
 
             fillColorList31.Append(schemeColor134);
 
-            Dgm.LineColorList lineColorList31 = new Dgm.LineColorList() { Method = Dgm.ColorApplicationMethodValues.Repeat };
-            A.SchemeColor schemeColor135 = new A.SchemeColor() { Val = A.SchemeColorValues.Accent1 };
+            Dgm.LineColorList lineColorList31 = new Dgm.LineColorList
+            {
+                Method = Dgm.ColorApplicationMethodValues.Repeat
+            };
+            A.SchemeColor schemeColor135 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Accent1
+            };
 
             lineColorList31.Append(schemeColor135);
             Dgm.EffectColorList effectColorList31 = new Dgm.EffectColorList();
             Dgm.TextLineColorList textLineColorList31 = new Dgm.TextLineColorList();
 
-            Dgm.TextFillColorList textFillColorList31 = new Dgm.TextFillColorList() { Method = Dgm.ColorApplicationMethodValues.Repeat };
-            A.SchemeColor schemeColor136 = new A.SchemeColor() { Val = A.SchemeColorValues.Dark1 };
+            Dgm.TextFillColorList textFillColorList31 = new Dgm.TextFillColorList
+            {
+                Method = Dgm.ColorApplicationMethodValues.Repeat
+            };
+            A.SchemeColor schemeColor136 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Dark1
+            };
 
             textFillColorList31.Append(schemeColor136);
             Dgm.TextEffectColorList textEffectColorList31 = new Dgm.TextEffectColorList();
@@ -5931,26 +10782,50 @@ namespace OfficeOpenXml.Tests
             colorTransformStyleLabel31.Append(textFillColorList31);
             colorTransformStyleLabel31.Append(textEffectColorList31);
 
-            Dgm.ColorTransformStyleLabel colorTransformStyleLabel32 = new Dgm.ColorTransformStyleLabel() { Name = "alignAcc1" };
+            Dgm.ColorTransformStyleLabel colorTransformStyleLabel32 = new Dgm.ColorTransformStyleLabel
+            {
+                Name = "alignAcc1"
+            };
 
-            Dgm.FillColorList fillColorList32 = new Dgm.FillColorList() { Method = Dgm.ColorApplicationMethodValues.Repeat };
+            Dgm.FillColorList fillColorList32 = new Dgm.FillColorList
+            {
+                Method = Dgm.ColorApplicationMethodValues.Repeat
+            };
 
-            A.SchemeColor schemeColor137 = new A.SchemeColor() { Val = A.SchemeColorValues.Light1 };
-            A.Alpha alpha7 = new A.Alpha() { Val = 90000 };
+            A.SchemeColor schemeColor137 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Light1
+            };
+            A.Alpha alpha7 = new A.Alpha
+            {
+                Val = 90000
+            };
 
             schemeColor137.Append(alpha7);
 
             fillColorList32.Append(schemeColor137);
 
-            Dgm.LineColorList lineColorList32 = new Dgm.LineColorList() { Method = Dgm.ColorApplicationMethodValues.Repeat };
-            A.SchemeColor schemeColor138 = new A.SchemeColor() { Val = A.SchemeColorValues.Accent1 };
+            Dgm.LineColorList lineColorList32 = new Dgm.LineColorList
+            {
+                Method = Dgm.ColorApplicationMethodValues.Repeat
+            };
+            A.SchemeColor schemeColor138 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Accent1
+            };
 
             lineColorList32.Append(schemeColor138);
             Dgm.EffectColorList effectColorList32 = new Dgm.EffectColorList();
             Dgm.TextLineColorList textLineColorList32 = new Dgm.TextLineColorList();
 
-            Dgm.TextFillColorList textFillColorList32 = new Dgm.TextFillColorList() { Method = Dgm.ColorApplicationMethodValues.Repeat };
-            A.SchemeColor schemeColor139 = new A.SchemeColor() { Val = A.SchemeColorValues.Dark1 };
+            Dgm.TextFillColorList textFillColorList32 = new Dgm.TextFillColorList
+            {
+                Method = Dgm.ColorApplicationMethodValues.Repeat
+            };
+            A.SchemeColor schemeColor139 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Dark1
+            };
 
             textFillColorList32.Append(schemeColor139);
             Dgm.TextEffectColorList textEffectColorList32 = new Dgm.TextEffectColorList();
@@ -5962,26 +10837,50 @@ namespace OfficeOpenXml.Tests
             colorTransformStyleLabel32.Append(textFillColorList32);
             colorTransformStyleLabel32.Append(textEffectColorList32);
 
-            Dgm.ColorTransformStyleLabel colorTransformStyleLabel33 = new Dgm.ColorTransformStyleLabel() { Name = "trAlignAcc1" };
+            Dgm.ColorTransformStyleLabel colorTransformStyleLabel33 = new Dgm.ColorTransformStyleLabel
+            {
+                Name = "trAlignAcc1"
+            };
 
-            Dgm.FillColorList fillColorList33 = new Dgm.FillColorList() { Method = Dgm.ColorApplicationMethodValues.Repeat };
+            Dgm.FillColorList fillColorList33 = new Dgm.FillColorList
+            {
+                Method = Dgm.ColorApplicationMethodValues.Repeat
+            };
 
-            A.SchemeColor schemeColor140 = new A.SchemeColor() { Val = A.SchemeColorValues.Light1 };
-            A.Alpha alpha8 = new A.Alpha() { Val = 40000 };
+            A.SchemeColor schemeColor140 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Light1
+            };
+            A.Alpha alpha8 = new A.Alpha
+            {
+                Val = 40000
+            };
 
             schemeColor140.Append(alpha8);
 
             fillColorList33.Append(schemeColor140);
 
-            Dgm.LineColorList lineColorList33 = new Dgm.LineColorList() { Method = Dgm.ColorApplicationMethodValues.Repeat };
-            A.SchemeColor schemeColor141 = new A.SchemeColor() { Val = A.SchemeColorValues.Accent1 };
+            Dgm.LineColorList lineColorList33 = new Dgm.LineColorList
+            {
+                Method = Dgm.ColorApplicationMethodValues.Repeat
+            };
+            A.SchemeColor schemeColor141 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Accent1
+            };
 
             lineColorList33.Append(schemeColor141);
             Dgm.EffectColorList effectColorList33 = new Dgm.EffectColorList();
             Dgm.TextLineColorList textLineColorList33 = new Dgm.TextLineColorList();
 
-            Dgm.TextFillColorList textFillColorList33 = new Dgm.TextFillColorList() { Method = Dgm.ColorApplicationMethodValues.Repeat };
-            A.SchemeColor schemeColor142 = new A.SchemeColor() { Val = A.SchemeColorValues.Dark1 };
+            Dgm.TextFillColorList textFillColorList33 = new Dgm.TextFillColorList
+            {
+                Method = Dgm.ColorApplicationMethodValues.Repeat
+            };
+            A.SchemeColor schemeColor142 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Dark1
+            };
 
             textFillColorList33.Append(schemeColor142);
             Dgm.TextEffectColorList textEffectColorList33 = new Dgm.TextEffectColorList();
@@ -5993,26 +10892,50 @@ namespace OfficeOpenXml.Tests
             colorTransformStyleLabel33.Append(textFillColorList33);
             colorTransformStyleLabel33.Append(textEffectColorList33);
 
-            Dgm.ColorTransformStyleLabel colorTransformStyleLabel34 = new Dgm.ColorTransformStyleLabel() { Name = "bgAcc1" };
+            Dgm.ColorTransformStyleLabel colorTransformStyleLabel34 = new Dgm.ColorTransformStyleLabel
+            {
+                Name = "bgAcc1"
+            };
 
-            Dgm.FillColorList fillColorList34 = new Dgm.FillColorList() { Method = Dgm.ColorApplicationMethodValues.Repeat };
+            Dgm.FillColorList fillColorList34 = new Dgm.FillColorList
+            {
+                Method = Dgm.ColorApplicationMethodValues.Repeat
+            };
 
-            A.SchemeColor schemeColor143 = new A.SchemeColor() { Val = A.SchemeColorValues.Light1 };
-            A.Alpha alpha9 = new A.Alpha() { Val = 90000 };
+            A.SchemeColor schemeColor143 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Light1
+            };
+            A.Alpha alpha9 = new A.Alpha
+            {
+                Val = 90000
+            };
 
             schemeColor143.Append(alpha9);
 
             fillColorList34.Append(schemeColor143);
 
-            Dgm.LineColorList lineColorList34 = new Dgm.LineColorList() { Method = Dgm.ColorApplicationMethodValues.Repeat };
-            A.SchemeColor schemeColor144 = new A.SchemeColor() { Val = A.SchemeColorValues.Accent1 };
+            Dgm.LineColorList lineColorList34 = new Dgm.LineColorList
+            {
+                Method = Dgm.ColorApplicationMethodValues.Repeat
+            };
+            A.SchemeColor schemeColor144 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Accent1
+            };
 
             lineColorList34.Append(schemeColor144);
             Dgm.EffectColorList effectColorList34 = new Dgm.EffectColorList();
             Dgm.TextLineColorList textLineColorList34 = new Dgm.TextLineColorList();
 
-            Dgm.TextFillColorList textFillColorList34 = new Dgm.TextFillColorList() { Method = Dgm.ColorApplicationMethodValues.Repeat };
-            A.SchemeColor schemeColor145 = new A.SchemeColor() { Val = A.SchemeColorValues.Dark1 };
+            Dgm.TextFillColorList textFillColorList34 = new Dgm.TextFillColorList
+            {
+                Method = Dgm.ColorApplicationMethodValues.Repeat
+            };
+            A.SchemeColor schemeColor145 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Dark1
+            };
 
             textFillColorList34.Append(schemeColor145);
             Dgm.TextEffectColorList textEffectColorList34 = new Dgm.TextEffectColorList();
@@ -6024,22 +10947,43 @@ namespace OfficeOpenXml.Tests
             colorTransformStyleLabel34.Append(textFillColorList34);
             colorTransformStyleLabel34.Append(textEffectColorList34);
 
-            Dgm.ColorTransformStyleLabel colorTransformStyleLabel35 = new Dgm.ColorTransformStyleLabel() { Name = "solidFgAcc1" };
+            Dgm.ColorTransformStyleLabel colorTransformStyleLabel35 = new Dgm.ColorTransformStyleLabel
+            {
+                Name = "solidFgAcc1"
+            };
 
-            Dgm.FillColorList fillColorList35 = new Dgm.FillColorList() { Method = Dgm.ColorApplicationMethodValues.Repeat };
-            A.SchemeColor schemeColor146 = new A.SchemeColor() { Val = A.SchemeColorValues.Light1 };
+            Dgm.FillColorList fillColorList35 = new Dgm.FillColorList
+            {
+                Method = Dgm.ColorApplicationMethodValues.Repeat
+            };
+            A.SchemeColor schemeColor146 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Light1
+            };
 
             fillColorList35.Append(schemeColor146);
 
-            Dgm.LineColorList lineColorList35 = new Dgm.LineColorList() { Method = Dgm.ColorApplicationMethodValues.Repeat };
-            A.SchemeColor schemeColor147 = new A.SchemeColor() { Val = A.SchemeColorValues.Accent1 };
+            Dgm.LineColorList lineColorList35 = new Dgm.LineColorList
+            {
+                Method = Dgm.ColorApplicationMethodValues.Repeat
+            };
+            A.SchemeColor schemeColor147 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Accent1
+            };
 
             lineColorList35.Append(schemeColor147);
             Dgm.EffectColorList effectColorList35 = new Dgm.EffectColorList();
             Dgm.TextLineColorList textLineColorList35 = new Dgm.TextLineColorList();
 
-            Dgm.TextFillColorList textFillColorList35 = new Dgm.TextFillColorList() { Method = Dgm.ColorApplicationMethodValues.Repeat };
-            A.SchemeColor schemeColor148 = new A.SchemeColor() { Val = A.SchemeColorValues.Dark1 };
+            Dgm.TextFillColorList textFillColorList35 = new Dgm.TextFillColorList
+            {
+                Method = Dgm.ColorApplicationMethodValues.Repeat
+            };
+            A.SchemeColor schemeColor148 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Dark1
+            };
 
             textFillColorList35.Append(schemeColor148);
             Dgm.TextEffectColorList textEffectColorList35 = new Dgm.TextEffectColorList();
@@ -6051,22 +10995,43 @@ namespace OfficeOpenXml.Tests
             colorTransformStyleLabel35.Append(textFillColorList35);
             colorTransformStyleLabel35.Append(textEffectColorList35);
 
-            Dgm.ColorTransformStyleLabel colorTransformStyleLabel36 = new Dgm.ColorTransformStyleLabel() { Name = "solidAlignAcc1" };
+            Dgm.ColorTransformStyleLabel colorTransformStyleLabel36 = new Dgm.ColorTransformStyleLabel
+            {
+                Name = "solidAlignAcc1"
+            };
 
-            Dgm.FillColorList fillColorList36 = new Dgm.FillColorList() { Method = Dgm.ColorApplicationMethodValues.Repeat };
-            A.SchemeColor schemeColor149 = new A.SchemeColor() { Val = A.SchemeColorValues.Light1 };
+            Dgm.FillColorList fillColorList36 = new Dgm.FillColorList
+            {
+                Method = Dgm.ColorApplicationMethodValues.Repeat
+            };
+            A.SchemeColor schemeColor149 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Light1
+            };
 
             fillColorList36.Append(schemeColor149);
 
-            Dgm.LineColorList lineColorList36 = new Dgm.LineColorList() { Method = Dgm.ColorApplicationMethodValues.Repeat };
-            A.SchemeColor schemeColor150 = new A.SchemeColor() { Val = A.SchemeColorValues.Accent1 };
+            Dgm.LineColorList lineColorList36 = new Dgm.LineColorList
+            {
+                Method = Dgm.ColorApplicationMethodValues.Repeat
+            };
+            A.SchemeColor schemeColor150 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Accent1
+            };
 
             lineColorList36.Append(schemeColor150);
             Dgm.EffectColorList effectColorList36 = new Dgm.EffectColorList();
             Dgm.TextLineColorList textLineColorList36 = new Dgm.TextLineColorList();
 
-            Dgm.TextFillColorList textFillColorList36 = new Dgm.TextFillColorList() { Method = Dgm.ColorApplicationMethodValues.Repeat };
-            A.SchemeColor schemeColor151 = new A.SchemeColor() { Val = A.SchemeColorValues.Dark1 };
+            Dgm.TextFillColorList textFillColorList36 = new Dgm.TextFillColorList
+            {
+                Method = Dgm.ColorApplicationMethodValues.Repeat
+            };
+            A.SchemeColor schemeColor151 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Dark1
+            };
 
             textFillColorList36.Append(schemeColor151);
             Dgm.TextEffectColorList textEffectColorList36 = new Dgm.TextEffectColorList();
@@ -6078,22 +11043,43 @@ namespace OfficeOpenXml.Tests
             colorTransformStyleLabel36.Append(textFillColorList36);
             colorTransformStyleLabel36.Append(textEffectColorList36);
 
-            Dgm.ColorTransformStyleLabel colorTransformStyleLabel37 = new Dgm.ColorTransformStyleLabel() { Name = "solidBgAcc1" };
+            Dgm.ColorTransformStyleLabel colorTransformStyleLabel37 = new Dgm.ColorTransformStyleLabel
+            {
+                Name = "solidBgAcc1"
+            };
 
-            Dgm.FillColorList fillColorList37 = new Dgm.FillColorList() { Method = Dgm.ColorApplicationMethodValues.Repeat };
-            A.SchemeColor schemeColor152 = new A.SchemeColor() { Val = A.SchemeColorValues.Light1 };
+            Dgm.FillColorList fillColorList37 = new Dgm.FillColorList
+            {
+                Method = Dgm.ColorApplicationMethodValues.Repeat
+            };
+            A.SchemeColor schemeColor152 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Light1
+            };
 
             fillColorList37.Append(schemeColor152);
 
-            Dgm.LineColorList lineColorList37 = new Dgm.LineColorList() { Method = Dgm.ColorApplicationMethodValues.Repeat };
-            A.SchemeColor schemeColor153 = new A.SchemeColor() { Val = A.SchemeColorValues.Accent1 };
+            Dgm.LineColorList lineColorList37 = new Dgm.LineColorList
+            {
+                Method = Dgm.ColorApplicationMethodValues.Repeat
+            };
+            A.SchemeColor schemeColor153 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Accent1
+            };
 
             lineColorList37.Append(schemeColor153);
             Dgm.EffectColorList effectColorList37 = new Dgm.EffectColorList();
             Dgm.TextLineColorList textLineColorList37 = new Dgm.TextLineColorList();
 
-            Dgm.TextFillColorList textFillColorList37 = new Dgm.TextFillColorList() { Method = Dgm.ColorApplicationMethodValues.Repeat };
-            A.SchemeColor schemeColor154 = new A.SchemeColor() { Val = A.SchemeColorValues.Dark1 };
+            Dgm.TextFillColorList textFillColorList37 = new Dgm.TextFillColorList
+            {
+                Method = Dgm.ColorApplicationMethodValues.Repeat
+            };
+            A.SchemeColor schemeColor154 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Dark1
+            };
 
             textFillColorList37.Append(schemeColor154);
             Dgm.TextEffectColorList textEffectColorList37 = new Dgm.TextEffectColorList();
@@ -6105,24 +11091,51 @@ namespace OfficeOpenXml.Tests
             colorTransformStyleLabel37.Append(textFillColorList37);
             colorTransformStyleLabel37.Append(textEffectColorList37);
 
-            Dgm.ColorTransformStyleLabel colorTransformStyleLabel38 = new Dgm.ColorTransformStyleLabel() { Name = "fgAccFollowNode1" };
+            Dgm.ColorTransformStyleLabel colorTransformStyleLabel38 = new Dgm.ColorTransformStyleLabel
+            {
+                Name = "fgAccFollowNode1"
+            };
 
-            Dgm.FillColorList fillColorList38 = new Dgm.FillColorList() { Method = Dgm.ColorApplicationMethodValues.Repeat };
+            Dgm.FillColorList fillColorList38 = new Dgm.FillColorList
+            {
+                Method = Dgm.ColorApplicationMethodValues.Repeat
+            };
 
-            A.SchemeColor schemeColor155 = new A.SchemeColor() { Val = A.SchemeColorValues.Accent1 };
-            A.Alpha alpha10 = new A.Alpha() { Val = 90000 };
-            A.Tint tint20 = new A.Tint() { Val = 40000 };
+            A.SchemeColor schemeColor155 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Accent1
+            };
+            A.Alpha alpha10 = new A.Alpha
+            {
+                Val = 90000
+            };
+            A.Tint tint20 = new A.Tint
+            {
+                Val = 40000
+            };
 
             schemeColor155.Append(alpha10);
             schemeColor155.Append(tint20);
 
             fillColorList38.Append(schemeColor155);
 
-            Dgm.LineColorList lineColorList38 = new Dgm.LineColorList() { Method = Dgm.ColorApplicationMethodValues.Repeat };
+            Dgm.LineColorList lineColorList38 = new Dgm.LineColorList
+            {
+                Method = Dgm.ColorApplicationMethodValues.Repeat
+            };
 
-            A.SchemeColor schemeColor156 = new A.SchemeColor() { Val = A.SchemeColorValues.Accent1 };
-            A.Alpha alpha11 = new A.Alpha() { Val = 90000 };
-            A.Tint tint21 = new A.Tint() { Val = 40000 };
+            A.SchemeColor schemeColor156 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Accent1
+            };
+            A.Alpha alpha11 = new A.Alpha
+            {
+                Val = 90000
+            };
+            A.Tint tint21 = new A.Tint
+            {
+                Val = 40000
+            };
 
             schemeColor156.Append(alpha11);
             schemeColor156.Append(tint21);
@@ -6131,8 +11144,14 @@ namespace OfficeOpenXml.Tests
             Dgm.EffectColorList effectColorList38 = new Dgm.EffectColorList();
             Dgm.TextLineColorList textLineColorList38 = new Dgm.TextLineColorList();
 
-            Dgm.TextFillColorList textFillColorList38 = new Dgm.TextFillColorList() { Method = Dgm.ColorApplicationMethodValues.Repeat };
-            A.SchemeColor schemeColor157 = new A.SchemeColor() { Val = A.SchemeColorValues.Dark1 };
+            Dgm.TextFillColorList textFillColorList38 = new Dgm.TextFillColorList
+            {
+                Method = Dgm.ColorApplicationMethodValues.Repeat
+            };
+            A.SchemeColor schemeColor157 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Dark1
+            };
 
             textFillColorList38.Append(schemeColor157);
             Dgm.TextEffectColorList textEffectColorList38 = new Dgm.TextEffectColorList();
@@ -6144,24 +11163,51 @@ namespace OfficeOpenXml.Tests
             colorTransformStyleLabel38.Append(textFillColorList38);
             colorTransformStyleLabel38.Append(textEffectColorList38);
 
-            Dgm.ColorTransformStyleLabel colorTransformStyleLabel39 = new Dgm.ColorTransformStyleLabel() { Name = "alignAccFollowNode1" };
+            Dgm.ColorTransformStyleLabel colorTransformStyleLabel39 = new Dgm.ColorTransformStyleLabel
+            {
+                Name = "alignAccFollowNode1"
+            };
 
-            Dgm.FillColorList fillColorList39 = new Dgm.FillColorList() { Method = Dgm.ColorApplicationMethodValues.Repeat };
+            Dgm.FillColorList fillColorList39 = new Dgm.FillColorList
+            {
+                Method = Dgm.ColorApplicationMethodValues.Repeat
+            };
 
-            A.SchemeColor schemeColor158 = new A.SchemeColor() { Val = A.SchemeColorValues.Accent1 };
-            A.Alpha alpha12 = new A.Alpha() { Val = 90000 };
-            A.Tint tint22 = new A.Tint() { Val = 40000 };
+            A.SchemeColor schemeColor158 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Accent1
+            };
+            A.Alpha alpha12 = new A.Alpha
+            {
+                Val = 90000
+            };
+            A.Tint tint22 = new A.Tint
+            {
+                Val = 40000
+            };
 
             schemeColor158.Append(alpha12);
             schemeColor158.Append(tint22);
 
             fillColorList39.Append(schemeColor158);
 
-            Dgm.LineColorList lineColorList39 = new Dgm.LineColorList() { Method = Dgm.ColorApplicationMethodValues.Repeat };
+            Dgm.LineColorList lineColorList39 = new Dgm.LineColorList
+            {
+                Method = Dgm.ColorApplicationMethodValues.Repeat
+            };
 
-            A.SchemeColor schemeColor159 = new A.SchemeColor() { Val = A.SchemeColorValues.Accent1 };
-            A.Alpha alpha13 = new A.Alpha() { Val = 90000 };
-            A.Tint tint23 = new A.Tint() { Val = 40000 };
+            A.SchemeColor schemeColor159 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Accent1
+            };
+            A.Alpha alpha13 = new A.Alpha
+            {
+                Val = 90000
+            };
+            A.Tint tint23 = new A.Tint
+            {
+                Val = 40000
+            };
 
             schemeColor159.Append(alpha13);
             schemeColor159.Append(tint23);
@@ -6170,8 +11216,14 @@ namespace OfficeOpenXml.Tests
             Dgm.EffectColorList effectColorList39 = new Dgm.EffectColorList();
             Dgm.TextLineColorList textLineColorList39 = new Dgm.TextLineColorList();
 
-            Dgm.TextFillColorList textFillColorList39 = new Dgm.TextFillColorList() { Method = Dgm.ColorApplicationMethodValues.Repeat };
-            A.SchemeColor schemeColor160 = new A.SchemeColor() { Val = A.SchemeColorValues.Dark1 };
+            Dgm.TextFillColorList textFillColorList39 = new Dgm.TextFillColorList
+            {
+                Method = Dgm.ColorApplicationMethodValues.Repeat
+            };
+            A.SchemeColor schemeColor160 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Dark1
+            };
 
             textFillColorList39.Append(schemeColor160);
             Dgm.TextEffectColorList textEffectColorList39 = new Dgm.TextEffectColorList();
@@ -6183,24 +11235,51 @@ namespace OfficeOpenXml.Tests
             colorTransformStyleLabel39.Append(textFillColorList39);
             colorTransformStyleLabel39.Append(textEffectColorList39);
 
-            Dgm.ColorTransformStyleLabel colorTransformStyleLabel40 = new Dgm.ColorTransformStyleLabel() { Name = "bgAccFollowNode1" };
+            Dgm.ColorTransformStyleLabel colorTransformStyleLabel40 = new Dgm.ColorTransformStyleLabel
+            {
+                Name = "bgAccFollowNode1"
+            };
 
-            Dgm.FillColorList fillColorList40 = new Dgm.FillColorList() { Method = Dgm.ColorApplicationMethodValues.Repeat };
+            Dgm.FillColorList fillColorList40 = new Dgm.FillColorList
+            {
+                Method = Dgm.ColorApplicationMethodValues.Repeat
+            };
 
-            A.SchemeColor schemeColor161 = new A.SchemeColor() { Val = A.SchemeColorValues.Accent1 };
-            A.Alpha alpha14 = new A.Alpha() { Val = 90000 };
-            A.Tint tint24 = new A.Tint() { Val = 40000 };
+            A.SchemeColor schemeColor161 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Accent1
+            };
+            A.Alpha alpha14 = new A.Alpha
+            {
+                Val = 90000
+            };
+            A.Tint tint24 = new A.Tint
+            {
+                Val = 40000
+            };
 
             schemeColor161.Append(alpha14);
             schemeColor161.Append(tint24);
 
             fillColorList40.Append(schemeColor161);
 
-            Dgm.LineColorList lineColorList40 = new Dgm.LineColorList() { Method = Dgm.ColorApplicationMethodValues.Repeat };
+            Dgm.LineColorList lineColorList40 = new Dgm.LineColorList
+            {
+                Method = Dgm.ColorApplicationMethodValues.Repeat
+            };
 
-            A.SchemeColor schemeColor162 = new A.SchemeColor() { Val = A.SchemeColorValues.Accent1 };
-            A.Alpha alpha15 = new A.Alpha() { Val = 90000 };
-            A.Tint tint25 = new A.Tint() { Val = 40000 };
+            A.SchemeColor schemeColor162 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Accent1
+            };
+            A.Alpha alpha15 = new A.Alpha
+            {
+                Val = 90000
+            };
+            A.Tint tint25 = new A.Tint
+            {
+                Val = 40000
+            };
 
             schemeColor162.Append(alpha15);
             schemeColor162.Append(tint25);
@@ -6209,8 +11288,14 @@ namespace OfficeOpenXml.Tests
             Dgm.EffectColorList effectColorList40 = new Dgm.EffectColorList();
             Dgm.TextLineColorList textLineColorList40 = new Dgm.TextLineColorList();
 
-            Dgm.TextFillColorList textFillColorList40 = new Dgm.TextFillColorList() { Method = Dgm.ColorApplicationMethodValues.Repeat };
-            A.SchemeColor schemeColor163 = new A.SchemeColor() { Val = A.SchemeColorValues.Dark1 };
+            Dgm.TextFillColorList textFillColorList40 = new Dgm.TextFillColorList
+            {
+                Method = Dgm.ColorApplicationMethodValues.Repeat
+            };
+            A.SchemeColor schemeColor163 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Dark1
+            };
 
             textFillColorList40.Append(schemeColor163);
             Dgm.TextEffectColorList textEffectColorList40 = new Dgm.TextEffectColorList();
@@ -6222,26 +11307,50 @@ namespace OfficeOpenXml.Tests
             colorTransformStyleLabel40.Append(textFillColorList40);
             colorTransformStyleLabel40.Append(textEffectColorList40);
 
-            Dgm.ColorTransformStyleLabel colorTransformStyleLabel41 = new Dgm.ColorTransformStyleLabel() { Name = "fgAcc0" };
+            Dgm.ColorTransformStyleLabel colorTransformStyleLabel41 = new Dgm.ColorTransformStyleLabel
+            {
+                Name = "fgAcc0"
+            };
 
-            Dgm.FillColorList fillColorList41 = new Dgm.FillColorList() { Method = Dgm.ColorApplicationMethodValues.Repeat };
+            Dgm.FillColorList fillColorList41 = new Dgm.FillColorList
+            {
+                Method = Dgm.ColorApplicationMethodValues.Repeat
+            };
 
-            A.SchemeColor schemeColor164 = new A.SchemeColor() { Val = A.SchemeColorValues.Light1 };
-            A.Alpha alpha16 = new A.Alpha() { Val = 90000 };
+            A.SchemeColor schemeColor164 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Light1
+            };
+            A.Alpha alpha16 = new A.Alpha
+            {
+                Val = 90000
+            };
 
             schemeColor164.Append(alpha16);
 
             fillColorList41.Append(schemeColor164);
 
-            Dgm.LineColorList lineColorList41 = new Dgm.LineColorList() { Method = Dgm.ColorApplicationMethodValues.Repeat };
-            A.SchemeColor schemeColor165 = new A.SchemeColor() { Val = A.SchemeColorValues.Accent1 };
+            Dgm.LineColorList lineColorList41 = new Dgm.LineColorList
+            {
+                Method = Dgm.ColorApplicationMethodValues.Repeat
+            };
+            A.SchemeColor schemeColor165 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Accent1
+            };
 
             lineColorList41.Append(schemeColor165);
             Dgm.EffectColorList effectColorList41 = new Dgm.EffectColorList();
             Dgm.TextLineColorList textLineColorList41 = new Dgm.TextLineColorList();
 
-            Dgm.TextFillColorList textFillColorList41 = new Dgm.TextFillColorList() { Method = Dgm.ColorApplicationMethodValues.Repeat };
-            A.SchemeColor schemeColor166 = new A.SchemeColor() { Val = A.SchemeColorValues.Dark1 };
+            Dgm.TextFillColorList textFillColorList41 = new Dgm.TextFillColorList
+            {
+                Method = Dgm.ColorApplicationMethodValues.Repeat
+            };
+            A.SchemeColor schemeColor166 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Dark1
+            };
 
             textFillColorList41.Append(schemeColor166);
             Dgm.TextEffectColorList textEffectColorList41 = new Dgm.TextEffectColorList();
@@ -6253,26 +11362,50 @@ namespace OfficeOpenXml.Tests
             colorTransformStyleLabel41.Append(textFillColorList41);
             colorTransformStyleLabel41.Append(textEffectColorList41);
 
-            Dgm.ColorTransformStyleLabel colorTransformStyleLabel42 = new Dgm.ColorTransformStyleLabel() { Name = "fgAcc2" };
+            Dgm.ColorTransformStyleLabel colorTransformStyleLabel42 = new Dgm.ColorTransformStyleLabel
+            {
+                Name = "fgAcc2"
+            };
 
-            Dgm.FillColorList fillColorList42 = new Dgm.FillColorList() { Method = Dgm.ColorApplicationMethodValues.Repeat };
+            Dgm.FillColorList fillColorList42 = new Dgm.FillColorList
+            {
+                Method = Dgm.ColorApplicationMethodValues.Repeat
+            };
 
-            A.SchemeColor schemeColor167 = new A.SchemeColor() { Val = A.SchemeColorValues.Light1 };
-            A.Alpha alpha17 = new A.Alpha() { Val = 90000 };
+            A.SchemeColor schemeColor167 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Light1
+            };
+            A.Alpha alpha17 = new A.Alpha
+            {
+                Val = 90000
+            };
 
             schemeColor167.Append(alpha17);
 
             fillColorList42.Append(schemeColor167);
 
-            Dgm.LineColorList lineColorList42 = new Dgm.LineColorList() { Method = Dgm.ColorApplicationMethodValues.Repeat };
-            A.SchemeColor schemeColor168 = new A.SchemeColor() { Val = A.SchemeColorValues.Accent1 };
+            Dgm.LineColorList lineColorList42 = new Dgm.LineColorList
+            {
+                Method = Dgm.ColorApplicationMethodValues.Repeat
+            };
+            A.SchemeColor schemeColor168 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Accent1
+            };
 
             lineColorList42.Append(schemeColor168);
             Dgm.EffectColorList effectColorList42 = new Dgm.EffectColorList();
             Dgm.TextLineColorList textLineColorList42 = new Dgm.TextLineColorList();
 
-            Dgm.TextFillColorList textFillColorList42 = new Dgm.TextFillColorList() { Method = Dgm.ColorApplicationMethodValues.Repeat };
-            A.SchemeColor schemeColor169 = new A.SchemeColor() { Val = A.SchemeColorValues.Dark1 };
+            Dgm.TextFillColorList textFillColorList42 = new Dgm.TextFillColorList
+            {
+                Method = Dgm.ColorApplicationMethodValues.Repeat
+            };
+            A.SchemeColor schemeColor169 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Dark1
+            };
 
             textFillColorList42.Append(schemeColor169);
             Dgm.TextEffectColorList textEffectColorList42 = new Dgm.TextEffectColorList();
@@ -6284,26 +11417,50 @@ namespace OfficeOpenXml.Tests
             colorTransformStyleLabel42.Append(textFillColorList42);
             colorTransformStyleLabel42.Append(textEffectColorList42);
 
-            Dgm.ColorTransformStyleLabel colorTransformStyleLabel43 = new Dgm.ColorTransformStyleLabel() { Name = "fgAcc3" };
+            Dgm.ColorTransformStyleLabel colorTransformStyleLabel43 = new Dgm.ColorTransformStyleLabel
+            {
+                Name = "fgAcc3"
+            };
 
-            Dgm.FillColorList fillColorList43 = new Dgm.FillColorList() { Method = Dgm.ColorApplicationMethodValues.Repeat };
+            Dgm.FillColorList fillColorList43 = new Dgm.FillColorList
+            {
+                Method = Dgm.ColorApplicationMethodValues.Repeat
+            };
 
-            A.SchemeColor schemeColor170 = new A.SchemeColor() { Val = A.SchemeColorValues.Light1 };
-            A.Alpha alpha18 = new A.Alpha() { Val = 90000 };
+            A.SchemeColor schemeColor170 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Light1
+            };
+            A.Alpha alpha18 = new A.Alpha
+            {
+                Val = 90000
+            };
 
             schemeColor170.Append(alpha18);
 
             fillColorList43.Append(schemeColor170);
 
-            Dgm.LineColorList lineColorList43 = new Dgm.LineColorList() { Method = Dgm.ColorApplicationMethodValues.Repeat };
-            A.SchemeColor schemeColor171 = new A.SchemeColor() { Val = A.SchemeColorValues.Accent1 };
+            Dgm.LineColorList lineColorList43 = new Dgm.LineColorList
+            {
+                Method = Dgm.ColorApplicationMethodValues.Repeat
+            };
+            A.SchemeColor schemeColor171 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Accent1
+            };
 
             lineColorList43.Append(schemeColor171);
             Dgm.EffectColorList effectColorList43 = new Dgm.EffectColorList();
             Dgm.TextLineColorList textLineColorList43 = new Dgm.TextLineColorList();
 
-            Dgm.TextFillColorList textFillColorList43 = new Dgm.TextFillColorList() { Method = Dgm.ColorApplicationMethodValues.Repeat };
-            A.SchemeColor schemeColor172 = new A.SchemeColor() { Val = A.SchemeColorValues.Dark1 };
+            Dgm.TextFillColorList textFillColorList43 = new Dgm.TextFillColorList
+            {
+                Method = Dgm.ColorApplicationMethodValues.Repeat
+            };
+            A.SchemeColor schemeColor172 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Dark1
+            };
 
             textFillColorList43.Append(schemeColor172);
             Dgm.TextEffectColorList textEffectColorList43 = new Dgm.TextEffectColorList();
@@ -6315,26 +11472,50 @@ namespace OfficeOpenXml.Tests
             colorTransformStyleLabel43.Append(textFillColorList43);
             colorTransformStyleLabel43.Append(textEffectColorList43);
 
-            Dgm.ColorTransformStyleLabel colorTransformStyleLabel44 = new Dgm.ColorTransformStyleLabel() { Name = "fgAcc4" };
+            Dgm.ColorTransformStyleLabel colorTransformStyleLabel44 = new Dgm.ColorTransformStyleLabel
+            {
+                Name = "fgAcc4"
+            };
 
-            Dgm.FillColorList fillColorList44 = new Dgm.FillColorList() { Method = Dgm.ColorApplicationMethodValues.Repeat };
+            Dgm.FillColorList fillColorList44 = new Dgm.FillColorList
+            {
+                Method = Dgm.ColorApplicationMethodValues.Repeat
+            };
 
-            A.SchemeColor schemeColor173 = new A.SchemeColor() { Val = A.SchemeColorValues.Light1 };
-            A.Alpha alpha19 = new A.Alpha() { Val = 90000 };
+            A.SchemeColor schemeColor173 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Light1
+            };
+            A.Alpha alpha19 = new A.Alpha
+            {
+                Val = 90000
+            };
 
             schemeColor173.Append(alpha19);
 
             fillColorList44.Append(schemeColor173);
 
-            Dgm.LineColorList lineColorList44 = new Dgm.LineColorList() { Method = Dgm.ColorApplicationMethodValues.Repeat };
-            A.SchemeColor schemeColor174 = new A.SchemeColor() { Val = A.SchemeColorValues.Accent1 };
+            Dgm.LineColorList lineColorList44 = new Dgm.LineColorList
+            {
+                Method = Dgm.ColorApplicationMethodValues.Repeat
+            };
+            A.SchemeColor schemeColor174 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Accent1
+            };
 
             lineColorList44.Append(schemeColor174);
             Dgm.EffectColorList effectColorList44 = new Dgm.EffectColorList();
             Dgm.TextLineColorList textLineColorList44 = new Dgm.TextLineColorList();
 
-            Dgm.TextFillColorList textFillColorList44 = new Dgm.TextFillColorList() { Method = Dgm.ColorApplicationMethodValues.Repeat };
-            A.SchemeColor schemeColor175 = new A.SchemeColor() { Val = A.SchemeColorValues.Dark1 };
+            Dgm.TextFillColorList textFillColorList44 = new Dgm.TextFillColorList
+            {
+                Method = Dgm.ColorApplicationMethodValues.Repeat
+            };
+            A.SchemeColor schemeColor175 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Dark1
+            };
 
             textFillColorList44.Append(schemeColor175);
             Dgm.TextEffectColorList textEffectColorList44 = new Dgm.TextEffectColorList();
@@ -6346,26 +11527,50 @@ namespace OfficeOpenXml.Tests
             colorTransformStyleLabel44.Append(textFillColorList44);
             colorTransformStyleLabel44.Append(textEffectColorList44);
 
-            Dgm.ColorTransformStyleLabel colorTransformStyleLabel45 = new Dgm.ColorTransformStyleLabel() { Name = "bgShp" };
+            Dgm.ColorTransformStyleLabel colorTransformStyleLabel45 = new Dgm.ColorTransformStyleLabel
+            {
+                Name = "bgShp"
+            };
 
-            Dgm.FillColorList fillColorList45 = new Dgm.FillColorList() { Method = Dgm.ColorApplicationMethodValues.Repeat };
+            Dgm.FillColorList fillColorList45 = new Dgm.FillColorList
+            {
+                Method = Dgm.ColorApplicationMethodValues.Repeat
+            };
 
-            A.SchemeColor schemeColor176 = new A.SchemeColor() { Val = A.SchemeColorValues.Accent1 };
-            A.Tint tint26 = new A.Tint() { Val = 40000 };
+            A.SchemeColor schemeColor176 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Accent1
+            };
+            A.Tint tint26 = new A.Tint
+            {
+                Val = 40000
+            };
 
             schemeColor176.Append(tint26);
 
             fillColorList45.Append(schemeColor176);
 
-            Dgm.LineColorList lineColorList45 = new Dgm.LineColorList() { Method = Dgm.ColorApplicationMethodValues.Repeat };
-            A.SchemeColor schemeColor177 = new A.SchemeColor() { Val = A.SchemeColorValues.Accent1 };
+            Dgm.LineColorList lineColorList45 = new Dgm.LineColorList
+            {
+                Method = Dgm.ColorApplicationMethodValues.Repeat
+            };
+            A.SchemeColor schemeColor177 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Accent1
+            };
 
             lineColorList45.Append(schemeColor177);
             Dgm.EffectColorList effectColorList45 = new Dgm.EffectColorList();
             Dgm.TextLineColorList textLineColorList45 = new Dgm.TextLineColorList();
 
-            Dgm.TextFillColorList textFillColorList45 = new Dgm.TextFillColorList() { Method = Dgm.ColorApplicationMethodValues.Repeat };
-            A.SchemeColor schemeColor178 = new A.SchemeColor() { Val = A.SchemeColorValues.Dark1 };
+            Dgm.TextFillColorList textFillColorList45 = new Dgm.TextFillColorList
+            {
+                Method = Dgm.ColorApplicationMethodValues.Repeat
+            };
+            A.SchemeColor schemeColor178 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Dark1
+            };
 
             textFillColorList45.Append(schemeColor178);
             Dgm.TextEffectColorList textEffectColorList45 = new Dgm.TextEffectColorList();
@@ -6377,26 +11582,50 @@ namespace OfficeOpenXml.Tests
             colorTransformStyleLabel45.Append(textFillColorList45);
             colorTransformStyleLabel45.Append(textEffectColorList45);
 
-            Dgm.ColorTransformStyleLabel colorTransformStyleLabel46 = new Dgm.ColorTransformStyleLabel() { Name = "dkBgShp" };
+            Dgm.ColorTransformStyleLabel colorTransformStyleLabel46 = new Dgm.ColorTransformStyleLabel
+            {
+                Name = "dkBgShp"
+            };
 
-            Dgm.FillColorList fillColorList46 = new Dgm.FillColorList() { Method = Dgm.ColorApplicationMethodValues.Repeat };
+            Dgm.FillColorList fillColorList46 = new Dgm.FillColorList
+            {
+                Method = Dgm.ColorApplicationMethodValues.Repeat
+            };
 
-            A.SchemeColor schemeColor179 = new A.SchemeColor() { Val = A.SchemeColorValues.Accent1 };
-            A.Shade shade14 = new A.Shade() { Val = 80000 };
+            A.SchemeColor schemeColor179 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Accent1
+            };
+            A.Shade shade14 = new A.Shade
+            {
+                Val = 80000
+            };
 
             schemeColor179.Append(shade14);
 
             fillColorList46.Append(schemeColor179);
 
-            Dgm.LineColorList lineColorList46 = new Dgm.LineColorList() { Method = Dgm.ColorApplicationMethodValues.Repeat };
-            A.SchemeColor schemeColor180 = new A.SchemeColor() { Val = A.SchemeColorValues.Accent1 };
+            Dgm.LineColorList lineColorList46 = new Dgm.LineColorList
+            {
+                Method = Dgm.ColorApplicationMethodValues.Repeat
+            };
+            A.SchemeColor schemeColor180 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Accent1
+            };
 
             lineColorList46.Append(schemeColor180);
             Dgm.EffectColorList effectColorList46 = new Dgm.EffectColorList();
             Dgm.TextLineColorList textLineColorList46 = new Dgm.TextLineColorList();
 
-            Dgm.TextFillColorList textFillColorList46 = new Dgm.TextFillColorList() { Method = Dgm.ColorApplicationMethodValues.Repeat };
-            A.SchemeColor schemeColor181 = new A.SchemeColor() { Val = A.SchemeColorValues.Light1 };
+            Dgm.TextFillColorList textFillColorList46 = new Dgm.TextFillColorList
+            {
+                Method = Dgm.ColorApplicationMethodValues.Repeat
+            };
+            A.SchemeColor schemeColor181 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Light1
+            };
 
             textFillColorList46.Append(schemeColor181);
             Dgm.TextEffectColorList textEffectColorList46 = new Dgm.TextEffectColorList();
@@ -6408,28 +11637,55 @@ namespace OfficeOpenXml.Tests
             colorTransformStyleLabel46.Append(textFillColorList46);
             colorTransformStyleLabel46.Append(textEffectColorList46);
 
-            Dgm.ColorTransformStyleLabel colorTransformStyleLabel47 = new Dgm.ColorTransformStyleLabel() { Name = "trBgShp" };
+            Dgm.ColorTransformStyleLabel colorTransformStyleLabel47 = new Dgm.ColorTransformStyleLabel
+            {
+                Name = "trBgShp"
+            };
 
-            Dgm.FillColorList fillColorList47 = new Dgm.FillColorList() { Method = Dgm.ColorApplicationMethodValues.Repeat };
+            Dgm.FillColorList fillColorList47 = new Dgm.FillColorList
+            {
+                Method = Dgm.ColorApplicationMethodValues.Repeat
+            };
 
-            A.SchemeColor schemeColor182 = new A.SchemeColor() { Val = A.SchemeColorValues.Accent1 };
-            A.Tint tint27 = new A.Tint() { Val = 50000 };
-            A.Alpha alpha20 = new A.Alpha() { Val = 40000 };
+            A.SchemeColor schemeColor182 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Accent1
+            };
+            A.Tint tint27 = new A.Tint
+            {
+                Val = 50000
+            };
+            A.Alpha alpha20 = new A.Alpha
+            {
+                Val = 40000
+            };
 
             schemeColor182.Append(tint27);
             schemeColor182.Append(alpha20);
 
             fillColorList47.Append(schemeColor182);
 
-            Dgm.LineColorList lineColorList47 = new Dgm.LineColorList() { Method = Dgm.ColorApplicationMethodValues.Repeat };
-            A.SchemeColor schemeColor183 = new A.SchemeColor() { Val = A.SchemeColorValues.Accent1 };
+            Dgm.LineColorList lineColorList47 = new Dgm.LineColorList
+            {
+                Method = Dgm.ColorApplicationMethodValues.Repeat
+            };
+            A.SchemeColor schemeColor183 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Accent1
+            };
 
             lineColorList47.Append(schemeColor183);
             Dgm.EffectColorList effectColorList47 = new Dgm.EffectColorList();
             Dgm.TextLineColorList textLineColorList47 = new Dgm.TextLineColorList();
 
-            Dgm.TextFillColorList textFillColorList47 = new Dgm.TextFillColorList() { Method = Dgm.ColorApplicationMethodValues.Repeat };
-            A.SchemeColor schemeColor184 = new A.SchemeColor() { Val = A.SchemeColorValues.Light1 };
+            Dgm.TextFillColorList textFillColorList47 = new Dgm.TextFillColorList
+            {
+                Method = Dgm.ColorApplicationMethodValues.Repeat
+            };
+            A.SchemeColor schemeColor184 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Light1
+            };
 
             textFillColorList47.Append(schemeColor184);
             Dgm.TextEffectColorList textEffectColorList47 = new Dgm.TextEffectColorList();
@@ -6441,26 +11697,50 @@ namespace OfficeOpenXml.Tests
             colorTransformStyleLabel47.Append(textFillColorList47);
             colorTransformStyleLabel47.Append(textEffectColorList47);
 
-            Dgm.ColorTransformStyleLabel colorTransformStyleLabel48 = new Dgm.ColorTransformStyleLabel() { Name = "fgShp" };
+            Dgm.ColorTransformStyleLabel colorTransformStyleLabel48 = new Dgm.ColorTransformStyleLabel
+            {
+                Name = "fgShp"
+            };
 
-            Dgm.FillColorList fillColorList48 = new Dgm.FillColorList() { Method = Dgm.ColorApplicationMethodValues.Repeat };
+            Dgm.FillColorList fillColorList48 = new Dgm.FillColorList
+            {
+                Method = Dgm.ColorApplicationMethodValues.Repeat
+            };
 
-            A.SchemeColor schemeColor185 = new A.SchemeColor() { Val = A.SchemeColorValues.Accent1 };
-            A.Tint tint28 = new A.Tint() { Val = 60000 };
+            A.SchemeColor schemeColor185 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Accent1
+            };
+            A.Tint tint28 = new A.Tint
+            {
+                Val = 60000
+            };
 
             schemeColor185.Append(tint28);
 
             fillColorList48.Append(schemeColor185);
 
-            Dgm.LineColorList lineColorList48 = new Dgm.LineColorList() { Method = Dgm.ColorApplicationMethodValues.Repeat };
-            A.SchemeColor schemeColor186 = new A.SchemeColor() { Val = A.SchemeColorValues.Light1 };
+            Dgm.LineColorList lineColorList48 = new Dgm.LineColorList
+            {
+                Method = Dgm.ColorApplicationMethodValues.Repeat
+            };
+            A.SchemeColor schemeColor186 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Light1
+            };
 
             lineColorList48.Append(schemeColor186);
             Dgm.EffectColorList effectColorList48 = new Dgm.EffectColorList();
             Dgm.TextLineColorList textLineColorList48 = new Dgm.TextLineColorList();
 
-            Dgm.TextFillColorList textFillColorList48 = new Dgm.TextFillColorList() { Method = Dgm.ColorApplicationMethodValues.Repeat };
-            A.SchemeColor schemeColor187 = new A.SchemeColor() { Val = A.SchemeColorValues.Dark1 };
+            Dgm.TextFillColorList textFillColorList48 = new Dgm.TextFillColorList
+            {
+                Method = Dgm.ColorApplicationMethodValues.Repeat
+            };
+            A.SchemeColor schemeColor187 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Dark1
+            };
 
             textFillColorList48.Append(schemeColor187);
             Dgm.TextEffectColorList textEffectColorList48 = new Dgm.TextEffectColorList();
@@ -6472,21 +11752,42 @@ namespace OfficeOpenXml.Tests
             colorTransformStyleLabel48.Append(textFillColorList48);
             colorTransformStyleLabel48.Append(textEffectColorList48);
 
-            Dgm.ColorTransformStyleLabel colorTransformStyleLabel49 = new Dgm.ColorTransformStyleLabel() { Name = "revTx" };
+            Dgm.ColorTransformStyleLabel colorTransformStyleLabel49 = new Dgm.ColorTransformStyleLabel
+            {
+                Name = "revTx"
+            };
 
-            Dgm.FillColorList fillColorList49 = new Dgm.FillColorList() { Method = Dgm.ColorApplicationMethodValues.Repeat };
+            Dgm.FillColorList fillColorList49 = new Dgm.FillColorList
+            {
+                Method = Dgm.ColorApplicationMethodValues.Repeat
+            };
 
-            A.SchemeColor schemeColor188 = new A.SchemeColor() { Val = A.SchemeColorValues.Light1 };
-            A.Alpha alpha21 = new A.Alpha() { Val = 0 };
+            A.SchemeColor schemeColor188 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Light1
+            };
+            A.Alpha alpha21 = new A.Alpha
+            {
+                Val = 0
+            };
 
             schemeColor188.Append(alpha21);
 
             fillColorList49.Append(schemeColor188);
 
-            Dgm.LineColorList lineColorList49 = new Dgm.LineColorList() { Method = Dgm.ColorApplicationMethodValues.Repeat };
+            Dgm.LineColorList lineColorList49 = new Dgm.LineColorList
+            {
+                Method = Dgm.ColorApplicationMethodValues.Repeat
+            };
 
-            A.SchemeColor schemeColor189 = new A.SchemeColor() { Val = A.SchemeColorValues.Dark1 };
-            A.Alpha alpha22 = new A.Alpha() { Val = 0 };
+            A.SchemeColor schemeColor189 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Dark1
+            };
+            A.Alpha alpha22 = new A.Alpha
+            {
+                Val = 0
+            };
 
             schemeColor189.Append(alpha22);
 
@@ -6494,8 +11795,14 @@ namespace OfficeOpenXml.Tests
             Dgm.EffectColorList effectColorList49 = new Dgm.EffectColorList();
             Dgm.TextLineColorList textLineColorList49 = new Dgm.TextLineColorList();
 
-            Dgm.TextFillColorList textFillColorList49 = new Dgm.TextFillColorList() { Method = Dgm.ColorApplicationMethodValues.Repeat };
-            A.SchemeColor schemeColor190 = new A.SchemeColor() { Val = A.SchemeColorValues.Text1 };
+            Dgm.TextFillColorList textFillColorList49 = new Dgm.TextFillColorList
+            {
+                Method = Dgm.ColorApplicationMethodValues.Repeat
+            };
+            A.SchemeColor schemeColor190 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Text1
+            };
 
             textFillColorList49.Append(schemeColor190);
             Dgm.TextEffectColorList textEffectColorList49 = new Dgm.TextEffectColorList();
@@ -6566,35 +11873,75 @@ namespace OfficeOpenXml.Tests
         // Generates content of worksheetPart2.
         void GenerateWorksheetPart2Content(WorksheetPart worksheetPart2)
         {
-            Worksheet worksheet2 = new Worksheet() { MCAttributes = new MarkupCompatibilityAttributes() { Ignorable = "x14ac" } };
+            Worksheet worksheet2 = new Worksheet
+            {
+                MCAttributes = new MarkupCompatibilityAttributes
+                {
+                    Ignorable = "x14ac"
+                }
+            };
             worksheet2.AddNamespaceDeclaration("r", "http://schemas.openxmlformats.org/officeDocument/2006/relationships");
             worksheet2.AddNamespaceDeclaration("xdr", "http://schemas.openxmlformats.org/drawingml/2006/spreadsheetDrawing");
             worksheet2.AddNamespaceDeclaration("x14", "http://schemas.microsoft.com/office/spreadsheetml/2009/9/main");
             worksheet2.AddNamespaceDeclaration("mc", "http://schemas.openxmlformats.org/markup-compatibility/2006");
             worksheet2.AddNamespaceDeclaration("x14ac", "http://schemas.microsoft.com/office/spreadsheetml/2009/9/ac");
-            SheetDimension sheetDimension2 = new SheetDimension() { Reference = "A1:V19" };
+            SheetDimension sheetDimension2 = new SheetDimension
+            {
+                Reference = "A1:V19"
+            };
 
             SheetViews sheetViews2 = new SheetViews();
 
-            SheetView sheetView2 = new SheetView() { TabSelected = true, WorkbookViewId = 0U };
-            Selection selection2 = new Selection() { ActiveCell = "X5", SequenceOfReferences = new ListValue<StringValue>() { InnerText = "X5" } };
+            SheetView sheetView2 = new SheetView
+            {
+                TabSelected = true,
+                WorkbookViewId = 0U
+            };
+            Selection selection2 = new Selection
+            {
+                ActiveCell = "X5",
+                SequenceOfReferences = new ListValue<StringValue>
+                {
+                    InnerText = "X5"
+                }
+            };
 
             sheetView2.Append(selection2);
 
             sheetViews2.Append(sheetView2);
-            SheetFormatProperties sheetFormatProperties2 = new SheetFormatProperties() { DefaultRowHeight = 15D, DyDescent = 0.25D };
+            SheetFormatProperties sheetFormatProperties2 = new SheetFormatProperties
+            {
+                DefaultRowHeight = 15D,
+                DyDescent = 0.25D
+            };
 
             SheetData sheetData2 = new SheetData();
 
-            Row row2 = new Row() { RowIndex = 1U, Spans = new ListValue<StringValue>() { InnerText = "1:22" }, DyDescent = 0.25D };
+            Row row2 = new Row
+            {
+                RowIndex = 1U,
+                Spans = new ListValue<StringValue>
+                {
+                    InnerText = "1:22"
+                },
+                DyDescent = 0.25D
+            };
 
-            Cell cell2 = new Cell() { CellReference = "A1" };
+            Cell cell2 = new Cell
+            {
+                CellReference = "A1"
+            };
             CellValue cellValue2 = new CellValue();
             cellValue2.Text = "1";
 
             cell2.Append(cellValue2);
 
-            Cell cell3 = new Cell() { CellReference = "C1", StyleIndex = 1U, DataType = CellValues.SharedString };
+            Cell cell3 = new Cell
+            {
+                CellReference = "C1",
+                StyleIndex = 1U,
+                DataType = CellValues.SharedString
+            };
             CellValue cellValue3 = new CellValue();
             cellValue3.Text = "0";
 
@@ -6603,9 +11950,20 @@ namespace OfficeOpenXml.Tests
             row2.Append(cell2);
             row2.Append(cell3);
 
-            Row row3 = new Row() { RowIndex = 2U, Spans = new ListValue<StringValue>() { InnerText = "1:22" }, DyDescent = 0.25D };
+            Row row3 = new Row
+            {
+                RowIndex = 2U,
+                Spans = new ListValue<StringValue>
+                {
+                    InnerText = "1:22"
+                },
+                DyDescent = 0.25D
+            };
 
-            Cell cell4 = new Cell() { CellReference = "A2" };
+            Cell cell4 = new Cell
+            {
+                CellReference = "A2"
+            };
             CellValue cellValue4 = new CellValue();
             cellValue4.Text = "2";
 
@@ -6613,9 +11971,20 @@ namespace OfficeOpenXml.Tests
 
             row3.Append(cell4);
 
-            Row row4 = new Row() { RowIndex = 3U, Spans = new ListValue<StringValue>() { InnerText = "1:22" }, DyDescent = 0.25D };
+            Row row4 = new Row
+            {
+                RowIndex = 3U,
+                Spans = new ListValue<StringValue>
+                {
+                    InnerText = "1:22"
+                },
+                DyDescent = 0.25D
+            };
 
-            Cell cell5 = new Cell() { CellReference = "A3" };
+            Cell cell5 = new Cell
+            {
+                CellReference = "A3"
+            };
             CellValue cellValue5 = new CellValue();
             cellValue5.Text = "3";
 
@@ -6623,15 +11992,32 @@ namespace OfficeOpenXml.Tests
 
             row4.Append(cell5);
 
-            Row row5 = new Row() { RowIndex = 4U, Spans = new ListValue<StringValue>() { InnerText = "1:22" }, Height = 135D, DyDescent = 0.25D };
+            Row row5 = new Row
+            {
+                RowIndex = 4U,
+                Spans = new ListValue<StringValue>
+                {
+                    InnerText = "1:22"
+                },
+                Height = 135D,
+                DyDescent = 0.25D
+            };
 
-            Cell cell6 = new Cell() { CellReference = "A4" };
+            Cell cell6 = new Cell
+            {
+                CellReference = "A4"
+            };
             CellValue cellValue6 = new CellValue();
             cellValue6.Text = "4";
 
             cell6.Append(cellValue6);
 
-            Cell cell7 = new Cell() { CellReference = "C4", StyleIndex = 2U, DataType = CellValues.SharedString };
+            Cell cell7 = new Cell
+            {
+                CellReference = "C4",
+                StyleIndex = 2U,
+                DataType = CellValues.SharedString
+            };
             CellValue cellValue7 = new CellValue();
             cellValue7.Text = "1";
 
@@ -6640,21 +12026,40 @@ namespace OfficeOpenXml.Tests
             row5.Append(cell6);
             row5.Append(cell7);
 
-            Row row6 = new Row() { RowIndex = 5U, Spans = new ListValue<StringValue>() { InnerText = "1:22" }, DyDescent = 0.25D };
+            Row row6 = new Row
+            {
+                RowIndex = 5U,
+                Spans = new ListValue<StringValue>
+                {
+                    InnerText = "1:22"
+                },
+                DyDescent = 0.25D
+            };
 
-            Cell cell8 = new Cell() { CellReference = "A5" };
+            Cell cell8 = new Cell
+            {
+                CellReference = "A5"
+            };
             CellValue cellValue8 = new CellValue();
             cellValue8.Text = "5";
 
             cell8.Append(cellValue8);
 
-            Cell cell9 = new Cell() { CellReference = "Q5", StyleIndex = 3U, DataType = CellValues.SharedString };
+            Cell cell9 = new Cell
+            {
+                CellReference = "Q5",
+                StyleIndex = 3U,
+                DataType = CellValues.SharedString
+            };
             CellValue cellValue9 = new CellValue();
             cellValue9.Text = "6";
 
             cell9.Append(cellValue9);
 
-            Cell cell10 = new Cell() { CellReference = "T5" };
+            Cell cell10 = new Cell
+            {
+                CellReference = "T5"
+            };
             CellValue cellValue10 = new CellValue();
             cellValue10.Text = "4";
 
@@ -6664,9 +12069,20 @@ namespace OfficeOpenXml.Tests
             row6.Append(cell9);
             row6.Append(cell10);
 
-            Row row7 = new Row() { RowIndex = 6U, Spans = new ListValue<StringValue>() { InnerText = "1:22" }, DyDescent = 0.25D };
+            Row row7 = new Row
+            {
+                RowIndex = 6U,
+                Spans = new ListValue<StringValue>
+                {
+                    InnerText = "1:22"
+                },
+                DyDescent = 0.25D
+            };
 
-            Cell cell11 = new Cell() { CellReference = "A6" };
+            Cell cell11 = new Cell
+            {
+                CellReference = "A6"
+            };
             CellFormula cellFormula1 = new CellFormula();
             cellFormula1.Text = "SUM(A1:A5)";
             CellValue cellValue11 = new CellValue();
@@ -6675,7 +12091,10 @@ namespace OfficeOpenXml.Tests
             cell11.Append(cellFormula1);
             cell11.Append(cellValue11);
 
-            Cell cell12 = new Cell() { CellReference = "T6" };
+            Cell cell12 = new Cell
+            {
+                CellReference = "T6"
+            };
             CellValue cellValue12 = new CellValue();
             cellValue12.Text = "7";
 
@@ -6684,9 +12103,20 @@ namespace OfficeOpenXml.Tests
             row7.Append(cell11);
             row7.Append(cell12);
 
-            Row row8 = new Row() { RowIndex = 7U, Spans = new ListValue<StringValue>() { InnerText = "1:22" }, DyDescent = 0.25D };
+            Row row8 = new Row
+            {
+                RowIndex = 7U,
+                Spans = new ListValue<StringValue>
+                {
+                    InnerText = "1:22"
+                },
+                DyDescent = 0.25D
+            };
 
-            Cell cell13 = new Cell() { CellReference = "T7" };
+            Cell cell13 = new Cell
+            {
+                CellReference = "T7"
+            };
             CellValue cellValue13 = new CellValue();
             cellValue13.Text = "6";
 
@@ -6694,9 +12124,20 @@ namespace OfficeOpenXml.Tests
 
             row8.Append(cell13);
 
-            Row row9 = new Row() { RowIndex = 8U, Spans = new ListValue<StringValue>() { InnerText = "1:22" }, DyDescent = 0.25D };
+            Row row9 = new Row
+            {
+                RowIndex = 8U,
+                Spans = new ListValue<StringValue>
+                {
+                    InnerText = "1:22"
+                },
+                DyDescent = 0.25D
+            };
 
-            Cell cell14 = new Cell() { CellReference = "T8" };
+            Cell cell14 = new Cell
+            {
+                CellReference = "T8"
+            };
             CellValue cellValue14 = new CellValue();
             cellValue14.Text = "5";
 
@@ -6704,9 +12145,20 @@ namespace OfficeOpenXml.Tests
 
             row9.Append(cell14);
 
-            Row row10 = new Row() { RowIndex = 9U, Spans = new ListValue<StringValue>() { InnerText = "1:22" }, DyDescent = 0.25D };
+            Row row10 = new Row
+            {
+                RowIndex = 9U,
+                Spans = new ListValue<StringValue>
+                {
+                    InnerText = "1:22"
+                },
+                DyDescent = 0.25D
+            };
 
-            Cell cell15 = new Cell() { CellReference = "T9" };
+            Cell cell15 = new Cell
+            {
+                CellReference = "T9"
+            };
             CellValue cellValue15 = new CellValue();
             cellValue15.Text = "4";
 
@@ -6714,9 +12166,20 @@ namespace OfficeOpenXml.Tests
 
             row10.Append(cell15);
 
-            Row row11 = new Row() { RowIndex = 10U, Spans = new ListValue<StringValue>() { InnerText = "1:22" }, DyDescent = 0.25D };
+            Row row11 = new Row
+            {
+                RowIndex = 10U,
+                Spans = new ListValue<StringValue>
+                {
+                    InnerText = "1:22"
+                },
+                DyDescent = 0.25D
+            };
 
-            Cell cell16 = new Cell() { CellReference = "T10" };
+            Cell cell16 = new Cell
+            {
+                CellReference = "T10"
+            };
             CellValue cellValue16 = new CellValue();
             cellValue16.Text = "7";
 
@@ -6724,21 +12187,41 @@ namespace OfficeOpenXml.Tests
 
             row11.Append(cell16);
 
-            Row row12 = new Row() { RowIndex = 17U, Spans = new ListValue<StringValue>() { InnerText = "1:3" }, DyDescent = 0.25D };
+            Row row12 = new Row
+            {
+                RowIndex = 17U,
+                Spans = new ListValue<StringValue>
+                {
+                    InnerText = "1:3"
+                },
+                DyDescent = 0.25D
+            };
 
-            Cell cell17 = new Cell() { CellReference = "A17", DataType = CellValues.SharedString };
+            Cell cell17 = new Cell
+            {
+                CellReference = "A17",
+                DataType = CellValues.SharedString
+            };
             CellValue cellValue17 = new CellValue();
             cellValue17.Text = "3";
 
             cell17.Append(cellValue17);
 
-            Cell cell18 = new Cell() { CellReference = "B17", DataType = CellValues.SharedString };
+            Cell cell18 = new Cell
+            {
+                CellReference = "B17",
+                DataType = CellValues.SharedString
+            };
             CellValue cellValue18 = new CellValue();
             cellValue18.Text = "4";
 
             cell18.Append(cellValue18);
 
-            Cell cell19 = new Cell() { CellReference = "C17", DataType = CellValues.SharedString };
+            Cell cell19 = new Cell
+            {
+                CellReference = "C17",
+                DataType = CellValues.SharedString
+            };
             CellValue cellValue19 = new CellValue();
             cellValue19.Text = "5";
 
@@ -6748,21 +12231,38 @@ namespace OfficeOpenXml.Tests
             row12.Append(cell18);
             row12.Append(cell19);
 
-            Row row13 = new Row() { RowIndex = 18U, Spans = new ListValue<StringValue>() { InnerText = "1:3" }, DyDescent = 0.25D };
+            Row row13 = new Row
+            {
+                RowIndex = 18U,
+                Spans = new ListValue<StringValue>
+                {
+                    InnerText = "1:3"
+                },
+                DyDescent = 0.25D
+            };
 
-            Cell cell20 = new Cell() { CellReference = "A18" };
+            Cell cell20 = new Cell
+            {
+                CellReference = "A18"
+            };
             CellValue cellValue20 = new CellValue();
             cellValue20.Text = "1";
 
             cell20.Append(cellValue20);
 
-            Cell cell21 = new Cell() { CellReference = "B18" };
+            Cell cell21 = new Cell
+            {
+                CellReference = "B18"
+            };
             CellValue cellValue21 = new CellValue();
             cellValue21.Text = "2";
 
             cell21.Append(cellValue21);
 
-            Cell cell22 = new Cell() { CellReference = "C18" };
+            Cell cell22 = new Cell
+            {
+                CellReference = "C18"
+            };
             CellValue cellValue22 = new CellValue();
             cellValue22.Text = "3";
 
@@ -6772,21 +12272,38 @@ namespace OfficeOpenXml.Tests
             row13.Append(cell21);
             row13.Append(cell22);
 
-            Row row14 = new Row() { RowIndex = 19U, Spans = new ListValue<StringValue>() { InnerText = "1:3" }, DyDescent = 0.25D };
+            Row row14 = new Row
+            {
+                RowIndex = 19U,
+                Spans = new ListValue<StringValue>
+                {
+                    InnerText = "1:3"
+                },
+                DyDescent = 0.25D
+            };
 
-            Cell cell23 = new Cell() { CellReference = "A19" };
+            Cell cell23 = new Cell
+            {
+                CellReference = "A19"
+            };
             CellValue cellValue23 = new CellValue();
             cellValue23.Text = "4";
 
             cell23.Append(cellValue23);
 
-            Cell cell24 = new Cell() { CellReference = "B19" };
+            Cell cell24 = new Cell
+            {
+                CellReference = "B19"
+            };
             CellValue cellValue24 = new CellValue();
             cellValue24.Text = "5";
 
             cell24.Append(cellValue24);
 
-            Cell cell25 = new Cell() { CellReference = "C19" };
+            Cell cell25 = new Cell
+            {
+                CellReference = "C19"
+            };
             CellValue cellValue25 = new CellValue();
             cellValue25.Text = "6";
 
@@ -6811,16 +12328,46 @@ namespace OfficeOpenXml.Tests
             sheetData2.Append(row14);
 
             Hyperlinks hyperlinks1 = new Hyperlinks();
-            Hyperlink hyperlink2 = new Hyperlink() { Reference = "Q5", Id = "rId1" };
+            Hyperlink hyperlink2 = new Hyperlink
+            {
+                Reference = "Q5",
+                Id = "rId1"
+            };
 
             hyperlinks1.Append(hyperlink2);
-            PageMargins pageMargins2 = new PageMargins() { Left = 0.25D, Right = 0.25D, Top = 0.75D, Bottom = 0.75D, Header = 0.3D, Footer = 0.3D };
-            PageSetup pageSetup1 = new PageSetup() { Orientation = OrientationValues.Landscape, HorizontalDpi = 4294967293U, VerticalDpi = 0U, Id = "rId2" };
-            S.Drawing drawing3 = new S.Drawing() { Id = "rId3" };
-            LegacyDrawing legacyDrawing1 = new LegacyDrawing() { Id = "rId4" };
+            PageMargins pageMargins2 = new PageMargins
+            {
+                Left = 0.25D,
+                Right = 0.25D,
+                Top = 0.75D,
+                Bottom = 0.75D,
+                Header = 0.3D,
+                Footer = 0.3D
+            };
+            PageSetup pageSetup1 = new PageSetup
+            {
+                Orientation = OrientationValues.Landscape,
+                HorizontalDpi = 4294967293U,
+                VerticalDpi = 0U,
+                Id = "rId2"
+            };
+            S.Drawing drawing3 = new S.Drawing
+            {
+                Id = "rId3"
+            };
+            LegacyDrawing legacyDrawing1 = new LegacyDrawing
+            {
+                Id = "rId4"
+            };
 
-            TableParts tableParts1 = new TableParts() { Count = 1U };
-            TablePart tablePart1 = new TablePart() { Id = "rId5" };
+            TableParts tableParts1 = new TableParts
+            {
+                Count = 1U
+            };
+            TablePart tablePart1 = new TablePart
+            {
+                Id = "rId5"
+            };
 
             tableParts1.Append(tablePart1);
 
@@ -6877,27 +12424,48 @@ namespace OfficeOpenXml.Tests
             toMarker5.Append(rowId10);
             toMarker5.Append(rowOffset10);
 
-            Xdr.GraphicFrame graphicFrame2 = new Xdr.GraphicFrame() { Macro = string.Empty };
+            Xdr.GraphicFrame graphicFrame2 = new Xdr.GraphicFrame
+            {
+                Macro = string.Empty
+            };
 
             Xdr.NonVisualGraphicFrameProperties nonVisualGraphicFrameProperties2 = new Xdr.NonVisualGraphicFrameProperties();
-            Xdr.NonVisualDrawingProperties nonVisualDrawingProperties11 = new Xdr.NonVisualDrawingProperties() { Id = 2U, Name = "Chart 1" };
+            Xdr.NonVisualDrawingProperties nonVisualDrawingProperties11 = new Xdr.NonVisualDrawingProperties
+            {
+                Id = 2U,
+                Name = "Chart 1"
+            };
             Xdr.NonVisualGraphicFrameDrawingProperties nonVisualGraphicFrameDrawingProperties2 = new Xdr.NonVisualGraphicFrameDrawingProperties();
 
             nonVisualGraphicFrameProperties2.Append(nonVisualDrawingProperties11);
             nonVisualGraphicFrameProperties2.Append(nonVisualGraphicFrameDrawingProperties2);
 
             Xdr.Transform transform2 = new Xdr.Transform();
-            A.Offset offset15 = new A.Offset() { X = 0L, Y = 0L };
-            A.Extents extents15 = new A.Extents() { Cx = 0L, Cy = 0L };
+            A.Offset offset15 = new A.Offset
+            {
+                X = 0L,
+                Y = 0L
+            };
+            A.Extents extents15 = new A.Extents
+            {
+                Cx = 0L,
+                Cy = 0L
+            };
 
             transform2.Append(offset15);
             transform2.Append(extents15);
 
             A.Graphic graphic2 = new A.Graphic();
 
-            A.GraphicData graphicData2 = new A.GraphicData() { Uri = "http://schemas.openxmlformats.org/drawingml/2006/chart" };
+            A.GraphicData graphicData2 = new A.GraphicData
+            {
+                Uri = "http://schemas.openxmlformats.org/drawingml/2006/chart"
+            };
 
-            C.ChartReference chartReference1 = new C.ChartReference() { Id = "rId1" };
+            C.ChartReference chartReference1 = new C.ChartReference
+            {
+                Id = "rId1"
+            };
             chartReference1.AddNamespaceDeclaration("c", "http://schemas.openxmlformats.org/drawingml/2006/chart");
             chartReference1.AddNamespaceDeclaration("r", "http://schemas.openxmlformats.org/officeDocument/2006/relationships");
 
@@ -6931,12 +12499,24 @@ namespace OfficeOpenXml.Tests
             fromMarker6.Append(columnOffset11);
             fromMarker6.Append(rowId11);
             fromMarker6.Append(rowOffset11);
-            Xdr.Extent extent1 = new Xdr.Extent() { Cx = 3627019L, Cy = 937629L };
+            Xdr.Extent extent1 = new Xdr.Extent
+            {
+                Cx = 3627019L,
+                Cy = 937629L
+            };
 
-            Xdr.Shape shape11 = new Xdr.Shape() { Macro = string.Empty, TextLink = string.Empty };
+            Xdr.Shape shape11 = new Xdr.Shape
+            {
+                Macro = string.Empty,
+                TextLink = string.Empty
+            };
 
             Xdr.NonVisualShapeProperties nonVisualShapeProperties3 = new Xdr.NonVisualShapeProperties();
-            Xdr.NonVisualDrawingProperties nonVisualDrawingProperties12 = new Xdr.NonVisualDrawingProperties() { Id = 3U, Name = "Rectangle 2" };
+            Xdr.NonVisualDrawingProperties nonVisualDrawingProperties12 = new Xdr.NonVisualDrawingProperties
+            {
+                Id = 3U,
+                Name = "Rectangle 2"
+            };
             Xdr.NonVisualShapeDrawingProperties nonVisualShapeDrawingProperties3 = new Xdr.NonVisualShapeDrawingProperties();
 
             nonVisualShapeProperties3.Append(nonVisualDrawingProperties12);
@@ -6944,14 +12524,28 @@ namespace OfficeOpenXml.Tests
 
             Xdr.ShapeProperties shapeProperties35 = new Xdr.ShapeProperties();
 
-            A.Transform2D transform2D14 = new A.Transform2D() { Rotation = 1966164 };
-            A.Offset offset16 = new A.Offset() { X = 10549942L, Y = 3793623L };
-            A.Extents extents16 = new A.Extents() { Cx = 3627019L, Cy = 937629L };
+            A.Transform2D transform2D14 = new A.Transform2D
+            {
+                Rotation = 1966164
+            };
+            A.Offset offset16 = new A.Offset
+            {
+                X = 10549942L,
+                Y = 3793623L
+            };
+            A.Extents extents16 = new A.Extents
+            {
+                Cx = 3627019L,
+                Cy = 937629L
+            };
 
             transform2D14.Append(offset16);
             transform2D14.Append(extents16);
 
-            A.PresetGeometry presetGeometry9 = new A.PresetGeometry() { Preset = A.ShapeTypeValues.Rectangle };
+            A.PresetGeometry presetGeometry9 = new A.PresetGeometry
+            {
+                Preset = A.ShapeTypeValues.Rectangle
+            };
             A.AdjustValueList adjustValueList9 = new A.AdjustValueList();
 
             presetGeometry9.Append(adjustValueList9);
@@ -6963,35 +12557,70 @@ namespace OfficeOpenXml.Tests
 
             Xdr.TextBody textBody24 = new Xdr.TextBody();
 
-            A.BodyProperties bodyProperties24 = new A.BodyProperties() { Wrap = A.TextWrappingValues.None, LeftInset = 91440, TopInset = 45720, RightInset = 91440, BottomInset = 45720 };
+            A.BodyProperties bodyProperties24 = new A.BodyProperties
+            {
+                Wrap = A.TextWrappingValues.None,
+                LeftInset = 91440,
+                TopInset = 45720,
+                RightInset = 91440,
+                BottomInset = 45720
+            };
             A.ShapeAutoFit shapeAutoFit1 = new A.ShapeAutoFit();
 
             bodyProperties24.Append(shapeAutoFit1);
             A.ListStyle listStyle24 = new A.ListStyle();
 
             A.Paragraph paragraph24 = new A.Paragraph();
-            A.ParagraphProperties paragraphProperties7 = new A.ParagraphProperties() { Alignment = A.TextAlignmentTypeValues.Center };
+            A.ParagraphProperties paragraphProperties7 = new A.ParagraphProperties
+            {
+                Alignment = A.TextAlignmentTypeValues.Center
+            };
 
             A.Run run12 = new A.Run();
 
-            A.RunProperties runProperties12 = new A.RunProperties() { Language = "en-US", FontSize = 5400, Bold = true, Capital = A.TextCapsValues.None, Spacing = 0 };
+            A.RunProperties runProperties12 = new A.RunProperties
+            {
+                Language = "en-US",
+                FontSize = 5400,
+                Bold = true,
+                Capital = A.TextCapsValues.None,
+                Spacing = 0
+            };
 
-            A.Outline outline10 = new A.Outline() { Width = 22225 };
+            A.Outline outline10 = new A.Outline
+            {
+                Width = 22225
+            };
 
             A.SolidFill solidFill18 = new A.SolidFill();
-            A.SchemeColor schemeColor191 = new A.SchemeColor() { Val = A.SchemeColorValues.Accent2 };
+            A.SchemeColor schemeColor191 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Accent2
+            };
 
             solidFill18.Append(schemeColor191);
-            A.PresetDash presetDash9 = new A.PresetDash() { Val = A.PresetLineDashValues.Solid };
+            A.PresetDash presetDash9 = new A.PresetDash
+            {
+                Val = A.PresetLineDashValues.Solid
+            };
 
             outline10.Append(solidFill18);
             outline10.Append(presetDash9);
 
             A.SolidFill solidFill19 = new A.SolidFill();
 
-            A.SchemeColor schemeColor192 = new A.SchemeColor() { Val = A.SchemeColorValues.Accent2 };
-            A.LuminanceModulation luminanceModulation1 = new A.LuminanceModulation() { Val = 40000 };
-            A.LuminanceOffset luminanceOffset11 = new A.LuminanceOffset() { Val = 60000 };
+            A.SchemeColor schemeColor192 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Accent2
+            };
+            A.LuminanceModulation luminanceModulation1 = new A.LuminanceModulation
+            {
+                Val = 40000
+            };
+            A.LuminanceOffset luminanceOffset11 = new A.LuminanceOffset
+            {
+                Val = 60000
+            };
 
             schemeColor192.Append(luminanceModulation1);
             schemeColor192.Append(luminanceOffset11);
@@ -7010,24 +12639,50 @@ namespace OfficeOpenXml.Tests
 
             A.Run run13 = new A.Run();
 
-            A.RunProperties runProperties13 = new A.RunProperties() { Language = "en-US", FontSize = 5400, Bold = true, Capital = A.TextCapsValues.None, Spacing = 0, Baseline = 0 };
+            A.RunProperties runProperties13 = new A.RunProperties
+            {
+                Language = "en-US",
+                FontSize = 5400,
+                Bold = true,
+                Capital = A.TextCapsValues.None,
+                Spacing = 0,
+                Baseline = 0
+            };
 
-            A.Outline outline11 = new A.Outline() { Width = 22225 };
+            A.Outline outline11 = new A.Outline
+            {
+                Width = 22225
+            };
 
             A.SolidFill solidFill20 = new A.SolidFill();
-            A.SchemeColor schemeColor193 = new A.SchemeColor() { Val = A.SchemeColorValues.Accent2 };
+            A.SchemeColor schemeColor193 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Accent2
+            };
 
             solidFill20.Append(schemeColor193);
-            A.PresetDash presetDash10 = new A.PresetDash() { Val = A.PresetLineDashValues.Solid };
+            A.PresetDash presetDash10 = new A.PresetDash
+            {
+                Val = A.PresetLineDashValues.Solid
+            };
 
             outline11.Append(solidFill20);
             outline11.Append(presetDash10);
 
             A.SolidFill solidFill21 = new A.SolidFill();
 
-            A.SchemeColor schemeColor194 = new A.SchemeColor() { Val = A.SchemeColorValues.Accent2 };
-            A.LuminanceModulation luminanceModulation2 = new A.LuminanceModulation() { Val = 40000 };
-            A.LuminanceOffset luminanceOffset12 = new A.LuminanceOffset() { Val = 60000 };
+            A.SchemeColor schemeColor194 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Accent2
+            };
+            A.LuminanceModulation luminanceModulation2 = new A.LuminanceModulation
+            {
+                Val = 40000
+            };
+            A.LuminanceOffset luminanceOffset12 = new A.LuminanceOffset
+            {
+                Val = 60000
+            };
 
             schemeColor194.Append(luminanceModulation2);
             schemeColor194.Append(luminanceOffset12);
@@ -7044,24 +12699,49 @@ namespace OfficeOpenXml.Tests
             run13.Append(runProperties13);
             run13.Append(text13);
 
-            A.EndParagraphRunProperties endParagraphRunProperties13 = new A.EndParagraphRunProperties() { Language = "en-US", FontSize = 5400, Bold = true, Capital = A.TextCapsValues.None, Spacing = 0 };
+            A.EndParagraphRunProperties endParagraphRunProperties13 = new A.EndParagraphRunProperties
+            {
+                Language = "en-US",
+                FontSize = 5400,
+                Bold = true,
+                Capital = A.TextCapsValues.None,
+                Spacing = 0
+            };
 
-            A.Outline outline12 = new A.Outline() { Width = 22225 };
+            A.Outline outline12 = new A.Outline
+            {
+                Width = 22225
+            };
 
             A.SolidFill solidFill22 = new A.SolidFill();
-            A.SchemeColor schemeColor195 = new A.SchemeColor() { Val = A.SchemeColorValues.Accent2 };
+            A.SchemeColor schemeColor195 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Accent2
+            };
 
             solidFill22.Append(schemeColor195);
-            A.PresetDash presetDash11 = new A.PresetDash() { Val = A.PresetLineDashValues.Solid };
+            A.PresetDash presetDash11 = new A.PresetDash
+            {
+                Val = A.PresetLineDashValues.Solid
+            };
 
             outline12.Append(solidFill22);
             outline12.Append(presetDash11);
 
             A.SolidFill solidFill23 = new A.SolidFill();
 
-            A.SchemeColor schemeColor196 = new A.SchemeColor() { Val = A.SchemeColorValues.Accent2 };
-            A.LuminanceModulation luminanceModulation3 = new A.LuminanceModulation() { Val = 40000 };
-            A.LuminanceOffset luminanceOffset13 = new A.LuminanceOffset() { Val = 60000 };
+            A.SchemeColor schemeColor196 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Accent2
+            };
+            A.LuminanceModulation luminanceModulation3 = new A.LuminanceModulation
+            {
+                Val = 40000
+            };
+            A.LuminanceOffset luminanceOffset13 = new A.LuminanceOffset
+            {
+                Val = 60000
+            };
 
             schemeColor196.Append(luminanceModulation3);
             schemeColor196.Append(luminanceOffset13);
@@ -7105,21 +12785,39 @@ namespace OfficeOpenXml.Tests
             chartSpace1.AddNamespaceDeclaration("c", "http://schemas.openxmlformats.org/drawingml/2006/chart");
             chartSpace1.AddNamespaceDeclaration("a", "http://schemas.openxmlformats.org/drawingml/2006/main");
             chartSpace1.AddNamespaceDeclaration("r", "http://schemas.openxmlformats.org/officeDocument/2006/relationships");
-            C.Date1904 date19041 = new C.Date1904() { Val = false };
-            C.EditingLanguage editingLanguage1 = new C.EditingLanguage() { Val = "en-US" };
-            C.RoundedCorners roundedCorners1 = new C.RoundedCorners() { Val = false };
+            C.Date1904 date19041 = new C.Date1904
+            {
+                Val = false
+            };
+            C.EditingLanguage editingLanguage1 = new C.EditingLanguage
+            {
+                Val = "en-US"
+            };
+            C.RoundedCorners roundedCorners1 = new C.RoundedCorners
+            {
+                Val = false
+            };
 
             AlternateContent alternateContent1 = new AlternateContent();
             alternateContent1.AddNamespaceDeclaration("mc", "http://schemas.openxmlformats.org/markup-compatibility/2006");
 
-            AlternateContentChoice alternateContentChoice1 = new AlternateContentChoice() { Requires = "c14" };
+            AlternateContentChoice alternateContentChoice1 = new AlternateContentChoice
+            {
+                Requires = "c14"
+            };
             alternateContentChoice1.AddNamespaceDeclaration("c14", "http://schemas.microsoft.com/office/drawing/2007/8/2/chart");
-            C14.Style style50 = new C14.Style() { Val = 102 };
+            C14.Style style50 = new C14.Style
+            {
+                Val = 102
+            };
 
             alternateContentChoice1.Append(style50);
 
             AlternateContentFallback alternateContentFallback1 = new AlternateContentFallback();
-            C.Style style51 = new C.Style() { Val = 2 };
+            C.Style style51 = new C.Style
+            {
+                Val = 2
+            };
 
             alternateContentFallback1.Append(style51);
 
@@ -7130,7 +12828,10 @@ namespace OfficeOpenXml.Tests
 
             C.Title title2 = new C.Title();
             C.Layout layout1 = new C.Layout();
-            C.Overlay overlay1 = new C.Overlay() { Val = false };
+            C.Overlay overlay1 = new C.Overlay
+            {
+                Val = false
+            };
 
             C.ChartShapeProperties chartShapeProperties1 = new C.ChartShapeProperties();
             A.NoFill noFill2 = new A.NoFill();
@@ -7146,28 +12847,65 @@ namespace OfficeOpenXml.Tests
             chartShapeProperties1.Append(effectList12);
 
             C.TextProperties textProperties50 = new C.TextProperties();
-            A.BodyProperties bodyProperties25 = new A.BodyProperties() { Rotation = 0, UseParagraphSpacing = true, VerticalOverflow = A.TextVerticalOverflowValues.Ellipsis, Vertical = A.TextVerticalValues.Horizontal, Wrap = A.TextWrappingValues.Square, Anchor = A.TextAnchoringTypeValues.Center, AnchorCenter = true };
+            A.BodyProperties bodyProperties25 = new A.BodyProperties
+            {
+                Rotation = 0,
+                UseParagraphSpacing = true,
+                VerticalOverflow = A.TextVerticalOverflowValues.Ellipsis,
+                Vertical = A.TextVerticalValues.Horizontal,
+                Wrap = A.TextWrappingValues.Square,
+                Anchor = A.TextAnchoringTypeValues.Center,
+                AnchorCenter = true
+            };
             A.ListStyle listStyle25 = new A.ListStyle();
 
             A.Paragraph paragraph25 = new A.Paragraph();
 
             A.ParagraphProperties paragraphProperties8 = new A.ParagraphProperties();
 
-            A.DefaultRunProperties defaultRunProperties1 = new A.DefaultRunProperties() { FontSize = 1400, Bold = false, Italic = false, Underline = A.TextUnderlineValues.None, Strike = A.TextStrikeValues.NoStrike, Kerning = 1200, Spacing = 0, Baseline = 0 };
+            A.DefaultRunProperties defaultRunProperties1 = new A.DefaultRunProperties
+            {
+                FontSize = 1400,
+                Bold = false,
+                Italic = false,
+                Underline = A.TextUnderlineValues.None,
+                Strike = A.TextStrikeValues.NoStrike,
+                Kerning = 1200,
+                Spacing = 0,
+                Baseline = 0
+            };
 
             A.SolidFill solidFill24 = new A.SolidFill();
 
-            A.SchemeColor schemeColor197 = new A.SchemeColor() { Val = A.SchemeColorValues.Text1 };
-            A.LuminanceModulation luminanceModulation4 = new A.LuminanceModulation() { Val = 65000 };
-            A.LuminanceOffset luminanceOffset14 = new A.LuminanceOffset() { Val = 35000 };
+            A.SchemeColor schemeColor197 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Text1
+            };
+            A.LuminanceModulation luminanceModulation4 = new A.LuminanceModulation
+            {
+                Val = 65000
+            };
+            A.LuminanceOffset luminanceOffset14 = new A.LuminanceOffset
+            {
+                Val = 35000
+            };
 
             schemeColor197.Append(luminanceModulation4);
             schemeColor197.Append(luminanceOffset14);
 
             solidFill24.Append(schemeColor197);
-            A.LatinFont latinFont3 = new A.LatinFont() { Typeface = "+mn-lt" };
-            A.EastAsianFont eastAsianFont3 = new A.EastAsianFont() { Typeface = "+mn-ea" };
-            A.ComplexScriptFont complexScriptFont3 = new A.ComplexScriptFont() { Typeface = "+mn-cs" };
+            A.LatinFont latinFont3 = new A.LatinFont
+            {
+                Typeface = "+mn-lt"
+            };
+            A.EastAsianFont eastAsianFont3 = new A.EastAsianFont
+            {
+                Typeface = "+mn-ea"
+            };
+            A.ComplexScriptFont complexScriptFont3 = new A.ComplexScriptFont
+            {
+                Typeface = "+mn-cs"
+            };
 
             defaultRunProperties1.Append(solidFill24);
             defaultRunProperties1.Append(latinFont3);
@@ -7175,7 +12913,10 @@ namespace OfficeOpenXml.Tests
             defaultRunProperties1.Append(complexScriptFont3);
 
             paragraphProperties8.Append(defaultRunProperties1);
-            A.EndParagraphRunProperties endParagraphRunProperties14 = new A.EndParagraphRunProperties() { Language = "en-US" };
+            A.EndParagraphRunProperties endParagraphRunProperties14 = new A.EndParagraphRunProperties
+            {
+                Language = "en-US"
+            };
 
             paragraph25.Append(paragraphProperties8);
             paragraph25.Append(endParagraphRunProperties14);
@@ -7188,24 +12929,45 @@ namespace OfficeOpenXml.Tests
             title2.Append(overlay1);
             title2.Append(chartShapeProperties1);
             title2.Append(textProperties50);
-            C.AutoTitleDeleted autoTitleDeleted1 = new C.AutoTitleDeleted() { Val = false };
+            C.AutoTitleDeleted autoTitleDeleted1 = new C.AutoTitleDeleted
+            {
+                Val = false
+            };
 
             C.PlotArea plotArea1 = new C.PlotArea();
             C.Layout layout2 = new C.Layout();
 
             C.BarChart barChart1 = new C.BarChart();
-            C.BarDirection barDirection1 = new C.BarDirection() { Val = C.BarDirectionValues.Column };
-            C.BarGrouping barGrouping1 = new C.BarGrouping() { Val = C.BarGroupingValues.Clustered };
-            C.VaryColors varyColors1 = new C.VaryColors() { Val = false };
+            C.BarDirection barDirection1 = new C.BarDirection
+            {
+                Val = C.BarDirectionValues.Column
+            };
+            C.BarGrouping barGrouping1 = new C.BarGrouping
+            {
+                Val = C.BarGroupingValues.Clustered
+            };
+            C.VaryColors varyColors1 = new C.VaryColors
+            {
+                Val = false
+            };
 
             C.BarChartSeries barChartSeries1 = new C.BarChartSeries();
-            C.Index index1 = new C.Index() { Val = 0U };
-            C.Order order1 = new C.Order() { Val = 0U };
+            C.Index index1 = new C.Index
+            {
+                Val = 0U
+            };
+            C.Order order1 = new C.Order
+            {
+                Val = 0U
+            };
 
             C.ChartShapeProperties chartShapeProperties2 = new C.ChartShapeProperties();
 
             A.SolidFill solidFill25 = new A.SolidFill();
-            A.SchemeColor schemeColor198 = new A.SchemeColor() { Val = A.SchemeColorValues.Accent1 };
+            A.SchemeColor schemeColor198 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Accent1
+            };
 
             solidFill25.Append(schemeColor198);
 
@@ -7218,7 +12980,10 @@ namespace OfficeOpenXml.Tests
             chartShapeProperties2.Append(solidFill25);
             chartShapeProperties2.Append(outline14);
             chartShapeProperties2.Append(effectList13);
-            C.InvertIfNegative invertIfNegative1 = new C.InvertIfNegative() { Val = false };
+            C.InvertIfNegative invertIfNegative1 = new C.InvertIfNegative
+            {
+                Val = false
+            };
 
             C.Values values1 = new C.Values();
 
@@ -7229,33 +12994,51 @@ namespace OfficeOpenXml.Tests
             C.NumberingCache numberingCache1 = new C.NumberingCache();
             C.FormatCode formatCode1 = new C.FormatCode();
             formatCode1.Text = "General";
-            C.PointCount pointCount1 = new C.PointCount() { Val = 5U };
+            C.PointCount pointCount1 = new C.PointCount
+            {
+                Val = 5U
+            };
 
-            C.NumericPoint numericPoint1 = new C.NumericPoint() { Index = 0U };
+            C.NumericPoint numericPoint1 = new C.NumericPoint
+            {
+                Index = 0U
+            };
             C.NumericValue numericValue1 = new C.NumericValue();
             numericValue1.Text = "1";
 
             numericPoint1.Append(numericValue1);
 
-            C.NumericPoint numericPoint2 = new C.NumericPoint() { Index = 1U };
+            C.NumericPoint numericPoint2 = new C.NumericPoint
+            {
+                Index = 1U
+            };
             C.NumericValue numericValue2 = new C.NumericValue();
             numericValue2.Text = "2";
 
             numericPoint2.Append(numericValue2);
 
-            C.NumericPoint numericPoint3 = new C.NumericPoint() { Index = 2U };
+            C.NumericPoint numericPoint3 = new C.NumericPoint
+            {
+                Index = 2U
+            };
             C.NumericValue numericValue3 = new C.NumericValue();
             numericValue3.Text = "3";
 
             numericPoint3.Append(numericValue3);
 
-            C.NumericPoint numericPoint4 = new C.NumericPoint() { Index = 3U };
+            C.NumericPoint numericPoint4 = new C.NumericPoint
+            {
+                Index = 3U
+            };
             C.NumericValue numericValue4 = new C.NumericValue();
             numericValue4.Text = "4";
 
             numericPoint4.Append(numericValue4);
 
-            C.NumericPoint numericPoint5 = new C.NumericPoint() { Index = 4U };
+            C.NumericPoint numericPoint5 = new C.NumericPoint
+            {
+                Index = 4U
+            };
             C.NumericValue numericValue5 = new C.NumericValue();
             numericValue5.Text = "5";
 
@@ -7281,12 +13064,30 @@ namespace OfficeOpenXml.Tests
             barChartSeries1.Append(values1);
 
             C.DataLabels dataLabels1 = new C.DataLabels();
-            C.ShowLegendKey showLegendKey1 = new C.ShowLegendKey() { Val = false };
-            C.ShowValue showValue1 = new C.ShowValue() { Val = false };
-            C.ShowCategoryName showCategoryName1 = new C.ShowCategoryName() { Val = false };
-            C.ShowSeriesName showSeriesName1 = new C.ShowSeriesName() { Val = false };
-            C.ShowPercent showPercent1 = new C.ShowPercent() { Val = false };
-            C.ShowBubbleSize showBubbleSize1 = new C.ShowBubbleSize() { Val = false };
+            C.ShowLegendKey showLegendKey1 = new C.ShowLegendKey
+            {
+                Val = false
+            };
+            C.ShowValue showValue1 = new C.ShowValue
+            {
+                Val = false
+            };
+            C.ShowCategoryName showCategoryName1 = new C.ShowCategoryName
+            {
+                Val = false
+            };
+            C.ShowSeriesName showSeriesName1 = new C.ShowSeriesName
+            {
+                Val = false
+            };
+            C.ShowPercent showPercent1 = new C.ShowPercent
+            {
+                Val = false
+            };
+            C.ShowBubbleSize showBubbleSize1 = new C.ShowBubbleSize
+            {
+                Val = false
+            };
 
             dataLabels1.Append(showLegendKey1);
             dataLabels1.Append(showValue1);
@@ -7294,10 +13095,22 @@ namespace OfficeOpenXml.Tests
             dataLabels1.Append(showSeriesName1);
             dataLabels1.Append(showPercent1);
             dataLabels1.Append(showBubbleSize1);
-            C.GapWidth gapWidth1 = new C.GapWidth() { Val = (UInt16Value)219U };
-            C.Overlap overlap1 = new C.Overlap() { Val = -27 };
-            C.AxisId axisId1 = new C.AxisId() { Val = 414168296U };
-            C.AxisId axisId2 = new C.AxisId() { Val = 415864936U };
+            C.GapWidth gapWidth1 = new C.GapWidth
+            {
+                Val = (UInt16Value)219U
+            };
+            C.Overlap overlap1 = new C.Overlap
+            {
+                Val = -27
+            };
+            C.AxisId axisId1 = new C.AxisId
+            {
+                Val = 414168296U
+            };
+            C.AxisId axisId2 = new C.AxisId
+            {
+                Val = 415864936U
+            };
 
             barChart1.Append(barDirection1);
             barChart1.Append(barGrouping1);
@@ -7310,29 +13123,69 @@ namespace OfficeOpenXml.Tests
             barChart1.Append(axisId2);
 
             C.CategoryAxis categoryAxis1 = new C.CategoryAxis();
-            C.AxisId axisId3 = new C.AxisId() { Val = 414168296U };
+            C.AxisId axisId3 = new C.AxisId
+            {
+                Val = 414168296U
+            };
 
             C.Scaling scaling1 = new C.Scaling();
-            C.Orientation orientation1 = new C.Orientation() { Val = C.OrientationValues.MinMax };
+            C.Orientation orientation1 = new C.Orientation
+            {
+                Val = C.OrientationValues.MinMax
+            };
 
             scaling1.Append(orientation1);
-            C.Delete delete1 = new C.Delete() { Val = false };
-            C.AxisPosition axisPosition1 = new C.AxisPosition() { Val = C.AxisPositionValues.Bottom };
-            C.NumberingFormat numberingFormat1 = new C.NumberingFormat() { FormatCode = "General", SourceLinked = true };
-            C.MajorTickMark majorTickMark1 = new C.MajorTickMark() { Val = C.TickMarkValues.None };
-            C.MinorTickMark minorTickMark1 = new C.MinorTickMark() { Val = C.TickMarkValues.None };
-            C.TickLabelPosition tickLabelPosition1 = new C.TickLabelPosition() { Val = C.TickLabelPositionValues.NextTo };
+            C.Delete delete1 = new C.Delete
+            {
+                Val = false
+            };
+            C.AxisPosition axisPosition1 = new C.AxisPosition
+            {
+                Val = C.AxisPositionValues.Bottom
+            };
+            C.NumberingFormat numberingFormat1 = new C.NumberingFormat
+            {
+                FormatCode = "General",
+                SourceLinked = true
+            };
+            C.MajorTickMark majorTickMark1 = new C.MajorTickMark
+            {
+                Val = C.TickMarkValues.None
+            };
+            C.MinorTickMark minorTickMark1 = new C.MinorTickMark
+            {
+                Val = C.TickMarkValues.None
+            };
+            C.TickLabelPosition tickLabelPosition1 = new C.TickLabelPosition
+            {
+                Val = C.TickLabelPositionValues.NextTo
+            };
 
             C.ChartShapeProperties chartShapeProperties3 = new C.ChartShapeProperties();
             A.NoFill noFill5 = new A.NoFill();
 
-            A.Outline outline15 = new A.Outline() { Width = 9525, CapType = A.LineCapValues.Flat, CompoundLineType = A.CompoundLineValues.Single, Alignment = A.PenAlignmentValues.Center };
+            A.Outline outline15 = new A.Outline
+            {
+                Width = 9525,
+                CapType = A.LineCapValues.Flat,
+                CompoundLineType = A.CompoundLineValues.Single,
+                Alignment = A.PenAlignmentValues.Center
+            };
 
             A.SolidFill solidFill26 = new A.SolidFill();
 
-            A.SchemeColor schemeColor199 = new A.SchemeColor() { Val = A.SchemeColorValues.Text1 };
-            A.LuminanceModulation luminanceModulation5 = new A.LuminanceModulation() { Val = 15000 };
-            A.LuminanceOffset luminanceOffset15 = new A.LuminanceOffset() { Val = 85000 };
+            A.SchemeColor schemeColor199 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Text1
+            };
+            A.LuminanceModulation luminanceModulation5 = new A.LuminanceModulation
+            {
+                Val = 15000
+            };
+            A.LuminanceOffset luminanceOffset15 = new A.LuminanceOffset
+            {
+                Val = 85000
+            };
 
             schemeColor199.Append(luminanceModulation5);
             schemeColor199.Append(luminanceOffset15);
@@ -7349,28 +13202,64 @@ namespace OfficeOpenXml.Tests
             chartShapeProperties3.Append(effectList14);
 
             C.TextProperties textProperties51 = new C.TextProperties();
-            A.BodyProperties bodyProperties26 = new A.BodyProperties() { Rotation = -60000000, UseParagraphSpacing = true, VerticalOverflow = A.TextVerticalOverflowValues.Ellipsis, Vertical = A.TextVerticalValues.Horizontal, Wrap = A.TextWrappingValues.Square, Anchor = A.TextAnchoringTypeValues.Center, AnchorCenter = true };
+            A.BodyProperties bodyProperties26 = new A.BodyProperties
+            {
+                Rotation = -60000000,
+                UseParagraphSpacing = true,
+                VerticalOverflow = A.TextVerticalOverflowValues.Ellipsis,
+                Vertical = A.TextVerticalValues.Horizontal,
+                Wrap = A.TextWrappingValues.Square,
+                Anchor = A.TextAnchoringTypeValues.Center,
+                AnchorCenter = true
+            };
             A.ListStyle listStyle26 = new A.ListStyle();
 
             A.Paragraph paragraph26 = new A.Paragraph();
 
             A.ParagraphProperties paragraphProperties9 = new A.ParagraphProperties();
 
-            A.DefaultRunProperties defaultRunProperties2 = new A.DefaultRunProperties() { FontSize = 900, Bold = false, Italic = false, Underline = A.TextUnderlineValues.None, Strike = A.TextStrikeValues.NoStrike, Kerning = 1200, Baseline = 0 };
+            A.DefaultRunProperties defaultRunProperties2 = new A.DefaultRunProperties
+            {
+                FontSize = 900,
+                Bold = false,
+                Italic = false,
+                Underline = A.TextUnderlineValues.None,
+                Strike = A.TextStrikeValues.NoStrike,
+                Kerning = 1200,
+                Baseline = 0
+            };
 
             A.SolidFill solidFill27 = new A.SolidFill();
 
-            A.SchemeColor schemeColor200 = new A.SchemeColor() { Val = A.SchemeColorValues.Text1 };
-            A.LuminanceModulation luminanceModulation6 = new A.LuminanceModulation() { Val = 65000 };
-            A.LuminanceOffset luminanceOffset16 = new A.LuminanceOffset() { Val = 35000 };
+            A.SchemeColor schemeColor200 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Text1
+            };
+            A.LuminanceModulation luminanceModulation6 = new A.LuminanceModulation
+            {
+                Val = 65000
+            };
+            A.LuminanceOffset luminanceOffset16 = new A.LuminanceOffset
+            {
+                Val = 35000
+            };
 
             schemeColor200.Append(luminanceModulation6);
             schemeColor200.Append(luminanceOffset16);
 
             solidFill27.Append(schemeColor200);
-            A.LatinFont latinFont4 = new A.LatinFont() { Typeface = "+mn-lt" };
-            A.EastAsianFont eastAsianFont4 = new A.EastAsianFont() { Typeface = "+mn-ea" };
-            A.ComplexScriptFont complexScriptFont4 = new A.ComplexScriptFont() { Typeface = "+mn-cs" };
+            A.LatinFont latinFont4 = new A.LatinFont
+            {
+                Typeface = "+mn-lt"
+            };
+            A.EastAsianFont eastAsianFont4 = new A.EastAsianFont
+            {
+                Typeface = "+mn-ea"
+            };
+            A.ComplexScriptFont complexScriptFont4 = new A.ComplexScriptFont
+            {
+                Typeface = "+mn-cs"
+            };
 
             defaultRunProperties2.Append(solidFill27);
             defaultRunProperties2.Append(latinFont4);
@@ -7378,7 +13267,10 @@ namespace OfficeOpenXml.Tests
             defaultRunProperties2.Append(complexScriptFont4);
 
             paragraphProperties9.Append(defaultRunProperties2);
-            A.EndParagraphRunProperties endParagraphRunProperties15 = new A.EndParagraphRunProperties() { Language = "en-US" };
+            A.EndParagraphRunProperties endParagraphRunProperties15 = new A.EndParagraphRunProperties
+            {
+                Language = "en-US"
+            };
 
             paragraph26.Append(paragraphProperties9);
             paragraph26.Append(endParagraphRunProperties15);
@@ -7386,12 +13278,30 @@ namespace OfficeOpenXml.Tests
             textProperties51.Append(bodyProperties26);
             textProperties51.Append(listStyle26);
             textProperties51.Append(paragraph26);
-            C.CrossingAxis crossingAxis1 = new C.CrossingAxis() { Val = 415864936U };
-            C.Crosses crosses1 = new C.Crosses() { Val = C.CrossesValues.AutoZero };
-            C.AutoLabeled autoLabeled1 = new C.AutoLabeled() { Val = true };
-            C.LabelAlignment labelAlignment1 = new C.LabelAlignment() { Val = C.LabelAlignmentValues.Center };
-            C.LabelOffset labelOffset1 = new C.LabelOffset() { Val = (UInt16Value)100U };
-            C.NoMultiLevelLabels noMultiLevelLabels1 = new C.NoMultiLevelLabels() { Val = false };
+            C.CrossingAxis crossingAxis1 = new C.CrossingAxis
+            {
+                Val = 415864936U
+            };
+            C.Crosses crosses1 = new C.Crosses
+            {
+                Val = C.CrossesValues.AutoZero
+            };
+            C.AutoLabeled autoLabeled1 = new C.AutoLabeled
+            {
+                Val = true
+            };
+            C.LabelAlignment labelAlignment1 = new C.LabelAlignment
+            {
+                Val = C.LabelAlignmentValues.Center
+            };
+            C.LabelOffset labelOffset1 = new C.LabelOffset
+            {
+                Val = (UInt16Value)100U
+            };
+            C.NoMultiLevelLabels noMultiLevelLabels1 = new C.NoMultiLevelLabels
+            {
+                Val = false
+            };
 
             categoryAxis1.Append(axisId3);
             categoryAxis1.Append(scaling1);
@@ -7411,26 +13321,53 @@ namespace OfficeOpenXml.Tests
             categoryAxis1.Append(noMultiLevelLabels1);
 
             C.ValueAxis valueAxis1 = new C.ValueAxis();
-            C.AxisId axisId4 = new C.AxisId() { Val = 415864936U };
+            C.AxisId axisId4 = new C.AxisId
+            {
+                Val = 415864936U
+            };
 
             C.Scaling scaling2 = new C.Scaling();
-            C.Orientation orientation2 = new C.Orientation() { Val = C.OrientationValues.MinMax };
+            C.Orientation orientation2 = new C.Orientation
+            {
+                Val = C.OrientationValues.MinMax
+            };
 
             scaling2.Append(orientation2);
-            C.Delete delete2 = new C.Delete() { Val = false };
-            C.AxisPosition axisPosition2 = new C.AxisPosition() { Val = C.AxisPositionValues.Left };
+            C.Delete delete2 = new C.Delete
+            {
+                Val = false
+            };
+            C.AxisPosition axisPosition2 = new C.AxisPosition
+            {
+                Val = C.AxisPositionValues.Left
+            };
 
             C.MajorGridlines majorGridlines1 = new C.MajorGridlines();
 
             C.ChartShapeProperties chartShapeProperties4 = new C.ChartShapeProperties();
 
-            A.Outline outline16 = new A.Outline() { Width = 9525, CapType = A.LineCapValues.Flat, CompoundLineType = A.CompoundLineValues.Single, Alignment = A.PenAlignmentValues.Center };
+            A.Outline outline16 = new A.Outline
+            {
+                Width = 9525,
+                CapType = A.LineCapValues.Flat,
+                CompoundLineType = A.CompoundLineValues.Single,
+                Alignment = A.PenAlignmentValues.Center
+            };
 
             A.SolidFill solidFill28 = new A.SolidFill();
 
-            A.SchemeColor schemeColor201 = new A.SchemeColor() { Val = A.SchemeColorValues.Text1 };
-            A.LuminanceModulation luminanceModulation7 = new A.LuminanceModulation() { Val = 15000 };
-            A.LuminanceOffset luminanceOffset17 = new A.LuminanceOffset() { Val = 85000 };
+            A.SchemeColor schemeColor201 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Text1
+            };
+            A.LuminanceModulation luminanceModulation7 = new A.LuminanceModulation
+            {
+                Val = 15000
+            };
+            A.LuminanceOffset luminanceOffset17 = new A.LuminanceOffset
+            {
+                Val = 85000
+            };
 
             schemeColor201.Append(luminanceModulation7);
             schemeColor201.Append(luminanceOffset17);
@@ -7446,10 +13383,23 @@ namespace OfficeOpenXml.Tests
             chartShapeProperties4.Append(effectList15);
 
             majorGridlines1.Append(chartShapeProperties4);
-            C.NumberingFormat numberingFormat2 = new C.NumberingFormat() { FormatCode = "General", SourceLinked = true };
-            C.MajorTickMark majorTickMark2 = new C.MajorTickMark() { Val = C.TickMarkValues.None };
-            C.MinorTickMark minorTickMark2 = new C.MinorTickMark() { Val = C.TickMarkValues.None };
-            C.TickLabelPosition tickLabelPosition2 = new C.TickLabelPosition() { Val = C.TickLabelPositionValues.NextTo };
+            C.NumberingFormat numberingFormat2 = new C.NumberingFormat
+            {
+                FormatCode = "General",
+                SourceLinked = true
+            };
+            C.MajorTickMark majorTickMark2 = new C.MajorTickMark
+            {
+                Val = C.TickMarkValues.None
+            };
+            C.MinorTickMark minorTickMark2 = new C.MinorTickMark
+            {
+                Val = C.TickMarkValues.None
+            };
+            C.TickLabelPosition tickLabelPosition2 = new C.TickLabelPosition
+            {
+                Val = C.TickLabelPositionValues.NextTo
+            };
 
             C.ChartShapeProperties chartShapeProperties5 = new C.ChartShapeProperties();
             A.NoFill noFill6 = new A.NoFill();
@@ -7465,28 +13415,64 @@ namespace OfficeOpenXml.Tests
             chartShapeProperties5.Append(effectList16);
 
             C.TextProperties textProperties52 = new C.TextProperties();
-            A.BodyProperties bodyProperties27 = new A.BodyProperties() { Rotation = -60000000, UseParagraphSpacing = true, VerticalOverflow = A.TextVerticalOverflowValues.Ellipsis, Vertical = A.TextVerticalValues.Horizontal, Wrap = A.TextWrappingValues.Square, Anchor = A.TextAnchoringTypeValues.Center, AnchorCenter = true };
+            A.BodyProperties bodyProperties27 = new A.BodyProperties
+            {
+                Rotation = -60000000,
+                UseParagraphSpacing = true,
+                VerticalOverflow = A.TextVerticalOverflowValues.Ellipsis,
+                Vertical = A.TextVerticalValues.Horizontal,
+                Wrap = A.TextWrappingValues.Square,
+                Anchor = A.TextAnchoringTypeValues.Center,
+                AnchorCenter = true
+            };
             A.ListStyle listStyle27 = new A.ListStyle();
 
             A.Paragraph paragraph27 = new A.Paragraph();
 
             A.ParagraphProperties paragraphProperties10 = new A.ParagraphProperties();
 
-            A.DefaultRunProperties defaultRunProperties3 = new A.DefaultRunProperties() { FontSize = 900, Bold = false, Italic = false, Underline = A.TextUnderlineValues.None, Strike = A.TextStrikeValues.NoStrike, Kerning = 1200, Baseline = 0 };
+            A.DefaultRunProperties defaultRunProperties3 = new A.DefaultRunProperties
+            {
+                FontSize = 900,
+                Bold = false,
+                Italic = false,
+                Underline = A.TextUnderlineValues.None,
+                Strike = A.TextStrikeValues.NoStrike,
+                Kerning = 1200,
+                Baseline = 0
+            };
 
             A.SolidFill solidFill29 = new A.SolidFill();
 
-            A.SchemeColor schemeColor202 = new A.SchemeColor() { Val = A.SchemeColorValues.Text1 };
-            A.LuminanceModulation luminanceModulation8 = new A.LuminanceModulation() { Val = 65000 };
-            A.LuminanceOffset luminanceOffset18 = new A.LuminanceOffset() { Val = 35000 };
+            A.SchemeColor schemeColor202 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Text1
+            };
+            A.LuminanceModulation luminanceModulation8 = new A.LuminanceModulation
+            {
+                Val = 65000
+            };
+            A.LuminanceOffset luminanceOffset18 = new A.LuminanceOffset
+            {
+                Val = 35000
+            };
 
             schemeColor202.Append(luminanceModulation8);
             schemeColor202.Append(luminanceOffset18);
 
             solidFill29.Append(schemeColor202);
-            A.LatinFont latinFont5 = new A.LatinFont() { Typeface = "+mn-lt" };
-            A.EastAsianFont eastAsianFont5 = new A.EastAsianFont() { Typeface = "+mn-ea" };
-            A.ComplexScriptFont complexScriptFont5 = new A.ComplexScriptFont() { Typeface = "+mn-cs" };
+            A.LatinFont latinFont5 = new A.LatinFont
+            {
+                Typeface = "+mn-lt"
+            };
+            A.EastAsianFont eastAsianFont5 = new A.EastAsianFont
+            {
+                Typeface = "+mn-ea"
+            };
+            A.ComplexScriptFont complexScriptFont5 = new A.ComplexScriptFont
+            {
+                Typeface = "+mn-cs"
+            };
 
             defaultRunProperties3.Append(solidFill29);
             defaultRunProperties3.Append(latinFont5);
@@ -7494,7 +13480,10 @@ namespace OfficeOpenXml.Tests
             defaultRunProperties3.Append(complexScriptFont5);
 
             paragraphProperties10.Append(defaultRunProperties3);
-            A.EndParagraphRunProperties endParagraphRunProperties16 = new A.EndParagraphRunProperties() { Language = "en-US" };
+            A.EndParagraphRunProperties endParagraphRunProperties16 = new A.EndParagraphRunProperties
+            {
+                Language = "en-US"
+            };
 
             paragraph27.Append(paragraphProperties10);
             paragraph27.Append(endParagraphRunProperties16);
@@ -7502,9 +13491,18 @@ namespace OfficeOpenXml.Tests
             textProperties52.Append(bodyProperties27);
             textProperties52.Append(listStyle27);
             textProperties52.Append(paragraph27);
-            C.CrossingAxis crossingAxis2 = new C.CrossingAxis() { Val = 414168296U };
-            C.Crosses crosses2 = new C.Crosses() { Val = C.CrossesValues.AutoZero };
-            C.CrossBetween crossBetween1 = new C.CrossBetween() { Val = C.CrossBetweenValues.Between };
+            C.CrossingAxis crossingAxis2 = new C.CrossingAxis
+            {
+                Val = 414168296U
+            };
+            C.Crosses crosses2 = new C.Crosses
+            {
+                Val = C.CrossesValues.AutoZero
+            };
+            C.CrossBetween crossBetween1 = new C.CrossBetween
+            {
+                Val = C.CrossBetweenValues.Between
+            };
 
             valueAxis1.Append(axisId4);
             valueAxis1.Append(scaling2);
@@ -7539,9 +13537,18 @@ namespace OfficeOpenXml.Tests
             plotArea1.Append(categoryAxis1);
             plotArea1.Append(valueAxis1);
             plotArea1.Append(shapeProperties36);
-            C.PlotVisibleOnly plotVisibleOnly1 = new C.PlotVisibleOnly() { Val = true };
-            C.DisplayBlanksAs displayBlanksAs1 = new C.DisplayBlanksAs() { Val = C.DisplayBlanksAsValues.Gap };
-            C.ShowDataLabelsOverMaximum showDataLabelsOverMaximum1 = new C.ShowDataLabelsOverMaximum() { Val = false };
+            C.PlotVisibleOnly plotVisibleOnly1 = new C.PlotVisibleOnly
+            {
+                Val = true
+            };
+            C.DisplayBlanksAs displayBlanksAs1 = new C.DisplayBlanksAs
+            {
+                Val = C.DisplayBlanksAsValues.Gap
+            };
+            C.ShowDataLabelsOverMaximum showDataLabelsOverMaximum1 = new C.ShowDataLabelsOverMaximum
+            {
+                Val = false
+            };
 
             chart1.Append(title2);
             chart1.Append(autoTitleDeleted1);
@@ -7553,17 +13560,35 @@ namespace OfficeOpenXml.Tests
             C.ShapeProperties shapeProperties37 = new C.ShapeProperties();
 
             A.SolidFill solidFill30 = new A.SolidFill();
-            A.SchemeColor schemeColor203 = new A.SchemeColor() { Val = A.SchemeColorValues.Background1 };
+            A.SchemeColor schemeColor203 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Background1
+            };
 
             solidFill30.Append(schemeColor203);
 
-            A.Outline outline19 = new A.Outline() { Width = 9525, CapType = A.LineCapValues.Flat, CompoundLineType = A.CompoundLineValues.Single, Alignment = A.PenAlignmentValues.Center };
+            A.Outline outline19 = new A.Outline
+            {
+                Width = 9525,
+                CapType = A.LineCapValues.Flat,
+                CompoundLineType = A.CompoundLineValues.Single,
+                Alignment = A.PenAlignmentValues.Center
+            };
 
             A.SolidFill solidFill31 = new A.SolidFill();
 
-            A.SchemeColor schemeColor204 = new A.SchemeColor() { Val = A.SchemeColorValues.Text1 };
-            A.LuminanceModulation luminanceModulation9 = new A.LuminanceModulation() { Val = 15000 };
-            A.LuminanceOffset luminanceOffset19 = new A.LuminanceOffset() { Val = 85000 };
+            A.SchemeColor schemeColor204 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Text1
+            };
+            A.LuminanceModulation luminanceModulation9 = new A.LuminanceModulation
+            {
+                Val = 15000
+            };
+            A.LuminanceOffset luminanceOffset19 = new A.LuminanceOffset
+            {
+                Val = 85000
+            };
 
             schemeColor204.Append(luminanceModulation9);
             schemeColor204.Append(luminanceOffset19);
@@ -7589,7 +13614,10 @@ namespace OfficeOpenXml.Tests
             A.DefaultRunProperties defaultRunProperties4 = new A.DefaultRunProperties();
 
             paragraphProperties11.Append(defaultRunProperties4);
-            A.EndParagraphRunProperties endParagraphRunProperties17 = new A.EndParagraphRunProperties() { Language = "en-US" };
+            A.EndParagraphRunProperties endParagraphRunProperties17 = new A.EndParagraphRunProperties
+            {
+                Language = "en-US"
+            };
 
             paragraph28.Append(paragraphProperties11);
             paragraph28.Append(endParagraphRunProperties17);
@@ -7600,7 +13628,15 @@ namespace OfficeOpenXml.Tests
 
             C.PrintSettings printSettings1 = new C.PrintSettings();
             C.HeaderFooter headerFooter1 = new C.HeaderFooter();
-            C.PageMargins pageMargins3 = new C.PageMargins() { Left = 0.7D, Right = 0.7D, Top = 0.75D, Bottom = 0.75D, Header = 0.3D, Footer = 0.3D };
+            C.PageMargins pageMargins3 = new C.PageMargins
+            {
+                Left = 0.7D,
+                Right = 0.7D,
+                Top = 0.75D,
+                Bottom = 0.75D,
+                Header = 0.3D,
+                Footer = 0.3D
+            };
             C.PageSetup pageSetup2 = new C.PageSetup();
 
             printSettings1.Append(headerFooter1);
@@ -7622,61 +13658,119 @@ namespace OfficeOpenXml.Tests
         // Generates content of chartColorStylePart1.
         void GenerateChartColorStylePart1Content(ChartColorStylePart chartColorStylePart1)
         {
-            Cs.ColorStyle colorStyle1 = new Cs.ColorStyle() { Method = "cycle", Id = 10U };
+            Cs.ColorStyle colorStyle1 = new Cs.ColorStyle
+            {
+                Method = "cycle",
+                Id = 10U
+            };
             colorStyle1.AddNamespaceDeclaration("cs", "http://schemas.microsoft.com/office/drawing/2012/chartStyle");
             colorStyle1.AddNamespaceDeclaration("a", "http://schemas.openxmlformats.org/drawingml/2006/main");
-            A.SchemeColor schemeColor205 = new A.SchemeColor() { Val = A.SchemeColorValues.Accent1 };
-            A.SchemeColor schemeColor206 = new A.SchemeColor() { Val = A.SchemeColorValues.Accent2 };
-            A.SchemeColor schemeColor207 = new A.SchemeColor() { Val = A.SchemeColorValues.Accent3 };
-            A.SchemeColor schemeColor208 = new A.SchemeColor() { Val = A.SchemeColorValues.Accent4 };
-            A.SchemeColor schemeColor209 = new A.SchemeColor() { Val = A.SchemeColorValues.Accent5 };
-            A.SchemeColor schemeColor210 = new A.SchemeColor() { Val = A.SchemeColorValues.Accent6 };
+            A.SchemeColor schemeColor205 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Accent1
+            };
+            A.SchemeColor schemeColor206 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Accent2
+            };
+            A.SchemeColor schemeColor207 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Accent3
+            };
+            A.SchemeColor schemeColor208 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Accent4
+            };
+            A.SchemeColor schemeColor209 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Accent5
+            };
+            A.SchemeColor schemeColor210 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Accent6
+            };
             Cs.ColorStyleVariation colorStyleVariation1 = new Cs.ColorStyleVariation();
 
             Cs.ColorStyleVariation colorStyleVariation2 = new Cs.ColorStyleVariation();
-            A.LuminanceModulation luminanceModulation10 = new A.LuminanceModulation() { Val = 60000 };
+            A.LuminanceModulation luminanceModulation10 = new A.LuminanceModulation
+            {
+                Val = 60000
+            };
 
             colorStyleVariation2.Append(luminanceModulation10);
 
             Cs.ColorStyleVariation colorStyleVariation3 = new Cs.ColorStyleVariation();
-            A.LuminanceModulation luminanceModulation11 = new A.LuminanceModulation() { Val = 80000 };
-            A.LuminanceOffset luminanceOffset20 = new A.LuminanceOffset() { Val = 20000 };
+            A.LuminanceModulation luminanceModulation11 = new A.LuminanceModulation
+            {
+                Val = 80000
+            };
+            A.LuminanceOffset luminanceOffset20 = new A.LuminanceOffset
+            {
+                Val = 20000
+            };
 
             colorStyleVariation3.Append(luminanceModulation11);
             colorStyleVariation3.Append(luminanceOffset20);
 
             Cs.ColorStyleVariation colorStyleVariation4 = new Cs.ColorStyleVariation();
-            A.LuminanceModulation luminanceModulation12 = new A.LuminanceModulation() { Val = 80000 };
+            A.LuminanceModulation luminanceModulation12 = new A.LuminanceModulation
+            {
+                Val = 80000
+            };
 
             colorStyleVariation4.Append(luminanceModulation12);
 
             Cs.ColorStyleVariation colorStyleVariation5 = new Cs.ColorStyleVariation();
-            A.LuminanceModulation luminanceModulation13 = new A.LuminanceModulation() { Val = 60000 };
-            A.LuminanceOffset luminanceOffset21 = new A.LuminanceOffset() { Val = 40000 };
+            A.LuminanceModulation luminanceModulation13 = new A.LuminanceModulation
+            {
+                Val = 60000
+            };
+            A.LuminanceOffset luminanceOffset21 = new A.LuminanceOffset
+            {
+                Val = 40000
+            };
 
             colorStyleVariation5.Append(luminanceModulation13);
             colorStyleVariation5.Append(luminanceOffset21);
 
             Cs.ColorStyleVariation colorStyleVariation6 = new Cs.ColorStyleVariation();
-            A.LuminanceModulation luminanceModulation14 = new A.LuminanceModulation() { Val = 50000 };
+            A.LuminanceModulation luminanceModulation14 = new A.LuminanceModulation
+            {
+                Val = 50000
+            };
 
             colorStyleVariation6.Append(luminanceModulation14);
 
             Cs.ColorStyleVariation colorStyleVariation7 = new Cs.ColorStyleVariation();
-            A.LuminanceModulation luminanceModulation15 = new A.LuminanceModulation() { Val = 70000 };
-            A.LuminanceOffset luminanceOffset22 = new A.LuminanceOffset() { Val = 30000 };
+            A.LuminanceModulation luminanceModulation15 = new A.LuminanceModulation
+            {
+                Val = 70000
+            };
+            A.LuminanceOffset luminanceOffset22 = new A.LuminanceOffset
+            {
+                Val = 30000
+            };
 
             colorStyleVariation7.Append(luminanceModulation15);
             colorStyleVariation7.Append(luminanceOffset22);
 
             Cs.ColorStyleVariation colorStyleVariation8 = new Cs.ColorStyleVariation();
-            A.LuminanceModulation luminanceModulation16 = new A.LuminanceModulation() { Val = 70000 };
+            A.LuminanceModulation luminanceModulation16 = new A.LuminanceModulation
+            {
+                Val = 70000
+            };
 
             colorStyleVariation8.Append(luminanceModulation16);
 
             Cs.ColorStyleVariation colorStyleVariation9 = new Cs.ColorStyleVariation();
-            A.LuminanceModulation luminanceModulation17 = new A.LuminanceModulation() { Val = 50000 };
-            A.LuminanceOffset luminanceOffset23 = new A.LuminanceOffset() { Val = 50000 };
+            A.LuminanceModulation luminanceModulation17 = new A.LuminanceModulation
+            {
+                Val = 50000
+            };
+            A.LuminanceOffset luminanceOffset23 = new A.LuminanceOffset
+            {
+                Val = 50000
+            };
 
             colorStyleVariation9.Append(luminanceModulation17);
             colorStyleVariation9.Append(luminanceOffset23);
@@ -7703,26 +13797,54 @@ namespace OfficeOpenXml.Tests
         // Generates content of chartStylePart1.
         void GenerateChartStylePart1Content(ChartStylePart chartStylePart1)
         {
-            Cs.ChartStyle chartStyle1 = new Cs.ChartStyle() { Id = 201U };
+            Cs.ChartStyle chartStyle1 = new Cs.ChartStyle
+            {
+                Id = 201U
+            };
             chartStyle1.AddNamespaceDeclaration("cs", "http://schemas.microsoft.com/office/drawing/2012/chartStyle");
             chartStyle1.AddNamespaceDeclaration("a", "http://schemas.openxmlformats.org/drawingml/2006/main");
 
             Cs.AxisTitle axisTitle1 = new Cs.AxisTitle();
-            Cs.LineReference lineReference57 = new Cs.LineReference() { Index = 0U };
-            Cs.FillReference fillReference57 = new Cs.FillReference() { Index = 0U };
-            Cs.EffectReference effectReference57 = new Cs.EffectReference() { Index = 0U };
+            Cs.LineReference lineReference57 = new Cs.LineReference
+            {
+                Index = 0U
+            };
+            Cs.FillReference fillReference57 = new Cs.FillReference
+            {
+                Index = 0U
+            };
+            Cs.EffectReference effectReference57 = new Cs.EffectReference
+            {
+                Index = 0U
+            };
 
-            Cs.FontReference fontReference57 = new Cs.FontReference() { Index = A.FontCollectionIndexValues.Minor };
+            Cs.FontReference fontReference57 = new Cs.FontReference
+            {
+                Index = A.FontCollectionIndexValues.Minor
+            };
 
-            A.SchemeColor schemeColor211 = new A.SchemeColor() { Val = A.SchemeColorValues.Text1 };
-            A.LuminanceModulation luminanceModulation18 = new A.LuminanceModulation() { Val = 65000 };
-            A.LuminanceOffset luminanceOffset24 = new A.LuminanceOffset() { Val = 35000 };
+            A.SchemeColor schemeColor211 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Text1
+            };
+            A.LuminanceModulation luminanceModulation18 = new A.LuminanceModulation
+            {
+                Val = 65000
+            };
+            A.LuminanceOffset luminanceOffset24 = new A.LuminanceOffset
+            {
+                Val = 35000
+            };
 
             schemeColor211.Append(luminanceModulation18);
             schemeColor211.Append(luminanceOffset24);
 
             fontReference57.Append(schemeColor211);
-            Cs.TextCharacterPropertiesType textCharacterPropertiesType1 = new Cs.TextCharacterPropertiesType() { FontSize = 1000, Kerning = 1200 };
+            Cs.TextCharacterPropertiesType textCharacterPropertiesType1 = new Cs.TextCharacterPropertiesType
+            {
+                FontSize = 1000,
+                Kerning = 1200
+            };
 
             axisTitle1.Append(lineReference57);
             axisTitle1.Append(fillReference57);
@@ -7731,15 +13853,36 @@ namespace OfficeOpenXml.Tests
             axisTitle1.Append(textCharacterPropertiesType1);
 
             Cs.CategoryAxis categoryAxis2 = new Cs.CategoryAxis();
-            Cs.LineReference lineReference58 = new Cs.LineReference() { Index = 0U };
-            Cs.FillReference fillReference58 = new Cs.FillReference() { Index = 0U };
-            Cs.EffectReference effectReference58 = new Cs.EffectReference() { Index = 0U };
+            Cs.LineReference lineReference58 = new Cs.LineReference
+            {
+                Index = 0U
+            };
+            Cs.FillReference fillReference58 = new Cs.FillReference
+            {
+                Index = 0U
+            };
+            Cs.EffectReference effectReference58 = new Cs.EffectReference
+            {
+                Index = 0U
+            };
 
-            Cs.FontReference fontReference58 = new Cs.FontReference() { Index = A.FontCollectionIndexValues.Minor };
+            Cs.FontReference fontReference58 = new Cs.FontReference
+            {
+                Index = A.FontCollectionIndexValues.Minor
+            };
 
-            A.SchemeColor schemeColor212 = new A.SchemeColor() { Val = A.SchemeColorValues.Text1 };
-            A.LuminanceModulation luminanceModulation19 = new A.LuminanceModulation() { Val = 65000 };
-            A.LuminanceOffset luminanceOffset25 = new A.LuminanceOffset() { Val = 35000 };
+            A.SchemeColor schemeColor212 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Text1
+            };
+            A.LuminanceModulation luminanceModulation19 = new A.LuminanceModulation
+            {
+                Val = 65000
+            };
+            A.LuminanceOffset luminanceOffset25 = new A.LuminanceOffset
+            {
+                Val = 35000
+            };
 
             schemeColor212.Append(luminanceModulation19);
             schemeColor212.Append(luminanceOffset25);
@@ -7748,13 +13891,28 @@ namespace OfficeOpenXml.Tests
 
             Cs.ShapeProperties shapeProperties38 = new Cs.ShapeProperties();
 
-            A.Outline outline20 = new A.Outline() { Width = 9525, CapType = A.LineCapValues.Flat, CompoundLineType = A.CompoundLineValues.Single, Alignment = A.PenAlignmentValues.Center };
+            A.Outline outline20 = new A.Outline
+            {
+                Width = 9525,
+                CapType = A.LineCapValues.Flat,
+                CompoundLineType = A.CompoundLineValues.Single,
+                Alignment = A.PenAlignmentValues.Center
+            };
 
             A.SolidFill solidFill32 = new A.SolidFill();
 
-            A.SchemeColor schemeColor213 = new A.SchemeColor() { Val = A.SchemeColorValues.Text1 };
-            A.LuminanceModulation luminanceModulation20 = new A.LuminanceModulation() { Val = 15000 };
-            A.LuminanceOffset luminanceOffset26 = new A.LuminanceOffset() { Val = 85000 };
+            A.SchemeColor schemeColor213 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Text1
+            };
+            A.LuminanceModulation luminanceModulation20 = new A.LuminanceModulation
+            {
+                Val = 15000
+            };
+            A.LuminanceOffset luminanceOffset26 = new A.LuminanceOffset
+            {
+                Val = 85000
+            };
 
             schemeColor213.Append(luminanceModulation20);
             schemeColor213.Append(luminanceOffset26);
@@ -7766,7 +13924,11 @@ namespace OfficeOpenXml.Tests
             outline20.Append(round4);
 
             shapeProperties38.Append(outline20);
-            Cs.TextCharacterPropertiesType textCharacterPropertiesType2 = new Cs.TextCharacterPropertiesType() { FontSize = 900, Kerning = 1200 };
+            Cs.TextCharacterPropertiesType textCharacterPropertiesType2 = new Cs.TextCharacterPropertiesType
+            {
+                FontSize = 900,
+                Kerning = 1200
+            };
 
             categoryAxis2.Append(lineReference58);
             categoryAxis2.Append(fillReference58);
@@ -7775,30 +13937,69 @@ namespace OfficeOpenXml.Tests
             categoryAxis2.Append(shapeProperties38);
             categoryAxis2.Append(textCharacterPropertiesType2);
 
-            Cs.ChartArea chartArea1 = new Cs.ChartArea() { Modifiers = new ListValue<StringValue>() { InnerText = "allowNoFillOverride allowNoLineOverride" } };
-            Cs.LineReference lineReference59 = new Cs.LineReference() { Index = 0U };
-            Cs.FillReference fillReference59 = new Cs.FillReference() { Index = 0U };
-            Cs.EffectReference effectReference59 = new Cs.EffectReference() { Index = 0U };
+            Cs.ChartArea chartArea1 = new Cs.ChartArea
+            {
+                Modifiers = new ListValue<StringValue>
+                {
+                    InnerText = "allowNoFillOverride allowNoLineOverride"
+                }
+            };
+            Cs.LineReference lineReference59 = new Cs.LineReference
+            {
+                Index = 0U
+            };
+            Cs.FillReference fillReference59 = new Cs.FillReference
+            {
+                Index = 0U
+            };
+            Cs.EffectReference effectReference59 = new Cs.EffectReference
+            {
+                Index = 0U
+            };
 
-            Cs.FontReference fontReference59 = new Cs.FontReference() { Index = A.FontCollectionIndexValues.Minor };
-            A.SchemeColor schemeColor214 = new A.SchemeColor() { Val = A.SchemeColorValues.Text1 };
+            Cs.FontReference fontReference59 = new Cs.FontReference
+            {
+                Index = A.FontCollectionIndexValues.Minor
+            };
+            A.SchemeColor schemeColor214 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Text1
+            };
 
             fontReference59.Append(schemeColor214);
 
             Cs.ShapeProperties shapeProperties39 = new Cs.ShapeProperties();
 
             A.SolidFill solidFill33 = new A.SolidFill();
-            A.SchemeColor schemeColor215 = new A.SchemeColor() { Val = A.SchemeColorValues.Background1 };
+            A.SchemeColor schemeColor215 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Background1
+            };
 
             solidFill33.Append(schemeColor215);
 
-            A.Outline outline21 = new A.Outline() { Width = 9525, CapType = A.LineCapValues.Flat, CompoundLineType = A.CompoundLineValues.Single, Alignment = A.PenAlignmentValues.Center };
+            A.Outline outline21 = new A.Outline
+            {
+                Width = 9525,
+                CapType = A.LineCapValues.Flat,
+                CompoundLineType = A.CompoundLineValues.Single,
+                Alignment = A.PenAlignmentValues.Center
+            };
 
             A.SolidFill solidFill34 = new A.SolidFill();
 
-            A.SchemeColor schemeColor216 = new A.SchemeColor() { Val = A.SchemeColorValues.Text1 };
-            A.LuminanceModulation luminanceModulation21 = new A.LuminanceModulation() { Val = 15000 };
-            A.LuminanceOffset luminanceOffset27 = new A.LuminanceOffset() { Val = 85000 };
+            A.SchemeColor schemeColor216 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Text1
+            };
+            A.LuminanceModulation luminanceModulation21 = new A.LuminanceModulation
+            {
+                Val = 15000
+            };
+            A.LuminanceOffset luminanceOffset27 = new A.LuminanceOffset
+            {
+                Val = 85000
+            };
 
             schemeColor216.Append(luminanceModulation21);
             schemeColor216.Append(luminanceOffset27);
@@ -7811,7 +14012,11 @@ namespace OfficeOpenXml.Tests
 
             shapeProperties39.Append(solidFill33);
             shapeProperties39.Append(outline21);
-            Cs.TextCharacterPropertiesType textCharacterPropertiesType3 = new Cs.TextCharacterPropertiesType() { FontSize = 1000, Kerning = 1200 };
+            Cs.TextCharacterPropertiesType textCharacterPropertiesType3 = new Cs.TextCharacterPropertiesType
+            {
+                FontSize = 1000,
+                Kerning = 1200
+            };
 
             chartArea1.Append(lineReference59);
             chartArea1.Append(fillReference59);
@@ -7821,21 +14026,46 @@ namespace OfficeOpenXml.Tests
             chartArea1.Append(textCharacterPropertiesType3);
 
             Cs.DataLabel dataLabel1 = new Cs.DataLabel();
-            Cs.LineReference lineReference60 = new Cs.LineReference() { Index = 0U };
-            Cs.FillReference fillReference60 = new Cs.FillReference() { Index = 0U };
-            Cs.EffectReference effectReference60 = new Cs.EffectReference() { Index = 0U };
+            Cs.LineReference lineReference60 = new Cs.LineReference
+            {
+                Index = 0U
+            };
+            Cs.FillReference fillReference60 = new Cs.FillReference
+            {
+                Index = 0U
+            };
+            Cs.EffectReference effectReference60 = new Cs.EffectReference
+            {
+                Index = 0U
+            };
 
-            Cs.FontReference fontReference60 = new Cs.FontReference() { Index = A.FontCollectionIndexValues.Minor };
+            Cs.FontReference fontReference60 = new Cs.FontReference
+            {
+                Index = A.FontCollectionIndexValues.Minor
+            };
 
-            A.SchemeColor schemeColor217 = new A.SchemeColor() { Val = A.SchemeColorValues.Text1 };
-            A.LuminanceModulation luminanceModulation22 = new A.LuminanceModulation() { Val = 75000 };
-            A.LuminanceOffset luminanceOffset28 = new A.LuminanceOffset() { Val = 25000 };
+            A.SchemeColor schemeColor217 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Text1
+            };
+            A.LuminanceModulation luminanceModulation22 = new A.LuminanceModulation
+            {
+                Val = 75000
+            };
+            A.LuminanceOffset luminanceOffset28 = new A.LuminanceOffset
+            {
+                Val = 25000
+            };
 
             schemeColor217.Append(luminanceModulation22);
             schemeColor217.Append(luminanceOffset28);
 
             fontReference60.Append(schemeColor217);
-            Cs.TextCharacterPropertiesType textCharacterPropertiesType4 = new Cs.TextCharacterPropertiesType() { FontSize = 900, Kerning = 1200 };
+            Cs.TextCharacterPropertiesType textCharacterPropertiesType4 = new Cs.TextCharacterPropertiesType
+            {
+                FontSize = 900,
+                Kerning = 1200
+            };
 
             dataLabel1.Append(lineReference60);
             dataLabel1.Append(fillReference60);
@@ -7844,15 +14074,36 @@ namespace OfficeOpenXml.Tests
             dataLabel1.Append(textCharacterPropertiesType4);
 
             Cs.DataLabelCallout dataLabelCallout1 = new Cs.DataLabelCallout();
-            Cs.LineReference lineReference61 = new Cs.LineReference() { Index = 0U };
-            Cs.FillReference fillReference61 = new Cs.FillReference() { Index = 0U };
-            Cs.EffectReference effectReference61 = new Cs.EffectReference() { Index = 0U };
+            Cs.LineReference lineReference61 = new Cs.LineReference
+            {
+                Index = 0U
+            };
+            Cs.FillReference fillReference61 = new Cs.FillReference
+            {
+                Index = 0U
+            };
+            Cs.EffectReference effectReference61 = new Cs.EffectReference
+            {
+                Index = 0U
+            };
 
-            Cs.FontReference fontReference61 = new Cs.FontReference() { Index = A.FontCollectionIndexValues.Minor };
+            Cs.FontReference fontReference61 = new Cs.FontReference
+            {
+                Index = A.FontCollectionIndexValues.Minor
+            };
 
-            A.SchemeColor schemeColor218 = new A.SchemeColor() { Val = A.SchemeColorValues.Dark1 };
-            A.LuminanceModulation luminanceModulation23 = new A.LuminanceModulation() { Val = 65000 };
-            A.LuminanceOffset luminanceOffset29 = new A.LuminanceOffset() { Val = 35000 };
+            A.SchemeColor schemeColor218 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Dark1
+            };
+            A.LuminanceModulation luminanceModulation23 = new A.LuminanceModulation
+            {
+                Val = 65000
+            };
+            A.LuminanceOffset luminanceOffset29 = new A.LuminanceOffset
+            {
+                Val = 35000
+            };
 
             schemeColor218.Append(luminanceModulation23);
             schemeColor218.Append(luminanceOffset29);
@@ -7862,7 +14113,10 @@ namespace OfficeOpenXml.Tests
             Cs.ShapeProperties shapeProperties40 = new Cs.ShapeProperties();
 
             A.SolidFill solidFill35 = new A.SolidFill();
-            A.SchemeColor schemeColor219 = new A.SchemeColor() { Val = A.SchemeColorValues.Light1 };
+            A.SchemeColor schemeColor219 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Light1
+            };
 
             solidFill35.Append(schemeColor219);
 
@@ -7870,9 +14124,18 @@ namespace OfficeOpenXml.Tests
 
             A.SolidFill solidFill36 = new A.SolidFill();
 
-            A.SchemeColor schemeColor220 = new A.SchemeColor() { Val = A.SchemeColorValues.Dark1 };
-            A.LuminanceModulation luminanceModulation24 = new A.LuminanceModulation() { Val = 25000 };
-            A.LuminanceOffset luminanceOffset30 = new A.LuminanceOffset() { Val = 75000 };
+            A.SchemeColor schemeColor220 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Dark1
+            };
+            A.LuminanceModulation luminanceModulation24 = new A.LuminanceModulation
+            {
+                Val = 25000
+            };
+            A.LuminanceOffset luminanceOffset30 = new A.LuminanceOffset
+            {
+                Val = 75000
+            };
 
             schemeColor220.Append(luminanceModulation24);
             schemeColor220.Append(luminanceOffset30);
@@ -7883,9 +14146,27 @@ namespace OfficeOpenXml.Tests
 
             shapeProperties40.Append(solidFill35);
             shapeProperties40.Append(outline22);
-            Cs.TextCharacterPropertiesType textCharacterPropertiesType5 = new Cs.TextCharacterPropertiesType() { FontSize = 900, Kerning = 1200 };
+            Cs.TextCharacterPropertiesType textCharacterPropertiesType5 = new Cs.TextCharacterPropertiesType
+            {
+                FontSize = 900,
+                Kerning = 1200
+            };
 
-            Cs.TextBodyProperties textBodyProperties1 = new Cs.TextBodyProperties() { Rotation = 0, UseParagraphSpacing = true, VerticalOverflow = A.TextVerticalOverflowValues.Clip, HorizontalOverflow = A.TextHorizontalOverflowValues.Clip, Vertical = A.TextVerticalValues.Horizontal, Wrap = A.TextWrappingValues.Square, LeftInset = 36576, TopInset = 18288, RightInset = 36576, BottomInset = 18288, Anchor = A.TextAnchoringTypeValues.Center, AnchorCenter = true };
+            Cs.TextBodyProperties textBodyProperties1 = new Cs.TextBodyProperties
+            {
+                Rotation = 0,
+                UseParagraphSpacing = true,
+                VerticalOverflow = A.TextVerticalOverflowValues.Clip,
+                HorizontalOverflow = A.TextHorizontalOverflowValues.Clip,
+                Vertical = A.TextVerticalValues.Horizontal,
+                Wrap = A.TextWrappingValues.Square,
+                LeftInset = 36576,
+                TopInset = 18288,
+                RightInset = 36576,
+                BottomInset = 18288,
+                Anchor = A.TextAnchoringTypeValues.Center,
+                AnchorCenter = true
+            };
             A.ShapeAutoFit shapeAutoFit2 = new A.ShapeAutoFit();
 
             textBodyProperties1.Append(shapeAutoFit2);
@@ -7899,16 +14180,34 @@ namespace OfficeOpenXml.Tests
             dataLabelCallout1.Append(textBodyProperties1);
 
             Cs.DataPoint dataPoint1 = new Cs.DataPoint();
-            Cs.LineReference lineReference62 = new Cs.LineReference() { Index = 0U };
+            Cs.LineReference lineReference62 = new Cs.LineReference
+            {
+                Index = 0U
+            };
 
-            Cs.FillReference fillReference62 = new Cs.FillReference() { Index = 1U };
-            Cs.StyleColor styleColor1 = new Cs.StyleColor() { Val = "auto" };
+            Cs.FillReference fillReference62 = new Cs.FillReference
+            {
+                Index = 1U
+            };
+            Cs.StyleColor styleColor1 = new Cs.StyleColor
+            {
+                Val = "auto"
+            };
 
             fillReference62.Append(styleColor1);
-            Cs.EffectReference effectReference62 = new Cs.EffectReference() { Index = 0U };
+            Cs.EffectReference effectReference62 = new Cs.EffectReference
+            {
+                Index = 0U
+            };
 
-            Cs.FontReference fontReference62 = new Cs.FontReference() { Index = A.FontCollectionIndexValues.Minor };
-            A.SchemeColor schemeColor221 = new A.SchemeColor() { Val = A.SchemeColorValues.Text1 };
+            Cs.FontReference fontReference62 = new Cs.FontReference
+            {
+                Index = A.FontCollectionIndexValues.Minor
+            };
+            A.SchemeColor schemeColor221 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Text1
+            };
 
             fontReference62.Append(schemeColor221);
 
@@ -7918,16 +14217,34 @@ namespace OfficeOpenXml.Tests
             dataPoint1.Append(fontReference62);
 
             Cs.DataPoint3D dataPoint3D1 = new Cs.DataPoint3D();
-            Cs.LineReference lineReference63 = new Cs.LineReference() { Index = 0U };
+            Cs.LineReference lineReference63 = new Cs.LineReference
+            {
+                Index = 0U
+            };
 
-            Cs.FillReference fillReference63 = new Cs.FillReference() { Index = 1U };
-            Cs.StyleColor styleColor2 = new Cs.StyleColor() { Val = "auto" };
+            Cs.FillReference fillReference63 = new Cs.FillReference
+            {
+                Index = 1U
+            };
+            Cs.StyleColor styleColor2 = new Cs.StyleColor
+            {
+                Val = "auto"
+            };
 
             fillReference63.Append(styleColor2);
-            Cs.EffectReference effectReference63 = new Cs.EffectReference() { Index = 0U };
+            Cs.EffectReference effectReference63 = new Cs.EffectReference
+            {
+                Index = 0U
+            };
 
-            Cs.FontReference fontReference63 = new Cs.FontReference() { Index = A.FontCollectionIndexValues.Minor };
-            A.SchemeColor schemeColor222 = new A.SchemeColor() { Val = A.SchemeColorValues.Text1 };
+            Cs.FontReference fontReference63 = new Cs.FontReference
+            {
+                Index = A.FontCollectionIndexValues.Minor
+            };
+            A.SchemeColor schemeColor222 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Text1
+            };
 
             fontReference63.Append(schemeColor222);
 
@@ -7938,24 +14255,49 @@ namespace OfficeOpenXml.Tests
 
             Cs.DataPointLine dataPointLine1 = new Cs.DataPointLine();
 
-            Cs.LineReference lineReference64 = new Cs.LineReference() { Index = 0U };
-            Cs.StyleColor styleColor3 = new Cs.StyleColor() { Val = "auto" };
+            Cs.LineReference lineReference64 = new Cs.LineReference
+            {
+                Index = 0U
+            };
+            Cs.StyleColor styleColor3 = new Cs.StyleColor
+            {
+                Val = "auto"
+            };
 
             lineReference64.Append(styleColor3);
-            Cs.FillReference fillReference64 = new Cs.FillReference() { Index = 1U };
-            Cs.EffectReference effectReference64 = new Cs.EffectReference() { Index = 0U };
+            Cs.FillReference fillReference64 = new Cs.FillReference
+            {
+                Index = 1U
+            };
+            Cs.EffectReference effectReference64 = new Cs.EffectReference
+            {
+                Index = 0U
+            };
 
-            Cs.FontReference fontReference64 = new Cs.FontReference() { Index = A.FontCollectionIndexValues.Minor };
-            A.SchemeColor schemeColor223 = new A.SchemeColor() { Val = A.SchemeColorValues.Text1 };
+            Cs.FontReference fontReference64 = new Cs.FontReference
+            {
+                Index = A.FontCollectionIndexValues.Minor
+            };
+            A.SchemeColor schemeColor223 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Text1
+            };
 
             fontReference64.Append(schemeColor223);
 
             Cs.ShapeProperties shapeProperties41 = new Cs.ShapeProperties();
 
-            A.Outline outline23 = new A.Outline() { Width = 28575, CapType = A.LineCapValues.Round };
+            A.Outline outline23 = new A.Outline
+            {
+                Width = 28575,
+                CapType = A.LineCapValues.Round
+            };
 
             A.SolidFill solidFill37 = new A.SolidFill();
-            A.SchemeColor schemeColor224 = new A.SchemeColor() { Val = A.SchemeColorValues.PhColor };
+            A.SchemeColor schemeColor224 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.PhColor
+            };
 
             solidFill37.Append(schemeColor224);
             A.Round round6 = new A.Round();
@@ -7973,28 +14315,55 @@ namespace OfficeOpenXml.Tests
 
             Cs.DataPointMarker dataPointMarker1 = new Cs.DataPointMarker();
 
-            Cs.LineReference lineReference65 = new Cs.LineReference() { Index = 0U };
-            Cs.StyleColor styleColor4 = new Cs.StyleColor() { Val = "auto" };
+            Cs.LineReference lineReference65 = new Cs.LineReference
+            {
+                Index = 0U
+            };
+            Cs.StyleColor styleColor4 = new Cs.StyleColor
+            {
+                Val = "auto"
+            };
 
             lineReference65.Append(styleColor4);
 
-            Cs.FillReference fillReference65 = new Cs.FillReference() { Index = 1U };
-            Cs.StyleColor styleColor5 = new Cs.StyleColor() { Val = "auto" };
+            Cs.FillReference fillReference65 = new Cs.FillReference
+            {
+                Index = 1U
+            };
+            Cs.StyleColor styleColor5 = new Cs.StyleColor
+            {
+                Val = "auto"
+            };
 
             fillReference65.Append(styleColor5);
-            Cs.EffectReference effectReference65 = new Cs.EffectReference() { Index = 0U };
+            Cs.EffectReference effectReference65 = new Cs.EffectReference
+            {
+                Index = 0U
+            };
 
-            Cs.FontReference fontReference65 = new Cs.FontReference() { Index = A.FontCollectionIndexValues.Minor };
-            A.SchemeColor schemeColor225 = new A.SchemeColor() { Val = A.SchemeColorValues.Text1 };
+            Cs.FontReference fontReference65 = new Cs.FontReference
+            {
+                Index = A.FontCollectionIndexValues.Minor
+            };
+            A.SchemeColor schemeColor225 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Text1
+            };
 
             fontReference65.Append(schemeColor225);
 
             Cs.ShapeProperties shapeProperties42 = new Cs.ShapeProperties();
 
-            A.Outline outline24 = new A.Outline() { Width = 9525 };
+            A.Outline outline24 = new A.Outline
+            {
+                Width = 9525
+            };
 
             A.SolidFill solidFill38 = new A.SolidFill();
-            A.SchemeColor schemeColor226 = new A.SchemeColor() { Val = A.SchemeColorValues.PhColor };
+            A.SchemeColor schemeColor226 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.PhColor
+            };
 
             solidFill38.Append(schemeColor226);
 
@@ -8007,28 +14376,57 @@ namespace OfficeOpenXml.Tests
             dataPointMarker1.Append(effectReference65);
             dataPointMarker1.Append(fontReference65);
             dataPointMarker1.Append(shapeProperties42);
-            Cs.MarkerLayoutProperties markerLayoutProperties1 = new Cs.MarkerLayoutProperties() { Symbol = Cs.MarkerStyle.Circle, Size = 5 };
+            Cs.MarkerLayoutProperties markerLayoutProperties1 = new Cs.MarkerLayoutProperties
+            {
+                Symbol = Cs.MarkerStyle.Circle,
+                Size = 5
+            };
 
             Cs.DataPointWireframe dataPointWireframe1 = new Cs.DataPointWireframe();
 
-            Cs.LineReference lineReference66 = new Cs.LineReference() { Index = 0U };
-            Cs.StyleColor styleColor6 = new Cs.StyleColor() { Val = "auto" };
+            Cs.LineReference lineReference66 = new Cs.LineReference
+            {
+                Index = 0U
+            };
+            Cs.StyleColor styleColor6 = new Cs.StyleColor
+            {
+                Val = "auto"
+            };
 
             lineReference66.Append(styleColor6);
-            Cs.FillReference fillReference66 = new Cs.FillReference() { Index = 1U };
-            Cs.EffectReference effectReference66 = new Cs.EffectReference() { Index = 0U };
+            Cs.FillReference fillReference66 = new Cs.FillReference
+            {
+                Index = 1U
+            };
+            Cs.EffectReference effectReference66 = new Cs.EffectReference
+            {
+                Index = 0U
+            };
 
-            Cs.FontReference fontReference66 = new Cs.FontReference() { Index = A.FontCollectionIndexValues.Minor };
-            A.SchemeColor schemeColor227 = new A.SchemeColor() { Val = A.SchemeColorValues.Text1 };
+            Cs.FontReference fontReference66 = new Cs.FontReference
+            {
+                Index = A.FontCollectionIndexValues.Minor
+            };
+            A.SchemeColor schemeColor227 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Text1
+            };
 
             fontReference66.Append(schemeColor227);
 
             Cs.ShapeProperties shapeProperties43 = new Cs.ShapeProperties();
 
-            A.Outline outline25 = new A.Outline() { Width = 9525, CapType = A.LineCapValues.Round };
+            A.Outline outline25 = new A.Outline
+            {
+                Width = 9525,
+                CapType = A.LineCapValues.Round
+            };
 
             A.SolidFill solidFill39 = new A.SolidFill();
-            A.SchemeColor schemeColor228 = new A.SchemeColor() { Val = A.SchemeColorValues.PhColor };
+            A.SchemeColor schemeColor228 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.PhColor
+            };
 
             solidFill39.Append(schemeColor228);
             A.Round round7 = new A.Round();
@@ -8045,15 +14443,36 @@ namespace OfficeOpenXml.Tests
             dataPointWireframe1.Append(shapeProperties43);
 
             Cs.DataTableStyle dataTableStyle1 = new Cs.DataTableStyle();
-            Cs.LineReference lineReference67 = new Cs.LineReference() { Index = 0U };
-            Cs.FillReference fillReference67 = new Cs.FillReference() { Index = 0U };
-            Cs.EffectReference effectReference67 = new Cs.EffectReference() { Index = 0U };
+            Cs.LineReference lineReference67 = new Cs.LineReference
+            {
+                Index = 0U
+            };
+            Cs.FillReference fillReference67 = new Cs.FillReference
+            {
+                Index = 0U
+            };
+            Cs.EffectReference effectReference67 = new Cs.EffectReference
+            {
+                Index = 0U
+            };
 
-            Cs.FontReference fontReference67 = new Cs.FontReference() { Index = A.FontCollectionIndexValues.Minor };
+            Cs.FontReference fontReference67 = new Cs.FontReference
+            {
+                Index = A.FontCollectionIndexValues.Minor
+            };
 
-            A.SchemeColor schemeColor229 = new A.SchemeColor() { Val = A.SchemeColorValues.Text1 };
-            A.LuminanceModulation luminanceModulation25 = new A.LuminanceModulation() { Val = 65000 };
-            A.LuminanceOffset luminanceOffset31 = new A.LuminanceOffset() { Val = 35000 };
+            A.SchemeColor schemeColor229 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Text1
+            };
+            A.LuminanceModulation luminanceModulation25 = new A.LuminanceModulation
+            {
+                Val = 65000
+            };
+            A.LuminanceOffset luminanceOffset31 = new A.LuminanceOffset
+            {
+                Val = 35000
+            };
 
             schemeColor229.Append(luminanceModulation25);
             schemeColor229.Append(luminanceOffset31);
@@ -8063,13 +14482,28 @@ namespace OfficeOpenXml.Tests
             Cs.ShapeProperties shapeProperties44 = new Cs.ShapeProperties();
             A.NoFill noFill10 = new A.NoFill();
 
-            A.Outline outline26 = new A.Outline() { Width = 9525, CapType = A.LineCapValues.Flat, CompoundLineType = A.CompoundLineValues.Single, Alignment = A.PenAlignmentValues.Center };
+            A.Outline outline26 = new A.Outline
+            {
+                Width = 9525,
+                CapType = A.LineCapValues.Flat,
+                CompoundLineType = A.CompoundLineValues.Single,
+                Alignment = A.PenAlignmentValues.Center
+            };
 
             A.SolidFill solidFill40 = new A.SolidFill();
 
-            A.SchemeColor schemeColor230 = new A.SchemeColor() { Val = A.SchemeColorValues.Text1 };
-            A.LuminanceModulation luminanceModulation26 = new A.LuminanceModulation() { Val = 15000 };
-            A.LuminanceOffset luminanceOffset32 = new A.LuminanceOffset() { Val = 85000 };
+            A.SchemeColor schemeColor230 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Text1
+            };
+            A.LuminanceModulation luminanceModulation26 = new A.LuminanceModulation
+            {
+                Val = 15000
+            };
+            A.LuminanceOffset luminanceOffset32 = new A.LuminanceOffset
+            {
+                Val = 85000
+            };
 
             schemeColor230.Append(luminanceModulation26);
             schemeColor230.Append(luminanceOffset32);
@@ -8082,7 +14516,11 @@ namespace OfficeOpenXml.Tests
 
             shapeProperties44.Append(noFill10);
             shapeProperties44.Append(outline26);
-            Cs.TextCharacterPropertiesType textCharacterPropertiesType6 = new Cs.TextCharacterPropertiesType() { FontSize = 900, Kerning = 1200 };
+            Cs.TextCharacterPropertiesType textCharacterPropertiesType6 = new Cs.TextCharacterPropertiesType
+            {
+                FontSize = 900,
+                Kerning = 1200
+            };
 
             dataTableStyle1.Append(lineReference67);
             dataTableStyle1.Append(fillReference67);
@@ -8092,12 +14530,27 @@ namespace OfficeOpenXml.Tests
             dataTableStyle1.Append(textCharacterPropertiesType6);
 
             Cs.DownBar downBar1 = new Cs.DownBar();
-            Cs.LineReference lineReference68 = new Cs.LineReference() { Index = 0U };
-            Cs.FillReference fillReference68 = new Cs.FillReference() { Index = 0U };
-            Cs.EffectReference effectReference68 = new Cs.EffectReference() { Index = 0U };
+            Cs.LineReference lineReference68 = new Cs.LineReference
+            {
+                Index = 0U
+            };
+            Cs.FillReference fillReference68 = new Cs.FillReference
+            {
+                Index = 0U
+            };
+            Cs.EffectReference effectReference68 = new Cs.EffectReference
+            {
+                Index = 0U
+            };
 
-            Cs.FontReference fontReference68 = new Cs.FontReference() { Index = A.FontCollectionIndexValues.Minor };
-            A.SchemeColor schemeColor231 = new A.SchemeColor() { Val = A.SchemeColorValues.Dark1 };
+            Cs.FontReference fontReference68 = new Cs.FontReference
+            {
+                Index = A.FontCollectionIndexValues.Minor
+            };
+            A.SchemeColor schemeColor231 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Dark1
+            };
 
             fontReference68.Append(schemeColor231);
 
@@ -8105,22 +14558,43 @@ namespace OfficeOpenXml.Tests
 
             A.SolidFill solidFill41 = new A.SolidFill();
 
-            A.SchemeColor schemeColor232 = new A.SchemeColor() { Val = A.SchemeColorValues.Dark1 };
-            A.LuminanceModulation luminanceModulation27 = new A.LuminanceModulation() { Val = 65000 };
-            A.LuminanceOffset luminanceOffset33 = new A.LuminanceOffset() { Val = 35000 };
+            A.SchemeColor schemeColor232 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Dark1
+            };
+            A.LuminanceModulation luminanceModulation27 = new A.LuminanceModulation
+            {
+                Val = 65000
+            };
+            A.LuminanceOffset luminanceOffset33 = new A.LuminanceOffset
+            {
+                Val = 35000
+            };
 
             schemeColor232.Append(luminanceModulation27);
             schemeColor232.Append(luminanceOffset33);
 
             solidFill41.Append(schemeColor232);
 
-            A.Outline outline27 = new A.Outline() { Width = 9525 };
+            A.Outline outline27 = new A.Outline
+            {
+                Width = 9525
+            };
 
             A.SolidFill solidFill42 = new A.SolidFill();
 
-            A.SchemeColor schemeColor233 = new A.SchemeColor() { Val = A.SchemeColorValues.Text1 };
-            A.LuminanceModulation luminanceModulation28 = new A.LuminanceModulation() { Val = 65000 };
-            A.LuminanceOffset luminanceOffset34 = new A.LuminanceOffset() { Val = 35000 };
+            A.SchemeColor schemeColor233 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Text1
+            };
+            A.LuminanceModulation luminanceModulation28 = new A.LuminanceModulation
+            {
+                Val = 65000
+            };
+            A.LuminanceOffset luminanceOffset34 = new A.LuminanceOffset
+            {
+                Val = 35000
+            };
 
             schemeColor233.Append(luminanceModulation28);
             schemeColor233.Append(luminanceOffset34);
@@ -8139,24 +14613,54 @@ namespace OfficeOpenXml.Tests
             downBar1.Append(shapeProperties45);
 
             Cs.DropLine dropLine1 = new Cs.DropLine();
-            Cs.LineReference lineReference69 = new Cs.LineReference() { Index = 0U };
-            Cs.FillReference fillReference69 = new Cs.FillReference() { Index = 0U };
-            Cs.EffectReference effectReference69 = new Cs.EffectReference() { Index = 0U };
+            Cs.LineReference lineReference69 = new Cs.LineReference
+            {
+                Index = 0U
+            };
+            Cs.FillReference fillReference69 = new Cs.FillReference
+            {
+                Index = 0U
+            };
+            Cs.EffectReference effectReference69 = new Cs.EffectReference
+            {
+                Index = 0U
+            };
 
-            Cs.FontReference fontReference69 = new Cs.FontReference() { Index = A.FontCollectionIndexValues.Minor };
-            A.SchemeColor schemeColor234 = new A.SchemeColor() { Val = A.SchemeColorValues.Text1 };
+            Cs.FontReference fontReference69 = new Cs.FontReference
+            {
+                Index = A.FontCollectionIndexValues.Minor
+            };
+            A.SchemeColor schemeColor234 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Text1
+            };
 
             fontReference69.Append(schemeColor234);
 
             Cs.ShapeProperties shapeProperties46 = new Cs.ShapeProperties();
 
-            A.Outline outline28 = new A.Outline() { Width = 9525, CapType = A.LineCapValues.Flat, CompoundLineType = A.CompoundLineValues.Single, Alignment = A.PenAlignmentValues.Center };
+            A.Outline outline28 = new A.Outline
+            {
+                Width = 9525,
+                CapType = A.LineCapValues.Flat,
+                CompoundLineType = A.CompoundLineValues.Single,
+                Alignment = A.PenAlignmentValues.Center
+            };
 
             A.SolidFill solidFill43 = new A.SolidFill();
 
-            A.SchemeColor schemeColor235 = new A.SchemeColor() { Val = A.SchemeColorValues.Text1 };
-            A.LuminanceModulation luminanceModulation29 = new A.LuminanceModulation() { Val = 35000 };
-            A.LuminanceOffset luminanceOffset35 = new A.LuminanceOffset() { Val = 65000 };
+            A.SchemeColor schemeColor235 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Text1
+            };
+            A.LuminanceModulation luminanceModulation29 = new A.LuminanceModulation
+            {
+                Val = 35000
+            };
+            A.LuminanceOffset luminanceOffset35 = new A.LuminanceOffset
+            {
+                Val = 65000
+            };
 
             schemeColor235.Append(luminanceModulation29);
             schemeColor235.Append(luminanceOffset35);
@@ -8176,24 +14680,54 @@ namespace OfficeOpenXml.Tests
             dropLine1.Append(shapeProperties46);
 
             Cs.ErrorBar errorBar1 = new Cs.ErrorBar();
-            Cs.LineReference lineReference70 = new Cs.LineReference() { Index = 0U };
-            Cs.FillReference fillReference70 = new Cs.FillReference() { Index = 0U };
-            Cs.EffectReference effectReference70 = new Cs.EffectReference() { Index = 0U };
+            Cs.LineReference lineReference70 = new Cs.LineReference
+            {
+                Index = 0U
+            };
+            Cs.FillReference fillReference70 = new Cs.FillReference
+            {
+                Index = 0U
+            };
+            Cs.EffectReference effectReference70 = new Cs.EffectReference
+            {
+                Index = 0U
+            };
 
-            Cs.FontReference fontReference70 = new Cs.FontReference() { Index = A.FontCollectionIndexValues.Minor };
-            A.SchemeColor schemeColor236 = new A.SchemeColor() { Val = A.SchemeColorValues.Text1 };
+            Cs.FontReference fontReference70 = new Cs.FontReference
+            {
+                Index = A.FontCollectionIndexValues.Minor
+            };
+            A.SchemeColor schemeColor236 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Text1
+            };
 
             fontReference70.Append(schemeColor236);
 
             Cs.ShapeProperties shapeProperties47 = new Cs.ShapeProperties();
 
-            A.Outline outline29 = new A.Outline() { Width = 9525, CapType = A.LineCapValues.Flat, CompoundLineType = A.CompoundLineValues.Single, Alignment = A.PenAlignmentValues.Center };
+            A.Outline outline29 = new A.Outline
+            {
+                Width = 9525,
+                CapType = A.LineCapValues.Flat,
+                CompoundLineType = A.CompoundLineValues.Single,
+                Alignment = A.PenAlignmentValues.Center
+            };
 
             A.SolidFill solidFill44 = new A.SolidFill();
 
-            A.SchemeColor schemeColor237 = new A.SchemeColor() { Val = A.SchemeColorValues.Text1 };
-            A.LuminanceModulation luminanceModulation30 = new A.LuminanceModulation() { Val = 65000 };
-            A.LuminanceOffset luminanceOffset36 = new A.LuminanceOffset() { Val = 35000 };
+            A.SchemeColor schemeColor237 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Text1
+            };
+            A.LuminanceModulation luminanceModulation30 = new A.LuminanceModulation
+            {
+                Val = 65000
+            };
+            A.LuminanceOffset luminanceOffset36 = new A.LuminanceOffset
+            {
+                Val = 35000
+            };
 
             schemeColor237.Append(luminanceModulation30);
             schemeColor237.Append(luminanceOffset36);
@@ -8213,12 +14747,27 @@ namespace OfficeOpenXml.Tests
             errorBar1.Append(shapeProperties47);
 
             Cs.Floor floor1 = new Cs.Floor();
-            Cs.LineReference lineReference71 = new Cs.LineReference() { Index = 0U };
-            Cs.FillReference fillReference71 = new Cs.FillReference() { Index = 0U };
-            Cs.EffectReference effectReference71 = new Cs.EffectReference() { Index = 0U };
+            Cs.LineReference lineReference71 = new Cs.LineReference
+            {
+                Index = 0U
+            };
+            Cs.FillReference fillReference71 = new Cs.FillReference
+            {
+                Index = 0U
+            };
+            Cs.EffectReference effectReference71 = new Cs.EffectReference
+            {
+                Index = 0U
+            };
 
-            Cs.FontReference fontReference71 = new Cs.FontReference() { Index = A.FontCollectionIndexValues.Minor };
-            A.SchemeColor schemeColor238 = new A.SchemeColor() { Val = A.SchemeColorValues.Text1 };
+            Cs.FontReference fontReference71 = new Cs.FontReference
+            {
+                Index = A.FontCollectionIndexValues.Minor
+            };
+            A.SchemeColor schemeColor238 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Text1
+            };
 
             fontReference71.Append(schemeColor238);
 
@@ -8240,24 +14789,54 @@ namespace OfficeOpenXml.Tests
             floor1.Append(shapeProperties48);
 
             Cs.GridlineMajor gridlineMajor1 = new Cs.GridlineMajor();
-            Cs.LineReference lineReference72 = new Cs.LineReference() { Index = 0U };
-            Cs.FillReference fillReference72 = new Cs.FillReference() { Index = 0U };
-            Cs.EffectReference effectReference72 = new Cs.EffectReference() { Index = 0U };
+            Cs.LineReference lineReference72 = new Cs.LineReference
+            {
+                Index = 0U
+            };
+            Cs.FillReference fillReference72 = new Cs.FillReference
+            {
+                Index = 0U
+            };
+            Cs.EffectReference effectReference72 = new Cs.EffectReference
+            {
+                Index = 0U
+            };
 
-            Cs.FontReference fontReference72 = new Cs.FontReference() { Index = A.FontCollectionIndexValues.Minor };
-            A.SchemeColor schemeColor239 = new A.SchemeColor() { Val = A.SchemeColorValues.Text1 };
+            Cs.FontReference fontReference72 = new Cs.FontReference
+            {
+                Index = A.FontCollectionIndexValues.Minor
+            };
+            A.SchemeColor schemeColor239 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Text1
+            };
 
             fontReference72.Append(schemeColor239);
 
             Cs.ShapeProperties shapeProperties49 = new Cs.ShapeProperties();
 
-            A.Outline outline31 = new A.Outline() { Width = 9525, CapType = A.LineCapValues.Flat, CompoundLineType = A.CompoundLineValues.Single, Alignment = A.PenAlignmentValues.Center };
+            A.Outline outline31 = new A.Outline
+            {
+                Width = 9525,
+                CapType = A.LineCapValues.Flat,
+                CompoundLineType = A.CompoundLineValues.Single,
+                Alignment = A.PenAlignmentValues.Center
+            };
 
             A.SolidFill solidFill45 = new A.SolidFill();
 
-            A.SchemeColor schemeColor240 = new A.SchemeColor() { Val = A.SchemeColorValues.Text1 };
-            A.LuminanceModulation luminanceModulation31 = new A.LuminanceModulation() { Val = 15000 };
-            A.LuminanceOffset luminanceOffset37 = new A.LuminanceOffset() { Val = 85000 };
+            A.SchemeColor schemeColor240 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Text1
+            };
+            A.LuminanceModulation luminanceModulation31 = new A.LuminanceModulation
+            {
+                Val = 15000
+            };
+            A.LuminanceOffset luminanceOffset37 = new A.LuminanceOffset
+            {
+                Val = 85000
+            };
 
             schemeColor240.Append(luminanceModulation31);
             schemeColor240.Append(luminanceOffset37);
@@ -8277,24 +14856,54 @@ namespace OfficeOpenXml.Tests
             gridlineMajor1.Append(shapeProperties49);
 
             Cs.GridlineMinor gridlineMinor1 = new Cs.GridlineMinor();
-            Cs.LineReference lineReference73 = new Cs.LineReference() { Index = 0U };
-            Cs.FillReference fillReference73 = new Cs.FillReference() { Index = 0U };
-            Cs.EffectReference effectReference73 = new Cs.EffectReference() { Index = 0U };
+            Cs.LineReference lineReference73 = new Cs.LineReference
+            {
+                Index = 0U
+            };
+            Cs.FillReference fillReference73 = new Cs.FillReference
+            {
+                Index = 0U
+            };
+            Cs.EffectReference effectReference73 = new Cs.EffectReference
+            {
+                Index = 0U
+            };
 
-            Cs.FontReference fontReference73 = new Cs.FontReference() { Index = A.FontCollectionIndexValues.Minor };
-            A.SchemeColor schemeColor241 = new A.SchemeColor() { Val = A.SchemeColorValues.Text1 };
+            Cs.FontReference fontReference73 = new Cs.FontReference
+            {
+                Index = A.FontCollectionIndexValues.Minor
+            };
+            A.SchemeColor schemeColor241 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Text1
+            };
 
             fontReference73.Append(schemeColor241);
 
             Cs.ShapeProperties shapeProperties50 = new Cs.ShapeProperties();
 
-            A.Outline outline32 = new A.Outline() { Width = 9525, CapType = A.LineCapValues.Flat, CompoundLineType = A.CompoundLineValues.Single, Alignment = A.PenAlignmentValues.Center };
+            A.Outline outline32 = new A.Outline
+            {
+                Width = 9525,
+                CapType = A.LineCapValues.Flat,
+                CompoundLineType = A.CompoundLineValues.Single,
+                Alignment = A.PenAlignmentValues.Center
+            };
 
             A.SolidFill solidFill46 = new A.SolidFill();
 
-            A.SchemeColor schemeColor242 = new A.SchemeColor() { Val = A.SchemeColorValues.Text1 };
-            A.LuminanceModulation luminanceModulation32 = new A.LuminanceModulation() { Val = 5000 };
-            A.LuminanceOffset luminanceOffset38 = new A.LuminanceOffset() { Val = 95000 };
+            A.SchemeColor schemeColor242 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Text1
+            };
+            A.LuminanceModulation luminanceModulation32 = new A.LuminanceModulation
+            {
+                Val = 5000
+            };
+            A.LuminanceOffset luminanceOffset38 = new A.LuminanceOffset
+            {
+                Val = 95000
+            };
 
             schemeColor242.Append(luminanceModulation32);
             schemeColor242.Append(luminanceOffset38);
@@ -8314,24 +14923,54 @@ namespace OfficeOpenXml.Tests
             gridlineMinor1.Append(shapeProperties50);
 
             Cs.HiLoLine hiLoLine1 = new Cs.HiLoLine();
-            Cs.LineReference lineReference74 = new Cs.LineReference() { Index = 0U };
-            Cs.FillReference fillReference74 = new Cs.FillReference() { Index = 0U };
-            Cs.EffectReference effectReference74 = new Cs.EffectReference() { Index = 0U };
+            Cs.LineReference lineReference74 = new Cs.LineReference
+            {
+                Index = 0U
+            };
+            Cs.FillReference fillReference74 = new Cs.FillReference
+            {
+                Index = 0U
+            };
+            Cs.EffectReference effectReference74 = new Cs.EffectReference
+            {
+                Index = 0U
+            };
 
-            Cs.FontReference fontReference74 = new Cs.FontReference() { Index = A.FontCollectionIndexValues.Minor };
-            A.SchemeColor schemeColor243 = new A.SchemeColor() { Val = A.SchemeColorValues.Text1 };
+            Cs.FontReference fontReference74 = new Cs.FontReference
+            {
+                Index = A.FontCollectionIndexValues.Minor
+            };
+            A.SchemeColor schemeColor243 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Text1
+            };
 
             fontReference74.Append(schemeColor243);
 
             Cs.ShapeProperties shapeProperties51 = new Cs.ShapeProperties();
 
-            A.Outline outline33 = new A.Outline() { Width = 9525, CapType = A.LineCapValues.Flat, CompoundLineType = A.CompoundLineValues.Single, Alignment = A.PenAlignmentValues.Center };
+            A.Outline outline33 = new A.Outline
+            {
+                Width = 9525,
+                CapType = A.LineCapValues.Flat,
+                CompoundLineType = A.CompoundLineValues.Single,
+                Alignment = A.PenAlignmentValues.Center
+            };
 
             A.SolidFill solidFill47 = new A.SolidFill();
 
-            A.SchemeColor schemeColor244 = new A.SchemeColor() { Val = A.SchemeColorValues.Text1 };
-            A.LuminanceModulation luminanceModulation33 = new A.LuminanceModulation() { Val = 75000 };
-            A.LuminanceOffset luminanceOffset39 = new A.LuminanceOffset() { Val = 25000 };
+            A.SchemeColor schemeColor244 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Text1
+            };
+            A.LuminanceModulation luminanceModulation33 = new A.LuminanceModulation
+            {
+                Val = 75000
+            };
+            A.LuminanceOffset luminanceOffset39 = new A.LuminanceOffset
+            {
+                Val = 25000
+            };
 
             schemeColor244.Append(luminanceModulation33);
             schemeColor244.Append(luminanceOffset39);
@@ -8351,24 +14990,54 @@ namespace OfficeOpenXml.Tests
             hiLoLine1.Append(shapeProperties51);
 
             Cs.LeaderLine leaderLine1 = new Cs.LeaderLine();
-            Cs.LineReference lineReference75 = new Cs.LineReference() { Index = 0U };
-            Cs.FillReference fillReference75 = new Cs.FillReference() { Index = 0U };
-            Cs.EffectReference effectReference75 = new Cs.EffectReference() { Index = 0U };
+            Cs.LineReference lineReference75 = new Cs.LineReference
+            {
+                Index = 0U
+            };
+            Cs.FillReference fillReference75 = new Cs.FillReference
+            {
+                Index = 0U
+            };
+            Cs.EffectReference effectReference75 = new Cs.EffectReference
+            {
+                Index = 0U
+            };
 
-            Cs.FontReference fontReference75 = new Cs.FontReference() { Index = A.FontCollectionIndexValues.Minor };
-            A.SchemeColor schemeColor245 = new A.SchemeColor() { Val = A.SchemeColorValues.Text1 };
+            Cs.FontReference fontReference75 = new Cs.FontReference
+            {
+                Index = A.FontCollectionIndexValues.Minor
+            };
+            A.SchemeColor schemeColor245 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Text1
+            };
 
             fontReference75.Append(schemeColor245);
 
             Cs.ShapeProperties shapeProperties52 = new Cs.ShapeProperties();
 
-            A.Outline outline34 = new A.Outline() { Width = 9525, CapType = A.LineCapValues.Flat, CompoundLineType = A.CompoundLineValues.Single, Alignment = A.PenAlignmentValues.Center };
+            A.Outline outline34 = new A.Outline
+            {
+                Width = 9525,
+                CapType = A.LineCapValues.Flat,
+                CompoundLineType = A.CompoundLineValues.Single,
+                Alignment = A.PenAlignmentValues.Center
+            };
 
             A.SolidFill solidFill48 = new A.SolidFill();
 
-            A.SchemeColor schemeColor246 = new A.SchemeColor() { Val = A.SchemeColorValues.Text1 };
-            A.LuminanceModulation luminanceModulation34 = new A.LuminanceModulation() { Val = 35000 };
-            A.LuminanceOffset luminanceOffset40 = new A.LuminanceOffset() { Val = 65000 };
+            A.SchemeColor schemeColor246 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Text1
+            };
+            A.LuminanceModulation luminanceModulation34 = new A.LuminanceModulation
+            {
+                Val = 35000
+            };
+            A.LuminanceOffset luminanceOffset40 = new A.LuminanceOffset
+            {
+                Val = 65000
+            };
 
             schemeColor246.Append(luminanceModulation34);
             schemeColor246.Append(luminanceOffset40);
@@ -8388,21 +15057,46 @@ namespace OfficeOpenXml.Tests
             leaderLine1.Append(shapeProperties52);
 
             Cs.LegendStyle legendStyle1 = new Cs.LegendStyle();
-            Cs.LineReference lineReference76 = new Cs.LineReference() { Index = 0U };
-            Cs.FillReference fillReference76 = new Cs.FillReference() { Index = 0U };
-            Cs.EffectReference effectReference76 = new Cs.EffectReference() { Index = 0U };
+            Cs.LineReference lineReference76 = new Cs.LineReference
+            {
+                Index = 0U
+            };
+            Cs.FillReference fillReference76 = new Cs.FillReference
+            {
+                Index = 0U
+            };
+            Cs.EffectReference effectReference76 = new Cs.EffectReference
+            {
+                Index = 0U
+            };
 
-            Cs.FontReference fontReference76 = new Cs.FontReference() { Index = A.FontCollectionIndexValues.Minor };
+            Cs.FontReference fontReference76 = new Cs.FontReference
+            {
+                Index = A.FontCollectionIndexValues.Minor
+            };
 
-            A.SchemeColor schemeColor247 = new A.SchemeColor() { Val = A.SchemeColorValues.Text1 };
-            A.LuminanceModulation luminanceModulation35 = new A.LuminanceModulation() { Val = 65000 };
-            A.LuminanceOffset luminanceOffset41 = new A.LuminanceOffset() { Val = 35000 };
+            A.SchemeColor schemeColor247 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Text1
+            };
+            A.LuminanceModulation luminanceModulation35 = new A.LuminanceModulation
+            {
+                Val = 65000
+            };
+            A.LuminanceOffset luminanceOffset41 = new A.LuminanceOffset
+            {
+                Val = 35000
+            };
 
             schemeColor247.Append(luminanceModulation35);
             schemeColor247.Append(luminanceOffset41);
 
             fontReference76.Append(schemeColor247);
-            Cs.TextCharacterPropertiesType textCharacterPropertiesType7 = new Cs.TextCharacterPropertiesType() { FontSize = 900, Kerning = 1200 };
+            Cs.TextCharacterPropertiesType textCharacterPropertiesType7 = new Cs.TextCharacterPropertiesType
+            {
+                FontSize = 900,
+                Kerning = 1200
+            };
 
             legendStyle1.Append(lineReference76);
             legendStyle1.Append(fillReference76);
@@ -8410,13 +15104,34 @@ namespace OfficeOpenXml.Tests
             legendStyle1.Append(fontReference76);
             legendStyle1.Append(textCharacterPropertiesType7);
 
-            Cs.PlotArea plotArea2 = new Cs.PlotArea() { Modifiers = new ListValue<StringValue>() { InnerText = "allowNoFillOverride allowNoLineOverride" } };
-            Cs.LineReference lineReference77 = new Cs.LineReference() { Index = 0U };
-            Cs.FillReference fillReference77 = new Cs.FillReference() { Index = 0U };
-            Cs.EffectReference effectReference77 = new Cs.EffectReference() { Index = 0U };
+            Cs.PlotArea plotArea2 = new Cs.PlotArea
+            {
+                Modifiers = new ListValue<StringValue>
+                {
+                    InnerText = "allowNoFillOverride allowNoLineOverride"
+                }
+            };
+            Cs.LineReference lineReference77 = new Cs.LineReference
+            {
+                Index = 0U
+            };
+            Cs.FillReference fillReference77 = new Cs.FillReference
+            {
+                Index = 0U
+            };
+            Cs.EffectReference effectReference77 = new Cs.EffectReference
+            {
+                Index = 0U
+            };
 
-            Cs.FontReference fontReference77 = new Cs.FontReference() { Index = A.FontCollectionIndexValues.Minor };
-            A.SchemeColor schemeColor248 = new A.SchemeColor() { Val = A.SchemeColorValues.Text1 };
+            Cs.FontReference fontReference77 = new Cs.FontReference
+            {
+                Index = A.FontCollectionIndexValues.Minor
+            };
+            A.SchemeColor schemeColor248 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Text1
+            };
 
             fontReference77.Append(schemeColor248);
 
@@ -8425,13 +15140,34 @@ namespace OfficeOpenXml.Tests
             plotArea2.Append(effectReference77);
             plotArea2.Append(fontReference77);
 
-            Cs.PlotArea3D plotArea3D1 = new Cs.PlotArea3D() { Modifiers = new ListValue<StringValue>() { InnerText = "allowNoFillOverride allowNoLineOverride" } };
-            Cs.LineReference lineReference78 = new Cs.LineReference() { Index = 0U };
-            Cs.FillReference fillReference78 = new Cs.FillReference() { Index = 0U };
-            Cs.EffectReference effectReference78 = new Cs.EffectReference() { Index = 0U };
+            Cs.PlotArea3D plotArea3D1 = new Cs.PlotArea3D
+            {
+                Modifiers = new ListValue<StringValue>
+                {
+                    InnerText = "allowNoFillOverride allowNoLineOverride"
+                }
+            };
+            Cs.LineReference lineReference78 = new Cs.LineReference
+            {
+                Index = 0U
+            };
+            Cs.FillReference fillReference78 = new Cs.FillReference
+            {
+                Index = 0U
+            };
+            Cs.EffectReference effectReference78 = new Cs.EffectReference
+            {
+                Index = 0U
+            };
 
-            Cs.FontReference fontReference78 = new Cs.FontReference() { Index = A.FontCollectionIndexValues.Minor };
-            A.SchemeColor schemeColor249 = new A.SchemeColor() { Val = A.SchemeColorValues.Text1 };
+            Cs.FontReference fontReference78 = new Cs.FontReference
+            {
+                Index = A.FontCollectionIndexValues.Minor
+            };
+            A.SchemeColor schemeColor249 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Text1
+            };
 
             fontReference78.Append(schemeColor249);
 
@@ -8441,21 +15177,46 @@ namespace OfficeOpenXml.Tests
             plotArea3D1.Append(fontReference78);
 
             Cs.SeriesAxis seriesAxis1 = new Cs.SeriesAxis();
-            Cs.LineReference lineReference79 = new Cs.LineReference() { Index = 0U };
-            Cs.FillReference fillReference79 = new Cs.FillReference() { Index = 0U };
-            Cs.EffectReference effectReference79 = new Cs.EffectReference() { Index = 0U };
+            Cs.LineReference lineReference79 = new Cs.LineReference
+            {
+                Index = 0U
+            };
+            Cs.FillReference fillReference79 = new Cs.FillReference
+            {
+                Index = 0U
+            };
+            Cs.EffectReference effectReference79 = new Cs.EffectReference
+            {
+                Index = 0U
+            };
 
-            Cs.FontReference fontReference79 = new Cs.FontReference() { Index = A.FontCollectionIndexValues.Minor };
+            Cs.FontReference fontReference79 = new Cs.FontReference
+            {
+                Index = A.FontCollectionIndexValues.Minor
+            };
 
-            A.SchemeColor schemeColor250 = new A.SchemeColor() { Val = A.SchemeColorValues.Text1 };
-            A.LuminanceModulation luminanceModulation36 = new A.LuminanceModulation() { Val = 65000 };
-            A.LuminanceOffset luminanceOffset42 = new A.LuminanceOffset() { Val = 35000 };
+            A.SchemeColor schemeColor250 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Text1
+            };
+            A.LuminanceModulation luminanceModulation36 = new A.LuminanceModulation
+            {
+                Val = 65000
+            };
+            A.LuminanceOffset luminanceOffset42 = new A.LuminanceOffset
+            {
+                Val = 35000
+            };
 
             schemeColor250.Append(luminanceModulation36);
             schemeColor250.Append(luminanceOffset42);
 
             fontReference79.Append(schemeColor250);
-            Cs.TextCharacterPropertiesType textCharacterPropertiesType8 = new Cs.TextCharacterPropertiesType() { FontSize = 900, Kerning = 1200 };
+            Cs.TextCharacterPropertiesType textCharacterPropertiesType8 = new Cs.TextCharacterPropertiesType
+            {
+                FontSize = 900,
+                Kerning = 1200
+            };
 
             seriesAxis1.Append(lineReference79);
             seriesAxis1.Append(fillReference79);
@@ -8464,24 +15225,54 @@ namespace OfficeOpenXml.Tests
             seriesAxis1.Append(textCharacterPropertiesType8);
 
             Cs.SeriesLine seriesLine1 = new Cs.SeriesLine();
-            Cs.LineReference lineReference80 = new Cs.LineReference() { Index = 0U };
-            Cs.FillReference fillReference80 = new Cs.FillReference() { Index = 0U };
-            Cs.EffectReference effectReference80 = new Cs.EffectReference() { Index = 0U };
+            Cs.LineReference lineReference80 = new Cs.LineReference
+            {
+                Index = 0U
+            };
+            Cs.FillReference fillReference80 = new Cs.FillReference
+            {
+                Index = 0U
+            };
+            Cs.EffectReference effectReference80 = new Cs.EffectReference
+            {
+                Index = 0U
+            };
 
-            Cs.FontReference fontReference80 = new Cs.FontReference() { Index = A.FontCollectionIndexValues.Minor };
-            A.SchemeColor schemeColor251 = new A.SchemeColor() { Val = A.SchemeColorValues.Text1 };
+            Cs.FontReference fontReference80 = new Cs.FontReference
+            {
+                Index = A.FontCollectionIndexValues.Minor
+            };
+            A.SchemeColor schemeColor251 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Text1
+            };
 
             fontReference80.Append(schemeColor251);
 
             Cs.ShapeProperties shapeProperties53 = new Cs.ShapeProperties();
 
-            A.Outline outline35 = new A.Outline() { Width = 9525, CapType = A.LineCapValues.Flat, CompoundLineType = A.CompoundLineValues.Single, Alignment = A.PenAlignmentValues.Center };
+            A.Outline outline35 = new A.Outline
+            {
+                Width = 9525,
+                CapType = A.LineCapValues.Flat,
+                CompoundLineType = A.CompoundLineValues.Single,
+                Alignment = A.PenAlignmentValues.Center
+            };
 
             A.SolidFill solidFill49 = new A.SolidFill();
 
-            A.SchemeColor schemeColor252 = new A.SchemeColor() { Val = A.SchemeColorValues.Text1 };
-            A.LuminanceModulation luminanceModulation37 = new A.LuminanceModulation() { Val = 35000 };
-            A.LuminanceOffset luminanceOffset43 = new A.LuminanceOffset() { Val = 65000 };
+            A.SchemeColor schemeColor252 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Text1
+            };
+            A.LuminanceModulation luminanceModulation37 = new A.LuminanceModulation
+            {
+                Val = 35000
+            };
+            A.LuminanceOffset luminanceOffset43 = new A.LuminanceOffset
+            {
+                Val = 65000
+            };
 
             schemeColor252.Append(luminanceModulation37);
             schemeColor252.Append(luminanceOffset43);
@@ -8501,21 +15292,49 @@ namespace OfficeOpenXml.Tests
             seriesLine1.Append(shapeProperties53);
 
             Cs.TitleStyle titleStyle1 = new Cs.TitleStyle();
-            Cs.LineReference lineReference81 = new Cs.LineReference() { Index = 0U };
-            Cs.FillReference fillReference81 = new Cs.FillReference() { Index = 0U };
-            Cs.EffectReference effectReference81 = new Cs.EffectReference() { Index = 0U };
+            Cs.LineReference lineReference81 = new Cs.LineReference
+            {
+                Index = 0U
+            };
+            Cs.FillReference fillReference81 = new Cs.FillReference
+            {
+                Index = 0U
+            };
+            Cs.EffectReference effectReference81 = new Cs.EffectReference
+            {
+                Index = 0U
+            };
 
-            Cs.FontReference fontReference81 = new Cs.FontReference() { Index = A.FontCollectionIndexValues.Minor };
+            Cs.FontReference fontReference81 = new Cs.FontReference
+            {
+                Index = A.FontCollectionIndexValues.Minor
+            };
 
-            A.SchemeColor schemeColor253 = new A.SchemeColor() { Val = A.SchemeColorValues.Text1 };
-            A.LuminanceModulation luminanceModulation38 = new A.LuminanceModulation() { Val = 65000 };
-            A.LuminanceOffset luminanceOffset44 = new A.LuminanceOffset() { Val = 35000 };
+            A.SchemeColor schemeColor253 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Text1
+            };
+            A.LuminanceModulation luminanceModulation38 = new A.LuminanceModulation
+            {
+                Val = 65000
+            };
+            A.LuminanceOffset luminanceOffset44 = new A.LuminanceOffset
+            {
+                Val = 35000
+            };
 
             schemeColor253.Append(luminanceModulation38);
             schemeColor253.Append(luminanceOffset44);
 
             fontReference81.Append(schemeColor253);
-            Cs.TextCharacterPropertiesType textCharacterPropertiesType9 = new Cs.TextCharacterPropertiesType() { FontSize = 1400, Bold = false, Kerning = 1200, Spacing = 0, Baseline = 0 };
+            Cs.TextCharacterPropertiesType textCharacterPropertiesType9 = new Cs.TextCharacterPropertiesType
+            {
+                FontSize = 1400,
+                Bold = false,
+                Kerning = 1200,
+                Spacing = 0,
+                Baseline = 0
+            };
 
             titleStyle1.Append(lineReference81);
             titleStyle1.Append(fillReference81);
@@ -8525,27 +15344,55 @@ namespace OfficeOpenXml.Tests
 
             Cs.TrendlineStyle trendlineStyle1 = new Cs.TrendlineStyle();
 
-            Cs.LineReference lineReference82 = new Cs.LineReference() { Index = 0U };
-            Cs.StyleColor styleColor7 = new Cs.StyleColor() { Val = "auto" };
+            Cs.LineReference lineReference82 = new Cs.LineReference
+            {
+                Index = 0U
+            };
+            Cs.StyleColor styleColor7 = new Cs.StyleColor
+            {
+                Val = "auto"
+            };
 
             lineReference82.Append(styleColor7);
-            Cs.FillReference fillReference82 = new Cs.FillReference() { Index = 0U };
-            Cs.EffectReference effectReference82 = new Cs.EffectReference() { Index = 0U };
+            Cs.FillReference fillReference82 = new Cs.FillReference
+            {
+                Index = 0U
+            };
+            Cs.EffectReference effectReference82 = new Cs.EffectReference
+            {
+                Index = 0U
+            };
 
-            Cs.FontReference fontReference82 = new Cs.FontReference() { Index = A.FontCollectionIndexValues.Minor };
-            A.SchemeColor schemeColor254 = new A.SchemeColor() { Val = A.SchemeColorValues.Text1 };
+            Cs.FontReference fontReference82 = new Cs.FontReference
+            {
+                Index = A.FontCollectionIndexValues.Minor
+            };
+            A.SchemeColor schemeColor254 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Text1
+            };
 
             fontReference82.Append(schemeColor254);
 
             Cs.ShapeProperties shapeProperties54 = new Cs.ShapeProperties();
 
-            A.Outline outline36 = new A.Outline() { Width = 19050, CapType = A.LineCapValues.Round };
+            A.Outline outline36 = new A.Outline
+            {
+                Width = 19050,
+                CapType = A.LineCapValues.Round
+            };
 
             A.SolidFill solidFill50 = new A.SolidFill();
-            A.SchemeColor schemeColor255 = new A.SchemeColor() { Val = A.SchemeColorValues.PhColor };
+            A.SchemeColor schemeColor255 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.PhColor
+            };
 
             solidFill50.Append(schemeColor255);
-            A.PresetDash presetDash12 = new A.PresetDash() { Val = A.PresetLineDashValues.SystemDot };
+            A.PresetDash presetDash12 = new A.PresetDash
+            {
+                Val = A.PresetLineDashValues.SystemDot
+            };
 
             outline36.Append(solidFill50);
             outline36.Append(presetDash12);
@@ -8559,21 +15406,46 @@ namespace OfficeOpenXml.Tests
             trendlineStyle1.Append(shapeProperties54);
 
             Cs.TrendlineLabel trendlineLabel1 = new Cs.TrendlineLabel();
-            Cs.LineReference lineReference83 = new Cs.LineReference() { Index = 0U };
-            Cs.FillReference fillReference83 = new Cs.FillReference() { Index = 0U };
-            Cs.EffectReference effectReference83 = new Cs.EffectReference() { Index = 0U };
+            Cs.LineReference lineReference83 = new Cs.LineReference
+            {
+                Index = 0U
+            };
+            Cs.FillReference fillReference83 = new Cs.FillReference
+            {
+                Index = 0U
+            };
+            Cs.EffectReference effectReference83 = new Cs.EffectReference
+            {
+                Index = 0U
+            };
 
-            Cs.FontReference fontReference83 = new Cs.FontReference() { Index = A.FontCollectionIndexValues.Minor };
+            Cs.FontReference fontReference83 = new Cs.FontReference
+            {
+                Index = A.FontCollectionIndexValues.Minor
+            };
 
-            A.SchemeColor schemeColor256 = new A.SchemeColor() { Val = A.SchemeColorValues.Text1 };
-            A.LuminanceModulation luminanceModulation39 = new A.LuminanceModulation() { Val = 65000 };
-            A.LuminanceOffset luminanceOffset45 = new A.LuminanceOffset() { Val = 35000 };
+            A.SchemeColor schemeColor256 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Text1
+            };
+            A.LuminanceModulation luminanceModulation39 = new A.LuminanceModulation
+            {
+                Val = 65000
+            };
+            A.LuminanceOffset luminanceOffset45 = new A.LuminanceOffset
+            {
+                Val = 35000
+            };
 
             schemeColor256.Append(luminanceModulation39);
             schemeColor256.Append(luminanceOffset45);
 
             fontReference83.Append(schemeColor256);
-            Cs.TextCharacterPropertiesType textCharacterPropertiesType10 = new Cs.TextCharacterPropertiesType() { FontSize = 900, Kerning = 1200 };
+            Cs.TextCharacterPropertiesType textCharacterPropertiesType10 = new Cs.TextCharacterPropertiesType
+            {
+                FontSize = 900,
+                Kerning = 1200
+            };
 
             trendlineLabel1.Append(lineReference83);
             trendlineLabel1.Append(fillReference83);
@@ -8582,29 +15454,59 @@ namespace OfficeOpenXml.Tests
             trendlineLabel1.Append(textCharacterPropertiesType10);
 
             Cs.UpBar upBar1 = new Cs.UpBar();
-            Cs.LineReference lineReference84 = new Cs.LineReference() { Index = 0U };
-            Cs.FillReference fillReference84 = new Cs.FillReference() { Index = 0U };
-            Cs.EffectReference effectReference84 = new Cs.EffectReference() { Index = 0U };
+            Cs.LineReference lineReference84 = new Cs.LineReference
+            {
+                Index = 0U
+            };
+            Cs.FillReference fillReference84 = new Cs.FillReference
+            {
+                Index = 0U
+            };
+            Cs.EffectReference effectReference84 = new Cs.EffectReference
+            {
+                Index = 0U
+            };
 
-            Cs.FontReference fontReference84 = new Cs.FontReference() { Index = A.FontCollectionIndexValues.Minor };
-            A.SchemeColor schemeColor257 = new A.SchemeColor() { Val = A.SchemeColorValues.Dark1 };
+            Cs.FontReference fontReference84 = new Cs.FontReference
+            {
+                Index = A.FontCollectionIndexValues.Minor
+            };
+            A.SchemeColor schemeColor257 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Dark1
+            };
 
             fontReference84.Append(schemeColor257);
 
             Cs.ShapeProperties shapeProperties55 = new Cs.ShapeProperties();
 
             A.SolidFill solidFill51 = new A.SolidFill();
-            A.SchemeColor schemeColor258 = new A.SchemeColor() { Val = A.SchemeColorValues.Light1 };
+            A.SchemeColor schemeColor258 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Light1
+            };
 
             solidFill51.Append(schemeColor258);
 
-            A.Outline outline37 = new A.Outline() { Width = 9525 };
+            A.Outline outline37 = new A.Outline
+            {
+                Width = 9525
+            };
 
             A.SolidFill solidFill52 = new A.SolidFill();
 
-            A.SchemeColor schemeColor259 = new A.SchemeColor() { Val = A.SchemeColorValues.Text1 };
-            A.LuminanceModulation luminanceModulation40 = new A.LuminanceModulation() { Val = 15000 };
-            A.LuminanceOffset luminanceOffset46 = new A.LuminanceOffset() { Val = 85000 };
+            A.SchemeColor schemeColor259 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Text1
+            };
+            A.LuminanceModulation luminanceModulation40 = new A.LuminanceModulation
+            {
+                Val = 15000
+            };
+            A.LuminanceOffset luminanceOffset46 = new A.LuminanceOffset
+            {
+                Val = 85000
+            };
 
             schemeColor259.Append(luminanceModulation40);
             schemeColor259.Append(luminanceOffset46);
@@ -8623,21 +15525,46 @@ namespace OfficeOpenXml.Tests
             upBar1.Append(shapeProperties55);
 
             Cs.ValueAxis valueAxis2 = new Cs.ValueAxis();
-            Cs.LineReference lineReference85 = new Cs.LineReference() { Index = 0U };
-            Cs.FillReference fillReference85 = new Cs.FillReference() { Index = 0U };
-            Cs.EffectReference effectReference85 = new Cs.EffectReference() { Index = 0U };
+            Cs.LineReference lineReference85 = new Cs.LineReference
+            {
+                Index = 0U
+            };
+            Cs.FillReference fillReference85 = new Cs.FillReference
+            {
+                Index = 0U
+            };
+            Cs.EffectReference effectReference85 = new Cs.EffectReference
+            {
+                Index = 0U
+            };
 
-            Cs.FontReference fontReference85 = new Cs.FontReference() { Index = A.FontCollectionIndexValues.Minor };
+            Cs.FontReference fontReference85 = new Cs.FontReference
+            {
+                Index = A.FontCollectionIndexValues.Minor
+            };
 
-            A.SchemeColor schemeColor260 = new A.SchemeColor() { Val = A.SchemeColorValues.Text1 };
-            A.LuminanceModulation luminanceModulation41 = new A.LuminanceModulation() { Val = 65000 };
-            A.LuminanceOffset luminanceOffset47 = new A.LuminanceOffset() { Val = 35000 };
+            A.SchemeColor schemeColor260 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Text1
+            };
+            A.LuminanceModulation luminanceModulation41 = new A.LuminanceModulation
+            {
+                Val = 65000
+            };
+            A.LuminanceOffset luminanceOffset47 = new A.LuminanceOffset
+            {
+                Val = 35000
+            };
 
             schemeColor260.Append(luminanceModulation41);
             schemeColor260.Append(luminanceOffset47);
 
             fontReference85.Append(schemeColor260);
-            Cs.TextCharacterPropertiesType textCharacterPropertiesType11 = new Cs.TextCharacterPropertiesType() { FontSize = 900, Kerning = 1200 };
+            Cs.TextCharacterPropertiesType textCharacterPropertiesType11 = new Cs.TextCharacterPropertiesType
+            {
+                FontSize = 900,
+                Kerning = 1200
+            };
 
             valueAxis2.Append(lineReference85);
             valueAxis2.Append(fillReference85);
@@ -8646,12 +15573,27 @@ namespace OfficeOpenXml.Tests
             valueAxis2.Append(textCharacterPropertiesType11);
 
             Cs.Wall wall1 = new Cs.Wall();
-            Cs.LineReference lineReference86 = new Cs.LineReference() { Index = 0U };
-            Cs.FillReference fillReference86 = new Cs.FillReference() { Index = 0U };
-            Cs.EffectReference effectReference86 = new Cs.EffectReference() { Index = 0U };
+            Cs.LineReference lineReference86 = new Cs.LineReference
+            {
+                Index = 0U
+            };
+            Cs.FillReference fillReference86 = new Cs.FillReference
+            {
+                Index = 0U
+            };
+            Cs.EffectReference effectReference86 = new Cs.EffectReference
+            {
+                Index = 0U
+            };
 
-            Cs.FontReference fontReference86 = new Cs.FontReference() { Index = A.FontCollectionIndexValues.Minor };
-            A.SchemeColor schemeColor261 = new A.SchemeColor() { Val = A.SchemeColorValues.Text1 };
+            Cs.FontReference fontReference86 = new Cs.FontReference
+            {
+                Index = A.FontCollectionIndexValues.Minor
+            };
+            A.SchemeColor schemeColor261 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.Text1
+            };
 
             fontReference86.Append(schemeColor261);
 
@@ -8729,7 +15671,12 @@ namespace OfficeOpenXml.Tests
 
             CommentList commentList1 = new CommentList();
 
-            Comment comment1 = new Comment() { Reference = "V10", AuthorId = 0U, ShapeId = 0U };
+            Comment comment1 = new Comment
+            {
+                Reference = "V10",
+                AuthorId = 0U,
+                ShapeId = 0U
+            };
 
             CommentText commentText1 = new CommentText();
 
@@ -8737,10 +15684,22 @@ namespace OfficeOpenXml.Tests
 
             RunProperties runProperties14 = new RunProperties();
             Bold bold1 = new Bold();
-            FontSize fontSize1 = new FontSize() { Val = 9D };
-            Color color1 = new Color() { Indexed = 81U };
-            RunFont runFont1 = new RunFont() { Val = "Tahoma" };
-            RunPropertyCharSet runPropertyCharSet1 = new RunPropertyCharSet() { Val = 1 };
+            FontSize fontSize1 = new FontSize
+            {
+                Val = 9D
+            };
+            Color color1 = new Color
+            {
+                Indexed = 81U
+            };
+            RunFont runFont1 = new RunFont
+            {
+                Val = "Tahoma"
+            };
+            RunPropertyCharSet runPropertyCharSet1 = new RunPropertyCharSet
+            {
+                Val = 1
+            };
 
             runProperties14.Append(bold1);
             runProperties14.Append(fontSize1);
@@ -8756,16 +15715,31 @@ namespace OfficeOpenXml.Tests
             Run run15 = new Run();
 
             RunProperties runProperties15 = new RunProperties();
-            FontSize fontSize2 = new FontSize() { Val = 9D };
-            Color color2 = new Color() { Indexed = 81U };
-            RunFont runFont2 = new RunFont() { Val = "Tahoma" };
-            RunPropertyCharSet runPropertyCharSet2 = new RunPropertyCharSet() { Val = 1 };
+            FontSize fontSize2 = new FontSize
+            {
+                Val = 9D
+            };
+            Color color2 = new Color
+            {
+                Indexed = 81U
+            };
+            RunFont runFont2 = new RunFont
+            {
+                Val = "Tahoma"
+            };
+            RunPropertyCharSet runPropertyCharSet2 = new RunPropertyCharSet
+            {
+                Val = 1
+            };
 
             runProperties15.Append(fontSize2);
             runProperties15.Append(color2);
             runProperties15.Append(runFont2);
             runProperties15.Append(runPropertyCharSet2);
-            Text text15 = new Text() { Space = SpaceProcessingModeValues.Preserve };
+            Text text15 = new Text
+            {
+                Space = SpaceProcessingModeValues.Preserve
+            };
             text15.Text = "\nThis is a comment";
 
             run15.Append(runProperties15);
@@ -8787,18 +15761,50 @@ namespace OfficeOpenXml.Tests
         // Generates content of tableDefinitionPart1.
         void GenerateTableDefinitionPart1Content(TableDefinitionPart tableDefinitionPart1)
         {
-            Table table1 = new Table() { Id = 1U, Name = "Table1", DisplayName = "Table1", Reference = "A17:C19", TotalsRowShown = false };
-            AutoFilter autoFilter1 = new AutoFilter() { Reference = "A17:C19" };
+            Table table1 = new Table
+            {
+                Id = 1U,
+                Name = "Table1",
+                DisplayName = "Table1",
+                Reference = "A17:C19",
+                TotalsRowShown = false
+            };
+            AutoFilter autoFilter1 = new AutoFilter
+            {
+                Reference = "A17:C19"
+            };
 
-            TableColumns tableColumns1 = new TableColumns() { Count = 3U };
-            TableColumn tableColumn1 = new TableColumn() { Id = 1U, Name = "a" };
-            TableColumn tableColumn2 = new TableColumn() { Id = 2U, Name = "b" };
-            TableColumn tableColumn3 = new TableColumn() { Id = 3U, Name = "c" };
+            TableColumns tableColumns1 = new TableColumns
+            {
+                Count = 3U
+            };
+            TableColumn tableColumn1 = new TableColumn
+            {
+                Id = 1U,
+                Name = "a"
+            };
+            TableColumn tableColumn2 = new TableColumn
+            {
+                Id = 2U,
+                Name = "b"
+            };
+            TableColumn tableColumn3 = new TableColumn
+            {
+                Id = 3U,
+                Name = "c"
+            };
 
             tableColumns1.Append(tableColumn1);
             tableColumns1.Append(tableColumn2);
             tableColumns1.Append(tableColumn3);
-            TableStyleInfo tableStyleInfo1 = new TableStyleInfo() { Name = "TableStyleMedium2", ShowFirstColumn = false, ShowLastColumn = false, ShowRowStripes = true, ShowColumnStripes = false };
+            TableStyleInfo tableStyleInfo1 = new TableStyleInfo
+            {
+                Name = "TableStyleMedium2",
+                ShowFirstColumn = false,
+                ShowLastColumn = false,
+                ShowRowStripes = true,
+                ShowColumnStripes = false
+            };
 
             table1.Append(autoFilter1);
             table1.Append(tableColumns1);
@@ -8820,7 +15826,12 @@ namespace OfficeOpenXml.Tests
         void GenerateCalculationChainPart1Content(CalculationChainPart calculationChainPart1)
         {
             CalculationChain calculationChain1 = new CalculationChain();
-            CalculationCell calculationCell1 = new CalculationCell() { CellReference = "A6", SheetId = 1, NewLevel = true };
+            CalculationCell calculationCell1 = new CalculationCell
+            {
+                CellReference = "A6",
+                SheetId = 1,
+                NewLevel = true
+            };
 
             calculationChain1.Append(calculationCell1);
 
@@ -8830,7 +15841,11 @@ namespace OfficeOpenXml.Tests
         // Generates content of sharedStringTablePart1.
         void GenerateSharedStringTablePart1Content(SharedStringTablePart sharedStringTablePart1)
         {
-            SharedStringTable sharedStringTable1 = new SharedStringTable() { Count = 7U, UniqueCount = 7U };
+            SharedStringTable sharedStringTable1 = new SharedStringTable
+            {
+                Count = 7U,
+                UniqueCount = 7U
+            };
 
             SharedStringItem sharedStringItem1 = new SharedStringItem();
             Text text16 = new Text();
@@ -8888,18 +15903,43 @@ namespace OfficeOpenXml.Tests
         // Generates content of workbookStylesPart1.
         void GenerateWorkbookStylesPart1Content(WorkbookStylesPart workbookStylesPart1)
         {
-            Stylesheet stylesheet1 = new Stylesheet() { MCAttributes = new MarkupCompatibilityAttributes() { Ignorable = "x14ac" } };
+            Stylesheet stylesheet1 = new Stylesheet
+            {
+                MCAttributes = new MarkupCompatibilityAttributes
+                {
+                    Ignorable = "x14ac"
+                }
+            };
             stylesheet1.AddNamespaceDeclaration("mc", "http://schemas.openxmlformats.org/markup-compatibility/2006");
             stylesheet1.AddNamespaceDeclaration("x14ac", "http://schemas.microsoft.com/office/spreadsheetml/2009/9/ac");
 
-            Fonts fonts1 = new Fonts() { Count = 5U, KnownFonts = true };
+            Fonts fonts1 = new Fonts
+            {
+                Count = 5U,
+                KnownFonts = true
+            };
 
             Font font1 = new Font();
-            FontSize fontSize3 = new FontSize() { Val = 11D };
-            Color color3 = new Color() { Theme = 1U };
-            FontName fontName1 = new FontName() { Val = "Calibri" };
-            FontFamilyNumbering fontFamilyNumbering1 = new FontFamilyNumbering() { Val = 2 };
-            FontScheme fontScheme2 = new FontScheme() { Val = FontSchemeValues.Minor };
+            FontSize fontSize3 = new FontSize
+            {
+                Val = 11D
+            };
+            Color color3 = new Color
+            {
+                Theme = 1U
+            };
+            FontName fontName1 = new FontName
+            {
+                Val = "Calibri"
+            };
+            FontFamilyNumbering fontFamilyNumbering1 = new FontFamilyNumbering
+            {
+                Val = 2
+            };
+            FontScheme fontScheme2 = new FontScheme
+            {
+                Val = FontSchemeValues.Minor
+            };
 
             font1.Append(fontSize3);
             font1.Append(color3);
@@ -8910,11 +15950,26 @@ namespace OfficeOpenXml.Tests
             Font font2 = new Font();
             Bold bold2 = new Bold();
             Underline underline1 = new Underline();
-            FontSize fontSize4 = new FontSize() { Val = 11D };
-            Color color4 = new Color() { Rgb = "FFFF0000" };
-            FontName fontName2 = new FontName() { Val = "Calibri" };
-            FontFamilyNumbering fontFamilyNumbering2 = new FontFamilyNumbering() { Val = 2 };
-            FontScheme fontScheme3 = new FontScheme() { Val = FontSchemeValues.Minor };
+            FontSize fontSize4 = new FontSize
+            {
+                Val = 11D
+            };
+            Color color4 = new Color
+            {
+                Rgb = "FFFF0000"
+            };
+            FontName fontName2 = new FontName
+            {
+                Val = "Calibri"
+            };
+            FontFamilyNumbering fontFamilyNumbering2 = new FontFamilyNumbering
+            {
+                Val = 2
+            };
+            FontScheme fontScheme3 = new FontScheme
+            {
+                Val = FontSchemeValues.Minor
+            };
 
             font2.Append(bold2);
             font2.Append(underline1);
@@ -8926,11 +15981,26 @@ namespace OfficeOpenXml.Tests
 
             Font font3 = new Font();
             Underline underline2 = new Underline();
-            FontSize fontSize5 = new FontSize() { Val = 11D };
-            Color color5 = new Color() { Theme = 10U };
-            FontName fontName3 = new FontName() { Val = "Calibri" };
-            FontFamilyNumbering fontFamilyNumbering3 = new FontFamilyNumbering() { Val = 2 };
-            FontScheme fontScheme4 = new FontScheme() { Val = FontSchemeValues.Minor };
+            FontSize fontSize5 = new FontSize
+            {
+                Val = 11D
+            };
+            Color color5 = new Color
+            {
+                Theme = 10U
+            };
+            FontName fontName3 = new FontName
+            {
+                Val = "Calibri"
+            };
+            FontFamilyNumbering fontFamilyNumbering3 = new FontFamilyNumbering
+            {
+                Val = 2
+            };
+            FontScheme fontScheme4 = new FontScheme
+            {
+                Val = FontSchemeValues.Minor
+            };
 
             font3.Append(underline2);
             font3.Append(fontSize5);
@@ -8940,10 +16010,22 @@ namespace OfficeOpenXml.Tests
             font3.Append(fontScheme4);
 
             Font font4 = new Font();
-            FontSize fontSize6 = new FontSize() { Val = 9D };
-            Color color6 = new Color() { Indexed = 81U };
-            FontName fontName4 = new FontName() { Val = "Tahoma" };
-            FontCharSet fontCharSet1 = new FontCharSet() { Val = 1 };
+            FontSize fontSize6 = new FontSize
+            {
+                Val = 9D
+            };
+            Color color6 = new Color
+            {
+                Indexed = 81U
+            };
+            FontName fontName4 = new FontName
+            {
+                Val = "Tahoma"
+            };
+            FontCharSet fontCharSet1 = new FontCharSet
+            {
+                Val = 1
+            };
 
             font4.Append(fontSize6);
             font4.Append(color6);
@@ -8952,10 +16034,22 @@ namespace OfficeOpenXml.Tests
 
             Font font5 = new Font();
             Bold bold3 = new Bold();
-            FontSize fontSize7 = new FontSize() { Val = 9D };
-            Color color7 = new Color() { Indexed = 81U };
-            FontName fontName5 = new FontName() { Val = "Tahoma" };
-            FontCharSet fontCharSet2 = new FontCharSet() { Val = 1 };
+            FontSize fontSize7 = new FontSize
+            {
+                Val = 9D
+            };
+            Color color7 = new Color
+            {
+                Indexed = 81U
+            };
+            FontName fontName5 = new FontName
+            {
+                Val = "Tahoma"
+            };
+            FontCharSet fontCharSet2 = new FontCharSet
+            {
+                Val = 1
+            };
 
             font5.Append(bold3);
             font5.Append(fontSize7);
@@ -8969,22 +16063,34 @@ namespace OfficeOpenXml.Tests
             fonts1.Append(font4);
             fonts1.Append(font5);
 
-            Fills fills1 = new Fills() { Count = 2U };
+            Fills fills1 = new Fills
+            {
+                Count = 2U
+            };
 
             Fill fill1 = new Fill();
-            PatternFill patternFill1 = new PatternFill() { PatternType = PatternValues.None };
+            PatternFill patternFill1 = new PatternFill
+            {
+                PatternType = PatternValues.None
+            };
 
             fill1.Append(patternFill1);
 
             Fill fill2 = new Fill();
-            PatternFill patternFill2 = new PatternFill() { PatternType = PatternValues.Gray125 };
+            PatternFill patternFill2 = new PatternFill
+            {
+                PatternType = PatternValues.Gray125
+            };
 
             fill2.Append(patternFill2);
 
             fills1.Append(fill1);
             fills1.Append(fill2);
 
-            Borders borders1 = new Borders() { Count = 1U };
+            Borders borders1 = new Borders
+            {
+                Count = 1U
+            };
 
             Border border1 = new Border();
             LeftBorder leftBorder1 = new LeftBorder();
@@ -9001,48 +16107,137 @@ namespace OfficeOpenXml.Tests
 
             borders1.Append(border1);
 
-            CellStyleFormats cellStyleFormats1 = new CellStyleFormats() { Count = 2U };
-            CellFormat cellFormat1 = new CellFormat() { NumberFormatId = 0U, FontId = 0U, FillId = 0U, BorderId = 0U };
-            CellFormat cellFormat2 = new CellFormat() { NumberFormatId = 0U, FontId = 2U, FillId = 0U, BorderId = 0U, ApplyNumberFormat = false, ApplyFill = false, ApplyBorder = false, ApplyAlignment = false, ApplyProtection = false };
+            CellStyleFormats cellStyleFormats1 = new CellStyleFormats
+            {
+                Count = 2U
+            };
+            CellFormat cellFormat1 = new CellFormat
+            {
+                NumberFormatId = 0U,
+                FontId = 0U,
+                FillId = 0U,
+                BorderId = 0U
+            };
+            CellFormat cellFormat2 = new CellFormat
+            {
+                NumberFormatId = 0U,
+                FontId = 2U,
+                FillId = 0U,
+                BorderId = 0U,
+                ApplyNumberFormat = false,
+                ApplyFill = false,
+                ApplyBorder = false,
+                ApplyAlignment = false,
+                ApplyProtection = false
+            };
 
             cellStyleFormats1.Append(cellFormat1);
             cellStyleFormats1.Append(cellFormat2);
 
-            CellFormats cellFormats1 = new CellFormats() { Count = 4U };
-            CellFormat cellFormat3 = new CellFormat() { NumberFormatId = 0U, FontId = 0U, FillId = 0U, BorderId = 0U, FormatId = 0U };
-            CellFormat cellFormat4 = new CellFormat() { NumberFormatId = 0U, FontId = 1U, FillId = 0U, BorderId = 0U, FormatId = 0U, ApplyFont = true };
+            CellFormats cellFormats1 = new CellFormats
+            {
+                Count = 4U
+            };
+            CellFormat cellFormat3 = new CellFormat
+            {
+                NumberFormatId = 0U,
+                FontId = 0U,
+                FillId = 0U,
+                BorderId = 0U,
+                FormatId = 0U
+            };
+            CellFormat cellFormat4 = new CellFormat
+            {
+                NumberFormatId = 0U,
+                FontId = 1U,
+                FillId = 0U,
+                BorderId = 0U,
+                FormatId = 0U,
+                ApplyFont = true
+            };
 
-            CellFormat cellFormat5 = new CellFormat() { NumberFormatId = 0U, FontId = 0U, FillId = 0U, BorderId = 0U, FormatId = 0U, ApplyAlignment = true };
-            Alignment alignment1 = new Alignment() { WrapText = true };
+            CellFormat cellFormat5 = new CellFormat
+            {
+                NumberFormatId = 0U,
+                FontId = 0U,
+                FillId = 0U,
+                BorderId = 0U,
+                FormatId = 0U,
+                ApplyAlignment = true
+            };
+            Alignment alignment1 = new Alignment
+            {
+                WrapText = true
+            };
 
             cellFormat5.Append(alignment1);
-            CellFormat cellFormat6 = new CellFormat() { NumberFormatId = 0U, FontId = 2U, FillId = 0U, BorderId = 0U, FormatId = 1U };
+            CellFormat cellFormat6 = new CellFormat
+            {
+                NumberFormatId = 0U,
+                FontId = 2U,
+                FillId = 0U,
+                BorderId = 0U,
+                FormatId = 1U
+            };
 
             cellFormats1.Append(cellFormat3);
             cellFormats1.Append(cellFormat4);
             cellFormats1.Append(cellFormat5);
             cellFormats1.Append(cellFormat6);
 
-            CellStyles cellStyles1 = new CellStyles() { Count = 2U };
-            CellStyle cellStyle1 = new CellStyle() { Name = "Hyperlink", FormatId = 1U, BuiltinId = 8U };
-            CellStyle cellStyle2 = new CellStyle() { Name = "Normal", FormatId = 0U, BuiltinId = 0U };
+            CellStyles cellStyles1 = new CellStyles
+            {
+                Count = 2U
+            };
+            CellStyle cellStyle1 = new CellStyle
+            {
+                Name = "Hyperlink",
+                FormatId = 1U,
+                BuiltinId = 8U
+            };
+            CellStyle cellStyle2 = new CellStyle
+            {
+                Name = "Normal",
+                FormatId = 0U,
+                BuiltinId = 0U
+            };
 
             cellStyles1.Append(cellStyle1);
             cellStyles1.Append(cellStyle2);
-            DifferentialFormats differentialFormats1 = new DifferentialFormats() { Count = 0U };
-            TableStyles tableStyles1 = new TableStyles() { Count = 0U, DefaultTableStyle = "TableStyleMedium2", DefaultPivotStyle = "PivotStyleMedium9" };
+            DifferentialFormats differentialFormats1 = new DifferentialFormats
+            {
+                Count = 0U
+            };
+            TableStyles tableStyles1 = new TableStyles
+            {
+                Count = 0U,
+                DefaultTableStyle = "TableStyleMedium2",
+                DefaultPivotStyle = "PivotStyleMedium9"
+            };
 
             StylesheetExtensionList stylesheetExtensionList1 = new StylesheetExtensionList();
 
-            StylesheetExtension stylesheetExtension1 = new StylesheetExtension() { Uri = "{EB79DEF2-80B8-43e5-95BD-54CBDDF9020C}" };
+            StylesheetExtension stylesheetExtension1 = new StylesheetExtension
+            {
+                Uri = "{EB79DEF2-80B8-43e5-95BD-54CBDDF9020C}"
+            };
             stylesheetExtension1.AddNamespaceDeclaration("x14", "http://schemas.microsoft.com/office/spreadsheetml/2009/9/main");
-            X14.SlicerStyles slicerStyles1 = new X14.SlicerStyles() { DefaultSlicerStyle = "SlicerStyleLight1" };
+            X14.SlicerStyles slicerStyles1 = new X14.SlicerStyles
+            {
+                DefaultSlicerStyle = "SlicerStyleLight1"
+            };
 
             stylesheetExtension1.Append(slicerStyles1);
 
-            StylesheetExtension stylesheetExtension2 = new StylesheetExtension() { Uri = "{9260A510-F301-46a8-8635-F512D64BE5F5}" };
+            StylesheetExtension stylesheetExtension2 = new StylesheetExtension
+            {
+                Uri = "{9260A510-F301-46a8-8635-F512D64BE5F5}"
+            };
             stylesheetExtension2.AddNamespaceDeclaration("x15", "http://schemas.microsoft.com/office/spreadsheetml/2010/11/main");
-            X15.TimelineStyles timelineStyles1 = new X15.TimelineStyles() { DefaultTimelineStyle = "TimeSlicerStyleLight1" };
+            X15.TimelineStyles timelineStyles1 = new X15.TimelineStyles
+            {
+                DefaultTimelineStyle = "TimeSlicerStyleLight1"
+            };
 
             stylesheetExtension2.Append(timelineStyles1);
 

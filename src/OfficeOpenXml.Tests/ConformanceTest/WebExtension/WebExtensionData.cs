@@ -97,16 +97,34 @@ namespace OfficeOpenXml.Tests.WebExtensionClass
             Wetp.Taskpanes taskpanes1 = new Wetp.Taskpanes();
             taskpanes1.AddNamespaceDeclaration("wetp", "http://schemas.microsoft.com/office/webextensions/taskpanes/2010/11");
 
-            Wetp.WebExtensionTaskpane webExtensionTaskpane1 = new Wetp.WebExtensionTaskpane() { DockState = string.Empty, Visibility = true, Width = 270D, Row = 1U };
+            Wetp.WebExtensionTaskpane webExtensionTaskpane1 = new Wetp.WebExtensionTaskpane
+            {
+                DockState = string.Empty,
+                Visibility = true,
+                Width = 270D,
+                Row = 1U
+            };
 
-            Wetp.WebExtensionPartReference webExtensionPartReference1 = new Wetp.WebExtensionPartReference() { Id = "rId1" };
+            Wetp.WebExtensionPartReference webExtensionPartReference1 = new Wetp.WebExtensionPartReference
+            {
+                Id = "rId1"
+            };
             webExtensionPartReference1.AddNamespaceDeclaration("r", "http://schemas.openxmlformats.org/officeDocument/2006/relationships");
 
             webExtensionTaskpane1.Append(webExtensionPartReference1);
 
-            Wetp.WebExtensionTaskpane webExtensionTaskpane2 = new Wetp.WebExtensionTaskpane() { DockState = string.Empty, Visibility = true, Width = 270D, Row = 2U };
+            Wetp.WebExtensionTaskpane webExtensionTaskpane2 = new Wetp.WebExtensionTaskpane
+            {
+                DockState = string.Empty,
+                Visibility = true,
+                Width = 270D,
+                Row = 2U
+            };
 
-            Wetp.WebExtensionPartReference webExtensionPartReference2 = new Wetp.WebExtensionPartReference() { Id = "rId2" };
+            Wetp.WebExtensionPartReference webExtensionPartReference2 = new Wetp.WebExtensionPartReference
+            {
+                Id = "rId2"
+            };
             webExtensionPartReference2.AddNamespaceDeclaration("r", "http://schemas.openxmlformats.org/officeDocument/2006/relationships");
 
             webExtensionTaskpane2.Append(webExtensionPartReference2);
@@ -120,9 +138,18 @@ namespace OfficeOpenXml.Tests.WebExtensionClass
         // Generates content of webExtensionPart1.
         static void GenerateWebExtensionPart1Content(WebExtensionPart webExtensionPart1)
         {
-            We.WebExtension webExtension1 = new We.WebExtension() { Id = "{FDBCC95A-4F5D-4EE2-B679-0C399AE7911A}" };
+            We.WebExtension webExtension1 = new We.WebExtension
+            {
+                Id = "{FDBCC95A-4F5D-4EE2-B679-0C399AE7911A}"
+            };
             webExtension1.AddNamespaceDeclaration("we", "http://schemas.microsoft.com/office/webextensions/webextension/2010/11");
-            We.WebExtensionStoreReference webExtensionStoreReference1 = new We.WebExtensionStoreReference() { Id = "JArgil_M3_Taskpane_ActiveX", Version = "15.0", Store = "developer", StoreType = "Registry" };
+            We.WebExtensionStoreReference webExtensionStoreReference1 = new We.WebExtensionStoreReference
+            {
+                Id = "JArgil_M3_Taskpane_ActiveX",
+                Version = "15.0",
+                Store = "developer",
+                StoreType = "Registry"
+            };
             We.WebExtensionReferenceList webExtensionReferenceList1 = new We.WebExtensionReferenceList();
             We.WebExtensionPropertyBag webExtensionPropertyBag1 = new We.WebExtensionPropertyBag();
             We.WebExtensionBindingList webExtensionBindingList1 = new We.WebExtensionBindingList();
@@ -142,9 +169,18 @@ namespace OfficeOpenXml.Tests.WebExtensionClass
         // Generates content of webExtensionPart2.
         static void GenerateWebExtensionPart2Content(WebExtensionPart webExtensionPart2)
         {
-            We.WebExtension webExtension2 = new We.WebExtension() { Id = "{4C8E485B-015B-4A7A-8E64-00F01CCA9580}" };
+            We.WebExtension webExtension2 = new We.WebExtension
+            {
+                Id = "{4C8E485B-015B-4A7A-8E64-00F01CCA9580}"
+            };
             webExtension2.AddNamespaceDeclaration("we", "http://schemas.microsoft.com/office/webextensions/webextension/2010/11");
-            We.WebExtensionStoreReference webExtensionStoreReference2 = new We.WebExtensionStoreReference() { Id = "JArgil_M3_Taskpane_1", Version = "15.0", Store = "developer", StoreType = "Registry" };
+            We.WebExtensionStoreReference webExtensionStoreReference2 = new We.WebExtensionStoreReference
+            {
+                Id = "JArgil_M3_Taskpane_1",
+                Version = "15.0",
+                Store = "developer",
+                StoreType = "Registry"
+            };
             We.WebExtensionReferenceList webExtensionReferenceList2 = new We.WebExtensionReferenceList();
             We.WebExtensionPropertyBag webExtensionPropertyBag2 = new We.WebExtensionPropertyBag();
             We.WebExtensionBindingList webExtensionBindingList2 = new We.WebExtensionBindingList();
@@ -164,19 +200,40 @@ namespace OfficeOpenXml.Tests.WebExtensionClass
         // Generates content of workbookPart1.
         static void GenerateWorkbookPart1Content(WorkbookPart workbookPart1)
         {
-            Workbook workbook1 = new Workbook() { MCAttributes = new MarkupCompatibilityAttributes() { Ignorable = "x15" } };
+            Workbook workbook1 = new Workbook
+            {
+                MCAttributes = new MarkupCompatibilityAttributes
+                {
+                    Ignorable = "x15"
+                }
+            };
             workbook1.AddNamespaceDeclaration("r", "http://schemas.openxmlformats.org/officeDocument/2006/relationships");
             workbook1.AddNamespaceDeclaration("mc", "http://schemas.openxmlformats.org/markup-compatibility/2006");
             workbook1.AddNamespaceDeclaration("x15", "http://schemas.microsoft.com/office/spreadsheetml/2010/11/main");
-            FileVersion fileVersion1 = new FileVersion() { ApplicationName = "xl", LastEdited = "6", LowestEdited = "6", BuildVersion = "14420" };
-            WorkbookProperties workbookProperties1 = new WorkbookProperties() { DefaultThemeVersion = 153222U };
+            FileVersion fileVersion1 = new FileVersion
+            {
+                ApplicationName = "xl",
+                LastEdited = "6",
+                LowestEdited = "6",
+                BuildVersion = "14420"
+            };
+            WorkbookProperties workbookProperties1 = new WorkbookProperties
+            {
+                DefaultThemeVersion = 153222U
+            };
 
             AlternateContent alternateContent1 = new AlternateContent();
             alternateContent1.AddNamespaceDeclaration("mc", "http://schemas.openxmlformats.org/markup-compatibility/2006");
 
-            AlternateContentChoice alternateContentChoice1 = new AlternateContentChoice() { Requires = "x15" };
+            AlternateContentChoice alternateContentChoice1 = new AlternateContentChoice
+            {
+                Requires = "x15"
+            };
 
-            X15ac.AbsolutePath absolutePath1 = new X15ac.AbsolutePath() { Url = "D:\\Users\\dito\\Desktop\\TestDocumentResaver\\OpenXmlApiConversion\\WebExtension\\" };
+            X15ac.AbsolutePath absolutePath1 = new X15ac.AbsolutePath
+            {
+                Url = "D:\\Users\\dito\\Desktop\\TestDocumentResaver\\OpenXmlApiConversion\\WebExtension\\"
+            };
             absolutePath1.AddNamespaceDeclaration("x15ac", "http://schemas.microsoft.com/office/spreadsheetml/2010/11/ac");
 
             alternateContentChoice1.Append(absolutePath1);
@@ -184,23 +241,48 @@ namespace OfficeOpenXml.Tests.WebExtensionClass
             alternateContent1.Append(alternateContentChoice1);
 
             BookViews bookViews1 = new BookViews();
-            WorkbookView workbookView1 = new WorkbookView() { XWindow = 0, YWindow = 0, WindowWidth = 26940U, WindowHeight = 15120U };
+            WorkbookView workbookView1 = new WorkbookView
+            {
+                XWindow = 0,
+                YWindow = 0,
+                WindowWidth = 26940U,
+                WindowHeight = 15120U
+            };
 
             bookViews1.Append(workbookView1);
 
             Sheets sheets1 = new Sheets();
-            Sheet sheet1 = new Sheet() { Name = "Sheet1", SheetId = 1U, Id = "rId1" };
-            Sheet sheet2 = new Sheet() { Name = "Sheet2", SheetId = 2U, Id = "rId2" };
+            Sheet sheet1 = new Sheet
+            {
+                Name = "Sheet1",
+                SheetId = 1U,
+                Id = "rId1"
+            };
+            Sheet sheet2 = new Sheet
+            {
+                Name = "Sheet2",
+                SheetId = 2U,
+                Id = "rId2"
+            };
 
             sheets1.Append(sheet1);
             sheets1.Append(sheet2);
-            CalculationProperties calculationProperties1 = new CalculationProperties() { CalculationId = 152511U };
+            CalculationProperties calculationProperties1 = new CalculationProperties
+            {
+                CalculationId = 152511U
+            };
 
             WorkbookExtensionList workbookExtensionList1 = new WorkbookExtensionList();
 
-            WorkbookExtension workbookExtension1 = new WorkbookExtension() { Uri = "{140A7094-0E35-4892-8432-C4D2E57EDEB5}" };
+            WorkbookExtension workbookExtension1 = new WorkbookExtension
+            {
+                Uri = "{140A7094-0E35-4892-8432-C4D2E57EDEB5}"
+            };
             workbookExtension1.AddNamespaceDeclaration("x15", "http://schemas.microsoft.com/office/spreadsheetml/2010/11/main");
-            X15.WorkbookProperties workbookProperties2 = new X15.WorkbookProperties() { ChartTrackingReferenceBase = true };
+            X15.WorkbookProperties workbookProperties2 = new X15.WorkbookProperties
+            {
+                ChartTrackingReferenceBase = true
+            };
 
             workbookExtension1.Append(workbookProperties2);
 
@@ -220,70 +302,114 @@ namespace OfficeOpenXml.Tests.WebExtensionClass
         // Generates content of themePart1.
         static void GenerateThemePart1Content(ThemePart themePart1)
         {
-            A.Theme theme1 = new A.Theme() { Name = "Office Theme" };
+            A.Theme theme1 = new A.Theme
+            {
+                Name = "Office Theme"
+            };
             theme1.AddNamespaceDeclaration("a", "http://schemas.openxmlformats.org/drawingml/2006/main");
 
             A.ThemeElements themeElements1 = new A.ThemeElements();
 
-            A.ColorScheme colorScheme1 = new A.ColorScheme() { Name = "Office" };
+            A.ColorScheme colorScheme1 = new A.ColorScheme
+            {
+                Name = "Office"
+            };
 
             A.Dark1Color dark1Color1 = new A.Dark1Color();
-            A.SystemColor systemColor1 = new A.SystemColor() { Val = A.SystemColorValues.WindowText, LastColor = "000000" };
+            A.SystemColor systemColor1 = new A.SystemColor
+            {
+                Val = A.SystemColorValues.WindowText,
+                LastColor = "000000"
+            };
 
             dark1Color1.Append(systemColor1);
 
             A.Light1Color light1Color1 = new A.Light1Color();
-            A.SystemColor systemColor2 = new A.SystemColor() { Val = A.SystemColorValues.Window, LastColor = "FFFFFF" };
+            A.SystemColor systemColor2 = new A.SystemColor
+            {
+                Val = A.SystemColorValues.Window,
+                LastColor = "FFFFFF"
+            };
 
             light1Color1.Append(systemColor2);
 
             A.Dark2Color dark2Color1 = new A.Dark2Color();
-            A.RgbColorModelHex rgbColorModelHex1 = new A.RgbColorModelHex() { Val = "44546A" };
+            A.RgbColorModelHex rgbColorModelHex1 = new A.RgbColorModelHex
+            {
+                Val = "44546A"
+            };
 
             dark2Color1.Append(rgbColorModelHex1);
 
             A.Light2Color light2Color1 = new A.Light2Color();
-            A.RgbColorModelHex rgbColorModelHex2 = new A.RgbColorModelHex() { Val = "E7E6E6" };
+            A.RgbColorModelHex rgbColorModelHex2 = new A.RgbColorModelHex
+            {
+                Val = "E7E6E6"
+            };
 
             light2Color1.Append(rgbColorModelHex2);
 
             A.Accent1Color accent1Color1 = new A.Accent1Color();
-            A.RgbColorModelHex rgbColorModelHex3 = new A.RgbColorModelHex() { Val = "5B9BD5" };
+            A.RgbColorModelHex rgbColorModelHex3 = new A.RgbColorModelHex
+            {
+                Val = "5B9BD5"
+            };
 
             accent1Color1.Append(rgbColorModelHex3);
 
             A.Accent2Color accent2Color1 = new A.Accent2Color();
-            A.RgbColorModelHex rgbColorModelHex4 = new A.RgbColorModelHex() { Val = "ED7D31" };
+            A.RgbColorModelHex rgbColorModelHex4 = new A.RgbColorModelHex
+            {
+                Val = "ED7D31"
+            };
 
             accent2Color1.Append(rgbColorModelHex4);
 
             A.Accent3Color accent3Color1 = new A.Accent3Color();
-            A.RgbColorModelHex rgbColorModelHex5 = new A.RgbColorModelHex() { Val = "A5A5A5" };
+            A.RgbColorModelHex rgbColorModelHex5 = new A.RgbColorModelHex
+            {
+                Val = "A5A5A5"
+            };
 
             accent3Color1.Append(rgbColorModelHex5);
 
             A.Accent4Color accent4Color1 = new A.Accent4Color();
-            A.RgbColorModelHex rgbColorModelHex6 = new A.RgbColorModelHex() { Val = "FFC000" };
+            A.RgbColorModelHex rgbColorModelHex6 = new A.RgbColorModelHex
+            {
+                Val = "FFC000"
+            };
 
             accent4Color1.Append(rgbColorModelHex6);
 
             A.Accent5Color accent5Color1 = new A.Accent5Color();
-            A.RgbColorModelHex rgbColorModelHex7 = new A.RgbColorModelHex() { Val = "4472C4" };
+            A.RgbColorModelHex rgbColorModelHex7 = new A.RgbColorModelHex
+            {
+                Val = "4472C4"
+            };
 
             accent5Color1.Append(rgbColorModelHex7);
 
             A.Accent6Color accent6Color1 = new A.Accent6Color();
-            A.RgbColorModelHex rgbColorModelHex8 = new A.RgbColorModelHex() { Val = "70AD47" };
+            A.RgbColorModelHex rgbColorModelHex8 = new A.RgbColorModelHex
+            {
+                Val = "70AD47"
+            };
 
             accent6Color1.Append(rgbColorModelHex8);
 
             A.Hyperlink hyperlink1 = new A.Hyperlink();
-            A.RgbColorModelHex rgbColorModelHex9 = new A.RgbColorModelHex() { Val = "0563C1" };
+            A.RgbColorModelHex rgbColorModelHex9 = new A.RgbColorModelHex
+            {
+                Val = "0563C1"
+            };
 
             hyperlink1.Append(rgbColorModelHex9);
 
             A.FollowedHyperlinkColor followedHyperlinkColor1 = new A.FollowedHyperlinkColor();
-            A.RgbColorModelHex rgbColorModelHex10 = new A.RgbColorModelHex() { Val = "954F72" };
+            A.RgbColorModelHex rgbColorModelHex10 = new A.RgbColorModelHex
+            {
+                Val = "954F72"
+            };
 
             followedHyperlinkColor1.Append(rgbColorModelHex10);
 
@@ -300,42 +426,175 @@ namespace OfficeOpenXml.Tests.WebExtensionClass
             colorScheme1.Append(hyperlink1);
             colorScheme1.Append(followedHyperlinkColor1);
 
-            A.FontScheme fontScheme1 = new A.FontScheme() { Name = "Office" };
+            A.FontScheme fontScheme1 = new A.FontScheme
+            {
+                Name = "Office"
+            };
 
             A.MajorFont majorFont1 = new A.MajorFont();
-            A.LatinFont latinFont1 = new A.LatinFont() { Typeface = "Calibri Light", Panose = "020F0302020204030204" };
-            A.EastAsianFont eastAsianFont1 = new A.EastAsianFont() { Typeface = string.Empty };
-            A.ComplexScriptFont complexScriptFont1 = new A.ComplexScriptFont() { Typeface = string.Empty };
-            A.SupplementalFont supplementalFont1 = new A.SupplementalFont() { Script = "Jpan", Typeface = "ＭＳ Ｐゴシック" };
-            A.SupplementalFont supplementalFont2 = new A.SupplementalFont() { Script = "Hang", Typeface = "맑은 고딕" };
-            A.SupplementalFont supplementalFont3 = new A.SupplementalFont() { Script = "Hans", Typeface = "宋体" };
-            A.SupplementalFont supplementalFont4 = new A.SupplementalFont() { Script = "Hant", Typeface = "新細明體" };
-            A.SupplementalFont supplementalFont5 = new A.SupplementalFont() { Script = "Arab", Typeface = "Times New Roman" };
-            A.SupplementalFont supplementalFont6 = new A.SupplementalFont() { Script = "Hebr", Typeface = "Times New Roman" };
-            A.SupplementalFont supplementalFont7 = new A.SupplementalFont() { Script = "Thai", Typeface = "Tahoma" };
-            A.SupplementalFont supplementalFont8 = new A.SupplementalFont() { Script = "Ethi", Typeface = "Nyala" };
-            A.SupplementalFont supplementalFont9 = new A.SupplementalFont() { Script = "Beng", Typeface = "Vrinda" };
-            A.SupplementalFont supplementalFont10 = new A.SupplementalFont() { Script = "Gujr", Typeface = "Shruti" };
-            A.SupplementalFont supplementalFont11 = new A.SupplementalFont() { Script = "Khmr", Typeface = "MoolBoran" };
-            A.SupplementalFont supplementalFont12 = new A.SupplementalFont() { Script = "Knda", Typeface = "Tunga" };
-            A.SupplementalFont supplementalFont13 = new A.SupplementalFont() { Script = "Guru", Typeface = "Raavi" };
-            A.SupplementalFont supplementalFont14 = new A.SupplementalFont() { Script = "Cans", Typeface = "Euphemia" };
-            A.SupplementalFont supplementalFont15 = new A.SupplementalFont() { Script = "Cher", Typeface = "Plantagenet Cherokee" };
-            A.SupplementalFont supplementalFont16 = new A.SupplementalFont() { Script = "Yiii", Typeface = "Microsoft Yi Baiti" };
-            A.SupplementalFont supplementalFont17 = new A.SupplementalFont() { Script = "Tibt", Typeface = "Microsoft Himalaya" };
-            A.SupplementalFont supplementalFont18 = new A.SupplementalFont() { Script = "Thaa", Typeface = "MV Boli" };
-            A.SupplementalFont supplementalFont19 = new A.SupplementalFont() { Script = "Deva", Typeface = "Mangal" };
-            A.SupplementalFont supplementalFont20 = new A.SupplementalFont() { Script = "Telu", Typeface = "Gautami" };
-            A.SupplementalFont supplementalFont21 = new A.SupplementalFont() { Script = "Taml", Typeface = "Latha" };
-            A.SupplementalFont supplementalFont22 = new A.SupplementalFont() { Script = "Syrc", Typeface = "Estrangelo Edessa" };
-            A.SupplementalFont supplementalFont23 = new A.SupplementalFont() { Script = "Orya", Typeface = "Kalinga" };
-            A.SupplementalFont supplementalFont24 = new A.SupplementalFont() { Script = "Mlym", Typeface = "Kartika" };
-            A.SupplementalFont supplementalFont25 = new A.SupplementalFont() { Script = "Laoo", Typeface = "DokChampa" };
-            A.SupplementalFont supplementalFont26 = new A.SupplementalFont() { Script = "Sinh", Typeface = "Iskoola Pota" };
-            A.SupplementalFont supplementalFont27 = new A.SupplementalFont() { Script = "Mong", Typeface = "Mongolian Baiti" };
-            A.SupplementalFont supplementalFont28 = new A.SupplementalFont() { Script = "Viet", Typeface = "Times New Roman" };
-            A.SupplementalFont supplementalFont29 = new A.SupplementalFont() { Script = "Uigh", Typeface = "Microsoft Uighur" };
-            A.SupplementalFont supplementalFont30 = new A.SupplementalFont() { Script = "Geor", Typeface = "Sylfaen" };
+            A.LatinFont latinFont1 = new A.LatinFont
+            {
+                Typeface = "Calibri Light",
+                Panose = "020F0302020204030204"
+            };
+            A.EastAsianFont eastAsianFont1 = new A.EastAsianFont
+            {
+                Typeface = string.Empty
+            };
+            A.ComplexScriptFont complexScriptFont1 = new A.ComplexScriptFont
+            {
+                Typeface = string.Empty
+            };
+            A.SupplementalFont supplementalFont1 = new A.SupplementalFont
+            {
+                Script = "Jpan",
+                Typeface = "ＭＳ Ｐゴシック"
+            };
+            A.SupplementalFont supplementalFont2 = new A.SupplementalFont
+            {
+                Script = "Hang",
+                Typeface = "맑은 고딕"
+            };
+            A.SupplementalFont supplementalFont3 = new A.SupplementalFont
+            {
+                Script = "Hans",
+                Typeface = "宋体"
+            };
+            A.SupplementalFont supplementalFont4 = new A.SupplementalFont
+            {
+                Script = "Hant",
+                Typeface = "新細明體"
+            };
+            A.SupplementalFont supplementalFont5 = new A.SupplementalFont
+            {
+                Script = "Arab",
+                Typeface = "Times New Roman"
+            };
+            A.SupplementalFont supplementalFont6 = new A.SupplementalFont
+            {
+                Script = "Hebr",
+                Typeface = "Times New Roman"
+            };
+            A.SupplementalFont supplementalFont7 = new A.SupplementalFont
+            {
+                Script = "Thai",
+                Typeface = "Tahoma"
+            };
+            A.SupplementalFont supplementalFont8 = new A.SupplementalFont
+            {
+                Script = "Ethi",
+                Typeface = "Nyala"
+            };
+            A.SupplementalFont supplementalFont9 = new A.SupplementalFont
+            {
+                Script = "Beng",
+                Typeface = "Vrinda"
+            };
+            A.SupplementalFont supplementalFont10 = new A.SupplementalFont
+            {
+                Script = "Gujr",
+                Typeface = "Shruti"
+            };
+            A.SupplementalFont supplementalFont11 = new A.SupplementalFont
+            {
+                Script = "Khmr",
+                Typeface = "MoolBoran"
+            };
+            A.SupplementalFont supplementalFont12 = new A.SupplementalFont
+            {
+                Script = "Knda",
+                Typeface = "Tunga"
+            };
+            A.SupplementalFont supplementalFont13 = new A.SupplementalFont
+            {
+                Script = "Guru",
+                Typeface = "Raavi"
+            };
+            A.SupplementalFont supplementalFont14 = new A.SupplementalFont
+            {
+                Script = "Cans",
+                Typeface = "Euphemia"
+            };
+            A.SupplementalFont supplementalFont15 = new A.SupplementalFont
+            {
+                Script = "Cher",
+                Typeface = "Plantagenet Cherokee"
+            };
+            A.SupplementalFont supplementalFont16 = new A.SupplementalFont
+            {
+                Script = "Yiii",
+                Typeface = "Microsoft Yi Baiti"
+            };
+            A.SupplementalFont supplementalFont17 = new A.SupplementalFont
+            {
+                Script = "Tibt",
+                Typeface = "Microsoft Himalaya"
+            };
+            A.SupplementalFont supplementalFont18 = new A.SupplementalFont
+            {
+                Script = "Thaa",
+                Typeface = "MV Boli"
+            };
+            A.SupplementalFont supplementalFont19 = new A.SupplementalFont
+            {
+                Script = "Deva",
+                Typeface = "Mangal"
+            };
+            A.SupplementalFont supplementalFont20 = new A.SupplementalFont
+            {
+                Script = "Telu",
+                Typeface = "Gautami"
+            };
+            A.SupplementalFont supplementalFont21 = new A.SupplementalFont
+            {
+                Script = "Taml",
+                Typeface = "Latha"
+            };
+            A.SupplementalFont supplementalFont22 = new A.SupplementalFont
+            {
+                Script = "Syrc",
+                Typeface = "Estrangelo Edessa"
+            };
+            A.SupplementalFont supplementalFont23 = new A.SupplementalFont
+            {
+                Script = "Orya",
+                Typeface = "Kalinga"
+            };
+            A.SupplementalFont supplementalFont24 = new A.SupplementalFont
+            {
+                Script = "Mlym",
+                Typeface = "Kartika"
+            };
+            A.SupplementalFont supplementalFont25 = new A.SupplementalFont
+            {
+                Script = "Laoo",
+                Typeface = "DokChampa"
+            };
+            A.SupplementalFont supplementalFont26 = new A.SupplementalFont
+            {
+                Script = "Sinh",
+                Typeface = "Iskoola Pota"
+            };
+            A.SupplementalFont supplementalFont27 = new A.SupplementalFont
+            {
+                Script = "Mong",
+                Typeface = "Mongolian Baiti"
+            };
+            A.SupplementalFont supplementalFont28 = new A.SupplementalFont
+            {
+                Script = "Viet",
+                Typeface = "Times New Roman"
+            };
+            A.SupplementalFont supplementalFont29 = new A.SupplementalFont
+            {
+                Script = "Uigh",
+                Typeface = "Microsoft Uighur"
+            };
+            A.SupplementalFont supplementalFont30 = new A.SupplementalFont
+            {
+                Script = "Geor",
+                Typeface = "Sylfaen"
+            };
 
             majorFont1.Append(latinFont1);
             majorFont1.Append(eastAsianFont1);
@@ -372,39 +631,169 @@ namespace OfficeOpenXml.Tests.WebExtensionClass
             majorFont1.Append(supplementalFont30);
 
             A.MinorFont minorFont1 = new A.MinorFont();
-            A.LatinFont latinFont2 = new A.LatinFont() { Typeface = "Calibri", Panose = "020F0502020204030204" };
-            A.EastAsianFont eastAsianFont2 = new A.EastAsianFont() { Typeface = string.Empty };
-            A.ComplexScriptFont complexScriptFont2 = new A.ComplexScriptFont() { Typeface = string.Empty };
-            A.SupplementalFont supplementalFont31 = new A.SupplementalFont() { Script = "Jpan", Typeface = "ＭＳ Ｐゴシック" };
-            A.SupplementalFont supplementalFont32 = new A.SupplementalFont() { Script = "Hang", Typeface = "맑은 고딕" };
-            A.SupplementalFont supplementalFont33 = new A.SupplementalFont() { Script = "Hans", Typeface = "宋体" };
-            A.SupplementalFont supplementalFont34 = new A.SupplementalFont() { Script = "Hant", Typeface = "新細明體" };
-            A.SupplementalFont supplementalFont35 = new A.SupplementalFont() { Script = "Arab", Typeface = "Arial" };
-            A.SupplementalFont supplementalFont36 = new A.SupplementalFont() { Script = "Hebr", Typeface = "Arial" };
-            A.SupplementalFont supplementalFont37 = new A.SupplementalFont() { Script = "Thai", Typeface = "Tahoma" };
-            A.SupplementalFont supplementalFont38 = new A.SupplementalFont() { Script = "Ethi", Typeface = "Nyala" };
-            A.SupplementalFont supplementalFont39 = new A.SupplementalFont() { Script = "Beng", Typeface = "Vrinda" };
-            A.SupplementalFont supplementalFont40 = new A.SupplementalFont() { Script = "Gujr", Typeface = "Shruti" };
-            A.SupplementalFont supplementalFont41 = new A.SupplementalFont() { Script = "Khmr", Typeface = "DaunPenh" };
-            A.SupplementalFont supplementalFont42 = new A.SupplementalFont() { Script = "Knda", Typeface = "Tunga" };
-            A.SupplementalFont supplementalFont43 = new A.SupplementalFont() { Script = "Guru", Typeface = "Raavi" };
-            A.SupplementalFont supplementalFont44 = new A.SupplementalFont() { Script = "Cans", Typeface = "Euphemia" };
-            A.SupplementalFont supplementalFont45 = new A.SupplementalFont() { Script = "Cher", Typeface = "Plantagenet Cherokee" };
-            A.SupplementalFont supplementalFont46 = new A.SupplementalFont() { Script = "Yiii", Typeface = "Microsoft Yi Baiti" };
-            A.SupplementalFont supplementalFont47 = new A.SupplementalFont() { Script = "Tibt", Typeface = "Microsoft Himalaya" };
-            A.SupplementalFont supplementalFont48 = new A.SupplementalFont() { Script = "Thaa", Typeface = "MV Boli" };
-            A.SupplementalFont supplementalFont49 = new A.SupplementalFont() { Script = "Deva", Typeface = "Mangal" };
-            A.SupplementalFont supplementalFont50 = new A.SupplementalFont() { Script = "Telu", Typeface = "Gautami" };
-            A.SupplementalFont supplementalFont51 = new A.SupplementalFont() { Script = "Taml", Typeface = "Latha" };
-            A.SupplementalFont supplementalFont52 = new A.SupplementalFont() { Script = "Syrc", Typeface = "Estrangelo Edessa" };
-            A.SupplementalFont supplementalFont53 = new A.SupplementalFont() { Script = "Orya", Typeface = "Kalinga" };
-            A.SupplementalFont supplementalFont54 = new A.SupplementalFont() { Script = "Mlym", Typeface = "Kartika" };
-            A.SupplementalFont supplementalFont55 = new A.SupplementalFont() { Script = "Laoo", Typeface = "DokChampa" };
-            A.SupplementalFont supplementalFont56 = new A.SupplementalFont() { Script = "Sinh", Typeface = "Iskoola Pota" };
-            A.SupplementalFont supplementalFont57 = new A.SupplementalFont() { Script = "Mong", Typeface = "Mongolian Baiti" };
-            A.SupplementalFont supplementalFont58 = new A.SupplementalFont() { Script = "Viet", Typeface = "Arial" };
-            A.SupplementalFont supplementalFont59 = new A.SupplementalFont() { Script = "Uigh", Typeface = "Microsoft Uighur" };
-            A.SupplementalFont supplementalFont60 = new A.SupplementalFont() { Script = "Geor", Typeface = "Sylfaen" };
+            A.LatinFont latinFont2 = new A.LatinFont
+            {
+                Typeface = "Calibri",
+                Panose = "020F0502020204030204"
+            };
+            A.EastAsianFont eastAsianFont2 = new A.EastAsianFont
+            {
+                Typeface = string.Empty
+            };
+            A.ComplexScriptFont complexScriptFont2 = new A.ComplexScriptFont
+            {
+                Typeface = string.Empty
+            };
+            A.SupplementalFont supplementalFont31 = new A.SupplementalFont
+            {
+                Script = "Jpan",
+                Typeface = "ＭＳ Ｐゴシック"
+            };
+            A.SupplementalFont supplementalFont32 = new A.SupplementalFont
+            {
+                Script = "Hang",
+                Typeface = "맑은 고딕"
+            };
+            A.SupplementalFont supplementalFont33 = new A.SupplementalFont
+            {
+                Script = "Hans",
+                Typeface = "宋体"
+            };
+            A.SupplementalFont supplementalFont34 = new A.SupplementalFont
+            {
+                Script = "Hant",
+                Typeface = "新細明體"
+            };
+            A.SupplementalFont supplementalFont35 = new A.SupplementalFont
+            {
+                Script = "Arab",
+                Typeface = "Arial"
+            };
+            A.SupplementalFont supplementalFont36 = new A.SupplementalFont
+            {
+                Script = "Hebr",
+                Typeface = "Arial"
+            };
+            A.SupplementalFont supplementalFont37 = new A.SupplementalFont
+            {
+                Script = "Thai",
+                Typeface = "Tahoma"
+            };
+            A.SupplementalFont supplementalFont38 = new A.SupplementalFont
+            {
+                Script = "Ethi",
+                Typeface = "Nyala"
+            };
+            A.SupplementalFont supplementalFont39 = new A.SupplementalFont
+            {
+                Script = "Beng",
+                Typeface = "Vrinda"
+            };
+            A.SupplementalFont supplementalFont40 = new A.SupplementalFont
+            {
+                Script = "Gujr",
+                Typeface = "Shruti"
+            };
+            A.SupplementalFont supplementalFont41 = new A.SupplementalFont
+            {
+                Script = "Khmr",
+                Typeface = "DaunPenh"
+            };
+            A.SupplementalFont supplementalFont42 = new A.SupplementalFont
+            {
+                Script = "Knda",
+                Typeface = "Tunga"
+            };
+            A.SupplementalFont supplementalFont43 = new A.SupplementalFont
+            {
+                Script = "Guru",
+                Typeface = "Raavi"
+            };
+            A.SupplementalFont supplementalFont44 = new A.SupplementalFont
+            {
+                Script = "Cans",
+                Typeface = "Euphemia"
+            };
+            A.SupplementalFont supplementalFont45 = new A.SupplementalFont
+            {
+                Script = "Cher",
+                Typeface = "Plantagenet Cherokee"
+            };
+            A.SupplementalFont supplementalFont46 = new A.SupplementalFont
+            {
+                Script = "Yiii",
+                Typeface = "Microsoft Yi Baiti"
+            };
+            A.SupplementalFont supplementalFont47 = new A.SupplementalFont
+            {
+                Script = "Tibt",
+                Typeface = "Microsoft Himalaya"
+            };
+            A.SupplementalFont supplementalFont48 = new A.SupplementalFont
+            {
+                Script = "Thaa",
+                Typeface = "MV Boli"
+            };
+            A.SupplementalFont supplementalFont49 = new A.SupplementalFont
+            {
+                Script = "Deva",
+                Typeface = "Mangal"
+            };
+            A.SupplementalFont supplementalFont50 = new A.SupplementalFont
+            {
+                Script = "Telu",
+                Typeface = "Gautami"
+            };
+            A.SupplementalFont supplementalFont51 = new A.SupplementalFont
+            {
+                Script = "Taml",
+                Typeface = "Latha"
+            };
+            A.SupplementalFont supplementalFont52 = new A.SupplementalFont
+            {
+                Script = "Syrc",
+                Typeface = "Estrangelo Edessa"
+            };
+            A.SupplementalFont supplementalFont53 = new A.SupplementalFont
+            {
+                Script = "Orya",
+                Typeface = "Kalinga"
+            };
+            A.SupplementalFont supplementalFont54 = new A.SupplementalFont
+            {
+                Script = "Mlym",
+                Typeface = "Kartika"
+            };
+            A.SupplementalFont supplementalFont55 = new A.SupplementalFont
+            {
+                Script = "Laoo",
+                Typeface = "DokChampa"
+            };
+            A.SupplementalFont supplementalFont56 = new A.SupplementalFont
+            {
+                Script = "Sinh",
+                Typeface = "Iskoola Pota"
+            };
+            A.SupplementalFont supplementalFont57 = new A.SupplementalFont
+            {
+                Script = "Mong",
+                Typeface = "Mongolian Baiti"
+            };
+            A.SupplementalFont supplementalFont58 = new A.SupplementalFont
+            {
+                Script = "Viet",
+                Typeface = "Arial"
+            };
+            A.SupplementalFont supplementalFont59 = new A.SupplementalFont
+            {
+                Script = "Uigh",
+                Typeface = "Microsoft Uighur"
+            };
+            A.SupplementalFont supplementalFont60 = new A.SupplementalFont
+            {
+                Script = "Geor",
+                Typeface = "Sylfaen"
+            };
 
             minorFont1.Append(latinFont2);
             minorFont1.Append(eastAsianFont2);
@@ -443,25 +832,49 @@ namespace OfficeOpenXml.Tests.WebExtensionClass
             fontScheme1.Append(majorFont1);
             fontScheme1.Append(minorFont1);
 
-            A.FormatScheme formatScheme1 = new A.FormatScheme() { Name = "Office" };
+            A.FormatScheme formatScheme1 = new A.FormatScheme
+            {
+                Name = "Office"
+            };
 
             A.FillStyleList fillStyleList1 = new A.FillStyleList();
 
             A.SolidFill solidFill1 = new A.SolidFill();
-            A.SchemeColor schemeColor1 = new A.SchemeColor() { Val = A.SchemeColorValues.PhColor };
+            A.SchemeColor schemeColor1 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.PhColor
+            };
 
             solidFill1.Append(schemeColor1);
 
-            A.GradientFill gradientFill1 = new A.GradientFill() { RotateWithShape = true };
+            A.GradientFill gradientFill1 = new A.GradientFill
+            {
+                RotateWithShape = true
+            };
 
             A.GradientStopList gradientStopList1 = new A.GradientStopList();
 
-            A.GradientStop gradientStop1 = new A.GradientStop() { Position = 0 };
+            A.GradientStop gradientStop1 = new A.GradientStop
+            {
+                Position = 0
+            };
 
-            A.SchemeColor schemeColor2 = new A.SchemeColor() { Val = A.SchemeColorValues.PhColor };
-            A.LuminanceModulation luminanceModulation1 = new A.LuminanceModulation() { Val = 110000 };
-            A.SaturationModulation saturationModulation1 = new A.SaturationModulation() { Val = 105000 };
-            A.Tint tint1 = new A.Tint() { Val = 67000 };
+            A.SchemeColor schemeColor2 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.PhColor
+            };
+            A.LuminanceModulation luminanceModulation1 = new A.LuminanceModulation
+            {
+                Val = 110000
+            };
+            A.SaturationModulation saturationModulation1 = new A.SaturationModulation
+            {
+                Val = 105000
+            };
+            A.Tint tint1 = new A.Tint
+            {
+                Val = 67000
+            };
 
             schemeColor2.Append(luminanceModulation1);
             schemeColor2.Append(saturationModulation1);
@@ -469,12 +882,27 @@ namespace OfficeOpenXml.Tests.WebExtensionClass
 
             gradientStop1.Append(schemeColor2);
 
-            A.GradientStop gradientStop2 = new A.GradientStop() { Position = 50000 };
+            A.GradientStop gradientStop2 = new A.GradientStop
+            {
+                Position = 50000
+            };
 
-            A.SchemeColor schemeColor3 = new A.SchemeColor() { Val = A.SchemeColorValues.PhColor };
-            A.LuminanceModulation luminanceModulation2 = new A.LuminanceModulation() { Val = 105000 };
-            A.SaturationModulation saturationModulation2 = new A.SaturationModulation() { Val = 103000 };
-            A.Tint tint2 = new A.Tint() { Val = 73000 };
+            A.SchemeColor schemeColor3 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.PhColor
+            };
+            A.LuminanceModulation luminanceModulation2 = new A.LuminanceModulation
+            {
+                Val = 105000
+            };
+            A.SaturationModulation saturationModulation2 = new A.SaturationModulation
+            {
+                Val = 103000
+            };
+            A.Tint tint2 = new A.Tint
+            {
+                Val = 73000
+            };
 
             schemeColor3.Append(luminanceModulation2);
             schemeColor3.Append(saturationModulation2);
@@ -482,12 +910,27 @@ namespace OfficeOpenXml.Tests.WebExtensionClass
 
             gradientStop2.Append(schemeColor3);
 
-            A.GradientStop gradientStop3 = new A.GradientStop() { Position = 100000 };
+            A.GradientStop gradientStop3 = new A.GradientStop
+            {
+                Position = 100000
+            };
 
-            A.SchemeColor schemeColor4 = new A.SchemeColor() { Val = A.SchemeColorValues.PhColor };
-            A.LuminanceModulation luminanceModulation3 = new A.LuminanceModulation() { Val = 105000 };
-            A.SaturationModulation saturationModulation3 = new A.SaturationModulation() { Val = 109000 };
-            A.Tint tint3 = new A.Tint() { Val = 81000 };
+            A.SchemeColor schemeColor4 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.PhColor
+            };
+            A.LuminanceModulation luminanceModulation3 = new A.LuminanceModulation
+            {
+                Val = 105000
+            };
+            A.SaturationModulation saturationModulation3 = new A.SaturationModulation
+            {
+                Val = 109000
+            };
+            A.Tint tint3 = new A.Tint
+            {
+                Val = 81000
+            };
 
             schemeColor4.Append(luminanceModulation3);
             schemeColor4.Append(saturationModulation3);
@@ -498,21 +941,43 @@ namespace OfficeOpenXml.Tests.WebExtensionClass
             gradientStopList1.Append(gradientStop1);
             gradientStopList1.Append(gradientStop2);
             gradientStopList1.Append(gradientStop3);
-            A.LinearGradientFill linearGradientFill1 = new A.LinearGradientFill() { Angle = 5400000, Scaled = false };
+            A.LinearGradientFill linearGradientFill1 = new A.LinearGradientFill
+            {
+                Angle = 5400000,
+                Scaled = false
+            };
 
             gradientFill1.Append(gradientStopList1);
             gradientFill1.Append(linearGradientFill1);
 
-            A.GradientFill gradientFill2 = new A.GradientFill() { RotateWithShape = true };
+            A.GradientFill gradientFill2 = new A.GradientFill
+            {
+                RotateWithShape = true
+            };
 
             A.GradientStopList gradientStopList2 = new A.GradientStopList();
 
-            A.GradientStop gradientStop4 = new A.GradientStop() { Position = 0 };
+            A.GradientStop gradientStop4 = new A.GradientStop
+            {
+                Position = 0
+            };
 
-            A.SchemeColor schemeColor5 = new A.SchemeColor() { Val = A.SchemeColorValues.PhColor };
-            A.SaturationModulation saturationModulation4 = new A.SaturationModulation() { Val = 103000 };
-            A.LuminanceModulation luminanceModulation4 = new A.LuminanceModulation() { Val = 102000 };
-            A.Tint tint4 = new A.Tint() { Val = 94000 };
+            A.SchemeColor schemeColor5 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.PhColor
+            };
+            A.SaturationModulation saturationModulation4 = new A.SaturationModulation
+            {
+                Val = 103000
+            };
+            A.LuminanceModulation luminanceModulation4 = new A.LuminanceModulation
+            {
+                Val = 102000
+            };
+            A.Tint tint4 = new A.Tint
+            {
+                Val = 94000
+            };
 
             schemeColor5.Append(saturationModulation4);
             schemeColor5.Append(luminanceModulation4);
@@ -520,12 +985,27 @@ namespace OfficeOpenXml.Tests.WebExtensionClass
 
             gradientStop4.Append(schemeColor5);
 
-            A.GradientStop gradientStop5 = new A.GradientStop() { Position = 50000 };
+            A.GradientStop gradientStop5 = new A.GradientStop
+            {
+                Position = 50000
+            };
 
-            A.SchemeColor schemeColor6 = new A.SchemeColor() { Val = A.SchemeColorValues.PhColor };
-            A.SaturationModulation saturationModulation5 = new A.SaturationModulation() { Val = 110000 };
-            A.LuminanceModulation luminanceModulation5 = new A.LuminanceModulation() { Val = 100000 };
-            A.Shade shade1 = new A.Shade() { Val = 100000 };
+            A.SchemeColor schemeColor6 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.PhColor
+            };
+            A.SaturationModulation saturationModulation5 = new A.SaturationModulation
+            {
+                Val = 110000
+            };
+            A.LuminanceModulation luminanceModulation5 = new A.LuminanceModulation
+            {
+                Val = 100000
+            };
+            A.Shade shade1 = new A.Shade
+            {
+                Val = 100000
+            };
 
             schemeColor6.Append(saturationModulation5);
             schemeColor6.Append(luminanceModulation5);
@@ -533,12 +1013,27 @@ namespace OfficeOpenXml.Tests.WebExtensionClass
 
             gradientStop5.Append(schemeColor6);
 
-            A.GradientStop gradientStop6 = new A.GradientStop() { Position = 100000 };
+            A.GradientStop gradientStop6 = new A.GradientStop
+            {
+                Position = 100000
+            };
 
-            A.SchemeColor schemeColor7 = new A.SchemeColor() { Val = A.SchemeColorValues.PhColor };
-            A.LuminanceModulation luminanceModulation6 = new A.LuminanceModulation() { Val = 99000 };
-            A.SaturationModulation saturationModulation6 = new A.SaturationModulation() { Val = 120000 };
-            A.Shade shade2 = new A.Shade() { Val = 78000 };
+            A.SchemeColor schemeColor7 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.PhColor
+            };
+            A.LuminanceModulation luminanceModulation6 = new A.LuminanceModulation
+            {
+                Val = 99000
+            };
+            A.SaturationModulation saturationModulation6 = new A.SaturationModulation
+            {
+                Val = 120000
+            };
+            A.Shade shade2 = new A.Shade
+            {
+                Val = 78000
+            };
 
             schemeColor7.Append(luminanceModulation6);
             schemeColor7.Append(saturationModulation6);
@@ -549,7 +1044,11 @@ namespace OfficeOpenXml.Tests.WebExtensionClass
             gradientStopList2.Append(gradientStop4);
             gradientStopList2.Append(gradientStop5);
             gradientStopList2.Append(gradientStop6);
-            A.LinearGradientFill linearGradientFill2 = new A.LinearGradientFill() { Angle = 5400000, Scaled = false };
+            A.LinearGradientFill linearGradientFill2 = new A.LinearGradientFill
+            {
+                Angle = 5400000,
+                Scaled = false
+            };
 
             gradientFill2.Append(gradientStopList2);
             gradientFill2.Append(linearGradientFill2);
@@ -560,40 +1059,85 @@ namespace OfficeOpenXml.Tests.WebExtensionClass
 
             A.LineStyleList lineStyleList1 = new A.LineStyleList();
 
-            A.Outline outline1 = new A.Outline() { Width = 6350, CapType = A.LineCapValues.Flat, CompoundLineType = A.CompoundLineValues.Single, Alignment = A.PenAlignmentValues.Center };
+            A.Outline outline1 = new A.Outline
+            {
+                Width = 6350,
+                CapType = A.LineCapValues.Flat,
+                CompoundLineType = A.CompoundLineValues.Single,
+                Alignment = A.PenAlignmentValues.Center
+            };
 
             A.SolidFill solidFill2 = new A.SolidFill();
-            A.SchemeColor schemeColor8 = new A.SchemeColor() { Val = A.SchemeColorValues.PhColor };
+            A.SchemeColor schemeColor8 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.PhColor
+            };
 
             solidFill2.Append(schemeColor8);
-            A.PresetDash presetDash1 = new A.PresetDash() { Val = A.PresetLineDashValues.Solid };
-            A.Miter miter1 = new A.Miter() { Limit = 800000 };
+            A.PresetDash presetDash1 = new A.PresetDash
+            {
+                Val = A.PresetLineDashValues.Solid
+            };
+            A.Miter miter1 = new A.Miter
+            {
+                Limit = 800000
+            };
 
             outline1.Append(solidFill2);
             outline1.Append(presetDash1);
             outline1.Append(miter1);
 
-            A.Outline outline2 = new A.Outline() { Width = 12700, CapType = A.LineCapValues.Flat, CompoundLineType = A.CompoundLineValues.Single, Alignment = A.PenAlignmentValues.Center };
+            A.Outline outline2 = new A.Outline
+            {
+                Width = 12700,
+                CapType = A.LineCapValues.Flat,
+                CompoundLineType = A.CompoundLineValues.Single,
+                Alignment = A.PenAlignmentValues.Center
+            };
 
             A.SolidFill solidFill3 = new A.SolidFill();
-            A.SchemeColor schemeColor9 = new A.SchemeColor() { Val = A.SchemeColorValues.PhColor };
+            A.SchemeColor schemeColor9 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.PhColor
+            };
 
             solidFill3.Append(schemeColor9);
-            A.PresetDash presetDash2 = new A.PresetDash() { Val = A.PresetLineDashValues.Solid };
-            A.Miter miter2 = new A.Miter() { Limit = 800000 };
+            A.PresetDash presetDash2 = new A.PresetDash
+            {
+                Val = A.PresetLineDashValues.Solid
+            };
+            A.Miter miter2 = new A.Miter
+            {
+                Limit = 800000
+            };
 
             outline2.Append(solidFill3);
             outline2.Append(presetDash2);
             outline2.Append(miter2);
 
-            A.Outline outline3 = new A.Outline() { Width = 19050, CapType = A.LineCapValues.Flat, CompoundLineType = A.CompoundLineValues.Single, Alignment = A.PenAlignmentValues.Center };
+            A.Outline outline3 = new A.Outline
+            {
+                Width = 19050,
+                CapType = A.LineCapValues.Flat,
+                CompoundLineType = A.CompoundLineValues.Single,
+                Alignment = A.PenAlignmentValues.Center
+            };
 
             A.SolidFill solidFill4 = new A.SolidFill();
-            A.SchemeColor schemeColor10 = new A.SchemeColor() { Val = A.SchemeColorValues.PhColor };
+            A.SchemeColor schemeColor10 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.PhColor
+            };
 
             solidFill4.Append(schemeColor10);
-            A.PresetDash presetDash3 = new A.PresetDash() { Val = A.PresetLineDashValues.Solid };
-            A.Miter miter3 = new A.Miter() { Limit = 800000 };
+            A.PresetDash presetDash3 = new A.PresetDash
+            {
+                Val = A.PresetLineDashValues.Solid
+            };
+            A.Miter miter3 = new A.Miter
+            {
+                Limit = 800000
+            };
 
             outline3.Append(solidFill4);
             outline3.Append(presetDash3);
@@ -619,10 +1163,23 @@ namespace OfficeOpenXml.Tests.WebExtensionClass
 
             A.EffectList effectList3 = new A.EffectList();
 
-            A.OuterShadow outerShadow1 = new A.OuterShadow() { BlurRadius = 57150L, Distance = 19050L, Direction = 5400000, Alignment = A.RectangleAlignmentValues.Center, RotateWithShape = false };
+            A.OuterShadow outerShadow1 = new A.OuterShadow
+            {
+                BlurRadius = 57150L,
+                Distance = 19050L,
+                Direction = 5400000,
+                Alignment = A.RectangleAlignmentValues.Center,
+                RotateWithShape = false
+            };
 
-            A.RgbColorModelHex rgbColorModelHex11 = new A.RgbColorModelHex() { Val = "000000" };
-            A.Alpha alpha1 = new A.Alpha() { Val = 63000 };
+            A.RgbColorModelHex rgbColorModelHex11 = new A.RgbColorModelHex
+            {
+                Val = "000000"
+            };
+            A.Alpha alpha1 = new A.Alpha
+            {
+                Val = 63000
+            };
 
             rgbColorModelHex11.Append(alpha1);
 
@@ -639,32 +1196,65 @@ namespace OfficeOpenXml.Tests.WebExtensionClass
             A.BackgroundFillStyleList backgroundFillStyleList1 = new A.BackgroundFillStyleList();
 
             A.SolidFill solidFill5 = new A.SolidFill();
-            A.SchemeColor schemeColor11 = new A.SchemeColor() { Val = A.SchemeColorValues.PhColor };
+            A.SchemeColor schemeColor11 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.PhColor
+            };
 
             solidFill5.Append(schemeColor11);
 
             A.SolidFill solidFill6 = new A.SolidFill();
 
-            A.SchemeColor schemeColor12 = new A.SchemeColor() { Val = A.SchemeColorValues.PhColor };
-            A.Tint tint5 = new A.Tint() { Val = 95000 };
-            A.SaturationModulation saturationModulation7 = new A.SaturationModulation() { Val = 170000 };
+            A.SchemeColor schemeColor12 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.PhColor
+            };
+            A.Tint tint5 = new A.Tint
+            {
+                Val = 95000
+            };
+            A.SaturationModulation saturationModulation7 = new A.SaturationModulation
+            {
+                Val = 170000
+            };
 
             schemeColor12.Append(tint5);
             schemeColor12.Append(saturationModulation7);
 
             solidFill6.Append(schemeColor12);
 
-            A.GradientFill gradientFill3 = new A.GradientFill() { RotateWithShape = true };
+            A.GradientFill gradientFill3 = new A.GradientFill
+            {
+                RotateWithShape = true
+            };
 
             A.GradientStopList gradientStopList3 = new A.GradientStopList();
 
-            A.GradientStop gradientStop7 = new A.GradientStop() { Position = 0 };
+            A.GradientStop gradientStop7 = new A.GradientStop
+            {
+                Position = 0
+            };
 
-            A.SchemeColor schemeColor13 = new A.SchemeColor() { Val = A.SchemeColorValues.PhColor };
-            A.Tint tint6 = new A.Tint() { Val = 93000 };
-            A.SaturationModulation saturationModulation8 = new A.SaturationModulation() { Val = 150000 };
-            A.Shade shade3 = new A.Shade() { Val = 98000 };
-            A.LuminanceModulation luminanceModulation7 = new A.LuminanceModulation() { Val = 102000 };
+            A.SchemeColor schemeColor13 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.PhColor
+            };
+            A.Tint tint6 = new A.Tint
+            {
+                Val = 93000
+            };
+            A.SaturationModulation saturationModulation8 = new A.SaturationModulation
+            {
+                Val = 150000
+            };
+            A.Shade shade3 = new A.Shade
+            {
+                Val = 98000
+            };
+            A.LuminanceModulation luminanceModulation7 = new A.LuminanceModulation
+            {
+                Val = 102000
+            };
 
             schemeColor13.Append(tint6);
             schemeColor13.Append(saturationModulation8);
@@ -673,13 +1263,31 @@ namespace OfficeOpenXml.Tests.WebExtensionClass
 
             gradientStop7.Append(schemeColor13);
 
-            A.GradientStop gradientStop8 = new A.GradientStop() { Position = 50000 };
+            A.GradientStop gradientStop8 = new A.GradientStop
+            {
+                Position = 50000
+            };
 
-            A.SchemeColor schemeColor14 = new A.SchemeColor() { Val = A.SchemeColorValues.PhColor };
-            A.Tint tint7 = new A.Tint() { Val = 98000 };
-            A.SaturationModulation saturationModulation9 = new A.SaturationModulation() { Val = 130000 };
-            A.Shade shade4 = new A.Shade() { Val = 90000 };
-            A.LuminanceModulation luminanceModulation8 = new A.LuminanceModulation() { Val = 103000 };
+            A.SchemeColor schemeColor14 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.PhColor
+            };
+            A.Tint tint7 = new A.Tint
+            {
+                Val = 98000
+            };
+            A.SaturationModulation saturationModulation9 = new A.SaturationModulation
+            {
+                Val = 130000
+            };
+            A.Shade shade4 = new A.Shade
+            {
+                Val = 90000
+            };
+            A.LuminanceModulation luminanceModulation8 = new A.LuminanceModulation
+            {
+                Val = 103000
+            };
 
             schemeColor14.Append(tint7);
             schemeColor14.Append(saturationModulation9);
@@ -688,11 +1296,23 @@ namespace OfficeOpenXml.Tests.WebExtensionClass
 
             gradientStop8.Append(schemeColor14);
 
-            A.GradientStop gradientStop9 = new A.GradientStop() { Position = 100000 };
+            A.GradientStop gradientStop9 = new A.GradientStop
+            {
+                Position = 100000
+            };
 
-            A.SchemeColor schemeColor15 = new A.SchemeColor() { Val = A.SchemeColorValues.PhColor };
-            A.Shade shade5 = new A.Shade() { Val = 63000 };
-            A.SaturationModulation saturationModulation10 = new A.SaturationModulation() { Val = 120000 };
+            A.SchemeColor schemeColor15 = new A.SchemeColor
+            {
+                Val = A.SchemeColorValues.PhColor
+            };
+            A.Shade shade5 = new A.Shade
+            {
+                Val = 63000
+            };
+            A.SaturationModulation saturationModulation10 = new A.SaturationModulation
+            {
+                Val = 120000
+            };
 
             schemeColor15.Append(shade5);
             schemeColor15.Append(saturationModulation10);
@@ -702,7 +1322,11 @@ namespace OfficeOpenXml.Tests.WebExtensionClass
             gradientStopList3.Append(gradientStop7);
             gradientStopList3.Append(gradientStop8);
             gradientStopList3.Append(gradientStop9);
-            A.LinearGradientFill linearGradientFill3 = new A.LinearGradientFill() { Angle = 5400000, Scaled = false };
+            A.LinearGradientFill linearGradientFill3 = new A.LinearGradientFill
+            {
+                Angle = 5400000,
+                Scaled = false
+            };
 
             gradientFill3.Append(gradientStopList3);
             gradientFill3.Append(linearGradientFill3);
@@ -724,9 +1348,17 @@ namespace OfficeOpenXml.Tests.WebExtensionClass
 
             A.OfficeStyleSheetExtensionList officeStyleSheetExtensionList1 = new A.OfficeStyleSheetExtensionList();
 
-            A.OfficeStyleSheetExtension officeStyleSheetExtension1 = new A.OfficeStyleSheetExtension() { Uri = "{05A4C25C-085E-4340-85A3-A5531E510DB2}" };
+            A.OfficeStyleSheetExtension officeStyleSheetExtension1 = new A.OfficeStyleSheetExtension
+            {
+                Uri = "{05A4C25C-085E-4340-85A3-A5531E510DB2}"
+            };
 
-            Thm15.ThemeFamily themeFamily1 = new Thm15.ThemeFamily() { Name = "Office Theme", Id = "{62F939B6-93AF-4DB8-9C6B-D6C7DFDC589F}", Vid = "{4A3C46E8-61CC-4603-A589-7422A47A8E4A}" };
+            Thm15.ThemeFamily themeFamily1 = new Thm15.ThemeFamily
+            {
+                Name = "Office Theme",
+                Id = "{62F939B6-93AF-4DB8-9C6B-D6C7DFDC589F}",
+                Vid = "{4A3C46E8-61CC-4603-A589-7422A47A8E4A}"
+            };
             themeFamily1.AddNamespaceDeclaration("thm15", "http://schemas.microsoft.com/office/thememl/2012/main");
 
             officeStyleSheetExtension1.Append(themeFamily1);
@@ -744,24 +1376,58 @@ namespace OfficeOpenXml.Tests.WebExtensionClass
         // Generates content of worksheetPart1.
         static void GenerateWorksheetPart1Content(WorksheetPart worksheetPart1)
         {
-            Worksheet worksheet1 = new Worksheet() { MCAttributes = new MarkupCompatibilityAttributes() { Ignorable = "x14ac" } };
+            Worksheet worksheet1 = new Worksheet
+            {
+                MCAttributes = new MarkupCompatibilityAttributes
+                {
+                    Ignorable = "x14ac"
+                }
+            };
             worksheet1.AddNamespaceDeclaration("r", "http://schemas.openxmlformats.org/officeDocument/2006/relationships");
             worksheet1.AddNamespaceDeclaration("mc", "http://schemas.openxmlformats.org/markup-compatibility/2006");
             worksheet1.AddNamespaceDeclaration("x14ac", "http://schemas.microsoft.com/office/spreadsheetml/2009/9/ac");
-            SheetDimension sheetDimension1 = new SheetDimension() { Reference = "A1" };
+            SheetDimension sheetDimension1 = new SheetDimension
+            {
+                Reference = "A1"
+            };
 
             SheetViews sheetViews1 = new SheetViews();
 
-            SheetView sheetView1 = new SheetView() { WorkbookViewId = 0U };
-            Selection selection1 = new Selection() { ActiveCell = "L27", SequenceOfReferences = new ListValue<StringValue>() { InnerText = "L27" } };
+            SheetView sheetView1 = new SheetView
+            {
+                WorkbookViewId = 0U
+            };
+            Selection selection1 = new Selection
+            {
+                ActiveCell = "L27",
+                SequenceOfReferences = new ListValue<StringValue>
+                {
+                    InnerText = "L27"
+                }
+            };
 
             sheetView1.Append(selection1);
 
             sheetViews1.Append(sheetView1);
-            SheetFormatProperties sheetFormatProperties1 = new SheetFormatProperties() { DefaultRowHeight = 15D, DyDescent = 0.25D };
+            SheetFormatProperties sheetFormatProperties1 = new SheetFormatProperties
+            {
+                DefaultRowHeight = 15D,
+                DyDescent = 0.25D
+            };
             SheetData sheetData1 = new SheetData();
-            PageMargins pageMargins1 = new PageMargins() { Left = 0.7D, Right = 0.7D, Top = 0.75D, Bottom = 0.75D, Header = 0.3D, Footer = 0.3D };
-            S.Drawing drawing1 = new S.Drawing() { Id = "rId1" };
+            PageMargins pageMargins1 = new PageMargins
+            {
+                Left = 0.7D,
+                Right = 0.7D,
+                Top = 0.75D,
+                Bottom = 0.75D,
+                Header = 0.3D,
+                Footer = 0.3D
+            };
+            S.Drawing drawing1 = new S.Drawing
+            {
+                Id = "rId1"
+            };
 
             worksheet1.Append(sheetDimension1);
             worksheet1.Append(sheetViews1);
@@ -815,16 +1481,29 @@ namespace OfficeOpenXml.Tests.WebExtensionClass
             AlternateContent alternateContent2 = new AlternateContent();
             alternateContent2.AddNamespaceDeclaration("mc", "http://schemas.openxmlformats.org/markup-compatibility/2006");
 
-            AlternateContentChoice alternateContentChoice2 = new AlternateContentChoice() { Requires = "we" };
+            AlternateContentChoice alternateContentChoice2 = new AlternateContentChoice
+            {
+                Requires = "we"
+            };
             alternateContentChoice2.AddNamespaceDeclaration("we", "http://schemas.microsoft.com/office/webextensions/webextension/2010/11");
 
-            Xdr.GraphicFrame graphicFrame1 = new Xdr.GraphicFrame() { Macro = string.Empty };
+            Xdr.GraphicFrame graphicFrame1 = new Xdr.GraphicFrame
+            {
+                Macro = string.Empty
+            };
 
             Xdr.NonVisualGraphicFrameProperties nonVisualGraphicFrameProperties1 = new Xdr.NonVisualGraphicFrameProperties();
-            Xdr.NonVisualDrawingProperties nonVisualDrawingProperties1 = new Xdr.NonVisualDrawingProperties() { Id = 2U, Name = "Agave 1" };
+            Xdr.NonVisualDrawingProperties nonVisualDrawingProperties1 = new Xdr.NonVisualDrawingProperties
+            {
+                Id = 2U,
+                Name = "Agave 1"
+            };
 
             Xdr.NonVisualGraphicFrameDrawingProperties nonVisualGraphicFrameDrawingProperties1 = new Xdr.NonVisualGraphicFrameDrawingProperties();
-            A.GraphicFrameLocks graphicFrameLocks1 = new A.GraphicFrameLocks() { NoGrouping = true };
+            A.GraphicFrameLocks graphicFrameLocks1 = new A.GraphicFrameLocks
+            {
+                NoGrouping = true
+            };
 
             nonVisualGraphicFrameDrawingProperties1.Append(graphicFrameLocks1);
 
@@ -832,17 +1511,31 @@ namespace OfficeOpenXml.Tests.WebExtensionClass
             nonVisualGraphicFrameProperties1.Append(nonVisualGraphicFrameDrawingProperties1);
 
             Xdr.Transform transform1 = new Xdr.Transform();
-            A.Offset offset1 = new A.Offset() { X = 0L, Y = 0L };
-            A.Extents extents1 = new A.Extents() { Cx = 0L, Cy = 0L };
+            A.Offset offset1 = new A.Offset
+            {
+                X = 0L,
+                Y = 0L
+            };
+            A.Extents extents1 = new A.Extents
+            {
+                Cx = 0L,
+                Cy = 0L
+            };
 
             transform1.Append(offset1);
             transform1.Append(extents1);
 
             A.Graphic graphic1 = new A.Graphic();
 
-            A.GraphicData graphicData1 = new A.GraphicData() { Uri = "http://schemas.microsoft.com/office/webextensions/webextension/2010/11" };
+            A.GraphicData graphicData1 = new A.GraphicData
+            {
+                Uri = "http://schemas.microsoft.com/office/webextensions/webextension/2010/11"
+            };
 
-            We.WebExtensionReference webExtensionReference1 = new We.WebExtensionReference() { Id = "rId1" };
+            We.WebExtensionReference webExtensionReference1 = new We.WebExtensionReference
+            {
+                Id = "rId1"
+            };
             webExtensionReference1.AddNamespaceDeclaration("we", "http://schemas.microsoft.com/office/webextensions/webextension/2010/11");
             webExtensionReference1.AddNamespaceDeclaration("r", "http://schemas.openxmlformats.org/officeDocument/2006/relationships");
 
@@ -861,7 +1554,11 @@ namespace OfficeOpenXml.Tests.WebExtensionClass
             Xdr.Picture picture1 = new Xdr.Picture();
 
             Xdr.NonVisualPictureProperties nonVisualPictureProperties1 = new Xdr.NonVisualPictureProperties();
-            Xdr.NonVisualDrawingProperties nonVisualDrawingProperties2 = new Xdr.NonVisualDrawingProperties() { Id = 2U, Name = "Agave 1" };
+            Xdr.NonVisualDrawingProperties nonVisualDrawingProperties2 = new Xdr.NonVisualDrawingProperties
+            {
+                Id = 2U,
+                Name = "Agave 1"
+            };
             Xdr.NonVisualPictureDrawingProperties nonVisualPictureDrawingProperties1 = new Xdr.NonVisualPictureDrawingProperties();
 
             nonVisualPictureProperties1.Append(nonVisualDrawingProperties2);
@@ -869,7 +1566,10 @@ namespace OfficeOpenXml.Tests.WebExtensionClass
 
             Xdr.BlipFill blipFill1 = new Xdr.BlipFill();
 
-            A.Blip blip1 = new A.Blip() { Embed = "rId2" };
+            A.Blip blip1 = new A.Blip
+            {
+                Embed = "rId2"
+            };
             blip1.AddNamespaceDeclaration("r", "http://schemas.openxmlformats.org/officeDocument/2006/relationships");
 
             A.Stretch stretch1 = new A.Stretch();
@@ -882,7 +1582,10 @@ namespace OfficeOpenXml.Tests.WebExtensionClass
 
             Xdr.ShapeProperties shapeProperties1 = new Xdr.ShapeProperties();
 
-            A.PresetGeometry presetGeometry1 = new A.PresetGeometry() { Preset = A.ShapeTypeValues.Rectangle };
+            A.PresetGeometry presetGeometry1 = new A.PresetGeometry
+            {
+                Preset = A.ShapeTypeValues.Rectangle
+            };
             A.AdjustValueList adjustValueList1 = new A.AdjustValueList();
 
             presetGeometry1.Append(adjustValueList1);
@@ -939,16 +1642,29 @@ namespace OfficeOpenXml.Tests.WebExtensionClass
             AlternateContent alternateContent3 = new AlternateContent();
             alternateContent3.AddNamespaceDeclaration("mc", "http://schemas.openxmlformats.org/markup-compatibility/2006");
 
-            AlternateContentChoice alternateContentChoice3 = new AlternateContentChoice() { Requires = "we" };
+            AlternateContentChoice alternateContentChoice3 = new AlternateContentChoice
+            {
+                Requires = "we"
+            };
             alternateContentChoice3.AddNamespaceDeclaration("we", "http://schemas.microsoft.com/office/webextensions/webextension/2010/11");
 
-            Xdr.GraphicFrame graphicFrame2 = new Xdr.GraphicFrame() { Macro = string.Empty };
+            Xdr.GraphicFrame graphicFrame2 = new Xdr.GraphicFrame
+            {
+                Macro = string.Empty
+            };
 
             Xdr.NonVisualGraphicFrameProperties nonVisualGraphicFrameProperties2 = new Xdr.NonVisualGraphicFrameProperties();
-            Xdr.NonVisualDrawingProperties nonVisualDrawingProperties3 = new Xdr.NonVisualDrawingProperties() { Id = 3U, Name = "Agave 2" };
+            Xdr.NonVisualDrawingProperties nonVisualDrawingProperties3 = new Xdr.NonVisualDrawingProperties
+            {
+                Id = 3U,
+                Name = "Agave 2"
+            };
 
             Xdr.NonVisualGraphicFrameDrawingProperties nonVisualGraphicFrameDrawingProperties2 = new Xdr.NonVisualGraphicFrameDrawingProperties();
-            A.GraphicFrameLocks graphicFrameLocks2 = new A.GraphicFrameLocks() { NoGrouping = true };
+            A.GraphicFrameLocks graphicFrameLocks2 = new A.GraphicFrameLocks
+            {
+                NoGrouping = true
+            };
 
             nonVisualGraphicFrameDrawingProperties2.Append(graphicFrameLocks2);
 
@@ -956,17 +1672,31 @@ namespace OfficeOpenXml.Tests.WebExtensionClass
             nonVisualGraphicFrameProperties2.Append(nonVisualGraphicFrameDrawingProperties2);
 
             Xdr.Transform transform2 = new Xdr.Transform();
-            A.Offset offset2 = new A.Offset() { X = 0L, Y = 0L };
-            A.Extents extents2 = new A.Extents() { Cx = 0L, Cy = 0L };
+            A.Offset offset2 = new A.Offset
+            {
+                X = 0L,
+                Y = 0L
+            };
+            A.Extents extents2 = new A.Extents
+            {
+                Cx = 0L,
+                Cy = 0L
+            };
 
             transform2.Append(offset2);
             transform2.Append(extents2);
 
             A.Graphic graphic2 = new A.Graphic();
 
-            A.GraphicData graphicData2 = new A.GraphicData() { Uri = "http://schemas.microsoft.com/office/webextensions/webextension/2010/11" };
+            A.GraphicData graphicData2 = new A.GraphicData
+            {
+                Uri = "http://schemas.microsoft.com/office/webextensions/webextension/2010/11"
+            };
 
-            We.WebExtensionReference webExtensionReference2 = new We.WebExtensionReference() { Id = "rId3" };
+            We.WebExtensionReference webExtensionReference2 = new We.WebExtensionReference
+            {
+                Id = "rId3"
+            };
             webExtensionReference2.AddNamespaceDeclaration("we", "http://schemas.microsoft.com/office/webextensions/webextension/2010/11");
             webExtensionReference2.AddNamespaceDeclaration("r", "http://schemas.openxmlformats.org/officeDocument/2006/relationships");
 
@@ -985,7 +1715,11 @@ namespace OfficeOpenXml.Tests.WebExtensionClass
             Xdr.Picture picture2 = new Xdr.Picture();
 
             Xdr.NonVisualPictureProperties nonVisualPictureProperties2 = new Xdr.NonVisualPictureProperties();
-            Xdr.NonVisualDrawingProperties nonVisualDrawingProperties4 = new Xdr.NonVisualDrawingProperties() { Id = 3U, Name = "Agave 2" };
+            Xdr.NonVisualDrawingProperties nonVisualDrawingProperties4 = new Xdr.NonVisualDrawingProperties
+            {
+                Id = 3U,
+                Name = "Agave 2"
+            };
             Xdr.NonVisualPictureDrawingProperties nonVisualPictureDrawingProperties2 = new Xdr.NonVisualPictureDrawingProperties();
 
             nonVisualPictureProperties2.Append(nonVisualDrawingProperties4);
@@ -993,7 +1727,10 @@ namespace OfficeOpenXml.Tests.WebExtensionClass
 
             Xdr.BlipFill blipFill2 = new Xdr.BlipFill();
 
-            A.Blip blip2 = new A.Blip() { Embed = "rId4" };
+            A.Blip blip2 = new A.Blip
+            {
+                Embed = "rId4"
+            };
             blip2.AddNamespaceDeclaration("r", "http://schemas.openxmlformats.org/officeDocument/2006/relationships");
 
             A.Stretch stretch2 = new A.Stretch();
@@ -1006,7 +1743,10 @@ namespace OfficeOpenXml.Tests.WebExtensionClass
 
             Xdr.ShapeProperties shapeProperties2 = new Xdr.ShapeProperties();
 
-            A.PresetGeometry presetGeometry2 = new A.PresetGeometry() { Preset = A.ShapeTypeValues.Rectangle };
+            A.PresetGeometry presetGeometry2 = new A.PresetGeometry
+            {
+                Preset = A.ShapeTypeValues.Rectangle
+            };
             A.AdjustValueList adjustValueList2 = new A.AdjustValueList();
 
             presetGeometry2.Append(adjustValueList2);
@@ -1037,14 +1777,26 @@ namespace OfficeOpenXml.Tests.WebExtensionClass
         // Generates content of webExtensionPart3.
         static void GenerateWebExtensionPart3Content(WebExtensionPart webExtensionPart3)
         {
-            We.WebExtension webExtension3 = new We.WebExtension() { Id = "{ACAC7A36-8FF8-4343-90BB-FD5DAAB89B97}" };
+            We.WebExtension webExtension3 = new We.WebExtension
+            {
+                Id = "{ACAC7A36-8FF8-4343-90BB-FD5DAAB89B97}"
+            };
             webExtension3.AddNamespaceDeclaration("we", "http://schemas.microsoft.com/office/webextensions/webextension/2010/11");
-            We.WebExtensionStoreReference webExtensionStoreReference3 = new We.WebExtensionStoreReference() { Id = "JArgil_M3_InContent_1", Version = "15.0", Store = "developer", StoreType = "Registry" };
+            We.WebExtensionStoreReference webExtensionStoreReference3 = new We.WebExtensionStoreReference
+            {
+                Id = "JArgil_M3_InContent_1",
+                Version = "15.0",
+                Store = "developer",
+                StoreType = "Registry"
+            };
             We.WebExtensionReferenceList webExtensionReferenceList3 = new We.WebExtensionReferenceList();
             We.WebExtensionPropertyBag webExtensionPropertyBag3 = new We.WebExtensionPropertyBag();
             We.WebExtensionBindingList webExtensionBindingList3 = new We.WebExtensionBindingList();
 
-            We.Snapshot snapshot3 = new We.Snapshot() { Embed = "rId1" };
+            We.Snapshot snapshot3 = new We.Snapshot
+            {
+                Embed = "rId1"
+            };
             snapshot3.AddNamespaceDeclaration("r", "http://schemas.openxmlformats.org/officeDocument/2006/relationships");
 
             webExtension3.Append(webExtensionStoreReference3);
@@ -1077,14 +1829,26 @@ namespace OfficeOpenXml.Tests.WebExtensionClass
         // Generates content of webExtensionPart4.
         static void GenerateWebExtensionPart4Content(WebExtensionPart webExtensionPart4)
         {
-            We.WebExtension webExtension4 = new We.WebExtension() { Id = "{CA0F8276-83E3-4B12-8C92-C5B35FC35721}" };
+            We.WebExtension webExtension4 = new We.WebExtension
+            {
+                Id = "{CA0F8276-83E3-4B12-8C92-C5B35FC35721}"
+            };
             webExtension4.AddNamespaceDeclaration("we", "http://schemas.microsoft.com/office/webextensions/webextension/2010/11");
-            We.WebExtensionStoreReference webExtensionStoreReference4 = new We.WebExtensionStoreReference() { Id = "JArgil_M3_InContent_ActiveX", Version = "15.0", Store = "developer", StoreType = "Registry" };
+            We.WebExtensionStoreReference webExtensionStoreReference4 = new We.WebExtensionStoreReference
+            {
+                Id = "JArgil_M3_InContent_ActiveX",
+                Version = "15.0",
+                Store = "developer",
+                StoreType = "Registry"
+            };
             We.WebExtensionReferenceList webExtensionReferenceList4 = new We.WebExtensionReferenceList();
             We.WebExtensionPropertyBag webExtensionPropertyBag4 = new We.WebExtensionPropertyBag();
             We.WebExtensionBindingList webExtensionBindingList4 = new We.WebExtensionBindingList();
 
-            We.Snapshot snapshot4 = new We.Snapshot() { Embed = "rId1" };
+            We.Snapshot snapshot4 = new We.Snapshot
+            {
+                Embed = "rId1"
+            };
             snapshot4.AddNamespaceDeclaration("r", "http://schemas.openxmlformats.org/officeDocument/2006/relationships");
 
             webExtension4.Append(webExtensionStoreReference4);
@@ -1099,24 +1863,60 @@ namespace OfficeOpenXml.Tests.WebExtensionClass
         // Generates content of worksheetPart2.
         static void GenerateWorksheetPart2Content(WorksheetPart worksheetPart2)
         {
-            Worksheet worksheet2 = new Worksheet() { MCAttributes = new MarkupCompatibilityAttributes() { Ignorable = "x14ac" } };
+            Worksheet worksheet2 = new Worksheet
+            {
+                MCAttributes = new MarkupCompatibilityAttributes
+                {
+                    Ignorable = "x14ac"
+                }
+            };
             worksheet2.AddNamespaceDeclaration("r", "http://schemas.openxmlformats.org/officeDocument/2006/relationships");
             worksheet2.AddNamespaceDeclaration("mc", "http://schemas.openxmlformats.org/markup-compatibility/2006");
             worksheet2.AddNamespaceDeclaration("x14ac", "http://schemas.microsoft.com/office/spreadsheetml/2009/9/ac");
-            SheetDimension sheetDimension2 = new SheetDimension() { Reference = "A1" };
+            SheetDimension sheetDimension2 = new SheetDimension
+            {
+                Reference = "A1"
+            };
 
             SheetViews sheetViews2 = new SheetViews();
 
-            SheetView sheetView2 = new SheetView() { TabSelected = true, TopLeftCell = "A4", WorkbookViewId = 0U };
-            Selection selection2 = new Selection() { ActiveCell = "K19", SequenceOfReferences = new ListValue<StringValue>() { InnerText = "K19" } };
+            SheetView sheetView2 = new SheetView
+            {
+                TabSelected = true,
+                TopLeftCell = "A4",
+                WorkbookViewId = 0U
+            };
+            Selection selection2 = new Selection
+            {
+                ActiveCell = "K19",
+                SequenceOfReferences = new ListValue<StringValue>
+                {
+                    InnerText = "K19"
+                }
+            };
 
             sheetView2.Append(selection2);
 
             sheetViews2.Append(sheetView2);
-            SheetFormatProperties sheetFormatProperties2 = new SheetFormatProperties() { DefaultRowHeight = 15D, DyDescent = 0.25D };
+            SheetFormatProperties sheetFormatProperties2 = new SheetFormatProperties
+            {
+                DefaultRowHeight = 15D,
+                DyDescent = 0.25D
+            };
             SheetData sheetData2 = new SheetData();
-            PageMargins pageMargins2 = new PageMargins() { Left = 0.7D, Right = 0.7D, Top = 0.75D, Bottom = 0.75D, Header = 0.3D, Footer = 0.3D };
-            S.Drawing drawing2 = new S.Drawing() { Id = "rId1" };
+            PageMargins pageMargins2 = new PageMargins
+            {
+                Left = 0.7D,
+                Right = 0.7D,
+                Top = 0.75D,
+                Bottom = 0.75D,
+                Header = 0.3D,
+                Footer = 0.3D
+            };
+            S.Drawing drawing2 = new S.Drawing
+            {
+                Id = "rId1"
+            };
 
             worksheet2.Append(sheetDimension2);
             worksheet2.Append(sheetViews2);
@@ -1170,16 +1970,29 @@ namespace OfficeOpenXml.Tests.WebExtensionClass
             AlternateContent alternateContent4 = new AlternateContent();
             alternateContent4.AddNamespaceDeclaration("mc", "http://schemas.openxmlformats.org/markup-compatibility/2006");
 
-            AlternateContentChoice alternateContentChoice4 = new AlternateContentChoice() { Requires = "we" };
+            AlternateContentChoice alternateContentChoice4 = new AlternateContentChoice
+            {
+                Requires = "we"
+            };
             alternateContentChoice4.AddNamespaceDeclaration("we", "http://schemas.microsoft.com/office/webextensions/webextension/2010/11");
 
-            Xdr.GraphicFrame graphicFrame3 = new Xdr.GraphicFrame() { Macro = string.Empty };
+            Xdr.GraphicFrame graphicFrame3 = new Xdr.GraphicFrame
+            {
+                Macro = string.Empty
+            };
 
             Xdr.NonVisualGraphicFrameProperties nonVisualGraphicFrameProperties3 = new Xdr.NonVisualGraphicFrameProperties();
-            Xdr.NonVisualDrawingProperties nonVisualDrawingProperties5 = new Xdr.NonVisualDrawingProperties() { Id = 2U, Name = "Agave 1" };
+            Xdr.NonVisualDrawingProperties nonVisualDrawingProperties5 = new Xdr.NonVisualDrawingProperties
+            {
+                Id = 2U,
+                Name = "Agave 1"
+            };
 
             Xdr.NonVisualGraphicFrameDrawingProperties nonVisualGraphicFrameDrawingProperties3 = new Xdr.NonVisualGraphicFrameDrawingProperties();
-            A.GraphicFrameLocks graphicFrameLocks3 = new A.GraphicFrameLocks() { NoGrouping = true };
+            A.GraphicFrameLocks graphicFrameLocks3 = new A.GraphicFrameLocks
+            {
+                NoGrouping = true
+            };
 
             nonVisualGraphicFrameDrawingProperties3.Append(graphicFrameLocks3);
 
@@ -1187,17 +2000,31 @@ namespace OfficeOpenXml.Tests.WebExtensionClass
             nonVisualGraphicFrameProperties3.Append(nonVisualGraphicFrameDrawingProperties3);
 
             Xdr.Transform transform3 = new Xdr.Transform();
-            A.Offset offset3 = new A.Offset() { X = 0L, Y = 0L };
-            A.Extents extents3 = new A.Extents() { Cx = 0L, Cy = 0L };
+            A.Offset offset3 = new A.Offset
+            {
+                X = 0L,
+                Y = 0L
+            };
+            A.Extents extents3 = new A.Extents
+            {
+                Cx = 0L,
+                Cy = 0L
+            };
 
             transform3.Append(offset3);
             transform3.Append(extents3);
 
             A.Graphic graphic3 = new A.Graphic();
 
-            A.GraphicData graphicData3 = new A.GraphicData() { Uri = "http://schemas.microsoft.com/office/webextensions/webextension/2010/11" };
+            A.GraphicData graphicData3 = new A.GraphicData
+            {
+                Uri = "http://schemas.microsoft.com/office/webextensions/webextension/2010/11"
+            };
 
-            We.WebExtensionReference webExtensionReference3 = new We.WebExtensionReference() { Id = "rId1" };
+            We.WebExtensionReference webExtensionReference3 = new We.WebExtensionReference
+            {
+                Id = "rId1"
+            };
             webExtensionReference3.AddNamespaceDeclaration("we", "http://schemas.microsoft.com/office/webextensions/webextension/2010/11");
             webExtensionReference3.AddNamespaceDeclaration("r", "http://schemas.openxmlformats.org/officeDocument/2006/relationships");
 
@@ -1216,7 +2043,11 @@ namespace OfficeOpenXml.Tests.WebExtensionClass
             Xdr.Picture picture3 = new Xdr.Picture();
 
             Xdr.NonVisualPictureProperties nonVisualPictureProperties3 = new Xdr.NonVisualPictureProperties();
-            Xdr.NonVisualDrawingProperties nonVisualDrawingProperties6 = new Xdr.NonVisualDrawingProperties() { Id = 2U, Name = "Agave 1" };
+            Xdr.NonVisualDrawingProperties nonVisualDrawingProperties6 = new Xdr.NonVisualDrawingProperties
+            {
+                Id = 2U,
+                Name = "Agave 1"
+            };
             Xdr.NonVisualPictureDrawingProperties nonVisualPictureDrawingProperties3 = new Xdr.NonVisualPictureDrawingProperties();
 
             nonVisualPictureProperties3.Append(nonVisualDrawingProperties6);
@@ -1224,7 +2055,10 @@ namespace OfficeOpenXml.Tests.WebExtensionClass
 
             Xdr.BlipFill blipFill3 = new Xdr.BlipFill();
 
-            A.Blip blip3 = new A.Blip() { Embed = "rId2" };
+            A.Blip blip3 = new A.Blip
+            {
+                Embed = "rId2"
+            };
             blip3.AddNamespaceDeclaration("r", "http://schemas.openxmlformats.org/officeDocument/2006/relationships");
 
             A.Stretch stretch3 = new A.Stretch();
@@ -1237,7 +2071,10 @@ namespace OfficeOpenXml.Tests.WebExtensionClass
 
             Xdr.ShapeProperties shapeProperties3 = new Xdr.ShapeProperties();
 
-            A.PresetGeometry presetGeometry3 = new A.PresetGeometry() { Preset = A.ShapeTypeValues.Rectangle };
+            A.PresetGeometry presetGeometry3 = new A.PresetGeometry
+            {
+                Preset = A.ShapeTypeValues.Rectangle
+            };
             A.AdjustValueList adjustValueList3 = new A.AdjustValueList();
 
             presetGeometry3.Append(adjustValueList3);
@@ -1276,14 +2113,26 @@ namespace OfficeOpenXml.Tests.WebExtensionClass
         // Generates content of webExtensionPart5.
         static void GenerateWebExtensionPart5Content(WebExtensionPart webExtensionPart5)
         {
-            We.WebExtension webExtension5 = new We.WebExtension() { Id = "{E60613D7-9E0F-492D-BBAD-04FAEFBE5A0B}" };
+            We.WebExtension webExtension5 = new We.WebExtension
+            {
+                Id = "{E60613D7-9E0F-492D-BBAD-04FAEFBE5A0B}"
+            };
             webExtension5.AddNamespaceDeclaration("we", "http://schemas.microsoft.com/office/webextensions/webextension/2010/11");
-            We.WebExtensionStoreReference webExtensionStoreReference5 = new We.WebExtensionStoreReference() { Id = "JArgil_M3_InContent_1", Version = "15.0", Store = "developer", StoreType = "Registry" };
+            We.WebExtensionStoreReference webExtensionStoreReference5 = new We.WebExtensionStoreReference
+            {
+                Id = "JArgil_M3_InContent_1",
+                Version = "15.0",
+                Store = "developer",
+                StoreType = "Registry"
+            };
             We.WebExtensionReferenceList webExtensionReferenceList5 = new We.WebExtensionReferenceList();
             We.WebExtensionPropertyBag webExtensionPropertyBag5 = new We.WebExtensionPropertyBag();
             We.WebExtensionBindingList webExtensionBindingList5 = new We.WebExtensionBindingList();
 
-            We.Snapshot snapshot5 = new We.Snapshot() { Embed = "rId1" };
+            We.Snapshot snapshot5 = new We.Snapshot
+            {
+                Embed = "rId1"
+            };
             snapshot5.AddNamespaceDeclaration("r", "http://schemas.openxmlformats.org/officeDocument/2006/relationships");
 
             webExtension5.Append(webExtensionStoreReference5);
@@ -1298,18 +2147,43 @@ namespace OfficeOpenXml.Tests.WebExtensionClass
         // Generates content of workbookStylesPart1.
         static void GenerateWorkbookStylesPart1Content(WorkbookStylesPart workbookStylesPart1)
         {
-            Stylesheet stylesheet1 = new Stylesheet() { MCAttributes = new MarkupCompatibilityAttributes() { Ignorable = "x14ac" } };
+            Stylesheet stylesheet1 = new Stylesheet
+            {
+                MCAttributes = new MarkupCompatibilityAttributes
+                {
+                    Ignorable = "x14ac"
+                }
+            };
             stylesheet1.AddNamespaceDeclaration("mc", "http://schemas.openxmlformats.org/markup-compatibility/2006");
             stylesheet1.AddNamespaceDeclaration("x14ac", "http://schemas.microsoft.com/office/spreadsheetml/2009/9/ac");
 
-            Fonts fonts1 = new Fonts() { Count = 1U, KnownFonts = true };
+            Fonts fonts1 = new Fonts
+            {
+                Count = 1U,
+                KnownFonts = true
+            };
 
             Font font1 = new Font();
-            FontSize fontSize1 = new FontSize() { Val = 11D };
-            Color color1 = new Color() { Theme = 1U };
-            FontName fontName1 = new FontName() { Val = "Calibri" };
-            FontFamilyNumbering fontFamilyNumbering1 = new FontFamilyNumbering() { Val = 2 };
-            FontScheme fontScheme2 = new FontScheme() { Val = FontSchemeValues.Minor };
+            FontSize fontSize1 = new FontSize
+            {
+                Val = 11D
+            };
+            Color color1 = new Color
+            {
+                Theme = 1U
+            };
+            FontName fontName1 = new FontName
+            {
+                Val = "Calibri"
+            };
+            FontFamilyNumbering fontFamilyNumbering1 = new FontFamilyNumbering
+            {
+                Val = 2
+            };
+            FontScheme fontScheme2 = new FontScheme
+            {
+                Val = FontSchemeValues.Minor
+            };
 
             font1.Append(fontSize1);
             font1.Append(color1);
@@ -1319,22 +2193,34 @@ namespace OfficeOpenXml.Tests.WebExtensionClass
 
             fonts1.Append(font1);
 
-            Fills fills1 = new Fills() { Count = 2U };
+            Fills fills1 = new Fills
+            {
+                Count = 2U
+            };
 
             Fill fill1 = new Fill();
-            PatternFill patternFill1 = new PatternFill() { PatternType = PatternValues.None };
+            PatternFill patternFill1 = new PatternFill
+            {
+                PatternType = PatternValues.None
+            };
 
             fill1.Append(patternFill1);
 
             Fill fill2 = new Fill();
-            PatternFill patternFill2 = new PatternFill() { PatternType = PatternValues.Gray125 };
+            PatternFill patternFill2 = new PatternFill
+            {
+                PatternType = PatternValues.Gray125
+            };
 
             fill2.Append(patternFill2);
 
             fills1.Append(fill1);
             fills1.Append(fill2);
 
-            Borders borders1 = new Borders() { Count = 1U };
+            Borders borders1 = new Borders
+            {
+                Count = 1U
+            };
 
             Border border1 = new Border();
             LeftBorder leftBorder1 = new LeftBorder();
@@ -1351,34 +2237,81 @@ namespace OfficeOpenXml.Tests.WebExtensionClass
 
             borders1.Append(border1);
 
-            CellStyleFormats cellStyleFormats1 = new CellStyleFormats() { Count = 1U };
-            CellFormat cellFormat1 = new CellFormat() { NumberFormatId = 0U, FontId = 0U, FillId = 0U, BorderId = 0U };
+            CellStyleFormats cellStyleFormats1 = new CellStyleFormats
+            {
+                Count = 1U
+            };
+            CellFormat cellFormat1 = new CellFormat
+            {
+                NumberFormatId = 0U,
+                FontId = 0U,
+                FillId = 0U,
+                BorderId = 0U
+            };
 
             cellStyleFormats1.Append(cellFormat1);
 
-            CellFormats cellFormats1 = new CellFormats() { Count = 1U };
-            CellFormat cellFormat2 = new CellFormat() { NumberFormatId = 0U, FontId = 0U, FillId = 0U, BorderId = 0U, FormatId = 0U };
+            CellFormats cellFormats1 = new CellFormats
+            {
+                Count = 1U
+            };
+            CellFormat cellFormat2 = new CellFormat
+            {
+                NumberFormatId = 0U,
+                FontId = 0U,
+                FillId = 0U,
+                BorderId = 0U,
+                FormatId = 0U
+            };
 
             cellFormats1.Append(cellFormat2);
 
-            CellStyles cellStyles1 = new CellStyles() { Count = 1U };
-            CellStyle cellStyle1 = new CellStyle() { Name = "Normal", FormatId = 0U, BuiltinId = 0U };
+            CellStyles cellStyles1 = new CellStyles
+            {
+                Count = 1U
+            };
+            CellStyle cellStyle1 = new CellStyle
+            {
+                Name = "Normal",
+                FormatId = 0U,
+                BuiltinId = 0U
+            };
 
             cellStyles1.Append(cellStyle1);
-            DifferentialFormats differentialFormats1 = new DifferentialFormats() { Count = 0U };
-            TableStyles tableStyles1 = new TableStyles() { Count = 0U, DefaultTableStyle = "TableStyleMedium2", DefaultPivotStyle = "PivotStyleLight16" };
+            DifferentialFormats differentialFormats1 = new DifferentialFormats
+            {
+                Count = 0U
+            };
+            TableStyles tableStyles1 = new TableStyles
+            {
+                Count = 0U,
+                DefaultTableStyle = "TableStyleMedium2",
+                DefaultPivotStyle = "PivotStyleLight16"
+            };
 
             StylesheetExtensionList stylesheetExtensionList1 = new StylesheetExtensionList();
 
-            StylesheetExtension stylesheetExtension1 = new StylesheetExtension() { Uri = "{EB79DEF2-80B8-43e5-95BD-54CBDDF9020C}" };
+            StylesheetExtension stylesheetExtension1 = new StylesheetExtension
+            {
+                Uri = "{EB79DEF2-80B8-43e5-95BD-54CBDDF9020C}"
+            };
             stylesheetExtension1.AddNamespaceDeclaration("x14", "http://schemas.microsoft.com/office/spreadsheetml/2009/9/main");
-            X14.SlicerStyles slicerStyles1 = new X14.SlicerStyles() { DefaultSlicerStyle = "SlicerStyleLight1" };
+            X14.SlicerStyles slicerStyles1 = new X14.SlicerStyles
+            {
+                DefaultSlicerStyle = "SlicerStyleLight1"
+            };
 
             stylesheetExtension1.Append(slicerStyles1);
 
-            StylesheetExtension stylesheetExtension2 = new StylesheetExtension() { Uri = "{9260A510-F301-46a8-8635-F512D64BE5F5}" };
+            StylesheetExtension stylesheetExtension2 = new StylesheetExtension
+            {
+                Uri = "{9260A510-F301-46a8-8635-F512D64BE5F5}"
+            };
             stylesheetExtension2.AddNamespaceDeclaration("x15", "http://schemas.microsoft.com/office/spreadsheetml/2010/11/main");
-            X15.TimelineStyles timelineStyles1 = new X15.TimelineStyles() { DefaultTimelineStyle = "TimeSlicerStyleLight1" };
+            X15.TimelineStyles timelineStyles1 = new X15.TimelineStyles
+            {
+                DefaultTimelineStyle = "TimeSlicerStyleLight1"
+            };
 
             stylesheetExtension2.Append(timelineStyles1);
 
@@ -1412,7 +2345,11 @@ namespace OfficeOpenXml.Tests.WebExtensionClass
 
             Ap.HeadingPairs headingPairs1 = new Ap.HeadingPairs();
 
-            Vt.VTVector vTVector1 = new Vt.VTVector() { BaseType = Vt.VectorBaseValues.Variant, Size = 2U };
+            Vt.VTVector vTVector1 = new Vt.VTVector
+            {
+                BaseType = Vt.VectorBaseValues.Variant,
+                Size = 2U
+            };
 
             Vt.Variant variant1 = new Vt.Variant();
             Vt.VTLPSTR vTLPSTR1 = new Vt.VTLPSTR();
@@ -1433,7 +2370,11 @@ namespace OfficeOpenXml.Tests.WebExtensionClass
 
             Ap.TitlesOfParts titlesOfParts1 = new Ap.TitlesOfParts();
 
-            Vt.VTVector vTVector2 = new Vt.VTVector() { BaseType = Vt.VectorBaseValues.Lpstr, Size = 2U };
+            Vt.VTVector vTVector2 = new Vt.VTVector
+            {
+                BaseType = Vt.VectorBaseValues.Lpstr,
+                Size = 2U
+            };
             Vt.VTLPSTR vTLPSTR2 = new Vt.VTLPSTR();
             vTLPSTR2.Text = "Sheet1";
             Vt.VTLPSTR vTLPSTR3 = new Vt.VTLPSTR();
