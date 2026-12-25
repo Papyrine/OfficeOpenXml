@@ -3,7 +3,6 @@
 
 #nullable enable
 
-using System.IO.Packaging;
 using NSubstitute;
 using OfficeOpenXml.Packaging;
 using static OfficeOpenXml.Tests.TestAssets;

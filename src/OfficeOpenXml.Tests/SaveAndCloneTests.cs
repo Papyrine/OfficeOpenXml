@@ -1,9 +1,7 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System.IO.Packaging;
 using System.Xml;
-using System.Xml.Linq;
 using NSubstitute;
 using OfficeOpenXml.Packaging;
 using OfficeOpenXml.Wordprocessing;

@@ -3,8 +3,6 @@
 
 #nullable enable
 
-using System.Xml.Linq;
-using OfficeOpenXml.Packaging;
 using OfficeOpenXml.Wordprocessing;
 
 namespace OfficeOpenXml.Linq.Tests;

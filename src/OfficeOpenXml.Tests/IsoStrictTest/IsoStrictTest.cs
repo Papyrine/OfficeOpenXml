@@ -26,11 +26,9 @@ public class IsoStrictTest
     [Arguments(TestDataStorage.O14ISOStrict.PowerPoint.AlgnR_mainLvl2ppr_AlignmentLevel2Right_pptx)]
     public async Task TestISOStrictNamespace(string path)
     {
-        using (var file = OpenFile(path, false))
-        using (var document = file.Open(false))
-        {
-            await Assert.That(document.StrictRelationshipFound).IsTrue();
-        }
+        using var file = OpenFile(path, false);
+        using var document = file.Open(false);
+        await Assert.That(document.StrictRelationshipFound).IsTrue();
     }
 
     /// <summary>
@@ -176,13 +174,11 @@ public class IsoStrictTest
     [Arguments(TestDataStorage.O14ISOStrict.PowerPoint.StrikeNoStrike_mainDefRPr_StrikethroughDefaultNoStrike_pptx)]
     public async Task ValidateISOStrictNamespace(string path)
     {
-        using (var file = OpenFile(path, false))
-        using (var document = file.Open(false))
-        {
-            var isoValidator = new OpenXmlValidator(FileFormatVersions.Office2010);
-            var errorList = isoValidator.Validate(document);
+        using var file = OpenFile(path, false);
+        using var document = file.Open(false);
+        var isoValidator = new OpenXmlValidator(FileFormatVersions.Office2010);
+        var errorList = isoValidator.Validate(document);
 
-            await Assert.That(errorList).IsNotNull();
-        }
+        await Assert.That(errorList).IsNotNull();
     }
 }

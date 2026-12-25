@@ -66,7 +66,7 @@ public class AnyParticleValidatorTest
 
         // only one element without namespace is allowed
         textBox.AppendChild(new OpenXmlUnknownElement("test"));
-        errorChild = textBox.AppendChild(new OpenXmlUnknownElement("errorElement"));
+        _ = textBox.AppendChild(new OpenXmlUnknownElement("errorElement"));
         log.Validate(target, validationContext);
         textBox.RemoveAllChildren();
 
@@ -74,7 +74,7 @@ public class AnyParticleValidatorTest
 
         // only one element without namespace is allowed
         textBox.AppendChild(new OpenXmlUnknownElement("test"));
-        errorChild = textBox.AppendChild(new OpenXmlUnknownElement("test"));
+        _ = textBox.AppendChild(new OpenXmlUnknownElement("test"));
         log.Validate(target, validationContext);
         textBox.RemoveAllChildren();
 

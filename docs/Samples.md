@@ -213,7 +213,7 @@ static TaskHistoryEvent CreateEvent(string commentId, User user, OpenXmlElement 
 static string NewId() =>
     $"{{{Guid.NewGuid().ToString().ToUpperInvariant()}}}";
 ```
-<sup><a href='/src/OfficeOpenXml.Tests/Samples/DocumentTaskSample.cs#L36-L93' title='Snippet source file'>snippet source</a> | <a href='#snippet-AddDocumentTask' title='Start of snippet'>anchor</a></sup>
+<sup><a href='/src/OfficeOpenXml.Tests/Samples/DocumentTaskSample.cs#L34-L91' title='Snippet source file'>snippet source</a> | <a href='#snippet-AddDocumentTask' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 The [full sample](/src/OfficeOpenXml.Tests/Samples/DocumentTaskSample.cs) also adds the comment, which mentions the person that the task is assigned to.

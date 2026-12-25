@@ -1,7 +1,4 @@
-﻿using System.IO.Packaging;
-using System.Xml.Linq;
-using OfficeOpenXml.Packaging;
-using OfficeOpenXml.Spreadsheet;
+﻿using OfficeOpenXml.Spreadsheet;
 using static OfficeOpenXml.Tests.TestAssets;
 
 namespace OfficeOpenXml.Tests;

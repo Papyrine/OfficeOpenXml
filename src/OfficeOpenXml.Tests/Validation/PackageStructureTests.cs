@@ -1,4 +1,3 @@
-using System.IO.Packaging;
 using OfficeOpenXml.Packaging;
 using OfficeOpenXml.Wordprocessing;
 

@@ -1,7 +1,6 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using OfficeOpenXml.Packaging;
 using OfficeOpenXml.Presentation;
 using OfficeOpenXml.Wordprocessing;
 using static OfficeOpenXml.Tests.TestAssets;
@@ -30,7 +29,7 @@ public class BugRegressionTest : OpenXmlDomTestBase
 "    <x:color theme=\"6\" />" +
 "</x:colorScale>");
 
-        var results = validator.Validate(colorScale);
+        var results = validator.Validate(colorScale).ToList();
         await Assert.That(results).HasSingleItem();
         await Assert.That(results.First().Id).IsEqualTo("Sch_UnexpectedElementContentExpectingComplex");
         await Assert.That(results.First().Description).EndsWith(":cfvo>.");
@@ -39,25 +38,25 @@ public class BugRegressionTest : OpenXmlDomTestBase
         {
             Type = Spreadsheet.ConditionalFormatValueObjectValues.Min
         });
-        results = validator.Validate(colorScale);
+        results = validator.Validate(colorScale).ToList();
         await Assert.That(results).IsEmpty();
 
         colorScale.PrependChild(new Spreadsheet.ConditionalFormatValueObject
         {
             Type = Spreadsheet.ConditionalFormatValueObjectValues.Max
         });
-        results = validator.Validate(colorScale);
+        results = validator.Validate(colorScale).ToList();
         await Assert.That(results).IsEmpty();
 
-        colorScale.LastChild.Remove();
-        results = validator.Validate(colorScale);
+        colorScale.LastChild!.Remove();
+        results = validator.Validate(colorScale).ToList();
         await Assert.That(results).HasSingleItem();
         await Assert.That(results.First().Id).IsEqualTo("Sch_IncompleteContentExpectingComplex");
         await Assert.That(results.First().Description).EndsWith(":color>.");
 
         colorScale.Append(new OfficeOpenXml.Spreadsheet.Color());
         colorScale.Append(new OfficeOpenXml.Spreadsheet.Color());
-        results = validator.Validate(colorScale);
+        results = validator.Validate(colorScale).ToList();
         await Assert.That(results).IsEmpty();
     }
 
@@ -100,7 +99,7 @@ public class BugRegressionTest : OpenXmlDomTestBase
         await Assert.That(items[0].Id).IsEqualTo("Sch_IncompleteContentExpectingComplex");
         await Assert.That(items[0].Node).IsSameReferenceAs(p.FirstChild);
         await Assert.That(items[1].Id).IsEqualTo("Sch_UnexpectedElementContentExpectingComplex");
-        await Assert.That(items[1].RelatedNode).IsSameReferenceAs(p.FirstChild.NextSibling().FirstChild.NextSibling());
+        await Assert.That(items[1].RelatedNode).IsSameReferenceAs(p.FirstChild!.NextSibling()!.FirstChild.NextSibling());
 
         // append an empty "Choice"
         p.AddNamespaceDeclaration("w14", "http://w14");
@@ -110,13 +109,13 @@ public class BugRegressionTest : OpenXmlDomTestBase
         });
         errors = validator.Validate(p); // should no hang, no OOM
         await Assert.That(errors).HasSingleItem();
-        await Assert.That(errors.ElementAt(0).RelatedNode).IsSameReferenceAs(p.FirstChild.NextSibling().FirstChild.NextSibling());
+        await Assert.That(errors.ElementAt(0).RelatedNode).IsSameReferenceAs(p.FirstChild.NextSibling()!.FirstChild!.NextSibling());
 
         // append an empty "Fallback"
         acb.AppendChild(new AlternateContentFallback());
         errors = validator.Validate(p); // should no hang, no OOM
         await Assert.That(errors).HasSingleItem();
-        await Assert.That(errors.ElementAt(0).RelatedNode).IsSameReferenceAs(p.FirstChild.NextSibling().FirstChild.NextSibling());
+        await Assert.That(errors.ElementAt(0).RelatedNode).IsSameReferenceAs(p.FirstChild.NextSibling()!.FirstChild!.NextSibling());
     }
 
     [Test]
@@ -127,8 +126,10 @@ public class BugRegressionTest : OpenXmlDomTestBase
     {
         var validator = new OpenXmlValidator(version);
 
-        var element = new ModificationVerifier();
-        element.SaltData = "8fkqu/A/6B1OQrRX1Vb3oQ";
+        var element = new ModificationVerifier
+        {
+            SaltData = "8fkqu/A/6B1OQrRX1Vb3oQ"
+        };
 
         var errors = validator.Validate(element);
 
@@ -139,7 +140,7 @@ public class BugRegressionTest : OpenXmlDomTestBase
         await Assert.That(items[0].RelatedNode).IsNull();
         await Assert.That(items[0].ErrorType).IsEqualTo(ValidationErrorType.Schema);
         await Assert.That(items[0].Id).IsEqualTo("Sch_AttributeValueDataTypeDetailed");
-        await Assert.That(items[0].Path.XPath).IsEqualTo("/p:modifyVerifier[1]");
+        await Assert.That(items[0].Path!.XPath).IsEqualTo("/p:modifyVerifier[1]");
     }
 
     [Test]
@@ -148,8 +149,10 @@ public class BugRegressionTest : OpenXmlDomTestBase
     {
         var validator = new OpenXmlValidator(version);
 
-        var element = new ModificationVerifier();
-        element.SaltData = "8fkqu/A/6B1OQrRX1Vb3oQ";
+        var element = new ModificationVerifier
+        {
+            SaltData = "8fkqu/A/6B1OQrRX1Vb3oQ"
+        };
 
         var errors = validator.Validate(element);
 
@@ -160,43 +163,43 @@ public class BugRegressionTest : OpenXmlDomTestBase
         await Assert.That(items[0].RelatedNode).IsNull();
         await Assert.That(items[0].ErrorType).IsEqualTo(ValidationErrorType.Schema);
         await Assert.That(items[0].Id).IsEqualTo("Sch_AttributeValueDataTypeDetailed");
-        await Assert.That(items[0].Path.XPath).IsEqualTo("/p:modifyVerifier[1]");
+        await Assert.That(items[0].Path!.XPath).IsEqualTo("/p:modifyVerifier[1]");
         await Assert.That(items[1].Description).IsEqualTo("The required attribute 'cryptAlgorithmClass' is missing.");
         await Assert.That(items[1].Node).IsSameReferenceAs(element);
         await Assert.That(items[1].RelatedNode).IsNull();
         await Assert.That(items[1].ErrorType).IsEqualTo(ValidationErrorType.Schema);
         await Assert.That(items[1].Id).IsEqualTo("Sch_MissRequiredAttribute");
-        await Assert.That(items[1].Path.XPath).IsEqualTo("/p:modifyVerifier[1]");
+        await Assert.That(items[1].Path!.XPath).IsEqualTo("/p:modifyVerifier[1]");
         await Assert.That(items[2].Description).IsEqualTo("The required attribute 'cryptAlgorithmSid' is missing.");
         await Assert.That(items[2].Node).IsSameReferenceAs(element);
         await Assert.That(items[2].RelatedNode).IsNull();
         await Assert.That(items[2].ErrorType).IsEqualTo(ValidationErrorType.Schema);
         await Assert.That(items[2].Id).IsEqualTo("Sch_MissRequiredAttribute");
-        await Assert.That(items[2].Path.XPath).IsEqualTo("/p:modifyVerifier[1]");
+        await Assert.That(items[2].Path!.XPath).IsEqualTo("/p:modifyVerifier[1]");
         await Assert.That(items[3].Description).IsEqualTo("The required attribute 'cryptAlgorithmType' is missing.");
         await Assert.That(items[3].Node).IsSameReferenceAs(element);
         await Assert.That(items[3].RelatedNode).IsNull();
         await Assert.That(items[3].ErrorType).IsEqualTo(ValidationErrorType.Schema);
         await Assert.That(items[3].Id).IsEqualTo("Sch_MissRequiredAttribute");
-        await Assert.That(items[3].Path.XPath).IsEqualTo("/p:modifyVerifier[1]");
+        await Assert.That(items[3].Path!.XPath).IsEqualTo("/p:modifyVerifier[1]");
         await Assert.That(items[4].Description).IsEqualTo("The required attribute 'cryptProviderType' is missing.");
         await Assert.That(items[4].Node).IsSameReferenceAs(element);
         await Assert.That(items[4].RelatedNode).IsNull();
         await Assert.That(items[4].ErrorType).IsEqualTo(ValidationErrorType.Schema);
         await Assert.That(items[4].Id).IsEqualTo("Sch_MissRequiredAttribute");
-        await Assert.That(items[4].Path.XPath).IsEqualTo("/p:modifyVerifier[1]");
+        await Assert.That(items[4].Path!.XPath).IsEqualTo("/p:modifyVerifier[1]");
         await Assert.That(items[5].Description).IsEqualTo("The required attribute 'hashData' is missing.");
         await Assert.That(items[5].Node).IsSameReferenceAs(element);
         await Assert.That(items[5].RelatedNode).IsNull();
         await Assert.That(items[5].ErrorType).IsEqualTo(ValidationErrorType.Schema);
         await Assert.That(items[5].Id).IsEqualTo("Sch_MissRequiredAttribute");
-        await Assert.That(items[5].Path.XPath).IsEqualTo("/p:modifyVerifier[1]");
+        await Assert.That(items[5].Path!.XPath).IsEqualTo("/p:modifyVerifier[1]");
         await Assert.That(items[6].Description).IsEqualTo("The required attribute 'spinCount' is missing.");
         await Assert.That(items[6].Node).IsSameReferenceAs(element);
         await Assert.That(items[6].RelatedNode).IsNull();
         await Assert.That(items[6].ErrorType).IsEqualTo(ValidationErrorType.Schema);
         await Assert.That(items[6].Id).IsEqualTo("Sch_MissRequiredAttribute");
-        await Assert.That(items[6].Path.XPath).IsEqualTo("/p:modifyVerifier[1]");
+        await Assert.That(items[6].Path!.XPath).IsEqualTo("/p:modifyVerifier[1]");
     }
 
     [Test]
@@ -206,10 +209,12 @@ public class BugRegressionTest : OpenXmlDomTestBase
     {
         var validator = new OpenXmlValidator(version);
 
-        var framePr = new FrameProperties();
-        framePr.Height = 32767;
+        var framePr = new FrameProperties
+        {
+            Height = 32767
+        };
 
-        var errors = validator.Validate(framePr);
+        var errors = validator.Validate(framePr).ToList();
         await Assert.That(errors).HasSingleItem();
         await Assert.That(errors.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
         await Assert.That(errors.First().Id).IsEqualTo("Sch_AttributeValueDataTypeDetailed");
@@ -221,8 +226,10 @@ public class BugRegressionTest : OpenXmlDomTestBase
     {
         var validator = new OpenXmlValidator(version);
 
-        var st = new StatusText();
-        st.Val = "111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111";
+        var st = new StatusText
+        {
+            Val = "111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111"
+        };
 
         var errors = validator.Validate(st);
 
@@ -233,7 +240,7 @@ public class BugRegressionTest : OpenXmlDomTestBase
         await Assert.That(items[0].RelatedNode).IsNull();
         await Assert.That(items[0].ErrorType).IsEqualTo(ValidationErrorType.Schema);
         await Assert.That(items[0].Id).IsEqualTo("Sch_AttributeValueDataTypeDetailed");
-        await Assert.That(items[0].Path.XPath).IsEqualTo("/w:statusText[1]");
+        await Assert.That(items[0].Path!.XPath).IsEqualTo("/w:statusText[1]");
     }
 
     [Test]
@@ -244,10 +251,10 @@ public class BugRegressionTest : OpenXmlDomTestBase
 
         var cn = new Office2010.Ink.ContextNode
         {
-            Type = "root"
+            Type = "root",
+            RotatedBoundingBox = new()
         };
 
-        cn.RotatedBoundingBox = new();
         cn.RotatedBoundingBox.Items.Add("aaa");
         cn.RotatedBoundingBox.Items.Add("bbb");
 
@@ -260,7 +267,7 @@ public class BugRegressionTest : OpenXmlDomTestBase
         await Assert.That(items[0].RelatedNode).IsNull();
         await Assert.That(items[0].ErrorType).IsEqualTo(ValidationErrorType.Schema);
         await Assert.That(items[0].Id).IsEqualTo("Sch_AttributeValueDataTypeDetailed");
-        await Assert.That(items[0].Path.XPath).IsEqualTo("/msink:context[1]");
+        await Assert.That(items[0].Path!.XPath).IsEqualTo("/msink:context[1]");
     }
 
     [Test]
@@ -269,9 +276,13 @@ public class BugRegressionTest : OpenXmlDomTestBase
     {
         var validator = new OpenXmlValidator(version);
 
-        var spsm = new StylePaneSortMethods();
-        spsm.Val = new();
-        spsm.Val.Value = "aaaaaa";
+        var spsm = new StylePaneSortMethods
+        {
+            Val = new()
+            {
+                Value = "aaaaaa"
+            }
+        };
 
         var errors = validator.Validate(spsm);
 
@@ -282,7 +293,7 @@ public class BugRegressionTest : OpenXmlDomTestBase
         await Assert.That(items[0].RelatedNode).IsNull();
         await Assert.That(items[0].ErrorType).IsEqualTo(ValidationErrorType.Schema);
         await Assert.That(items[0].Id).IsEqualTo("Sch_AttributeValueDataTypeDetailed");
-        await Assert.That(items[0].Path.XPath).IsEqualTo("/w:stylePaneSortMethod[1]");
+        await Assert.That(items[0].Path!.XPath).IsEqualTo("/w:stylePaneSortMethod[1]");
     }
 
     [Test]
@@ -293,9 +304,13 @@ public class BugRegressionTest : OpenXmlDomTestBase
     {
         var validator = new OpenXmlValidator(version);
 
-        var spsm = new StylePaneSortMethods();
-        spsm.Val = new();
-        spsm.Val.Value = "aaaaaa";
+        var spsm = new StylePaneSortMethods
+        {
+            Val = new()
+            {
+                Value = "aaaaaa"
+            }
+        };
 
         var errors = validator.Validate(spsm);
 
@@ -306,7 +321,7 @@ public class BugRegressionTest : OpenXmlDomTestBase
         await Assert.That(items[0].RelatedNode).IsNull();
         await Assert.That(items[0].ErrorType).IsEqualTo(ValidationErrorType.Schema);
         await Assert.That(items[0].Id).IsEqualTo("Sch_AttributeValueDataTypeDetailed");
-        await Assert.That(items[0].Path.XPath).IsEqualTo("/w:stylePaneSortMethod[1]");
+        await Assert.That(items[0].Path!.XPath).IsEqualTo("/w:stylePaneSortMethod[1]");
     }
 
     [Test]
@@ -335,11 +350,10 @@ public class BugRegressionTest : OpenXmlDomTestBase
 
         var element = new OfficeOpenXml.Spreadsheet.OleObject
         {
-            ShapeId = 1
+            ShapeId = 1,
+            // the EmbeddedObjectProperties is only valid in Office2010.
+            EmbeddedObjectProperties = new()
         };
-
-        // the EmbeddedObjectProperties is only valid in Office2010.
-        element.EmbeddedObjectProperties = new();
 
         // In Office2007, the OleObject has no children.
         var errors = validator.Validate(element);
@@ -363,11 +377,14 @@ public class BugRegressionTest : OpenXmlDomTestBase
     {
         var validator = new OpenXmlValidator(version);
 
-        var element = new OfficeOpenXml.Drawing.Wordprocessing.WrapSquare();
-
-        element.WrapText = Drawing.Wordprocessing.WrapTextValues.Left;
-        element.DistanceFromLeft = new();
-        element.DistanceFromLeft.InnerText = "Foo";
+        var element = new OfficeOpenXml.Drawing.Wordprocessing.WrapSquare
+        {
+            WrapText = Drawing.Wordprocessing.WrapTextValues.Left,
+            DistanceFromLeft = new()
+            {
+                InnerText = "Foo"
+            }
+        };
 
         var errors = validator.Validate(element);
         await Assert.That(errors).HasSingleItem();
@@ -402,8 +419,10 @@ public class BugRegressionTest : OpenXmlDomTestBase
     {
         var validator = new OpenXmlValidator(version);
 
-        var paragraph = new Paragraph();
-        paragraph.RsidParagraphAddition = new();
+        var paragraph = new Paragraph
+        {
+            RsidParagraphAddition = new()
+        };
         var rsidR = paragraph.GetAttribute("rsidR", paragraph.NamespaceUri);
         var newattr = new OpenXmlAttribute(rsidR.LocalName, rsidR.NamespaceUri, "0102");
         paragraph.SetAttribute(newattr);
@@ -420,8 +439,10 @@ public class BugRegressionTest : OpenXmlDomTestBase
     {
         var validator = new OpenXmlValidator(version);
 
-        var shape = new OfficeOpenXml.Drawing.Spreadsheet.Shape();
-        shape.TextBody = new();
+        var shape = new OfficeOpenXml.Drawing.Spreadsheet.Shape
+        {
+            TextBody = new()
+        };
         var errors = validator.Validate(shape);
 
         var items = errors.OrderBy(t => t.Id).ToList();
@@ -430,12 +451,12 @@ public class BugRegressionTest : OpenXmlDomTestBase
         await Assert.That(items[0].RelatedNode).IsNull();
         await Assert.That(items[0].ErrorType).IsEqualTo(ValidationErrorType.Schema);
         await Assert.That(items[0].Id).IsEqualTo("Sch_IncompleteContentExpectingComplex");
-        await Assert.That(items[0].Path.XPath).IsEqualTo("/xdr:sp[1]/xdr:txBody[1]");
+        await Assert.That(items[0].Path!.XPath).IsEqualTo("/xdr:sp[1]/xdr:txBody[1]");
         await Assert.That(items[1].Node).IsSameReferenceAs(shape);
         await Assert.That(items[1].RelatedNode).IsSameReferenceAs(shape.TextBody);
         await Assert.That(items[1].ErrorType).IsEqualTo(ValidationErrorType.Schema);
         await Assert.That(items[1].Id).IsEqualTo("Sch_UnexpectedElementContentExpectingComplex");
-        await Assert.That(items[1].Path.XPath).IsEqualTo("/xdr:sp[1]");
+        await Assert.That(items[1].Path!.XPath).IsEqualTo("/xdr:sp[1]");
     }
 
     [Test]
@@ -455,7 +476,7 @@ public class BugRegressionTest : OpenXmlDomTestBase
         await Assert.That(items[0].RelatedNode).IsNull();
         await Assert.That(items[0].ErrorType).IsEqualTo(ValidationErrorType.Schema);
         await Assert.That(items[0].Id).IsEqualTo("Sch_ElementValueDataTypeDetailed");
-        await Assert.That(items[0].Path.XPath).IsEqualTo("/ap:DocSecurity[1]");
+        await Assert.That(items[0].Path!.XPath).IsEqualTo("/ap:DocSecurity[1]");
     }
 
     [Test]
@@ -478,7 +499,7 @@ public class BugRegressionTest : OpenXmlDomTestBase
         await Assert.That(items[0].RelatedNode).IsNull();
         await Assert.That(items[0].ErrorType).IsEqualTo(ValidationErrorType.Schema);
         await Assert.That(items[0].Id).IsEqualTo("Sch_AttributeUnionFailedEx");
-        await Assert.That(items[0].Path.XPath).IsEqualTo("/w:shd[1]");
+        await Assert.That(items[0].Path!.XPath).IsEqualTo("/w:shd[1]");
     }
 
     [Test]
@@ -489,7 +510,7 @@ public class BugRegressionTest : OpenXmlDomTestBase
 
         var tl = new Drawing.Charts.Trendline();
         tl.AppendChild(new OfficeOpenXml.Drawing.Diagrams.ShapeProperties());
-        var errors = validator.Validate(tl);
+        var errors = validator.Validate(tl).ToList();
         await Assert.That(errors).HasSingleItem();
         await Assert.That(errors.First().Node).IsSameReferenceAs(tl);
     }

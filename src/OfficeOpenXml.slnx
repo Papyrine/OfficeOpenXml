@@ -14,7 +14,9 @@
   </Folder>
   <Folder Name="/src/">
     <Project Path="OfficeOpenXml/OfficeOpenXml.csproj" />
-    <Project Path="OfficeOpenXml.AotSamples/OfficeOpenXml.AotSamples.csproj" />
+    <Project Path="OfficeOpenXml.AotSamples/OfficeOpenXml.AotSamples.csproj">
+      <Build Solution="Debug|*" Project="false" />
+    </Project>
     <Project Path="OfficeOpenXml.Benchmarks/OfficeOpenXml.Benchmarks.csproj" />
     <Project Path="OfficeOpenXml.Generator/OfficeOpenXml.Generator.csproj" />
     <Project Path="OfficeOpenXml.Generator.Models/OfficeOpenXml.Generator.Models.csproj" />

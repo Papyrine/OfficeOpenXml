@@ -3,8 +3,6 @@
 
 #nullable enable
 
-using System.IO.Packaging;
-
 namespace OfficeOpenXml.Packaging.Tests;
 
 public class PartUriHelperTests

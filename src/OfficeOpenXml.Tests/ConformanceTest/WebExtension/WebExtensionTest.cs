@@ -1,7 +1,6 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using OfficeOpenXml.Packaging;
 using OfficeOpenXml.Tests.WebExtensionClass;
 using static OfficeOpenXml.Tests.TestAssets;
 using A = OfficeOpenXml.Drawing;
@@ -17,26 +16,18 @@ public class WebExtensionTest
     [Arguments(TestDataStorage.O15Conformance.XL.WebExtension.Youtube_xlsx)]
     public async Task WebExtensionAcceptance(string path)
     {
-        using (var stream = GetStream(path, true))
-        {
-            await VerifyReadWebExtension(stream);
+        using var stream = GetStream(path, true);
+        await VerifyReadWebExtension(stream);
 
-            var fixedId = $"OSM Test - {Guid.NewGuid()}";
+        var fixedId = $"OSM Test - {Guid.NewGuid()}";
 
-            await VerifyWriteRead<WebExtensionPart>(
-                stream,
-                wep =>
-                {
-                    wep.WebExtension.WebExtensionStoreReference.Id = fixedId;
-                },
-                async wep =>
-                {
-                    await Assert.That(wep.WebExtension.WebExtensionStoreReference.Id.Value).IsEqualTo(fixedId);
-                });
+        await VerifyWriteRead<WebExtensionPart>(
+            stream,
+            _ => _.WebExtension!.WebExtensionStoreReference!.Id = fixedId,
+            async wep => await Assert.That(wep.WebExtension!.WebExtensionStoreReference!.Id!.Value).IsEqualTo(fixedId));
 
-            // Verify that OOXML SDK can properly validate WebExtension Features
-            await VerifyValidator(stream);
-        }
+        // Verify that OOXML SDK can properly validate WebExtension Features
+        await VerifyValidator(stream);
     }
 
     [Test]
@@ -67,7 +58,7 @@ public class WebExtensionTest
         Int32Value Int32ValueFixer(Int32Value iv)
         {
             var modulo = seed + 13;
-            return iv + (modulo - (iv % modulo));
+            return iv + (modulo - iv % modulo);
         }
 
         Int32Value Int32ValueChecker(Int32Value iv)
@@ -77,13 +68,13 @@ public class WebExtensionTest
             return iv;
         }
 
-        StringValue StringValueFixer(StringValue sv) => $"{sv}_{seed}";
+        StringValue StringValueFixer(StringValue stringValue) => $"{stringValue}_{seed}";
 
-        StringValue StringValueChecker(StringValue sv)
+        StringValue StringValueChecker(StringValue stringValue)
         {
-            SyncAssert.True(sv.Value.EndsWith($"_{seed}", StringComparison.Ordinal), $"Unexpected value {sv.Value}");
+            SyncAssert.True(stringValue.Value!.EndsWith($"_{seed}", StringComparison.Ordinal), $"Unexpected value {stringValue.Value}");
 
-            return sv;
+            return stringValue;
         }
 
         UInt32Value UInt32ValueFixer(UInt32Value iv) => new((uint)seed);
@@ -95,39 +86,37 @@ public class WebExtensionTest
             return iv;
         }
 
-        using (var stream = new MemoryStream())
-        {
-            WebExtensionData.CreatePackage(stream);
+        using var stream = new MemoryStream();
+        WebExtensionData.CreatePackage(stream);
 
-            // make sure the file created is valid
-            await VerifyValidator(stream);
+        // make sure the file created is valid
+        await VerifyValidator(stream);
 
-            // Verify that OOXML SDK can write WebExtension section
-            await VerifyWriteRead<WebExtensionPart>(
-                stream,
-                wep =>
-                {
-                    WalkWep(wep, StringValueFixer, Int32ValueFixer);
-                },
-                wep =>
-                {
-                    WalkWep(wep, StringValueChecker, Int32ValueChecker);
-                    return Task.CompletedTask;
-                });
+        // Verify that OOXML SDK can write WebExtension section
+        await VerifyWriteRead<WebExtensionPart>(
+            stream,
+            wep =>
+            {
+                WalkWep(wep, StringValueFixer, Int32ValueFixer);
+            },
+            wep =>
+            {
+                WalkWep(wep, StringValueChecker, Int32ValueChecker);
+                return Task.CompletedTask;
+            });
 
-            // Verify that OOXML SDK can write Taskpanes section
-            await VerifyWriteRead<Wetp.Taskpanes>(
-                stream,
-                tps =>
-                {
-                    Walker_WebExtentionPane(tps, StringValueFixer, DoubleValueFixer, UInt32ValueFixer, BooleanValueFixer);
-                },
-                tps =>
-                {
-                    Walker_WebExtentionPane(tps, StringValueChecker, DoubleValueChecker, UInt32ValueChecker, BooleanValueChecker);
-                    return Task.CompletedTask;
-                });
-        }
+        // Verify that OOXML SDK can write Taskpanes section
+        await VerifyWriteRead<Wetp.Taskpanes>(
+            stream,
+            tps =>
+            {
+                Walker_WebExtentionPane(tps, StringValueFixer, DoubleValueFixer, UInt32ValueFixer, BooleanValueFixer);
+            },
+            tps =>
+            {
+                Walker_WebExtentionPane(tps, StringValueChecker, DoubleValueChecker, UInt32ValueChecker, BooleanValueChecker);
+                return Task.CompletedTask;
+            });
     }
 
     /// <summary>
@@ -137,7 +126,7 @@ public class WebExtensionTest
     /// <param name="svCallback"></param>
     /// <param name="dblCallback"></param>
     /// <param name="uint32Callback"></param>
-    void Walker_WebExtentionPane(
+    static void Walker_WebExtentionPane(
         Wetp.Taskpanes tps,
         Func<StringValue, StringValue> svCallback,
         Func<DoubleValue, DoubleValue> dblCallback,
@@ -164,11 +153,11 @@ public class WebExtensionTest
     /// <param name="wep">WebExtensionPart the element to be walked</param>
     /// <param name="svCallback">StringValueFoo delegate to be called for StringValues</param>
     /// <param name="int32Callback">Int32ValueFoo delegate to be called for Int32Values</param>
-    void WalkWep(WebExtensionPart wep, Func<StringValue, StringValue> svCallback, Func<Int32Value, Int32Value> int32Callback)
+    static void WalkWep(WebExtensionPart wep, Func<StringValue, StringValue> svCallback, Func<Int32Value, Int32Value> int32Callback)
     {
-        var we = wep.WebExtension;
+        var we = wep.WebExtension!;
 
-        foreach (var blipKid in we.Snapshot)
+        foreach (var blipKid in we.Snapshot!)
         {
             // Actually they say (obj.GetType() == typeof(ClassA)) is faster, but we are not in hurry here anyways
             if (blipKid is A.AlphaBiLevel abl)
@@ -195,7 +184,7 @@ public class WebExtensionTest
 
         we.Id = svCallback(we.Id);
 
-        foreach (We.WebExtensionBinding binding in we.WebExtensionBindingList)
+        foreach (We.WebExtensionBinding binding in we.WebExtensionBindingList!)
         {
             binding.AppReference = svCallback(binding.AppReference);
             binding.Id = svCallback(binding.Id);
@@ -203,14 +192,14 @@ public class WebExtensionTest
             // UF: how about the Type?
         }
 
-        foreach (We.WebExtensionProperty prop in we.WebExtensionPropertyBag)
+        foreach (We.WebExtensionProperty prop in we.WebExtensionPropertyBag!)
         {
             prop.Name = svCallback(prop.Name);
             prop.Value = svCallback(prop.Value);
         }
 
         {
-            var refr = we.WebExtensionStoreReference;
+            var refr = we.WebExtensionStoreReference!;
 
             refr.Id = svCallback(refr.Id);
             refr.Store = svCallback(refr.Store);
@@ -218,7 +207,7 @@ public class WebExtensionTest
             refr.Version = svCallback(refr.Version);
         }
 
-        foreach (We.WebExtensionStoreReference refr in we.WebExtensionReferenceList)
+        foreach (We.WebExtensionStoreReference refr in we.WebExtensionReferenceList!)
         {
             refr.Id = svCallback(refr.Id);
             refr.Store = svCallback(refr.Store);
@@ -230,25 +219,23 @@ public class WebExtensionTest
     /// <summary>
     /// Verify that OOXML SDK can read OOXML files containing MOE (WebExtension) feature
     /// </summary>
-    async Task VerifyReadWebExtension(Stream stream)
+    static async Task VerifyReadWebExtension(Stream stream)
     {
-        using (var package = SpreadsheetDocument.Open(stream, false))
-        {
-            await Assert.That(package).IsNotNull();
+        using var package = SpreadsheetDocument.Open(stream, false);
+        await Assert.That(package).IsNotNull();
 
-            foreach (var wsPart in package.WorkbookPart.WorksheetParts)
+        foreach (var wsPart in package.WorkbookPart!.WorksheetParts)
+        {
+            // Try to get WebExtensionPart
+            foreach (var we in wsPart.DrawingsPart!.WebExtensionParts)
             {
-                // Try to get WebExtensionPart
-                foreach (var we in wsPart.DrawingsPart.WebExtensionParts)
-                {
-                    await Assert.That(we.WebExtension.WebExtensionStoreReference.Version.Value).IsEqualTo("1.0");
-                    await Assert.That(we.WebExtension.LocalName).IsEqualTo("webextension");
-                }
+                await Assert.That(we.WebExtension!.WebExtensionStoreReference!.Version.Value).IsEqualTo("1.0");
+                await Assert.That(we.WebExtension.LocalName).IsEqualTo("webextension");
             }
         }
     }
 
-    async Task VerifyWriteRead<T>(Stream stream, Action<T> elemFixer, Func<T, Task> elemTester)
+    static async Task VerifyWriteRead<T>(Stream stream, Action<T> elemFixer, Func<T, Task> elemTester)
         where T : class
     {
         // Open OOXML File with writable mode
@@ -273,14 +260,12 @@ public class WebExtensionTest
     /// <summary>
     /// Verify that OOXML SDK can properly validate an OOXML file
     /// </summary>
-    async Task VerifyValidator(Stream stream)
+    static async Task VerifyValidator(Stream stream)
     {
-        using (OpenXmlPackage package = SpreadsheetDocument.Open(stream, true))
-        {
-            var validator = new OpenXmlValidator(FileFormatVersions.Office2013);
+        using OpenXmlPackage package = SpreadsheetDocument.Open(stream, true);
+        var validator = new OpenXmlValidator(FileFormatVersions.Office2013);
 
-            await Assert.That(validator.Validate(package)).IsEmpty();
-        }
+        await Assert.That(validator.Validate(package)).IsEmpty();
     }
 
     /// <summary>
@@ -290,14 +275,14 @@ public class WebExtensionTest
     /// 2. Wetp.Taskpanes
     /// </summary>
     /// <typeparam name="T">one of the types supported</typeparam>
-    IEnumerable<T> FetchSections<T>(SpreadsheetDocument xl)
+    static IEnumerable<T> FetchSections<T>(SpreadsheetDocument xl)
         where T : class
     {
         if (typeof(T) == typeof(WebExtensionPart))
         {
-            foreach (var wsPart in xl.WorkbookPart.WorksheetParts)
+            foreach (var wsPart in xl.WorkbookPart!.WorksheetParts)
             {
-                foreach (var wep in wsPart.DrawingsPart.WebExtensionParts)
+                foreach (var wep in wsPart.DrawingsPart!.WebExtensionParts)
                 {
                     yield return wep as T;
                 }
@@ -307,7 +292,7 @@ public class WebExtensionTest
         if (typeof(T) == typeof(Wetp.Taskpanes))
         {
             // technically speaking there is only one Taskpanes section in a document.
-            yield return xl.WebExTaskpanesPart.Taskpanes as T;
+            yield return xl.WebExTaskpanesPart!.Taskpanes as T;
         }
     }
 }

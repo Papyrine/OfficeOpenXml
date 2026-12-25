@@ -4,7 +4,6 @@
 #nullable enable
 
 using System.IO.Compression;
-using System.Xml.Linq;
 using OfficeOpenXml.Presentation;
 using OfficeOpenXml.Wordprocessing;
 using static OfficeOpenXml.Tests.TestAssets;

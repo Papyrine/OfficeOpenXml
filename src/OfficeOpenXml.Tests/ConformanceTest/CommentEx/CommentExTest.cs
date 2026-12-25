@@ -1,7 +1,6 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using OfficeOpenXml.Packaging;
 using OfficeOpenXml.Tests.CommentExClass;
 using static OfficeOpenXml.Tests.TestAssets;
 
@@ -15,14 +14,12 @@ public class CommentExTest
     [Test]
     public async Task CommentExInvalidFormat()
     {
-        using (var stream = GetStream(TestDataStorage.O15Conformance.WD.CommentExTest.Invalid_Word15Comments))
-        using (var doc = WordprocessingDocument.Open(stream, false))
-        {
-            var validator = new OpenXmlValidator(FileFormatVersions.Office2013);
-            var validateResults = validator.Validate(doc);
+        using var stream = GetStream(TestDataStorage.O15Conformance.WD.CommentExTest.Invalid_Word15Comments);
+        using var doc = WordprocessingDocument.Open(stream, false);
+        var validator = new OpenXmlValidator(FileFormatVersions.Office2013);
+        var validateResults = validator.Validate(doc);
 
-            await Assert.That(validateResults).IsEmpty();
-        }
+        await Assert.That(validateResults).IsEmpty();
     }
 
     /// <summary>
@@ -31,13 +28,11 @@ public class CommentExTest
     [Test]
     public async Task CommentEx02VerifyEdit()
     {
-        using (var stream = new MemoryStream())
-        {
-            GeneratedDocument.Generate(stream);
+        using var stream = new MemoryStream();
+        GeneratedDocument.Generate(stream);
 
-            TestEntities.EditElements(stream);
-            await TestEntities.VerifyElements(stream);
-        }
+        TestEntities.EditElements(stream);
+        await TestEntities.VerifyElements(stream);
     }
 
     /// <summary>
@@ -46,12 +41,10 @@ public class CommentExTest
     [Test]
     public async Task CommentEx04VerifyDelete()
     {
-        using (var stream = new MemoryStream())
-        {
-            GeneratedDocument.Generate(stream);
+        using var stream = new MemoryStream();
+        GeneratedDocument.Generate(stream);
 
-            TestEntities.DeleteElements(stream);
-            await TestEntities.VerifyDeletedElements(stream);
-        }
+        TestEntities.DeleteElements(stream);
+        await TestEntities.VerifyDeletedElements(stream);
     }
 }

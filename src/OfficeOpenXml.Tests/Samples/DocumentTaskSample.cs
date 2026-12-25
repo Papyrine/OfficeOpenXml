@@ -1,10 +1,8 @@
 // Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using OfficeOpenXml;
 using OfficeOpenXml.Features;
 using OfficeOpenXml.Office2021.DocumentTasks;
-using OfficeOpenXml.Packaging;
 using OfficeOpenXml.Wordprocessing;
 using Task = OfficeOpenXml.Office2021.DocumentTasks.Task;
 
@@ -96,7 +94,7 @@ public static class DocumentTaskSample
     static void AddParagraphWithComment(MainDocumentPart mainPart, string commentId, string text)
     {
         // The section properties have to stay last
-        var body = mainPart.Document.Body;
+        var body = mainPart.Document!.Body!;
         body.InsertBefore(
             new Paragraph(
                 new CommentRangeStart
