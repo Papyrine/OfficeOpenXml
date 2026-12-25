@@ -6,7 +6,7 @@ Uses [AngleSharp](https://github.com/AngleSharp/AngleSharp) for HTML parsing and
 
 It is a separate package, `OfficeOpenXml.Html`, with the same version as `OfficeOpenXml`. The code is in [`src/OfficeOpenXml.Html`](/src/OfficeOpenXml.Html).
 
-This was the [OpenXmlHtml](https://nuget.org/packages/OpenXmlHtml/) package, built from [Papyrine/OpenXmlHtml](https://github.com/Papyrine/OpenXmlHtml) on `DocumentFormat.OpenXml` and OpenXmlKit. When moving from it, replace the `OpenXmlHtml` namespace with `OfficeOpenXml.Html`, and `DocumentFormat.OpenXml` with `OfficeOpenXml`.
+This was the [OpenXmlHtml](https://nuget.org/packages/OpenXmlHtml/) package, built from [Papyrine/OpenXmlHtml](https://github.com/Papyrine/OpenXmlHtml) on `DocumentFormat.OpenXml` and OpenXmlKit. To move from it, see [Upgrading from OpenXmlHtml](UpgradeFromOpenXmlHtml.md).
 
 [The feature matrix](html-features.md) lists the HTML elements and CSS properties that are supported.
 

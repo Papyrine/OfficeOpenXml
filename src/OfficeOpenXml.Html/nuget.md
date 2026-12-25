@@ -2,7 +2,7 @@
 
 Converts HTML to Word and Excel content, for use with the [OfficeOpenXml](https://www.nuget.org/packages/OfficeOpenXml) package. It parses the HTML with [AngleSharp](https://github.com/AngleSharp/AngleSharp) and writes native elements, so the files don't need Word to convert anything when they are opened.
 
-This was the OpenXmlHtml package, which uses `DocumentFormat.OpenXml`. When moving from it, replace the `OpenXmlHtml` namespace with `OfficeOpenXml.Html`, and `DocumentFormat.OpenXml` with `OfficeOpenXml`.
+This was the OpenXmlHtml package, which uses `DocumentFormat.OpenXml`. To move from it, see [Upgrading from OpenXmlHtml](https://github.com/Papyrine/OfficeOpenXml/blob/main/docs/UpgradeFromOpenXmlHtml.md).
 
 ## Word
 

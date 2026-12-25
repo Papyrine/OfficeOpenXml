@@ -135,6 +135,11 @@ For more, see the [samples](docs/Samples.md).
 [OpenXmlKit](https://github.com/Papyrine/OpenXmlKit) is part of this library now. Most of the upgrade is replacing package references and namespaces. [Upgrading from OpenXmlKit](docs/UpgradeFromOpenXmlKit.md) has the steps, and what else to check.
 
 
+## Moving from OpenXmlHtml
+
+[OpenXmlHtml](https://github.com/Papyrine/OpenXmlHtml) is now the `OfficeOpenXml.Html` package. [Upgrading from OpenXmlHtml](docs/UpgradeFromOpenXmlHtml.md) has the steps, and what else to check.
+
+
 ## Moving from the Open XML SDK
 
 1. Replace all of the `DocumentFormat.OpenXml` package references with `OfficeOpenXml`, which also includes the Framework, Features and Linq packages.

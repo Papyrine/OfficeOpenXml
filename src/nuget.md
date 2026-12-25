@@ -43,6 +43,7 @@ On .NET 10 and later, `OfficeOpenXml.Streaming` writes Word, Excel and PowerPoin
 ## Documentation and feedback
 
 - Upgrading from OpenXmlKit: https://github.com/Papyrine/OfficeOpenXml/blob/main/docs/UpgradeFromOpenXmlKit.md
+- Upgrading from OpenXmlHtml: https://github.com/Papyrine/OfficeOpenXml/blob/main/docs/UpgradeFromOpenXmlHtml.md
 - Word documents: https://github.com/Papyrine/OfficeOpenXml/blob/main/docs/Word.md
 - Streaming: https://github.com/Papyrine/OfficeOpenXml/blob/main/docs/Streaming.md
 - Official SDK docs: https://learn.microsoft.com/en-us/office/open-xml/open-xml-sdk
