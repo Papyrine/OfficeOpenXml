@@ -59,7 +59,7 @@
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
   </PropertyGroup>
 
-  <PropertyGroup Condition=" '$(MSBuildProjectName)' != 'OfficeOpenXml' ">
+  <PropertyGroup Condition=" '$(MSBuildProjectName)' != 'OfficeOpenXml' And '$(MSBuildProjectName)' != 'OfficeOpenXml.Html' ">
     <IsPackable>false</IsPackable>
     <!-- Stops ProjectDefaults treating these as packages, which would require XML docs -->
     <IsPackageProject>false</IsPackageProject>

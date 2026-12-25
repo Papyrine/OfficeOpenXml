@@ -1,6 +1,6 @@
 # Changelog
 
-The notable changes in each version of the `OfficeOpenXml` package. Versions before 1.0.0 can have breaking changes.
+The notable changes in each version of the `OfficeOpenXml` and `OfficeOpenXml.Html` packages. Versions before 1.0.0 can have breaking changes.
 
 ## 0.1.0
 

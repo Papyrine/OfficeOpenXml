@@ -31,6 +31,7 @@
 *.verified.cs  text eol=lf working-tree-encoding=UTF-8
 *.verified.json text eol=lf working-tree-encoding=UTF-8
 *.verified.csv text eol=lf working-tree-encoding=UTF-8
+*.verified.xml text eol=lf working-tree-encoding=UTF-8
 *.verified.docx binary
 *.verified.xlsx binary
 *.verified.pptx binary
@@ -41,6 +42,8 @@
 *.jpeg    binary
 *.bin     binary
 *.sdf     binary
+*.ttf     binary
+*.otf     binary
 
 ###############################################################################
 # Set default behavior for command prompt diff.

@@ -23,5 +23,8 @@
     <Project Path="OfficeOpenXml.Generator.Tests/OfficeOpenXml.Generator.Tests.csproj" />
     <Project Path="OfficeOpenXml.Tests.Assets/OfficeOpenXml.Tests.Assets.csproj" />
     <Project Path="OfficeOpenXml.Tests/OfficeOpenXml.Tests.csproj" />
+    <Project Path="OfficeOpenXml.Html/OfficeOpenXml.Html.csproj" />
+    <Project Path="OfficeOpenXml.Html.Benchmarks/OfficeOpenXml.Html.Benchmarks.csproj" />
+    <Project Path="OfficeOpenXml.Html.Tests/OfficeOpenXml.Html.Tests.csproj" />
   </Folder>
 </Solution>

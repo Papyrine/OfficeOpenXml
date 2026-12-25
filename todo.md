@@ -203,7 +203,7 @@ Do these in order.
   - On .NET it references Morph, which uses `DocumentFormat.OpenXml` (3.5.1, in Morph 1.48.1). The plan is to move Morph to this library as well. Decide whether that comes before this release: until Morph has moved, a project that uses `Verify.OfficeOpenXml` gets both libraries.
   - It is a copy of [Verify.OpenXml](https://github.com/VerifyTests/Verify.OpenXml) 2.2.3, so a fix in one is usually needed in the other.
 - [ ] **Move the packages that use OpenXmlKit**, by following [the guide](docs/UpgradeFromOpenXmlKit.md). They have to go in this order, because each uses the ones before it. All use OpenXmlKit 1.2.0 and `DocumentFormat.OpenXml` 3.5.1.
-  1. [OpenXmlHtml](https://github.com/Papyrine/OpenXmlHtml). The library compiled in a trial, after also renaming `WXmlChars`. Its tests weren't run.
+  1. [OpenXmlHtml](https://github.com/Papyrine/OpenXmlHtml). Moved into this repository as the `OfficeOpenXml.Html` package, and its tests pass. It isn't released yet, and the old repository and package are unchanged.
   2. [Excelsior](https://github.com/Papyrine/Excelsior). Not tried yet.
   3. [Parchment](https://github.com/Papyrine/Parchment). Not tried yet.
 

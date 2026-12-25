@@ -6,12 +6,14 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 A fork of [dotnet/Open-XML-SDK](https://github.com/dotnet/Open-XML-SDK) (the `upstream` remote): strongly-typed .NET classes for reading, writing and validating Word, Excel and PowerPoint files.
 
-It ships as one package and assembly, `OfficeOpenXml`, built from `src/OfficeOpenXml`. The namespaces start with `OfficeOpenXml` too, where upstream's start with `DocumentFormat.OpenXml`.
+The library ships as one package and assembly, `OfficeOpenXml`, built from `src/OfficeOpenXml`. The namespaces start with `OfficeOpenXml` too, where upstream's start with `DocumentFormat.OpenXml`.
 
 Two APIs come from the OpenXmlKit library, not from upstream. Read their design notes before changing them:
 
 - `OfficeOpenXml.Word` builds and reads Word documents: [src/OfficeOpenXml/Word/claude.md](src/OfficeOpenXml/Word/claude.md)
 - `OfficeOpenXml.Streaming` writes packages to streams that can't seek: [src/OfficeOpenXml/Streaming/claude.md](src/OfficeOpenXml/Streaming/claude.md)
+
+A second package and assembly, `OfficeOpenXml.Html`, converts HTML to Word and Excel content. It is built from `src/OfficeOpenXml.Html` on top of this library, with its own tests and benchmarks, and has the same version. It was the OpenXmlHtml package. Its design notes are in [src/OfficeOpenXml.Html/claude.md](src/OfficeOpenXml.Html/claude.md).
 
 ## Differences from upstream
 

@@ -1,0 +1,3 @@
+﻿{
+  Text: Click here for details.
+}

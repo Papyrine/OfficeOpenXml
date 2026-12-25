@@ -17,6 +17,8 @@ This fork will be published as one new package, `OfficeOpenXml`. It has one asse
 
 Both can be used in the same project, for example when a library depends on upstream's package. Their types aren't interchangeable: a `WordprocessingDocument` from one can't be passed to code that expects the other's.
 
+A second package, `OfficeOpenXml.Html`, converts HTML to Word and Excel content. It is built on this library and has the same version. It was the OpenXmlHtml package, which uses upstream's package. See [Html.md](Html.md).
+
 The debugging symbols are inside the assembly. Upstream publishes them separately, as `.snupkg` packages.
 
 ## Bug fixes

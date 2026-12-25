@@ -51,6 +51,51 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
+      # The OfficeOpenXml.Html tests render documents to images, which needs these fonts.
+      # Each font is loaded before it is installed, so that a file corrupted by line ending
+      # conversion fails here, and not as a font that can't be found in a test.
+      - name: Install fonts (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          Add-Type -AssemblyName System.Drawing
+          $winFonts = "$env:WINDIR\Fonts"
+          $regKey = "HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Fonts"
+          $files = @(Get-ChildItem -Path src/Fonts -Recurse -File |
+              Where-Object { $_.Extension -in '.ttf', '.otf' })
+          if ($files.Count -eq 0)
+          {
+              throw "No font files found in src/Fonts"
+          }
+          foreach ($file in $files)
+          {
+              $fonts = New-Object System.Drawing.Text.PrivateFontCollection
+              try
+              {
+                  $fonts.AddFontFile($file.FullName)
+                  if ($fonts.Families.Count -eq 0 -or [string]::IsNullOrEmpty($fonts.Families[0].Name))
+                  {
+                      throw "Font file '$($file.FullName)' has no family name. Check that .gitattributes marks it as binary."
+                  }
+              }
+              finally
+              {
+                  $fonts.Dispose()
+              }
+              Copy-Item $file.FullName -Destination $winFonts -Force
+              $fontName = [System.IO.Path]::GetFileNameWithoutExtension($file.Name)
+              $fontType = if ($file.Extension -eq ".otf") { "OpenType" } else { "TrueType" }
+              New-ItemProperty -Path $regKey -Name "$fontName ($fontType)" -Value $file.Name -PropertyType String -Force | Out-Null
+          }
+
+      - name: Install fonts (Ubuntu)
+        if: runner.os == 'Linux'
+        run: |
+          mkdir -p ~/.local/share/fonts
+          cp src/Fonts/* ~/.local/share/fonts
+          fc-cache -f
+
       - name: Set up .NET
         uses: actions/setup-dotnet@v6
         with:

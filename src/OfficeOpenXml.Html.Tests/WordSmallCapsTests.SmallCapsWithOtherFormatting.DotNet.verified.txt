@@ -1,0 +1,9 @@
+﻿{
+  PageCount: 1,
+  Pages: [
+    {
+      Number: 1,
+      Text: BOLD SMALL CAPS and ITALIC SMALL CAPS
+    }
+  ]
+}

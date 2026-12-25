@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>net10.0;net11.0</TargetFrameworks>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+    <!-- This project imports OfficeOpenXml.Wordprocessing globally, which owns the same
+         names OfficeOpenXml.Word does. Alias mode keeps the bare names of OfficeOpenXml.Word out
+         of scope and supplies W-prefixed ones instead, so both are reachable without either shadowing. -->
+    <OfficeOpenXmlAliases>W</OfficeOpenXmlAliases>
+  </PropertyGroup>
+
+  <!-- The version is the one in Directory.Build.props, so each release has both packages -->
+  <PropertyGroup>
+    <Description>Converts HTML to Word and Excel content, as OfficeOpenXml elements for docx and xlsx files.</Description>
+    <PackageTags>openxml office html docx xlsx</PackageTags>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="AngleSharp" />
+    <PackageReference Include="ProjectDefaults" PrivateAssets="all" />
+    <ProjectReference Include="..\OfficeOpenXml\OfficeOpenXml.csproj" />
+  </ItemGroup>
+
+  <!-- ProjectDefaults packs src/nuget.md, which is the readme of the OfficeOpenXml package -->
+  <ItemGroup>
+    <None Remove="$(SolutionDir)nuget.md;nuget.md" />
+    <None Include="nuget.md" Pack="true" PackagePath="\" />
+  </ItemGroup>
+
+  <!-- A project that references the OfficeOpenXml package gets this import from it -->
+  <Import Project="..\OfficeOpenXml\buildTransitive\OfficeOpenXml.props" />
+
+</Project>

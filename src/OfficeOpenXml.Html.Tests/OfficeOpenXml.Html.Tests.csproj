@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="DeterministicIoPackaging" />
+    <PackageReference Include="MarkdownSnippets.MsBuild" PrivateAssets="all" />
+    <PackageReference Include="Morph.Skia" />
+    <PackageReference Include="ProjectDefaults" PrivateAssets="all" />
+    <PackageReference Include="ProjectFiles" PrivateAssets="all" />
+    <PackageReference Include="TUnit" />
+    <PackageReference Include="Verify.OpenXML" />
+    <PackageReference Include="Verify.TUnit" />
+    <ProjectReference Include="..\OfficeOpenXml.Html\OfficeOpenXml.Html.csproj" />
+  </ItemGroup>
+
+</Project>
