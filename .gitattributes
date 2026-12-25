@@ -15,7 +15,7 @@
 *.ps1     text
 *.cmd     text
 *.msbuild text
-*.md      text
+*.md      text eol=lf
 *.txt     text
 [Mm]akefile*  text
 *.txt_AddInFactory text
@@ -106,5 +106,6 @@
 
 .github/workflows/*.lock.yml linguist-generated=true merge=ours
 
-# Copies of the source generator's output. GitHub collapses them in diffs and leaves them out of the language stats
-src/generated/** linguist-generated=true
+# Copies of the source generator's output. GitHub collapses them in diffs and leaves them out of the language stats.
+# The generator writes them with LF, and so does MarkdownSnippets with the markdown files above
+src/generated/** linguist-generated=true text eol=lf
