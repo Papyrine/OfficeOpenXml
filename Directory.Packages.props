@@ -10,30 +10,20 @@
     <PackageVersion Include="MarkdownSnippets.MsBuild" Version="31.0.0" />
     <PackageVersion Include="Microsoft.Bcl.AsyncInterfaces" Version="10.0.16" />
     <PackageVersion Include="Microsoft.Bcl.Memory" Version="10.0.10" />
-    <PackageVersion Include="Microsoft.CodeAnalysis" Version="4.11.0" />
     <!-- The generator is built with this, so it can't be newer than the compiler of the SDK in global.json (CS9057) -->
     <PackageVersion Include="Microsoft.CodeAnalysis.CSharp" Version="5.12.0" />
     <PackageVersion Include="Microsoft.CodeAnalysis.Analyzers" Version="5.12.0" />
-    <PackageVersion Include="Microsoft.CodeAnalysis.CSharp.SourceGenerators.Testing" Version="1.1.2" />
     <PackageVersion Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" />
     <PackageVersion Include="NaughtyStrings" Version="3.0.0" />
     <PackageVersion Include="NSubstitute" Version="5.3.0" />
-    <PackageVersion Include="NuGet.Common" Version="6.13.2" />
-    <PackageVersion Include="NuGet.Packaging" Version="6.13.2" />
-    <PackageVersion Include="NuGet.Protocol" Version="6.12.1" />
-    <PackageVersion Include="NuGet.Resolver" Version="6.12.1" />
     <PackageVersion Include="ObjectLayoutInspector" Version="0.2.0" />
     <PackageVersion Include="Polyfill" Version="12.1.0" />
     <PackageVersion Include="ProjectDefaults" Version="1.0.195" />
     <PackageVersion Include="Squash" Version="2.2.0" />
     <PackageVersion Include="Svg" Version="3.4.8" />
-    <PackageVersion Include="System.CodeDom" Version="8.0.0" />
     <PackageVersion Include="System.Collections.Immutable" Version="10.0.10" />
     <PackageVersion Include="System.IO.Packaging" Version="10.0.2" />
-    <PackageVersion Include="System.Net.Http" Version="4.3.4" />
-    <PackageVersion Include="System.Security.Cryptography.Algorithms" Version="4.3.1" />
     <PackageVersion Include="System.Text.Json" Version="10.0.16" />
-    <PackageVersion Include="System.Xml.ReaderWriter" Version="4.3.1" />
     <PackageVersion Include="TUnit" Version="1.95.10" />
     <PackageVersion Include="Verify.OpenXML" Version="2.2.3" />
     <PackageVersion Include="Verify.SourceGenerators" Version="2.5.0" />
