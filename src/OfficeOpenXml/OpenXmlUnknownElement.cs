@@ -1,8 +1,6 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System.Xml;
-
 namespace OfficeOpenXml;
 
 /// <summary>
@@ -19,7 +17,6 @@ public class OpenXmlUnknownElement : OpenXmlCompositeElement
     /// OpenXmlUnknownElement constructor
     /// </summary>
     internal protected OpenXmlUnknownElement()
-        : base()
     {
         tagName = string.Empty;
         prefix = string.Empty;

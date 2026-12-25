@@ -15,7 +15,6 @@ public sealed class InvalidMCContentException : Exception
     /// Initializes a new instance of the InvalidMCContentException class.
     /// </summary>
     public InvalidMCContentException()
-        : base()
     {
     }
 

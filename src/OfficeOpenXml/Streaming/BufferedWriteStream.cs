@@ -1,6 +1,5 @@
 using System.Buffers;
 using System.IO.Compression;
-using System.Xml;
 
 /// <summary>
 /// Write-only, forward-only buffer between a sync writer (e.g. <see cref="ZipArchive"/>

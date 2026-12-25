@@ -17,7 +17,6 @@ public class AlternateContent : OpenXmlCompositeElement
     /// class.
     /// </summary>
     public AlternateContent()
-        : base()
     {
     }
 

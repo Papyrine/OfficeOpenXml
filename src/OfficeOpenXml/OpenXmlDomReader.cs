@@ -20,7 +20,6 @@ public class OpenXmlDomReader : OpenXmlReader
     /// </summary>
     /// <param name="openXmlElement">The OpenXmlElement to read.</param>
     public OpenXmlDomReader(OpenXmlElement openXmlElement)
-        : base()
     {
         ArgumentNullException.ThrowIfNull(openXmlElement);
 

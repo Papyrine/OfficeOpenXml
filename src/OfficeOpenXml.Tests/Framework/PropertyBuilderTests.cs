@@ -3,8 +3,6 @@
 
 #nullable enable
 
-using System.Xml;
-
 #pragma warning disable CA1812
 
 namespace OfficeOpenXml.Framework.Tests;

@@ -2,7 +2,6 @@
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
 using System.Globalization;
-using System.Xml;
 
 namespace OfficeOpenXml;
 
@@ -16,7 +15,6 @@ public abstract class OpenXmlLeafTextElement : OpenXmlLeafElement
     /// Initializes a new instance of the OpenXmlLeafTextElement class.
     /// </summary>
     protected OpenXmlLeafTextElement()
-        : base()
     {
     }
 
@@ -24,8 +22,8 @@ public abstract class OpenXmlLeafTextElement : OpenXmlLeafElement
     /// Initializes a new instance of the OpenXmlLeafTextElement class using the supplied text.
     /// </summary>
     /// <param name="text"></param>
-    protected OpenXmlLeafTextElement(string text)
-        : base() => RawInnerText = text;
+    protected OpenXmlLeafTextElement(string text) =>
+        RawInnerText = text;
 
     internal string? RawInnerText { get; set; }
 

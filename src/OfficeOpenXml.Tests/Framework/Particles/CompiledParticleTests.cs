@@ -3,8 +3,6 @@
 
 #nullable enable
 
-using System.Xml;
-
 namespace OfficeOpenXml.Framework.Tests;
 
 public class CompiledParticleTests

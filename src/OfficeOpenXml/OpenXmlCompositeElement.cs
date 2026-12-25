@@ -3,7 +3,6 @@
 
 using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
-using System.Xml;
 
 namespace OfficeOpenXml;
 
@@ -20,7 +19,6 @@ public abstract class OpenXmlCompositeElement : OpenXmlElement
     /// Initializes a new instance of the OpenXmlCompositeElement class.
     /// </summary>
     protected OpenXmlCompositeElement()
-        : base()
     {
     }
 

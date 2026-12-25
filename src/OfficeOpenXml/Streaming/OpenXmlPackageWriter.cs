@@ -1,7 +1,6 @@
 using System.Globalization;
 using System.IO.Compression;
 using System.IO.Packaging;
-using System.Xml;
 
 namespace OfficeOpenXml.Streaming;
 

@@ -15,7 +15,6 @@ public sealed class OpenXmlPackageException : Exception
     /// Initializes a new instance of the OpenXmlPackageException class.
     /// </summary>
     public OpenXmlPackageException()
-        : base()
     {
     }
 

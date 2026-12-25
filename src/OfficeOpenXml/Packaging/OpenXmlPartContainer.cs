@@ -3,7 +3,6 @@
 
 using System.Collections.ObjectModel;
 using System.Diagnostics.CodeAnalysis;
-using System.Xml;
 using OfficeOpenXml.Features;
 
 namespace OfficeOpenXml.Packaging;

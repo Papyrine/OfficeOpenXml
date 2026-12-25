@@ -14,7 +14,6 @@ namespace OfficeOpenXml.Packaging;
 public partial class SpreadsheetDocument : OpenXmlPackage
 {
     internal SpreadsheetDocument()
-        : base()
     {
     }
 

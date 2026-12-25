@@ -3,7 +3,6 @@
 
 using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
-using System.Xml;
 using System.Xml.Linq;
 using OfficeOpenXml.Features;
 using OfficeOpenXml.Packaging;

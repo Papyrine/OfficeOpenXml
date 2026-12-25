@@ -17,7 +17,6 @@ public class AlternateContentFallback : OpenXmlCompositeElement
     /// Initializes a new instance of the AlternateContentFallback class.
     /// </summary>
     public AlternateContentFallback()
-        : base()
     {
     }
 

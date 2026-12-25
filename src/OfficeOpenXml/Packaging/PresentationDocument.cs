@@ -14,7 +14,6 @@ namespace OfficeOpenXml.Packaging;
 public partial class PresentationDocument : OpenXmlPackage
 {
     internal PresentationDocument()
-        : base()
     {
     }
 

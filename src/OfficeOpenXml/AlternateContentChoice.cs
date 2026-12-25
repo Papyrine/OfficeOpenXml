@@ -18,7 +18,6 @@ public class AlternateContentChoice : OpenXmlCompositeElement
     /// AlternateContentChoice class.
     /// </summary>
     public AlternateContentChoice()
-        : base()
     {
     }
 

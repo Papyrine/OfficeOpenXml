@@ -23,7 +23,6 @@ public partial class CommentPropertiesExtension : OfficeOpenXml.Presentation.Com
     /// Initializes a new instance of the CommentPropertiesExtension class.
     /// </summary>
     public CommentPropertiesExtension()
-        : base()
     {
     }
 

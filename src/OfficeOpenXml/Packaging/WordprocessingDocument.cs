@@ -15,7 +15,6 @@ namespace OfficeOpenXml.Packaging;
 public partial class WordprocessingDocument : OpenXmlPackage
 {
     internal WordprocessingDocument()
-        : base()
     {
     }
 

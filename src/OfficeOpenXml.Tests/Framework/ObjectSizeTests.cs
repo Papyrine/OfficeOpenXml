@@ -4,7 +4,6 @@
 #nullable enable
 
 #if NET
-using System.Xml;
 using ObjectLayoutInspector;
 using OfficeOpenXml.Packaging;
 

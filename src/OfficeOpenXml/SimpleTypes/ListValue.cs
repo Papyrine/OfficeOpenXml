@@ -26,7 +26,6 @@ public class ListValue<T> : OpenXmlSimpleType,
     /// Initializes a new instance of the <see cref="ListValue{T}"/> class.
     /// </summary>
     public ListValue()
-        : base()
     {
     }
 
@@ -35,7 +34,6 @@ public class ListValue<T> : OpenXmlSimpleType,
     /// </summary>
     /// <param name="list">The list of the values.</param>
     public ListValue(IEnumerable<T> list)
-        : base()
     {
         ArgumentNullException.ThrowIfNull(list);
 

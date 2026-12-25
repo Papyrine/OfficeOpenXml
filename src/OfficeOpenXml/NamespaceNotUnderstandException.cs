@@ -15,7 +15,6 @@ public sealed class NamespaceNotUnderstandException : Exception
     /// Initializes a new instance of the InvalidMCContentException class.
     /// </summary>
     public NamespaceNotUnderstandException()
-        : base()
     {
     }
 
