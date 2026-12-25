@@ -180,11 +180,6 @@ Do these in order.
 - [ ] **Run the benchmarks workflow once.** It last ran on 2026-12-23, before the move to .NET 11 and BenchmarkDotNet's preview. It runs every benchmark, which now includes the ones for the generator and the comparison with upstream, so check that it stays below GitHub's limit of 6 hours. If not, give the workflow a filter.
 - [ ] **Test the built package.** The tests use the project, so CI doesn't notice when something is wrong with the package itself. These were only checked by hand: using it from apps on net10.0 and net472, using it next to `DocumentFormat.OpenXml`, and `OfficeOpenXmlAliases`, which comes from an MSBuild file in the package.
 - [ ] **An error that never appears.** The generator should report `OOX3000`, "Malformed data file", but only `NamespaceGenerator.WriteNamespaces` does, and invalid JSON throws before that. The build then only shows the warning `CS8785`. Report it wherever the data files are read, or remove it. `MalformedDataTests` checks what happens now.
-- [ ] **Three skipped tests expect the wrong result.** They are in `src/OfficeOpenXml.Tests/OpenXmlDomTest/MarkupCompatibilityTest.cs`, and were already skipped upstream. All three still failed on 2026-12-25 on net10.0, but the library seems to be right each time:
-  - `Preserve_Ignored_UnknownElement_Wildcard_O12Mode` opens the document with `NoProcess`, and still expects an attribute to be removed.
-  - `Validate_Preserve_Ignored_UnknownElement_Wildcard` uses `*` without a prefix in `PreserveElements` and `PreserveAttributes`. The validator reports both. It only accepts names with a prefix, so check in part 3 of ECMA-376 that this is correct.
-  - `Validate_MultipleChoice_OneFallback_UnPrefixedMCAttributes` puts an `Ignorable` without a prefix and an unknown element in an `AlternateContent`. The validator reports both, with `MC_ErrorOnUnprefixedAttributeName` and `Sch_InvalidElementContentExpectingComplex`. It no longer fails with the exception that the skip message mentions.
-  - Suggested: expect these results, and stop skipping the tests.
 - [ ] Optional: add `.github/FUNDING.yml`, as in the other Papyrine repositories.
 
 ## Reviewed, nothing to do

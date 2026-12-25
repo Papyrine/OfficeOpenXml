@@ -13,6 +13,7 @@ namespace OfficeOpenXml.Tests;
 public class MarkupCompatibilityTest : OpenXmlDomTestBase
 {
     #region Private Fields
+
     static string xmlNs = "http://www.w3.org/XML/1998/namespace";
 
     static string nsUnknown1 = "http://test.openxmlsdk.microsoft.com/unknownns1";
@@ -33,6 +34,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
     #endregion Private Fields
 
     #region IgnorableTest
+
     [Test]
     public async Task NonIgnored_UnknownAttribute_FullMode()
     {
@@ -1349,6 +1351,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
             }
         }
     }
+
     #endregion ProcessContent
 
     #region Preserve Elements & Attributes
@@ -1626,7 +1629,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
                     unknownElement11.SetAttribute(unknownAttribute12);
 
                     target.FirstChild.SetIgnorable(unknownElement12.Prefix);
-                    children[0] = target.FirstChild.CloneNode(true);   // hack to fix a issue - Ignorable will be preserved
+                    children[0] = target.FirstChild.CloneNode(true); // hack to fix a issue - Ignorable will be preserved
 
                     // append unknown element(with unknown attributes) to first child
                     target.FirstChild.AppendChild(unknownElement12);
@@ -1764,7 +1767,11 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
         }
     }
 
-    [Test, Skip("Currently failing")]
+    /// <summary>
+    /// A wildcard replaces the local name of a qualified name, so it keeps its prefix. This one preserves every
+    /// element and attribute of the namespace.
+    /// </summary>
+    [Test]
     public async Task Preserve_Ignored_UnknownElement_Wildcard_O12Mode()
     {
         using (var stream = GetStream(TestDataStorage.V2FxTestFiles.Bvt.Complex2005_12rtm, true))
@@ -1791,18 +1798,15 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
 
                     target.AppendChild(unknownElement11);
                     unknownElement11.SetAttribute(unknownAttribute11);
-                    unknownElement11.SetAttribute(unprefixedAttribute);
-
-                    // unknownAttribute12 should be ignored as it's not specified with PreserveAttributes.
-                    var unknownCopy = unknownElement11.CloneNode(true);
                     unknownElement11.SetAttribute(unknownAttribute12);
+                    unknownElement11.SetAttribute(unprefixedAttribute);
 
                     host.SetIgnorable(unknownElement11.Prefix);
                     host.AddNamespaceDeclaration(unknownElement11.Prefix, unknownElement11.NamespaceUri);
-                    host.SetPreserveElements("*");
-                    host.SetPreserveAttributes("*");
+                    host.SetPreserveElements(unknownElement11.Prefix + ":*");
+                    host.SetPreserveAttributes(unknownElement11.Prefix + ":*");
 
-                    return (part.Uri, host.Path(), target.Path(), children, unknownCopy);
+                    return (part.Uri, host.Path(), target.Path(), children, unknownElement11.CloneNode(true));
                 }
             }
 
@@ -1810,60 +1814,125 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
 
             var settings = new OpenSettings
             {
-                MarkupCompatibilityProcessSettings = new(MarkupCompatibilityProcessMode.NoProcess, FileFormatVersions.Office2007),
+                MarkupCompatibilityProcessSettings = new(MarkupCompatibilityProcessMode.ProcessAllParts, FileFormatVersions.Office2007),
             };
 
             using (var package = WordprocessingDocument.Open(stream, false, settings))
             {
-                var (host, target) = await LocateElements(package, partUri, hostPath, targetPath);
+                var (_, target) = await LocateElements(package, partUri, hostPath, targetPath);
 
                 await VerifyUnknownElement(target.LastChild, expectedElement);
                 await VerifyAttribute(target.LastChild, unknownAttribute11);
+                await VerifyAttribute(target.LastChild, unknownAttribute12);
                 await VerifyAttribute(target.LastChild, unprefixedAttribute);
-                VerifyNoAttribute(target.LastChild, unknownAttribute12);
                 VerifyKnownChildren(target, expected);
             }
         }
     }
 
-    [Test, Skip("Found two unexpected validation errors")]
+    /// <summary>
+    /// A "*" without a prefix isn't a qualified name, so the content can't be processed. Without processing it
+    /// is kept as it is: see <see cref="Preserve_Ignored_UnknownElement_Wildcard_FullMode" />.
+    /// </summary>
+    [Test]
+    public async Task Preserve_Ignored_UnknownElement_UnprefixedWildcard_O12Mode()
+    {
+        using (var stream = GetStream(TestDataStorage.V2FxTestFiles.Bvt.Complex2005_12rtm, true))
+        {
+            using (var package = WordprocessingDocument.Open(stream, true))
+            {
+                AppendIgnoredElementWithPreserve(package, "*");
+            }
+
+            var settings = new OpenSettings
+            {
+                MarkupCompatibilityProcessSettings = new(MarkupCompatibilityProcessMode.ProcessAllParts, FileFormatVersions.Office2007),
+            };
+
+            using (var package = WordprocessingDocument.Open(stream, false, settings))
+            {
+                var exception = Assert.ThrowsExactly<InvalidMCContentException>(() =>
+                {
+                    _ = package.MainDocumentPart.Document;
+                });
+
+                await Assert.That(exception.Message).Contains("\"*\"");
+            }
+        }
+    }
+
+    [Test]
     public async Task Validate_Preserve_Ignored_UnknownElement_Wildcard()
     {
         using (var stream = GetStream(TestDataStorage.V2FxTestFiles.Bvt.Complex2005_12rtm, true))
         {
             using (var package = WordprocessingDocument.Open(stream, true))
             {
-                var part = package.MainPart();
-                var dom = part.RootElement();
-                var host = dom
-                    .Descendants()
-                    .PickFirst(d => d is OpenXmlCompositeElement && d.HasChildren && !d.ChildElements.Any(c => c is OpenXmlUnknownElement));
-                var target = host
-                    .Descendants()
-                    .PickFirst(d => d is OpenXmlCompositeElement && d.HasChildren && !d.ChildElements.Any(c => c is OpenXmlUnknownElement));
-
-                var unknownElement11 = new OpenXmlUnknownElement(prefixUnknown1, e1Unknown1, nsUnknown1);
-                var unknownAttribute11 = new OpenXmlAttribute(prefixUnknown1, a1Unknown1, nsUnknown1, "attribute1 from unknown namespace1.");
-                var unknownAttribute12 = new OpenXmlAttribute(prefixUnknown1, a2Unknown1, nsUnknown1, "attribute2 from unknown namespace1.");
-                var unprefixedAttribute = new OpenXmlAttribute(string.Empty, "name", null, "unprefixed attributes");
-
-                target.AppendChild(unknownElement11);
-                unknownElement11.SetAttribute(unknownAttribute11);
-                unknownElement11.SetAttribute(unknownAttribute12);
-                unknownElement11.SetAttribute(unprefixedAttribute);
-
-                host.SetIgnorable(unknownElement11.Prefix);
-                host.AddNamespaceDeclaration(unknownElement11.Prefix, unknownElement11.NamespaceUri);
-                host.SetPreserveElements("*");
-                host.SetPreserveAttributes("*");
+                AppendIgnoredElementWithPreserve(package, prefixUnknown1 + ":*");
             }
 
             using (var package = WordprocessingDocument.Open(stream, false))
             {
-                await ValidateMarkupCompatibility(package, FileFormatVersions.Office2007, 0);
+                await Assert.That(MarkupCompatibilityErrors(package)).IsEmpty();
             }
         }
     }
+
+    /// <summary>
+    /// The names in PreserveElements and PreserveAttributes have to be in a namespace that Ignorable lists,
+    /// and a "*" without a prefix is in none.
+    /// </summary>
+    [Test]
+    public async Task Validate_Preserve_Ignored_UnknownElement_UnprefixedWildcard()
+    {
+        using (var stream = GetStream(TestDataStorage.V2FxTestFiles.Bvt.Complex2005_12rtm, true))
+        {
+            using (var package = WordprocessingDocument.Open(stream, true))
+            {
+                AppendIgnoredElementWithPreserve(package, "*");
+            }
+
+            using (var package = WordprocessingDocument.Open(stream, false))
+            {
+                await Assert.That(MarkupCompatibilityErrors(package))
+                    .IsEquivalentTo(["MC_InvalidPreserveAttributesAttribute", "MC_InvalidPreserveElementsAttribute"], CollectionOrdering.Matching);
+            }
+        }
+    }
+
+    /// <summary>
+    /// Appends an element from an ignorable namespace, and sets PreserveElements and PreserveAttributes on an
+    /// ancestor of it.
+    /// </summary>
+    static void AppendIgnoredElementWithPreserve(WordprocessingDocument package, string preserve)
+    {
+        var host = package.MainPart()
+            .RootElement()
+            .Descendants()
+            .PickFirst(d => d is OpenXmlCompositeElement && d.HasChildren && !d.ChildElements.Any(c => c is OpenXmlUnknownElement));
+        var target = host
+            .Descendants()
+            .PickFirst(d => d is OpenXmlCompositeElement && d.HasChildren && !d.ChildElements.Any(c => c is OpenXmlUnknownElement));
+
+        var unknownElement = new OpenXmlUnknownElement(prefixUnknown1, e1Unknown1, nsUnknown1);
+
+        target.AppendChild(unknownElement);
+        unknownElement.SetAttribute(new(prefixUnknown1, a1Unknown1, nsUnknown1, "attribute1 from unknown namespace1."));
+        unknownElement.SetAttribute(new(prefixUnknown1, a2Unknown1, nsUnknown1, "attribute2 from unknown namespace1."));
+        unknownElement.SetAttribute(new(string.Empty, "name", null, "unprefixed attributes"));
+
+        host.SetIgnorable(unknownElement.Prefix);
+        host.AddNamespaceDeclaration(unknownElement.Prefix, unknownElement.NamespaceUri);
+        host.SetPreserveElements(preserve);
+        host.SetPreserveAttributes(preserve);
+    }
+
+    static List<string> MarkupCompatibilityErrors(OpenXmlPackage package) =>
+        new OpenXmlValidator(FileFormatVersions.Office2007)
+            .Validate(package)
+            .Where(_ => _.ErrorType == ValidationErrorType.MarkupCompatibility)
+            .Select(_ => _.Id)
+            .ToList();
 
     [Test]
     public async Task Preserve_NonIgnored_UnknownElement_FullMode()
@@ -2283,6 +2352,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
             await ValidateMarkupCompatibility(package, FileFormatVersions.Office2007, host.Path(), 1);
         }
     }
+
     #endregion Preserve Elements & Attributes
 
     #region MustUnderstand
@@ -2565,9 +2635,11 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
             }
         }
     }
+
     #endregion MustUnderstand
 
     #region AlternateContent
+
     [Test]
     public async Task NoChoice_NoFallback_FullMode()
     {
@@ -3620,7 +3692,11 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
         }
     }
 
-    [Test, Skip("Fails with an argument null in schema validator")]
+    /// <summary>
+    /// An Ignorable without a prefix isn't the attribute of markup compatibility. So it is reported, and the
+    /// namespace it names isn't ignorable, which makes the element from that namespace an invalid child.
+    /// </summary>
+    [Test]
     public async Task Validate_MultipleChoice_OneFallback_UnPrefixedMCAttributes()
     {
         using (var stream = GetStream(TestDataStorage.V2FxTestFiles.Bvt.Complex2005_12rtm))
@@ -3643,7 +3719,8 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
             acb.SetAttribute(unknownAttribute11);
             acb.AppendChild(unknownElement11);
 
-            await ValidateMarkupCompatibility(package, FileFormatVersions.Office2007, 0);
+            await Assert.That(MarkupCompatibilityErrors(package))
+                .IsEquivalentTo(["MC_ErrorOnUnprefixedAttributeName", "Sch_InvalidElementContentExpectingComplex"], CollectionOrdering.Matching);
         }
     }
 
@@ -3713,12 +3790,12 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
             var prefix = c.Prefix;
             choice.SetRequires(prefix);
             choice.AppendChild(c.CloneNode(true));
-            choice.SetRequires(unknownElement11.Prefix);    // set unknown prefix to make it unselectable
+            choice.SetRequires(unknownElement11.Prefix); // set unknown prefix to make it unselectable
             acb.AppendChild(choice);
         }
 
         e.RemoveAllChildren();
-        e.SetAttribute(unknownAttribute11);    // append unknown element/attribute to make its ns resolvable
+        e.SetAttribute(unknownAttribute11); // append unknown element/attribute to make its ns resolvable
         return e.AppendChild(acb);
     }
 
@@ -3759,7 +3836,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
             var choice = new AlternateContentChoice();
             var prefix = c.Prefix;
             choice.SetRequires(prefix);
-            choice.SetRequires(unknownElement11.Prefix);    // set unknown prefix to make it unselectable
+            choice.SetRequires(unknownElement11.Prefix); // set unknown prefix to make it unselectable
             choice.AppendChild(c.CloneNode(true));
             acb.AppendChild(choice);
 
@@ -3770,7 +3847,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
         Console.WriteLine("Appending fallback to Alternate Content element...");
         acb.AppendChild(fallback);
         e.RemoveAllChildren();
-        e.SetAttribute(unknownAttribute11);    // append unknown element/attribute to make its ns resolvable
+        e.SetAttribute(unknownAttribute11); // append unknown element/attribute to make its ns resolvable
         return e.AppendChild(acb);
     }
 
