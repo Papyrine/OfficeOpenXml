@@ -1,7 +1,6 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using OfficeOpenXml.Packaging;
 using OfficeOpenXml.Wordprocessing;
 using ConstStr = OfficeOpenXml.Tests.ContentControl.ConstantStrings;
 using W15 = OfficeOpenXml.Office2013.Word;
@@ -39,7 +38,7 @@ public static class EditElement
 
                         var runStyle = new RunStyle();
                         runStyle.Val = ConstStr.RunStyleValues.Placeholder;
-                        sdtBlock.SdtContentBlock.Descendants<Run>().First().RunProperties.AppendChild<RunStyle>(runStyle);
+                        sdtBlock.SdtContentBlock.Descendants<Run>().First().RunProperties.AppendChild(runStyle);
 
                         sdtBlock.SdtContentBlock.Descendants<Text>().First().Text = ConstStr.TestStrings.ContentControlString1;
 
@@ -56,7 +55,7 @@ public static class EditElement
                             var appearance = new W15.Appearance();
                             appearance.Val = W15.SdtAppearance.Tags;
 
-                            sdtBlock.SdtProperties.AppendChild<W15.Appearance>(appearance);
+                            sdtBlock.SdtProperties.AppendChild(appearance);
 
                             Console.WriteLine(string.Format("Edit Content Control an appearance element in attribute of target tag=[{0}], Append an appearance element(value=Tga).", ConstStr.TestTagStrings.TagContent03));
                         }
@@ -79,7 +78,7 @@ public static class EditElement
                             var appearance = new W15.Appearance();
                             appearance.Val = W15.SdtAppearance.Hidden;
 
-                            sdtBlock.SdtProperties.AppendChild<W15.Appearance>(appearance);
+                            sdtBlock.SdtProperties.AppendChild(appearance);
 
                             Console.WriteLine(string.Format("Edit Content Control an appearance element in attribute of target tag=[{0}], Append an appearance element(value=Hidden).", ConstStr.TestTagStrings.TagContent04));
                         }
@@ -102,7 +101,7 @@ public static class EditElement
                             var appearance = new W15.Appearance();
                             appearance.Val = W15.SdtAppearance.BoundingBox;
 
-                            sdtBlock.SdtProperties.AppendChild<W15.Appearance>(appearance);
+                            sdtBlock.SdtProperties.AppendChild(appearance);
 
                             Console.WriteLine(string.Format("Edit Content Control an appearance element in attribute of target tag=[{0}], Append an appearance element(value=BoundingBox).", ConstStr.TestTagStrings.TagContent05));
                         }
@@ -125,7 +124,7 @@ public static class EditElement
                             var color = new W15.Color();
                             color.Val = ConstStr.TestColorValues.TestColor;
 
-                            sdtBlock.SdtProperties.AppendChild<W15.Color>(color);
+                            sdtBlock.SdtProperties.AppendChild(color);
 
                             Console.WriteLine(string.Format("Edit Content Control a color element of target tag=[{0}], Append a Color element(value={1}).", ConstStr.TestTagStrings.TagContent06, ConstStr.TestColorValues.TestColor));
                         }
@@ -173,7 +172,7 @@ public static class EditElement
                         {
                             sdtRepeatedSection = new();
                             sdtRepeatedSection.DoNotAllowInsertDeleteSection.Val.Value = false;
-                            sdtBlock.SdtProperties.AppendChild<W15.SdtRepeatedSection>(sdtRepeatedSection);
+                            sdtBlock.SdtProperties.AppendChild(sdtRepeatedSection);
 
                             Console.WriteLine(string.Format("Edit Content Control a DoNotAllowInsertDeleteSection element of target tag=[{0}], Append The DoNotAllowInsertDeleteSection element. Its element in attribute value is false.", ConstStr.TestTagStrings.TagContent10));
                         }

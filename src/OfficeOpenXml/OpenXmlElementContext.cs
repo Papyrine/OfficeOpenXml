@@ -14,19 +14,11 @@ public class OpenXmlElementContext
     internal const string XmlnsUri = @"http://www.w3.org/2000/xmlns/";
     internal const string XmlnsPrefix = "xmlns";
 
-    MarkupCompatibilityProcessSettings? mcSettings;
-
     [AllowNull]
     internal MarkupCompatibilityProcessSettings MCSettings
     {
-        get
-        {
-            mcSettings ??= new(MarkupCompatibilityProcessMode.NoProcess, FileFormatVersions.Office2007.AndLater());
-
-            return mcSettings;
-        }
-
-        set => mcSettings = value;
+        get => field ??= new(MarkupCompatibilityProcessMode.NoProcess, FileFormatVersions.Office2007.AndLater());
+        set;
     }
 
     /// <summary>

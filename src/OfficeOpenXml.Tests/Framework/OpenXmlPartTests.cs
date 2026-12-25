@@ -5,7 +5,6 @@
 
 using NSubstitute;
 using OfficeOpenXml.Features;
-using OfficeOpenXml.Packaging;
 
 namespace OfficeOpenXml.Framework.Tests;
 

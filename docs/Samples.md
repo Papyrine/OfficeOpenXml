@@ -57,7 +57,7 @@ static void AddThreadedComment(WorkbookPart workbookPart, WorksheetPart workshee
 static string NewId() =>
     $"{{{Guid.NewGuid().ToString().ToUpperInvariant()}}}";
 ```
-<sup><a href='/src/OfficeOpenXml.Tests/Samples/ThreadedCommentSample.cs#L31-L74' title='Snippet source file'>snippet source</a> | <a href='#snippet-AddThreadedComment' title='Start of snippet'>anchor</a></sup>
+<sup><a href='/src/OfficeOpenXml.Tests/Samples/ThreadedCommentSample.cs#L30-L73' title='Snippet source file'>snippet source</a> | <a href='#snippet-AddThreadedComment' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 The normal comment also needs a VML drawing for the box that it is shown in. The [full sample](/src/OfficeOpenXml.Tests/Samples/ThreadedCommentSample.cs) has one.
@@ -145,7 +145,7 @@ public static void AddSvg(string presentationPath, string svgPath)
                 })));
 }
 ```
-<sup><a href='/src/OfficeOpenXml.Tests/Samples/SvgSample.cs#L18-L93' title='Snippet source file'>snippet source</a> | <a href='#snippet-AddSvg' title='Start of snippet'>anchor</a></sup>
+<sup><a href='/src/OfficeOpenXml.Tests/Samples/SvgSample.cs#L17-L92' title='Snippet source file'>snippet source</a> | <a href='#snippet-AddSvg' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 There is also a version that centers the image on the slide, both [with the typed classes](/src/OfficeOpenXml.Tests/Samples/SvgStronglyTypedSample.cs) and [with LINQ to XML](/src/OfficeOpenXml.Tests/Samples/SvgLinqToXmlSample.cs).

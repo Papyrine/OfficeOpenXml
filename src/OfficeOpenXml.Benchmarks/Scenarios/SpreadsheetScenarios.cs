@@ -5,7 +5,6 @@ using DocumentFormat.OpenXml;
 using DocumentFormat.OpenXml.Packaging;
 using DocumentFormat.OpenXml.Spreadsheet;
 #else
-using OfficeOpenXml.Packaging;
 using OfficeOpenXml.Spreadsheet;
 #endif
 

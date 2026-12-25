@@ -1,7 +1,6 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using OfficeOpenXml.Packaging;
 using OfficeOpenXml.Wordprocessing;
 using W15 = OfficeOpenXml.Office2013.Word;
 
@@ -61,25 +60,25 @@ public static class TestEntities
             commentRangeEnd1.Id = CommentIDs.CommentID4;
 
             var paragraph1 = package.MainDocumentPart.Document.Descendants<Paragraph>().Where(e => e.InnerText == CommentBodyStrings.Comment2).First();
-            paragraph1.Descendants<Run>().Where(e => e.InnerText == CommentBodyStrings.Comment2).First().InsertBeforeSelf<CommentRangeStart>(commentRangeStart1);
-            paragraph1.Descendants<Run>().Where(e => e.InnerText == CommentBodyStrings.Comment2).First().InsertAfterSelf<CommentRangeEnd>(commentRangeEnd1);
+            paragraph1.Descendants<Run>().Where(e => e.InnerText == CommentBodyStrings.Comment2).First().InsertBeforeSelf(commentRangeStart1);
+            paragraph1.Descendants<Run>().Where(e => e.InnerText == CommentBodyStrings.Comment2).First().InsertAfterSelf(commentRangeEnd1);
 
             var commentReference1 = new CommentReference();
             commentReference1.Id = CommentIDs.CommentID4;
             var run1 = new Run();
-            run1.AppendChild<CommentReference>(commentReference1);
+            run1.AppendChild(commentReference1);
 
-            paragraph1.AppendChild<Run>(run1);
+            paragraph1.AppendChild(run1);
             var comment1 = (Comment)GetComment(commentPart, CommentIDs.CommentID1).Clone();
             comment1.Id = CommentIDs.CommentID4;
             comment1.Descendants<Text>().First().Text = CommentStrings.CommentAppendString1;
             comment1.Descendants<Paragraph>().First().ParagraphId = AppendCommentExIDs.AppendCommentID1;
 
-            commentPart.Comments.AppendChild<Comment>(comment1);
+            commentPart.Comments.AppendChild(comment1);
 
             var commentEx1 = new W15.CommentEx();
             commentEx1.ParaId = AppendCommentExIDs.AppendCommentID1;
-            commentExPart.CommentsEx.AppendChild<W15.CommentEx>(commentEx1);
+            commentExPart.CommentsEx.AppendChild(commentEx1);
 
             // 2.5 Add comment and CommentEx.
             var commentRangeStart2 = new CommentRangeStart();
@@ -88,26 +87,26 @@ public static class TestEntities
             commentRangeEnd2.Id = CommentIDs.CommentID5;
 
             var paragraph2 = package.MainDocumentPart.Document.Descendants<Paragraph>().Where(e => e.InnerText == CommentBodyStrings.Comment2).First();
-            paragraph2.Descendants<Run>().Where(e => e.InnerText == CommentBodyStrings.Comment2).First().InsertBeforeSelf<CommentRangeStart>(commentRangeStart2);
-            paragraph2.Descendants<Run>().Where(e => e.InnerText == CommentBodyStrings.Comment2).First().InsertAfterSelf<CommentRangeEnd>(commentRangeEnd2);
+            paragraph2.Descendants<Run>().Where(e => e.InnerText == CommentBodyStrings.Comment2).First().InsertBeforeSelf(commentRangeStart2);
+            paragraph2.Descendants<Run>().Where(e => e.InnerText == CommentBodyStrings.Comment2).First().InsertAfterSelf(commentRangeEnd2);
 
             var commentReference2 = new CommentReference();
             commentReference2.Id = CommentIDs.CommentID5;
             var run2 = new Run();
-            run2.AppendChild<CommentReference>(commentReference2);
+            run2.AppendChild(commentReference2);
 
-            paragraph2.AppendChild<Run>(run2);
+            paragraph2.AppendChild(run2);
             var comment2 = (Comment)GetComment(commentPart, CommentIDs.CommentID2).Clone();
             comment2.Id = CommentIDs.CommentID5;
             comment2.Descendants<Text>().First().Text = CommentStrings.CommentAppendString2;
             comment2.Descendants<Paragraph>().First().ParagraphId = AppendCommentExIDs.AppendCommentID2;
 
-            commentPart.Comments.AppendChild<Comment>(comment2);
+            commentPart.Comments.AppendChild(comment2);
 
             var commentEx2 = new W15.CommentEx();
             commentEx2.ParaId = AppendCommentExIDs.AppendCommentID2;
             commentEx2.ParaIdParent = AppendCommentExIDs.AppendCommentID1;
-            commentExPart.CommentsEx.AppendChild<W15.CommentEx>(commentEx2);
+            commentExPart.CommentsEx.AppendChild(commentEx2);
         }
     }
 

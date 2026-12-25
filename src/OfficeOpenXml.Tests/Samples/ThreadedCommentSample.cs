@@ -5,7 +5,6 @@
 
 using OfficeOpenXml.Office2019.Excel.ThreadedComments;
 using OfficeOpenXml.Office2021.MipLabelMetaData;
-using OfficeOpenXml.Packaging;
 using OfficeOpenXml.Spreadsheet;
 
 namespace Samples;

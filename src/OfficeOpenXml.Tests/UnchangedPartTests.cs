@@ -1,6 +1,4 @@
-﻿using System.Reflection;
-using OfficeOpenXml.Features;
-using OfficeOpenXml.Packaging;
+﻿using OfficeOpenXml.Features;
 using OfficeOpenXml.Spreadsheet;
 using OfficeOpenXml.Wordprocessing;
 using static OfficeOpenXml.Tests.TestAssets;

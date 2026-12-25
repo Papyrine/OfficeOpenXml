@@ -1,7 +1,5 @@
 #nullable enable
 
-using OfficeOpenXml;
-using OfficeOpenXml.Packaging;
 using OfficeOpenXml.Streaming;
 using OfficeOpenXml.Wordprocessing;
 

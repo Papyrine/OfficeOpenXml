@@ -1,4 +1,3 @@
-using OfficeOpenXml.Packaging;
 using C = OfficeOpenXml.Drawing.Charts;
 using D = OfficeOpenXml.Drawing;
 using P = OfficeOpenXml.Presentation;

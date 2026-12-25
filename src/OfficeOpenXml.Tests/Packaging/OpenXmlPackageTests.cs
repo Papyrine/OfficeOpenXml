@@ -283,13 +283,13 @@ public class OpenXmlPackageTests
 
         await Assert.That(slideParts).IsNotNull();
 
-        await Assert.That(slideParts.Count<SlidePart>() > 0).IsTrue();
+        await Assert.That(slideParts.Count() > 0).IsTrue();
 
         var slidePart = slideParts.First();
 
         var model3DReferenceRelationshipParts = slidePart.Model3DReferenceRelationshipParts;
 
-        await Assert.That(model3DReferenceRelationshipParts.Count<Model3DReferenceRelationshipPart>() > 0).IsTrue();
+        await Assert.That(model3DReferenceRelationshipParts.Count() > 0).IsTrue();
 
         var model3DReferenceRelationshipPart = model3DReferenceRelationshipParts.First();
 

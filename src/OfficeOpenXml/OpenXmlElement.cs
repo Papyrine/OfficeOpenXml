@@ -17,8 +17,6 @@ namespace OfficeOpenXml;
 /// </remarks>
 public abstract partial class OpenXmlElement : IEnumerable<OpenXmlElement>, ICloneable
 {
-    IFeatureCollection? features;
-
     string rawOuterXml = string.Empty;
 
     internal MiscAttrContainer? MiscAttrContainer { get; set; }
@@ -49,15 +47,7 @@ public abstract partial class OpenXmlElement : IEnumerable<OpenXmlElement>, IClo
     /// <summary>
     /// Gets a <see cref="IFeatureCollection"/> for the current element. This feature collection will be read-only, but will inherit features from its parent part and package if available.
     /// </summary>
-    public IFeatureCollection Features
-    {
-        get
-        {
-            features ??= CreateFeatures();
-
-            return features;
-        }
-    }
+    public IFeatureCollection Features => field ??= CreateFeatures();
 
     private protected virtual IFeatureCollection CreateFeatures() => new ElementFeatureCollection(this);
 
@@ -2600,14 +2590,10 @@ public abstract partial class OpenXmlElement : IEnumerable<OpenXmlElement>, IClo
 
     [DebuggerDisplay("Count = {GetCount()}")]
     [DebuggerTypeProxy(typeof(FeatureCollectionDebugView))]
-    internal class ElementFeatureCollection : IFeatureCollection
+    internal class ElementFeatureCollection(OpenXmlElement owner) : IFeatureCollection
     {
-        readonly OpenXmlElement owner;
-
         AnnotationsFeature? annotationsFeature;
         IElementMetadata? elementMetadataFeature;
-
-        public ElementFeatureCollection(OpenXmlElement owner) => this.owner = owner;
 
         public bool IsReadOnly => true;
 

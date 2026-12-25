@@ -3,7 +3,6 @@
 
 using System.Drawing.Imaging;
 using OfficeOpenXml.Office2019.Drawing.SVG;
-using OfficeOpenXml.Packaging;
 using Svg;
 using A = OfficeOpenXml.Drawing;
 using P = OfficeOpenXml.Presentation;

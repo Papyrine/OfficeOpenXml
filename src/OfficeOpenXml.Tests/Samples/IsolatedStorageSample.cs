@@ -5,8 +5,6 @@
 
 using System.Security;
 using System.Security.Policy;
-using OfficeOpenXml;
-using OfficeOpenXml.Packaging;
 using OfficeOpenXml.Spreadsheet;
 
 namespace Samples;

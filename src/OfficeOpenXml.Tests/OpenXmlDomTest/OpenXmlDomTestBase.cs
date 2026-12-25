@@ -1,7 +1,6 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using OfficeOpenXml.Packaging;
 using OfficeOpenXml.Spreadsheet;
 using OfficeOpenXml.Wordprocessing;
 
@@ -419,10 +418,10 @@ public class OpenXmlDomTestBase
                 switch (operationType)
                 {
                     case AppendCollectionType.Array:
-                        hostElement.Append(importHost.ChildElements.Select(c => c.CloneNode(true)).ToArray<OpenXmlElement>());
+                        hostElement.Append(importHost.ChildElements.Select(c => c.CloneNode(true)).ToArray());
                         break;
                     case AppendCollectionType.IEnumerable:
-                        hostElement.Append(importHost.ChildElements.Select(c => c.CloneNode(true)).AsEnumerable<OpenXmlElement>());
+                        hostElement.Append(importHost.ChildElements.Select(c => c.CloneNode(true)).AsEnumerable());
                         break;
                     default:
                         throw new InvalidOperationException("Invalid Operation Specified!");
@@ -782,7 +781,7 @@ public class OpenXmlDomTestBase
                         throw new InvalidOperationException("Operation specified is invalid!!");
                 }
 
-                result = hostElement.InsertAt<OpenXmlElement>(importElement.Clone() as OpenXmlElement, expectPos);
+                result = hostElement.InsertAt(importElement.Clone() as OpenXmlElement, expectPos);
 
                 Console.WriteLine("Saving changes...");
                 main.Save();
@@ -864,11 +863,11 @@ public class OpenXmlDomTestBase
                 {
                     case InsertRel.AfterSelf:
                         expectPos = hostElement.Index() + 1;
-                        result = hostElement.InsertAfterSelf<OpenXmlElement>(importElement.Clone() as OpenXmlElement);
+                        result = hostElement.InsertAfterSelf(importElement.Clone() as OpenXmlElement);
                         break;
                     case InsertRel.BeforeSelf:
                         expectPos = hostElement.Index();
-                        result = hostElement.InsertBeforeSelf<OpenXmlElement>(importElement.Clone() as OpenXmlElement);
+                        result = hostElement.InsertBeforeSelf(importElement.Clone() as OpenXmlElement);
                         break;
                     default:
                         throw new InvalidOperationException("Invalid Operation Specified!");
@@ -1046,7 +1045,7 @@ public class OpenXmlDomTestBase
                 var xBefore = ConvertToXElement(hostPart, hostElement);
 
                 Console.WriteLine("Removing specified child element...");
-                var result = hostElement.RemoveChild<OpenXmlElement>(deleteElement);
+                var result = hostElement.RemoveChild(deleteElement);
 
                 Console.WriteLine("Save the changes");
                 main.Save();

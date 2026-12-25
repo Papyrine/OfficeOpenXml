@@ -1,10 +1,7 @@
 #nullable enable
 
-using OfficeOpenXml;
-using OfficeOpenXml.Packaging;
 using OfficeOpenXml.Spreadsheet;
 using OfficeOpenXml.Streaming;
-using OfficeOpenXml.Validation;
 
 public partial class StreamingSamples
 {

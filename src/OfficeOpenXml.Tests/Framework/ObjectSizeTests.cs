@@ -5,7 +5,6 @@
 
 #if NET
 using ObjectLayoutInspector;
-using OfficeOpenXml.Packaging;
 
 namespace OfficeOpenXml.Framework.Tests;
 
@@ -54,37 +53,19 @@ public class ObjectSizeTests
 
         private protected override void Populate(XmlReader xmlReader, OpenXmlLoadMode loadMode) => throw new NotImplementedException();
 
-        internal class FeatureCollection : ElementFeatureCollection
-        {
-            public FeatureCollection()
-                : base(null!)
-            {
-            }
-        }
+        internal class FeatureCollection() : ElementFeatureCollection(null!);
     }
 
     sealed class TestOpenXmlPackage : OpenXmlPackage
     {
-        internal sealed class FeatureCollection : PackageFeatureCollection
-        {
-            public FeatureCollection()
-                : base(null!)
-            {
-            }
-        }
+        internal sealed class FeatureCollection() : PackageFeatureCollection(null!);
     }
 
     sealed class TestOpenXmlPart : OpenXmlPart
     {
         public override string RelationshipType => throw new NotImplementedException();
 
-        internal sealed class FeatureCollection : PartFeatureCollection
-        {
-            public FeatureCollection()
-                : base(null!)
-            {
-            }
-        }
+        internal sealed class FeatureCollection() : PartFeatureCollection(null!);
     }
 
     sealed class TestOpenXmlPartContainer : OpenXmlPartContainer

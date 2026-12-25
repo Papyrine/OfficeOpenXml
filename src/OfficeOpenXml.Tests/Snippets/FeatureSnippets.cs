@@ -2,7 +2,6 @@
 
 using OfficeOpenXml.Features;
 using OfficeOpenXml.Linq;
-using OfficeOpenXml.Packaging;
 using OfficeOpenXml.Wordprocessing;
 
 namespace OfficeOpenXml.Tests.Snippets;

@@ -1,7 +1,6 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using OfficeOpenXml.Packaging;
 using OfficeOpenXml.Spreadsheet;
 using X15 = OfficeOpenXml.Office2013.Excel;
 using X15ac = OfficeOpenXml.Office2013.ExcelAc;
@@ -178,8 +177,8 @@ public class TestEntities
             var workbookProperties = new X15.WorkbookProperties();
             workbookProperties.ChartTrackingReferenceBase = false;
 
-            workbookExtension.AppendChild<X15.WorkbookProperties>(workbookProperties);
-            workbookExtensionList.AppendChild<WorkbookExtension>(workbookExtension);
+            workbookExtension.AppendChild(workbookProperties);
+            workbookExtensionList.AppendChild(workbookExtension);
 
             Console.WriteLine("Added workbookPr element.");
         }

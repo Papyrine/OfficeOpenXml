@@ -1,7 +1,6 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using OfficeOpenXml.Packaging;
 using OfficeOpenXml.Spreadsheet;
 using X14 = OfficeOpenXml.Office2010.Excel;
 using X15 = OfficeOpenXml.Office2013.Excel;
@@ -116,7 +115,7 @@ public class TestEntities
             };
             extension.AddNamespaceDeclaration("x15", "http://schemas.microsoft.com/office/spreadsheetml/2010/11/main");
             extension.AppendChild<X15.SlicerCacheHideItemsWithNoData>(new());
-            slicerCachePart2.SlicerCacheDefinition.SlicerCacheDefinitionExtensionList.AppendChild<Extension>(extension);
+            slicerCachePart2.SlicerCacheDefinition.SlicerCacheDefinitionExtensionList.AppendChild(extension);
 
             Console.WriteLine("Added SlicerCacheHideItemsWithNoData element.");
         }

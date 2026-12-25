@@ -1,8 +1,6 @@
 #nullable enable
 
 using System.Globalization;
-using OfficeOpenXml;
-using OfficeOpenXml.Packaging;
 using OfficeOpenXml.Streaming;
 using W = OfficeOpenXml.Wordprocessing;
 

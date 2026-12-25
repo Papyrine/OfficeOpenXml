@@ -1,8 +1,6 @@
 #nullable enable
 
 using BenchmarkDotNet.Attributes;
-using OfficeOpenXml;
-using OfficeOpenXml.Packaging;
 using OfficeOpenXml.Spreadsheet;
 using OfficeOpenXml.Streaming;
 using OfficeOpenXml.Wordprocessing;

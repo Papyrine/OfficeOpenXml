@@ -2,7 +2,6 @@
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
 using NSubstitute;
-using OfficeOpenXml.Packaging;
 
 namespace OfficeOpenXml.Tests;
 

@@ -4,7 +4,6 @@
 #nullable enable
 
 using NSubstitute;
-using OfficeOpenXml.Packaging;
 using static OfficeOpenXml.Tests.TestAssets;
 
 namespace OfficeOpenXml.Features.Tests;

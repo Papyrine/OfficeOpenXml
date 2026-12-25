@@ -5,7 +5,6 @@
 
 using System.Diagnostics.CodeAnalysis;
 using OfficeOpenXml.Features;
-using OfficeOpenXml.Packaging;
 using static TestUtility;
 
 namespace OfficeOpenXml.Framework.Tests;

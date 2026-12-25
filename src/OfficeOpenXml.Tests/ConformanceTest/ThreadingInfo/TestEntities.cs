@@ -1,7 +1,6 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using OfficeOpenXml.Packaging;
 using OfficeOpenXml.Presentation;
 using P15 = OfficeOpenXml.Office2013.PowerPoint;
 
@@ -123,8 +122,8 @@ public class TestEntities
             {
                 TimeZoneBias = timeZoneBiasValue
             };
-            commentExtension.AppendChild<P15.ThreadingInfo>(threadingInfo);
-            comment.CommentExtensionList.AppendChild<CommentExtension>(commentExtension);
+            commentExtension.AppendChild(threadingInfo);
+            comment.CommentExtensionList.AppendChild(commentExtension);
 
             Console.WriteLine("Added ThreadingInfo element.");
         }

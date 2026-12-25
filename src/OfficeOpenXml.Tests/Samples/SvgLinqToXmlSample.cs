@@ -3,9 +3,7 @@
 
 #nullable enable
 
-using System.Xml.Linq;
 using OfficeOpenXml.Linq;
-using OfficeOpenXml.Packaging;
 
 namespace Samples;
 

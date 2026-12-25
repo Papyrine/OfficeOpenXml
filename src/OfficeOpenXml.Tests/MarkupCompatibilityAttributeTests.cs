@@ -1,4 +1,3 @@
-using OfficeOpenXml.Packaging;
 using OfficeOpenXml.Wordprocessing;
 
 namespace OfficeOpenXml.Tests;

@@ -153,13 +153,9 @@ public class XmlPath
         return elements;
     }
 
-    class ReadOnlyWrapper : IXmlNamespaceResolver
+    class ReadOnlyWrapper(IXmlNamespaceResolver other) : IXmlNamespaceResolver
     {
-        readonly IXmlNamespaceResolver other;
-
         public static IXmlNamespaceResolver Instance { get; } = new ReadOnlyWrapper(new XmlNamespaceManager(new NameTable()));
-
-        public ReadOnlyWrapper(IXmlNamespaceResolver other) => this.other = other;
 
         public IDictionary<string, string> GetNamespacesInScope(XmlNamespaceScope scope) => other.GetNamespacesInScope(scope);
 

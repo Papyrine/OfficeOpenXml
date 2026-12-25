@@ -1,6 +1,5 @@
 #nullable enable
 
-using OfficeOpenXml.Packaging;
 using OfficeOpenXml.Word;
 using DW = OfficeOpenXml.Drawing.Wordprocessing;
 using W = OfficeOpenXml.Wordprocessing;

@@ -1,6 +1,5 @@
 #nullable enable
 
-using OfficeOpenXml.Packaging;
 using OfficeOpenXml.Presentation;
 
 /// <summary>

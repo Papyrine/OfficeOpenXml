@@ -11,7 +11,6 @@ namespace OfficeOpenXml;
 /// </summary>
 public abstract class OpenXmlPartRootElement : OpenXmlCompositeElement
 {
-    OpenXmlElementContext? context;
     bool? standaloneDeclaration;
 
     /// <summary>
@@ -62,7 +61,7 @@ public abstract class OpenXmlPartRootElement : OpenXmlCompositeElement
     /// <summary>
     /// Gets the OpenXmlElementContext.
     /// </summary>
-    internal override OpenXmlElementContext RootElementContext => context ??= new(Features.GetNamespaceResolver());
+    internal override OpenXmlElementContext RootElementContext => field ??= new(Features.GetNamespaceResolver());
 
     /// <summary>
     /// Gets or sets a value indicating whether the elements are still as they were loaded from <see cref="OpenXmlPart"/>.

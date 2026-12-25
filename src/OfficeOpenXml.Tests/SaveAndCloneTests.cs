@@ -2,7 +2,6 @@
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
 using NSubstitute;
-using OfficeOpenXml.Packaging;
 using OfficeOpenXml.Wordprocessing;
 using static OfficeOpenXml.Tests.TestAssets;
 using Text = OfficeOpenXml.Wordprocessing.Text;
@@ -340,7 +339,7 @@ public class SaveAndCloneTests
         var package = Substitute.ForPartsOf<OpenXmlPackage>();
         var feature = Substitute.For<IPackageFeature>();
         feature.Capabilities.Returns(canSave ? PackageCapabilities.Save : PackageCapabilities.None);
-        package.Features.Set<IPackageFeature>(feature);
+        package.Features.Set(feature);
 
         // Act
         var result = package.CanSave;

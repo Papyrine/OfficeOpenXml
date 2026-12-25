@@ -1,8 +1,6 @@
 #nullable enable
 
 using BenchmarkDotNet.Attributes;
-using OfficeOpenXml;
-using OfficeOpenXml.Packaging;
 using OfficeOpenXml.Word;
 using W = OfficeOpenXml.Wordprocessing;
 

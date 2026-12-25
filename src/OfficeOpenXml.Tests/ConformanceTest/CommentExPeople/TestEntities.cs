@@ -1,7 +1,6 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using OfficeOpenXml.Packaging;
 using W15 = OfficeOpenXml.Office2013.Word;
 
 namespace OfficeOpenXml.Tests.CommentExPeople;

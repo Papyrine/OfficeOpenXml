@@ -1,7 +1,6 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using OfficeOpenXml.Packaging;
 using OfficeOpenXml.Presentation;
 using P15 = OfficeOpenXml.Office2013.PowerPoint;
 
@@ -107,8 +106,8 @@ public class TestEntities
             var chartTrackingReferenceBased = new P15.ChartTrackingReferenceBased();
             chartTrackingReferenceBased.Val = true;
 
-            presentationPropertiesExtension.AppendChild<P15.ChartTrackingReferenceBased>(chartTrackingReferenceBased);
-            package.PresentationPart.PresentationPropertiesPart.PresentationProperties.PresentationPropertiesExtensionList.AppendChild<PresentationPropertiesExtension>(presentationPropertiesExtension);
+            presentationPropertiesExtension.AppendChild(chartTrackingReferenceBased);
+            package.PresentationPart.PresentationPropertiesPart.PresentationProperties.PresentationPropertiesExtensionList.AppendChild(presentationPropertiesExtension);
 
             Console.WriteLine("Added ChartTrackingReferenceBased element.");
         }

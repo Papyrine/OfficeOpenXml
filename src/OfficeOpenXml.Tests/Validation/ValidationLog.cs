@@ -1,7 +1,6 @@
 #nullable enable
 
 using System.Text.RegularExpressions;
-using OfficeOpenXml.Packaging;
 
 /// <summary>
 /// Records what was validated and every error that was reported, so that a test with many steps can be compared with one snapshot.

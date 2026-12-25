@@ -1,5 +1,3 @@
-using System.Collections.Concurrent;
-using OfficeOpenXml.Packaging;
 using static OfficeOpenXml.Tests.TestAssets;
 
 namespace OfficeOpenXml.Tests;

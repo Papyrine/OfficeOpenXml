@@ -1,6 +1,5 @@
 #nullable enable
 
-using OfficeOpenXml.Packaging;
 using OfficeOpenXml.Presentation;
 using OfficeOpenXml.Streaming;
 using Drawing = OfficeOpenXml.Drawing;

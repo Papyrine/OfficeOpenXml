@@ -2,11 +2,8 @@
 
 using System.Globalization;
 using System.IO.Compression;
-using OfficeOpenXml;
-using OfficeOpenXml.Packaging;
 using OfficeOpenXml.Spreadsheet;
 using OfficeOpenXml.Streaming;
-using OfficeOpenXml.Validation;
 
 /// <summary>
 /// Workbooks that are ordinary documents but for the rows of their worksheets.

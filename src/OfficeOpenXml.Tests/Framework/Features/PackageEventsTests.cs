@@ -3,8 +3,6 @@
 
 #nullable enable
 
-using OfficeOpenXml.Packaging;
-
 namespace OfficeOpenXml.Features.Tests;
 
 public class PackageEventsTests

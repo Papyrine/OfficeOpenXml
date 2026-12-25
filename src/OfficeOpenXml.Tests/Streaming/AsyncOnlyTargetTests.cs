@@ -2,8 +2,6 @@
 
 using System.Globalization;
 using System.IO.Compression;
-using OfficeOpenXml;
-using OfficeOpenXml.Packaging;
 using OfficeOpenXml.Presentation;
 using OfficeOpenXml.Spreadsheet;
 using OfficeOpenXml.Streaming;

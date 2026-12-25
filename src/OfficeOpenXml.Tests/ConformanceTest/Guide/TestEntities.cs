@@ -1,7 +1,6 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using OfficeOpenXml.Packaging;
 using OfficeOpenXml.Presentation;
 using A = OfficeOpenXml.Drawing;
 using P15 = OfficeOpenXml.Office2013.PowerPoint;
@@ -288,19 +287,19 @@ public class TestEntities
             };
             var presentationExtensionList = new PresentationExtensionList();
 
-            colorType1.AppendChild<A.RgbColorModelHex>(rgbColorModelHex1);
+            colorType1.AppendChild(rgbColorModelHex1);
             Console.WriteLine("Added RgbColorModelHex element. It SlideGuideList.");
 
-            extendedGuide1.AppendChild<P15.ColorType>(colorType1);
+            extendedGuide1.AppendChild(colorType1);
             Console.WriteLine("Added ColorType element. It SlideGuideList.");
 
-            slideGuideList.AppendChild<P15.ExtendedGuide>(extendedGuide1);
+            slideGuideList.AppendChild(extendedGuide1);
             Console.WriteLine("Added ExtendedGuide element. It SlideGuideList.");
 
-            presentationExtension1.AppendChild<P15.SlideGuideList>(slideGuideList);
+            presentationExtension1.AppendChild(slideGuideList);
             Console.WriteLine("Added SlideGuideList element. It SlideGuideList.");
 
-            presentationExtensionList.AppendChild<PresentationExtension>(presentationExtension1);
+            presentationExtensionList.AppendChild(presentationExtension1);
             Console.WriteLine("Added PresentationExtension element. It SlideGuideList.");
 
             // Adding NotesGuide element
@@ -321,19 +320,19 @@ public class TestEntities
                 Uri = NotesExtUri
             };
 
-            colorType2.AppendChild<A.RgbColorModelHex>(rgbColorModelHex2);
+            colorType2.AppendChild(rgbColorModelHex2);
             Console.WriteLine("Added RgbColorModelHex element. It SlideGuideList.");
 
-            extendedGuide2.AppendChild<P15.ColorType>(colorType2);
+            extendedGuide2.AppendChild(colorType2);
             Console.WriteLine("Added ColorType element. It SlideGuideList.");
 
-            notesGuideList.AppendChild<P15.ExtendedGuide>(extendedGuide2);
+            notesGuideList.AppendChild(extendedGuide2);
             Console.WriteLine("Added ExtendedGuide element. It SlideGuideList.");
 
-            presentationExtension2.AppendChild<P15.NotesGuideList>(notesGuideList);
+            presentationExtension2.AppendChild(notesGuideList);
             Console.WriteLine("Added SlideGuideList element. It SlideGuideList.");
 
-            presentationExtensionList.AppendChild<PresentationExtension>(presentationExtension2);
+            presentationExtensionList.AppendChild(presentationExtension2);
             Console.WriteLine("Added PresentationExtension element. It SlideGuideList.");
 
             package.PresentationPart.Presentation.Append(presentationExtensionList);

@@ -17,16 +17,10 @@ abstract class AttributeMetadata
 
     public abstract Type Type { get; }
 
-    public class Builder<TSimpleType> : ValidatorBuilder, IMetadataBuilder<AttributeMetadata>
+    public class Builder<TSimpleType>(in OpenXmlQualifiedName qname, string propertyName) : ValidatorBuilder, IMetadataBuilder<AttributeMetadata>
         where TSimpleType : OpenXmlSimpleType, new()
     {
         static readonly IValidator defaultValidator = GetDefaultValidator();
-
-        public Builder(in OpenXmlQualifiedName qname, string propertyName)
-        {
-            QName = qname;
-            PropertyName = propertyName;
-        }
 
         public void AddUnion(Action<Builder<TSimpleType>> action)
         {
@@ -37,9 +31,9 @@ abstract class AttributeMetadata
             AddValidator(new UnionValidator(union.GetValidators(), 0));
         }
 
-        public OpenXmlQualifiedName QName { get; }
+        public OpenXmlQualifiedName QName { get; } = qname;
 
-        public string PropertyName { get; }
+        public string PropertyName { get; } = propertyName;
 
         AttributeMetadata IMetadataBuilder<AttributeMetadata>.Build()
         {
@@ -71,20 +65,13 @@ abstract class AttributeMetadata
         }
 
         [DebuggerDisplay("{PropertyName,nq}")]
-        class AttributeInfo : AttributeMetadata
+        class AttributeInfo(in OpenXmlQualifiedName qname, string propertyName, IValidator[] validators) : AttributeMetadata
         {
-            public AttributeInfo(in OpenXmlQualifiedName qname, string propertyName, IValidator[] validators)
-            {
-                PropertyName = propertyName;
-                QName = qname;
-                Validators = validators;
-            }
+            public override string PropertyName { get; } = propertyName;
 
-            public override string PropertyName { get; }
+            public override OpenXmlQualifiedName QName { get; } = qname;
 
-            public override OpenXmlQualifiedName QName { get; }
-
-            public override ReadOnlyArray<IValidator> Validators { get; }
+            public override ReadOnlyArray<IValidator> Validators { get; } = validators;
 
             public override Type Type => typeof(TSimpleType);
 

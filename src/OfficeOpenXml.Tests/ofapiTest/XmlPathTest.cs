@@ -1,7 +1,6 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using OfficeOpenXml.Packaging;
 using OfficeOpenXml.Wordprocessing;
 
 namespace OfficeOpenXml.Tests;
@@ -117,17 +116,11 @@ public class XmlPathTest
         }
     }
 
-    readonly struct NS
+    readonly struct NS(string prefix, string ns)
     {
-        public NS(string prefix, string ns)
-        {
-            Prefix = prefix;
-            Namespace = ns;
-        }
+        public string Prefix { get; } = prefix;
 
-        public string Prefix { get; }
-
-        public string Namespace { get; }
+        public string Namespace { get; } = ns;
 
         public KeyValuePair<string, string> ToPair() => new(Prefix, Namespace);
     }

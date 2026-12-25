@@ -1,5 +1,7 @@
 #nullable enable
 
+// The readme shows these, so the one that is also a global using stays
+// ReSharper disable RedundantUsingDirective
 #region Namespaces
 
 using OfficeOpenXml.Linq;
@@ -7,6 +9,7 @@ using OfficeOpenXml.Packaging;
 using OfficeOpenXml.Wordprocessing;
 
 #endregion
+// ReSharper restore RedundantUsingDirective
 
 namespace Snippets;
 

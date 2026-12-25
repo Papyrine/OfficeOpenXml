@@ -1,8 +1,6 @@
 #nullable enable
 
 using System.IO.Compression;
-using System.IO.Packaging;
-using OfficeOpenXml;
 using OfficeOpenXml.Streaming;
 using OfficeOpenXml.Wordprocessing;
 

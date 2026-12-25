@@ -1,17 +1,9 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-class NameProviderValidator : IValidator, INameProvider
+class NameProviderValidator(IValidator other, XmlQualifiedName qname) : IValidator, INameProvider
 {
-    readonly IValidator other;
-
-    public NameProviderValidator(IValidator other, XmlQualifiedName qname)
-    {
-        this.other = other;
-        QName = qname;
-    }
-
-    public XmlQualifiedName QName { get; }
+    public XmlQualifiedName QName { get; } = qname;
 
     public void Validate(ValidationContext context) => other.Validate(context);
 }

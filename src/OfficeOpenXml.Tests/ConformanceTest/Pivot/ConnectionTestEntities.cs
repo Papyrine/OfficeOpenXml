@@ -1,7 +1,6 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using OfficeOpenXml.Packaging;
 using OfficeOpenXml.Spreadsheet;
 using X15 = OfficeOpenXml.Office2013.Excel;
 
@@ -198,13 +197,13 @@ public class ConnectionTestEntities
             };
             var connectionExtensionList = new ConnectionExtensionList();
 
-            connectionExtension.AppendChild<X15.Connection>(x15connection);
+            connectionExtension.AppendChild(x15connection);
             Console.WriteLine("Added the X15.Connection.");
 
-            connectionExtensionList.AppendChild<ConnectionExtension>(connectionExtension);
+            connectionExtensionList.AppendChild(connectionExtension);
             Console.WriteLine("Added the ConnectionExtension.");
 
-            connection.AppendChild<ConnectionExtensionList>(connectionExtensionList);
+            connection.AppendChild(connectionExtensionList);
             Console.WriteLine("Added the ConnectionExtensionList.");
 
             package.WorkbookPart.ConnectionsPart.Connections.Append(connection);

@@ -2,7 +2,6 @@
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
 using OfficeOpenXml.Office2013.Excel;
-using OfficeOpenXml.Packaging;
 using OfficeOpenXml.Spreadsheet;
 
 namespace OfficeOpenXml.Tests.TimeLine;
@@ -204,7 +203,7 @@ public class TestEntities
             {
                 DefaultTimelineStyle = timelineStyleName3
             });
-            package.WorkbookPart.WorkbookStylesPart.Stylesheet.StylesheetExtensionList.AppendChild<StylesheetExtension>(stylesheetExtension);
+            package.WorkbookPart.WorkbookStylesPart.Stylesheet.StylesheetExtensionList.AppendChild(stylesheetExtension);
         }
     }
 

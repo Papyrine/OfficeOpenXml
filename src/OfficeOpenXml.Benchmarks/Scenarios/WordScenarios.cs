@@ -6,7 +6,6 @@ using DocumentFormat.OpenXml.Packaging;
 using DocumentFormat.OpenXml.Validation;
 using DocumentFormat.OpenXml.Wordprocessing;
 #else
-using OfficeOpenXml.Packaging;
 using OfficeOpenXml.Validation;
 using OfficeOpenXml.Wordprocessing;
 #endif

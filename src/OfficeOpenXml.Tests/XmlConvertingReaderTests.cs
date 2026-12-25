@@ -106,13 +106,8 @@ public class XmlConvertingReaderTests
         }
     }
 
-    class AccessBaseReader : XmlConvertingReader
+    class AccessBaseReader(XmlReader baseReader, bool strictRelationshipFound) : XmlConvertingReader(baseReader, new OpenXmlNamespaceResolver(), strictRelationshipFound)
     {
-        public AccessBaseReader(XmlReader baseReader, bool strictRelationshipFound)
-            : base(baseReader, new OpenXmlNamespaceResolver(), strictRelationshipFound)
-        {
-        }
-
         public new XmlReader BaseReader => base.BaseReader;
     }
 }

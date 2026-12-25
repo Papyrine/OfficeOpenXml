@@ -47,20 +47,19 @@ sealed class StringValidator : VersionedValidator, INameProvider
     long? minLength;
     long? maxLength;
     long? length;
-    Regex? regex;
 
     public Regex Regex
     {
         get
         {
-            if (regex is null && Pattern is not null)
+            if (field is null && Pattern is not null)
             {
                 var regex = new Regex($@"\A{Pattern}\z", RegexOptions.Compiled | RegexOptions.CultureInvariant);
 
-                Interlocked.Exchange(ref this.regex, regex);
+                Interlocked.Exchange(ref field, regex);
             }
 
-            return regex!;
+            return field!;
         }
     }
 

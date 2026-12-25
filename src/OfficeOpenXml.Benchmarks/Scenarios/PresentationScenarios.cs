@@ -5,9 +5,7 @@ using DocumentFormat.OpenXml.Packaging;
 using DocumentFormat.OpenXml.Presentation;
 using Drawing = DocumentFormat.OpenXml.Drawing;
 #else
-using OfficeOpenXml.Packaging;
 using OfficeOpenXml.Presentation;
-using Drawing = OfficeOpenXml.Drawing;
 #endif
 
 namespace OfficeOpenXml.Benchmarks;

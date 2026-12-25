@@ -4,7 +4,6 @@
 #nullable enable
 
 using System.Drawing.Imaging;
-using OfficeOpenXml.Packaging;
 using Svg;
 
 namespace Samples;

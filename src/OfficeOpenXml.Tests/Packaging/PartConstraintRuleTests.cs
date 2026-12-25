@@ -3,12 +3,8 @@
 
 #nullable enable
 
-using System.Text.Json;
-using System.Text.Json.Serialization;
 using NSubstitute;
 using OfficeOpenXml.Features;
-using OfficeOpenXml.Packaging;
-using OfficeOpenXml.Packaging.Tests;
 
 namespace OfficeOpenXml.Tests;
 

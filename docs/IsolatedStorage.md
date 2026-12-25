@@ -40,7 +40,7 @@ public class ExtensionWithAppDomain : MarshalByRefObject, IExtension
     public void Run() => inner.Run();
 }
 ```
-<sup><a href='/src/OfficeOpenXml.Tests/Samples/IsolatedStorageSample.cs#L41-L59' title='Snippet source file'>snippet source</a> | <a href='#snippet-IsolatedStorageWorkaround' title='Start of snippet'>anchor</a></sup>
+<sup><a href='/src/OfficeOpenXml.Tests/Samples/IsolatedStorageSample.cs#L39-L57' title='Snippet source file'>snippet source</a> | <a href='#snippet-IsolatedStorageWorkaround' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 Anything that is passed between the two domains is serialized, unless it also inherits from `MarshalByRefObject`. To keep that fast, do as much of the work as possible in the new domain, and pass little in and out.

@@ -3,7 +3,6 @@
 
 #nullable enable
 
-using OfficeOpenXml.Packaging;
 using OfficeOpenXml.Wordprocessing;
 
 namespace OfficeOpenXml.Features;

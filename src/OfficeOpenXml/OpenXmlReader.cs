@@ -13,8 +13,6 @@ public abstract class OpenXmlReader : IDisposable
 {
     private protected static readonly ReadOnlyCollection<OpenXmlAttribute> NoAttributes = new([]);
 
-    readonly bool readMiscNodes;
-
     bool disposed;
 
     /// <summary>
@@ -28,7 +26,7 @@ public abstract class OpenXmlReader : IDisposable
     /// Initializes a new instance of the OpenXmlReader class using the supplied Boolean value.
     /// </summary>
     /// <param name="readMiscNodes">Specify false to indicate to the reader to skip all miscellaneous nodes. The default value is false.</param>
-    protected OpenXmlReader(bool readMiscNodes) => this.readMiscNodes = readMiscNodes;
+    protected OpenXmlReader(bool readMiscNodes) => ReadMiscNodes = readMiscNodes;
 
     /// <summary>
     /// Creates an OpenXmlReader from the specified OpenXmlPart.
@@ -77,7 +75,7 @@ public abstract class OpenXmlReader : IDisposable
         get
         {
             ThrowIfObjectDisposed();
-            return readMiscNodes;
+            return field;
         }
     }
 
