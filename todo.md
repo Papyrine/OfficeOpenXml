@@ -6,7 +6,7 @@ What is left to do in this repository. It comes from three places:
 - The work on saving, allocations, streaming and [the guide for upgrading from OpenXmlKit](docs/UpgradeFromOpenXmlKit.md). Items without a pull request number are mostly from that.
 - Comparing the speed with upstream's package, and the earlier work on the generator, tests, CI and releases. These items were added later on 2026-12-25 and checked with commit `9e17832d`.
 
-The bugs in sections 2 and 3 were reproduced again on 2026-12-25 with commit `e55d85a5`, on net10.0 and net472 unless an item says otherwise. The upstream pull requests themselves were not run, so their speed and memory numbers are their authors' claims.
+The bugs in section 3 were reproduced again on 2026-12-25 with commit `e55d85a5`, on net10.0 and net472 unless an item says otherwise. The upstream pull requests themselves were not run, so their speed and memory numbers are their authors' claims.
 
 For every item:
 
@@ -24,14 +24,14 @@ Paths to code are relative to `src/OfficeOpenXml`, unless they start with `src/`
 ## 1. Decisions
 
 - [ ] **Invalid XML characters ([#2064]).** Saving text that contains one, such as `\u0002`, throws an `ArgumentException`. Should saving remove them by default, only when asked, or not at all? Suggested: by default, using the existing `XmlChars` and not the pull request's own sanitizer. The downside is that characters disappear without an error.
-- [ ] **Default namespaces ([#2180]).** Saving `<workbook xmlns="...">` turns it into `<x:workbook xmlns:x="...">`. Should `OpenSettings.PreserveDefaultNamespace` be added, and should it be on by default? Matters less than it did, because parts that weren't changed now keep their exact content. Suggested: decide after section 4, which changes the same code. The bug it exposed is in section 2 and doesn't need this decision.
+- [ ] **Default namespaces ([#2180]).** Saving `<workbook xmlns="...">` turns it into `<x:workbook xmlns:x="...">`. Should `OpenSettings.PreserveDefaultNamespace` be added, and should it be on by default? Matters less than it did, because parts that weren't changed now keep their exact content. Suggested: decide after section 4, which changes the same code. The bug it exposed, a root element that ignored its own prefix, is fixed and didn't need this decision.
 - [ ] **Breaking schema changes.** Take [#1906] and [#1860] before 1.0.0, or not at all? Suggested: take both.
 - [ ] **`Append(null)`.** [#2173] adds a public `Append(OpenXmlElement)`, which makes a literal `Append(null)` ambiguous, so it no longer compiles. Suggested: accept that.
 - [ ] **Offer fixes to upstream.** Upstream still has the bugs that `docs/Differences.md` lists as fixed here. Should they be reported, or sent as pull requests? Suggested: start with the lost text of comments (`780e4400`) and the lost edits to list values, because both lose data without an error. `docs/Differences.md` links the commit of each. A search on 2026-12-25 found no issue or pull request for those two, or for the crash in `HexBinaryValue.Create`. The other fixes weren't searched for.
 
 ## 2. Bug fixes
 
-- [ ] **Test large binary values.** `HexBinaryValue.Create` crashes upstream for arrays of about 260 KB, and was fixed here in `bbbcf72e`, but no test uses a large array. Add one with 400,000 bytes to `src/OfficeOpenXml.Tests/SimpleTypes/HexBinaryValueTests.cs`. If the bug comes back, the test run ends with a stack overflow instead of a failed test.
+Nothing is left here. [docs/Differences.md](docs/Differences.md) lists the fixes with their commits, and section 5 has what they left open.
 
 ## 3. Schema fixes
 

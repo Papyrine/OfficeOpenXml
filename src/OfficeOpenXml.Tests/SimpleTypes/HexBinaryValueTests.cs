@@ -120,4 +120,37 @@ public class HexBinaryValueTests : OpenXmlComparableSimpleReferenceTests<string>
         await Assert.That(HexBinaryValue.Create(0xFF, 0x01).Value).IsEqualTo("FF01");
         await Assert.That(HexBinaryValue.Create((byte[]) null).Value).IsEqualTo(string.Empty);
     }
+
+    // Upstream builds the text on the stack, which overflows for arrays of about 260 KB. If that comes back,
+    // this doesn't fail like other tests: the stack overflow ends the whole test run.
+    [Test]
+    public async Task CreateFromManyBytes()
+    {
+        var bytes = new byte[400_000];
+
+        for (var i = 0; i < bytes.Length; i++)
+        {
+            bytes[i] = (byte) i;
+        }
+
+        var value = HexBinaryValue.Create(bytes);
+        var text = value.Value!;
+
+        // Only the ends are compared, so that a failure doesn't print 800,000 characters
+        await Assert.That(text.Length).IsEqualTo(800_000);
+        await Assert.That(text.Substring(0, 8)).IsEqualTo("00010203");
+        await Assert.That(text.Substring(text.Length - 8)).IsEqualTo("7C7D7E7F");
+        await Assert.That(value.IsValid).IsTrue();
+        await Assert.That(value.TryGetBytes(out var result)).IsTrue();
+        await Assert.That(result.SequenceEqual(bytes)).IsTrue();
+
+#if NET
+        var fromSpan = HexBinaryValue.Create(new ReadOnlySpan<byte>(bytes));
+        await Assert.That(string.Equals(fromSpan.Value, text, StringComparison.Ordinal)).IsTrue();
+
+        var buffer = new byte[bytes.Length];
+        await Assert.That(fromSpan.TryWriteBytes(buffer)).IsTrue();
+        await Assert.That(buffer.SequenceEqual(bytes)).IsTrue();
+#endif
+    }
 }
