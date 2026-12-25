@@ -15,7 +15,15 @@
     <RunAnalyzersDuringBuild Condition=" '$(Configuration)' != 'Release' ">false</RunAnalyzersDuringBuild>
   </PropertyGroup>
 
-  <PropertyGroup>
+  <!--
+    The generated code is compiled from the committed files in src/generated, because it rarely changes and the generator is slow.
+    A build with -p:Regenerate=true runs the generator, compiles its output, and replaces those files.
+  -->
+  <ItemGroup Condition=" '$(Regenerate)' != 'true' ">
+    <Compile Include="..\generated\*.g.cs" LinkBase="generated" Visible="false" />
+  </ItemGroup>
+
+  <PropertyGroup Condition=" '$(Regenerate)' == 'true' ">
     <!-- For UpdateGeneratedFolder. The files are the same for every framework -->
     <EmitCompilerGeneratedFiles Condition="'$(TargetFramework)' == '$(LatestTargetFramework)'">true</EmitCompilerGeneratedFiles>
     <IncludeSourceGenerator>true</IncludeSourceGenerator>

@@ -124,13 +124,14 @@ jobs:
 
       - name: Build
         # Release packs as a side effect (GeneratePackageOnBuild), populating ./nugets.
-        run: dotnet build src --configuration ${{ matrix.configuration }} ${{ env.VERSION_ARGUMENT }}
+        # The other jobs compile the committed generated files. This one runs the generator, to compare its output with them.
+        run: dotnet build src --configuration ${{ matrix.configuration }} ${{ matrix.validate_generated && '-p:Regenerate=true' || '' }} ${{ env.VERSION_ARGUMENT }}
 
       - name: Validate generated files
         if: matrix.validate_generated
         run: |
           if [ "$(git diff --ignore-space-at-eol src/generated/ | wc -l)" -gt "0" ]; then
-            echo "::error::The files in src/generated/ are out of date. Build src/OfficeOpenXml and commit the changes."
+            echo "::error::The files in src/generated/ are out of date. Build src/OfficeOpenXml with -p:Regenerate=true and commit the changes."
             git diff --ignore-space-at-eol src/generated/
             exit 1
           fi
