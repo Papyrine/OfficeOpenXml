@@ -134,7 +134,6 @@ public partial class PosterFrame : OpenXmlLeafElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2018/animation/model3d", "posterFrame");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2018/animation/model3d", "CT_PosterFrame");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     /// <summary>
     /// <para>animId, this property is only available in Office 2019 and later.</para>

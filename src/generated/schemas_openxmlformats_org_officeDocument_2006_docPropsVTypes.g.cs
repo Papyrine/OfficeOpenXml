@@ -1202,7 +1202,6 @@ public partial class VTEmpty : OpenXmlLeafElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes", "empty");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes", "CT_Empty");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -1224,7 +1223,6 @@ public partial class VTNull : OpenXmlLeafElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes", "null");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes", "CT_Null");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {

@@ -194,7 +194,6 @@ public partial class DesignerTag : OpenXmlLeafElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/powerpoint/2020/02/main", "designTag");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/powerpoint/2020/02/main", "CT_DesignerTag");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     /// <summary>
     /// <para>name, this property is only available in Office 2021 and later.</para>

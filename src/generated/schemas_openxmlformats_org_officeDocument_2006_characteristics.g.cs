@@ -87,7 +87,6 @@ public partial class Characteristic : OpenXmlLeafElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/characteristics", "characteristic");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/characteristics", "CT_Characteristic");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     /// <summary>
     /// <para>Name of Characteristic</para>

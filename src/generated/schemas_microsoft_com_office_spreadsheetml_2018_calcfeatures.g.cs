@@ -88,7 +88,6 @@ public partial class CalcFeature : OpenXmlLeafElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2018/calcfeatures", "feature");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2018/calcfeatures", "CT_CalcFeature");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     /// <summary>
     /// <para>name, this property is only available in Office 2019 and later.</para>

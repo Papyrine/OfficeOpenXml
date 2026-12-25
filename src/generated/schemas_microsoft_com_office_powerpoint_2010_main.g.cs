@@ -501,7 +501,6 @@ public partial class VortexTransition : SideDirectionTransitionType
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/powerpoint/2010/main", "vortex");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/presentationml/2006/main", "CT_SideDirectionTransition");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -524,7 +523,6 @@ public partial class PanTransition : SideDirectionTransitionType
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/powerpoint/2010/main", "pan");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/presentationml/2006/main", "CT_SideDirectionTransition");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -547,7 +545,6 @@ public abstract partial class SideDirectionTransitionType : OpenXmlLeafElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new(string.Empty, string.Empty);
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/presentationml/2006/main", "CT_SideDirectionTransition");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     /// <summary>
     /// <para>Direction</para>
@@ -580,7 +577,6 @@ public partial class SwitchTransition : LeftRightDirectionTransitionType
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/powerpoint/2010/main", "switch");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/powerpoint/2010/main", "CT_LeftRightDirectionTransition");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -603,7 +599,6 @@ public partial class FlipTransition : LeftRightDirectionTransitionType
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/powerpoint/2010/main", "flip");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/powerpoint/2010/main", "CT_LeftRightDirectionTransition");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -626,7 +621,6 @@ public partial class FerrisTransition : LeftRightDirectionTransitionType
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/powerpoint/2010/main", "ferris");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/powerpoint/2010/main", "CT_LeftRightDirectionTransition");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -649,7 +643,6 @@ public partial class GalleryTransition : LeftRightDirectionTransitionType
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/powerpoint/2010/main", "gallery");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/powerpoint/2010/main", "CT_LeftRightDirectionTransition");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -672,7 +665,6 @@ public partial class ConveyorTransition : LeftRightDirectionTransitionType
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/powerpoint/2010/main", "conveyor");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/powerpoint/2010/main", "CT_LeftRightDirectionTransition");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -695,7 +687,6 @@ public abstract partial class LeftRightDirectionTransitionType : OpenXmlLeafElem
     internal static readonly new OpenXmlQualifiedName ElementQName = new(string.Empty, string.Empty);
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/powerpoint/2010/main", "CT_LeftRightDirectionTransition");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     /// <summary>
     /// <para>dir, this property is only available in Office 2010 and later.</para>
@@ -728,7 +719,6 @@ public partial class RippleTransition : OpenXmlLeafElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/powerpoint/2010/main", "ripple");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/powerpoint/2010/main", "CT_RippleTransition");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     /// <summary>
     /// <para>dir, this property is only available in Office 2010 and later.</para>
@@ -770,7 +760,6 @@ public partial class HoneycombTransition : EmptyType
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/powerpoint/2010/main", "honeycomb");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/presentationml/2006/main", "CT_Empty");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -793,7 +782,6 @@ public partial class FlashTransition : EmptyType
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/powerpoint/2010/main", "flash");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/presentationml/2006/main", "CT_Empty");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -816,7 +804,6 @@ public abstract partial class EmptyType : OpenXmlLeafElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new(string.Empty, string.Empty);
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/presentationml/2006/main", "CT_Empty");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -834,7 +821,6 @@ public partial class PrismTransition : OpenXmlLeafElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/powerpoint/2010/main", "prism");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/powerpoint/2010/main", "CT_PrismTransition");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     /// <summary>
     /// <para>dir, this property is only available in Office 2010 and later.</para>
@@ -894,7 +880,6 @@ public partial class DoorsTransition : OrientationTransitionType
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/powerpoint/2010/main", "doors");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/presentationml/2006/main", "CT_OrientationTransition");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -917,7 +902,6 @@ public partial class WindowTransition : OrientationTransitionType
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/powerpoint/2010/main", "window");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/presentationml/2006/main", "CT_OrientationTransition");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -940,7 +924,6 @@ public abstract partial class OrientationTransitionType : OpenXmlLeafElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new(string.Empty, string.Empty);
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/presentationml/2006/main", "CT_OrientationTransition");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     /// <summary>
     /// <para>Transition Direction</para>
@@ -973,7 +956,6 @@ public partial class GlitterTransition : OpenXmlLeafElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/powerpoint/2010/main", "glitter");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/powerpoint/2010/main", "CT_GlitterTransition");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     /// <summary>
     /// <para>dir, this property is only available in Office 2010 and later.</para>
@@ -1025,7 +1007,6 @@ public partial class WarpTransition : OpenXmlLeafElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/powerpoint/2010/main", "warp");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/presentationml/2006/main", "CT_InOutTransition");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     /// <summary>
     /// <para>Direction</para>
@@ -1063,7 +1044,6 @@ public partial class FlythroughTransition : OpenXmlLeafElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/powerpoint/2010/main", "flythrough");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/powerpoint/2010/main", "CT_FlyThroughTransition");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     /// <summary>
     /// <para>dir, this property is only available in Office 2010 and later.</para>
@@ -1112,7 +1092,6 @@ public partial class ShredTransition : OpenXmlLeafElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/powerpoint/2010/main", "shred");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/powerpoint/2010/main", "CT_ShredTransition");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     /// <summary>
     /// <para>pattern, this property is only available in Office 2010 and later.</para>
@@ -1164,7 +1143,6 @@ public partial class RevealTransition : OpenXmlLeafElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/powerpoint/2010/main", "reveal");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/powerpoint/2010/main", "CT_RevealTransition");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     /// <summary>
     /// <para>thruBlk, this property is only available in Office 2010 and later.</para>
@@ -1213,7 +1191,6 @@ public partial class WheelReverseTransition : OpenXmlLeafElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/powerpoint/2010/main", "wheelReverse");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/presentationml/2006/main", "CT_WheelTransition");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     /// <summary>
     /// <para>Spokes</para>
@@ -1248,7 +1225,6 @@ public partial class BookmarkTarget : OpenXmlLeafElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/powerpoint/2010/main", "bmkTgt");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/powerpoint/2010/main", "CT_MediaBookmarkTarget");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     /// <summary>
     /// <para>spid, this property is only available in Office 2010 and later.</para>
@@ -1428,7 +1404,6 @@ public partial class BrowseMode : OpenXmlLeafElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/powerpoint/2010/main", "browseMode");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/powerpoint/2010/main", "CT_BrowseMode");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     /// <summary>
     /// <para>showStatus, this property is only available in Office 2010 and later.</para>
@@ -1626,7 +1601,6 @@ public partial class DefaultImageDpi : OpenXmlLeafElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/powerpoint/2010/main", "defaultImageDpi");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/powerpoint/2010/main", "CT_DefaultImageDpi");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     /// <summary>
     /// <para>val, this property is only available in Office 2010 and later.</para>
@@ -1664,7 +1638,6 @@ public partial class DiscardImageEditData : OpenXmlLeafElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/powerpoint/2010/main", "discardImageEditData");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/powerpoint/2010/main", "CT_DiscardImageEditData");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     /// <summary>
     /// <para>val, this property is only available in Office 2010 and later.</para>
@@ -1702,7 +1675,6 @@ public partial class ShowMediaControls : OpenXmlLeafElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/powerpoint/2010/main", "showMediaCtrls");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/powerpoint/2010/main", "CT_ShowMediaControls");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     /// <summary>
     /// <para>val, this property is only available in Office 2010 and later.</para>
@@ -1804,7 +1776,6 @@ public partial class CreationId : RandomIdType
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/powerpoint/2010/main", "creationId");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/powerpoint/2010/main", "CT_RandomId");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -1827,7 +1798,6 @@ public partial class ModificationId : RandomIdType
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/powerpoint/2010/main", "modId");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/powerpoint/2010/main", "CT_RandomId");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -1850,7 +1820,6 @@ public abstract partial class RandomIdType : OpenXmlLeafElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new(string.Empty, string.Empty);
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/powerpoint/2010/main", "CT_RandomId");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     /// <summary>
     /// <para>val, this property is only available in Office 2010 and later.</para>
@@ -2462,7 +2431,6 @@ public partial class MediaBookmark : OpenXmlLeafElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/powerpoint/2010/main", "bmk");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/powerpoint/2010/main", "CT_MediaBookmark");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     /// <summary>
     /// <para>name, this property is only available in Office 2010 and later.</para>
@@ -2510,7 +2478,6 @@ public partial class MediaTrim : OpenXmlLeafElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/powerpoint/2010/main", "trim");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/powerpoint/2010/main", "CT_MediaTrim");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     /// <summary>
     /// <para>st, this property is only available in Office 2010 and later.</para>
@@ -2556,7 +2523,6 @@ public partial class MediaFade : OpenXmlLeafElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/powerpoint/2010/main", "fade");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/powerpoint/2010/main", "CT_MediaFade");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     /// <summary>
     /// <para>in, this property is only available in Office 2010 and later.</para>
@@ -2853,7 +2819,6 @@ public partial class SectionSlideIdListEntry : OpenXmlLeafElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/powerpoint/2010/main", "sldId");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/powerpoint/2010/main", "CT_SectionSlideIdListEntry");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     /// <summary>
     /// <para>id, this property is only available in Office 2010 and later.</para>
@@ -3075,7 +3040,6 @@ public partial class TracePoint : OpenXmlLeafElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/powerpoint/2010/main", "tracePt");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/powerpoint/2010/main", "CT_LaserTracePoint");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     /// <summary>
     /// <para>t, this property is only available in Office 2010 and later.</para>
@@ -3207,7 +3171,6 @@ public partial class TriggerEventRecord : OpenXmlLeafElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/powerpoint/2010/main", "triggerEvt");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/powerpoint/2010/main", "CT_TriggerEventRecord");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     /// <summary>
     /// <para>type, this property is only available in Office 2010 and later.</para>
@@ -3274,7 +3237,6 @@ public partial class PlayEventRecord : MediaPlaybackEventRecordType
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/powerpoint/2010/main", "playEvt");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/powerpoint/2010/main", "CT_MediaPlaybackEventRecord");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -3297,7 +3259,6 @@ public partial class StopEventRecord : MediaPlaybackEventRecordType
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/powerpoint/2010/main", "stopEvt");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/powerpoint/2010/main", "CT_MediaPlaybackEventRecord");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -3320,7 +3281,6 @@ public partial class PauseEventRecord : MediaPlaybackEventRecordType
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/powerpoint/2010/main", "pauseEvt");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/powerpoint/2010/main", "CT_MediaPlaybackEventRecord");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -3343,7 +3303,6 @@ public partial class ResumeEventRecord : MediaPlaybackEventRecordType
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/powerpoint/2010/main", "resumeEvt");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/powerpoint/2010/main", "CT_MediaPlaybackEventRecord");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -3366,7 +3325,6 @@ public abstract partial class MediaPlaybackEventRecordType : OpenXmlLeafElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new(string.Empty, string.Empty);
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/powerpoint/2010/main", "CT_MediaPlaybackEventRecord");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     /// <summary>
     /// <para>time, this property is only available in Office 2010 and later.</para>
@@ -3413,7 +3371,6 @@ public partial class SeekEventRecord : OpenXmlLeafElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/powerpoint/2010/main", "seekEvt");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/powerpoint/2010/main", "CT_MediaSeekEventRecord");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     /// <summary>
     /// <para>time, this property is only available in Office 2010 and later.</para>
@@ -3479,7 +3436,6 @@ public partial class NullEventRecord : OpenXmlLeafElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/powerpoint/2010/main", "nullEvt");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/powerpoint/2010/main", "CT_NullEventRecord");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     /// <summary>
     /// <para>time, this property is only available in Office 2010 and later.</para>

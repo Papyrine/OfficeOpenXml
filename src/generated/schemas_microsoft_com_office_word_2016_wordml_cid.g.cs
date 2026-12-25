@@ -119,7 +119,6 @@ public partial class CommentId : OpenXmlLeafElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2016/wordml/cid", "commentId");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/word/2016/wordml/cid", "CT_CommentId");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     /// <summary>
     /// <para>paraId, this property is only available in Office 2019 and later.</para>

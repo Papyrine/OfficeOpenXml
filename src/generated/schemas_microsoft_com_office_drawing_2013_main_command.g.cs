@@ -25,7 +25,6 @@ public partial class ShapeMoniker : OpenXmlLeafElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "spMk");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_ShapeMoniker");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     /// <summary>
     /// <para>id, this property is only available in Office 2016 and later.</para>
@@ -77,7 +76,6 @@ public partial class GroupShapeMoniker : OpenXmlLeafElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "grpSpMk");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_GroupShapeMoniker");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     /// <summary>
     /// <para>id, this property is only available in Office 2016 and later.</para>
@@ -129,7 +127,6 @@ public partial class GraphicFrameMoniker : OpenXmlLeafElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "graphicFrameMk");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_GraphicFrameMoniker");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     /// <summary>
     /// <para>id, this property is only available in Office 2016 and later.</para>
@@ -181,7 +178,6 @@ public partial class ConnectorMoniker : OpenXmlLeafElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "cxnSpMk");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_ConnectorMoniker");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     /// <summary>
     /// <para>id, this property is only available in Office 2016 and later.</para>
@@ -233,7 +229,6 @@ public partial class PictureMoniker : OpenXmlLeafElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "picMk");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_PictureMoniker");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     /// <summary>
     /// <para>id, this property is only available in Office 2016 and later.</para>
@@ -285,7 +280,6 @@ public partial class InkMoniker : OpenXmlLeafElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "inkMk");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_InkMoniker");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     /// <summary>
     /// <para>id, this property is only available in Office 2016 and later.</para>
@@ -578,7 +572,6 @@ public partial class DrawingElementPackage : OpenXmlLeafElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "dePkg");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_DrawingElementPackage");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -1040,7 +1033,6 @@ public partial class ResourceUrl : OpenXmlLeafElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "imgUrl");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_ResourceUrl");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     /// <summary>
     /// <para>src, this property is only available in Office 2016 and later.</para>
@@ -1092,7 +1084,6 @@ public partial class TextBodyPackage : OpenXmlLeafElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "txBodyPkg");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_TextBodyPackage");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -1259,7 +1250,6 @@ public partial class ImgLink : OpenXmlLeafElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "imgLink");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_ImgLink");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     /// <summary>
     /// <para>tgt, this property is only available in Office 2016 and later.</para>
@@ -2324,7 +2314,6 @@ public partial class ModifyNonVisualDrawingProps : OpenXmlLeafElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "cNvPr");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_ModifyNonVisualDrawingProps");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     /// <summary>
     /// <para>name, this property is only available in Office 2016 and later.</para>
@@ -2414,7 +2403,6 @@ public partial class ModifyTransformProps : OpenXmlLeafElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "xfrm");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_ModifyTransformProps");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     /// <summary>
     /// <para>x, this property is only available in Office 2016 and later.</para>
@@ -2527,7 +2515,6 @@ public partial class Point2DType : OpenXmlLeafElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "off");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_Point2D");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     /// <summary>
     /// <para>X-Axis Coordinate</para>
@@ -3237,7 +3224,6 @@ public partial class ModifyNonVisualDrawingShapeProps : OpenXmlLeafElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "cNvSpPr");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_ModifyNonVisualDrawingShapeProps");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     /// <summary>
     /// <para>noGrp, this property is only available in Office 2016 and later.</para>
@@ -3602,7 +3588,6 @@ public partial class XfrmEmpty : OpenXmlEmptyElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "xfrm");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_Empty");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -3625,7 +3610,6 @@ public partial class GeomEmpty : OpenXmlEmptyElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "geom");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_Empty");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -3648,7 +3632,6 @@ public partial class FillEmpty : OpenXmlEmptyElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "fill");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_Empty");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -3671,7 +3654,6 @@ public partial class LnEmpty : OpenXmlEmptyElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "ln");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_Empty");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -3694,7 +3676,6 @@ public partial class EffectEmpty : OpenXmlEmptyElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "effect");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_Empty");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -3717,7 +3698,6 @@ public partial class Scene3dEmpty : OpenXmlEmptyElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "scene3d");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_Empty");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -3740,7 +3720,6 @@ public partial class Sp3dEmpty : OpenXmlEmptyElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "sp3d");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_Empty");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -3763,7 +3742,6 @@ public partial class ExtLstEmpty : OpenXmlEmptyElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "extLst");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_Empty");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -3786,7 +3764,6 @@ public partial class BwModeEmpty : OpenXmlEmptyElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "bwMode");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_Empty");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -3809,7 +3786,6 @@ public partial class SrcRectEmpty : OpenXmlEmptyElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "srcRect");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_Empty");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -3832,7 +3808,6 @@ public partial class FillModeEmpty : OpenXmlEmptyElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "fillMode");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_Empty");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -3855,7 +3830,6 @@ public partial class DpiEmpty : OpenXmlEmptyElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "dpi");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_Empty");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -3878,7 +3852,6 @@ public partial class RotWithShapeEmpty : OpenXmlEmptyElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "rotWithShape");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_Empty");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -3901,7 +3874,6 @@ public partial class StCxnEmpty : OpenXmlEmptyElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "stCxn");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_Empty");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -3924,7 +3896,6 @@ public partial class EndCxnEmpty : OpenXmlEmptyElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "endCxn");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_Empty");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -3947,7 +3918,6 @@ public partial class NoGrpEmpty : OpenXmlEmptyElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "noGrp");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_Empty");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -3970,7 +3940,6 @@ public partial class NoSelectEmpty : OpenXmlEmptyElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "noSelect");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_Empty");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -3993,7 +3962,6 @@ public partial class NoRotEmpty : OpenXmlEmptyElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "noRot");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_Empty");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -4016,7 +3984,6 @@ public partial class NoChangeAspectEmpty : OpenXmlEmptyElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "noChangeAspect");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_Empty");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -4039,7 +4006,6 @@ public partial class NoMoveEmpty : OpenXmlEmptyElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "noMove");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_Empty");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -4062,7 +4028,6 @@ public partial class NoResizeEmpty : OpenXmlEmptyElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "noResize");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_Empty");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -4085,7 +4050,6 @@ public partial class NoEditPointsEmpty : OpenXmlEmptyElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "noEditPoints");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_Empty");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -4108,7 +4072,6 @@ public partial class NoAdjustHandlesEmpty : OpenXmlEmptyElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "noAdjustHandles");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_Empty");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -4131,7 +4094,6 @@ public partial class NoChangeArrowheadsEmpty : OpenXmlEmptyElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "noChangeArrowheads");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_Empty");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -4154,7 +4116,6 @@ public partial class NoChangeShapeTypeEmpty : OpenXmlEmptyElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "noChangeShapeType");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_Empty");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -4177,7 +4138,6 @@ public partial class LfPrEmpty : OpenXmlEmptyElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "lfPr");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_Empty");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -4200,7 +4160,6 @@ public partial class HlinkClickEmpty : OpenXmlEmptyElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "hlinkClick");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_Empty");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -4223,7 +4182,6 @@ public partial class HlinkHoverEmpty : OpenXmlEmptyElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "hlinkHover");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_Empty");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -4246,7 +4204,6 @@ public abstract partial class OpenXmlEmptyElement : OpenXmlLeafElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new(string.Empty, string.Empty);
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_Empty");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -5382,7 +5339,6 @@ public partial class FillRectRelativeRectProps : OpenXmlRelativeRectPropsElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "fillRect");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_RelativeRectProps");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -5405,7 +5361,6 @@ public partial class SrcRectRelativeRectProps : OpenXmlRelativeRectPropsElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "srcRect");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_RelativeRectProps");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -5428,7 +5383,6 @@ public abstract partial class OpenXmlRelativeRectPropsElement : OpenXmlLeafEleme
     internal static readonly new OpenXmlQualifiedName ElementQName = new(string.Empty, string.Empty);
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_RelativeRectProps");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     /// <summary>
     /// <para>l, this property is only available in Office 2016 and later.</para>
@@ -5616,7 +5570,6 @@ public partial class ModifyNonVisualGroupDrawingShapeProps : OpenXmlLeafElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "cNvGrpSpPr");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_ModifyNonVisualGroupDrawingShapeProps");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     /// <summary>
     /// <para>noGrp, this property is only available in Office 2016 and later.</para>
@@ -6272,7 +6225,6 @@ public partial class ModifyNonVisualGraphicFrameProps : OpenXmlLeafElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "cNvGraphicFramePr");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_ModifyNonVisualGraphicFrameProps");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     /// <summary>
     /// <para>noGrp, this property is only available in Office 2016 and later.</para>
@@ -6362,7 +6314,6 @@ public partial class StCxnConnection : ConnectionType
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "stCxn");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_Connection");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -6385,7 +6336,6 @@ public partial class EndCxnConnection : ConnectionType
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "endCxn");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_Connection");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -6408,7 +6358,6 @@ public abstract partial class ConnectionType : OpenXmlLeafElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new(string.Empty, string.Empty);
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_Connection");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     /// <summary>
     /// <para>Identifier</para>
@@ -6912,7 +6861,6 @@ public partial class CompressPictureProps : OpenXmlLeafElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "compressPicPr");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_CompressPictureProps");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     /// <summary>
     /// <para>removeCrop, this property is only available in Office 2016 and later.</para>
@@ -6972,7 +6920,6 @@ public partial class ModifyNonVisualPictureProps : OpenXmlLeafElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "cNvPicPr");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_ModifyNonVisualPictureProps");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     /// <summary>
     /// <para>noGrp, this property is only available in Office 2016 and later.</para>
@@ -7205,7 +7152,6 @@ public partial class BoundRect : OpenXmlLeafElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "bounds");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_BoundRect");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     /// <summary>
     /// <para>l</para>
@@ -7518,7 +7464,6 @@ public partial class ModifyNonVisualInkProps : OpenXmlLeafElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "cNvInkPr");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_ModifyNonVisualInkProps");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     /// <summary>
     /// <para>noGrp, this property is only available in Office 2016 and later.</para>
@@ -8121,7 +8066,6 @@ public partial class TextCharRangeContext : OpenXmlLeafElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "context");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2013/main/command", "CT_TextCharRangeContext");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     /// <summary>
     /// <para>len, this property is only available in Office 2016 and later.</para>

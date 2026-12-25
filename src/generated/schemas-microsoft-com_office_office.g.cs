@@ -507,7 +507,6 @@ public partial class SignatureLine : OpenXmlLeafElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("urn:schemas-microsoft-com:office:office", "signatureline");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("urn:schemas-microsoft-com:office:office", "CT_SignatureLine");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     /// <summary>
     /// <para>VML Extension Handling Behavior</para>
@@ -692,7 +691,6 @@ public partial class Ink : OpenXmlLeafElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("urn:schemas-microsoft-com:office:office", "ink");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("urn:schemas-microsoft-com:office:office", "CT_Ink");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     /// <summary>
     /// <para>Ink Data</para>
@@ -927,7 +925,6 @@ public partial class Skew : OpenXmlLeafElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("urn:schemas-microsoft-com:office:office", "skew");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("urn:schemas-microsoft-com:office:office", "CT_Skew");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     /// <summary>
     /// <para>VML Extension Handling Behavior</para>
@@ -1019,7 +1016,6 @@ public partial class Extrusion : OpenXmlLeafElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("urn:schemas-microsoft-com:office:office", "extrusion");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("urn:schemas-microsoft-com:office:office", "CT_Extrusion");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     /// <summary>
     /// <para>VML Extension Handling Behavior</para>
@@ -1390,7 +1386,6 @@ public partial class Callout : OpenXmlLeafElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("urn:schemas-microsoft-com:office:office", "callout");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("urn:schemas-microsoft-com:office:office", "CT_Callout");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     /// <summary>
     /// <para>VML Extension Handling Behavior</para>
@@ -1571,7 +1566,6 @@ public partial class Lock : OpenXmlLeafElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("urn:schemas-microsoft-com:office:office", "lock");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("urn:schemas-microsoft-com:office:office", "CT_Lock");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     /// <summary>
     /// <para>VML Extension Handling Behavior</para>
@@ -1920,7 +1914,6 @@ public partial class Complex : OpenXmlLeafElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("urn:schemas-microsoft-com:office:office", "complex");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("urn:schemas-microsoft-com:office:office", "CT_Complex");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     /// <summary>
     /// <para>VML Extension Handling Behavior</para>
@@ -1957,7 +1950,6 @@ public partial class LeftStroke : StrokeChildType
     internal static readonly new OpenXmlQualifiedName ElementQName = new("urn:schemas-microsoft-com:office:office", "left");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("urn:schemas-microsoft-com:office:office", "CT_StrokeChild");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -1979,7 +1971,6 @@ public partial class TopStroke : StrokeChildType
     internal static readonly new OpenXmlQualifiedName ElementQName = new("urn:schemas-microsoft-com:office:office", "top");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("urn:schemas-microsoft-com:office:office", "CT_StrokeChild");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -2001,7 +1992,6 @@ public partial class RightStroke : StrokeChildType
     internal static readonly new OpenXmlQualifiedName ElementQName = new("urn:schemas-microsoft-com:office:office", "right");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("urn:schemas-microsoft-com:office:office", "CT_StrokeChild");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -2023,7 +2013,6 @@ public partial class BottomStroke : StrokeChildType
     internal static readonly new OpenXmlQualifiedName ElementQName = new("urn:schemas-microsoft-com:office:office", "bottom");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("urn:schemas-microsoft-com:office:office", "CT_StrokeChild");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -2047,7 +2036,6 @@ public partial class ColumnStroke : StrokeChildType
     internal static readonly new OpenXmlQualifiedName ElementQName = new("urn:schemas-microsoft-com:office:office", "column");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("urn:schemas-microsoft-com:office:office", "CT_StrokeChild");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -2070,7 +2058,6 @@ public abstract partial class StrokeChildType : OpenXmlLeafElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new(string.Empty, string.Empty);
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("urn:schemas-microsoft-com:office:office", "CT_StrokeChild");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     /// <summary>
     /// <para>VML Extension Handling Behavior</para>
@@ -2401,7 +2388,6 @@ public partial class ClipPath : OpenXmlLeafElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("urn:schemas-microsoft-com:office:office", "clippath");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("urn:schemas-microsoft-com:office:office", "CT_ClipPath");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     /// <summary>
     /// <para>Path Definition</para>
@@ -2441,7 +2427,6 @@ public partial class FillExtendedProperties : OpenXmlLeafElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("urn:schemas-microsoft-com:office:office", "fill");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("urn:schemas-microsoft-com:office:office", "CT_Fill");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     /// <summary>
     /// <para>VML Extension Handling Behavior</para>
@@ -2489,7 +2474,6 @@ public partial class ShapeIdMap : OpenXmlLeafElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("urn:schemas-microsoft-com:office:office", "idmap");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("urn:schemas-microsoft-com:office:office", "CT_IdMap");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     /// <summary>
     /// <para>VML Extension Handling Behavior</para>
@@ -2693,7 +2677,6 @@ public partial class Entry : OpenXmlLeafElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("urn:schemas-microsoft-com:office:office", "entry");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("urn:schemas-microsoft-com:office:office", "CT_Entry");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     /// <summary>
     /// <para>New Group ID</para>
@@ -2930,7 +2913,6 @@ public partial class Relation : OpenXmlLeafElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("urn:schemas-microsoft-com:office:office", "rel");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("urn:schemas-microsoft-com:office:office", "CT_Relation");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     /// <summary>
     /// <para>VML Extension Handling Behavior</para>
@@ -3134,7 +3116,6 @@ public partial class Proxy : OpenXmlLeafElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("urn:schemas-microsoft-com:office:office", "proxy");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("urn:schemas-microsoft-com:office:office", "CT_Proxy");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     /// <summary>
     /// <para>Start Point Connection Flag</para>
@@ -3208,7 +3189,6 @@ public partial class ColorMostRecentlyUsed : OpenXmlLeafElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("urn:schemas-microsoft-com:office:office", "colormru");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("urn:schemas-microsoft-com:office:office", "CT_ColorMru");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     /// <summary>
     /// <para>VML Extension Handling Behavior</para>
@@ -3256,7 +3236,6 @@ public partial class ColorMenu : OpenXmlLeafElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("urn:schemas-microsoft-com:office:office", "colormenu");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("urn:schemas-microsoft-com:office:office", "CT_ColorMenu");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     /// <summary>
     /// <para>VML Extension Handling Behavior</para>

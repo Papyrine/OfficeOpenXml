@@ -195,7 +195,6 @@ public partial class CalculatedTimeColumn : OpenXmlLeafElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2014/11/main", "calculatedTimeColumn");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2014/11/main", "CT_CalculatedTimeColumn");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     /// <summary>
     /// <para>columnName, this property is only available in Office 2016 and later.</para>

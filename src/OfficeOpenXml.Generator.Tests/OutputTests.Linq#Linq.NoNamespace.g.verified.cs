@@ -15,9 +15,6 @@ namespace OfficeOpenXml.Linq;
 public static partial class NoNamespace
 {
 
-    /// <summary>
-    /// Represents the align XML attribute.
-    /// </summary>
     /// <remarks>
     /// <para>As an XML attribute, it:</para>
     /// <list type="bullet">

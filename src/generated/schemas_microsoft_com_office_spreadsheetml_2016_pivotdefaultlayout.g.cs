@@ -24,7 +24,6 @@ public partial class PivotTableDefinition16 : OpenXmlLeafElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2016/pivotdefaultlayout", "pivotTableDefinition16");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2016/pivotdefaultlayout", "CT_PivotTableDefinition16");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     /// <summary>
     /// <para>EnabledSubtotalsDefault, this property is only available in Office 2019 and later.</para>

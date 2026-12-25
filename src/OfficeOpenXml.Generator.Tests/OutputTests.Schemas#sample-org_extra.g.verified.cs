@@ -26,13 +26,6 @@ public partial class Effect : ShapeType
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("urn:sample-org:extra", "CT_Effect");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
 
-    /// <summary>
-    /// Initializes a new instance of the Effect class.
-    /// </summary>
-    public Effect()
-    {
-    }
-
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);

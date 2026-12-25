@@ -19,9 +19,6 @@ public static partial class S14
     /// </summary>
     public static readonly XNamespace s14 = "urn:sample-org:extra";
 
-    /// <summary>
-    /// Represents the s14:effect XML element.
-    /// </summary>
     /// <remarks>
     /// <para>As an XML element:</para>
     /// <list type="bullet">

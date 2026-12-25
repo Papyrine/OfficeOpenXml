@@ -19,9 +19,6 @@ public static partial class S
     /// </summary>
     public static readonly XNamespace s = "http://sample.org/main";
 
-    /// <summary>
-    /// Represents the s:document XML element.
-    /// </summary>
     /// <remarks>
     /// <para>As an XML element:</para>
     /// <list type="bullet">
@@ -32,9 +29,6 @@ public static partial class S
     /// </remarks>
     public static readonly XName document = s + "document";
 
-    /// <summary>
-    /// Represents the s:settings XML element.
-    /// </summary>
     /// <remarks>
     /// <para>As an XML element:</para>
     /// <list type="bullet">
@@ -43,9 +37,6 @@ public static partial class S
     /// </remarks>
     public static readonly XName settings = s + "settings";
 
-    /// <summary>
-    /// Represents the s:slide XML element.
-    /// </summary>
     /// <remarks>
     /// <para>As an XML element:</para>
     /// <list type="bullet">
@@ -54,9 +45,6 @@ public static partial class S
     /// </remarks>
     public static readonly XName slide = s + "slide";
 
-    /// <summary>
-    /// Represents the s:text XML element.
-    /// </summary>
     /// <remarks>
     /// <para>As an XML element:</para>
     /// <list type="bullet">
@@ -66,9 +54,6 @@ public static partial class S
     /// </remarks>
     public static readonly XName text = s + "text";
 
-    /// <summary>
-    /// Represents the s:version XML attribute.
-    /// </summary>
     /// <remarks>
     /// <para>As an XML attribute, it:</para>
     /// <list type="bullet">

@@ -26,7 +26,6 @@ public partial class PivotCacheDynamicArray : OpenXmlLeafElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2024/pivotDynamicArrays", "pivotCacheDynamicArray");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2024/pivotDynamicArrays", "CT_PivotCacheDynamicArray");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     /// <summary>
     /// <para>ref, this property is only available in Microsoft365 and later.</para>

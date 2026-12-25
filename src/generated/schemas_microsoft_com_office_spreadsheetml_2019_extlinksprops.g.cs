@@ -24,7 +24,6 @@ public partial class ExternalLinksPr : OpenXmlLeafElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2019/extlinksprops", "externalLinksPr");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2019/extlinksprops", "CT_ExternalLinksPr");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     /// <summary>
     /// <para>autoRefresh, this property is only available in Office 2021 and later.</para>

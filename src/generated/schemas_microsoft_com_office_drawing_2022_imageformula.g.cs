@@ -24,7 +24,6 @@ public partial class ImageFormula : OpenXmlLeafElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2022/imageformula", "imageFormula");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2022/imageformula", "CT_ImageFormula");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     /// <summary>
     /// <para>formula, this property is only available in Microsoft365 and later.</para>

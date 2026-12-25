@@ -121,7 +121,6 @@ public partial class Bind : OpenXmlLeafElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://www.w3.org/2003/InkML", "bind");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://www.w3.org/2003/InkML", "CT_Bind");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     /// <summary>
     /// <para>source</para>
@@ -707,7 +706,6 @@ public partial class ChannelProperty : OpenXmlLeafElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://www.w3.org/2003/InkML", "channelProperty");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://www.w3.org/2003/InkML", "CT_ChannelProperty");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     /// <summary>
     /// <para>channel</para>
@@ -891,7 +889,6 @@ public partial class SampleRate : OpenXmlLeafElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://www.w3.org/2003/InkML", "sampleRate");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://www.w3.org/2003/InkML", "CT_SampleRate");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     /// <summary>
     /// <para>uniform</para>
@@ -939,7 +936,6 @@ public partial class Latency : OpenXmlLeafElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://www.w3.org/2003/InkML", "latency");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://www.w3.org/2003/InkML", "CT_Latency");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     /// <summary>
     /// <para>value</para>
@@ -976,7 +972,6 @@ public partial class ActiveArea : OpenXmlLeafElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://www.w3.org/2003/InkML", "activeArea");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://www.w3.org/2003/InkML", "CT_ActiveArea");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     /// <summary>
     /// <para>size</para>
@@ -1060,7 +1055,6 @@ public partial class SourceProperty : OpenXmlLeafElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://www.w3.org/2003/InkML", "srcProperty");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://www.w3.org/2003/InkML", "CT_SrcProperty");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     /// <summary>
     /// <para>name</para>
@@ -2013,7 +2007,6 @@ public partial class Timestamp : OpenXmlLeafElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://www.w3.org/2003/InkML", "timestamp");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://www.w3.org/2003/InkML", "CT_Timestamp");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     /// <summary>
     /// <para>id</para>

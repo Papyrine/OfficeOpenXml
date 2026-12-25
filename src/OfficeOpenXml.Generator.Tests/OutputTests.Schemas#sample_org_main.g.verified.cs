@@ -195,13 +195,6 @@ public partial class Slide : OpenXmlPartRootElement
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://sample.org/main", "CT_Slide");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
 
-    /// <summary>
-    /// Initializes a new instance of the Slide class.
-    /// </summary>
-    public Slide()
-    {
-    }
-
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
@@ -254,13 +247,6 @@ public partial class Settings : OpenXmlPartRootElement
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://sample.org/main", "CT_Settings");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
 
-    /// <summary>
-    /// Initializes a new instance of the Settings class.
-    /// </summary>
-    public Settings()
-    {
-    }
-
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
@@ -281,13 +267,6 @@ public abstract partial class ShapeType : OpenXmlLeafElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new(string.Empty, string.Empty);
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://sample.org/main", "CT_Shape");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-    /// <summary>
-    /// Initializes a new instance of the ShapeType class.
-    /// </summary>
-    protected ShapeType()
-    {
-    }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {

@@ -24,7 +24,6 @@ public partial class OEmbed : OpenXmlLeafElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2020/oembed", "oembed");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/word/2020/oembed", "CT_OEmbed");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     /// <summary>
     /// <para>oEmbedUrl, this property is only available in Microsoft365 and later.</para>

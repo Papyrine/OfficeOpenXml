@@ -24,7 +24,6 @@ public partial class WebVideoProperty : OpenXmlLeafElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2012/wordprocessingDrawing", "webVideoPr");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/word/2012/wordprocessingDrawing", "CT_WebVideoPr");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     /// <summary>
     /// <para>embeddedHtml, this property is only available in Office 2013 and later.</para>

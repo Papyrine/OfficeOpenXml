@@ -552,7 +552,6 @@ public partial class ApplicationNonVisualDrawingProperties : OpenXmlLeafElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2010/chartDrawing", "nvPr");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2010/chartDrawing", "CT_ApplicationNonVisualDrawingProps");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     /// <summary>
     /// <para>macro, this property is only available in Office 2010 and later.</para>

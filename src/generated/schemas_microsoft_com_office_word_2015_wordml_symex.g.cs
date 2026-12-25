@@ -24,7 +24,6 @@ public partial class SymEx : OpenXmlLeafElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2015/wordml/symex", "symEx");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/word/2015/wordml/symex", "CT_SymEx");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     /// <summary>
     /// <para>font, this property is only available in Office 2016 and later.</para>

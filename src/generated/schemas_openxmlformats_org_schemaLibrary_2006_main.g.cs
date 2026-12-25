@@ -87,7 +87,6 @@ public partial class Schema : OpenXmlLeafElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/schemaLibrary/2006/main", "schema");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/schemaLibrary/2006/main", "CT_Schema");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     /// <summary>
     /// <para>Custom XML Schema Namespace</para>

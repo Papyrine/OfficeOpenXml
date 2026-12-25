@@ -24,7 +24,6 @@ public partial class ClassificationOutcome : OpenXmlLeafElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2020/classificationShape", "classification");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2020/classificationShape", "CT_ClassificationOutcome");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     /// <summary>
     /// <para>classificationOutcomeType, this property is only available in Office 2021 and later.</para>

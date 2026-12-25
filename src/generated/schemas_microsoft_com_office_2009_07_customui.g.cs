@@ -24,7 +24,6 @@ public partial class ControlCloneRegular : OpenXmlLeafElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/2009/07/customui", "control");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/2009/07/customui", "CT_ControlCloneRegular");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     /// <summary>
     /// <para>idQ, this property is only available in Office 2010 and later.</para>
@@ -401,7 +400,6 @@ public partial class ButtonRegular : OpenXmlLeafElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/2009/07/customui", "button");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/2009/07/customui", "CT_ButtonRegular");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     /// <summary>
     /// <para>onAction, this property is only available in Office 2010 and later.</para>
@@ -835,7 +833,6 @@ public partial class CheckBox : OpenXmlLeafElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/2009/07/customui", "checkBox");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/2009/07/customui", "CT_CheckBox");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     /// <summary>
     /// <para>getPressed, this property is only available in Office 2010 and later.</para>
@@ -1925,7 +1922,6 @@ public partial class ToggleButtonRegular : OpenXmlLeafElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/2009/07/customui", "toggleButton");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/2009/07/customui", "CT_ToggleButtonRegular");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     /// <summary>
     /// <para>getPressed, this property is only available in Office 2010 and later.</para>
@@ -2371,7 +2367,6 @@ public partial class MenuSeparator : OpenXmlLeafElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/2009/07/customui", "menuSeparator");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/2009/07/customui", "CT_MenuSeparator");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     /// <summary>
     /// <para>id, this property is only available in Office 2010 and later.</para>
@@ -3325,7 +3320,6 @@ public partial class DynamicMenuRegular : OpenXmlLeafElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/2009/07/customui", "dynamicMenu");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/2009/07/customui", "CT_DynamicMenuRegular");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     /// <summary>
     /// <para>description, this property is only available in Office 2010 and later.</para>
@@ -4573,7 +4567,6 @@ public partial class MenuSeparatorNoTitle : OpenXmlLeafElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/2009/07/customui", "menuSeparator");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/2009/07/customui", "CT_MenuSeparatorNoTitle");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     /// <summary>
     /// <para>id, this property is only available in Office 2010 and later.</para>
@@ -4695,7 +4688,6 @@ public partial class ControlClone : OpenXmlLeafElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/2009/07/customui", "control");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/2009/07/customui", "CT_ControlClone");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     /// <summary>
     /// <para>size, this property is only available in Office 2010 and later.</para>
@@ -5125,7 +5117,6 @@ public partial class LabelControl : OpenXmlLeafElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/2009/07/customui", "labelControl");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/2009/07/customui", "CT_LabelControl");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     /// <summary>
     /// <para>id, this property is only available in Office 2010 and later.</para>
@@ -5420,7 +5411,6 @@ public partial class Button : OpenXmlLeafElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/2009/07/customui", "button");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/2009/07/customui", "CT_Button");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     /// <summary>
     /// <para>size, this property is only available in Office 2010 and later.</para>
@@ -5879,7 +5869,6 @@ public partial class ToggleButton : OpenXmlLeafElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/2009/07/customui", "toggleButton");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/2009/07/customui", "CT_ToggleButton");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     /// <summary>
     /// <para>size, this property is only available in Office 2010 and later.</para>
@@ -6350,7 +6339,6 @@ public partial class EditBox : OpenXmlLeafElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/2009/07/customui", "editBox");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/2009/07/customui", "CT_EditBox");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     /// <summary>
     /// <para>enabled, this property is only available in Office 2010 and later.</para>
@@ -9295,7 +9283,6 @@ public partial class DynamicMenu : OpenXmlLeafElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/2009/07/customui", "dynamicMenu");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/2009/07/customui", "CT_DynamicMenu");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     /// <summary>
     /// <para>size, this property is only available in Office 2010 and later.</para>
@@ -10537,7 +10524,6 @@ public partial class BackstageMenuButton : OpenXmlLeafElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/2009/07/customui", "button");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/2009/07/customui", "CT_BackstageMenuButton");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     /// <summary>
     /// <para>description, this property is only available in Office 2010 and later.</para>
@@ -10806,7 +10792,6 @@ public partial class BackstageMenuCheckBox : OpenXmlLeafElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/2009/07/customui", "checkBox");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/2009/07/customui", "CT_BackstageMenuCheckBox");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     /// <summary>
     /// <para>description, this property is only available in Office 2010 and later.</para>
@@ -11323,7 +11308,6 @@ public partial class BackstageMenuToggleButton : OpenXmlLeafElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/2009/07/customui", "toggleButton");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/2009/07/customui", "CT_BackstageMenuToggleButton");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     /// <summary>
     /// <para>image, this property is only available in Office 2010 and later.</para>
@@ -11593,7 +11577,6 @@ public partial class BackstageGroupButton : OpenXmlLeafElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/2009/07/customui", "button");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/2009/07/customui", "CT_BackstageGroupButton");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     /// <summary>
     /// <para>expand, this property is only available in Office 2010 and later.</para>
@@ -11912,7 +11895,6 @@ public partial class BackstageCheckBox : OpenXmlLeafElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/2009/07/customui", "checkBox");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/2009/07/customui", "CT_BackstageCheckBox");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     /// <summary>
     /// <para>expand, this property is only available in Office 2010 and later.</para>
@@ -12207,7 +12189,6 @@ public partial class BackstageEditBox : OpenXmlLeafElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/2009/07/customui", "editBox");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/2009/07/customui", "CT_BackstageEditBox");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     /// <summary>
     /// <para>id, this property is only available in Office 2010 and later.</para>
@@ -13456,7 +13437,6 @@ public partial class Hyperlink : OpenXmlLeafElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/2009/07/customui", "hyperlink");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/2009/07/customui", "CT_Hyperlink");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     /// <summary>
     /// <para>id, this property is only available in Office 2010 and later.</para>
@@ -13790,7 +13770,6 @@ public partial class BackstageLabelControl : OpenXmlLeafElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/2009/07/customui", "labelControl");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/2009/07/customui", "CT_BackstageLabelControl");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     /// <summary>
     /// <para>id, this property is only available in Office 2010 and later.</para>
@@ -14325,7 +14304,6 @@ public partial class ImageControl : OpenXmlLeafElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/2009/07/customui", "imageControl");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/2009/07/customui", "CT_ImageControl");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     /// <summary>
     /// <para>id, this property is only available in Office 2010 and later.</para>
@@ -15450,7 +15428,6 @@ public partial class Item : OpenXmlLeafElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/2009/07/customui", "item");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/2009/07/customui", "CT_Item");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     /// <summary>
     /// <para>id, this property is only available in Office 2010 and later.</para>
@@ -15558,7 +15535,6 @@ public partial class VisibleButton : OpenXmlLeafElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/2009/07/customui", "button");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/2009/07/customui", "CT_VisibleButton");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     /// <summary>
     /// <para>onAction, this property is only available in Office 2010 and later.</para>
@@ -15967,7 +15943,6 @@ public partial class VisibleToggleButton : OpenXmlLeafElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/2009/07/customui", "toggleButton");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/2009/07/customui", "CT_VisibleToggleButton");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     /// <summary>
     /// <para>getPressed, this property is only available in Office 2010 and later.</para>
@@ -16388,7 +16363,6 @@ public partial class Separator : OpenXmlLeafElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/2009/07/customui", "separator");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/2009/07/customui", "CT_Separator");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     /// <summary>
     /// <para>id, this property is only available in Office 2010 and later.</para>
@@ -17047,7 +17021,6 @@ public partial class ControlCloneQat : OpenXmlLeafElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/2009/07/customui", "control");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/2009/07/customui", "CT_ControlCloneQat");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     /// <summary>
     /// <para>id, this property is only available in Office 2010 and later.</para>
@@ -18042,7 +18015,6 @@ public partial class Command : OpenXmlLeafElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/2009/07/customui", "command");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/2009/07/customui", "CT_Command");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     /// <summary>
     /// <para>onAction, this property is only available in Office 2010 and later.</para>
@@ -18452,7 +18424,6 @@ public partial class ItemBackstageItem : BackstageItemType
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/2009/07/customui", "item");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/2009/07/customui", "CT_BackstageItem");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -18475,7 +18446,6 @@ public partial class RadioButtonBackstageItem : BackstageItemType
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/2009/07/customui", "radioButton");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/2009/07/customui", "CT_BackstageItem");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -18498,7 +18468,6 @@ public abstract partial class BackstageItemType : OpenXmlLeafElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new(string.Empty, string.Empty);
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/2009/07/customui", "CT_BackstageItem");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     /// <summary>
     /// <para>id, this property is only available in Office 2010 and later.</para>
@@ -18559,7 +18528,6 @@ public partial class BackstageRegularButton : OpenXmlLeafElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/2009/07/customui", "button");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/2009/07/customui", "CT_BackstageRegularButton");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     /// <summary>
     /// <para>screentip, this property is only available in Office 2010 and later.</para>
@@ -19913,7 +19881,6 @@ public partial class TaskGroupTask : OpenXmlLeafElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/2009/07/customui", "task");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/2009/07/customui", "CT_TaskGroupTask");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     /// <summary>
     /// <para>id, this property is only available in Office 2010 and later.</para>
@@ -21636,7 +21603,6 @@ public partial class BackstageFastCommandButton : OpenXmlLeafElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/2009/07/customui", "button");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/2009/07/customui", "CT_BackstageFastCommandButton");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     /// <summary>
     /// <para>idMso, this property is only available in Office 2010 and later.</para>

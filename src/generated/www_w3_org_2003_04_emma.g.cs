@@ -25,7 +25,6 @@ public partial class DerivedFrom : OpenXmlLeafElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://www.w3.org/2003/04/emma", "derived-from");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://www.w3.org/2003/04/emma", "CT_DerivedFrom");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     /// <summary>
     /// <para>resource</para>
@@ -2195,7 +2194,6 @@ public partial class Grammar : OpenXmlLeafElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("http://www.w3.org/2003/04/emma", "grammar");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://www.w3.org/2003/04/emma", "CT_Grammar");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     /// <summary>
     /// <para>id</para>

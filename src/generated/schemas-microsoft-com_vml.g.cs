@@ -29,7 +29,6 @@ public partial class Path : OpenXmlLeafElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("urn:schemas-microsoft-com:vml", "path");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("urn:schemas-microsoft-com:vml", "CT_Path");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     /// <summary>
     /// <para>Unique Identifier</para>
@@ -1213,7 +1212,6 @@ public partial class Shadow : OpenXmlLeafElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("urn:schemas-microsoft-com:vml", "shadow");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("urn:schemas-microsoft-com:vml", "CT_Shadow");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     /// <summary>
     /// <para>Unique Identifier</para>
@@ -1471,7 +1469,6 @@ public partial class TextPath : OpenXmlLeafElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("urn:schemas-microsoft-com:vml", "textpath");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("urn:schemas-microsoft-com:vml", "CT_TextPath");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     /// <summary>
     /// <para>Unique Identifier</para>
@@ -1583,7 +1580,6 @@ public partial class ImageData : OpenXmlLeafElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("urn:schemas-microsoft-com:vml", "imagedata");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("urn:schemas-microsoft-com:vml", "CT_ImageData");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     /// <summary>
     /// <para>Unique Identifier</para>
@@ -11032,7 +11028,6 @@ public partial class ShapeHandle : OpenXmlLeafElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("urn:schemas-microsoft-com:vml", "h");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("urn:schemas-microsoft-com:vml", "CT_H");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     /// <summary>
     /// <para>Handle Position</para>
@@ -11154,7 +11149,6 @@ public partial class Formula : OpenXmlLeafElement
     internal static readonly new OpenXmlQualifiedName ElementQName = new("urn:schemas-microsoft-com:vml", "f");
     internal static readonly new OpenXmlQualifiedName ElementTypeName = new("urn:schemas-microsoft-com:vml", "CT_F");
     internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-    
 
     /// <summary>
     /// <para>Equation</para>
