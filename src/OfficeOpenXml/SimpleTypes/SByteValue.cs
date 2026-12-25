@@ -1,6 +1,7 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
+using System.Globalization;
 using System.Xml;
 
 namespace OfficeOpenXml;
@@ -40,6 +41,9 @@ public class SByteValue : OpenXmlComparableSimpleValue<sbyte>
     private protected override string GetText(sbyte input) => XmlConvert.ToString(input);
 
     private protected override sbyte Parse(string input) => XmlConvert.ToSByte(input);
+
+    private protected override bool TryParse(string? input, out sbyte value) =>
+        sbyte.TryParse(input, XmlConvertNumberStyles.Integer, NumberFormatInfo.InvariantInfo, out value);
 
     /// <summary>
     /// Implicitly converts the specified <see cref="SByteValue"/> to an <see cref="sbyte"/> value.

@@ -1,6 +1,7 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
+using System.Globalization;
 using System.Xml;
 
 namespace OfficeOpenXml;
@@ -39,6 +40,9 @@ public class Int16Value : OpenXmlComparableSimpleValue<short>
     private protected override string GetText(short input) => XmlConvert.ToString(input);
 
     private protected override short Parse(string input) => XmlConvert.ToInt16(input);
+
+    private protected override bool TryParse(string? input, out short value) =>
+        short.TryParse(input, XmlConvertNumberStyles.Integer, NumberFormatInfo.InvariantInfo, out value);
 
     /// <summary>
     /// Implicitly converts the specified value to an <see cref="short"/> value.

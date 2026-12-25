@@ -1,6 +1,7 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
+using System.Globalization;
 using System.Xml;
 
 namespace OfficeOpenXml;
@@ -40,6 +41,9 @@ public class UInt64Value : OpenXmlComparableSimpleValue<ulong>
     private protected override string GetText(ulong input) => XmlConvert.ToString(input);
 
     private protected override ulong Parse(string input) => XmlConvert.ToUInt64(input);
+
+    private protected override bool TryParse(string? input, out ulong value) =>
+        ulong.TryParse(input, XmlConvertNumberStyles.UnsignedInteger, NumberFormatInfo.InvariantInfo, out value);
 
     /// <summary>
     /// Implicitly converts the specified <see cref="UInt64Value"/> object to a <see cref="ulong"/> value.

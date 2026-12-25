@@ -130,7 +130,13 @@ public abstract class OpenXmlSimpleValue<T> : OpenXmlSimpleType
     /// </summary>
     private protected abstract T Parse(string input);
 
-    internal sealed override bool IsValid => TryParse(InnerText, out _);
+    internal sealed override bool IsValid => IsValidText(InnerText);
+
+    /// <summary>
+    /// Whether validation accepts the text. This can be stricter than <see cref="TryParse"/>, which also reads text
+    /// that the schema type doesn't allow but that documents have.
+    /// </summary>
+    private protected virtual bool IsValidText(string? input) => TryParse(input, out _);
 
     /// <summary>
     /// Convert the text to meaningful value with no exceptions

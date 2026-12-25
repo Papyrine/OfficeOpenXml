@@ -1,0 +1,27 @@
+// Copyright (c) Microsoft. All rights reserved.
+// Licensed under the MIT license. See LICENSE file in the project root for full license information.
+
+using System.Globalization;
+
+/// <summary>
+/// The styles that <see cref="System.Xml.XmlConvert"/> parses numbers with, together with
+/// <see cref="NumberFormatInfo.InvariantInfo"/>. With these, <c>TryParse</c> accepts exactly what the matching
+/// <c>XmlConvert</c> method accepts, without an exception for text that isn't a number.
+/// </summary>
+static class XmlConvertNumberStyles
+{
+    /// <summary>
+    /// For <c>ToByte</c>, <c>ToUInt16</c>, <c>ToUInt32</c> and <c>ToUInt64</c>, which don't allow a sign.
+    /// </summary>
+    public const NumberStyles UnsignedInteger = NumberStyles.AllowLeadingWhite | NumberStyles.AllowTrailingWhite;
+
+    /// <summary>
+    /// For <c>ToSByte</c>, <c>ToInt16</c>, <c>ToInt32</c> and <c>ToInt64</c>.
+    /// </summary>
+    public const NumberStyles Integer = UnsignedInteger | NumberStyles.AllowLeadingSign;
+
+    /// <summary>
+    /// For <c>ToDecimal</c>.
+    /// </summary>
+    public const NumberStyles Decimal = Integer | NumberStyles.AllowDecimalPoint;
+}

@@ -1,6 +1,8 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
+using System.Diagnostics.CodeAnalysis;
+using System.Globalization;
 using System.Xml;
 
 namespace OfficeOpenXml;
@@ -38,7 +40,68 @@ public class Int32Value : OpenXmlComparableSimpleValue<int>
 
     private protected override string GetText(int input) => XmlConvert.ToString(input);
 
-    private protected override int Parse(string input) => XmlConvert.ToInt32(input);
+    // Percentage types, such as ST_PositiveFixedPercentage, are a number of 1000ths of a percent in transitional
+    // documents. Strict documents have the other form that the standard allows, a percentage such as "50%".
+    private protected override int Parse(string input)
+    {
+        if (!IsPercentage(input))
+        {
+            return XmlConvert.ToInt32(input);
+        }
+
+        var percent = decimal.Parse(Number(input), percentageStyles, NumberFormatInfo.InvariantInfo);
+
+        // Throws an OverflowException when it doesn't fit, as XmlConvert does
+        return decimal.ToInt32(ToThousandths(percent));
+    }
+
+    private protected override bool TryParse(string? input, out int value)
+    {
+        if (!IsPercentage(input))
+        {
+            return int.TryParse(input, XmlConvertNumberStyles.Integer, NumberFormatInfo.InvariantInfo, out value);
+        }
+
+        value = 0;
+
+        // More than this can't fit, and multiplying a very large number throws
+        if (!decimal.TryParse(Number(input), percentageStyles, NumberFormatInfo.InvariantInfo, out var percent) ||
+            System.Math.Abs(percent) > maxPercent)
+        {
+            return false;
+        }
+
+        var thousandths = ToThousandths(percent);
+
+        if (thousandths < int.MinValue || thousandths > int.MaxValue)
+        {
+            return false;
+        }
+
+        value = decimal.ToInt32(thousandths);
+        return true;
+    }
+
+    // The schema type is still xsd:int, so validation reports a percentage
+    private protected override bool IsValidText(string? input) =>
+        int.TryParse(input, XmlConvertNumberStyles.Integer, NumberFormatInfo.InvariantInfo, out _);
+
+    // No whitespace, exponents, NaN or infinity. Decimal also has no rounding errors.
+    const NumberStyles percentageStyles = NumberStyles.AllowLeadingSign | NumberStyles.AllowDecimalPoint;
+
+    const decimal maxPercent = int.MaxValue / 1000 + 1;
+
+    static bool IsPercentage([NotNullWhen(true)] string? input) =>
+        input is {Length: > 0} && input[input.Length - 1] == '%';
+
+#if NET
+    static ReadOnlySpan<char> Number(string percentage) => percentage.AsSpan(0, percentage.Length - 1);
+#else
+    static string Number(string percentage) => percentage.Substring(0, percentage.Length - 1);
+#endif
+
+    static decimal ToThousandths(decimal percent) =>
+        System.Math.Round(percent * 1000, MidpointRounding.AwayFromZero);
 
     /// <summary>
     /// Implicitly converts the specified value to an <see cref="int"/> value.

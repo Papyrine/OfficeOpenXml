@@ -1,6 +1,7 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
+using System.Globalization;
 using System.Xml;
 
 namespace OfficeOpenXml;
@@ -39,6 +40,9 @@ public class Int64Value : OpenXmlComparableSimpleValue<long>
     private protected override string GetText(long input) => XmlConvert.ToString(input);
 
     private protected override long Parse(string input) => XmlConvert.ToInt64(input);
+
+    private protected override bool TryParse(string? input, out long value) =>
+        long.TryParse(input, XmlConvertNumberStyles.Integer, NumberFormatInfo.InvariantInfo, out value);
 
     /// <summary>
     /// Implicitly converts the specified <see cref="Int64Value"/> to an <see cref="long"/> value.

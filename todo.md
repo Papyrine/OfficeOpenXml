@@ -31,9 +31,6 @@ Paths to code are relative to `src/OfficeOpenXml`, unless they start with `src/`
 
 ## 2. Bug fixes
 
-- [ ] **Percentages such as `"50%"` ([#2065]), together with [#2175].** `Value` throws and `HasValue` is false. In `SimpleTypes/Int32Value.cs`, and `TryParse` is in `SimpleTypes/OpenXmlSimpleValue.cs`. In the theme of `Strict01.docx`, none of the 7 `a:tint` values can be read (only checked on net10.0).
-  - `Int32Value.TryParse` from [#2175] has to accept `%` as well.
-  - Use `int.TryParse` instead of the pull request's try/catch in `IsValidText`.
 - [ ] **Macros kept by `ChangeDocumentType` ([#2039]).** Changing docm to docx keeps the `VbaProjectPart`. The pull request only fixes Word, but xlsm to xlsx and pptm to pptx have the same bug.
   - `ChangeDocumentType` is in `Packaging/TypedPackageFeatureCollection.cs`.
   - Use the recursive delete, `DeletePartsRecursivelyOfTypeBase` in `Packaging/OpenXmlPartContainer.cs`, because the glossary document can have these parts too.
@@ -241,22 +238,6 @@ using P = OfficeOpenXml.Presentation;
 using S = OfficeOpenXml.Spreadsheet;
 
 const string assets = "C:/Code/OfficeOpenXml/src/OfficeOpenXml.Tests.Assets/assets";
-```
-
-### Percentages
-
-```cs
-using var word = WordprocessingDocument.Open($"{assets}/TestFiles/Strict01.docx", false);
-var value = word.MainDocumentPart.ThemePart.Theme.Descendants<A.Tint>().First().Val;
-Console.WriteLine(value.InnerText.EndsWith('%'));
-Console.WriteLine(value.HasValue);
-Console.WriteLine(value.Value);
-// Now: True
-// Now: False
-// Now: throws FormatException
-// Should be: True
-// Should be: True
-// Should be: the percentage times 1000, so 50% is 50000
 ```
 
 ### Macros kept by ChangeDocumentType
@@ -568,7 +549,6 @@ The last commit of each pull request with something left to do. If one has newer
 | [#2039] | `b460faee` |
 | [#2042] | `77a5b309` |
 | [#2064] | `318fadb0` |
-| [#2065] | `4e64b7eb` |
 | [#2071] | `ce2b8917` |
 | [#2074] | `84dad9ce` |
 | [#2075] | `7aa9cc01` |
@@ -587,7 +567,6 @@ The last commit of each pull request with something left to do. If one has newer
 | [#2169] | `62058e0e` |
 | [#2173] | `056d309f` |
 | [#2174] | `60855427` |
-| [#2175] | `8607be11` |
 | [#2180] | `bb81df48` |
 
 [#1844]: https://github.com/dotnet/Open-XML-SDK/pull/1844
@@ -602,7 +581,6 @@ The last commit of each pull request with something left to do. If one has newer
 [#2058]: https://github.com/dotnet/Open-XML-SDK/pull/2058
 [#2059]: https://github.com/dotnet/Open-XML-SDK/pull/2059
 [#2064]: https://github.com/dotnet/Open-XML-SDK/pull/2064
-[#2065]: https://github.com/dotnet/Open-XML-SDK/pull/2065
 [#2071]: https://github.com/dotnet/Open-XML-SDK/pull/2071
 [#2074]: https://github.com/dotnet/Open-XML-SDK/pull/2074
 [#2075]: https://github.com/dotnet/Open-XML-SDK/pull/2075
@@ -634,7 +612,6 @@ The last commit of each pull request with something left to do. If one has newer
 [#2172]: https://github.com/dotnet/Open-XML-SDK/pull/2172
 [#2173]: https://github.com/dotnet/Open-XML-SDK/pull/2173
 [#2174]: https://github.com/dotnet/Open-XML-SDK/pull/2174
-[#2175]: https://github.com/dotnet/Open-XML-SDK/pull/2175
 [#2176]: https://github.com/dotnet/Open-XML-SDK/pull/2176
 [#2177]: https://github.com/dotnet/Open-XML-SDK/pull/2177
 [#2178]: https://github.com/dotnet/Open-XML-SDK/pull/2178
