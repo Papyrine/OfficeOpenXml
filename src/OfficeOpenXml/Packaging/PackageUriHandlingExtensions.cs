@@ -111,7 +111,8 @@ static class PackageUriHandlingExtensions
         return true;
     }
 
-    sealed class MalformedUriHandlingPackage : DelegatingPackageFeature, IDisposable
+    sealed class MalformedUriHandlingPackage : DelegatingPackageFeature,
+        IDisposable
     {
         readonly Dictionary<Uri, RewrittenUriCollection?> rewritten = [];
 
@@ -123,7 +124,7 @@ static class PackageUriHandlingExtensions
         }
 
         public override IPackagePart GetPart(Uri uriTarget)
-             => WrapPartIfNeeded(base.GetPart(uriTarget));
+            => WrapPartIfNeeded(base.GetPart(uriTarget));
 
         IPackagePart WrapPartIfNeeded(IPackagePart part)
         {
@@ -219,7 +220,12 @@ static class PackageUriHandlingExtensions
         }
     }
 
+#if NET
+    sealed class RewrittenUri : Uri,
+        ISpanFormattable
+#else
     sealed class RewrittenUri : Uri
+#endif
     {
         public RewrittenUri(string uriString, string original)
             : base(uriString) => Target = original;
@@ -229,6 +235,22 @@ static class PackageUriHandlingExtensions
         public string Rewritten => OriginalString;
 
         public override string ToString() => Target;
+
+#if NET
+        // Uri writes itself into text without calling ToString, so $"{uri}" and string.Format had the
+        // address that was made up
+        bool ISpanFormattable.TryFormat(Span<char> destination, out int charsWritten, ReadOnlySpan<char> format, IFormatProvider? provider)
+        {
+            if (Target.TryCopyTo(destination))
+            {
+                charsWritten = Target.Length;
+                return true;
+            }
+
+            charsWritten = 0;
+            return false;
+        }
+#endif
     }
 
     class RewrittenUriCollection : Dictionary<string, RewrittenUri>
