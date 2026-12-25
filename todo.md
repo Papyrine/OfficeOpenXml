@@ -1,10 +1,11 @@
 # Todo
 
-What is left to do in this repository. It comes from three places:
+What is left to do in this repository. It comes from four places:
 
 - Reviewing the open pull requests of [dotnet/Open-XML-SDK](https://github.com/dotnet/Open-XML-SDK/pulls) on 2026-12-24. All 49 were read and compared with this fork, which already has everything on upstream's `main` up to `431ab05c`.
 - The work on saving, allocations, streaming and [the guide for upgrading from OpenXmlKit](docs/UpgradeFromOpenXmlKit.md). Items without a pull request number are mostly from that.
 - Comparing the speed with upstream's package, and the earlier work on the generator, tests, CI and releases. These items were added later on 2026-12-25 and checked with commit `9e17832d`.
+- Opening every test document and reading all of it, on 2026-12-25 with commit `d5444535`. That gave the bug in section 2 and four of the items in section 5.
 
 The bugs in section 3 were reproduced again on 2026-12-25 with commit `e55d85a5`, on net10.0 and net472 unless an item says otherwise. The upstream pull requests themselves were not run, so their speed and memory numbers are their authors' claims.
 
@@ -31,7 +32,13 @@ Paths to code are relative to `src/OfficeOpenXml`, unless they start with `src/`
 
 ## 2. Bug fixes
 
-Nothing is left here. [docs/Differences.md](docs/Differences.md) lists the fixes with their commits, and section 5 has what they left open.
+[docs/Differences.md](docs/Differences.md) lists the fixes with their commits, and section 5 has what they left open. One bug is left. It was found on 2026-12-25, while fixing two others in the same code.
+
+- [ ] **A saved document has made-up link targets until it is closed.** When a relationship has a target that .NET can't read as a URI, such as `mailto:one@`, the library replaces it with `rewritten://` and a GUID while the document is open. Closing the document puts the target back, but `Save` writes the made-up address. So the target is lost in a copy that is taken after `Save`, and in a file whose program ends before the document is closed. Only checked on net10.0.
+  - The code is in `Packaging/PackageUriHandlingExtensions.cs`. Saving is in `Packaging/Builder/SavePackageExtensions.cs`, and doesn't know about the replaced targets.
+  - Either put the targets back before each save and replace them again after it, or find a way to never write the made-up addresses.
+  - .NET Framework can read these targets, so nothing is replaced there (`GetSupportsMalformedUri` in `Features/PackageFeatureBase.cs`). That wasn't run.
+  - Upstream's [issue 2165](https://github.com/dotnet/Open-XML-SDK/issues/2165) is about the part that is fixed here: files that are only read.
 
 ## 3. Schema fixes
 
@@ -102,6 +109,9 @@ Do these in order.
 - [ ] **`Append(OpenXmlElement)` ([#2173]).** Avoids an array for each call. Depends on the decision in section 1.
 - [ ] **Parse qualified names without an array ([#2042]).** In `Framework/PrefixName.cs` and `MCContext.cs`. Small gain.
 - [ ] **Remember the last namespace ([#2167]).** In `XmlConvertingReader.cs` and `Features/OpenXmlNamespaceResolver.cs`. Claimed: worksheets load 15% faster. It only remembers one namespace and allocates each time that changes, so also measure documents that switch often, such as Word documents with drawings.
+- [ ] **Don't copy every document that is only read.** Opening for reading first copies the whole package to a temporary file, in case a relationship has a target that .NET can't read as a URI. `EnableUriHandling` does it for every file, and for every stream that can seek but not be written, by calling `EnableWriteableStream`. Copy only once such a target is found.
+  - Rough numbers on net10.0, from a stopwatch and not a benchmark: opening and closing a workbook of 40 MB took 18 ms for reading and 2 ms for editing.
+  - A file is then read from the copy and not kept open, so something else can change or delete it while the document is open. Decide whether that should stay.
 - [ ] **Two ideas from the comments on [#2074].** Skip its pool of string builders.
   - `OpenXmlCompositeElement.InnerText`: return early for zero or one child. One child allocates 136 bytes now.
   - `AttributeMutualExclusive`: count the attributes first, and only build the text when there is an error.
@@ -109,8 +119,25 @@ Do these in order.
 ## 5. Investigations
 
 - [ ] **What `a14:m` can contain.** The definition of `CT_TextMath` wasn't found on the web pages of [MS-ODRAWXML](https://learn.microsoft.com/en-us/openspecs/office_standards/ms-odrawxml/). Look in the PDF that they link to, and check a file saved by PowerPoint with an inline equation and one on its own line.
-- [ ] **Other elements that are missing children.** Upstream [suspected](https://github.com/dotnet/Open-XML-SDK/issues/1033) that `a14:m` isn't the only one. Validate all the test documents, and list every element that reports `Sch_InvalidChildinLeafElement`.
-- [ ] **Other values that can't be read.** Load all the test documents, and list every attribute that has text but where `HasValue` is false. So far only `%` was searched for. `Strict01.docx` is the only one that has it in DrawingML numbers, in 15 different attributes. Strict files can also have units, such as `1pt`.
+- [ ] **Other elements that are missing children.** Upstream [suspected](https://github.com/dotnet/Open-XML-SDK/issues/1033) that `a14:m` isn't the only one. The test documents can't answer that: 884 of the 888 open, and none of them reports `Sch_InvalidChildinLeafElement` when validated for Microsoft 365 (2026-12-25). Compare the elements without children in `data/schemas` with the schemas that Microsoft publishes instead.
+- [ ] **Values of strict documents that can't be read.** Reading every attribute of every test document on 2026-12-25 found 14 that have text but where `HasValue` is false. All are in two strict documents, which Word 2013 and PowerPoint 2010 saved. Each needs a decision like the one for `50%`:
+  - Lengths with a unit, where the type is a whole number. `Strict01.docx` has them in 11 attributes: `w:defaultTabStop/@w:val` (`36pt`), all seven of `w:pgMar` (`72pt`), `w:pgSz/@w:w` and `@w:h` (`612pt`), `w:tab/@w:pos` (`467.50pt`) and `w:tblInd/@w:w` (`0pt`). They could be read as twips, as `50%` is read as 1000ths of a percent. The types are `Int32Value`, `UInt32Value` and `Int16Value`.
+  - `w:lvlJc/@w:val` with `start` and `end`, 36 times in `Strict01.docx`. `LevelJustificationValues` only has `left`, `center` and `right`. `JustificationValues` has all five.
+  - `a:bodyPr/@anchor` with `dist`, in `main_bodyPr_anchor_dist.pptx`. `TextAnchoringTypeValues` only has `t`, `ctr` and `b`, where [the standard](https://c-rex.net/samples/ooxml/e1/Part4/OOXML_P4_DOCX_ST_TextAnchoringType_topic_ID0ERBOOB.html) also has `just` and `dist`. `a:tcPr/@anchor` has the same type.
+  - The two enums need `SchemaCorrections` to add values, which it can't do yet.
+- [ ] **Elements that Office writes but that load as `OpenXmlUnknownElement`.** The same scan found 37 kinds. Most are in documents that are invalid on purpose, or that a beta version of Office saved. These eight look like gaps. For the first five there is a class, but the parent doesn't list it as a child. [#1860] in section 3 is the same kind of gap.
+  - `cx:chart` in `a:graphicData`: the kinds of chart that Office 2016 added. In 11 documents, such as `Of16-01.docx`. `c:chart` is listed.
+  - `am3d:model3d` in `a:graphicData`: 3D models, in `3dtestdash.pptx` and `3dtestdot.pptx`.
+  - `xr:revisionPtr` in `x:workbook`: in 3 documents, such as `MixedFilters.xlsx`, which Excel 16.0 saved.
+  - `xcalcf:calcFeatures` in the `x:ext` of a workbook: in `missingcalcchainpart.xlsx`.
+  - `w14:ligatures` in the `w:rPr` of `w:rPrDefault`: in `HelloWorld.docx`, which Word 16.0 saved. The `w:rPr` of a run lists it.
+  - `wp:wsp` in `a:graphicData`: Word 2013 saves the shapes of a strict document in the namespace of `wp`, and those of other documents as `wps:wsp`. 13 in `Strict01.docx`.
+  - `xlrd2:filterColumn` in the `x:ext` of `x:filterColumn`: Excel 16.0 writes it when a column is filtered by a value and a year through its object model. No test document has it.
+  - Smart tags: `w:smartTag` in 22 documents, with `w:smartTagType` and `w:doNotEmbedSmartTags` in `w:settings`. Validation also reports them as invalid children, for every version. Not checked whether upstream left them out on purpose.
+
+  Not checked for any of them: what the schemas say, and whether upstream has an issue for it.
+- [ ] **A content types file without `Types`.** `ProjectStatusReport_TP10094814.xltx` in the test documents has one. Opening it throws an `XmlException` from `System.IO.Packaging`, not an `OpenXmlPackageException`. Decide whether to wrap it.
+- [ ] **A test that reads all the test documents.** The two scans above were done with a script that wasn't kept. It opens each document under `src/OfficeOpenXml.Tests.Assets/assets`, gets the root element of each part, and reads every public property whose type derives from `OpenXmlSimpleType`. As a snapshot test it would show when a change makes more or fewer of them readable. It took less than half a minute with 6 threads. It also has to check that no document was changed: that is how the bug with files that are only read was found.
 - [ ] **Leftover content types of macros.** After `ChangeDocumentType` from docm to docx, `[Content_Types].xml` still has `vbaProject` as the default for `bin`, and the macro-enabled type of the main part as the default for `xml`. No part has those types any more. Find out whether Office or virus scanners object to a docx that has them. If they do, find a way to remove them, because `System.IO.Packaging` has no API for that. `DocumentTests.ContentTypesOfMacrosStayDeclared` in `src/OfficeOpenXml.Tests/Packaging` checks what happens now.
 - [ ] **What else to delete with the macros.** `ChangeDocumentType` to a type without macros only deletes the `VbaProjectPart`, and its `VbaDataPart` with it. Check whether `CustomizationPart`, the attached toolbars and Excel's macro sheets are allowed in documents without macros. Upstream's [#2039] also deletes the `CustomizationPart`.
 - [ ] **Relationships without a content type that are still ignored.** Opening throws when `[Content_Types].xml` gives `/_rels/.rels` no content type. `IgnoresRelationships` in `Features/StreamPackageFeature.cs` only reads the archive a second time when the package doesn't know that part, so the check costs nothing for other files. Two cases are left, and both still open without an error:
@@ -213,6 +240,37 @@ using P = OfficeOpenXml.Presentation;
 using S = OfficeOpenXml.Spreadsheet;
 
 const string assets = "C:/Code/OfficeOpenXml/src/OfficeOpenXml.Tests.Assets/assets";
+```
+
+### A saved document has made-up link targets until it is closed
+
+```cs
+var stream = new MemoryStream();
+stream.Write(File.ReadAllBytes($"{assets}/TestFiles/malformed_uri.xlsx"));
+
+// The target of the link, as it is in the saved bytes
+string Target()
+{
+    using var zip = new ZipArchive(new MemoryStream(stream.ToArray()), ZipArchiveMode.Read);
+    using var reader = new StreamReader(zip.GetEntry("xl/worksheets/_rels/sheet1.xml.rels").Open());
+    var relationship = Regex.Match(reader.ReadToEnd(), "<Relationship [^>]*External[^>]*>").Value;
+    return Regex.Match(relationship, "Target=\"([^\"]*)\"").Groups[1].Value;
+}
+
+using (var document = SpreadsheetDocument.Open(stream, true))
+{
+    // Reading the part replaces the target
+    var link = document.WorkbookPart.WorksheetParts.Single().HyperlinkRelationships.Single();
+    Console.WriteLine(link.Uri);
+    document.Save();
+    Console.WriteLine(Target());
+}
+
+Console.WriteLine(Target());
+// Now: mailto:one@
+// Now: rewritten://1ab66927-2262-44c2-8380-0638b668d64c, with another GUID each time
+// Now: mailto:one@
+// Should be: mailto:one@, three times
 ```
 
 ### Leftover content types of macros
