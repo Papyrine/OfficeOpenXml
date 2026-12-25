@@ -306,6 +306,9 @@
   <data name="RelationshipIdConflict" xml:space="preserve">
     <value>Id conflicts with the Id of an existing relationship.</value>
   </data>
+  <data name="RelationshipsWithoutContentType" xml:space="preserve">
+    <value>The relationships of the package in '/_rels/.rels' can't be read, because [Content_Types].xml doesn't give them a content type. It has to be 'application/vnd.openxmlformats-package.relationships+xml'.</value>
+  </data>
   <data name="RequiredPartDoNotExist" xml:space="preserve">
     <value>A required part is missing. The class name is stored in the PartClassName property.</value>
   </data>

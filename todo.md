@@ -31,10 +31,6 @@ Paths to code are relative to `src/OfficeOpenXml`, unless they start with `src/`
 
 ## 2. Bug fixes
 
-- [ ] **Missing `rels` content type ([#2090]).** `MainDocumentPart` is null and nothing is thrown. Throw an `OpenXmlPackageException` instead, as upstream's reviewers asked.
-  - The package is opened in `InitializePackage`, in `Features/StreamPackageFeature.cs`.
-  - Look for the content type `application/vnd.openxmlformats-package.relationships+xml`, not for the extension `rels`, which can be different.
-  - Don't port the pull request's code. It edits a copy in memory, so changes never reach the caller's stream, and it hides every exception.
 - [ ] **A root element ignores its own prefix (part of [#2180]).** A worksheet that declares `xmlns:main` is written as `<x:worksheet>`, with children that use `main:`. `OpenXmlPartRootElement.WriteTo` calls `LookupNamespaceLocal(NamespaceUri)`, but needs `LookupPrefixLocal`.
 - [ ] **Event tests that can't fail ([#2160]).** The insert and remove tests in `src/OfficeOpenXml.Tests/OpenXmlElementContextTests.cs` pass `(element, element)`, so they wouldn't notice if the element and its parent were swapped. Pass `(element, parent)` and assert on both.
 - [ ] **Edits to list values are lost.** Changing an item of a list value such as `sqref` can do nothing, and saving then keeps the old text. Upstream 3.5.1 does the same (only checked on net10.0). In `SimpleTypes/ListValue.cs`.
@@ -127,6 +123,9 @@ Do these in order.
 - [ ] **Other values that can't be read.** Load all the test documents, and list every attribute that has text but where `HasValue` is false. So far only `%` was searched for. `Strict01.docx` is the only one that has it in DrawingML numbers, in 15 different attributes. Strict files can also have units, such as `1pt`.
 - [ ] **Leftover content types of macros.** After `ChangeDocumentType` from docm to docx, `[Content_Types].xml` still has `vbaProject` as the default for `bin`, and the macro-enabled type of the main part as the default for `xml`. No part has those types any more. Find out whether Office or virus scanners object to a docx that has them. If they do, find a way to remove them, because `System.IO.Packaging` has no API for that. `DocumentTests.ContentTypesOfMacrosStayDeclared` in `src/OfficeOpenXml.Tests/Packaging` checks what happens now.
 - [ ] **What else to delete with the macros.** `ChangeDocumentType` to a type without macros only deletes the `VbaProjectPart`, and its `VbaDataPart` with it. Check whether `CustomizationPart`, the attached toolbars and Excel's macro sheets are allowed in documents without macros. Upstream's [#2039] also deletes the `CustomizationPart`.
+- [ ] **Relationships without a content type that are still ignored.** Opening throws when `[Content_Types].xml` gives `/_rels/.rels` no content type. `IgnoresRelationships` in `Features/StreamPackageFeature.cs` only reads the archive a second time when the package doesn't know that part, so the check costs nothing for other files. Two cases are left, and both still open without an error:
+  - The relationships of a part, such as `word/_rels/document.xml.rels`, when only those of the package are declared with an `Override`. The main part is found, but the parts it refers to are not, and saving loses them. Finding this needs the names of all entries in the archive on every open, so measure what a second read of them costs first.
+  - A stream that can't seek, because the archive can't be read a second time. `MainDocumentPart` is null as before.
 - [ ] **Child properties are still slow with many children.** They no longer allocate for each child, but version 2.10.1 was still much faster. Measured once with `ParagraphProperties` of a paragraph with 256 runs, on .NET 10:
 
   | | 2.10.1 | 3.5.1 | This fork |
@@ -263,36 +262,6 @@ using (var reader = new StreamReader(zip.GetEntry("[Content_Types].xml").Open())
 // Now: True
 // Now: True
 // Should be: False, twice, if the investigation finds that they do harm.
-```
-
-### Missing rels content type
-
-```cs
-var stream = new MemoryStream();
-using (var word = WordprocessingDocument.Create(stream, WordprocessingDocumentType.Document))
-{
-    word.AddMainDocumentPart().Document = new(new Body());
-}
-
-using (var zip = new ZipArchive(stream, ZipArchiveMode.Update, true))
-{
-    string types;
-    using (var reader = new StreamReader(zip.GetEntry("[Content_Types].xml").Open()))
-    {
-        types = reader.ReadToEnd();
-    }
-
-    zip.GetEntry("[Content_Types].xml").Delete();
-    using var writer = new StreamWriter(zip.CreateEntry("[Content_Types].xml").Open());
-    writer.Write(Regex.Replace(types, "<Default Extension=\"rels\"[^>]*/>", ""));
-}
-
-using (var word = WordprocessingDocument.Open(stream, false))
-{
-    Console.WriteLine(word.MainDocumentPart == null);
-}
-// Now: True
-// Should be: throws OpenXmlPackageException
 ```
 
 ### A root element ignores its own prefix
@@ -526,7 +495,6 @@ The last commit of each pull request with something left to do. If one has newer
 | [#2071] | `ce2b8917` |
 | [#2074] | `84dad9ce` |
 | [#2075] | `7aa9cc01` |
-| [#2090] | `34b806e1` |
 | [#2094] | `bb603858` |
 | [#2127] | `ffa44640` |
 | [#2146] | `5aeb307c` |
@@ -559,7 +527,6 @@ The last commit of each pull request with something left to do. If one has newer
 [#2074]: https://github.com/dotnet/Open-XML-SDK/pull/2074
 [#2075]: https://github.com/dotnet/Open-XML-SDK/pull/2075
 [#2076]: https://github.com/dotnet/Open-XML-SDK/pull/2076
-[#2090]: https://github.com/dotnet/Open-XML-SDK/pull/2090
 [#2094]: https://github.com/dotnet/Open-XML-SDK/pull/2094
 [#2105]: https://github.com/dotnet/Open-XML-SDK/pull/2105
 [#2124]: https://github.com/dotnet/Open-XML-SDK/pull/2124

@@ -2,12 +2,15 @@
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
 using System.Diagnostics.CodeAnalysis;
+using System.IO.Compression;
 using System.IO.Packaging;
 using OfficeOpenXml;
 using OfficeOpenXml.Features;
 using OfficeOpenXml.Packaging;
 
-class StreamPackageFeature : PackageFeatureBase, IDisposable, IPackageStreamFeature
+class StreamPackageFeature : PackageFeatureBase,
+    IDisposable,
+    IPackageStreamFeature
 {
     Package package;
     Stream stream;
@@ -126,6 +129,50 @@ class StreamPackageFeature : PackageFeatureBase, IDisposable, IPackageStreamFeat
         catch (ArgumentException ex)
         {
             throw new OpenXmlPackageException(ExceptionMessages.FailedToOpenPackage, ex);
+        }
+
+        if (mode != FileMode.Create && IgnoresRelationships(package, stream))
+        {
+            // The package isn't closed, because that can write to a stream that was opened for writing
+            throw new OpenXmlPackageException(ExceptionMessages.RelationshipsWithoutContentType);
+        }
+    }
+
+    static readonly Uri packageRelationships = new("/_rels/.rels", UriKind.Relative);
+
+    // System.IO.Packaging only knows the entries that [Content_Types].xml gives a content type, whether with
+    // a Default or an Override. The relationships of some packages aren't among them, so they were ignored
+    // without an error, and the document seemed to have no parts.
+    static bool IgnoresRelationships(Package package, Stream stream)
+    {
+        // Nearly every package has this part, so the archive is only read a second time for the ones without it
+        if (package.PartExists(packageRelationships) ||
+            !stream.CanSeek ||
+            stream.Length == 0)
+        {
+            return false;
+        }
+
+        var position = stream.Position;
+
+        try
+        {
+            using var archive = new ZipArchive(stream, ZipArchiveMode.Read, leaveOpen: true);
+
+            foreach (var entry in archive.Entries)
+            {
+                // Part names don't depend on case
+                if (string.Equals(entry.FullName, "_rels/.rels", StringComparison.OrdinalIgnoreCase))
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+        finally
+        {
+            stream.Position = position;
         }
     }
 

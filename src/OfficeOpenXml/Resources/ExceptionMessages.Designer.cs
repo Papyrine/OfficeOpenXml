@@ -783,7 +783,16 @@ internal class ExceptionMessages {
             return ResourceManager.GetString("RelationshipIdConflict", resourceCulture);
         }
     }
-    
+
+    /// <summary>
+    ///   Looks up a localized string similar to The relationships of the package in &apos;/_rels/.rels&apos; can&apos;t be read, because [Content_Types].xml doesn&apos;t give them a content type. It has to be &apos;application/vnd.openxmlformats-package.relationships+xml&apos;..
+    /// </summary>
+    internal static string RelationshipsWithoutContentType {
+        get {
+            return ResourceManager.GetString("RelationshipsWithoutContentType", resourceCulture);
+        }
+    }
+
     /// <summary>
     ///   Looks up a localized string similar to A required part is missing. The class name is stored in the PartClassName property..
     /// </summary>

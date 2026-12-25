@@ -3,6 +3,7 @@
 
 #nullable enable
 
+using System.IO.Compression;
 using System.Xml.Linq;
 using OfficeOpenXml.Presentation;
 using OfficeOpenXml.Wordprocessing;
@@ -23,6 +24,7 @@ public class OpenXmlPackageTests
     // identical to the content type of the MainDocumentPart.
     const string xhtmlContentType = "application/xhtml+xml";
     const string xmlContentType = "application/xml";
+
     const string wordprocessingMlContentType =
         "application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml";
 
@@ -196,13 +198,13 @@ public class OpenXmlPackageTests
                 .ToList();
 
             // We want our MainDocumentPart to contain XML data.
-            await Assert.That((string?)mainDocumentPart.Attribute(pkg + "contentType")).IsEqualTo(wordprocessingMlContentType);
+            await Assert.That((string?) mainDocumentPart.Attribute(pkg + "contentType")).IsEqualTo(wordprocessingMlContentType);
             await Assert.That(mainDocumentPart.Elements(pkg + "xmlData")).IsNotEmpty();
 
             // We want to see each one of our AlternativeFormatImportParts.
-            await Assert.That(altChunkParts).Contains(p => (string?)p.Attribute(pkg + "contentType") == xhtmlContentType);
-            await Assert.That(altChunkParts).Contains(p => (string?)p.Attribute(pkg + "contentType") == xmlContentType);
-            await Assert.That(altChunkParts).Contains(p => (string?)p.Attribute(pkg + "contentType") == wordprocessingMlContentType);
+            await Assert.That(altChunkParts).Contains(p => (string?) p.Attribute(pkg + "contentType") == xhtmlContentType);
+            await Assert.That(altChunkParts).Contains(p => (string?) p.Attribute(pkg + "contentType") == xmlContentType);
+            await Assert.That(altChunkParts).Contains(p => (string?) p.Attribute(pkg + "contentType") == wordprocessingMlContentType);
 
             // We want all of our AlternativeFormatImportParts to contain binary data,
             // even though two of them have a content type ending with "+xml".
@@ -392,5 +394,146 @@ public class OpenXmlPackageTests
 
         // Clean up the test file path
         File.Delete(filePath);
+    }
+
+    const string relationshipsContentType = "application/vnd.openxmlformats-package.relationships+xml";
+
+    // Some programs leave the relationships out of [Content_Types].xml. System.IO.Packaging then ignores them,
+    // so the document looked as if it had no parts.
+    [Test]
+    [Arguments(false)]
+    [Arguments(true)]
+    public async Task OpenThrowsWhenRelationshipsHaveNoContentType(bool isEditable)
+    {
+        using var stream = CreateWordPackage(relationshipDeclarations: string.Empty);
+        var before = stream.ToArray();
+
+        var exception = Assert.ThrowsExactly<OpenXmlPackageException>(() => WordprocessingDocument.Open(stream, isEditable));
+
+        await Assert.That(exception.Message).Contains(relationshipsContentType);
+        await Assert.That(exception.Message).Contains("/_rels/.rels");
+
+        // The stream is still open, and nothing was written to it
+        await Assert.That(stream.CanRead).IsTrue();
+        await Assert.That(stream.ToArray()).IsEquivalentTo(before, CollectionOrdering.Matching);
+    }
+
+    [Test]
+    [Arguments(false)]
+    [Arguments(true)]
+    public async Task OpenThrowsForFileWhenRelationshipsHaveNoContentType(bool isEditable)
+    {
+        var path = Path.Combine(Path.GetTempPath(), Guid.NewGuid() + ".docx");
+
+        try
+        {
+            using (var stream = CreateWordPackage(relationshipDeclarations: string.Empty))
+            {
+                File.WriteAllBytes(path, stream.ToArray());
+            }
+
+            var before = File.ReadAllBytes(path);
+
+            Assert.ThrowsExactly<OpenXmlPackageException>(() => WordprocessingDocument.Open(path, isEditable));
+
+            // The file is closed again, and nothing was written to it
+            await Assert.That(File.ReadAllBytes(path)).IsEquivalentTo(before, CollectionOrdering.Matching);
+        }
+        finally
+        {
+            File.Delete(path);
+        }
+    }
+
+    // The content type decides what a relationship part is, not how it was declared
+    [Test]
+    [Arguments($"""<Default Extension="rels" ContentType="{relationshipsContentType}"/>""")]
+    [Arguments($"""<Default Extension="RELS" ContentType="{relationshipsContentType}"/>""")]
+    [Arguments($"""<Override PartName="/_rels/.rels" ContentType="{relationshipsContentType}"/>""")]
+    public async Task OpenReadsRelationshipsHoweverTheyAreDeclared(string relationshipDeclarations)
+    {
+        using var stream = CreateWordPackage(relationshipDeclarations);
+        using var word = WordprocessingDocument.Open(stream, false);
+
+        await Assert.That(word.MainDocumentPart).IsNotNull();
+        await Assert.That(word.MainDocumentPart!.Document!.Body!.ChildElements.Count).IsEqualTo(1);
+    }
+
+    // Nothing was ignored in these, so they open as before
+    [Test]
+    [Arguments(false)]
+    [Arguments(true)]
+    public async Task OpenAllowsPackageWithoutRelationships(bool isEditable)
+    {
+        using var stream = CreateWordPackage(relationshipDeclarations: string.Empty, hasRelationships: false);
+        using var word = WordprocessingDocument.Open(stream, isEditable);
+
+        await Assert.That(word.MainDocumentPart).IsNull();
+    }
+
+    [Test]
+    public async Task OpenAllowsEmptyPackage()
+    {
+        using var stream = new MemoryStream();
+
+        using (new ZipArchive(stream, ZipArchiveMode.Create, leaveOpen: true))
+        {
+        }
+
+        using var word = WordprocessingDocument.Open(stream, false);
+
+        await Assert.That(word.MainDocumentPart).IsNull();
+    }
+
+    static MemoryStream CreateWordPackage(string relationshipDeclarations, bool hasRelationships = true)
+    {
+        var stream = new MemoryStream();
+
+        using (var zip = new ZipArchive(stream, ZipArchiveMode.Create, leaveOpen: true))
+        {
+            Write(
+                zip,
+                "[Content_Types].xml",
+                $"""
+                 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+                 <Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
+                   <Default Extension="xml" ContentType="application/xml"/>
+                   {relationshipDeclarations}
+                   <Override PartName="/word/document.xml" ContentType="{wordprocessingMlContentType}"/>
+                 </Types>
+                 """);
+
+            if (hasRelationships)
+            {
+                Write(
+                    zip,
+                    "_rels/.rels",
+                    """
+                    <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+                    <Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+                      <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>
+                    </Relationships>
+                    """);
+            }
+
+            Write(
+                zip,
+                "word/document.xml",
+                """
+                <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+                <w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
+                  <w:body><w:p/></w:body>
+                </w:document>
+                """);
+        }
+
+        stream.Position = 0;
+        return stream;
+
+        static void Write(ZipArchive zip, string name, string content)
+        {
+            using var writer = new StreamWriter(zip.CreateEntry(name).Open());
+            writer.Write(content);
+        }
     }
 }
