@@ -1,6 +1,7 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
+using OfficeOpenXml.Generator.Editor;
 using OfficeOpenXml.Generator.Models;
 
 namespace OfficeOpenXml.Generator;
@@ -87,6 +88,7 @@ public static class LinqGeneratorExtensions
 
     static void GenerateClassFilePreamble(TextWriter output)
     {
+        output.WriteGeneratedFileStart();
         output.WriteLine("// Copyright (c) Microsoft. All rights reserved.");
         output.WriteLine("// Licensed under the MIT license. See LICENSE file in the project root for full license information.");
         output.WriteLine();

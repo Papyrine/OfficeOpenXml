@@ -199,8 +199,7 @@ public static class DataModelWriterExtensions
 
     static void WriteTypeDetails(this IndentedTextWriter writer, OpenXmlGeneratorServices services, SchemaType element)
     {
-        // Since some types will not be shadowing an existing static type, it's easier to just disable the warning
-        writer.WriteLine("#pragma warning disable CS0109");
+        // Some types don't hide a field of a base class, so their "new" gets CS0109. The start of the file turns that off
         writer.Write("internal static readonly new OpenXmlQualifiedName ElementQName = ");
         writer.WriteQName(services, element.Name.QName);
         writer.WriteLine(";");
@@ -210,7 +209,6 @@ public static class DataModelWriterExtensions
         writer.WriteLine(";");
 
         writer.WriteLine("internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);");
-        writer.WriteLine("#pragma warning restore CS0109");
     }
 
     static void WriteType(this IndentedTextWriter writer, OpenXmlGeneratorServices services, SchemaType element)

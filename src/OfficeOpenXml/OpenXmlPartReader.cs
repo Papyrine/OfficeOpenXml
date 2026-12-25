@@ -139,17 +139,14 @@ public class OpenXmlPartReader : OpenXmlReader
             ThrowIfNull();
             ThrowIfEof();
 
-            if (elementState == ElementState.Start ||
-                elementState == ElementState.LeafStart)
+            if (elementState is ElementState.Start or ElementState.LeafStart)
             {
                 Debug.Assert(elementStack.Count > 0);
 
                 return new(attributeList);
             }
-            else
-            {
-                return NoAttributes;
-            }
+
+            return NoAttributes;
         }
     }
 
@@ -164,17 +161,14 @@ public class OpenXmlPartReader : OpenXmlReader
             ThrowIfNull();
             ThrowIfEof();
 
-            if (elementState == ElementState.Start ||
-                elementState == ElementState.LeafStart)
+            if (elementState is ElementState.Start or ElementState.LeafStart)
             {
                 Debug.Assert(elementStack.Count > 0);
 
                 return nsDecls;
             }
-            else
-            {
-                return [];
-            }
+
+            return [];
         }
     }
 
@@ -205,9 +199,6 @@ public class OpenXmlPartReader : OpenXmlReader
                 Debug.Assert(ElementType == typeof(OpenXmlMiscNode));
                 return true;
             }
-            else
-            {
-            }
 
             return false;
         }
@@ -224,7 +215,7 @@ public class OpenXmlPartReader : OpenXmlReader
 
             if (!IsMiscNode)
             {
-                if (elementState == ElementState.Start || elementState == ElementState.LeafStart)
+                if (elementState is ElementState.Start or ElementState.LeafStart)
                 {
                     return true;
                 }
@@ -245,8 +236,7 @@ public class OpenXmlPartReader : OpenXmlReader
 
             if (!IsMiscNode)
             {
-                if (elementState == ElementState.End || elementState == ElementState.LeafEnd
-                    || elementState == ElementState.LoadEnd)
+                if (elementState is ElementState.End or ElementState.LeafEnd or ElementState.LoadEnd)
                 {
                     return true;
                 }
@@ -436,11 +426,9 @@ public class OpenXmlPartReader : OpenXmlReader
                     elementState = ElementState.EOF;
                     return false;
                 }
-                else
-                {
-                    GetElementInformation();
-                    return true;
-                }
+
+                GetElementInformation();
+                return true;
 
             default:
                 break;
@@ -453,11 +441,9 @@ public class OpenXmlPartReader : OpenXmlReader
             elementState = ElementState.EOF;
             return false;
         }
-        else
-        {
-            GetElementInformation();
-            return true;
-        }
+
+        GetElementInformation();
+        return true;
     }
 
     /// <summary>
@@ -529,7 +515,8 @@ public class OpenXmlPartReader : OpenXmlReader
         {
             return false;
         }
-        else if (elementState == ElementState.End)
+
+        if (elementState == ElementState.End)
         {
             return false;
         }
@@ -813,7 +800,7 @@ public class OpenXmlPartReader : OpenXmlReader
                     elementState = ElementState.LeafStart;
                     element.Load(xmlReader, OpenXmlLoadMode.Full);
                 }
-                else if (element is OpenXmlLeafElement || element is OpenXmlLeafTextElement)
+                else if (element is OpenXmlLeafElement or OpenXmlLeafTextElement)
                 {
                     elementState = ElementState.LeafStart;
                     element.Load(xmlReader, OpenXmlLoadMode.Full);
@@ -850,7 +837,7 @@ public class OpenXmlPartReader : OpenXmlReader
         // AlternateContent / Choice / Fallback needs special treatment
         // The ElementFactory( ) of the Choice / Fallback depends on the parent of AlternateContentChoice
         // TODO: find a better solution
-        if (element is AlternateContentChoice || element is AlternateContentFallback)
+        if (element is AlternateContentChoice or AlternateContentFallback)
         {
             if (elementStack.Count > 2)
             {
