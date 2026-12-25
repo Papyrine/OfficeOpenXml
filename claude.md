@@ -62,7 +62,7 @@ dotnet run --project src/OfficeOpenXml.Benchmarks -c Release -- --filter "*Scena
 - The solution has to stay in `src`: ProjectDefaults writes `.editorconfig` to the folder above the solution.
 - Tests run on net10.0, plus net472 on Windows. Packages that .NET already includes must only be referenced for net472, or restore fails on Ubuntu (NU1510) but not on Windows. To check locally, restore a separate copy with `-p:TestTargetFrameworks=net10.0 -p:Configuration=Release`.
 - Only Release treats warnings as errors. That includes the .NET analyzers and NuGet vulnerability warnings, so a newly reported vulnerable package fails restore.
-- Only Release runs the trim analyzer on the library, because it adds about 4 seconds to each compile. So a Debug build doesn't warn about reflection that would break trimming.
+- Only a Release build runs the analyzers on the library, the trim analyzer included. Without them, a full Debug build takes about 18 seconds, not 30. So a Debug build doesn't report what they find, such as reflection that would break trimming.
 - Build output goes to `artifacts/`, and a Release build also writes the package to `nugets/`.
 
 ## Shared settings and docs
