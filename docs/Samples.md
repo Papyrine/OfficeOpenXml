@@ -3,10 +3,10 @@
 The samples are in [`src/OfficeOpenXml.Tests/Samples`](/src/OfficeOpenXml.Tests/Samples), and run as tests:
 
 ```
-dotnet test --project src/OfficeOpenXml.Tests -c Release -f net10.0 --treenode-filter "/*/Samples/SampleTests/*"
+dotnet test --project src/OfficeOpenXml.Tests -c Release -f net11.0 --treenode-filter "/*/Samples/SampleTests/*"
 ```
 
-The files they make are kept in `artifacts/bin/OfficeOpenXml.Tests/release_net10.0/Samples`, so that they can be opened in Office.
+The files they make are kept in `artifacts/bin/OfficeOpenXml.Tests/release_net11.0/Samples`, so that they can be opened in Office.
 
 
 ## Threaded comments in Excel

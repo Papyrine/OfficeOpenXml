@@ -41,12 +41,9 @@
   <PropertyGroup>
     <Version>0.1.0</Version>
     <AssemblyVersion>1.0.0</AssemblyVersion>
-  </PropertyGroup>
-
-  <PropertyGroup>
-    <LatestTargetFramework>net10.0</LatestTargetFramework>
-    <ProductTargetFrameworks>net10.0;net472</ProductTargetFrameworks>
-    <TestTargetFrameworks>net10.0</TestTargetFrameworks>
+    <LatestTargetFramework>net11.0</LatestTargetFramework>
+    <ProductTargetFrameworks>net10.0;net11.0;net472</ProductTargetFrameworks>
+    <TestTargetFrameworks>net11.0</TestTargetFrameworks>
     <TestTargetFrameworks Condition=" '$(OS)' == 'Windows_NT' ">$(TestTargetFrameworks);net472</TestTargetFrameworks>
   </PropertyGroup>
 

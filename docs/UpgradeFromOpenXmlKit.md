@@ -7,7 +7,7 @@ The types and their members are nearly all the same as in OpenXmlKit 1.2, so mos
 
 ## Before starting
 
-**Frameworks.** Every framework that OpenXmlKit supports is supported. .NET 11 apps use the net10.0 build. .NET Framework 4.7.2 is supported too, where OpenXmlKit needs 4.8.
+**Frameworks.** Every framework that OpenXmlKit supports is supported. .NET Framework 4.7.2 is supported too, where OpenXmlKit needs 4.8.
 
 **Other packages.** Check for packages that take or return objects from `OpenXmlKit` or `DocumentFormat.OpenXml`. They won't accept the ones from this library, even though the type names are the same. Either wait for a version that uses `OfficeOpenXml`, or pass the document between them as bytes:
 

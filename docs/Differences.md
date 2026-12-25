@@ -120,22 +120,22 @@ The net472 build wasn't measured.
 These come from [OpenXmlKit](https://github.com/Papyrine/OpenXmlKit), which was built on upstream's package and is now part of this library:
 
 - **`OfficeOpenXml.Word`** builds and reads Word documents, on top of the elements in `OfficeOpenXml.Wordprocessing`. See [Word.md](Word.md).
-- **`OfficeOpenXml.Streaming`** writes docx, xlsx and pptx files to streams that can't seek. It is only in the net10.0 assembly. See [Streaming.md](Streaming.md).
+- **`OfficeOpenXml.Streaming`** writes docx, xlsx and pptx files to streams that can't seek. It isn't in the net472 assembly. See [Streaming.md](Streaming.md).
 - **`OfficeOpenXml.XmlChars`** removes the characters that XML doesn't allow from text.
 
-The overloads of `Color.TryParse`, `Color.TryParseArgb` and `XmlChars.Strip` that take a `ReadOnlySpan<char>` are only in the net10.0 assembly.
+The overloads of `Color.TryParse`, `Color.TryParseArgb` and `XmlChars.Strip` that take a `ReadOnlySpan<char>` aren't in the net472 assembly.
 
 The package also has an MSBuild file, `OfficeOpenXml.props`. It does nothing unless a project sets `OfficeOpenXmlAliases`, which adds [aliases for the types in `OfficeOpenXml.Word`](Word.md#name-collisions).
 
 ## Removed APIs
 
-None on the frameworks that are still supported. Apart from the namespaces and the added APIs, the net10.0 assembly has the same public API as upstream's four net10.0 assemblies together. The net472 assembly has the same as upstream's four net46 assemblies, which are the ones net472 apps get from upstream.
+None on the frameworks that are still supported. Apart from the namespaces and the added APIs, the net10.0 assembly has the same public API as upstream's four net10.0 assemblies together. The net11.0 assembly is built from the same code as the net10.0 one. The net472 assembly has the same as upstream's four net46 assemblies, which are the ones net472 apps get from upstream.
 
 ## Supported frameworks
 
 | | Frameworks |
 |---|---|
-| This fork | net472, net10.0 |
+| This fork | net472, net10.0, net11.0 |
 | Upstream | net35, net40, net46, netstandard2.0, net8.0, net10.0 (Framework also has net6.0) |
 
 These can use upstream's packages but not this fork's:
@@ -144,11 +144,11 @@ These can use upstream's packages but not this fork's:
 - .NET apps older than .NET 10, including .NET 8 and 9
 - Libraries that target .NET Standard
 
-.NET versions after 10 use the net10.0 build.
+.NET versions after 11 use the net11.0 build. With upstream's packages, .NET 11 apps use the net10.0 build.
 
 ## Assembly sizes
 
-Release build sizes in KB, built with the same settings and without debugging symbols. The net472 column compares with upstream's net46 build.
+Release build sizes in KB, built with the same settings and without debugging symbols. The net472 column compares with upstream's net46 build. The net11.0 assembly is the same size as the net10.0 one.
 
 | Assembly | net472 | net10.0 |
 |---|--:|--:|

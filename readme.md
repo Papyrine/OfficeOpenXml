@@ -168,7 +168,7 @@ Check these first:
 
 ## Building
 
-Requires the [.NET 11 SDK](https://dotnet.microsoft.com/download), and the .NET 10 runtime to run the tests. The .NET Framework tests only run on Windows.
+Requires the [.NET 11 SDK](https://dotnet.microsoft.com/download). The .NET Framework tests only run on Windows.
 
 ```
 dotnet build src

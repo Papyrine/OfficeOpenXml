@@ -36,11 +36,11 @@ dotnet build src --configuration Release
 dotnet test --solution src/OfficeOpenXml.slnx --configuration Release
 
 # One project on one framework
-dotnet test --project src/OfficeOpenXml.Tests -c Release -f net10.0
+dotnet test --project src/OfficeOpenXml.Tests -c Release -f net11.0
 
 # One test method, or one class
-dotnet test --project src/OfficeOpenXml.Tests -c Release -f net10.0 --treenode-filter "/*/*/*/SinglePartMalformedRoundtrips*"
-dotnet test --project src/OfficeOpenXml.Tests -c Release -f net10.0 --treenode-filter "/*/*/PackageUriHandlingTests/*"
+dotnet test --project src/OfficeOpenXml.Tests -c Release -f net11.0 --treenode-filter "/*/*/*/SinglePartMalformedRoundtrips*"
+dotnet test --project src/OfficeOpenXml.Tests -c Release -f net11.0 --treenode-filter "/*/*/PackageUriHandlingTests/*"
 
 # Benchmarks matching a filter
 dotnet run --project src/OfficeOpenXml.Benchmarks -c Release -- --filter "*CloneNode*"
@@ -52,7 +52,7 @@ dotnet run --project src/OfficeOpenXml.Benchmarks -c Release -- --filter "*Scena
 - Tests are TUnit on Microsoft.Testing.Platform, so narrow with `--treenode-filter "/assembly/namespace/class/method"`, not VSTest's `--filter`.
 - TUnit assertions only run when awaited. In callbacks that can't be async, such as event handlers, use `SyncAssert`.
 - TUnit runs all tests in parallel. Mark tests that change shared state with `[NotInParallel]`.
-- Snapshot tests use [Verify](https://github.com/VerifyTests/Verify). When a change to the output is intended, review the `*.received.*` files and rename them over the `*.verified.*` ones. Both frameworks normally share one verified file, so drop the `.DotNet10_0` or `.Net4_7` part of the received name.
+- Snapshot tests use [Verify](https://github.com/VerifyTests/Verify). When a change to the output is intended, review the `*.received.*` files and rename them over the `*.verified.*` ones. Both frameworks normally share one verified file, so drop the `.DotNet11_0` or `.Net4_7` part of the received name.
 - `IsEqualTo` on a collection compares references. To compare the contents, use `IsEquivalentTo(expected, CollectionOrdering.Matching)`. Without the second argument, the order is ignored.
 - Tests write two files in the library, and fail when they were out of date: `buildTransitive/OfficeOpenXml.props` (`AliasPropsTests`) and `Word/SchemaOrder.Table.cs` (`SchemaOrderTests`). Commit the changed file and run the tests again.
 - `EveryDocumentTests` opens every test document and reads all of it. Its snapshot lists what couldn't be read, so adding a test document changes it, and so can a change to the schema. It also fails when reading a document changed its file.
@@ -62,7 +62,7 @@ dotnet run --project src/OfficeOpenXml.Benchmarks -c Release -- --filter "*Scena
 - The `Generator*` benchmarks run the generator on the real files in `data/`. A build runs it once for each target framework, and every measurement starts with newly read models, so that caching in them isn't mistaken for a speedup.
 - Building needs the .NET 11 SDK, because the MarkdownSnippets build task only runs on it.
 - The solution has to stay in `src`: ProjectDefaults writes `.editorconfig` to the folder above the solution.
-- Tests run on net10.0, plus net472 on Windows. Packages that .NET already includes must only be referenced for net472, or restore fails on Ubuntu (NU1510) but not on Windows. To check locally, restore a separate copy with `-p:TestTargetFrameworks=net10.0 -p:Configuration=Release`.
+- Tests run on net11.0, plus net472 on Windows. Packages that .NET already includes must only be referenced for net472, or restore fails on Ubuntu (NU1510) but not on Windows. To check locally, restore a separate copy with `-p:TestTargetFrameworks=net11.0 -p:Configuration=Release`.
 - Only Release treats warnings as errors. That includes the .NET analyzers and NuGet vulnerability warnings, so a newly reported vulnerable package fails restore.
 - Only a Release build runs the analyzers on the library, the trim analyzer included. Without them, a full Debug build takes about 18 seconds, not 30. So a Debug build doesn't report what they find, such as reflection that would break trimming.
 - Build output goes to `artifacts/`, and a Release build also writes the package to `nugets/`.
@@ -82,7 +82,7 @@ The element and part classes come from a Roslyn source generator, not from files
 1. `data/` holds JSON describing the schemas, parts, namespaces and schematron rules. Its readme says it is produced by a separate Microsoft back end and shouldn't be edited by hand. It is kept the same as upstream's, so it uses their namespaces. `OpenXmlGeneratorDataSource.Deserialize` renames them as it reads. To fix a wrong schematron rule, add it to `SchematronCorrections` in the models project, and a wrong type to `SchemaCorrections`. A correction of a type throws when the data isn't wrong in the way it expects, which fails the build. Remove it then, if upstream corrected the data.
 2. `src/OfficeOpenXml.Generator` is the source generator. The models and code writers it uses are in `src/OfficeOpenXml.Generator.Models`.
 3. `OfficeOpenXml_Generator_*` properties in the csproj pick what to generate.
-4. `src/generated/` is a copy of the output, written when the net10.0 version of `src/OfficeOpenXml` compiles. It is not compiled, but it is committed so changes can be reviewed.
+4. `src/generated/` is a copy of the output, written when the net11.0 version of `src/OfficeOpenXml` compiles. It is not compiled, but it is committed so changes can be reviewed.
 
 Never edit `src/generated/`. After changing the generator or `data/`, build and commit the updated files: CI deletes them, rebuilds and fails if anything differs. So the generator sorts and compares text by ordinal, never by the culture of the computer. To add members to a generated class, write a partial class under `src/OfficeOpenXml/Schema` or `Packaging` (`TableRow.cs` is a small example).
 
@@ -122,7 +122,7 @@ Saving only writes the parts whose root element `IsChanged`, so a change that is
 
 ## Constraints
 
-- The library targets net472 and net10.0, set in the root `Directory.Build.props`. For code that differs between them, use `#if NET` or `#if NETFRAMEWORK`.
+- The library targets net472, net10.0 and net11.0, set in the root `Directory.Build.props`. For code that differs between .NET Framework and .NET, use `#if NET` or `#if NETFRAMEWORK`. Nothing differs between net10.0 and net11.0.
 - [Polyfill](https://github.com/SimonCropp/Polyfill) supplies newer .NET APIs on net472 and in the generator, which has to stay on netstandard2.0 because the compiler loads it. The package has no dependencies on net472, so APIs that need `System.Memory` are only there on .NET. `HashCode` and `ObsoleteAttribute` have their own copies in `src/OfficeOpenXml`, because Polyfill doesn't have them.
 - A compiler only loads the generator when it has everything the generator was built with. So `Microsoft.CodeAnalysis.CSharp` can't be newer than the compiler of the SDK in `global.json` (`CS9057`), and `System.Text.Json` and `System.Collections.Immutable` can't have a later major version than the .NET that the compilers and the generator tests run on.
 - Internal types aren't in a namespace. The exception is the `ObsoleteAttribute` copy, which compilers find by its full name. `Squash.xml` relies on this to tell them from polyfills.
@@ -139,7 +139,7 @@ Saving only writes the parts whose root element `IsChanged`, so a change that is
 - Upstream's workflows for signing, code coverage, CodeQL and agents are removed, and Dependabot is paused in `.github/dependabot.yml`.
 - Pushing a tag such as `1.2.3` builds that version, and publishes it to nuget.org if everything passes and the tag is on `main`. `milestone-release.yml` creates the GitHub release for the tag, and lists the issues of the milestone with the same name in it. It is the same file as in the sibling repos.
 - Don't bring in upstream's tags, because a tag here means a release of this package. `git fetch upstream --no-tags` keeps them out of the clone.
-- Build tests Release on Windows (net472 and net10.0) and Ubuntu (net10.0), plus one Debug job on Windows because the library's assertions only run in Debug. The Ubuntu job also checks `src/generated/`, and the Windows Release job uploads the package. TUnit writes the test results to the summary of each run, and snapshots that don't match are uploaded.
+- Build tests Release on Windows (net472 and net11.0) and Ubuntu (net11.0), plus one Debug job on Windows because the library's assertions only run in Debug. The Ubuntu job also checks `src/generated/`, and the Windows Release job uploads the package. TUnit writes the test results to the summary of each run, and snapshots that don't match are uploaded.
 - Benchmarks only run when started by hand: `gh workflow run benchmarks.yml`.
 - Pushes that only touch `docs/` or markdown files only start `on-push-do-docs.yml`, which commits any snippet changes to the branch.
 - The AOT workflow publishes `src/OfficeOpenXml.AotSamples`, which compiles the files in `src/OfficeOpenXml.Tests/Samples`. Only code that its `Program.cs` calls is checked, so add new samples there. It only uses AOT in Release. The workflow sets `SamplesPublishAot`, not `PublishAot`, because the netstandard2.0 generator projects can't be AOT compiled.
