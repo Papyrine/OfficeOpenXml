@@ -6,29 +6,25 @@
 
 using System.Xml.Linq;
 
-namespace OfficeOpenXml.Linq
+namespace OfficeOpenXml.Linq;
+
+/// <summary>
+/// Declares XNamespace and XName fields for the xmlns:asvg="http://schemas.microsoft.com/office/drawing/2016/SVG/main" namespace.
+/// </summary>
+public static partial class ASVG
 {
     /// <summary>
-    /// Declares XNamespace and XName fields for the xmlns:asvg="http://schemas.microsoft.com/office/drawing/2016/SVG/main" namespace.
+    /// Defines the XML namespace associated with the asvg prefix.
     /// </summary>
-    public static partial class ASVG
-    {
-        /// <summary>
-        /// Defines the XML namespace associated with the asvg prefix.
-        /// </summary>
-        public static readonly XNamespace asvg = "http://schemas.microsoft.com/office/drawing/2016/SVG/main";
+    public static readonly XNamespace asvg = "http://schemas.microsoft.com/office/drawing/2016/SVG/main";
 
-        /// <summary>
-        /// Represents the asvg:svgBlip XML element.
-        /// </summary>
-        /// <remarks>
-        /// <para>As an XML element, it:</para>
-        /// <list type="bullet">
-        /// <item><description>has the following parent XML elements: <see cref="A.ext" />, <see cref="A.graphicData" />.</description></item>
-        /// <item><description>has the following XML attributes: <see cref="R.embed" />, <see cref="R.link" />.</description></item>
-        /// <item><description>corresponds to the following strongly-typed classes: SVGBlip.</description></item>
-        /// </list>
-        /// </remarks>
-        public static readonly XName svgBlip = asvg + "svgBlip";
-    }
+    /// <remarks>
+    /// <para>As an XML element:</para>
+    /// <list type="bullet">
+    /// <item>parent XML elements: <see cref="A.ext" />, <see cref="A.graphicData" />.</item>
+    /// <item>XML attributes: <see cref="R.embed" />, <see cref="R.link" />.</item>
+    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2019.Drawing.SVG.SVGBlip" />.</item>
+    /// </list>
+    /// </remarks>
+    public static readonly XName svgBlip = asvg + "svgBlip";
 }

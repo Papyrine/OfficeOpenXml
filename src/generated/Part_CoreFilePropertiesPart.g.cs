@@ -11,39 +11,38 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 
-namespace OfficeOpenXml.Packaging
+namespace OfficeOpenXml.Packaging;
+
+/// <summary>
+/// Defines the CoreFilePropertiesPart
+/// </summary>
+public partial class CoreFilePropertiesPart : OpenXmlPart,
+    IFixedContentTypePart
 {
+    internal const string ContentTypeConstant = "application/vnd.openxmlformats-package.core-properties+xml";
+    internal const string RelationshipTypeConstant = "http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties";
+
     /// <summary>
-    /// Defines the CoreFilePropertiesPart
+    /// Creates an instance of the CoreFilePropertiesPart OpenXmlType
     /// </summary>
-    public partial class CoreFilePropertiesPart : OpenXmlPart,
-        IFixedContentTypePart
+    internal CoreFilePropertiesPart()
     {
-        internal const string ContentTypeConstant = "application/vnd.openxmlformats-package.core-properties+xml";
-        internal const string RelationshipTypeConstant = "http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties";
-
-        /// <summary>
-        /// Creates an instance of the CoreFilePropertiesPart OpenXmlType
-        /// </summary>
-        internal CoreFilePropertiesPart()
-        {
-        }
-
-        /// <inheritdoc/>
-        public sealed override string ContentType => ContentTypeConstant;
-
-        /// <inheritdoc/>
-        public sealed override string RelationshipType => RelationshipTypeConstant;
-        
-        /// <inheritdoc/>
-        public override IFeatureCollection Features => _features ??= new GeneratedFeatures(this);
-        
-        private sealed class GeneratedFeatures : TypedPartFeatureCollection, ITargetFeature
-        {
-            public GeneratedFeatures(OpenXmlPart part) : base(part) { }
-            string ITargetFeature.Name => "core";
-            string ITargetFeature.Path => "docProps";
-        }
-    
     }
+
+    /// <inheritdoc/>
+    public sealed override string ContentType => ContentTypeConstant;
+
+    /// <inheritdoc/>
+    public sealed override string RelationshipType => RelationshipTypeConstant;
+    
+    /// <inheritdoc/>
+    public override IFeatureCollection Features => _features ??= new GeneratedFeatures(this);
+    
+    private sealed class GeneratedFeatures : TypedPartFeatureCollection, ITargetFeature
+    {
+        public GeneratedFeatures(OpenXmlPart part) : base(part) { }
+        string ITargetFeature.Name => "core";
+        string ITargetFeature.Path => "docProps";
+    }
+
 }

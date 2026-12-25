@@ -11,39 +11,38 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 
-namespace OfficeOpenXml.Packaging
+namespace OfficeOpenXml.Packaging;
+
+/// <summary>
+/// Defines the LegacyDiagramTextPart
+/// </summary>
+public partial class LegacyDiagramTextPart : OpenXmlPart,
+    IFixedContentTypePart
 {
+    internal const string ContentTypeConstant = "application/vnd.ms-office.legacyDiagramText";
+    internal const string RelationshipTypeConstant = "http://schemas.microsoft.com/office/2006/relationships/legacyDiagramText";
+
     /// <summary>
-    /// Defines the LegacyDiagramTextPart
+    /// Creates an instance of the LegacyDiagramTextPart OpenXmlType
     /// </summary>
-    public partial class LegacyDiagramTextPart : OpenXmlPart,
-        IFixedContentTypePart
+    internal LegacyDiagramTextPart()
     {
-        internal const string ContentTypeConstant = "application/vnd.ms-office.legacyDiagramText";
-        internal const string RelationshipTypeConstant = "http://schemas.microsoft.com/office/2006/relationships/legacyDiagramText";
-
-        /// <summary>
-        /// Creates an instance of the LegacyDiagramTextPart OpenXmlType
-        /// </summary>
-        internal LegacyDiagramTextPart()
-        {
-        }
-
-        /// <inheritdoc/>
-        public sealed override string ContentType => ContentTypeConstant;
-
-        /// <inheritdoc/>
-        public sealed override string RelationshipType => RelationshipTypeConstant;
-        
-        /// <inheritdoc/>
-        public override IFeatureCollection Features => _features ??= new GeneratedFeatures(this);
-        
-        private sealed class GeneratedFeatures : TypedPartFeatureCollection, ITargetFeature
-        {
-            public GeneratedFeatures(OpenXmlPart part) : base(part) { }
-            string ITargetFeature.Extension => ".bin";
-            string ITargetFeature.Name => "legacyDiagramText";
-        }
-    
     }
+
+    /// <inheritdoc/>
+    public sealed override string ContentType => ContentTypeConstant;
+
+    /// <inheritdoc/>
+    public sealed override string RelationshipType => RelationshipTypeConstant;
+    
+    /// <inheritdoc/>
+    public override IFeatureCollection Features => _features ??= new GeneratedFeatures(this);
+    
+    private sealed class GeneratedFeatures : TypedPartFeatureCollection, ITargetFeature
+    {
+        public GeneratedFeatures(OpenXmlPart part) : base(part) { }
+        string ITargetFeature.Extension => ".bin";
+        string ITargetFeature.Name => "legacyDiagramText";
+    }
+
 }

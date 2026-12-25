@@ -16,7369 +16,7074 @@ using System;
 using System.Collections.Generic;
 using System.IO.Packaging;
 
-namespace OfficeOpenXml.Office2010.Word
+namespace OfficeOpenXml.Office2010.Word;
+
+/// <summary>
+/// <para>Defines the RunConflictInsertion Class.</para>
+/// <para>This class is available in Office 2010 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is w14:conflictIns.</para>
+/// </summary>
+/// <remarks>
+/// <para>The following table lists the possible child types:</para>
+/// <list type="bullet">
+///   <item><see cref="OfficeOpenXml.Math.Accent" /> <c>&lt;m:acc></c></item>
+///   <item><see cref="OfficeOpenXml.Math.Bar" /> <c>&lt;m:bar></c></item>
+///   <item><see cref="OfficeOpenXml.Math.BorderBox" /> <c>&lt;m:borderBox></c></item>
+///   <item><see cref="OfficeOpenXml.Math.Box" /> <c>&lt;m:box></c></item>
+///   <item><see cref="OfficeOpenXml.Math.Delimiter" /> <c>&lt;m:d></c></item>
+///   <item><see cref="OfficeOpenXml.Math.EquationArray" /> <c>&lt;m:eqArr></c></item>
+///   <item><see cref="OfficeOpenXml.Math.Fraction" /> <c>&lt;m:f></c></item>
+///   <item><see cref="OfficeOpenXml.Math.MathFunction" /> <c>&lt;m:func></c></item>
+///   <item><see cref="OfficeOpenXml.Math.GroupChar" /> <c>&lt;m:groupChr></c></item>
+///   <item><see cref="OfficeOpenXml.Math.LimitLower" /> <c>&lt;m:limLow></c></item>
+///   <item><see cref="OfficeOpenXml.Math.LimitUpper" /> <c>&lt;m:limUpp></c></item>
+///   <item><see cref="OfficeOpenXml.Math.Matrix" /> <c>&lt;m:m></c></item>
+///   <item><see cref="OfficeOpenXml.Math.Nary" /> <c>&lt;m:nary></c></item>
+///   <item><see cref="OfficeOpenXml.Math.OfficeMath" /> <c>&lt;m:oMath></c></item>
+///   <item><see cref="OfficeOpenXml.Math.Paragraph" /> <c>&lt;m:oMathPara></c></item>
+///   <item><see cref="OfficeOpenXml.Math.Phantom" /> <c>&lt;m:phant></c></item>
+///   <item><see cref="OfficeOpenXml.Math.Run" /> <c>&lt;m:r></c></item>
+///   <item><see cref="OfficeOpenXml.Math.Radical" /> <c>&lt;m:rad></c></item>
+///   <item><see cref="OfficeOpenXml.Math.PreSubSuper" /> <c>&lt;m:sPre></c></item>
+///   <item><see cref="OfficeOpenXml.Math.Subscript" /> <c>&lt;m:sSub></c></item>
+///   <item><see cref="OfficeOpenXml.Math.SubSuperscript" /> <c>&lt;m:sSubSup></c></item>
+///   <item><see cref="OfficeOpenXml.Math.Superscript" /> <c>&lt;m:sSup></c></item>
+///   <item><see cref="OfficeOpenXml.Wordprocessing.BidirectionalOverride" /> <c>&lt;w:bdo></c></item>
+///   <item><see cref="OfficeOpenXml.Wordprocessing.BookmarkStart" /> <c>&lt;w:bookmarkStart></c></item>
+///   <item><see cref="OfficeOpenXml.Wordprocessing.ContentPart" /> <c>&lt;w:contentPart></c></item>
+///   <item><see cref="OfficeOpenXml.Wordprocessing.BidirectionalEmbedding" /> <c>&lt;w:dir></c></item>
+///   <item><see cref="OfficeOpenXml.Wordprocessing.CustomXmlInsRangeEnd" /> <c>&lt;w:customXmlInsRangeEnd></c></item>
+///   <item><see cref="OfficeOpenXml.Wordprocessing.CustomXmlDelRangeEnd" /> <c>&lt;w:customXmlDelRangeEnd></c></item>
+///   <item><see cref="OfficeOpenXml.Wordprocessing.CustomXmlMoveFromRangeEnd" /> <c>&lt;w:customXmlMoveFromRangeEnd></c></item>
+///   <item><see cref="OfficeOpenXml.Wordprocessing.CustomXmlMoveToRangeEnd" /> <c>&lt;w:customXmlMoveToRangeEnd></c></item>
+///   <item><see cref="OfficeOpenXml.Office2010.Word.CustomXmlConflictInsertionRangeEnd" /> <c>&lt;w14:customXmlConflictInsRangeEnd></c></item>
+///   <item><see cref="OfficeOpenXml.Office2010.Word.CustomXmlConflictDeletionRangeEnd" /> <c>&lt;w14:customXmlConflictDelRangeEnd></c></item>
+///   <item><see cref="OfficeOpenXml.Wordprocessing.BookmarkEnd" /> <c>&lt;w:bookmarkEnd></c></item>
+///   <item><see cref="OfficeOpenXml.Wordprocessing.CommentRangeStart" /> <c>&lt;w:commentRangeStart></c></item>
+///   <item><see cref="OfficeOpenXml.Wordprocessing.CommentRangeEnd" /> <c>&lt;w:commentRangeEnd></c></item>
+///   <item><see cref="OfficeOpenXml.Wordprocessing.MoveFromRangeEnd" /> <c>&lt;w:moveFromRangeEnd></c></item>
+///   <item><see cref="OfficeOpenXml.Wordprocessing.MoveToRangeEnd" /> <c>&lt;w:moveToRangeEnd></c></item>
+///   <item><see cref="OfficeOpenXml.Wordprocessing.MoveFromRangeStart" /> <c>&lt;w:moveFromRangeStart></c></item>
+///   <item><see cref="OfficeOpenXml.Wordprocessing.MoveToRangeStart" /> <c>&lt;w:moveToRangeStart></c></item>
+///   <item><see cref="OfficeOpenXml.Wordprocessing.PermEnd" /> <c>&lt;w:permEnd></c></item>
+///   <item><see cref="OfficeOpenXml.Wordprocessing.PermStart" /> <c>&lt;w:permStart></c></item>
+///   <item><see cref="OfficeOpenXml.Wordprocessing.ProofError" /> <c>&lt;w:proofErr></c></item>
+///   <item><see cref="OfficeOpenXml.Wordprocessing.Run" /> <c>&lt;w:r></c></item>
+///   <item><see cref="OfficeOpenXml.Wordprocessing.InsertedRun" /> <c>&lt;w:ins></c></item>
+///   <item><see cref="OfficeOpenXml.Wordprocessing.DeletedRun" /> <c>&lt;w:del></c></item>
+///   <item><see cref="OfficeOpenXml.Wordprocessing.MoveFromRun" /> <c>&lt;w:moveFrom></c></item>
+///   <item><see cref="OfficeOpenXml.Wordprocessing.MoveToRun" /> <c>&lt;w:moveTo></c></item>
+///   <item><see cref="OfficeOpenXml.Office2010.Word.RunConflictInsertion" /> <c>&lt;w14:conflictIns></c></item>
+///   <item><see cref="OfficeOpenXml.Office2010.Word.RunConflictDeletion" /> <c>&lt;w14:conflictDel></c></item>
+///   <item><see cref="OfficeOpenXml.Wordprocessing.SdtRun" /> <c>&lt;w:sdt></c></item>
+///   <item><see cref="OfficeOpenXml.Wordprocessing.CustomXmlInsRangeStart" /> <c>&lt;w:customXmlInsRangeStart></c></item>
+///   <item><see cref="OfficeOpenXml.Wordprocessing.CustomXmlDelRangeStart" /> <c>&lt;w:customXmlDelRangeStart></c></item>
+///   <item><see cref="OfficeOpenXml.Wordprocessing.CustomXmlMoveFromRangeStart" /> <c>&lt;w:customXmlMoveFromRangeStart></c></item>
+///   <item><see cref="OfficeOpenXml.Wordprocessing.CustomXmlMoveToRangeStart" /> <c>&lt;w:customXmlMoveToRangeStart></c></item>
+///   <item><see cref="OfficeOpenXml.Office2010.Word.CustomXmlConflictInsertionRangeStart" /> <c>&lt;w14:customXmlConflictInsRangeStart></c></item>
+///   <item><see cref="OfficeOpenXml.Office2010.Word.CustomXmlConflictDeletionRangeStart" /> <c>&lt;w14:customXmlConflictDelRangeStart></c></item>
+/// </list>
+/// </remarks>
+public partial class RunConflictInsertion : RunTrackChangeType
 {
-    /// <summary>
-    /// <para>Defines the RunConflictInsertion Class.</para>
-    /// <para>This class is available in Office 2010 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is w14:conflictIns.</para>
-    /// </summary>
-    /// <remarks>
-    /// <para>The following table lists the possible child types:</para>
-    /// <list type="bullet">
-    ///   <item><description><see cref="OfficeOpenXml.Math.Accent" /> <c>&lt;m:acc></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Math.Bar" /> <c>&lt;m:bar></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Math.BorderBox" /> <c>&lt;m:borderBox></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Math.Box" /> <c>&lt;m:box></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Math.Delimiter" /> <c>&lt;m:d></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Math.EquationArray" /> <c>&lt;m:eqArr></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Math.Fraction" /> <c>&lt;m:f></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Math.MathFunction" /> <c>&lt;m:func></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Math.GroupChar" /> <c>&lt;m:groupChr></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Math.LimitLower" /> <c>&lt;m:limLow></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Math.LimitUpper" /> <c>&lt;m:limUpp></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Math.Matrix" /> <c>&lt;m:m></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Math.Nary" /> <c>&lt;m:nary></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Math.OfficeMath" /> <c>&lt;m:oMath></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Math.Paragraph" /> <c>&lt;m:oMathPara></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Math.Phantom" /> <c>&lt;m:phant></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Math.Run" /> <c>&lt;m:r></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Math.Radical" /> <c>&lt;m:rad></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Math.PreSubSuper" /> <c>&lt;m:sPre></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Math.Subscript" /> <c>&lt;m:sSub></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Math.SubSuperscript" /> <c>&lt;m:sSubSup></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Math.Superscript" /> <c>&lt;m:sSup></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.BidirectionalOverride" /> <c>&lt;w:bdo></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.BookmarkStart" /> <c>&lt;w:bookmarkStart></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.ContentPart" /> <c>&lt;w:contentPart></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.BidirectionalEmbedding" /> <c>&lt;w:dir></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.CustomXmlInsRangeEnd" /> <c>&lt;w:customXmlInsRangeEnd></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.CustomXmlDelRangeEnd" /> <c>&lt;w:customXmlDelRangeEnd></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.CustomXmlMoveFromRangeEnd" /> <c>&lt;w:customXmlMoveFromRangeEnd></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.CustomXmlMoveToRangeEnd" /> <c>&lt;w:customXmlMoveToRangeEnd></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Office2010.Word.CustomXmlConflictInsertionRangeEnd" /> <c>&lt;w14:customXmlConflictInsRangeEnd></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Office2010.Word.CustomXmlConflictDeletionRangeEnd" /> <c>&lt;w14:customXmlConflictDelRangeEnd></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.BookmarkEnd" /> <c>&lt;w:bookmarkEnd></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.CommentRangeStart" /> <c>&lt;w:commentRangeStart></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.CommentRangeEnd" /> <c>&lt;w:commentRangeEnd></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.MoveFromRangeEnd" /> <c>&lt;w:moveFromRangeEnd></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.MoveToRangeEnd" /> <c>&lt;w:moveToRangeEnd></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.MoveFromRangeStart" /> <c>&lt;w:moveFromRangeStart></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.MoveToRangeStart" /> <c>&lt;w:moveToRangeStart></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.PermEnd" /> <c>&lt;w:permEnd></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.PermStart" /> <c>&lt;w:permStart></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.ProofError" /> <c>&lt;w:proofErr></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.Run" /> <c>&lt;w:r></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.InsertedRun" /> <c>&lt;w:ins></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.DeletedRun" /> <c>&lt;w:del></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.MoveFromRun" /> <c>&lt;w:moveFrom></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.MoveToRun" /> <c>&lt;w:moveTo></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Office2010.Word.RunConflictInsertion" /> <c>&lt;w14:conflictIns></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Office2010.Word.RunConflictDeletion" /> <c>&lt;w14:conflictDel></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.SdtRun" /> <c>&lt;w:sdt></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.CustomXmlInsRangeStart" /> <c>&lt;w:customXmlInsRangeStart></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.CustomXmlDelRangeStart" /> <c>&lt;w:customXmlDelRangeStart></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.CustomXmlMoveFromRangeStart" /> <c>&lt;w:customXmlMoveFromRangeStart></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.CustomXmlMoveToRangeStart" /> <c>&lt;w:customXmlMoveToRangeStart></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Office2010.Word.CustomXmlConflictInsertionRangeStart" /> <c>&lt;w14:customXmlConflictInsRangeStart></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Office2010.Word.CustomXmlConflictDeletionRangeStart" /> <c>&lt;w14:customXmlConflictDelRangeStart></c></description></item>
-    /// </list>
-    /// </remarks>
-    public partial class RunConflictInsertion : RunTrackChangeType
-    {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2010/wordml", "conflictIns");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/wordprocessingml/2006/main", "CT_RunTrackChange");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the RunConflictInsertion class.
-        /// </summary>
-        public RunConflictInsertion()
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the RunConflictInsertion class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public RunConflictInsertion(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the RunConflictInsertion class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public RunConflictInsertion(params OpenXmlElement[] childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the RunConflictInsertion class from outer XML.
-        /// </summary>
-        /// <param name="outerXml">Specifies the outer XML of the element.</param>
-        public RunConflictInsertion(string outerXml) : base(outerXml)
-        {
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-            builder.Availability = FileFormatVersions.Office2010;
-            builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-            {
-                new CompositeParticle.Builder(ParticleType.Choice, 0, 0)
-                {
-                    new CompositeParticle.Builder(ParticleType.Group, 1, 1)
-                    {
-                        new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                        {
-                            new CompositeParticle.Builder(ParticleType.Group, 0, 0)
-                            {
-                                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                                {
-                                    new ElementParticle(OfficeOpenXml.Wordprocessing.SdtRun.ElementType, 1, 1),
-                                    new CompositeParticle.Builder(ParticleType.Group, 0, 0)
-                                    {
-                                        new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                                        {
-                                            new CompositeParticle.Builder(ParticleType.Group, 0, 0)
-                                            {
-                                                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                                                {
-                                                    new CompositeParticle.Builder(ParticleType.Group, 0, 0)
-                                                    {
-                                                        new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                                                        {
-                                                            new ElementParticle(OfficeOpenXml.Wordprocessing.ProofError.ElementType, 0, 1),
-                                                            new ElementParticle(OfficeOpenXml.Wordprocessing.PermStart.ElementType, 0, 1),
-                                                            new ElementParticle(OfficeOpenXml.Wordprocessing.PermEnd.ElementType, 0, 1)
-                                                        }
-                                                    },
-                                                    new CompositeParticle.Builder(ParticleType.Group, 0, 0)
-                                                    {
-                                                        new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                                                        {
-                                                            new CompositeParticle.Builder(ParticleType.Group, 0, 0)
-                                                            {
-                                                                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                                                                {
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.BookmarkStart.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.BookmarkEnd.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.CommentRangeStart.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.CommentRangeEnd.ElementType, 1, 1)
-                                                                }
-                                                            },
-                                                            new CompositeParticle.Builder(ParticleType.Group, 0, 0)
-                                                            {
-                                                                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                                                                {
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.MoveFromRangeStart.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.MoveFromRangeEnd.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.MoveToRangeStart.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.MoveToRangeEnd.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.CustomXmlInsRangeStart.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.CustomXmlInsRangeEnd.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.CustomXmlDelRangeStart.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.CustomXmlDelRangeEnd.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.CustomXmlMoveFromRangeStart.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.CustomXmlMoveFromRangeEnd.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.CustomXmlMoveToRangeStart.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.CustomXmlMoveToRangeEnd.ElementType, 1, 1)
-                                                                }
-                                                            },
-                                                            new ElementParticle(OfficeOpenXml.Office2010.Word.CustomXmlConflictInsertionRangeStart.ElementType, 0, 1, version: FileFormatVersions.Office2010),
-                                                            new ElementParticle(OfficeOpenXml.Office2010.Word.CustomXmlConflictInsertionRangeEnd.ElementType, 0, 1, version: FileFormatVersions.Office2010),
-                                                            new ElementParticle(OfficeOpenXml.Office2010.Word.CustomXmlConflictDeletionRangeStart.ElementType, 0, 1, version: FileFormatVersions.Office2010),
-                                                            new ElementParticle(OfficeOpenXml.Office2010.Word.CustomXmlConflictDeletionRangeEnd.ElementType, 0, 1, version: FileFormatVersions.Office2010)
-                                                        }
-                                                    },
-                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.InsertedRun.ElementType, 0, 1),
-                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.DeletedRun.ElementType, 0, 1),
-                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.MoveFromRun.ElementType, 1, 1),
-                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.MoveToRun.ElementType, 1, 1),
-                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.ContentPart.ElementType, 0, 0, version: FileFormatVersions.Office2010),
-                                                    new CompositeParticle.Builder(ParticleType.Group, 0, 1, version: FileFormatVersions.Office2010)
-                                                    {
-                                                        new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-                                                        {
-                                                            new ElementParticle(OfficeOpenXml.Office2010.Word.RunConflictInsertion.ElementType, 0, 1, version: FileFormatVersions.Office2010),
-                                                            new ElementParticle(OfficeOpenXml.Office2010.Word.RunConflictDeletion.ElementType, 0, 1, version: FileFormatVersions.Office2010)
-                                                        }
-                                                    }
-                                                }
-                                            },
-                                            new CompositeParticle.Builder(ParticleType.Group, 0, 0)
-                                            {
-                                                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                                                {
-                                                    new ElementParticle(OfficeOpenXml.Math.Paragraph.ElementType, 1, 1),
-                                                    new ElementParticle(OfficeOpenXml.Math.OfficeMath.ElementType, 1, 1),
-                                                    new CompositeParticle.Builder(ParticleType.Group, 1, 1)
-                                                    {
-                                                        new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                                                        {
-                                                            new ElementParticle(OfficeOpenXml.Math.Accent.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.Bar.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.Box.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.BorderBox.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.Delimiter.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.EquationArray.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.Fraction.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.MathFunction.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.GroupChar.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.LimitLower.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.LimitUpper.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.Matrix.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.Nary.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.Phantom.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.Radical.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.PreSubSuper.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.Subscript.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.SubSuperscript.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.Superscript.ElementType, 1, 1),
-                                                            new CompositeParticle.Builder(ParticleType.Group, 1, 1)
-                                                            {
-                                                                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                                                                {
-                                                                    new ElementParticle(OfficeOpenXml.Math.Run.ElementType, 1, 1)
-                                                                }
-                                                            }
-                                                        }
-                                                    }
-                                                }
-                                            }
-                                        }
-                                    }
-                                }
-                            },
-                            new CompositeParticle.Builder(ParticleType.Group, 1, 1)
-                            {
-                                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                                {
-                                    new ElementParticle(OfficeOpenXml.Wordprocessing.Run.ElementType, 1, 1)
-                                }
-                            },
-                            new ElementParticle(OfficeOpenXml.Wordprocessing.BidirectionalOverride.ElementType, 0, 1, version: FileFormatVersions.Office2010),
-                            new ElementParticle(OfficeOpenXml.Wordprocessing.BidirectionalEmbedding.ElementType, 0, 1, version: FileFormatVersions.Office2010)
-                        }
-                    }
-                }
-            };
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<RunConflictInsertion>(deep);
-    }
-
-    /// <summary>
-    /// <para>Defines the RunConflictDeletion Class.</para>
-    /// <para>This class is available in Office 2010 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is w14:conflictDel.</para>
-    /// </summary>
-    /// <remarks>
-    /// <para>The following table lists the possible child types:</para>
-    /// <list type="bullet">
-    ///   <item><description><see cref="OfficeOpenXml.Math.Accent" /> <c>&lt;m:acc></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Math.Bar" /> <c>&lt;m:bar></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Math.BorderBox" /> <c>&lt;m:borderBox></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Math.Box" /> <c>&lt;m:box></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Math.Delimiter" /> <c>&lt;m:d></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Math.EquationArray" /> <c>&lt;m:eqArr></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Math.Fraction" /> <c>&lt;m:f></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Math.MathFunction" /> <c>&lt;m:func></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Math.GroupChar" /> <c>&lt;m:groupChr></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Math.LimitLower" /> <c>&lt;m:limLow></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Math.LimitUpper" /> <c>&lt;m:limUpp></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Math.Matrix" /> <c>&lt;m:m></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Math.Nary" /> <c>&lt;m:nary></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Math.OfficeMath" /> <c>&lt;m:oMath></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Math.Paragraph" /> <c>&lt;m:oMathPara></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Math.Phantom" /> <c>&lt;m:phant></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Math.Run" /> <c>&lt;m:r></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Math.Radical" /> <c>&lt;m:rad></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Math.PreSubSuper" /> <c>&lt;m:sPre></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Math.Subscript" /> <c>&lt;m:sSub></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Math.SubSuperscript" /> <c>&lt;m:sSubSup></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Math.Superscript" /> <c>&lt;m:sSup></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.BidirectionalOverride" /> <c>&lt;w:bdo></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.BookmarkStart" /> <c>&lt;w:bookmarkStart></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.ContentPart" /> <c>&lt;w:contentPart></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.BidirectionalEmbedding" /> <c>&lt;w:dir></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.CustomXmlInsRangeEnd" /> <c>&lt;w:customXmlInsRangeEnd></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.CustomXmlDelRangeEnd" /> <c>&lt;w:customXmlDelRangeEnd></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.CustomXmlMoveFromRangeEnd" /> <c>&lt;w:customXmlMoveFromRangeEnd></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.CustomXmlMoveToRangeEnd" /> <c>&lt;w:customXmlMoveToRangeEnd></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Office2010.Word.CustomXmlConflictInsertionRangeEnd" /> <c>&lt;w14:customXmlConflictInsRangeEnd></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Office2010.Word.CustomXmlConflictDeletionRangeEnd" /> <c>&lt;w14:customXmlConflictDelRangeEnd></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.BookmarkEnd" /> <c>&lt;w:bookmarkEnd></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.CommentRangeStart" /> <c>&lt;w:commentRangeStart></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.CommentRangeEnd" /> <c>&lt;w:commentRangeEnd></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.MoveFromRangeEnd" /> <c>&lt;w:moveFromRangeEnd></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.MoveToRangeEnd" /> <c>&lt;w:moveToRangeEnd></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.MoveFromRangeStart" /> <c>&lt;w:moveFromRangeStart></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.MoveToRangeStart" /> <c>&lt;w:moveToRangeStart></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.PermEnd" /> <c>&lt;w:permEnd></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.PermStart" /> <c>&lt;w:permStart></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.ProofError" /> <c>&lt;w:proofErr></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.Run" /> <c>&lt;w:r></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.InsertedRun" /> <c>&lt;w:ins></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.DeletedRun" /> <c>&lt;w:del></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.MoveFromRun" /> <c>&lt;w:moveFrom></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.MoveToRun" /> <c>&lt;w:moveTo></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Office2010.Word.RunConflictInsertion" /> <c>&lt;w14:conflictIns></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Office2010.Word.RunConflictDeletion" /> <c>&lt;w14:conflictDel></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.SdtRun" /> <c>&lt;w:sdt></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.CustomXmlInsRangeStart" /> <c>&lt;w:customXmlInsRangeStart></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.CustomXmlDelRangeStart" /> <c>&lt;w:customXmlDelRangeStart></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.CustomXmlMoveFromRangeStart" /> <c>&lt;w:customXmlMoveFromRangeStart></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.CustomXmlMoveToRangeStart" /> <c>&lt;w:customXmlMoveToRangeStart></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Office2010.Word.CustomXmlConflictInsertionRangeStart" /> <c>&lt;w14:customXmlConflictInsRangeStart></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Office2010.Word.CustomXmlConflictDeletionRangeStart" /> <c>&lt;w14:customXmlConflictDelRangeStart></c></description></item>
-    /// </list>
-    /// </remarks>
-    public partial class RunConflictDeletion : RunTrackChangeType
-    {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2010/wordml", "conflictDel");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/wordprocessingml/2006/main", "CT_RunTrackChange");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the RunConflictDeletion class.
-        /// </summary>
-        public RunConflictDeletion()
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the RunConflictDeletion class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public RunConflictDeletion(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the RunConflictDeletion class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public RunConflictDeletion(params OpenXmlElement[] childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the RunConflictDeletion class from outer XML.
-        /// </summary>
-        /// <param name="outerXml">Specifies the outer XML of the element.</param>
-        public RunConflictDeletion(string outerXml) : base(outerXml)
-        {
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-            builder.Availability = FileFormatVersions.Office2010;
-            builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-            {
-                new CompositeParticle.Builder(ParticleType.Choice, 0, 0)
-                {
-                    new CompositeParticle.Builder(ParticleType.Group, 1, 1)
-                    {
-                        new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                        {
-                            new CompositeParticle.Builder(ParticleType.Group, 0, 0)
-                            {
-                                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                                {
-                                    new ElementParticle(OfficeOpenXml.Wordprocessing.SdtRun.ElementType, 1, 1),
-                                    new CompositeParticle.Builder(ParticleType.Group, 0, 0)
-                                    {
-                                        new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                                        {
-                                            new CompositeParticle.Builder(ParticleType.Group, 0, 0)
-                                            {
-                                                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                                                {
-                                                    new CompositeParticle.Builder(ParticleType.Group, 0, 0)
-                                                    {
-                                                        new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                                                        {
-                                                            new ElementParticle(OfficeOpenXml.Wordprocessing.ProofError.ElementType, 0, 1),
-                                                            new ElementParticle(OfficeOpenXml.Wordprocessing.PermStart.ElementType, 0, 1),
-                                                            new ElementParticle(OfficeOpenXml.Wordprocessing.PermEnd.ElementType, 0, 1)
-                                                        }
-                                                    },
-                                                    new CompositeParticle.Builder(ParticleType.Group, 0, 0)
-                                                    {
-                                                        new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                                                        {
-                                                            new CompositeParticle.Builder(ParticleType.Group, 0, 0)
-                                                            {
-                                                                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                                                                {
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.BookmarkStart.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.BookmarkEnd.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.CommentRangeStart.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.CommentRangeEnd.ElementType, 1, 1)
-                                                                }
-                                                            },
-                                                            new CompositeParticle.Builder(ParticleType.Group, 0, 0)
-                                                            {
-                                                                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                                                                {
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.MoveFromRangeStart.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.MoveFromRangeEnd.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.MoveToRangeStart.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.MoveToRangeEnd.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.CustomXmlInsRangeStart.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.CustomXmlInsRangeEnd.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.CustomXmlDelRangeStart.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.CustomXmlDelRangeEnd.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.CustomXmlMoveFromRangeStart.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.CustomXmlMoveFromRangeEnd.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.CustomXmlMoveToRangeStart.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.CustomXmlMoveToRangeEnd.ElementType, 1, 1)
-                                                                }
-                                                            },
-                                                            new ElementParticle(OfficeOpenXml.Office2010.Word.CustomXmlConflictInsertionRangeStart.ElementType, 0, 1, version: FileFormatVersions.Office2010),
-                                                            new ElementParticle(OfficeOpenXml.Office2010.Word.CustomXmlConflictInsertionRangeEnd.ElementType, 0, 1, version: FileFormatVersions.Office2010),
-                                                            new ElementParticle(OfficeOpenXml.Office2010.Word.CustomXmlConflictDeletionRangeStart.ElementType, 0, 1, version: FileFormatVersions.Office2010),
-                                                            new ElementParticle(OfficeOpenXml.Office2010.Word.CustomXmlConflictDeletionRangeEnd.ElementType, 0, 1, version: FileFormatVersions.Office2010)
-                                                        }
-                                                    },
-                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.InsertedRun.ElementType, 0, 1),
-                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.DeletedRun.ElementType, 0, 1),
-                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.MoveFromRun.ElementType, 1, 1),
-                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.MoveToRun.ElementType, 1, 1),
-                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.ContentPart.ElementType, 0, 0, version: FileFormatVersions.Office2010),
-                                                    new CompositeParticle.Builder(ParticleType.Group, 0, 1, version: FileFormatVersions.Office2010)
-                                                    {
-                                                        new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-                                                        {
-                                                            new ElementParticle(OfficeOpenXml.Office2010.Word.RunConflictInsertion.ElementType, 0, 1, version: FileFormatVersions.Office2010),
-                                                            new ElementParticle(OfficeOpenXml.Office2010.Word.RunConflictDeletion.ElementType, 0, 1, version: FileFormatVersions.Office2010)
-                                                        }
-                                                    }
-                                                }
-                                            },
-                                            new CompositeParticle.Builder(ParticleType.Group, 0, 0)
-                                            {
-                                                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                                                {
-                                                    new ElementParticle(OfficeOpenXml.Math.Paragraph.ElementType, 1, 1),
-                                                    new ElementParticle(OfficeOpenXml.Math.OfficeMath.ElementType, 1, 1),
-                                                    new CompositeParticle.Builder(ParticleType.Group, 1, 1)
-                                                    {
-                                                        new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                                                        {
-                                                            new ElementParticle(OfficeOpenXml.Math.Accent.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.Bar.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.Box.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.BorderBox.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.Delimiter.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.EquationArray.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.Fraction.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.MathFunction.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.GroupChar.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.LimitLower.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.LimitUpper.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.Matrix.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.Nary.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.Phantom.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.Radical.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.PreSubSuper.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.Subscript.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.SubSuperscript.ElementType, 1, 1),
-                                                            new ElementParticle(OfficeOpenXml.Math.Superscript.ElementType, 1, 1),
-                                                            new CompositeParticle.Builder(ParticleType.Group, 1, 1)
-                                                            {
-                                                                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                                                                {
-                                                                    new ElementParticle(OfficeOpenXml.Math.Run.ElementType, 1, 1)
-                                                                }
-                                                            }
-                                                        }
-                                                    }
-                                                }
-                                            }
-                                        }
-                                    }
-                                }
-                            },
-                            new CompositeParticle.Builder(ParticleType.Group, 1, 1)
-                            {
-                                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                                {
-                                    new ElementParticle(OfficeOpenXml.Wordprocessing.Run.ElementType, 1, 1)
-                                }
-                            },
-                            new ElementParticle(OfficeOpenXml.Wordprocessing.BidirectionalOverride.ElementType, 0, 1, version: FileFormatVersions.Office2010),
-                            new ElementParticle(OfficeOpenXml.Wordprocessing.BidirectionalEmbedding.ElementType, 0, 1, version: FileFormatVersions.Office2010)
-                        }
-                    }
-                }
-            };
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<RunConflictDeletion>(deep);
-    }
-
-    /// <summary>
-    /// <para>Defines the RunTrackChangeType Class.</para>
-    /// <para>This class is available in Office 2007 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is :.</para>
-    /// </summary>
-    /// <remarks>
-    /// <para>The following table lists the possible child types:</para>
-    /// <list type="bullet">
-    ///   <item><description><see cref="OfficeOpenXml.Math.Accent" /> <c>&lt;m:acc></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Math.Bar" /> <c>&lt;m:bar></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Math.BorderBox" /> <c>&lt;m:borderBox></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Math.Box" /> <c>&lt;m:box></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Math.Delimiter" /> <c>&lt;m:d></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Math.EquationArray" /> <c>&lt;m:eqArr></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Math.Fraction" /> <c>&lt;m:f></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Math.MathFunction" /> <c>&lt;m:func></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Math.GroupChar" /> <c>&lt;m:groupChr></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Math.LimitLower" /> <c>&lt;m:limLow></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Math.LimitUpper" /> <c>&lt;m:limUpp></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Math.Matrix" /> <c>&lt;m:m></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Math.Nary" /> <c>&lt;m:nary></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Math.OfficeMath" /> <c>&lt;m:oMath></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Math.Paragraph" /> <c>&lt;m:oMathPara></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Math.Phantom" /> <c>&lt;m:phant></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Math.Run" /> <c>&lt;m:r></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Math.Radical" /> <c>&lt;m:rad></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Math.PreSubSuper" /> <c>&lt;m:sPre></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Math.Subscript" /> <c>&lt;m:sSub></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Math.SubSuperscript" /> <c>&lt;m:sSubSup></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Math.Superscript" /> <c>&lt;m:sSup></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.BidirectionalOverride" /> <c>&lt;w:bdo></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.BookmarkStart" /> <c>&lt;w:bookmarkStart></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.ContentPart" /> <c>&lt;w:contentPart></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.BidirectionalEmbedding" /> <c>&lt;w:dir></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.CustomXmlInsRangeEnd" /> <c>&lt;w:customXmlInsRangeEnd></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.CustomXmlDelRangeEnd" /> <c>&lt;w:customXmlDelRangeEnd></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.CustomXmlMoveFromRangeEnd" /> <c>&lt;w:customXmlMoveFromRangeEnd></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.CustomXmlMoveToRangeEnd" /> <c>&lt;w:customXmlMoveToRangeEnd></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Office2010.Word.CustomXmlConflictInsertionRangeEnd" /> <c>&lt;w14:customXmlConflictInsRangeEnd></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Office2010.Word.CustomXmlConflictDeletionRangeEnd" /> <c>&lt;w14:customXmlConflictDelRangeEnd></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.BookmarkEnd" /> <c>&lt;w:bookmarkEnd></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.CommentRangeStart" /> <c>&lt;w:commentRangeStart></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.CommentRangeEnd" /> <c>&lt;w:commentRangeEnd></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.MoveFromRangeEnd" /> <c>&lt;w:moveFromRangeEnd></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.MoveToRangeEnd" /> <c>&lt;w:moveToRangeEnd></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.MoveFromRangeStart" /> <c>&lt;w:moveFromRangeStart></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.MoveToRangeStart" /> <c>&lt;w:moveToRangeStart></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.PermEnd" /> <c>&lt;w:permEnd></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.PermStart" /> <c>&lt;w:permStart></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.ProofError" /> <c>&lt;w:proofErr></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.Run" /> <c>&lt;w:r></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.InsertedRun" /> <c>&lt;w:ins></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.DeletedRun" /> <c>&lt;w:del></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.MoveFromRun" /> <c>&lt;w:moveFrom></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.MoveToRun" /> <c>&lt;w:moveTo></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Office2010.Word.RunConflictInsertion" /> <c>&lt;w14:conflictIns></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Office2010.Word.RunConflictDeletion" /> <c>&lt;w14:conflictDel></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.SdtRun" /> <c>&lt;w:sdt></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.CustomXmlInsRangeStart" /> <c>&lt;w:customXmlInsRangeStart></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.CustomXmlDelRangeStart" /> <c>&lt;w:customXmlDelRangeStart></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.CustomXmlMoveFromRangeStart" /> <c>&lt;w:customXmlMoveFromRangeStart></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.CustomXmlMoveToRangeStart" /> <c>&lt;w:customXmlMoveToRangeStart></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Office2010.Word.CustomXmlConflictInsertionRangeStart" /> <c>&lt;w14:customXmlConflictInsRangeStart></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Office2010.Word.CustomXmlConflictDeletionRangeStart" /> <c>&lt;w14:customXmlConflictDelRangeStart></c></description></item>
-    /// </list>
-    /// </remarks>
-    public abstract partial class RunTrackChangeType : OpenXmlCompositeElement
-    {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new(string.Empty, string.Empty);
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/wordprocessingml/2006/main", "CT_RunTrackChange");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the RunTrackChangeType class.
-        /// </summary>
-        protected RunTrackChangeType()
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the RunTrackChangeType class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        protected RunTrackChangeType(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the RunTrackChangeType class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        protected RunTrackChangeType(params OpenXmlElement[] childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the RunTrackChangeType class from outer XML.
-        /// </summary>
-        /// <param name="outerXml">Specifies the outer XML of the element.</param>
-        protected RunTrackChangeType(string outerXml) : base(outerXml)
-        {
-        }
-
-        /// <summary>
-        /// <para>author</para>
-        /// <para>Represents the following attribute in the schema: w:author</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:w=http://schemas.openxmlformats.org/wordprocessingml/2006/main
-        /// </remarks>
-        public StringValue? Author
-        {
-            get => GetAttribute<StringValue>();
-            set => SetAttribute(value);
-        }
-
-        /// <summary>
-        /// <para>date</para>
-        /// <para>Represents the following attribute in the schema: w:date</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:w=http://schemas.openxmlformats.org/wordprocessingml/2006/main
-        /// </remarks>
-        public DateTimeValue? Date
-        {
-            get => GetAttribute<DateTimeValue>();
-            set => SetAttribute(value);
-        }
-
-        /// <summary>
-        /// <para>dateUtc, this property is only available in Microsoft365 and later.</para>
-        /// <para>Represents the following attribute in the schema: w16du:dateUtc</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:w16du=http://schemas.microsoft.com/office/word/2023/wordml/word16du
-        /// </remarks>
-        public DateTimeValue? DateUtc
-        {
-            get => GetAttribute<DateTimeValue>();
-            set => SetAttribute(value);
-        }
-
-        /// <summary>
-        /// <para>Annotation Identifier</para>
-        /// <para>Represents the following attribute in the schema: w:id</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:w=http://schemas.openxmlformats.org/wordprocessingml/2006/main
-        /// </remarks>
-        public StringValue? Id
-        {
-            get => GetAttribute<StringValue>();
-            set => SetAttribute(value);
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.AddChild(OfficeOpenXml.Math.Accent.ElementType, static () => new OfficeOpenXml.Math.Accent());
-            builder.AddChild(OfficeOpenXml.Math.Bar.ElementType, static () => new OfficeOpenXml.Math.Bar());
-            builder.AddChild(OfficeOpenXml.Math.BorderBox.ElementType, static () => new OfficeOpenXml.Math.BorderBox());
-            builder.AddChild(OfficeOpenXml.Math.Box.ElementType, static () => new OfficeOpenXml.Math.Box());
-            builder.AddChild(OfficeOpenXml.Math.Delimiter.ElementType, static () => new OfficeOpenXml.Math.Delimiter());
-            builder.AddChild(OfficeOpenXml.Math.EquationArray.ElementType, static () => new OfficeOpenXml.Math.EquationArray());
-            builder.AddChild(OfficeOpenXml.Math.Fraction.ElementType, static () => new OfficeOpenXml.Math.Fraction());
-            builder.AddChild(OfficeOpenXml.Math.MathFunction.ElementType, static () => new OfficeOpenXml.Math.MathFunction());
-            builder.AddChild(OfficeOpenXml.Math.GroupChar.ElementType, static () => new OfficeOpenXml.Math.GroupChar());
-            builder.AddChild(OfficeOpenXml.Math.LimitLower.ElementType, static () => new OfficeOpenXml.Math.LimitLower());
-            builder.AddChild(OfficeOpenXml.Math.LimitUpper.ElementType, static () => new OfficeOpenXml.Math.LimitUpper());
-            builder.AddChild(OfficeOpenXml.Math.Matrix.ElementType, static () => new OfficeOpenXml.Math.Matrix());
-            builder.AddChild(OfficeOpenXml.Math.Nary.ElementType, static () => new OfficeOpenXml.Math.Nary());
-            builder.AddChild(OfficeOpenXml.Math.OfficeMath.ElementType, static () => new OfficeOpenXml.Math.OfficeMath());
-            builder.AddChild(OfficeOpenXml.Math.Paragraph.ElementType, static () => new OfficeOpenXml.Math.Paragraph());
-            builder.AddChild(OfficeOpenXml.Math.Phantom.ElementType, static () => new OfficeOpenXml.Math.Phantom());
-            builder.AddChild(OfficeOpenXml.Math.Run.ElementType, static () => new OfficeOpenXml.Math.Run());
-            builder.AddChild(OfficeOpenXml.Math.Radical.ElementType, static () => new OfficeOpenXml.Math.Radical());
-            builder.AddChild(OfficeOpenXml.Math.PreSubSuper.ElementType, static () => new OfficeOpenXml.Math.PreSubSuper());
-            builder.AddChild(OfficeOpenXml.Math.Subscript.ElementType, static () => new OfficeOpenXml.Math.Subscript());
-            builder.AddChild(OfficeOpenXml.Math.SubSuperscript.ElementType, static () => new OfficeOpenXml.Math.SubSuperscript());
-            builder.AddChild(OfficeOpenXml.Math.Superscript.ElementType, static () => new OfficeOpenXml.Math.Superscript());
-            builder.AddChild(OfficeOpenXml.Wordprocessing.BidirectionalOverride.ElementType, static () => new OfficeOpenXml.Wordprocessing.BidirectionalOverride());
-            builder.AddChild(OfficeOpenXml.Wordprocessing.BookmarkStart.ElementType, static () => new OfficeOpenXml.Wordprocessing.BookmarkStart());
-            builder.AddChild(OfficeOpenXml.Wordprocessing.ContentPart.ElementType, static () => new OfficeOpenXml.Wordprocessing.ContentPart());
-            builder.AddChild(OfficeOpenXml.Wordprocessing.BidirectionalEmbedding.ElementType, static () => new OfficeOpenXml.Wordprocessing.BidirectionalEmbedding());
-            builder.AddChild(OfficeOpenXml.Wordprocessing.CustomXmlInsRangeEnd.ElementType, static () => new OfficeOpenXml.Wordprocessing.CustomXmlInsRangeEnd());
-            builder.AddChild(OfficeOpenXml.Wordprocessing.CustomXmlDelRangeEnd.ElementType, static () => new OfficeOpenXml.Wordprocessing.CustomXmlDelRangeEnd());
-            builder.AddChild(OfficeOpenXml.Wordprocessing.CustomXmlMoveFromRangeEnd.ElementType, static () => new OfficeOpenXml.Wordprocessing.CustomXmlMoveFromRangeEnd());
-            builder.AddChild(OfficeOpenXml.Wordprocessing.CustomXmlMoveToRangeEnd.ElementType, static () => new OfficeOpenXml.Wordprocessing.CustomXmlMoveToRangeEnd());
-            builder.AddChild(OfficeOpenXml.Office2010.Word.CustomXmlConflictInsertionRangeEnd.ElementType, static () => new OfficeOpenXml.Office2010.Word.CustomXmlConflictInsertionRangeEnd());
-            builder.AddChild(OfficeOpenXml.Office2010.Word.CustomXmlConflictDeletionRangeEnd.ElementType, static () => new OfficeOpenXml.Office2010.Word.CustomXmlConflictDeletionRangeEnd());
-            builder.AddChild(OfficeOpenXml.Wordprocessing.BookmarkEnd.ElementType, static () => new OfficeOpenXml.Wordprocessing.BookmarkEnd());
-            builder.AddChild(OfficeOpenXml.Wordprocessing.CommentRangeStart.ElementType, static () => new OfficeOpenXml.Wordprocessing.CommentRangeStart());
-            builder.AddChild(OfficeOpenXml.Wordprocessing.CommentRangeEnd.ElementType, static () => new OfficeOpenXml.Wordprocessing.CommentRangeEnd());
-            builder.AddChild(OfficeOpenXml.Wordprocessing.MoveFromRangeEnd.ElementType, static () => new OfficeOpenXml.Wordprocessing.MoveFromRangeEnd());
-            builder.AddChild(OfficeOpenXml.Wordprocessing.MoveToRangeEnd.ElementType, static () => new OfficeOpenXml.Wordprocessing.MoveToRangeEnd());
-            builder.AddChild(OfficeOpenXml.Wordprocessing.MoveFromRangeStart.ElementType, static () => new OfficeOpenXml.Wordprocessing.MoveFromRangeStart());
-            builder.AddChild(OfficeOpenXml.Wordprocessing.MoveToRangeStart.ElementType, static () => new OfficeOpenXml.Wordprocessing.MoveToRangeStart());
-            builder.AddChild(OfficeOpenXml.Wordprocessing.PermEnd.ElementType, static () => new OfficeOpenXml.Wordprocessing.PermEnd());
-            builder.AddChild(OfficeOpenXml.Wordprocessing.PermStart.ElementType, static () => new OfficeOpenXml.Wordprocessing.PermStart());
-            builder.AddChild(OfficeOpenXml.Wordprocessing.ProofError.ElementType, static () => new OfficeOpenXml.Wordprocessing.ProofError());
-            builder.AddChild(OfficeOpenXml.Wordprocessing.Run.ElementType, static () => new OfficeOpenXml.Wordprocessing.Run());
-            builder.AddChild(OfficeOpenXml.Wordprocessing.InsertedRun.ElementType, static () => new OfficeOpenXml.Wordprocessing.InsertedRun());
-            builder.AddChild(OfficeOpenXml.Wordprocessing.DeletedRun.ElementType, static () => new OfficeOpenXml.Wordprocessing.DeletedRun());
-            builder.AddChild(OfficeOpenXml.Wordprocessing.MoveFromRun.ElementType, static () => new OfficeOpenXml.Wordprocessing.MoveFromRun());
-            builder.AddChild(OfficeOpenXml.Wordprocessing.MoveToRun.ElementType, static () => new OfficeOpenXml.Wordprocessing.MoveToRun());
-            builder.AddChild(OfficeOpenXml.Office2010.Word.RunConflictInsertion.ElementType, static () => new OfficeOpenXml.Office2010.Word.RunConflictInsertion());
-            builder.AddChild(OfficeOpenXml.Office2010.Word.RunConflictDeletion.ElementType, static () => new OfficeOpenXml.Office2010.Word.RunConflictDeletion());
-            builder.AddChild(OfficeOpenXml.Wordprocessing.SdtRun.ElementType, static () => new OfficeOpenXml.Wordprocessing.SdtRun());
-            builder.AddChild(OfficeOpenXml.Wordprocessing.CustomXmlInsRangeStart.ElementType, static () => new OfficeOpenXml.Wordprocessing.CustomXmlInsRangeStart());
-            builder.AddChild(OfficeOpenXml.Wordprocessing.CustomXmlDelRangeStart.ElementType, static () => new OfficeOpenXml.Wordprocessing.CustomXmlDelRangeStart());
-            builder.AddChild(OfficeOpenXml.Wordprocessing.CustomXmlMoveFromRangeStart.ElementType, static () => new OfficeOpenXml.Wordprocessing.CustomXmlMoveFromRangeStart());
-            builder.AddChild(OfficeOpenXml.Wordprocessing.CustomXmlMoveToRangeStart.ElementType, static () => new OfficeOpenXml.Wordprocessing.CustomXmlMoveToRangeStart());
-            builder.AddChild(OfficeOpenXml.Office2010.Word.CustomXmlConflictInsertionRangeStart.ElementType, static () => new OfficeOpenXml.Office2010.Word.CustomXmlConflictInsertionRangeStart());
-            builder.AddChild(OfficeOpenXml.Office2010.Word.CustomXmlConflictDeletionRangeStart.ElementType, static () => new OfficeOpenXml.Office2010.Word.CustomXmlConflictDeletionRangeStart());
-            builder.AddElement<RunTrackChangeType>()
-                .AddAttribute("w:author", a => a.Author, aBuilder =>
-                {
-                    aBuilder.AddValidator(RequiredValidator.Instance);
-                    aBuilder.AddValidator(new StringValidator() { MaxLength = (255L) });
-                })
-                .AddAttribute("w:date", a => a.Date)
-                .AddAttribute("w16du:dateUtc", a => a.DateUtc, aBuilder =>
-                {
-                    aBuilder.AddValidator(new OfficeVersionValidator(FileFormatVersions.Microsoft365));
-                })
-                .AddAttribute("w:id", a => a.Id, aBuilder =>
-                {
-                    aBuilder.AddValidator(RequiredValidator.Instance);
-                    aBuilder.AddUnion(union =>
-                    {
-                        union.AddValidator<Int32Value>(new NumberValidator() { MinInclusive = (0L) });
-                        union.AddValidator<Int32Value>(new NumberValidator() { MaxInclusive = (-2L) });
-                    });
-                });
-        }
-    }
-
-    /// <summary>
-    /// <para>Defines the ConflictInsertion Class.</para>
-    /// <para>This class is available in Office 2010 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is w14:conflictIns.</para>
-    /// </summary>
-    public partial class ConflictInsertion : TrackChangeType
-    {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2010/wordml", "conflictIns");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/wordprocessingml/2006/main", "CT_TrackChange");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the ConflictInsertion class.
-        /// </summary>
-        public ConflictInsertion()
-        {
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-            builder.Availability = FileFormatVersions.Office2010;
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<ConflictInsertion>(deep);
-    }
-
-    /// <summary>
-    /// <para>Defines the ConflictDeletion Class.</para>
-    /// <para>This class is available in Office 2010 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is w14:conflictDel.</para>
-    /// </summary>
-    public partial class ConflictDeletion : TrackChangeType
-    {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2010/wordml", "conflictDel");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/wordprocessingml/2006/main", "CT_TrackChange");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the ConflictDeletion class.
-        /// </summary>
-        public ConflictDeletion()
-        {
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-            builder.Availability = FileFormatVersions.Office2010;
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<ConflictDeletion>(deep);
-    }
-
-    /// <summary>
-    /// <para>Defines the CustomXmlConflictInsertionRangeStart Class.</para>
-    /// <para>This class is available in Office 2010 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is w14:customXmlConflictInsRangeStart.</para>
-    /// </summary>
-    public partial class CustomXmlConflictInsertionRangeStart : TrackChangeType
-    {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2010/wordml", "customXmlConflictInsRangeStart");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/wordprocessingml/2006/main", "CT_TrackChange");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the CustomXmlConflictInsertionRangeStart class.
-        /// </summary>
-        public CustomXmlConflictInsertionRangeStart()
-        {
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-            builder.Availability = FileFormatVersions.Office2010;
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<CustomXmlConflictInsertionRangeStart>(deep);
-    }
-
-    /// <summary>
-    /// <para>Defines the CustomXmlConflictDeletionRangeStart Class.</para>
-    /// <para>This class is available in Office 2010 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is w14:customXmlConflictDelRangeStart.</para>
-    /// </summary>
-    public partial class CustomXmlConflictDeletionRangeStart : TrackChangeType
-    {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2010/wordml", "customXmlConflictDelRangeStart");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/wordprocessingml/2006/main", "CT_TrackChange");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the CustomXmlConflictDeletionRangeStart class.
-        /// </summary>
-        public CustomXmlConflictDeletionRangeStart()
-        {
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-            builder.Availability = FileFormatVersions.Office2010;
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<CustomXmlConflictDeletionRangeStart>(deep);
-    }
-
-    /// <summary>
-    /// <para>Defines the TrackChangeType Class.</para>
-    /// <para>This class is available in Office 2007 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is :.</para>
-    /// </summary>
-    public abstract partial class TrackChangeType : OpenXmlLeafElement
-    {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new(string.Empty, string.Empty);
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/wordprocessingml/2006/main", "CT_TrackChange");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the TrackChangeType class.
-        /// </summary>
-        protected TrackChangeType()
-        {
-        }
-
-        /// <summary>
-        /// <para>author</para>
-        /// <para>Represents the following attribute in the schema: w:author</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:w=http://schemas.openxmlformats.org/wordprocessingml/2006/main
-        /// </remarks>
-        public StringValue? Author
-        {
-            get => GetAttribute<StringValue>();
-            set => SetAttribute(value);
-        }
-
-        /// <summary>
-        /// <para>date</para>
-        /// <para>Represents the following attribute in the schema: w:date</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:w=http://schemas.openxmlformats.org/wordprocessingml/2006/main
-        /// </remarks>
-        public DateTimeValue? Date
-        {
-            get => GetAttribute<DateTimeValue>();
-            set => SetAttribute(value);
-        }
-
-        /// <summary>
-        /// <para>dateUtc, this property is only available in Microsoft365 and later.</para>
-        /// <para>Represents the following attribute in the schema: w16du:dateUtc</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:w16du=http://schemas.microsoft.com/office/word/2023/wordml/word16du
-        /// </remarks>
-        public DateTimeValue? DateUtc
-        {
-            get => GetAttribute<DateTimeValue>();
-            set => SetAttribute(value);
-        }
-
-        /// <summary>
-        /// <para>Annotation Identifier</para>
-        /// <para>Represents the following attribute in the schema: w:id</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:w=http://schemas.openxmlformats.org/wordprocessingml/2006/main
-        /// </remarks>
-        public StringValue? Id
-        {
-            get => GetAttribute<StringValue>();
-            set => SetAttribute(value);
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.AddElement<TrackChangeType>()
-                .AddAttribute("w:author", a => a.Author, aBuilder =>
-                {
-                    aBuilder.AddValidator(RequiredValidator.Instance);
-                    aBuilder.AddValidator(new StringValidator() { MaxLength = (255L) });
-                })
-                .AddAttribute("w:date", a => a.Date)
-                .AddAttribute("w16du:dateUtc", a => a.DateUtc, aBuilder =>
-                {
-                    aBuilder.AddValidator(new OfficeVersionValidator(FileFormatVersions.Microsoft365));
-                })
-                .AddAttribute("w:id", a => a.Id, aBuilder =>
-                {
-                    aBuilder.AddValidator(RequiredValidator.Instance);
-                    aBuilder.AddUnion(union =>
-                    {
-                        union.AddValidator<Int32Value>(new NumberValidator() { MinInclusive = (0L) });
-                        union.AddValidator<Int32Value>(new NumberValidator() { MaxInclusive = (-2L) });
-                    });
-                });
-        }
-    }
-
-    /// <summary>
-    /// <para>Defines the Tint Class.</para>
-    /// <para>This class is available in Office 2010 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is w14:tint.</para>
-    /// </summary>
-    public partial class Tint : PositiveFixedPercentageType
-    {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2010/wordml", "tint");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/word/2010/wordml", "CT_PositiveFixedPercentage");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the Tint class.
-        /// </summary>
-        public Tint()
-        {
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-            builder.Availability = FileFormatVersions.Office2010;
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<Tint>(deep);
-    }
-
-    /// <summary>
-    /// <para>Defines the Shade Class.</para>
-    /// <para>This class is available in Office 2010 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is w14:shade.</para>
-    /// </summary>
-    public partial class Shade : PositiveFixedPercentageType
-    {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2010/wordml", "shade");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/word/2010/wordml", "CT_PositiveFixedPercentage");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the Shade class.
-        /// </summary>
-        public Shade()
-        {
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-            builder.Availability = FileFormatVersions.Office2010;
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<Shade>(deep);
-    }
-
-    /// <summary>
-    /// <para>Defines the Alpha Class.</para>
-    /// <para>This class is available in Office 2010 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is w14:alpha.</para>
-    /// </summary>
-    public partial class Alpha : PositiveFixedPercentageType
-    {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2010/wordml", "alpha");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/word/2010/wordml", "CT_PositiveFixedPercentage");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the Alpha class.
-        /// </summary>
-        public Alpha()
-        {
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-            builder.Availability = FileFormatVersions.Office2010;
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<Alpha>(deep);
-    }
-
-    /// <summary>
-    /// <para>Defines the PositiveFixedPercentageType Class.</para>
-    /// <para>This class is available in Office 2010 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is :.</para>
-    /// </summary>
-    public abstract partial class PositiveFixedPercentageType : OpenXmlLeafElement
-    {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new(string.Empty, string.Empty);
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/word/2010/wordml", "CT_PositiveFixedPercentage");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the PositiveFixedPercentageType class.
-        /// </summary>
-        protected PositiveFixedPercentageType()
-        {
-        }
-
-        /// <summary>
-        /// <para>val, this property is only available in Office 2010 and later.</para>
-        /// <para>Represents the following attribute in the schema: w14:val</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:w14=http://schemas.microsoft.com/office/word/2010/wordml
-        /// </remarks>
-        public Int32Value? Val
-        {
-            get => GetAttribute<Int32Value>();
-            set => SetAttribute(value);
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.AddElement<PositiveFixedPercentageType>()
-                .AddAttribute("w14:val", a => a.Val, aBuilder =>
-                {
-                    aBuilder.AddValidator(RequiredValidator.Instance);
-                    aBuilder.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2010));
-                    aBuilder.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (100000L) });
-                });
-        }
-    }
-
-    /// <summary>
-    /// <para>Defines the HueModulation Class.</para>
-    /// <para>This class is available in Office 2010 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is w14:hueMod.</para>
-    /// </summary>
-    public partial class HueModulation : OpenXmlLeafElement
-    {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2010/wordml", "hueMod");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/word/2010/wordml", "CT_PositivePercentage");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the HueModulation class.
-        /// </summary>
-        public HueModulation()
-        {
-        }
-
-        /// <summary>
-        /// <para>val, this property is only available in Office 2010 and later.</para>
-        /// <para>Represents the following attribute in the schema: w14:val</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:w14=http://schemas.microsoft.com/office/word/2010/wordml
-        /// </remarks>
-        public Int32Value? Val
-        {
-            get => GetAttribute<Int32Value>();
-            set => SetAttribute(value);
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-            builder.Availability = FileFormatVersions.Office2010;
-            builder.AddElement<HueModulation>()
-                .AddAttribute("w14:val", a => a.Val, aBuilder =>
-                {
-                    aBuilder.AddValidator(RequiredValidator.Instance);
-                    aBuilder.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2010));
-                    aBuilder.AddValidator(new NumberValidator() { MinInclusive = (0L) });
-                });
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<HueModulation>(deep);
-    }
-
-    /// <summary>
-    /// <para>Defines the Saturation Class.</para>
-    /// <para>This class is available in Office 2010 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is w14:sat.</para>
-    /// </summary>
-    public partial class Saturation : PercentageType
-    {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2010/wordml", "sat");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/word/2010/wordml", "CT_Percentage");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the Saturation class.
-        /// </summary>
-        public Saturation()
-        {
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-            builder.Availability = FileFormatVersions.Office2010;
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<Saturation>(deep);
-    }
-
-    /// <summary>
-    /// <para>Defines the SaturationOffset Class.</para>
-    /// <para>This class is available in Office 2010 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is w14:satOff.</para>
-    /// </summary>
-    public partial class SaturationOffset : PercentageType
-    {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2010/wordml", "satOff");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/word/2010/wordml", "CT_Percentage");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the SaturationOffset class.
-        /// </summary>
-        public SaturationOffset()
-        {
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-            builder.Availability = FileFormatVersions.Office2010;
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<SaturationOffset>(deep);
-    }
-
-    /// <summary>
-    /// <para>Defines the SaturationModulation Class.</para>
-    /// <para>This class is available in Office 2010 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is w14:satMod.</para>
-    /// </summary>
-    public partial class SaturationModulation : PercentageType
-    {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2010/wordml", "satMod");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/word/2010/wordml", "CT_Percentage");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the SaturationModulation class.
-        /// </summary>
-        public SaturationModulation()
-        {
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-            builder.Availability = FileFormatVersions.Office2010;
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<SaturationModulation>(deep);
-    }
-
-    /// <summary>
-    /// <para>Defines the Luminance Class.</para>
-    /// <para>This class is available in Office 2010 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is w14:lum.</para>
-    /// </summary>
-    public partial class Luminance : PercentageType
-    {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2010/wordml", "lum");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/word/2010/wordml", "CT_Percentage");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the Luminance class.
-        /// </summary>
-        public Luminance()
-        {
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-            builder.Availability = FileFormatVersions.Office2010;
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<Luminance>(deep);
-    }
-
-    /// <summary>
-    /// <para>Defines the LuminanceOffset Class.</para>
-    /// <para>This class is available in Office 2010 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is w14:lumOff.</para>
-    /// </summary>
-    public partial class LuminanceOffset : PercentageType
-    {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2010/wordml", "lumOff");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/word/2010/wordml", "CT_Percentage");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the LuminanceOffset class.
-        /// </summary>
-        public LuminanceOffset()
-        {
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-            builder.Availability = FileFormatVersions.Office2010;
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<LuminanceOffset>(deep);
-    }
-
-    /// <summary>
-    /// <para>Defines the LuminanceModulation Class.</para>
-    /// <para>This class is available in Office 2010 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is w14:lumMod.</para>
-    /// </summary>
-    public partial class LuminanceModulation : PercentageType
-    {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2010/wordml", "lumMod");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/word/2010/wordml", "CT_Percentage");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the LuminanceModulation class.
-        /// </summary>
-        public LuminanceModulation()
-        {
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-            builder.Availability = FileFormatVersions.Office2010;
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<LuminanceModulation>(deep);
-    }
-
-    /// <summary>
-    /// <para>Defines the PercentageType Class.</para>
-    /// <para>This class is available in Office 2010 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is :.</para>
-    /// </summary>
-    public abstract partial class PercentageType : OpenXmlLeafElement
-    {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new(string.Empty, string.Empty);
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/word/2010/wordml", "CT_Percentage");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the PercentageType class.
-        /// </summary>
-        protected PercentageType()
-        {
-        }
-
-        /// <summary>
-        /// <para>val, this property is only available in Office 2010 and later.</para>
-        /// <para>Represents the following attribute in the schema: w14:val</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:w14=http://schemas.microsoft.com/office/word/2010/wordml
-        /// </remarks>
-        public Int32Value? Val
-        {
-            get => GetAttribute<Int32Value>();
-            set => SetAttribute(value);
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.AddElement<PercentageType>()
-                .AddAttribute("w14:val", a => a.Val, aBuilder =>
-                {
-                    aBuilder.AddValidator(RequiredValidator.Instance);
-                    aBuilder.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2010));
-                });
-        }
-    }
-
-    /// <summary>
-    /// <para>Defines the RgbColorModelHex Class.</para>
-    /// <para>This class is available in Office 2010 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is w14:srgbClr.</para>
-    /// </summary>
-    /// <remarks>
-    /// <para>The following table lists the possible child types:</para>
-    /// <list type="bullet">
-    ///   <item><description><see cref="OfficeOpenXml.Office2010.Word.Saturation" /> <c>&lt;w14:sat></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Office2010.Word.SaturationOffset" /> <c>&lt;w14:satOff></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Office2010.Word.SaturationModulation" /> <c>&lt;w14:satMod></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Office2010.Word.Luminance" /> <c>&lt;w14:lum></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Office2010.Word.LuminanceOffset" /> <c>&lt;w14:lumOff></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Office2010.Word.LuminanceModulation" /> <c>&lt;w14:lumMod></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Office2010.Word.Tint" /> <c>&lt;w14:tint></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Office2010.Word.Shade" /> <c>&lt;w14:shade></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Office2010.Word.Alpha" /> <c>&lt;w14:alpha></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Office2010.Word.HueModulation" /> <c>&lt;w14:hueMod></c></description></item>
-    /// </list>
-    /// </remarks>
-    public partial class RgbColorModelHex : OpenXmlCompositeElement
-    {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2010/wordml", "srgbClr");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/word/2010/wordml", "CT_SRgbColor");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the RgbColorModelHex class.
-        /// </summary>
-        public RgbColorModelHex()
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the RgbColorModelHex class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public RgbColorModelHex(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the RgbColorModelHex class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public RgbColorModelHex(params OpenXmlElement[] childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the RgbColorModelHex class from outer XML.
-        /// </summary>
-        /// <param name="outerXml">Specifies the outer XML of the element.</param>
-        public RgbColorModelHex(string outerXml) : base(outerXml)
-        {
-        }
-
-        /// <summary>
-        /// <para>val, this property is only available in Office 2010 and later.</para>
-        /// <para>Represents the following attribute in the schema: w14:val</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:w14=http://schemas.microsoft.com/office/word/2010/wordml
-        /// </remarks>
-        public HexBinaryValue? Val
-        {
-            get => GetAttribute<HexBinaryValue>();
-            set => SetAttribute(value);
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-            builder.Availability = FileFormatVersions.Office2010;
-            builder.AddChild(OfficeOpenXml.Office2010.Word.Saturation.ElementType, static () => new OfficeOpenXml.Office2010.Word.Saturation());
-            builder.AddChild(OfficeOpenXml.Office2010.Word.SaturationOffset.ElementType, static () => new OfficeOpenXml.Office2010.Word.SaturationOffset());
-            builder.AddChild(OfficeOpenXml.Office2010.Word.SaturationModulation.ElementType, static () => new OfficeOpenXml.Office2010.Word.SaturationModulation());
-            builder.AddChild(OfficeOpenXml.Office2010.Word.Luminance.ElementType, static () => new OfficeOpenXml.Office2010.Word.Luminance());
-            builder.AddChild(OfficeOpenXml.Office2010.Word.LuminanceOffset.ElementType, static () => new OfficeOpenXml.Office2010.Word.LuminanceOffset());
-            builder.AddChild(OfficeOpenXml.Office2010.Word.LuminanceModulation.ElementType, static () => new OfficeOpenXml.Office2010.Word.LuminanceModulation());
-            builder.AddChild(OfficeOpenXml.Office2010.Word.Tint.ElementType, static () => new OfficeOpenXml.Office2010.Word.Tint());
-            builder.AddChild(OfficeOpenXml.Office2010.Word.Shade.ElementType, static () => new OfficeOpenXml.Office2010.Word.Shade());
-            builder.AddChild(OfficeOpenXml.Office2010.Word.Alpha.ElementType, static () => new OfficeOpenXml.Office2010.Word.Alpha());
-            builder.AddChild(OfficeOpenXml.Office2010.Word.HueModulation.ElementType, static () => new OfficeOpenXml.Office2010.Word.HueModulation());
-            builder.AddElement<RgbColorModelHex>()
-                .AddAttribute("w14:val", a => a.Val, aBuilder =>
-                {
-                    aBuilder.AddValidator(RequiredValidator.Instance);
-                    aBuilder.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2010));
-                    aBuilder.AddValidator(new StringValidator() { Length = (3L) });
-                });
-            builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-            {
-                new CompositeParticle.Builder(ParticleType.Group, 0, 0, version: FileFormatVersions.Office2010)
-                {
-                    new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                    {
-                        new ElementParticle(OfficeOpenXml.Office2010.Word.Tint.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                        new ElementParticle(OfficeOpenXml.Office2010.Word.Shade.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                        new ElementParticle(OfficeOpenXml.Office2010.Word.Alpha.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                        new ElementParticle(OfficeOpenXml.Office2010.Word.HueModulation.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                        new ElementParticle(OfficeOpenXml.Office2010.Word.Saturation.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                        new ElementParticle(OfficeOpenXml.Office2010.Word.SaturationOffset.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                        new ElementParticle(OfficeOpenXml.Office2010.Word.SaturationModulation.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                        new ElementParticle(OfficeOpenXml.Office2010.Word.Luminance.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                        new ElementParticle(OfficeOpenXml.Office2010.Word.LuminanceOffset.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                        new ElementParticle(OfficeOpenXml.Office2010.Word.LuminanceModulation.ElementType, 1, 1, version: FileFormatVersions.Office2010)
-                    }
-                }
-            };
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<RgbColorModelHex>(deep);
-    }
-
-    /// <summary>
-    /// <para>Defines the SchemeColor Class.</para>
-    /// <para>This class is available in Office 2010 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is w14:schemeClr.</para>
-    /// </summary>
-    /// <remarks>
-    /// <para>The following table lists the possible child types:</para>
-    /// <list type="bullet">
-    ///   <item><description><see cref="OfficeOpenXml.Office2010.Word.Saturation" /> <c>&lt;w14:sat></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Office2010.Word.SaturationOffset" /> <c>&lt;w14:satOff></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Office2010.Word.SaturationModulation" /> <c>&lt;w14:satMod></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Office2010.Word.Luminance" /> <c>&lt;w14:lum></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Office2010.Word.LuminanceOffset" /> <c>&lt;w14:lumOff></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Office2010.Word.LuminanceModulation" /> <c>&lt;w14:lumMod></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Office2010.Word.Tint" /> <c>&lt;w14:tint></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Office2010.Word.Shade" /> <c>&lt;w14:shade></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Office2010.Word.Alpha" /> <c>&lt;w14:alpha></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Office2010.Word.HueModulation" /> <c>&lt;w14:hueMod></c></description></item>
-    /// </list>
-    /// </remarks>
-    public partial class SchemeColor : OpenXmlCompositeElement
-    {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2010/wordml", "schemeClr");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/word/2010/wordml", "CT_SchemeColor");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the SchemeColor class.
-        /// </summary>
-        public SchemeColor()
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the SchemeColor class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public SchemeColor(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the SchemeColor class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public SchemeColor(params OpenXmlElement[] childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the SchemeColor class from outer XML.
-        /// </summary>
-        /// <param name="outerXml">Specifies the outer XML of the element.</param>
-        public SchemeColor(string outerXml) : base(outerXml)
-        {
-        }
-
-        /// <summary>
-        /// <para>val, this property is only available in Office 2010 and later.</para>
-        /// <para>Represents the following attribute in the schema: w14:val</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:w14=http://schemas.microsoft.com/office/word/2010/wordml
-        /// </remarks>
-        public EnumValue<OfficeOpenXml.Office2010.Word.SchemeColorValues>? Val
-        {
-            get => GetAttribute<EnumValue<OfficeOpenXml.Office2010.Word.SchemeColorValues>>();
-            set => SetAttribute(value);
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-            builder.Availability = FileFormatVersions.Office2010;
-            builder.AddChild(OfficeOpenXml.Office2010.Word.Saturation.ElementType, static () => new OfficeOpenXml.Office2010.Word.Saturation());
-            builder.AddChild(OfficeOpenXml.Office2010.Word.SaturationOffset.ElementType, static () => new OfficeOpenXml.Office2010.Word.SaturationOffset());
-            builder.AddChild(OfficeOpenXml.Office2010.Word.SaturationModulation.ElementType, static () => new OfficeOpenXml.Office2010.Word.SaturationModulation());
-            builder.AddChild(OfficeOpenXml.Office2010.Word.Luminance.ElementType, static () => new OfficeOpenXml.Office2010.Word.Luminance());
-            builder.AddChild(OfficeOpenXml.Office2010.Word.LuminanceOffset.ElementType, static () => new OfficeOpenXml.Office2010.Word.LuminanceOffset());
-            builder.AddChild(OfficeOpenXml.Office2010.Word.LuminanceModulation.ElementType, static () => new OfficeOpenXml.Office2010.Word.LuminanceModulation());
-            builder.AddChild(OfficeOpenXml.Office2010.Word.Tint.ElementType, static () => new OfficeOpenXml.Office2010.Word.Tint());
-            builder.AddChild(OfficeOpenXml.Office2010.Word.Shade.ElementType, static () => new OfficeOpenXml.Office2010.Word.Shade());
-            builder.AddChild(OfficeOpenXml.Office2010.Word.Alpha.ElementType, static () => new OfficeOpenXml.Office2010.Word.Alpha());
-            builder.AddChild(OfficeOpenXml.Office2010.Word.HueModulation.ElementType, static () => new OfficeOpenXml.Office2010.Word.HueModulation());
-            builder.AddElement<SchemeColor>()
-                .AddAttribute("w14:val", a => a.Val, aBuilder =>
-                {
-                    aBuilder.AddValidator(RequiredValidator.Instance);
-                    aBuilder.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2010));
-                });
-            builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-            {
-                new CompositeParticle.Builder(ParticleType.Group, 0, 0, version: FileFormatVersions.Office2010)
-                {
-                    new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                    {
-                        new ElementParticle(OfficeOpenXml.Office2010.Word.Tint.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                        new ElementParticle(OfficeOpenXml.Office2010.Word.Shade.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                        new ElementParticle(OfficeOpenXml.Office2010.Word.Alpha.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                        new ElementParticle(OfficeOpenXml.Office2010.Word.HueModulation.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                        new ElementParticle(OfficeOpenXml.Office2010.Word.Saturation.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                        new ElementParticle(OfficeOpenXml.Office2010.Word.SaturationOffset.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                        new ElementParticle(OfficeOpenXml.Office2010.Word.SaturationModulation.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                        new ElementParticle(OfficeOpenXml.Office2010.Word.Luminance.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                        new ElementParticle(OfficeOpenXml.Office2010.Word.LuminanceOffset.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                        new ElementParticle(OfficeOpenXml.Office2010.Word.LuminanceModulation.ElementType, 1, 1, version: FileFormatVersions.Office2010)
-                    }
-                }
-            };
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<SchemeColor>(deep);
-    }
-
-    /// <summary>
-    /// <para>Defines the LinearShadeProperties Class.</para>
-    /// <para>This class is available in Office 2010 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is w14:lin.</para>
-    /// </summary>
-    public partial class LinearShadeProperties : OpenXmlLeafElement
-    {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2010/wordml", "lin");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/word/2010/wordml", "CT_LinearShadeProperties");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the LinearShadeProperties class.
-        /// </summary>
-        public LinearShadeProperties()
-        {
-        }
-
-        /// <summary>
-        /// <para>ang, this property is only available in Office 2010 and later.</para>
-        /// <para>Represents the following attribute in the schema: w14:ang</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:w14=http://schemas.microsoft.com/office/word/2010/wordml
-        /// </remarks>
-        public Int32Value? Angle
-        {
-            get => GetAttribute<Int32Value>();
-            set => SetAttribute(value);
-        }
-
-        /// <summary>
-        /// <para>scaled, this property is only available in Office 2010 and later.</para>
-        /// <para>Represents the following attribute in the schema: w14:scaled</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:w14=http://schemas.microsoft.com/office/word/2010/wordml
-        /// </remarks>
-        public EnumValue<OfficeOpenXml.Office2010.Word.OnOffValues>? Scaled
-        {
-            get => GetAttribute<EnumValue<OfficeOpenXml.Office2010.Word.OnOffValues>>();
-            set => SetAttribute(value);
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-            builder.Availability = FileFormatVersions.Office2010;
-            builder.AddElement<LinearShadeProperties>()
-                .AddAttribute("w14:ang", a => a.Angle, aBuilder =>
-                {
-                    aBuilder.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2010));
-                    aBuilder.AddValidator(new NumberValidator() { MaxExclusive = (21600000L), MinInclusive = (0L) });
-                })
-                .AddAttribute("w14:scaled", a => a.Scaled, aBuilder =>
-                {
-                    aBuilder.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2010));
-                });
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<LinearShadeProperties>(deep);
-    }
-
-    /// <summary>
-    /// <para>Defines the PathShadeProperties Class.</para>
-    /// <para>This class is available in Office 2010 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is w14:path.</para>
-    /// </summary>
-    /// <remarks>
-    /// <para>The following table lists the possible child types:</para>
-    /// <list type="bullet">
-    ///   <item><description><see cref="OfficeOpenXml.Office2010.Word.FillToRectangle" /> <c>&lt;w14:fillToRect></c></description></item>
-    /// </list>
-    /// </remarks>
-    public partial class PathShadeProperties : OpenXmlCompositeElement
-    {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2010/wordml", "path");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/word/2010/wordml", "CT_PathShadeProperties");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the PathShadeProperties class.
-        /// </summary>
-        public PathShadeProperties()
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the PathShadeProperties class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public PathShadeProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the PathShadeProperties class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public PathShadeProperties(params OpenXmlElement[] childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the PathShadeProperties class from outer XML.
-        /// </summary>
-        /// <param name="outerXml">Specifies the outer XML of the element.</param>
-        public PathShadeProperties(string outerXml) : base(outerXml)
-        {
-        }
-
-        /// <summary>
-        /// <para>path, this property is only available in Office 2010 and later.</para>
-        /// <para>Represents the following attribute in the schema: w14:path</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:w14=http://schemas.microsoft.com/office/word/2010/wordml
-        /// </remarks>
-        public EnumValue<OfficeOpenXml.Office2010.Word.PathShadeTypeValues>? Path
-        {
-            get => GetAttribute<EnumValue<OfficeOpenXml.Office2010.Word.PathShadeTypeValues>>();
-            set => SetAttribute(value);
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-            builder.Availability = FileFormatVersions.Office2010;
-            builder.AddChild(OfficeOpenXml.Office2010.Word.FillToRectangle.ElementType, static () => new OfficeOpenXml.Office2010.Word.FillToRectangle());
-            builder.AddElement<PathShadeProperties>()
-                .AddAttribute("w14:path", a => a.Path, aBuilder =>
-                {
-                    aBuilder.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2010));
-                });
-            builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-            {
-                new ElementParticle(OfficeOpenXml.Office2010.Word.FillToRectangle.ElementType, 0, 1, version: FileFormatVersions.Office2010)
-            };
-        }
-
-        /// <summary>
-        /// <para>FillToRectangle.</para>
-        /// <para>Represents the following element tag in the schema: w14:fillToRect.</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:w14 = http://schemas.microsoft.com/office/word/2010/wordml
-        /// </remarks>
-        public OfficeOpenXml.Office2010.Word.FillToRectangle? FillToRectangle
-        {
-            get => GetElement(OfficeOpenXml.Office2010.Word.FillToRectangle.ElementType) as OfficeOpenXml.Office2010.Word.FillToRectangle;
-            set => SetElement(value, OfficeOpenXml.Office2010.Word.FillToRectangle.ElementType);
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<PathShadeProperties>(deep);
-    }
-
-    /// <summary>
-    /// <para>Defines the NoFillEmpty Class.</para>
-    /// <para>This class is available in Office 2010 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is w14:noFill.</para>
-    /// </summary>
-    public partial class NoFillEmpty : EmptyType
-    {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2010/wordml", "noFill");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/wordprocessingml/2006/main", "CT_Empty");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the NoFillEmpty class.
-        /// </summary>
-        public NoFillEmpty()
-        {
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-            builder.Availability = FileFormatVersions.Office2010;
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<NoFillEmpty>(deep);
-    }
-
-    /// <summary>
-    /// <para>Defines the RoundEmpty Class.</para>
-    /// <para>This class is available in Office 2010 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is w14:round.</para>
-    /// </summary>
-    public partial class RoundEmpty : EmptyType
-    {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2010/wordml", "round");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/wordprocessingml/2006/main", "CT_Empty");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the RoundEmpty class.
-        /// </summary>
-        public RoundEmpty()
-        {
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-            builder.Availability = FileFormatVersions.Office2010;
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<RoundEmpty>(deep);
-    }
-
-    /// <summary>
-    /// <para>Defines the BevelEmpty Class.</para>
-    /// <para>This class is available in Office 2010 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is w14:bevel.</para>
-    /// </summary>
-    public partial class BevelEmpty : EmptyType
-    {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2010/wordml", "bevel");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/wordprocessingml/2006/main", "CT_Empty");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the BevelEmpty class.
-        /// </summary>
-        public BevelEmpty()
-        {
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-            builder.Availability = FileFormatVersions.Office2010;
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<BevelEmpty>(deep);
-    }
-
-    /// <summary>
-    /// <para>Defines the EntityPickerEmpty Class.</para>
-    /// <para>This class is available in Office 2010 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is w14:entityPicker.</para>
-    /// </summary>
-    public partial class EntityPickerEmpty : EmptyType
-    {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2010/wordml", "entityPicker");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/wordprocessingml/2006/main", "CT_Empty");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the EntityPickerEmpty class.
-        /// </summary>
-        public EntityPickerEmpty()
-        {
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-            builder.Availability = FileFormatVersions.Office2010;
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<EntityPickerEmpty>(deep);
-    }
-
-    /// <summary>
-    /// <para>Defines the EmptyType Class.</para>
-    /// <para>This class is available in Office 2007 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is :.</para>
-    /// </summary>
-    public abstract partial class EmptyType : OpenXmlLeafElement
-    {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new(string.Empty, string.Empty);
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/wordprocessingml/2006/main", "CT_Empty");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the EmptyType class.
-        /// </summary>
-        protected EmptyType()
-        {
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-        }
-    }
-
-    /// <summary>
-    /// <para>Defines the SolidColorFillProperties Class.</para>
-    /// <para>This class is available in Office 2010 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is w14:solidFill.</para>
-    /// </summary>
-    /// <remarks>
-    /// <para>The following table lists the possible child types:</para>
-    /// <list type="bullet">
-    ///   <item><description><see cref="OfficeOpenXml.Office2010.Word.RgbColorModelHex" /> <c>&lt;w14:srgbClr></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Office2010.Word.SchemeColor" /> <c>&lt;w14:schemeClr></c></description></item>
-    /// </list>
-    /// </remarks>
-    public partial class SolidColorFillProperties : OpenXmlCompositeElement
-    {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2010/wordml", "solidFill");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/word/2010/wordml", "CT_SolidColorFillProperties");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the SolidColorFillProperties class.
-        /// </summary>
-        public SolidColorFillProperties()
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the SolidColorFillProperties class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public SolidColorFillProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the SolidColorFillProperties class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public SolidColorFillProperties(params OpenXmlElement[] childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the SolidColorFillProperties class from outer XML.
-        /// </summary>
-        /// <param name="outerXml">Specifies the outer XML of the element.</param>
-        public SolidColorFillProperties(string outerXml) : base(outerXml)
-        {
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-            builder.Availability = FileFormatVersions.Office2010;
-            builder.AddChild(OfficeOpenXml.Office2010.Word.RgbColorModelHex.ElementType, static () => new OfficeOpenXml.Office2010.Word.RgbColorModelHex());
-            builder.AddChild(OfficeOpenXml.Office2010.Word.SchemeColor.ElementType, static () => new OfficeOpenXml.Office2010.Word.SchemeColor());
-            builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-            {
-                new CompositeParticle.Builder(ParticleType.Group, 0, 1, version: FileFormatVersions.Office2010)
-                {
-                    new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                    {
-                        new ElementParticle(OfficeOpenXml.Office2010.Word.RgbColorModelHex.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                        new ElementParticle(OfficeOpenXml.Office2010.Word.SchemeColor.ElementType, 1, 1, version: FileFormatVersions.Office2010)
-                    }
-                }
-            };
-        }
-
-        /// <summary>
-        /// <para>RgbColorModelHex.</para>
-        /// <para>Represents the following element tag in the schema: w14:srgbClr.</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:w14 = http://schemas.microsoft.com/office/word/2010/wordml
-        /// </remarks>
-        public OfficeOpenXml.Office2010.Word.RgbColorModelHex? RgbColorModelHex
-        {
-            get => GetElement(OfficeOpenXml.Office2010.Word.RgbColorModelHex.ElementType) as OfficeOpenXml.Office2010.Word.RgbColorModelHex;
-            set => SetElement(value, OfficeOpenXml.Office2010.Word.RgbColorModelHex.ElementType);
-        }
-
-        /// <summary>
-        /// <para>SchemeColor.</para>
-        /// <para>Represents the following element tag in the schema: w14:schemeClr.</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:w14 = http://schemas.microsoft.com/office/word/2010/wordml
-        /// </remarks>
-        public OfficeOpenXml.Office2010.Word.SchemeColor? SchemeColor
-        {
-            get => GetElement(OfficeOpenXml.Office2010.Word.SchemeColor.ElementType) as OfficeOpenXml.Office2010.Word.SchemeColor;
-            set => SetElement(value, OfficeOpenXml.Office2010.Word.SchemeColor.ElementType);
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<SolidColorFillProperties>(deep);
-    }
-
-    /// <summary>
-    /// <para>Defines the GradientFillProperties Class.</para>
-    /// <para>This class is available in Office 2010 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is w14:gradFill.</para>
-    /// </summary>
-    /// <remarks>
-    /// <para>The following table lists the possible child types:</para>
-    /// <list type="bullet">
-    ///   <item><description><see cref="OfficeOpenXml.Office2010.Word.GradientStopList" /> <c>&lt;w14:gsLst></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Office2010.Word.LinearShadeProperties" /> <c>&lt;w14:lin></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Office2010.Word.PathShadeProperties" /> <c>&lt;w14:path></c></description></item>
-    /// </list>
-    /// </remarks>
-    public partial class GradientFillProperties : OpenXmlCompositeElement
-    {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2010/wordml", "gradFill");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/word/2010/wordml", "CT_GradientFillProperties");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the GradientFillProperties class.
-        /// </summary>
-        public GradientFillProperties()
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the GradientFillProperties class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public GradientFillProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the GradientFillProperties class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public GradientFillProperties(params OpenXmlElement[] childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the GradientFillProperties class from outer XML.
-        /// </summary>
-        /// <param name="outerXml">Specifies the outer XML of the element.</param>
-        public GradientFillProperties(string outerXml) : base(outerXml)
-        {
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-            builder.Availability = FileFormatVersions.Office2010;
-            builder.AddChild(OfficeOpenXml.Office2010.Word.GradientStopList.ElementType, static () => new OfficeOpenXml.Office2010.Word.GradientStopList());
-            builder.AddChild(OfficeOpenXml.Office2010.Word.LinearShadeProperties.ElementType, static () => new OfficeOpenXml.Office2010.Word.LinearShadeProperties());
-            builder.AddChild(OfficeOpenXml.Office2010.Word.PathShadeProperties.ElementType, static () => new OfficeOpenXml.Office2010.Word.PathShadeProperties());
-            builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-            {
-                new ElementParticle(OfficeOpenXml.Office2010.Word.GradientStopList.ElementType, 0, 1, version: FileFormatVersions.Office2010),
-                new CompositeParticle.Builder(ParticleType.Group, 0, 1, version: FileFormatVersions.Office2010)
-                {
-                    new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                    {
-                        new ElementParticle(OfficeOpenXml.Office2010.Word.LinearShadeProperties.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                        new ElementParticle(OfficeOpenXml.Office2010.Word.PathShadeProperties.ElementType, 1, 1, version: FileFormatVersions.Office2010)
-                    }
-                }
-            };
-        }
-
-        /// <summary>
-        /// <para>GradientStopList.</para>
-        /// <para>Represents the following element tag in the schema: w14:gsLst.</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:w14 = http://schemas.microsoft.com/office/word/2010/wordml
-        /// </remarks>
-        public OfficeOpenXml.Office2010.Word.GradientStopList? GradientStopList
-        {
-            get => GetElement(OfficeOpenXml.Office2010.Word.GradientStopList.ElementType) as OfficeOpenXml.Office2010.Word.GradientStopList;
-            set => SetElement(value, OfficeOpenXml.Office2010.Word.GradientStopList.ElementType);
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<GradientFillProperties>(deep);
-    }
-
-    /// <summary>
-    /// <para>Defines the PresetLineDashProperties Class.</para>
-    /// <para>This class is available in Office 2010 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is w14:prstDash.</para>
-    /// </summary>
-    public partial class PresetLineDashProperties : OpenXmlLeafElement
-    {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2010/wordml", "prstDash");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/word/2010/wordml", "CT_PresetLineDashProperties");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the PresetLineDashProperties class.
-        /// </summary>
-        public PresetLineDashProperties()
-        {
-        }
-
-        /// <summary>
-        /// <para>val, this property is only available in Office 2010 and later.</para>
-        /// <para>Represents the following attribute in the schema: w14:val</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:w14=http://schemas.microsoft.com/office/word/2010/wordml
-        /// </remarks>
-        public EnumValue<OfficeOpenXml.Office2010.Word.PresetLineDashValues>? Val
-        {
-            get => GetAttribute<EnumValue<OfficeOpenXml.Office2010.Word.PresetLineDashValues>>();
-            set => SetAttribute(value);
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-            builder.Availability = FileFormatVersions.Office2010;
-            builder.AddElement<PresetLineDashProperties>()
-                .AddAttribute("w14:val", a => a.Val, aBuilder =>
-                {
-                    aBuilder.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2010));
-                });
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<PresetLineDashProperties>(deep);
-    }
-
-    /// <summary>
-    /// <para>Defines the LineJoinMiterProperties Class.</para>
-    /// <para>This class is available in Office 2010 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is w14:miter.</para>
-    /// </summary>
-    public partial class LineJoinMiterProperties : OpenXmlLeafElement
-    {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2010/wordml", "miter");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/word/2010/wordml", "CT_LineJoinMiterProperties");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the LineJoinMiterProperties class.
-        /// </summary>
-        public LineJoinMiterProperties()
-        {
-        }
-
-        /// <summary>
-        /// <para>lim, this property is only available in Office 2010 and later.</para>
-        /// <para>Represents the following attribute in the schema: w14:lim</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:w14=http://schemas.microsoft.com/office/word/2010/wordml
-        /// </remarks>
-        public Int32Value? Limit
-        {
-            get => GetAttribute<Int32Value>();
-            set => SetAttribute(value);
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-            builder.Availability = FileFormatVersions.Office2010;
-            builder.AddElement<LineJoinMiterProperties>()
-                .AddAttribute("w14:lim", a => a.Limit, aBuilder =>
-                {
-                    aBuilder.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2010));
-                    aBuilder.AddValidator(new NumberValidator() { MinInclusive = (0L) });
-                });
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<LineJoinMiterProperties>(deep);
-    }
-
-    /// <summary>
-    /// <para>Defines the Glow Class.</para>
-    /// <para>This class is available in Office 2010 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is w14:glow.</para>
-    /// </summary>
-    /// <remarks>
-    /// <para>The following table lists the possible child types:</para>
-    /// <list type="bullet">
-    ///   <item><description><see cref="OfficeOpenXml.Office2010.Word.RgbColorModelHex" /> <c>&lt;w14:srgbClr></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Office2010.Word.SchemeColor" /> <c>&lt;w14:schemeClr></c></description></item>
-    /// </list>
-    /// </remarks>
-    public partial class Glow : OpenXmlCompositeElement
-    {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2010/wordml", "glow");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/word/2010/wordml", "CT_Glow");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the Glow class.
-        /// </summary>
-        public Glow()
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the Glow class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public Glow(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the Glow class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public Glow(params OpenXmlElement[] childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the Glow class from outer XML.
-        /// </summary>
-        /// <param name="outerXml">Specifies the outer XML of the element.</param>
-        public Glow(string outerXml) : base(outerXml)
-        {
-        }
-
-        /// <summary>
-        /// <para>rad, this property is only available in Office 2010 and later.</para>
-        /// <para>Represents the following attribute in the schema: w14:rad</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:w14=http://schemas.microsoft.com/office/word/2010/wordml
-        /// </remarks>
-        public Int64Value? GlowRadius
-        {
-            get => GetAttribute<Int64Value>();
-            set => SetAttribute(value);
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-            builder.Availability = FileFormatVersions.Office2010;
-            builder.AddChild(OfficeOpenXml.Office2010.Word.RgbColorModelHex.ElementType, static () => new OfficeOpenXml.Office2010.Word.RgbColorModelHex());
-            builder.AddChild(OfficeOpenXml.Office2010.Word.SchemeColor.ElementType, static () => new OfficeOpenXml.Office2010.Word.SchemeColor());
-            builder.AddElement<Glow>()
-                .AddAttribute("w14:rad", a => a.GlowRadius, aBuilder =>
-                {
-                    aBuilder.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2010));
-                    aBuilder.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (2147483647L) });
-                });
-            builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-            {
-                new CompositeParticle.Builder(ParticleType.Group, 1, 1, version: FileFormatVersions.Office2010)
-                {
-                    new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                    {
-                        new ElementParticle(OfficeOpenXml.Office2010.Word.RgbColorModelHex.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                        new ElementParticle(OfficeOpenXml.Office2010.Word.SchemeColor.ElementType, 1, 1, version: FileFormatVersions.Office2010)
-                    }
-                }
-            };
-        }
-
-        /// <summary>
-        /// <para>RgbColorModelHex.</para>
-        /// <para>Represents the following element tag in the schema: w14:srgbClr.</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:w14 = http://schemas.microsoft.com/office/word/2010/wordml
-        /// </remarks>
-        public OfficeOpenXml.Office2010.Word.RgbColorModelHex? RgbColorModelHex
-        {
-            get => GetElement(OfficeOpenXml.Office2010.Word.RgbColorModelHex.ElementType) as OfficeOpenXml.Office2010.Word.RgbColorModelHex;
-            set => SetElement(value, OfficeOpenXml.Office2010.Word.RgbColorModelHex.ElementType);
-        }
-
-        /// <summary>
-        /// <para>SchemeColor.</para>
-        /// <para>Represents the following element tag in the schema: w14:schemeClr.</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:w14 = http://schemas.microsoft.com/office/word/2010/wordml
-        /// </remarks>
-        public OfficeOpenXml.Office2010.Word.SchemeColor? SchemeColor
-        {
-            get => GetElement(OfficeOpenXml.Office2010.Word.SchemeColor.ElementType) as OfficeOpenXml.Office2010.Word.SchemeColor;
-            set => SetElement(value, OfficeOpenXml.Office2010.Word.SchemeColor.ElementType);
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<Glow>(deep);
-    }
-
-    /// <summary>
-    /// <para>Defines the Shadow Class.</para>
-    /// <para>This class is available in Office 2010 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is w14:shadow.</para>
-    /// </summary>
-    /// <remarks>
-    /// <para>The following table lists the possible child types:</para>
-    /// <list type="bullet">
-    ///   <item><description><see cref="OfficeOpenXml.Office2010.Word.RgbColorModelHex" /> <c>&lt;w14:srgbClr></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Office2010.Word.SchemeColor" /> <c>&lt;w14:schemeClr></c></description></item>
-    /// </list>
-    /// </remarks>
-    public partial class Shadow : OpenXmlCompositeElement
-    {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2010/wordml", "shadow");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/word/2010/wordml", "CT_Shadow");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the Shadow class.
-        /// </summary>
-        public Shadow()
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the Shadow class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public Shadow(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the Shadow class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public Shadow(params OpenXmlElement[] childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the Shadow class from outer XML.
-        /// </summary>
-        /// <param name="outerXml">Specifies the outer XML of the element.</param>
-        public Shadow(string outerXml) : base(outerXml)
-        {
-        }
-
-        /// <summary>
-        /// <para>blurRad, this property is only available in Office 2010 and later.</para>
-        /// <para>Represents the following attribute in the schema: w14:blurRad</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:w14=http://schemas.microsoft.com/office/word/2010/wordml
-        /// </remarks>
-        public Int64Value? BlurRadius
-        {
-            get => GetAttribute<Int64Value>();
-            set => SetAttribute(value);
-        }
-
-        /// <summary>
-        /// <para>dist, this property is only available in Office 2010 and later.</para>
-        /// <para>Represents the following attribute in the schema: w14:dist</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:w14=http://schemas.microsoft.com/office/word/2010/wordml
-        /// </remarks>
-        public Int64Value? DistanceFromText
-        {
-            get => GetAttribute<Int64Value>();
-            set => SetAttribute(value);
-        }
-
-        /// <summary>
-        /// <para>dir, this property is only available in Office 2010 and later.</para>
-        /// <para>Represents the following attribute in the schema: w14:dir</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:w14=http://schemas.microsoft.com/office/word/2010/wordml
-        /// </remarks>
-        public Int32Value? DirectionAngle
-        {
-            get => GetAttribute<Int32Value>();
-            set => SetAttribute(value);
-        }
-
-        /// <summary>
-        /// <para>sx, this property is only available in Office 2010 and later.</para>
-        /// <para>Represents the following attribute in the schema: w14:sx</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:w14=http://schemas.microsoft.com/office/word/2010/wordml
-        /// </remarks>
-        public Int32Value? HorizontalScalingFactor
-        {
-            get => GetAttribute<Int32Value>();
-            set => SetAttribute(value);
-        }
-
-        /// <summary>
-        /// <para>sy, this property is only available in Office 2010 and later.</para>
-        /// <para>Represents the following attribute in the schema: w14:sy</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:w14=http://schemas.microsoft.com/office/word/2010/wordml
-        /// </remarks>
-        public Int32Value? VerticalScalingFactor
-        {
-            get => GetAttribute<Int32Value>();
-            set => SetAttribute(value);
-        }
-
-        /// <summary>
-        /// <para>kx, this property is only available in Office 2010 and later.</para>
-        /// <para>Represents the following attribute in the schema: w14:kx</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:w14=http://schemas.microsoft.com/office/word/2010/wordml
-        /// </remarks>
-        public Int32Value? HorizontalSkewAngle
-        {
-            get => GetAttribute<Int32Value>();
-            set => SetAttribute(value);
-        }
-
-        /// <summary>
-        /// <para>ky, this property is only available in Office 2010 and later.</para>
-        /// <para>Represents the following attribute in the schema: w14:ky</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:w14=http://schemas.microsoft.com/office/word/2010/wordml
-        /// </remarks>
-        public Int32Value? VerticalSkewAngle
-        {
-            get => GetAttribute<Int32Value>();
-            set => SetAttribute(value);
-        }
-
-        /// <summary>
-        /// <para>algn, this property is only available in Office 2010 and later.</para>
-        /// <para>Represents the following attribute in the schema: w14:algn</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:w14=http://schemas.microsoft.com/office/word/2010/wordml
-        /// </remarks>
-        public EnumValue<OfficeOpenXml.Office2010.Word.RectangleAlignmentValues>? Alignment
-        {
-            get => GetAttribute<EnumValue<OfficeOpenXml.Office2010.Word.RectangleAlignmentValues>>();
-            set => SetAttribute(value);
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-            builder.Availability = FileFormatVersions.Office2010;
-            builder.AddChild(OfficeOpenXml.Office2010.Word.RgbColorModelHex.ElementType, static () => new OfficeOpenXml.Office2010.Word.RgbColorModelHex());
-            builder.AddChild(OfficeOpenXml.Office2010.Word.SchemeColor.ElementType, static () => new OfficeOpenXml.Office2010.Word.SchemeColor());
-            builder.AddElement<Shadow>()
-                .AddAttribute("w14:blurRad", a => a.BlurRadius, aBuilder =>
-                {
-                    aBuilder.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2010));
-                    aBuilder.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (2147483647L) });
-                })
-                .AddAttribute("w14:dist", a => a.DistanceFromText, aBuilder =>
-                {
-                    aBuilder.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2010));
-                    aBuilder.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (2147483647L) });
-                })
-                .AddAttribute("w14:dir", a => a.DirectionAngle, aBuilder =>
-                {
-                    aBuilder.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2010));
-                    aBuilder.AddValidator(new NumberValidator() { MaxExclusive = (21600000L), MinInclusive = (0L) });
-                })
-                .AddAttribute("w14:sx", a => a.HorizontalScalingFactor, aBuilder =>
-                {
-                    aBuilder.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2010));
-                })
-                .AddAttribute("w14:sy", a => a.VerticalScalingFactor, aBuilder =>
-                {
-                    aBuilder.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2010));
-                })
-                .AddAttribute("w14:kx", a => a.HorizontalSkewAngle, aBuilder =>
-                {
-                    aBuilder.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2010));
-                    aBuilder.AddValidator(new NumberValidator() { MinExclusive = (-5400000L), MaxExclusive = (5400000L) });
-                })
-                .AddAttribute("w14:ky", a => a.VerticalSkewAngle, aBuilder =>
-                {
-                    aBuilder.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2010));
-                    aBuilder.AddValidator(new NumberValidator() { MinExclusive = (-5400000L), MaxExclusive = (5400000L) });
-                })
-                .AddAttribute("w14:algn", a => a.Alignment, aBuilder =>
-                {
-                    aBuilder.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2010));
-                });
-            builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-            {
-                new CompositeParticle.Builder(ParticleType.Group, 1, 1, version: FileFormatVersions.Office2010)
-                {
-                    new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                    {
-                        new ElementParticle(OfficeOpenXml.Office2010.Word.RgbColorModelHex.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                        new ElementParticle(OfficeOpenXml.Office2010.Word.SchemeColor.ElementType, 1, 1, version: FileFormatVersions.Office2010)
-                    }
-                }
-            };
-        }
-
-        /// <summary>
-        /// <para>RgbColorModelHex.</para>
-        /// <para>Represents the following element tag in the schema: w14:srgbClr.</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:w14 = http://schemas.microsoft.com/office/word/2010/wordml
-        /// </remarks>
-        public OfficeOpenXml.Office2010.Word.RgbColorModelHex? RgbColorModelHex
-        {
-            get => GetElement(OfficeOpenXml.Office2010.Word.RgbColorModelHex.ElementType) as OfficeOpenXml.Office2010.Word.RgbColorModelHex;
-            set => SetElement(value, OfficeOpenXml.Office2010.Word.RgbColorModelHex.ElementType);
-        }
-
-        /// <summary>
-        /// <para>SchemeColor.</para>
-        /// <para>Represents the following element tag in the schema: w14:schemeClr.</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:w14 = http://schemas.microsoft.com/office/word/2010/wordml
-        /// </remarks>
-        public OfficeOpenXml.Office2010.Word.SchemeColor? SchemeColor
-        {
-            get => GetElement(OfficeOpenXml.Office2010.Word.SchemeColor.ElementType) as OfficeOpenXml.Office2010.Word.SchemeColor;
-            set => SetElement(value, OfficeOpenXml.Office2010.Word.SchemeColor.ElementType);
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<Shadow>(deep);
-    }
-
-    /// <summary>
-    /// <para>Defines the Reflection Class.</para>
-    /// <para>This class is available in Office 2010 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is w14:reflection.</para>
-    /// </summary>
-    public partial class Reflection : OpenXmlLeafElement
-    {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2010/wordml", "reflection");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/word/2010/wordml", "CT_Reflection");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the Reflection class.
-        /// </summary>
-        public Reflection()
-        {
-        }
-
-        /// <summary>
-        /// <para>blurRad, this property is only available in Office 2010 and later.</para>
-        /// <para>Represents the following attribute in the schema: w14:blurRad</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:w14=http://schemas.microsoft.com/office/word/2010/wordml
-        /// </remarks>
-        public Int64Value? BlurRadius
-        {
-            get => GetAttribute<Int64Value>();
-            set => SetAttribute(value);
-        }
-
-        /// <summary>
-        /// <para>stA, this property is only available in Office 2010 and later.</para>
-        /// <para>Represents the following attribute in the schema: w14:stA</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:w14=http://schemas.microsoft.com/office/word/2010/wordml
-        /// </remarks>
-        public Int32Value? StartingOpacity
-        {
-            get => GetAttribute<Int32Value>();
-            set => SetAttribute(value);
-        }
-
-        /// <summary>
-        /// <para>stPos, this property is only available in Office 2010 and later.</para>
-        /// <para>Represents the following attribute in the schema: w14:stPos</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:w14=http://schemas.microsoft.com/office/word/2010/wordml
-        /// </remarks>
-        public Int32Value? StartPosition
-        {
-            get => GetAttribute<Int32Value>();
-            set => SetAttribute(value);
-        }
-
-        /// <summary>
-        /// <para>endA, this property is only available in Office 2010 and later.</para>
-        /// <para>Represents the following attribute in the schema: w14:endA</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:w14=http://schemas.microsoft.com/office/word/2010/wordml
-        /// </remarks>
-        public Int32Value? EndingOpacity
-        {
-            get => GetAttribute<Int32Value>();
-            set => SetAttribute(value);
-        }
-
-        /// <summary>
-        /// <para>endPos, this property is only available in Office 2010 and later.</para>
-        /// <para>Represents the following attribute in the schema: w14:endPos</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:w14=http://schemas.microsoft.com/office/word/2010/wordml
-        /// </remarks>
-        public Int32Value? EndPosition
-        {
-            get => GetAttribute<Int32Value>();
-            set => SetAttribute(value);
-        }
-
-        /// <summary>
-        /// <para>dist, this property is only available in Office 2010 and later.</para>
-        /// <para>Represents the following attribute in the schema: w14:dist</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:w14=http://schemas.microsoft.com/office/word/2010/wordml
-        /// </remarks>
-        public Int64Value? DistanceFromText
-        {
-            get => GetAttribute<Int64Value>();
-            set => SetAttribute(value);
-        }
-
-        /// <summary>
-        /// <para>dir, this property is only available in Office 2010 and later.</para>
-        /// <para>Represents the following attribute in the schema: w14:dir</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:w14=http://schemas.microsoft.com/office/word/2010/wordml
-        /// </remarks>
-        public Int32Value? DirectionAngle
-        {
-            get => GetAttribute<Int32Value>();
-            set => SetAttribute(value);
-        }
-
-        /// <summary>
-        /// <para>fadeDir, this property is only available in Office 2010 and later.</para>
-        /// <para>Represents the following attribute in the schema: w14:fadeDir</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:w14=http://schemas.microsoft.com/office/word/2010/wordml
-        /// </remarks>
-        public Int32Value? FadeDirection
-        {
-            get => GetAttribute<Int32Value>();
-            set => SetAttribute(value);
-        }
-
-        /// <summary>
-        /// <para>sx, this property is only available in Office 2010 and later.</para>
-        /// <para>Represents the following attribute in the schema: w14:sx</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:w14=http://schemas.microsoft.com/office/word/2010/wordml
-        /// </remarks>
-        public Int32Value? HorizontalScalingFactor
-        {
-            get => GetAttribute<Int32Value>();
-            set => SetAttribute(value);
-        }
-
-        /// <summary>
-        /// <para>sy, this property is only available in Office 2010 and later.</para>
-        /// <para>Represents the following attribute in the schema: w14:sy</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:w14=http://schemas.microsoft.com/office/word/2010/wordml
-        /// </remarks>
-        public Int32Value? VerticalScalingFactor
-        {
-            get => GetAttribute<Int32Value>();
-            set => SetAttribute(value);
-        }
-
-        /// <summary>
-        /// <para>kx, this property is only available in Office 2010 and later.</para>
-        /// <para>Represents the following attribute in the schema: w14:kx</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:w14=http://schemas.microsoft.com/office/word/2010/wordml
-        /// </remarks>
-        public Int32Value? HorizontalSkewAngle
-        {
-            get => GetAttribute<Int32Value>();
-            set => SetAttribute(value);
-        }
-
-        /// <summary>
-        /// <para>ky, this property is only available in Office 2010 and later.</para>
-        /// <para>Represents the following attribute in the schema: w14:ky</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:w14=http://schemas.microsoft.com/office/word/2010/wordml
-        /// </remarks>
-        public Int32Value? VerticalSkewAngle
-        {
-            get => GetAttribute<Int32Value>();
-            set => SetAttribute(value);
-        }
-
-        /// <summary>
-        /// <para>algn, this property is only available in Office 2010 and later.</para>
-        /// <para>Represents the following attribute in the schema: w14:algn</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:w14=http://schemas.microsoft.com/office/word/2010/wordml
-        /// </remarks>
-        public EnumValue<OfficeOpenXml.Office2010.Word.RectangleAlignmentValues>? Alignment
-        {
-            get => GetAttribute<EnumValue<OfficeOpenXml.Office2010.Word.RectangleAlignmentValues>>();
-            set => SetAttribute(value);
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-            builder.Availability = FileFormatVersions.Office2010;
-            builder.AddElement<Reflection>()
-                .AddAttribute("w14:blurRad", a => a.BlurRadius, aBuilder =>
-                {
-                    aBuilder.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2010));
-                    aBuilder.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (2147483647L) });
-                })
-                .AddAttribute("w14:stA", a => a.StartingOpacity, aBuilder =>
-                {
-                    aBuilder.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2010));
-                    aBuilder.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (100000L) });
-                })
-                .AddAttribute("w14:stPos", a => a.StartPosition, aBuilder =>
-                {
-                    aBuilder.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2010));
-                    aBuilder.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (100000L) });
-                })
-                .AddAttribute("w14:endA", a => a.EndingOpacity, aBuilder =>
-                {
-                    aBuilder.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2010));
-                    aBuilder.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (100000L) });
-                })
-                .AddAttribute("w14:endPos", a => a.EndPosition, aBuilder =>
-                {
-                    aBuilder.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2010));
-                    aBuilder.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (100000L) });
-                })
-                .AddAttribute("w14:dist", a => a.DistanceFromText, aBuilder =>
-                {
-                    aBuilder.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2010));
-                    aBuilder.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (2147483647L) });
-                })
-                .AddAttribute("w14:dir", a => a.DirectionAngle, aBuilder =>
-                {
-                    aBuilder.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2010));
-                    aBuilder.AddValidator(new NumberValidator() { MaxExclusive = (21600000L), MinInclusive = (0L) });
-                })
-                .AddAttribute("w14:fadeDir", a => a.FadeDirection, aBuilder =>
-                {
-                    aBuilder.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2010));
-                    aBuilder.AddValidator(new NumberValidator() { MaxExclusive = (21600000L), MinInclusive = (0L) });
-                })
-                .AddAttribute("w14:sx", a => a.HorizontalScalingFactor, aBuilder =>
-                {
-                    aBuilder.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2010));
-                })
-                .AddAttribute("w14:sy", a => a.VerticalScalingFactor, aBuilder =>
-                {
-                    aBuilder.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2010));
-                })
-                .AddAttribute("w14:kx", a => a.HorizontalSkewAngle, aBuilder =>
-                {
-                    aBuilder.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2010));
-                    aBuilder.AddValidator(new NumberValidator() { MinExclusive = (-5400000L), MaxExclusive = (5400000L) });
-                })
-                .AddAttribute("w14:ky", a => a.VerticalSkewAngle, aBuilder =>
-                {
-                    aBuilder.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2010));
-                    aBuilder.AddValidator(new NumberValidator() { MinExclusive = (-5400000L), MaxExclusive = (5400000L) });
-                })
-                .AddAttribute("w14:algn", a => a.Alignment, aBuilder =>
-                {
-                    aBuilder.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2010));
-                });
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<Reflection>(deep);
-    }
-
-    /// <summary>
-    /// <para>Defines the TextOutlineEffect Class.</para>
-    /// <para>This class is available in Office 2010 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is w14:textOutline.</para>
-    /// </summary>
-    /// <remarks>
-    /// <para>The following table lists the possible child types:</para>
-    /// <list type="bullet">
-    ///   <item><description><see cref="OfficeOpenXml.Office2010.Word.NoFillEmpty" /> <c>&lt;w14:noFill></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Office2010.Word.RoundEmpty" /> <c>&lt;w14:round></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Office2010.Word.BevelEmpty" /> <c>&lt;w14:bevel></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Office2010.Word.GradientFillProperties" /> <c>&lt;w14:gradFill></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Office2010.Word.LineJoinMiterProperties" /> <c>&lt;w14:miter></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Office2010.Word.PresetLineDashProperties" /> <c>&lt;w14:prstDash></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Office2010.Word.SolidColorFillProperties" /> <c>&lt;w14:solidFill></c></description></item>
-    /// </list>
-    /// </remarks>
-    public partial class TextOutlineEffect : OpenXmlCompositeElement
-    {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2010/wordml", "textOutline");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/word/2010/wordml", "CT_TextOutlineEffect");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the TextOutlineEffect class.
-        /// </summary>
-        public TextOutlineEffect()
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the TextOutlineEffect class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public TextOutlineEffect(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the TextOutlineEffect class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public TextOutlineEffect(params OpenXmlElement[] childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the TextOutlineEffect class from outer XML.
-        /// </summary>
-        /// <param name="outerXml">Specifies the outer XML of the element.</param>
-        public TextOutlineEffect(string outerXml) : base(outerXml)
-        {
-        }
-
-        /// <summary>
-        /// <para>w, this property is only available in Office 2010 and later.</para>
-        /// <para>Represents the following attribute in the schema: w14:w</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:w14=http://schemas.microsoft.com/office/word/2010/wordml
-        /// </remarks>
-        public Int32Value? LineWidth
-        {
-            get => GetAttribute<Int32Value>();
-            set => SetAttribute(value);
-        }
-
-        /// <summary>
-        /// <para>cap, this property is only available in Office 2010 and later.</para>
-        /// <para>Represents the following attribute in the schema: w14:cap</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:w14=http://schemas.microsoft.com/office/word/2010/wordml
-        /// </remarks>
-        public EnumValue<OfficeOpenXml.Office2010.Word.LineCapValues>? CapType
-        {
-            get => GetAttribute<EnumValue<OfficeOpenXml.Office2010.Word.LineCapValues>>();
-            set => SetAttribute(value);
-        }
-
-        /// <summary>
-        /// <para>cmpd, this property is only available in Office 2010 and later.</para>
-        /// <para>Represents the following attribute in the schema: w14:cmpd</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:w14=http://schemas.microsoft.com/office/word/2010/wordml
-        /// </remarks>
-        public EnumValue<OfficeOpenXml.Office2010.Word.CompoundLineValues>? Compound
-        {
-            get => GetAttribute<EnumValue<OfficeOpenXml.Office2010.Word.CompoundLineValues>>();
-            set => SetAttribute(value);
-        }
-
-        /// <summary>
-        /// <para>algn, this property is only available in Office 2010 and later.</para>
-        /// <para>Represents the following attribute in the schema: w14:algn</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:w14=http://schemas.microsoft.com/office/word/2010/wordml
-        /// </remarks>
-        public EnumValue<OfficeOpenXml.Office2010.Word.PenAlignmentValues>? Alignment
-        {
-            get => GetAttribute<EnumValue<OfficeOpenXml.Office2010.Word.PenAlignmentValues>>();
-            set => SetAttribute(value);
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-            builder.Availability = FileFormatVersions.Office2010;
-            builder.AddChild(OfficeOpenXml.Office2010.Word.NoFillEmpty.ElementType, static () => new OfficeOpenXml.Office2010.Word.NoFillEmpty());
-            builder.AddChild(OfficeOpenXml.Office2010.Word.RoundEmpty.ElementType, static () => new OfficeOpenXml.Office2010.Word.RoundEmpty());
-            builder.AddChild(OfficeOpenXml.Office2010.Word.BevelEmpty.ElementType, static () => new OfficeOpenXml.Office2010.Word.BevelEmpty());
-            builder.AddChild(OfficeOpenXml.Office2010.Word.GradientFillProperties.ElementType, static () => new OfficeOpenXml.Office2010.Word.GradientFillProperties());
-            builder.AddChild(OfficeOpenXml.Office2010.Word.LineJoinMiterProperties.ElementType, static () => new OfficeOpenXml.Office2010.Word.LineJoinMiterProperties());
-            builder.AddChild(OfficeOpenXml.Office2010.Word.PresetLineDashProperties.ElementType, static () => new OfficeOpenXml.Office2010.Word.PresetLineDashProperties());
-            builder.AddChild(OfficeOpenXml.Office2010.Word.SolidColorFillProperties.ElementType, static () => new OfficeOpenXml.Office2010.Word.SolidColorFillProperties());
-            builder.AddElement<TextOutlineEffect>()
-                .AddAttribute("w14:w", a => a.LineWidth, aBuilder =>
-                {
-                    aBuilder.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2010));
-                    aBuilder.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (20116800L) });
-                })
-                .AddAttribute("w14:cap", a => a.CapType, aBuilder =>
-                {
-                    aBuilder.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2010));
-                })
-                .AddAttribute("w14:cmpd", a => a.Compound, aBuilder =>
-                {
-                    aBuilder.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2010));
-                })
-                .AddAttribute("w14:algn", a => a.Alignment, aBuilder =>
-                {
-                    aBuilder.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2010));
-                });
-            builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-            {
-                new CompositeParticle.Builder(ParticleType.Group, 0, 1, version: FileFormatVersions.Office2010)
-                {
-                    new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                    {
-                        new ElementParticle(OfficeOpenXml.Office2010.Word.NoFillEmpty.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                        new ElementParticle(OfficeOpenXml.Office2010.Word.SolidColorFillProperties.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                        new ElementParticle(OfficeOpenXml.Office2010.Word.GradientFillProperties.ElementType, 1, 1, version: FileFormatVersions.Office2010)
-                    }
-                },
-                new CompositeParticle.Builder(ParticleType.Group, 0, 1, version: FileFormatVersions.Office2010)
-                {
-                    new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                    {
-                        new ElementParticle(OfficeOpenXml.Office2010.Word.PresetLineDashProperties.ElementType, 1, 1, version: FileFormatVersions.Office2010)
-                    }
-                },
-                new CompositeParticle.Builder(ParticleType.Group, 0, 1, version: FileFormatVersions.Office2010)
-                {
-                    new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                    {
-                        new ElementParticle(OfficeOpenXml.Office2010.Word.RoundEmpty.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                        new ElementParticle(OfficeOpenXml.Office2010.Word.BevelEmpty.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                        new ElementParticle(OfficeOpenXml.Office2010.Word.LineJoinMiterProperties.ElementType, 1, 1, version: FileFormatVersions.Office2010)
-                    }
-                }
-            };
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<TextOutlineEffect>(deep);
-    }
-
-    /// <summary>
-    /// <para>Defines the FillTextEffect Class.</para>
-    /// <para>This class is available in Office 2010 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is w14:textFill.</para>
-    /// </summary>
-    /// <remarks>
-    /// <para>The following table lists the possible child types:</para>
-    /// <list type="bullet">
-    ///   <item><description><see cref="OfficeOpenXml.Office2010.Word.NoFillEmpty" /> <c>&lt;w14:noFill></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Office2010.Word.GradientFillProperties" /> <c>&lt;w14:gradFill></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Office2010.Word.SolidColorFillProperties" /> <c>&lt;w14:solidFill></c></description></item>
-    /// </list>
-    /// </remarks>
-    public partial class FillTextEffect : OpenXmlCompositeElement
-    {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2010/wordml", "textFill");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/word/2010/wordml", "CT_FillTextEffect");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the FillTextEffect class.
-        /// </summary>
-        public FillTextEffect()
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the FillTextEffect class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public FillTextEffect(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the FillTextEffect class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public FillTextEffect(params OpenXmlElement[] childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the FillTextEffect class from outer XML.
-        /// </summary>
-        /// <param name="outerXml">Specifies the outer XML of the element.</param>
-        public FillTextEffect(string outerXml) : base(outerXml)
-        {
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-            builder.Availability = FileFormatVersions.Office2010;
-            builder.AddChild(OfficeOpenXml.Office2010.Word.NoFillEmpty.ElementType, static () => new OfficeOpenXml.Office2010.Word.NoFillEmpty());
-            builder.AddChild(OfficeOpenXml.Office2010.Word.GradientFillProperties.ElementType, static () => new OfficeOpenXml.Office2010.Word.GradientFillProperties());
-            builder.AddChild(OfficeOpenXml.Office2010.Word.SolidColorFillProperties.ElementType, static () => new OfficeOpenXml.Office2010.Word.SolidColorFillProperties());
-            builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-            {
-                new CompositeParticle.Builder(ParticleType.Group, 0, 1, version: FileFormatVersions.Office2010)
-                {
-                    new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                    {
-                        new ElementParticle(OfficeOpenXml.Office2010.Word.NoFillEmpty.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                        new ElementParticle(OfficeOpenXml.Office2010.Word.SolidColorFillProperties.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                        new ElementParticle(OfficeOpenXml.Office2010.Word.GradientFillProperties.ElementType, 1, 1, version: FileFormatVersions.Office2010)
-                    }
-                }
-            };
-        }
-
-        /// <summary>
-        /// <para>NoFillEmpty.</para>
-        /// <para>Represents the following element tag in the schema: w14:noFill.</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:w14 = http://schemas.microsoft.com/office/word/2010/wordml
-        /// </remarks>
-        public OfficeOpenXml.Office2010.Word.NoFillEmpty? NoFillEmpty
-        {
-            get => GetElement(OfficeOpenXml.Office2010.Word.NoFillEmpty.ElementType) as OfficeOpenXml.Office2010.Word.NoFillEmpty;
-            set => SetElement(value, OfficeOpenXml.Office2010.Word.NoFillEmpty.ElementType);
-        }
-
-        /// <summary>
-        /// <para>SolidColorFillProperties.</para>
-        /// <para>Represents the following element tag in the schema: w14:solidFill.</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:w14 = http://schemas.microsoft.com/office/word/2010/wordml
-        /// </remarks>
-        public OfficeOpenXml.Office2010.Word.SolidColorFillProperties? SolidColorFillProperties
-        {
-            get => GetElement(OfficeOpenXml.Office2010.Word.SolidColorFillProperties.ElementType) as OfficeOpenXml.Office2010.Word.SolidColorFillProperties;
-            set => SetElement(value, OfficeOpenXml.Office2010.Word.SolidColorFillProperties.ElementType);
-        }
-
-        /// <summary>
-        /// <para>GradientFillProperties.</para>
-        /// <para>Represents the following element tag in the schema: w14:gradFill.</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:w14 = http://schemas.microsoft.com/office/word/2010/wordml
-        /// </remarks>
-        public OfficeOpenXml.Office2010.Word.GradientFillProperties? GradientFillProperties
-        {
-            get => GetElement(OfficeOpenXml.Office2010.Word.GradientFillProperties.ElementType) as OfficeOpenXml.Office2010.Word.GradientFillProperties;
-            set => SetElement(value, OfficeOpenXml.Office2010.Word.GradientFillProperties.ElementType);
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<FillTextEffect>(deep);
-    }
-
-    /// <summary>
-    /// <para>Defines the Scene3D Class.</para>
-    /// <para>This class is available in Office 2010 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is w14:scene3d.</para>
-    /// </summary>
-    /// <remarks>
-    /// <para>The following table lists the possible child types:</para>
-    /// <list type="bullet">
-    ///   <item><description><see cref="OfficeOpenXml.Office2010.Word.Camera" /> <c>&lt;w14:camera></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Office2010.Word.LightRig" /> <c>&lt;w14:lightRig></c></description></item>
-    /// </list>
-    /// </remarks>
-    public partial class Scene3D : OpenXmlCompositeElement
-    {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2010/wordml", "scene3d");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/word/2010/wordml", "CT_Scene3D");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the Scene3D class.
-        /// </summary>
-        public Scene3D()
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the Scene3D class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public Scene3D(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the Scene3D class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public Scene3D(params OpenXmlElement[] childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the Scene3D class from outer XML.
-        /// </summary>
-        /// <param name="outerXml">Specifies the outer XML of the element.</param>
-        public Scene3D(string outerXml) : base(outerXml)
-        {
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-            builder.Availability = FileFormatVersions.Office2010;
-            builder.AddChild(OfficeOpenXml.Office2010.Word.Camera.ElementType, static () => new OfficeOpenXml.Office2010.Word.Camera());
-            builder.AddChild(OfficeOpenXml.Office2010.Word.LightRig.ElementType, static () => new OfficeOpenXml.Office2010.Word.LightRig());
-            builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-            {
-                new ElementParticle(OfficeOpenXml.Office2010.Word.Camera.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                new ElementParticle(OfficeOpenXml.Office2010.Word.LightRig.ElementType, 1, 1, version: FileFormatVersions.Office2010)
-            };
-        }
-
-        /// <summary>
-        /// <para>Camera.</para>
-        /// <para>Represents the following element tag in the schema: w14:camera.</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:w14 = http://schemas.microsoft.com/office/word/2010/wordml
-        /// </remarks>
-        public OfficeOpenXml.Office2010.Word.Camera? Camera
-        {
-            get => GetElement(OfficeOpenXml.Office2010.Word.Camera.ElementType) as OfficeOpenXml.Office2010.Word.Camera;
-            set => SetElement(value, OfficeOpenXml.Office2010.Word.Camera.ElementType);
-        }
-
-        /// <summary>
-        /// <para>LightRig.</para>
-        /// <para>Represents the following element tag in the schema: w14:lightRig.</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:w14 = http://schemas.microsoft.com/office/word/2010/wordml
-        /// </remarks>
-        public OfficeOpenXml.Office2010.Word.LightRig? LightRig
-        {
-            get => GetElement(OfficeOpenXml.Office2010.Word.LightRig.ElementType) as OfficeOpenXml.Office2010.Word.LightRig;
-            set => SetElement(value, OfficeOpenXml.Office2010.Word.LightRig.ElementType);
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<Scene3D>(deep);
-    }
-
-    /// <summary>
-    /// <para>Defines the Properties3D Class.</para>
-    /// <para>This class is available in Office 2010 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is w14:props3d.</para>
-    /// </summary>
-    /// <remarks>
-    /// <para>The following table lists the possible child types:</para>
-    /// <list type="bullet">
-    ///   <item><description><see cref="OfficeOpenXml.Office2010.Word.BevelTop" /> <c>&lt;w14:bevelT></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Office2010.Word.BevelBottom" /> <c>&lt;w14:bevelB></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Office2010.Word.ExtrusionColor" /> <c>&lt;w14:extrusionClr></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Office2010.Word.ContourColor" /> <c>&lt;w14:contourClr></c></description></item>
-    /// </list>
-    /// </remarks>
-    public partial class Properties3D : OpenXmlCompositeElement
-    {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2010/wordml", "props3d");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/word/2010/wordml", "CT_Props3D");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the Properties3D class.
-        /// </summary>
-        public Properties3D()
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the Properties3D class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public Properties3D(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the Properties3D class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public Properties3D(params OpenXmlElement[] childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the Properties3D class from outer XML.
-        /// </summary>
-        /// <param name="outerXml">Specifies the outer XML of the element.</param>
-        public Properties3D(string outerXml) : base(outerXml)
-        {
-        }
-
-        /// <summary>
-        /// <para>extrusionH, this property is only available in Office 2010 and later.</para>
-        /// <para>Represents the following attribute in the schema: w14:extrusionH</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:w14=http://schemas.microsoft.com/office/word/2010/wordml
-        /// </remarks>
-        public Int64Value? ExtrusionHeight
-        {
-            get => GetAttribute<Int64Value>();
-            set => SetAttribute(value);
-        }
-
-        /// <summary>
-        /// <para>contourW, this property is only available in Office 2010 and later.</para>
-        /// <para>Represents the following attribute in the schema: w14:contourW</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:w14=http://schemas.microsoft.com/office/word/2010/wordml
-        /// </remarks>
-        public Int64Value? ContourWidth
-        {
-            get => GetAttribute<Int64Value>();
-            set => SetAttribute(value);
-        }
-
-        /// <summary>
-        /// <para>prstMaterial, this property is only available in Office 2010 and later.</para>
-        /// <para>Represents the following attribute in the schema: w14:prstMaterial</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:w14=http://schemas.microsoft.com/office/word/2010/wordml
-        /// </remarks>
-        public EnumValue<OfficeOpenXml.Office2010.Word.PresetMaterialTypeValues>? PresetMaterialType
-        {
-            get => GetAttribute<EnumValue<OfficeOpenXml.Office2010.Word.PresetMaterialTypeValues>>();
-            set => SetAttribute(value);
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-            builder.Availability = FileFormatVersions.Office2010;
-            builder.AddChild(OfficeOpenXml.Office2010.Word.BevelTop.ElementType, static () => new OfficeOpenXml.Office2010.Word.BevelTop());
-            builder.AddChild(OfficeOpenXml.Office2010.Word.BevelBottom.ElementType, static () => new OfficeOpenXml.Office2010.Word.BevelBottom());
-            builder.AddChild(OfficeOpenXml.Office2010.Word.ExtrusionColor.ElementType, static () => new OfficeOpenXml.Office2010.Word.ExtrusionColor());
-            builder.AddChild(OfficeOpenXml.Office2010.Word.ContourColor.ElementType, static () => new OfficeOpenXml.Office2010.Word.ContourColor());
-            builder.AddElement<Properties3D>()
-                .AddAttribute("w14:extrusionH", a => a.ExtrusionHeight, aBuilder =>
-                {
-                    aBuilder.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2010));
-                    aBuilder.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (2147483647L) });
-                })
-                .AddAttribute("w14:contourW", a => a.ContourWidth, aBuilder =>
-                {
-                    aBuilder.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2010));
-                    aBuilder.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (2147483647L) });
-                })
-                .AddAttribute("w14:prstMaterial", a => a.PresetMaterialType, aBuilder =>
-                {
-                    aBuilder.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2010));
-                    aBuilder.AddValidator(new StringValidator() { IsToken = (true) });
-                });
-            builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-            {
-                new ElementParticle(OfficeOpenXml.Office2010.Word.BevelTop.ElementType, 0, 1, version: FileFormatVersions.Office2010),
-                new ElementParticle(OfficeOpenXml.Office2010.Word.BevelBottom.ElementType, 0, 1, version: FileFormatVersions.Office2010),
-                new ElementParticle(OfficeOpenXml.Office2010.Word.ExtrusionColor.ElementType, 0, 1, version: FileFormatVersions.Office2010),
-                new ElementParticle(OfficeOpenXml.Office2010.Word.ContourColor.ElementType, 0, 1, version: FileFormatVersions.Office2010)
-            };
-        }
-
-        /// <summary>
-        /// <para>BevelTop.</para>
-        /// <para>Represents the following element tag in the schema: w14:bevelT.</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:w14 = http://schemas.microsoft.com/office/word/2010/wordml
-        /// </remarks>
-        public OfficeOpenXml.Office2010.Word.BevelTop? BevelTop
-        {
-            get => GetElement(OfficeOpenXml.Office2010.Word.BevelTop.ElementType) as OfficeOpenXml.Office2010.Word.BevelTop;
-            set => SetElement(value, OfficeOpenXml.Office2010.Word.BevelTop.ElementType);
-        }
-
-        /// <summary>
-        /// <para>BevelBottom.</para>
-        /// <para>Represents the following element tag in the schema: w14:bevelB.</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:w14 = http://schemas.microsoft.com/office/word/2010/wordml
-        /// </remarks>
-        public OfficeOpenXml.Office2010.Word.BevelBottom? BevelBottom
-        {
-            get => GetElement(OfficeOpenXml.Office2010.Word.BevelBottom.ElementType) as OfficeOpenXml.Office2010.Word.BevelBottom;
-            set => SetElement(value, OfficeOpenXml.Office2010.Word.BevelBottom.ElementType);
-        }
-
-        /// <summary>
-        /// <para>ExtrusionColor.</para>
-        /// <para>Represents the following element tag in the schema: w14:extrusionClr.</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:w14 = http://schemas.microsoft.com/office/word/2010/wordml
-        /// </remarks>
-        public OfficeOpenXml.Office2010.Word.ExtrusionColor? ExtrusionColor
-        {
-            get => GetElement(OfficeOpenXml.Office2010.Word.ExtrusionColor.ElementType) as OfficeOpenXml.Office2010.Word.ExtrusionColor;
-            set => SetElement(value, OfficeOpenXml.Office2010.Word.ExtrusionColor.ElementType);
-        }
-
-        /// <summary>
-        /// <para>ContourColor.</para>
-        /// <para>Represents the following element tag in the schema: w14:contourClr.</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:w14 = http://schemas.microsoft.com/office/word/2010/wordml
-        /// </remarks>
-        public OfficeOpenXml.Office2010.Word.ContourColor? ContourColor
-        {
-            get => GetElement(OfficeOpenXml.Office2010.Word.ContourColor.ElementType) as OfficeOpenXml.Office2010.Word.ContourColor;
-            set => SetElement(value, OfficeOpenXml.Office2010.Word.ContourColor.ElementType);
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<Properties3D>(deep);
-    }
-
-    /// <summary>
-    /// <para>Defines the Ligatures Class.</para>
-    /// <para>This class is available in Office 2010 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is w14:ligatures.</para>
-    /// </summary>
-    public partial class Ligatures : OpenXmlLeafElement
-    {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2010/wordml", "ligatures");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/word/2010/wordml", "CT_Ligatures");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the Ligatures class.
-        /// </summary>
-        public Ligatures()
-        {
-        }
-
-        /// <summary>
-        /// <para>val, this property is only available in Office 2010 and later.</para>
-        /// <para>Represents the following attribute in the schema: w14:val</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:w14=http://schemas.microsoft.com/office/word/2010/wordml
-        /// </remarks>
-        public EnumValue<OfficeOpenXml.Office2010.Word.LigaturesValues>? Val
-        {
-            get => GetAttribute<EnumValue<OfficeOpenXml.Office2010.Word.LigaturesValues>>();
-            set => SetAttribute(value);
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-            builder.Availability = FileFormatVersions.Office2010;
-            builder.AddElement<Ligatures>()
-                .AddAttribute("w14:val", a => a.Val, aBuilder =>
-                {
-                    aBuilder.AddValidator(RequiredValidator.Instance);
-                    aBuilder.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2010));
-                });
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<Ligatures>(deep);
-    }
-
-    /// <summary>
-    /// <para>Defines the NumberingFormat Class.</para>
-    /// <para>This class is available in Office 2010 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is w14:numForm.</para>
-    /// </summary>
-    public partial class NumberingFormat : OpenXmlLeafElement
-    {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2010/wordml", "numForm");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/word/2010/wordml", "CT_NumForm");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the NumberingFormat class.
-        /// </summary>
-        public NumberingFormat()
-        {
-        }
-
-        /// <summary>
-        /// <para>val, this property is only available in Office 2010 and later.</para>
-        /// <para>Represents the following attribute in the schema: w14:val</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:w14=http://schemas.microsoft.com/office/word/2010/wordml
-        /// </remarks>
-        public EnumValue<OfficeOpenXml.Office2010.Word.NumberFormValues>? Val
-        {
-            get => GetAttribute<EnumValue<OfficeOpenXml.Office2010.Word.NumberFormValues>>();
-            set => SetAttribute(value);
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-            builder.Availability = FileFormatVersions.Office2010;
-            builder.AddElement<NumberingFormat>()
-                .AddAttribute("w14:val", a => a.Val, aBuilder =>
-                {
-                    aBuilder.AddValidator(RequiredValidator.Instance);
-                    aBuilder.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2010));
-                });
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<NumberingFormat>(deep);
-    }
-
-    /// <summary>
-    /// <para>Defines the NumberSpacing Class.</para>
-    /// <para>This class is available in Office 2010 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is w14:numSpacing.</para>
-    /// </summary>
-    public partial class NumberSpacing : OpenXmlLeafElement
-    {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2010/wordml", "numSpacing");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/word/2010/wordml", "CT_NumSpacing");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the NumberSpacing class.
-        /// </summary>
-        public NumberSpacing()
-        {
-        }
-
-        /// <summary>
-        /// <para>val, this property is only available in Office 2010 and later.</para>
-        /// <para>Represents the following attribute in the schema: w14:val</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:w14=http://schemas.microsoft.com/office/word/2010/wordml
-        /// </remarks>
-        public EnumValue<OfficeOpenXml.Office2010.Word.NumberSpacingValues>? Val
-        {
-            get => GetAttribute<EnumValue<OfficeOpenXml.Office2010.Word.NumberSpacingValues>>();
-            set => SetAttribute(value);
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-            builder.Availability = FileFormatVersions.Office2010;
-            builder.AddElement<NumberSpacing>()
-                .AddAttribute("w14:val", a => a.Val, aBuilder =>
-                {
-                    aBuilder.AddValidator(RequiredValidator.Instance);
-                    aBuilder.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2010));
-                });
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<NumberSpacing>(deep);
-    }
-
-    /// <summary>
-    /// <para>Defines the StylisticSets Class.</para>
-    /// <para>This class is available in Office 2010 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is w14:stylisticSets.</para>
-    /// </summary>
-    /// <remarks>
-    /// <para>The following table lists the possible child types:</para>
-    /// <list type="bullet">
-    ///   <item><description><see cref="OfficeOpenXml.Office2010.Word.StyleSet" /> <c>&lt;w14:styleSet></c></description></item>
-    /// </list>
-    /// </remarks>
-    public partial class StylisticSets : OpenXmlCompositeElement
-    {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2010/wordml", "stylisticSets");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/word/2010/wordml", "CT_StylisticSets");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the StylisticSets class.
-        /// </summary>
-        public StylisticSets()
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the StylisticSets class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public StylisticSets(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the StylisticSets class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public StylisticSets(params OpenXmlElement[] childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the StylisticSets class from outer XML.
-        /// </summary>
-        /// <param name="outerXml">Specifies the outer XML of the element.</param>
-        public StylisticSets(string outerXml) : base(outerXml)
-        {
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-            builder.Availability = FileFormatVersions.Office2010;
-            builder.AddChild(OfficeOpenXml.Office2010.Word.StyleSet.ElementType, static () => new OfficeOpenXml.Office2010.Word.StyleSet());
-            builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 0, 1)
-            {
-                new ElementParticle(OfficeOpenXml.Office2010.Word.StyleSet.ElementType, 0, 0, version: FileFormatVersions.Office2010)
-            };
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<StylisticSets>(deep);
-    }
-
-    /// <summary>
-    /// <para>Defines the ContextualAlternatives Class.</para>
-    /// <para>This class is available in Office 2010 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is w14:cntxtAlts.</para>
-    /// </summary>
-    public partial class ContextualAlternatives : OnOffType
-    {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2010/wordml", "cntxtAlts");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/word/2010/wordml", "CT_OnOff");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the ContextualAlternatives class.
-        /// </summary>
-        public ContextualAlternatives()
-        {
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-            builder.Availability = FileFormatVersions.Office2010;
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<ContextualAlternatives>(deep);
-    }
-
-    /// <summary>
-    /// <para>Defines the ConflictMode Class.</para>
-    /// <para>This class is available in Office 2010 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is w14:conflictMode.</para>
-    /// </summary>
-    public partial class ConflictMode : OnOffType
-    {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2010/wordml", "conflictMode");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/word/2010/wordml", "CT_OnOff");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the ConflictMode class.
-        /// </summary>
-        public ConflictMode()
-        {
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-            builder.Availability = FileFormatVersions.Office2010;
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<ConflictMode>(deep);
-    }
-
-    /// <summary>
-    /// <para>Defines the DiscardImageEditingData Class.</para>
-    /// <para>This class is available in Office 2010 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is w14:discardImageEditingData.</para>
-    /// </summary>
-    public partial class DiscardImageEditingData : OnOffType
-    {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2010/wordml", "discardImageEditingData");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/word/2010/wordml", "CT_OnOff");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the DiscardImageEditingData class.
-        /// </summary>
-        public DiscardImageEditingData()
-        {
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-            builder.Availability = FileFormatVersions.Office2010;
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<DiscardImageEditingData>(deep);
-    }
-
-    /// <summary>
-    /// <para>Defines the Checked Class.</para>
-    /// <para>This class is available in Office 2010 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is w14:checked.</para>
-    /// </summary>
-    public partial class Checked : OnOffType
-    {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2010/wordml", "checked");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/word/2010/wordml", "CT_OnOff");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the Checked class.
-        /// </summary>
-        public Checked()
-        {
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-            builder.Availability = FileFormatVersions.Office2010;
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<Checked>(deep);
-    }
-
-    /// <summary>
-    /// <para>Defines the OnOffType Class.</para>
-    /// <para>This class is available in Office 2010 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is :.</para>
-    /// </summary>
-    public abstract partial class OnOffType : OpenXmlLeafElement
-    {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new(string.Empty, string.Empty);
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/word/2010/wordml", "CT_OnOff");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the OnOffType class.
-        /// </summary>
-        protected OnOffType()
-        {
-        }
-
-        /// <summary>
-        /// <para>val, this property is only available in Office 2010 and later.</para>
-        /// <para>Represents the following attribute in the schema: w14:val</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:w14=http://schemas.microsoft.com/office/word/2010/wordml
-        /// </remarks>
-        public EnumValue<OfficeOpenXml.Office2010.Word.OnOffValues>? Val
-        {
-            get => GetAttribute<EnumValue<OfficeOpenXml.Office2010.Word.OnOffValues>>();
-            set => SetAttribute(value);
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.AddElement<OnOffType>()
-                .AddAttribute("w14:val", a => a.Val, aBuilder =>
-                {
-                    aBuilder.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2010));
-                });
-        }
-    }
-
-    /// <summary>
-    /// <para>Defines the ContentPart Class.</para>
-    /// <para>This class is available in Office 2010 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is w14:contentPart.</para>
-    /// </summary>
-    /// <remarks>
-    /// <para>The following table lists the possible child types:</para>
-    /// <list type="bullet">
-    ///   <item><description><see cref="OfficeOpenXml.Office2010.Word.OfficeArtExtensionList" /> <c>&lt;w14:extLst></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Office2010.Word.Transform2D" /> <c>&lt;w14:xfrm></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Office2010.Word.WordNonVisualContentPartShapeProperties" /> <c>&lt;w14:nvContentPartPr></c></description></item>
-    /// </list>
-    /// </remarks>
-    public partial class ContentPart : OpenXmlCompositeElement
-    {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2010/wordml", "contentPart");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/word/2010/wordml", "CT_WordContentPart");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the ContentPart class.
-        /// </summary>
-        public ContentPart()
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the ContentPart class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public ContentPart(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the ContentPart class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public ContentPart(params OpenXmlElement[] childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the ContentPart class from outer XML.
-        /// </summary>
-        /// <param name="outerXml">Specifies the outer XML of the element.</param>
-        public ContentPart(string outerXml) : base(outerXml)
-        {
-        }
-
-        /// <summary>
-        /// <para>bwMode, this property is only available in Office 2010 and later.</para>
-        /// <para>Represents the following attribute in the schema: w14:bwMode</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:w14=http://schemas.microsoft.com/office/word/2010/wordml
-        /// </remarks>
-        public EnumValue<OfficeOpenXml.Drawing.BlackWhiteModeValues>? BlackWhiteMode
-        {
-            get => GetAttribute<EnumValue<OfficeOpenXml.Drawing.BlackWhiteModeValues>>();
-            set => SetAttribute(value);
-        }
-
-        /// <summary>
-        /// <para>id, this property is only available in Office 2010 and later.</para>
-        /// <para>Represents the following attribute in the schema: r:id</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:r=http://schemas.openxmlformats.org/officeDocument/2006/relationships
-        /// </remarks>
-        public StringValue? RelationshipId
-        {
-            get => GetAttribute<StringValue>();
-            set => SetAttribute(value);
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-            builder.Availability = FileFormatVersions.Office2010;
-            builder.AddChild(OfficeOpenXml.Office2010.Word.OfficeArtExtensionList.ElementType, static () => new OfficeOpenXml.Office2010.Word.OfficeArtExtensionList());
-            builder.AddChild(OfficeOpenXml.Office2010.Word.Transform2D.ElementType, static () => new OfficeOpenXml.Office2010.Word.Transform2D());
-            builder.AddChild(OfficeOpenXml.Office2010.Word.WordNonVisualContentPartShapeProperties.ElementType, static () => new OfficeOpenXml.Office2010.Word.WordNonVisualContentPartShapeProperties());
-            builder.AddElement<ContentPart>()
-                .AddAttribute("w14:bwMode", a => a.BlackWhiteMode, aBuilder =>
-                {
-                    aBuilder.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2010));
-                    aBuilder.AddValidator(new StringValidator() { IsToken = (true) });
-                })
-                .AddAttribute("r:id", a => a.RelationshipId, aBuilder =>
-                {
-                    aBuilder.AddValidator(RequiredValidator.Instance);
-                });
-            builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-            {
-                new ElementParticle(OfficeOpenXml.Office2010.Word.WordNonVisualContentPartShapeProperties.ElementType, 0, 1, version: FileFormatVersions.Office2010),
-                new ElementParticle(OfficeOpenXml.Office2010.Word.Transform2D.ElementType, 0, 1, version: FileFormatVersions.Office2010),
-                new ElementParticle(OfficeOpenXml.Office2010.Word.OfficeArtExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2010)
-            };
-        }
-
-        /// <summary>
-        /// <para>WordNonVisualContentPartShapeProperties.</para>
-        /// <para>Represents the following element tag in the schema: w14:nvContentPartPr.</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:w14 = http://schemas.microsoft.com/office/word/2010/wordml
-        /// </remarks>
-        public OfficeOpenXml.Office2010.Word.WordNonVisualContentPartShapeProperties? WordNonVisualContentPartShapeProperties
-        {
-            get => GetElement(OfficeOpenXml.Office2010.Word.WordNonVisualContentPartShapeProperties.ElementType) as OfficeOpenXml.Office2010.Word.WordNonVisualContentPartShapeProperties;
-            set => SetElement(value, OfficeOpenXml.Office2010.Word.WordNonVisualContentPartShapeProperties.ElementType);
-        }
-
-        /// <summary>
-        /// <para>Transform2D.</para>
-        /// <para>Represents the following element tag in the schema: w14:xfrm.</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:w14 = http://schemas.microsoft.com/office/word/2010/wordml
-        /// </remarks>
-        public OfficeOpenXml.Office2010.Word.Transform2D? Transform2D
-        {
-            get => GetElement(OfficeOpenXml.Office2010.Word.Transform2D.ElementType) as OfficeOpenXml.Office2010.Word.Transform2D;
-            set => SetElement(value, OfficeOpenXml.Office2010.Word.Transform2D.ElementType);
-        }
-
-        /// <summary>
-        /// <para>OfficeArtExtensionList.</para>
-        /// <para>Represents the following element tag in the schema: w14:extLst.</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:w14 = http://schemas.microsoft.com/office/word/2010/wordml
-        /// </remarks>
-        public OfficeOpenXml.Office2010.Word.OfficeArtExtensionList? OfficeArtExtensionList
-        {
-            get => GetElement(OfficeOpenXml.Office2010.Word.OfficeArtExtensionList.ElementType) as OfficeOpenXml.Office2010.Word.OfficeArtExtensionList;
-            set => SetElement(value, OfficeOpenXml.Office2010.Word.OfficeArtExtensionList.ElementType);
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<ContentPart>(deep);
-    }
-
-    /// <summary>
-    /// <para>Defines the DocumentId Class.</para>
-    /// <para>This class is available in Office 2010 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is w14:docId.</para>
-    /// </summary>
-    public partial class DocumentId : OpenXmlLeafElement
-    {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2010/wordml", "docId");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/word/2010/wordml", "CT_LongHexNumber");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the DocumentId class.
-        /// </summary>
-        public DocumentId()
-        {
-        }
-
-        /// <summary>
-        /// <para>val, this property is only available in Office 2010 and later.</para>
-        /// <para>Represents the following attribute in the schema: w14:val</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:w14=http://schemas.microsoft.com/office/word/2010/wordml
-        /// </remarks>
-        public HexBinaryValue? Val
-        {
-            get => GetAttribute<HexBinaryValue>();
-            set => SetAttribute(value);
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-            builder.Availability = FileFormatVersions.Office2010;
-            builder.AddElement<DocumentId>()
-                .AddAttribute("w14:val", a => a.Val, aBuilder =>
-                {
-                    aBuilder.AddValidator(RequiredValidator.Instance);
-                    aBuilder.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2010));
-                    aBuilder.AddValidator(new StringValidator() { Length = (4L) });
-                });
-            builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("w14:val"), true, 0, false, 2147483648, false) { Version = FileFormatVersions.Office2010 });
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<DocumentId>(deep);
-    }
-
-    /// <summary>
-    /// <para>Defines the CustomXmlConflictInsertionRangeEnd Class.</para>
-    /// <para>This class is available in Office 2010 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is w14:customXmlConflictInsRangeEnd.</para>
-    /// </summary>
-    public partial class CustomXmlConflictInsertionRangeEnd : MarkupType
-    {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2010/wordml", "customXmlConflictInsRangeEnd");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/wordprocessingml/2006/main", "CT_Markup");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the CustomXmlConflictInsertionRangeEnd class.
-        /// </summary>
-        public CustomXmlConflictInsertionRangeEnd()
-        {
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-            builder.Availability = FileFormatVersions.Office2010;
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<CustomXmlConflictInsertionRangeEnd>(deep);
-    }
-
-    /// <summary>
-    /// <para>Defines the CustomXmlConflictDeletionRangeEnd Class.</para>
-    /// <para>This class is available in Office 2010 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is w14:customXmlConflictDelRangeEnd.</para>
-    /// </summary>
-    public partial class CustomXmlConflictDeletionRangeEnd : MarkupType
-    {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2010/wordml", "customXmlConflictDelRangeEnd");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/wordprocessingml/2006/main", "CT_Markup");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the CustomXmlConflictDeletionRangeEnd class.
-        /// </summary>
-        public CustomXmlConflictDeletionRangeEnd()
-        {
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-            builder.Availability = FileFormatVersions.Office2010;
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<CustomXmlConflictDeletionRangeEnd>(deep);
-    }
-
-    /// <summary>
-    /// <para>Defines the MarkupType Class.</para>
-    /// <para>This class is available in Office 2007 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is :.</para>
-    /// </summary>
-    public abstract partial class MarkupType : OpenXmlLeafElement
-    {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new(string.Empty, string.Empty);
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/wordprocessingml/2006/main", "CT_Markup");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the MarkupType class.
-        /// </summary>
-        protected MarkupType()
-        {
-        }
-
-        /// <summary>
-        /// <para>Annotation Identifier</para>
-        /// <para>Represents the following attribute in the schema: w:id</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:w=http://schemas.openxmlformats.org/wordprocessingml/2006/main
-        /// </remarks>
-        public StringValue? Id
-        {
-            get => GetAttribute<StringValue>();
-            set => SetAttribute(value);
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.AddElement<MarkupType>()
-                .AddAttribute("w:id", a => a.Id, aBuilder =>
-                {
-                    aBuilder.AddValidator(RequiredValidator.Instance);
-                    aBuilder.AddUnion(union =>
-                    {
-                        union.AddValidator<Int32Value>(new NumberValidator() { MinInclusive = (0L) });
-                        union.AddValidator<Int32Value>(new NumberValidator() { MaxInclusive = (-2L) });
-                    });
-                });
-        }
-    }
-
-    /// <summary>
-    /// <para>Defines the DefaultImageDpi Class.</para>
-    /// <para>This class is available in Office 2010 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is w14:defaultImageDpi.</para>
-    /// </summary>
-    public partial class DefaultImageDpi : OpenXmlLeafElement
-    {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2010/wordml", "defaultImageDpi");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/word/2010/wordml", "CT_DefaultImageDpi");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the DefaultImageDpi class.
-        /// </summary>
-        public DefaultImageDpi()
-        {
-        }
-
-        /// <summary>
-        /// <para>val, this property is only available in Office 2010 and later.</para>
-        /// <para>Represents the following attribute in the schema: w14:val</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:w14=http://schemas.microsoft.com/office/word/2010/wordml
-        /// </remarks>
-        public Int32Value? Val
-        {
-            get => GetAttribute<Int32Value>();
-            set => SetAttribute(value);
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-            builder.Availability = FileFormatVersions.Office2010;
-            builder.AddElement<DefaultImageDpi>()
-                .AddAttribute("w14:val", a => a.Val, aBuilder =>
-                {
-                    aBuilder.AddValidator(RequiredValidator.Instance);
-                    aBuilder.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2010));
-                });
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<DefaultImageDpi>(deep);
-    }
-
-    /// <summary>
-    /// <para>Defines the SdtContentCheckBox Class.</para>
-    /// <para>This class is available in Office 2010 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is w14:checkbox.</para>
-    /// </summary>
-    /// <remarks>
-    /// <para>The following table lists the possible child types:</para>
-    /// <list type="bullet">
-    ///   <item><description><see cref="OfficeOpenXml.Office2010.Word.Checked" /> <c>&lt;w14:checked></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Office2010.Word.CheckedState" /> <c>&lt;w14:checkedState></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Office2010.Word.UncheckedState" /> <c>&lt;w14:uncheckedState></c></description></item>
-    /// </list>
-    /// </remarks>
-    public partial class SdtContentCheckBox : OpenXmlCompositeElement
-    {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2010/wordml", "checkbox");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/word/2010/wordml", "CT_SdtCheckbox");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the SdtContentCheckBox class.
-        /// </summary>
-        public SdtContentCheckBox()
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the SdtContentCheckBox class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public SdtContentCheckBox(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the SdtContentCheckBox class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public SdtContentCheckBox(params OpenXmlElement[] childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the SdtContentCheckBox class from outer XML.
-        /// </summary>
-        /// <param name="outerXml">Specifies the outer XML of the element.</param>
-        public SdtContentCheckBox(string outerXml) : base(outerXml)
-        {
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-            builder.Availability = FileFormatVersions.Office2010;
-            builder.AddChild(OfficeOpenXml.Office2010.Word.Checked.ElementType, static () => new OfficeOpenXml.Office2010.Word.Checked());
-            builder.AddChild(OfficeOpenXml.Office2010.Word.CheckedState.ElementType, static () => new OfficeOpenXml.Office2010.Word.CheckedState());
-            builder.AddChild(OfficeOpenXml.Office2010.Word.UncheckedState.ElementType, static () => new OfficeOpenXml.Office2010.Word.UncheckedState());
-            builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-            {
-                new ElementParticle(OfficeOpenXml.Office2010.Word.Checked.ElementType, 0, 1, version: FileFormatVersions.Office2010),
-                new ElementParticle(OfficeOpenXml.Office2010.Word.CheckedState.ElementType, 0, 1, version: FileFormatVersions.Office2010),
-                new ElementParticle(OfficeOpenXml.Office2010.Word.UncheckedState.ElementType, 0, 1, version: FileFormatVersions.Office2010)
-            };
-        }
-
-        /// <summary>
-        /// <para>Checked.</para>
-        /// <para>Represents the following element tag in the schema: w14:checked.</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:w14 = http://schemas.microsoft.com/office/word/2010/wordml
-        /// </remarks>
-        public OfficeOpenXml.Office2010.Word.Checked? Checked
-        {
-            get => GetElement(OfficeOpenXml.Office2010.Word.Checked.ElementType) as OfficeOpenXml.Office2010.Word.Checked;
-            set => SetElement(value, OfficeOpenXml.Office2010.Word.Checked.ElementType);
-        }
-
-        /// <summary>
-        /// <para>CheckedState.</para>
-        /// <para>Represents the following element tag in the schema: w14:checkedState.</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:w14 = http://schemas.microsoft.com/office/word/2010/wordml
-        /// </remarks>
-        public OfficeOpenXml.Office2010.Word.CheckedState? CheckedState
-        {
-            get => GetElement(OfficeOpenXml.Office2010.Word.CheckedState.ElementType) as OfficeOpenXml.Office2010.Word.CheckedState;
-            set => SetElement(value, OfficeOpenXml.Office2010.Word.CheckedState.ElementType);
-        }
-
-        /// <summary>
-        /// <para>UncheckedState.</para>
-        /// <para>Represents the following element tag in the schema: w14:uncheckedState.</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:w14 = http://schemas.microsoft.com/office/word/2010/wordml
-        /// </remarks>
-        public OfficeOpenXml.Office2010.Word.UncheckedState? UncheckedState
-        {
-            get => GetElement(OfficeOpenXml.Office2010.Word.UncheckedState.ElementType) as OfficeOpenXml.Office2010.Word.UncheckedState;
-            set => SetElement(value, OfficeOpenXml.Office2010.Word.UncheckedState.ElementType);
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<SdtContentCheckBox>(deep);
-    }
-
-    /// <summary>
-    /// <para>Defines the GradientStop Class.</para>
-    /// <para>This class is available in Office 2010 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is w14:gs.</para>
-    /// </summary>
-    /// <remarks>
-    /// <para>The following table lists the possible child types:</para>
-    /// <list type="bullet">
-    ///   <item><description><see cref="OfficeOpenXml.Office2010.Word.RgbColorModelHex" /> <c>&lt;w14:srgbClr></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Office2010.Word.SchemeColor" /> <c>&lt;w14:schemeClr></c></description></item>
-    /// </list>
-    /// </remarks>
-    public partial class GradientStop : OpenXmlCompositeElement
-    {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2010/wordml", "gs");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/word/2010/wordml", "CT_GradientStop");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the GradientStop class.
-        /// </summary>
-        public GradientStop()
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the GradientStop class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public GradientStop(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the GradientStop class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public GradientStop(params OpenXmlElement[] childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the GradientStop class from outer XML.
-        /// </summary>
-        /// <param name="outerXml">Specifies the outer XML of the element.</param>
-        public GradientStop(string outerXml) : base(outerXml)
-        {
-        }
-
-        /// <summary>
-        /// <para>pos, this property is only available in Office 2010 and later.</para>
-        /// <para>Represents the following attribute in the schema: w14:pos</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:w14=http://schemas.microsoft.com/office/word/2010/wordml
-        /// </remarks>
-        public Int32Value? StopPosition
-        {
-            get => GetAttribute<Int32Value>();
-            set => SetAttribute(value);
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-            builder.Availability = FileFormatVersions.Office2010;
-            builder.AddChild(OfficeOpenXml.Office2010.Word.RgbColorModelHex.ElementType, static () => new OfficeOpenXml.Office2010.Word.RgbColorModelHex());
-            builder.AddChild(OfficeOpenXml.Office2010.Word.SchemeColor.ElementType, static () => new OfficeOpenXml.Office2010.Word.SchemeColor());
-            builder.AddElement<GradientStop>()
-                .AddAttribute("w14:pos", a => a.StopPosition, aBuilder =>
-                {
-                    aBuilder.AddValidator(RequiredValidator.Instance);
-                    aBuilder.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2010));
-                    aBuilder.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (100000L) });
-                });
-            builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-            {
-                new CompositeParticle.Builder(ParticleType.Group, 1, 1, version: FileFormatVersions.Office2010)
-                {
-                    new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                    {
-                        new ElementParticle(OfficeOpenXml.Office2010.Word.RgbColorModelHex.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                        new ElementParticle(OfficeOpenXml.Office2010.Word.SchemeColor.ElementType, 1, 1, version: FileFormatVersions.Office2010)
-                    }
-                }
-            };
-        }
-
-        /// <summary>
-        /// <para>RgbColorModelHex.</para>
-        /// <para>Represents the following element tag in the schema: w14:srgbClr.</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:w14 = http://schemas.microsoft.com/office/word/2010/wordml
-        /// </remarks>
-        public OfficeOpenXml.Office2010.Word.RgbColorModelHex? RgbColorModelHex
-        {
-            get => GetElement(OfficeOpenXml.Office2010.Word.RgbColorModelHex.ElementType) as OfficeOpenXml.Office2010.Word.RgbColorModelHex;
-            set => SetElement(value, OfficeOpenXml.Office2010.Word.RgbColorModelHex.ElementType);
-        }
-
-        /// <summary>
-        /// <para>SchemeColor.</para>
-        /// <para>Represents the following element tag in the schema: w14:schemeClr.</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:w14 = http://schemas.microsoft.com/office/word/2010/wordml
-        /// </remarks>
-        public OfficeOpenXml.Office2010.Word.SchemeColor? SchemeColor
-        {
-            get => GetElement(OfficeOpenXml.Office2010.Word.SchemeColor.ElementType) as OfficeOpenXml.Office2010.Word.SchemeColor;
-            set => SetElement(value, OfficeOpenXml.Office2010.Word.SchemeColor.ElementType);
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<GradientStop>(deep);
-    }
-
-    /// <summary>
-    /// <para>Defines the FillToRectangle Class.</para>
-    /// <para>This class is available in Office 2010 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is w14:fillToRect.</para>
-    /// </summary>
-    public partial class FillToRectangle : OpenXmlLeafElement
-    {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2010/wordml", "fillToRect");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/word/2010/wordml", "CT_RelativeRect");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the FillToRectangle class.
-        /// </summary>
-        public FillToRectangle()
-        {
-        }
-
-        /// <summary>
-        /// <para>l, this property is only available in Office 2010 and later.</para>
-        /// <para>Represents the following attribute in the schema: w14:l</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:w14=http://schemas.microsoft.com/office/word/2010/wordml
-        /// </remarks>
-        public Int32Value? Left
-        {
-            get => GetAttribute<Int32Value>();
-            set => SetAttribute(value);
-        }
-
-        /// <summary>
-        /// <para>t, this property is only available in Office 2010 and later.</para>
-        /// <para>Represents the following attribute in the schema: w14:t</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:w14=http://schemas.microsoft.com/office/word/2010/wordml
-        /// </remarks>
-        public Int32Value? Top
-        {
-            get => GetAttribute<Int32Value>();
-            set => SetAttribute(value);
-        }
-
-        /// <summary>
-        /// <para>r, this property is only available in Office 2010 and later.</para>
-        /// <para>Represents the following attribute in the schema: w14:r</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:w14=http://schemas.microsoft.com/office/word/2010/wordml
-        /// </remarks>
-        public Int32Value? Right
-        {
-            get => GetAttribute<Int32Value>();
-            set => SetAttribute(value);
-        }
-
-        /// <summary>
-        /// <para>b, this property is only available in Office 2010 and later.</para>
-        /// <para>Represents the following attribute in the schema: w14:b</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:w14=http://schemas.microsoft.com/office/word/2010/wordml
-        /// </remarks>
-        public Int32Value? Bottom
-        {
-            get => GetAttribute<Int32Value>();
-            set => SetAttribute(value);
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-            builder.Availability = FileFormatVersions.Office2010;
-            builder.AddElement<FillToRectangle>()
-                .AddAttribute("w14:l", a => a.Left, aBuilder =>
-                {
-                    aBuilder.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2010));
-                })
-                .AddAttribute("w14:t", a => a.Top, aBuilder =>
-                {
-                    aBuilder.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2010));
-                })
-                .AddAttribute("w14:r", a => a.Right, aBuilder =>
-                {
-                    aBuilder.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2010));
-                })
-                .AddAttribute("w14:b", a => a.Bottom, aBuilder =>
-                {
-                    aBuilder.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2010));
-                });
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<FillToRectangle>(deep);
-    }
-
-    /// <summary>
-    /// <para>Defines the GradientStopList Class.</para>
-    /// <para>This class is available in Office 2010 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is w14:gsLst.</para>
-    /// </summary>
-    /// <remarks>
-    /// <para>The following table lists the possible child types:</para>
-    /// <list type="bullet">
-    ///   <item><description><see cref="OfficeOpenXml.Office2010.Word.GradientStop" /> <c>&lt;w14:gs></c></description></item>
-    /// </list>
-    /// </remarks>
-    public partial class GradientStopList : OpenXmlCompositeElement
-    {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2010/wordml", "gsLst");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/word/2010/wordml", "CT_GradientStopList");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the GradientStopList class.
-        /// </summary>
-        public GradientStopList()
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the GradientStopList class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public GradientStopList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the GradientStopList class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public GradientStopList(params OpenXmlElement[] childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the GradientStopList class from outer XML.
-        /// </summary>
-        /// <param name="outerXml">Specifies the outer XML of the element.</param>
-        public GradientStopList(string outerXml) : base(outerXml)
-        {
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-            builder.Availability = FileFormatVersions.Office2010;
-            builder.AddChild(OfficeOpenXml.Office2010.Word.GradientStop.ElementType, static () => new OfficeOpenXml.Office2010.Word.GradientStop());
-            builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-            {
-                new ElementParticle(OfficeOpenXml.Office2010.Word.GradientStop.ElementType, 2, 10, version: FileFormatVersions.Office2010)
-            };
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<GradientStopList>(deep);
-    }
-
-    /// <summary>
-    /// <para>Defines the SphereCoordinates Class.</para>
-    /// <para>This class is available in Office 2010 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is w14:rot.</para>
-    /// </summary>
-    public partial class SphereCoordinates : OpenXmlLeafElement
-    {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2010/wordml", "rot");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/word/2010/wordml", "CT_SphereCoords");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the SphereCoordinates class.
-        /// </summary>
-        public SphereCoordinates()
-        {
-        }
-
-        /// <summary>
-        /// <para>lat, this property is only available in Office 2010 and later.</para>
-        /// <para>Represents the following attribute in the schema: w14:lat</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:w14=http://schemas.microsoft.com/office/word/2010/wordml
-        /// </remarks>
-        public Int32Value? Lattitude
-        {
-            get => GetAttribute<Int32Value>();
-            set => SetAttribute(value);
-        }
-
-        /// <summary>
-        /// <para>lon, this property is only available in Office 2010 and later.</para>
-        /// <para>Represents the following attribute in the schema: w14:lon</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:w14=http://schemas.microsoft.com/office/word/2010/wordml
-        /// </remarks>
-        public Int32Value? Longitude
-        {
-            get => GetAttribute<Int32Value>();
-            set => SetAttribute(value);
-        }
-
-        /// <summary>
-        /// <para>rev, this property is only available in Office 2010 and later.</para>
-        /// <para>Represents the following attribute in the schema: w14:rev</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:w14=http://schemas.microsoft.com/office/word/2010/wordml
-        /// </remarks>
-        public Int32Value? Revolution
-        {
-            get => GetAttribute<Int32Value>();
-            set => SetAttribute(value);
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-            builder.Availability = FileFormatVersions.Office2010;
-            builder.AddElement<SphereCoordinates>()
-                .AddAttribute("w14:lat", a => a.Lattitude, aBuilder =>
-                {
-                    aBuilder.AddValidator(RequiredValidator.Instance);
-                    aBuilder.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2010));
-                    aBuilder.AddValidator(new NumberValidator() { MaxExclusive = (21600000L), MinInclusive = (0L) });
-                })
-                .AddAttribute("w14:lon", a => a.Longitude, aBuilder =>
-                {
-                    aBuilder.AddValidator(RequiredValidator.Instance);
-                    aBuilder.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2010));
-                    aBuilder.AddValidator(new NumberValidator() { MaxExclusive = (21600000L), MinInclusive = (0L) });
-                })
-                .AddAttribute("w14:rev", a => a.Revolution, aBuilder =>
-                {
-                    aBuilder.AddValidator(RequiredValidator.Instance);
-                    aBuilder.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2010));
-                    aBuilder.AddValidator(new NumberValidator() { MaxExclusive = (21600000L), MinInclusive = (0L) });
-                });
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<SphereCoordinates>(deep);
-    }
-
-    /// <summary>
-    /// <para>Defines the Camera Class.</para>
-    /// <para>This class is available in Office 2010 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is w14:camera.</para>
-    /// </summary>
-    public partial class Camera : OpenXmlLeafElement
-    {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2010/wordml", "camera");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/word/2010/wordml", "CT_Camera");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the Camera class.
-        /// </summary>
-        public Camera()
-        {
-        }
-
-        /// <summary>
-        /// <para>prst, this property is only available in Office 2010 and later.</para>
-        /// <para>Represents the following attribute in the schema: w14:prst</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:w14=http://schemas.microsoft.com/office/word/2010/wordml
-        /// </remarks>
-        public EnumValue<OfficeOpenXml.Office2010.Word.PresetCameraTypeValues>? PresetCameraType
-        {
-            get => GetAttribute<EnumValue<OfficeOpenXml.Office2010.Word.PresetCameraTypeValues>>();
-            set => SetAttribute(value);
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-            builder.Availability = FileFormatVersions.Office2010;
-            builder.AddElement<Camera>()
-                .AddAttribute("w14:prst", a => a.PresetCameraType, aBuilder =>
-                {
-                    aBuilder.AddValidator(RequiredValidator.Instance);
-                    aBuilder.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2010));
-                    aBuilder.AddValidator(new StringValidator() { IsToken = (true) });
-                });
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<Camera>(deep);
-    }
-
-    /// <summary>
-    /// <para>Defines the LightRig Class.</para>
-    /// <para>This class is available in Office 2010 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is w14:lightRig.</para>
-    /// </summary>
-    /// <remarks>
-    /// <para>The following table lists the possible child types:</para>
-    /// <list type="bullet">
-    ///   <item><description><see cref="OfficeOpenXml.Office2010.Word.SphereCoordinates" /> <c>&lt;w14:rot></c></description></item>
-    /// </list>
-    /// </remarks>
-    public partial class LightRig : OpenXmlCompositeElement
-    {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2010/wordml", "lightRig");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/word/2010/wordml", "CT_LightRig");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the LightRig class.
-        /// </summary>
-        public LightRig()
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the LightRig class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public LightRig(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the LightRig class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public LightRig(params OpenXmlElement[] childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the LightRig class from outer XML.
-        /// </summary>
-        /// <param name="outerXml">Specifies the outer XML of the element.</param>
-        public LightRig(string outerXml) : base(outerXml)
-        {
-        }
-
-        /// <summary>
-        /// <para>rig, this property is only available in Office 2010 and later.</para>
-        /// <para>Represents the following attribute in the schema: w14:rig</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:w14=http://schemas.microsoft.com/office/word/2010/wordml
-        /// </remarks>
-        public EnumValue<OfficeOpenXml.Office2010.Word.LightRigTypeValues>? LightRigType
-        {
-            get => GetAttribute<EnumValue<OfficeOpenXml.Office2010.Word.LightRigTypeValues>>();
-            set => SetAttribute(value);
-        }
-
-        /// <summary>
-        /// <para>dir, this property is only available in Office 2010 and later.</para>
-        /// <para>Represents the following attribute in the schema: w14:dir</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:w14=http://schemas.microsoft.com/office/word/2010/wordml
-        /// </remarks>
-        public EnumValue<OfficeOpenXml.Office2010.Word.LightRigDirectionValues>? LightDirectionType
-        {
-            get => GetAttribute<EnumValue<OfficeOpenXml.Office2010.Word.LightRigDirectionValues>>();
-            set => SetAttribute(value);
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-            builder.Availability = FileFormatVersions.Office2010;
-            builder.AddChild(OfficeOpenXml.Office2010.Word.SphereCoordinates.ElementType, static () => new OfficeOpenXml.Office2010.Word.SphereCoordinates());
-            builder.AddElement<LightRig>()
-                .AddAttribute("w14:rig", a => a.LightRigType, aBuilder =>
-                {
-                    aBuilder.AddValidator(RequiredValidator.Instance);
-                    aBuilder.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2010));
-                    aBuilder.AddValidator(new StringValidator() { IsToken = (true) });
-                })
-                .AddAttribute("w14:dir", a => a.LightDirectionType, aBuilder =>
-                {
-                    aBuilder.AddValidator(RequiredValidator.Instance);
-                    aBuilder.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2010));
-                    aBuilder.AddValidator(new StringValidator() { IsToken = (true) });
-                });
-            builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-            {
-                new ElementParticle(OfficeOpenXml.Office2010.Word.SphereCoordinates.ElementType, 0, 1, version: FileFormatVersions.Office2010)
-            };
-        }
-
-        /// <summary>
-        /// <para>SphereCoordinates.</para>
-        /// <para>Represents the following element tag in the schema: w14:rot.</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:w14 = http://schemas.microsoft.com/office/word/2010/wordml
-        /// </remarks>
-        public OfficeOpenXml.Office2010.Word.SphereCoordinates? SphereCoordinates
-        {
-            get => GetElement(OfficeOpenXml.Office2010.Word.SphereCoordinates.ElementType) as OfficeOpenXml.Office2010.Word.SphereCoordinates;
-            set => SetElement(value, OfficeOpenXml.Office2010.Word.SphereCoordinates.ElementType);
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<LightRig>(deep);
-    }
-
-    /// <summary>
-    /// <para>Defines the BevelTop Class.</para>
-    /// <para>This class is available in Office 2010 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is w14:bevelT.</para>
-    /// </summary>
-    public partial class BevelTop : BevelType
-    {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2010/wordml", "bevelT");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/word/2010/wordml", "CT_Bevel");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the BevelTop class.
-        /// </summary>
-        public BevelTop()
-        {
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-            builder.Availability = FileFormatVersions.Office2010;
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<BevelTop>(deep);
-    }
-
-    /// <summary>
-    /// <para>Defines the BevelBottom Class.</para>
-    /// <para>This class is available in Office 2010 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is w14:bevelB.</para>
-    /// </summary>
-    public partial class BevelBottom : BevelType
-    {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2010/wordml", "bevelB");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/word/2010/wordml", "CT_Bevel");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the BevelBottom class.
-        /// </summary>
-        public BevelBottom()
-        {
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-            builder.Availability = FileFormatVersions.Office2010;
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<BevelBottom>(deep);
-    }
-
-    /// <summary>
-    /// <para>Defines the BevelType Class.</para>
-    /// <para>This class is available in Office 2010 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is :.</para>
-    /// </summary>
-    public abstract partial class BevelType : OpenXmlLeafElement
-    {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new(string.Empty, string.Empty);
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/word/2010/wordml", "CT_Bevel");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the BevelType class.
-        /// </summary>
-        protected BevelType()
-        {
-        }
-
-        /// <summary>
-        /// <para>w, this property is only available in Office 2010 and later.</para>
-        /// <para>Represents the following attribute in the schema: w14:w</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:w14=http://schemas.microsoft.com/office/word/2010/wordml
-        /// </remarks>
-        public Int64Value? Width
-        {
-            get => GetAttribute<Int64Value>();
-            set => SetAttribute(value);
-        }
-
-        /// <summary>
-        /// <para>h, this property is only available in Office 2010 and later.</para>
-        /// <para>Represents the following attribute in the schema: w14:h</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:w14=http://schemas.microsoft.com/office/word/2010/wordml
-        /// </remarks>
-        public Int64Value? Height
-        {
-            get => GetAttribute<Int64Value>();
-            set => SetAttribute(value);
-        }
-
-        /// <summary>
-        /// <para>prst, this property is only available in Office 2010 and later.</para>
-        /// <para>Represents the following attribute in the schema: w14:prst</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:w14=http://schemas.microsoft.com/office/word/2010/wordml
-        /// </remarks>
-        public EnumValue<OfficeOpenXml.Office2010.Word.BevelPresetTypeValues>? PresetProfileType
-        {
-            get => GetAttribute<EnumValue<OfficeOpenXml.Office2010.Word.BevelPresetTypeValues>>();
-            set => SetAttribute(value);
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.AddElement<BevelType>()
-                .AddAttribute("w14:w", a => a.Width, aBuilder =>
-                {
-                    aBuilder.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2010));
-                    aBuilder.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (2147483647L) });
-                })
-                .AddAttribute("w14:h", a => a.Height, aBuilder =>
-                {
-                    aBuilder.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2010));
-                    aBuilder.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (2147483647L) });
-                })
-                .AddAttribute("w14:prst", a => a.PresetProfileType, aBuilder =>
-                {
-                    aBuilder.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2010));
-                    aBuilder.AddValidator(new StringValidator() { IsToken = (true) });
-                });
-        }
-    }
-
-    /// <summary>
-    /// <para>Defines the ExtrusionColor Class.</para>
-    /// <para>This class is available in Office 2010 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is w14:extrusionClr.</para>
-    /// </summary>
-    /// <remarks>
-    /// <para>The following table lists the possible child types:</para>
-    /// <list type="bullet">
-    ///   <item><description><see cref="OfficeOpenXml.Office2010.Word.RgbColorModelHex" /> <c>&lt;w14:srgbClr></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Office2010.Word.SchemeColor" /> <c>&lt;w14:schemeClr></c></description></item>
-    /// </list>
-    /// </remarks>
-    public partial class ExtrusionColor : ColorType
-    {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2010/wordml", "extrusionClr");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/word/2010/wordml", "CT_Color");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the ExtrusionColor class.
-        /// </summary>
-        public ExtrusionColor()
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the ExtrusionColor class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public ExtrusionColor(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the ExtrusionColor class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public ExtrusionColor(params OpenXmlElement[] childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the ExtrusionColor class from outer XML.
-        /// </summary>
-        /// <param name="outerXml">Specifies the outer XML of the element.</param>
-        public ExtrusionColor(string outerXml) : base(outerXml)
-        {
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-            builder.Availability = FileFormatVersions.Office2010;
-            builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-            {
-                new CompositeParticle.Builder(ParticleType.Group, 1, 1, version: FileFormatVersions.Office2010)
-                {
-                    new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                    {
-                        new ElementParticle(OfficeOpenXml.Office2010.Word.RgbColorModelHex.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                        new ElementParticle(OfficeOpenXml.Office2010.Word.SchemeColor.ElementType, 1, 1, version: FileFormatVersions.Office2010)
-                    }
-                }
-            };
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<ExtrusionColor>(deep);
-    }
-
-    /// <summary>
-    /// <para>Defines the ContourColor Class.</para>
-    /// <para>This class is available in Office 2010 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is w14:contourClr.</para>
-    /// </summary>
-    /// <remarks>
-    /// <para>The following table lists the possible child types:</para>
-    /// <list type="bullet">
-    ///   <item><description><see cref="OfficeOpenXml.Office2010.Word.RgbColorModelHex" /> <c>&lt;w14:srgbClr></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Office2010.Word.SchemeColor" /> <c>&lt;w14:schemeClr></c></description></item>
-    /// </list>
-    /// </remarks>
-    public partial class ContourColor : ColorType
-    {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2010/wordml", "contourClr");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/word/2010/wordml", "CT_Color");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the ContourColor class.
-        /// </summary>
-        public ContourColor()
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the ContourColor class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public ContourColor(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the ContourColor class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public ContourColor(params OpenXmlElement[] childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the ContourColor class from outer XML.
-        /// </summary>
-        /// <param name="outerXml">Specifies the outer XML of the element.</param>
-        public ContourColor(string outerXml) : base(outerXml)
-        {
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-            builder.Availability = FileFormatVersions.Office2010;
-            builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-            {
-                new CompositeParticle.Builder(ParticleType.Group, 1, 1, version: FileFormatVersions.Office2010)
-                {
-                    new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                    {
-                        new ElementParticle(OfficeOpenXml.Office2010.Word.RgbColorModelHex.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                        new ElementParticle(OfficeOpenXml.Office2010.Word.SchemeColor.ElementType, 1, 1, version: FileFormatVersions.Office2010)
-                    }
-                }
-            };
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<ContourColor>(deep);
-    }
-
-    /// <summary>
-    /// <para>Defines the ColorType Class.</para>
-    /// <para>This class is available in Office 2010 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is :.</para>
-    /// </summary>
-    /// <remarks>
-    /// <para>The following table lists the possible child types:</para>
-    /// <list type="bullet">
-    ///   <item><description><see cref="OfficeOpenXml.Office2010.Word.RgbColorModelHex" /> <c>&lt;w14:srgbClr></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Office2010.Word.SchemeColor" /> <c>&lt;w14:schemeClr></c></description></item>
-    /// </list>
-    /// </remarks>
-    public abstract partial class ColorType : OpenXmlCompositeElement
-    {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new(string.Empty, string.Empty);
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/word/2010/wordml", "CT_Color");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the ColorType class.
-        /// </summary>
-        protected ColorType()
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the ColorType class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        protected ColorType(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the ColorType class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        protected ColorType(params OpenXmlElement[] childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the ColorType class from outer XML.
-        /// </summary>
-        /// <param name="outerXml">Specifies the outer XML of the element.</param>
-        protected ColorType(string outerXml) : base(outerXml)
-        {
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.AddChild(OfficeOpenXml.Office2010.Word.RgbColorModelHex.ElementType, static () => new OfficeOpenXml.Office2010.Word.RgbColorModelHex());
-            builder.AddChild(OfficeOpenXml.Office2010.Word.SchemeColor.ElementType, static () => new OfficeOpenXml.Office2010.Word.SchemeColor());
-        }
-
-        /// <summary>
-        /// <para>RgbColorModelHex.</para>
-        /// <para>Represents the following element tag in the schema: w14:srgbClr.</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:w14 = http://schemas.microsoft.com/office/word/2010/wordml
-        /// </remarks>
-        public OfficeOpenXml.Office2010.Word.RgbColorModelHex? RgbColorModelHex
-        {
-            get => GetElement(OfficeOpenXml.Office2010.Word.RgbColorModelHex.ElementType) as OfficeOpenXml.Office2010.Word.RgbColorModelHex;
-            set => SetElement(value, OfficeOpenXml.Office2010.Word.RgbColorModelHex.ElementType);
-        }
-
-        /// <summary>
-        /// <para>SchemeColor.</para>
-        /// <para>Represents the following element tag in the schema: w14:schemeClr.</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:w14 = http://schemas.microsoft.com/office/word/2010/wordml
-        /// </remarks>
-        public OfficeOpenXml.Office2010.Word.SchemeColor? SchemeColor
-        {
-            get => GetElement(OfficeOpenXml.Office2010.Word.SchemeColor.ElementType) as OfficeOpenXml.Office2010.Word.SchemeColor;
-            set => SetElement(value, OfficeOpenXml.Office2010.Word.SchemeColor.ElementType);
-        }
-    }
-
-    /// <summary>
-    /// <para>Defines the StyleSet Class.</para>
-    /// <para>This class is available in Office 2010 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is w14:styleSet.</para>
-    /// </summary>
-    public partial class StyleSet : OpenXmlLeafElement
-    {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2010/wordml", "styleSet");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/word/2010/wordml", "CT_StyleSet");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the StyleSet class.
-        /// </summary>
-        public StyleSet()
-        {
-        }
-
-        /// <summary>
-        /// <para>id, this property is only available in Office 2010 and later.</para>
-        /// <para>Represents the following attribute in the schema: w14:id</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:w14=http://schemas.microsoft.com/office/word/2010/wordml
-        /// </remarks>
-        public UInt32Value? Id
-        {
-            get => GetAttribute<UInt32Value>();
-            set => SetAttribute(value);
-        }
-
-        /// <summary>
-        /// <para>val, this property is only available in Office 2010 and later.</para>
-        /// <para>Represents the following attribute in the schema: w14:val</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:w14=http://schemas.microsoft.com/office/word/2010/wordml
-        /// </remarks>
-        public EnumValue<OfficeOpenXml.Office2010.Word.OnOffValues>? Val
-        {
-            get => GetAttribute<EnumValue<OfficeOpenXml.Office2010.Word.OnOffValues>>();
-            set => SetAttribute(value);
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-            builder.Availability = FileFormatVersions.Office2010;
-            builder.AddElement<StyleSet>()
-                .AddAttribute("w14:id", a => a.Id, aBuilder =>
-                {
-                    aBuilder.AddValidator(RequiredValidator.Instance);
-                    aBuilder.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2010));
-                })
-                .AddAttribute("w14:val", a => a.Val, aBuilder =>
-                {
-                    aBuilder.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2010));
-                });
-            builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("w14:id"), true, 1, true, 20, true) { Version = FileFormatVersions.Office2010 });
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<StyleSet>(deep);
-    }
-
-    /// <summary>
-    /// <para>Defines the CheckedState Class.</para>
-    /// <para>This class is available in Office 2010 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is w14:checkedState.</para>
-    /// </summary>
-    public partial class CheckedState : CheckBoxSymbolType
-    {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2010/wordml", "checkedState");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/word/2010/wordml", "CT_SdtCheckboxSymbol");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the CheckedState class.
-        /// </summary>
-        public CheckedState()
-        {
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-            builder.Availability = FileFormatVersions.Office2010;
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<CheckedState>(deep);
-    }
-
-    /// <summary>
-    /// <para>Defines the UncheckedState Class.</para>
-    /// <para>This class is available in Office 2010 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is w14:uncheckedState.</para>
-    /// </summary>
-    public partial class UncheckedState : CheckBoxSymbolType
-    {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2010/wordml", "uncheckedState");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/word/2010/wordml", "CT_SdtCheckboxSymbol");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the UncheckedState class.
-        /// </summary>
-        public UncheckedState()
-        {
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-            builder.Availability = FileFormatVersions.Office2010;
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<UncheckedState>(deep);
-    }
-
-    /// <summary>
-    /// <para>Defines the CheckBoxSymbolType Class.</para>
-    /// <para>This class is available in Office 2010 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is :.</para>
-    /// </summary>
-    public abstract partial class CheckBoxSymbolType : OpenXmlLeafElement
-    {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new(string.Empty, string.Empty);
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/word/2010/wordml", "CT_SdtCheckboxSymbol");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the CheckBoxSymbolType class.
-        /// </summary>
-        protected CheckBoxSymbolType()
-        {
-        }
-
-        /// <summary>
-        /// <para>font, this property is only available in Office 2010 and later.</para>
-        /// <para>Represents the following attribute in the schema: w14:font</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:w14=http://schemas.microsoft.com/office/word/2010/wordml
-        /// </remarks>
-        public StringValue? Font
-        {
-            get => GetAttribute<StringValue>();
-            set => SetAttribute(value);
-        }
-
-        /// <summary>
-        /// <para>val, this property is only available in Office 2010 and later.</para>
-        /// <para>Represents the following attribute in the schema: w14:val</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:w14=http://schemas.microsoft.com/office/word/2010/wordml
-        /// </remarks>
-        public HexBinaryValue? Val
-        {
-            get => GetAttribute<HexBinaryValue>();
-            set => SetAttribute(value);
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.AddElement<CheckBoxSymbolType>()
-                .AddAttribute("w14:font", a => a.Font, aBuilder =>
-                {
-                    aBuilder.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2010));
-                })
-                .AddAttribute("w14:val", a => a.Val, aBuilder =>
-                {
-                    aBuilder.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2010));
-                    aBuilder.AddValidator(new StringValidator() { Length = (2L) });
-                });
-        }
-    }
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2010/wordml", "conflictIns");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/wordprocessingml/2006/main", "CT_RunTrackChange");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
 
     /// <summary>
-    /// <para>Defines the NonVisualDrawingProperties Class.</para>
-    /// <para>This class is available in Office 2010 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is w14:cNvPr.</para>
+    /// Initializes a new instance of the RunConflictInsertion class.
     /// </summary>
-    /// <remarks>
-    /// <para>The following table lists the possible child types:</para>
-    /// <list type="bullet">
-    ///   <item><description><see cref="OfficeOpenXml.Drawing.HyperlinkOnClick" /> <c>&lt;a:hlinkClick></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Drawing.HyperlinkOnHover" /> <c>&lt;a:hlinkHover></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Drawing.NonVisualDrawingPropertiesExtensionList" /> <c>&lt;a:extLst></c></description></item>
-    /// </list>
-    /// </remarks>
-    public partial class NonVisualDrawingProperties : OpenXmlCompositeElement
+    public RunConflictInsertion()
     {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2010/wordml", "cNvPr");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_NonVisualDrawingProps");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the NonVisualDrawingProperties class.
-        /// </summary>
-        public NonVisualDrawingProperties()
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the NonVisualDrawingProperties class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public NonVisualDrawingProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the NonVisualDrawingProperties class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public NonVisualDrawingProperties(params OpenXmlElement[] childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the NonVisualDrawingProperties class from outer XML.
-        /// </summary>
-        /// <param name="outerXml">Specifies the outer XML of the element.</param>
-        public NonVisualDrawingProperties(string outerXml) : base(outerXml)
-        {
-        }
-
-        /// <summary>
-        /// <para>Application defined unique identifier.</para>
-        /// <para>Represents the following attribute in the schema: id</para>
-        /// </summary>
-        public UInt32Value? Id
-        {
-            get => GetAttribute<UInt32Value>();
-            set => SetAttribute(value);
-        }
-
-        /// <summary>
-        /// <para>Name compatible with Object Model (non-unique).</para>
-        /// <para>Represents the following attribute in the schema: name</para>
-        /// </summary>
-        public StringValue? Name
-        {
-            get => GetAttribute<StringValue>();
-            set => SetAttribute(value);
-        }
-
-        /// <summary>
-        /// <para>Description of the drawing element.</para>
-        /// <para>Represents the following attribute in the schema: descr</para>
-        /// </summary>
-        public StringValue? Description
-        {
-            get => GetAttribute<StringValue>();
-            set => SetAttribute(value);
-        }
-
-        /// <summary>
-        /// <para>Flag determining to show or hide this element.</para>
-        /// <para>Represents the following attribute in the schema: hidden</para>
-        /// </summary>
-        public BooleanValue? Hidden
-        {
-            get => GetAttribute<BooleanValue>();
-            set => SetAttribute(value);
-        }
-
-        /// <summary>
-        /// <para>Title</para>
-        /// <para>Represents the following attribute in the schema: title</para>
-        /// </summary>
-        public StringValue? Title
-        {
-            get => GetAttribute<StringValue>();
-            set => SetAttribute(value);
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-            builder.Availability = FileFormatVersions.Office2010;
-            builder.AddChild(OfficeOpenXml.Drawing.HyperlinkOnClick.ElementType, static () => new OfficeOpenXml.Drawing.HyperlinkOnClick());
-            builder.AddChild(OfficeOpenXml.Drawing.HyperlinkOnHover.ElementType, static () => new OfficeOpenXml.Drawing.HyperlinkOnHover());
-            builder.AddChild(OfficeOpenXml.Drawing.NonVisualDrawingPropertiesExtensionList.ElementType, static () => new OfficeOpenXml.Drawing.NonVisualDrawingPropertiesExtensionList());
-            builder.AddElement<NonVisualDrawingProperties>()
-                .AddAttribute("id", a => a.Id, aBuilder =>
-                {
-                    aBuilder.AddValidator(RequiredValidator.Instance);
-                })
-                .AddAttribute("name", a => a.Name, aBuilder =>
-                {
-                    aBuilder.AddValidator(RequiredValidator.Instance);
-                })
-                .AddAttribute("descr", a => a.Description)
-                .AddAttribute("hidden", a => a.Hidden)
-                .AddAttribute("title", a => a.Title);
-            builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-            {
-                new ElementParticle(OfficeOpenXml.Drawing.HyperlinkOnClick.ElementType, 0, 1),
-                new ElementParticle(OfficeOpenXml.Drawing.HyperlinkOnHover.ElementType, 0, 1),
-                new ElementParticle(OfficeOpenXml.Drawing.NonVisualDrawingPropertiesExtensionList.ElementType, 0, 1)
-            };
-        }
-
-        /// <summary>
-        /// <para>Hyperlink associated with clicking or selecting the element..</para>
-        /// <para>Represents the following element tag in the schema: a:hlinkClick.</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main
-        /// </remarks>
-        public OfficeOpenXml.Drawing.HyperlinkOnClick? HyperlinkOnClick
-        {
-            get => GetElement(OfficeOpenXml.Drawing.HyperlinkOnClick.ElementType) as OfficeOpenXml.Drawing.HyperlinkOnClick;
-            set => SetElement(value, OfficeOpenXml.Drawing.HyperlinkOnClick.ElementType);
-        }
-
-        /// <summary>
-        /// <para>Hyperlink associated with hovering over the element..</para>
-        /// <para>Represents the following element tag in the schema: a:hlinkHover.</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main
-        /// </remarks>
-        public OfficeOpenXml.Drawing.HyperlinkOnHover? HyperlinkOnHover
-        {
-            get => GetElement(OfficeOpenXml.Drawing.HyperlinkOnHover.ElementType) as OfficeOpenXml.Drawing.HyperlinkOnHover;
-            set => SetElement(value, OfficeOpenXml.Drawing.HyperlinkOnHover.ElementType);
-        }
-
-        /// <summary>
-        /// <para>Future extension.</para>
-        /// <para>Represents the following element tag in the schema: a:extLst.</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main
-        /// </remarks>
-        public OfficeOpenXml.Drawing.NonVisualDrawingPropertiesExtensionList? NonVisualDrawingPropertiesExtensionList
-        {
-            get => GetElement(OfficeOpenXml.Drawing.NonVisualDrawingPropertiesExtensionList.ElementType) as OfficeOpenXml.Drawing.NonVisualDrawingPropertiesExtensionList;
-            set => SetElement(value, OfficeOpenXml.Drawing.NonVisualDrawingPropertiesExtensionList.ElementType);
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<NonVisualDrawingProperties>(deep);
     }
 
     /// <summary>
-    /// <para>Defines the NonVisualInkContentPartProperties Class.</para>
-    /// <para>This class is available in Office 2010 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is w14:cNvContentPartPr.</para>
+    /// Initializes a new instance of the RunConflictInsertion class with the specified child elements.
     /// </summary>
-    /// <remarks>
-    /// <para>The following table lists the possible child types:</para>
-    /// <list type="bullet">
-    ///   <item><description><see cref="OfficeOpenXml.Office2010.Drawing.OfficeArtExtensionList" /> <c>&lt;a14:extLst></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Office2010.Drawing.ContentPartLocks" /> <c>&lt;a14:cpLocks></c></description></item>
-    /// </list>
-    /// </remarks>
-    public partial class NonVisualInkContentPartProperties : OpenXmlCompositeElement
+    /// <param name="childElements">Specifies the child elements.</param>
+    public RunConflictInsertion(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2010/wordml", "cNvContentPartPr");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2010/main", "CT_NonVisualInkContentPartProperties");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the NonVisualInkContentPartProperties class.
-        /// </summary>
-        public NonVisualInkContentPartProperties()
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the NonVisualInkContentPartProperties class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public NonVisualInkContentPartProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the NonVisualInkContentPartProperties class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public NonVisualInkContentPartProperties(params OpenXmlElement[] childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the NonVisualInkContentPartProperties class from outer XML.
-        /// </summary>
-        /// <param name="outerXml">Specifies the outer XML of the element.</param>
-        public NonVisualInkContentPartProperties(string outerXml) : base(outerXml)
-        {
-        }
-
-        /// <summary>
-        /// <para>isComment, this property is only available in Office 2010 and later.</para>
-        /// <para>Represents the following attribute in the schema: isComment</para>
-        /// </summary>
-        public BooleanValue? IsComment
-        {
-            get => GetAttribute<BooleanValue>();
-            set => SetAttribute(value);
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-            builder.Availability = FileFormatVersions.Office2010;
-            builder.AddChild(OfficeOpenXml.Office2010.Drawing.OfficeArtExtensionList.ElementType, static () => new OfficeOpenXml.Office2010.Drawing.OfficeArtExtensionList());
-            builder.AddChild(OfficeOpenXml.Office2010.Drawing.ContentPartLocks.ElementType, static () => new OfficeOpenXml.Office2010.Drawing.ContentPartLocks());
-            builder.AddElement<NonVisualInkContentPartProperties>()
-                .AddAttribute("isComment", a => a.IsComment);
-            builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-            {
-                new ElementParticle(OfficeOpenXml.Office2010.Drawing.ContentPartLocks.ElementType, 0, 1, version: FileFormatVersions.Office2010),
-                new ElementParticle(OfficeOpenXml.Office2010.Drawing.OfficeArtExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2010)
-            };
-        }
-
-        /// <summary>
-        /// <para>ContentPartLocks.</para>
-        /// <para>Represents the following element tag in the schema: a14:cpLocks.</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:a14 = http://schemas.microsoft.com/office/drawing/2010/main
-        /// </remarks>
-        public OfficeOpenXml.Office2010.Drawing.ContentPartLocks? ContentPartLocks
-        {
-            get => GetElement(OfficeOpenXml.Office2010.Drawing.ContentPartLocks.ElementType) as OfficeOpenXml.Office2010.Drawing.ContentPartLocks;
-            set => SetElement(value, OfficeOpenXml.Office2010.Drawing.ContentPartLocks.ElementType);
-        }
-
-        /// <summary>
-        /// <para>OfficeArtExtensionList.</para>
-        /// <para>Represents the following element tag in the schema: a14:extLst.</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:a14 = http://schemas.microsoft.com/office/drawing/2010/main
-        /// </remarks>
-        public OfficeOpenXml.Office2010.Drawing.OfficeArtExtensionList? OfficeArtExtensionList
-        {
-            get => GetElement(OfficeOpenXml.Office2010.Drawing.OfficeArtExtensionList.ElementType) as OfficeOpenXml.Office2010.Drawing.OfficeArtExtensionList;
-            set => SetElement(value, OfficeOpenXml.Office2010.Drawing.OfficeArtExtensionList.ElementType);
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<NonVisualInkContentPartProperties>(deep);
     }
 
     /// <summary>
-    /// <para>Defines the WordNonVisualContentPartShapeProperties Class.</para>
-    /// <para>This class is available in Office 2010 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is w14:nvContentPartPr.</para>
+    /// Initializes a new instance of the RunConflictInsertion class with the specified child elements.
     /// </summary>
-    /// <remarks>
-    /// <para>The following table lists the possible child types:</para>
-    /// <list type="bullet">
-    ///   <item><description><see cref="OfficeOpenXml.Office2010.Word.NonVisualDrawingProperties" /> <c>&lt;w14:cNvPr></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Office2010.Word.NonVisualInkContentPartProperties" /> <c>&lt;w14:cNvContentPartPr></c></description></item>
-    /// </list>
-    /// </remarks>
-    public partial class WordNonVisualContentPartShapeProperties : OpenXmlCompositeElement
+    /// <param name="childElements">Specifies the child elements.</param>
+    public RunConflictInsertion(params OpenXmlElement[] childElements) : base(childElements)
     {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2010/wordml", "nvContentPartPr");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/word/2010/wordml", "CT_WordContentPartNonVisual");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the WordNonVisualContentPartShapeProperties class.
-        /// </summary>
-        public WordNonVisualContentPartShapeProperties()
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the WordNonVisualContentPartShapeProperties class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public WordNonVisualContentPartShapeProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the WordNonVisualContentPartShapeProperties class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public WordNonVisualContentPartShapeProperties(params OpenXmlElement[] childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the WordNonVisualContentPartShapeProperties class from outer XML.
-        /// </summary>
-        /// <param name="outerXml">Specifies the outer XML of the element.</param>
-        public WordNonVisualContentPartShapeProperties(string outerXml) : base(outerXml)
-        {
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-            builder.Availability = FileFormatVersions.Office2010;
-            builder.AddChild(OfficeOpenXml.Office2010.Word.NonVisualDrawingProperties.ElementType, static () => new OfficeOpenXml.Office2010.Word.NonVisualDrawingProperties());
-            builder.AddChild(OfficeOpenXml.Office2010.Word.NonVisualInkContentPartProperties.ElementType, static () => new OfficeOpenXml.Office2010.Word.NonVisualInkContentPartProperties());
-            builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-            {
-                new ElementParticle(OfficeOpenXml.Office2010.Word.NonVisualDrawingProperties.ElementType, 0, 1, version: FileFormatVersions.Office2010),
-                new ElementParticle(OfficeOpenXml.Office2010.Word.NonVisualInkContentPartProperties.ElementType, 0, 1, version: FileFormatVersions.Office2010)
-            };
-        }
-
-        /// <summary>
-        /// <para>NonVisualDrawingProperties.</para>
-        /// <para>Represents the following element tag in the schema: w14:cNvPr.</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:w14 = http://schemas.microsoft.com/office/word/2010/wordml
-        /// </remarks>
-        public OfficeOpenXml.Office2010.Word.NonVisualDrawingProperties? NonVisualDrawingProperties
-        {
-            get => GetElement(OfficeOpenXml.Office2010.Word.NonVisualDrawingProperties.ElementType) as OfficeOpenXml.Office2010.Word.NonVisualDrawingProperties;
-            set => SetElement(value, OfficeOpenXml.Office2010.Word.NonVisualDrawingProperties.ElementType);
-        }
-
-        /// <summary>
-        /// <para>NonVisualInkContentPartProperties.</para>
-        /// <para>Represents the following element tag in the schema: w14:cNvContentPartPr.</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:w14 = http://schemas.microsoft.com/office/word/2010/wordml
-        /// </remarks>
-        public OfficeOpenXml.Office2010.Word.NonVisualInkContentPartProperties? NonVisualInkContentPartProperties
-        {
-            get => GetElement(OfficeOpenXml.Office2010.Word.NonVisualInkContentPartProperties.ElementType) as OfficeOpenXml.Office2010.Word.NonVisualInkContentPartProperties;
-            set => SetElement(value, OfficeOpenXml.Office2010.Word.NonVisualInkContentPartProperties.ElementType);
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<WordNonVisualContentPartShapeProperties>(deep);
     }
 
     /// <summary>
-    /// <para>Defines the Transform2D Class.</para>
-    /// <para>This class is available in Office 2010 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is w14:xfrm.</para>
+    /// Initializes a new instance of the RunConflictInsertion class from outer XML.
     /// </summary>
-    /// <remarks>
-    /// <para>The following table lists the possible child types:</para>
-    /// <list type="bullet">
-    ///   <item><description><see cref="OfficeOpenXml.Drawing.Offset" /> <c>&lt;a:off></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Drawing.Extents" /> <c>&lt;a:ext></c></description></item>
-    /// </list>
-    /// </remarks>
-    public partial class Transform2D : OpenXmlCompositeElement
+    /// <param name="outerXml">Specifies the outer XML of the element.</param>
+    public RunConflictInsertion(string outerXml) : base(outerXml)
     {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2010/wordml", "xfrm");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_Transform2D");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the Transform2D class.
-        /// </summary>
-        public Transform2D()
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the Transform2D class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public Transform2D(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the Transform2D class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public Transform2D(params OpenXmlElement[] childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the Transform2D class from outer XML.
-        /// </summary>
-        /// <param name="outerXml">Specifies the outer XML of the element.</param>
-        public Transform2D(string outerXml) : base(outerXml)
-        {
-        }
-
-        /// <summary>
-        /// <para>Rotation</para>
-        /// <para>Represents the following attribute in the schema: rot</para>
-        /// </summary>
-        public Int32Value? Rotation
-        {
-            get => GetAttribute<Int32Value>();
-            set => SetAttribute(value);
-        }
-
-        /// <summary>
-        /// <para>Horizontal Flip</para>
-        /// <para>Represents the following attribute in the schema: flipH</para>
-        /// </summary>
-        public BooleanValue? HorizontalFlip
-        {
-            get => GetAttribute<BooleanValue>();
-            set => SetAttribute(value);
-        }
-
-        /// <summary>
-        /// <para>Vertical Flip</para>
-        /// <para>Represents the following attribute in the schema: flipV</para>
-        /// </summary>
-        public BooleanValue? VerticalFlip
-        {
-            get => GetAttribute<BooleanValue>();
-            set => SetAttribute(value);
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-            builder.Availability = FileFormatVersions.Office2010;
-            builder.AddChild(OfficeOpenXml.Drawing.Offset.ElementType, static () => new OfficeOpenXml.Drawing.Offset());
-            builder.AddChild(OfficeOpenXml.Drawing.Extents.ElementType, static () => new OfficeOpenXml.Drawing.Extents());
-            builder.AddElement<Transform2D>()
-                .AddAttribute("rot", a => a.Rotation)
-                .AddAttribute("flipH", a => a.HorizontalFlip)
-                .AddAttribute("flipV", a => a.VerticalFlip);
-            builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-            {
-                new ElementParticle(OfficeOpenXml.Drawing.Offset.ElementType, 0, 1),
-                new ElementParticle(OfficeOpenXml.Drawing.Extents.ElementType, 0, 1)
-            };
-        }
-
-        /// <summary>
-        /// <para>Offset.</para>
-        /// <para>Represents the following element tag in the schema: a:off.</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main
-        /// </remarks>
-        public OfficeOpenXml.Drawing.Offset? Offset
-        {
-            get => GetElement(OfficeOpenXml.Drawing.Offset.ElementType) as OfficeOpenXml.Drawing.Offset;
-            set => SetElement(value, OfficeOpenXml.Drawing.Offset.ElementType);
-        }
-
-        /// <summary>
-        /// <para>Extents.</para>
-        /// <para>Represents the following element tag in the schema: a:ext.</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main
-        /// </remarks>
-        public OfficeOpenXml.Drawing.Extents? Extents
-        {
-            get => GetElement(OfficeOpenXml.Drawing.Extents.ElementType) as OfficeOpenXml.Drawing.Extents;
-            set => SetElement(value, OfficeOpenXml.Drawing.Extents.ElementType);
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<Transform2D>(deep);
     }
 
-    /// <summary>
-    /// <para>Defines the OfficeArtExtensionList Class.</para>
-    /// <para>This class is available in Office 2010 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is w14:extLst.</para>
-    /// </summary>
-    /// <remarks>
-    /// <para>The following table lists the possible child types:</para>
-    /// <list type="bullet">
-    ///   <item><description><see cref="OfficeOpenXml.Drawing.Extension" /> <c>&lt;a:ext></c></description></item>
-    /// </list>
-    /// </remarks>
-    public partial class OfficeArtExtensionList : OpenXmlCompositeElement
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2010/wordml", "extLst");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_OfficeArtExtensionList");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the OfficeArtExtensionList class.
-        /// </summary>
-        public OfficeArtExtensionList()
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the OfficeArtExtensionList class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public OfficeArtExtensionList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the OfficeArtExtensionList class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public OfficeArtExtensionList(params OpenXmlElement[] childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the OfficeArtExtensionList class from outer XML.
-        /// </summary>
-        /// <param name="outerXml">Specifies the outer XML of the element.</param>
-        public OfficeArtExtensionList(string outerXml) : base(outerXml)
-        {
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.Availability = FileFormatVersions.Office2010;
+        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-            builder.Availability = FileFormatVersions.Office2010;
-            builder.AddChild(OfficeOpenXml.Drawing.Extension.ElementType, static () => new OfficeOpenXml.Drawing.Extension());
-            builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
+            new CompositeParticle.Builder(ParticleType.Choice, 0, 0)
             {
                 new CompositeParticle.Builder(ParticleType.Group, 1, 1)
                 {
-                    new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
+                    new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
                     {
-                        new ElementParticle(OfficeOpenXml.Drawing.Extension.ElementType, 0, 0)
+                        new CompositeParticle.Builder(ParticleType.Group, 0, 0)
+                        {
+                            new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
+                            {
+                                new ElementParticle(OfficeOpenXml.Wordprocessing.SdtRun.ElementType, 1, 1),
+                                new CompositeParticle.Builder(ParticleType.Group, 0, 0)
+                                {
+                                    new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
+                                    {
+                                        new CompositeParticle.Builder(ParticleType.Group, 0, 0)
+                                        {
+                                            new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
+                                            {
+                                                new CompositeParticle.Builder(ParticleType.Group, 0, 0)
+                                                {
+                                                    new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
+                                                    {
+                                                        new ElementParticle(OfficeOpenXml.Wordprocessing.ProofError.ElementType, 0, 1),
+                                                        new ElementParticle(OfficeOpenXml.Wordprocessing.PermStart.ElementType, 0, 1),
+                                                        new ElementParticle(OfficeOpenXml.Wordprocessing.PermEnd.ElementType, 0, 1)
+                                                    }
+                                                },
+                                                new CompositeParticle.Builder(ParticleType.Group, 0, 0)
+                                                {
+                                                    new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
+                                                    {
+                                                        new CompositeParticle.Builder(ParticleType.Group, 0, 0)
+                                                        {
+                                                            new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
+                                                            {
+                                                                new ElementParticle(OfficeOpenXml.Wordprocessing.BookmarkStart.ElementType, 1, 1),
+                                                                new ElementParticle(OfficeOpenXml.Wordprocessing.BookmarkEnd.ElementType, 1, 1),
+                                                                new ElementParticle(OfficeOpenXml.Wordprocessing.CommentRangeStart.ElementType, 1, 1),
+                                                                new ElementParticle(OfficeOpenXml.Wordprocessing.CommentRangeEnd.ElementType, 1, 1)
+                                                            }
+                                                        },
+                                                        new CompositeParticle.Builder(ParticleType.Group, 0, 0)
+                                                        {
+                                                            new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
+                                                            {
+                                                                new ElementParticle(OfficeOpenXml.Wordprocessing.MoveFromRangeStart.ElementType, 1, 1),
+                                                                new ElementParticle(OfficeOpenXml.Wordprocessing.MoveFromRangeEnd.ElementType, 1, 1),
+                                                                new ElementParticle(OfficeOpenXml.Wordprocessing.MoveToRangeStart.ElementType, 1, 1),
+                                                                new ElementParticle(OfficeOpenXml.Wordprocessing.MoveToRangeEnd.ElementType, 1, 1),
+                                                                new ElementParticle(OfficeOpenXml.Wordprocessing.CustomXmlInsRangeStart.ElementType, 1, 1),
+                                                                new ElementParticle(OfficeOpenXml.Wordprocessing.CustomXmlInsRangeEnd.ElementType, 1, 1),
+                                                                new ElementParticle(OfficeOpenXml.Wordprocessing.CustomXmlDelRangeStart.ElementType, 1, 1),
+                                                                new ElementParticle(OfficeOpenXml.Wordprocessing.CustomXmlDelRangeEnd.ElementType, 1, 1),
+                                                                new ElementParticle(OfficeOpenXml.Wordprocessing.CustomXmlMoveFromRangeStart.ElementType, 1, 1),
+                                                                new ElementParticle(OfficeOpenXml.Wordprocessing.CustomXmlMoveFromRangeEnd.ElementType, 1, 1),
+                                                                new ElementParticle(OfficeOpenXml.Wordprocessing.CustomXmlMoveToRangeStart.ElementType, 1, 1),
+                                                                new ElementParticle(OfficeOpenXml.Wordprocessing.CustomXmlMoveToRangeEnd.ElementType, 1, 1)
+                                                            }
+                                                        },
+                                                        new ElementParticle(OfficeOpenXml.Office2010.Word.CustomXmlConflictInsertionRangeStart.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+                                                        new ElementParticle(OfficeOpenXml.Office2010.Word.CustomXmlConflictInsertionRangeEnd.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+                                                        new ElementParticle(OfficeOpenXml.Office2010.Word.CustomXmlConflictDeletionRangeStart.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+                                                        new ElementParticle(OfficeOpenXml.Office2010.Word.CustomXmlConflictDeletionRangeEnd.ElementType, 0, 1, version: FileFormatVersions.Office2010)
+                                                    }
+                                                },
+                                                new ElementParticle(OfficeOpenXml.Wordprocessing.InsertedRun.ElementType, 0, 1),
+                                                new ElementParticle(OfficeOpenXml.Wordprocessing.DeletedRun.ElementType, 0, 1),
+                                                new ElementParticle(OfficeOpenXml.Wordprocessing.MoveFromRun.ElementType, 1, 1),
+                                                new ElementParticle(OfficeOpenXml.Wordprocessing.MoveToRun.ElementType, 1, 1),
+                                                new ElementParticle(OfficeOpenXml.Wordprocessing.ContentPart.ElementType, 0, 0, version: FileFormatVersions.Office2010),
+                                                new CompositeParticle.Builder(ParticleType.Group, 0, 1, version: FileFormatVersions.Office2010)
+                                                {
+                                                    new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
+                                                    {
+                                                        new ElementParticle(OfficeOpenXml.Office2010.Word.RunConflictInsertion.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+                                                        new ElementParticle(OfficeOpenXml.Office2010.Word.RunConflictDeletion.ElementType, 0, 1, version: FileFormatVersions.Office2010)
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        new CompositeParticle.Builder(ParticleType.Group, 0, 0)
+                                        {
+                                            new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
+                                            {
+                                                new ElementParticle(OfficeOpenXml.Math.Paragraph.ElementType, 1, 1),
+                                                new ElementParticle(OfficeOpenXml.Math.OfficeMath.ElementType, 1, 1),
+                                                new CompositeParticle.Builder(ParticleType.Group, 1, 1)
+                                                {
+                                                    new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
+                                                    {
+                                                        new ElementParticle(OfficeOpenXml.Math.Accent.ElementType, 1, 1),
+                                                        new ElementParticle(OfficeOpenXml.Math.Bar.ElementType, 1, 1),
+                                                        new ElementParticle(OfficeOpenXml.Math.Box.ElementType, 1, 1),
+                                                        new ElementParticle(OfficeOpenXml.Math.BorderBox.ElementType, 1, 1),
+                                                        new ElementParticle(OfficeOpenXml.Math.Delimiter.ElementType, 1, 1),
+                                                        new ElementParticle(OfficeOpenXml.Math.EquationArray.ElementType, 1, 1),
+                                                        new ElementParticle(OfficeOpenXml.Math.Fraction.ElementType, 1, 1),
+                                                        new ElementParticle(OfficeOpenXml.Math.MathFunction.ElementType, 1, 1),
+                                                        new ElementParticle(OfficeOpenXml.Math.GroupChar.ElementType, 1, 1),
+                                                        new ElementParticle(OfficeOpenXml.Math.LimitLower.ElementType, 1, 1),
+                                                        new ElementParticle(OfficeOpenXml.Math.LimitUpper.ElementType, 1, 1),
+                                                        new ElementParticle(OfficeOpenXml.Math.Matrix.ElementType, 1, 1),
+                                                        new ElementParticle(OfficeOpenXml.Math.Nary.ElementType, 1, 1),
+                                                        new ElementParticle(OfficeOpenXml.Math.Phantom.ElementType, 1, 1),
+                                                        new ElementParticle(OfficeOpenXml.Math.Radical.ElementType, 1, 1),
+                                                        new ElementParticle(OfficeOpenXml.Math.PreSubSuper.ElementType, 1, 1),
+                                                        new ElementParticle(OfficeOpenXml.Math.Subscript.ElementType, 1, 1),
+                                                        new ElementParticle(OfficeOpenXml.Math.SubSuperscript.ElementType, 1, 1),
+                                                        new ElementParticle(OfficeOpenXml.Math.Superscript.ElementType, 1, 1),
+                                                        new CompositeParticle.Builder(ParticleType.Group, 1, 1)
+                                                        {
+                                                            new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
+                                                            {
+                                                                new ElementParticle(OfficeOpenXml.Math.Run.ElementType, 1, 1)
+                                                            }
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        new CompositeParticle.Builder(ParticleType.Group, 1, 1)
+                        {
+                            new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
+                            {
+                                new ElementParticle(OfficeOpenXml.Wordprocessing.Run.ElementType, 1, 1)
+                            }
+                        },
+                        new ElementParticle(OfficeOpenXml.Wordprocessing.BidirectionalOverride.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+                        new ElementParticle(OfficeOpenXml.Wordprocessing.BidirectionalEmbedding.ElementType, 0, 1, version: FileFormatVersions.Office2010)
                     }
                 }
-            };
-        }
+            }
+        };
+    }
 
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<OfficeArtExtensionList>(deep);
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<RunConflictInsertion>(deep);
+}
+
+/// <summary>
+/// <para>Defines the RunConflictDeletion Class.</para>
+/// <para>This class is available in Office 2010 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is w14:conflictDel.</para>
+/// </summary>
+/// <remarks>
+/// <para>The following table lists the possible child types:</para>
+/// <list type="bullet">
+///   <item><see cref="OfficeOpenXml.Math.Accent" /> <c>&lt;m:acc></c></item>
+///   <item><see cref="OfficeOpenXml.Math.Bar" /> <c>&lt;m:bar></c></item>
+///   <item><see cref="OfficeOpenXml.Math.BorderBox" /> <c>&lt;m:borderBox></c></item>
+///   <item><see cref="OfficeOpenXml.Math.Box" /> <c>&lt;m:box></c></item>
+///   <item><see cref="OfficeOpenXml.Math.Delimiter" /> <c>&lt;m:d></c></item>
+///   <item><see cref="OfficeOpenXml.Math.EquationArray" /> <c>&lt;m:eqArr></c></item>
+///   <item><see cref="OfficeOpenXml.Math.Fraction" /> <c>&lt;m:f></c></item>
+///   <item><see cref="OfficeOpenXml.Math.MathFunction" /> <c>&lt;m:func></c></item>
+///   <item><see cref="OfficeOpenXml.Math.GroupChar" /> <c>&lt;m:groupChr></c></item>
+///   <item><see cref="OfficeOpenXml.Math.LimitLower" /> <c>&lt;m:limLow></c></item>
+///   <item><see cref="OfficeOpenXml.Math.LimitUpper" /> <c>&lt;m:limUpp></c></item>
+///   <item><see cref="OfficeOpenXml.Math.Matrix" /> <c>&lt;m:m></c></item>
+///   <item><see cref="OfficeOpenXml.Math.Nary" /> <c>&lt;m:nary></c></item>
+///   <item><see cref="OfficeOpenXml.Math.OfficeMath" /> <c>&lt;m:oMath></c></item>
+///   <item><see cref="OfficeOpenXml.Math.Paragraph" /> <c>&lt;m:oMathPara></c></item>
+///   <item><see cref="OfficeOpenXml.Math.Phantom" /> <c>&lt;m:phant></c></item>
+///   <item><see cref="OfficeOpenXml.Math.Run" /> <c>&lt;m:r></c></item>
+///   <item><see cref="OfficeOpenXml.Math.Radical" /> <c>&lt;m:rad></c></item>
+///   <item><see cref="OfficeOpenXml.Math.PreSubSuper" /> <c>&lt;m:sPre></c></item>
+///   <item><see cref="OfficeOpenXml.Math.Subscript" /> <c>&lt;m:sSub></c></item>
+///   <item><see cref="OfficeOpenXml.Math.SubSuperscript" /> <c>&lt;m:sSubSup></c></item>
+///   <item><see cref="OfficeOpenXml.Math.Superscript" /> <c>&lt;m:sSup></c></item>
+///   <item><see cref="OfficeOpenXml.Wordprocessing.BidirectionalOverride" /> <c>&lt;w:bdo></c></item>
+///   <item><see cref="OfficeOpenXml.Wordprocessing.BookmarkStart" /> <c>&lt;w:bookmarkStart></c></item>
+///   <item><see cref="OfficeOpenXml.Wordprocessing.ContentPart" /> <c>&lt;w:contentPart></c></item>
+///   <item><see cref="OfficeOpenXml.Wordprocessing.BidirectionalEmbedding" /> <c>&lt;w:dir></c></item>
+///   <item><see cref="OfficeOpenXml.Wordprocessing.CustomXmlInsRangeEnd" /> <c>&lt;w:customXmlInsRangeEnd></c></item>
+///   <item><see cref="OfficeOpenXml.Wordprocessing.CustomXmlDelRangeEnd" /> <c>&lt;w:customXmlDelRangeEnd></c></item>
+///   <item><see cref="OfficeOpenXml.Wordprocessing.CustomXmlMoveFromRangeEnd" /> <c>&lt;w:customXmlMoveFromRangeEnd></c></item>
+///   <item><see cref="OfficeOpenXml.Wordprocessing.CustomXmlMoveToRangeEnd" /> <c>&lt;w:customXmlMoveToRangeEnd></c></item>
+///   <item><see cref="OfficeOpenXml.Office2010.Word.CustomXmlConflictInsertionRangeEnd" /> <c>&lt;w14:customXmlConflictInsRangeEnd></c></item>
+///   <item><see cref="OfficeOpenXml.Office2010.Word.CustomXmlConflictDeletionRangeEnd" /> <c>&lt;w14:customXmlConflictDelRangeEnd></c></item>
+///   <item><see cref="OfficeOpenXml.Wordprocessing.BookmarkEnd" /> <c>&lt;w:bookmarkEnd></c></item>
+///   <item><see cref="OfficeOpenXml.Wordprocessing.CommentRangeStart" /> <c>&lt;w:commentRangeStart></c></item>
+///   <item><see cref="OfficeOpenXml.Wordprocessing.CommentRangeEnd" /> <c>&lt;w:commentRangeEnd></c></item>
+///   <item><see cref="OfficeOpenXml.Wordprocessing.MoveFromRangeEnd" /> <c>&lt;w:moveFromRangeEnd></c></item>
+///   <item><see cref="OfficeOpenXml.Wordprocessing.MoveToRangeEnd" /> <c>&lt;w:moveToRangeEnd></c></item>
+///   <item><see cref="OfficeOpenXml.Wordprocessing.MoveFromRangeStart" /> <c>&lt;w:moveFromRangeStart></c></item>
+///   <item><see cref="OfficeOpenXml.Wordprocessing.MoveToRangeStart" /> <c>&lt;w:moveToRangeStart></c></item>
+///   <item><see cref="OfficeOpenXml.Wordprocessing.PermEnd" /> <c>&lt;w:permEnd></c></item>
+///   <item><see cref="OfficeOpenXml.Wordprocessing.PermStart" /> <c>&lt;w:permStart></c></item>
+///   <item><see cref="OfficeOpenXml.Wordprocessing.ProofError" /> <c>&lt;w:proofErr></c></item>
+///   <item><see cref="OfficeOpenXml.Wordprocessing.Run" /> <c>&lt;w:r></c></item>
+///   <item><see cref="OfficeOpenXml.Wordprocessing.InsertedRun" /> <c>&lt;w:ins></c></item>
+///   <item><see cref="OfficeOpenXml.Wordprocessing.DeletedRun" /> <c>&lt;w:del></c></item>
+///   <item><see cref="OfficeOpenXml.Wordprocessing.MoveFromRun" /> <c>&lt;w:moveFrom></c></item>
+///   <item><see cref="OfficeOpenXml.Wordprocessing.MoveToRun" /> <c>&lt;w:moveTo></c></item>
+///   <item><see cref="OfficeOpenXml.Office2010.Word.RunConflictInsertion" /> <c>&lt;w14:conflictIns></c></item>
+///   <item><see cref="OfficeOpenXml.Office2010.Word.RunConflictDeletion" /> <c>&lt;w14:conflictDel></c></item>
+///   <item><see cref="OfficeOpenXml.Wordprocessing.SdtRun" /> <c>&lt;w:sdt></c></item>
+///   <item><see cref="OfficeOpenXml.Wordprocessing.CustomXmlInsRangeStart" /> <c>&lt;w:customXmlInsRangeStart></c></item>
+///   <item><see cref="OfficeOpenXml.Wordprocessing.CustomXmlDelRangeStart" /> <c>&lt;w:customXmlDelRangeStart></c></item>
+///   <item><see cref="OfficeOpenXml.Wordprocessing.CustomXmlMoveFromRangeStart" /> <c>&lt;w:customXmlMoveFromRangeStart></c></item>
+///   <item><see cref="OfficeOpenXml.Wordprocessing.CustomXmlMoveToRangeStart" /> <c>&lt;w:customXmlMoveToRangeStart></c></item>
+///   <item><see cref="OfficeOpenXml.Office2010.Word.CustomXmlConflictInsertionRangeStart" /> <c>&lt;w14:customXmlConflictInsRangeStart></c></item>
+///   <item><see cref="OfficeOpenXml.Office2010.Word.CustomXmlConflictDeletionRangeStart" /> <c>&lt;w14:customXmlConflictDelRangeStart></c></item>
+/// </list>
+/// </remarks>
+public partial class RunConflictDeletion : RunTrackChangeType
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2010/wordml", "conflictDel");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/wordprocessingml/2006/main", "CT_RunTrackChange");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+
+    /// <summary>
+    /// Initializes a new instance of the RunConflictDeletion class.
+    /// </summary>
+    public RunConflictDeletion()
+    {
     }
 
     /// <summary>
-    /// Defines the OnOffValues enumeration.
+    /// Initializes a new instance of the RunConflictDeletion class with the specified child elements.
     /// </summary>
-    public readonly record struct OnOffValues : IEnumValue, IEnumValueFactory<OnOffValues>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public RunConflictDeletion(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
-        private readonly string? _value;
-        /// <summary>
-        /// Creates a new OnOffValues enum instance
-        /// </summary>
-        public OnOffValues(string value) => _value = value;
-        OnOffValues IEnumValueFactory<OnOffValues>.Create(string name) => new(name);
-        bool IEnumValue.IsValid => InternalValue switch
-        {
-            "true" => true,
-            "false" => true,
-            "0" => true,
-            "1" => true,
-            _ => false
-        };
-        string IEnumValue.Value => InternalValue;
-        private string InternalValue => _value ?? "true";
-        FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2010;
-        /// <summary>
-        /// true.
-        /// <para>When the item is serialized out as xml, its value is "true".</para>
-        /// </summary>
-        public static OnOffValues True => new("true");
-        /// <summary>
-        /// false.
-        /// <para>When the item is serialized out as xml, its value is "false".</para>
-        /// </summary>
-        public static OnOffValues False => new("false");
-        /// <summary>
-        /// 0.
-        /// <para>When the item is serialized out as xml, its value is "0".</para>
-        /// </summary>
-        public static OnOffValues Zero => new("0");
-        /// <summary>
-        /// 1.
-        /// <para>When the item is serialized out as xml, its value is "1".</para>
-        /// </summary>
-        public static OnOffValues One => new("1");
-    
     }
 
     /// <summary>
-    /// Defines the SchemeColorValues enumeration.
+    /// Initializes a new instance of the RunConflictDeletion class with the specified child elements.
     /// </summary>
-    public readonly record struct SchemeColorValues : IEnumValue, IEnumValueFactory<SchemeColorValues>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public RunConflictDeletion(params OpenXmlElement[] childElements) : base(childElements)
     {
-        private readonly string? _value;
-        /// <summary>
-        /// Creates a new SchemeColorValues enum instance
-        /// </summary>
-        public SchemeColorValues(string value) => _value = value;
-        SchemeColorValues IEnumValueFactory<SchemeColorValues>.Create(string name) => new(name);
-        bool IEnumValue.IsValid => InternalValue switch
-        {
-            "bg1" => true,
-            "tx1" => true,
-            "bg2" => true,
-            "tx2" => true,
-            "accent1" => true,
-            "accent2" => true,
-            "accent3" => true,
-            "accent4" => true,
-            "accent5" => true,
-            "accent6" => true,
-            "hlink" => true,
-            "folHlink" => true,
-            "dk1" => true,
-            "lt1" => true,
-            "dk2" => true,
-            "lt2" => true,
-            "phClr" => true,
-            _ => false
-        };
-        string IEnumValue.Value => InternalValue;
-        private string InternalValue => _value ?? "bg1";
-        FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2010;
-        /// <summary>
-        /// bg1.
-        /// <para>When the item is serialized out as xml, its value is "bg1".</para>
-        /// </summary>
-        public static SchemeColorValues BackgroundColor => new("bg1");
-        /// <summary>
-        /// tx1.
-        /// <para>When the item is serialized out as xml, its value is "tx1".</para>
-        /// </summary>
-        public static SchemeColorValues TextColor => new("tx1");
-        /// <summary>
-        /// bg2.
-        /// <para>When the item is serialized out as xml, its value is "bg2".</para>
-        /// </summary>
-        public static SchemeColorValues AdditionalBackgroundColor => new("bg2");
-        /// <summary>
-        /// tx2.
-        /// <para>When the item is serialized out as xml, its value is "tx2".</para>
-        /// </summary>
-        public static SchemeColorValues AdditionalTextColor => new("tx2");
-        /// <summary>
-        /// accent1.
-        /// <para>When the item is serialized out as xml, its value is "accent1".</para>
-        /// </summary>
-        public static SchemeColorValues ExtraSchemeColor1 => new("accent1");
-        /// <summary>
-        /// accent2.
-        /// <para>When the item is serialized out as xml, its value is "accent2".</para>
-        /// </summary>
-        public static SchemeColorValues ExtraSchemeColor2 => new("accent2");
-        /// <summary>
-        /// accent3.
-        /// <para>When the item is serialized out as xml, its value is "accent3".</para>
-        /// </summary>
-        public static SchemeColorValues ExtraSchemeColor3 => new("accent3");
-        /// <summary>
-        /// accent4.
-        /// <para>When the item is serialized out as xml, its value is "accent4".</para>
-        /// </summary>
-        public static SchemeColorValues ExtraSchemeColor4 => new("accent4");
-        /// <summary>
-        /// accent5.
-        /// <para>When the item is serialized out as xml, its value is "accent5".</para>
-        /// </summary>
-        public static SchemeColorValues ExtraSchemeColor5 => new("accent5");
-        /// <summary>
-        /// accent6.
-        /// <para>When the item is serialized out as xml, its value is "accent6".</para>
-        /// </summary>
-        public static SchemeColorValues ExtraSchemeColor6 => new("accent6");
-        /// <summary>
-        /// hlink.
-        /// <para>When the item is serialized out as xml, its value is "hlink".</para>
-        /// </summary>
-        public static SchemeColorValues HyperlinkColor => new("hlink");
-        /// <summary>
-        /// folHlink.
-        /// <para>When the item is serialized out as xml, its value is "folHlink".</para>
-        /// </summary>
-        public static SchemeColorValues FollowedHyperlinkColor => new("folHlink");
-        /// <summary>
-        /// dk1.
-        /// <para>When the item is serialized out as xml, its value is "dk1".</para>
-        /// </summary>
-        public static SchemeColorValues MainDarkColor1 => new("dk1");
-        /// <summary>
-        /// lt1.
-        /// <para>When the item is serialized out as xml, its value is "lt1".</para>
-        /// </summary>
-        public static SchemeColorValues MainLightColor1 => new("lt1");
-        /// <summary>
-        /// dk2.
-        /// <para>When the item is serialized out as xml, its value is "dk2".</para>
-        /// </summary>
-        public static SchemeColorValues MainDarkColor2 => new("dk2");
-        /// <summary>
-        /// lt2.
-        /// <para>When the item is serialized out as xml, its value is "lt2".</para>
-        /// </summary>
-        public static SchemeColorValues MainLightColor2 => new("lt2");
-        /// <summary>
-        /// phClr.
-        /// <para>When the item is serialized out as xml, its value is "phClr".</para>
-        /// </summary>
-        public static SchemeColorValues AutoColor => new("phClr");
-    
     }
 
     /// <summary>
-    /// Defines the RectangleAlignmentValues enumeration.
+    /// Initializes a new instance of the RunConflictDeletion class from outer XML.
     /// </summary>
-    public readonly record struct RectangleAlignmentValues : IEnumValue, IEnumValueFactory<RectangleAlignmentValues>
+    /// <param name="outerXml">Specifies the outer XML of the element.</param>
+    public RunConflictDeletion(string outerXml) : base(outerXml)
     {
-        private readonly string? _value;
-        /// <summary>
-        /// Creates a new RectangleAlignmentValues enum instance
-        /// </summary>
-        public RectangleAlignmentValues(string value) => _value = value;
-        RectangleAlignmentValues IEnumValueFactory<RectangleAlignmentValues>.Create(string name) => new(name);
-        bool IEnumValue.IsValid => InternalValue switch
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.Availability = FileFormatVersions.Office2010;
+        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            "none" => true,
-            "tl" => true,
-            "t" => true,
-            "tr" => true,
-            "l" => true,
-            "ctr" => true,
-            "r" => true,
-            "bl" => true,
-            "b" => true,
-            "br" => true,
-            _ => false
+            new CompositeParticle.Builder(ParticleType.Choice, 0, 0)
+            {
+                new CompositeParticle.Builder(ParticleType.Group, 1, 1)
+                {
+                    new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
+                    {
+                        new CompositeParticle.Builder(ParticleType.Group, 0, 0)
+                        {
+                            new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
+                            {
+                                new ElementParticle(OfficeOpenXml.Wordprocessing.SdtRun.ElementType, 1, 1),
+                                new CompositeParticle.Builder(ParticleType.Group, 0, 0)
+                                {
+                                    new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
+                                    {
+                                        new CompositeParticle.Builder(ParticleType.Group, 0, 0)
+                                        {
+                                            new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
+                                            {
+                                                new CompositeParticle.Builder(ParticleType.Group, 0, 0)
+                                                {
+                                                    new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
+                                                    {
+                                                        new ElementParticle(OfficeOpenXml.Wordprocessing.ProofError.ElementType, 0, 1),
+                                                        new ElementParticle(OfficeOpenXml.Wordprocessing.PermStart.ElementType, 0, 1),
+                                                        new ElementParticle(OfficeOpenXml.Wordprocessing.PermEnd.ElementType, 0, 1)
+                                                    }
+                                                },
+                                                new CompositeParticle.Builder(ParticleType.Group, 0, 0)
+                                                {
+                                                    new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
+                                                    {
+                                                        new CompositeParticle.Builder(ParticleType.Group, 0, 0)
+                                                        {
+                                                            new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
+                                                            {
+                                                                new ElementParticle(OfficeOpenXml.Wordprocessing.BookmarkStart.ElementType, 1, 1),
+                                                                new ElementParticle(OfficeOpenXml.Wordprocessing.BookmarkEnd.ElementType, 1, 1),
+                                                                new ElementParticle(OfficeOpenXml.Wordprocessing.CommentRangeStart.ElementType, 1, 1),
+                                                                new ElementParticle(OfficeOpenXml.Wordprocessing.CommentRangeEnd.ElementType, 1, 1)
+                                                            }
+                                                        },
+                                                        new CompositeParticle.Builder(ParticleType.Group, 0, 0)
+                                                        {
+                                                            new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
+                                                            {
+                                                                new ElementParticle(OfficeOpenXml.Wordprocessing.MoveFromRangeStart.ElementType, 1, 1),
+                                                                new ElementParticle(OfficeOpenXml.Wordprocessing.MoveFromRangeEnd.ElementType, 1, 1),
+                                                                new ElementParticle(OfficeOpenXml.Wordprocessing.MoveToRangeStart.ElementType, 1, 1),
+                                                                new ElementParticle(OfficeOpenXml.Wordprocessing.MoveToRangeEnd.ElementType, 1, 1),
+                                                                new ElementParticle(OfficeOpenXml.Wordprocessing.CustomXmlInsRangeStart.ElementType, 1, 1),
+                                                                new ElementParticle(OfficeOpenXml.Wordprocessing.CustomXmlInsRangeEnd.ElementType, 1, 1),
+                                                                new ElementParticle(OfficeOpenXml.Wordprocessing.CustomXmlDelRangeStart.ElementType, 1, 1),
+                                                                new ElementParticle(OfficeOpenXml.Wordprocessing.CustomXmlDelRangeEnd.ElementType, 1, 1),
+                                                                new ElementParticle(OfficeOpenXml.Wordprocessing.CustomXmlMoveFromRangeStart.ElementType, 1, 1),
+                                                                new ElementParticle(OfficeOpenXml.Wordprocessing.CustomXmlMoveFromRangeEnd.ElementType, 1, 1),
+                                                                new ElementParticle(OfficeOpenXml.Wordprocessing.CustomXmlMoveToRangeStart.ElementType, 1, 1),
+                                                                new ElementParticle(OfficeOpenXml.Wordprocessing.CustomXmlMoveToRangeEnd.ElementType, 1, 1)
+                                                            }
+                                                        },
+                                                        new ElementParticle(OfficeOpenXml.Office2010.Word.CustomXmlConflictInsertionRangeStart.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+                                                        new ElementParticle(OfficeOpenXml.Office2010.Word.CustomXmlConflictInsertionRangeEnd.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+                                                        new ElementParticle(OfficeOpenXml.Office2010.Word.CustomXmlConflictDeletionRangeStart.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+                                                        new ElementParticle(OfficeOpenXml.Office2010.Word.CustomXmlConflictDeletionRangeEnd.ElementType, 0, 1, version: FileFormatVersions.Office2010)
+                                                    }
+                                                },
+                                                new ElementParticle(OfficeOpenXml.Wordprocessing.InsertedRun.ElementType, 0, 1),
+                                                new ElementParticle(OfficeOpenXml.Wordprocessing.DeletedRun.ElementType, 0, 1),
+                                                new ElementParticle(OfficeOpenXml.Wordprocessing.MoveFromRun.ElementType, 1, 1),
+                                                new ElementParticle(OfficeOpenXml.Wordprocessing.MoveToRun.ElementType, 1, 1),
+                                                new ElementParticle(OfficeOpenXml.Wordprocessing.ContentPart.ElementType, 0, 0, version: FileFormatVersions.Office2010),
+                                                new CompositeParticle.Builder(ParticleType.Group, 0, 1, version: FileFormatVersions.Office2010)
+                                                {
+                                                    new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
+                                                    {
+                                                        new ElementParticle(OfficeOpenXml.Office2010.Word.RunConflictInsertion.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+                                                        new ElementParticle(OfficeOpenXml.Office2010.Word.RunConflictDeletion.ElementType, 0, 1, version: FileFormatVersions.Office2010)
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        new CompositeParticle.Builder(ParticleType.Group, 0, 0)
+                                        {
+                                            new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
+                                            {
+                                                new ElementParticle(OfficeOpenXml.Math.Paragraph.ElementType, 1, 1),
+                                                new ElementParticle(OfficeOpenXml.Math.OfficeMath.ElementType, 1, 1),
+                                                new CompositeParticle.Builder(ParticleType.Group, 1, 1)
+                                                {
+                                                    new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
+                                                    {
+                                                        new ElementParticle(OfficeOpenXml.Math.Accent.ElementType, 1, 1),
+                                                        new ElementParticle(OfficeOpenXml.Math.Bar.ElementType, 1, 1),
+                                                        new ElementParticle(OfficeOpenXml.Math.Box.ElementType, 1, 1),
+                                                        new ElementParticle(OfficeOpenXml.Math.BorderBox.ElementType, 1, 1),
+                                                        new ElementParticle(OfficeOpenXml.Math.Delimiter.ElementType, 1, 1),
+                                                        new ElementParticle(OfficeOpenXml.Math.EquationArray.ElementType, 1, 1),
+                                                        new ElementParticle(OfficeOpenXml.Math.Fraction.ElementType, 1, 1),
+                                                        new ElementParticle(OfficeOpenXml.Math.MathFunction.ElementType, 1, 1),
+                                                        new ElementParticle(OfficeOpenXml.Math.GroupChar.ElementType, 1, 1),
+                                                        new ElementParticle(OfficeOpenXml.Math.LimitLower.ElementType, 1, 1),
+                                                        new ElementParticle(OfficeOpenXml.Math.LimitUpper.ElementType, 1, 1),
+                                                        new ElementParticle(OfficeOpenXml.Math.Matrix.ElementType, 1, 1),
+                                                        new ElementParticle(OfficeOpenXml.Math.Nary.ElementType, 1, 1),
+                                                        new ElementParticle(OfficeOpenXml.Math.Phantom.ElementType, 1, 1),
+                                                        new ElementParticle(OfficeOpenXml.Math.Radical.ElementType, 1, 1),
+                                                        new ElementParticle(OfficeOpenXml.Math.PreSubSuper.ElementType, 1, 1),
+                                                        new ElementParticle(OfficeOpenXml.Math.Subscript.ElementType, 1, 1),
+                                                        new ElementParticle(OfficeOpenXml.Math.SubSuperscript.ElementType, 1, 1),
+                                                        new ElementParticle(OfficeOpenXml.Math.Superscript.ElementType, 1, 1),
+                                                        new CompositeParticle.Builder(ParticleType.Group, 1, 1)
+                                                        {
+                                                            new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
+                                                            {
+                                                                new ElementParticle(OfficeOpenXml.Math.Run.ElementType, 1, 1)
+                                                            }
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        new CompositeParticle.Builder(ParticleType.Group, 1, 1)
+                        {
+                            new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
+                            {
+                                new ElementParticle(OfficeOpenXml.Wordprocessing.Run.ElementType, 1, 1)
+                            }
+                        },
+                        new ElementParticle(OfficeOpenXml.Wordprocessing.BidirectionalOverride.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+                        new ElementParticle(OfficeOpenXml.Wordprocessing.BidirectionalEmbedding.ElementType, 0, 1, version: FileFormatVersions.Office2010)
+                    }
+                }
+            }
         };
-        string IEnumValue.Value => InternalValue;
-        private string InternalValue => _value ?? "none";
-        FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2010;
-        /// <summary>
-        /// none.
-        /// <para>When the item is serialized out as xml, its value is "none".</para>
-        /// </summary>
-        public static RectangleAlignmentValues None => new("none");
-        /// <summary>
-        /// tl.
-        /// <para>When the item is serialized out as xml, its value is "tl".</para>
-        /// </summary>
-        public static RectangleAlignmentValues TopLeft => new("tl");
-        /// <summary>
-        /// t.
-        /// <para>When the item is serialized out as xml, its value is "t".</para>
-        /// </summary>
-        public static RectangleAlignmentValues Top => new("t");
-        /// <summary>
-        /// tr.
-        /// <para>When the item is serialized out as xml, its value is "tr".</para>
-        /// </summary>
-        public static RectangleAlignmentValues TopRight => new("tr");
-        /// <summary>
-        /// l.
-        /// <para>When the item is serialized out as xml, its value is "l".</para>
-        /// </summary>
-        public static RectangleAlignmentValues Left => new("l");
-        /// <summary>
-        /// ctr.
-        /// <para>When the item is serialized out as xml, its value is "ctr".</para>
-        /// </summary>
-        public static RectangleAlignmentValues Center => new("ctr");
-        /// <summary>
-        /// r.
-        /// <para>When the item is serialized out as xml, its value is "r".</para>
-        /// </summary>
-        public static RectangleAlignmentValues Right => new("r");
-        /// <summary>
-        /// bl.
-        /// <para>When the item is serialized out as xml, its value is "bl".</para>
-        /// </summary>
-        public static RectangleAlignmentValues BottomLeft => new("bl");
-        /// <summary>
-        /// b.
-        /// <para>When the item is serialized out as xml, its value is "b".</para>
-        /// </summary>
-        public static RectangleAlignmentValues Bottom => new("b");
-        /// <summary>
-        /// br.
-        /// <para>When the item is serialized out as xml, its value is "br".</para>
-        /// </summary>
-        public static RectangleAlignmentValues BottomRight => new("br");
-    
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<RunConflictDeletion>(deep);
+}
+
+/// <summary>
+/// <para>Defines the RunTrackChangeType Class.</para>
+/// <para>This class is available in Office 2007 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is :.</para>
+/// </summary>
+/// <remarks>
+/// <para>The following table lists the possible child types:</para>
+/// <list type="bullet">
+///   <item><see cref="OfficeOpenXml.Math.Accent" /> <c>&lt;m:acc></c></item>
+///   <item><see cref="OfficeOpenXml.Math.Bar" /> <c>&lt;m:bar></c></item>
+///   <item><see cref="OfficeOpenXml.Math.BorderBox" /> <c>&lt;m:borderBox></c></item>
+///   <item><see cref="OfficeOpenXml.Math.Box" /> <c>&lt;m:box></c></item>
+///   <item><see cref="OfficeOpenXml.Math.Delimiter" /> <c>&lt;m:d></c></item>
+///   <item><see cref="OfficeOpenXml.Math.EquationArray" /> <c>&lt;m:eqArr></c></item>
+///   <item><see cref="OfficeOpenXml.Math.Fraction" /> <c>&lt;m:f></c></item>
+///   <item><see cref="OfficeOpenXml.Math.MathFunction" /> <c>&lt;m:func></c></item>
+///   <item><see cref="OfficeOpenXml.Math.GroupChar" /> <c>&lt;m:groupChr></c></item>
+///   <item><see cref="OfficeOpenXml.Math.LimitLower" /> <c>&lt;m:limLow></c></item>
+///   <item><see cref="OfficeOpenXml.Math.LimitUpper" /> <c>&lt;m:limUpp></c></item>
+///   <item><see cref="OfficeOpenXml.Math.Matrix" /> <c>&lt;m:m></c></item>
+///   <item><see cref="OfficeOpenXml.Math.Nary" /> <c>&lt;m:nary></c></item>
+///   <item><see cref="OfficeOpenXml.Math.OfficeMath" /> <c>&lt;m:oMath></c></item>
+///   <item><see cref="OfficeOpenXml.Math.Paragraph" /> <c>&lt;m:oMathPara></c></item>
+///   <item><see cref="OfficeOpenXml.Math.Phantom" /> <c>&lt;m:phant></c></item>
+///   <item><see cref="OfficeOpenXml.Math.Run" /> <c>&lt;m:r></c></item>
+///   <item><see cref="OfficeOpenXml.Math.Radical" /> <c>&lt;m:rad></c></item>
+///   <item><see cref="OfficeOpenXml.Math.PreSubSuper" /> <c>&lt;m:sPre></c></item>
+///   <item><see cref="OfficeOpenXml.Math.Subscript" /> <c>&lt;m:sSub></c></item>
+///   <item><see cref="OfficeOpenXml.Math.SubSuperscript" /> <c>&lt;m:sSubSup></c></item>
+///   <item><see cref="OfficeOpenXml.Math.Superscript" /> <c>&lt;m:sSup></c></item>
+///   <item><see cref="OfficeOpenXml.Wordprocessing.BidirectionalOverride" /> <c>&lt;w:bdo></c></item>
+///   <item><see cref="OfficeOpenXml.Wordprocessing.BookmarkStart" /> <c>&lt;w:bookmarkStart></c></item>
+///   <item><see cref="OfficeOpenXml.Wordprocessing.ContentPart" /> <c>&lt;w:contentPart></c></item>
+///   <item><see cref="OfficeOpenXml.Wordprocessing.BidirectionalEmbedding" /> <c>&lt;w:dir></c></item>
+///   <item><see cref="OfficeOpenXml.Wordprocessing.CustomXmlInsRangeEnd" /> <c>&lt;w:customXmlInsRangeEnd></c></item>
+///   <item><see cref="OfficeOpenXml.Wordprocessing.CustomXmlDelRangeEnd" /> <c>&lt;w:customXmlDelRangeEnd></c></item>
+///   <item><see cref="OfficeOpenXml.Wordprocessing.CustomXmlMoveFromRangeEnd" /> <c>&lt;w:customXmlMoveFromRangeEnd></c></item>
+///   <item><see cref="OfficeOpenXml.Wordprocessing.CustomXmlMoveToRangeEnd" /> <c>&lt;w:customXmlMoveToRangeEnd></c></item>
+///   <item><see cref="OfficeOpenXml.Office2010.Word.CustomXmlConflictInsertionRangeEnd" /> <c>&lt;w14:customXmlConflictInsRangeEnd></c></item>
+///   <item><see cref="OfficeOpenXml.Office2010.Word.CustomXmlConflictDeletionRangeEnd" /> <c>&lt;w14:customXmlConflictDelRangeEnd></c></item>
+///   <item><see cref="OfficeOpenXml.Wordprocessing.BookmarkEnd" /> <c>&lt;w:bookmarkEnd></c></item>
+///   <item><see cref="OfficeOpenXml.Wordprocessing.CommentRangeStart" /> <c>&lt;w:commentRangeStart></c></item>
+///   <item><see cref="OfficeOpenXml.Wordprocessing.CommentRangeEnd" /> <c>&lt;w:commentRangeEnd></c></item>
+///   <item><see cref="OfficeOpenXml.Wordprocessing.MoveFromRangeEnd" /> <c>&lt;w:moveFromRangeEnd></c></item>
+///   <item><see cref="OfficeOpenXml.Wordprocessing.MoveToRangeEnd" /> <c>&lt;w:moveToRangeEnd></c></item>
+///   <item><see cref="OfficeOpenXml.Wordprocessing.MoveFromRangeStart" /> <c>&lt;w:moveFromRangeStart></c></item>
+///   <item><see cref="OfficeOpenXml.Wordprocessing.MoveToRangeStart" /> <c>&lt;w:moveToRangeStart></c></item>
+///   <item><see cref="OfficeOpenXml.Wordprocessing.PermEnd" /> <c>&lt;w:permEnd></c></item>
+///   <item><see cref="OfficeOpenXml.Wordprocessing.PermStart" /> <c>&lt;w:permStart></c></item>
+///   <item><see cref="OfficeOpenXml.Wordprocessing.ProofError" /> <c>&lt;w:proofErr></c></item>
+///   <item><see cref="OfficeOpenXml.Wordprocessing.Run" /> <c>&lt;w:r></c></item>
+///   <item><see cref="OfficeOpenXml.Wordprocessing.InsertedRun" /> <c>&lt;w:ins></c></item>
+///   <item><see cref="OfficeOpenXml.Wordprocessing.DeletedRun" /> <c>&lt;w:del></c></item>
+///   <item><see cref="OfficeOpenXml.Wordprocessing.MoveFromRun" /> <c>&lt;w:moveFrom></c></item>
+///   <item><see cref="OfficeOpenXml.Wordprocessing.MoveToRun" /> <c>&lt;w:moveTo></c></item>
+///   <item><see cref="OfficeOpenXml.Office2010.Word.RunConflictInsertion" /> <c>&lt;w14:conflictIns></c></item>
+///   <item><see cref="OfficeOpenXml.Office2010.Word.RunConflictDeletion" /> <c>&lt;w14:conflictDel></c></item>
+///   <item><see cref="OfficeOpenXml.Wordprocessing.SdtRun" /> <c>&lt;w:sdt></c></item>
+///   <item><see cref="OfficeOpenXml.Wordprocessing.CustomXmlInsRangeStart" /> <c>&lt;w:customXmlInsRangeStart></c></item>
+///   <item><see cref="OfficeOpenXml.Wordprocessing.CustomXmlDelRangeStart" /> <c>&lt;w:customXmlDelRangeStart></c></item>
+///   <item><see cref="OfficeOpenXml.Wordprocessing.CustomXmlMoveFromRangeStart" /> <c>&lt;w:customXmlMoveFromRangeStart></c></item>
+///   <item><see cref="OfficeOpenXml.Wordprocessing.CustomXmlMoveToRangeStart" /> <c>&lt;w:customXmlMoveToRangeStart></c></item>
+///   <item><see cref="OfficeOpenXml.Office2010.Word.CustomXmlConflictInsertionRangeStart" /> <c>&lt;w14:customXmlConflictInsRangeStart></c></item>
+///   <item><see cref="OfficeOpenXml.Office2010.Word.CustomXmlConflictDeletionRangeStart" /> <c>&lt;w14:customXmlConflictDelRangeStart></c></item>
+/// </list>
+/// </remarks>
+public abstract partial class RunTrackChangeType : OpenXmlCompositeElement
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new(string.Empty, string.Empty);
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/wordprocessingml/2006/main", "CT_RunTrackChange");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+
+    /// <summary>
+    /// Initializes a new instance of the RunTrackChangeType class.
+    /// </summary>
+    protected RunTrackChangeType()
+    {
     }
 
     /// <summary>
-    /// Defines the PathShadeTypeValues enumeration.
+    /// Initializes a new instance of the RunTrackChangeType class with the specified child elements.
     /// </summary>
-    public readonly record struct PathShadeTypeValues : IEnumValue, IEnumValueFactory<PathShadeTypeValues>
+    /// <param name="childElements">Specifies the child elements.</param>
+    protected RunTrackChangeType(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
-        private readonly string? _value;
-        /// <summary>
-        /// Creates a new PathShadeTypeValues enum instance
-        /// </summary>
-        public PathShadeTypeValues(string value) => _value = value;
-        PathShadeTypeValues IEnumValueFactory<PathShadeTypeValues>.Create(string name) => new(name);
-        bool IEnumValue.IsValid => InternalValue switch
-        {
-            "shape" => true,
-            "circle" => true,
-            "rect" => true,
-            _ => false
-        };
-        string IEnumValue.Value => InternalValue;
-        private string InternalValue => _value ?? "shape";
-        FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2010;
-        /// <summary>
-        /// shape.
-        /// <para>When the item is serialized out as xml, its value is "shape".</para>
-        /// </summary>
-        public static PathShadeTypeValues Shape => new("shape");
-        /// <summary>
-        /// circle.
-        /// <para>When the item is serialized out as xml, its value is "circle".</para>
-        /// </summary>
-        public static PathShadeTypeValues Circle => new("circle");
-        /// <summary>
-        /// rect.
-        /// <para>When the item is serialized out as xml, its value is "rect".</para>
-        /// </summary>
-        public static PathShadeTypeValues Rect => new("rect");
-    
     }
 
     /// <summary>
-    /// Defines the LineCapValues enumeration.
+    /// Initializes a new instance of the RunTrackChangeType class with the specified child elements.
     /// </summary>
-    public readonly record struct LineCapValues : IEnumValue, IEnumValueFactory<LineCapValues>
+    /// <param name="childElements">Specifies the child elements.</param>
+    protected RunTrackChangeType(params OpenXmlElement[] childElements) : base(childElements)
     {
-        private readonly string? _value;
-        /// <summary>
-        /// Creates a new LineCapValues enum instance
-        /// </summary>
-        public LineCapValues(string value) => _value = value;
-        LineCapValues IEnumValueFactory<LineCapValues>.Create(string name) => new(name);
-        bool IEnumValue.IsValid => InternalValue switch
-        {
-            "rnd" => true,
-            "sq" => true,
-            "flat" => true,
-            _ => false
-        };
-        string IEnumValue.Value => InternalValue;
-        private string InternalValue => _value ?? "rnd";
-        FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2010;
-        /// <summary>
-        /// rnd.
-        /// <para>When the item is serialized out as xml, its value is "rnd".</para>
-        /// </summary>
-        public static LineCapValues Round => new("rnd");
-        /// <summary>
-        /// sq.
-        /// <para>When the item is serialized out as xml, its value is "sq".</para>
-        /// </summary>
-        public static LineCapValues Square => new("sq");
-        /// <summary>
-        /// flat.
-        /// <para>When the item is serialized out as xml, its value is "flat".</para>
-        /// </summary>
-        public static LineCapValues Flat => new("flat");
-    
     }
 
     /// <summary>
-    /// Defines the PresetLineDashValues enumeration.
+    /// Initializes a new instance of the RunTrackChangeType class from outer XML.
     /// </summary>
-    public readonly record struct PresetLineDashValues : IEnumValue, IEnumValueFactory<PresetLineDashValues>
+    /// <param name="outerXml">Specifies the outer XML of the element.</param>
+    protected RunTrackChangeType(string outerXml) : base(outerXml)
     {
-        private readonly string? _value;
-        /// <summary>
-        /// Creates a new PresetLineDashValues enum instance
-        /// </summary>
-        public PresetLineDashValues(string value) => _value = value;
-        PresetLineDashValues IEnumValueFactory<PresetLineDashValues>.Create(string name) => new(name);
-        bool IEnumValue.IsValid => InternalValue switch
-        {
-            "solid" => true,
-            "dot" => true,
-            "sysDot" => true,
-            "dash" => true,
-            "sysDash" => true,
-            "lgDash" => true,
-            "dashDot" => true,
-            "sysDashDot" => true,
-            "lgDashDot" => true,
-            "lgDashDotDot" => true,
-            "sysDashDotDot" => true,
-            _ => false
-        };
-        string IEnumValue.Value => InternalValue;
-        private string InternalValue => _value ?? "solid";
-        FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2010;
-        /// <summary>
-        /// solid.
-        /// <para>When the item is serialized out as xml, its value is "solid".</para>
-        /// </summary>
-        public static PresetLineDashValues Solid => new("solid");
-        /// <summary>
-        /// dot.
-        /// <para>When the item is serialized out as xml, its value is "dot".</para>
-        /// </summary>
-        public static PresetLineDashValues Dot => new("dot");
-        /// <summary>
-        /// sysDot.
-        /// <para>When the item is serialized out as xml, its value is "sysDot".</para>
-        /// </summary>
-        public static PresetLineDashValues SysDot => new("sysDot");
-        /// <summary>
-        /// dash.
-        /// <para>When the item is serialized out as xml, its value is "dash".</para>
-        /// </summary>
-        public static PresetLineDashValues Dash => new("dash");
-        /// <summary>
-        /// sysDash.
-        /// <para>When the item is serialized out as xml, its value is "sysDash".</para>
-        /// </summary>
-        public static PresetLineDashValues SysDash => new("sysDash");
-        /// <summary>
-        /// lgDash.
-        /// <para>When the item is serialized out as xml, its value is "lgDash".</para>
-        /// </summary>
-        public static PresetLineDashValues LongDash => new("lgDash");
-        /// <summary>
-        /// dashDot.
-        /// <para>When the item is serialized out as xml, its value is "dashDot".</para>
-        /// </summary>
-        public static PresetLineDashValues DashDot => new("dashDot");
-        /// <summary>
-        /// sysDashDot.
-        /// <para>When the item is serialized out as xml, its value is "sysDashDot".</para>
-        /// </summary>
-        public static PresetLineDashValues SystemDashDot => new("sysDashDot");
-        /// <summary>
-        /// lgDashDot.
-        /// <para>When the item is serialized out as xml, its value is "lgDashDot".</para>
-        /// </summary>
-        public static PresetLineDashValues LongDashDot => new("lgDashDot");
-        /// <summary>
-        /// lgDashDotDot.
-        /// <para>When the item is serialized out as xml, its value is "lgDashDotDot".</para>
-        /// </summary>
-        public static PresetLineDashValues LongDashDotDot => new("lgDashDotDot");
-        /// <summary>
-        /// sysDashDotDot.
-        /// <para>When the item is serialized out as xml, its value is "sysDashDotDot".</para>
-        /// </summary>
-        public static PresetLineDashValues SystemDashDotDot => new("sysDashDotDot");
-    
     }
 
     /// <summary>
-    /// Defines the PenAlignmentValues enumeration.
+    /// <para>author</para>
+    /// <para>Represents the following attribute in the schema: w:author</para>
     /// </summary>
-    public readonly record struct PenAlignmentValues : IEnumValue, IEnumValueFactory<PenAlignmentValues>
+    /// <remarks>
+    /// xmlns:w=http://schemas.openxmlformats.org/wordprocessingml/2006/main
+    /// </remarks>
+    public StringValue? Author
     {
-        private readonly string? _value;
-        /// <summary>
-        /// Creates a new PenAlignmentValues enum instance
-        /// </summary>
-        public PenAlignmentValues(string value) => _value = value;
-        PenAlignmentValues IEnumValueFactory<PenAlignmentValues>.Create(string name) => new(name);
-        bool IEnumValue.IsValid => InternalValue switch
-        {
-            "ctr" => true,
-            "in" => true,
-            _ => false
-        };
-        string IEnumValue.Value => InternalValue;
-        private string InternalValue => _value ?? "ctr";
-        FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2010;
-        /// <summary>
-        /// ctr.
-        /// <para>When the item is serialized out as xml, its value is "ctr".</para>
-        /// </summary>
-        public static PenAlignmentValues Center => new("ctr");
-        /// <summary>
-        /// in.
-        /// <para>When the item is serialized out as xml, its value is "in".</para>
-        /// </summary>
-        public static PenAlignmentValues Inset => new("in");
-    
+        get => GetAttribute<StringValue>();
+        set => SetAttribute(value);
     }
 
     /// <summary>
-    /// Defines the CompoundLineValues enumeration.
+    /// <para>date</para>
+    /// <para>Represents the following attribute in the schema: w:date</para>
     /// </summary>
-    public readonly record struct CompoundLineValues : IEnumValue, IEnumValueFactory<CompoundLineValues>
+    /// <remarks>
+    /// xmlns:w=http://schemas.openxmlformats.org/wordprocessingml/2006/main
+    /// </remarks>
+    public DateTimeValue? Date
     {
-        private readonly string? _value;
-        /// <summary>
-        /// Creates a new CompoundLineValues enum instance
-        /// </summary>
-        public CompoundLineValues(string value) => _value = value;
-        CompoundLineValues IEnumValueFactory<CompoundLineValues>.Create(string name) => new(name);
-        bool IEnumValue.IsValid => InternalValue switch
-        {
-            "sng" => true,
-            "dbl" => true,
-            "thickThin" => true,
-            "thinThick" => true,
-            "tri" => true,
-            _ => false
-        };
-        string IEnumValue.Value => InternalValue;
-        private string InternalValue => _value ?? "sng";
-        FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2010;
-        /// <summary>
-        /// sng.
-        /// <para>When the item is serialized out as xml, its value is "sng".</para>
-        /// </summary>
-        public static CompoundLineValues Simple => new("sng");
-        /// <summary>
-        /// dbl.
-        /// <para>When the item is serialized out as xml, its value is "dbl".</para>
-        /// </summary>
-        public static CompoundLineValues Double => new("dbl");
-        /// <summary>
-        /// thickThin.
-        /// <para>When the item is serialized out as xml, its value is "thickThin".</para>
-        /// </summary>
-        public static CompoundLineValues ThickThin => new("thickThin");
-        /// <summary>
-        /// thinThick.
-        /// <para>When the item is serialized out as xml, its value is "thinThick".</para>
-        /// </summary>
-        public static CompoundLineValues ThinThick => new("thinThick");
-        /// <summary>
-        /// tri.
-        /// <para>When the item is serialized out as xml, its value is "tri".</para>
-        /// </summary>
-        public static CompoundLineValues Triple => new("tri");
-    
+        get => GetAttribute<DateTimeValue>();
+        set => SetAttribute(value);
     }
 
     /// <summary>
-    /// Defines the PresetCameraTypeValues enumeration.
+    /// <para>dateUtc, this property is only available in Microsoft365 and later.</para>
+    /// <para>Represents the following attribute in the schema: w16du:dateUtc</para>
     /// </summary>
-    public readonly record struct PresetCameraTypeValues : IEnumValue, IEnumValueFactory<PresetCameraTypeValues>
+    /// <remarks>
+    /// xmlns:w16du=http://schemas.microsoft.com/office/word/2023/wordml/word16du
+    /// </remarks>
+    public DateTimeValue? DateUtc
     {
-        private readonly string? _value;
-        /// <summary>
-        /// Creates a new PresetCameraTypeValues enum instance
-        /// </summary>
-        public PresetCameraTypeValues(string value) => _value = value;
-        PresetCameraTypeValues IEnumValueFactory<PresetCameraTypeValues>.Create(string name) => new(name);
-        bool IEnumValue.IsValid => InternalValue switch
-        {
-            "legacyObliqueTopLeft" => true,
-            "legacyObliqueTop" => true,
-            "legacyObliqueTopRight" => true,
-            "legacyObliqueLeft" => true,
-            "legacyObliqueFront" => true,
-            "legacyObliqueRight" => true,
-            "legacyObliqueBottomLeft" => true,
-            "legacyObliqueBottom" => true,
-            "legacyObliqueBottomRight" => true,
-            "legacyPerspectiveTopLeft" => true,
-            "legacyPerspectiveTop" => true,
-            "legacyPerspectiveTopRight" => true,
-            "legacyPerspectiveLeft" => true,
-            "legacyPerspectiveFront" => true,
-            "legacyPerspectiveRight" => true,
-            "legacyPerspectiveBottomLeft" => true,
-            "legacyPerspectiveBottom" => true,
-            "legacyPerspectiveBottomRight" => true,
-            "orthographicFront" => true,
-            "isometricTopUp" => true,
-            "isometricTopDown" => true,
-            "isometricBottomUp" => true,
-            "isometricBottomDown" => true,
-            "isometricLeftUp" => true,
-            "isometricLeftDown" => true,
-            "isometricRightUp" => true,
-            "isometricRightDown" => true,
-            "isometricOffAxis1Left" => true,
-            "isometricOffAxis1Right" => true,
-            "isometricOffAxis1Top" => true,
-            "isometricOffAxis2Left" => true,
-            "isometricOffAxis2Right" => true,
-            "isometricOffAxis2Top" => true,
-            "isometricOffAxis3Left" => true,
-            "isometricOffAxis3Right" => true,
-            "isometricOffAxis3Bottom" => true,
-            "isometricOffAxis4Left" => true,
-            "isometricOffAxis4Right" => true,
-            "isometricOffAxis4Bottom" => true,
-            "obliqueTopLeft" => true,
-            "obliqueTop" => true,
-            "obliqueTopRight" => true,
-            "obliqueLeft" => true,
-            "obliqueRight" => true,
-            "obliqueBottomLeft" => true,
-            "obliqueBottom" => true,
-            "obliqueBottomRight" => true,
-            "perspectiveFront" => true,
-            "perspectiveLeft" => true,
-            "perspectiveRight" => true,
-            "perspectiveAbove" => true,
-            "perspectiveBelow" => true,
-            "perspectiveAboveLeftFacing" => true,
-            "perspectiveAboveRightFacing" => true,
-            "perspectiveContrastingLeftFacing" => true,
-            "perspectiveContrastingRightFacing" => true,
-            "perspectiveHeroicLeftFacing" => true,
-            "perspectiveHeroicRightFacing" => true,
-            "perspectiveHeroicExtremeLeftFacing" => true,
-            "perspectiveHeroicExtremeRightFacing" => true,
-            "perspectiveRelaxed" => true,
-            "perspectiveRelaxedModerately" => true,
-            _ => false
-        };
-        string IEnumValue.Value => InternalValue;
-        private string InternalValue => _value ?? "legacyObliqueTopLeft";
-        FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2010;
-        /// <summary>
-        /// legacyObliqueTopLeft.
-        /// <para>When the item is serialized out as xml, its value is "legacyObliqueTopLeft".</para>
-        /// </summary>
-        public static PresetCameraTypeValues LegacyObliqueTopLeft => new("legacyObliqueTopLeft");
-        /// <summary>
-        /// legacyObliqueTop.
-        /// <para>When the item is serialized out as xml, its value is "legacyObliqueTop".</para>
-        /// </summary>
-        public static PresetCameraTypeValues LegacyObliqueTop => new("legacyObliqueTop");
-        /// <summary>
-        /// legacyObliqueTopRight.
-        /// <para>When the item is serialized out as xml, its value is "legacyObliqueTopRight".</para>
-        /// </summary>
-        public static PresetCameraTypeValues LegacyObliqueTopRight => new("legacyObliqueTopRight");
-        /// <summary>
-        /// legacyObliqueLeft.
-        /// <para>When the item is serialized out as xml, its value is "legacyObliqueLeft".</para>
-        /// </summary>
-        public static PresetCameraTypeValues LegacyObliqueLeft => new("legacyObliqueLeft");
-        /// <summary>
-        /// legacyObliqueFront.
-        /// <para>When the item is serialized out as xml, its value is "legacyObliqueFront".</para>
-        /// </summary>
-        public static PresetCameraTypeValues LegacyObliqueFront => new("legacyObliqueFront");
-        /// <summary>
-        /// legacyObliqueRight.
-        /// <para>When the item is serialized out as xml, its value is "legacyObliqueRight".</para>
-        /// </summary>
-        public static PresetCameraTypeValues LegacyObliqueRight => new("legacyObliqueRight");
-        /// <summary>
-        /// legacyObliqueBottomLeft.
-        /// <para>When the item is serialized out as xml, its value is "legacyObliqueBottomLeft".</para>
-        /// </summary>
-        public static PresetCameraTypeValues LegacyObliqueBottomLeft => new("legacyObliqueBottomLeft");
-        /// <summary>
-        /// legacyObliqueBottom.
-        /// <para>When the item is serialized out as xml, its value is "legacyObliqueBottom".</para>
-        /// </summary>
-        public static PresetCameraTypeValues LegacyObliqueBottom => new("legacyObliqueBottom");
-        /// <summary>
-        /// legacyObliqueBottomRight.
-        /// <para>When the item is serialized out as xml, its value is "legacyObliqueBottomRight".</para>
-        /// </summary>
-        public static PresetCameraTypeValues LegacyObliqueBottomRight => new("legacyObliqueBottomRight");
-        /// <summary>
-        /// legacyPerspectiveTopLeft.
-        /// <para>When the item is serialized out as xml, its value is "legacyPerspectiveTopLeft".</para>
-        /// </summary>
-        public static PresetCameraTypeValues LegacyPerspectiveTopLeft => new("legacyPerspectiveTopLeft");
-        /// <summary>
-        /// legacyPerspectiveTop.
-        /// <para>When the item is serialized out as xml, its value is "legacyPerspectiveTop".</para>
-        /// </summary>
-        public static PresetCameraTypeValues LegacyPerspectiveTop => new("legacyPerspectiveTop");
-        /// <summary>
-        /// legacyPerspectiveTopRight.
-        /// <para>When the item is serialized out as xml, its value is "legacyPerspectiveTopRight".</para>
-        /// </summary>
-        public static PresetCameraTypeValues LegacyPerspectiveTopRight => new("legacyPerspectiveTopRight");
-        /// <summary>
-        /// legacyPerspectiveLeft.
-        /// <para>When the item is serialized out as xml, its value is "legacyPerspectiveLeft".</para>
-        /// </summary>
-        public static PresetCameraTypeValues LegacyPerspectiveLeft => new("legacyPerspectiveLeft");
-        /// <summary>
-        /// legacyPerspectiveFront.
-        /// <para>When the item is serialized out as xml, its value is "legacyPerspectiveFront".</para>
-        /// </summary>
-        public static PresetCameraTypeValues LegacyPerspectiveFront => new("legacyPerspectiveFront");
-        /// <summary>
-        /// legacyPerspectiveRight.
-        /// <para>When the item is serialized out as xml, its value is "legacyPerspectiveRight".</para>
-        /// </summary>
-        public static PresetCameraTypeValues LegacyPerspectiveRight => new("legacyPerspectiveRight");
-        /// <summary>
-        /// legacyPerspectiveBottomLeft.
-        /// <para>When the item is serialized out as xml, its value is "legacyPerspectiveBottomLeft".</para>
-        /// </summary>
-        public static PresetCameraTypeValues LegacyPerspectiveBottomLeft => new("legacyPerspectiveBottomLeft");
-        /// <summary>
-        /// legacyPerspectiveBottom.
-        /// <para>When the item is serialized out as xml, its value is "legacyPerspectiveBottom".</para>
-        /// </summary>
-        public static PresetCameraTypeValues LegacyPerspectiveBottom => new("legacyPerspectiveBottom");
-        /// <summary>
-        /// legacyPerspectiveBottomRight.
-        /// <para>When the item is serialized out as xml, its value is "legacyPerspectiveBottomRight".</para>
-        /// </summary>
-        public static PresetCameraTypeValues LegacyPerspectiveBottomRight => new("legacyPerspectiveBottomRight");
-        /// <summary>
-        /// orthographicFront.
-        /// <para>When the item is serialized out as xml, its value is "orthographicFront".</para>
-        /// </summary>
-        public static PresetCameraTypeValues OrthographicFront => new("orthographicFront");
-        /// <summary>
-        /// isometricTopUp.
-        /// <para>When the item is serialized out as xml, its value is "isometricTopUp".</para>
-        /// </summary>
-        public static PresetCameraTypeValues IsometricTopUp => new("isometricTopUp");
-        /// <summary>
-        /// isometricTopDown.
-        /// <para>When the item is serialized out as xml, its value is "isometricTopDown".</para>
-        /// </summary>
-        public static PresetCameraTypeValues IsometricTopDown => new("isometricTopDown");
-        /// <summary>
-        /// isometricBottomUp.
-        /// <para>When the item is serialized out as xml, its value is "isometricBottomUp".</para>
-        /// </summary>
-        public static PresetCameraTypeValues IsometricBottomUp => new("isometricBottomUp");
-        /// <summary>
-        /// isometricBottomDown.
-        /// <para>When the item is serialized out as xml, its value is "isometricBottomDown".</para>
-        /// </summary>
-        public static PresetCameraTypeValues IsometricBottomDown => new("isometricBottomDown");
-        /// <summary>
-        /// isometricLeftUp.
-        /// <para>When the item is serialized out as xml, its value is "isometricLeftUp".</para>
-        /// </summary>
-        public static PresetCameraTypeValues IsometricLeftUp => new("isometricLeftUp");
-        /// <summary>
-        /// isometricLeftDown.
-        /// <para>When the item is serialized out as xml, its value is "isometricLeftDown".</para>
-        /// </summary>
-        public static PresetCameraTypeValues IsometricLeftDown => new("isometricLeftDown");
-        /// <summary>
-        /// isometricRightUp.
-        /// <para>When the item is serialized out as xml, its value is "isometricRightUp".</para>
-        /// </summary>
-        public static PresetCameraTypeValues IsometricRightUp => new("isometricRightUp");
-        /// <summary>
-        /// isometricRightDown.
-        /// <para>When the item is serialized out as xml, its value is "isometricRightDown".</para>
-        /// </summary>
-        public static PresetCameraTypeValues IsometricRightDown => new("isometricRightDown");
-        /// <summary>
-        /// isometricOffAxis1Left.
-        /// <para>When the item is serialized out as xml, its value is "isometricOffAxis1Left".</para>
-        /// </summary>
-        public static PresetCameraTypeValues IsometricOffAxis1Left => new("isometricOffAxis1Left");
-        /// <summary>
-        /// isometricOffAxis1Right.
-        /// <para>When the item is serialized out as xml, its value is "isometricOffAxis1Right".</para>
-        /// </summary>
-        public static PresetCameraTypeValues IsometricOffAxis1Right => new("isometricOffAxis1Right");
-        /// <summary>
-        /// isometricOffAxis1Top.
-        /// <para>When the item is serialized out as xml, its value is "isometricOffAxis1Top".</para>
-        /// </summary>
-        public static PresetCameraTypeValues IsometricOffAxis1Top => new("isometricOffAxis1Top");
-        /// <summary>
-        /// isometricOffAxis2Left.
-        /// <para>When the item is serialized out as xml, its value is "isometricOffAxis2Left".</para>
-        /// </summary>
-        public static PresetCameraTypeValues IsometricOffAxis2Left => new("isometricOffAxis2Left");
-        /// <summary>
-        /// isometricOffAxis2Right.
-        /// <para>When the item is serialized out as xml, its value is "isometricOffAxis2Right".</para>
-        /// </summary>
-        public static PresetCameraTypeValues IsometricOffAxis2Right => new("isometricOffAxis2Right");
-        /// <summary>
-        /// isometricOffAxis2Top.
-        /// <para>When the item is serialized out as xml, its value is "isometricOffAxis2Top".</para>
-        /// </summary>
-        public static PresetCameraTypeValues IsometricOffAxis2Top => new("isometricOffAxis2Top");
-        /// <summary>
-        /// isometricOffAxis3Left.
-        /// <para>When the item is serialized out as xml, its value is "isometricOffAxis3Left".</para>
-        /// </summary>
-        public static PresetCameraTypeValues IsometricOffAxis3Left => new("isometricOffAxis3Left");
-        /// <summary>
-        /// isometricOffAxis3Right.
-        /// <para>When the item is serialized out as xml, its value is "isometricOffAxis3Right".</para>
-        /// </summary>
-        public static PresetCameraTypeValues IsometricOffAxis3Right => new("isometricOffAxis3Right");
-        /// <summary>
-        /// isometricOffAxis3Bottom.
-        /// <para>When the item is serialized out as xml, its value is "isometricOffAxis3Bottom".</para>
-        /// </summary>
-        public static PresetCameraTypeValues IsometricOffAxis3Bottom => new("isometricOffAxis3Bottom");
-        /// <summary>
-        /// isometricOffAxis4Left.
-        /// <para>When the item is serialized out as xml, its value is "isometricOffAxis4Left".</para>
-        /// </summary>
-        public static PresetCameraTypeValues IsometricOffAxis4Left => new("isometricOffAxis4Left");
-        /// <summary>
-        /// isometricOffAxis4Right.
-        /// <para>When the item is serialized out as xml, its value is "isometricOffAxis4Right".</para>
-        /// </summary>
-        public static PresetCameraTypeValues IsometricOffAxis4Right => new("isometricOffAxis4Right");
-        /// <summary>
-        /// isometricOffAxis4Bottom.
-        /// <para>When the item is serialized out as xml, its value is "isometricOffAxis4Bottom".</para>
-        /// </summary>
-        public static PresetCameraTypeValues IsometricOffAxis4Bottom => new("isometricOffAxis4Bottom");
-        /// <summary>
-        /// obliqueTopLeft.
-        /// <para>When the item is serialized out as xml, its value is "obliqueTopLeft".</para>
-        /// </summary>
-        public static PresetCameraTypeValues ObliqueTopLeft => new("obliqueTopLeft");
-        /// <summary>
-        /// obliqueTop.
-        /// <para>When the item is serialized out as xml, its value is "obliqueTop".</para>
-        /// </summary>
-        public static PresetCameraTypeValues ObliqueTop => new("obliqueTop");
-        /// <summary>
-        /// obliqueTopRight.
-        /// <para>When the item is serialized out as xml, its value is "obliqueTopRight".</para>
-        /// </summary>
-        public static PresetCameraTypeValues ObliqueTopRight => new("obliqueTopRight");
-        /// <summary>
-        /// obliqueLeft.
-        /// <para>When the item is serialized out as xml, its value is "obliqueLeft".</para>
-        /// </summary>
-        public static PresetCameraTypeValues ObliqueLeft => new("obliqueLeft");
-        /// <summary>
-        /// obliqueRight.
-        /// <para>When the item is serialized out as xml, its value is "obliqueRight".</para>
-        /// </summary>
-        public static PresetCameraTypeValues ObliqueRight => new("obliqueRight");
-        /// <summary>
-        /// obliqueBottomLeft.
-        /// <para>When the item is serialized out as xml, its value is "obliqueBottomLeft".</para>
-        /// </summary>
-        public static PresetCameraTypeValues ObliqueBottomLeft => new("obliqueBottomLeft");
-        /// <summary>
-        /// obliqueBottom.
-        /// <para>When the item is serialized out as xml, its value is "obliqueBottom".</para>
-        /// </summary>
-        public static PresetCameraTypeValues ObliqueBottom => new("obliqueBottom");
-        /// <summary>
-        /// obliqueBottomRight.
-        /// <para>When the item is serialized out as xml, its value is "obliqueBottomRight".</para>
-        /// </summary>
-        public static PresetCameraTypeValues ObliqueBottomRight => new("obliqueBottomRight");
-        /// <summary>
-        /// perspectiveFront.
-        /// <para>When the item is serialized out as xml, its value is "perspectiveFront".</para>
-        /// </summary>
-        public static PresetCameraTypeValues PerspectiveFront => new("perspectiveFront");
-        /// <summary>
-        /// perspectiveLeft.
-        /// <para>When the item is serialized out as xml, its value is "perspectiveLeft".</para>
-        /// </summary>
-        public static PresetCameraTypeValues PerspectiveLeft => new("perspectiveLeft");
-        /// <summary>
-        /// perspectiveRight.
-        /// <para>When the item is serialized out as xml, its value is "perspectiveRight".</para>
-        /// </summary>
-        public static PresetCameraTypeValues PerspectiveRight => new("perspectiveRight");
-        /// <summary>
-        /// perspectiveAbove.
-        /// <para>When the item is serialized out as xml, its value is "perspectiveAbove".</para>
-        /// </summary>
-        public static PresetCameraTypeValues PerspectiveAbove => new("perspectiveAbove");
-        /// <summary>
-        /// perspectiveBelow.
-        /// <para>When the item is serialized out as xml, its value is "perspectiveBelow".</para>
-        /// </summary>
-        public static PresetCameraTypeValues PerspectiveBelow => new("perspectiveBelow");
-        /// <summary>
-        /// perspectiveAboveLeftFacing.
-        /// <para>When the item is serialized out as xml, its value is "perspectiveAboveLeftFacing".</para>
-        /// </summary>
-        public static PresetCameraTypeValues PerspectiveAboveLeftFacing => new("perspectiveAboveLeftFacing");
-        /// <summary>
-        /// perspectiveAboveRightFacing.
-        /// <para>When the item is serialized out as xml, its value is "perspectiveAboveRightFacing".</para>
-        /// </summary>
-        public static PresetCameraTypeValues PerspectiveAboveRightFacing => new("perspectiveAboveRightFacing");
-        /// <summary>
-        /// perspectiveContrastingLeftFacing.
-        /// <para>When the item is serialized out as xml, its value is "perspectiveContrastingLeftFacing".</para>
-        /// </summary>
-        public static PresetCameraTypeValues PerspectiveContrastingLeftFacing => new("perspectiveContrastingLeftFacing");
-        /// <summary>
-        /// perspectiveContrastingRightFacing.
-        /// <para>When the item is serialized out as xml, its value is "perspectiveContrastingRightFacing".</para>
-        /// </summary>
-        public static PresetCameraTypeValues PerspectiveContrastingRightFacing => new("perspectiveContrastingRightFacing");
-        /// <summary>
-        /// perspectiveHeroicLeftFacing.
-        /// <para>When the item is serialized out as xml, its value is "perspectiveHeroicLeftFacing".</para>
-        /// </summary>
-        public static PresetCameraTypeValues PerspectiveHeroicLeftFacing => new("perspectiveHeroicLeftFacing");
-        /// <summary>
-        /// perspectiveHeroicRightFacing.
-        /// <para>When the item is serialized out as xml, its value is "perspectiveHeroicRightFacing".</para>
-        /// </summary>
-        public static PresetCameraTypeValues PerspectiveHeroicRightFacing => new("perspectiveHeroicRightFacing");
-        /// <summary>
-        /// perspectiveHeroicExtremeLeftFacing.
-        /// <para>When the item is serialized out as xml, its value is "perspectiveHeroicExtremeLeftFacing".</para>
-        /// </summary>
-        public static PresetCameraTypeValues PerspectiveHeroicExtremeLeftFacing => new("perspectiveHeroicExtremeLeftFacing");
-        /// <summary>
-        /// perspectiveHeroicExtremeRightFacing.
-        /// <para>When the item is serialized out as xml, its value is "perspectiveHeroicExtremeRightFacing".</para>
-        /// </summary>
-        public static PresetCameraTypeValues PerspectiveHeroicExtremeRightFacing => new("perspectiveHeroicExtremeRightFacing");
-        /// <summary>
-        /// perspectiveRelaxed.
-        /// <para>When the item is serialized out as xml, its value is "perspectiveRelaxed".</para>
-        /// </summary>
-        public static PresetCameraTypeValues PerspectiveRelaxed => new("perspectiveRelaxed");
-        /// <summary>
-        /// perspectiveRelaxedModerately.
-        /// <para>When the item is serialized out as xml, its value is "perspectiveRelaxedModerately".</para>
-        /// </summary>
-        public static PresetCameraTypeValues PerspectiveRelaxedModerately => new("perspectiveRelaxedModerately");
-    
+        get => GetAttribute<DateTimeValue>();
+        set => SetAttribute(value);
     }
 
     /// <summary>
-    /// Defines the LightRigTypeValues enumeration.
+    /// <para>Annotation Identifier</para>
+    /// <para>Represents the following attribute in the schema: w:id</para>
     /// </summary>
-    public readonly record struct LightRigTypeValues : IEnumValue, IEnumValueFactory<LightRigTypeValues>
+    /// <remarks>
+    /// xmlns:w=http://schemas.openxmlformats.org/wordprocessingml/2006/main
+    /// </remarks>
+    public StringValue? Id
     {
-        private readonly string? _value;
-        /// <summary>
-        /// Creates a new LightRigTypeValues enum instance
-        /// </summary>
-        public LightRigTypeValues(string value) => _value = value;
-        LightRigTypeValues IEnumValueFactory<LightRigTypeValues>.Create(string name) => new(name);
-        bool IEnumValue.IsValid => InternalValue switch
-        {
-            "legacyFlat1" => true,
-            "legacyFlat2" => true,
-            "legacyFlat3" => true,
-            "legacyFlat4" => true,
-            "legacyNormal1" => true,
-            "legacyNormal2" => true,
-            "legacyNormal3" => true,
-            "legacyNormal4" => true,
-            "legacyHarsh1" => true,
-            "legacyHarsh2" => true,
-            "legacyHarsh3" => true,
-            "legacyHarsh4" => true,
-            "threePt" => true,
-            "balanced" => true,
-            "soft" => true,
-            "harsh" => true,
-            "flood" => true,
-            "contrasting" => true,
-            "morning" => true,
-            "sunrise" => true,
-            "sunset" => true,
-            "chilly" => true,
-            "freezing" => true,
-            "flat" => true,
-            "twoPt" => true,
-            "glow" => true,
-            "brightRoom" => true,
-            _ => false
-        };
-        string IEnumValue.Value => InternalValue;
-        private string InternalValue => _value ?? "legacyFlat1";
-        FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2010;
-        /// <summary>
-        /// legacyFlat1.
-        /// <para>When the item is serialized out as xml, its value is "legacyFlat1".</para>
-        /// </summary>
-        public static LightRigTypeValues LegacyFlat1 => new("legacyFlat1");
-        /// <summary>
-        /// legacyFlat2.
-        /// <para>When the item is serialized out as xml, its value is "legacyFlat2".</para>
-        /// </summary>
-        public static LightRigTypeValues LegacyFlat2 => new("legacyFlat2");
-        /// <summary>
-        /// legacyFlat3.
-        /// <para>When the item is serialized out as xml, its value is "legacyFlat3".</para>
-        /// </summary>
-        public static LightRigTypeValues LegacyFlat3 => new("legacyFlat3");
-        /// <summary>
-        /// legacyFlat4.
-        /// <para>When the item is serialized out as xml, its value is "legacyFlat4".</para>
-        /// </summary>
-        public static LightRigTypeValues LegacyFlat4 => new("legacyFlat4");
-        /// <summary>
-        /// legacyNormal1.
-        /// <para>When the item is serialized out as xml, its value is "legacyNormal1".</para>
-        /// </summary>
-        public static LightRigTypeValues LegacyNormal1 => new("legacyNormal1");
-        /// <summary>
-        /// legacyNormal2.
-        /// <para>When the item is serialized out as xml, its value is "legacyNormal2".</para>
-        /// </summary>
-        public static LightRigTypeValues LegacyNormal2 => new("legacyNormal2");
-        /// <summary>
-        /// legacyNormal3.
-        /// <para>When the item is serialized out as xml, its value is "legacyNormal3".</para>
-        /// </summary>
-        public static LightRigTypeValues LegacyNormal3 => new("legacyNormal3");
-        /// <summary>
-        /// legacyNormal4.
-        /// <para>When the item is serialized out as xml, its value is "legacyNormal4".</para>
-        /// </summary>
-        public static LightRigTypeValues LegacyNormal4 => new("legacyNormal4");
-        /// <summary>
-        /// legacyHarsh1.
-        /// <para>When the item is serialized out as xml, its value is "legacyHarsh1".</para>
-        /// </summary>
-        public static LightRigTypeValues LegacyHarsh1 => new("legacyHarsh1");
-        /// <summary>
-        /// legacyHarsh2.
-        /// <para>When the item is serialized out as xml, its value is "legacyHarsh2".</para>
-        /// </summary>
-        public static LightRigTypeValues LegacyHarsh2 => new("legacyHarsh2");
-        /// <summary>
-        /// legacyHarsh3.
-        /// <para>When the item is serialized out as xml, its value is "legacyHarsh3".</para>
-        /// </summary>
-        public static LightRigTypeValues LegacyHarsh3 => new("legacyHarsh3");
-        /// <summary>
-        /// legacyHarsh4.
-        /// <para>When the item is serialized out as xml, its value is "legacyHarsh4".</para>
-        /// </summary>
-        public static LightRigTypeValues LegacyHarsh4 => new("legacyHarsh4");
-        /// <summary>
-        /// threePt.
-        /// <para>When the item is serialized out as xml, its value is "threePt".</para>
-        /// </summary>
-        public static LightRigTypeValues ThreePoint => new("threePt");
-        /// <summary>
-        /// balanced.
-        /// <para>When the item is serialized out as xml, its value is "balanced".</para>
-        /// </summary>
-        public static LightRigTypeValues Balanced => new("balanced");
-        /// <summary>
-        /// soft.
-        /// <para>When the item is serialized out as xml, its value is "soft".</para>
-        /// </summary>
-        public static LightRigTypeValues Soft => new("soft");
-        /// <summary>
-        /// harsh.
-        /// <para>When the item is serialized out as xml, its value is "harsh".</para>
-        /// </summary>
-        public static LightRigTypeValues Harsh => new("harsh");
-        /// <summary>
-        /// flood.
-        /// <para>When the item is serialized out as xml, its value is "flood".</para>
-        /// </summary>
-        public static LightRigTypeValues Flood => new("flood");
-        /// <summary>
-        /// contrasting.
-        /// <para>When the item is serialized out as xml, its value is "contrasting".</para>
-        /// </summary>
-        public static LightRigTypeValues Contrasting => new("contrasting");
-        /// <summary>
-        /// morning.
-        /// <para>When the item is serialized out as xml, its value is "morning".</para>
-        /// </summary>
-        public static LightRigTypeValues Morning => new("morning");
-        /// <summary>
-        /// sunrise.
-        /// <para>When the item is serialized out as xml, its value is "sunrise".</para>
-        /// </summary>
-        public static LightRigTypeValues Sunrise => new("sunrise");
-        /// <summary>
-        /// sunset.
-        /// <para>When the item is serialized out as xml, its value is "sunset".</para>
-        /// </summary>
-        public static LightRigTypeValues Sunset => new("sunset");
-        /// <summary>
-        /// chilly.
-        /// <para>When the item is serialized out as xml, its value is "chilly".</para>
-        /// </summary>
-        public static LightRigTypeValues Chilly => new("chilly");
-        /// <summary>
-        /// freezing.
-        /// <para>When the item is serialized out as xml, its value is "freezing".</para>
-        /// </summary>
-        public static LightRigTypeValues Freezing => new("freezing");
-        /// <summary>
-        /// flat.
-        /// <para>When the item is serialized out as xml, its value is "flat".</para>
-        /// </summary>
-        public static LightRigTypeValues Flat => new("flat");
-        /// <summary>
-        /// twoPt.
-        /// <para>When the item is serialized out as xml, its value is "twoPt".</para>
-        /// </summary>
-        public static LightRigTypeValues TwoPoint => new("twoPt");
-        /// <summary>
-        /// glow.
-        /// <para>When the item is serialized out as xml, its value is "glow".</para>
-        /// </summary>
-        public static LightRigTypeValues Glow => new("glow");
-        /// <summary>
-        /// brightRoom.
-        /// <para>When the item is serialized out as xml, its value is "brightRoom".</para>
-        /// </summary>
-        public static LightRigTypeValues BrightRoom => new("brightRoom");
+        get => GetAttribute<StringValue>();
+        set => SetAttribute(value);
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.AddChild(OfficeOpenXml.Math.Accent.ElementType, static () => new OfficeOpenXml.Math.Accent());
+        builder.AddChild(OfficeOpenXml.Math.Bar.ElementType, static () => new OfficeOpenXml.Math.Bar());
+        builder.AddChild(OfficeOpenXml.Math.BorderBox.ElementType, static () => new OfficeOpenXml.Math.BorderBox());
+        builder.AddChild(OfficeOpenXml.Math.Box.ElementType, static () => new OfficeOpenXml.Math.Box());
+        builder.AddChild(OfficeOpenXml.Math.Delimiter.ElementType, static () => new OfficeOpenXml.Math.Delimiter());
+        builder.AddChild(OfficeOpenXml.Math.EquationArray.ElementType, static () => new OfficeOpenXml.Math.EquationArray());
+        builder.AddChild(OfficeOpenXml.Math.Fraction.ElementType, static () => new OfficeOpenXml.Math.Fraction());
+        builder.AddChild(OfficeOpenXml.Math.MathFunction.ElementType, static () => new OfficeOpenXml.Math.MathFunction());
+        builder.AddChild(OfficeOpenXml.Math.GroupChar.ElementType, static () => new OfficeOpenXml.Math.GroupChar());
+        builder.AddChild(OfficeOpenXml.Math.LimitLower.ElementType, static () => new OfficeOpenXml.Math.LimitLower());
+        builder.AddChild(OfficeOpenXml.Math.LimitUpper.ElementType, static () => new OfficeOpenXml.Math.LimitUpper());
+        builder.AddChild(OfficeOpenXml.Math.Matrix.ElementType, static () => new OfficeOpenXml.Math.Matrix());
+        builder.AddChild(OfficeOpenXml.Math.Nary.ElementType, static () => new OfficeOpenXml.Math.Nary());
+        builder.AddChild(OfficeOpenXml.Math.OfficeMath.ElementType, static () => new OfficeOpenXml.Math.OfficeMath());
+        builder.AddChild(OfficeOpenXml.Math.Paragraph.ElementType, static () => new OfficeOpenXml.Math.Paragraph());
+        builder.AddChild(OfficeOpenXml.Math.Phantom.ElementType, static () => new OfficeOpenXml.Math.Phantom());
+        builder.AddChild(OfficeOpenXml.Math.Run.ElementType, static () => new OfficeOpenXml.Math.Run());
+        builder.AddChild(OfficeOpenXml.Math.Radical.ElementType, static () => new OfficeOpenXml.Math.Radical());
+        builder.AddChild(OfficeOpenXml.Math.PreSubSuper.ElementType, static () => new OfficeOpenXml.Math.PreSubSuper());
+        builder.AddChild(OfficeOpenXml.Math.Subscript.ElementType, static () => new OfficeOpenXml.Math.Subscript());
+        builder.AddChild(OfficeOpenXml.Math.SubSuperscript.ElementType, static () => new OfficeOpenXml.Math.SubSuperscript());
+        builder.AddChild(OfficeOpenXml.Math.Superscript.ElementType, static () => new OfficeOpenXml.Math.Superscript());
+        builder.AddChild(OfficeOpenXml.Wordprocessing.BidirectionalOverride.ElementType, static () => new OfficeOpenXml.Wordprocessing.BidirectionalOverride());
+        builder.AddChild(OfficeOpenXml.Wordprocessing.BookmarkStart.ElementType, static () => new OfficeOpenXml.Wordprocessing.BookmarkStart());
+        builder.AddChild(OfficeOpenXml.Wordprocessing.ContentPart.ElementType, static () => new OfficeOpenXml.Wordprocessing.ContentPart());
+        builder.AddChild(OfficeOpenXml.Wordprocessing.BidirectionalEmbedding.ElementType, static () => new OfficeOpenXml.Wordprocessing.BidirectionalEmbedding());
+        builder.AddChild(OfficeOpenXml.Wordprocessing.CustomXmlInsRangeEnd.ElementType, static () => new OfficeOpenXml.Wordprocessing.CustomXmlInsRangeEnd());
+        builder.AddChild(OfficeOpenXml.Wordprocessing.CustomXmlDelRangeEnd.ElementType, static () => new OfficeOpenXml.Wordprocessing.CustomXmlDelRangeEnd());
+        builder.AddChild(OfficeOpenXml.Wordprocessing.CustomXmlMoveFromRangeEnd.ElementType, static () => new OfficeOpenXml.Wordprocessing.CustomXmlMoveFromRangeEnd());
+        builder.AddChild(OfficeOpenXml.Wordprocessing.CustomXmlMoveToRangeEnd.ElementType, static () => new OfficeOpenXml.Wordprocessing.CustomXmlMoveToRangeEnd());
+        builder.AddChild(OfficeOpenXml.Office2010.Word.CustomXmlConflictInsertionRangeEnd.ElementType, static () => new OfficeOpenXml.Office2010.Word.CustomXmlConflictInsertionRangeEnd());
+        builder.AddChild(OfficeOpenXml.Office2010.Word.CustomXmlConflictDeletionRangeEnd.ElementType, static () => new OfficeOpenXml.Office2010.Word.CustomXmlConflictDeletionRangeEnd());
+        builder.AddChild(OfficeOpenXml.Wordprocessing.BookmarkEnd.ElementType, static () => new OfficeOpenXml.Wordprocessing.BookmarkEnd());
+        builder.AddChild(OfficeOpenXml.Wordprocessing.CommentRangeStart.ElementType, static () => new OfficeOpenXml.Wordprocessing.CommentRangeStart());
+        builder.AddChild(OfficeOpenXml.Wordprocessing.CommentRangeEnd.ElementType, static () => new OfficeOpenXml.Wordprocessing.CommentRangeEnd());
+        builder.AddChild(OfficeOpenXml.Wordprocessing.MoveFromRangeEnd.ElementType, static () => new OfficeOpenXml.Wordprocessing.MoveFromRangeEnd());
+        builder.AddChild(OfficeOpenXml.Wordprocessing.MoveToRangeEnd.ElementType, static () => new OfficeOpenXml.Wordprocessing.MoveToRangeEnd());
+        builder.AddChild(OfficeOpenXml.Wordprocessing.MoveFromRangeStart.ElementType, static () => new OfficeOpenXml.Wordprocessing.MoveFromRangeStart());
+        builder.AddChild(OfficeOpenXml.Wordprocessing.MoveToRangeStart.ElementType, static () => new OfficeOpenXml.Wordprocessing.MoveToRangeStart());
+        builder.AddChild(OfficeOpenXml.Wordprocessing.PermEnd.ElementType, static () => new OfficeOpenXml.Wordprocessing.PermEnd());
+        builder.AddChild(OfficeOpenXml.Wordprocessing.PermStart.ElementType, static () => new OfficeOpenXml.Wordprocessing.PermStart());
+        builder.AddChild(OfficeOpenXml.Wordprocessing.ProofError.ElementType, static () => new OfficeOpenXml.Wordprocessing.ProofError());
+        builder.AddChild(OfficeOpenXml.Wordprocessing.Run.ElementType, static () => new OfficeOpenXml.Wordprocessing.Run());
+        builder.AddChild(OfficeOpenXml.Wordprocessing.InsertedRun.ElementType, static () => new OfficeOpenXml.Wordprocessing.InsertedRun());
+        builder.AddChild(OfficeOpenXml.Wordprocessing.DeletedRun.ElementType, static () => new OfficeOpenXml.Wordprocessing.DeletedRun());
+        builder.AddChild(OfficeOpenXml.Wordprocessing.MoveFromRun.ElementType, static () => new OfficeOpenXml.Wordprocessing.MoveFromRun());
+        builder.AddChild(OfficeOpenXml.Wordprocessing.MoveToRun.ElementType, static () => new OfficeOpenXml.Wordprocessing.MoveToRun());
+        builder.AddChild(OfficeOpenXml.Office2010.Word.RunConflictInsertion.ElementType, static () => new OfficeOpenXml.Office2010.Word.RunConflictInsertion());
+        builder.AddChild(OfficeOpenXml.Office2010.Word.RunConflictDeletion.ElementType, static () => new OfficeOpenXml.Office2010.Word.RunConflictDeletion());
+        builder.AddChild(OfficeOpenXml.Wordprocessing.SdtRun.ElementType, static () => new OfficeOpenXml.Wordprocessing.SdtRun());
+        builder.AddChild(OfficeOpenXml.Wordprocessing.CustomXmlInsRangeStart.ElementType, static () => new OfficeOpenXml.Wordprocessing.CustomXmlInsRangeStart());
+        builder.AddChild(OfficeOpenXml.Wordprocessing.CustomXmlDelRangeStart.ElementType, static () => new OfficeOpenXml.Wordprocessing.CustomXmlDelRangeStart());
+        builder.AddChild(OfficeOpenXml.Wordprocessing.CustomXmlMoveFromRangeStart.ElementType, static () => new OfficeOpenXml.Wordprocessing.CustomXmlMoveFromRangeStart());
+        builder.AddChild(OfficeOpenXml.Wordprocessing.CustomXmlMoveToRangeStart.ElementType, static () => new OfficeOpenXml.Wordprocessing.CustomXmlMoveToRangeStart());
+        builder.AddChild(OfficeOpenXml.Office2010.Word.CustomXmlConflictInsertionRangeStart.ElementType, static () => new OfficeOpenXml.Office2010.Word.CustomXmlConflictInsertionRangeStart());
+        builder.AddChild(OfficeOpenXml.Office2010.Word.CustomXmlConflictDeletionRangeStart.ElementType, static () => new OfficeOpenXml.Office2010.Word.CustomXmlConflictDeletionRangeStart());
+        builder.AddElement<RunTrackChangeType>()
+            .AddAttribute("w:author", a => a.Author, aBuilder =>
+            {
+                aBuilder.AddValidator(RequiredValidator.Instance);
+                aBuilder.AddValidator(new StringValidator() { MaxLength = (255L) });
+            })
+            .AddAttribute("w:date", a => a.Date)
+            .AddAttribute("w16du:dateUtc", a => a.DateUtc, aBuilder =>
+            {
+                aBuilder.AddValidator(new OfficeVersionValidator(FileFormatVersions.Microsoft365));
+            })
+            .AddAttribute("w:id", a => a.Id, aBuilder =>
+            {
+                aBuilder.AddValidator(RequiredValidator.Instance);
+                aBuilder.AddUnion(union =>
+                {
+                    union.AddValidator<Int32Value>(new NumberValidator() { MinInclusive = (0L) });
+                    union.AddValidator<Int32Value>(new NumberValidator() { MaxInclusive = (-2L) });
+                });
+            });
+    }
+}
+
+/// <summary>
+/// <para>Defines the ConflictInsertion Class.</para>
+/// <para>This class is available in Office 2010 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is w14:conflictIns.</para>
+/// </summary>
+public partial class ConflictInsertion : TrackChangeType
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2010/wordml", "conflictIns");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/wordprocessingml/2006/main", "CT_TrackChange");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
     
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.Availability = FileFormatVersions.Office2010;
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<ConflictInsertion>(deep);
+}
+
+/// <summary>
+/// <para>Defines the ConflictDeletion Class.</para>
+/// <para>This class is available in Office 2010 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is w14:conflictDel.</para>
+/// </summary>
+public partial class ConflictDeletion : TrackChangeType
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2010/wordml", "conflictDel");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/wordprocessingml/2006/main", "CT_TrackChange");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.Availability = FileFormatVersions.Office2010;
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<ConflictDeletion>(deep);
+}
+
+/// <summary>
+/// <para>Defines the CustomXmlConflictInsertionRangeStart Class.</para>
+/// <para>This class is available in Office 2010 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is w14:customXmlConflictInsRangeStart.</para>
+/// </summary>
+public partial class CustomXmlConflictInsertionRangeStart : TrackChangeType
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2010/wordml", "customXmlConflictInsRangeStart");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/wordprocessingml/2006/main", "CT_TrackChange");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.Availability = FileFormatVersions.Office2010;
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<CustomXmlConflictInsertionRangeStart>(deep);
+}
+
+/// <summary>
+/// <para>Defines the CustomXmlConflictDeletionRangeStart Class.</para>
+/// <para>This class is available in Office 2010 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is w14:customXmlConflictDelRangeStart.</para>
+/// </summary>
+public partial class CustomXmlConflictDeletionRangeStart : TrackChangeType
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2010/wordml", "customXmlConflictDelRangeStart");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/wordprocessingml/2006/main", "CT_TrackChange");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.Availability = FileFormatVersions.Office2010;
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<CustomXmlConflictDeletionRangeStart>(deep);
+}
+
+/// <summary>
+/// <para>Defines the TrackChangeType Class.</para>
+/// <para>This class is available in Office 2007 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is :.</para>
+/// </summary>
+public abstract partial class TrackChangeType : OpenXmlLeafElement
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new(string.Empty, string.Empty);
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/wordprocessingml/2006/main", "CT_TrackChange");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    
+
+    /// <summary>
+    /// <para>author</para>
+    /// <para>Represents the following attribute in the schema: w:author</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:w=http://schemas.openxmlformats.org/wordprocessingml/2006/main
+    /// </remarks>
+    public StringValue? Author
+    {
+        get => GetAttribute<StringValue>();
+        set => SetAttribute(value);
     }
 
     /// <summary>
-    /// Defines the LightRigDirectionValues enumeration.
+    /// <para>date</para>
+    /// <para>Represents the following attribute in the schema: w:date</para>
     /// </summary>
-    public readonly record struct LightRigDirectionValues : IEnumValue, IEnumValueFactory<LightRigDirectionValues>
+    /// <remarks>
+    /// xmlns:w=http://schemas.openxmlformats.org/wordprocessingml/2006/main
+    /// </remarks>
+    public DateTimeValue? Date
     {
-        private readonly string? _value;
-        /// <summary>
-        /// Creates a new LightRigDirectionValues enum instance
-        /// </summary>
-        public LightRigDirectionValues(string value) => _value = value;
-        LightRigDirectionValues IEnumValueFactory<LightRigDirectionValues>.Create(string name) => new(name);
-        bool IEnumValue.IsValid => InternalValue switch
-        {
-            "tl" => true,
-            "t" => true,
-            "tr" => true,
-            "l" => true,
-            "r" => true,
-            "bl" => true,
-            "b" => true,
-            "br" => true,
-            _ => false
-        };
-        string IEnumValue.Value => InternalValue;
-        private string InternalValue => _value ?? "tl";
-        FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2010;
-        /// <summary>
-        /// tl.
-        /// <para>When the item is serialized out as xml, its value is "tl".</para>
-        /// </summary>
-        public static LightRigDirectionValues TopLeft => new("tl");
-        /// <summary>
-        /// t.
-        /// <para>When the item is serialized out as xml, its value is "t".</para>
-        /// </summary>
-        public static LightRigDirectionValues Top => new("t");
-        /// <summary>
-        /// tr.
-        /// <para>When the item is serialized out as xml, its value is "tr".</para>
-        /// </summary>
-        public static LightRigDirectionValues TopRight => new("tr");
-        /// <summary>
-        /// l.
-        /// <para>When the item is serialized out as xml, its value is "l".</para>
-        /// </summary>
-        public static LightRigDirectionValues Left => new("l");
-        /// <summary>
-        /// r.
-        /// <para>When the item is serialized out as xml, its value is "r".</para>
-        /// </summary>
-        public static LightRigDirectionValues Right => new("r");
-        /// <summary>
-        /// bl.
-        /// <para>When the item is serialized out as xml, its value is "bl".</para>
-        /// </summary>
-        public static LightRigDirectionValues BottomLeft => new("bl");
-        /// <summary>
-        /// b.
-        /// <para>When the item is serialized out as xml, its value is "b".</para>
-        /// </summary>
-        public static LightRigDirectionValues Bottom => new("b");
-        /// <summary>
-        /// br.
-        /// <para>When the item is serialized out as xml, its value is "br".</para>
-        /// </summary>
-        public static LightRigDirectionValues BottomRight => new("br");
-    
+        get => GetAttribute<DateTimeValue>();
+        set => SetAttribute(value);
     }
 
     /// <summary>
-    /// Defines the BevelPresetTypeValues enumeration.
+    /// <para>dateUtc, this property is only available in Microsoft365 and later.</para>
+    /// <para>Represents the following attribute in the schema: w16du:dateUtc</para>
     /// </summary>
-    public readonly record struct BevelPresetTypeValues : IEnumValue, IEnumValueFactory<BevelPresetTypeValues>
+    /// <remarks>
+    /// xmlns:w16du=http://schemas.microsoft.com/office/word/2023/wordml/word16du
+    /// </remarks>
+    public DateTimeValue? DateUtc
     {
-        private readonly string? _value;
-        /// <summary>
-        /// Creates a new BevelPresetTypeValues enum instance
-        /// </summary>
-        public BevelPresetTypeValues(string value) => _value = value;
-        BevelPresetTypeValues IEnumValueFactory<BevelPresetTypeValues>.Create(string name) => new(name);
-        bool IEnumValue.IsValid => InternalValue switch
-        {
-            "relaxedInset" => true,
-            "circle" => true,
-            "slope" => true,
-            "cross" => true,
-            "angle" => true,
-            "softRound" => true,
-            "convex" => true,
-            "coolSlant" => true,
-            "divot" => true,
-            "riblet" => true,
-            "hardEdge" => true,
-            "artDeco" => true,
-            _ => false
-        };
-        string IEnumValue.Value => InternalValue;
-        private string InternalValue => _value ?? "relaxedInset";
-        FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2010;
-        /// <summary>
-        /// relaxedInset.
-        /// <para>When the item is serialized out as xml, its value is "relaxedInset".</para>
-        /// </summary>
-        public static BevelPresetTypeValues RelaxedInset => new("relaxedInset");
-        /// <summary>
-        /// circle.
-        /// <para>When the item is serialized out as xml, its value is "circle".</para>
-        /// </summary>
-        public static BevelPresetTypeValues Circle => new("circle");
-        /// <summary>
-        /// slope.
-        /// <para>When the item is serialized out as xml, its value is "slope".</para>
-        /// </summary>
-        public static BevelPresetTypeValues Slope => new("slope");
-        /// <summary>
-        /// cross.
-        /// <para>When the item is serialized out as xml, its value is "cross".</para>
-        /// </summary>
-        public static BevelPresetTypeValues Cross => new("cross");
-        /// <summary>
-        /// angle.
-        /// <para>When the item is serialized out as xml, its value is "angle".</para>
-        /// </summary>
-        public static BevelPresetTypeValues Angle => new("angle");
-        /// <summary>
-        /// softRound.
-        /// <para>When the item is serialized out as xml, its value is "softRound".</para>
-        /// </summary>
-        public static BevelPresetTypeValues SoftRound => new("softRound");
-        /// <summary>
-        /// convex.
-        /// <para>When the item is serialized out as xml, its value is "convex".</para>
-        /// </summary>
-        public static BevelPresetTypeValues Convex => new("convex");
-        /// <summary>
-        /// coolSlant.
-        /// <para>When the item is serialized out as xml, its value is "coolSlant".</para>
-        /// </summary>
-        public static BevelPresetTypeValues CoolSlant => new("coolSlant");
-        /// <summary>
-        /// divot.
-        /// <para>When the item is serialized out as xml, its value is "divot".</para>
-        /// </summary>
-        public static BevelPresetTypeValues Divot => new("divot");
-        /// <summary>
-        /// riblet.
-        /// <para>When the item is serialized out as xml, its value is "riblet".</para>
-        /// </summary>
-        public static BevelPresetTypeValues Riblet => new("riblet");
-        /// <summary>
-        /// hardEdge.
-        /// <para>When the item is serialized out as xml, its value is "hardEdge".</para>
-        /// </summary>
-        public static BevelPresetTypeValues HardEdge => new("hardEdge");
-        /// <summary>
-        /// artDeco.
-        /// <para>When the item is serialized out as xml, its value is "artDeco".</para>
-        /// </summary>
-        public static BevelPresetTypeValues ArtDeco => new("artDeco");
-    
+        get => GetAttribute<DateTimeValue>();
+        set => SetAttribute(value);
     }
 
     /// <summary>
-    /// Defines the PresetMaterialTypeValues enumeration.
+    /// <para>Annotation Identifier</para>
+    /// <para>Represents the following attribute in the schema: w:id</para>
     /// </summary>
-    public readonly record struct PresetMaterialTypeValues : IEnumValue, IEnumValueFactory<PresetMaterialTypeValues>
+    /// <remarks>
+    /// xmlns:w=http://schemas.openxmlformats.org/wordprocessingml/2006/main
+    /// </remarks>
+    public StringValue? Id
     {
-        private readonly string? _value;
-        /// <summary>
-        /// Creates a new PresetMaterialTypeValues enum instance
-        /// </summary>
-        public PresetMaterialTypeValues(string value) => _value = value;
-        PresetMaterialTypeValues IEnumValueFactory<PresetMaterialTypeValues>.Create(string name) => new(name);
-        bool IEnumValue.IsValid => InternalValue switch
-        {
-            "legacyMatte" => true,
-            "legacyPlastic" => true,
-            "legacyMetal" => true,
-            "legacyWireframe" => true,
-            "matte" => true,
-            "plastic" => true,
-            "metal" => true,
-            "warmMatte" => true,
-            "translucentPowder" => true,
-            "powder" => true,
-            "dkEdge" => true,
-            "softEdge" => true,
-            "clear" => true,
-            "flat" => true,
-            "softmetal" => true,
-            "none" => true,
-            _ => false
-        };
-        string IEnumValue.Value => InternalValue;
-        private string InternalValue => _value ?? "legacyMatte";
-        FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2010;
-        /// <summary>
-        /// legacyMatte.
-        /// <para>When the item is serialized out as xml, its value is "legacyMatte".</para>
-        /// </summary>
-        public static PresetMaterialTypeValues LegacyMatte => new("legacyMatte");
-        /// <summary>
-        /// legacyPlastic.
-        /// <para>When the item is serialized out as xml, its value is "legacyPlastic".</para>
-        /// </summary>
-        public static PresetMaterialTypeValues LegacyPlastic => new("legacyPlastic");
-        /// <summary>
-        /// legacyMetal.
-        /// <para>When the item is serialized out as xml, its value is "legacyMetal".</para>
-        /// </summary>
-        public static PresetMaterialTypeValues LegacyMetal => new("legacyMetal");
-        /// <summary>
-        /// legacyWireframe.
-        /// <para>When the item is serialized out as xml, its value is "legacyWireframe".</para>
-        /// </summary>
-        public static PresetMaterialTypeValues LegacyWireframe => new("legacyWireframe");
-        /// <summary>
-        /// matte.
-        /// <para>When the item is serialized out as xml, its value is "matte".</para>
-        /// </summary>
-        public static PresetMaterialTypeValues Matte => new("matte");
-        /// <summary>
-        /// plastic.
-        /// <para>When the item is serialized out as xml, its value is "plastic".</para>
-        /// </summary>
-        public static PresetMaterialTypeValues Plastic => new("plastic");
-        /// <summary>
-        /// metal.
-        /// <para>When the item is serialized out as xml, its value is "metal".</para>
-        /// </summary>
-        public static PresetMaterialTypeValues Metal => new("metal");
-        /// <summary>
-        /// warmMatte.
-        /// <para>When the item is serialized out as xml, its value is "warmMatte".</para>
-        /// </summary>
-        public static PresetMaterialTypeValues WarmMatte => new("warmMatte");
-        /// <summary>
-        /// translucentPowder.
-        /// <para>When the item is serialized out as xml, its value is "translucentPowder".</para>
-        /// </summary>
-        public static PresetMaterialTypeValues TranslucentPowder => new("translucentPowder");
-        /// <summary>
-        /// powder.
-        /// <para>When the item is serialized out as xml, its value is "powder".</para>
-        /// </summary>
-        public static PresetMaterialTypeValues Powder => new("powder");
-        /// <summary>
-        /// dkEdge.
-        /// <para>When the item is serialized out as xml, its value is "dkEdge".</para>
-        /// </summary>
-        public static PresetMaterialTypeValues DarkEdge => new("dkEdge");
-        /// <summary>
-        /// softEdge.
-        /// <para>When the item is serialized out as xml, its value is "softEdge".</para>
-        /// </summary>
-        public static PresetMaterialTypeValues SoftEdge => new("softEdge");
-        /// <summary>
-        /// clear.
-        /// <para>When the item is serialized out as xml, its value is "clear".</para>
-        /// </summary>
-        public static PresetMaterialTypeValues Clear => new("clear");
-        /// <summary>
-        /// flat.
-        /// <para>When the item is serialized out as xml, its value is "flat".</para>
-        /// </summary>
-        public static PresetMaterialTypeValues Flat => new("flat");
-        /// <summary>
-        /// softmetal.
-        /// <para>When the item is serialized out as xml, its value is "softmetal".</para>
-        /// </summary>
-        public static PresetMaterialTypeValues SoftMetal => new("softmetal");
-        /// <summary>
-        /// none.
-        /// <para>When the item is serialized out as xml, its value is "none".</para>
-        /// </summary>
-        public static PresetMaterialTypeValues None => new("none");
+        get => GetAttribute<StringValue>();
+        set => SetAttribute(value);
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.AddElement<TrackChangeType>()
+            .AddAttribute("w:author", a => a.Author, aBuilder =>
+            {
+                aBuilder.AddValidator(RequiredValidator.Instance);
+                aBuilder.AddValidator(new StringValidator() { MaxLength = (255L) });
+            })
+            .AddAttribute("w:date", a => a.Date)
+            .AddAttribute("w16du:dateUtc", a => a.DateUtc, aBuilder =>
+            {
+                aBuilder.AddValidator(new OfficeVersionValidator(FileFormatVersions.Microsoft365));
+            })
+            .AddAttribute("w:id", a => a.Id, aBuilder =>
+            {
+                aBuilder.AddValidator(RequiredValidator.Instance);
+                aBuilder.AddUnion(union =>
+                {
+                    union.AddValidator<Int32Value>(new NumberValidator() { MinInclusive = (0L) });
+                    union.AddValidator<Int32Value>(new NumberValidator() { MaxInclusive = (-2L) });
+                });
+            });
+    }
+}
+
+/// <summary>
+/// <para>Defines the Tint Class.</para>
+/// <para>This class is available in Office 2010 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is w14:tint.</para>
+/// </summary>
+public partial class Tint : PositiveFixedPercentageType
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2010/wordml", "tint");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/word/2010/wordml", "CT_PositiveFixedPercentage");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
     
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.Availability = FileFormatVersions.Office2010;
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<Tint>(deep);
+}
+
+/// <summary>
+/// <para>Defines the Shade Class.</para>
+/// <para>This class is available in Office 2010 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is w14:shade.</para>
+/// </summary>
+public partial class Shade : PositiveFixedPercentageType
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2010/wordml", "shade");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/word/2010/wordml", "CT_PositiveFixedPercentage");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.Availability = FileFormatVersions.Office2010;
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<Shade>(deep);
+}
+
+/// <summary>
+/// <para>Defines the Alpha Class.</para>
+/// <para>This class is available in Office 2010 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is w14:alpha.</para>
+/// </summary>
+public partial class Alpha : PositiveFixedPercentageType
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2010/wordml", "alpha");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/word/2010/wordml", "CT_PositiveFixedPercentage");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.Availability = FileFormatVersions.Office2010;
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<Alpha>(deep);
+}
+
+/// <summary>
+/// <para>Defines the PositiveFixedPercentageType Class.</para>
+/// <para>This class is available in Office 2010 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is :.</para>
+/// </summary>
+public abstract partial class PositiveFixedPercentageType : OpenXmlLeafElement
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new(string.Empty, string.Empty);
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/word/2010/wordml", "CT_PositiveFixedPercentage");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    
+
+    /// <summary>
+    /// <para>val, this property is only available in Office 2010 and later.</para>
+    /// <para>Represents the following attribute in the schema: w14:val</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:w14=http://schemas.microsoft.com/office/word/2010/wordml
+    /// </remarks>
+    public Int32Value? Val
+    {
+        get => GetAttribute<Int32Value>();
+        set => SetAttribute(value);
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.AddElement<PositiveFixedPercentageType>()
+            .AddAttribute("w14:val", a => a.Val, aBuilder =>
+            {
+                aBuilder.AddValidator(RequiredValidator.Instance);
+                aBuilder.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2010));
+                aBuilder.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (100000L) });
+            });
+    }
+}
+
+/// <summary>
+/// <para>Defines the HueModulation Class.</para>
+/// <para>This class is available in Office 2010 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is w14:hueMod.</para>
+/// </summary>
+public partial class HueModulation : OpenXmlLeafElement
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2010/wordml", "hueMod");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/word/2010/wordml", "CT_PositivePercentage");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    
+
+    /// <summary>
+    /// <para>val, this property is only available in Office 2010 and later.</para>
+    /// <para>Represents the following attribute in the schema: w14:val</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:w14=http://schemas.microsoft.com/office/word/2010/wordml
+    /// </remarks>
+    public Int32Value? Val
+    {
+        get => GetAttribute<Int32Value>();
+        set => SetAttribute(value);
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.Availability = FileFormatVersions.Office2010;
+        builder.AddElement<HueModulation>()
+            .AddAttribute("w14:val", a => a.Val, aBuilder =>
+            {
+                aBuilder.AddValidator(RequiredValidator.Instance);
+                aBuilder.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2010));
+                aBuilder.AddValidator(new NumberValidator() { MinInclusive = (0L) });
+            });
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<HueModulation>(deep);
+}
+
+/// <summary>
+/// <para>Defines the Saturation Class.</para>
+/// <para>This class is available in Office 2010 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is w14:sat.</para>
+/// </summary>
+public partial class Saturation : PercentageType
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2010/wordml", "sat");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/word/2010/wordml", "CT_Percentage");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.Availability = FileFormatVersions.Office2010;
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<Saturation>(deep);
+}
+
+/// <summary>
+/// <para>Defines the SaturationOffset Class.</para>
+/// <para>This class is available in Office 2010 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is w14:satOff.</para>
+/// </summary>
+public partial class SaturationOffset : PercentageType
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2010/wordml", "satOff");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/word/2010/wordml", "CT_Percentage");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.Availability = FileFormatVersions.Office2010;
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<SaturationOffset>(deep);
+}
+
+/// <summary>
+/// <para>Defines the SaturationModulation Class.</para>
+/// <para>This class is available in Office 2010 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is w14:satMod.</para>
+/// </summary>
+public partial class SaturationModulation : PercentageType
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2010/wordml", "satMod");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/word/2010/wordml", "CT_Percentage");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.Availability = FileFormatVersions.Office2010;
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<SaturationModulation>(deep);
+}
+
+/// <summary>
+/// <para>Defines the Luminance Class.</para>
+/// <para>This class is available in Office 2010 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is w14:lum.</para>
+/// </summary>
+public partial class Luminance : PercentageType
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2010/wordml", "lum");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/word/2010/wordml", "CT_Percentage");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.Availability = FileFormatVersions.Office2010;
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<Luminance>(deep);
+}
+
+/// <summary>
+/// <para>Defines the LuminanceOffset Class.</para>
+/// <para>This class is available in Office 2010 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is w14:lumOff.</para>
+/// </summary>
+public partial class LuminanceOffset : PercentageType
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2010/wordml", "lumOff");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/word/2010/wordml", "CT_Percentage");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.Availability = FileFormatVersions.Office2010;
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<LuminanceOffset>(deep);
+}
+
+/// <summary>
+/// <para>Defines the LuminanceModulation Class.</para>
+/// <para>This class is available in Office 2010 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is w14:lumMod.</para>
+/// </summary>
+public partial class LuminanceModulation : PercentageType
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2010/wordml", "lumMod");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/word/2010/wordml", "CT_Percentage");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.Availability = FileFormatVersions.Office2010;
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<LuminanceModulation>(deep);
+}
+
+/// <summary>
+/// <para>Defines the PercentageType Class.</para>
+/// <para>This class is available in Office 2010 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is :.</para>
+/// </summary>
+public abstract partial class PercentageType : OpenXmlLeafElement
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new(string.Empty, string.Empty);
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/word/2010/wordml", "CT_Percentage");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    
+
+    /// <summary>
+    /// <para>val, this property is only available in Office 2010 and later.</para>
+    /// <para>Represents the following attribute in the schema: w14:val</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:w14=http://schemas.microsoft.com/office/word/2010/wordml
+    /// </remarks>
+    public Int32Value? Val
+    {
+        get => GetAttribute<Int32Value>();
+        set => SetAttribute(value);
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.AddElement<PercentageType>()
+            .AddAttribute("w14:val", a => a.Val, aBuilder =>
+            {
+                aBuilder.AddValidator(RequiredValidator.Instance);
+                aBuilder.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2010));
+            });
+    }
+}
+
+/// <summary>
+/// <para>Defines the RgbColorModelHex Class.</para>
+/// <para>This class is available in Office 2010 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is w14:srgbClr.</para>
+/// </summary>
+/// <remarks>
+/// <para>The following table lists the possible child types:</para>
+/// <list type="bullet">
+///   <item><see cref="OfficeOpenXml.Office2010.Word.Saturation" /> <c>&lt;w14:sat></c></item>
+///   <item><see cref="OfficeOpenXml.Office2010.Word.SaturationOffset" /> <c>&lt;w14:satOff></c></item>
+///   <item><see cref="OfficeOpenXml.Office2010.Word.SaturationModulation" /> <c>&lt;w14:satMod></c></item>
+///   <item><see cref="OfficeOpenXml.Office2010.Word.Luminance" /> <c>&lt;w14:lum></c></item>
+///   <item><see cref="OfficeOpenXml.Office2010.Word.LuminanceOffset" /> <c>&lt;w14:lumOff></c></item>
+///   <item><see cref="OfficeOpenXml.Office2010.Word.LuminanceModulation" /> <c>&lt;w14:lumMod></c></item>
+///   <item><see cref="OfficeOpenXml.Office2010.Word.Tint" /> <c>&lt;w14:tint></c></item>
+///   <item><see cref="OfficeOpenXml.Office2010.Word.Shade" /> <c>&lt;w14:shade></c></item>
+///   <item><see cref="OfficeOpenXml.Office2010.Word.Alpha" /> <c>&lt;w14:alpha></c></item>
+///   <item><see cref="OfficeOpenXml.Office2010.Word.HueModulation" /> <c>&lt;w14:hueMod></c></item>
+/// </list>
+/// </remarks>
+public partial class RgbColorModelHex : OpenXmlCompositeElement
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2010/wordml", "srgbClr");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/word/2010/wordml", "CT_SRgbColor");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+
+    /// <summary>
+    /// Initializes a new instance of the RgbColorModelHex class.
+    /// </summary>
+    public RgbColorModelHex()
+    {
     }
 
     /// <summary>
-    /// Defines the LigaturesValues enumeration.
+    /// Initializes a new instance of the RgbColorModelHex class with the specified child elements.
     /// </summary>
-    public readonly record struct LigaturesValues : IEnumValue, IEnumValueFactory<LigaturesValues>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public RgbColorModelHex(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
-        private readonly string? _value;
-        /// <summary>
-        /// Creates a new LigaturesValues enum instance
-        /// </summary>
-        public LigaturesValues(string value) => _value = value;
-        LigaturesValues IEnumValueFactory<LigaturesValues>.Create(string name) => new(name);
-        bool IEnumValue.IsValid => InternalValue switch
-        {
-            "none" => true,
-            "standard" => true,
-            "contextual" => true,
-            "historical" => true,
-            "discretional" => true,
-            "standardContextual" => true,
-            "standardHistorical" => true,
-            "contextualHistorical" => true,
-            "standardDiscretional" => true,
-            "contextualDiscretional" => true,
-            "historicalDiscretional" => true,
-            "standardContextualHistorical" => true,
-            "standardContextualDiscretional" => true,
-            "standardHistoricalDiscretional" => true,
-            "contextualHistoricalDiscretional" => true,
-            "all" => true,
-            _ => false
-        };
-        string IEnumValue.Value => InternalValue;
-        private string InternalValue => _value ?? "none";
-        FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2010;
-        /// <summary>
-        /// none.
-        /// <para>When the item is serialized out as xml, its value is "none".</para>
-        /// </summary>
-        public static LigaturesValues None => new("none");
-        /// <summary>
-        /// standard.
-        /// <para>When the item is serialized out as xml, its value is "standard".</para>
-        /// </summary>
-        public static LigaturesValues Standard => new("standard");
-        /// <summary>
-        /// contextual.
-        /// <para>When the item is serialized out as xml, its value is "contextual".</para>
-        /// </summary>
-        public static LigaturesValues Contextual => new("contextual");
-        /// <summary>
-        /// historical.
-        /// <para>When the item is serialized out as xml, its value is "historical".</para>
-        /// </summary>
-        public static LigaturesValues Historical => new("historical");
-        /// <summary>
-        /// discretional.
-        /// <para>When the item is serialized out as xml, its value is "discretional".</para>
-        /// </summary>
-        public static LigaturesValues Discretional => new("discretional");
-        /// <summary>
-        /// standardContextual.
-        /// <para>When the item is serialized out as xml, its value is "standardContextual".</para>
-        /// </summary>
-        public static LigaturesValues StandardContextual => new("standardContextual");
-        /// <summary>
-        /// standardHistorical.
-        /// <para>When the item is serialized out as xml, its value is "standardHistorical".</para>
-        /// </summary>
-        public static LigaturesValues StandardHistorical => new("standardHistorical");
-        /// <summary>
-        /// contextualHistorical.
-        /// <para>When the item is serialized out as xml, its value is "contextualHistorical".</para>
-        /// </summary>
-        public static LigaturesValues ContextualHistorical => new("contextualHistorical");
-        /// <summary>
-        /// standardDiscretional.
-        /// <para>When the item is serialized out as xml, its value is "standardDiscretional".</para>
-        /// </summary>
-        public static LigaturesValues StandardDiscretional => new("standardDiscretional");
-        /// <summary>
-        /// contextualDiscretional.
-        /// <para>When the item is serialized out as xml, its value is "contextualDiscretional".</para>
-        /// </summary>
-        public static LigaturesValues ContextualDiscretional => new("contextualDiscretional");
-        /// <summary>
-        /// historicalDiscretional.
-        /// <para>When the item is serialized out as xml, its value is "historicalDiscretional".</para>
-        /// </summary>
-        public static LigaturesValues HistoricalDiscretional => new("historicalDiscretional");
-        /// <summary>
-        /// standardContextualHistorical.
-        /// <para>When the item is serialized out as xml, its value is "standardContextualHistorical".</para>
-        /// </summary>
-        public static LigaturesValues StandardContextualHistorical => new("standardContextualHistorical");
-        /// <summary>
-        /// standardContextualDiscretional.
-        /// <para>When the item is serialized out as xml, its value is "standardContextualDiscretional".</para>
-        /// </summary>
-        public static LigaturesValues StandardContextualDiscretional => new("standardContextualDiscretional");
-        /// <summary>
-        /// standardHistoricalDiscretional.
-        /// <para>When the item is serialized out as xml, its value is "standardHistoricalDiscretional".</para>
-        /// </summary>
-        public static LigaturesValues StandardHistoricalDiscretional => new("standardHistoricalDiscretional");
-        /// <summary>
-        /// contextualHistoricalDiscretional.
-        /// <para>When the item is serialized out as xml, its value is "contextualHistoricalDiscretional".</para>
-        /// </summary>
-        public static LigaturesValues ContextualHistoricalDiscretional => new("contextualHistoricalDiscretional");
-        /// <summary>
-        /// all.
-        /// <para>When the item is serialized out as xml, its value is "all".</para>
-        /// </summary>
-        public static LigaturesValues All => new("all");
-    
     }
 
     /// <summary>
-    /// Defines the NumberFormValues enumeration.
+    /// Initializes a new instance of the RgbColorModelHex class with the specified child elements.
     /// </summary>
-    public readonly record struct NumberFormValues : IEnumValue, IEnumValueFactory<NumberFormValues>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public RgbColorModelHex(params OpenXmlElement[] childElements) : base(childElements)
     {
-        private readonly string? _value;
-        /// <summary>
-        /// Creates a new NumberFormValues enum instance
-        /// </summary>
-        public NumberFormValues(string value) => _value = value;
-        NumberFormValues IEnumValueFactory<NumberFormValues>.Create(string name) => new(name);
-        bool IEnumValue.IsValid => InternalValue switch
-        {
-            "default" => true,
-            "lining" => true,
-            "oldStyle" => true,
-            _ => false
-        };
-        string IEnumValue.Value => InternalValue;
-        private string InternalValue => _value ?? "default";
-        FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2010;
-        /// <summary>
-        /// default.
-        /// <para>When the item is serialized out as xml, its value is "default".</para>
-        /// </summary>
-        public static NumberFormValues Default => new("default");
-        /// <summary>
-        /// lining.
-        /// <para>When the item is serialized out as xml, its value is "lining".</para>
-        /// </summary>
-        public static NumberFormValues Lining => new("lining");
-        /// <summary>
-        /// oldStyle.
-        /// <para>When the item is serialized out as xml, its value is "oldStyle".</para>
-        /// </summary>
-        public static NumberFormValues OldStyle => new("oldStyle");
-    
     }
 
     /// <summary>
-    /// Defines the NumberSpacingValues enumeration.
+    /// Initializes a new instance of the RgbColorModelHex class from outer XML.
     /// </summary>
-    public readonly record struct NumberSpacingValues : IEnumValue, IEnumValueFactory<NumberSpacingValues>
+    /// <param name="outerXml">Specifies the outer XML of the element.</param>
+    public RgbColorModelHex(string outerXml) : base(outerXml)
     {
-        private readonly string? _value;
-        /// <summary>
-        /// Creates a new NumberSpacingValues enum instance
-        /// </summary>
-        public NumberSpacingValues(string value) => _value = value;
-        NumberSpacingValues IEnumValueFactory<NumberSpacingValues>.Create(string name) => new(name);
-        bool IEnumValue.IsValid => InternalValue switch
-        {
-            "default" => true,
-            "proportional" => true,
-            "tabular" => true,
-            _ => false
-        };
-        string IEnumValue.Value => InternalValue;
-        private string InternalValue => _value ?? "default";
-        FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2010;
-        /// <summary>
-        /// default.
-        /// <para>When the item is serialized out as xml, its value is "default".</para>
-        /// </summary>
-        public static NumberSpacingValues Default => new("default");
-        /// <summary>
-        /// proportional.
-        /// <para>When the item is serialized out as xml, its value is "proportional".</para>
-        /// </summary>
-        public static NumberSpacingValues Proportional => new("proportional");
-        /// <summary>
-        /// tabular.
-        /// <para>When the item is serialized out as xml, its value is "tabular".</para>
-        /// </summary>
-        public static NumberSpacingValues Tabular => new("tabular");
-    
     }
+
+    /// <summary>
+    /// <para>val, this property is only available in Office 2010 and later.</para>
+    /// <para>Represents the following attribute in the schema: w14:val</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:w14=http://schemas.microsoft.com/office/word/2010/wordml
+    /// </remarks>
+    public HexBinaryValue? Val
+    {
+        get => GetAttribute<HexBinaryValue>();
+        set => SetAttribute(value);
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.Availability = FileFormatVersions.Office2010;
+        builder.AddChild(OfficeOpenXml.Office2010.Word.Saturation.ElementType, static () => new OfficeOpenXml.Office2010.Word.Saturation());
+        builder.AddChild(OfficeOpenXml.Office2010.Word.SaturationOffset.ElementType, static () => new OfficeOpenXml.Office2010.Word.SaturationOffset());
+        builder.AddChild(OfficeOpenXml.Office2010.Word.SaturationModulation.ElementType, static () => new OfficeOpenXml.Office2010.Word.SaturationModulation());
+        builder.AddChild(OfficeOpenXml.Office2010.Word.Luminance.ElementType, static () => new OfficeOpenXml.Office2010.Word.Luminance());
+        builder.AddChild(OfficeOpenXml.Office2010.Word.LuminanceOffset.ElementType, static () => new OfficeOpenXml.Office2010.Word.LuminanceOffset());
+        builder.AddChild(OfficeOpenXml.Office2010.Word.LuminanceModulation.ElementType, static () => new OfficeOpenXml.Office2010.Word.LuminanceModulation());
+        builder.AddChild(OfficeOpenXml.Office2010.Word.Tint.ElementType, static () => new OfficeOpenXml.Office2010.Word.Tint());
+        builder.AddChild(OfficeOpenXml.Office2010.Word.Shade.ElementType, static () => new OfficeOpenXml.Office2010.Word.Shade());
+        builder.AddChild(OfficeOpenXml.Office2010.Word.Alpha.ElementType, static () => new OfficeOpenXml.Office2010.Word.Alpha());
+        builder.AddChild(OfficeOpenXml.Office2010.Word.HueModulation.ElementType, static () => new OfficeOpenXml.Office2010.Word.HueModulation());
+        builder.AddElement<RgbColorModelHex>()
+            .AddAttribute("w14:val", a => a.Val, aBuilder =>
+            {
+                aBuilder.AddValidator(RequiredValidator.Instance);
+                aBuilder.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2010));
+                aBuilder.AddValidator(new StringValidator() { Length = (3L) });
+            });
+        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
+        {
+            new CompositeParticle.Builder(ParticleType.Group, 0, 0, version: FileFormatVersions.Office2010)
+            {
+                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
+                {
+                    new ElementParticle(OfficeOpenXml.Office2010.Word.Tint.ElementType, 1, 1, version: FileFormatVersions.Office2010),
+                    new ElementParticle(OfficeOpenXml.Office2010.Word.Shade.ElementType, 1, 1, version: FileFormatVersions.Office2010),
+                    new ElementParticle(OfficeOpenXml.Office2010.Word.Alpha.ElementType, 1, 1, version: FileFormatVersions.Office2010),
+                    new ElementParticle(OfficeOpenXml.Office2010.Word.HueModulation.ElementType, 1, 1, version: FileFormatVersions.Office2010),
+                    new ElementParticle(OfficeOpenXml.Office2010.Word.Saturation.ElementType, 1, 1, version: FileFormatVersions.Office2010),
+                    new ElementParticle(OfficeOpenXml.Office2010.Word.SaturationOffset.ElementType, 1, 1, version: FileFormatVersions.Office2010),
+                    new ElementParticle(OfficeOpenXml.Office2010.Word.SaturationModulation.ElementType, 1, 1, version: FileFormatVersions.Office2010),
+                    new ElementParticle(OfficeOpenXml.Office2010.Word.Luminance.ElementType, 1, 1, version: FileFormatVersions.Office2010),
+                    new ElementParticle(OfficeOpenXml.Office2010.Word.LuminanceOffset.ElementType, 1, 1, version: FileFormatVersions.Office2010),
+                    new ElementParticle(OfficeOpenXml.Office2010.Word.LuminanceModulation.ElementType, 1, 1, version: FileFormatVersions.Office2010)
+                }
+            }
+        };
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<RgbColorModelHex>(deep);
+}
+
+/// <summary>
+/// <para>Defines the SchemeColor Class.</para>
+/// <para>This class is available in Office 2010 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is w14:schemeClr.</para>
+/// </summary>
+/// <remarks>
+/// <para>The following table lists the possible child types:</para>
+/// <list type="bullet">
+///   <item><see cref="OfficeOpenXml.Office2010.Word.Saturation" /> <c>&lt;w14:sat></c></item>
+///   <item><see cref="OfficeOpenXml.Office2010.Word.SaturationOffset" /> <c>&lt;w14:satOff></c></item>
+///   <item><see cref="OfficeOpenXml.Office2010.Word.SaturationModulation" /> <c>&lt;w14:satMod></c></item>
+///   <item><see cref="OfficeOpenXml.Office2010.Word.Luminance" /> <c>&lt;w14:lum></c></item>
+///   <item><see cref="OfficeOpenXml.Office2010.Word.LuminanceOffset" /> <c>&lt;w14:lumOff></c></item>
+///   <item><see cref="OfficeOpenXml.Office2010.Word.LuminanceModulation" /> <c>&lt;w14:lumMod></c></item>
+///   <item><see cref="OfficeOpenXml.Office2010.Word.Tint" /> <c>&lt;w14:tint></c></item>
+///   <item><see cref="OfficeOpenXml.Office2010.Word.Shade" /> <c>&lt;w14:shade></c></item>
+///   <item><see cref="OfficeOpenXml.Office2010.Word.Alpha" /> <c>&lt;w14:alpha></c></item>
+///   <item><see cref="OfficeOpenXml.Office2010.Word.HueModulation" /> <c>&lt;w14:hueMod></c></item>
+/// </list>
+/// </remarks>
+public partial class SchemeColor : OpenXmlCompositeElement
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2010/wordml", "schemeClr");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/word/2010/wordml", "CT_SchemeColor");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+
+    /// <summary>
+    /// Initializes a new instance of the SchemeColor class.
+    /// </summary>
+    public SchemeColor()
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the SchemeColor class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public SchemeColor(IEnumerable<OpenXmlElement> childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the SchemeColor class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public SchemeColor(params OpenXmlElement[] childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the SchemeColor class from outer XML.
+    /// </summary>
+    /// <param name="outerXml">Specifies the outer XML of the element.</param>
+    public SchemeColor(string outerXml) : base(outerXml)
+    {
+    }
+
+    /// <summary>
+    /// <para>val, this property is only available in Office 2010 and later.</para>
+    /// <para>Represents the following attribute in the schema: w14:val</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:w14=http://schemas.microsoft.com/office/word/2010/wordml
+    /// </remarks>
+    public EnumValue<OfficeOpenXml.Office2010.Word.SchemeColorValues>? Val
+    {
+        get => GetAttribute<EnumValue<OfficeOpenXml.Office2010.Word.SchemeColorValues>>();
+        set => SetAttribute(value);
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.Availability = FileFormatVersions.Office2010;
+        builder.AddChild(OfficeOpenXml.Office2010.Word.Saturation.ElementType, static () => new OfficeOpenXml.Office2010.Word.Saturation());
+        builder.AddChild(OfficeOpenXml.Office2010.Word.SaturationOffset.ElementType, static () => new OfficeOpenXml.Office2010.Word.SaturationOffset());
+        builder.AddChild(OfficeOpenXml.Office2010.Word.SaturationModulation.ElementType, static () => new OfficeOpenXml.Office2010.Word.SaturationModulation());
+        builder.AddChild(OfficeOpenXml.Office2010.Word.Luminance.ElementType, static () => new OfficeOpenXml.Office2010.Word.Luminance());
+        builder.AddChild(OfficeOpenXml.Office2010.Word.LuminanceOffset.ElementType, static () => new OfficeOpenXml.Office2010.Word.LuminanceOffset());
+        builder.AddChild(OfficeOpenXml.Office2010.Word.LuminanceModulation.ElementType, static () => new OfficeOpenXml.Office2010.Word.LuminanceModulation());
+        builder.AddChild(OfficeOpenXml.Office2010.Word.Tint.ElementType, static () => new OfficeOpenXml.Office2010.Word.Tint());
+        builder.AddChild(OfficeOpenXml.Office2010.Word.Shade.ElementType, static () => new OfficeOpenXml.Office2010.Word.Shade());
+        builder.AddChild(OfficeOpenXml.Office2010.Word.Alpha.ElementType, static () => new OfficeOpenXml.Office2010.Word.Alpha());
+        builder.AddChild(OfficeOpenXml.Office2010.Word.HueModulation.ElementType, static () => new OfficeOpenXml.Office2010.Word.HueModulation());
+        builder.AddElement<SchemeColor>()
+            .AddAttribute("w14:val", a => a.Val, aBuilder =>
+            {
+                aBuilder.AddValidator(RequiredValidator.Instance);
+                aBuilder.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2010));
+            });
+        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
+        {
+            new CompositeParticle.Builder(ParticleType.Group, 0, 0, version: FileFormatVersions.Office2010)
+            {
+                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
+                {
+                    new ElementParticle(OfficeOpenXml.Office2010.Word.Tint.ElementType, 1, 1, version: FileFormatVersions.Office2010),
+                    new ElementParticle(OfficeOpenXml.Office2010.Word.Shade.ElementType, 1, 1, version: FileFormatVersions.Office2010),
+                    new ElementParticle(OfficeOpenXml.Office2010.Word.Alpha.ElementType, 1, 1, version: FileFormatVersions.Office2010),
+                    new ElementParticle(OfficeOpenXml.Office2010.Word.HueModulation.ElementType, 1, 1, version: FileFormatVersions.Office2010),
+                    new ElementParticle(OfficeOpenXml.Office2010.Word.Saturation.ElementType, 1, 1, version: FileFormatVersions.Office2010),
+                    new ElementParticle(OfficeOpenXml.Office2010.Word.SaturationOffset.ElementType, 1, 1, version: FileFormatVersions.Office2010),
+                    new ElementParticle(OfficeOpenXml.Office2010.Word.SaturationModulation.ElementType, 1, 1, version: FileFormatVersions.Office2010),
+                    new ElementParticle(OfficeOpenXml.Office2010.Word.Luminance.ElementType, 1, 1, version: FileFormatVersions.Office2010),
+                    new ElementParticle(OfficeOpenXml.Office2010.Word.LuminanceOffset.ElementType, 1, 1, version: FileFormatVersions.Office2010),
+                    new ElementParticle(OfficeOpenXml.Office2010.Word.LuminanceModulation.ElementType, 1, 1, version: FileFormatVersions.Office2010)
+                }
+            }
+        };
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<SchemeColor>(deep);
+}
+
+/// <summary>
+/// <para>Defines the LinearShadeProperties Class.</para>
+/// <para>This class is available in Office 2010 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is w14:lin.</para>
+/// </summary>
+public partial class LinearShadeProperties : OpenXmlLeafElement
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2010/wordml", "lin");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/word/2010/wordml", "CT_LinearShadeProperties");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    
+
+    /// <summary>
+    /// <para>ang, this property is only available in Office 2010 and later.</para>
+    /// <para>Represents the following attribute in the schema: w14:ang</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:w14=http://schemas.microsoft.com/office/word/2010/wordml
+    /// </remarks>
+    public Int32Value? Angle
+    {
+        get => GetAttribute<Int32Value>();
+        set => SetAttribute(value);
+    }
+
+    /// <summary>
+    /// <para>scaled, this property is only available in Office 2010 and later.</para>
+    /// <para>Represents the following attribute in the schema: w14:scaled</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:w14=http://schemas.microsoft.com/office/word/2010/wordml
+    /// </remarks>
+    public EnumValue<OfficeOpenXml.Office2010.Word.OnOffValues>? Scaled
+    {
+        get => GetAttribute<EnumValue<OfficeOpenXml.Office2010.Word.OnOffValues>>();
+        set => SetAttribute(value);
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.Availability = FileFormatVersions.Office2010;
+        builder.AddElement<LinearShadeProperties>()
+            .AddAttribute("w14:ang", a => a.Angle, aBuilder =>
+            {
+                aBuilder.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2010));
+                aBuilder.AddValidator(new NumberValidator() { MaxExclusive = (21600000L), MinInclusive = (0L) });
+            })
+            .AddAttribute("w14:scaled", a => a.Scaled, aBuilder =>
+            {
+                aBuilder.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2010));
+            });
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<LinearShadeProperties>(deep);
+}
+
+/// <summary>
+/// <para>Defines the PathShadeProperties Class.</para>
+/// <para>This class is available in Office 2010 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is w14:path.</para>
+/// </summary>
+/// <remarks>
+/// <para>The following table lists the possible child types:</para>
+/// <list type="bullet">
+///   <item><see cref="OfficeOpenXml.Office2010.Word.FillToRectangle" /> <c>&lt;w14:fillToRect></c></item>
+/// </list>
+/// </remarks>
+public partial class PathShadeProperties : OpenXmlCompositeElement
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2010/wordml", "path");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/word/2010/wordml", "CT_PathShadeProperties");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+
+    /// <summary>
+    /// Initializes a new instance of the PathShadeProperties class.
+    /// </summary>
+    public PathShadeProperties()
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the PathShadeProperties class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public PathShadeProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the PathShadeProperties class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public PathShadeProperties(params OpenXmlElement[] childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the PathShadeProperties class from outer XML.
+    /// </summary>
+    /// <param name="outerXml">Specifies the outer XML of the element.</param>
+    public PathShadeProperties(string outerXml) : base(outerXml)
+    {
+    }
+
+    /// <summary>
+    /// <para>path, this property is only available in Office 2010 and later.</para>
+    /// <para>Represents the following attribute in the schema: w14:path</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:w14=http://schemas.microsoft.com/office/word/2010/wordml
+    /// </remarks>
+    public EnumValue<OfficeOpenXml.Office2010.Word.PathShadeTypeValues>? Path
+    {
+        get => GetAttribute<EnumValue<OfficeOpenXml.Office2010.Word.PathShadeTypeValues>>();
+        set => SetAttribute(value);
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.Availability = FileFormatVersions.Office2010;
+        builder.AddChild(OfficeOpenXml.Office2010.Word.FillToRectangle.ElementType, static () => new OfficeOpenXml.Office2010.Word.FillToRectangle());
+        builder.AddElement<PathShadeProperties>()
+            .AddAttribute("w14:path", a => a.Path, aBuilder =>
+            {
+                aBuilder.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2010));
+            });
+        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
+        {
+            new ElementParticle(OfficeOpenXml.Office2010.Word.FillToRectangle.ElementType, 0, 1, version: FileFormatVersions.Office2010)
+        };
+    }
+
+    /// <summary>
+    /// <para>FillToRectangle.</para>
+    /// <para>Represents the following element tag in the schema: w14:fillToRect.</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:w14 = http://schemas.microsoft.com/office/word/2010/wordml
+    /// </remarks>
+    public OfficeOpenXml.Office2010.Word.FillToRectangle? FillToRectangle
+    {
+        get => GetElement(OfficeOpenXml.Office2010.Word.FillToRectangle.ElementType) as OfficeOpenXml.Office2010.Word.FillToRectangle;
+        set => SetElement(value, OfficeOpenXml.Office2010.Word.FillToRectangle.ElementType);
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<PathShadeProperties>(deep);
+}
+
+/// <summary>
+/// <para>Defines the NoFillEmpty Class.</para>
+/// <para>This class is available in Office 2010 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is w14:noFill.</para>
+/// </summary>
+public partial class NoFillEmpty : EmptyType
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2010/wordml", "noFill");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/wordprocessingml/2006/main", "CT_Empty");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.Availability = FileFormatVersions.Office2010;
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<NoFillEmpty>(deep);
+}
+
+/// <summary>
+/// <para>Defines the RoundEmpty Class.</para>
+/// <para>This class is available in Office 2010 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is w14:round.</para>
+/// </summary>
+public partial class RoundEmpty : EmptyType
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2010/wordml", "round");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/wordprocessingml/2006/main", "CT_Empty");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.Availability = FileFormatVersions.Office2010;
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<RoundEmpty>(deep);
+}
+
+/// <summary>
+/// <para>Defines the BevelEmpty Class.</para>
+/// <para>This class is available in Office 2010 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is w14:bevel.</para>
+/// </summary>
+public partial class BevelEmpty : EmptyType
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2010/wordml", "bevel");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/wordprocessingml/2006/main", "CT_Empty");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.Availability = FileFormatVersions.Office2010;
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<BevelEmpty>(deep);
+}
+
+/// <summary>
+/// <para>Defines the EntityPickerEmpty Class.</para>
+/// <para>This class is available in Office 2010 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is w14:entityPicker.</para>
+/// </summary>
+public partial class EntityPickerEmpty : EmptyType
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2010/wordml", "entityPicker");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/wordprocessingml/2006/main", "CT_Empty");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.Availability = FileFormatVersions.Office2010;
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<EntityPickerEmpty>(deep);
+}
+
+/// <summary>
+/// <para>Defines the EmptyType Class.</para>
+/// <para>This class is available in Office 2007 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is :.</para>
+/// </summary>
+public abstract partial class EmptyType : OpenXmlLeafElement
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new(string.Empty, string.Empty);
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/wordprocessingml/2006/main", "CT_Empty");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+    }
+}
+
+/// <summary>
+/// <para>Defines the SolidColorFillProperties Class.</para>
+/// <para>This class is available in Office 2010 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is w14:solidFill.</para>
+/// </summary>
+/// <remarks>
+/// <para>The following table lists the possible child types:</para>
+/// <list type="bullet">
+///   <item><see cref="OfficeOpenXml.Office2010.Word.RgbColorModelHex" /> <c>&lt;w14:srgbClr></c></item>
+///   <item><see cref="OfficeOpenXml.Office2010.Word.SchemeColor" /> <c>&lt;w14:schemeClr></c></item>
+/// </list>
+/// </remarks>
+public partial class SolidColorFillProperties : OpenXmlCompositeElement
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2010/wordml", "solidFill");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/word/2010/wordml", "CT_SolidColorFillProperties");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+
+    /// <summary>
+    /// Initializes a new instance of the SolidColorFillProperties class.
+    /// </summary>
+    public SolidColorFillProperties()
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the SolidColorFillProperties class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public SolidColorFillProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the SolidColorFillProperties class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public SolidColorFillProperties(params OpenXmlElement[] childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the SolidColorFillProperties class from outer XML.
+    /// </summary>
+    /// <param name="outerXml">Specifies the outer XML of the element.</param>
+    public SolidColorFillProperties(string outerXml) : base(outerXml)
+    {
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.Availability = FileFormatVersions.Office2010;
+        builder.AddChild(OfficeOpenXml.Office2010.Word.RgbColorModelHex.ElementType, static () => new OfficeOpenXml.Office2010.Word.RgbColorModelHex());
+        builder.AddChild(OfficeOpenXml.Office2010.Word.SchemeColor.ElementType, static () => new OfficeOpenXml.Office2010.Word.SchemeColor());
+        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
+        {
+            new CompositeParticle.Builder(ParticleType.Group, 0, 1, version: FileFormatVersions.Office2010)
+            {
+                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
+                {
+                    new ElementParticle(OfficeOpenXml.Office2010.Word.RgbColorModelHex.ElementType, 1, 1, version: FileFormatVersions.Office2010),
+                    new ElementParticle(OfficeOpenXml.Office2010.Word.SchemeColor.ElementType, 1, 1, version: FileFormatVersions.Office2010)
+                }
+            }
+        };
+    }
+
+    /// <summary>
+    /// <para>RgbColorModelHex.</para>
+    /// <para>Represents the following element tag in the schema: w14:srgbClr.</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:w14 = http://schemas.microsoft.com/office/word/2010/wordml
+    /// </remarks>
+    public OfficeOpenXml.Office2010.Word.RgbColorModelHex? RgbColorModelHex
+    {
+        get => GetElement(OfficeOpenXml.Office2010.Word.RgbColorModelHex.ElementType) as OfficeOpenXml.Office2010.Word.RgbColorModelHex;
+        set => SetElement(value, OfficeOpenXml.Office2010.Word.RgbColorModelHex.ElementType);
+    }
+
+    /// <summary>
+    /// <para>SchemeColor.</para>
+    /// <para>Represents the following element tag in the schema: w14:schemeClr.</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:w14 = http://schemas.microsoft.com/office/word/2010/wordml
+    /// </remarks>
+    public OfficeOpenXml.Office2010.Word.SchemeColor? SchemeColor
+    {
+        get => GetElement(OfficeOpenXml.Office2010.Word.SchemeColor.ElementType) as OfficeOpenXml.Office2010.Word.SchemeColor;
+        set => SetElement(value, OfficeOpenXml.Office2010.Word.SchemeColor.ElementType);
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<SolidColorFillProperties>(deep);
+}
+
+/// <summary>
+/// <para>Defines the GradientFillProperties Class.</para>
+/// <para>This class is available in Office 2010 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is w14:gradFill.</para>
+/// </summary>
+/// <remarks>
+/// <para>The following table lists the possible child types:</para>
+/// <list type="bullet">
+///   <item><see cref="OfficeOpenXml.Office2010.Word.GradientStopList" /> <c>&lt;w14:gsLst></c></item>
+///   <item><see cref="OfficeOpenXml.Office2010.Word.LinearShadeProperties" /> <c>&lt;w14:lin></c></item>
+///   <item><see cref="OfficeOpenXml.Office2010.Word.PathShadeProperties" /> <c>&lt;w14:path></c></item>
+/// </list>
+/// </remarks>
+public partial class GradientFillProperties : OpenXmlCompositeElement
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2010/wordml", "gradFill");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/word/2010/wordml", "CT_GradientFillProperties");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+
+    /// <summary>
+    /// Initializes a new instance of the GradientFillProperties class.
+    /// </summary>
+    public GradientFillProperties()
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the GradientFillProperties class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public GradientFillProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the GradientFillProperties class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public GradientFillProperties(params OpenXmlElement[] childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the GradientFillProperties class from outer XML.
+    /// </summary>
+    /// <param name="outerXml">Specifies the outer XML of the element.</param>
+    public GradientFillProperties(string outerXml) : base(outerXml)
+    {
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.Availability = FileFormatVersions.Office2010;
+        builder.AddChild(OfficeOpenXml.Office2010.Word.GradientStopList.ElementType, static () => new OfficeOpenXml.Office2010.Word.GradientStopList());
+        builder.AddChild(OfficeOpenXml.Office2010.Word.LinearShadeProperties.ElementType, static () => new OfficeOpenXml.Office2010.Word.LinearShadeProperties());
+        builder.AddChild(OfficeOpenXml.Office2010.Word.PathShadeProperties.ElementType, static () => new OfficeOpenXml.Office2010.Word.PathShadeProperties());
+        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
+        {
+            new ElementParticle(OfficeOpenXml.Office2010.Word.GradientStopList.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+            new CompositeParticle.Builder(ParticleType.Group, 0, 1, version: FileFormatVersions.Office2010)
+            {
+                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
+                {
+                    new ElementParticle(OfficeOpenXml.Office2010.Word.LinearShadeProperties.ElementType, 1, 1, version: FileFormatVersions.Office2010),
+                    new ElementParticle(OfficeOpenXml.Office2010.Word.PathShadeProperties.ElementType, 1, 1, version: FileFormatVersions.Office2010)
+                }
+            }
+        };
+    }
+
+    /// <summary>
+    /// <para>GradientStopList.</para>
+    /// <para>Represents the following element tag in the schema: w14:gsLst.</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:w14 = http://schemas.microsoft.com/office/word/2010/wordml
+    /// </remarks>
+    public OfficeOpenXml.Office2010.Word.GradientStopList? GradientStopList
+    {
+        get => GetElement(OfficeOpenXml.Office2010.Word.GradientStopList.ElementType) as OfficeOpenXml.Office2010.Word.GradientStopList;
+        set => SetElement(value, OfficeOpenXml.Office2010.Word.GradientStopList.ElementType);
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<GradientFillProperties>(deep);
+}
+
+/// <summary>
+/// <para>Defines the PresetLineDashProperties Class.</para>
+/// <para>This class is available in Office 2010 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is w14:prstDash.</para>
+/// </summary>
+public partial class PresetLineDashProperties : OpenXmlLeafElement
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2010/wordml", "prstDash");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/word/2010/wordml", "CT_PresetLineDashProperties");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    
+
+    /// <summary>
+    /// <para>val, this property is only available in Office 2010 and later.</para>
+    /// <para>Represents the following attribute in the schema: w14:val</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:w14=http://schemas.microsoft.com/office/word/2010/wordml
+    /// </remarks>
+    public EnumValue<OfficeOpenXml.Office2010.Word.PresetLineDashValues>? Val
+    {
+        get => GetAttribute<EnumValue<OfficeOpenXml.Office2010.Word.PresetLineDashValues>>();
+        set => SetAttribute(value);
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.Availability = FileFormatVersions.Office2010;
+        builder.AddElement<PresetLineDashProperties>()
+            .AddAttribute("w14:val", a => a.Val, aBuilder =>
+            {
+                aBuilder.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2010));
+            });
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<PresetLineDashProperties>(deep);
+}
+
+/// <summary>
+/// <para>Defines the LineJoinMiterProperties Class.</para>
+/// <para>This class is available in Office 2010 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is w14:miter.</para>
+/// </summary>
+public partial class LineJoinMiterProperties : OpenXmlLeafElement
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2010/wordml", "miter");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/word/2010/wordml", "CT_LineJoinMiterProperties");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    
+
+    /// <summary>
+    /// <para>lim, this property is only available in Office 2010 and later.</para>
+    /// <para>Represents the following attribute in the schema: w14:lim</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:w14=http://schemas.microsoft.com/office/word/2010/wordml
+    /// </remarks>
+    public Int32Value? Limit
+    {
+        get => GetAttribute<Int32Value>();
+        set => SetAttribute(value);
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.Availability = FileFormatVersions.Office2010;
+        builder.AddElement<LineJoinMiterProperties>()
+            .AddAttribute("w14:lim", a => a.Limit, aBuilder =>
+            {
+                aBuilder.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2010));
+                aBuilder.AddValidator(new NumberValidator() { MinInclusive = (0L) });
+            });
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<LineJoinMiterProperties>(deep);
+}
+
+/// <summary>
+/// <para>Defines the Glow Class.</para>
+/// <para>This class is available in Office 2010 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is w14:glow.</para>
+/// </summary>
+/// <remarks>
+/// <para>The following table lists the possible child types:</para>
+/// <list type="bullet">
+///   <item><see cref="OfficeOpenXml.Office2010.Word.RgbColorModelHex" /> <c>&lt;w14:srgbClr></c></item>
+///   <item><see cref="OfficeOpenXml.Office2010.Word.SchemeColor" /> <c>&lt;w14:schemeClr></c></item>
+/// </list>
+/// </remarks>
+public partial class Glow : OpenXmlCompositeElement
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2010/wordml", "glow");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/word/2010/wordml", "CT_Glow");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+
+    /// <summary>
+    /// Initializes a new instance of the Glow class.
+    /// </summary>
+    public Glow()
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the Glow class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public Glow(IEnumerable<OpenXmlElement> childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the Glow class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public Glow(params OpenXmlElement[] childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the Glow class from outer XML.
+    /// </summary>
+    /// <param name="outerXml">Specifies the outer XML of the element.</param>
+    public Glow(string outerXml) : base(outerXml)
+    {
+    }
+
+    /// <summary>
+    /// <para>rad, this property is only available in Office 2010 and later.</para>
+    /// <para>Represents the following attribute in the schema: w14:rad</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:w14=http://schemas.microsoft.com/office/word/2010/wordml
+    /// </remarks>
+    public Int64Value? GlowRadius
+    {
+        get => GetAttribute<Int64Value>();
+        set => SetAttribute(value);
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.Availability = FileFormatVersions.Office2010;
+        builder.AddChild(OfficeOpenXml.Office2010.Word.RgbColorModelHex.ElementType, static () => new OfficeOpenXml.Office2010.Word.RgbColorModelHex());
+        builder.AddChild(OfficeOpenXml.Office2010.Word.SchemeColor.ElementType, static () => new OfficeOpenXml.Office2010.Word.SchemeColor());
+        builder.AddElement<Glow>()
+            .AddAttribute("w14:rad", a => a.GlowRadius, aBuilder =>
+            {
+                aBuilder.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2010));
+                aBuilder.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (2147483647L) });
+            });
+        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
+        {
+            new CompositeParticle.Builder(ParticleType.Group, 1, 1, version: FileFormatVersions.Office2010)
+            {
+                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
+                {
+                    new ElementParticle(OfficeOpenXml.Office2010.Word.RgbColorModelHex.ElementType, 1, 1, version: FileFormatVersions.Office2010),
+                    new ElementParticle(OfficeOpenXml.Office2010.Word.SchemeColor.ElementType, 1, 1, version: FileFormatVersions.Office2010)
+                }
+            }
+        };
+    }
+
+    /// <summary>
+    /// <para>RgbColorModelHex.</para>
+    /// <para>Represents the following element tag in the schema: w14:srgbClr.</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:w14 = http://schemas.microsoft.com/office/word/2010/wordml
+    /// </remarks>
+    public OfficeOpenXml.Office2010.Word.RgbColorModelHex? RgbColorModelHex
+    {
+        get => GetElement(OfficeOpenXml.Office2010.Word.RgbColorModelHex.ElementType) as OfficeOpenXml.Office2010.Word.RgbColorModelHex;
+        set => SetElement(value, OfficeOpenXml.Office2010.Word.RgbColorModelHex.ElementType);
+    }
+
+    /// <summary>
+    /// <para>SchemeColor.</para>
+    /// <para>Represents the following element tag in the schema: w14:schemeClr.</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:w14 = http://schemas.microsoft.com/office/word/2010/wordml
+    /// </remarks>
+    public OfficeOpenXml.Office2010.Word.SchemeColor? SchemeColor
+    {
+        get => GetElement(OfficeOpenXml.Office2010.Word.SchemeColor.ElementType) as OfficeOpenXml.Office2010.Word.SchemeColor;
+        set => SetElement(value, OfficeOpenXml.Office2010.Word.SchemeColor.ElementType);
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<Glow>(deep);
+}
+
+/// <summary>
+/// <para>Defines the Shadow Class.</para>
+/// <para>This class is available in Office 2010 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is w14:shadow.</para>
+/// </summary>
+/// <remarks>
+/// <para>The following table lists the possible child types:</para>
+/// <list type="bullet">
+///   <item><see cref="OfficeOpenXml.Office2010.Word.RgbColorModelHex" /> <c>&lt;w14:srgbClr></c></item>
+///   <item><see cref="OfficeOpenXml.Office2010.Word.SchemeColor" /> <c>&lt;w14:schemeClr></c></item>
+/// </list>
+/// </remarks>
+public partial class Shadow : OpenXmlCompositeElement
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2010/wordml", "shadow");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/word/2010/wordml", "CT_Shadow");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+
+    /// <summary>
+    /// Initializes a new instance of the Shadow class.
+    /// </summary>
+    public Shadow()
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the Shadow class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public Shadow(IEnumerable<OpenXmlElement> childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the Shadow class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public Shadow(params OpenXmlElement[] childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the Shadow class from outer XML.
+    /// </summary>
+    /// <param name="outerXml">Specifies the outer XML of the element.</param>
+    public Shadow(string outerXml) : base(outerXml)
+    {
+    }
+
+    /// <summary>
+    /// <para>blurRad, this property is only available in Office 2010 and later.</para>
+    /// <para>Represents the following attribute in the schema: w14:blurRad</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:w14=http://schemas.microsoft.com/office/word/2010/wordml
+    /// </remarks>
+    public Int64Value? BlurRadius
+    {
+        get => GetAttribute<Int64Value>();
+        set => SetAttribute(value);
+    }
+
+    /// <summary>
+    /// <para>dist, this property is only available in Office 2010 and later.</para>
+    /// <para>Represents the following attribute in the schema: w14:dist</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:w14=http://schemas.microsoft.com/office/word/2010/wordml
+    /// </remarks>
+    public Int64Value? DistanceFromText
+    {
+        get => GetAttribute<Int64Value>();
+        set => SetAttribute(value);
+    }
+
+    /// <summary>
+    /// <para>dir, this property is only available in Office 2010 and later.</para>
+    /// <para>Represents the following attribute in the schema: w14:dir</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:w14=http://schemas.microsoft.com/office/word/2010/wordml
+    /// </remarks>
+    public Int32Value? DirectionAngle
+    {
+        get => GetAttribute<Int32Value>();
+        set => SetAttribute(value);
+    }
+
+    /// <summary>
+    /// <para>sx, this property is only available in Office 2010 and later.</para>
+    /// <para>Represents the following attribute in the schema: w14:sx</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:w14=http://schemas.microsoft.com/office/word/2010/wordml
+    /// </remarks>
+    public Int32Value? HorizontalScalingFactor
+    {
+        get => GetAttribute<Int32Value>();
+        set => SetAttribute(value);
+    }
+
+    /// <summary>
+    /// <para>sy, this property is only available in Office 2010 and later.</para>
+    /// <para>Represents the following attribute in the schema: w14:sy</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:w14=http://schemas.microsoft.com/office/word/2010/wordml
+    /// </remarks>
+    public Int32Value? VerticalScalingFactor
+    {
+        get => GetAttribute<Int32Value>();
+        set => SetAttribute(value);
+    }
+
+    /// <summary>
+    /// <para>kx, this property is only available in Office 2010 and later.</para>
+    /// <para>Represents the following attribute in the schema: w14:kx</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:w14=http://schemas.microsoft.com/office/word/2010/wordml
+    /// </remarks>
+    public Int32Value? HorizontalSkewAngle
+    {
+        get => GetAttribute<Int32Value>();
+        set => SetAttribute(value);
+    }
+
+    /// <summary>
+    /// <para>ky, this property is only available in Office 2010 and later.</para>
+    /// <para>Represents the following attribute in the schema: w14:ky</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:w14=http://schemas.microsoft.com/office/word/2010/wordml
+    /// </remarks>
+    public Int32Value? VerticalSkewAngle
+    {
+        get => GetAttribute<Int32Value>();
+        set => SetAttribute(value);
+    }
+
+    /// <summary>
+    /// <para>algn, this property is only available in Office 2010 and later.</para>
+    /// <para>Represents the following attribute in the schema: w14:algn</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:w14=http://schemas.microsoft.com/office/word/2010/wordml
+    /// </remarks>
+    public EnumValue<OfficeOpenXml.Office2010.Word.RectangleAlignmentValues>? Alignment
+    {
+        get => GetAttribute<EnumValue<OfficeOpenXml.Office2010.Word.RectangleAlignmentValues>>();
+        set => SetAttribute(value);
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.Availability = FileFormatVersions.Office2010;
+        builder.AddChild(OfficeOpenXml.Office2010.Word.RgbColorModelHex.ElementType, static () => new OfficeOpenXml.Office2010.Word.RgbColorModelHex());
+        builder.AddChild(OfficeOpenXml.Office2010.Word.SchemeColor.ElementType, static () => new OfficeOpenXml.Office2010.Word.SchemeColor());
+        builder.AddElement<Shadow>()
+            .AddAttribute("w14:blurRad", a => a.BlurRadius, aBuilder =>
+            {
+                aBuilder.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2010));
+                aBuilder.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (2147483647L) });
+            })
+            .AddAttribute("w14:dist", a => a.DistanceFromText, aBuilder =>
+            {
+                aBuilder.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2010));
+                aBuilder.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (2147483647L) });
+            })
+            .AddAttribute("w14:dir", a => a.DirectionAngle, aBuilder =>
+            {
+                aBuilder.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2010));
+                aBuilder.AddValidator(new NumberValidator() { MaxExclusive = (21600000L), MinInclusive = (0L) });
+            })
+            .AddAttribute("w14:sx", a => a.HorizontalScalingFactor, aBuilder =>
+            {
+                aBuilder.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2010));
+            })
+            .AddAttribute("w14:sy", a => a.VerticalScalingFactor, aBuilder =>
+            {
+                aBuilder.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2010));
+            })
+            .AddAttribute("w14:kx", a => a.HorizontalSkewAngle, aBuilder =>
+            {
+                aBuilder.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2010));
+                aBuilder.AddValidator(new NumberValidator() { MinExclusive = (-5400000L), MaxExclusive = (5400000L) });
+            })
+            .AddAttribute("w14:ky", a => a.VerticalSkewAngle, aBuilder =>
+            {
+                aBuilder.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2010));
+                aBuilder.AddValidator(new NumberValidator() { MinExclusive = (-5400000L), MaxExclusive = (5400000L) });
+            })
+            .AddAttribute("w14:algn", a => a.Alignment, aBuilder =>
+            {
+                aBuilder.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2010));
+            });
+        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
+        {
+            new CompositeParticle.Builder(ParticleType.Group, 1, 1, version: FileFormatVersions.Office2010)
+            {
+                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
+                {
+                    new ElementParticle(OfficeOpenXml.Office2010.Word.RgbColorModelHex.ElementType, 1, 1, version: FileFormatVersions.Office2010),
+                    new ElementParticle(OfficeOpenXml.Office2010.Word.SchemeColor.ElementType, 1, 1, version: FileFormatVersions.Office2010)
+                }
+            }
+        };
+    }
+
+    /// <summary>
+    /// <para>RgbColorModelHex.</para>
+    /// <para>Represents the following element tag in the schema: w14:srgbClr.</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:w14 = http://schemas.microsoft.com/office/word/2010/wordml
+    /// </remarks>
+    public OfficeOpenXml.Office2010.Word.RgbColorModelHex? RgbColorModelHex
+    {
+        get => GetElement(OfficeOpenXml.Office2010.Word.RgbColorModelHex.ElementType) as OfficeOpenXml.Office2010.Word.RgbColorModelHex;
+        set => SetElement(value, OfficeOpenXml.Office2010.Word.RgbColorModelHex.ElementType);
+    }
+
+    /// <summary>
+    /// <para>SchemeColor.</para>
+    /// <para>Represents the following element tag in the schema: w14:schemeClr.</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:w14 = http://schemas.microsoft.com/office/word/2010/wordml
+    /// </remarks>
+    public OfficeOpenXml.Office2010.Word.SchemeColor? SchemeColor
+    {
+        get => GetElement(OfficeOpenXml.Office2010.Word.SchemeColor.ElementType) as OfficeOpenXml.Office2010.Word.SchemeColor;
+        set => SetElement(value, OfficeOpenXml.Office2010.Word.SchemeColor.ElementType);
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<Shadow>(deep);
+}
+
+/// <summary>
+/// <para>Defines the Reflection Class.</para>
+/// <para>This class is available in Office 2010 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is w14:reflection.</para>
+/// </summary>
+public partial class Reflection : OpenXmlLeafElement
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2010/wordml", "reflection");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/word/2010/wordml", "CT_Reflection");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    
+
+    /// <summary>
+    /// <para>blurRad, this property is only available in Office 2010 and later.</para>
+    /// <para>Represents the following attribute in the schema: w14:blurRad</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:w14=http://schemas.microsoft.com/office/word/2010/wordml
+    /// </remarks>
+    public Int64Value? BlurRadius
+    {
+        get => GetAttribute<Int64Value>();
+        set => SetAttribute(value);
+    }
+
+    /// <summary>
+    /// <para>stA, this property is only available in Office 2010 and later.</para>
+    /// <para>Represents the following attribute in the schema: w14:stA</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:w14=http://schemas.microsoft.com/office/word/2010/wordml
+    /// </remarks>
+    public Int32Value? StartingOpacity
+    {
+        get => GetAttribute<Int32Value>();
+        set => SetAttribute(value);
+    }
+
+    /// <summary>
+    /// <para>stPos, this property is only available in Office 2010 and later.</para>
+    /// <para>Represents the following attribute in the schema: w14:stPos</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:w14=http://schemas.microsoft.com/office/word/2010/wordml
+    /// </remarks>
+    public Int32Value? StartPosition
+    {
+        get => GetAttribute<Int32Value>();
+        set => SetAttribute(value);
+    }
+
+    /// <summary>
+    /// <para>endA, this property is only available in Office 2010 and later.</para>
+    /// <para>Represents the following attribute in the schema: w14:endA</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:w14=http://schemas.microsoft.com/office/word/2010/wordml
+    /// </remarks>
+    public Int32Value? EndingOpacity
+    {
+        get => GetAttribute<Int32Value>();
+        set => SetAttribute(value);
+    }
+
+    /// <summary>
+    /// <para>endPos, this property is only available in Office 2010 and later.</para>
+    /// <para>Represents the following attribute in the schema: w14:endPos</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:w14=http://schemas.microsoft.com/office/word/2010/wordml
+    /// </remarks>
+    public Int32Value? EndPosition
+    {
+        get => GetAttribute<Int32Value>();
+        set => SetAttribute(value);
+    }
+
+    /// <summary>
+    /// <para>dist, this property is only available in Office 2010 and later.</para>
+    /// <para>Represents the following attribute in the schema: w14:dist</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:w14=http://schemas.microsoft.com/office/word/2010/wordml
+    /// </remarks>
+    public Int64Value? DistanceFromText
+    {
+        get => GetAttribute<Int64Value>();
+        set => SetAttribute(value);
+    }
+
+    /// <summary>
+    /// <para>dir, this property is only available in Office 2010 and later.</para>
+    /// <para>Represents the following attribute in the schema: w14:dir</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:w14=http://schemas.microsoft.com/office/word/2010/wordml
+    /// </remarks>
+    public Int32Value? DirectionAngle
+    {
+        get => GetAttribute<Int32Value>();
+        set => SetAttribute(value);
+    }
+
+    /// <summary>
+    /// <para>fadeDir, this property is only available in Office 2010 and later.</para>
+    /// <para>Represents the following attribute in the schema: w14:fadeDir</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:w14=http://schemas.microsoft.com/office/word/2010/wordml
+    /// </remarks>
+    public Int32Value? FadeDirection
+    {
+        get => GetAttribute<Int32Value>();
+        set => SetAttribute(value);
+    }
+
+    /// <summary>
+    /// <para>sx, this property is only available in Office 2010 and later.</para>
+    /// <para>Represents the following attribute in the schema: w14:sx</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:w14=http://schemas.microsoft.com/office/word/2010/wordml
+    /// </remarks>
+    public Int32Value? HorizontalScalingFactor
+    {
+        get => GetAttribute<Int32Value>();
+        set => SetAttribute(value);
+    }
+
+    /// <summary>
+    /// <para>sy, this property is only available in Office 2010 and later.</para>
+    /// <para>Represents the following attribute in the schema: w14:sy</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:w14=http://schemas.microsoft.com/office/word/2010/wordml
+    /// </remarks>
+    public Int32Value? VerticalScalingFactor
+    {
+        get => GetAttribute<Int32Value>();
+        set => SetAttribute(value);
+    }
+
+    /// <summary>
+    /// <para>kx, this property is only available in Office 2010 and later.</para>
+    /// <para>Represents the following attribute in the schema: w14:kx</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:w14=http://schemas.microsoft.com/office/word/2010/wordml
+    /// </remarks>
+    public Int32Value? HorizontalSkewAngle
+    {
+        get => GetAttribute<Int32Value>();
+        set => SetAttribute(value);
+    }
+
+    /// <summary>
+    /// <para>ky, this property is only available in Office 2010 and later.</para>
+    /// <para>Represents the following attribute in the schema: w14:ky</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:w14=http://schemas.microsoft.com/office/word/2010/wordml
+    /// </remarks>
+    public Int32Value? VerticalSkewAngle
+    {
+        get => GetAttribute<Int32Value>();
+        set => SetAttribute(value);
+    }
+
+    /// <summary>
+    /// <para>algn, this property is only available in Office 2010 and later.</para>
+    /// <para>Represents the following attribute in the schema: w14:algn</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:w14=http://schemas.microsoft.com/office/word/2010/wordml
+    /// </remarks>
+    public EnumValue<OfficeOpenXml.Office2010.Word.RectangleAlignmentValues>? Alignment
+    {
+        get => GetAttribute<EnumValue<OfficeOpenXml.Office2010.Word.RectangleAlignmentValues>>();
+        set => SetAttribute(value);
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.Availability = FileFormatVersions.Office2010;
+        builder.AddElement<Reflection>()
+            .AddAttribute("w14:blurRad", a => a.BlurRadius, aBuilder =>
+            {
+                aBuilder.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2010));
+                aBuilder.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (2147483647L) });
+            })
+            .AddAttribute("w14:stA", a => a.StartingOpacity, aBuilder =>
+            {
+                aBuilder.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2010));
+                aBuilder.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (100000L) });
+            })
+            .AddAttribute("w14:stPos", a => a.StartPosition, aBuilder =>
+            {
+                aBuilder.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2010));
+                aBuilder.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (100000L) });
+            })
+            .AddAttribute("w14:endA", a => a.EndingOpacity, aBuilder =>
+            {
+                aBuilder.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2010));
+                aBuilder.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (100000L) });
+            })
+            .AddAttribute("w14:endPos", a => a.EndPosition, aBuilder =>
+            {
+                aBuilder.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2010));
+                aBuilder.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (100000L) });
+            })
+            .AddAttribute("w14:dist", a => a.DistanceFromText, aBuilder =>
+            {
+                aBuilder.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2010));
+                aBuilder.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (2147483647L) });
+            })
+            .AddAttribute("w14:dir", a => a.DirectionAngle, aBuilder =>
+            {
+                aBuilder.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2010));
+                aBuilder.AddValidator(new NumberValidator() { MaxExclusive = (21600000L), MinInclusive = (0L) });
+            })
+            .AddAttribute("w14:fadeDir", a => a.FadeDirection, aBuilder =>
+            {
+                aBuilder.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2010));
+                aBuilder.AddValidator(new NumberValidator() { MaxExclusive = (21600000L), MinInclusive = (0L) });
+            })
+            .AddAttribute("w14:sx", a => a.HorizontalScalingFactor, aBuilder =>
+            {
+                aBuilder.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2010));
+            })
+            .AddAttribute("w14:sy", a => a.VerticalScalingFactor, aBuilder =>
+            {
+                aBuilder.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2010));
+            })
+            .AddAttribute("w14:kx", a => a.HorizontalSkewAngle, aBuilder =>
+            {
+                aBuilder.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2010));
+                aBuilder.AddValidator(new NumberValidator() { MinExclusive = (-5400000L), MaxExclusive = (5400000L) });
+            })
+            .AddAttribute("w14:ky", a => a.VerticalSkewAngle, aBuilder =>
+            {
+                aBuilder.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2010));
+                aBuilder.AddValidator(new NumberValidator() { MinExclusive = (-5400000L), MaxExclusive = (5400000L) });
+            })
+            .AddAttribute("w14:algn", a => a.Alignment, aBuilder =>
+            {
+                aBuilder.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2010));
+            });
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<Reflection>(deep);
+}
+
+/// <summary>
+/// <para>Defines the TextOutlineEffect Class.</para>
+/// <para>This class is available in Office 2010 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is w14:textOutline.</para>
+/// </summary>
+/// <remarks>
+/// <para>The following table lists the possible child types:</para>
+/// <list type="bullet">
+///   <item><see cref="OfficeOpenXml.Office2010.Word.NoFillEmpty" /> <c>&lt;w14:noFill></c></item>
+///   <item><see cref="OfficeOpenXml.Office2010.Word.RoundEmpty" /> <c>&lt;w14:round></c></item>
+///   <item><see cref="OfficeOpenXml.Office2010.Word.BevelEmpty" /> <c>&lt;w14:bevel></c></item>
+///   <item><see cref="OfficeOpenXml.Office2010.Word.GradientFillProperties" /> <c>&lt;w14:gradFill></c></item>
+///   <item><see cref="OfficeOpenXml.Office2010.Word.LineJoinMiterProperties" /> <c>&lt;w14:miter></c></item>
+///   <item><see cref="OfficeOpenXml.Office2010.Word.PresetLineDashProperties" /> <c>&lt;w14:prstDash></c></item>
+///   <item><see cref="OfficeOpenXml.Office2010.Word.SolidColorFillProperties" /> <c>&lt;w14:solidFill></c></item>
+/// </list>
+/// </remarks>
+public partial class TextOutlineEffect : OpenXmlCompositeElement
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2010/wordml", "textOutline");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/word/2010/wordml", "CT_TextOutlineEffect");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+
+    /// <summary>
+    /// Initializes a new instance of the TextOutlineEffect class.
+    /// </summary>
+    public TextOutlineEffect()
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the TextOutlineEffect class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public TextOutlineEffect(IEnumerable<OpenXmlElement> childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the TextOutlineEffect class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public TextOutlineEffect(params OpenXmlElement[] childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the TextOutlineEffect class from outer XML.
+    /// </summary>
+    /// <param name="outerXml">Specifies the outer XML of the element.</param>
+    public TextOutlineEffect(string outerXml) : base(outerXml)
+    {
+    }
+
+    /// <summary>
+    /// <para>w, this property is only available in Office 2010 and later.</para>
+    /// <para>Represents the following attribute in the schema: w14:w</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:w14=http://schemas.microsoft.com/office/word/2010/wordml
+    /// </remarks>
+    public Int32Value? LineWidth
+    {
+        get => GetAttribute<Int32Value>();
+        set => SetAttribute(value);
+    }
+
+    /// <summary>
+    /// <para>cap, this property is only available in Office 2010 and later.</para>
+    /// <para>Represents the following attribute in the schema: w14:cap</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:w14=http://schemas.microsoft.com/office/word/2010/wordml
+    /// </remarks>
+    public EnumValue<OfficeOpenXml.Office2010.Word.LineCapValues>? CapType
+    {
+        get => GetAttribute<EnumValue<OfficeOpenXml.Office2010.Word.LineCapValues>>();
+        set => SetAttribute(value);
+    }
+
+    /// <summary>
+    /// <para>cmpd, this property is only available in Office 2010 and later.</para>
+    /// <para>Represents the following attribute in the schema: w14:cmpd</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:w14=http://schemas.microsoft.com/office/word/2010/wordml
+    /// </remarks>
+    public EnumValue<OfficeOpenXml.Office2010.Word.CompoundLineValues>? Compound
+    {
+        get => GetAttribute<EnumValue<OfficeOpenXml.Office2010.Word.CompoundLineValues>>();
+        set => SetAttribute(value);
+    }
+
+    /// <summary>
+    /// <para>algn, this property is only available in Office 2010 and later.</para>
+    /// <para>Represents the following attribute in the schema: w14:algn</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:w14=http://schemas.microsoft.com/office/word/2010/wordml
+    /// </remarks>
+    public EnumValue<OfficeOpenXml.Office2010.Word.PenAlignmentValues>? Alignment
+    {
+        get => GetAttribute<EnumValue<OfficeOpenXml.Office2010.Word.PenAlignmentValues>>();
+        set => SetAttribute(value);
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.Availability = FileFormatVersions.Office2010;
+        builder.AddChild(OfficeOpenXml.Office2010.Word.NoFillEmpty.ElementType, static () => new OfficeOpenXml.Office2010.Word.NoFillEmpty());
+        builder.AddChild(OfficeOpenXml.Office2010.Word.RoundEmpty.ElementType, static () => new OfficeOpenXml.Office2010.Word.RoundEmpty());
+        builder.AddChild(OfficeOpenXml.Office2010.Word.BevelEmpty.ElementType, static () => new OfficeOpenXml.Office2010.Word.BevelEmpty());
+        builder.AddChild(OfficeOpenXml.Office2010.Word.GradientFillProperties.ElementType, static () => new OfficeOpenXml.Office2010.Word.GradientFillProperties());
+        builder.AddChild(OfficeOpenXml.Office2010.Word.LineJoinMiterProperties.ElementType, static () => new OfficeOpenXml.Office2010.Word.LineJoinMiterProperties());
+        builder.AddChild(OfficeOpenXml.Office2010.Word.PresetLineDashProperties.ElementType, static () => new OfficeOpenXml.Office2010.Word.PresetLineDashProperties());
+        builder.AddChild(OfficeOpenXml.Office2010.Word.SolidColorFillProperties.ElementType, static () => new OfficeOpenXml.Office2010.Word.SolidColorFillProperties());
+        builder.AddElement<TextOutlineEffect>()
+            .AddAttribute("w14:w", a => a.LineWidth, aBuilder =>
+            {
+                aBuilder.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2010));
+                aBuilder.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (20116800L) });
+            })
+            .AddAttribute("w14:cap", a => a.CapType, aBuilder =>
+            {
+                aBuilder.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2010));
+            })
+            .AddAttribute("w14:cmpd", a => a.Compound, aBuilder =>
+            {
+                aBuilder.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2010));
+            })
+            .AddAttribute("w14:algn", a => a.Alignment, aBuilder =>
+            {
+                aBuilder.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2010));
+            });
+        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
+        {
+            new CompositeParticle.Builder(ParticleType.Group, 0, 1, version: FileFormatVersions.Office2010)
+            {
+                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
+                {
+                    new ElementParticle(OfficeOpenXml.Office2010.Word.NoFillEmpty.ElementType, 1, 1, version: FileFormatVersions.Office2010),
+                    new ElementParticle(OfficeOpenXml.Office2010.Word.SolidColorFillProperties.ElementType, 1, 1, version: FileFormatVersions.Office2010),
+                    new ElementParticle(OfficeOpenXml.Office2010.Word.GradientFillProperties.ElementType, 1, 1, version: FileFormatVersions.Office2010)
+                }
+            },
+            new CompositeParticle.Builder(ParticleType.Group, 0, 1, version: FileFormatVersions.Office2010)
+            {
+                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
+                {
+                    new ElementParticle(OfficeOpenXml.Office2010.Word.PresetLineDashProperties.ElementType, 1, 1, version: FileFormatVersions.Office2010)
+                }
+            },
+            new CompositeParticle.Builder(ParticleType.Group, 0, 1, version: FileFormatVersions.Office2010)
+            {
+                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
+                {
+                    new ElementParticle(OfficeOpenXml.Office2010.Word.RoundEmpty.ElementType, 1, 1, version: FileFormatVersions.Office2010),
+                    new ElementParticle(OfficeOpenXml.Office2010.Word.BevelEmpty.ElementType, 1, 1, version: FileFormatVersions.Office2010),
+                    new ElementParticle(OfficeOpenXml.Office2010.Word.LineJoinMiterProperties.ElementType, 1, 1, version: FileFormatVersions.Office2010)
+                }
+            }
+        };
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<TextOutlineEffect>(deep);
+}
+
+/// <summary>
+/// <para>Defines the FillTextEffect Class.</para>
+/// <para>This class is available in Office 2010 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is w14:textFill.</para>
+/// </summary>
+/// <remarks>
+/// <para>The following table lists the possible child types:</para>
+/// <list type="bullet">
+///   <item><see cref="OfficeOpenXml.Office2010.Word.NoFillEmpty" /> <c>&lt;w14:noFill></c></item>
+///   <item><see cref="OfficeOpenXml.Office2010.Word.GradientFillProperties" /> <c>&lt;w14:gradFill></c></item>
+///   <item><see cref="OfficeOpenXml.Office2010.Word.SolidColorFillProperties" /> <c>&lt;w14:solidFill></c></item>
+/// </list>
+/// </remarks>
+public partial class FillTextEffect : OpenXmlCompositeElement
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2010/wordml", "textFill");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/word/2010/wordml", "CT_FillTextEffect");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+
+    /// <summary>
+    /// Initializes a new instance of the FillTextEffect class.
+    /// </summary>
+    public FillTextEffect()
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the FillTextEffect class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public FillTextEffect(IEnumerable<OpenXmlElement> childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the FillTextEffect class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public FillTextEffect(params OpenXmlElement[] childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the FillTextEffect class from outer XML.
+    /// </summary>
+    /// <param name="outerXml">Specifies the outer XML of the element.</param>
+    public FillTextEffect(string outerXml) : base(outerXml)
+    {
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.Availability = FileFormatVersions.Office2010;
+        builder.AddChild(OfficeOpenXml.Office2010.Word.NoFillEmpty.ElementType, static () => new OfficeOpenXml.Office2010.Word.NoFillEmpty());
+        builder.AddChild(OfficeOpenXml.Office2010.Word.GradientFillProperties.ElementType, static () => new OfficeOpenXml.Office2010.Word.GradientFillProperties());
+        builder.AddChild(OfficeOpenXml.Office2010.Word.SolidColorFillProperties.ElementType, static () => new OfficeOpenXml.Office2010.Word.SolidColorFillProperties());
+        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
+        {
+            new CompositeParticle.Builder(ParticleType.Group, 0, 1, version: FileFormatVersions.Office2010)
+            {
+                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
+                {
+                    new ElementParticle(OfficeOpenXml.Office2010.Word.NoFillEmpty.ElementType, 1, 1, version: FileFormatVersions.Office2010),
+                    new ElementParticle(OfficeOpenXml.Office2010.Word.SolidColorFillProperties.ElementType, 1, 1, version: FileFormatVersions.Office2010),
+                    new ElementParticle(OfficeOpenXml.Office2010.Word.GradientFillProperties.ElementType, 1, 1, version: FileFormatVersions.Office2010)
+                }
+            }
+        };
+    }
+
+    /// <summary>
+    /// <para>NoFillEmpty.</para>
+    /// <para>Represents the following element tag in the schema: w14:noFill.</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:w14 = http://schemas.microsoft.com/office/word/2010/wordml
+    /// </remarks>
+    public OfficeOpenXml.Office2010.Word.NoFillEmpty? NoFillEmpty
+    {
+        get => GetElement(OfficeOpenXml.Office2010.Word.NoFillEmpty.ElementType) as OfficeOpenXml.Office2010.Word.NoFillEmpty;
+        set => SetElement(value, OfficeOpenXml.Office2010.Word.NoFillEmpty.ElementType);
+    }
+
+    /// <summary>
+    /// <para>SolidColorFillProperties.</para>
+    /// <para>Represents the following element tag in the schema: w14:solidFill.</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:w14 = http://schemas.microsoft.com/office/word/2010/wordml
+    /// </remarks>
+    public OfficeOpenXml.Office2010.Word.SolidColorFillProperties? SolidColorFillProperties
+    {
+        get => GetElement(OfficeOpenXml.Office2010.Word.SolidColorFillProperties.ElementType) as OfficeOpenXml.Office2010.Word.SolidColorFillProperties;
+        set => SetElement(value, OfficeOpenXml.Office2010.Word.SolidColorFillProperties.ElementType);
+    }
+
+    /// <summary>
+    /// <para>GradientFillProperties.</para>
+    /// <para>Represents the following element tag in the schema: w14:gradFill.</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:w14 = http://schemas.microsoft.com/office/word/2010/wordml
+    /// </remarks>
+    public OfficeOpenXml.Office2010.Word.GradientFillProperties? GradientFillProperties
+    {
+        get => GetElement(OfficeOpenXml.Office2010.Word.GradientFillProperties.ElementType) as OfficeOpenXml.Office2010.Word.GradientFillProperties;
+        set => SetElement(value, OfficeOpenXml.Office2010.Word.GradientFillProperties.ElementType);
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<FillTextEffect>(deep);
+}
+
+/// <summary>
+/// <para>Defines the Scene3D Class.</para>
+/// <para>This class is available in Office 2010 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is w14:scene3d.</para>
+/// </summary>
+/// <remarks>
+/// <para>The following table lists the possible child types:</para>
+/// <list type="bullet">
+///   <item><see cref="OfficeOpenXml.Office2010.Word.Camera" /> <c>&lt;w14:camera></c></item>
+///   <item><see cref="OfficeOpenXml.Office2010.Word.LightRig" /> <c>&lt;w14:lightRig></c></item>
+/// </list>
+/// </remarks>
+public partial class Scene3D : OpenXmlCompositeElement
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2010/wordml", "scene3d");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/word/2010/wordml", "CT_Scene3D");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+
+    /// <summary>
+    /// Initializes a new instance of the Scene3D class.
+    /// </summary>
+    public Scene3D()
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the Scene3D class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public Scene3D(IEnumerable<OpenXmlElement> childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the Scene3D class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public Scene3D(params OpenXmlElement[] childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the Scene3D class from outer XML.
+    /// </summary>
+    /// <param name="outerXml">Specifies the outer XML of the element.</param>
+    public Scene3D(string outerXml) : base(outerXml)
+    {
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.Availability = FileFormatVersions.Office2010;
+        builder.AddChild(OfficeOpenXml.Office2010.Word.Camera.ElementType, static () => new OfficeOpenXml.Office2010.Word.Camera());
+        builder.AddChild(OfficeOpenXml.Office2010.Word.LightRig.ElementType, static () => new OfficeOpenXml.Office2010.Word.LightRig());
+        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
+        {
+            new ElementParticle(OfficeOpenXml.Office2010.Word.Camera.ElementType, 1, 1, version: FileFormatVersions.Office2010),
+            new ElementParticle(OfficeOpenXml.Office2010.Word.LightRig.ElementType, 1, 1, version: FileFormatVersions.Office2010)
+        };
+    }
+
+    /// <summary>
+    /// <para>Camera.</para>
+    /// <para>Represents the following element tag in the schema: w14:camera.</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:w14 = http://schemas.microsoft.com/office/word/2010/wordml
+    /// </remarks>
+    public OfficeOpenXml.Office2010.Word.Camera? Camera
+    {
+        get => GetElement(OfficeOpenXml.Office2010.Word.Camera.ElementType) as OfficeOpenXml.Office2010.Word.Camera;
+        set => SetElement(value, OfficeOpenXml.Office2010.Word.Camera.ElementType);
+    }
+
+    /// <summary>
+    /// <para>LightRig.</para>
+    /// <para>Represents the following element tag in the schema: w14:lightRig.</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:w14 = http://schemas.microsoft.com/office/word/2010/wordml
+    /// </remarks>
+    public OfficeOpenXml.Office2010.Word.LightRig? LightRig
+    {
+        get => GetElement(OfficeOpenXml.Office2010.Word.LightRig.ElementType) as OfficeOpenXml.Office2010.Word.LightRig;
+        set => SetElement(value, OfficeOpenXml.Office2010.Word.LightRig.ElementType);
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<Scene3D>(deep);
+}
+
+/// <summary>
+/// <para>Defines the Properties3D Class.</para>
+/// <para>This class is available in Office 2010 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is w14:props3d.</para>
+/// </summary>
+/// <remarks>
+/// <para>The following table lists the possible child types:</para>
+/// <list type="bullet">
+///   <item><see cref="OfficeOpenXml.Office2010.Word.BevelTop" /> <c>&lt;w14:bevelT></c></item>
+///   <item><see cref="OfficeOpenXml.Office2010.Word.BevelBottom" /> <c>&lt;w14:bevelB></c></item>
+///   <item><see cref="OfficeOpenXml.Office2010.Word.ExtrusionColor" /> <c>&lt;w14:extrusionClr></c></item>
+///   <item><see cref="OfficeOpenXml.Office2010.Word.ContourColor" /> <c>&lt;w14:contourClr></c></item>
+/// </list>
+/// </remarks>
+public partial class Properties3D : OpenXmlCompositeElement
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2010/wordml", "props3d");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/word/2010/wordml", "CT_Props3D");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+
+    /// <summary>
+    /// Initializes a new instance of the Properties3D class.
+    /// </summary>
+    public Properties3D()
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the Properties3D class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public Properties3D(IEnumerable<OpenXmlElement> childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the Properties3D class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public Properties3D(params OpenXmlElement[] childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the Properties3D class from outer XML.
+    /// </summary>
+    /// <param name="outerXml">Specifies the outer XML of the element.</param>
+    public Properties3D(string outerXml) : base(outerXml)
+    {
+    }
+
+    /// <summary>
+    /// <para>extrusionH, this property is only available in Office 2010 and later.</para>
+    /// <para>Represents the following attribute in the schema: w14:extrusionH</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:w14=http://schemas.microsoft.com/office/word/2010/wordml
+    /// </remarks>
+    public Int64Value? ExtrusionHeight
+    {
+        get => GetAttribute<Int64Value>();
+        set => SetAttribute(value);
+    }
+
+    /// <summary>
+    /// <para>contourW, this property is only available in Office 2010 and later.</para>
+    /// <para>Represents the following attribute in the schema: w14:contourW</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:w14=http://schemas.microsoft.com/office/word/2010/wordml
+    /// </remarks>
+    public Int64Value? ContourWidth
+    {
+        get => GetAttribute<Int64Value>();
+        set => SetAttribute(value);
+    }
+
+    /// <summary>
+    /// <para>prstMaterial, this property is only available in Office 2010 and later.</para>
+    /// <para>Represents the following attribute in the schema: w14:prstMaterial</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:w14=http://schemas.microsoft.com/office/word/2010/wordml
+    /// </remarks>
+    public EnumValue<OfficeOpenXml.Office2010.Word.PresetMaterialTypeValues>? PresetMaterialType
+    {
+        get => GetAttribute<EnumValue<OfficeOpenXml.Office2010.Word.PresetMaterialTypeValues>>();
+        set => SetAttribute(value);
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.Availability = FileFormatVersions.Office2010;
+        builder.AddChild(OfficeOpenXml.Office2010.Word.BevelTop.ElementType, static () => new OfficeOpenXml.Office2010.Word.BevelTop());
+        builder.AddChild(OfficeOpenXml.Office2010.Word.BevelBottom.ElementType, static () => new OfficeOpenXml.Office2010.Word.BevelBottom());
+        builder.AddChild(OfficeOpenXml.Office2010.Word.ExtrusionColor.ElementType, static () => new OfficeOpenXml.Office2010.Word.ExtrusionColor());
+        builder.AddChild(OfficeOpenXml.Office2010.Word.ContourColor.ElementType, static () => new OfficeOpenXml.Office2010.Word.ContourColor());
+        builder.AddElement<Properties3D>()
+            .AddAttribute("w14:extrusionH", a => a.ExtrusionHeight, aBuilder =>
+            {
+                aBuilder.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2010));
+                aBuilder.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (2147483647L) });
+            })
+            .AddAttribute("w14:contourW", a => a.ContourWidth, aBuilder =>
+            {
+                aBuilder.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2010));
+                aBuilder.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (2147483647L) });
+            })
+            .AddAttribute("w14:prstMaterial", a => a.PresetMaterialType, aBuilder =>
+            {
+                aBuilder.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2010));
+                aBuilder.AddValidator(new StringValidator() { IsToken = (true) });
+            });
+        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
+        {
+            new ElementParticle(OfficeOpenXml.Office2010.Word.BevelTop.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+            new ElementParticle(OfficeOpenXml.Office2010.Word.BevelBottom.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+            new ElementParticle(OfficeOpenXml.Office2010.Word.ExtrusionColor.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+            new ElementParticle(OfficeOpenXml.Office2010.Word.ContourColor.ElementType, 0, 1, version: FileFormatVersions.Office2010)
+        };
+    }
+
+    /// <summary>
+    /// <para>BevelTop.</para>
+    /// <para>Represents the following element tag in the schema: w14:bevelT.</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:w14 = http://schemas.microsoft.com/office/word/2010/wordml
+    /// </remarks>
+    public OfficeOpenXml.Office2010.Word.BevelTop? BevelTop
+    {
+        get => GetElement(OfficeOpenXml.Office2010.Word.BevelTop.ElementType) as OfficeOpenXml.Office2010.Word.BevelTop;
+        set => SetElement(value, OfficeOpenXml.Office2010.Word.BevelTop.ElementType);
+    }
+
+    /// <summary>
+    /// <para>BevelBottom.</para>
+    /// <para>Represents the following element tag in the schema: w14:bevelB.</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:w14 = http://schemas.microsoft.com/office/word/2010/wordml
+    /// </remarks>
+    public OfficeOpenXml.Office2010.Word.BevelBottom? BevelBottom
+    {
+        get => GetElement(OfficeOpenXml.Office2010.Word.BevelBottom.ElementType) as OfficeOpenXml.Office2010.Word.BevelBottom;
+        set => SetElement(value, OfficeOpenXml.Office2010.Word.BevelBottom.ElementType);
+    }
+
+    /// <summary>
+    /// <para>ExtrusionColor.</para>
+    /// <para>Represents the following element tag in the schema: w14:extrusionClr.</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:w14 = http://schemas.microsoft.com/office/word/2010/wordml
+    /// </remarks>
+    public OfficeOpenXml.Office2010.Word.ExtrusionColor? ExtrusionColor
+    {
+        get => GetElement(OfficeOpenXml.Office2010.Word.ExtrusionColor.ElementType) as OfficeOpenXml.Office2010.Word.ExtrusionColor;
+        set => SetElement(value, OfficeOpenXml.Office2010.Word.ExtrusionColor.ElementType);
+    }
+
+    /// <summary>
+    /// <para>ContourColor.</para>
+    /// <para>Represents the following element tag in the schema: w14:contourClr.</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:w14 = http://schemas.microsoft.com/office/word/2010/wordml
+    /// </remarks>
+    public OfficeOpenXml.Office2010.Word.ContourColor? ContourColor
+    {
+        get => GetElement(OfficeOpenXml.Office2010.Word.ContourColor.ElementType) as OfficeOpenXml.Office2010.Word.ContourColor;
+        set => SetElement(value, OfficeOpenXml.Office2010.Word.ContourColor.ElementType);
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<Properties3D>(deep);
+}
+
+/// <summary>
+/// <para>Defines the Ligatures Class.</para>
+/// <para>This class is available in Office 2010 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is w14:ligatures.</para>
+/// </summary>
+public partial class Ligatures : OpenXmlLeafElement
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2010/wordml", "ligatures");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/word/2010/wordml", "CT_Ligatures");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    
+
+    /// <summary>
+    /// <para>val, this property is only available in Office 2010 and later.</para>
+    /// <para>Represents the following attribute in the schema: w14:val</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:w14=http://schemas.microsoft.com/office/word/2010/wordml
+    /// </remarks>
+    public EnumValue<OfficeOpenXml.Office2010.Word.LigaturesValues>? Val
+    {
+        get => GetAttribute<EnumValue<OfficeOpenXml.Office2010.Word.LigaturesValues>>();
+        set => SetAttribute(value);
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.Availability = FileFormatVersions.Office2010;
+        builder.AddElement<Ligatures>()
+            .AddAttribute("w14:val", a => a.Val, aBuilder =>
+            {
+                aBuilder.AddValidator(RequiredValidator.Instance);
+                aBuilder.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2010));
+            });
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<Ligatures>(deep);
+}
+
+/// <summary>
+/// <para>Defines the NumberingFormat Class.</para>
+/// <para>This class is available in Office 2010 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is w14:numForm.</para>
+/// </summary>
+public partial class NumberingFormat : OpenXmlLeafElement
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2010/wordml", "numForm");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/word/2010/wordml", "CT_NumForm");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    
+
+    /// <summary>
+    /// <para>val, this property is only available in Office 2010 and later.</para>
+    /// <para>Represents the following attribute in the schema: w14:val</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:w14=http://schemas.microsoft.com/office/word/2010/wordml
+    /// </remarks>
+    public EnumValue<OfficeOpenXml.Office2010.Word.NumberFormValues>? Val
+    {
+        get => GetAttribute<EnumValue<OfficeOpenXml.Office2010.Word.NumberFormValues>>();
+        set => SetAttribute(value);
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.Availability = FileFormatVersions.Office2010;
+        builder.AddElement<NumberingFormat>()
+            .AddAttribute("w14:val", a => a.Val, aBuilder =>
+            {
+                aBuilder.AddValidator(RequiredValidator.Instance);
+                aBuilder.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2010));
+            });
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<NumberingFormat>(deep);
+}
+
+/// <summary>
+/// <para>Defines the NumberSpacing Class.</para>
+/// <para>This class is available in Office 2010 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is w14:numSpacing.</para>
+/// </summary>
+public partial class NumberSpacing : OpenXmlLeafElement
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2010/wordml", "numSpacing");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/word/2010/wordml", "CT_NumSpacing");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    
+
+    /// <summary>
+    /// <para>val, this property is only available in Office 2010 and later.</para>
+    /// <para>Represents the following attribute in the schema: w14:val</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:w14=http://schemas.microsoft.com/office/word/2010/wordml
+    /// </remarks>
+    public EnumValue<OfficeOpenXml.Office2010.Word.NumberSpacingValues>? Val
+    {
+        get => GetAttribute<EnumValue<OfficeOpenXml.Office2010.Word.NumberSpacingValues>>();
+        set => SetAttribute(value);
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.Availability = FileFormatVersions.Office2010;
+        builder.AddElement<NumberSpacing>()
+            .AddAttribute("w14:val", a => a.Val, aBuilder =>
+            {
+                aBuilder.AddValidator(RequiredValidator.Instance);
+                aBuilder.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2010));
+            });
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<NumberSpacing>(deep);
+}
+
+/// <summary>
+/// <para>Defines the StylisticSets Class.</para>
+/// <para>This class is available in Office 2010 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is w14:stylisticSets.</para>
+/// </summary>
+/// <remarks>
+/// <para>The following table lists the possible child types:</para>
+/// <list type="bullet">
+///   <item><see cref="OfficeOpenXml.Office2010.Word.StyleSet" /> <c>&lt;w14:styleSet></c></item>
+/// </list>
+/// </remarks>
+public partial class StylisticSets : OpenXmlCompositeElement
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2010/wordml", "stylisticSets");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/word/2010/wordml", "CT_StylisticSets");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+
+    /// <summary>
+    /// Initializes a new instance of the StylisticSets class.
+    /// </summary>
+    public StylisticSets()
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the StylisticSets class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public StylisticSets(IEnumerable<OpenXmlElement> childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the StylisticSets class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public StylisticSets(params OpenXmlElement[] childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the StylisticSets class from outer XML.
+    /// </summary>
+    /// <param name="outerXml">Specifies the outer XML of the element.</param>
+    public StylisticSets(string outerXml) : base(outerXml)
+    {
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.Availability = FileFormatVersions.Office2010;
+        builder.AddChild(OfficeOpenXml.Office2010.Word.StyleSet.ElementType, static () => new OfficeOpenXml.Office2010.Word.StyleSet());
+        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 0, 1)
+        {
+            new ElementParticle(OfficeOpenXml.Office2010.Word.StyleSet.ElementType, 0, 0, version: FileFormatVersions.Office2010)
+        };
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<StylisticSets>(deep);
+}
+
+/// <summary>
+/// <para>Defines the ContextualAlternatives Class.</para>
+/// <para>This class is available in Office 2010 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is w14:cntxtAlts.</para>
+/// </summary>
+public partial class ContextualAlternatives : OnOffType
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2010/wordml", "cntxtAlts");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/word/2010/wordml", "CT_OnOff");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.Availability = FileFormatVersions.Office2010;
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<ContextualAlternatives>(deep);
+}
+
+/// <summary>
+/// <para>Defines the ConflictMode Class.</para>
+/// <para>This class is available in Office 2010 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is w14:conflictMode.</para>
+/// </summary>
+public partial class ConflictMode : OnOffType
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2010/wordml", "conflictMode");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/word/2010/wordml", "CT_OnOff");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.Availability = FileFormatVersions.Office2010;
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<ConflictMode>(deep);
+}
+
+/// <summary>
+/// <para>Defines the DiscardImageEditingData Class.</para>
+/// <para>This class is available in Office 2010 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is w14:discardImageEditingData.</para>
+/// </summary>
+public partial class DiscardImageEditingData : OnOffType
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2010/wordml", "discardImageEditingData");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/word/2010/wordml", "CT_OnOff");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.Availability = FileFormatVersions.Office2010;
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<DiscardImageEditingData>(deep);
+}
+
+/// <summary>
+/// <para>Defines the Checked Class.</para>
+/// <para>This class is available in Office 2010 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is w14:checked.</para>
+/// </summary>
+public partial class Checked : OnOffType
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2010/wordml", "checked");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/word/2010/wordml", "CT_OnOff");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.Availability = FileFormatVersions.Office2010;
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<Checked>(deep);
+}
+
+/// <summary>
+/// <para>Defines the OnOffType Class.</para>
+/// <para>This class is available in Office 2010 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is :.</para>
+/// </summary>
+public abstract partial class OnOffType : OpenXmlLeafElement
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new(string.Empty, string.Empty);
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/word/2010/wordml", "CT_OnOff");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    
+
+    /// <summary>
+    /// <para>val, this property is only available in Office 2010 and later.</para>
+    /// <para>Represents the following attribute in the schema: w14:val</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:w14=http://schemas.microsoft.com/office/word/2010/wordml
+    /// </remarks>
+    public EnumValue<OfficeOpenXml.Office2010.Word.OnOffValues>? Val
+    {
+        get => GetAttribute<EnumValue<OfficeOpenXml.Office2010.Word.OnOffValues>>();
+        set => SetAttribute(value);
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.AddElement<OnOffType>()
+            .AddAttribute("w14:val", a => a.Val, aBuilder =>
+            {
+                aBuilder.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2010));
+            });
+    }
+}
+
+/// <summary>
+/// <para>Defines the ContentPart Class.</para>
+/// <para>This class is available in Office 2010 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is w14:contentPart.</para>
+/// </summary>
+/// <remarks>
+/// <para>The following table lists the possible child types:</para>
+/// <list type="bullet">
+///   <item><see cref="OfficeOpenXml.Office2010.Word.OfficeArtExtensionList" /> <c>&lt;w14:extLst></c></item>
+///   <item><see cref="OfficeOpenXml.Office2010.Word.Transform2D" /> <c>&lt;w14:xfrm></c></item>
+///   <item><see cref="OfficeOpenXml.Office2010.Word.WordNonVisualContentPartShapeProperties" /> <c>&lt;w14:nvContentPartPr></c></item>
+/// </list>
+/// </remarks>
+public partial class ContentPart : OpenXmlCompositeElement
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2010/wordml", "contentPart");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/word/2010/wordml", "CT_WordContentPart");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+
+    /// <summary>
+    /// Initializes a new instance of the ContentPart class.
+    /// </summary>
+    public ContentPart()
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the ContentPart class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public ContentPart(IEnumerable<OpenXmlElement> childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the ContentPart class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public ContentPart(params OpenXmlElement[] childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the ContentPart class from outer XML.
+    /// </summary>
+    /// <param name="outerXml">Specifies the outer XML of the element.</param>
+    public ContentPart(string outerXml) : base(outerXml)
+    {
+    }
+
+    /// <summary>
+    /// <para>bwMode, this property is only available in Office 2010 and later.</para>
+    /// <para>Represents the following attribute in the schema: w14:bwMode</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:w14=http://schemas.microsoft.com/office/word/2010/wordml
+    /// </remarks>
+    public EnumValue<OfficeOpenXml.Drawing.BlackWhiteModeValues>? BlackWhiteMode
+    {
+        get => GetAttribute<EnumValue<OfficeOpenXml.Drawing.BlackWhiteModeValues>>();
+        set => SetAttribute(value);
+    }
+
+    /// <summary>
+    /// <para>id, this property is only available in Office 2010 and later.</para>
+    /// <para>Represents the following attribute in the schema: r:id</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:r=http://schemas.openxmlformats.org/officeDocument/2006/relationships
+    /// </remarks>
+    public StringValue? RelationshipId
+    {
+        get => GetAttribute<StringValue>();
+        set => SetAttribute(value);
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.Availability = FileFormatVersions.Office2010;
+        builder.AddChild(OfficeOpenXml.Office2010.Word.OfficeArtExtensionList.ElementType, static () => new OfficeOpenXml.Office2010.Word.OfficeArtExtensionList());
+        builder.AddChild(OfficeOpenXml.Office2010.Word.Transform2D.ElementType, static () => new OfficeOpenXml.Office2010.Word.Transform2D());
+        builder.AddChild(OfficeOpenXml.Office2010.Word.WordNonVisualContentPartShapeProperties.ElementType, static () => new OfficeOpenXml.Office2010.Word.WordNonVisualContentPartShapeProperties());
+        builder.AddElement<ContentPart>()
+            .AddAttribute("w14:bwMode", a => a.BlackWhiteMode, aBuilder =>
+            {
+                aBuilder.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2010));
+                aBuilder.AddValidator(new StringValidator() { IsToken = (true) });
+            })
+            .AddAttribute("r:id", a => a.RelationshipId, aBuilder =>
+            {
+                aBuilder.AddValidator(RequiredValidator.Instance);
+            });
+        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
+        {
+            new ElementParticle(OfficeOpenXml.Office2010.Word.WordNonVisualContentPartShapeProperties.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+            new ElementParticle(OfficeOpenXml.Office2010.Word.Transform2D.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+            new ElementParticle(OfficeOpenXml.Office2010.Word.OfficeArtExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2010)
+        };
+    }
+
+    /// <summary>
+    /// <para>WordNonVisualContentPartShapeProperties.</para>
+    /// <para>Represents the following element tag in the schema: w14:nvContentPartPr.</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:w14 = http://schemas.microsoft.com/office/word/2010/wordml
+    /// </remarks>
+    public OfficeOpenXml.Office2010.Word.WordNonVisualContentPartShapeProperties? WordNonVisualContentPartShapeProperties
+    {
+        get => GetElement(OfficeOpenXml.Office2010.Word.WordNonVisualContentPartShapeProperties.ElementType) as OfficeOpenXml.Office2010.Word.WordNonVisualContentPartShapeProperties;
+        set => SetElement(value, OfficeOpenXml.Office2010.Word.WordNonVisualContentPartShapeProperties.ElementType);
+    }
+
+    /// <summary>
+    /// <para>Transform2D.</para>
+    /// <para>Represents the following element tag in the schema: w14:xfrm.</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:w14 = http://schemas.microsoft.com/office/word/2010/wordml
+    /// </remarks>
+    public OfficeOpenXml.Office2010.Word.Transform2D? Transform2D
+    {
+        get => GetElement(OfficeOpenXml.Office2010.Word.Transform2D.ElementType) as OfficeOpenXml.Office2010.Word.Transform2D;
+        set => SetElement(value, OfficeOpenXml.Office2010.Word.Transform2D.ElementType);
+    }
+
+    /// <summary>
+    /// <para>OfficeArtExtensionList.</para>
+    /// <para>Represents the following element tag in the schema: w14:extLst.</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:w14 = http://schemas.microsoft.com/office/word/2010/wordml
+    /// </remarks>
+    public OfficeOpenXml.Office2010.Word.OfficeArtExtensionList? OfficeArtExtensionList
+    {
+        get => GetElement(OfficeOpenXml.Office2010.Word.OfficeArtExtensionList.ElementType) as OfficeOpenXml.Office2010.Word.OfficeArtExtensionList;
+        set => SetElement(value, OfficeOpenXml.Office2010.Word.OfficeArtExtensionList.ElementType);
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<ContentPart>(deep);
+}
+
+/// <summary>
+/// <para>Defines the DocumentId Class.</para>
+/// <para>This class is available in Office 2010 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is w14:docId.</para>
+/// </summary>
+public partial class DocumentId : OpenXmlLeafElement
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2010/wordml", "docId");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/word/2010/wordml", "CT_LongHexNumber");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    
+
+    /// <summary>
+    /// <para>val, this property is only available in Office 2010 and later.</para>
+    /// <para>Represents the following attribute in the schema: w14:val</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:w14=http://schemas.microsoft.com/office/word/2010/wordml
+    /// </remarks>
+    public HexBinaryValue? Val
+    {
+        get => GetAttribute<HexBinaryValue>();
+        set => SetAttribute(value);
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.Availability = FileFormatVersions.Office2010;
+        builder.AddElement<DocumentId>()
+            .AddAttribute("w14:val", a => a.Val, aBuilder =>
+            {
+                aBuilder.AddValidator(RequiredValidator.Instance);
+                aBuilder.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2010));
+                aBuilder.AddValidator(new StringValidator() { Length = (4L) });
+            });
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("w14:val"), true, 0, false, 2147483648, false) { Version = FileFormatVersions.Office2010 });
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<DocumentId>(deep);
+}
+
+/// <summary>
+/// <para>Defines the CustomXmlConflictInsertionRangeEnd Class.</para>
+/// <para>This class is available in Office 2010 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is w14:customXmlConflictInsRangeEnd.</para>
+/// </summary>
+public partial class CustomXmlConflictInsertionRangeEnd : MarkupType
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2010/wordml", "customXmlConflictInsRangeEnd");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/wordprocessingml/2006/main", "CT_Markup");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.Availability = FileFormatVersions.Office2010;
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<CustomXmlConflictInsertionRangeEnd>(deep);
+}
+
+/// <summary>
+/// <para>Defines the CustomXmlConflictDeletionRangeEnd Class.</para>
+/// <para>This class is available in Office 2010 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is w14:customXmlConflictDelRangeEnd.</para>
+/// </summary>
+public partial class CustomXmlConflictDeletionRangeEnd : MarkupType
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2010/wordml", "customXmlConflictDelRangeEnd");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/wordprocessingml/2006/main", "CT_Markup");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.Availability = FileFormatVersions.Office2010;
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<CustomXmlConflictDeletionRangeEnd>(deep);
+}
+
+/// <summary>
+/// <para>Defines the MarkupType Class.</para>
+/// <para>This class is available in Office 2007 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is :.</para>
+/// </summary>
+public abstract partial class MarkupType : OpenXmlLeafElement
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new(string.Empty, string.Empty);
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/wordprocessingml/2006/main", "CT_Markup");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    
+
+    /// <summary>
+    /// <para>Annotation Identifier</para>
+    /// <para>Represents the following attribute in the schema: w:id</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:w=http://schemas.openxmlformats.org/wordprocessingml/2006/main
+    /// </remarks>
+    public StringValue? Id
+    {
+        get => GetAttribute<StringValue>();
+        set => SetAttribute(value);
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.AddElement<MarkupType>()
+            .AddAttribute("w:id", a => a.Id, aBuilder =>
+            {
+                aBuilder.AddValidator(RequiredValidator.Instance);
+                aBuilder.AddUnion(union =>
+                {
+                    union.AddValidator<Int32Value>(new NumberValidator() { MinInclusive = (0L) });
+                    union.AddValidator<Int32Value>(new NumberValidator() { MaxInclusive = (-2L) });
+                });
+            });
+    }
+}
+
+/// <summary>
+/// <para>Defines the DefaultImageDpi Class.</para>
+/// <para>This class is available in Office 2010 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is w14:defaultImageDpi.</para>
+/// </summary>
+public partial class DefaultImageDpi : OpenXmlLeafElement
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2010/wordml", "defaultImageDpi");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/word/2010/wordml", "CT_DefaultImageDpi");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    
+
+    /// <summary>
+    /// <para>val, this property is only available in Office 2010 and later.</para>
+    /// <para>Represents the following attribute in the schema: w14:val</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:w14=http://schemas.microsoft.com/office/word/2010/wordml
+    /// </remarks>
+    public Int32Value? Val
+    {
+        get => GetAttribute<Int32Value>();
+        set => SetAttribute(value);
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.Availability = FileFormatVersions.Office2010;
+        builder.AddElement<DefaultImageDpi>()
+            .AddAttribute("w14:val", a => a.Val, aBuilder =>
+            {
+                aBuilder.AddValidator(RequiredValidator.Instance);
+                aBuilder.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2010));
+            });
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<DefaultImageDpi>(deep);
+}
+
+/// <summary>
+/// <para>Defines the SdtContentCheckBox Class.</para>
+/// <para>This class is available in Office 2010 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is w14:checkbox.</para>
+/// </summary>
+/// <remarks>
+/// <para>The following table lists the possible child types:</para>
+/// <list type="bullet">
+///   <item><see cref="OfficeOpenXml.Office2010.Word.Checked" /> <c>&lt;w14:checked></c></item>
+///   <item><see cref="OfficeOpenXml.Office2010.Word.CheckedState" /> <c>&lt;w14:checkedState></c></item>
+///   <item><see cref="OfficeOpenXml.Office2010.Word.UncheckedState" /> <c>&lt;w14:uncheckedState></c></item>
+/// </list>
+/// </remarks>
+public partial class SdtContentCheckBox : OpenXmlCompositeElement
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2010/wordml", "checkbox");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/word/2010/wordml", "CT_SdtCheckbox");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+
+    /// <summary>
+    /// Initializes a new instance of the SdtContentCheckBox class.
+    /// </summary>
+    public SdtContentCheckBox()
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the SdtContentCheckBox class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public SdtContentCheckBox(IEnumerable<OpenXmlElement> childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the SdtContentCheckBox class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public SdtContentCheckBox(params OpenXmlElement[] childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the SdtContentCheckBox class from outer XML.
+    /// </summary>
+    /// <param name="outerXml">Specifies the outer XML of the element.</param>
+    public SdtContentCheckBox(string outerXml) : base(outerXml)
+    {
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.Availability = FileFormatVersions.Office2010;
+        builder.AddChild(OfficeOpenXml.Office2010.Word.Checked.ElementType, static () => new OfficeOpenXml.Office2010.Word.Checked());
+        builder.AddChild(OfficeOpenXml.Office2010.Word.CheckedState.ElementType, static () => new OfficeOpenXml.Office2010.Word.CheckedState());
+        builder.AddChild(OfficeOpenXml.Office2010.Word.UncheckedState.ElementType, static () => new OfficeOpenXml.Office2010.Word.UncheckedState());
+        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
+        {
+            new ElementParticle(OfficeOpenXml.Office2010.Word.Checked.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+            new ElementParticle(OfficeOpenXml.Office2010.Word.CheckedState.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+            new ElementParticle(OfficeOpenXml.Office2010.Word.UncheckedState.ElementType, 0, 1, version: FileFormatVersions.Office2010)
+        };
+    }
+
+    /// <summary>
+    /// <para>Checked.</para>
+    /// <para>Represents the following element tag in the schema: w14:checked.</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:w14 = http://schemas.microsoft.com/office/word/2010/wordml
+    /// </remarks>
+    public OfficeOpenXml.Office2010.Word.Checked? Checked
+    {
+        get => GetElement(OfficeOpenXml.Office2010.Word.Checked.ElementType) as OfficeOpenXml.Office2010.Word.Checked;
+        set => SetElement(value, OfficeOpenXml.Office2010.Word.Checked.ElementType);
+    }
+
+    /// <summary>
+    /// <para>CheckedState.</para>
+    /// <para>Represents the following element tag in the schema: w14:checkedState.</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:w14 = http://schemas.microsoft.com/office/word/2010/wordml
+    /// </remarks>
+    public OfficeOpenXml.Office2010.Word.CheckedState? CheckedState
+    {
+        get => GetElement(OfficeOpenXml.Office2010.Word.CheckedState.ElementType) as OfficeOpenXml.Office2010.Word.CheckedState;
+        set => SetElement(value, OfficeOpenXml.Office2010.Word.CheckedState.ElementType);
+    }
+
+    /// <summary>
+    /// <para>UncheckedState.</para>
+    /// <para>Represents the following element tag in the schema: w14:uncheckedState.</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:w14 = http://schemas.microsoft.com/office/word/2010/wordml
+    /// </remarks>
+    public OfficeOpenXml.Office2010.Word.UncheckedState? UncheckedState
+    {
+        get => GetElement(OfficeOpenXml.Office2010.Word.UncheckedState.ElementType) as OfficeOpenXml.Office2010.Word.UncheckedState;
+        set => SetElement(value, OfficeOpenXml.Office2010.Word.UncheckedState.ElementType);
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<SdtContentCheckBox>(deep);
+}
+
+/// <summary>
+/// <para>Defines the GradientStop Class.</para>
+/// <para>This class is available in Office 2010 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is w14:gs.</para>
+/// </summary>
+/// <remarks>
+/// <para>The following table lists the possible child types:</para>
+/// <list type="bullet">
+///   <item><see cref="OfficeOpenXml.Office2010.Word.RgbColorModelHex" /> <c>&lt;w14:srgbClr></c></item>
+///   <item><see cref="OfficeOpenXml.Office2010.Word.SchemeColor" /> <c>&lt;w14:schemeClr></c></item>
+/// </list>
+/// </remarks>
+public partial class GradientStop : OpenXmlCompositeElement
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2010/wordml", "gs");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/word/2010/wordml", "CT_GradientStop");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+
+    /// <summary>
+    /// Initializes a new instance of the GradientStop class.
+    /// </summary>
+    public GradientStop()
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the GradientStop class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public GradientStop(IEnumerable<OpenXmlElement> childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the GradientStop class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public GradientStop(params OpenXmlElement[] childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the GradientStop class from outer XML.
+    /// </summary>
+    /// <param name="outerXml">Specifies the outer XML of the element.</param>
+    public GradientStop(string outerXml) : base(outerXml)
+    {
+    }
+
+    /// <summary>
+    /// <para>pos, this property is only available in Office 2010 and later.</para>
+    /// <para>Represents the following attribute in the schema: w14:pos</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:w14=http://schemas.microsoft.com/office/word/2010/wordml
+    /// </remarks>
+    public Int32Value? StopPosition
+    {
+        get => GetAttribute<Int32Value>();
+        set => SetAttribute(value);
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.Availability = FileFormatVersions.Office2010;
+        builder.AddChild(OfficeOpenXml.Office2010.Word.RgbColorModelHex.ElementType, static () => new OfficeOpenXml.Office2010.Word.RgbColorModelHex());
+        builder.AddChild(OfficeOpenXml.Office2010.Word.SchemeColor.ElementType, static () => new OfficeOpenXml.Office2010.Word.SchemeColor());
+        builder.AddElement<GradientStop>()
+            .AddAttribute("w14:pos", a => a.StopPosition, aBuilder =>
+            {
+                aBuilder.AddValidator(RequiredValidator.Instance);
+                aBuilder.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2010));
+                aBuilder.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (100000L) });
+            });
+        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
+        {
+            new CompositeParticle.Builder(ParticleType.Group, 1, 1, version: FileFormatVersions.Office2010)
+            {
+                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
+                {
+                    new ElementParticle(OfficeOpenXml.Office2010.Word.RgbColorModelHex.ElementType, 1, 1, version: FileFormatVersions.Office2010),
+                    new ElementParticle(OfficeOpenXml.Office2010.Word.SchemeColor.ElementType, 1, 1, version: FileFormatVersions.Office2010)
+                }
+            }
+        };
+    }
+
+    /// <summary>
+    /// <para>RgbColorModelHex.</para>
+    /// <para>Represents the following element tag in the schema: w14:srgbClr.</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:w14 = http://schemas.microsoft.com/office/word/2010/wordml
+    /// </remarks>
+    public OfficeOpenXml.Office2010.Word.RgbColorModelHex? RgbColorModelHex
+    {
+        get => GetElement(OfficeOpenXml.Office2010.Word.RgbColorModelHex.ElementType) as OfficeOpenXml.Office2010.Word.RgbColorModelHex;
+        set => SetElement(value, OfficeOpenXml.Office2010.Word.RgbColorModelHex.ElementType);
+    }
+
+    /// <summary>
+    /// <para>SchemeColor.</para>
+    /// <para>Represents the following element tag in the schema: w14:schemeClr.</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:w14 = http://schemas.microsoft.com/office/word/2010/wordml
+    /// </remarks>
+    public OfficeOpenXml.Office2010.Word.SchemeColor? SchemeColor
+    {
+        get => GetElement(OfficeOpenXml.Office2010.Word.SchemeColor.ElementType) as OfficeOpenXml.Office2010.Word.SchemeColor;
+        set => SetElement(value, OfficeOpenXml.Office2010.Word.SchemeColor.ElementType);
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<GradientStop>(deep);
+}
+
+/// <summary>
+/// <para>Defines the FillToRectangle Class.</para>
+/// <para>This class is available in Office 2010 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is w14:fillToRect.</para>
+/// </summary>
+public partial class FillToRectangle : OpenXmlLeafElement
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2010/wordml", "fillToRect");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/word/2010/wordml", "CT_RelativeRect");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    
+
+    /// <summary>
+    /// <para>l, this property is only available in Office 2010 and later.</para>
+    /// <para>Represents the following attribute in the schema: w14:l</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:w14=http://schemas.microsoft.com/office/word/2010/wordml
+    /// </remarks>
+    public Int32Value? Left
+    {
+        get => GetAttribute<Int32Value>();
+        set => SetAttribute(value);
+    }
+
+    /// <summary>
+    /// <para>t, this property is only available in Office 2010 and later.</para>
+    /// <para>Represents the following attribute in the schema: w14:t</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:w14=http://schemas.microsoft.com/office/word/2010/wordml
+    /// </remarks>
+    public Int32Value? Top
+    {
+        get => GetAttribute<Int32Value>();
+        set => SetAttribute(value);
+    }
+
+    /// <summary>
+    /// <para>r, this property is only available in Office 2010 and later.</para>
+    /// <para>Represents the following attribute in the schema: w14:r</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:w14=http://schemas.microsoft.com/office/word/2010/wordml
+    /// </remarks>
+    public Int32Value? Right
+    {
+        get => GetAttribute<Int32Value>();
+        set => SetAttribute(value);
+    }
+
+    /// <summary>
+    /// <para>b, this property is only available in Office 2010 and later.</para>
+    /// <para>Represents the following attribute in the schema: w14:b</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:w14=http://schemas.microsoft.com/office/word/2010/wordml
+    /// </remarks>
+    public Int32Value? Bottom
+    {
+        get => GetAttribute<Int32Value>();
+        set => SetAttribute(value);
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.Availability = FileFormatVersions.Office2010;
+        builder.AddElement<FillToRectangle>()
+            .AddAttribute("w14:l", a => a.Left, aBuilder =>
+            {
+                aBuilder.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2010));
+            })
+            .AddAttribute("w14:t", a => a.Top, aBuilder =>
+            {
+                aBuilder.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2010));
+            })
+            .AddAttribute("w14:r", a => a.Right, aBuilder =>
+            {
+                aBuilder.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2010));
+            })
+            .AddAttribute("w14:b", a => a.Bottom, aBuilder =>
+            {
+                aBuilder.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2010));
+            });
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<FillToRectangle>(deep);
+}
+
+/// <summary>
+/// <para>Defines the GradientStopList Class.</para>
+/// <para>This class is available in Office 2010 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is w14:gsLst.</para>
+/// </summary>
+/// <remarks>
+/// <para>The following table lists the possible child types:</para>
+/// <list type="bullet">
+///   <item><see cref="OfficeOpenXml.Office2010.Word.GradientStop" /> <c>&lt;w14:gs></c></item>
+/// </list>
+/// </remarks>
+public partial class GradientStopList : OpenXmlCompositeElement
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2010/wordml", "gsLst");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/word/2010/wordml", "CT_GradientStopList");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+
+    /// <summary>
+    /// Initializes a new instance of the GradientStopList class.
+    /// </summary>
+    public GradientStopList()
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the GradientStopList class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public GradientStopList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the GradientStopList class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public GradientStopList(params OpenXmlElement[] childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the GradientStopList class from outer XML.
+    /// </summary>
+    /// <param name="outerXml">Specifies the outer XML of the element.</param>
+    public GradientStopList(string outerXml) : base(outerXml)
+    {
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.Availability = FileFormatVersions.Office2010;
+        builder.AddChild(OfficeOpenXml.Office2010.Word.GradientStop.ElementType, static () => new OfficeOpenXml.Office2010.Word.GradientStop());
+        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
+        {
+            new ElementParticle(OfficeOpenXml.Office2010.Word.GradientStop.ElementType, 2, 10, version: FileFormatVersions.Office2010)
+        };
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<GradientStopList>(deep);
+}
+
+/// <summary>
+/// <para>Defines the SphereCoordinates Class.</para>
+/// <para>This class is available in Office 2010 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is w14:rot.</para>
+/// </summary>
+public partial class SphereCoordinates : OpenXmlLeafElement
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2010/wordml", "rot");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/word/2010/wordml", "CT_SphereCoords");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    
+
+    /// <summary>
+    /// <para>lat, this property is only available in Office 2010 and later.</para>
+    /// <para>Represents the following attribute in the schema: w14:lat</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:w14=http://schemas.microsoft.com/office/word/2010/wordml
+    /// </remarks>
+    public Int32Value? Lattitude
+    {
+        get => GetAttribute<Int32Value>();
+        set => SetAttribute(value);
+    }
+
+    /// <summary>
+    /// <para>lon, this property is only available in Office 2010 and later.</para>
+    /// <para>Represents the following attribute in the schema: w14:lon</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:w14=http://schemas.microsoft.com/office/word/2010/wordml
+    /// </remarks>
+    public Int32Value? Longitude
+    {
+        get => GetAttribute<Int32Value>();
+        set => SetAttribute(value);
+    }
+
+    /// <summary>
+    /// <para>rev, this property is only available in Office 2010 and later.</para>
+    /// <para>Represents the following attribute in the schema: w14:rev</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:w14=http://schemas.microsoft.com/office/word/2010/wordml
+    /// </remarks>
+    public Int32Value? Revolution
+    {
+        get => GetAttribute<Int32Value>();
+        set => SetAttribute(value);
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.Availability = FileFormatVersions.Office2010;
+        builder.AddElement<SphereCoordinates>()
+            .AddAttribute("w14:lat", a => a.Lattitude, aBuilder =>
+            {
+                aBuilder.AddValidator(RequiredValidator.Instance);
+                aBuilder.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2010));
+                aBuilder.AddValidator(new NumberValidator() { MaxExclusive = (21600000L), MinInclusive = (0L) });
+            })
+            .AddAttribute("w14:lon", a => a.Longitude, aBuilder =>
+            {
+                aBuilder.AddValidator(RequiredValidator.Instance);
+                aBuilder.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2010));
+                aBuilder.AddValidator(new NumberValidator() { MaxExclusive = (21600000L), MinInclusive = (0L) });
+            })
+            .AddAttribute("w14:rev", a => a.Revolution, aBuilder =>
+            {
+                aBuilder.AddValidator(RequiredValidator.Instance);
+                aBuilder.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2010));
+                aBuilder.AddValidator(new NumberValidator() { MaxExclusive = (21600000L), MinInclusive = (0L) });
+            });
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<SphereCoordinates>(deep);
+}
+
+/// <summary>
+/// <para>Defines the Camera Class.</para>
+/// <para>This class is available in Office 2010 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is w14:camera.</para>
+/// </summary>
+public partial class Camera : OpenXmlLeafElement
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2010/wordml", "camera");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/word/2010/wordml", "CT_Camera");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    
+
+    /// <summary>
+    /// <para>prst, this property is only available in Office 2010 and later.</para>
+    /// <para>Represents the following attribute in the schema: w14:prst</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:w14=http://schemas.microsoft.com/office/word/2010/wordml
+    /// </remarks>
+    public EnumValue<OfficeOpenXml.Office2010.Word.PresetCameraTypeValues>? PresetCameraType
+    {
+        get => GetAttribute<EnumValue<OfficeOpenXml.Office2010.Word.PresetCameraTypeValues>>();
+        set => SetAttribute(value);
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.Availability = FileFormatVersions.Office2010;
+        builder.AddElement<Camera>()
+            .AddAttribute("w14:prst", a => a.PresetCameraType, aBuilder =>
+            {
+                aBuilder.AddValidator(RequiredValidator.Instance);
+                aBuilder.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2010));
+                aBuilder.AddValidator(new StringValidator() { IsToken = (true) });
+            });
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<Camera>(deep);
+}
+
+/// <summary>
+/// <para>Defines the LightRig Class.</para>
+/// <para>This class is available in Office 2010 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is w14:lightRig.</para>
+/// </summary>
+/// <remarks>
+/// <para>The following table lists the possible child types:</para>
+/// <list type="bullet">
+///   <item><see cref="OfficeOpenXml.Office2010.Word.SphereCoordinates" /> <c>&lt;w14:rot></c></item>
+/// </list>
+/// </remarks>
+public partial class LightRig : OpenXmlCompositeElement
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2010/wordml", "lightRig");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/word/2010/wordml", "CT_LightRig");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+
+    /// <summary>
+    /// Initializes a new instance of the LightRig class.
+    /// </summary>
+    public LightRig()
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the LightRig class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public LightRig(IEnumerable<OpenXmlElement> childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the LightRig class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public LightRig(params OpenXmlElement[] childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the LightRig class from outer XML.
+    /// </summary>
+    /// <param name="outerXml">Specifies the outer XML of the element.</param>
+    public LightRig(string outerXml) : base(outerXml)
+    {
+    }
+
+    /// <summary>
+    /// <para>rig, this property is only available in Office 2010 and later.</para>
+    /// <para>Represents the following attribute in the schema: w14:rig</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:w14=http://schemas.microsoft.com/office/word/2010/wordml
+    /// </remarks>
+    public EnumValue<OfficeOpenXml.Office2010.Word.LightRigTypeValues>? LightRigType
+    {
+        get => GetAttribute<EnumValue<OfficeOpenXml.Office2010.Word.LightRigTypeValues>>();
+        set => SetAttribute(value);
+    }
+
+    /// <summary>
+    /// <para>dir, this property is only available in Office 2010 and later.</para>
+    /// <para>Represents the following attribute in the schema: w14:dir</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:w14=http://schemas.microsoft.com/office/word/2010/wordml
+    /// </remarks>
+    public EnumValue<OfficeOpenXml.Office2010.Word.LightRigDirectionValues>? LightDirectionType
+    {
+        get => GetAttribute<EnumValue<OfficeOpenXml.Office2010.Word.LightRigDirectionValues>>();
+        set => SetAttribute(value);
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.Availability = FileFormatVersions.Office2010;
+        builder.AddChild(OfficeOpenXml.Office2010.Word.SphereCoordinates.ElementType, static () => new OfficeOpenXml.Office2010.Word.SphereCoordinates());
+        builder.AddElement<LightRig>()
+            .AddAttribute("w14:rig", a => a.LightRigType, aBuilder =>
+            {
+                aBuilder.AddValidator(RequiredValidator.Instance);
+                aBuilder.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2010));
+                aBuilder.AddValidator(new StringValidator() { IsToken = (true) });
+            })
+            .AddAttribute("w14:dir", a => a.LightDirectionType, aBuilder =>
+            {
+                aBuilder.AddValidator(RequiredValidator.Instance);
+                aBuilder.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2010));
+                aBuilder.AddValidator(new StringValidator() { IsToken = (true) });
+            });
+        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
+        {
+            new ElementParticle(OfficeOpenXml.Office2010.Word.SphereCoordinates.ElementType, 0, 1, version: FileFormatVersions.Office2010)
+        };
+    }
+
+    /// <summary>
+    /// <para>SphereCoordinates.</para>
+    /// <para>Represents the following element tag in the schema: w14:rot.</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:w14 = http://schemas.microsoft.com/office/word/2010/wordml
+    /// </remarks>
+    public OfficeOpenXml.Office2010.Word.SphereCoordinates? SphereCoordinates
+    {
+        get => GetElement(OfficeOpenXml.Office2010.Word.SphereCoordinates.ElementType) as OfficeOpenXml.Office2010.Word.SphereCoordinates;
+        set => SetElement(value, OfficeOpenXml.Office2010.Word.SphereCoordinates.ElementType);
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<LightRig>(deep);
+}
+
+/// <summary>
+/// <para>Defines the BevelTop Class.</para>
+/// <para>This class is available in Office 2010 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is w14:bevelT.</para>
+/// </summary>
+public partial class BevelTop : BevelType
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2010/wordml", "bevelT");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/word/2010/wordml", "CT_Bevel");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.Availability = FileFormatVersions.Office2010;
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<BevelTop>(deep);
+}
+
+/// <summary>
+/// <para>Defines the BevelBottom Class.</para>
+/// <para>This class is available in Office 2010 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is w14:bevelB.</para>
+/// </summary>
+public partial class BevelBottom : BevelType
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2010/wordml", "bevelB");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/word/2010/wordml", "CT_Bevel");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.Availability = FileFormatVersions.Office2010;
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<BevelBottom>(deep);
+}
+
+/// <summary>
+/// <para>Defines the BevelType Class.</para>
+/// <para>This class is available in Office 2010 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is :.</para>
+/// </summary>
+public abstract partial class BevelType : OpenXmlLeafElement
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new(string.Empty, string.Empty);
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/word/2010/wordml", "CT_Bevel");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    
+
+    /// <summary>
+    /// <para>w, this property is only available in Office 2010 and later.</para>
+    /// <para>Represents the following attribute in the schema: w14:w</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:w14=http://schemas.microsoft.com/office/word/2010/wordml
+    /// </remarks>
+    public Int64Value? Width
+    {
+        get => GetAttribute<Int64Value>();
+        set => SetAttribute(value);
+    }
+
+    /// <summary>
+    /// <para>h, this property is only available in Office 2010 and later.</para>
+    /// <para>Represents the following attribute in the schema: w14:h</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:w14=http://schemas.microsoft.com/office/word/2010/wordml
+    /// </remarks>
+    public Int64Value? Height
+    {
+        get => GetAttribute<Int64Value>();
+        set => SetAttribute(value);
+    }
+
+    /// <summary>
+    /// <para>prst, this property is only available in Office 2010 and later.</para>
+    /// <para>Represents the following attribute in the schema: w14:prst</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:w14=http://schemas.microsoft.com/office/word/2010/wordml
+    /// </remarks>
+    public EnumValue<OfficeOpenXml.Office2010.Word.BevelPresetTypeValues>? PresetProfileType
+    {
+        get => GetAttribute<EnumValue<OfficeOpenXml.Office2010.Word.BevelPresetTypeValues>>();
+        set => SetAttribute(value);
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.AddElement<BevelType>()
+            .AddAttribute("w14:w", a => a.Width, aBuilder =>
+            {
+                aBuilder.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2010));
+                aBuilder.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (2147483647L) });
+            })
+            .AddAttribute("w14:h", a => a.Height, aBuilder =>
+            {
+                aBuilder.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2010));
+                aBuilder.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (2147483647L) });
+            })
+            .AddAttribute("w14:prst", a => a.PresetProfileType, aBuilder =>
+            {
+                aBuilder.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2010));
+                aBuilder.AddValidator(new StringValidator() { IsToken = (true) });
+            });
+    }
+}
+
+/// <summary>
+/// <para>Defines the ExtrusionColor Class.</para>
+/// <para>This class is available in Office 2010 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is w14:extrusionClr.</para>
+/// </summary>
+/// <remarks>
+/// <para>The following table lists the possible child types:</para>
+/// <list type="bullet">
+///   <item><see cref="OfficeOpenXml.Office2010.Word.RgbColorModelHex" /> <c>&lt;w14:srgbClr></c></item>
+///   <item><see cref="OfficeOpenXml.Office2010.Word.SchemeColor" /> <c>&lt;w14:schemeClr></c></item>
+/// </list>
+/// </remarks>
+public partial class ExtrusionColor : ColorType
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2010/wordml", "extrusionClr");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/word/2010/wordml", "CT_Color");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+
+    /// <summary>
+    /// Initializes a new instance of the ExtrusionColor class.
+    /// </summary>
+    public ExtrusionColor()
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the ExtrusionColor class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public ExtrusionColor(IEnumerable<OpenXmlElement> childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the ExtrusionColor class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public ExtrusionColor(params OpenXmlElement[] childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the ExtrusionColor class from outer XML.
+    /// </summary>
+    /// <param name="outerXml">Specifies the outer XML of the element.</param>
+    public ExtrusionColor(string outerXml) : base(outerXml)
+    {
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.Availability = FileFormatVersions.Office2010;
+        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
+        {
+            new CompositeParticle.Builder(ParticleType.Group, 1, 1, version: FileFormatVersions.Office2010)
+            {
+                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
+                {
+                    new ElementParticle(OfficeOpenXml.Office2010.Word.RgbColorModelHex.ElementType, 1, 1, version: FileFormatVersions.Office2010),
+                    new ElementParticle(OfficeOpenXml.Office2010.Word.SchemeColor.ElementType, 1, 1, version: FileFormatVersions.Office2010)
+                }
+            }
+        };
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<ExtrusionColor>(deep);
+}
+
+/// <summary>
+/// <para>Defines the ContourColor Class.</para>
+/// <para>This class is available in Office 2010 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is w14:contourClr.</para>
+/// </summary>
+/// <remarks>
+/// <para>The following table lists the possible child types:</para>
+/// <list type="bullet">
+///   <item><see cref="OfficeOpenXml.Office2010.Word.RgbColorModelHex" /> <c>&lt;w14:srgbClr></c></item>
+///   <item><see cref="OfficeOpenXml.Office2010.Word.SchemeColor" /> <c>&lt;w14:schemeClr></c></item>
+/// </list>
+/// </remarks>
+public partial class ContourColor : ColorType
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2010/wordml", "contourClr");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/word/2010/wordml", "CT_Color");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+
+    /// <summary>
+    /// Initializes a new instance of the ContourColor class.
+    /// </summary>
+    public ContourColor()
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the ContourColor class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public ContourColor(IEnumerable<OpenXmlElement> childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the ContourColor class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public ContourColor(params OpenXmlElement[] childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the ContourColor class from outer XML.
+    /// </summary>
+    /// <param name="outerXml">Specifies the outer XML of the element.</param>
+    public ContourColor(string outerXml) : base(outerXml)
+    {
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.Availability = FileFormatVersions.Office2010;
+        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
+        {
+            new CompositeParticle.Builder(ParticleType.Group, 1, 1, version: FileFormatVersions.Office2010)
+            {
+                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
+                {
+                    new ElementParticle(OfficeOpenXml.Office2010.Word.RgbColorModelHex.ElementType, 1, 1, version: FileFormatVersions.Office2010),
+                    new ElementParticle(OfficeOpenXml.Office2010.Word.SchemeColor.ElementType, 1, 1, version: FileFormatVersions.Office2010)
+                }
+            }
+        };
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<ContourColor>(deep);
+}
+
+/// <summary>
+/// <para>Defines the ColorType Class.</para>
+/// <para>This class is available in Office 2010 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is :.</para>
+/// </summary>
+/// <remarks>
+/// <para>The following table lists the possible child types:</para>
+/// <list type="bullet">
+///   <item><see cref="OfficeOpenXml.Office2010.Word.RgbColorModelHex" /> <c>&lt;w14:srgbClr></c></item>
+///   <item><see cref="OfficeOpenXml.Office2010.Word.SchemeColor" /> <c>&lt;w14:schemeClr></c></item>
+/// </list>
+/// </remarks>
+public abstract partial class ColorType : OpenXmlCompositeElement
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new(string.Empty, string.Empty);
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/word/2010/wordml", "CT_Color");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+
+    /// <summary>
+    /// Initializes a new instance of the ColorType class.
+    /// </summary>
+    protected ColorType()
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the ColorType class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    protected ColorType(IEnumerable<OpenXmlElement> childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the ColorType class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    protected ColorType(params OpenXmlElement[] childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the ColorType class from outer XML.
+    /// </summary>
+    /// <param name="outerXml">Specifies the outer XML of the element.</param>
+    protected ColorType(string outerXml) : base(outerXml)
+    {
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.AddChild(OfficeOpenXml.Office2010.Word.RgbColorModelHex.ElementType, static () => new OfficeOpenXml.Office2010.Word.RgbColorModelHex());
+        builder.AddChild(OfficeOpenXml.Office2010.Word.SchemeColor.ElementType, static () => new OfficeOpenXml.Office2010.Word.SchemeColor());
+    }
+
+    /// <summary>
+    /// <para>RgbColorModelHex.</para>
+    /// <para>Represents the following element tag in the schema: w14:srgbClr.</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:w14 = http://schemas.microsoft.com/office/word/2010/wordml
+    /// </remarks>
+    public OfficeOpenXml.Office2010.Word.RgbColorModelHex? RgbColorModelHex
+    {
+        get => GetElement(OfficeOpenXml.Office2010.Word.RgbColorModelHex.ElementType) as OfficeOpenXml.Office2010.Word.RgbColorModelHex;
+        set => SetElement(value, OfficeOpenXml.Office2010.Word.RgbColorModelHex.ElementType);
+    }
+
+    /// <summary>
+    /// <para>SchemeColor.</para>
+    /// <para>Represents the following element tag in the schema: w14:schemeClr.</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:w14 = http://schemas.microsoft.com/office/word/2010/wordml
+    /// </remarks>
+    public OfficeOpenXml.Office2010.Word.SchemeColor? SchemeColor
+    {
+        get => GetElement(OfficeOpenXml.Office2010.Word.SchemeColor.ElementType) as OfficeOpenXml.Office2010.Word.SchemeColor;
+        set => SetElement(value, OfficeOpenXml.Office2010.Word.SchemeColor.ElementType);
+    }
+}
+
+/// <summary>
+/// <para>Defines the StyleSet Class.</para>
+/// <para>This class is available in Office 2010 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is w14:styleSet.</para>
+/// </summary>
+public partial class StyleSet : OpenXmlLeafElement
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2010/wordml", "styleSet");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/word/2010/wordml", "CT_StyleSet");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    
+
+    /// <summary>
+    /// <para>id, this property is only available in Office 2010 and later.</para>
+    /// <para>Represents the following attribute in the schema: w14:id</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:w14=http://schemas.microsoft.com/office/word/2010/wordml
+    /// </remarks>
+    public UInt32Value? Id
+    {
+        get => GetAttribute<UInt32Value>();
+        set => SetAttribute(value);
+    }
+
+    /// <summary>
+    /// <para>val, this property is only available in Office 2010 and later.</para>
+    /// <para>Represents the following attribute in the schema: w14:val</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:w14=http://schemas.microsoft.com/office/word/2010/wordml
+    /// </remarks>
+    public EnumValue<OfficeOpenXml.Office2010.Word.OnOffValues>? Val
+    {
+        get => GetAttribute<EnumValue<OfficeOpenXml.Office2010.Word.OnOffValues>>();
+        set => SetAttribute(value);
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.Availability = FileFormatVersions.Office2010;
+        builder.AddElement<StyleSet>()
+            .AddAttribute("w14:id", a => a.Id, aBuilder =>
+            {
+                aBuilder.AddValidator(RequiredValidator.Instance);
+                aBuilder.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2010));
+            })
+            .AddAttribute("w14:val", a => a.Val, aBuilder =>
+            {
+                aBuilder.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2010));
+            });
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("w14:id"), true, 1, true, 20, true) { Version = FileFormatVersions.Office2010 });
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<StyleSet>(deep);
+}
+
+/// <summary>
+/// <para>Defines the CheckedState Class.</para>
+/// <para>This class is available in Office 2010 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is w14:checkedState.</para>
+/// </summary>
+public partial class CheckedState : CheckBoxSymbolType
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2010/wordml", "checkedState");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/word/2010/wordml", "CT_SdtCheckboxSymbol");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.Availability = FileFormatVersions.Office2010;
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<CheckedState>(deep);
+}
+
+/// <summary>
+/// <para>Defines the UncheckedState Class.</para>
+/// <para>This class is available in Office 2010 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is w14:uncheckedState.</para>
+/// </summary>
+public partial class UncheckedState : CheckBoxSymbolType
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2010/wordml", "uncheckedState");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/word/2010/wordml", "CT_SdtCheckboxSymbol");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.Availability = FileFormatVersions.Office2010;
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<UncheckedState>(deep);
+}
+
+/// <summary>
+/// <para>Defines the CheckBoxSymbolType Class.</para>
+/// <para>This class is available in Office 2010 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is :.</para>
+/// </summary>
+public abstract partial class CheckBoxSymbolType : OpenXmlLeafElement
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new(string.Empty, string.Empty);
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/word/2010/wordml", "CT_SdtCheckboxSymbol");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    
+
+    /// <summary>
+    /// <para>font, this property is only available in Office 2010 and later.</para>
+    /// <para>Represents the following attribute in the schema: w14:font</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:w14=http://schemas.microsoft.com/office/word/2010/wordml
+    /// </remarks>
+    public StringValue? Font
+    {
+        get => GetAttribute<StringValue>();
+        set => SetAttribute(value);
+    }
+
+    /// <summary>
+    /// <para>val, this property is only available in Office 2010 and later.</para>
+    /// <para>Represents the following attribute in the schema: w14:val</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:w14=http://schemas.microsoft.com/office/word/2010/wordml
+    /// </remarks>
+    public HexBinaryValue? Val
+    {
+        get => GetAttribute<HexBinaryValue>();
+        set => SetAttribute(value);
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.AddElement<CheckBoxSymbolType>()
+            .AddAttribute("w14:font", a => a.Font, aBuilder =>
+            {
+                aBuilder.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2010));
+            })
+            .AddAttribute("w14:val", a => a.Val, aBuilder =>
+            {
+                aBuilder.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2010));
+                aBuilder.AddValidator(new StringValidator() { Length = (2L) });
+            });
+    }
+}
+
+/// <summary>
+/// <para>Defines the NonVisualDrawingProperties Class.</para>
+/// <para>This class is available in Office 2010 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is w14:cNvPr.</para>
+/// </summary>
+/// <remarks>
+/// <para>The following table lists the possible child types:</para>
+/// <list type="bullet">
+///   <item><see cref="OfficeOpenXml.Drawing.HyperlinkOnClick" /> <c>&lt;a:hlinkClick></c></item>
+///   <item><see cref="OfficeOpenXml.Drawing.HyperlinkOnHover" /> <c>&lt;a:hlinkHover></c></item>
+///   <item><see cref="OfficeOpenXml.Drawing.NonVisualDrawingPropertiesExtensionList" /> <c>&lt;a:extLst></c></item>
+/// </list>
+/// </remarks>
+public partial class NonVisualDrawingProperties : OpenXmlCompositeElement
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2010/wordml", "cNvPr");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_NonVisualDrawingProps");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+
+    /// <summary>
+    /// Initializes a new instance of the NonVisualDrawingProperties class.
+    /// </summary>
+    public NonVisualDrawingProperties()
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the NonVisualDrawingProperties class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public NonVisualDrawingProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the NonVisualDrawingProperties class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public NonVisualDrawingProperties(params OpenXmlElement[] childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the NonVisualDrawingProperties class from outer XML.
+    /// </summary>
+    /// <param name="outerXml">Specifies the outer XML of the element.</param>
+    public NonVisualDrawingProperties(string outerXml) : base(outerXml)
+    {
+    }
+
+    /// <summary>
+    /// <para>Application defined unique identifier.</para>
+    /// <para>Represents the following attribute in the schema: id</para>
+    /// </summary>
+    public UInt32Value? Id
+    {
+        get => GetAttribute<UInt32Value>();
+        set => SetAttribute(value);
+    }
+
+    /// <summary>
+    /// <para>Name compatible with Object Model (non-unique).</para>
+    /// <para>Represents the following attribute in the schema: name</para>
+    /// </summary>
+    public StringValue? Name
+    {
+        get => GetAttribute<StringValue>();
+        set => SetAttribute(value);
+    }
+
+    /// <summary>
+    /// <para>Description of the drawing element.</para>
+    /// <para>Represents the following attribute in the schema: descr</para>
+    /// </summary>
+    public StringValue? Description
+    {
+        get => GetAttribute<StringValue>();
+        set => SetAttribute(value);
+    }
+
+    /// <summary>
+    /// <para>Flag determining to show or hide this element.</para>
+    /// <para>Represents the following attribute in the schema: hidden</para>
+    /// </summary>
+    public BooleanValue? Hidden
+    {
+        get => GetAttribute<BooleanValue>();
+        set => SetAttribute(value);
+    }
+
+    /// <summary>
+    /// <para>Title</para>
+    /// <para>Represents the following attribute in the schema: title</para>
+    /// </summary>
+    public StringValue? Title
+    {
+        get => GetAttribute<StringValue>();
+        set => SetAttribute(value);
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.Availability = FileFormatVersions.Office2010;
+        builder.AddChild(OfficeOpenXml.Drawing.HyperlinkOnClick.ElementType, static () => new OfficeOpenXml.Drawing.HyperlinkOnClick());
+        builder.AddChild(OfficeOpenXml.Drawing.HyperlinkOnHover.ElementType, static () => new OfficeOpenXml.Drawing.HyperlinkOnHover());
+        builder.AddChild(OfficeOpenXml.Drawing.NonVisualDrawingPropertiesExtensionList.ElementType, static () => new OfficeOpenXml.Drawing.NonVisualDrawingPropertiesExtensionList());
+        builder.AddElement<NonVisualDrawingProperties>()
+            .AddAttribute("id", a => a.Id, aBuilder =>
+            {
+                aBuilder.AddValidator(RequiredValidator.Instance);
+            })
+            .AddAttribute("name", a => a.Name, aBuilder =>
+            {
+                aBuilder.AddValidator(RequiredValidator.Instance);
+            })
+            .AddAttribute("descr", a => a.Description)
+            .AddAttribute("hidden", a => a.Hidden)
+            .AddAttribute("title", a => a.Title);
+        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
+        {
+            new ElementParticle(OfficeOpenXml.Drawing.HyperlinkOnClick.ElementType, 0, 1),
+            new ElementParticle(OfficeOpenXml.Drawing.HyperlinkOnHover.ElementType, 0, 1),
+            new ElementParticle(OfficeOpenXml.Drawing.NonVisualDrawingPropertiesExtensionList.ElementType, 0, 1)
+        };
+    }
+
+    /// <summary>
+    /// <para>Hyperlink associated with clicking or selecting the element..</para>
+    /// <para>Represents the following element tag in the schema: a:hlinkClick.</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main
+    /// </remarks>
+    public OfficeOpenXml.Drawing.HyperlinkOnClick? HyperlinkOnClick
+    {
+        get => GetElement(OfficeOpenXml.Drawing.HyperlinkOnClick.ElementType) as OfficeOpenXml.Drawing.HyperlinkOnClick;
+        set => SetElement(value, OfficeOpenXml.Drawing.HyperlinkOnClick.ElementType);
+    }
+
+    /// <summary>
+    /// <para>Hyperlink associated with hovering over the element..</para>
+    /// <para>Represents the following element tag in the schema: a:hlinkHover.</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main
+    /// </remarks>
+    public OfficeOpenXml.Drawing.HyperlinkOnHover? HyperlinkOnHover
+    {
+        get => GetElement(OfficeOpenXml.Drawing.HyperlinkOnHover.ElementType) as OfficeOpenXml.Drawing.HyperlinkOnHover;
+        set => SetElement(value, OfficeOpenXml.Drawing.HyperlinkOnHover.ElementType);
+    }
+
+    /// <summary>
+    /// <para>Future extension.</para>
+    /// <para>Represents the following element tag in the schema: a:extLst.</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main
+    /// </remarks>
+    public OfficeOpenXml.Drawing.NonVisualDrawingPropertiesExtensionList? NonVisualDrawingPropertiesExtensionList
+    {
+        get => GetElement(OfficeOpenXml.Drawing.NonVisualDrawingPropertiesExtensionList.ElementType) as OfficeOpenXml.Drawing.NonVisualDrawingPropertiesExtensionList;
+        set => SetElement(value, OfficeOpenXml.Drawing.NonVisualDrawingPropertiesExtensionList.ElementType);
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<NonVisualDrawingProperties>(deep);
+}
+
+/// <summary>
+/// <para>Defines the NonVisualInkContentPartProperties Class.</para>
+/// <para>This class is available in Office 2010 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is w14:cNvContentPartPr.</para>
+/// </summary>
+/// <remarks>
+/// <para>The following table lists the possible child types:</para>
+/// <list type="bullet">
+///   <item><see cref="OfficeOpenXml.Office2010.Drawing.OfficeArtExtensionList" /> <c>&lt;a14:extLst></c></item>
+///   <item><see cref="OfficeOpenXml.Office2010.Drawing.ContentPartLocks" /> <c>&lt;a14:cpLocks></c></item>
+/// </list>
+/// </remarks>
+public partial class NonVisualInkContentPartProperties : OpenXmlCompositeElement
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2010/wordml", "cNvContentPartPr");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2010/main", "CT_NonVisualInkContentPartProperties");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+
+    /// <summary>
+    /// Initializes a new instance of the NonVisualInkContentPartProperties class.
+    /// </summary>
+    public NonVisualInkContentPartProperties()
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the NonVisualInkContentPartProperties class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public NonVisualInkContentPartProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the NonVisualInkContentPartProperties class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public NonVisualInkContentPartProperties(params OpenXmlElement[] childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the NonVisualInkContentPartProperties class from outer XML.
+    /// </summary>
+    /// <param name="outerXml">Specifies the outer XML of the element.</param>
+    public NonVisualInkContentPartProperties(string outerXml) : base(outerXml)
+    {
+    }
+
+    /// <summary>
+    /// <para>isComment, this property is only available in Office 2010 and later.</para>
+    /// <para>Represents the following attribute in the schema: isComment</para>
+    /// </summary>
+    public BooleanValue? IsComment
+    {
+        get => GetAttribute<BooleanValue>();
+        set => SetAttribute(value);
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.Availability = FileFormatVersions.Office2010;
+        builder.AddChild(OfficeOpenXml.Office2010.Drawing.OfficeArtExtensionList.ElementType, static () => new OfficeOpenXml.Office2010.Drawing.OfficeArtExtensionList());
+        builder.AddChild(OfficeOpenXml.Office2010.Drawing.ContentPartLocks.ElementType, static () => new OfficeOpenXml.Office2010.Drawing.ContentPartLocks());
+        builder.AddElement<NonVisualInkContentPartProperties>()
+            .AddAttribute("isComment", a => a.IsComment);
+        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
+        {
+            new ElementParticle(OfficeOpenXml.Office2010.Drawing.ContentPartLocks.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+            new ElementParticle(OfficeOpenXml.Office2010.Drawing.OfficeArtExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2010)
+        };
+    }
+
+    /// <summary>
+    /// <para>ContentPartLocks.</para>
+    /// <para>Represents the following element tag in the schema: a14:cpLocks.</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:a14 = http://schemas.microsoft.com/office/drawing/2010/main
+    /// </remarks>
+    public OfficeOpenXml.Office2010.Drawing.ContentPartLocks? ContentPartLocks
+    {
+        get => GetElement(OfficeOpenXml.Office2010.Drawing.ContentPartLocks.ElementType) as OfficeOpenXml.Office2010.Drawing.ContentPartLocks;
+        set => SetElement(value, OfficeOpenXml.Office2010.Drawing.ContentPartLocks.ElementType);
+    }
+
+    /// <summary>
+    /// <para>OfficeArtExtensionList.</para>
+    /// <para>Represents the following element tag in the schema: a14:extLst.</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:a14 = http://schemas.microsoft.com/office/drawing/2010/main
+    /// </remarks>
+    public OfficeOpenXml.Office2010.Drawing.OfficeArtExtensionList? OfficeArtExtensionList
+    {
+        get => GetElement(OfficeOpenXml.Office2010.Drawing.OfficeArtExtensionList.ElementType) as OfficeOpenXml.Office2010.Drawing.OfficeArtExtensionList;
+        set => SetElement(value, OfficeOpenXml.Office2010.Drawing.OfficeArtExtensionList.ElementType);
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<NonVisualInkContentPartProperties>(deep);
+}
+
+/// <summary>
+/// <para>Defines the WordNonVisualContentPartShapeProperties Class.</para>
+/// <para>This class is available in Office 2010 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is w14:nvContentPartPr.</para>
+/// </summary>
+/// <remarks>
+/// <para>The following table lists the possible child types:</para>
+/// <list type="bullet">
+///   <item><see cref="OfficeOpenXml.Office2010.Word.NonVisualDrawingProperties" /> <c>&lt;w14:cNvPr></c></item>
+///   <item><see cref="OfficeOpenXml.Office2010.Word.NonVisualInkContentPartProperties" /> <c>&lt;w14:cNvContentPartPr></c></item>
+/// </list>
+/// </remarks>
+public partial class WordNonVisualContentPartShapeProperties : OpenXmlCompositeElement
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2010/wordml", "nvContentPartPr");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/word/2010/wordml", "CT_WordContentPartNonVisual");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+
+    /// <summary>
+    /// Initializes a new instance of the WordNonVisualContentPartShapeProperties class.
+    /// </summary>
+    public WordNonVisualContentPartShapeProperties()
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the WordNonVisualContentPartShapeProperties class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public WordNonVisualContentPartShapeProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the WordNonVisualContentPartShapeProperties class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public WordNonVisualContentPartShapeProperties(params OpenXmlElement[] childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the WordNonVisualContentPartShapeProperties class from outer XML.
+    /// </summary>
+    /// <param name="outerXml">Specifies the outer XML of the element.</param>
+    public WordNonVisualContentPartShapeProperties(string outerXml) : base(outerXml)
+    {
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.Availability = FileFormatVersions.Office2010;
+        builder.AddChild(OfficeOpenXml.Office2010.Word.NonVisualDrawingProperties.ElementType, static () => new OfficeOpenXml.Office2010.Word.NonVisualDrawingProperties());
+        builder.AddChild(OfficeOpenXml.Office2010.Word.NonVisualInkContentPartProperties.ElementType, static () => new OfficeOpenXml.Office2010.Word.NonVisualInkContentPartProperties());
+        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
+        {
+            new ElementParticle(OfficeOpenXml.Office2010.Word.NonVisualDrawingProperties.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+            new ElementParticle(OfficeOpenXml.Office2010.Word.NonVisualInkContentPartProperties.ElementType, 0, 1, version: FileFormatVersions.Office2010)
+        };
+    }
+
+    /// <summary>
+    /// <para>NonVisualDrawingProperties.</para>
+    /// <para>Represents the following element tag in the schema: w14:cNvPr.</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:w14 = http://schemas.microsoft.com/office/word/2010/wordml
+    /// </remarks>
+    public OfficeOpenXml.Office2010.Word.NonVisualDrawingProperties? NonVisualDrawingProperties
+    {
+        get => GetElement(OfficeOpenXml.Office2010.Word.NonVisualDrawingProperties.ElementType) as OfficeOpenXml.Office2010.Word.NonVisualDrawingProperties;
+        set => SetElement(value, OfficeOpenXml.Office2010.Word.NonVisualDrawingProperties.ElementType);
+    }
+
+    /// <summary>
+    /// <para>NonVisualInkContentPartProperties.</para>
+    /// <para>Represents the following element tag in the schema: w14:cNvContentPartPr.</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:w14 = http://schemas.microsoft.com/office/word/2010/wordml
+    /// </remarks>
+    public OfficeOpenXml.Office2010.Word.NonVisualInkContentPartProperties? NonVisualInkContentPartProperties
+    {
+        get => GetElement(OfficeOpenXml.Office2010.Word.NonVisualInkContentPartProperties.ElementType) as OfficeOpenXml.Office2010.Word.NonVisualInkContentPartProperties;
+        set => SetElement(value, OfficeOpenXml.Office2010.Word.NonVisualInkContentPartProperties.ElementType);
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<WordNonVisualContentPartShapeProperties>(deep);
+}
+
+/// <summary>
+/// <para>Defines the Transform2D Class.</para>
+/// <para>This class is available in Office 2010 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is w14:xfrm.</para>
+/// </summary>
+/// <remarks>
+/// <para>The following table lists the possible child types:</para>
+/// <list type="bullet">
+///   <item><see cref="OfficeOpenXml.Drawing.Offset" /> <c>&lt;a:off></c></item>
+///   <item><see cref="OfficeOpenXml.Drawing.Extents" /> <c>&lt;a:ext></c></item>
+/// </list>
+/// </remarks>
+public partial class Transform2D : OpenXmlCompositeElement
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2010/wordml", "xfrm");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_Transform2D");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+
+    /// <summary>
+    /// Initializes a new instance of the Transform2D class.
+    /// </summary>
+    public Transform2D()
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the Transform2D class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public Transform2D(IEnumerable<OpenXmlElement> childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the Transform2D class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public Transform2D(params OpenXmlElement[] childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the Transform2D class from outer XML.
+    /// </summary>
+    /// <param name="outerXml">Specifies the outer XML of the element.</param>
+    public Transform2D(string outerXml) : base(outerXml)
+    {
+    }
+
+    /// <summary>
+    /// <para>Rotation</para>
+    /// <para>Represents the following attribute in the schema: rot</para>
+    /// </summary>
+    public Int32Value? Rotation
+    {
+        get => GetAttribute<Int32Value>();
+        set => SetAttribute(value);
+    }
+
+    /// <summary>
+    /// <para>Horizontal Flip</para>
+    /// <para>Represents the following attribute in the schema: flipH</para>
+    /// </summary>
+    public BooleanValue? HorizontalFlip
+    {
+        get => GetAttribute<BooleanValue>();
+        set => SetAttribute(value);
+    }
+
+    /// <summary>
+    /// <para>Vertical Flip</para>
+    /// <para>Represents the following attribute in the schema: flipV</para>
+    /// </summary>
+    public BooleanValue? VerticalFlip
+    {
+        get => GetAttribute<BooleanValue>();
+        set => SetAttribute(value);
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.Availability = FileFormatVersions.Office2010;
+        builder.AddChild(OfficeOpenXml.Drawing.Offset.ElementType, static () => new OfficeOpenXml.Drawing.Offset());
+        builder.AddChild(OfficeOpenXml.Drawing.Extents.ElementType, static () => new OfficeOpenXml.Drawing.Extents());
+        builder.AddElement<Transform2D>()
+            .AddAttribute("rot", a => a.Rotation)
+            .AddAttribute("flipH", a => a.HorizontalFlip)
+            .AddAttribute("flipV", a => a.VerticalFlip);
+        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
+        {
+            new ElementParticle(OfficeOpenXml.Drawing.Offset.ElementType, 0, 1),
+            new ElementParticle(OfficeOpenXml.Drawing.Extents.ElementType, 0, 1)
+        };
+    }
+
+    /// <summary>
+    /// <para>Offset.</para>
+    /// <para>Represents the following element tag in the schema: a:off.</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main
+    /// </remarks>
+    public OfficeOpenXml.Drawing.Offset? Offset
+    {
+        get => GetElement(OfficeOpenXml.Drawing.Offset.ElementType) as OfficeOpenXml.Drawing.Offset;
+        set => SetElement(value, OfficeOpenXml.Drawing.Offset.ElementType);
+    }
+
+    /// <summary>
+    /// <para>Extents.</para>
+    /// <para>Represents the following element tag in the schema: a:ext.</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main
+    /// </remarks>
+    public OfficeOpenXml.Drawing.Extents? Extents
+    {
+        get => GetElement(OfficeOpenXml.Drawing.Extents.ElementType) as OfficeOpenXml.Drawing.Extents;
+        set => SetElement(value, OfficeOpenXml.Drawing.Extents.ElementType);
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<Transform2D>(deep);
+}
+
+/// <summary>
+/// <para>Defines the OfficeArtExtensionList Class.</para>
+/// <para>This class is available in Office 2010 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is w14:extLst.</para>
+/// </summary>
+/// <remarks>
+/// <para>The following table lists the possible child types:</para>
+/// <list type="bullet">
+///   <item><see cref="OfficeOpenXml.Drawing.Extension" /> <c>&lt;a:ext></c></item>
+/// </list>
+/// </remarks>
+public partial class OfficeArtExtensionList : OpenXmlCompositeElement
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/word/2010/wordml", "extLst");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_OfficeArtExtensionList");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+
+    /// <summary>
+    /// Initializes a new instance of the OfficeArtExtensionList class.
+    /// </summary>
+    public OfficeArtExtensionList()
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the OfficeArtExtensionList class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public OfficeArtExtensionList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the OfficeArtExtensionList class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public OfficeArtExtensionList(params OpenXmlElement[] childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the OfficeArtExtensionList class from outer XML.
+    /// </summary>
+    /// <param name="outerXml">Specifies the outer XML of the element.</param>
+    public OfficeArtExtensionList(string outerXml) : base(outerXml)
+    {
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.Availability = FileFormatVersions.Office2010;
+        builder.AddChild(OfficeOpenXml.Drawing.Extension.ElementType, static () => new OfficeOpenXml.Drawing.Extension());
+        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
+        {
+            new CompositeParticle.Builder(ParticleType.Group, 1, 1)
+            {
+                new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
+                {
+                    new ElementParticle(OfficeOpenXml.Drawing.Extension.ElementType, 0, 0)
+                }
+            }
+        };
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<OfficeArtExtensionList>(deep);
+}
+
+/// <summary>
+/// Defines the OnOffValues enumeration.
+/// </summary>
+public readonly record struct OnOffValues : IEnumValue, IEnumValueFactory<OnOffValues>
+{
+    private readonly string? _value;
+    /// <summary>
+    /// Creates a new OnOffValues enum instance
+    /// </summary>
+    public OnOffValues(string value) => _value = value;
+    OnOffValues IEnumValueFactory<OnOffValues>.Create(string name) => new(name);
+    bool IEnumValue.IsValid => InternalValue switch
+    {
+        "true" => true,
+        "false" => true,
+        "0" => true,
+        "1" => true,
+        _ => false
+    };
+    string IEnumValue.Value => InternalValue;
+    private string InternalValue => _value ?? "true";
+    FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2010;
+    /// <summary>
+    /// true.
+    /// <para>When the item is serialized out as xml, its value is "true".</para>
+    /// </summary>
+    public static OnOffValues True => new("true");
+    /// <summary>
+    /// false.
+    /// <para>When the item is serialized out as xml, its value is "false".</para>
+    /// </summary>
+    public static OnOffValues False => new("false");
+    /// <summary>
+    /// 0.
+    /// <para>When the item is serialized out as xml, its value is "0".</para>
+    /// </summary>
+    public static OnOffValues Zero => new("0");
+    /// <summary>
+    /// 1.
+    /// <para>When the item is serialized out as xml, its value is "1".</para>
+    /// </summary>
+    public static OnOffValues One => new("1");
+
+}
+
+/// <summary>
+/// Defines the SchemeColorValues enumeration.
+/// </summary>
+public readonly record struct SchemeColorValues : IEnumValue, IEnumValueFactory<SchemeColorValues>
+{
+    private readonly string? _value;
+    /// <summary>
+    /// Creates a new SchemeColorValues enum instance
+    /// </summary>
+    public SchemeColorValues(string value) => _value = value;
+    SchemeColorValues IEnumValueFactory<SchemeColorValues>.Create(string name) => new(name);
+    bool IEnumValue.IsValid => InternalValue switch
+    {
+        "bg1" => true,
+        "tx1" => true,
+        "bg2" => true,
+        "tx2" => true,
+        "accent1" => true,
+        "accent2" => true,
+        "accent3" => true,
+        "accent4" => true,
+        "accent5" => true,
+        "accent6" => true,
+        "hlink" => true,
+        "folHlink" => true,
+        "dk1" => true,
+        "lt1" => true,
+        "dk2" => true,
+        "lt2" => true,
+        "phClr" => true,
+        _ => false
+    };
+    string IEnumValue.Value => InternalValue;
+    private string InternalValue => _value ?? "bg1";
+    FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2010;
+    /// <summary>
+    /// bg1.
+    /// <para>When the item is serialized out as xml, its value is "bg1".</para>
+    /// </summary>
+    public static SchemeColorValues BackgroundColor => new("bg1");
+    /// <summary>
+    /// tx1.
+    /// <para>When the item is serialized out as xml, its value is "tx1".</para>
+    /// </summary>
+    public static SchemeColorValues TextColor => new("tx1");
+    /// <summary>
+    /// bg2.
+    /// <para>When the item is serialized out as xml, its value is "bg2".</para>
+    /// </summary>
+    public static SchemeColorValues AdditionalBackgroundColor => new("bg2");
+    /// <summary>
+    /// tx2.
+    /// <para>When the item is serialized out as xml, its value is "tx2".</para>
+    /// </summary>
+    public static SchemeColorValues AdditionalTextColor => new("tx2");
+    /// <summary>
+    /// accent1.
+    /// <para>When the item is serialized out as xml, its value is "accent1".</para>
+    /// </summary>
+    public static SchemeColorValues ExtraSchemeColor1 => new("accent1");
+    /// <summary>
+    /// accent2.
+    /// <para>When the item is serialized out as xml, its value is "accent2".</para>
+    /// </summary>
+    public static SchemeColorValues ExtraSchemeColor2 => new("accent2");
+    /// <summary>
+    /// accent3.
+    /// <para>When the item is serialized out as xml, its value is "accent3".</para>
+    /// </summary>
+    public static SchemeColorValues ExtraSchemeColor3 => new("accent3");
+    /// <summary>
+    /// accent4.
+    /// <para>When the item is serialized out as xml, its value is "accent4".</para>
+    /// </summary>
+    public static SchemeColorValues ExtraSchemeColor4 => new("accent4");
+    /// <summary>
+    /// accent5.
+    /// <para>When the item is serialized out as xml, its value is "accent5".</para>
+    /// </summary>
+    public static SchemeColorValues ExtraSchemeColor5 => new("accent5");
+    /// <summary>
+    /// accent6.
+    /// <para>When the item is serialized out as xml, its value is "accent6".</para>
+    /// </summary>
+    public static SchemeColorValues ExtraSchemeColor6 => new("accent6");
+    /// <summary>
+    /// hlink.
+    /// <para>When the item is serialized out as xml, its value is "hlink".</para>
+    /// </summary>
+    public static SchemeColorValues HyperlinkColor => new("hlink");
+    /// <summary>
+    /// folHlink.
+    /// <para>When the item is serialized out as xml, its value is "folHlink".</para>
+    /// </summary>
+    public static SchemeColorValues FollowedHyperlinkColor => new("folHlink");
+    /// <summary>
+    /// dk1.
+    /// <para>When the item is serialized out as xml, its value is "dk1".</para>
+    /// </summary>
+    public static SchemeColorValues MainDarkColor1 => new("dk1");
+    /// <summary>
+    /// lt1.
+    /// <para>When the item is serialized out as xml, its value is "lt1".</para>
+    /// </summary>
+    public static SchemeColorValues MainLightColor1 => new("lt1");
+    /// <summary>
+    /// dk2.
+    /// <para>When the item is serialized out as xml, its value is "dk2".</para>
+    /// </summary>
+    public static SchemeColorValues MainDarkColor2 => new("dk2");
+    /// <summary>
+    /// lt2.
+    /// <para>When the item is serialized out as xml, its value is "lt2".</para>
+    /// </summary>
+    public static SchemeColorValues MainLightColor2 => new("lt2");
+    /// <summary>
+    /// phClr.
+    /// <para>When the item is serialized out as xml, its value is "phClr".</para>
+    /// </summary>
+    public static SchemeColorValues AutoColor => new("phClr");
+
+}
+
+/// <summary>
+/// Defines the RectangleAlignmentValues enumeration.
+/// </summary>
+public readonly record struct RectangleAlignmentValues : IEnumValue, IEnumValueFactory<RectangleAlignmentValues>
+{
+    private readonly string? _value;
+    /// <summary>
+    /// Creates a new RectangleAlignmentValues enum instance
+    /// </summary>
+    public RectangleAlignmentValues(string value) => _value = value;
+    RectangleAlignmentValues IEnumValueFactory<RectangleAlignmentValues>.Create(string name) => new(name);
+    bool IEnumValue.IsValid => InternalValue switch
+    {
+        "none" => true,
+        "tl" => true,
+        "t" => true,
+        "tr" => true,
+        "l" => true,
+        "ctr" => true,
+        "r" => true,
+        "bl" => true,
+        "b" => true,
+        "br" => true,
+        _ => false
+    };
+    string IEnumValue.Value => InternalValue;
+    private string InternalValue => _value ?? "none";
+    FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2010;
+    /// <summary>
+    /// none.
+    /// <para>When the item is serialized out as xml, its value is "none".</para>
+    /// </summary>
+    public static RectangleAlignmentValues None => new("none");
+    /// <summary>
+    /// tl.
+    /// <para>When the item is serialized out as xml, its value is "tl".</para>
+    /// </summary>
+    public static RectangleAlignmentValues TopLeft => new("tl");
+    /// <summary>
+    /// t.
+    /// <para>When the item is serialized out as xml, its value is "t".</para>
+    /// </summary>
+    public static RectangleAlignmentValues Top => new("t");
+    /// <summary>
+    /// tr.
+    /// <para>When the item is serialized out as xml, its value is "tr".</para>
+    /// </summary>
+    public static RectangleAlignmentValues TopRight => new("tr");
+    /// <summary>
+    /// l.
+    /// <para>When the item is serialized out as xml, its value is "l".</para>
+    /// </summary>
+    public static RectangleAlignmentValues Left => new("l");
+    /// <summary>
+    /// ctr.
+    /// <para>When the item is serialized out as xml, its value is "ctr".</para>
+    /// </summary>
+    public static RectangleAlignmentValues Center => new("ctr");
+    /// <summary>
+    /// r.
+    /// <para>When the item is serialized out as xml, its value is "r".</para>
+    /// </summary>
+    public static RectangleAlignmentValues Right => new("r");
+    /// <summary>
+    /// bl.
+    /// <para>When the item is serialized out as xml, its value is "bl".</para>
+    /// </summary>
+    public static RectangleAlignmentValues BottomLeft => new("bl");
+    /// <summary>
+    /// b.
+    /// <para>When the item is serialized out as xml, its value is "b".</para>
+    /// </summary>
+    public static RectangleAlignmentValues Bottom => new("b");
+    /// <summary>
+    /// br.
+    /// <para>When the item is serialized out as xml, its value is "br".</para>
+    /// </summary>
+    public static RectangleAlignmentValues BottomRight => new("br");
+
+}
+
+/// <summary>
+/// Defines the PathShadeTypeValues enumeration.
+/// </summary>
+public readonly record struct PathShadeTypeValues : IEnumValue, IEnumValueFactory<PathShadeTypeValues>
+{
+    private readonly string? _value;
+    /// <summary>
+    /// Creates a new PathShadeTypeValues enum instance
+    /// </summary>
+    public PathShadeTypeValues(string value) => _value = value;
+    PathShadeTypeValues IEnumValueFactory<PathShadeTypeValues>.Create(string name) => new(name);
+    bool IEnumValue.IsValid => InternalValue switch
+    {
+        "shape" => true,
+        "circle" => true,
+        "rect" => true,
+        _ => false
+    };
+    string IEnumValue.Value => InternalValue;
+    private string InternalValue => _value ?? "shape";
+    FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2010;
+    /// <summary>
+    /// shape.
+    /// <para>When the item is serialized out as xml, its value is "shape".</para>
+    /// </summary>
+    public static PathShadeTypeValues Shape => new("shape");
+    /// <summary>
+    /// circle.
+    /// <para>When the item is serialized out as xml, its value is "circle".</para>
+    /// </summary>
+    public static PathShadeTypeValues Circle => new("circle");
+    /// <summary>
+    /// rect.
+    /// <para>When the item is serialized out as xml, its value is "rect".</para>
+    /// </summary>
+    public static PathShadeTypeValues Rect => new("rect");
+
+}
+
+/// <summary>
+/// Defines the LineCapValues enumeration.
+/// </summary>
+public readonly record struct LineCapValues : IEnumValue, IEnumValueFactory<LineCapValues>
+{
+    private readonly string? _value;
+    /// <summary>
+    /// Creates a new LineCapValues enum instance
+    /// </summary>
+    public LineCapValues(string value) => _value = value;
+    LineCapValues IEnumValueFactory<LineCapValues>.Create(string name) => new(name);
+    bool IEnumValue.IsValid => InternalValue switch
+    {
+        "rnd" => true,
+        "sq" => true,
+        "flat" => true,
+        _ => false
+    };
+    string IEnumValue.Value => InternalValue;
+    private string InternalValue => _value ?? "rnd";
+    FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2010;
+    /// <summary>
+    /// rnd.
+    /// <para>When the item is serialized out as xml, its value is "rnd".</para>
+    /// </summary>
+    public static LineCapValues Round => new("rnd");
+    /// <summary>
+    /// sq.
+    /// <para>When the item is serialized out as xml, its value is "sq".</para>
+    /// </summary>
+    public static LineCapValues Square => new("sq");
+    /// <summary>
+    /// flat.
+    /// <para>When the item is serialized out as xml, its value is "flat".</para>
+    /// </summary>
+    public static LineCapValues Flat => new("flat");
+
+}
+
+/// <summary>
+/// Defines the PresetLineDashValues enumeration.
+/// </summary>
+public readonly record struct PresetLineDashValues : IEnumValue, IEnumValueFactory<PresetLineDashValues>
+{
+    private readonly string? _value;
+    /// <summary>
+    /// Creates a new PresetLineDashValues enum instance
+    /// </summary>
+    public PresetLineDashValues(string value) => _value = value;
+    PresetLineDashValues IEnumValueFactory<PresetLineDashValues>.Create(string name) => new(name);
+    bool IEnumValue.IsValid => InternalValue switch
+    {
+        "solid" => true,
+        "dot" => true,
+        "sysDot" => true,
+        "dash" => true,
+        "sysDash" => true,
+        "lgDash" => true,
+        "dashDot" => true,
+        "sysDashDot" => true,
+        "lgDashDot" => true,
+        "lgDashDotDot" => true,
+        "sysDashDotDot" => true,
+        _ => false
+    };
+    string IEnumValue.Value => InternalValue;
+    private string InternalValue => _value ?? "solid";
+    FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2010;
+    /// <summary>
+    /// solid.
+    /// <para>When the item is serialized out as xml, its value is "solid".</para>
+    /// </summary>
+    public static PresetLineDashValues Solid => new("solid");
+    /// <summary>
+    /// dot.
+    /// <para>When the item is serialized out as xml, its value is "dot".</para>
+    /// </summary>
+    public static PresetLineDashValues Dot => new("dot");
+    /// <summary>
+    /// sysDot.
+    /// <para>When the item is serialized out as xml, its value is "sysDot".</para>
+    /// </summary>
+    public static PresetLineDashValues SysDot => new("sysDot");
+    /// <summary>
+    /// dash.
+    /// <para>When the item is serialized out as xml, its value is "dash".</para>
+    /// </summary>
+    public static PresetLineDashValues Dash => new("dash");
+    /// <summary>
+    /// sysDash.
+    /// <para>When the item is serialized out as xml, its value is "sysDash".</para>
+    /// </summary>
+    public static PresetLineDashValues SysDash => new("sysDash");
+    /// <summary>
+    /// lgDash.
+    /// <para>When the item is serialized out as xml, its value is "lgDash".</para>
+    /// </summary>
+    public static PresetLineDashValues LongDash => new("lgDash");
+    /// <summary>
+    /// dashDot.
+    /// <para>When the item is serialized out as xml, its value is "dashDot".</para>
+    /// </summary>
+    public static PresetLineDashValues DashDot => new("dashDot");
+    /// <summary>
+    /// sysDashDot.
+    /// <para>When the item is serialized out as xml, its value is "sysDashDot".</para>
+    /// </summary>
+    public static PresetLineDashValues SystemDashDot => new("sysDashDot");
+    /// <summary>
+    /// lgDashDot.
+    /// <para>When the item is serialized out as xml, its value is "lgDashDot".</para>
+    /// </summary>
+    public static PresetLineDashValues LongDashDot => new("lgDashDot");
+    /// <summary>
+    /// lgDashDotDot.
+    /// <para>When the item is serialized out as xml, its value is "lgDashDotDot".</para>
+    /// </summary>
+    public static PresetLineDashValues LongDashDotDot => new("lgDashDotDot");
+    /// <summary>
+    /// sysDashDotDot.
+    /// <para>When the item is serialized out as xml, its value is "sysDashDotDot".</para>
+    /// </summary>
+    public static PresetLineDashValues SystemDashDotDot => new("sysDashDotDot");
+
+}
+
+/// <summary>
+/// Defines the PenAlignmentValues enumeration.
+/// </summary>
+public readonly record struct PenAlignmentValues : IEnumValue, IEnumValueFactory<PenAlignmentValues>
+{
+    private readonly string? _value;
+    /// <summary>
+    /// Creates a new PenAlignmentValues enum instance
+    /// </summary>
+    public PenAlignmentValues(string value) => _value = value;
+    PenAlignmentValues IEnumValueFactory<PenAlignmentValues>.Create(string name) => new(name);
+    bool IEnumValue.IsValid => InternalValue switch
+    {
+        "ctr" => true,
+        "in" => true,
+        _ => false
+    };
+    string IEnumValue.Value => InternalValue;
+    private string InternalValue => _value ?? "ctr";
+    FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2010;
+    /// <summary>
+    /// ctr.
+    /// <para>When the item is serialized out as xml, its value is "ctr".</para>
+    /// </summary>
+    public static PenAlignmentValues Center => new("ctr");
+    /// <summary>
+    /// in.
+    /// <para>When the item is serialized out as xml, its value is "in".</para>
+    /// </summary>
+    public static PenAlignmentValues Inset => new("in");
+
+}
+
+/// <summary>
+/// Defines the CompoundLineValues enumeration.
+/// </summary>
+public readonly record struct CompoundLineValues : IEnumValue, IEnumValueFactory<CompoundLineValues>
+{
+    private readonly string? _value;
+    /// <summary>
+    /// Creates a new CompoundLineValues enum instance
+    /// </summary>
+    public CompoundLineValues(string value) => _value = value;
+    CompoundLineValues IEnumValueFactory<CompoundLineValues>.Create(string name) => new(name);
+    bool IEnumValue.IsValid => InternalValue switch
+    {
+        "sng" => true,
+        "dbl" => true,
+        "thickThin" => true,
+        "thinThick" => true,
+        "tri" => true,
+        _ => false
+    };
+    string IEnumValue.Value => InternalValue;
+    private string InternalValue => _value ?? "sng";
+    FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2010;
+    /// <summary>
+    /// sng.
+    /// <para>When the item is serialized out as xml, its value is "sng".</para>
+    /// </summary>
+    public static CompoundLineValues Simple => new("sng");
+    /// <summary>
+    /// dbl.
+    /// <para>When the item is serialized out as xml, its value is "dbl".</para>
+    /// </summary>
+    public static CompoundLineValues Double => new("dbl");
+    /// <summary>
+    /// thickThin.
+    /// <para>When the item is serialized out as xml, its value is "thickThin".</para>
+    /// </summary>
+    public static CompoundLineValues ThickThin => new("thickThin");
+    /// <summary>
+    /// thinThick.
+    /// <para>When the item is serialized out as xml, its value is "thinThick".</para>
+    /// </summary>
+    public static CompoundLineValues ThinThick => new("thinThick");
+    /// <summary>
+    /// tri.
+    /// <para>When the item is serialized out as xml, its value is "tri".</para>
+    /// </summary>
+    public static CompoundLineValues Triple => new("tri");
+
+}
+
+/// <summary>
+/// Defines the PresetCameraTypeValues enumeration.
+/// </summary>
+public readonly record struct PresetCameraTypeValues : IEnumValue, IEnumValueFactory<PresetCameraTypeValues>
+{
+    private readonly string? _value;
+    /// <summary>
+    /// Creates a new PresetCameraTypeValues enum instance
+    /// </summary>
+    public PresetCameraTypeValues(string value) => _value = value;
+    PresetCameraTypeValues IEnumValueFactory<PresetCameraTypeValues>.Create(string name) => new(name);
+    bool IEnumValue.IsValid => InternalValue switch
+    {
+        "legacyObliqueTopLeft" => true,
+        "legacyObliqueTop" => true,
+        "legacyObliqueTopRight" => true,
+        "legacyObliqueLeft" => true,
+        "legacyObliqueFront" => true,
+        "legacyObliqueRight" => true,
+        "legacyObliqueBottomLeft" => true,
+        "legacyObliqueBottom" => true,
+        "legacyObliqueBottomRight" => true,
+        "legacyPerspectiveTopLeft" => true,
+        "legacyPerspectiveTop" => true,
+        "legacyPerspectiveTopRight" => true,
+        "legacyPerspectiveLeft" => true,
+        "legacyPerspectiveFront" => true,
+        "legacyPerspectiveRight" => true,
+        "legacyPerspectiveBottomLeft" => true,
+        "legacyPerspectiveBottom" => true,
+        "legacyPerspectiveBottomRight" => true,
+        "orthographicFront" => true,
+        "isometricTopUp" => true,
+        "isometricTopDown" => true,
+        "isometricBottomUp" => true,
+        "isometricBottomDown" => true,
+        "isometricLeftUp" => true,
+        "isometricLeftDown" => true,
+        "isometricRightUp" => true,
+        "isometricRightDown" => true,
+        "isometricOffAxis1Left" => true,
+        "isometricOffAxis1Right" => true,
+        "isometricOffAxis1Top" => true,
+        "isometricOffAxis2Left" => true,
+        "isometricOffAxis2Right" => true,
+        "isometricOffAxis2Top" => true,
+        "isometricOffAxis3Left" => true,
+        "isometricOffAxis3Right" => true,
+        "isometricOffAxis3Bottom" => true,
+        "isometricOffAxis4Left" => true,
+        "isometricOffAxis4Right" => true,
+        "isometricOffAxis4Bottom" => true,
+        "obliqueTopLeft" => true,
+        "obliqueTop" => true,
+        "obliqueTopRight" => true,
+        "obliqueLeft" => true,
+        "obliqueRight" => true,
+        "obliqueBottomLeft" => true,
+        "obliqueBottom" => true,
+        "obliqueBottomRight" => true,
+        "perspectiveFront" => true,
+        "perspectiveLeft" => true,
+        "perspectiveRight" => true,
+        "perspectiveAbove" => true,
+        "perspectiveBelow" => true,
+        "perspectiveAboveLeftFacing" => true,
+        "perspectiveAboveRightFacing" => true,
+        "perspectiveContrastingLeftFacing" => true,
+        "perspectiveContrastingRightFacing" => true,
+        "perspectiveHeroicLeftFacing" => true,
+        "perspectiveHeroicRightFacing" => true,
+        "perspectiveHeroicExtremeLeftFacing" => true,
+        "perspectiveHeroicExtremeRightFacing" => true,
+        "perspectiveRelaxed" => true,
+        "perspectiveRelaxedModerately" => true,
+        _ => false
+    };
+    string IEnumValue.Value => InternalValue;
+    private string InternalValue => _value ?? "legacyObliqueTopLeft";
+    FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2010;
+    /// <summary>
+    /// legacyObliqueTopLeft.
+    /// <para>When the item is serialized out as xml, its value is "legacyObliqueTopLeft".</para>
+    /// </summary>
+    public static PresetCameraTypeValues LegacyObliqueTopLeft => new("legacyObliqueTopLeft");
+    /// <summary>
+    /// legacyObliqueTop.
+    /// <para>When the item is serialized out as xml, its value is "legacyObliqueTop".</para>
+    /// </summary>
+    public static PresetCameraTypeValues LegacyObliqueTop => new("legacyObliqueTop");
+    /// <summary>
+    /// legacyObliqueTopRight.
+    /// <para>When the item is serialized out as xml, its value is "legacyObliqueTopRight".</para>
+    /// </summary>
+    public static PresetCameraTypeValues LegacyObliqueTopRight => new("legacyObliqueTopRight");
+    /// <summary>
+    /// legacyObliqueLeft.
+    /// <para>When the item is serialized out as xml, its value is "legacyObliqueLeft".</para>
+    /// </summary>
+    public static PresetCameraTypeValues LegacyObliqueLeft => new("legacyObliqueLeft");
+    /// <summary>
+    /// legacyObliqueFront.
+    /// <para>When the item is serialized out as xml, its value is "legacyObliqueFront".</para>
+    /// </summary>
+    public static PresetCameraTypeValues LegacyObliqueFront => new("legacyObliqueFront");
+    /// <summary>
+    /// legacyObliqueRight.
+    /// <para>When the item is serialized out as xml, its value is "legacyObliqueRight".</para>
+    /// </summary>
+    public static PresetCameraTypeValues LegacyObliqueRight => new("legacyObliqueRight");
+    /// <summary>
+    /// legacyObliqueBottomLeft.
+    /// <para>When the item is serialized out as xml, its value is "legacyObliqueBottomLeft".</para>
+    /// </summary>
+    public static PresetCameraTypeValues LegacyObliqueBottomLeft => new("legacyObliqueBottomLeft");
+    /// <summary>
+    /// legacyObliqueBottom.
+    /// <para>When the item is serialized out as xml, its value is "legacyObliqueBottom".</para>
+    /// </summary>
+    public static PresetCameraTypeValues LegacyObliqueBottom => new("legacyObliqueBottom");
+    /// <summary>
+    /// legacyObliqueBottomRight.
+    /// <para>When the item is serialized out as xml, its value is "legacyObliqueBottomRight".</para>
+    /// </summary>
+    public static PresetCameraTypeValues LegacyObliqueBottomRight => new("legacyObliqueBottomRight");
+    /// <summary>
+    /// legacyPerspectiveTopLeft.
+    /// <para>When the item is serialized out as xml, its value is "legacyPerspectiveTopLeft".</para>
+    /// </summary>
+    public static PresetCameraTypeValues LegacyPerspectiveTopLeft => new("legacyPerspectiveTopLeft");
+    /// <summary>
+    /// legacyPerspectiveTop.
+    /// <para>When the item is serialized out as xml, its value is "legacyPerspectiveTop".</para>
+    /// </summary>
+    public static PresetCameraTypeValues LegacyPerspectiveTop => new("legacyPerspectiveTop");
+    /// <summary>
+    /// legacyPerspectiveTopRight.
+    /// <para>When the item is serialized out as xml, its value is "legacyPerspectiveTopRight".</para>
+    /// </summary>
+    public static PresetCameraTypeValues LegacyPerspectiveTopRight => new("legacyPerspectiveTopRight");
+    /// <summary>
+    /// legacyPerspectiveLeft.
+    /// <para>When the item is serialized out as xml, its value is "legacyPerspectiveLeft".</para>
+    /// </summary>
+    public static PresetCameraTypeValues LegacyPerspectiveLeft => new("legacyPerspectiveLeft");
+    /// <summary>
+    /// legacyPerspectiveFront.
+    /// <para>When the item is serialized out as xml, its value is "legacyPerspectiveFront".</para>
+    /// </summary>
+    public static PresetCameraTypeValues LegacyPerspectiveFront => new("legacyPerspectiveFront");
+    /// <summary>
+    /// legacyPerspectiveRight.
+    /// <para>When the item is serialized out as xml, its value is "legacyPerspectiveRight".</para>
+    /// </summary>
+    public static PresetCameraTypeValues LegacyPerspectiveRight => new("legacyPerspectiveRight");
+    /// <summary>
+    /// legacyPerspectiveBottomLeft.
+    /// <para>When the item is serialized out as xml, its value is "legacyPerspectiveBottomLeft".</para>
+    /// </summary>
+    public static PresetCameraTypeValues LegacyPerspectiveBottomLeft => new("legacyPerspectiveBottomLeft");
+    /// <summary>
+    /// legacyPerspectiveBottom.
+    /// <para>When the item is serialized out as xml, its value is "legacyPerspectiveBottom".</para>
+    /// </summary>
+    public static PresetCameraTypeValues LegacyPerspectiveBottom => new("legacyPerspectiveBottom");
+    /// <summary>
+    /// legacyPerspectiveBottomRight.
+    /// <para>When the item is serialized out as xml, its value is "legacyPerspectiveBottomRight".</para>
+    /// </summary>
+    public static PresetCameraTypeValues LegacyPerspectiveBottomRight => new("legacyPerspectiveBottomRight");
+    /// <summary>
+    /// orthographicFront.
+    /// <para>When the item is serialized out as xml, its value is "orthographicFront".</para>
+    /// </summary>
+    public static PresetCameraTypeValues OrthographicFront => new("orthographicFront");
+    /// <summary>
+    /// isometricTopUp.
+    /// <para>When the item is serialized out as xml, its value is "isometricTopUp".</para>
+    /// </summary>
+    public static PresetCameraTypeValues IsometricTopUp => new("isometricTopUp");
+    /// <summary>
+    /// isometricTopDown.
+    /// <para>When the item is serialized out as xml, its value is "isometricTopDown".</para>
+    /// </summary>
+    public static PresetCameraTypeValues IsometricTopDown => new("isometricTopDown");
+    /// <summary>
+    /// isometricBottomUp.
+    /// <para>When the item is serialized out as xml, its value is "isometricBottomUp".</para>
+    /// </summary>
+    public static PresetCameraTypeValues IsometricBottomUp => new("isometricBottomUp");
+    /// <summary>
+    /// isometricBottomDown.
+    /// <para>When the item is serialized out as xml, its value is "isometricBottomDown".</para>
+    /// </summary>
+    public static PresetCameraTypeValues IsometricBottomDown => new("isometricBottomDown");
+    /// <summary>
+    /// isometricLeftUp.
+    /// <para>When the item is serialized out as xml, its value is "isometricLeftUp".</para>
+    /// </summary>
+    public static PresetCameraTypeValues IsometricLeftUp => new("isometricLeftUp");
+    /// <summary>
+    /// isometricLeftDown.
+    /// <para>When the item is serialized out as xml, its value is "isometricLeftDown".</para>
+    /// </summary>
+    public static PresetCameraTypeValues IsometricLeftDown => new("isometricLeftDown");
+    /// <summary>
+    /// isometricRightUp.
+    /// <para>When the item is serialized out as xml, its value is "isometricRightUp".</para>
+    /// </summary>
+    public static PresetCameraTypeValues IsometricRightUp => new("isometricRightUp");
+    /// <summary>
+    /// isometricRightDown.
+    /// <para>When the item is serialized out as xml, its value is "isometricRightDown".</para>
+    /// </summary>
+    public static PresetCameraTypeValues IsometricRightDown => new("isometricRightDown");
+    /// <summary>
+    /// isometricOffAxis1Left.
+    /// <para>When the item is serialized out as xml, its value is "isometricOffAxis1Left".</para>
+    /// </summary>
+    public static PresetCameraTypeValues IsometricOffAxis1Left => new("isometricOffAxis1Left");
+    /// <summary>
+    /// isometricOffAxis1Right.
+    /// <para>When the item is serialized out as xml, its value is "isometricOffAxis1Right".</para>
+    /// </summary>
+    public static PresetCameraTypeValues IsometricOffAxis1Right => new("isometricOffAxis1Right");
+    /// <summary>
+    /// isometricOffAxis1Top.
+    /// <para>When the item is serialized out as xml, its value is "isometricOffAxis1Top".</para>
+    /// </summary>
+    public static PresetCameraTypeValues IsometricOffAxis1Top => new("isometricOffAxis1Top");
+    /// <summary>
+    /// isometricOffAxis2Left.
+    /// <para>When the item is serialized out as xml, its value is "isometricOffAxis2Left".</para>
+    /// </summary>
+    public static PresetCameraTypeValues IsometricOffAxis2Left => new("isometricOffAxis2Left");
+    /// <summary>
+    /// isometricOffAxis2Right.
+    /// <para>When the item is serialized out as xml, its value is "isometricOffAxis2Right".</para>
+    /// </summary>
+    public static PresetCameraTypeValues IsometricOffAxis2Right => new("isometricOffAxis2Right");
+    /// <summary>
+    /// isometricOffAxis2Top.
+    /// <para>When the item is serialized out as xml, its value is "isometricOffAxis2Top".</para>
+    /// </summary>
+    public static PresetCameraTypeValues IsometricOffAxis2Top => new("isometricOffAxis2Top");
+    /// <summary>
+    /// isometricOffAxis3Left.
+    /// <para>When the item is serialized out as xml, its value is "isometricOffAxis3Left".</para>
+    /// </summary>
+    public static PresetCameraTypeValues IsometricOffAxis3Left => new("isometricOffAxis3Left");
+    /// <summary>
+    /// isometricOffAxis3Right.
+    /// <para>When the item is serialized out as xml, its value is "isometricOffAxis3Right".</para>
+    /// </summary>
+    public static PresetCameraTypeValues IsometricOffAxis3Right => new("isometricOffAxis3Right");
+    /// <summary>
+    /// isometricOffAxis3Bottom.
+    /// <para>When the item is serialized out as xml, its value is "isometricOffAxis3Bottom".</para>
+    /// </summary>
+    public static PresetCameraTypeValues IsometricOffAxis3Bottom => new("isometricOffAxis3Bottom");
+    /// <summary>
+    /// isometricOffAxis4Left.
+    /// <para>When the item is serialized out as xml, its value is "isometricOffAxis4Left".</para>
+    /// </summary>
+    public static PresetCameraTypeValues IsometricOffAxis4Left => new("isometricOffAxis4Left");
+    /// <summary>
+    /// isometricOffAxis4Right.
+    /// <para>When the item is serialized out as xml, its value is "isometricOffAxis4Right".</para>
+    /// </summary>
+    public static PresetCameraTypeValues IsometricOffAxis4Right => new("isometricOffAxis4Right");
+    /// <summary>
+    /// isometricOffAxis4Bottom.
+    /// <para>When the item is serialized out as xml, its value is "isometricOffAxis4Bottom".</para>
+    /// </summary>
+    public static PresetCameraTypeValues IsometricOffAxis4Bottom => new("isometricOffAxis4Bottom");
+    /// <summary>
+    /// obliqueTopLeft.
+    /// <para>When the item is serialized out as xml, its value is "obliqueTopLeft".</para>
+    /// </summary>
+    public static PresetCameraTypeValues ObliqueTopLeft => new("obliqueTopLeft");
+    /// <summary>
+    /// obliqueTop.
+    /// <para>When the item is serialized out as xml, its value is "obliqueTop".</para>
+    /// </summary>
+    public static PresetCameraTypeValues ObliqueTop => new("obliqueTop");
+    /// <summary>
+    /// obliqueTopRight.
+    /// <para>When the item is serialized out as xml, its value is "obliqueTopRight".</para>
+    /// </summary>
+    public static PresetCameraTypeValues ObliqueTopRight => new("obliqueTopRight");
+    /// <summary>
+    /// obliqueLeft.
+    /// <para>When the item is serialized out as xml, its value is "obliqueLeft".</para>
+    /// </summary>
+    public static PresetCameraTypeValues ObliqueLeft => new("obliqueLeft");
+    /// <summary>
+    /// obliqueRight.
+    /// <para>When the item is serialized out as xml, its value is "obliqueRight".</para>
+    /// </summary>
+    public static PresetCameraTypeValues ObliqueRight => new("obliqueRight");
+    /// <summary>
+    /// obliqueBottomLeft.
+    /// <para>When the item is serialized out as xml, its value is "obliqueBottomLeft".</para>
+    /// </summary>
+    public static PresetCameraTypeValues ObliqueBottomLeft => new("obliqueBottomLeft");
+    /// <summary>
+    /// obliqueBottom.
+    /// <para>When the item is serialized out as xml, its value is "obliqueBottom".</para>
+    /// </summary>
+    public static PresetCameraTypeValues ObliqueBottom => new("obliqueBottom");
+    /// <summary>
+    /// obliqueBottomRight.
+    /// <para>When the item is serialized out as xml, its value is "obliqueBottomRight".</para>
+    /// </summary>
+    public static PresetCameraTypeValues ObliqueBottomRight => new("obliqueBottomRight");
+    /// <summary>
+    /// perspectiveFront.
+    /// <para>When the item is serialized out as xml, its value is "perspectiveFront".</para>
+    /// </summary>
+    public static PresetCameraTypeValues PerspectiveFront => new("perspectiveFront");
+    /// <summary>
+    /// perspectiveLeft.
+    /// <para>When the item is serialized out as xml, its value is "perspectiveLeft".</para>
+    /// </summary>
+    public static PresetCameraTypeValues PerspectiveLeft => new("perspectiveLeft");
+    /// <summary>
+    /// perspectiveRight.
+    /// <para>When the item is serialized out as xml, its value is "perspectiveRight".</para>
+    /// </summary>
+    public static PresetCameraTypeValues PerspectiveRight => new("perspectiveRight");
+    /// <summary>
+    /// perspectiveAbove.
+    /// <para>When the item is serialized out as xml, its value is "perspectiveAbove".</para>
+    /// </summary>
+    public static PresetCameraTypeValues PerspectiveAbove => new("perspectiveAbove");
+    /// <summary>
+    /// perspectiveBelow.
+    /// <para>When the item is serialized out as xml, its value is "perspectiveBelow".</para>
+    /// </summary>
+    public static PresetCameraTypeValues PerspectiveBelow => new("perspectiveBelow");
+    /// <summary>
+    /// perspectiveAboveLeftFacing.
+    /// <para>When the item is serialized out as xml, its value is "perspectiveAboveLeftFacing".</para>
+    /// </summary>
+    public static PresetCameraTypeValues PerspectiveAboveLeftFacing => new("perspectiveAboveLeftFacing");
+    /// <summary>
+    /// perspectiveAboveRightFacing.
+    /// <para>When the item is serialized out as xml, its value is "perspectiveAboveRightFacing".</para>
+    /// </summary>
+    public static PresetCameraTypeValues PerspectiveAboveRightFacing => new("perspectiveAboveRightFacing");
+    /// <summary>
+    /// perspectiveContrastingLeftFacing.
+    /// <para>When the item is serialized out as xml, its value is "perspectiveContrastingLeftFacing".</para>
+    /// </summary>
+    public static PresetCameraTypeValues PerspectiveContrastingLeftFacing => new("perspectiveContrastingLeftFacing");
+    /// <summary>
+    /// perspectiveContrastingRightFacing.
+    /// <para>When the item is serialized out as xml, its value is "perspectiveContrastingRightFacing".</para>
+    /// </summary>
+    public static PresetCameraTypeValues PerspectiveContrastingRightFacing => new("perspectiveContrastingRightFacing");
+    /// <summary>
+    /// perspectiveHeroicLeftFacing.
+    /// <para>When the item is serialized out as xml, its value is "perspectiveHeroicLeftFacing".</para>
+    /// </summary>
+    public static PresetCameraTypeValues PerspectiveHeroicLeftFacing => new("perspectiveHeroicLeftFacing");
+    /// <summary>
+    /// perspectiveHeroicRightFacing.
+    /// <para>When the item is serialized out as xml, its value is "perspectiveHeroicRightFacing".</para>
+    /// </summary>
+    public static PresetCameraTypeValues PerspectiveHeroicRightFacing => new("perspectiveHeroicRightFacing");
+    /// <summary>
+    /// perspectiveHeroicExtremeLeftFacing.
+    /// <para>When the item is serialized out as xml, its value is "perspectiveHeroicExtremeLeftFacing".</para>
+    /// </summary>
+    public static PresetCameraTypeValues PerspectiveHeroicExtremeLeftFacing => new("perspectiveHeroicExtremeLeftFacing");
+    /// <summary>
+    /// perspectiveHeroicExtremeRightFacing.
+    /// <para>When the item is serialized out as xml, its value is "perspectiveHeroicExtremeRightFacing".</para>
+    /// </summary>
+    public static PresetCameraTypeValues PerspectiveHeroicExtremeRightFacing => new("perspectiveHeroicExtremeRightFacing");
+    /// <summary>
+    /// perspectiveRelaxed.
+    /// <para>When the item is serialized out as xml, its value is "perspectiveRelaxed".</para>
+    /// </summary>
+    public static PresetCameraTypeValues PerspectiveRelaxed => new("perspectiveRelaxed");
+    /// <summary>
+    /// perspectiveRelaxedModerately.
+    /// <para>When the item is serialized out as xml, its value is "perspectiveRelaxedModerately".</para>
+    /// </summary>
+    public static PresetCameraTypeValues PerspectiveRelaxedModerately => new("perspectiveRelaxedModerately");
+
+}
+
+/// <summary>
+/// Defines the LightRigTypeValues enumeration.
+/// </summary>
+public readonly record struct LightRigTypeValues : IEnumValue, IEnumValueFactory<LightRigTypeValues>
+{
+    private readonly string? _value;
+    /// <summary>
+    /// Creates a new LightRigTypeValues enum instance
+    /// </summary>
+    public LightRigTypeValues(string value) => _value = value;
+    LightRigTypeValues IEnumValueFactory<LightRigTypeValues>.Create(string name) => new(name);
+    bool IEnumValue.IsValid => InternalValue switch
+    {
+        "legacyFlat1" => true,
+        "legacyFlat2" => true,
+        "legacyFlat3" => true,
+        "legacyFlat4" => true,
+        "legacyNormal1" => true,
+        "legacyNormal2" => true,
+        "legacyNormal3" => true,
+        "legacyNormal4" => true,
+        "legacyHarsh1" => true,
+        "legacyHarsh2" => true,
+        "legacyHarsh3" => true,
+        "legacyHarsh4" => true,
+        "threePt" => true,
+        "balanced" => true,
+        "soft" => true,
+        "harsh" => true,
+        "flood" => true,
+        "contrasting" => true,
+        "morning" => true,
+        "sunrise" => true,
+        "sunset" => true,
+        "chilly" => true,
+        "freezing" => true,
+        "flat" => true,
+        "twoPt" => true,
+        "glow" => true,
+        "brightRoom" => true,
+        _ => false
+    };
+    string IEnumValue.Value => InternalValue;
+    private string InternalValue => _value ?? "legacyFlat1";
+    FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2010;
+    /// <summary>
+    /// legacyFlat1.
+    /// <para>When the item is serialized out as xml, its value is "legacyFlat1".</para>
+    /// </summary>
+    public static LightRigTypeValues LegacyFlat1 => new("legacyFlat1");
+    /// <summary>
+    /// legacyFlat2.
+    /// <para>When the item is serialized out as xml, its value is "legacyFlat2".</para>
+    /// </summary>
+    public static LightRigTypeValues LegacyFlat2 => new("legacyFlat2");
+    /// <summary>
+    /// legacyFlat3.
+    /// <para>When the item is serialized out as xml, its value is "legacyFlat3".</para>
+    /// </summary>
+    public static LightRigTypeValues LegacyFlat3 => new("legacyFlat3");
+    /// <summary>
+    /// legacyFlat4.
+    /// <para>When the item is serialized out as xml, its value is "legacyFlat4".</para>
+    /// </summary>
+    public static LightRigTypeValues LegacyFlat4 => new("legacyFlat4");
+    /// <summary>
+    /// legacyNormal1.
+    /// <para>When the item is serialized out as xml, its value is "legacyNormal1".</para>
+    /// </summary>
+    public static LightRigTypeValues LegacyNormal1 => new("legacyNormal1");
+    /// <summary>
+    /// legacyNormal2.
+    /// <para>When the item is serialized out as xml, its value is "legacyNormal2".</para>
+    /// </summary>
+    public static LightRigTypeValues LegacyNormal2 => new("legacyNormal2");
+    /// <summary>
+    /// legacyNormal3.
+    /// <para>When the item is serialized out as xml, its value is "legacyNormal3".</para>
+    /// </summary>
+    public static LightRigTypeValues LegacyNormal3 => new("legacyNormal3");
+    /// <summary>
+    /// legacyNormal4.
+    /// <para>When the item is serialized out as xml, its value is "legacyNormal4".</para>
+    /// </summary>
+    public static LightRigTypeValues LegacyNormal4 => new("legacyNormal4");
+    /// <summary>
+    /// legacyHarsh1.
+    /// <para>When the item is serialized out as xml, its value is "legacyHarsh1".</para>
+    /// </summary>
+    public static LightRigTypeValues LegacyHarsh1 => new("legacyHarsh1");
+    /// <summary>
+    /// legacyHarsh2.
+    /// <para>When the item is serialized out as xml, its value is "legacyHarsh2".</para>
+    /// </summary>
+    public static LightRigTypeValues LegacyHarsh2 => new("legacyHarsh2");
+    /// <summary>
+    /// legacyHarsh3.
+    /// <para>When the item is serialized out as xml, its value is "legacyHarsh3".</para>
+    /// </summary>
+    public static LightRigTypeValues LegacyHarsh3 => new("legacyHarsh3");
+    /// <summary>
+    /// legacyHarsh4.
+    /// <para>When the item is serialized out as xml, its value is "legacyHarsh4".</para>
+    /// </summary>
+    public static LightRigTypeValues LegacyHarsh4 => new("legacyHarsh4");
+    /// <summary>
+    /// threePt.
+    /// <para>When the item is serialized out as xml, its value is "threePt".</para>
+    /// </summary>
+    public static LightRigTypeValues ThreePoint => new("threePt");
+    /// <summary>
+    /// balanced.
+    /// <para>When the item is serialized out as xml, its value is "balanced".</para>
+    /// </summary>
+    public static LightRigTypeValues Balanced => new("balanced");
+    /// <summary>
+    /// soft.
+    /// <para>When the item is serialized out as xml, its value is "soft".</para>
+    /// </summary>
+    public static LightRigTypeValues Soft => new("soft");
+    /// <summary>
+    /// harsh.
+    /// <para>When the item is serialized out as xml, its value is "harsh".</para>
+    /// </summary>
+    public static LightRigTypeValues Harsh => new("harsh");
+    /// <summary>
+    /// flood.
+    /// <para>When the item is serialized out as xml, its value is "flood".</para>
+    /// </summary>
+    public static LightRigTypeValues Flood => new("flood");
+    /// <summary>
+    /// contrasting.
+    /// <para>When the item is serialized out as xml, its value is "contrasting".</para>
+    /// </summary>
+    public static LightRigTypeValues Contrasting => new("contrasting");
+    /// <summary>
+    /// morning.
+    /// <para>When the item is serialized out as xml, its value is "morning".</para>
+    /// </summary>
+    public static LightRigTypeValues Morning => new("morning");
+    /// <summary>
+    /// sunrise.
+    /// <para>When the item is serialized out as xml, its value is "sunrise".</para>
+    /// </summary>
+    public static LightRigTypeValues Sunrise => new("sunrise");
+    /// <summary>
+    /// sunset.
+    /// <para>When the item is serialized out as xml, its value is "sunset".</para>
+    /// </summary>
+    public static LightRigTypeValues Sunset => new("sunset");
+    /// <summary>
+    /// chilly.
+    /// <para>When the item is serialized out as xml, its value is "chilly".</para>
+    /// </summary>
+    public static LightRigTypeValues Chilly => new("chilly");
+    /// <summary>
+    /// freezing.
+    /// <para>When the item is serialized out as xml, its value is "freezing".</para>
+    /// </summary>
+    public static LightRigTypeValues Freezing => new("freezing");
+    /// <summary>
+    /// flat.
+    /// <para>When the item is serialized out as xml, its value is "flat".</para>
+    /// </summary>
+    public static LightRigTypeValues Flat => new("flat");
+    /// <summary>
+    /// twoPt.
+    /// <para>When the item is serialized out as xml, its value is "twoPt".</para>
+    /// </summary>
+    public static LightRigTypeValues TwoPoint => new("twoPt");
+    /// <summary>
+    /// glow.
+    /// <para>When the item is serialized out as xml, its value is "glow".</para>
+    /// </summary>
+    public static LightRigTypeValues Glow => new("glow");
+    /// <summary>
+    /// brightRoom.
+    /// <para>When the item is serialized out as xml, its value is "brightRoom".</para>
+    /// </summary>
+    public static LightRigTypeValues BrightRoom => new("brightRoom");
+
+}
+
+/// <summary>
+/// Defines the LightRigDirectionValues enumeration.
+/// </summary>
+public readonly record struct LightRigDirectionValues : IEnumValue, IEnumValueFactory<LightRigDirectionValues>
+{
+    private readonly string? _value;
+    /// <summary>
+    /// Creates a new LightRigDirectionValues enum instance
+    /// </summary>
+    public LightRigDirectionValues(string value) => _value = value;
+    LightRigDirectionValues IEnumValueFactory<LightRigDirectionValues>.Create(string name) => new(name);
+    bool IEnumValue.IsValid => InternalValue switch
+    {
+        "tl" => true,
+        "t" => true,
+        "tr" => true,
+        "l" => true,
+        "r" => true,
+        "bl" => true,
+        "b" => true,
+        "br" => true,
+        _ => false
+    };
+    string IEnumValue.Value => InternalValue;
+    private string InternalValue => _value ?? "tl";
+    FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2010;
+    /// <summary>
+    /// tl.
+    /// <para>When the item is serialized out as xml, its value is "tl".</para>
+    /// </summary>
+    public static LightRigDirectionValues TopLeft => new("tl");
+    /// <summary>
+    /// t.
+    /// <para>When the item is serialized out as xml, its value is "t".</para>
+    /// </summary>
+    public static LightRigDirectionValues Top => new("t");
+    /// <summary>
+    /// tr.
+    /// <para>When the item is serialized out as xml, its value is "tr".</para>
+    /// </summary>
+    public static LightRigDirectionValues TopRight => new("tr");
+    /// <summary>
+    /// l.
+    /// <para>When the item is serialized out as xml, its value is "l".</para>
+    /// </summary>
+    public static LightRigDirectionValues Left => new("l");
+    /// <summary>
+    /// r.
+    /// <para>When the item is serialized out as xml, its value is "r".</para>
+    /// </summary>
+    public static LightRigDirectionValues Right => new("r");
+    /// <summary>
+    /// bl.
+    /// <para>When the item is serialized out as xml, its value is "bl".</para>
+    /// </summary>
+    public static LightRigDirectionValues BottomLeft => new("bl");
+    /// <summary>
+    /// b.
+    /// <para>When the item is serialized out as xml, its value is "b".</para>
+    /// </summary>
+    public static LightRigDirectionValues Bottom => new("b");
+    /// <summary>
+    /// br.
+    /// <para>When the item is serialized out as xml, its value is "br".</para>
+    /// </summary>
+    public static LightRigDirectionValues BottomRight => new("br");
+
+}
+
+/// <summary>
+/// Defines the BevelPresetTypeValues enumeration.
+/// </summary>
+public readonly record struct BevelPresetTypeValues : IEnumValue, IEnumValueFactory<BevelPresetTypeValues>
+{
+    private readonly string? _value;
+    /// <summary>
+    /// Creates a new BevelPresetTypeValues enum instance
+    /// </summary>
+    public BevelPresetTypeValues(string value) => _value = value;
+    BevelPresetTypeValues IEnumValueFactory<BevelPresetTypeValues>.Create(string name) => new(name);
+    bool IEnumValue.IsValid => InternalValue switch
+    {
+        "relaxedInset" => true,
+        "circle" => true,
+        "slope" => true,
+        "cross" => true,
+        "angle" => true,
+        "softRound" => true,
+        "convex" => true,
+        "coolSlant" => true,
+        "divot" => true,
+        "riblet" => true,
+        "hardEdge" => true,
+        "artDeco" => true,
+        _ => false
+    };
+    string IEnumValue.Value => InternalValue;
+    private string InternalValue => _value ?? "relaxedInset";
+    FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2010;
+    /// <summary>
+    /// relaxedInset.
+    /// <para>When the item is serialized out as xml, its value is "relaxedInset".</para>
+    /// </summary>
+    public static BevelPresetTypeValues RelaxedInset => new("relaxedInset");
+    /// <summary>
+    /// circle.
+    /// <para>When the item is serialized out as xml, its value is "circle".</para>
+    /// </summary>
+    public static BevelPresetTypeValues Circle => new("circle");
+    /// <summary>
+    /// slope.
+    /// <para>When the item is serialized out as xml, its value is "slope".</para>
+    /// </summary>
+    public static BevelPresetTypeValues Slope => new("slope");
+    /// <summary>
+    /// cross.
+    /// <para>When the item is serialized out as xml, its value is "cross".</para>
+    /// </summary>
+    public static BevelPresetTypeValues Cross => new("cross");
+    /// <summary>
+    /// angle.
+    /// <para>When the item is serialized out as xml, its value is "angle".</para>
+    /// </summary>
+    public static BevelPresetTypeValues Angle => new("angle");
+    /// <summary>
+    /// softRound.
+    /// <para>When the item is serialized out as xml, its value is "softRound".</para>
+    /// </summary>
+    public static BevelPresetTypeValues SoftRound => new("softRound");
+    /// <summary>
+    /// convex.
+    /// <para>When the item is serialized out as xml, its value is "convex".</para>
+    /// </summary>
+    public static BevelPresetTypeValues Convex => new("convex");
+    /// <summary>
+    /// coolSlant.
+    /// <para>When the item is serialized out as xml, its value is "coolSlant".</para>
+    /// </summary>
+    public static BevelPresetTypeValues CoolSlant => new("coolSlant");
+    /// <summary>
+    /// divot.
+    /// <para>When the item is serialized out as xml, its value is "divot".</para>
+    /// </summary>
+    public static BevelPresetTypeValues Divot => new("divot");
+    /// <summary>
+    /// riblet.
+    /// <para>When the item is serialized out as xml, its value is "riblet".</para>
+    /// </summary>
+    public static BevelPresetTypeValues Riblet => new("riblet");
+    /// <summary>
+    /// hardEdge.
+    /// <para>When the item is serialized out as xml, its value is "hardEdge".</para>
+    /// </summary>
+    public static BevelPresetTypeValues HardEdge => new("hardEdge");
+    /// <summary>
+    /// artDeco.
+    /// <para>When the item is serialized out as xml, its value is "artDeco".</para>
+    /// </summary>
+    public static BevelPresetTypeValues ArtDeco => new("artDeco");
+
+}
+
+/// <summary>
+/// Defines the PresetMaterialTypeValues enumeration.
+/// </summary>
+public readonly record struct PresetMaterialTypeValues : IEnumValue, IEnumValueFactory<PresetMaterialTypeValues>
+{
+    private readonly string? _value;
+    /// <summary>
+    /// Creates a new PresetMaterialTypeValues enum instance
+    /// </summary>
+    public PresetMaterialTypeValues(string value) => _value = value;
+    PresetMaterialTypeValues IEnumValueFactory<PresetMaterialTypeValues>.Create(string name) => new(name);
+    bool IEnumValue.IsValid => InternalValue switch
+    {
+        "legacyMatte" => true,
+        "legacyPlastic" => true,
+        "legacyMetal" => true,
+        "legacyWireframe" => true,
+        "matte" => true,
+        "plastic" => true,
+        "metal" => true,
+        "warmMatte" => true,
+        "translucentPowder" => true,
+        "powder" => true,
+        "dkEdge" => true,
+        "softEdge" => true,
+        "clear" => true,
+        "flat" => true,
+        "softmetal" => true,
+        "none" => true,
+        _ => false
+    };
+    string IEnumValue.Value => InternalValue;
+    private string InternalValue => _value ?? "legacyMatte";
+    FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2010;
+    /// <summary>
+    /// legacyMatte.
+    /// <para>When the item is serialized out as xml, its value is "legacyMatte".</para>
+    /// </summary>
+    public static PresetMaterialTypeValues LegacyMatte => new("legacyMatte");
+    /// <summary>
+    /// legacyPlastic.
+    /// <para>When the item is serialized out as xml, its value is "legacyPlastic".</para>
+    /// </summary>
+    public static PresetMaterialTypeValues LegacyPlastic => new("legacyPlastic");
+    /// <summary>
+    /// legacyMetal.
+    /// <para>When the item is serialized out as xml, its value is "legacyMetal".</para>
+    /// </summary>
+    public static PresetMaterialTypeValues LegacyMetal => new("legacyMetal");
+    /// <summary>
+    /// legacyWireframe.
+    /// <para>When the item is serialized out as xml, its value is "legacyWireframe".</para>
+    /// </summary>
+    public static PresetMaterialTypeValues LegacyWireframe => new("legacyWireframe");
+    /// <summary>
+    /// matte.
+    /// <para>When the item is serialized out as xml, its value is "matte".</para>
+    /// </summary>
+    public static PresetMaterialTypeValues Matte => new("matte");
+    /// <summary>
+    /// plastic.
+    /// <para>When the item is serialized out as xml, its value is "plastic".</para>
+    /// </summary>
+    public static PresetMaterialTypeValues Plastic => new("plastic");
+    /// <summary>
+    /// metal.
+    /// <para>When the item is serialized out as xml, its value is "metal".</para>
+    /// </summary>
+    public static PresetMaterialTypeValues Metal => new("metal");
+    /// <summary>
+    /// warmMatte.
+    /// <para>When the item is serialized out as xml, its value is "warmMatte".</para>
+    /// </summary>
+    public static PresetMaterialTypeValues WarmMatte => new("warmMatte");
+    /// <summary>
+    /// translucentPowder.
+    /// <para>When the item is serialized out as xml, its value is "translucentPowder".</para>
+    /// </summary>
+    public static PresetMaterialTypeValues TranslucentPowder => new("translucentPowder");
+    /// <summary>
+    /// powder.
+    /// <para>When the item is serialized out as xml, its value is "powder".</para>
+    /// </summary>
+    public static PresetMaterialTypeValues Powder => new("powder");
+    /// <summary>
+    /// dkEdge.
+    /// <para>When the item is serialized out as xml, its value is "dkEdge".</para>
+    /// </summary>
+    public static PresetMaterialTypeValues DarkEdge => new("dkEdge");
+    /// <summary>
+    /// softEdge.
+    /// <para>When the item is serialized out as xml, its value is "softEdge".</para>
+    /// </summary>
+    public static PresetMaterialTypeValues SoftEdge => new("softEdge");
+    /// <summary>
+    /// clear.
+    /// <para>When the item is serialized out as xml, its value is "clear".</para>
+    /// </summary>
+    public static PresetMaterialTypeValues Clear => new("clear");
+    /// <summary>
+    /// flat.
+    /// <para>When the item is serialized out as xml, its value is "flat".</para>
+    /// </summary>
+    public static PresetMaterialTypeValues Flat => new("flat");
+    /// <summary>
+    /// softmetal.
+    /// <para>When the item is serialized out as xml, its value is "softmetal".</para>
+    /// </summary>
+    public static PresetMaterialTypeValues SoftMetal => new("softmetal");
+    /// <summary>
+    /// none.
+    /// <para>When the item is serialized out as xml, its value is "none".</para>
+    /// </summary>
+    public static PresetMaterialTypeValues None => new("none");
+
+}
+
+/// <summary>
+/// Defines the LigaturesValues enumeration.
+/// </summary>
+public readonly record struct LigaturesValues : IEnumValue, IEnumValueFactory<LigaturesValues>
+{
+    private readonly string? _value;
+    /// <summary>
+    /// Creates a new LigaturesValues enum instance
+    /// </summary>
+    public LigaturesValues(string value) => _value = value;
+    LigaturesValues IEnumValueFactory<LigaturesValues>.Create(string name) => new(name);
+    bool IEnumValue.IsValid => InternalValue switch
+    {
+        "none" => true,
+        "standard" => true,
+        "contextual" => true,
+        "historical" => true,
+        "discretional" => true,
+        "standardContextual" => true,
+        "standardHistorical" => true,
+        "contextualHistorical" => true,
+        "standardDiscretional" => true,
+        "contextualDiscretional" => true,
+        "historicalDiscretional" => true,
+        "standardContextualHistorical" => true,
+        "standardContextualDiscretional" => true,
+        "standardHistoricalDiscretional" => true,
+        "contextualHistoricalDiscretional" => true,
+        "all" => true,
+        _ => false
+    };
+    string IEnumValue.Value => InternalValue;
+    private string InternalValue => _value ?? "none";
+    FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2010;
+    /// <summary>
+    /// none.
+    /// <para>When the item is serialized out as xml, its value is "none".</para>
+    /// </summary>
+    public static LigaturesValues None => new("none");
+    /// <summary>
+    /// standard.
+    /// <para>When the item is serialized out as xml, its value is "standard".</para>
+    /// </summary>
+    public static LigaturesValues Standard => new("standard");
+    /// <summary>
+    /// contextual.
+    /// <para>When the item is serialized out as xml, its value is "contextual".</para>
+    /// </summary>
+    public static LigaturesValues Contextual => new("contextual");
+    /// <summary>
+    /// historical.
+    /// <para>When the item is serialized out as xml, its value is "historical".</para>
+    /// </summary>
+    public static LigaturesValues Historical => new("historical");
+    /// <summary>
+    /// discretional.
+    /// <para>When the item is serialized out as xml, its value is "discretional".</para>
+    /// </summary>
+    public static LigaturesValues Discretional => new("discretional");
+    /// <summary>
+    /// standardContextual.
+    /// <para>When the item is serialized out as xml, its value is "standardContextual".</para>
+    /// </summary>
+    public static LigaturesValues StandardContextual => new("standardContextual");
+    /// <summary>
+    /// standardHistorical.
+    /// <para>When the item is serialized out as xml, its value is "standardHistorical".</para>
+    /// </summary>
+    public static LigaturesValues StandardHistorical => new("standardHistorical");
+    /// <summary>
+    /// contextualHistorical.
+    /// <para>When the item is serialized out as xml, its value is "contextualHistorical".</para>
+    /// </summary>
+    public static LigaturesValues ContextualHistorical => new("contextualHistorical");
+    /// <summary>
+    /// standardDiscretional.
+    /// <para>When the item is serialized out as xml, its value is "standardDiscretional".</para>
+    /// </summary>
+    public static LigaturesValues StandardDiscretional => new("standardDiscretional");
+    /// <summary>
+    /// contextualDiscretional.
+    /// <para>When the item is serialized out as xml, its value is "contextualDiscretional".</para>
+    /// </summary>
+    public static LigaturesValues ContextualDiscretional => new("contextualDiscretional");
+    /// <summary>
+    /// historicalDiscretional.
+    /// <para>When the item is serialized out as xml, its value is "historicalDiscretional".</para>
+    /// </summary>
+    public static LigaturesValues HistoricalDiscretional => new("historicalDiscretional");
+    /// <summary>
+    /// standardContextualHistorical.
+    /// <para>When the item is serialized out as xml, its value is "standardContextualHistorical".</para>
+    /// </summary>
+    public static LigaturesValues StandardContextualHistorical => new("standardContextualHistorical");
+    /// <summary>
+    /// standardContextualDiscretional.
+    /// <para>When the item is serialized out as xml, its value is "standardContextualDiscretional".</para>
+    /// </summary>
+    public static LigaturesValues StandardContextualDiscretional => new("standardContextualDiscretional");
+    /// <summary>
+    /// standardHistoricalDiscretional.
+    /// <para>When the item is serialized out as xml, its value is "standardHistoricalDiscretional".</para>
+    /// </summary>
+    public static LigaturesValues StandardHistoricalDiscretional => new("standardHistoricalDiscretional");
+    /// <summary>
+    /// contextualHistoricalDiscretional.
+    /// <para>When the item is serialized out as xml, its value is "contextualHistoricalDiscretional".</para>
+    /// </summary>
+    public static LigaturesValues ContextualHistoricalDiscretional => new("contextualHistoricalDiscretional");
+    /// <summary>
+    /// all.
+    /// <para>When the item is serialized out as xml, its value is "all".</para>
+    /// </summary>
+    public static LigaturesValues All => new("all");
+
+}
+
+/// <summary>
+/// Defines the NumberFormValues enumeration.
+/// </summary>
+public readonly record struct NumberFormValues : IEnumValue, IEnumValueFactory<NumberFormValues>
+{
+    private readonly string? _value;
+    /// <summary>
+    /// Creates a new NumberFormValues enum instance
+    /// </summary>
+    public NumberFormValues(string value) => _value = value;
+    NumberFormValues IEnumValueFactory<NumberFormValues>.Create(string name) => new(name);
+    bool IEnumValue.IsValid => InternalValue switch
+    {
+        "default" => true,
+        "lining" => true,
+        "oldStyle" => true,
+        _ => false
+    };
+    string IEnumValue.Value => InternalValue;
+    private string InternalValue => _value ?? "default";
+    FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2010;
+    /// <summary>
+    /// default.
+    /// <para>When the item is serialized out as xml, its value is "default".</para>
+    /// </summary>
+    public static NumberFormValues Default => new("default");
+    /// <summary>
+    /// lining.
+    /// <para>When the item is serialized out as xml, its value is "lining".</para>
+    /// </summary>
+    public static NumberFormValues Lining => new("lining");
+    /// <summary>
+    /// oldStyle.
+    /// <para>When the item is serialized out as xml, its value is "oldStyle".</para>
+    /// </summary>
+    public static NumberFormValues OldStyle => new("oldStyle");
+
+}
+
+/// <summary>
+/// Defines the NumberSpacingValues enumeration.
+/// </summary>
+public readonly record struct NumberSpacingValues : IEnumValue, IEnumValueFactory<NumberSpacingValues>
+{
+    private readonly string? _value;
+    /// <summary>
+    /// Creates a new NumberSpacingValues enum instance
+    /// </summary>
+    public NumberSpacingValues(string value) => _value = value;
+    NumberSpacingValues IEnumValueFactory<NumberSpacingValues>.Create(string name) => new(name);
+    bool IEnumValue.IsValid => InternalValue switch
+    {
+        "default" => true,
+        "proportional" => true,
+        "tabular" => true,
+        _ => false
+    };
+    string IEnumValue.Value => InternalValue;
+    private string InternalValue => _value ?? "default";
+    FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2010;
+    /// <summary>
+    /// default.
+    /// <para>When the item is serialized out as xml, its value is "default".</para>
+    /// </summary>
+    public static NumberSpacingValues Default => new("default");
+    /// <summary>
+    /// proportional.
+    /// <para>When the item is serialized out as xml, its value is "proportional".</para>
+    /// </summary>
+    public static NumberSpacingValues Proportional => new("proportional");
+    /// <summary>
+    /// tabular.
+    /// <para>When the item is serialized out as xml, its value is "tabular".</para>
+    /// </summary>
+    public static NumberSpacingValues Tabular => new("tabular");
+
 }

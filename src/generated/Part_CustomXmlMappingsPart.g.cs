@@ -11,76 +11,75 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 
-namespace OfficeOpenXml.Packaging
+namespace OfficeOpenXml.Packaging;
+
+/// <summary>
+/// Defines the CustomXmlMappingsPart
+/// </summary>
+public partial class CustomXmlMappingsPart : OpenXmlPart,
+    IFixedContentTypePart
 {
+    internal const string ContentTypeConstant = "application/xml";
+    internal const string RelationshipTypeConstant = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/xmlMaps";
+    private OfficeOpenXml.Spreadsheet.MapInfo? _rootElement;
+
     /// <summary>
-    /// Defines the CustomXmlMappingsPart
+    /// Creates an instance of the CustomXmlMappingsPart OpenXmlType
     /// </summary>
-    public partial class CustomXmlMappingsPart : OpenXmlPart,
-        IFixedContentTypePart
+    internal CustomXmlMappingsPart()
     {
-        internal const string ContentTypeConstant = "application/xml";
-        internal const string RelationshipTypeConstant = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/xmlMaps";
-        private OfficeOpenXml.Spreadsheet.MapInfo? _rootElement;
-
-        /// <summary>
-        /// Creates an instance of the CustomXmlMappingsPart OpenXmlType
-        /// </summary>
-        internal CustomXmlMappingsPart()
-        {
-        }
-
-        /// <inheritdoc/>
-        public sealed override string ContentType => ContentTypeConstant;
-
-        private protected override OpenXmlPartRootElement? InternalRootElement
-        {
-            get
-            {
-                return _rootElement;
-            }
-
-            set
-            {
-                _rootElement = value as OfficeOpenXml.Spreadsheet.MapInfo;
-            }
-        }
-
-        /// <summary>
-        /// Gets or sets the root element of this part.
-        /// </summary>
-        public OfficeOpenXml.Spreadsheet.MapInfo? MapInfo
-        {
-            get
-            {
-                if (_rootElement is null)
-                {
-                    LoadDomTree<OfficeOpenXml.Spreadsheet.MapInfo>();
-                }
-
-                return _rootElement!;
-            }
-
-            set
-            {
-                ArgumentNullException.ThrowIfNull(value);
-                SetDomTree(value);
-            }
-        }
-
-        internal override OpenXmlPartRootElement? PartRootElement => MapInfo;
-
-        /// <inheritdoc/>
-        public sealed override string RelationshipType => RelationshipTypeConstant;
-        
-        /// <inheritdoc/>
-        public override IFeatureCollection Features => _features ??= new GeneratedFeatures(this);
-        
-        private sealed class GeneratedFeatures : TypedPartFeatureCollection, ITargetFeature
-        {
-            public GeneratedFeatures(OpenXmlPart part) : base(part) { }
-            string ITargetFeature.Name => "xmlMaps";
-        }
-    
     }
+
+    /// <inheritdoc/>
+    public sealed override string ContentType => ContentTypeConstant;
+
+    private protected override OpenXmlPartRootElement? InternalRootElement
+    {
+        get
+        {
+            return _rootElement;
+        }
+
+        set
+        {
+            _rootElement = value as OfficeOpenXml.Spreadsheet.MapInfo;
+        }
+    }
+
+    /// <summary>
+    /// Gets or sets the root element of this part.
+    /// </summary>
+    public OfficeOpenXml.Spreadsheet.MapInfo? MapInfo
+    {
+        get
+        {
+            if (_rootElement is null)
+            {
+                LoadDomTree<OfficeOpenXml.Spreadsheet.MapInfo>();
+            }
+
+            return _rootElement!;
+        }
+
+        set
+        {
+            ArgumentNullException.ThrowIfNull(value);
+            SetDomTree(value);
+        }
+    }
+
+    internal override OpenXmlPartRootElement? PartRootElement => MapInfo;
+
+    /// <inheritdoc/>
+    public sealed override string RelationshipType => RelationshipTypeConstant;
+    
+    /// <inheritdoc/>
+    public override IFeatureCollection Features => _features ??= new GeneratedFeatures(this);
+    
+    private sealed class GeneratedFeatures : TypedPartFeatureCollection, ITargetFeature
+    {
+        public GeneratedFeatures(OpenXmlPart part) : base(part) { }
+        string ITargetFeature.Name => "xmlMaps";
+    }
+
 }

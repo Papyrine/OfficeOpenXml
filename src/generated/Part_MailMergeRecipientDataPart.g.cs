@@ -11,33 +11,32 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 
-namespace OfficeOpenXml.Packaging
+namespace OfficeOpenXml.Packaging;
+
+/// <summary>
+/// Defines the MailMergeRecipientDataPart
+/// </summary>
+public partial class MailMergeRecipientDataPart : OpenXmlPart
 {
+    internal const string RelationshipTypeConstant = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/recipientData";
+
     /// <summary>
-    /// Defines the MailMergeRecipientDataPart
+    /// Creates an instance of the MailMergeRecipientDataPart OpenXmlType
     /// </summary>
-    public partial class MailMergeRecipientDataPart : OpenXmlPart
+    internal MailMergeRecipientDataPart()
     {
-        internal const string RelationshipTypeConstant = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/recipientData";
-
-        /// <summary>
-        /// Creates an instance of the MailMergeRecipientDataPart OpenXmlType
-        /// </summary>
-        internal MailMergeRecipientDataPart()
-        {
-        }
-
-        /// <inheritdoc/>
-        public sealed override string RelationshipType => RelationshipTypeConstant;
-        
-        /// <inheritdoc/>
-        public override IFeatureCollection Features => _features ??= new GeneratedFeatures(this);
-        
-        private sealed class GeneratedFeatures : TypedPartFeatureCollection, ITargetFeature
-        {
-            public GeneratedFeatures(OpenXmlPart part) : base(part) { }
-            string ITargetFeature.Name => "recipients";
-        }
-    
     }
+
+    /// <inheritdoc/>
+    public sealed override string RelationshipType => RelationshipTypeConstant;
+    
+    /// <inheritdoc/>
+    public override IFeatureCollection Features => _features ??= new GeneratedFeatures(this);
+    
+    private sealed class GeneratedFeatures : TypedPartFeatureCollection, ITargetFeature
+    {
+        public GeneratedFeatures(OpenXmlPart part) : base(part) { }
+        string ITargetFeature.Name => "recipients";
+    }
+
 }

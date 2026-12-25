@@ -11,238 +11,237 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 
-namespace OfficeOpenXml.Packaging
+namespace OfficeOpenXml.Packaging;
+
+/// <summary>
+/// Defines the NotesSlidePart
+/// </summary>
+public partial class NotesSlidePart : OpenXmlPart,
+    IFixedContentTypePart,
+    ISupportedRelationship<CustomXmlPart>,
+    ISupportedRelationship<EmbeddedControlPersistenceBinaryDataPart>,
+    ISupportedRelationship<EmbeddedObjectPart>,
+    ISupportedRelationship<EmbeddedPackagePart>,
+    ISupportedRelationship<ImagePart>
 {
+    internal const string ContentTypeConstant = "application/vnd.openxmlformats-officedocument.presentationml.notesSlide+xml";
+    internal const string RelationshipTypeConstant = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/notesSlide";
+    private OfficeOpenXml.Presentation.NotesSlide? _rootElement;
+
     /// <summary>
-    /// Defines the NotesSlidePart
+    /// Creates an instance of the NotesSlidePart OpenXmlType
     /// </summary>
-    public partial class NotesSlidePart : OpenXmlPart,
-        IFixedContentTypePart,
-        ISupportedRelationship<CustomXmlPart>,
-        ISupportedRelationship<EmbeddedControlPersistenceBinaryDataPart>,
-        ISupportedRelationship<EmbeddedObjectPart>,
-        ISupportedRelationship<EmbeddedPackagePart>,
-        ISupportedRelationship<ImagePart>
+    internal NotesSlidePart()
     {
-        internal const string ContentTypeConstant = "application/vnd.openxmlformats-officedocument.presentationml.notesSlide+xml";
-        internal const string RelationshipTypeConstant = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/notesSlide";
-        private OfficeOpenXml.Presentation.NotesSlide? _rootElement;
-
-        /// <summary>
-        /// Creates an instance of the NotesSlidePart OpenXmlType
-        /// </summary>
-        internal NotesSlidePart()
-        {
-        }
-
-        /// <summary>
-        /// Gets the ChartParts of the NotesSlidePart
-        /// </summary>
-        public IEnumerable<ChartPart> ChartParts => GetPartsOfType<ChartPart>();
-
-        /// <inheritdoc/>
-        public sealed override string ContentType => ContentTypeConstant;
-
-        /// <summary>
-        /// Gets the CustomXmlParts of the NotesSlidePart
-        /// </summary>
-        public IEnumerable<CustomXmlPart> CustomXmlParts => GetPartsOfType<CustomXmlPart>();
-
-        /// <summary>
-        /// Gets the DiagramColorsParts of the NotesSlidePart
-        /// </summary>
-        public IEnumerable<DiagramColorsPart> DiagramColorsParts => GetPartsOfType<DiagramColorsPart>();
-
-        /// <summary>
-        /// Gets the DiagramDataParts of the NotesSlidePart
-        /// </summary>
-        public IEnumerable<DiagramDataPart> DiagramDataParts => GetPartsOfType<DiagramDataPart>();
-
-        /// <summary>
-        /// Gets the DiagramLayoutDefinitionParts of the NotesSlidePart
-        /// </summary>
-        public IEnumerable<DiagramLayoutDefinitionPart> DiagramLayoutDefinitionParts => GetPartsOfType<DiagramLayoutDefinitionPart>();
-
-        /// <summary>
-        /// Gets the DiagramPersistLayoutParts of the NotesSlidePart
-        /// </summary>
-        public IEnumerable<DiagramPersistLayoutPart> DiagramPersistLayoutParts => GetPartsOfType<DiagramPersistLayoutPart>();
-
-        /// <summary>
-        /// Gets the DiagramStyleParts of the NotesSlidePart
-        /// </summary>
-        public IEnumerable<DiagramStylePart> DiagramStyleParts => GetPartsOfType<DiagramStylePart>();
-
-        /// <summary>
-        /// Gets the EmbeddedControlPersistenceBinaryDataParts of the NotesSlidePart
-        /// </summary>
-        public IEnumerable<EmbeddedControlPersistenceBinaryDataPart> EmbeddedControlPersistenceBinaryDataParts => GetPartsOfType<EmbeddedControlPersistenceBinaryDataPart>();
-
-        /// <summary>
-        /// Gets the EmbeddedObjectParts of the NotesSlidePart
-        /// </summary>
-        public IEnumerable<EmbeddedObjectPart> EmbeddedObjectParts => GetPartsOfType<EmbeddedObjectPart>();
-
-        /// <summary>
-        /// Gets the EmbeddedPackageParts of the NotesSlidePart
-        /// </summary>
-        public IEnumerable<EmbeddedPackagePart> EmbeddedPackageParts => GetPartsOfType<EmbeddedPackagePart>();
-
-        /// <summary>
-        /// Gets the ExtendedChartParts of the NotesSlidePart
-        /// </summary>
-        public IEnumerable<ExtendedChartPart> ExtendedChartParts => GetPartsOfType<ExtendedChartPart>();
-
-        /// <summary>
-        /// Gets the ImageParts of the NotesSlidePart
-        /// </summary>
-        public IEnumerable<ImagePart> ImageParts => GetPartsOfType<ImagePart>();
-
-        private protected override OpenXmlPartRootElement? InternalRootElement
-        {
-            get
-            {
-                return _rootElement;
-            }
-
-            set
-            {
-                _rootElement = value as OfficeOpenXml.Presentation.NotesSlide;
-            }
-        }
-
-        /// <summary>
-        /// Gets the Model3DReferenceRelationshipParts of the NotesSlidePart
-        /// </summary>
-        public IEnumerable<Model3DReferenceRelationshipPart> Model3DReferenceRelationshipParts => GetPartsOfType<Model3DReferenceRelationshipPart>();
-
-        /// <summary>
-        /// Gets the NotesMasterPart of the NotesSlidePart
-        /// </summary>
-        public NotesMasterPart? NotesMasterPart => GetSubPartOfType<NotesMasterPart>();
-
-        /// <summary>
-        /// Gets or sets the root element of this part.
-        /// </summary>
-        public OfficeOpenXml.Presentation.NotesSlide? NotesSlide
-        {
-            get
-            {
-                if (_rootElement is null)
-                {
-                    LoadDomTree<OfficeOpenXml.Presentation.NotesSlide>();
-                }
-
-                return _rootElement!;
-            }
-
-            set
-            {
-                ArgumentNullException.ThrowIfNull(value);
-                SetDomTree(value);
-            }
-        }
-
-        internal override OpenXmlPartRootElement? PartRootElement => NotesSlide;
-
-        /// <inheritdoc/>
-        public sealed override string RelationshipType => RelationshipTypeConstant;
-
-        /// <summary>
-        /// Gets the SlidePart of the NotesSlidePart
-        /// </summary>
-        public SlidePart? SlidePart => GetSubPartOfType<SlidePart>();
-
-        /// <summary>
-        /// Gets the ThemeOverridePart of the NotesSlidePart
-        /// </summary>
-        public ThemeOverridePart? ThemeOverridePart => GetSubPartOfType<ThemeOverridePart>();
-
-        /// <summary>
-        /// Gets the UserDefinedTagsParts of the NotesSlidePart
-        /// </summary>
-        public IEnumerable<UserDefinedTagsPart> UserDefinedTagsParts => GetPartsOfType<UserDefinedTagsPart>();
-
-        /// <summary>
-        /// Gets the VmlDrawingParts of the NotesSlidePart
-        /// </summary>
-        public IEnumerable<VmlDrawingPart> VmlDrawingParts => GetPartsOfType<VmlDrawingPart>();
-
-        /// <summary>
-        /// Adds a AudioReferenceRelationship to the NotesSlidePart
-        /// </summary>
-        /// <param name="mediaDataPart">The part type of the AudioReferenceRelationship</param>
-        /// <return>The newly added part</return>
-        public AudioReferenceRelationship AddAudioReferenceRelationship(MediaDataPart mediaDataPart)
-        {
-            return AddDataPartReferenceRelationship<AudioReferenceRelationship>(mediaDataPart);
-        }
-
-        /// <summary>
-        /// Adds a AudioReferenceRelationship to the NotesSlidePart
-        /// </summary>
-        /// <param name="mediaDataPart">The part type of the AudioReferenceRelationship</param>
-        /// <param name="id">The relationship id</param>
-        /// <return>The newly added part</return>
-        public AudioReferenceRelationship AddAudioReferenceRelationship(MediaDataPart mediaDataPart, string id)
-        {
-            return AddDataPartReferenceRelationship<AudioReferenceRelationship>(mediaDataPart, id);
-        }
-
-        /// <summary>
-        /// Adds a VideoReferenceRelationship to the NotesSlidePart
-        /// </summary>
-        /// <param name="mediaDataPart">The part type of the VideoReferenceRelationship</param>
-        /// <return>The newly added part</return>
-        public VideoReferenceRelationship AddVideoReferenceRelationship(MediaDataPart mediaDataPart)
-        {
-            return AddDataPartReferenceRelationship<VideoReferenceRelationship>(mediaDataPart);
-        }
-
-        /// <summary>
-        /// Adds a VideoReferenceRelationship to the NotesSlidePart
-        /// </summary>
-        /// <param name="mediaDataPart">The part type of the VideoReferenceRelationship</param>
-        /// <param name="id">The relationship id</param>
-        /// <return>The newly added part</return>
-        public VideoReferenceRelationship AddVideoReferenceRelationship(MediaDataPart mediaDataPart, string id)
-        {
-            return AddDataPartReferenceRelationship<VideoReferenceRelationship>(mediaDataPart, id);
-        }
-        
-        /// <inheritdoc/>
-        public override IFeatureCollection Features => _features ??= new GeneratedFeatures(this);
-        
-        private sealed class GeneratedFeatures : TypedPartFeatureCollection, ITargetFeature, IPartConstraintFeature, IKnownDataPartFeature
-        {
-            public GeneratedFeatures(OpenXmlPart part) : base(part) { }
-            string ITargetFeature.Name => "notesSlide";
-            string ITargetFeature.Path => "../notesSlides";
-            private static readonly PartConstraints _partConstraints = new ()
-            {
-                { "http://schemas.openxmlformats.org/officeDocument/2006/relationships/customXml", null, false, true, FileFormatVersions.Office2007 },
-                { "http://schemas.openxmlformats.org/officeDocument/2006/relationships/chart", "application/vnd.openxmlformats-officedocument.drawingml.chart+xml", false, true, FileFormatVersions.Office2007 },
-                { "http://schemas.microsoft.com/office/2014/relationships/chartEx", "application/vnd.ms-office.chartex+xml", false, true, FileFormatVersions.Office2007 },
-                { "http://schemas.openxmlformats.org/officeDocument/2006/relationships/diagramColors", "application/vnd.openxmlformats-officedocument.drawingml.diagramColors+xml", false, true, FileFormatVersions.Office2007 },
-                { "http://schemas.openxmlformats.org/officeDocument/2006/relationships/diagramData", "application/vnd.openxmlformats-officedocument.drawingml.diagramData+xml", false, true, FileFormatVersions.Office2007 },
-                { "http://schemas.microsoft.com/office/2007/relationships/diagramDrawing", "application/vnd.ms-office.drawingml.diagramDrawing+xml", false, true, FileFormatVersions.Office2007 },
-                { "http://schemas.openxmlformats.org/officeDocument/2006/relationships/diagramLayout", "application/vnd.openxmlformats-officedocument.drawingml.diagramLayout+xml", false, true, FileFormatVersions.Office2007 },
-                { "http://schemas.openxmlformats.org/officeDocument/2006/relationships/diagramQuickStyle", "application/vnd.openxmlformats-officedocument.drawingml.diagramStyle+xml", false, true, FileFormatVersions.Office2007 },
-                { "http://schemas.openxmlformats.org/officeDocument/2006/relationships/oleObject", null, false, true, FileFormatVersions.Office2007 },
-                { "http://schemas.openxmlformats.org/officeDocument/2006/relationships/package", null, false, true, FileFormatVersions.Office2007 },
-                { "http://schemas.openxmlformats.org/officeDocument/2006/relationships/image", null, false, true, FileFormatVersions.Office2007 },
-                { "http://schemas.openxmlformats.org/officeDocument/2006/relationships/vmlDrawing", "application/vnd.openxmlformats-officedocument.vmlDrawing", false, true, FileFormatVersions.Office2007 },
-                { "http://schemas.microsoft.com/office/2006/relationships/activeXControlBinary", null, false, true, FileFormatVersions.Office2007 },
-                { "http://schemas.microsoft.com/office/2017/06/relationships/model3d", "model/gltf-binary", false, true, FileFormatVersions.Office2019 },
-                { "http://schemas.openxmlformats.org/officeDocument/2006/relationships/notesMaster", "application/vnd.openxmlformats-officedocument.presentationml.notesMaster+xml", false, false, FileFormatVersions.Office2007 },
-                { "http://schemas.openxmlformats.org/officeDocument/2006/relationships/themeOverride", "application/vnd.openxmlformats-officedocument.themeOverride+xml", false, false, FileFormatVersions.Office2007 },
-                { "http://schemas.openxmlformats.org/officeDocument/2006/relationships/slide", "application/vnd.openxmlformats-officedocument.presentationml.slide+xml", false, false, FileFormatVersions.Office2007 },
-                { "http://schemas.openxmlformats.org/officeDocument/2006/relationships/tags", "application/vnd.openxmlformats-officedocument.presentationml.tags+xml", false, true, FileFormatVersions.Office2007 },
-            };
-            bool IPartConstraintFeature.TryGetRule(string relationshipId, out PartConstraintRule rule) => _partConstraints.TryGetRule(relationshipId, out rule);
-            IEnumerable<PartConstraintRule> IPartConstraintFeature.Rules => _partConstraints.Rules;
-            bool IKnownDataPartFeature.IsKnown(string relationshipId) => relationshipId is AudioReferenceRelationship.RelationshipTypeConst or VideoReferenceRelationship.RelationshipTypeConst;
-        }
-    
     }
+
+    /// <summary>
+    /// Gets the ChartParts of the NotesSlidePart
+    /// </summary>
+    public IEnumerable<ChartPart> ChartParts => GetPartsOfType<ChartPart>();
+
+    /// <inheritdoc/>
+    public sealed override string ContentType => ContentTypeConstant;
+
+    /// <summary>
+    /// Gets the CustomXmlParts of the NotesSlidePart
+    /// </summary>
+    public IEnumerable<CustomXmlPart> CustomXmlParts => GetPartsOfType<CustomXmlPart>();
+
+    /// <summary>
+    /// Gets the DiagramColorsParts of the NotesSlidePart
+    /// </summary>
+    public IEnumerable<DiagramColorsPart> DiagramColorsParts => GetPartsOfType<DiagramColorsPart>();
+
+    /// <summary>
+    /// Gets the DiagramDataParts of the NotesSlidePart
+    /// </summary>
+    public IEnumerable<DiagramDataPart> DiagramDataParts => GetPartsOfType<DiagramDataPart>();
+
+    /// <summary>
+    /// Gets the DiagramLayoutDefinitionParts of the NotesSlidePart
+    /// </summary>
+    public IEnumerable<DiagramLayoutDefinitionPart> DiagramLayoutDefinitionParts => GetPartsOfType<DiagramLayoutDefinitionPart>();
+
+    /// <summary>
+    /// Gets the DiagramPersistLayoutParts of the NotesSlidePart
+    /// </summary>
+    public IEnumerable<DiagramPersistLayoutPart> DiagramPersistLayoutParts => GetPartsOfType<DiagramPersistLayoutPart>();
+
+    /// <summary>
+    /// Gets the DiagramStyleParts of the NotesSlidePart
+    /// </summary>
+    public IEnumerable<DiagramStylePart> DiagramStyleParts => GetPartsOfType<DiagramStylePart>();
+
+    /// <summary>
+    /// Gets the EmbeddedControlPersistenceBinaryDataParts of the NotesSlidePart
+    /// </summary>
+    public IEnumerable<EmbeddedControlPersistenceBinaryDataPart> EmbeddedControlPersistenceBinaryDataParts => GetPartsOfType<EmbeddedControlPersistenceBinaryDataPart>();
+
+    /// <summary>
+    /// Gets the EmbeddedObjectParts of the NotesSlidePart
+    /// </summary>
+    public IEnumerable<EmbeddedObjectPart> EmbeddedObjectParts => GetPartsOfType<EmbeddedObjectPart>();
+
+    /// <summary>
+    /// Gets the EmbeddedPackageParts of the NotesSlidePart
+    /// </summary>
+    public IEnumerable<EmbeddedPackagePart> EmbeddedPackageParts => GetPartsOfType<EmbeddedPackagePart>();
+
+    /// <summary>
+    /// Gets the ExtendedChartParts of the NotesSlidePart
+    /// </summary>
+    public IEnumerable<ExtendedChartPart> ExtendedChartParts => GetPartsOfType<ExtendedChartPart>();
+
+    /// <summary>
+    /// Gets the ImageParts of the NotesSlidePart
+    /// </summary>
+    public IEnumerable<ImagePart> ImageParts => GetPartsOfType<ImagePart>();
+
+    private protected override OpenXmlPartRootElement? InternalRootElement
+    {
+        get
+        {
+            return _rootElement;
+        }
+
+        set
+        {
+            _rootElement = value as OfficeOpenXml.Presentation.NotesSlide;
+        }
+    }
+
+    /// <summary>
+    /// Gets the Model3DReferenceRelationshipParts of the NotesSlidePart
+    /// </summary>
+    public IEnumerable<Model3DReferenceRelationshipPart> Model3DReferenceRelationshipParts => GetPartsOfType<Model3DReferenceRelationshipPart>();
+
+    /// <summary>
+    /// Gets the NotesMasterPart of the NotesSlidePart
+    /// </summary>
+    public NotesMasterPart? NotesMasterPart => GetSubPartOfType<NotesMasterPart>();
+
+    /// <summary>
+    /// Gets or sets the root element of this part.
+    /// </summary>
+    public OfficeOpenXml.Presentation.NotesSlide? NotesSlide
+    {
+        get
+        {
+            if (_rootElement is null)
+            {
+                LoadDomTree<OfficeOpenXml.Presentation.NotesSlide>();
+            }
+
+            return _rootElement!;
+        }
+
+        set
+        {
+            ArgumentNullException.ThrowIfNull(value);
+            SetDomTree(value);
+        }
+    }
+
+    internal override OpenXmlPartRootElement? PartRootElement => NotesSlide;
+
+    /// <inheritdoc/>
+    public sealed override string RelationshipType => RelationshipTypeConstant;
+
+    /// <summary>
+    /// Gets the SlidePart of the NotesSlidePart
+    /// </summary>
+    public SlidePart? SlidePart => GetSubPartOfType<SlidePart>();
+
+    /// <summary>
+    /// Gets the ThemeOverridePart of the NotesSlidePart
+    /// </summary>
+    public ThemeOverridePart? ThemeOverridePart => GetSubPartOfType<ThemeOverridePart>();
+
+    /// <summary>
+    /// Gets the UserDefinedTagsParts of the NotesSlidePart
+    /// </summary>
+    public IEnumerable<UserDefinedTagsPart> UserDefinedTagsParts => GetPartsOfType<UserDefinedTagsPart>();
+
+    /// <summary>
+    /// Gets the VmlDrawingParts of the NotesSlidePart
+    /// </summary>
+    public IEnumerable<VmlDrawingPart> VmlDrawingParts => GetPartsOfType<VmlDrawingPart>();
+
+    /// <summary>
+    /// Adds a AudioReferenceRelationship to the NotesSlidePart
+    /// </summary>
+    /// <param name="mediaDataPart">The part type of the AudioReferenceRelationship</param>
+    /// <return>The newly added part</return>
+    public AudioReferenceRelationship AddAudioReferenceRelationship(MediaDataPart mediaDataPart)
+    {
+        return AddDataPartReferenceRelationship<AudioReferenceRelationship>(mediaDataPart);
+    }
+
+    /// <summary>
+    /// Adds a AudioReferenceRelationship to the NotesSlidePart
+    /// </summary>
+    /// <param name="mediaDataPart">The part type of the AudioReferenceRelationship</param>
+    /// <param name="id">The relationship id</param>
+    /// <return>The newly added part</return>
+    public AudioReferenceRelationship AddAudioReferenceRelationship(MediaDataPart mediaDataPart, string id)
+    {
+        return AddDataPartReferenceRelationship<AudioReferenceRelationship>(mediaDataPart, id);
+    }
+
+    /// <summary>
+    /// Adds a VideoReferenceRelationship to the NotesSlidePart
+    /// </summary>
+    /// <param name="mediaDataPart">The part type of the VideoReferenceRelationship</param>
+    /// <return>The newly added part</return>
+    public VideoReferenceRelationship AddVideoReferenceRelationship(MediaDataPart mediaDataPart)
+    {
+        return AddDataPartReferenceRelationship<VideoReferenceRelationship>(mediaDataPart);
+    }
+
+    /// <summary>
+    /// Adds a VideoReferenceRelationship to the NotesSlidePart
+    /// </summary>
+    /// <param name="mediaDataPart">The part type of the VideoReferenceRelationship</param>
+    /// <param name="id">The relationship id</param>
+    /// <return>The newly added part</return>
+    public VideoReferenceRelationship AddVideoReferenceRelationship(MediaDataPart mediaDataPart, string id)
+    {
+        return AddDataPartReferenceRelationship<VideoReferenceRelationship>(mediaDataPart, id);
+    }
+    
+    /// <inheritdoc/>
+    public override IFeatureCollection Features => _features ??= new GeneratedFeatures(this);
+    
+    private sealed class GeneratedFeatures : TypedPartFeatureCollection, ITargetFeature, IPartConstraintFeature, IKnownDataPartFeature
+    {
+        public GeneratedFeatures(OpenXmlPart part) : base(part) { }
+        string ITargetFeature.Name => "notesSlide";
+        string ITargetFeature.Path => "../notesSlides";
+        private static readonly PartConstraints _partConstraints = new ()
+        {
+            { "http://schemas.openxmlformats.org/officeDocument/2006/relationships/customXml", null, false, true, FileFormatVersions.Office2007 },
+            { "http://schemas.openxmlformats.org/officeDocument/2006/relationships/chart", "application/vnd.openxmlformats-officedocument.drawingml.chart+xml", false, true, FileFormatVersions.Office2007 },
+            { "http://schemas.microsoft.com/office/2014/relationships/chartEx", "application/vnd.ms-office.chartex+xml", false, true, FileFormatVersions.Office2007 },
+            { "http://schemas.openxmlformats.org/officeDocument/2006/relationships/diagramColors", "application/vnd.openxmlformats-officedocument.drawingml.diagramColors+xml", false, true, FileFormatVersions.Office2007 },
+            { "http://schemas.openxmlformats.org/officeDocument/2006/relationships/diagramData", "application/vnd.openxmlformats-officedocument.drawingml.diagramData+xml", false, true, FileFormatVersions.Office2007 },
+            { "http://schemas.microsoft.com/office/2007/relationships/diagramDrawing", "application/vnd.ms-office.drawingml.diagramDrawing+xml", false, true, FileFormatVersions.Office2007 },
+            { "http://schemas.openxmlformats.org/officeDocument/2006/relationships/diagramLayout", "application/vnd.openxmlformats-officedocument.drawingml.diagramLayout+xml", false, true, FileFormatVersions.Office2007 },
+            { "http://schemas.openxmlformats.org/officeDocument/2006/relationships/diagramQuickStyle", "application/vnd.openxmlformats-officedocument.drawingml.diagramStyle+xml", false, true, FileFormatVersions.Office2007 },
+            { "http://schemas.openxmlformats.org/officeDocument/2006/relationships/oleObject", null, false, true, FileFormatVersions.Office2007 },
+            { "http://schemas.openxmlformats.org/officeDocument/2006/relationships/package", null, false, true, FileFormatVersions.Office2007 },
+            { "http://schemas.openxmlformats.org/officeDocument/2006/relationships/image", null, false, true, FileFormatVersions.Office2007 },
+            { "http://schemas.openxmlformats.org/officeDocument/2006/relationships/vmlDrawing", "application/vnd.openxmlformats-officedocument.vmlDrawing", false, true, FileFormatVersions.Office2007 },
+            { "http://schemas.microsoft.com/office/2006/relationships/activeXControlBinary", null, false, true, FileFormatVersions.Office2007 },
+            { "http://schemas.microsoft.com/office/2017/06/relationships/model3d", "model/gltf-binary", false, true, FileFormatVersions.Office2019 },
+            { "http://schemas.openxmlformats.org/officeDocument/2006/relationships/notesMaster", "application/vnd.openxmlformats-officedocument.presentationml.notesMaster+xml", false, false, FileFormatVersions.Office2007 },
+            { "http://schemas.openxmlformats.org/officeDocument/2006/relationships/themeOverride", "application/vnd.openxmlformats-officedocument.themeOverride+xml", false, false, FileFormatVersions.Office2007 },
+            { "http://schemas.openxmlformats.org/officeDocument/2006/relationships/slide", "application/vnd.openxmlformats-officedocument.presentationml.slide+xml", false, false, FileFormatVersions.Office2007 },
+            { "http://schemas.openxmlformats.org/officeDocument/2006/relationships/tags", "application/vnd.openxmlformats-officedocument.presentationml.tags+xml", false, true, FileFormatVersions.Office2007 },
+        };
+        bool IPartConstraintFeature.TryGetRule(string relationshipId, out PartConstraintRule rule) => _partConstraints.TryGetRule(relationshipId, out rule);
+        IEnumerable<PartConstraintRule> IPartConstraintFeature.Rules => _partConstraints.Rules;
+        bool IKnownDataPartFeature.IsKnown(string relationshipId) => relationshipId is AudioReferenceRelationship.RelationshipTypeConst or VideoReferenceRelationship.RelationshipTypeConst;
+    }
+
 }

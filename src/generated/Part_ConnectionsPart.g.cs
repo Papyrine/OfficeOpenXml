@@ -11,76 +11,75 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 
-namespace OfficeOpenXml.Packaging
+namespace OfficeOpenXml.Packaging;
+
+/// <summary>
+/// Defines the ConnectionsPart
+/// </summary>
+public partial class ConnectionsPart : OpenXmlPart,
+    IFixedContentTypePart
 {
+    internal const string ContentTypeConstant = "application/vnd.openxmlformats-officedocument.spreadsheetml.connections+xml";
+    internal const string RelationshipTypeConstant = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/connections";
+    private OfficeOpenXml.Spreadsheet.Connections? _rootElement;
+
     /// <summary>
-    /// Defines the ConnectionsPart
+    /// Creates an instance of the ConnectionsPart OpenXmlType
     /// </summary>
-    public partial class ConnectionsPart : OpenXmlPart,
-        IFixedContentTypePart
+    internal ConnectionsPart()
     {
-        internal const string ContentTypeConstant = "application/vnd.openxmlformats-officedocument.spreadsheetml.connections+xml";
-        internal const string RelationshipTypeConstant = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/connections";
-        private OfficeOpenXml.Spreadsheet.Connections? _rootElement;
-
-        /// <summary>
-        /// Creates an instance of the ConnectionsPart OpenXmlType
-        /// </summary>
-        internal ConnectionsPart()
-        {
-        }
-
-        /// <summary>
-        /// Gets or sets the root element of this part.
-        /// </summary>
-        public OfficeOpenXml.Spreadsheet.Connections? Connections
-        {
-            get
-            {
-                if (_rootElement is null)
-                {
-                    LoadDomTree<OfficeOpenXml.Spreadsheet.Connections>();
-                }
-
-                return _rootElement!;
-            }
-
-            set
-            {
-                ArgumentNullException.ThrowIfNull(value);
-                SetDomTree(value);
-            }
-        }
-
-        /// <inheritdoc/>
-        public sealed override string ContentType => ContentTypeConstant;
-
-        private protected override OpenXmlPartRootElement? InternalRootElement
-        {
-            get
-            {
-                return _rootElement;
-            }
-
-            set
-            {
-                _rootElement = value as OfficeOpenXml.Spreadsheet.Connections;
-            }
-        }
-
-        internal override OpenXmlPartRootElement? PartRootElement => Connections;
-
-        /// <inheritdoc/>
-        public sealed override string RelationshipType => RelationshipTypeConstant;
-        
-        /// <inheritdoc/>
-        public override IFeatureCollection Features => _features ??= new GeneratedFeatures(this);
-        
-        private sealed class GeneratedFeatures : TypedPartFeatureCollection, ITargetFeature
-        {
-            public GeneratedFeatures(OpenXmlPart part) : base(part) { }
-            string ITargetFeature.Name => "connections";
-        }
-    
     }
+
+    /// <summary>
+    /// Gets or sets the root element of this part.
+    /// </summary>
+    public OfficeOpenXml.Spreadsheet.Connections? Connections
+    {
+        get
+        {
+            if (_rootElement is null)
+            {
+                LoadDomTree<OfficeOpenXml.Spreadsheet.Connections>();
+            }
+
+            return _rootElement!;
+        }
+
+        set
+        {
+            ArgumentNullException.ThrowIfNull(value);
+            SetDomTree(value);
+        }
+    }
+
+    /// <inheritdoc/>
+    public sealed override string ContentType => ContentTypeConstant;
+
+    private protected override OpenXmlPartRootElement? InternalRootElement
+    {
+        get
+        {
+            return _rootElement;
+        }
+
+        set
+        {
+            _rootElement = value as OfficeOpenXml.Spreadsheet.Connections;
+        }
+    }
+
+    internal override OpenXmlPartRootElement? PartRootElement => Connections;
+
+    /// <inheritdoc/>
+    public sealed override string RelationshipType => RelationshipTypeConstant;
+    
+    /// <inheritdoc/>
+    public override IFeatureCollection Features => _features ??= new GeneratedFeatures(this);
+    
+    private sealed class GeneratedFeatures : TypedPartFeatureCollection, ITargetFeature
+    {
+        public GeneratedFeatures(OpenXmlPart part) : base(part) { }
+        string ITargetFeature.Name => "connections";
+    }
+
 }

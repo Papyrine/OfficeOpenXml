@@ -13,94 +13,93 @@ using System;
 using System.Collections.Generic;
 using System.IO.Packaging;
 
-namespace OfficeOpenXml.Office.SpreadSheetML.Y2025.PivotDataSource
+namespace OfficeOpenXml.Office.SpreadSheetML.Y2025.PivotDataSource;
+
+/// <summary>
+/// <para>Defines the PivotCacheDataSource Class.</para>
+/// <para>This class is available in Microsoft365 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is xlpds:pivotCacheDataSource.</para>
+/// </summary>
+/// <remarks>
+/// <para>The following table lists the possible child types:</para>
+/// <list type="bullet">
+///   <item><see cref="OfficeOpenXml.Office.Excel.Formula" /> <c>&lt;xne:f></c></item>
+/// </list>
+/// </remarks>
+public partial class PivotCacheDataSource : OpenXmlCompositeElement
 {
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2025/pivotDataSource", "pivotCacheDataSource");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2025/pivotDataSource", "CT_PivotCacheDataSource");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+
     /// <summary>
-    /// <para>Defines the PivotCacheDataSource Class.</para>
-    /// <para>This class is available in Microsoft365 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is xlpds:pivotCacheDataSource.</para>
+    /// Initializes a new instance of the PivotCacheDataSource class.
+    /// </summary>
+    public PivotCacheDataSource()
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the PivotCacheDataSource class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public PivotCacheDataSource(IEnumerable<OpenXmlElement> childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the PivotCacheDataSource class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public PivotCacheDataSource(params OpenXmlElement[] childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the PivotCacheDataSource class from outer XML.
+    /// </summary>
+    /// <param name="outerXml">Specifies the outer XML of the element.</param>
+    public PivotCacheDataSource(string outerXml) : base(outerXml)
+    {
+    }
+
+    /// <summary>
+    /// <para>ref, this property is only available in Microsoft365 and later.</para>
+    /// <para>Represents the following attribute in the schema: ref</para>
+    /// </summary>
+    public StringValue? Ref
+    {
+        get => GetAttribute<StringValue>();
+        set => SetAttribute(value);
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.Availability = FileFormatVersions.Microsoft365;
+        builder.AddChild(OfficeOpenXml.Office.Excel.Formula.ElementType, static () => new OfficeOpenXml.Office.Excel.Formula());
+        builder.AddElement<PivotCacheDataSource>()
+            .AddAttribute("ref", a => a.Ref);
+        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
+        {
+            new ElementParticle(OfficeOpenXml.Office.Excel.Formula.ElementType, 0, 1)
+        };
+    }
+
+    /// <summary>
+    /// <para>Formula.</para>
+    /// <para>Represents the following element tag in the schema: xne:f.</para>
     /// </summary>
     /// <remarks>
-    /// <para>The following table lists the possible child types:</para>
-    /// <list type="bullet">
-    ///   <item><description><see cref="OfficeOpenXml.Office.Excel.Formula" /> <c>&lt;xne:f></c></description></item>
-    /// </list>
+    /// xmlns:xne = http://schemas.microsoft.com/office/excel/2006/main
     /// </remarks>
-    public partial class PivotCacheDataSource : OpenXmlCompositeElement
+    public OfficeOpenXml.Office.Excel.Formula? Formula
     {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2025/pivotDataSource", "pivotCacheDataSource");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2025/pivotDataSource", "CT_PivotCacheDataSource");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the PivotCacheDataSource class.
-        /// </summary>
-        public PivotCacheDataSource()
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the PivotCacheDataSource class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public PivotCacheDataSource(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the PivotCacheDataSource class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public PivotCacheDataSource(params OpenXmlElement[] childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the PivotCacheDataSource class from outer XML.
-        /// </summary>
-        /// <param name="outerXml">Specifies the outer XML of the element.</param>
-        public PivotCacheDataSource(string outerXml) : base(outerXml)
-        {
-        }
-
-        /// <summary>
-        /// <para>ref, this property is only available in Microsoft365 and later.</para>
-        /// <para>Represents the following attribute in the schema: ref</para>
-        /// </summary>
-        public StringValue? Ref
-        {
-            get => GetAttribute<StringValue>();
-            set => SetAttribute(value);
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-            builder.Availability = FileFormatVersions.Microsoft365;
-            builder.AddChild(OfficeOpenXml.Office.Excel.Formula.ElementType, static () => new OfficeOpenXml.Office.Excel.Formula());
-            builder.AddElement<PivotCacheDataSource>()
-                .AddAttribute("ref", a => a.Ref);
-            builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-            {
-                new ElementParticle(OfficeOpenXml.Office.Excel.Formula.ElementType, 0, 1)
-            };
-        }
-
-        /// <summary>
-        /// <para>Formula.</para>
-        /// <para>Represents the following element tag in the schema: xne:f.</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:xne = http://schemas.microsoft.com/office/excel/2006/main
-        /// </remarks>
-        public OfficeOpenXml.Office.Excel.Formula? Formula
-        {
-            get => GetElement(OfficeOpenXml.Office.Excel.Formula.ElementType) as OfficeOpenXml.Office.Excel.Formula;
-            set => SetElement(value, OfficeOpenXml.Office.Excel.Formula.ElementType);
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<PivotCacheDataSource>(deep);
+        get => GetElement(OfficeOpenXml.Office.Excel.Formula.ElementType) as OfficeOpenXml.Office.Excel.Formula;
+        set => SetElement(value, OfficeOpenXml.Office.Excel.Formula.ElementType);
     }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<PivotCacheDataSource>(deep);
 }

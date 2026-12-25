@@ -75,7 +75,6 @@ public static class LinqGeneratorExtensions
 
             GenerateClassFilePreamble(output);
             GenerateClass(output, prefix, namespaceName, classFieldInfos, fieldInfos);
-            GenerateClassFilePostamble(output);
 
             yield return (className, output.ToString());
         }
@@ -93,13 +92,9 @@ public static class LinqGeneratorExtensions
         output.WriteLine("using System.Xml.Linq;");
 
         output.WriteLine();
-        output.WriteLine("namespace OfficeOpenXml.Linq");
-        output.WriteLine("{");
+        output.WriteLine("namespace OfficeOpenXml.Linq;");
+        output.WriteLine();
     }
-
-    static void GenerateClassFilePostamble(TextWriter output) =>
-        // End namespace.
-        output.WriteLine("}");
 
     static void GenerateClass(
         TextWriter output,
@@ -126,31 +121,31 @@ public static class LinqGeneratorExtensions
         var className = GetClassName(prefix);
 
         // Emit the class comment.
-        output.WriteLine("    /// <summary>");
-        output.WriteLine($"    /// Declares {theSubjectMatter} for the {xmlnsAttribute} namespace.");
-        output.WriteLine("    /// </summary>");
+        output.WriteLine("/// <summary>");
+        output.WriteLine($"/// Declares {theSubjectMatter} for the {xmlnsAttribute} namespace.");
+        output.WriteLine("/// </summary>");
 
         // Begin the class declaration.
-        output.WriteLine($"    public static partial class {className}");
-        output.WriteLine("    {");
+        output.WriteLine($"public static partial class {className}");
+        output.WriteLine("{");
 
         // Emit the XNamespace field and determine the RHS prefix of the field declaration.
         string fieldRhsPrefix;
 
         if (!string.IsNullOrEmpty(namespaceName))
         {
-            output.WriteLine("        /// <summary>");
-            output.WriteLine($"        /// Defines the XML namespace associated with the {prefix} prefix.");
-            output.WriteLine("        /// </summary>");
+            output.WriteLine("    /// <summary>");
+            output.WriteLine($"    /// Defines the XML namespace associated with the {prefix} prefix.");
+            output.WriteLine("    /// </summary>");
 
             if (!string.IsNullOrEmpty(prefix))
             {
-                output.WriteLine($"        public static readonly XNamespace {prefix} = \"{namespaceName}\";");
+                output.WriteLine($"    public static readonly XNamespace {prefix} = \"{namespaceName}\";");
                 fieldRhsPrefix = $"{prefix} + ";
             }
             else
             {
-                output.WriteLine($"        public static readonly XNamespace Namespace = \"{namespaceName}\";");
+                output.WriteLine($"    public static readonly XNamespace Namespace = \"{namespaceName}\";");
                 fieldRhsPrefix = "Namespace + ";
             }
         }
@@ -190,9 +185,16 @@ public static class LinqGeneratorExtensions
                 : elements + attributes;
 
             output.WriteLine(string.Empty);
-            output.WriteLine("        /// <summary>");
-            output.WriteLine($"        /// Represents the {qualifiedName} XML {elementsAndOrAttributes}.");
-            output.WriteLine("        /// </summary>");
+
+            // The remarks say whether it is an element or an attribute, and the field has its name.
+            // So only a field without remarks gets a summary
+            var hasRemarks = elements != string.Empty || attributes != string.Empty;
+            if (!hasRemarks)
+            {
+                output.WriteLine("    /// <summary>");
+                output.WriteLine($"    /// Represents the {qualifiedName} XML {elementsAndOrAttributes}.");
+                output.WriteLine("    /// </summary>");
+            }
 
             string See(QName qName)
             {
@@ -213,74 +215,77 @@ public static class LinqGeneratorExtensions
                 return $"<see cref=\"{qName}\" />";
             }
 
-            var hasRemarks = elements != string.Empty || attributes != string.Empty;
+            // These have their namespace, because the file has no using for it and names repeat between namespaces.
+            static string SeeMember(string name) =>
+                $"<see cref=\"{name}\" />";
+
             if (hasRemarks)
             {
-                output.WriteLine("        /// <remarks>");
+                output.WriteLine("    /// <remarks>");
             }
 
             if (elements != string.Empty)
             {
-                output.WriteLine("        /// <para>As an XML element, it:</para>");
-                output.WriteLine("""        /// <list type="bullet">""");
+                output.WriteLine("    /// <para>As an XML element:</para>");
+                output.WriteLine("""    /// <list type="bullet">""");
 
                 if (parentQualifiedNames.Any())
                 {
                     var csv = string.Join(", ", parentQualifiedNames.Select(See));
-                    output.WriteLine($"        /// <item><description>has the following parent XML elements: {csv}.</description></item>");
+                    output.WriteLine($"    /// <item>parent XML elements: {csv}.</item>");
                 }
 
                 if (childQualifiedNames.Any())
                 {
                     var csv = string.Join(", ", childQualifiedNames.Select(See));
-                    output.WriteLine($"        /// <item><description>has the following child XML elements: {csv}.</description></item>");
+                    output.WriteLine($"    /// <item>child XML elements: {csv}.</item>");
                 }
 
                 if (elementAttributeQualifiedNames.Any())
                 {
                     var csv = string.Join(", ", elementAttributeQualifiedNames.Select(See));
-                    output.WriteLine($"        /// <item><description>has the following XML attributes: {csv}.</description></item>");
+                    output.WriteLine($"    /// <item>XML attributes: {csv}.</item>");
                 }
 
                 if (elementClassNames.Any())
                 {
-                    var csv = string.Join(", ", elementClassNames);
-                    output.WriteLine($"        /// <item><description>corresponds to the following strongly-typed classes: {csv}.</description></item>");
+                    var csv = string.Join(", ", elementClassNames.Select(SeeMember));
+                    output.WriteLine($"    /// <item>corresponds to the following classes: {csv}.</item>");
                 }
 
-                output.WriteLine("        /// </list>");
+                output.WriteLine("    /// </list>");
             }
 
             if (attributes != string.Empty)
             {
-                output.WriteLine("        /// <para>As an XML attribute, it:</para>");
-                output.WriteLine("""        /// <list type="bullet">""");
+                output.WriteLine("    /// <para>As an XML attribute, it:</para>");
+                output.WriteLine("""    /// <list type="bullet">""");
 
                 if (attributeContainerQualifiedNames.Any())
                 {
                     var csv = string.Join(", ", attributeContainerQualifiedNames.Select(See));
-                    output.WriteLine($"        /// <item><description>is contained in the following XML elements: {csv}.</description></item>");
+                    output.WriteLine($"    /// <item>is contained in the following XML elements: {csv}.</item>");
                 }
 
                 if (attributePropertyNames.Any())
                 {
-                    var csv = string.Join(", ", attributePropertyNames);
-                    output.WriteLine($"        /// <item><description>corresponds to the following strongly-typed properties: {csv}.</description></item>");
+                    var csv = string.Join(", ", attributePropertyNames.Select(SeeMember));
+                    output.WriteLine($"    /// <item>corresponds to the following properties: {csv}.</item>");
                 }
 
-                output.WriteLine("        /// </list>");
+                output.WriteLine("    /// </list>");
             }
 
             if (hasRemarks)
             {
-                output.WriteLine("        /// </remarks>");
+                output.WriteLine("    /// </remarks>");
             }
 
             // Emit field declaration.
-            output.WriteLine($"        public static readonly XName {info.FieldName} = {fieldRhsPrefix}\"{info.LocalName}\";");
+            output.WriteLine($"    public static readonly XName {info.FieldName} = {fieldRhsPrefix}\"{info.LocalName}\";");
         }
 
         // End class declaration.
-        output.WriteLine("    }");
+        output.WriteLine("}");
     }
 }

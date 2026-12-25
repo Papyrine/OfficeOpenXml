@@ -11,87 +11,86 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 
-namespace OfficeOpenXml.Packaging
+namespace OfficeOpenXml.Packaging;
+
+/// <summary>
+/// Defines the CustomizationPart
+/// </summary>
+public partial class CustomizationPart : OpenXmlPart,
+    IFixedContentTypePart
 {
+    internal const string ContentTypeConstant = "application/vnd.ms-word.keyMapCustomizations+xml";
+    internal const string RelationshipTypeConstant = "http://schemas.microsoft.com/office/2006/relationships/keyMapCustomizations";
+    private OfficeOpenXml.Office.Word.TemplateCommandGroup? _rootElement;
+
     /// <summary>
-    /// Defines the CustomizationPart
+    /// Creates an instance of the CustomizationPart OpenXmlType
     /// </summary>
-    public partial class CustomizationPart : OpenXmlPart,
-        IFixedContentTypePart
+    internal CustomizationPart()
     {
-        internal const string ContentTypeConstant = "application/vnd.ms-word.keyMapCustomizations+xml";
-        internal const string RelationshipTypeConstant = "http://schemas.microsoft.com/office/2006/relationships/keyMapCustomizations";
-        private OfficeOpenXml.Office.Word.TemplateCommandGroup? _rootElement;
-
-        /// <summary>
-        /// Creates an instance of the CustomizationPart OpenXmlType
-        /// </summary>
-        internal CustomizationPart()
-        {
-        }
-
-        /// <inheritdoc/>
-        public sealed override string ContentType => ContentTypeConstant;
-
-        private protected override OpenXmlPartRootElement? InternalRootElement
-        {
-            get
-            {
-                return _rootElement;
-            }
-
-            set
-            {
-                _rootElement = value as OfficeOpenXml.Office.Word.TemplateCommandGroup;
-            }
-        }
-
-        internal override OpenXmlPartRootElement? PartRootElement => TemplateCommandGroup;
-
-        /// <inheritdoc/>
-        public sealed override string RelationshipType => RelationshipTypeConstant;
-
-        /// <summary>
-        /// Gets or sets the root element of this part.
-        /// </summary>
-        public OfficeOpenXml.Office.Word.TemplateCommandGroup? TemplateCommandGroup
-        {
-            get
-            {
-                if (_rootElement is null)
-                {
-                    LoadDomTree<OfficeOpenXml.Office.Word.TemplateCommandGroup>();
-                }
-
-                return _rootElement!;
-            }
-
-            set
-            {
-                ArgumentNullException.ThrowIfNull(value);
-                SetDomTree(value);
-            }
-        }
-
-        /// <summary>
-        /// Gets the WordAttachedToolbarsPart of the CustomizationPart
-        /// </summary>
-        public WordAttachedToolbarsPart? WordAttachedToolbarsPart => GetSubPartOfType<WordAttachedToolbarsPart>();
-        
-        /// <inheritdoc/>
-        public override IFeatureCollection Features => _features ??= new GeneratedFeatures(this);
-        
-        private sealed class GeneratedFeatures : TypedPartFeatureCollection, ITargetFeature, IPartConstraintFeature
-        {
-            public GeneratedFeatures(OpenXmlPart part) : base(part) { }
-            string ITargetFeature.Name => "customizations";
-            private static readonly PartConstraints _partConstraints = new ()
-            {
-                { "http://schemas.microsoft.com/office/2006/relationships/attachedToolbars", "application/vnd.ms-word.attachedToolbars", false, false, FileFormatVersions.Office2007 },
-            };
-            bool IPartConstraintFeature.TryGetRule(string relationshipId, out PartConstraintRule rule) => _partConstraints.TryGetRule(relationshipId, out rule);
-            IEnumerable<PartConstraintRule> IPartConstraintFeature.Rules => _partConstraints.Rules;
-        }
-    
     }
+
+    /// <inheritdoc/>
+    public sealed override string ContentType => ContentTypeConstant;
+
+    private protected override OpenXmlPartRootElement? InternalRootElement
+    {
+        get
+        {
+            return _rootElement;
+        }
+
+        set
+        {
+            _rootElement = value as OfficeOpenXml.Office.Word.TemplateCommandGroup;
+        }
+    }
+
+    internal override OpenXmlPartRootElement? PartRootElement => TemplateCommandGroup;
+
+    /// <inheritdoc/>
+    public sealed override string RelationshipType => RelationshipTypeConstant;
+
+    /// <summary>
+    /// Gets or sets the root element of this part.
+    /// </summary>
+    public OfficeOpenXml.Office.Word.TemplateCommandGroup? TemplateCommandGroup
+    {
+        get
+        {
+            if (_rootElement is null)
+            {
+                LoadDomTree<OfficeOpenXml.Office.Word.TemplateCommandGroup>();
+            }
+
+            return _rootElement!;
+        }
+
+        set
+        {
+            ArgumentNullException.ThrowIfNull(value);
+            SetDomTree(value);
+        }
+    }
+
+    /// <summary>
+    /// Gets the WordAttachedToolbarsPart of the CustomizationPart
+    /// </summary>
+    public WordAttachedToolbarsPart? WordAttachedToolbarsPart => GetSubPartOfType<WordAttachedToolbarsPart>();
+    
+    /// <inheritdoc/>
+    public override IFeatureCollection Features => _features ??= new GeneratedFeatures(this);
+    
+    private sealed class GeneratedFeatures : TypedPartFeatureCollection, ITargetFeature, IPartConstraintFeature
+    {
+        public GeneratedFeatures(OpenXmlPart part) : base(part) { }
+        string ITargetFeature.Name => "customizations";
+        private static readonly PartConstraints _partConstraints = new ()
+        {
+            { "http://schemas.microsoft.com/office/2006/relationships/attachedToolbars", "application/vnd.ms-word.attachedToolbars", false, false, FileFormatVersions.Office2007 },
+        };
+        bool IPartConstraintFeature.TryGetRule(string relationshipId, out PartConstraintRule rule) => _partConstraints.TryGetRule(relationshipId, out rule);
+        IEnumerable<PartConstraintRule> IPartConstraintFeature.Rules => _partConstraints.Rules;
+    }
+
 }

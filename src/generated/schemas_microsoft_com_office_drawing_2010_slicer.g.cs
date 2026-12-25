@@ -13,167 +13,166 @@ using System;
 using System.Collections.Generic;
 using System.IO.Packaging;
 
-namespace OfficeOpenXml.Office2010.Drawing.Slicer
+namespace OfficeOpenXml.Office2010.Drawing.Slicer;
+
+/// <summary>
+/// <para>Defines the Slicer Class.</para>
+/// <para>This class is available in Office 2010 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is sle:slicer.</para>
+/// </summary>
+/// <remarks>
+/// <para>The following table lists the possible child types:</para>
+/// <list type="bullet">
+///   <item><see cref="OfficeOpenXml.Office2010.Drawing.Slicer.OfficeArtExtensionList" /> <c>&lt;sle:extLst></c></item>
+/// </list>
+/// </remarks>
+public partial class Slicer : OpenXmlCompositeElement
 {
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2010/slicer", "slicer");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2010/slicer", "CT_Slicer");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+
     /// <summary>
-    /// <para>Defines the Slicer Class.</para>
-    /// <para>This class is available in Office 2010 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is sle:slicer.</para>
+    /// Initializes a new instance of the Slicer class.
     /// </summary>
-    /// <remarks>
-    /// <para>The following table lists the possible child types:</para>
-    /// <list type="bullet">
-    ///   <item><description><see cref="OfficeOpenXml.Office2010.Drawing.Slicer.OfficeArtExtensionList" /> <c>&lt;sle:extLst></c></description></item>
-    /// </list>
-    /// </remarks>
-    public partial class Slicer : OpenXmlCompositeElement
+    public Slicer()
     {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2010/slicer", "slicer");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2010/slicer", "CT_Slicer");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the Slicer class.
-        /// </summary>
-        public Slicer()
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the Slicer class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public Slicer(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the Slicer class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public Slicer(params OpenXmlElement[] childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the Slicer class from outer XML.
-        /// </summary>
-        /// <param name="outerXml">Specifies the outer XML of the element.</param>
-        public Slicer(string outerXml) : base(outerXml)
-        {
-        }
-
-        /// <summary>
-        /// <para>name, this property is only available in Office 2010 and later.</para>
-        /// <para>Represents the following attribute in the schema: name</para>
-        /// </summary>
-        public StringValue? Name
-        {
-            get => GetAttribute<StringValue>();
-            set => SetAttribute(value);
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-            builder.Availability = FileFormatVersions.Office2010;
-            builder.AddChild(OfficeOpenXml.Office2010.Drawing.Slicer.OfficeArtExtensionList.ElementType, static () => new OfficeOpenXml.Office2010.Drawing.Slicer.OfficeArtExtensionList());
-            builder.AddElement<Slicer>()
-                .AddAttribute("name", a => a.Name, aBuilder =>
-                {
-                    aBuilder.AddValidator(RequiredValidator.Instance);
-                });
-            builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-            {
-                new ElementParticle(OfficeOpenXml.Office2010.Drawing.Slicer.OfficeArtExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2010)
-            };
-        }
-
-        /// <summary>
-        /// <para>OfficeArtExtensionList.</para>
-        /// <para>Represents the following element tag in the schema: sle:extLst.</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:sle = http://schemas.microsoft.com/office/drawing/2010/slicer
-        /// </remarks>
-        public OfficeOpenXml.Office2010.Drawing.Slicer.OfficeArtExtensionList? OfficeArtExtensionList
-        {
-            get => GetElement(OfficeOpenXml.Office2010.Drawing.Slicer.OfficeArtExtensionList.ElementType) as OfficeOpenXml.Office2010.Drawing.Slicer.OfficeArtExtensionList;
-            set => SetElement(value, OfficeOpenXml.Office2010.Drawing.Slicer.OfficeArtExtensionList.ElementType);
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<Slicer>(deep);
     }
 
     /// <summary>
-    /// <para>Defines the OfficeArtExtensionList Class.</para>
-    /// <para>This class is available in Office 2010 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is sle:extLst.</para>
+    /// Initializes a new instance of the Slicer class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public Slicer(IEnumerable<OpenXmlElement> childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the Slicer class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public Slicer(params OpenXmlElement[] childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the Slicer class from outer XML.
+    /// </summary>
+    /// <param name="outerXml">Specifies the outer XML of the element.</param>
+    public Slicer(string outerXml) : base(outerXml)
+    {
+    }
+
+    /// <summary>
+    /// <para>name, this property is only available in Office 2010 and later.</para>
+    /// <para>Represents the following attribute in the schema: name</para>
+    /// </summary>
+    public StringValue? Name
+    {
+        get => GetAttribute<StringValue>();
+        set => SetAttribute(value);
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.Availability = FileFormatVersions.Office2010;
+        builder.AddChild(OfficeOpenXml.Office2010.Drawing.Slicer.OfficeArtExtensionList.ElementType, static () => new OfficeOpenXml.Office2010.Drawing.Slicer.OfficeArtExtensionList());
+        builder.AddElement<Slicer>()
+            .AddAttribute("name", a => a.Name, aBuilder =>
+            {
+                aBuilder.AddValidator(RequiredValidator.Instance);
+            });
+        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
+        {
+            new ElementParticle(OfficeOpenXml.Office2010.Drawing.Slicer.OfficeArtExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2010)
+        };
+    }
+
+    /// <summary>
+    /// <para>OfficeArtExtensionList.</para>
+    /// <para>Represents the following element tag in the schema: sle:extLst.</para>
     /// </summary>
     /// <remarks>
-    /// <para>The following table lists the possible child types:</para>
-    /// <list type="bullet">
-    ///   <item><description><see cref="OfficeOpenXml.Drawing.Extension" /> <c>&lt;a:ext></c></description></item>
-    /// </list>
+    /// xmlns:sle = http://schemas.microsoft.com/office/drawing/2010/slicer
     /// </remarks>
-    public partial class OfficeArtExtensionList : OpenXmlCompositeElement
+    public OfficeOpenXml.Office2010.Drawing.Slicer.OfficeArtExtensionList? OfficeArtExtensionList
     {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2010/slicer", "extLst");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_OfficeArtExtensionList");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+        get => GetElement(OfficeOpenXml.Office2010.Drawing.Slicer.OfficeArtExtensionList.ElementType) as OfficeOpenXml.Office2010.Drawing.Slicer.OfficeArtExtensionList;
+        set => SetElement(value, OfficeOpenXml.Office2010.Drawing.Slicer.OfficeArtExtensionList.ElementType);
+    }
 
-        /// <summary>
-        /// Initializes a new instance of the OfficeArtExtensionList class.
-        /// </summary>
-        public OfficeArtExtensionList()
-        {
-        }
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<Slicer>(deep);
+}
 
-        /// <summary>
-        /// Initializes a new instance of the OfficeArtExtensionList class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public OfficeArtExtensionList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-        {
-        }
+/// <summary>
+/// <para>Defines the OfficeArtExtensionList Class.</para>
+/// <para>This class is available in Office 2010 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is sle:extLst.</para>
+/// </summary>
+/// <remarks>
+/// <para>The following table lists the possible child types:</para>
+/// <list type="bullet">
+///   <item><see cref="OfficeOpenXml.Drawing.Extension" /> <c>&lt;a:ext></c></item>
+/// </list>
+/// </remarks>
+public partial class OfficeArtExtensionList : OpenXmlCompositeElement
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2010/slicer", "extLst");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_OfficeArtExtensionList");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
 
-        /// <summary>
-        /// Initializes a new instance of the OfficeArtExtensionList class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public OfficeArtExtensionList(params OpenXmlElement[] childElements) : base(childElements)
-        {
-        }
+    /// <summary>
+    /// Initializes a new instance of the OfficeArtExtensionList class.
+    /// </summary>
+    public OfficeArtExtensionList()
+    {
+    }
 
-        /// <summary>
-        /// Initializes a new instance of the OfficeArtExtensionList class from outer XML.
-        /// </summary>
-        /// <param name="outerXml">Specifies the outer XML of the element.</param>
-        public OfficeArtExtensionList(string outerXml) : base(outerXml)
-        {
-        }
+    /// <summary>
+    /// Initializes a new instance of the OfficeArtExtensionList class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public OfficeArtExtensionList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
+    {
+    }
 
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    /// <summary>
+    /// Initializes a new instance of the OfficeArtExtensionList class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public OfficeArtExtensionList(params OpenXmlElement[] childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the OfficeArtExtensionList class from outer XML.
+    /// </summary>
+    /// <param name="outerXml">Specifies the outer XML of the element.</param>
+    public OfficeArtExtensionList(string outerXml) : base(outerXml)
+    {
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.Availability = FileFormatVersions.Office2010;
+        builder.AddChild(OfficeOpenXml.Drawing.Extension.ElementType, static () => new OfficeOpenXml.Drawing.Extension());
+        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-            builder.Availability = FileFormatVersions.Office2010;
-            builder.AddChild(OfficeOpenXml.Drawing.Extension.ElementType, static () => new OfficeOpenXml.Drawing.Extension());
-            builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
+            new CompositeParticle.Builder(ParticleType.Group, 1, 1)
             {
-                new CompositeParticle.Builder(ParticleType.Group, 1, 1)
+                new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
                 {
-                    new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-                    {
-                        new ElementParticle(OfficeOpenXml.Drawing.Extension.ElementType, 0, 0)
-                    }
+                    new ElementParticle(OfficeOpenXml.Drawing.Extension.ElementType, 0, 0)
                 }
-            };
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<OfficeArtExtensionList>(deep);
+            }
+        };
     }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<OfficeArtExtensionList>(deep);
 }

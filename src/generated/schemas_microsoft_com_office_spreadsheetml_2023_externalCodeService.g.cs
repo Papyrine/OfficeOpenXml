@@ -12,57 +12,50 @@ using System;
 using System.Collections.Generic;
 using System.IO.Packaging;
 
-namespace OfficeOpenXml.Office.SpreadSheetML.Y2023.ExternalCodeService
+namespace OfficeOpenXml.Office.SpreadSheetML.Y2023.ExternalCodeService;
+
+/// <summary>
+/// <para>Defines the ExternalCodeService Class.</para>
+/// <para>This class is available in Microsoft365 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is xlecs:externalCodeService.</para>
+/// </summary>
+public partial class ExternalCodeService : OpenXmlLeafElement
 {
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2023/externalCodeService", "externalCodeService");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2023/externalCodeService", "CT_ExternalCodeService");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    
+
     /// <summary>
-    /// <para>Defines the ExternalCodeService Class.</para>
-    /// <para>This class is available in Microsoft365 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is xlecs:externalCodeService.</para>
+    /// <para>autoShow, this property is only available in Microsoft365 and later.</para>
+    /// <para>Represents the following attribute in the schema: autoShow</para>
     /// </summary>
-    public partial class ExternalCodeService : OpenXmlLeafElement
+    public UInt32Value? AutoShow
     {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2023/externalCodeService", "externalCodeService");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2023/externalCodeService", "CT_ExternalCodeService");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the ExternalCodeService class.
-        /// </summary>
-        public ExternalCodeService()
-        {
-        }
-
-        /// <summary>
-        /// <para>autoShow, this property is only available in Microsoft365 and later.</para>
-        /// <para>Represents the following attribute in the schema: autoShow</para>
-        /// </summary>
-        public UInt32Value? AutoShow
-        {
-            get => GetAttribute<UInt32Value>();
-            set => SetAttribute(value);
-        }
-
-        /// <summary>
-        /// <para>timeout, this property is only available in Microsoft365 and later.</para>
-        /// <para>Represents the following attribute in the schema: timeout</para>
-        /// </summary>
-        public UInt32Value? Timeout
-        {
-            get => GetAttribute<UInt32Value>();
-            set => SetAttribute(value);
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-            builder.Availability = FileFormatVersions.Microsoft365;
-            builder.AddElement<ExternalCodeService>()
-                .AddAttribute("autoShow", a => a.AutoShow)
-                .AddAttribute("timeout", a => a.Timeout);
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<ExternalCodeService>(deep);
+        get => GetAttribute<UInt32Value>();
+        set => SetAttribute(value);
     }
+
+    /// <summary>
+    /// <para>timeout, this property is only available in Microsoft365 and later.</para>
+    /// <para>Represents the following attribute in the schema: timeout</para>
+    /// </summary>
+    public UInt32Value? Timeout
+    {
+        get => GetAttribute<UInt32Value>();
+        set => SetAttribute(value);
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.Availability = FileFormatVersions.Microsoft365;
+        builder.AddElement<ExternalCodeService>()
+            .AddAttribute("autoShow", a => a.AutoShow)
+            .AddAttribute("timeout", a => a.Timeout);
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<ExternalCodeService>(deep);
 }

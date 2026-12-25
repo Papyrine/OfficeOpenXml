@@ -11,77 +11,76 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 
-namespace OfficeOpenXml.Packaging
+namespace OfficeOpenXml.Packaging;
+
+/// <summary>
+/// Defines the ExtendedFilePropertiesPart
+/// </summary>
+public partial class ExtendedFilePropertiesPart : OpenXmlPart,
+    IFixedContentTypePart
 {
+    internal const string ContentTypeConstant = "application/vnd.openxmlformats-officedocument.extended-properties+xml";
+    internal const string RelationshipTypeConstant = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/extended-properties";
+    private OfficeOpenXml.ExtendedProperties.Properties? _rootElement;
+
     /// <summary>
-    /// Defines the ExtendedFilePropertiesPart
+    /// Creates an instance of the ExtendedFilePropertiesPart OpenXmlType
     /// </summary>
-    public partial class ExtendedFilePropertiesPart : OpenXmlPart,
-        IFixedContentTypePart
+    internal ExtendedFilePropertiesPart()
     {
-        internal const string ContentTypeConstant = "application/vnd.openxmlformats-officedocument.extended-properties+xml";
-        internal const string RelationshipTypeConstant = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/extended-properties";
-        private OfficeOpenXml.ExtendedProperties.Properties? _rootElement;
-
-        /// <summary>
-        /// Creates an instance of the ExtendedFilePropertiesPart OpenXmlType
-        /// </summary>
-        internal ExtendedFilePropertiesPart()
-        {
-        }
-
-        /// <inheritdoc/>
-        public sealed override string ContentType => ContentTypeConstant;
-
-        private protected override OpenXmlPartRootElement? InternalRootElement
-        {
-            get
-            {
-                return _rootElement;
-            }
-
-            set
-            {
-                _rootElement = value as OfficeOpenXml.ExtendedProperties.Properties;
-            }
-        }
-
-        internal override OpenXmlPartRootElement? PartRootElement => Properties;
-
-        /// <summary>
-        /// Gets or sets the root element of this part.
-        /// </summary>
-        public OfficeOpenXml.ExtendedProperties.Properties? Properties
-        {
-            get
-            {
-                if (_rootElement is null)
-                {
-                    LoadDomTree<OfficeOpenXml.ExtendedProperties.Properties>();
-                }
-
-                return _rootElement!;
-            }
-
-            set
-            {
-                ArgumentNullException.ThrowIfNull(value);
-                SetDomTree(value);
-            }
-        }
-
-        /// <inheritdoc/>
-        public sealed override string RelationshipType => RelationshipTypeConstant;
-        
-        /// <inheritdoc/>
-        public override IFeatureCollection Features => _features ??= new GeneratedFeatures(this);
-        
-        private sealed class GeneratedFeatures : TypedPartFeatureCollection, ITargetFeature
-        {
-            public GeneratedFeatures(OpenXmlPart part) : base(part) { }
-            string ITargetFeature.Name => "app";
-            string ITargetFeature.Path => "docProps";
-        }
-    
     }
+
+    /// <inheritdoc/>
+    public sealed override string ContentType => ContentTypeConstant;
+
+    private protected override OpenXmlPartRootElement? InternalRootElement
+    {
+        get
+        {
+            return _rootElement;
+        }
+
+        set
+        {
+            _rootElement = value as OfficeOpenXml.ExtendedProperties.Properties;
+        }
+    }
+
+    internal override OpenXmlPartRootElement? PartRootElement => Properties;
+
+    /// <summary>
+    /// Gets or sets the root element of this part.
+    /// </summary>
+    public OfficeOpenXml.ExtendedProperties.Properties? Properties
+    {
+        get
+        {
+            if (_rootElement is null)
+            {
+                LoadDomTree<OfficeOpenXml.ExtendedProperties.Properties>();
+            }
+
+            return _rootElement!;
+        }
+
+        set
+        {
+            ArgumentNullException.ThrowIfNull(value);
+            SetDomTree(value);
+        }
+    }
+
+    /// <inheritdoc/>
+    public sealed override string RelationshipType => RelationshipTypeConstant;
+    
+    /// <inheritdoc/>
+    public override IFeatureCollection Features => _features ??= new GeneratedFeatures(this);
+    
+    private sealed class GeneratedFeatures : TypedPartFeatureCollection, ITargetFeature
+    {
+        public GeneratedFeatures(OpenXmlPart part) : base(part) { }
+        string ITargetFeature.Name => "app";
+        string ITargetFeature.Path => "docProps";
+    }
+
 }

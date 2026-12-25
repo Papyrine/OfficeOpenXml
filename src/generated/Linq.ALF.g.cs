@@ -6,107 +6,85 @@
 
 using System.Xml.Linq;
 
-namespace OfficeOpenXml.Linq
+namespace OfficeOpenXml.Linq;
+
+/// <summary>
+/// Declares XNamespace and XName fields for the xmlns:alf="http://schemas.microsoft.com/office/drawing/2021/livefeed" namespace.
+/// </summary>
+public static partial class ALF
 {
     /// <summary>
-    /// Declares XNamespace and XName fields for the xmlns:alf="http://schemas.microsoft.com/office/drawing/2021/livefeed" namespace.
+    /// Defines the XML namespace associated with the alf prefix.
     /// </summary>
-    public static partial class ALF
-    {
-        /// <summary>
-        /// Defines the XML namespace associated with the alf prefix.
-        /// </summary>
-        public static readonly XNamespace alf = "http://schemas.microsoft.com/office/drawing/2021/livefeed";
+    public static readonly XNamespace alf = "http://schemas.microsoft.com/office/drawing/2021/livefeed";
 
-        /// <summary>
-        /// Represents the alf:backgroundProps XML element.
-        /// </summary>
-        /// <remarks>
-        /// <para>As an XML element, it:</para>
-        /// <list type="bullet">
-        /// <item><description>has the following parent XML elements: <see cref="liveFeedProps" />.</description></item>
-        /// <item><description>has the following child XML elements: <see cref="Blur" />, <see cref="Custom" />, <see cref="Normal" />, <see cref="Removed" />, <see cref="extLst" />.</description></item>
-        /// <item><description>corresponds to the following strongly-typed classes: LiveFeedBackgroundProperties.</description></item>
-        /// </list>
-        /// </remarks>
-        public static readonly XName backgroundProps = alf + "backgroundProps";
+    /// <remarks>
+    /// <para>As an XML element:</para>
+    /// <list type="bullet">
+    /// <item>parent XML elements: <see cref="liveFeedProps" />.</item>
+    /// <item>child XML elements: <see cref="Blur" />, <see cref="Custom" />, <see cref="Normal" />, <see cref="Removed" />, <see cref="extLst" />.</item>
+    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2021.Drawing.Livefeed.LiveFeedBackgroundProperties" />.</item>
+    /// </list>
+    /// </remarks>
+    public static readonly XName backgroundProps = alf + "backgroundProps";
 
-        /// <summary>
-        /// Represents the alf:Blur XML element.
-        /// </summary>
-        /// <remarks>
-        /// <para>As an XML element, it:</para>
-        /// <list type="bullet">
-        /// <item><description>has the following parent XML elements: <see cref="backgroundProps" />.</description></item>
-        /// <item><description>has the following child XML elements: <see cref="extLst" />.</description></item>
-        /// <item><description>corresponds to the following strongly-typed classes: BackgroundBlurProperties.</description></item>
-        /// </list>
-        /// </remarks>
-        public static readonly XName Blur = alf + "Blur";
+    /// <remarks>
+    /// <para>As an XML element:</para>
+    /// <list type="bullet">
+    /// <item>parent XML elements: <see cref="backgroundProps" />.</item>
+    /// <item>child XML elements: <see cref="extLst" />.</item>
+    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2021.Drawing.Livefeed.BackgroundBlurProperties" />.</item>
+    /// </list>
+    /// </remarks>
+    public static readonly XName Blur = alf + "Blur";
 
-        /// <summary>
-        /// Represents the alf:Custom XML element.
-        /// </summary>
-        /// <remarks>
-        /// <para>As an XML element, it:</para>
-        /// <list type="bullet">
-        /// <item><description>has the following parent XML elements: <see cref="backgroundProps" />.</description></item>
-        /// <item><description>has the following child XML elements: <see cref="extLst" />.</description></item>
-        /// <item><description>corresponds to the following strongly-typed classes: BackgroundCustomProperties.</description></item>
-        /// </list>
-        /// </remarks>
-        public static readonly XName Custom = alf + "Custom";
+    /// <remarks>
+    /// <para>As an XML element:</para>
+    /// <list type="bullet">
+    /// <item>parent XML elements: <see cref="backgroundProps" />.</item>
+    /// <item>child XML elements: <see cref="extLst" />.</item>
+    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2021.Drawing.Livefeed.BackgroundCustomProperties" />.</item>
+    /// </list>
+    /// </remarks>
+    public static readonly XName Custom = alf + "Custom";
 
-        /// <summary>
-        /// Represents the alf:extLst XML element.
-        /// </summary>
-        /// <remarks>
-        /// <para>As an XML element, it:</para>
-        /// <list type="bullet">
-        /// <item><description>has the following parent XML elements: <see cref="Blur" />, <see cref="Custom" />, <see cref="Normal" />, <see cref="Removed" />, <see cref="backgroundProps" />, <see cref="liveFeedProps" />.</description></item>
-        /// <item><description>has the following child XML elements: <see cref="A.ext" />.</description></item>
-        /// <item><description>corresponds to the following strongly-typed classes: OfficeArtExtensionList.</description></item>
-        /// </list>
-        /// </remarks>
-        public static readonly XName extLst = alf + "extLst";
+    /// <remarks>
+    /// <para>As an XML element:</para>
+    /// <list type="bullet">
+    /// <item>parent XML elements: <see cref="Blur" />, <see cref="Custom" />, <see cref="Normal" />, <see cref="Removed" />, <see cref="backgroundProps" />, <see cref="liveFeedProps" />.</item>
+    /// <item>child XML elements: <see cref="A.ext" />.</item>
+    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2021.Drawing.Livefeed.OfficeArtExtensionList" />.</item>
+    /// </list>
+    /// </remarks>
+    public static readonly XName extLst = alf + "extLst";
 
-        /// <summary>
-        /// Represents the alf:liveFeedProps XML element.
-        /// </summary>
-        /// <remarks>
-        /// <para>As an XML element, it:</para>
-        /// <list type="bullet">
-        /// <item><description>has the following parent XML elements: <see cref="A.ext" />, <see cref="A.graphicData" />.</description></item>
-        /// <item><description>has the following child XML elements: <see cref="backgroundProps" />, <see cref="extLst" />.</description></item>
-        /// <item><description>corresponds to the following strongly-typed classes: LiveFeedProperties.</description></item>
-        /// </list>
-        /// </remarks>
-        public static readonly XName liveFeedProps = alf + "liveFeedProps";
+    /// <remarks>
+    /// <para>As an XML element:</para>
+    /// <list type="bullet">
+    /// <item>parent XML elements: <see cref="A.ext" />, <see cref="A.graphicData" />.</item>
+    /// <item>child XML elements: <see cref="backgroundProps" />, <see cref="extLst" />.</item>
+    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2021.Drawing.Livefeed.LiveFeedProperties" />.</item>
+    /// </list>
+    /// </remarks>
+    public static readonly XName liveFeedProps = alf + "liveFeedProps";
 
-        /// <summary>
-        /// Represents the alf:Normal XML element.
-        /// </summary>
-        /// <remarks>
-        /// <para>As an XML element, it:</para>
-        /// <list type="bullet">
-        /// <item><description>has the following parent XML elements: <see cref="backgroundProps" />.</description></item>
-        /// <item><description>has the following child XML elements: <see cref="extLst" />.</description></item>
-        /// <item><description>corresponds to the following strongly-typed classes: BackgroundNormalProperties.</description></item>
-        /// </list>
-        /// </remarks>
-        public static readonly XName Normal = alf + "Normal";
+    /// <remarks>
+    /// <para>As an XML element:</para>
+    /// <list type="bullet">
+    /// <item>parent XML elements: <see cref="backgroundProps" />.</item>
+    /// <item>child XML elements: <see cref="extLst" />.</item>
+    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2021.Drawing.Livefeed.BackgroundNormalProperties" />.</item>
+    /// </list>
+    /// </remarks>
+    public static readonly XName Normal = alf + "Normal";
 
-        /// <summary>
-        /// Represents the alf:Removed XML element.
-        /// </summary>
-        /// <remarks>
-        /// <para>As an XML element, it:</para>
-        /// <list type="bullet">
-        /// <item><description>has the following parent XML elements: <see cref="backgroundProps" />.</description></item>
-        /// <item><description>has the following child XML elements: <see cref="extLst" />.</description></item>
-        /// <item><description>corresponds to the following strongly-typed classes: BackgroundRemovedProperties.</description></item>
-        /// </list>
-        /// </remarks>
-        public static readonly XName Removed = alf + "Removed";
-    }
+    /// <remarks>
+    /// <para>As an XML element:</para>
+    /// <list type="bullet">
+    /// <item>parent XML elements: <see cref="backgroundProps" />.</item>
+    /// <item>child XML elements: <see cref="extLst" />.</item>
+    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2021.Drawing.Livefeed.BackgroundRemovedProperties" />.</item>
+    /// </list>
+    /// </remarks>
+    public static readonly XName Removed = alf + "Removed";
 }

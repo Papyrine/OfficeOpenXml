@@ -13,217 +13,210 @@ using System;
 using System.Collections.Generic;
 using System.IO.Packaging;
 
-namespace OfficeOpenXml.Office2010.Drawing.Diagram
+namespace OfficeOpenXml.Office2010.Drawing.Diagram;
+
+/// <summary>
+/// <para>Defines the NonVisualDrawingProperties Class.</para>
+/// <para>This class is available in Office 2010 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is dgm14:cNvPr.</para>
+/// </summary>
+/// <remarks>
+/// <para>The following table lists the possible child types:</para>
+/// <list type="bullet">
+///   <item><see cref="OfficeOpenXml.Drawing.HyperlinkOnClick" /> <c>&lt;a:hlinkClick></c></item>
+///   <item><see cref="OfficeOpenXml.Drawing.HyperlinkOnHover" /> <c>&lt;a:hlinkHover></c></item>
+///   <item><see cref="OfficeOpenXml.Drawing.NonVisualDrawingPropertiesExtensionList" /> <c>&lt;a:extLst></c></item>
+/// </list>
+/// </remarks>
+public partial class NonVisualDrawingProperties : OpenXmlCompositeElement
 {
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2010/diagram", "cNvPr");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_NonVisualDrawingProps");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+
     /// <summary>
-    /// <para>Defines the NonVisualDrawingProperties Class.</para>
-    /// <para>This class is available in Office 2010 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is dgm14:cNvPr.</para>
+    /// Initializes a new instance of the NonVisualDrawingProperties class.
+    /// </summary>
+    public NonVisualDrawingProperties()
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the NonVisualDrawingProperties class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public NonVisualDrawingProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the NonVisualDrawingProperties class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public NonVisualDrawingProperties(params OpenXmlElement[] childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the NonVisualDrawingProperties class from outer XML.
+    /// </summary>
+    /// <param name="outerXml">Specifies the outer XML of the element.</param>
+    public NonVisualDrawingProperties(string outerXml) : base(outerXml)
+    {
+    }
+
+    /// <summary>
+    /// <para>Application defined unique identifier.</para>
+    /// <para>Represents the following attribute in the schema: id</para>
+    /// </summary>
+    public UInt32Value? Id
+    {
+        get => GetAttribute<UInt32Value>();
+        set => SetAttribute(value);
+    }
+
+    /// <summary>
+    /// <para>Name compatible with Object Model (non-unique).</para>
+    /// <para>Represents the following attribute in the schema: name</para>
+    /// </summary>
+    public StringValue? Name
+    {
+        get => GetAttribute<StringValue>();
+        set => SetAttribute(value);
+    }
+
+    /// <summary>
+    /// <para>Description of the drawing element.</para>
+    /// <para>Represents the following attribute in the schema: descr</para>
+    /// </summary>
+    public StringValue? Description
+    {
+        get => GetAttribute<StringValue>();
+        set => SetAttribute(value);
+    }
+
+    /// <summary>
+    /// <para>Flag determining to show or hide this element.</para>
+    /// <para>Represents the following attribute in the schema: hidden</para>
+    /// </summary>
+    public BooleanValue? Hidden
+    {
+        get => GetAttribute<BooleanValue>();
+        set => SetAttribute(value);
+    }
+
+    /// <summary>
+    /// <para>Title</para>
+    /// <para>Represents the following attribute in the schema: title</para>
+    /// </summary>
+    public StringValue? Title
+    {
+        get => GetAttribute<StringValue>();
+        set => SetAttribute(value);
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.Availability = FileFormatVersions.Office2010;
+        builder.AddChild(OfficeOpenXml.Drawing.HyperlinkOnClick.ElementType, static () => new OfficeOpenXml.Drawing.HyperlinkOnClick());
+        builder.AddChild(OfficeOpenXml.Drawing.HyperlinkOnHover.ElementType, static () => new OfficeOpenXml.Drawing.HyperlinkOnHover());
+        builder.AddChild(OfficeOpenXml.Drawing.NonVisualDrawingPropertiesExtensionList.ElementType, static () => new OfficeOpenXml.Drawing.NonVisualDrawingPropertiesExtensionList());
+        builder.AddElement<NonVisualDrawingProperties>()
+            .AddAttribute("id", a => a.Id, aBuilder =>
+            {
+                aBuilder.AddValidator(RequiredValidator.Instance);
+            })
+            .AddAttribute("name", a => a.Name, aBuilder =>
+            {
+                aBuilder.AddValidator(RequiredValidator.Instance);
+            })
+            .AddAttribute("descr", a => a.Description)
+            .AddAttribute("hidden", a => a.Hidden)
+            .AddAttribute("title", a => a.Title);
+        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
+        {
+            new ElementParticle(OfficeOpenXml.Drawing.HyperlinkOnClick.ElementType, 0, 1),
+            new ElementParticle(OfficeOpenXml.Drawing.HyperlinkOnHover.ElementType, 0, 1),
+            new ElementParticle(OfficeOpenXml.Drawing.NonVisualDrawingPropertiesExtensionList.ElementType, 0, 1)
+        };
+    }
+
+    /// <summary>
+    /// <para>Hyperlink associated with clicking or selecting the element..</para>
+    /// <para>Represents the following element tag in the schema: a:hlinkClick.</para>
     /// </summary>
     /// <remarks>
-    /// <para>The following table lists the possible child types:</para>
-    /// <list type="bullet">
-    ///   <item><description><see cref="OfficeOpenXml.Drawing.HyperlinkOnClick" /> <c>&lt;a:hlinkClick></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Drawing.HyperlinkOnHover" /> <c>&lt;a:hlinkHover></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Drawing.NonVisualDrawingPropertiesExtensionList" /> <c>&lt;a:extLst></c></description></item>
-    /// </list>
+    /// xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main
     /// </remarks>
-    public partial class NonVisualDrawingProperties : OpenXmlCompositeElement
+    public OfficeOpenXml.Drawing.HyperlinkOnClick? HyperlinkOnClick
     {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2010/diagram", "cNvPr");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_NonVisualDrawingProps");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the NonVisualDrawingProperties class.
-        /// </summary>
-        public NonVisualDrawingProperties()
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the NonVisualDrawingProperties class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public NonVisualDrawingProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the NonVisualDrawingProperties class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public NonVisualDrawingProperties(params OpenXmlElement[] childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the NonVisualDrawingProperties class from outer XML.
-        /// </summary>
-        /// <param name="outerXml">Specifies the outer XML of the element.</param>
-        public NonVisualDrawingProperties(string outerXml) : base(outerXml)
-        {
-        }
-
-        /// <summary>
-        /// <para>Application defined unique identifier.</para>
-        /// <para>Represents the following attribute in the schema: id</para>
-        /// </summary>
-        public UInt32Value? Id
-        {
-            get => GetAttribute<UInt32Value>();
-            set => SetAttribute(value);
-        }
-
-        /// <summary>
-        /// <para>Name compatible with Object Model (non-unique).</para>
-        /// <para>Represents the following attribute in the schema: name</para>
-        /// </summary>
-        public StringValue? Name
-        {
-            get => GetAttribute<StringValue>();
-            set => SetAttribute(value);
-        }
-
-        /// <summary>
-        /// <para>Description of the drawing element.</para>
-        /// <para>Represents the following attribute in the schema: descr</para>
-        /// </summary>
-        public StringValue? Description
-        {
-            get => GetAttribute<StringValue>();
-            set => SetAttribute(value);
-        }
-
-        /// <summary>
-        /// <para>Flag determining to show or hide this element.</para>
-        /// <para>Represents the following attribute in the schema: hidden</para>
-        /// </summary>
-        public BooleanValue? Hidden
-        {
-            get => GetAttribute<BooleanValue>();
-            set => SetAttribute(value);
-        }
-
-        /// <summary>
-        /// <para>Title</para>
-        /// <para>Represents the following attribute in the schema: title</para>
-        /// </summary>
-        public StringValue? Title
-        {
-            get => GetAttribute<StringValue>();
-            set => SetAttribute(value);
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-            builder.Availability = FileFormatVersions.Office2010;
-            builder.AddChild(OfficeOpenXml.Drawing.HyperlinkOnClick.ElementType, static () => new OfficeOpenXml.Drawing.HyperlinkOnClick());
-            builder.AddChild(OfficeOpenXml.Drawing.HyperlinkOnHover.ElementType, static () => new OfficeOpenXml.Drawing.HyperlinkOnHover());
-            builder.AddChild(OfficeOpenXml.Drawing.NonVisualDrawingPropertiesExtensionList.ElementType, static () => new OfficeOpenXml.Drawing.NonVisualDrawingPropertiesExtensionList());
-            builder.AddElement<NonVisualDrawingProperties>()
-                .AddAttribute("id", a => a.Id, aBuilder =>
-                {
-                    aBuilder.AddValidator(RequiredValidator.Instance);
-                })
-                .AddAttribute("name", a => a.Name, aBuilder =>
-                {
-                    aBuilder.AddValidator(RequiredValidator.Instance);
-                })
-                .AddAttribute("descr", a => a.Description)
-                .AddAttribute("hidden", a => a.Hidden)
-                .AddAttribute("title", a => a.Title);
-            builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-            {
-                new ElementParticle(OfficeOpenXml.Drawing.HyperlinkOnClick.ElementType, 0, 1),
-                new ElementParticle(OfficeOpenXml.Drawing.HyperlinkOnHover.ElementType, 0, 1),
-                new ElementParticle(OfficeOpenXml.Drawing.NonVisualDrawingPropertiesExtensionList.ElementType, 0, 1)
-            };
-        }
-
-        /// <summary>
-        /// <para>Hyperlink associated with clicking or selecting the element..</para>
-        /// <para>Represents the following element tag in the schema: a:hlinkClick.</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main
-        /// </remarks>
-        public OfficeOpenXml.Drawing.HyperlinkOnClick? HyperlinkOnClick
-        {
-            get => GetElement(OfficeOpenXml.Drawing.HyperlinkOnClick.ElementType) as OfficeOpenXml.Drawing.HyperlinkOnClick;
-            set => SetElement(value, OfficeOpenXml.Drawing.HyperlinkOnClick.ElementType);
-        }
-
-        /// <summary>
-        /// <para>Hyperlink associated with hovering over the element..</para>
-        /// <para>Represents the following element tag in the schema: a:hlinkHover.</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main
-        /// </remarks>
-        public OfficeOpenXml.Drawing.HyperlinkOnHover? HyperlinkOnHover
-        {
-            get => GetElement(OfficeOpenXml.Drawing.HyperlinkOnHover.ElementType) as OfficeOpenXml.Drawing.HyperlinkOnHover;
-            set => SetElement(value, OfficeOpenXml.Drawing.HyperlinkOnHover.ElementType);
-        }
-
-        /// <summary>
-        /// <para>Future extension.</para>
-        /// <para>Represents the following element tag in the schema: a:extLst.</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main
-        /// </remarks>
-        public OfficeOpenXml.Drawing.NonVisualDrawingPropertiesExtensionList? NonVisualDrawingPropertiesExtensionList
-        {
-            get => GetElement(OfficeOpenXml.Drawing.NonVisualDrawingPropertiesExtensionList.ElementType) as OfficeOpenXml.Drawing.NonVisualDrawingPropertiesExtensionList;
-            set => SetElement(value, OfficeOpenXml.Drawing.NonVisualDrawingPropertiesExtensionList.ElementType);
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<NonVisualDrawingProperties>(deep);
+        get => GetElement(OfficeOpenXml.Drawing.HyperlinkOnClick.ElementType) as OfficeOpenXml.Drawing.HyperlinkOnClick;
+        set => SetElement(value, OfficeOpenXml.Drawing.HyperlinkOnClick.ElementType);
     }
 
     /// <summary>
-    /// <para>Defines the RecolorImages Class.</para>
-    /// <para>This class is available in Office 2010 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is dgm14:recolorImg.</para>
+    /// <para>Hyperlink associated with hovering over the element..</para>
+    /// <para>Represents the following element tag in the schema: a:hlinkHover.</para>
     /// </summary>
-    public partial class RecolorImages : OpenXmlLeafElement
+    /// <remarks>
+    /// xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main
+    /// </remarks>
+    public OfficeOpenXml.Drawing.HyperlinkOnHover? HyperlinkOnHover
     {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2010/diagram", "recolorImg");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2010/diagram", "CT_Boolean");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the RecolorImages class.
-        /// </summary>
-        public RecolorImages()
-        {
-        }
-
-        /// <summary>
-        /// <para>val, this property is only available in Office 2010 and later.</para>
-        /// <para>Represents the following attribute in the schema: val</para>
-        /// </summary>
-        public BooleanValue? Val
-        {
-            get => GetAttribute<BooleanValue>();
-            set => SetAttribute(value);
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-            builder.Availability = FileFormatVersions.Office2010;
-            builder.AddElement<RecolorImages>()
-                .AddAttribute("val", a => a.Val);
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<RecolorImages>(deep);
+        get => GetElement(OfficeOpenXml.Drawing.HyperlinkOnHover.ElementType) as OfficeOpenXml.Drawing.HyperlinkOnHover;
+        set => SetElement(value, OfficeOpenXml.Drawing.HyperlinkOnHover.ElementType);
     }
+
+    /// <summary>
+    /// <para>Future extension.</para>
+    /// <para>Represents the following element tag in the schema: a:extLst.</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main
+    /// </remarks>
+    public OfficeOpenXml.Drawing.NonVisualDrawingPropertiesExtensionList? NonVisualDrawingPropertiesExtensionList
+    {
+        get => GetElement(OfficeOpenXml.Drawing.NonVisualDrawingPropertiesExtensionList.ElementType) as OfficeOpenXml.Drawing.NonVisualDrawingPropertiesExtensionList;
+        set => SetElement(value, OfficeOpenXml.Drawing.NonVisualDrawingPropertiesExtensionList.ElementType);
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<NonVisualDrawingProperties>(deep);
+}
+
+/// <summary>
+/// <para>Defines the RecolorImages Class.</para>
+/// <para>This class is available in Office 2010 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is dgm14:recolorImg.</para>
+/// </summary>
+public partial class RecolorImages : OpenXmlLeafElement
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2010/diagram", "recolorImg");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2010/diagram", "CT_Boolean");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    
+
+    /// <summary>
+    /// <para>val, this property is only available in Office 2010 and later.</para>
+    /// <para>Represents the following attribute in the schema: val</para>
+    /// </summary>
+    public BooleanValue? Val
+    {
+        get => GetAttribute<BooleanValue>();
+        set => SetAttribute(value);
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.Availability = FileFormatVersions.Office2010;
+        builder.AddElement<RecolorImages>()
+            .AddAttribute("val", a => a.Val);
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<RecolorImages>(deep);
 }

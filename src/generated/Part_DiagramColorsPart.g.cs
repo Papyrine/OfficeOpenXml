@@ -11,77 +11,76 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 
-namespace OfficeOpenXml.Packaging
+namespace OfficeOpenXml.Packaging;
+
+/// <summary>
+/// Defines the DiagramColorsPart
+/// </summary>
+public partial class DiagramColorsPart : OpenXmlPart,
+    IFixedContentTypePart
 {
+    internal const string ContentTypeConstant = "application/vnd.openxmlformats-officedocument.drawingml.diagramColors+xml";
+    internal const string RelationshipTypeConstant = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/diagramColors";
+    private OfficeOpenXml.Drawing.Diagrams.ColorsDefinition? _rootElement;
+
     /// <summary>
-    /// Defines the DiagramColorsPart
+    /// Creates an instance of the DiagramColorsPart OpenXmlType
     /// </summary>
-    public partial class DiagramColorsPart : OpenXmlPart,
-        IFixedContentTypePart
+    internal DiagramColorsPart()
     {
-        internal const string ContentTypeConstant = "application/vnd.openxmlformats-officedocument.drawingml.diagramColors+xml";
-        internal const string RelationshipTypeConstant = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/diagramColors";
-        private OfficeOpenXml.Drawing.Diagrams.ColorsDefinition? _rootElement;
-
-        /// <summary>
-        /// Creates an instance of the DiagramColorsPart OpenXmlType
-        /// </summary>
-        internal DiagramColorsPart()
-        {
-        }
-
-        /// <summary>
-        /// Gets or sets the root element of this part.
-        /// </summary>
-        public OfficeOpenXml.Drawing.Diagrams.ColorsDefinition? ColorsDefinition
-        {
-            get
-            {
-                if (_rootElement is null)
-                {
-                    LoadDomTree<OfficeOpenXml.Drawing.Diagrams.ColorsDefinition>();
-                }
-
-                return _rootElement!;
-            }
-
-            set
-            {
-                ArgumentNullException.ThrowIfNull(value);
-                SetDomTree(value);
-            }
-        }
-
-        /// <inheritdoc/>
-        public sealed override string ContentType => ContentTypeConstant;
-
-        private protected override OpenXmlPartRootElement? InternalRootElement
-        {
-            get
-            {
-                return _rootElement;
-            }
-
-            set
-            {
-                _rootElement = value as OfficeOpenXml.Drawing.Diagrams.ColorsDefinition;
-            }
-        }
-
-        internal override OpenXmlPartRootElement? PartRootElement => ColorsDefinition;
-
-        /// <inheritdoc/>
-        public sealed override string RelationshipType => RelationshipTypeConstant;
-        
-        /// <inheritdoc/>
-        public override IFeatureCollection Features => _features ??= new GeneratedFeatures(this);
-        
-        private sealed class GeneratedFeatures : TypedPartFeatureCollection, ITargetFeature
-        {
-            public GeneratedFeatures(OpenXmlPart part) : base(part) { }
-            string ITargetFeature.Name => "colors";
-            string ITargetFeature.Path => "../graphics";
-        }
-    
     }
+
+    /// <summary>
+    /// Gets or sets the root element of this part.
+    /// </summary>
+    public OfficeOpenXml.Drawing.Diagrams.ColorsDefinition? ColorsDefinition
+    {
+        get
+        {
+            if (_rootElement is null)
+            {
+                LoadDomTree<OfficeOpenXml.Drawing.Diagrams.ColorsDefinition>();
+            }
+
+            return _rootElement!;
+        }
+
+        set
+        {
+            ArgumentNullException.ThrowIfNull(value);
+            SetDomTree(value);
+        }
+    }
+
+    /// <inheritdoc/>
+    public sealed override string ContentType => ContentTypeConstant;
+
+    private protected override OpenXmlPartRootElement? InternalRootElement
+    {
+        get
+        {
+            return _rootElement;
+        }
+
+        set
+        {
+            _rootElement = value as OfficeOpenXml.Drawing.Diagrams.ColorsDefinition;
+        }
+    }
+
+    internal override OpenXmlPartRootElement? PartRootElement => ColorsDefinition;
+
+    /// <inheritdoc/>
+    public sealed override string RelationshipType => RelationshipTypeConstant;
+    
+    /// <inheritdoc/>
+    public override IFeatureCollection Features => _features ??= new GeneratedFeatures(this);
+    
+    private sealed class GeneratedFeatures : TypedPartFeatureCollection, ITargetFeature
+    {
+        public GeneratedFeatures(OpenXmlPart part) : base(part) { }
+        string ITargetFeature.Name => "colors";
+        string ITargetFeature.Path => "../graphics";
+    }
+
 }

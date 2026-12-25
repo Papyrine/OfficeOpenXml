@@ -6,28 +6,24 @@
 
 using System.Xml.Linq;
 
-namespace OfficeOpenXml.Linq
+namespace OfficeOpenXml.Linq;
+
+/// <summary>
+/// Declares XNamespace and XName fields for the xmlns:w16du="http://schemas.microsoft.com/office/word/2023/wordml/word16du" namespace.
+/// </summary>
+public static partial class W16DU
 {
     /// <summary>
-    /// Declares XNamespace and XName fields for the xmlns:w16du="http://schemas.microsoft.com/office/word/2023/wordml/word16du" namespace.
+    /// Defines the XML namespace associated with the w16du prefix.
     /// </summary>
-    public static partial class W16DU
-    {
-        /// <summary>
-        /// Defines the XML namespace associated with the w16du prefix.
-        /// </summary>
-        public static readonly XNamespace w16du = "http://schemas.microsoft.com/office/word/2023/wordml/word16du";
+    public static readonly XNamespace w16du = "http://schemas.microsoft.com/office/word/2023/wordml/word16du";
 
-        /// <summary>
-        /// Represents the w16du:dateUtc XML attributes.
-        /// </summary>
-        /// <remarks>
-        /// <para>As an XML attribute, it:</para>
-        /// <list type="bullet">
-        /// <item><description>is contained in the following XML elements: <see cref="W.cellMerge" />, <see cref="W.comment" />, <see cref="W.del" />, <see cref="W.ins" />, <see cref="W.numberingChange" />, <see cref="W.pPrChange" />, <see cref="W.rPrChange" />, <see cref="W.sectPrChange" />, <see cref="W.tblPrChange" />, <see cref="W.tblPrExChange" />, <see cref="W.tcPrChange" />, <see cref="W.trPrChange" />.</description></item>
-        /// <item><description>corresponds to the following strongly-typed properties: CellMerge.DateUtc, Comment.DateUtc, DeletedMathControl.DateUtc, InsertedMathControl.DateUtc, NumberingChange.DateUtc, ParagraphMarkRunPropertiesChange.DateUtc, ParagraphPropertiesChange.DateUtc, RunPropertiesChange.DateUtc, SectionPropertiesChange.DateUtc, TableCellPropertiesChange.DateUtc, TablePropertiesChange.DateUtc, TablePropertyExceptionsChange.DateUtc, TableRowPropertiesChange.DateUtc.</description></item>
-        /// </list>
-        /// </remarks>
-        public static readonly XName dateUtc = w16du + "dateUtc";
-    }
+    /// <remarks>
+    /// <para>As an XML attribute, it:</para>
+    /// <list type="bullet">
+    /// <item>is contained in the following XML elements: <see cref="W.cellMerge" />, <see cref="W.comment" />, <see cref="W.del" />, <see cref="W.ins" />, <see cref="W.numberingChange" />, <see cref="W.pPrChange" />, <see cref="W.rPrChange" />, <see cref="W.sectPrChange" />, <see cref="W.tblPrChange" />, <see cref="W.tblPrExChange" />, <see cref="W.tcPrChange" />, <see cref="W.trPrChange" />.</item>
+    /// <item>corresponds to the following properties: <see cref="OfficeOpenXml.Wordprocessing.CellMerge.DateUtc" />, <see cref="OfficeOpenXml.Wordprocessing.Comment.DateUtc" />, <see cref="OfficeOpenXml.Wordprocessing.DeletedMathControl.DateUtc" />, <see cref="OfficeOpenXml.Wordprocessing.InsertedMathControl.DateUtc" />, <see cref="OfficeOpenXml.Wordprocessing.NumberingChange.DateUtc" />, <see cref="OfficeOpenXml.Wordprocessing.ParagraphMarkRunPropertiesChange.DateUtc" />, <see cref="OfficeOpenXml.Wordprocessing.ParagraphPropertiesChange.DateUtc" />, <see cref="OfficeOpenXml.Wordprocessing.RunPropertiesChange.DateUtc" />, <see cref="OfficeOpenXml.Wordprocessing.SectionPropertiesChange.DateUtc" />, <see cref="OfficeOpenXml.Wordprocessing.TableCellPropertiesChange.DateUtc" />, <see cref="OfficeOpenXml.Wordprocessing.TablePropertiesChange.DateUtc" />, <see cref="OfficeOpenXml.Wordprocessing.TablePropertyExceptionsChange.DateUtc" />, <see cref="OfficeOpenXml.Wordprocessing.TableRowPropertiesChange.DateUtc" />.</item>
+    /// </list>
+    /// </remarks>
+    public static readonly XName dateUtc = w16du + "dateUtc";
 }

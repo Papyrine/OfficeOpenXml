@@ -11,39 +11,38 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 
-namespace OfficeOpenXml.Packaging
+namespace OfficeOpenXml.Packaging;
+
+/// <summary>
+/// Defines the WordAttachedToolbarsPart
+/// </summary>
+public partial class WordAttachedToolbarsPart : OpenXmlPart,
+    IFixedContentTypePart
 {
+    internal const string ContentTypeConstant = "application/vnd.ms-word.attachedToolbars";
+    internal const string RelationshipTypeConstant = "http://schemas.microsoft.com/office/2006/relationships/attachedToolbars";
+
     /// <summary>
-    /// Defines the WordAttachedToolbarsPart
+    /// Creates an instance of the WordAttachedToolbarsPart OpenXmlType
     /// </summary>
-    public partial class WordAttachedToolbarsPart : OpenXmlPart,
-        IFixedContentTypePart
+    internal WordAttachedToolbarsPart()
     {
-        internal const string ContentTypeConstant = "application/vnd.ms-word.attachedToolbars";
-        internal const string RelationshipTypeConstant = "http://schemas.microsoft.com/office/2006/relationships/attachedToolbars";
-
-        /// <summary>
-        /// Creates an instance of the WordAttachedToolbarsPart OpenXmlType
-        /// </summary>
-        internal WordAttachedToolbarsPart()
-        {
-        }
-
-        /// <inheritdoc/>
-        public sealed override string ContentType => ContentTypeConstant;
-
-        /// <inheritdoc/>
-        public sealed override string RelationshipType => RelationshipTypeConstant;
-        
-        /// <inheritdoc/>
-        public override IFeatureCollection Features => _features ??= new GeneratedFeatures(this);
-        
-        private sealed class GeneratedFeatures : TypedPartFeatureCollection, ITargetFeature
-        {
-            public GeneratedFeatures(OpenXmlPart part) : base(part) { }
-            string ITargetFeature.Extension => ".bin";
-            string ITargetFeature.Name => "attachedToolbars";
-        }
-    
     }
+
+    /// <inheritdoc/>
+    public sealed override string ContentType => ContentTypeConstant;
+
+    /// <inheritdoc/>
+    public sealed override string RelationshipType => RelationshipTypeConstant;
+    
+    /// <inheritdoc/>
+    public override IFeatureCollection Features => _features ??= new GeneratedFeatures(this);
+    
+    private sealed class GeneratedFeatures : TypedPartFeatureCollection, ITargetFeature
+    {
+        public GeneratedFeatures(OpenXmlPart part) : base(part) { }
+        string ITargetFeature.Extension => ".bin";
+        string ITargetFeature.Name => "attachedToolbars";
+    }
+
 }

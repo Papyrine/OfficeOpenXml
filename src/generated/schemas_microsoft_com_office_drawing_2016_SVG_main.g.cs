@@ -12,63 +12,56 @@ using System;
 using System.Collections.Generic;
 using System.IO.Packaging;
 
-namespace OfficeOpenXml.Office2019.Drawing.SVG
+namespace OfficeOpenXml.Office2019.Drawing.SVG;
+
+/// <summary>
+/// <para>Defines the SVGBlip Class.</para>
+/// <para>This class is available in Office 2019 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is asvg:svgBlip.</para>
+/// </summary>
+public partial class SVGBlip : OpenXmlLeafElement
 {
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2016/SVG/main", "svgBlip");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2016/SVG/main", "CT_SVGBlip");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    
+
     /// <summary>
-    /// <para>Defines the SVGBlip Class.</para>
-    /// <para>This class is available in Office 2019 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is asvg:svgBlip.</para>
+    /// <para>Embedded Picture Reference</para>
+    /// <para>Represents the following attribute in the schema: r:embed</para>
     /// </summary>
-    public partial class SVGBlip : OpenXmlLeafElement
+    /// <remarks>
+    /// xmlns:r=http://schemas.openxmlformats.org/officeDocument/2006/relationships
+    /// </remarks>
+    public StringValue? Embed
     {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2016/SVG/main", "svgBlip");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2016/SVG/main", "CT_SVGBlip");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the SVGBlip class.
-        /// </summary>
-        public SVGBlip()
-        {
-        }
-
-        /// <summary>
-        /// <para>Embedded Picture Reference</para>
-        /// <para>Represents the following attribute in the schema: r:embed</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:r=http://schemas.openxmlformats.org/officeDocument/2006/relationships
-        /// </remarks>
-        public StringValue? Embed
-        {
-            get => GetAttribute<StringValue>();
-            set => SetAttribute(value);
-        }
-
-        /// <summary>
-        /// <para>Linked Picture Reference</para>
-        /// <para>Represents the following attribute in the schema: r:link</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:r=http://schemas.openxmlformats.org/officeDocument/2006/relationships
-        /// </remarks>
-        public StringValue? Link
-        {
-            get => GetAttribute<StringValue>();
-            set => SetAttribute(value);
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-            builder.Availability = FileFormatVersions.Office2019;
-            builder.AddElement<SVGBlip>()
-                .AddAttribute("r:embed", a => a.Embed)
-                .AddAttribute("r:link", a => a.Link);
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<SVGBlip>(deep);
+        get => GetAttribute<StringValue>();
+        set => SetAttribute(value);
     }
+
+    /// <summary>
+    /// <para>Linked Picture Reference</para>
+    /// <para>Represents the following attribute in the schema: r:link</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:r=http://schemas.openxmlformats.org/officeDocument/2006/relationships
+    /// </remarks>
+    public StringValue? Link
+    {
+        get => GetAttribute<StringValue>();
+        set => SetAttribute(value);
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.Availability = FileFormatVersions.Office2019;
+        builder.AddElement<SVGBlip>()
+            .AddAttribute("r:embed", a => a.Embed)
+            .AddAttribute("r:link", a => a.Link);
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<SVGBlip>(deep);
 }

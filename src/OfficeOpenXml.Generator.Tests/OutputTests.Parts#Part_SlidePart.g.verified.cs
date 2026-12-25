@@ -12,34 +12,33 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 
-namespace OfficeOpenXml.Packaging
+namespace OfficeOpenXml.Packaging;
+
+/// <summary>
+/// Defines the SlidePart
+/// </summary>
+public partial class SlidePart : OpenXmlPart
 {
+    internal const string RelationshipTypeConstant = "http://sample.org/relationships/slide";
+
     /// <summary>
-    /// Defines the SlidePart
+    /// Creates an instance of the SlidePart OpenXmlType
     /// </summary>
-    public partial class SlidePart : OpenXmlPart
+    internal SlidePart()
     {
-        internal const string RelationshipTypeConstant = "http://sample.org/relationships/slide";
-
-        /// <summary>
-        /// Creates an instance of the SlidePart OpenXmlType
-        /// </summary>
-        internal SlidePart()
-        {
-        }
-
-        /// <inheritdoc/>
-        public sealed override string RelationshipType => RelationshipTypeConstant;
-        
-        /// <inheritdoc/>
-        public override IFeatureCollection Features => _features ??= new GeneratedFeatures(this);
-        
-        private sealed class GeneratedFeatures : TypedPartFeatureCollection, ITargetFeature
-        {
-            public GeneratedFeatures(OpenXmlPart part) : base(part) { }
-            string ITargetFeature.Name => "slide";
-            string ITargetFeature.Path => "ppt";
-        }
-    
     }
+
+    /// <inheritdoc/>
+    public sealed override string RelationshipType => RelationshipTypeConstant;
+    
+    /// <inheritdoc/>
+    public override IFeatureCollection Features => _features ??= new GeneratedFeatures(this);
+    
+    private sealed class GeneratedFeatures : TypedPartFeatureCollection, ITargetFeature
+    {
+        public GeneratedFeatures(OpenXmlPart part) : base(part) { }
+        string ITargetFeature.Name => "slide";
+        string ITargetFeature.Path => "ppt";
+    }
+
 }

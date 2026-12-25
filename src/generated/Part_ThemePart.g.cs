@@ -11,89 +11,88 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 
-namespace OfficeOpenXml.Packaging
+namespace OfficeOpenXml.Packaging;
+
+/// <summary>
+/// Defines the ThemePart
+/// </summary>
+public partial class ThemePart : OpenXmlPart,
+    IFixedContentTypePart,
+    ISupportedRelationship<ImagePart>
 {
+    internal const string ContentTypeConstant = "application/vnd.openxmlformats-officedocument.theme+xml";
+    internal const string RelationshipTypeConstant = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/theme";
+    private OfficeOpenXml.Drawing.Theme? _rootElement;
+
     /// <summary>
-    /// Defines the ThemePart
+    /// Creates an instance of the ThemePart OpenXmlType
     /// </summary>
-    public partial class ThemePart : OpenXmlPart,
-        IFixedContentTypePart,
-        ISupportedRelationship<ImagePart>
+    internal ThemePart()
     {
-        internal const string ContentTypeConstant = "application/vnd.openxmlformats-officedocument.theme+xml";
-        internal const string RelationshipTypeConstant = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/theme";
-        private OfficeOpenXml.Drawing.Theme? _rootElement;
-
-        /// <summary>
-        /// Creates an instance of the ThemePart OpenXmlType
-        /// </summary>
-        internal ThemePart()
-        {
-        }
-
-        /// <inheritdoc/>
-        public sealed override string ContentType => ContentTypeConstant;
-
-        /// <summary>
-        /// Gets the ImageParts of the ThemePart
-        /// </summary>
-        public IEnumerable<ImagePart> ImageParts => GetPartsOfType<ImagePart>();
-
-        private protected override OpenXmlPartRootElement? InternalRootElement
-        {
-            get
-            {
-                return _rootElement;
-            }
-
-            set
-            {
-                _rootElement = value as OfficeOpenXml.Drawing.Theme;
-            }
-        }
-
-        internal override OpenXmlPartRootElement? PartRootElement => Theme;
-
-        /// <inheritdoc/>
-        public sealed override string RelationshipType => RelationshipTypeConstant;
-
-        /// <summary>
-        /// Gets or sets the root element of this part.
-        /// </summary>
-        public OfficeOpenXml.Drawing.Theme? Theme
-        {
-            get
-            {
-                if (_rootElement is null)
-                {
-                    LoadDomTree<OfficeOpenXml.Drawing.Theme>();
-                }
-
-                return _rootElement!;
-            }
-
-            set
-            {
-                ArgumentNullException.ThrowIfNull(value);
-                SetDomTree(value);
-            }
-        }
-        
-        /// <inheritdoc/>
-        public override IFeatureCollection Features => _features ??= new GeneratedFeatures(this);
-        
-        private sealed class GeneratedFeatures : TypedPartFeatureCollection, ITargetFeature, IPartConstraintFeature
-        {
-            public GeneratedFeatures(OpenXmlPart part) : base(part) { }
-            string ITargetFeature.Name => "theme";
-            string ITargetFeature.Path => "theme";
-            private static readonly PartConstraints _partConstraints = new ()
-            {
-                { "http://schemas.openxmlformats.org/officeDocument/2006/relationships/image", null, false, true, FileFormatVersions.Office2007 },
-            };
-            bool IPartConstraintFeature.TryGetRule(string relationshipId, out PartConstraintRule rule) => _partConstraints.TryGetRule(relationshipId, out rule);
-            IEnumerable<PartConstraintRule> IPartConstraintFeature.Rules => _partConstraints.Rules;
-        }
-    
     }
+
+    /// <inheritdoc/>
+    public sealed override string ContentType => ContentTypeConstant;
+
+    /// <summary>
+    /// Gets the ImageParts of the ThemePart
+    /// </summary>
+    public IEnumerable<ImagePart> ImageParts => GetPartsOfType<ImagePart>();
+
+    private protected override OpenXmlPartRootElement? InternalRootElement
+    {
+        get
+        {
+            return _rootElement;
+        }
+
+        set
+        {
+            _rootElement = value as OfficeOpenXml.Drawing.Theme;
+        }
+    }
+
+    internal override OpenXmlPartRootElement? PartRootElement => Theme;
+
+    /// <inheritdoc/>
+    public sealed override string RelationshipType => RelationshipTypeConstant;
+
+    /// <summary>
+    /// Gets or sets the root element of this part.
+    /// </summary>
+    public OfficeOpenXml.Drawing.Theme? Theme
+    {
+        get
+        {
+            if (_rootElement is null)
+            {
+                LoadDomTree<OfficeOpenXml.Drawing.Theme>();
+            }
+
+            return _rootElement!;
+        }
+
+        set
+        {
+            ArgumentNullException.ThrowIfNull(value);
+            SetDomTree(value);
+        }
+    }
+    
+    /// <inheritdoc/>
+    public override IFeatureCollection Features => _features ??= new GeneratedFeatures(this);
+    
+    private sealed class GeneratedFeatures : TypedPartFeatureCollection, ITargetFeature, IPartConstraintFeature
+    {
+        public GeneratedFeatures(OpenXmlPart part) : base(part) { }
+        string ITargetFeature.Name => "theme";
+        string ITargetFeature.Path => "theme";
+        private static readonly PartConstraints _partConstraints = new ()
+        {
+            { "http://schemas.openxmlformats.org/officeDocument/2006/relationships/image", null, false, true, FileFormatVersions.Office2007 },
+        };
+        bool IPartConstraintFeature.TryGetRule(string relationshipId, out PartConstraintRule rule) => _partConstraints.TryGetRule(relationshipId, out rule);
+        IEnumerable<PartConstraintRule> IPartConstraintFeature.Rules => _partConstraints.Rules;
+    }
+
 }

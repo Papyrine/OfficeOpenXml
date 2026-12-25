@@ -11,47 +11,46 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 
-namespace OfficeOpenXml.Packaging
+namespace OfficeOpenXml.Packaging;
+
+/// <summary>
+/// Defines the EmbeddedControlPersistencePart
+/// </summary>
+public partial class EmbeddedControlPersistencePart : OpenXmlPart,
+    ISupportedRelationship<EmbeddedControlPersistenceBinaryDataPart>
 {
+    internal const string RelationshipTypeConstant = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/control";
+
     /// <summary>
-    /// Defines the EmbeddedControlPersistencePart
+    /// Creates an instance of the EmbeddedControlPersistencePart OpenXmlType
     /// </summary>
-    public partial class EmbeddedControlPersistencePart : OpenXmlPart,
-        ISupportedRelationship<EmbeddedControlPersistenceBinaryDataPart>
+    internal EmbeddedControlPersistencePart()
     {
-        internal const string RelationshipTypeConstant = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/control";
-
-        /// <summary>
-        /// Creates an instance of the EmbeddedControlPersistencePart OpenXmlType
-        /// </summary>
-        internal EmbeddedControlPersistencePart()
-        {
-        }
-
-        /// <summary>
-        /// Gets the EmbeddedControlPersistenceBinaryDataParts of the EmbeddedControlPersistencePart
-        /// </summary>
-        public IEnumerable<EmbeddedControlPersistenceBinaryDataPart> EmbeddedControlPersistenceBinaryDataParts => GetPartsOfType<EmbeddedControlPersistenceBinaryDataPart>();
-
-        /// <inheritdoc/>
-        public sealed override string RelationshipType => RelationshipTypeConstant;
-        
-        /// <inheritdoc/>
-        public override IFeatureCollection Features => _features ??= new GeneratedFeatures(this);
-        
-        private sealed class GeneratedFeatures : TypedPartFeatureCollection, ITargetFeature, IPartConstraintFeature
-        {
-            public GeneratedFeatures(OpenXmlPart part) : base(part) { }
-            string ITargetFeature.Extension => ".bin";
-            string ITargetFeature.Name => "control";
-            string ITargetFeature.Path => "embeddings";
-            private static readonly PartConstraints _partConstraints = new ()
-            {
-                { "http://schemas.microsoft.com/office/2006/relationships/activeXControlBinary", null, false, true, FileFormatVersions.Office2007 },
-            };
-            bool IPartConstraintFeature.TryGetRule(string relationshipId, out PartConstraintRule rule) => _partConstraints.TryGetRule(relationshipId, out rule);
-            IEnumerable<PartConstraintRule> IPartConstraintFeature.Rules => _partConstraints.Rules;
-        }
-    
     }
+
+    /// <summary>
+    /// Gets the EmbeddedControlPersistenceBinaryDataParts of the EmbeddedControlPersistencePart
+    /// </summary>
+    public IEnumerable<EmbeddedControlPersistenceBinaryDataPart> EmbeddedControlPersistenceBinaryDataParts => GetPartsOfType<EmbeddedControlPersistenceBinaryDataPart>();
+
+    /// <inheritdoc/>
+    public sealed override string RelationshipType => RelationshipTypeConstant;
+    
+    /// <inheritdoc/>
+    public override IFeatureCollection Features => _features ??= new GeneratedFeatures(this);
+    
+    private sealed class GeneratedFeatures : TypedPartFeatureCollection, ITargetFeature, IPartConstraintFeature
+    {
+        public GeneratedFeatures(OpenXmlPart part) : base(part) { }
+        string ITargetFeature.Extension => ".bin";
+        string ITargetFeature.Name => "control";
+        string ITargetFeature.Path => "embeddings";
+        private static readonly PartConstraints _partConstraints = new ()
+        {
+            { "http://schemas.microsoft.com/office/2006/relationships/activeXControlBinary", null, false, true, FileFormatVersions.Office2007 },
+        };
+        bool IPartConstraintFeature.TryGetRule(string relationshipId, out PartConstraintRule rule) => _partConstraints.TryGetRule(relationshipId, out rule);
+        IEnumerable<PartConstraintRule> IPartConstraintFeature.Rules => _partConstraints.Rules;
+    }
+
 }

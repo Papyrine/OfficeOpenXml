@@ -6,116 +6,91 @@
 
 using System.Xml.Linq;
 
-namespace OfficeOpenXml.Linq
+namespace OfficeOpenXml.Linq;
+
+/// <summary>
+/// Declares XNamespace and XName fields for the xmlns:xne="http://schemas.microsoft.com/office/excel/2006/main" namespace.
+/// </summary>
+public static partial class XNE
 {
     /// <summary>
-    /// Declares XNamespace and XName fields for the xmlns:xne="http://schemas.microsoft.com/office/excel/2006/main" namespace.
+    /// Defines the XML namespace associated with the xne prefix.
     /// </summary>
-    public static partial class XNE
-    {
-        /// <summary>
-        /// Defines the XML namespace associated with the xne prefix.
-        /// </summary>
-        public static readonly XNamespace xne = "http://schemas.microsoft.com/office/excel/2006/main";
+    public static readonly XNamespace xne = "http://schemas.microsoft.com/office/excel/2006/main";
 
-        /// <summary>
-        /// Represents the xne:col XML element.
-        /// </summary>
-        /// <remarks>
-        /// <para>As an XML element, it:</para>
-        /// <list type="bullet">
-        /// <item><description>has the following parent XML elements: <see cref="colSortMap" />.</description></item>
-        /// <item><description>corresponds to the following strongly-typed classes: ColumnSortMapItem.</description></item>
-        /// </list>
-        /// </remarks>
-        public static readonly XName col = xne + "col";
+    /// <remarks>
+    /// <para>As an XML element:</para>
+    /// <list type="bullet">
+    /// <item>parent XML elements: <see cref="colSortMap" />.</item>
+    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office.Excel.ColumnSortMapItem" />.</item>
+    /// </list>
+    /// </remarks>
+    public static readonly XName col = xne + "col";
 
-        /// <summary>
-        /// Represents the xne:colSortMap XML element.
-        /// </summary>
-        /// <remarks>
-        /// <para>As an XML element, it:</para>
-        /// <list type="bullet">
-        /// <item><description>has the following parent XML elements: <see cref="worksheetSortMap" />.</description></item>
-        /// <item><description>has the following child XML elements: <see cref="col" />.</description></item>
-        /// <item><description>has the following XML attributes: <see cref="NoNamespace.count" />, <see cref="NoNamespace.@ref" />.</description></item>
-        /// <item><description>corresponds to the following strongly-typed classes: ColumnSortMap.</description></item>
-        /// </list>
-        /// </remarks>
-        public static readonly XName colSortMap = xne + "colSortMap";
+    /// <remarks>
+    /// <para>As an XML element:</para>
+    /// <list type="bullet">
+    /// <item>parent XML elements: <see cref="worksheetSortMap" />.</item>
+    /// <item>child XML elements: <see cref="col" />.</item>
+    /// <item>XML attributes: <see cref="NoNamespace.count" />, <see cref="NoNamespace.@ref" />.</item>
+    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office.Excel.ColumnSortMap" />.</item>
+    /// </list>
+    /// </remarks>
+    public static readonly XName colSortMap = xne + "colSortMap";
 
-        /// <summary>
-        /// Represents the xne:f XML element.
-        /// </summary>
-        /// <remarks>
-        /// <para>As an XML element, it:</para>
-        /// <list type="bullet">
-        /// <item><description>has the following parent XML elements: <see cref="X14.cfRule" />, <see cref="X14.cfvo" />, <see cref="X14.formula1" />, <see cref="X14.formula2" />, <see cref="X14.sparkline" />, <see cref="X14.sparklineGroup" />, <see cref="X14.userEdit" />, <see cref="X15.webExtension" />.</description></item>
-        /// <item><description>corresponds to the following strongly-typed classes: Formula.</description></item>
-        /// </list>
-        /// </remarks>
-        public static readonly XName f = xne + "f";
+    /// <remarks>
+    /// <para>As an XML element:</para>
+    /// <list type="bullet">
+    /// <item>parent XML elements: <see cref="X14.cfRule" />, <see cref="X14.cfvo" />, <see cref="X14.formula1" />, <see cref="X14.formula2" />, <see cref="X14.sparkline" />, <see cref="X14.sparklineGroup" />, <see cref="X14.userEdit" />, <see cref="X15.webExtension" />.</item>
+    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office.Excel.Formula" />.</item>
+    /// </list>
+    /// </remarks>
+    public static readonly XName f = xne + "f";
 
-        /// <summary>
-        /// Represents the xne:macrosheet XML element.
-        /// </summary>
-        /// <remarks>
-        /// <para>As an XML element, it:</para>
-        /// <list type="bullet">
-        /// <item><description>has the following child XML elements: <see cref="X.autoFilter" />, <see cref="X.colBreaks" />, <see cref="X.cols" />, <see cref="X.conditionalFormatting" />, <see cref="X.customProperties" />, <see cref="X.customSheetViews" />, <see cref="X.dataConsolidate" />, <see cref="X.dimension" />, <see cref="X.drawing" />, <see cref="X.drawingHF" />, <see cref="X.extLst" />, <see cref="X.headerFooter" />, <see cref="X.legacyDrawing" />, <see cref="X.legacyDrawingHF" />, <see cref="X.oleObjects" />, <see cref="X.pageMargins" />, <see cref="X.pageSetup" />, <see cref="X.phoneticPr" />, <see cref="X.picture" />, <see cref="X.printOptions" />, <see cref="X.rowBreaks" />, <see cref="X.sheetData" />, <see cref="X.sheetFormatPr" />, <see cref="X.sheetPr" />, <see cref="X.sheetProtection" />, <see cref="X.sheetViews" />, <see cref="X.sortState" />.</description></item>
-        /// <item><description>corresponds to the following strongly-typed classes: Macrosheet.</description></item>
-        /// </list>
-        /// </remarks>
-        public static readonly XName macrosheet = xne + "macrosheet";
+    /// <remarks>
+    /// <para>As an XML element:</para>
+    /// <list type="bullet">
+    /// <item>child XML elements: <see cref="X.autoFilter" />, <see cref="X.colBreaks" />, <see cref="X.cols" />, <see cref="X.conditionalFormatting" />, <see cref="X.customProperties" />, <see cref="X.customSheetViews" />, <see cref="X.dataConsolidate" />, <see cref="X.dimension" />, <see cref="X.drawing" />, <see cref="X.drawingHF" />, <see cref="X.extLst" />, <see cref="X.headerFooter" />, <see cref="X.legacyDrawing" />, <see cref="X.legacyDrawingHF" />, <see cref="X.oleObjects" />, <see cref="X.pageMargins" />, <see cref="X.pageSetup" />, <see cref="X.phoneticPr" />, <see cref="X.picture" />, <see cref="X.printOptions" />, <see cref="X.rowBreaks" />, <see cref="X.sheetData" />, <see cref="X.sheetFormatPr" />, <see cref="X.sheetPr" />, <see cref="X.sheetProtection" />, <see cref="X.sheetViews" />, <see cref="X.sortState" />.</item>
+    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office.Excel.Macrosheet" />.</item>
+    /// </list>
+    /// </remarks>
+    public static readonly XName macrosheet = xne + "macrosheet";
 
-        /// <summary>
-        /// Represents the xne:row XML element.
-        /// </summary>
-        /// <remarks>
-        /// <para>As an XML element, it:</para>
-        /// <list type="bullet">
-        /// <item><description>has the following parent XML elements: <see cref="rowSortMap" />.</description></item>
-        /// <item><description>corresponds to the following strongly-typed classes: RowSortMapItem.</description></item>
-        /// </list>
-        /// </remarks>
-        public static readonly XName row = xne + "row";
+    /// <remarks>
+    /// <para>As an XML element:</para>
+    /// <list type="bullet">
+    /// <item>parent XML elements: <see cref="rowSortMap" />.</item>
+    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office.Excel.RowSortMapItem" />.</item>
+    /// </list>
+    /// </remarks>
+    public static readonly XName row = xne + "row";
 
-        /// <summary>
-        /// Represents the xne:rowSortMap XML element.
-        /// </summary>
-        /// <remarks>
-        /// <para>As an XML element, it:</para>
-        /// <list type="bullet">
-        /// <item><description>has the following parent XML elements: <see cref="worksheetSortMap" />.</description></item>
-        /// <item><description>has the following child XML elements: <see cref="row" />.</description></item>
-        /// <item><description>has the following XML attributes: <see cref="NoNamespace.count" />, <see cref="NoNamespace.@ref" />.</description></item>
-        /// <item><description>corresponds to the following strongly-typed classes: RowSortMap.</description></item>
-        /// </list>
-        /// </remarks>
-        public static readonly XName rowSortMap = xne + "rowSortMap";
+    /// <remarks>
+    /// <para>As an XML element:</para>
+    /// <list type="bullet">
+    /// <item>parent XML elements: <see cref="worksheetSortMap" />.</item>
+    /// <item>child XML elements: <see cref="row" />.</item>
+    /// <item>XML attributes: <see cref="NoNamespace.count" />, <see cref="NoNamespace.@ref" />.</item>
+    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office.Excel.RowSortMap" />.</item>
+    /// </list>
+    /// </remarks>
+    public static readonly XName rowSortMap = xne + "rowSortMap";
 
-        /// <summary>
-        /// Represents the xne:sqref XML element.
-        /// </summary>
-        /// <remarks>
-        /// <para>As an XML element, it:</para>
-        /// <list type="bullet">
-        /// <item><description>has the following parent XML elements: <see cref="X14.conditionalFormatting" />, <see cref="X14.dataValidation" />, <see cref="X14.ignoredError" />, <see cref="X14.protectedRange" />, <see cref="X14.sparkline" />.</description></item>
-        /// <item><description>corresponds to the following strongly-typed classes: ReferenceSequence.</description></item>
-        /// </list>
-        /// </remarks>
-        public static readonly XName sqref = xne + "sqref";
+    /// <remarks>
+    /// <para>As an XML element:</para>
+    /// <list type="bullet">
+    /// <item>parent XML elements: <see cref="X14.conditionalFormatting" />, <see cref="X14.dataValidation" />, <see cref="X14.ignoredError" />, <see cref="X14.protectedRange" />, <see cref="X14.sparkline" />.</item>
+    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office.Excel.ReferenceSequence" />.</item>
+    /// </list>
+    /// </remarks>
+    public static readonly XName sqref = xne + "sqref";
 
-        /// <summary>
-        /// Represents the xne:worksheetSortMap XML element.
-        /// </summary>
-        /// <remarks>
-        /// <para>As an XML element, it:</para>
-        /// <list type="bullet">
-        /// <item><description>has the following child XML elements: <see cref="colSortMap" />, <see cref="rowSortMap" />.</description></item>
-        /// <item><description>corresponds to the following strongly-typed classes: WorksheetSortMap.</description></item>
-        /// </list>
-        /// </remarks>
-        public static readonly XName worksheetSortMap = xne + "worksheetSortMap";
-    }
+    /// <remarks>
+    /// <para>As an XML element:</para>
+    /// <list type="bullet">
+    /// <item>child XML elements: <see cref="colSortMap" />, <see cref="rowSortMap" />.</item>
+    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office.Excel.WorksheetSortMap" />.</item>
+    /// </list>
+    /// </remarks>
+    public static readonly XName worksheetSortMap = xne + "worksheetSortMap";
 }

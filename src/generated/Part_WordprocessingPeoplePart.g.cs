@@ -11,81 +11,80 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 
-namespace OfficeOpenXml.Packaging
+namespace OfficeOpenXml.Packaging;
+
+/// <summary>
+/// Defines the WordprocessingPeoplePart
+/// </summary>
+public partial class WordprocessingPeoplePart : OpenXmlPart,
+    IFixedContentTypePart
 {
+    internal const string ContentTypeConstant = "application/vnd.openxmlformats-officedocument.wordprocessingml.people+xml";
+    internal const string RelationshipTypeConstant = "http://schemas.microsoft.com/office/2011/relationships/people";
+    private OfficeOpenXml.Office2013.Word.People? _rootElement;
+
     /// <summary>
-    /// Defines the WordprocessingPeoplePart
+    /// Creates an instance of the WordprocessingPeoplePart OpenXmlType
     /// </summary>
-    public partial class WordprocessingPeoplePart : OpenXmlPart,
-        IFixedContentTypePart
+    internal WordprocessingPeoplePart()
     {
-        internal const string ContentTypeConstant = "application/vnd.openxmlformats-officedocument.wordprocessingml.people+xml";
-        internal const string RelationshipTypeConstant = "http://schemas.microsoft.com/office/2011/relationships/people";
-        private OfficeOpenXml.Office2013.Word.People? _rootElement;
-
-        /// <summary>
-        /// Creates an instance of the WordprocessingPeoplePart OpenXmlType
-        /// </summary>
-        internal WordprocessingPeoplePart()
-        {
-        }
-
-        /// <inheritdoc/>
-        public sealed override string ContentType => ContentTypeConstant;
-
-        private protected override OpenXmlPartRootElement? InternalRootElement
-        {
-            get
-            {
-                return _rootElement;
-            }
-
-            set
-            {
-                _rootElement = value as OfficeOpenXml.Office2013.Word.People;
-            }
-        }
-
-        internal override OpenXmlPartRootElement? PartRootElement => People;
-
-        /// <summary>
-        /// Gets or sets the root element of this part.
-        /// </summary>
-        public OfficeOpenXml.Office2013.Word.People? People
-        {
-            get
-            {
-                if (_rootElement is null)
-                {
-                    LoadDomTree<OfficeOpenXml.Office2013.Word.People>();
-                }
-
-                return _rootElement!;
-            }
-
-            set
-            {
-                ArgumentNullException.ThrowIfNull(value);
-                SetDomTree(value);
-            }
-        }
-
-        /// <inheritdoc/>
-        public sealed override string RelationshipType => RelationshipTypeConstant;
-
-        internal override bool IsInVersion(FileFormatVersions version)
-        {
-            return version.AtLeast(FileFormatVersions.Office2013);
-        }
-        
-        /// <inheritdoc/>
-        public override IFeatureCollection Features => _features ??= new GeneratedFeatures(this);
-        
-        private sealed class GeneratedFeatures : TypedPartFeatureCollection, ITargetFeature
-        {
-            public GeneratedFeatures(OpenXmlPart part) : base(part) { }
-            string ITargetFeature.Name => "people";
-        }
-    
     }
+
+    /// <inheritdoc/>
+    public sealed override string ContentType => ContentTypeConstant;
+
+    private protected override OpenXmlPartRootElement? InternalRootElement
+    {
+        get
+        {
+            return _rootElement;
+        }
+
+        set
+        {
+            _rootElement = value as OfficeOpenXml.Office2013.Word.People;
+        }
+    }
+
+    internal override OpenXmlPartRootElement? PartRootElement => People;
+
+    /// <summary>
+    /// Gets or sets the root element of this part.
+    /// </summary>
+    public OfficeOpenXml.Office2013.Word.People? People
+    {
+        get
+        {
+            if (_rootElement is null)
+            {
+                LoadDomTree<OfficeOpenXml.Office2013.Word.People>();
+            }
+
+            return _rootElement!;
+        }
+
+        set
+        {
+            ArgumentNullException.ThrowIfNull(value);
+            SetDomTree(value);
+        }
+    }
+
+    /// <inheritdoc/>
+    public sealed override string RelationshipType => RelationshipTypeConstant;
+
+    internal override bool IsInVersion(FileFormatVersions version)
+    {
+        return version.AtLeast(FileFormatVersions.Office2013);
+    }
+    
+    /// <inheritdoc/>
+    public override IFeatureCollection Features => _features ??= new GeneratedFeatures(this);
+    
+    private sealed class GeneratedFeatures : TypedPartFeatureCollection, ITargetFeature
+    {
+        public GeneratedFeatures(OpenXmlPart part) : base(part) { }
+        string ITargetFeature.Name => "people";
+    }
+
 }

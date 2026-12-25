@@ -11,82 +11,81 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 
-namespace OfficeOpenXml.Packaging
+namespace OfficeOpenXml.Packaging;
+
+/// <summary>
+/// Defines the SlicerCachePart
+/// </summary>
+public partial class SlicerCachePart : OpenXmlPart,
+    IFixedContentTypePart
 {
+    internal const string ContentTypeConstant = "application/vnd.ms-excel.slicerCache+xml";
+    internal const string RelationshipTypeConstant = "http://schemas.microsoft.com/office/2007/relationships/slicerCache";
+    private OfficeOpenXml.Office2010.Excel.SlicerCacheDefinition? _rootElement;
+
     /// <summary>
-    /// Defines the SlicerCachePart
+    /// Creates an instance of the SlicerCachePart OpenXmlType
     /// </summary>
-    public partial class SlicerCachePart : OpenXmlPart,
-        IFixedContentTypePart
+    internal SlicerCachePart()
     {
-        internal const string ContentTypeConstant = "application/vnd.ms-excel.slicerCache+xml";
-        internal const string RelationshipTypeConstant = "http://schemas.microsoft.com/office/2007/relationships/slicerCache";
-        private OfficeOpenXml.Office2010.Excel.SlicerCacheDefinition? _rootElement;
-
-        /// <summary>
-        /// Creates an instance of the SlicerCachePart OpenXmlType
-        /// </summary>
-        internal SlicerCachePart()
-        {
-        }
-
-        /// <inheritdoc/>
-        public sealed override string ContentType => ContentTypeConstant;
-
-        private protected override OpenXmlPartRootElement? InternalRootElement
-        {
-            get
-            {
-                return _rootElement;
-            }
-
-            set
-            {
-                _rootElement = value as OfficeOpenXml.Office2010.Excel.SlicerCacheDefinition;
-            }
-        }
-
-        internal override OpenXmlPartRootElement? PartRootElement => SlicerCacheDefinition;
-
-        /// <inheritdoc/>
-        public sealed override string RelationshipType => RelationshipTypeConstant;
-
-        /// <summary>
-        /// Gets or sets the root element of this part.
-        /// </summary>
-        public OfficeOpenXml.Office2010.Excel.SlicerCacheDefinition? SlicerCacheDefinition
-        {
-            get
-            {
-                if (_rootElement is null)
-                {
-                    LoadDomTree<OfficeOpenXml.Office2010.Excel.SlicerCacheDefinition>();
-                }
-
-                return _rootElement!;
-            }
-
-            set
-            {
-                ArgumentNullException.ThrowIfNull(value);
-                SetDomTree(value);
-            }
-        }
-
-        internal override bool IsInVersion(FileFormatVersions version)
-        {
-            return version.AtLeast(FileFormatVersions.Office2010);
-        }
-        
-        /// <inheritdoc/>
-        public override IFeatureCollection Features => _features ??= new GeneratedFeatures(this);
-        
-        private sealed class GeneratedFeatures : TypedPartFeatureCollection, ITargetFeature
-        {
-            public GeneratedFeatures(OpenXmlPart part) : base(part) { }
-            string ITargetFeature.Name => "slicerCache";
-            string ITargetFeature.Path => "slicerCaches";
-        }
-    
     }
+
+    /// <inheritdoc/>
+    public sealed override string ContentType => ContentTypeConstant;
+
+    private protected override OpenXmlPartRootElement? InternalRootElement
+    {
+        get
+        {
+            return _rootElement;
+        }
+
+        set
+        {
+            _rootElement = value as OfficeOpenXml.Office2010.Excel.SlicerCacheDefinition;
+        }
+    }
+
+    internal override OpenXmlPartRootElement? PartRootElement => SlicerCacheDefinition;
+
+    /// <inheritdoc/>
+    public sealed override string RelationshipType => RelationshipTypeConstant;
+
+    /// <summary>
+    /// Gets or sets the root element of this part.
+    /// </summary>
+    public OfficeOpenXml.Office2010.Excel.SlicerCacheDefinition? SlicerCacheDefinition
+    {
+        get
+        {
+            if (_rootElement is null)
+            {
+                LoadDomTree<OfficeOpenXml.Office2010.Excel.SlicerCacheDefinition>();
+            }
+
+            return _rootElement!;
+        }
+
+        set
+        {
+            ArgumentNullException.ThrowIfNull(value);
+            SetDomTree(value);
+        }
+    }
+
+    internal override bool IsInVersion(FileFormatVersions version)
+    {
+        return version.AtLeast(FileFormatVersions.Office2010);
+    }
+    
+    /// <inheritdoc/>
+    public override IFeatureCollection Features => _features ??= new GeneratedFeatures(this);
+    
+    private sealed class GeneratedFeatures : TypedPartFeatureCollection, ITargetFeature
+    {
+        public GeneratedFeatures(OpenXmlPart part) : base(part) { }
+        string ITargetFeature.Name => "slicerCache";
+        string ITargetFeature.Path => "slicerCaches";
+    }
+
 }

@@ -11,39 +11,38 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 
-namespace OfficeOpenXml.Packaging
+namespace OfficeOpenXml.Packaging;
+
+/// <summary>
+/// Defines the LegacyDiagramTextInfoPart
+/// </summary>
+public partial class LegacyDiagramTextInfoPart : OpenXmlPart,
+    IFixedContentTypePart
 {
+    internal const string ContentTypeConstant = "application/vnd.ms-office.legacyDocTextInfo";
+    internal const string RelationshipTypeConstant = "http://schemas.microsoft.com/office/2006/relationships/legacyDocTextInfo";
+
     /// <summary>
-    /// Defines the LegacyDiagramTextInfoPart
+    /// Creates an instance of the LegacyDiagramTextInfoPart OpenXmlType
     /// </summary>
-    public partial class LegacyDiagramTextInfoPart : OpenXmlPart,
-        IFixedContentTypePart
+    internal LegacyDiagramTextInfoPart()
     {
-        internal const string ContentTypeConstant = "application/vnd.ms-office.legacyDocTextInfo";
-        internal const string RelationshipTypeConstant = "http://schemas.microsoft.com/office/2006/relationships/legacyDocTextInfo";
-
-        /// <summary>
-        /// Creates an instance of the LegacyDiagramTextInfoPart OpenXmlType
-        /// </summary>
-        internal LegacyDiagramTextInfoPart()
-        {
-        }
-
-        /// <inheritdoc/>
-        public sealed override string ContentType => ContentTypeConstant;
-
-        /// <inheritdoc/>
-        public sealed override string RelationshipType => RelationshipTypeConstant;
-        
-        /// <inheritdoc/>
-        public override IFeatureCollection Features => _features ??= new GeneratedFeatures(this);
-        
-        private sealed class GeneratedFeatures : TypedPartFeatureCollection, ITargetFeature
-        {
-            public GeneratedFeatures(OpenXmlPart part) : base(part) { }
-            string ITargetFeature.Extension => ".bin";
-            string ITargetFeature.Name => "legacyDocTextInfo";
-        }
-    
     }
+
+    /// <inheritdoc/>
+    public sealed override string ContentType => ContentTypeConstant;
+
+    /// <inheritdoc/>
+    public sealed override string RelationshipType => RelationshipTypeConstant;
+    
+    /// <inheritdoc/>
+    public override IFeatureCollection Features => _features ??= new GeneratedFeatures(this);
+    
+    private sealed class GeneratedFeatures : TypedPartFeatureCollection, ITargetFeature
+    {
+        public GeneratedFeatures(OpenXmlPart part) : base(part) { }
+        string ITargetFeature.Extension => ".bin";
+        string ITargetFeature.Name => "legacyDocTextInfo";
+    }
+
 }

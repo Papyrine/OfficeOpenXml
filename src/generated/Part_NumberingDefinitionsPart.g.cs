@@ -11,88 +11,87 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 
-namespace OfficeOpenXml.Packaging
+namespace OfficeOpenXml.Packaging;
+
+/// <summary>
+/// Defines the NumberingDefinitionsPart
+/// </summary>
+public partial class NumberingDefinitionsPart : OpenXmlPart,
+    IFixedContentTypePart,
+    ISupportedRelationship<ImagePart>
 {
+    internal const string ContentTypeConstant = "application/vnd.openxmlformats-officedocument.wordprocessingml.numbering+xml";
+    internal const string RelationshipTypeConstant = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/numbering";
+    private OfficeOpenXml.Wordprocessing.Numbering? _rootElement;
+
     /// <summary>
-    /// Defines the NumberingDefinitionsPart
+    /// Creates an instance of the NumberingDefinitionsPart OpenXmlType
     /// </summary>
-    public partial class NumberingDefinitionsPart : OpenXmlPart,
-        IFixedContentTypePart,
-        ISupportedRelationship<ImagePart>
+    internal NumberingDefinitionsPart()
     {
-        internal const string ContentTypeConstant = "application/vnd.openxmlformats-officedocument.wordprocessingml.numbering+xml";
-        internal const string RelationshipTypeConstant = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/numbering";
-        private OfficeOpenXml.Wordprocessing.Numbering? _rootElement;
-
-        /// <summary>
-        /// Creates an instance of the NumberingDefinitionsPart OpenXmlType
-        /// </summary>
-        internal NumberingDefinitionsPart()
-        {
-        }
-
-        /// <inheritdoc/>
-        public sealed override string ContentType => ContentTypeConstant;
-
-        /// <summary>
-        /// Gets the ImageParts of the NumberingDefinitionsPart
-        /// </summary>
-        public IEnumerable<ImagePart> ImageParts => GetPartsOfType<ImagePart>();
-
-        private protected override OpenXmlPartRootElement? InternalRootElement
-        {
-            get
-            {
-                return _rootElement;
-            }
-
-            set
-            {
-                _rootElement = value as OfficeOpenXml.Wordprocessing.Numbering;
-            }
-        }
-
-        /// <summary>
-        /// Gets or sets the root element of this part.
-        /// </summary>
-        public OfficeOpenXml.Wordprocessing.Numbering? Numbering
-        {
-            get
-            {
-                if (_rootElement is null)
-                {
-                    LoadDomTree<OfficeOpenXml.Wordprocessing.Numbering>();
-                }
-
-                return _rootElement!;
-            }
-
-            set
-            {
-                ArgumentNullException.ThrowIfNull(value);
-                SetDomTree(value);
-            }
-        }
-
-        internal override OpenXmlPartRootElement? PartRootElement => Numbering;
-
-        /// <inheritdoc/>
-        public sealed override string RelationshipType => RelationshipTypeConstant;
-        
-        /// <inheritdoc/>
-        public override IFeatureCollection Features => _features ??= new GeneratedFeatures(this);
-        
-        private sealed class GeneratedFeatures : TypedPartFeatureCollection, ITargetFeature, IPartConstraintFeature
-        {
-            public GeneratedFeatures(OpenXmlPart part) : base(part) { }
-            string ITargetFeature.Name => "numbering";
-            private static readonly PartConstraints _partConstraints = new ()
-            {
-                { "http://schemas.openxmlformats.org/officeDocument/2006/relationships/image", null, false, true, FileFormatVersions.Office2007 },
-            };
-            bool IPartConstraintFeature.TryGetRule(string relationshipId, out PartConstraintRule rule) => _partConstraints.TryGetRule(relationshipId, out rule);
-            IEnumerable<PartConstraintRule> IPartConstraintFeature.Rules => _partConstraints.Rules;
-        }
-    
     }
+
+    /// <inheritdoc/>
+    public sealed override string ContentType => ContentTypeConstant;
+
+    /// <summary>
+    /// Gets the ImageParts of the NumberingDefinitionsPart
+    /// </summary>
+    public IEnumerable<ImagePart> ImageParts => GetPartsOfType<ImagePart>();
+
+    private protected override OpenXmlPartRootElement? InternalRootElement
+    {
+        get
+        {
+            return _rootElement;
+        }
+
+        set
+        {
+            _rootElement = value as OfficeOpenXml.Wordprocessing.Numbering;
+        }
+    }
+
+    /// <summary>
+    /// Gets or sets the root element of this part.
+    /// </summary>
+    public OfficeOpenXml.Wordprocessing.Numbering? Numbering
+    {
+        get
+        {
+            if (_rootElement is null)
+            {
+                LoadDomTree<OfficeOpenXml.Wordprocessing.Numbering>();
+            }
+
+            return _rootElement!;
+        }
+
+        set
+        {
+            ArgumentNullException.ThrowIfNull(value);
+            SetDomTree(value);
+        }
+    }
+
+    internal override OpenXmlPartRootElement? PartRootElement => Numbering;
+
+    /// <inheritdoc/>
+    public sealed override string RelationshipType => RelationshipTypeConstant;
+    
+    /// <inheritdoc/>
+    public override IFeatureCollection Features => _features ??= new GeneratedFeatures(this);
+    
+    private sealed class GeneratedFeatures : TypedPartFeatureCollection, ITargetFeature, IPartConstraintFeature
+    {
+        public GeneratedFeatures(OpenXmlPart part) : base(part) { }
+        string ITargetFeature.Name => "numbering";
+        private static readonly PartConstraints _partConstraints = new ()
+        {
+            { "http://schemas.openxmlformats.org/officeDocument/2006/relationships/image", null, false, true, FileFormatVersions.Office2007 },
+        };
+        bool IPartConstraintFeature.TryGetRule(string relationshipId, out PartConstraintRule rule) => _partConstraints.TryGetRule(relationshipId, out rule);
+        IEnumerable<PartConstraintRule> IPartConstraintFeature.Rules => _partConstraints.Rules;
+    }
+
 }

@@ -11,76 +11,75 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 
-namespace OfficeOpenXml.Packaging
+namespace OfficeOpenXml.Packaging;
+
+/// <summary>
+/// Defines the WorksheetSortMapPart
+/// </summary>
+public partial class WorksheetSortMapPart : OpenXmlPart,
+    IFixedContentTypePart
 {
+    internal const string ContentTypeConstant = "application/vnd.ms-excel.wsSortMap+xml";
+    internal const string RelationshipTypeConstant = "http://schemas.microsoft.com/office/2006/relationships/wsSortMap";
+    private OfficeOpenXml.Office.Excel.WorksheetSortMap? _rootElement;
+
     /// <summary>
-    /// Defines the WorksheetSortMapPart
+    /// Creates an instance of the WorksheetSortMapPart OpenXmlType
     /// </summary>
-    public partial class WorksheetSortMapPart : OpenXmlPart,
-        IFixedContentTypePart
+    internal WorksheetSortMapPart()
     {
-        internal const string ContentTypeConstant = "application/vnd.ms-excel.wsSortMap+xml";
-        internal const string RelationshipTypeConstant = "http://schemas.microsoft.com/office/2006/relationships/wsSortMap";
-        private OfficeOpenXml.Office.Excel.WorksheetSortMap? _rootElement;
-
-        /// <summary>
-        /// Creates an instance of the WorksheetSortMapPart OpenXmlType
-        /// </summary>
-        internal WorksheetSortMapPart()
-        {
-        }
-
-        /// <inheritdoc/>
-        public sealed override string ContentType => ContentTypeConstant;
-
-        private protected override OpenXmlPartRootElement? InternalRootElement
-        {
-            get
-            {
-                return _rootElement;
-            }
-
-            set
-            {
-                _rootElement = value as OfficeOpenXml.Office.Excel.WorksheetSortMap;
-            }
-        }
-
-        internal override OpenXmlPartRootElement? PartRootElement => WorksheetSortMap;
-
-        /// <inheritdoc/>
-        public sealed override string RelationshipType => RelationshipTypeConstant;
-
-        /// <summary>
-        /// Gets or sets the root element of this part.
-        /// </summary>
-        public OfficeOpenXml.Office.Excel.WorksheetSortMap? WorksheetSortMap
-        {
-            get
-            {
-                if (_rootElement is null)
-                {
-                    LoadDomTree<OfficeOpenXml.Office.Excel.WorksheetSortMap>();
-                }
-
-                return _rootElement!;
-            }
-
-            set
-            {
-                ArgumentNullException.ThrowIfNull(value);
-                SetDomTree(value);
-            }
-        }
-        
-        /// <inheritdoc/>
-        public override IFeatureCollection Features => _features ??= new GeneratedFeatures(this);
-        
-        private sealed class GeneratedFeatures : TypedPartFeatureCollection, ITargetFeature
-        {
-            public GeneratedFeatures(OpenXmlPart part) : base(part) { }
-            string ITargetFeature.Name => "wsSortMap";
-        }
-    
     }
+
+    /// <inheritdoc/>
+    public sealed override string ContentType => ContentTypeConstant;
+
+    private protected override OpenXmlPartRootElement? InternalRootElement
+    {
+        get
+        {
+            return _rootElement;
+        }
+
+        set
+        {
+            _rootElement = value as OfficeOpenXml.Office.Excel.WorksheetSortMap;
+        }
+    }
+
+    internal override OpenXmlPartRootElement? PartRootElement => WorksheetSortMap;
+
+    /// <inheritdoc/>
+    public sealed override string RelationshipType => RelationshipTypeConstant;
+
+    /// <summary>
+    /// Gets or sets the root element of this part.
+    /// </summary>
+    public OfficeOpenXml.Office.Excel.WorksheetSortMap? WorksheetSortMap
+    {
+        get
+        {
+            if (_rootElement is null)
+            {
+                LoadDomTree<OfficeOpenXml.Office.Excel.WorksheetSortMap>();
+            }
+
+            return _rootElement!;
+        }
+
+        set
+        {
+            ArgumentNullException.ThrowIfNull(value);
+            SetDomTree(value);
+        }
+    }
+    
+    /// <inheritdoc/>
+    public override IFeatureCollection Features => _features ??= new GeneratedFeatures(this);
+    
+    private sealed class GeneratedFeatures : TypedPartFeatureCollection, ITargetFeature
+    {
+        public GeneratedFeatures(OpenXmlPart part) : base(part) { }
+        string ITargetFeature.Name => "wsSortMap";
+    }
+
 }

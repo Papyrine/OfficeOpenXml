@@ -11,81 +11,80 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 
-namespace OfficeOpenXml.Packaging
+namespace OfficeOpenXml.Packaging;
+
+/// <summary>
+/// Defines the ChartStylePart
+/// </summary>
+public partial class ChartStylePart : OpenXmlPart,
+    IFixedContentTypePart
 {
+    internal const string ContentTypeConstant = "application/vnd.ms-office.chartstyle+xml";
+    internal const string RelationshipTypeConstant = "http://schemas.microsoft.com/office/2011/relationships/chartStyle";
+    private OfficeOpenXml.Office2013.Drawing.ChartStyle.ChartStyle? _rootElement;
+
     /// <summary>
-    /// Defines the ChartStylePart
+    /// Creates an instance of the ChartStylePart OpenXmlType
     /// </summary>
-    public partial class ChartStylePart : OpenXmlPart,
-        IFixedContentTypePart
+    internal ChartStylePart()
     {
-        internal const string ContentTypeConstant = "application/vnd.ms-office.chartstyle+xml";
-        internal const string RelationshipTypeConstant = "http://schemas.microsoft.com/office/2011/relationships/chartStyle";
-        private OfficeOpenXml.Office2013.Drawing.ChartStyle.ChartStyle? _rootElement;
-
-        /// <summary>
-        /// Creates an instance of the ChartStylePart OpenXmlType
-        /// </summary>
-        internal ChartStylePart()
-        {
-        }
-
-        /// <summary>
-        /// Gets or sets the root element of this part.
-        /// </summary>
-        public OfficeOpenXml.Office2013.Drawing.ChartStyle.ChartStyle? ChartStyle
-        {
-            get
-            {
-                if (_rootElement is null)
-                {
-                    LoadDomTree<OfficeOpenXml.Office2013.Drawing.ChartStyle.ChartStyle>();
-                }
-
-                return _rootElement!;
-            }
-
-            set
-            {
-                ArgumentNullException.ThrowIfNull(value);
-                SetDomTree(value);
-            }
-        }
-
-        /// <inheritdoc/>
-        public sealed override string ContentType => ContentTypeConstant;
-
-        private protected override OpenXmlPartRootElement? InternalRootElement
-        {
-            get
-            {
-                return _rootElement;
-            }
-
-            set
-            {
-                _rootElement = value as OfficeOpenXml.Office2013.Drawing.ChartStyle.ChartStyle;
-            }
-        }
-
-        internal override OpenXmlPartRootElement? PartRootElement => ChartStyle;
-
-        /// <inheritdoc/>
-        public sealed override string RelationshipType => RelationshipTypeConstant;
-
-        internal override bool IsInVersion(FileFormatVersions version)
-        {
-            return version.AtLeast(FileFormatVersions.Office2013);
-        }
-        
-        /// <inheritdoc/>
-        public override IFeatureCollection Features => _features ??= new GeneratedFeatures(this);
-        
-        private sealed class GeneratedFeatures : TypedPartFeatureCollection, ITargetFeature
-        {
-            public GeneratedFeatures(OpenXmlPart part) : base(part) { }
-            string ITargetFeature.Name => "style";
-        }
-    
     }
+
+    /// <summary>
+    /// Gets or sets the root element of this part.
+    /// </summary>
+    public OfficeOpenXml.Office2013.Drawing.ChartStyle.ChartStyle? ChartStyle
+    {
+        get
+        {
+            if (_rootElement is null)
+            {
+                LoadDomTree<OfficeOpenXml.Office2013.Drawing.ChartStyle.ChartStyle>();
+            }
+
+            return _rootElement!;
+        }
+
+        set
+        {
+            ArgumentNullException.ThrowIfNull(value);
+            SetDomTree(value);
+        }
+    }
+
+    /// <inheritdoc/>
+    public sealed override string ContentType => ContentTypeConstant;
+
+    private protected override OpenXmlPartRootElement? InternalRootElement
+    {
+        get
+        {
+            return _rootElement;
+        }
+
+        set
+        {
+            _rootElement = value as OfficeOpenXml.Office2013.Drawing.ChartStyle.ChartStyle;
+        }
+    }
+
+    internal override OpenXmlPartRootElement? PartRootElement => ChartStyle;
+
+    /// <inheritdoc/>
+    public sealed override string RelationshipType => RelationshipTypeConstant;
+
+    internal override bool IsInVersion(FileFormatVersions version)
+    {
+        return version.AtLeast(FileFormatVersions.Office2013);
+    }
+    
+    /// <inheritdoc/>
+    public override IFeatureCollection Features => _features ??= new GeneratedFeatures(this);
+    
+    private sealed class GeneratedFeatures : TypedPartFeatureCollection, ITargetFeature
+    {
+        public GeneratedFeatures(OpenXmlPart part) : base(part) { }
+        string ITargetFeature.Name => "style";
+    }
+
 }

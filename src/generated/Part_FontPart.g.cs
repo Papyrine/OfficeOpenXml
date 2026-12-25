@@ -11,35 +11,34 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 
-namespace OfficeOpenXml.Packaging
+namespace OfficeOpenXml.Packaging;
+
+/// <summary>
+/// Defines the FontPart
+/// </summary>
+public partial class FontPart : OpenXmlPart
 {
+    internal const string RelationshipTypeConstant = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/font";
+
     /// <summary>
-    /// Defines the FontPart
+    /// Creates an instance of the FontPart OpenXmlType
     /// </summary>
-    public partial class FontPart : OpenXmlPart
+    internal FontPart()
     {
-        internal const string RelationshipTypeConstant = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/font";
-
-        /// <summary>
-        /// Creates an instance of the FontPart OpenXmlType
-        /// </summary>
-        internal FontPart()
-        {
-        }
-
-        /// <inheritdoc/>
-        public sealed override string RelationshipType => RelationshipTypeConstant;
-        
-        /// <inheritdoc/>
-        public override IFeatureCollection Features => _features ??= new GeneratedFeatures(this);
-        
-        private sealed class GeneratedFeatures : TypedPartFeatureCollection, ITargetFeature
-        {
-            public GeneratedFeatures(OpenXmlPart part) : base(part) { }
-            string ITargetFeature.Extension => ".dat";
-            string ITargetFeature.Name => "font";
-            string ITargetFeature.Path => "fonts";
-        }
-    
     }
+
+    /// <inheritdoc/>
+    public sealed override string RelationshipType => RelationshipTypeConstant;
+    
+    /// <inheritdoc/>
+    public override IFeatureCollection Features => _features ??= new GeneratedFeatures(this);
+    
+    private sealed class GeneratedFeatures : TypedPartFeatureCollection, ITargetFeature
+    {
+        public GeneratedFeatures(OpenXmlPart part) : base(part) { }
+        string ITargetFeature.Extension => ".dat";
+        string ITargetFeature.Name => "font";
+        string ITargetFeature.Path => "fonts";
+    }
+
 }

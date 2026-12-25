@@ -6,43 +6,36 @@
 
 using System.Xml.Linq;
 
-namespace OfficeOpenXml.Linq
+namespace OfficeOpenXml.Linq;
+
+/// <summary>
+/// Declares XNamespace and XName fields for the xmlns:sle="http://schemas.microsoft.com/office/drawing/2010/slicer" namespace.
+/// </summary>
+public static partial class SLE
 {
     /// <summary>
-    /// Declares XNamespace and XName fields for the xmlns:sle="http://schemas.microsoft.com/office/drawing/2010/slicer" namespace.
+    /// Defines the XML namespace associated with the sle prefix.
     /// </summary>
-    public static partial class SLE
-    {
-        /// <summary>
-        /// Defines the XML namespace associated with the sle prefix.
-        /// </summary>
-        public static readonly XNamespace sle = "http://schemas.microsoft.com/office/drawing/2010/slicer";
+    public static readonly XNamespace sle = "http://schemas.microsoft.com/office/drawing/2010/slicer";
 
-        /// <summary>
-        /// Represents the sle:extLst XML element.
-        /// </summary>
-        /// <remarks>
-        /// <para>As an XML element, it:</para>
-        /// <list type="bullet">
-        /// <item><description>has the following parent XML elements: <see cref="slicer" />.</description></item>
-        /// <item><description>has the following child XML elements: <see cref="A.ext" />.</description></item>
-        /// <item><description>corresponds to the following strongly-typed classes: OfficeArtExtensionList.</description></item>
-        /// </list>
-        /// </remarks>
-        public static readonly XName extLst = sle + "extLst";
+    /// <remarks>
+    /// <para>As an XML element:</para>
+    /// <list type="bullet">
+    /// <item>parent XML elements: <see cref="slicer" />.</item>
+    /// <item>child XML elements: <see cref="A.ext" />.</item>
+    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Drawing.Slicer.OfficeArtExtensionList" />.</item>
+    /// </list>
+    /// </remarks>
+    public static readonly XName extLst = sle + "extLst";
 
-        /// <summary>
-        /// Represents the sle:slicer XML element.
-        /// </summary>
-        /// <remarks>
-        /// <para>As an XML element, it:</para>
-        /// <list type="bullet">
-        /// <item><description>has the following parent XML elements: <see cref="A.graphicData" />.</description></item>
-        /// <item><description>has the following child XML elements: <see cref="extLst" />.</description></item>
-        /// <item><description>has the following XML attributes: <see cref="NoNamespace.name" />.</description></item>
-        /// <item><description>corresponds to the following strongly-typed classes: Slicer.</description></item>
-        /// </list>
-        /// </remarks>
-        public static readonly XName slicer = sle + "slicer";
-    }
+    /// <remarks>
+    /// <para>As an XML element:</para>
+    /// <list type="bullet">
+    /// <item>parent XML elements: <see cref="A.graphicData" />.</item>
+    /// <item>child XML elements: <see cref="extLst" />.</item>
+    /// <item>XML attributes: <see cref="NoNamespace.name" />.</item>
+    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2010.Drawing.Slicer.Slicer" />.</item>
+    /// </list>
+    /// </remarks>
+    public static readonly XName slicer = sle + "slicer";
 }

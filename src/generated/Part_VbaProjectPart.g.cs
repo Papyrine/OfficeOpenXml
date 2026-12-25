@@ -11,50 +11,49 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 
-namespace OfficeOpenXml.Packaging
+namespace OfficeOpenXml.Packaging;
+
+/// <summary>
+/// Defines the VbaProjectPart
+/// </summary>
+public partial class VbaProjectPart : OpenXmlPart,
+    IFixedContentTypePart
 {
+    internal const string ContentTypeConstant = "application/vnd.ms-office.vbaProject";
+    internal const string RelationshipTypeConstant = "http://schemas.microsoft.com/office/2006/relationships/vbaProject";
+
     /// <summary>
-    /// Defines the VbaProjectPart
+    /// Creates an instance of the VbaProjectPart OpenXmlType
     /// </summary>
-    public partial class VbaProjectPart : OpenXmlPart,
-        IFixedContentTypePart
+    internal VbaProjectPart()
     {
-        internal const string ContentTypeConstant = "application/vnd.ms-office.vbaProject";
-        internal const string RelationshipTypeConstant = "http://schemas.microsoft.com/office/2006/relationships/vbaProject";
-
-        /// <summary>
-        /// Creates an instance of the VbaProjectPart OpenXmlType
-        /// </summary>
-        internal VbaProjectPart()
-        {
-        }
-
-        /// <inheritdoc/>
-        public sealed override string ContentType => ContentTypeConstant;
-
-        /// <inheritdoc/>
-        public sealed override string RelationshipType => RelationshipTypeConstant;
-
-        /// <summary>
-        /// Gets the VbaDataPart of the VbaProjectPart
-        /// </summary>
-        public VbaDataPart? VbaDataPart => GetSubPartOfType<VbaDataPart>();
-        
-        /// <inheritdoc/>
-        public override IFeatureCollection Features => _features ??= new GeneratedFeatures(this);
-        
-        private sealed class GeneratedFeatures : TypedPartFeatureCollection, ITargetFeature, IPartConstraintFeature
-        {
-            public GeneratedFeatures(OpenXmlPart part) : base(part) { }
-            string ITargetFeature.Extension => ".bin";
-            string ITargetFeature.Name => "vbaProject";
-            private static readonly PartConstraints _partConstraints = new ()
-            {
-                { "http://schemas.microsoft.com/office/2006/relationships/wordVbaData", "application/vnd.ms-word.vbaData+xml", false, false, FileFormatVersions.Office2007 },
-            };
-            bool IPartConstraintFeature.TryGetRule(string relationshipId, out PartConstraintRule rule) => _partConstraints.TryGetRule(relationshipId, out rule);
-            IEnumerable<PartConstraintRule> IPartConstraintFeature.Rules => _partConstraints.Rules;
-        }
-    
     }
+
+    /// <inheritdoc/>
+    public sealed override string ContentType => ContentTypeConstant;
+
+    /// <inheritdoc/>
+    public sealed override string RelationshipType => RelationshipTypeConstant;
+
+    /// <summary>
+    /// Gets the VbaDataPart of the VbaProjectPart
+    /// </summary>
+    public VbaDataPart? VbaDataPart => GetSubPartOfType<VbaDataPart>();
+    
+    /// <inheritdoc/>
+    public override IFeatureCollection Features => _features ??= new GeneratedFeatures(this);
+    
+    private sealed class GeneratedFeatures : TypedPartFeatureCollection, ITargetFeature, IPartConstraintFeature
+    {
+        public GeneratedFeatures(OpenXmlPart part) : base(part) { }
+        string ITargetFeature.Extension => ".bin";
+        string ITargetFeature.Name => "vbaProject";
+        private static readonly PartConstraints _partConstraints = new ()
+        {
+            { "http://schemas.microsoft.com/office/2006/relationships/wordVbaData", "application/vnd.ms-word.vbaData+xml", false, false, FileFormatVersions.Office2007 },
+        };
+        bool IPartConstraintFeature.TryGetRule(string relationshipId, out PartConstraintRule rule) => _partConstraints.TryGetRule(relationshipId, out rule);
+        IEnumerable<PartConstraintRule> IPartConstraintFeature.Rules => _partConstraints.Rules;
+    }
+
 }

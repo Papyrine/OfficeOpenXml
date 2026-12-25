@@ -12,1429 +12,1416 @@ using System;
 using System.Collections.Generic;
 using System.IO.Packaging;
 
-namespace OfficeOpenXml.Office2016.Presentation.Command
+namespace OfficeOpenXml.Office2016.Presentation.Command;
+
+/// <summary>
+/// <para>Defines the CommentAuthorMonikerList Class.</para>
+/// <para>This class is available in Office 2016 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is pc:cmAuthorMkLst.</para>
+/// </summary>
+public partial class CommentAuthorMonikerList : OpenXmlCompositeElement
 {
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/powerpoint/2013/main/command", "cmAuthorMkLst");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/powerpoint/2013/main/command", "CT_CommentAuthorMonikerList");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+
     /// <summary>
-    /// <para>Defines the CommentAuthorMonikerList Class.</para>
-    /// <para>This class is available in Office 2016 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is pc:cmAuthorMkLst.</para>
+    /// Initializes a new instance of the CommentAuthorMonikerList class.
     /// </summary>
-    public partial class CommentAuthorMonikerList : OpenXmlCompositeElement
+    public CommentAuthorMonikerList()
     {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/powerpoint/2013/main/command", "cmAuthorMkLst");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/powerpoint/2013/main/command", "CT_CommentAuthorMonikerList");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the CommentAuthorMonikerList class.
-        /// </summary>
-        public CommentAuthorMonikerList()
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the CommentAuthorMonikerList class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public CommentAuthorMonikerList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the CommentAuthorMonikerList class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public CommentAuthorMonikerList(params OpenXmlElement[] childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the CommentAuthorMonikerList class from outer XML.
-        /// </summary>
-        /// <param name="outerXml">Specifies the outer XML of the element.</param>
-        public CommentAuthorMonikerList(string outerXml) : base(outerXml)
-        {
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-            builder.Availability = FileFormatVersions.Office2016;
-            builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-            {
-                new AnyParticle(0, 0)
-            };
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<CommentAuthorMonikerList>(deep);
     }
 
     /// <summary>
-    /// <para>Defines the CommentMonikerList Class.</para>
-    /// <para>This class is available in Office 2016 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is pc:cmMkLst.</para>
+    /// Initializes a new instance of the CommentAuthorMonikerList class with the specified child elements.
     /// </summary>
-    public partial class CommentMonikerList : OpenXmlCompositeElement
+    /// <param name="childElements">Specifies the child elements.</param>
+    public CommentAuthorMonikerList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/powerpoint/2013/main/command", "cmMkLst");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/powerpoint/2013/main/command", "CT_CommentMonikerList");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the CommentMonikerList class.
-        /// </summary>
-        public CommentMonikerList()
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the CommentMonikerList class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public CommentMonikerList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the CommentMonikerList class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public CommentMonikerList(params OpenXmlElement[] childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the CommentMonikerList class from outer XML.
-        /// </summary>
-        /// <param name="outerXml">Specifies the outer XML of the element.</param>
-        public CommentMonikerList(string outerXml) : base(outerXml)
-        {
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-            builder.Availability = FileFormatVersions.Office2016;
-            builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-            {
-                new AnyParticle(0, 0)
-            };
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<CommentMonikerList>(deep);
     }
 
     /// <summary>
-    /// <para>Defines the StringTagMonikerList Class.</para>
-    /// <para>This class is available in Office 2016 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is pc:tagMkLst.</para>
+    /// Initializes a new instance of the CommentAuthorMonikerList class with the specified child elements.
     /// </summary>
-    public partial class StringTagMonikerList : OpenXmlCompositeElement
+    /// <param name="childElements">Specifies the child elements.</param>
+    public CommentAuthorMonikerList(params OpenXmlElement[] childElements) : base(childElements)
     {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/powerpoint/2013/main/command", "tagMkLst");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/powerpoint/2013/main/command", "CT_StringTagMonikerList");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the StringTagMonikerList class.
-        /// </summary>
-        public StringTagMonikerList()
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the StringTagMonikerList class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public StringTagMonikerList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the StringTagMonikerList class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public StringTagMonikerList(params OpenXmlElement[] childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the StringTagMonikerList class from outer XML.
-        /// </summary>
-        /// <param name="outerXml">Specifies the outer XML of the element.</param>
-        public StringTagMonikerList(string outerXml) : base(outerXml)
-        {
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-            builder.Availability = FileFormatVersions.Office2016;
-            builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-            {
-                new AnyParticle(0, 0)
-            };
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<StringTagMonikerList>(deep);
     }
 
     /// <summary>
-    /// <para>Defines the CustomShowMonikerList Class.</para>
-    /// <para>This class is available in Office 2016 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is pc:custShowMkLst.</para>
+    /// Initializes a new instance of the CommentAuthorMonikerList class from outer XML.
     /// </summary>
-    public partial class CustomShowMonikerList : OpenXmlCompositeElement
+    /// <param name="outerXml">Specifies the outer XML of the element.</param>
+    public CommentAuthorMonikerList(string outerXml) : base(outerXml)
     {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/powerpoint/2013/main/command", "custShowMkLst");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/powerpoint/2013/main/command", "CT_CustomShowMonikerList");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    }
 
-        /// <summary>
-        /// Initializes a new instance of the CustomShowMonikerList class.
-        /// </summary>
-        public CustomShowMonikerList()
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.Availability = FileFormatVersions.Office2016;
+        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-        }
+            new AnyParticle(0, 0)
+        };
+    }
 
-        /// <summary>
-        /// Initializes a new instance of the CustomShowMonikerList class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public CustomShowMonikerList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-        {
-        }
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<CommentAuthorMonikerList>(deep);
+}
 
-        /// <summary>
-        /// Initializes a new instance of the CustomShowMonikerList class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public CustomShowMonikerList(params OpenXmlElement[] childElements) : base(childElements)
-        {
-        }
+/// <summary>
+/// <para>Defines the CommentMonikerList Class.</para>
+/// <para>This class is available in Office 2016 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is pc:cmMkLst.</para>
+/// </summary>
+public partial class CommentMonikerList : OpenXmlCompositeElement
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/powerpoint/2013/main/command", "cmMkLst");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/powerpoint/2013/main/command", "CT_CommentMonikerList");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
 
-        /// <summary>
-        /// Initializes a new instance of the CustomShowMonikerList class from outer XML.
-        /// </summary>
-        /// <param name="outerXml">Specifies the outer XML of the element.</param>
-        public CustomShowMonikerList(string outerXml) : base(outerXml)
-        {
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-            builder.Availability = FileFormatVersions.Office2016;
-            builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-            {
-                new AnyParticle(0, 0)
-            };
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<CustomShowMonikerList>(deep);
+    /// <summary>
+    /// Initializes a new instance of the CommentMonikerList class.
+    /// </summary>
+    public CommentMonikerList()
+    {
     }
 
     /// <summary>
-    /// <para>Defines the DocumentMonikerList Class.</para>
-    /// <para>This class is available in Office 2016 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is pc:docMkLst.</para>
+    /// Initializes a new instance of the CommentMonikerList class with the specified child elements.
     /// </summary>
-    public partial class DocumentMonikerList : OpenXmlCompositeElement
+    /// <param name="childElements">Specifies the child elements.</param>
+    public CommentMonikerList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/powerpoint/2013/main/command", "docMkLst");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/powerpoint/2013/main/command", "CT_DocumentMonikerList");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the DocumentMonikerList class.
-        /// </summary>
-        public DocumentMonikerList()
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the DocumentMonikerList class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public DocumentMonikerList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the DocumentMonikerList class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public DocumentMonikerList(params OpenXmlElement[] childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the DocumentMonikerList class from outer XML.
-        /// </summary>
-        /// <param name="outerXml">Specifies the outer XML of the element.</param>
-        public DocumentMonikerList(string outerXml) : base(outerXml)
-        {
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-            builder.Availability = FileFormatVersions.Office2016;
-            builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-            {
-                new AnyParticle(0, 0)
-            };
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<DocumentMonikerList>(deep);
     }
 
     /// <summary>
-    /// <para>Defines the SectionMonikerList Class.</para>
-    /// <para>This class is available in Office 2016 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is pc:sectionMkLst.</para>
+    /// Initializes a new instance of the CommentMonikerList class with the specified child elements.
     /// </summary>
-    public partial class SectionMonikerList : OpenXmlCompositeElement
+    /// <param name="childElements">Specifies the child elements.</param>
+    public CommentMonikerList(params OpenXmlElement[] childElements) : base(childElements)
     {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/powerpoint/2013/main/command", "sectionMkLst");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/powerpoint/2013/main/command", "CT_SectionMonikerList");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the SectionMonikerList class.
-        /// </summary>
-        public SectionMonikerList()
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the SectionMonikerList class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public SectionMonikerList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the SectionMonikerList class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public SectionMonikerList(params OpenXmlElement[] childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the SectionMonikerList class from outer XML.
-        /// </summary>
-        /// <param name="outerXml">Specifies the outer XML of the element.</param>
-        public SectionMonikerList(string outerXml) : base(outerXml)
-        {
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-            builder.Availability = FileFormatVersions.Office2016;
-            builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-            {
-                new AnyParticle(0, 0)
-            };
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<SectionMonikerList>(deep);
     }
 
     /// <summary>
-    /// <para>Defines the SlideBaseMonikerList Class.</para>
-    /// <para>This class is available in Office 2016 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is pc:sldBaseMkLst.</para>
+    /// Initializes a new instance of the CommentMonikerList class from outer XML.
     /// </summary>
-    public partial class SlideBaseMonikerList : OpenXmlCompositeElement
+    /// <param name="outerXml">Specifies the outer XML of the element.</param>
+    public CommentMonikerList(string outerXml) : base(outerXml)
     {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/powerpoint/2013/main/command", "sldBaseMkLst");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/powerpoint/2013/main/command", "CT_SlideBaseMonikerList");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    }
 
-        /// <summary>
-        /// Initializes a new instance of the SlideBaseMonikerList class.
-        /// </summary>
-        public SlideBaseMonikerList()
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.Availability = FileFormatVersions.Office2016;
+        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-        }
+            new AnyParticle(0, 0)
+        };
+    }
 
-        /// <summary>
-        /// Initializes a new instance of the SlideBaseMonikerList class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public SlideBaseMonikerList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-        {
-        }
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<CommentMonikerList>(deep);
+}
 
-        /// <summary>
-        /// Initializes a new instance of the SlideBaseMonikerList class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public SlideBaseMonikerList(params OpenXmlElement[] childElements) : base(childElements)
-        {
-        }
+/// <summary>
+/// <para>Defines the StringTagMonikerList Class.</para>
+/// <para>This class is available in Office 2016 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is pc:tagMkLst.</para>
+/// </summary>
+public partial class StringTagMonikerList : OpenXmlCompositeElement
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/powerpoint/2013/main/command", "tagMkLst");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/powerpoint/2013/main/command", "CT_StringTagMonikerList");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
 
-        /// <summary>
-        /// Initializes a new instance of the SlideBaseMonikerList class from outer XML.
-        /// </summary>
-        /// <param name="outerXml">Specifies the outer XML of the element.</param>
-        public SlideBaseMonikerList(string outerXml) : base(outerXml)
-        {
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-            builder.Availability = FileFormatVersions.Office2016;
-            builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-            {
-                new AnyParticle(0, 0)
-            };
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<SlideBaseMonikerList>(deep);
+    /// <summary>
+    /// Initializes a new instance of the StringTagMonikerList class.
+    /// </summary>
+    public StringTagMonikerList()
+    {
     }
 
     /// <summary>
-    /// <para>Defines the SlideLayoutMonikerList Class.</para>
-    /// <para>This class is available in Office 2016 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is pc:sldLayoutMkLst.</para>
+    /// Initializes a new instance of the StringTagMonikerList class with the specified child elements.
     /// </summary>
-    public partial class SlideLayoutMonikerList : OpenXmlCompositeElement
+    /// <param name="childElements">Specifies the child elements.</param>
+    public StringTagMonikerList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/powerpoint/2013/main/command", "sldLayoutMkLst");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/powerpoint/2013/main/command", "CT_SlideLayoutMonikerList");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the SlideLayoutMonikerList class.
-        /// </summary>
-        public SlideLayoutMonikerList()
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the SlideLayoutMonikerList class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public SlideLayoutMonikerList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the SlideLayoutMonikerList class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public SlideLayoutMonikerList(params OpenXmlElement[] childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the SlideLayoutMonikerList class from outer XML.
-        /// </summary>
-        /// <param name="outerXml">Specifies the outer XML of the element.</param>
-        public SlideLayoutMonikerList(string outerXml) : base(outerXml)
-        {
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-            builder.Availability = FileFormatVersions.Office2016;
-            builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-            {
-                new AnyParticle(0, 0)
-            };
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<SlideLayoutMonikerList>(deep);
     }
 
     /// <summary>
-    /// <para>Defines the MainMasterMonikerList Class.</para>
-    /// <para>This class is available in Office 2016 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is pc:sldMasterMkLst.</para>
+    /// Initializes a new instance of the StringTagMonikerList class with the specified child elements.
     /// </summary>
-    public partial class MainMasterMonikerList : OpenXmlCompositeElement
+    /// <param name="childElements">Specifies the child elements.</param>
+    public StringTagMonikerList(params OpenXmlElement[] childElements) : base(childElements)
     {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/powerpoint/2013/main/command", "sldMasterMkLst");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/powerpoint/2013/main/command", "CT_MainMasterMonikerList");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the MainMasterMonikerList class.
-        /// </summary>
-        public MainMasterMonikerList()
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the MainMasterMonikerList class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public MainMasterMonikerList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the MainMasterMonikerList class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public MainMasterMonikerList(params OpenXmlElement[] childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the MainMasterMonikerList class from outer XML.
-        /// </summary>
-        /// <param name="outerXml">Specifies the outer XML of the element.</param>
-        public MainMasterMonikerList(string outerXml) : base(outerXml)
-        {
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-            builder.Availability = FileFormatVersions.Office2016;
-            builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-            {
-                new AnyParticle(0, 0)
-            };
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<MainMasterMonikerList>(deep);
     }
 
     /// <summary>
-    /// <para>Defines the SlideMonikerList Class.</para>
-    /// <para>This class is available in Office 2016 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is pc:sldMkLst.</para>
+    /// Initializes a new instance of the StringTagMonikerList class from outer XML.
+    /// </summary>
+    /// <param name="outerXml">Specifies the outer XML of the element.</param>
+    public StringTagMonikerList(string outerXml) : base(outerXml)
+    {
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.Availability = FileFormatVersions.Office2016;
+        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
+        {
+            new AnyParticle(0, 0)
+        };
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<StringTagMonikerList>(deep);
+}
+
+/// <summary>
+/// <para>Defines the CustomShowMonikerList Class.</para>
+/// <para>This class is available in Office 2016 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is pc:custShowMkLst.</para>
+/// </summary>
+public partial class CustomShowMonikerList : OpenXmlCompositeElement
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/powerpoint/2013/main/command", "custShowMkLst");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/powerpoint/2013/main/command", "CT_CustomShowMonikerList");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+
+    /// <summary>
+    /// Initializes a new instance of the CustomShowMonikerList class.
+    /// </summary>
+    public CustomShowMonikerList()
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the CustomShowMonikerList class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public CustomShowMonikerList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the CustomShowMonikerList class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public CustomShowMonikerList(params OpenXmlElement[] childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the CustomShowMonikerList class from outer XML.
+    /// </summary>
+    /// <param name="outerXml">Specifies the outer XML of the element.</param>
+    public CustomShowMonikerList(string outerXml) : base(outerXml)
+    {
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.Availability = FileFormatVersions.Office2016;
+        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
+        {
+            new AnyParticle(0, 0)
+        };
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<CustomShowMonikerList>(deep);
+}
+
+/// <summary>
+/// <para>Defines the DocumentMonikerList Class.</para>
+/// <para>This class is available in Office 2016 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is pc:docMkLst.</para>
+/// </summary>
+public partial class DocumentMonikerList : OpenXmlCompositeElement
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/powerpoint/2013/main/command", "docMkLst");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/powerpoint/2013/main/command", "CT_DocumentMonikerList");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+
+    /// <summary>
+    /// Initializes a new instance of the DocumentMonikerList class.
+    /// </summary>
+    public DocumentMonikerList()
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the DocumentMonikerList class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public DocumentMonikerList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the DocumentMonikerList class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public DocumentMonikerList(params OpenXmlElement[] childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the DocumentMonikerList class from outer XML.
+    /// </summary>
+    /// <param name="outerXml">Specifies the outer XML of the element.</param>
+    public DocumentMonikerList(string outerXml) : base(outerXml)
+    {
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.Availability = FileFormatVersions.Office2016;
+        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
+        {
+            new AnyParticle(0, 0)
+        };
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<DocumentMonikerList>(deep);
+}
+
+/// <summary>
+/// <para>Defines the SectionMonikerList Class.</para>
+/// <para>This class is available in Office 2016 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is pc:sectionMkLst.</para>
+/// </summary>
+public partial class SectionMonikerList : OpenXmlCompositeElement
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/powerpoint/2013/main/command", "sectionMkLst");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/powerpoint/2013/main/command", "CT_SectionMonikerList");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+
+    /// <summary>
+    /// Initializes a new instance of the SectionMonikerList class.
+    /// </summary>
+    public SectionMonikerList()
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the SectionMonikerList class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public SectionMonikerList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the SectionMonikerList class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public SectionMonikerList(params OpenXmlElement[] childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the SectionMonikerList class from outer XML.
+    /// </summary>
+    /// <param name="outerXml">Specifies the outer XML of the element.</param>
+    public SectionMonikerList(string outerXml) : base(outerXml)
+    {
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.Availability = FileFormatVersions.Office2016;
+        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
+        {
+            new AnyParticle(0, 0)
+        };
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<SectionMonikerList>(deep);
+}
+
+/// <summary>
+/// <para>Defines the SlideBaseMonikerList Class.</para>
+/// <para>This class is available in Office 2016 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is pc:sldBaseMkLst.</para>
+/// </summary>
+public partial class SlideBaseMonikerList : OpenXmlCompositeElement
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/powerpoint/2013/main/command", "sldBaseMkLst");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/powerpoint/2013/main/command", "CT_SlideBaseMonikerList");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+
+    /// <summary>
+    /// Initializes a new instance of the SlideBaseMonikerList class.
+    /// </summary>
+    public SlideBaseMonikerList()
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the SlideBaseMonikerList class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public SlideBaseMonikerList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the SlideBaseMonikerList class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public SlideBaseMonikerList(params OpenXmlElement[] childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the SlideBaseMonikerList class from outer XML.
+    /// </summary>
+    /// <param name="outerXml">Specifies the outer XML of the element.</param>
+    public SlideBaseMonikerList(string outerXml) : base(outerXml)
+    {
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.Availability = FileFormatVersions.Office2016;
+        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
+        {
+            new AnyParticle(0, 0)
+        };
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<SlideBaseMonikerList>(deep);
+}
+
+/// <summary>
+/// <para>Defines the SlideLayoutMonikerList Class.</para>
+/// <para>This class is available in Office 2016 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is pc:sldLayoutMkLst.</para>
+/// </summary>
+public partial class SlideLayoutMonikerList : OpenXmlCompositeElement
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/powerpoint/2013/main/command", "sldLayoutMkLst");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/powerpoint/2013/main/command", "CT_SlideLayoutMonikerList");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+
+    /// <summary>
+    /// Initializes a new instance of the SlideLayoutMonikerList class.
+    /// </summary>
+    public SlideLayoutMonikerList()
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the SlideLayoutMonikerList class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public SlideLayoutMonikerList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the SlideLayoutMonikerList class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public SlideLayoutMonikerList(params OpenXmlElement[] childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the SlideLayoutMonikerList class from outer XML.
+    /// </summary>
+    /// <param name="outerXml">Specifies the outer XML of the element.</param>
+    public SlideLayoutMonikerList(string outerXml) : base(outerXml)
+    {
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.Availability = FileFormatVersions.Office2016;
+        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
+        {
+            new AnyParticle(0, 0)
+        };
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<SlideLayoutMonikerList>(deep);
+}
+
+/// <summary>
+/// <para>Defines the MainMasterMonikerList Class.</para>
+/// <para>This class is available in Office 2016 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is pc:sldMasterMkLst.</para>
+/// </summary>
+public partial class MainMasterMonikerList : OpenXmlCompositeElement
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/powerpoint/2013/main/command", "sldMasterMkLst");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/powerpoint/2013/main/command", "CT_MainMasterMonikerList");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+
+    /// <summary>
+    /// Initializes a new instance of the MainMasterMonikerList class.
+    /// </summary>
+    public MainMasterMonikerList()
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the MainMasterMonikerList class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public MainMasterMonikerList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the MainMasterMonikerList class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public MainMasterMonikerList(params OpenXmlElement[] childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the MainMasterMonikerList class from outer XML.
+    /// </summary>
+    /// <param name="outerXml">Specifies the outer XML of the element.</param>
+    public MainMasterMonikerList(string outerXml) : base(outerXml)
+    {
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.Availability = FileFormatVersions.Office2016;
+        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
+        {
+            new AnyParticle(0, 0)
+        };
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<MainMasterMonikerList>(deep);
+}
+
+/// <summary>
+/// <para>Defines the SlideMonikerList Class.</para>
+/// <para>This class is available in Office 2016 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is pc:sldMkLst.</para>
+/// </summary>
+/// <remarks>
+/// <para>The following table lists the possible child types:</para>
+/// <list type="bullet">
+///   <item><see cref="OfficeOpenXml.Office2016.Presentation.Command.DocumentMoniker" /> <c>&lt;pc:docMk></c></item>
+///   <item><see cref="OfficeOpenXml.Office2016.Presentation.Command.SlideMoniker" /> <c>&lt;pc:sldMk></c></item>
+/// </list>
+/// </remarks>
+public partial class SlideMonikerList : OpenXmlCompositeElement
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/powerpoint/2013/main/command", "sldMkLst");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/powerpoint/2013/main/command", "CT_SlideMonikerList");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+
+    /// <summary>
+    /// Initializes a new instance of the SlideMonikerList class.
+    /// </summary>
+    public SlideMonikerList()
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the SlideMonikerList class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public SlideMonikerList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the SlideMonikerList class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public SlideMonikerList(params OpenXmlElement[] childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the SlideMonikerList class from outer XML.
+    /// </summary>
+    /// <param name="outerXml">Specifies the outer XML of the element.</param>
+    public SlideMonikerList(string outerXml) : base(outerXml)
+    {
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.Availability = FileFormatVersions.Office2016;
+        builder.AddChild(OfficeOpenXml.Office2016.Presentation.Command.DocumentMoniker.ElementType, static () => new OfficeOpenXml.Office2016.Presentation.Command.DocumentMoniker());
+        builder.AddChild(OfficeOpenXml.Office2016.Presentation.Command.SlideMoniker.ElementType, static () => new OfficeOpenXml.Office2016.Presentation.Command.SlideMoniker());
+        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
+        {
+            new ElementParticle(OfficeOpenXml.Office2016.Presentation.Command.DocumentMoniker.ElementType, 1, 1, version: FileFormatVersions.Office2016),
+            new ElementParticle(OfficeOpenXml.Office2016.Presentation.Command.SlideMoniker.ElementType, 1, 1, version: FileFormatVersions.Office2016),
+            new AnyParticle(0, 0)
+        };
+    }
+
+    /// <summary>
+    /// <para>DocumentMoniker.</para>
+    /// <para>Represents the following element tag in the schema: pc:docMk.</para>
     /// </summary>
     /// <remarks>
-    /// <para>The following table lists the possible child types:</para>
-    /// <list type="bullet">
-    ///   <item><description><see cref="OfficeOpenXml.Office2016.Presentation.Command.DocumentMoniker" /> <c>&lt;pc:docMk></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Office2016.Presentation.Command.SlideMoniker" /> <c>&lt;pc:sldMk></c></description></item>
-    /// </list>
+    /// xmlns:pc = http://schemas.microsoft.com/office/powerpoint/2013/main/command
     /// </remarks>
-    public partial class SlideMonikerList : OpenXmlCompositeElement
+    public OfficeOpenXml.Office2016.Presentation.Command.DocumentMoniker? DocumentMoniker
     {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/powerpoint/2013/main/command", "sldMkLst");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/powerpoint/2013/main/command", "CT_SlideMonikerList");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+        get => GetElement(OfficeOpenXml.Office2016.Presentation.Command.DocumentMoniker.ElementType) as OfficeOpenXml.Office2016.Presentation.Command.DocumentMoniker;
+        set => SetElement(value, OfficeOpenXml.Office2016.Presentation.Command.DocumentMoniker.ElementType);
+    }
 
-        /// <summary>
-        /// Initializes a new instance of the SlideMonikerList class.
-        /// </summary>
-        public SlideMonikerList()
-        {
-        }
+    /// <summary>
+    /// <para>SlideMoniker.</para>
+    /// <para>Represents the following element tag in the schema: pc:sldMk.</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:pc = http://schemas.microsoft.com/office/powerpoint/2013/main/command
+    /// </remarks>
+    public OfficeOpenXml.Office2016.Presentation.Command.SlideMoniker? SlideMoniker
+    {
+        get => GetElement(OfficeOpenXml.Office2016.Presentation.Command.SlideMoniker.ElementType) as OfficeOpenXml.Office2016.Presentation.Command.SlideMoniker;
+        set => SetElement(value, OfficeOpenXml.Office2016.Presentation.Command.SlideMoniker.ElementType);
+    }
 
-        /// <summary>
-        /// Initializes a new instance of the SlideMonikerList class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public SlideMonikerList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-        {
-        }
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<SlideMonikerList>(deep);
+}
 
-        /// <summary>
-        /// Initializes a new instance of the SlideMonikerList class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public SlideMonikerList(params OpenXmlElement[] childElements) : base(childElements)
-        {
-        }
+/// <summary>
+/// <para>Defines the SlidePosMonikerList Class.</para>
+/// <para>This class is available in Office 2016 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is pc:sldPosMkLst.</para>
+/// </summary>
+public partial class SlidePosMonikerList : OpenXmlCompositeElement
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/powerpoint/2013/main/command", "sldPosMkLst");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/powerpoint/2013/main/command", "CT_SlidePosMonikerList");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
 
-        /// <summary>
-        /// Initializes a new instance of the SlideMonikerList class from outer XML.
-        /// </summary>
-        /// <param name="outerXml">Specifies the outer XML of the element.</param>
-        public SlideMonikerList(string outerXml) : base(outerXml)
-        {
-        }
+    /// <summary>
+    /// Initializes a new instance of the SlidePosMonikerList class.
+    /// </summary>
+    public SlidePosMonikerList()
+    {
+    }
 
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    /// <summary>
+    /// Initializes a new instance of the SlidePosMonikerList class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public SlidePosMonikerList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the SlidePosMonikerList class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public SlidePosMonikerList(params OpenXmlElement[] childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the SlidePosMonikerList class from outer XML.
+    /// </summary>
+    /// <param name="outerXml">Specifies the outer XML of the element.</param>
+    public SlidePosMonikerList(string outerXml) : base(outerXml)
+    {
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.Availability = FileFormatVersions.Office2016;
+        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-            builder.Availability = FileFormatVersions.Office2016;
-            builder.AddChild(OfficeOpenXml.Office2016.Presentation.Command.DocumentMoniker.ElementType, static () => new OfficeOpenXml.Office2016.Presentation.Command.DocumentMoniker());
-            builder.AddChild(OfficeOpenXml.Office2016.Presentation.Command.SlideMoniker.ElementType, static () => new OfficeOpenXml.Office2016.Presentation.Command.SlideMoniker());
-            builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
+            new AnyParticle(0, 0)
+        };
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<SlidePosMonikerList>(deep);
+}
+
+/// <summary>
+/// <para>Defines the NotesMonikerList Class.</para>
+/// <para>This class is available in Office 2016 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is pc:notesMkLst.</para>
+/// </summary>
+public partial class NotesMonikerList : OpenXmlCompositeElement
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/powerpoint/2013/main/command", "notesMkLst");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/powerpoint/2013/main/command", "CT_NotesMonikerList");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+
+    /// <summary>
+    /// Initializes a new instance of the NotesMonikerList class.
+    /// </summary>
+    public NotesMonikerList()
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the NotesMonikerList class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public NotesMonikerList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the NotesMonikerList class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public NotesMonikerList(params OpenXmlElement[] childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the NotesMonikerList class from outer XML.
+    /// </summary>
+    /// <param name="outerXml">Specifies the outer XML of the element.</param>
+    public NotesMonikerList(string outerXml) : base(outerXml)
+    {
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.Availability = FileFormatVersions.Office2016;
+        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
+        {
+            new AnyParticle(0, 0)
+        };
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<NotesMonikerList>(deep);
+}
+
+/// <summary>
+/// <para>Defines the NotesTextMonikerList Class.</para>
+/// <para>This class is available in Office 2016 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is pc:notesTxtMkLst.</para>
+/// </summary>
+public partial class NotesTextMonikerList : OpenXmlCompositeElement
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/powerpoint/2013/main/command", "notesTxtMkLst");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/powerpoint/2013/main/command", "CT_NotesTextMonikerList");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+
+    /// <summary>
+    /// Initializes a new instance of the NotesTextMonikerList class.
+    /// </summary>
+    public NotesTextMonikerList()
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the NotesTextMonikerList class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public NotesTextMonikerList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the NotesTextMonikerList class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public NotesTextMonikerList(params OpenXmlElement[] childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the NotesTextMonikerList class from outer XML.
+    /// </summary>
+    /// <param name="outerXml">Specifies the outer XML of the element.</param>
+    public NotesTextMonikerList(string outerXml) : base(outerXml)
+    {
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.Availability = FileFormatVersions.Office2016;
+        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
+        {
+            new AnyParticle(0, 0)
+        };
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<NotesTextMonikerList>(deep);
+}
+
+/// <summary>
+/// <para>Defines the NotesMasterMonikerList Class.</para>
+/// <para>This class is available in Office 2016 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is pc:notesMasterMkLst.</para>
+/// </summary>
+public partial class NotesMasterMonikerList : OpenXmlCompositeElement
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/powerpoint/2013/main/command", "notesMasterMkLst");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/powerpoint/2013/main/command", "CT_NotesMasterMonikerList");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+
+    /// <summary>
+    /// Initializes a new instance of the NotesMasterMonikerList class.
+    /// </summary>
+    public NotesMasterMonikerList()
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the NotesMasterMonikerList class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public NotesMasterMonikerList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the NotesMasterMonikerList class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public NotesMasterMonikerList(params OpenXmlElement[] childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the NotesMasterMonikerList class from outer XML.
+    /// </summary>
+    /// <param name="outerXml">Specifies the outer XML of the element.</param>
+    public NotesMasterMonikerList(string outerXml) : base(outerXml)
+    {
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.Availability = FileFormatVersions.Office2016;
+        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
+        {
+            new AnyParticle(0, 0)
+        };
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<NotesMasterMonikerList>(deep);
+}
+
+/// <summary>
+/// <para>Defines the HandoutMonikerList Class.</para>
+/// <para>This class is available in Office 2016 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is pc:handoutMkLst.</para>
+/// </summary>
+public partial class HandoutMonikerList : OpenXmlCompositeElement
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/powerpoint/2013/main/command", "handoutMkLst");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/powerpoint/2013/main/command", "CT_HandoutMonikerList");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+
+    /// <summary>
+    /// Initializes a new instance of the HandoutMonikerList class.
+    /// </summary>
+    public HandoutMonikerList()
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the HandoutMonikerList class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public HandoutMonikerList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the HandoutMonikerList class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public HandoutMonikerList(params OpenXmlElement[] childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the HandoutMonikerList class from outer XML.
+    /// </summary>
+    /// <param name="outerXml">Specifies the outer XML of the element.</param>
+    public HandoutMonikerList(string outerXml) : base(outerXml)
+    {
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.Availability = FileFormatVersions.Office2016;
+        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
+        {
+            new AnyParticle(0, 0)
+        };
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<HandoutMonikerList>(deep);
+}
+
+/// <summary>
+/// <para>Defines the AnimEffectMkLstAnimationEffectMonikerList Class.</para>
+/// <para>This class is available in Office 2016 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is pc:animEffectMkLst.</para>
+/// </summary>
+public partial class AnimEffectMkLstAnimationEffectMonikerList : OpenXmlAnimationEffectMonikerListElement
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/powerpoint/2013/main/command", "animEffectMkLst");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/powerpoint/2013/main/command", "CT_AnimationEffectMonikerList");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+
+    /// <summary>
+    /// Initializes a new instance of the AnimEffectMkLstAnimationEffectMonikerList class.
+    /// </summary>
+    public AnimEffectMkLstAnimationEffectMonikerList()
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the AnimEffectMkLstAnimationEffectMonikerList class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public AnimEffectMkLstAnimationEffectMonikerList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the AnimEffectMkLstAnimationEffectMonikerList class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public AnimEffectMkLstAnimationEffectMonikerList(params OpenXmlElement[] childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the AnimEffectMkLstAnimationEffectMonikerList class from outer XML.
+    /// </summary>
+    /// <param name="outerXml">Specifies the outer XML of the element.</param>
+    public AnimEffectMkLstAnimationEffectMonikerList(string outerXml) : base(outerXml)
+    {
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.Availability = FileFormatVersions.Office2016;
+        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
+        {
+            new AnyParticle(0, 0)
+        };
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<AnimEffectMkLstAnimationEffectMonikerList>(deep);
+}
+
+/// <summary>
+/// <para>Defines the AnimEffectParentMkLstAnimationEffectMonikerList Class.</para>
+/// <para>This class is available in Office 2016 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is pc:animEffectParentMkLst.</para>
+/// </summary>
+public partial class AnimEffectParentMkLstAnimationEffectMonikerList : OpenXmlAnimationEffectMonikerListElement
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/powerpoint/2013/main/command", "animEffectParentMkLst");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/powerpoint/2013/main/command", "CT_AnimationEffectMonikerList");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+
+    /// <summary>
+    /// Initializes a new instance of the AnimEffectParentMkLstAnimationEffectMonikerList class.
+    /// </summary>
+    public AnimEffectParentMkLstAnimationEffectMonikerList()
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the AnimEffectParentMkLstAnimationEffectMonikerList class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public AnimEffectParentMkLstAnimationEffectMonikerList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the AnimEffectParentMkLstAnimationEffectMonikerList class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public AnimEffectParentMkLstAnimationEffectMonikerList(params OpenXmlElement[] childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the AnimEffectParentMkLstAnimationEffectMonikerList class from outer XML.
+    /// </summary>
+    /// <param name="outerXml">Specifies the outer XML of the element.</param>
+    public AnimEffectParentMkLstAnimationEffectMonikerList(string outerXml) : base(outerXml)
+    {
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.Availability = FileFormatVersions.Office2016;
+        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
+        {
+            new AnyParticle(0, 0)
+        };
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<AnimEffectParentMkLstAnimationEffectMonikerList>(deep);
+}
+
+/// <summary>
+/// <para>Defines the OpenXmlAnimationEffectMonikerListElement Class.</para>
+/// <para>This class is available in Office 2016 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is :.</para>
+/// </summary>
+public abstract partial class OpenXmlAnimationEffectMonikerListElement : OpenXmlCompositeElement
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new(string.Empty, string.Empty);
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/powerpoint/2013/main/command", "CT_AnimationEffectMonikerList");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+
+    /// <summary>
+    /// Initializes a new instance of the OpenXmlAnimationEffectMonikerListElement class.
+    /// </summary>
+    protected OpenXmlAnimationEffectMonikerListElement()
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the OpenXmlAnimationEffectMonikerListElement class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    protected OpenXmlAnimationEffectMonikerListElement(IEnumerable<OpenXmlElement> childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the OpenXmlAnimationEffectMonikerListElement class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    protected OpenXmlAnimationEffectMonikerListElement(params OpenXmlElement[] childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the OpenXmlAnimationEffectMonikerListElement class from outer XML.
+    /// </summary>
+    /// <param name="outerXml">Specifies the outer XML of the element.</param>
+    protected OpenXmlAnimationEffectMonikerListElement(string outerXml) : base(outerXml)
+    {
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+    }
+}
+
+/// <summary>
+/// <para>Defines the OsfTaskPaneAppMonikerList Class.</para>
+/// <para>This class is available in Office 2016 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is pc:tkAppMkLst.</para>
+/// </summary>
+public partial class OsfTaskPaneAppMonikerList : OpenXmlCompositeElement
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/powerpoint/2013/main/command", "tkAppMkLst");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/powerpoint/2013/main/command", "CT_OsfTaskPaneAppMonikerList");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+
+    /// <summary>
+    /// Initializes a new instance of the OsfTaskPaneAppMonikerList class.
+    /// </summary>
+    public OsfTaskPaneAppMonikerList()
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the OsfTaskPaneAppMonikerList class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public OsfTaskPaneAppMonikerList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the OsfTaskPaneAppMonikerList class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public OsfTaskPaneAppMonikerList(params OpenXmlElement[] childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the OsfTaskPaneAppMonikerList class from outer XML.
+    /// </summary>
+    /// <param name="outerXml">Specifies the outer XML of the element.</param>
+    public OsfTaskPaneAppMonikerList(string outerXml) : base(outerXml)
+    {
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.Availability = FileFormatVersions.Office2016;
+        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
+        {
+            new AnyParticle(0, 0)
+        };
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<OsfTaskPaneAppMonikerList>(deep);
+}
+
+/// <summary>
+/// <para>Defines the SummaryZoomMonikerList Class.</para>
+/// <para>This class is available in Office 2016 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is pc:tocMkLst.</para>
+/// </summary>
+public partial class SummaryZoomMonikerList : OpenXmlCompositeElement
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/powerpoint/2013/main/command", "tocMkLst");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/powerpoint/2013/main/command", "CT_SummaryZoomMonikerList");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+
+    /// <summary>
+    /// Initializes a new instance of the SummaryZoomMonikerList class.
+    /// </summary>
+    public SummaryZoomMonikerList()
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the SummaryZoomMonikerList class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public SummaryZoomMonikerList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the SummaryZoomMonikerList class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public SummaryZoomMonikerList(params OpenXmlElement[] childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the SummaryZoomMonikerList class from outer XML.
+    /// </summary>
+    /// <param name="outerXml">Specifies the outer XML of the element.</param>
+    public SummaryZoomMonikerList(string outerXml) : base(outerXml)
+    {
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.Availability = FileFormatVersions.Office2016;
+        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
+        {
+            new AnyParticle(0, 0)
+        };
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<SummaryZoomMonikerList>(deep);
+}
+
+/// <summary>
+/// <para>Defines the SectionLinkObjMonikerList Class.</para>
+/// <para>This class is available in Office 2016 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is pc:sectionLnkObjMkLst.</para>
+/// </summary>
+public partial class SectionLinkObjMonikerList : OpenXmlCompositeElement
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/powerpoint/2013/main/command", "sectionLnkObjMkLst");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/powerpoint/2013/main/command", "CT_SectionLinkObjMonikerList");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+
+    /// <summary>
+    /// Initializes a new instance of the SectionLinkObjMonikerList class.
+    /// </summary>
+    public SectionLinkObjMonikerList()
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the SectionLinkObjMonikerList class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public SectionLinkObjMonikerList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the SectionLinkObjMonikerList class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public SectionLinkObjMonikerList(params OpenXmlElement[] childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the SectionLinkObjMonikerList class from outer XML.
+    /// </summary>
+    /// <param name="outerXml">Specifies the outer XML of the element.</param>
+    public SectionLinkObjMonikerList(string outerXml) : base(outerXml)
+    {
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.Availability = FileFormatVersions.Office2016;
+        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
+        {
+            new AnyParticle(0, 0)
+        };
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<SectionLinkObjMonikerList>(deep);
+}
+
+/// <summary>
+/// <para>Defines the DesignerTagMonikerList Class.</para>
+/// <para>This class is available in Office 2016 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is pc:designTagMkLst.</para>
+/// </summary>
+public partial class DesignerTagMonikerList : OpenXmlCompositeElement
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/powerpoint/2013/main/command", "designTagMkLst");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/powerpoint/2013/main/command", "CT_DesignerTagMonikerList");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+
+    /// <summary>
+    /// Initializes a new instance of the DesignerTagMonikerList class.
+    /// </summary>
+    public DesignerTagMonikerList()
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the DesignerTagMonikerList class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public DesignerTagMonikerList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the DesignerTagMonikerList class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public DesignerTagMonikerList(params OpenXmlElement[] childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the DesignerTagMonikerList class from outer XML.
+    /// </summary>
+    /// <param name="outerXml">Specifies the outer XML of the element.</param>
+    public DesignerTagMonikerList(string outerXml) : base(outerXml)
+    {
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.Availability = FileFormatVersions.Office2016;
+        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
+        {
+            new AnyParticle(0, 0)
+        };
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<DesignerTagMonikerList>(deep);
+}
+
+/// <summary>
+/// <para>Defines the CustomXmlPartMonikerList Class.</para>
+/// <para>This class is available in Office 2016 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is pc:cXmlMkLst.</para>
+/// </summary>
+public partial class CustomXmlPartMonikerList : OpenXmlCompositeElement
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/powerpoint/2013/main/command", "cXmlMkLst");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/powerpoint/2013/main/command", "CT_CustomXmlPartMonikerList");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+
+    /// <summary>
+    /// Initializes a new instance of the CustomXmlPartMonikerList class.
+    /// </summary>
+    public CustomXmlPartMonikerList()
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the CustomXmlPartMonikerList class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public CustomXmlPartMonikerList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the CustomXmlPartMonikerList class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public CustomXmlPartMonikerList(params OpenXmlElement[] childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the CustomXmlPartMonikerList class from outer XML.
+    /// </summary>
+    /// <param name="outerXml">Specifies the outer XML of the element.</param>
+    public CustomXmlPartMonikerList(string outerXml) : base(outerXml)
+    {
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.Availability = FileFormatVersions.Office2016;
+        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
+        {
+            new AnyParticle(0, 0)
+        };
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<CustomXmlPartMonikerList>(deep);
+}
+
+/// <summary>
+/// <para>Defines the DocumentMoniker Class.</para>
+/// <para>This class is available in Office 2016 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is pc:docMk.</para>
+/// </summary>
+public partial class DocumentMoniker : OpenXmlLeafElement
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/powerpoint/2013/main/command", "docMk");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/powerpoint/2013/main/command", "CT_DocumentMoniker");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.Availability = FileFormatVersions.Office2016;
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<DocumentMoniker>(deep);
+}
+
+/// <summary>
+/// <para>Defines the SlideMoniker Class.</para>
+/// <para>This class is available in Office 2016 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is pc:sldMk.</para>
+/// </summary>
+public partial class SlideMoniker : OpenXmlLeafElement
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/powerpoint/2013/main/command", "sldMk");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/powerpoint/2013/main/command", "CT_SlideMoniker");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    
+
+    /// <summary>
+    /// <para>cId, this property is only available in Office 2016 and later.</para>
+    /// <para>Represents the following attribute in the schema: cId</para>
+    /// </summary>
+    public UInt32Value? CId
+    {
+        get => GetAttribute<UInt32Value>();
+        set => SetAttribute(value);
+    }
+
+    /// <summary>
+    /// <para>sldId, this property is only available in Office 2016 and later.</para>
+    /// <para>Represents the following attribute in the schema: sldId</para>
+    /// </summary>
+    public UInt32Value? SldId
+    {
+        get => GetAttribute<UInt32Value>();
+        set => SetAttribute(value);
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.Availability = FileFormatVersions.Office2016;
+        builder.AddElement<SlideMoniker>()
+            .AddAttribute("cId", a => a.CId)
+            .AddAttribute("sldId", a => a.SldId, aBuilder =>
             {
-                new ElementParticle(OfficeOpenXml.Office2016.Presentation.Command.DocumentMoniker.ElementType, 1, 1, version: FileFormatVersions.Office2016),
-                new ElementParticle(OfficeOpenXml.Office2016.Presentation.Command.SlideMoniker.ElementType, 1, 1, version: FileFormatVersions.Office2016),
-                new AnyParticle(0, 0)
-            };
-        }
-
-        /// <summary>
-        /// <para>DocumentMoniker.</para>
-        /// <para>Represents the following element tag in the schema: pc:docMk.</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:pc = http://schemas.microsoft.com/office/powerpoint/2013/main/command
-        /// </remarks>
-        public OfficeOpenXml.Office2016.Presentation.Command.DocumentMoniker? DocumentMoniker
-        {
-            get => GetElement(OfficeOpenXml.Office2016.Presentation.Command.DocumentMoniker.ElementType) as OfficeOpenXml.Office2016.Presentation.Command.DocumentMoniker;
-            set => SetElement(value, OfficeOpenXml.Office2016.Presentation.Command.DocumentMoniker.ElementType);
-        }
-
-        /// <summary>
-        /// <para>SlideMoniker.</para>
-        /// <para>Represents the following element tag in the schema: pc:sldMk.</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:pc = http://schemas.microsoft.com/office/powerpoint/2013/main/command
-        /// </remarks>
-        public OfficeOpenXml.Office2016.Presentation.Command.SlideMoniker? SlideMoniker
-        {
-            get => GetElement(OfficeOpenXml.Office2016.Presentation.Command.SlideMoniker.ElementType) as OfficeOpenXml.Office2016.Presentation.Command.SlideMoniker;
-            set => SetElement(value, OfficeOpenXml.Office2016.Presentation.Command.SlideMoniker.ElementType);
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<SlideMonikerList>(deep);
+                aBuilder.AddValidator(RequiredValidator.Instance);
+                aBuilder.AddValidator(new NumberValidator() { MaxExclusive = (2147483648L), MinInclusive = (256L) });
+            });
     }
 
-    /// <summary>
-    /// <para>Defines the SlidePosMonikerList Class.</para>
-    /// <para>This class is available in Office 2016 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is pc:sldPosMkLst.</para>
-    /// </summary>
-    public partial class SlidePosMonikerList : OpenXmlCompositeElement
-    {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/powerpoint/2013/main/command", "sldPosMkLst");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/powerpoint/2013/main/command", "CT_SlidePosMonikerList");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the SlidePosMonikerList class.
-        /// </summary>
-        public SlidePosMonikerList()
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the SlidePosMonikerList class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public SlidePosMonikerList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the SlidePosMonikerList class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public SlidePosMonikerList(params OpenXmlElement[] childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the SlidePosMonikerList class from outer XML.
-        /// </summary>
-        /// <param name="outerXml">Specifies the outer XML of the element.</param>
-        public SlidePosMonikerList(string outerXml) : base(outerXml)
-        {
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-            builder.Availability = FileFormatVersions.Office2016;
-            builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-            {
-                new AnyParticle(0, 0)
-            };
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<SlidePosMonikerList>(deep);
-    }
-
-    /// <summary>
-    /// <para>Defines the NotesMonikerList Class.</para>
-    /// <para>This class is available in Office 2016 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is pc:notesMkLst.</para>
-    /// </summary>
-    public partial class NotesMonikerList : OpenXmlCompositeElement
-    {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/powerpoint/2013/main/command", "notesMkLst");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/powerpoint/2013/main/command", "CT_NotesMonikerList");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the NotesMonikerList class.
-        /// </summary>
-        public NotesMonikerList()
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the NotesMonikerList class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public NotesMonikerList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the NotesMonikerList class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public NotesMonikerList(params OpenXmlElement[] childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the NotesMonikerList class from outer XML.
-        /// </summary>
-        /// <param name="outerXml">Specifies the outer XML of the element.</param>
-        public NotesMonikerList(string outerXml) : base(outerXml)
-        {
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-            builder.Availability = FileFormatVersions.Office2016;
-            builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-            {
-                new AnyParticle(0, 0)
-            };
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<NotesMonikerList>(deep);
-    }
-
-    /// <summary>
-    /// <para>Defines the NotesTextMonikerList Class.</para>
-    /// <para>This class is available in Office 2016 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is pc:notesTxtMkLst.</para>
-    /// </summary>
-    public partial class NotesTextMonikerList : OpenXmlCompositeElement
-    {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/powerpoint/2013/main/command", "notesTxtMkLst");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/powerpoint/2013/main/command", "CT_NotesTextMonikerList");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the NotesTextMonikerList class.
-        /// </summary>
-        public NotesTextMonikerList()
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the NotesTextMonikerList class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public NotesTextMonikerList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the NotesTextMonikerList class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public NotesTextMonikerList(params OpenXmlElement[] childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the NotesTextMonikerList class from outer XML.
-        /// </summary>
-        /// <param name="outerXml">Specifies the outer XML of the element.</param>
-        public NotesTextMonikerList(string outerXml) : base(outerXml)
-        {
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-            builder.Availability = FileFormatVersions.Office2016;
-            builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-            {
-                new AnyParticle(0, 0)
-            };
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<NotesTextMonikerList>(deep);
-    }
-
-    /// <summary>
-    /// <para>Defines the NotesMasterMonikerList Class.</para>
-    /// <para>This class is available in Office 2016 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is pc:notesMasterMkLst.</para>
-    /// </summary>
-    public partial class NotesMasterMonikerList : OpenXmlCompositeElement
-    {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/powerpoint/2013/main/command", "notesMasterMkLst");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/powerpoint/2013/main/command", "CT_NotesMasterMonikerList");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the NotesMasterMonikerList class.
-        /// </summary>
-        public NotesMasterMonikerList()
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the NotesMasterMonikerList class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public NotesMasterMonikerList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the NotesMasterMonikerList class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public NotesMasterMonikerList(params OpenXmlElement[] childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the NotesMasterMonikerList class from outer XML.
-        /// </summary>
-        /// <param name="outerXml">Specifies the outer XML of the element.</param>
-        public NotesMasterMonikerList(string outerXml) : base(outerXml)
-        {
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-            builder.Availability = FileFormatVersions.Office2016;
-            builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-            {
-                new AnyParticle(0, 0)
-            };
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<NotesMasterMonikerList>(deep);
-    }
-
-    /// <summary>
-    /// <para>Defines the HandoutMonikerList Class.</para>
-    /// <para>This class is available in Office 2016 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is pc:handoutMkLst.</para>
-    /// </summary>
-    public partial class HandoutMonikerList : OpenXmlCompositeElement
-    {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/powerpoint/2013/main/command", "handoutMkLst");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/powerpoint/2013/main/command", "CT_HandoutMonikerList");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the HandoutMonikerList class.
-        /// </summary>
-        public HandoutMonikerList()
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the HandoutMonikerList class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public HandoutMonikerList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the HandoutMonikerList class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public HandoutMonikerList(params OpenXmlElement[] childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the HandoutMonikerList class from outer XML.
-        /// </summary>
-        /// <param name="outerXml">Specifies the outer XML of the element.</param>
-        public HandoutMonikerList(string outerXml) : base(outerXml)
-        {
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-            builder.Availability = FileFormatVersions.Office2016;
-            builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-            {
-                new AnyParticle(0, 0)
-            };
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<HandoutMonikerList>(deep);
-    }
-
-    /// <summary>
-    /// <para>Defines the AnimEffectMkLstAnimationEffectMonikerList Class.</para>
-    /// <para>This class is available in Office 2016 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is pc:animEffectMkLst.</para>
-    /// </summary>
-    public partial class AnimEffectMkLstAnimationEffectMonikerList : OpenXmlAnimationEffectMonikerListElement
-    {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/powerpoint/2013/main/command", "animEffectMkLst");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/powerpoint/2013/main/command", "CT_AnimationEffectMonikerList");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the AnimEffectMkLstAnimationEffectMonikerList class.
-        /// </summary>
-        public AnimEffectMkLstAnimationEffectMonikerList()
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the AnimEffectMkLstAnimationEffectMonikerList class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public AnimEffectMkLstAnimationEffectMonikerList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the AnimEffectMkLstAnimationEffectMonikerList class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public AnimEffectMkLstAnimationEffectMonikerList(params OpenXmlElement[] childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the AnimEffectMkLstAnimationEffectMonikerList class from outer XML.
-        /// </summary>
-        /// <param name="outerXml">Specifies the outer XML of the element.</param>
-        public AnimEffectMkLstAnimationEffectMonikerList(string outerXml) : base(outerXml)
-        {
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-            builder.Availability = FileFormatVersions.Office2016;
-            builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-            {
-                new AnyParticle(0, 0)
-            };
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<AnimEffectMkLstAnimationEffectMonikerList>(deep);
-    }
-
-    /// <summary>
-    /// <para>Defines the AnimEffectParentMkLstAnimationEffectMonikerList Class.</para>
-    /// <para>This class is available in Office 2016 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is pc:animEffectParentMkLst.</para>
-    /// </summary>
-    public partial class AnimEffectParentMkLstAnimationEffectMonikerList : OpenXmlAnimationEffectMonikerListElement
-    {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/powerpoint/2013/main/command", "animEffectParentMkLst");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/powerpoint/2013/main/command", "CT_AnimationEffectMonikerList");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the AnimEffectParentMkLstAnimationEffectMonikerList class.
-        /// </summary>
-        public AnimEffectParentMkLstAnimationEffectMonikerList()
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the AnimEffectParentMkLstAnimationEffectMonikerList class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public AnimEffectParentMkLstAnimationEffectMonikerList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the AnimEffectParentMkLstAnimationEffectMonikerList class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public AnimEffectParentMkLstAnimationEffectMonikerList(params OpenXmlElement[] childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the AnimEffectParentMkLstAnimationEffectMonikerList class from outer XML.
-        /// </summary>
-        /// <param name="outerXml">Specifies the outer XML of the element.</param>
-        public AnimEffectParentMkLstAnimationEffectMonikerList(string outerXml) : base(outerXml)
-        {
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-            builder.Availability = FileFormatVersions.Office2016;
-            builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-            {
-                new AnyParticle(0, 0)
-            };
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<AnimEffectParentMkLstAnimationEffectMonikerList>(deep);
-    }
-
-    /// <summary>
-    /// <para>Defines the OpenXmlAnimationEffectMonikerListElement Class.</para>
-    /// <para>This class is available in Office 2016 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is :.</para>
-    /// </summary>
-    public abstract partial class OpenXmlAnimationEffectMonikerListElement : OpenXmlCompositeElement
-    {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new(string.Empty, string.Empty);
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/powerpoint/2013/main/command", "CT_AnimationEffectMonikerList");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the OpenXmlAnimationEffectMonikerListElement class.
-        /// </summary>
-        protected OpenXmlAnimationEffectMonikerListElement()
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the OpenXmlAnimationEffectMonikerListElement class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        protected OpenXmlAnimationEffectMonikerListElement(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the OpenXmlAnimationEffectMonikerListElement class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        protected OpenXmlAnimationEffectMonikerListElement(params OpenXmlElement[] childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the OpenXmlAnimationEffectMonikerListElement class from outer XML.
-        /// </summary>
-        /// <param name="outerXml">Specifies the outer XML of the element.</param>
-        protected OpenXmlAnimationEffectMonikerListElement(string outerXml) : base(outerXml)
-        {
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-        }
-    }
-
-    /// <summary>
-    /// <para>Defines the OsfTaskPaneAppMonikerList Class.</para>
-    /// <para>This class is available in Office 2016 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is pc:tkAppMkLst.</para>
-    /// </summary>
-    public partial class OsfTaskPaneAppMonikerList : OpenXmlCompositeElement
-    {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/powerpoint/2013/main/command", "tkAppMkLst");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/powerpoint/2013/main/command", "CT_OsfTaskPaneAppMonikerList");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the OsfTaskPaneAppMonikerList class.
-        /// </summary>
-        public OsfTaskPaneAppMonikerList()
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the OsfTaskPaneAppMonikerList class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public OsfTaskPaneAppMonikerList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the OsfTaskPaneAppMonikerList class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public OsfTaskPaneAppMonikerList(params OpenXmlElement[] childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the OsfTaskPaneAppMonikerList class from outer XML.
-        /// </summary>
-        /// <param name="outerXml">Specifies the outer XML of the element.</param>
-        public OsfTaskPaneAppMonikerList(string outerXml) : base(outerXml)
-        {
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-            builder.Availability = FileFormatVersions.Office2016;
-            builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-            {
-                new AnyParticle(0, 0)
-            };
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<OsfTaskPaneAppMonikerList>(deep);
-    }
-
-    /// <summary>
-    /// <para>Defines the SummaryZoomMonikerList Class.</para>
-    /// <para>This class is available in Office 2016 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is pc:tocMkLst.</para>
-    /// </summary>
-    public partial class SummaryZoomMonikerList : OpenXmlCompositeElement
-    {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/powerpoint/2013/main/command", "tocMkLst");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/powerpoint/2013/main/command", "CT_SummaryZoomMonikerList");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the SummaryZoomMonikerList class.
-        /// </summary>
-        public SummaryZoomMonikerList()
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the SummaryZoomMonikerList class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public SummaryZoomMonikerList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the SummaryZoomMonikerList class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public SummaryZoomMonikerList(params OpenXmlElement[] childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the SummaryZoomMonikerList class from outer XML.
-        /// </summary>
-        /// <param name="outerXml">Specifies the outer XML of the element.</param>
-        public SummaryZoomMonikerList(string outerXml) : base(outerXml)
-        {
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-            builder.Availability = FileFormatVersions.Office2016;
-            builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-            {
-                new AnyParticle(0, 0)
-            };
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<SummaryZoomMonikerList>(deep);
-    }
-
-    /// <summary>
-    /// <para>Defines the SectionLinkObjMonikerList Class.</para>
-    /// <para>This class is available in Office 2016 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is pc:sectionLnkObjMkLst.</para>
-    /// </summary>
-    public partial class SectionLinkObjMonikerList : OpenXmlCompositeElement
-    {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/powerpoint/2013/main/command", "sectionLnkObjMkLst");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/powerpoint/2013/main/command", "CT_SectionLinkObjMonikerList");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the SectionLinkObjMonikerList class.
-        /// </summary>
-        public SectionLinkObjMonikerList()
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the SectionLinkObjMonikerList class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public SectionLinkObjMonikerList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the SectionLinkObjMonikerList class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public SectionLinkObjMonikerList(params OpenXmlElement[] childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the SectionLinkObjMonikerList class from outer XML.
-        /// </summary>
-        /// <param name="outerXml">Specifies the outer XML of the element.</param>
-        public SectionLinkObjMonikerList(string outerXml) : base(outerXml)
-        {
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-            builder.Availability = FileFormatVersions.Office2016;
-            builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-            {
-                new AnyParticle(0, 0)
-            };
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<SectionLinkObjMonikerList>(deep);
-    }
-
-    /// <summary>
-    /// <para>Defines the DesignerTagMonikerList Class.</para>
-    /// <para>This class is available in Office 2016 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is pc:designTagMkLst.</para>
-    /// </summary>
-    public partial class DesignerTagMonikerList : OpenXmlCompositeElement
-    {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/powerpoint/2013/main/command", "designTagMkLst");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/powerpoint/2013/main/command", "CT_DesignerTagMonikerList");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the DesignerTagMonikerList class.
-        /// </summary>
-        public DesignerTagMonikerList()
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the DesignerTagMonikerList class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public DesignerTagMonikerList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the DesignerTagMonikerList class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public DesignerTagMonikerList(params OpenXmlElement[] childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the DesignerTagMonikerList class from outer XML.
-        /// </summary>
-        /// <param name="outerXml">Specifies the outer XML of the element.</param>
-        public DesignerTagMonikerList(string outerXml) : base(outerXml)
-        {
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-            builder.Availability = FileFormatVersions.Office2016;
-            builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-            {
-                new AnyParticle(0, 0)
-            };
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<DesignerTagMonikerList>(deep);
-    }
-
-    /// <summary>
-    /// <para>Defines the CustomXmlPartMonikerList Class.</para>
-    /// <para>This class is available in Office 2016 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is pc:cXmlMkLst.</para>
-    /// </summary>
-    public partial class CustomXmlPartMonikerList : OpenXmlCompositeElement
-    {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/powerpoint/2013/main/command", "cXmlMkLst");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/powerpoint/2013/main/command", "CT_CustomXmlPartMonikerList");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the CustomXmlPartMonikerList class.
-        /// </summary>
-        public CustomXmlPartMonikerList()
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the CustomXmlPartMonikerList class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public CustomXmlPartMonikerList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the CustomXmlPartMonikerList class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public CustomXmlPartMonikerList(params OpenXmlElement[] childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the CustomXmlPartMonikerList class from outer XML.
-        /// </summary>
-        /// <param name="outerXml">Specifies the outer XML of the element.</param>
-        public CustomXmlPartMonikerList(string outerXml) : base(outerXml)
-        {
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-            builder.Availability = FileFormatVersions.Office2016;
-            builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-            {
-                new AnyParticle(0, 0)
-            };
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<CustomXmlPartMonikerList>(deep);
-    }
-
-    /// <summary>
-    /// <para>Defines the DocumentMoniker Class.</para>
-    /// <para>This class is available in Office 2016 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is pc:docMk.</para>
-    /// </summary>
-    public partial class DocumentMoniker : OpenXmlLeafElement
-    {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/powerpoint/2013/main/command", "docMk");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/powerpoint/2013/main/command", "CT_DocumentMoniker");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the DocumentMoniker class.
-        /// </summary>
-        public DocumentMoniker()
-        {
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-            builder.Availability = FileFormatVersions.Office2016;
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<DocumentMoniker>(deep);
-    }
-
-    /// <summary>
-    /// <para>Defines the SlideMoniker Class.</para>
-    /// <para>This class is available in Office 2016 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is pc:sldMk.</para>
-    /// </summary>
-    public partial class SlideMoniker : OpenXmlLeafElement
-    {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/powerpoint/2013/main/command", "sldMk");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/powerpoint/2013/main/command", "CT_SlideMoniker");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the SlideMoniker class.
-        /// </summary>
-        public SlideMoniker()
-        {
-        }
-
-        /// <summary>
-        /// <para>cId, this property is only available in Office 2016 and later.</para>
-        /// <para>Represents the following attribute in the schema: cId</para>
-        /// </summary>
-        public UInt32Value? CId
-        {
-            get => GetAttribute<UInt32Value>();
-            set => SetAttribute(value);
-        }
-
-        /// <summary>
-        /// <para>sldId, this property is only available in Office 2016 and later.</para>
-        /// <para>Represents the following attribute in the schema: sldId</para>
-        /// </summary>
-        public UInt32Value? SldId
-        {
-            get => GetAttribute<UInt32Value>();
-            set => SetAttribute(value);
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-            builder.Availability = FileFormatVersions.Office2016;
-            builder.AddElement<SlideMoniker>()
-                .AddAttribute("cId", a => a.CId)
-                .AddAttribute("sldId", a => a.SldId, aBuilder =>
-                {
-                    aBuilder.AddValidator(RequiredValidator.Instance);
-                    aBuilder.AddValidator(new NumberValidator() { MaxExclusive = (2147483648L), MinInclusive = (256L) });
-                });
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<SlideMoniker>(deep);
-    }
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<SlideMoniker>(deep);
 }

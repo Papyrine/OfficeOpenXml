@@ -12,407 +12,406 @@ using System;
 using System.Collections.Generic;
 using System.IO.Packaging;
 
-namespace OfficeOpenXml.Office.CoverPageProps
+namespace OfficeOpenXml.Office.CoverPageProps;
+
+/// <summary>
+/// <para>Defines the CoverPageProperties Class.</para>
+/// <para>This class is available in Office 2007 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is cppr:CoverPageProperties.</para>
+/// </summary>
+/// <remarks>
+/// <para>The following table lists the possible child types:</para>
+/// <list type="bullet">
+///   <item><see cref="OfficeOpenXml.Office.CoverPageProps.PublishDate" /> <c>&lt;cppr:PublishDate></c></item>
+///   <item><see cref="OfficeOpenXml.Office.CoverPageProps.DocumentAbstract" /> <c>&lt;cppr:Abstract></c></item>
+///   <item><see cref="OfficeOpenXml.Office.CoverPageProps.CompanyAddress" /> <c>&lt;cppr:CompanyAddress></c></item>
+///   <item><see cref="OfficeOpenXml.Office.CoverPageProps.CompanyPhoneNumber" /> <c>&lt;cppr:CompanyPhone></c></item>
+///   <item><see cref="OfficeOpenXml.Office.CoverPageProps.CompanyFaxNumber" /> <c>&lt;cppr:CompanyFax></c></item>
+///   <item><see cref="OfficeOpenXml.Office.CoverPageProps.CompanyEmailAddress" /> <c>&lt;cppr:CompanyEmail></c></item>
+/// </list>
+/// </remarks>
+public partial class CoverPageProperties : OpenXmlCompositeElement
 {
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/2006/coverPageProps", "CoverPageProperties");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/2006/coverPageProps", "CT_CoverPageProperties");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+
     /// <summary>
-    /// <para>Defines the CoverPageProperties Class.</para>
-    /// <para>This class is available in Office 2007 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is cppr:CoverPageProperties.</para>
+    /// Initializes a new instance of the CoverPageProperties class.
+    /// </summary>
+    public CoverPageProperties()
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the CoverPageProperties class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public CoverPageProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the CoverPageProperties class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public CoverPageProperties(params OpenXmlElement[] childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the CoverPageProperties class from outer XML.
+    /// </summary>
+    /// <param name="outerXml">Specifies the outer XML of the element.</param>
+    public CoverPageProperties(string outerXml) : base(outerXml)
+    {
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.AddChild(OfficeOpenXml.Office.CoverPageProps.PublishDate.ElementType, static () => new OfficeOpenXml.Office.CoverPageProps.PublishDate());
+        builder.AddChild(OfficeOpenXml.Office.CoverPageProps.DocumentAbstract.ElementType, static () => new OfficeOpenXml.Office.CoverPageProps.DocumentAbstract());
+        builder.AddChild(OfficeOpenXml.Office.CoverPageProps.CompanyAddress.ElementType, static () => new OfficeOpenXml.Office.CoverPageProps.CompanyAddress());
+        builder.AddChild(OfficeOpenXml.Office.CoverPageProps.CompanyPhoneNumber.ElementType, static () => new OfficeOpenXml.Office.CoverPageProps.CompanyPhoneNumber());
+        builder.AddChild(OfficeOpenXml.Office.CoverPageProps.CompanyFaxNumber.ElementType, static () => new OfficeOpenXml.Office.CoverPageProps.CompanyFaxNumber());
+        builder.AddChild(OfficeOpenXml.Office.CoverPageProps.CompanyEmailAddress.ElementType, static () => new OfficeOpenXml.Office.CoverPageProps.CompanyEmailAddress());
+        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
+        {
+            new ElementParticle(OfficeOpenXml.Office.CoverPageProps.PublishDate.ElementType, 1, 1),
+            new ElementParticle(OfficeOpenXml.Office.CoverPageProps.DocumentAbstract.ElementType, 1, 1),
+            new ElementParticle(OfficeOpenXml.Office.CoverPageProps.CompanyAddress.ElementType, 1, 1),
+            new ElementParticle(OfficeOpenXml.Office.CoverPageProps.CompanyPhoneNumber.ElementType, 1, 1),
+            new ElementParticle(OfficeOpenXml.Office.CoverPageProps.CompanyFaxNumber.ElementType, 1, 1),
+            new ElementParticle(OfficeOpenXml.Office.CoverPageProps.CompanyEmailAddress.ElementType, 1, 1)
+        };
+    }
+
+    /// <summary>
+    /// <para>PublishDate.</para>
+    /// <para>Represents the following element tag in the schema: cppr:PublishDate.</para>
     /// </summary>
     /// <remarks>
-    /// <para>The following table lists the possible child types:</para>
-    /// <list type="bullet">
-    ///   <item><description><see cref="OfficeOpenXml.Office.CoverPageProps.PublishDate" /> <c>&lt;cppr:PublishDate></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Office.CoverPageProps.DocumentAbstract" /> <c>&lt;cppr:Abstract></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Office.CoverPageProps.CompanyAddress" /> <c>&lt;cppr:CompanyAddress></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Office.CoverPageProps.CompanyPhoneNumber" /> <c>&lt;cppr:CompanyPhone></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Office.CoverPageProps.CompanyFaxNumber" /> <c>&lt;cppr:CompanyFax></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Office.CoverPageProps.CompanyEmailAddress" /> <c>&lt;cppr:CompanyEmail></c></description></item>
-    /// </list>
+    /// xmlns:cppr = http://schemas.microsoft.com/office/2006/coverPageProps
     /// </remarks>
-    public partial class CoverPageProperties : OpenXmlCompositeElement
+    public OfficeOpenXml.Office.CoverPageProps.PublishDate? PublishDate
     {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/2006/coverPageProps", "CoverPageProperties");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/2006/coverPageProps", "CT_CoverPageProperties");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the CoverPageProperties class.
-        /// </summary>
-        public CoverPageProperties()
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the CoverPageProperties class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public CoverPageProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the CoverPageProperties class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public CoverPageProperties(params OpenXmlElement[] childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the CoverPageProperties class from outer XML.
-        /// </summary>
-        /// <param name="outerXml">Specifies the outer XML of the element.</param>
-        public CoverPageProperties(string outerXml) : base(outerXml)
-        {
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-            builder.AddChild(OfficeOpenXml.Office.CoverPageProps.PublishDate.ElementType, static () => new OfficeOpenXml.Office.CoverPageProps.PublishDate());
-            builder.AddChild(OfficeOpenXml.Office.CoverPageProps.DocumentAbstract.ElementType, static () => new OfficeOpenXml.Office.CoverPageProps.DocumentAbstract());
-            builder.AddChild(OfficeOpenXml.Office.CoverPageProps.CompanyAddress.ElementType, static () => new OfficeOpenXml.Office.CoverPageProps.CompanyAddress());
-            builder.AddChild(OfficeOpenXml.Office.CoverPageProps.CompanyPhoneNumber.ElementType, static () => new OfficeOpenXml.Office.CoverPageProps.CompanyPhoneNumber());
-            builder.AddChild(OfficeOpenXml.Office.CoverPageProps.CompanyFaxNumber.ElementType, static () => new OfficeOpenXml.Office.CoverPageProps.CompanyFaxNumber());
-            builder.AddChild(OfficeOpenXml.Office.CoverPageProps.CompanyEmailAddress.ElementType, static () => new OfficeOpenXml.Office.CoverPageProps.CompanyEmailAddress());
-            builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-            {
-                new ElementParticle(OfficeOpenXml.Office.CoverPageProps.PublishDate.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.Office.CoverPageProps.DocumentAbstract.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.Office.CoverPageProps.CompanyAddress.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.Office.CoverPageProps.CompanyPhoneNumber.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.Office.CoverPageProps.CompanyFaxNumber.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.Office.CoverPageProps.CompanyEmailAddress.ElementType, 1, 1)
-            };
-        }
-
-        /// <summary>
-        /// <para>PublishDate.</para>
-        /// <para>Represents the following element tag in the schema: cppr:PublishDate.</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:cppr = http://schemas.microsoft.com/office/2006/coverPageProps
-        /// </remarks>
-        public OfficeOpenXml.Office.CoverPageProps.PublishDate? PublishDate
-        {
-            get => GetElement(OfficeOpenXml.Office.CoverPageProps.PublishDate.ElementType) as OfficeOpenXml.Office.CoverPageProps.PublishDate;
-            set => SetElement(value, OfficeOpenXml.Office.CoverPageProps.PublishDate.ElementType);
-        }
-
-        /// <summary>
-        /// <para>DocumentAbstract.</para>
-        /// <para>Represents the following element tag in the schema: cppr:Abstract.</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:cppr = http://schemas.microsoft.com/office/2006/coverPageProps
-        /// </remarks>
-        public OfficeOpenXml.Office.CoverPageProps.DocumentAbstract? DocumentAbstract
-        {
-            get => GetElement(OfficeOpenXml.Office.CoverPageProps.DocumentAbstract.ElementType) as OfficeOpenXml.Office.CoverPageProps.DocumentAbstract;
-            set => SetElement(value, OfficeOpenXml.Office.CoverPageProps.DocumentAbstract.ElementType);
-        }
-
-        /// <summary>
-        /// <para>CompanyAddress.</para>
-        /// <para>Represents the following element tag in the schema: cppr:CompanyAddress.</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:cppr = http://schemas.microsoft.com/office/2006/coverPageProps
-        /// </remarks>
-        public OfficeOpenXml.Office.CoverPageProps.CompanyAddress? CompanyAddress
-        {
-            get => GetElement(OfficeOpenXml.Office.CoverPageProps.CompanyAddress.ElementType) as OfficeOpenXml.Office.CoverPageProps.CompanyAddress;
-            set => SetElement(value, OfficeOpenXml.Office.CoverPageProps.CompanyAddress.ElementType);
-        }
-
-        /// <summary>
-        /// <para>CompanyPhoneNumber.</para>
-        /// <para>Represents the following element tag in the schema: cppr:CompanyPhone.</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:cppr = http://schemas.microsoft.com/office/2006/coverPageProps
-        /// </remarks>
-        public OfficeOpenXml.Office.CoverPageProps.CompanyPhoneNumber? CompanyPhoneNumber
-        {
-            get => GetElement(OfficeOpenXml.Office.CoverPageProps.CompanyPhoneNumber.ElementType) as OfficeOpenXml.Office.CoverPageProps.CompanyPhoneNumber;
-            set => SetElement(value, OfficeOpenXml.Office.CoverPageProps.CompanyPhoneNumber.ElementType);
-        }
-
-        /// <summary>
-        /// <para>CompanyFaxNumber.</para>
-        /// <para>Represents the following element tag in the schema: cppr:CompanyFax.</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:cppr = http://schemas.microsoft.com/office/2006/coverPageProps
-        /// </remarks>
-        public OfficeOpenXml.Office.CoverPageProps.CompanyFaxNumber? CompanyFaxNumber
-        {
-            get => GetElement(OfficeOpenXml.Office.CoverPageProps.CompanyFaxNumber.ElementType) as OfficeOpenXml.Office.CoverPageProps.CompanyFaxNumber;
-            set => SetElement(value, OfficeOpenXml.Office.CoverPageProps.CompanyFaxNumber.ElementType);
-        }
-
-        /// <summary>
-        /// <para>CompanyEmailAddress.</para>
-        /// <para>Represents the following element tag in the schema: cppr:CompanyEmail.</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:cppr = http://schemas.microsoft.com/office/2006/coverPageProps
-        /// </remarks>
-        public OfficeOpenXml.Office.CoverPageProps.CompanyEmailAddress? CompanyEmailAddress
-        {
-            get => GetElement(OfficeOpenXml.Office.CoverPageProps.CompanyEmailAddress.ElementType) as OfficeOpenXml.Office.CoverPageProps.CompanyEmailAddress;
-            set => SetElement(value, OfficeOpenXml.Office.CoverPageProps.CompanyEmailAddress.ElementType);
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<CoverPageProperties>(deep);
+        get => GetElement(OfficeOpenXml.Office.CoverPageProps.PublishDate.ElementType) as OfficeOpenXml.Office.CoverPageProps.PublishDate;
+        set => SetElement(value, OfficeOpenXml.Office.CoverPageProps.PublishDate.ElementType);
     }
 
     /// <summary>
-    /// <para>Defines the PublishDate Class.</para>
-    /// <para>This class is available in Office 2007 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is cppr:PublishDate.</para>
+    /// <para>DocumentAbstract.</para>
+    /// <para>Represents the following element tag in the schema: cppr:Abstract.</para>
     /// </summary>
-    public partial class PublishDate : OpenXmlLeafTextElement
+    /// <remarks>
+    /// xmlns:cppr = http://schemas.microsoft.com/office/2006/coverPageProps
+    /// </remarks>
+    public OfficeOpenXml.Office.CoverPageProps.DocumentAbstract? DocumentAbstract
     {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/2006/coverPageProps", "PublishDate");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/2006/coverPageProps", "ST_PublishDate");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the PublishDate class.
-        /// </summary>
-        public PublishDate()
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the PublishDate class with the specified text content.
-        /// </summary>
-        /// <param name="text">Specifies the text content of the element.</param>
-        public PublishDate(string text) : base(text)
-        {
-        }
-
-        internal override OpenXmlSimpleType InnerTextToValue(string text)
-        {
-            return new StringValue { InnerText = text };
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<PublishDate>(deep);
+        get => GetElement(OfficeOpenXml.Office.CoverPageProps.DocumentAbstract.ElementType) as OfficeOpenXml.Office.CoverPageProps.DocumentAbstract;
+        set => SetElement(value, OfficeOpenXml.Office.CoverPageProps.DocumentAbstract.ElementType);
     }
 
     /// <summary>
-    /// <para>Defines the DocumentAbstract Class.</para>
-    /// <para>This class is available in Office 2007 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is cppr:Abstract.</para>
+    /// <para>CompanyAddress.</para>
+    /// <para>Represents the following element tag in the schema: cppr:CompanyAddress.</para>
     /// </summary>
-    public partial class DocumentAbstract : OpenXmlLeafTextElement
+    /// <remarks>
+    /// xmlns:cppr = http://schemas.microsoft.com/office/2006/coverPageProps
+    /// </remarks>
+    public OfficeOpenXml.Office.CoverPageProps.CompanyAddress? CompanyAddress
     {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/2006/coverPageProps", "Abstract");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://www.w3.org/2001/XMLSchema", "string");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the DocumentAbstract class.
-        /// </summary>
-        public DocumentAbstract()
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the DocumentAbstract class with the specified text content.
-        /// </summary>
-        /// <param name="text">Specifies the text content of the element.</param>
-        public DocumentAbstract(string text) : base(text)
-        {
-        }
-
-        internal override OpenXmlSimpleType InnerTextToValue(string text)
-        {
-            return new StringValue { InnerText = text };
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<DocumentAbstract>(deep);
+        get => GetElement(OfficeOpenXml.Office.CoverPageProps.CompanyAddress.ElementType) as OfficeOpenXml.Office.CoverPageProps.CompanyAddress;
+        set => SetElement(value, OfficeOpenXml.Office.CoverPageProps.CompanyAddress.ElementType);
     }
 
     /// <summary>
-    /// <para>Defines the CompanyAddress Class.</para>
-    /// <para>This class is available in Office 2007 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is cppr:CompanyAddress.</para>
+    /// <para>CompanyPhoneNumber.</para>
+    /// <para>Represents the following element tag in the schema: cppr:CompanyPhone.</para>
     /// </summary>
-    public partial class CompanyAddress : OpenXmlLeafTextElement
+    /// <remarks>
+    /// xmlns:cppr = http://schemas.microsoft.com/office/2006/coverPageProps
+    /// </remarks>
+    public OfficeOpenXml.Office.CoverPageProps.CompanyPhoneNumber? CompanyPhoneNumber
     {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/2006/coverPageProps", "CompanyAddress");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://www.w3.org/2001/XMLSchema", "string");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the CompanyAddress class.
-        /// </summary>
-        public CompanyAddress()
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the CompanyAddress class with the specified text content.
-        /// </summary>
-        /// <param name="text">Specifies the text content of the element.</param>
-        public CompanyAddress(string text) : base(text)
-        {
-        }
-
-        internal override OpenXmlSimpleType InnerTextToValue(string text)
-        {
-            return new StringValue { InnerText = text };
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<CompanyAddress>(deep);
+        get => GetElement(OfficeOpenXml.Office.CoverPageProps.CompanyPhoneNumber.ElementType) as OfficeOpenXml.Office.CoverPageProps.CompanyPhoneNumber;
+        set => SetElement(value, OfficeOpenXml.Office.CoverPageProps.CompanyPhoneNumber.ElementType);
     }
 
     /// <summary>
-    /// <para>Defines the CompanyPhoneNumber Class.</para>
-    /// <para>This class is available in Office 2007 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is cppr:CompanyPhone.</para>
+    /// <para>CompanyFaxNumber.</para>
+    /// <para>Represents the following element tag in the schema: cppr:CompanyFax.</para>
     /// </summary>
-    public partial class CompanyPhoneNumber : OpenXmlLeafTextElement
+    /// <remarks>
+    /// xmlns:cppr = http://schemas.microsoft.com/office/2006/coverPageProps
+    /// </remarks>
+    public OfficeOpenXml.Office.CoverPageProps.CompanyFaxNumber? CompanyFaxNumber
     {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/2006/coverPageProps", "CompanyPhone");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://www.w3.org/2001/XMLSchema", "string");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the CompanyPhoneNumber class.
-        /// </summary>
-        public CompanyPhoneNumber()
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the CompanyPhoneNumber class with the specified text content.
-        /// </summary>
-        /// <param name="text">Specifies the text content of the element.</param>
-        public CompanyPhoneNumber(string text) : base(text)
-        {
-        }
-
-        internal override OpenXmlSimpleType InnerTextToValue(string text)
-        {
-            return new StringValue { InnerText = text };
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<CompanyPhoneNumber>(deep);
+        get => GetElement(OfficeOpenXml.Office.CoverPageProps.CompanyFaxNumber.ElementType) as OfficeOpenXml.Office.CoverPageProps.CompanyFaxNumber;
+        set => SetElement(value, OfficeOpenXml.Office.CoverPageProps.CompanyFaxNumber.ElementType);
     }
 
     /// <summary>
-    /// <para>Defines the CompanyFaxNumber Class.</para>
-    /// <para>This class is available in Office 2007 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is cppr:CompanyFax.</para>
+    /// <para>CompanyEmailAddress.</para>
+    /// <para>Represents the following element tag in the schema: cppr:CompanyEmail.</para>
     /// </summary>
-    public partial class CompanyFaxNumber : OpenXmlLeafTextElement
+    /// <remarks>
+    /// xmlns:cppr = http://schemas.microsoft.com/office/2006/coverPageProps
+    /// </remarks>
+    public OfficeOpenXml.Office.CoverPageProps.CompanyEmailAddress? CompanyEmailAddress
     {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/2006/coverPageProps", "CompanyFax");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://www.w3.org/2001/XMLSchema", "string");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+        get => GetElement(OfficeOpenXml.Office.CoverPageProps.CompanyEmailAddress.ElementType) as OfficeOpenXml.Office.CoverPageProps.CompanyEmailAddress;
+        set => SetElement(value, OfficeOpenXml.Office.CoverPageProps.CompanyEmailAddress.ElementType);
+    }
 
-        /// <summary>
-        /// Initializes a new instance of the CompanyFaxNumber class.
-        /// </summary>
-        public CompanyFaxNumber()
-        {
-        }
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<CoverPageProperties>(deep);
+}
 
-        /// <summary>
-        /// Initializes a new instance of the CompanyFaxNumber class with the specified text content.
-        /// </summary>
-        /// <param name="text">Specifies the text content of the element.</param>
-        public CompanyFaxNumber(string text) : base(text)
-        {
-        }
+/// <summary>
+/// <para>Defines the PublishDate Class.</para>
+/// <para>This class is available in Office 2007 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is cppr:PublishDate.</para>
+/// </summary>
+public partial class PublishDate : OpenXmlLeafTextElement
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/2006/coverPageProps", "PublishDate");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/2006/coverPageProps", "ST_PublishDate");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
 
-        internal override OpenXmlSimpleType InnerTextToValue(string text)
-        {
-            return new StringValue { InnerText = text };
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<CompanyFaxNumber>(deep);
+    /// <summary>
+    /// Initializes a new instance of the PublishDate class.
+    /// </summary>
+    public PublishDate()
+    {
     }
 
     /// <summary>
-    /// <para>Defines the CompanyEmailAddress Class.</para>
-    /// <para>This class is available in Office 2007 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is cppr:CompanyEmail.</para>
+    /// Initializes a new instance of the PublishDate class with the specified text content.
     /// </summary>
-    public partial class CompanyEmailAddress : OpenXmlLeafTextElement
+    /// <param name="text">Specifies the text content of the element.</param>
+    public PublishDate(string text) : base(text)
     {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/2006/coverPageProps", "CompanyEmail");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://www.w3.org/2001/XMLSchema", "string");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the CompanyEmailAddress class.
-        /// </summary>
-        public CompanyEmailAddress()
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the CompanyEmailAddress class with the specified text content.
-        /// </summary>
-        /// <param name="text">Specifies the text content of the element.</param>
-        public CompanyEmailAddress(string text) : base(text)
-        {
-        }
-
-        internal override OpenXmlSimpleType InnerTextToValue(string text)
-        {
-            return new StringValue { InnerText = text };
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<CompanyEmailAddress>(deep);
     }
+
+    internal override OpenXmlSimpleType InnerTextToValue(string text)
+    {
+        return new StringValue { InnerText = text };
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<PublishDate>(deep);
+}
+
+/// <summary>
+/// <para>Defines the DocumentAbstract Class.</para>
+/// <para>This class is available in Office 2007 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is cppr:Abstract.</para>
+/// </summary>
+public partial class DocumentAbstract : OpenXmlLeafTextElement
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/2006/coverPageProps", "Abstract");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://www.w3.org/2001/XMLSchema", "string");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+
+    /// <summary>
+    /// Initializes a new instance of the DocumentAbstract class.
+    /// </summary>
+    public DocumentAbstract()
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the DocumentAbstract class with the specified text content.
+    /// </summary>
+    /// <param name="text">Specifies the text content of the element.</param>
+    public DocumentAbstract(string text) : base(text)
+    {
+    }
+
+    internal override OpenXmlSimpleType InnerTextToValue(string text)
+    {
+        return new StringValue { InnerText = text };
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<DocumentAbstract>(deep);
+}
+
+/// <summary>
+/// <para>Defines the CompanyAddress Class.</para>
+/// <para>This class is available in Office 2007 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is cppr:CompanyAddress.</para>
+/// </summary>
+public partial class CompanyAddress : OpenXmlLeafTextElement
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/2006/coverPageProps", "CompanyAddress");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://www.w3.org/2001/XMLSchema", "string");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+
+    /// <summary>
+    /// Initializes a new instance of the CompanyAddress class.
+    /// </summary>
+    public CompanyAddress()
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the CompanyAddress class with the specified text content.
+    /// </summary>
+    /// <param name="text">Specifies the text content of the element.</param>
+    public CompanyAddress(string text) : base(text)
+    {
+    }
+
+    internal override OpenXmlSimpleType InnerTextToValue(string text)
+    {
+        return new StringValue { InnerText = text };
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<CompanyAddress>(deep);
+}
+
+/// <summary>
+/// <para>Defines the CompanyPhoneNumber Class.</para>
+/// <para>This class is available in Office 2007 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is cppr:CompanyPhone.</para>
+/// </summary>
+public partial class CompanyPhoneNumber : OpenXmlLeafTextElement
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/2006/coverPageProps", "CompanyPhone");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://www.w3.org/2001/XMLSchema", "string");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+
+    /// <summary>
+    /// Initializes a new instance of the CompanyPhoneNumber class.
+    /// </summary>
+    public CompanyPhoneNumber()
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the CompanyPhoneNumber class with the specified text content.
+    /// </summary>
+    /// <param name="text">Specifies the text content of the element.</param>
+    public CompanyPhoneNumber(string text) : base(text)
+    {
+    }
+
+    internal override OpenXmlSimpleType InnerTextToValue(string text)
+    {
+        return new StringValue { InnerText = text };
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<CompanyPhoneNumber>(deep);
+}
+
+/// <summary>
+/// <para>Defines the CompanyFaxNumber Class.</para>
+/// <para>This class is available in Office 2007 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is cppr:CompanyFax.</para>
+/// </summary>
+public partial class CompanyFaxNumber : OpenXmlLeafTextElement
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/2006/coverPageProps", "CompanyFax");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://www.w3.org/2001/XMLSchema", "string");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+
+    /// <summary>
+    /// Initializes a new instance of the CompanyFaxNumber class.
+    /// </summary>
+    public CompanyFaxNumber()
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the CompanyFaxNumber class with the specified text content.
+    /// </summary>
+    /// <param name="text">Specifies the text content of the element.</param>
+    public CompanyFaxNumber(string text) : base(text)
+    {
+    }
+
+    internal override OpenXmlSimpleType InnerTextToValue(string text)
+    {
+        return new StringValue { InnerText = text };
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<CompanyFaxNumber>(deep);
+}
+
+/// <summary>
+/// <para>Defines the CompanyEmailAddress Class.</para>
+/// <para>This class is available in Office 2007 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is cppr:CompanyEmail.</para>
+/// </summary>
+public partial class CompanyEmailAddress : OpenXmlLeafTextElement
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/2006/coverPageProps", "CompanyEmail");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://www.w3.org/2001/XMLSchema", "string");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+
+    /// <summary>
+    /// Initializes a new instance of the CompanyEmailAddress class.
+    /// </summary>
+    public CompanyEmailAddress()
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the CompanyEmailAddress class with the specified text content.
+    /// </summary>
+    /// <param name="text">Specifies the text content of the element.</param>
+    public CompanyEmailAddress(string text) : base(text)
+    {
+    }
+
+    internal override OpenXmlSimpleType InnerTextToValue(string text)
+    {
+        return new StringValue { InnerText = text };
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<CompanyEmailAddress>(deep);
 }

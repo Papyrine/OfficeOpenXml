@@ -11,82 +11,81 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 
-namespace OfficeOpenXml.Packaging
+namespace OfficeOpenXml.Packaging;
+
+/// <summary>
+/// Defines the WorkbookPersonPart
+/// </summary>
+public partial class WorkbookPersonPart : OpenXmlPart,
+    IFixedContentTypePart
 {
+    internal const string ContentTypeConstant = "application/vnd.ms-excel.person+xml";
+    internal const string RelationshipTypeConstant = "http://schemas.microsoft.com/office/2017/10/relationships/person";
+    private OfficeOpenXml.Office2019.Excel.ThreadedComments.PersonList? _rootElement;
+
     /// <summary>
-    /// Defines the WorkbookPersonPart
+    /// Creates an instance of the WorkbookPersonPart OpenXmlType
     /// </summary>
-    public partial class WorkbookPersonPart : OpenXmlPart,
-        IFixedContentTypePart
+    internal WorkbookPersonPart()
     {
-        internal const string ContentTypeConstant = "application/vnd.ms-excel.person+xml";
-        internal const string RelationshipTypeConstant = "http://schemas.microsoft.com/office/2017/10/relationships/person";
-        private OfficeOpenXml.Office2019.Excel.ThreadedComments.PersonList? _rootElement;
-
-        /// <summary>
-        /// Creates an instance of the WorkbookPersonPart OpenXmlType
-        /// </summary>
-        internal WorkbookPersonPart()
-        {
-        }
-
-        /// <inheritdoc/>
-        public sealed override string ContentType => ContentTypeConstant;
-
-        private protected override OpenXmlPartRootElement? InternalRootElement
-        {
-            get
-            {
-                return _rootElement;
-            }
-
-            set
-            {
-                _rootElement = value as OfficeOpenXml.Office2019.Excel.ThreadedComments.PersonList;
-            }
-        }
-
-        internal override OpenXmlPartRootElement? PartRootElement => PersonList;
-
-        /// <summary>
-        /// Gets or sets the root element of this part.
-        /// </summary>
-        public OfficeOpenXml.Office2019.Excel.ThreadedComments.PersonList? PersonList
-        {
-            get
-            {
-                if (_rootElement is null)
-                {
-                    LoadDomTree<OfficeOpenXml.Office2019.Excel.ThreadedComments.PersonList>();
-                }
-
-                return _rootElement!;
-            }
-
-            set
-            {
-                ArgumentNullException.ThrowIfNull(value);
-                SetDomTree(value);
-            }
-        }
-
-        /// <inheritdoc/>
-        public sealed override string RelationshipType => RelationshipTypeConstant;
-
-        internal override bool IsInVersion(FileFormatVersions version)
-        {
-            return version.AtLeast(FileFormatVersions.Office2019);
-        }
-        
-        /// <inheritdoc/>
-        public override IFeatureCollection Features => _features ??= new GeneratedFeatures(this);
-        
-        private sealed class GeneratedFeatures : TypedPartFeatureCollection, ITargetFeature
-        {
-            public GeneratedFeatures(OpenXmlPart part) : base(part) { }
-            string ITargetFeature.Name => "person";
-            string ITargetFeature.Path => "persons";
-        }
-    
     }
+
+    /// <inheritdoc/>
+    public sealed override string ContentType => ContentTypeConstant;
+
+    private protected override OpenXmlPartRootElement? InternalRootElement
+    {
+        get
+        {
+            return _rootElement;
+        }
+
+        set
+        {
+            _rootElement = value as OfficeOpenXml.Office2019.Excel.ThreadedComments.PersonList;
+        }
+    }
+
+    internal override OpenXmlPartRootElement? PartRootElement => PersonList;
+
+    /// <summary>
+    /// Gets or sets the root element of this part.
+    /// </summary>
+    public OfficeOpenXml.Office2019.Excel.ThreadedComments.PersonList? PersonList
+    {
+        get
+        {
+            if (_rootElement is null)
+            {
+                LoadDomTree<OfficeOpenXml.Office2019.Excel.ThreadedComments.PersonList>();
+            }
+
+            return _rootElement!;
+        }
+
+        set
+        {
+            ArgumentNullException.ThrowIfNull(value);
+            SetDomTree(value);
+        }
+    }
+
+    /// <inheritdoc/>
+    public sealed override string RelationshipType => RelationshipTypeConstant;
+
+    internal override bool IsInVersion(FileFormatVersions version)
+    {
+        return version.AtLeast(FileFormatVersions.Office2019);
+    }
+    
+    /// <inheritdoc/>
+    public override IFeatureCollection Features => _features ??= new GeneratedFeatures(this);
+    
+    private sealed class GeneratedFeatures : TypedPartFeatureCollection, ITargetFeature
+    {
+        public GeneratedFeatures(OpenXmlPart part) : base(part) { }
+        string ITargetFeature.Name => "person";
+        string ITargetFeature.Path => "persons";
+    }
+
 }

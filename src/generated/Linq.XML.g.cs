@@ -6,40 +6,33 @@
 
 using System.Xml.Linq;
 
-namespace OfficeOpenXml.Linq
+namespace OfficeOpenXml.Linq;
+
+/// <summary>
+/// Declares XNamespace and XName fields for the xmlns:xml="http://www.w3.org/XML/1998/namespace" namespace.
+/// </summary>
+public static partial class XML
 {
     /// <summary>
-    /// Declares XNamespace and XName fields for the xmlns:xml="http://www.w3.org/XML/1998/namespace" namespace.
+    /// Defines the XML namespace associated with the xml prefix.
     /// </summary>
-    public static partial class XML
-    {
-        /// <summary>
-        /// Defines the XML namespace associated with the xml prefix.
-        /// </summary>
-        public static readonly XNamespace xml = "http://www.w3.org/XML/1998/namespace";
+    public static readonly XNamespace xml = "http://www.w3.org/XML/1998/namespace";
 
-        /// <summary>
-        /// Represents the xml:id XML attributes.
-        /// </summary>
-        /// <remarks>
-        /// <para>As an XML attribute, it:</para>
-        /// <list type="bullet">
-        /// <item><description>is contained in the following XML elements: <see cref="INKML.brush" />, <see cref="INKML.canvas" />, <see cref="INKML.canvasTransform" />, <see cref="INKML.channel" />, <see cref="INKML.context" />, <see cref="INKML.inkSource" />, <see cref="INKML.mapping" />, <see cref="INKML.matrix" />, <see cref="INKML.table" />, <see cref="INKML.timestamp" />, <see cref="INKML.trace" />, <see cref="INKML.traceFormat" />, <see cref="INKML.traceGroup" />, <see cref="INKML.traceView" />.</description></item>
-        /// <item><description>corresponds to the following strongly-typed properties: Brush.Id, Canvas.Id, CanvasTransform.Id, Channel.Id, Context.Id, InkSource.Id, Mapping.Id, Matrix.Id, Table.Id, Timestamp.Id, Trace.Id, TraceFormat.Id, TraceGroup.Id, TraceView.Id.</description></item>
-        /// </list>
-        /// </remarks>
-        public static readonly XName id = xml + "id";
+    /// <remarks>
+    /// <para>As an XML attribute, it:</para>
+    /// <list type="bullet">
+    /// <item>is contained in the following XML elements: <see cref="INKML.brush" />, <see cref="INKML.canvas" />, <see cref="INKML.canvasTransform" />, <see cref="INKML.channel" />, <see cref="INKML.context" />, <see cref="INKML.inkSource" />, <see cref="INKML.mapping" />, <see cref="INKML.matrix" />, <see cref="INKML.table" />, <see cref="INKML.timestamp" />, <see cref="INKML.trace" />, <see cref="INKML.traceFormat" />, <see cref="INKML.traceGroup" />, <see cref="INKML.traceView" />.</item>
+    /// <item>corresponds to the following properties: <see cref="OfficeOpenXml.InkML.Brush.Id" />, <see cref="OfficeOpenXml.InkML.Canvas.Id" />, <see cref="OfficeOpenXml.InkML.CanvasTransform.Id" />, <see cref="OfficeOpenXml.InkML.Channel.Id" />, <see cref="OfficeOpenXml.InkML.Context.Id" />, <see cref="OfficeOpenXml.InkML.InkSource.Id" />, <see cref="OfficeOpenXml.InkML.Mapping.Id" />, <see cref="OfficeOpenXml.InkML.Matrix.Id" />, <see cref="OfficeOpenXml.InkML.Table.Id" />, <see cref="OfficeOpenXml.InkML.Timestamp.Id" />, <see cref="OfficeOpenXml.InkML.Trace.Id" />, <see cref="OfficeOpenXml.InkML.TraceFormat.Id" />, <see cref="OfficeOpenXml.InkML.TraceGroup.Id" />, <see cref="OfficeOpenXml.InkML.TraceView.Id" />.</item>
+    /// </list>
+    /// </remarks>
+    public static readonly XName id = xml + "id";
 
-        /// <summary>
-        /// Represents the xml:space XML attributes.
-        /// </summary>
-        /// <remarks>
-        /// <para>As an XML attribute, it:</para>
-        /// <list type="bullet">
-        /// <item><description>is contained in the following XML elements: <see cref="M.t" />, <see cref="X.f" />.</description></item>
-        /// <item><description>corresponds to the following strongly-typed properties: CellFormula.Space, Text.Space.</description></item>
-        /// </list>
-        /// </remarks>
-        public static readonly XName space = xml + "space";
-    }
+    /// <remarks>
+    /// <para>As an XML attribute, it:</para>
+    /// <list type="bullet">
+    /// <item>is contained in the following XML elements: <see cref="M.t" />, <see cref="X.f" />.</item>
+    /// <item>corresponds to the following properties: <see cref="OfficeOpenXml.Math.Text.Space" />, <see cref="OfficeOpenXml.Spreadsheet.CellFormula.Space" />.</item>
+    /// </list>
+    /// </remarks>
+    public static readonly XName space = xml + "space";
 }

@@ -13,1841 +13,1834 @@ using System;
 using System.Collections.Generic;
 using System.IO.Packaging;
 
-namespace OfficeOpenXml.Office.Drawing
+namespace OfficeOpenXml.Office.Drawing;
+
+/// <summary>
+/// <para>Defines the Drawing Class.</para>
+/// <para>This class is available in Office 2010 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is dsp:drawing.</para>
+/// </summary>
+/// <remarks>
+/// <para>The following table lists the possible child types:</para>
+/// <list type="bullet">
+///   <item><see cref="OfficeOpenXml.Office.Drawing.ShapeTree" /> <c>&lt;dsp:spTree></c></item>
+/// </list>
+/// </remarks>
+public partial class Drawing : OpenXmlPartRootElement
 {
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2008/diagram", "drawing");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2008/diagram", "CT_Drawing");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+
     /// <summary>
-    /// <para>Defines the Drawing Class.</para>
-    /// <para>This class is available in Office 2010 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is dsp:drawing.</para>
+    /// Initializes a new instance of the Drawing class.
     /// </summary>
-    /// <remarks>
-    /// <para>The following table lists the possible child types:</para>
-    /// <list type="bullet">
-    ///   <item><description><see cref="OfficeOpenXml.Office.Drawing.ShapeTree" /> <c>&lt;dsp:spTree></c></description></item>
-    /// </list>
-    /// </remarks>
-    public partial class Drawing : OpenXmlPartRootElement
+    public Drawing()
     {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2008/diagram", "drawing");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2008/diagram", "CT_Drawing");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the Drawing class.
-        /// </summary>
-        public Drawing()
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the Drawing class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public Drawing(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the Drawing class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public Drawing(params OpenXmlElement[] childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the Drawing class from outer XML.
-        /// </summary>
-        /// <param name="outerXml">Specifies the outer XML of the element.</param>
-        public Drawing(string outerXml) : base(outerXml)
-        {
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-            builder.Availability = FileFormatVersions.Office2010;
-            builder.AddChild(OfficeOpenXml.Office.Drawing.ShapeTree.ElementType, static () => new OfficeOpenXml.Office.Drawing.ShapeTree());
-            builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-            {
-                new ElementParticle(OfficeOpenXml.Office.Drawing.ShapeTree.ElementType, 1, 1, version: FileFormatVersions.Office2010)
-            };
-        }
-
-        /// <summary>
-        /// <para>ShapeTree.</para>
-        /// <para>Represents the following element tag in the schema: dsp:spTree.</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:dsp = http://schemas.microsoft.com/office/drawing/2008/diagram
-        /// </remarks>
-        public OfficeOpenXml.Office.Drawing.ShapeTree? ShapeTree
-        {
-            get => GetElement(OfficeOpenXml.Office.Drawing.ShapeTree.ElementType) as OfficeOpenXml.Office.Drawing.ShapeTree;
-            set => SetElement(value, OfficeOpenXml.Office.Drawing.ShapeTree.ElementType);
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<Drawing>(deep);
-
-        internal Drawing(DiagramPersistLayoutPart ownerPart) : base(ownerPart)
-        {
-        }
-
-        /// <summary>
-        /// Loads the DOM from the DiagramPersistLayoutPart
-        /// </summary>
-        /// <param name="openXmlPart">Specifies the part to be loaded.</param>
-        public void Load(DiagramPersistLayoutPart openXmlPart)
-        {
-            LoadFromPart(openXmlPart);
-        }
-
-        /// <summary>
-        /// Saves the DOM into the DiagramPersistLayoutPart.
-        /// </summary>
-        /// <param name="openXmlPart">Specifies the part to save to.</param>
-        public void Save(DiagramPersistLayoutPart openXmlPart)
-        {
-            base.SaveToPart(openXmlPart);
-        }
-
-        /// <summary>
-        /// Gets the DiagramPersistLayoutPart associated with this element.
-        /// </summary>
-        public DiagramPersistLayoutPart? DiagramPersistLayoutPart
-        {
-            get => OpenXmlPart as DiagramPersistLayoutPart;
-            internal set => OpenXmlPart = value;
-        }
     }
 
     /// <summary>
-    /// <para>Defines the DataModelExtensionBlock Class.</para>
-    /// <para>This class is available in Office 2010 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is dsp:dataModelExt.</para>
+    /// Initializes a new instance of the Drawing class with the specified child elements.
     /// </summary>
-    public partial class DataModelExtensionBlock : OpenXmlLeafElement
+    /// <param name="childElements">Specifies the child elements.</param>
+    public Drawing(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2008/diagram", "dataModelExt");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2008/diagram", "CT_DataModelExtBlock");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    }
 
-        /// <summary>
-        /// Initializes a new instance of the DataModelExtensionBlock class.
-        /// </summary>
-        public DataModelExtensionBlock()
-        {
-        }
+    /// <summary>
+    /// Initializes a new instance of the Drawing class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public Drawing(params OpenXmlElement[] childElements) : base(childElements)
+    {
+    }
 
-        /// <summary>
-        /// <para>relId, this property is only available in Office 2010 and later.</para>
-        /// <para>Represents the following attribute in the schema: relId</para>
-        /// </summary>
-        public StringValue? RelId
-        {
-            get => GetAttribute<StringValue>();
-            set => SetAttribute(value);
-        }
+    /// <summary>
+    /// Initializes a new instance of the Drawing class from outer XML.
+    /// </summary>
+    /// <param name="outerXml">Specifies the outer XML of the element.</param>
+    public Drawing(string outerXml) : base(outerXml)
+    {
+    }
 
-        /// <summary>
-        /// <para>minVer, this property is only available in Office 2010 and later.</para>
-        /// <para>Represents the following attribute in the schema: minVer</para>
-        /// </summary>
-        public StringValue? MinVer
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.Availability = FileFormatVersions.Office2010;
+        builder.AddChild(OfficeOpenXml.Office.Drawing.ShapeTree.ElementType, static () => new OfficeOpenXml.Office.Drawing.ShapeTree());
+        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            get => GetAttribute<StringValue>();
-            set => SetAttribute(value);
-        }
+            new ElementParticle(OfficeOpenXml.Office.Drawing.ShapeTree.ElementType, 1, 1, version: FileFormatVersions.Office2010)
+        };
+    }
 
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    /// <summary>
+    /// <para>ShapeTree.</para>
+    /// <para>Represents the following element tag in the schema: dsp:spTree.</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:dsp = http://schemas.microsoft.com/office/drawing/2008/diagram
+    /// </remarks>
+    public OfficeOpenXml.Office.Drawing.ShapeTree? ShapeTree
+    {
+        get => GetElement(OfficeOpenXml.Office.Drawing.ShapeTree.ElementType) as OfficeOpenXml.Office.Drawing.ShapeTree;
+        set => SetElement(value, OfficeOpenXml.Office.Drawing.ShapeTree.ElementType);
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<Drawing>(deep);
+
+    internal Drawing(DiagramPersistLayoutPart ownerPart) : base(ownerPart)
+    {
+    }
+
+    /// <summary>
+    /// Loads the DOM from the DiagramPersistLayoutPart
+    /// </summary>
+    /// <param name="openXmlPart">Specifies the part to be loaded.</param>
+    public void Load(DiagramPersistLayoutPart openXmlPart)
+    {
+        LoadFromPart(openXmlPart);
+    }
+
+    /// <summary>
+    /// Saves the DOM into the DiagramPersistLayoutPart.
+    /// </summary>
+    /// <param name="openXmlPart">Specifies the part to save to.</param>
+    public void Save(DiagramPersistLayoutPart openXmlPart)
+    {
+        base.SaveToPart(openXmlPart);
+    }
+
+    /// <summary>
+    /// Gets the DiagramPersistLayoutPart associated with this element.
+    /// </summary>
+    public DiagramPersistLayoutPart? DiagramPersistLayoutPart
+    {
+        get => OpenXmlPart as DiagramPersistLayoutPart;
+        internal set => OpenXmlPart = value;
+    }
+}
+
+/// <summary>
+/// <para>Defines the DataModelExtensionBlock Class.</para>
+/// <para>This class is available in Office 2010 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is dsp:dataModelExt.</para>
+/// </summary>
+public partial class DataModelExtensionBlock : OpenXmlLeafElement
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2008/diagram", "dataModelExt");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2008/diagram", "CT_DataModelExtBlock");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    
+
+    /// <summary>
+    /// <para>relId, this property is only available in Office 2010 and later.</para>
+    /// <para>Represents the following attribute in the schema: relId</para>
+    /// </summary>
+    public StringValue? RelId
+    {
+        get => GetAttribute<StringValue>();
+        set => SetAttribute(value);
+    }
+
+    /// <summary>
+    /// <para>minVer, this property is only available in Office 2010 and later.</para>
+    /// <para>Represents the following attribute in the schema: minVer</para>
+    /// </summary>
+    public StringValue? MinVer
+    {
+        get => GetAttribute<StringValue>();
+        set => SetAttribute(value);
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.Availability = FileFormatVersions.Office2010;
+        builder.AddElement<DataModelExtensionBlock>()
+            .AddAttribute("relId", a => a.RelId)
+            .AddAttribute("minVer", a => a.MinVer, aBuilder =>
+            {
+                aBuilder.AddValidator(new StringValidator() { IsUri = (true) });
+            });
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<DataModelExtensionBlock>(deep);
+}
+
+/// <summary>
+/// <para>Defines the NonVisualDrawingProperties Class.</para>
+/// <para>This class is available in Office 2010 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is dsp:cNvPr.</para>
+/// </summary>
+/// <remarks>
+/// <para>The following table lists the possible child types:</para>
+/// <list type="bullet">
+///   <item><see cref="OfficeOpenXml.Drawing.HyperlinkOnClick" /> <c>&lt;a:hlinkClick></c></item>
+///   <item><see cref="OfficeOpenXml.Drawing.HyperlinkOnHover" /> <c>&lt;a:hlinkHover></c></item>
+///   <item><see cref="OfficeOpenXml.Drawing.NonVisualDrawingPropertiesExtensionList" /> <c>&lt;a:extLst></c></item>
+/// </list>
+/// </remarks>
+public partial class NonVisualDrawingProperties : OpenXmlCompositeElement
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2008/diagram", "cNvPr");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_NonVisualDrawingProps");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+
+    /// <summary>
+    /// Initializes a new instance of the NonVisualDrawingProperties class.
+    /// </summary>
+    public NonVisualDrawingProperties()
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the NonVisualDrawingProperties class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public NonVisualDrawingProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the NonVisualDrawingProperties class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public NonVisualDrawingProperties(params OpenXmlElement[] childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the NonVisualDrawingProperties class from outer XML.
+    /// </summary>
+    /// <param name="outerXml">Specifies the outer XML of the element.</param>
+    public NonVisualDrawingProperties(string outerXml) : base(outerXml)
+    {
+    }
+
+    /// <summary>
+    /// <para>Application defined unique identifier.</para>
+    /// <para>Represents the following attribute in the schema: id</para>
+    /// </summary>
+    public UInt32Value? Id
+    {
+        get => GetAttribute<UInt32Value>();
+        set => SetAttribute(value);
+    }
+
+    /// <summary>
+    /// <para>Name compatible with Object Model (non-unique).</para>
+    /// <para>Represents the following attribute in the schema: name</para>
+    /// </summary>
+    public StringValue? Name
+    {
+        get => GetAttribute<StringValue>();
+        set => SetAttribute(value);
+    }
+
+    /// <summary>
+    /// <para>Description of the drawing element.</para>
+    /// <para>Represents the following attribute in the schema: descr</para>
+    /// </summary>
+    public StringValue? Description
+    {
+        get => GetAttribute<StringValue>();
+        set => SetAttribute(value);
+    }
+
+    /// <summary>
+    /// <para>Flag determining to show or hide this element.</para>
+    /// <para>Represents the following attribute in the schema: hidden</para>
+    /// </summary>
+    public BooleanValue? Hidden
+    {
+        get => GetAttribute<BooleanValue>();
+        set => SetAttribute(value);
+    }
+
+    /// <summary>
+    /// <para>Title</para>
+    /// <para>Represents the following attribute in the schema: title</para>
+    /// </summary>
+    public StringValue? Title
+    {
+        get => GetAttribute<StringValue>();
+        set => SetAttribute(value);
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.Availability = FileFormatVersions.Office2010;
+        builder.AddChild(OfficeOpenXml.Drawing.HyperlinkOnClick.ElementType, static () => new OfficeOpenXml.Drawing.HyperlinkOnClick());
+        builder.AddChild(OfficeOpenXml.Drawing.HyperlinkOnHover.ElementType, static () => new OfficeOpenXml.Drawing.HyperlinkOnHover());
+        builder.AddChild(OfficeOpenXml.Drawing.NonVisualDrawingPropertiesExtensionList.ElementType, static () => new OfficeOpenXml.Drawing.NonVisualDrawingPropertiesExtensionList());
+        builder.AddElement<NonVisualDrawingProperties>()
+            .AddAttribute("id", a => a.Id, aBuilder =>
+            {
+                aBuilder.AddValidator(RequiredValidator.Instance);
+            })
+            .AddAttribute("name", a => a.Name, aBuilder =>
+            {
+                aBuilder.AddValidator(RequiredValidator.Instance);
+            })
+            .AddAttribute("descr", a => a.Description)
+            .AddAttribute("hidden", a => a.Hidden)
+            .AddAttribute("title", a => a.Title);
+        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-            builder.Availability = FileFormatVersions.Office2010;
-            builder.AddElement<DataModelExtensionBlock>()
-                .AddAttribute("relId", a => a.RelId)
-                .AddAttribute("minVer", a => a.MinVer, aBuilder =>
+            new ElementParticle(OfficeOpenXml.Drawing.HyperlinkOnClick.ElementType, 0, 1),
+            new ElementParticle(OfficeOpenXml.Drawing.HyperlinkOnHover.ElementType, 0, 1),
+            new ElementParticle(OfficeOpenXml.Drawing.NonVisualDrawingPropertiesExtensionList.ElementType, 0, 1)
+        };
+    }
+
+    /// <summary>
+    /// <para>Hyperlink associated with clicking or selecting the element..</para>
+    /// <para>Represents the following element tag in the schema: a:hlinkClick.</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main
+    /// </remarks>
+    public OfficeOpenXml.Drawing.HyperlinkOnClick? HyperlinkOnClick
+    {
+        get => GetElement(OfficeOpenXml.Drawing.HyperlinkOnClick.ElementType) as OfficeOpenXml.Drawing.HyperlinkOnClick;
+        set => SetElement(value, OfficeOpenXml.Drawing.HyperlinkOnClick.ElementType);
+    }
+
+    /// <summary>
+    /// <para>Hyperlink associated with hovering over the element..</para>
+    /// <para>Represents the following element tag in the schema: a:hlinkHover.</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main
+    /// </remarks>
+    public OfficeOpenXml.Drawing.HyperlinkOnHover? HyperlinkOnHover
+    {
+        get => GetElement(OfficeOpenXml.Drawing.HyperlinkOnHover.ElementType) as OfficeOpenXml.Drawing.HyperlinkOnHover;
+        set => SetElement(value, OfficeOpenXml.Drawing.HyperlinkOnHover.ElementType);
+    }
+
+    /// <summary>
+    /// <para>Future extension.</para>
+    /// <para>Represents the following element tag in the schema: a:extLst.</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main
+    /// </remarks>
+    public OfficeOpenXml.Drawing.NonVisualDrawingPropertiesExtensionList? NonVisualDrawingPropertiesExtensionList
+    {
+        get => GetElement(OfficeOpenXml.Drawing.NonVisualDrawingPropertiesExtensionList.ElementType) as OfficeOpenXml.Drawing.NonVisualDrawingPropertiesExtensionList;
+        set => SetElement(value, OfficeOpenXml.Drawing.NonVisualDrawingPropertiesExtensionList.ElementType);
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<NonVisualDrawingProperties>(deep);
+}
+
+/// <summary>
+/// <para>Defines the NonVisualDrawingShapeProperties Class.</para>
+/// <para>This class is available in Office 2010 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is dsp:cNvSpPr.</para>
+/// </summary>
+/// <remarks>
+/// <para>The following table lists the possible child types:</para>
+/// <list type="bullet">
+///   <item><see cref="OfficeOpenXml.Drawing.ExtensionList" /> <c>&lt;a:extLst></c></item>
+///   <item><see cref="OfficeOpenXml.Drawing.ShapeLocks" /> <c>&lt;a:spLocks></c></item>
+/// </list>
+/// </remarks>
+public partial class NonVisualDrawingShapeProperties : OpenXmlCompositeElement
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2008/diagram", "cNvSpPr");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_NonVisualDrawingShapeProps");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+
+    /// <summary>
+    /// Initializes a new instance of the NonVisualDrawingShapeProperties class.
+    /// </summary>
+    public NonVisualDrawingShapeProperties()
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the NonVisualDrawingShapeProperties class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public NonVisualDrawingShapeProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the NonVisualDrawingShapeProperties class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public NonVisualDrawingShapeProperties(params OpenXmlElement[] childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the NonVisualDrawingShapeProperties class from outer XML.
+    /// </summary>
+    /// <param name="outerXml">Specifies the outer XML of the element.</param>
+    public NonVisualDrawingShapeProperties(string outerXml) : base(outerXml)
+    {
+    }
+
+    /// <summary>
+    /// <para>Text Box</para>
+    /// <para>Represents the following attribute in the schema: txBox</para>
+    /// </summary>
+    public BooleanValue? TextBox
+    {
+        get => GetAttribute<BooleanValue>();
+        set => SetAttribute(value);
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.Availability = FileFormatVersions.Office2010;
+        builder.AddChild(OfficeOpenXml.Drawing.ExtensionList.ElementType, static () => new OfficeOpenXml.Drawing.ExtensionList());
+        builder.AddChild(OfficeOpenXml.Drawing.ShapeLocks.ElementType, static () => new OfficeOpenXml.Drawing.ShapeLocks());
+        builder.AddElement<NonVisualDrawingShapeProperties>()
+            .AddAttribute("txBox", a => a.TextBox);
+        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
+        {
+            new ElementParticle(OfficeOpenXml.Drawing.ShapeLocks.ElementType, 0, 1),
+            new ElementParticle(OfficeOpenXml.Drawing.ExtensionList.ElementType, 0, 1)
+        };
+    }
+
+    /// <summary>
+    /// <para>Shape Locks.</para>
+    /// <para>Represents the following element tag in the schema: a:spLocks.</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main
+    /// </remarks>
+    public OfficeOpenXml.Drawing.ShapeLocks? ShapeLocks
+    {
+        get => GetElement(OfficeOpenXml.Drawing.ShapeLocks.ElementType) as OfficeOpenXml.Drawing.ShapeLocks;
+        set => SetElement(value, OfficeOpenXml.Drawing.ShapeLocks.ElementType);
+    }
+
+    /// <summary>
+    /// <para>ExtensionList.</para>
+    /// <para>Represents the following element tag in the schema: a:extLst.</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main
+    /// </remarks>
+    public OfficeOpenXml.Drawing.ExtensionList? ExtensionList
+    {
+        get => GetElement(OfficeOpenXml.Drawing.ExtensionList.ElementType) as OfficeOpenXml.Drawing.ExtensionList;
+        set => SetElement(value, OfficeOpenXml.Drawing.ExtensionList.ElementType);
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<NonVisualDrawingShapeProperties>(deep);
+}
+
+/// <summary>
+/// <para>Defines the ShapeNonVisualProperties Class.</para>
+/// <para>This class is available in Office 2010 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is dsp:nvSpPr.</para>
+/// </summary>
+/// <remarks>
+/// <para>The following table lists the possible child types:</para>
+/// <list type="bullet">
+///   <item><see cref="OfficeOpenXml.Office.Drawing.NonVisualDrawingProperties" /> <c>&lt;dsp:cNvPr></c></item>
+///   <item><see cref="OfficeOpenXml.Office.Drawing.NonVisualDrawingShapeProperties" /> <c>&lt;dsp:cNvSpPr></c></item>
+/// </list>
+/// </remarks>
+public partial class ShapeNonVisualProperties : OpenXmlCompositeElement
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2008/diagram", "nvSpPr");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2008/diagram", "CT_ShapeNonVisual");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+
+    /// <summary>
+    /// Initializes a new instance of the ShapeNonVisualProperties class.
+    /// </summary>
+    public ShapeNonVisualProperties()
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the ShapeNonVisualProperties class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public ShapeNonVisualProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the ShapeNonVisualProperties class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public ShapeNonVisualProperties(params OpenXmlElement[] childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the ShapeNonVisualProperties class from outer XML.
+    /// </summary>
+    /// <param name="outerXml">Specifies the outer XML of the element.</param>
+    public ShapeNonVisualProperties(string outerXml) : base(outerXml)
+    {
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.Availability = FileFormatVersions.Office2010;
+        builder.AddChild(OfficeOpenXml.Office.Drawing.NonVisualDrawingProperties.ElementType, static () => new OfficeOpenXml.Office.Drawing.NonVisualDrawingProperties());
+        builder.AddChild(OfficeOpenXml.Office.Drawing.NonVisualDrawingShapeProperties.ElementType, static () => new OfficeOpenXml.Office.Drawing.NonVisualDrawingShapeProperties());
+        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
+        {
+            new ElementParticle(OfficeOpenXml.Office.Drawing.NonVisualDrawingProperties.ElementType, 1, 1, version: FileFormatVersions.Office2010),
+            new ElementParticle(OfficeOpenXml.Office.Drawing.NonVisualDrawingShapeProperties.ElementType, 1, 1, version: FileFormatVersions.Office2010)
+        };
+    }
+
+    /// <summary>
+    /// <para>NonVisualDrawingProperties.</para>
+    /// <para>Represents the following element tag in the schema: dsp:cNvPr.</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:dsp = http://schemas.microsoft.com/office/drawing/2008/diagram
+    /// </remarks>
+    public OfficeOpenXml.Office.Drawing.NonVisualDrawingProperties? NonVisualDrawingProperties
+    {
+        get => GetElement(OfficeOpenXml.Office.Drawing.NonVisualDrawingProperties.ElementType) as OfficeOpenXml.Office.Drawing.NonVisualDrawingProperties;
+        set => SetElement(value, OfficeOpenXml.Office.Drawing.NonVisualDrawingProperties.ElementType);
+    }
+
+    /// <summary>
+    /// <para>NonVisualDrawingShapeProperties.</para>
+    /// <para>Represents the following element tag in the schema: dsp:cNvSpPr.</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:dsp = http://schemas.microsoft.com/office/drawing/2008/diagram
+    /// </remarks>
+    public OfficeOpenXml.Office.Drawing.NonVisualDrawingShapeProperties? NonVisualDrawingShapeProperties
+    {
+        get => GetElement(OfficeOpenXml.Office.Drawing.NonVisualDrawingShapeProperties.ElementType) as OfficeOpenXml.Office.Drawing.NonVisualDrawingShapeProperties;
+        set => SetElement(value, OfficeOpenXml.Office.Drawing.NonVisualDrawingShapeProperties.ElementType);
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<ShapeNonVisualProperties>(deep);
+}
+
+/// <summary>
+/// <para>Defines the ShapeProperties Class.</para>
+/// <para>This class is available in Office 2010 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is dsp:spPr.</para>
+/// </summary>
+/// <remarks>
+/// <para>The following table lists the possible child types:</para>
+/// <list type="bullet">
+///   <item><see cref="OfficeOpenXml.Drawing.BlipFill" /> <c>&lt;a:blipFill></c></item>
+///   <item><see cref="OfficeOpenXml.Drawing.CustomGeometry" /> <c>&lt;a:custGeom></c></item>
+///   <item><see cref="OfficeOpenXml.Drawing.EffectDag" /> <c>&lt;a:effectDag></c></item>
+///   <item><see cref="OfficeOpenXml.Drawing.EffectList" /> <c>&lt;a:effectLst></c></item>
+///   <item><see cref="OfficeOpenXml.Drawing.GradientFill" /> <c>&lt;a:gradFill></c></item>
+///   <item><see cref="OfficeOpenXml.Drawing.GroupFill" /> <c>&lt;a:grpFill></c></item>
+///   <item><see cref="OfficeOpenXml.Drawing.Outline" /> <c>&lt;a:ln></c></item>
+///   <item><see cref="OfficeOpenXml.Drawing.NoFill" /> <c>&lt;a:noFill></c></item>
+///   <item><see cref="OfficeOpenXml.Drawing.PatternFill" /> <c>&lt;a:pattFill></c></item>
+///   <item><see cref="OfficeOpenXml.Drawing.PresetGeometry" /> <c>&lt;a:prstGeom></c></item>
+///   <item><see cref="OfficeOpenXml.Drawing.Scene3DType" /> <c>&lt;a:scene3d></c></item>
+///   <item><see cref="OfficeOpenXml.Drawing.Shape3DType" /> <c>&lt;a:sp3d></c></item>
+///   <item><see cref="OfficeOpenXml.Drawing.ShapePropertiesExtensionList" /> <c>&lt;a:extLst></c></item>
+///   <item><see cref="OfficeOpenXml.Drawing.SolidFill" /> <c>&lt;a:solidFill></c></item>
+///   <item><see cref="OfficeOpenXml.Drawing.Transform2D" /> <c>&lt;a:xfrm></c></item>
+/// </list>
+/// </remarks>
+public partial class ShapeProperties : OpenXmlCompositeElement
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2008/diagram", "spPr");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_ShapeProperties");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+
+    /// <summary>
+    /// Initializes a new instance of the ShapeProperties class.
+    /// </summary>
+    public ShapeProperties()
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the ShapeProperties class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public ShapeProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the ShapeProperties class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public ShapeProperties(params OpenXmlElement[] childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the ShapeProperties class from outer XML.
+    /// </summary>
+    /// <param name="outerXml">Specifies the outer XML of the element.</param>
+    public ShapeProperties(string outerXml) : base(outerXml)
+    {
+    }
+
+    /// <summary>
+    /// <para>Black and White Mode</para>
+    /// <para>Represents the following attribute in the schema: bwMode</para>
+    /// </summary>
+    public EnumValue<OfficeOpenXml.Drawing.BlackWhiteModeValues>? BlackWhiteMode
+    {
+        get => GetAttribute<EnumValue<OfficeOpenXml.Drawing.BlackWhiteModeValues>>();
+        set => SetAttribute(value);
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.Availability = FileFormatVersions.Office2010;
+        builder.AddChild(OfficeOpenXml.Drawing.BlipFill.ElementType, static () => new OfficeOpenXml.Drawing.BlipFill());
+        builder.AddChild(OfficeOpenXml.Drawing.CustomGeometry.ElementType, static () => new OfficeOpenXml.Drawing.CustomGeometry());
+        builder.AddChild(OfficeOpenXml.Drawing.EffectDag.ElementType, static () => new OfficeOpenXml.Drawing.EffectDag());
+        builder.AddChild(OfficeOpenXml.Drawing.EffectList.ElementType, static () => new OfficeOpenXml.Drawing.EffectList());
+        builder.AddChild(OfficeOpenXml.Drawing.GradientFill.ElementType, static () => new OfficeOpenXml.Drawing.GradientFill());
+        builder.AddChild(OfficeOpenXml.Drawing.GroupFill.ElementType, static () => new OfficeOpenXml.Drawing.GroupFill());
+        builder.AddChild(OfficeOpenXml.Drawing.Outline.ElementType, static () => new OfficeOpenXml.Drawing.Outline());
+        builder.AddChild(OfficeOpenXml.Drawing.NoFill.ElementType, static () => new OfficeOpenXml.Drawing.NoFill());
+        builder.AddChild(OfficeOpenXml.Drawing.PatternFill.ElementType, static () => new OfficeOpenXml.Drawing.PatternFill());
+        builder.AddChild(OfficeOpenXml.Drawing.PresetGeometry.ElementType, static () => new OfficeOpenXml.Drawing.PresetGeometry());
+        builder.AddChild(OfficeOpenXml.Drawing.Scene3DType.ElementType, static () => new OfficeOpenXml.Drawing.Scene3DType());
+        builder.AddChild(OfficeOpenXml.Drawing.Shape3DType.ElementType, static () => new OfficeOpenXml.Drawing.Shape3DType());
+        builder.AddChild(OfficeOpenXml.Drawing.ShapePropertiesExtensionList.ElementType, static () => new OfficeOpenXml.Drawing.ShapePropertiesExtensionList());
+        builder.AddChild(OfficeOpenXml.Drawing.SolidFill.ElementType, static () => new OfficeOpenXml.Drawing.SolidFill());
+        builder.AddChild(OfficeOpenXml.Drawing.Transform2D.ElementType, static () => new OfficeOpenXml.Drawing.Transform2D());
+        builder.AddElement<ShapeProperties>()
+            .AddAttribute("bwMode", a => a.BlackWhiteMode, aBuilder =>
+            {
+                aBuilder.AddValidator(new StringValidator() { IsToken = (true) });
+            });
+        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
+        {
+            new ElementParticle(OfficeOpenXml.Drawing.Transform2D.ElementType, 0, 1),
+            new CompositeParticle.Builder(ParticleType.Group, 0, 1)
+            {
+                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
                 {
-                    aBuilder.AddValidator(new StringValidator() { IsUri = (true) });
-                });
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<DataModelExtensionBlock>(deep);
-    }
-
-    /// <summary>
-    /// <para>Defines the NonVisualDrawingProperties Class.</para>
-    /// <para>This class is available in Office 2010 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is dsp:cNvPr.</para>
-    /// </summary>
-    /// <remarks>
-    /// <para>The following table lists the possible child types:</para>
-    /// <list type="bullet">
-    ///   <item><description><see cref="OfficeOpenXml.Drawing.HyperlinkOnClick" /> <c>&lt;a:hlinkClick></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Drawing.HyperlinkOnHover" /> <c>&lt;a:hlinkHover></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Drawing.NonVisualDrawingPropertiesExtensionList" /> <c>&lt;a:extLst></c></description></item>
-    /// </list>
-    /// </remarks>
-    public partial class NonVisualDrawingProperties : OpenXmlCompositeElement
-    {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2008/diagram", "cNvPr");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_NonVisualDrawingProps");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the NonVisualDrawingProperties class.
-        /// </summary>
-        public NonVisualDrawingProperties()
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the NonVisualDrawingProperties class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public NonVisualDrawingProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the NonVisualDrawingProperties class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public NonVisualDrawingProperties(params OpenXmlElement[] childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the NonVisualDrawingProperties class from outer XML.
-        /// </summary>
-        /// <param name="outerXml">Specifies the outer XML of the element.</param>
-        public NonVisualDrawingProperties(string outerXml) : base(outerXml)
-        {
-        }
-
-        /// <summary>
-        /// <para>Application defined unique identifier.</para>
-        /// <para>Represents the following attribute in the schema: id</para>
-        /// </summary>
-        public UInt32Value? Id
-        {
-            get => GetAttribute<UInt32Value>();
-            set => SetAttribute(value);
-        }
-
-        /// <summary>
-        /// <para>Name compatible with Object Model (non-unique).</para>
-        /// <para>Represents the following attribute in the schema: name</para>
-        /// </summary>
-        public StringValue? Name
-        {
-            get => GetAttribute<StringValue>();
-            set => SetAttribute(value);
-        }
-
-        /// <summary>
-        /// <para>Description of the drawing element.</para>
-        /// <para>Represents the following attribute in the schema: descr</para>
-        /// </summary>
-        public StringValue? Description
-        {
-            get => GetAttribute<StringValue>();
-            set => SetAttribute(value);
-        }
-
-        /// <summary>
-        /// <para>Flag determining to show or hide this element.</para>
-        /// <para>Represents the following attribute in the schema: hidden</para>
-        /// </summary>
-        public BooleanValue? Hidden
-        {
-            get => GetAttribute<BooleanValue>();
-            set => SetAttribute(value);
-        }
-
-        /// <summary>
-        /// <para>Title</para>
-        /// <para>Represents the following attribute in the schema: title</para>
-        /// </summary>
-        public StringValue? Title
-        {
-            get => GetAttribute<StringValue>();
-            set => SetAttribute(value);
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-            builder.Availability = FileFormatVersions.Office2010;
-            builder.AddChild(OfficeOpenXml.Drawing.HyperlinkOnClick.ElementType, static () => new OfficeOpenXml.Drawing.HyperlinkOnClick());
-            builder.AddChild(OfficeOpenXml.Drawing.HyperlinkOnHover.ElementType, static () => new OfficeOpenXml.Drawing.HyperlinkOnHover());
-            builder.AddChild(OfficeOpenXml.Drawing.NonVisualDrawingPropertiesExtensionList.ElementType, static () => new OfficeOpenXml.Drawing.NonVisualDrawingPropertiesExtensionList());
-            builder.AddElement<NonVisualDrawingProperties>()
-                .AddAttribute("id", a => a.Id, aBuilder =>
-                {
-                    aBuilder.AddValidator(RequiredValidator.Instance);
-                })
-                .AddAttribute("name", a => a.Name, aBuilder =>
-                {
-                    aBuilder.AddValidator(RequiredValidator.Instance);
-                })
-                .AddAttribute("descr", a => a.Description)
-                .AddAttribute("hidden", a => a.Hidden)
-                .AddAttribute("title", a => a.Title);
-            builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-            {
-                new ElementParticle(OfficeOpenXml.Drawing.HyperlinkOnClick.ElementType, 0, 1),
-                new ElementParticle(OfficeOpenXml.Drawing.HyperlinkOnHover.ElementType, 0, 1),
-                new ElementParticle(OfficeOpenXml.Drawing.NonVisualDrawingPropertiesExtensionList.ElementType, 0, 1)
-            };
-        }
-
-        /// <summary>
-        /// <para>Hyperlink associated with clicking or selecting the element..</para>
-        /// <para>Represents the following element tag in the schema: a:hlinkClick.</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main
-        /// </remarks>
-        public OfficeOpenXml.Drawing.HyperlinkOnClick? HyperlinkOnClick
-        {
-            get => GetElement(OfficeOpenXml.Drawing.HyperlinkOnClick.ElementType) as OfficeOpenXml.Drawing.HyperlinkOnClick;
-            set => SetElement(value, OfficeOpenXml.Drawing.HyperlinkOnClick.ElementType);
-        }
-
-        /// <summary>
-        /// <para>Hyperlink associated with hovering over the element..</para>
-        /// <para>Represents the following element tag in the schema: a:hlinkHover.</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main
-        /// </remarks>
-        public OfficeOpenXml.Drawing.HyperlinkOnHover? HyperlinkOnHover
-        {
-            get => GetElement(OfficeOpenXml.Drawing.HyperlinkOnHover.ElementType) as OfficeOpenXml.Drawing.HyperlinkOnHover;
-            set => SetElement(value, OfficeOpenXml.Drawing.HyperlinkOnHover.ElementType);
-        }
-
-        /// <summary>
-        /// <para>Future extension.</para>
-        /// <para>Represents the following element tag in the schema: a:extLst.</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main
-        /// </remarks>
-        public OfficeOpenXml.Drawing.NonVisualDrawingPropertiesExtensionList? NonVisualDrawingPropertiesExtensionList
-        {
-            get => GetElement(OfficeOpenXml.Drawing.NonVisualDrawingPropertiesExtensionList.ElementType) as OfficeOpenXml.Drawing.NonVisualDrawingPropertiesExtensionList;
-            set => SetElement(value, OfficeOpenXml.Drawing.NonVisualDrawingPropertiesExtensionList.ElementType);
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<NonVisualDrawingProperties>(deep);
-    }
-
-    /// <summary>
-    /// <para>Defines the NonVisualDrawingShapeProperties Class.</para>
-    /// <para>This class is available in Office 2010 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is dsp:cNvSpPr.</para>
-    /// </summary>
-    /// <remarks>
-    /// <para>The following table lists the possible child types:</para>
-    /// <list type="bullet">
-    ///   <item><description><see cref="OfficeOpenXml.Drawing.ExtensionList" /> <c>&lt;a:extLst></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Drawing.ShapeLocks" /> <c>&lt;a:spLocks></c></description></item>
-    /// </list>
-    /// </remarks>
-    public partial class NonVisualDrawingShapeProperties : OpenXmlCompositeElement
-    {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2008/diagram", "cNvSpPr");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_NonVisualDrawingShapeProps");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the NonVisualDrawingShapeProperties class.
-        /// </summary>
-        public NonVisualDrawingShapeProperties()
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the NonVisualDrawingShapeProperties class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public NonVisualDrawingShapeProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the NonVisualDrawingShapeProperties class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public NonVisualDrawingShapeProperties(params OpenXmlElement[] childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the NonVisualDrawingShapeProperties class from outer XML.
-        /// </summary>
-        /// <param name="outerXml">Specifies the outer XML of the element.</param>
-        public NonVisualDrawingShapeProperties(string outerXml) : base(outerXml)
-        {
-        }
-
-        /// <summary>
-        /// <para>Text Box</para>
-        /// <para>Represents the following attribute in the schema: txBox</para>
-        /// </summary>
-        public BooleanValue? TextBox
-        {
-            get => GetAttribute<BooleanValue>();
-            set => SetAttribute(value);
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-            builder.Availability = FileFormatVersions.Office2010;
-            builder.AddChild(OfficeOpenXml.Drawing.ExtensionList.ElementType, static () => new OfficeOpenXml.Drawing.ExtensionList());
-            builder.AddChild(OfficeOpenXml.Drawing.ShapeLocks.ElementType, static () => new OfficeOpenXml.Drawing.ShapeLocks());
-            builder.AddElement<NonVisualDrawingShapeProperties>()
-                .AddAttribute("txBox", a => a.TextBox);
-            builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-            {
-                new ElementParticle(OfficeOpenXml.Drawing.ShapeLocks.ElementType, 0, 1),
-                new ElementParticle(OfficeOpenXml.Drawing.ExtensionList.ElementType, 0, 1)
-            };
-        }
-
-        /// <summary>
-        /// <para>Shape Locks.</para>
-        /// <para>Represents the following element tag in the schema: a:spLocks.</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main
-        /// </remarks>
-        public OfficeOpenXml.Drawing.ShapeLocks? ShapeLocks
-        {
-            get => GetElement(OfficeOpenXml.Drawing.ShapeLocks.ElementType) as OfficeOpenXml.Drawing.ShapeLocks;
-            set => SetElement(value, OfficeOpenXml.Drawing.ShapeLocks.ElementType);
-        }
-
-        /// <summary>
-        /// <para>ExtensionList.</para>
-        /// <para>Represents the following element tag in the schema: a:extLst.</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main
-        /// </remarks>
-        public OfficeOpenXml.Drawing.ExtensionList? ExtensionList
-        {
-            get => GetElement(OfficeOpenXml.Drawing.ExtensionList.ElementType) as OfficeOpenXml.Drawing.ExtensionList;
-            set => SetElement(value, OfficeOpenXml.Drawing.ExtensionList.ElementType);
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<NonVisualDrawingShapeProperties>(deep);
-    }
-
-    /// <summary>
-    /// <para>Defines the ShapeNonVisualProperties Class.</para>
-    /// <para>This class is available in Office 2010 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is dsp:nvSpPr.</para>
-    /// </summary>
-    /// <remarks>
-    /// <para>The following table lists the possible child types:</para>
-    /// <list type="bullet">
-    ///   <item><description><see cref="OfficeOpenXml.Office.Drawing.NonVisualDrawingProperties" /> <c>&lt;dsp:cNvPr></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Office.Drawing.NonVisualDrawingShapeProperties" /> <c>&lt;dsp:cNvSpPr></c></description></item>
-    /// </list>
-    /// </remarks>
-    public partial class ShapeNonVisualProperties : OpenXmlCompositeElement
-    {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2008/diagram", "nvSpPr");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2008/diagram", "CT_ShapeNonVisual");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the ShapeNonVisualProperties class.
-        /// </summary>
-        public ShapeNonVisualProperties()
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the ShapeNonVisualProperties class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public ShapeNonVisualProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the ShapeNonVisualProperties class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public ShapeNonVisualProperties(params OpenXmlElement[] childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the ShapeNonVisualProperties class from outer XML.
-        /// </summary>
-        /// <param name="outerXml">Specifies the outer XML of the element.</param>
-        public ShapeNonVisualProperties(string outerXml) : base(outerXml)
-        {
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-            builder.Availability = FileFormatVersions.Office2010;
-            builder.AddChild(OfficeOpenXml.Office.Drawing.NonVisualDrawingProperties.ElementType, static () => new OfficeOpenXml.Office.Drawing.NonVisualDrawingProperties());
-            builder.AddChild(OfficeOpenXml.Office.Drawing.NonVisualDrawingShapeProperties.ElementType, static () => new OfficeOpenXml.Office.Drawing.NonVisualDrawingShapeProperties());
-            builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-            {
-                new ElementParticle(OfficeOpenXml.Office.Drawing.NonVisualDrawingProperties.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                new ElementParticle(OfficeOpenXml.Office.Drawing.NonVisualDrawingShapeProperties.ElementType, 1, 1, version: FileFormatVersions.Office2010)
-            };
-        }
-
-        /// <summary>
-        /// <para>NonVisualDrawingProperties.</para>
-        /// <para>Represents the following element tag in the schema: dsp:cNvPr.</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:dsp = http://schemas.microsoft.com/office/drawing/2008/diagram
-        /// </remarks>
-        public OfficeOpenXml.Office.Drawing.NonVisualDrawingProperties? NonVisualDrawingProperties
-        {
-            get => GetElement(OfficeOpenXml.Office.Drawing.NonVisualDrawingProperties.ElementType) as OfficeOpenXml.Office.Drawing.NonVisualDrawingProperties;
-            set => SetElement(value, OfficeOpenXml.Office.Drawing.NonVisualDrawingProperties.ElementType);
-        }
-
-        /// <summary>
-        /// <para>NonVisualDrawingShapeProperties.</para>
-        /// <para>Represents the following element tag in the schema: dsp:cNvSpPr.</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:dsp = http://schemas.microsoft.com/office/drawing/2008/diagram
-        /// </remarks>
-        public OfficeOpenXml.Office.Drawing.NonVisualDrawingShapeProperties? NonVisualDrawingShapeProperties
-        {
-            get => GetElement(OfficeOpenXml.Office.Drawing.NonVisualDrawingShapeProperties.ElementType) as OfficeOpenXml.Office.Drawing.NonVisualDrawingShapeProperties;
-            set => SetElement(value, OfficeOpenXml.Office.Drawing.NonVisualDrawingShapeProperties.ElementType);
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<ShapeNonVisualProperties>(deep);
-    }
-
-    /// <summary>
-    /// <para>Defines the ShapeProperties Class.</para>
-    /// <para>This class is available in Office 2010 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is dsp:spPr.</para>
-    /// </summary>
-    /// <remarks>
-    /// <para>The following table lists the possible child types:</para>
-    /// <list type="bullet">
-    ///   <item><description><see cref="OfficeOpenXml.Drawing.BlipFill" /> <c>&lt;a:blipFill></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Drawing.CustomGeometry" /> <c>&lt;a:custGeom></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Drawing.EffectDag" /> <c>&lt;a:effectDag></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Drawing.EffectList" /> <c>&lt;a:effectLst></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Drawing.GradientFill" /> <c>&lt;a:gradFill></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Drawing.GroupFill" /> <c>&lt;a:grpFill></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Drawing.Outline" /> <c>&lt;a:ln></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Drawing.NoFill" /> <c>&lt;a:noFill></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Drawing.PatternFill" /> <c>&lt;a:pattFill></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Drawing.PresetGeometry" /> <c>&lt;a:prstGeom></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Drawing.Scene3DType" /> <c>&lt;a:scene3d></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Drawing.Shape3DType" /> <c>&lt;a:sp3d></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Drawing.ShapePropertiesExtensionList" /> <c>&lt;a:extLst></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Drawing.SolidFill" /> <c>&lt;a:solidFill></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Drawing.Transform2D" /> <c>&lt;a:xfrm></c></description></item>
-    /// </list>
-    /// </remarks>
-    public partial class ShapeProperties : OpenXmlCompositeElement
-    {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2008/diagram", "spPr");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_ShapeProperties");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the ShapeProperties class.
-        /// </summary>
-        public ShapeProperties()
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the ShapeProperties class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public ShapeProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the ShapeProperties class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public ShapeProperties(params OpenXmlElement[] childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the ShapeProperties class from outer XML.
-        /// </summary>
-        /// <param name="outerXml">Specifies the outer XML of the element.</param>
-        public ShapeProperties(string outerXml) : base(outerXml)
-        {
-        }
-
-        /// <summary>
-        /// <para>Black and White Mode</para>
-        /// <para>Represents the following attribute in the schema: bwMode</para>
-        /// </summary>
-        public EnumValue<OfficeOpenXml.Drawing.BlackWhiteModeValues>? BlackWhiteMode
-        {
-            get => GetAttribute<EnumValue<OfficeOpenXml.Drawing.BlackWhiteModeValues>>();
-            set => SetAttribute(value);
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-            builder.Availability = FileFormatVersions.Office2010;
-            builder.AddChild(OfficeOpenXml.Drawing.BlipFill.ElementType, static () => new OfficeOpenXml.Drawing.BlipFill());
-            builder.AddChild(OfficeOpenXml.Drawing.CustomGeometry.ElementType, static () => new OfficeOpenXml.Drawing.CustomGeometry());
-            builder.AddChild(OfficeOpenXml.Drawing.EffectDag.ElementType, static () => new OfficeOpenXml.Drawing.EffectDag());
-            builder.AddChild(OfficeOpenXml.Drawing.EffectList.ElementType, static () => new OfficeOpenXml.Drawing.EffectList());
-            builder.AddChild(OfficeOpenXml.Drawing.GradientFill.ElementType, static () => new OfficeOpenXml.Drawing.GradientFill());
-            builder.AddChild(OfficeOpenXml.Drawing.GroupFill.ElementType, static () => new OfficeOpenXml.Drawing.GroupFill());
-            builder.AddChild(OfficeOpenXml.Drawing.Outline.ElementType, static () => new OfficeOpenXml.Drawing.Outline());
-            builder.AddChild(OfficeOpenXml.Drawing.NoFill.ElementType, static () => new OfficeOpenXml.Drawing.NoFill());
-            builder.AddChild(OfficeOpenXml.Drawing.PatternFill.ElementType, static () => new OfficeOpenXml.Drawing.PatternFill());
-            builder.AddChild(OfficeOpenXml.Drawing.PresetGeometry.ElementType, static () => new OfficeOpenXml.Drawing.PresetGeometry());
-            builder.AddChild(OfficeOpenXml.Drawing.Scene3DType.ElementType, static () => new OfficeOpenXml.Drawing.Scene3DType());
-            builder.AddChild(OfficeOpenXml.Drawing.Shape3DType.ElementType, static () => new OfficeOpenXml.Drawing.Shape3DType());
-            builder.AddChild(OfficeOpenXml.Drawing.ShapePropertiesExtensionList.ElementType, static () => new OfficeOpenXml.Drawing.ShapePropertiesExtensionList());
-            builder.AddChild(OfficeOpenXml.Drawing.SolidFill.ElementType, static () => new OfficeOpenXml.Drawing.SolidFill());
-            builder.AddChild(OfficeOpenXml.Drawing.Transform2D.ElementType, static () => new OfficeOpenXml.Drawing.Transform2D());
-            builder.AddElement<ShapeProperties>()
-                .AddAttribute("bwMode", a => a.BlackWhiteMode, aBuilder =>
-                {
-                    aBuilder.AddValidator(new StringValidator() { IsToken = (true) });
-                });
-            builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-            {
-                new ElementParticle(OfficeOpenXml.Drawing.Transform2D.ElementType, 0, 1),
-                new CompositeParticle.Builder(ParticleType.Group, 0, 1)
-                {
-                    new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                    {
-                        new ElementParticle(OfficeOpenXml.Drawing.CustomGeometry.ElementType, 1, 1),
-                        new ElementParticle(OfficeOpenXml.Drawing.PresetGeometry.ElementType, 1, 1)
-                    }
-                },
-                new CompositeParticle.Builder(ParticleType.Group, 0, 1)
-                {
-                    new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                    {
-                        new ElementParticle(OfficeOpenXml.Drawing.NoFill.ElementType, 1, 1),
-                        new ElementParticle(OfficeOpenXml.Drawing.SolidFill.ElementType, 1, 1),
-                        new ElementParticle(OfficeOpenXml.Drawing.GradientFill.ElementType, 1, 1),
-                        new ElementParticle(OfficeOpenXml.Drawing.BlipFill.ElementType, 1, 1),
-                        new ElementParticle(OfficeOpenXml.Drawing.PatternFill.ElementType, 1, 1),
-                        new ElementParticle(OfficeOpenXml.Drawing.GroupFill.ElementType, 1, 1)
-                    }
-                },
-                new ElementParticle(OfficeOpenXml.Drawing.Outline.ElementType, 0, 1),
-                new CompositeParticle.Builder(ParticleType.Group, 0, 1)
-                {
-                    new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                    {
-                        new ElementParticle(OfficeOpenXml.Drawing.EffectList.ElementType, 1, 1),
-                        new ElementParticle(OfficeOpenXml.Drawing.EffectDag.ElementType, 1, 1)
-                    }
-                },
-                new ElementParticle(OfficeOpenXml.Drawing.Scene3DType.ElementType, 0, 1),
-                new ElementParticle(OfficeOpenXml.Drawing.Shape3DType.ElementType, 0, 1),
-                new ElementParticle(OfficeOpenXml.Drawing.ShapePropertiesExtensionList.ElementType, 0, 1)
-            };
-        }
-
-        /// <summary>
-        /// <para>2D Transform for Individual Objects.</para>
-        /// <para>Represents the following element tag in the schema: a:xfrm.</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main
-        /// </remarks>
-        public OfficeOpenXml.Drawing.Transform2D? Transform2D
-        {
-            get => GetElement(OfficeOpenXml.Drawing.Transform2D.ElementType) as OfficeOpenXml.Drawing.Transform2D;
-            set => SetElement(value, OfficeOpenXml.Drawing.Transform2D.ElementType);
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<ShapeProperties>(deep);
-    }
-
-    /// <summary>
-    /// <para>Defines the ShapeStyle Class.</para>
-    /// <para>This class is available in Office 2010 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is dsp:style.</para>
-    /// </summary>
-    /// <remarks>
-    /// <para>The following table lists the possible child types:</para>
-    /// <list type="bullet">
-    ///   <item><description><see cref="OfficeOpenXml.Drawing.FontReference" /> <c>&lt;a:fontRef></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Drawing.LineReference" /> <c>&lt;a:lnRef></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Drawing.FillReference" /> <c>&lt;a:fillRef></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Drawing.EffectReference" /> <c>&lt;a:effectRef></c></description></item>
-    /// </list>
-    /// </remarks>
-    public partial class ShapeStyle : OpenXmlCompositeElement
-    {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2008/diagram", "style");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_ShapeStyle");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the ShapeStyle class.
-        /// </summary>
-        public ShapeStyle()
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the ShapeStyle class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public ShapeStyle(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the ShapeStyle class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public ShapeStyle(params OpenXmlElement[] childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the ShapeStyle class from outer XML.
-        /// </summary>
-        /// <param name="outerXml">Specifies the outer XML of the element.</param>
-        public ShapeStyle(string outerXml) : base(outerXml)
-        {
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-            builder.Availability = FileFormatVersions.Office2010;
-            builder.AddChild(OfficeOpenXml.Drawing.FontReference.ElementType, static () => new OfficeOpenXml.Drawing.FontReference());
-            builder.AddChild(OfficeOpenXml.Drawing.LineReference.ElementType, static () => new OfficeOpenXml.Drawing.LineReference());
-            builder.AddChild(OfficeOpenXml.Drawing.FillReference.ElementType, static () => new OfficeOpenXml.Drawing.FillReference());
-            builder.AddChild(OfficeOpenXml.Drawing.EffectReference.ElementType, static () => new OfficeOpenXml.Drawing.EffectReference());
-            builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-            {
-                new ElementParticle(OfficeOpenXml.Drawing.LineReference.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.Drawing.FillReference.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.Drawing.EffectReference.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.Drawing.FontReference.ElementType, 1, 1)
-            };
-        }
-
-        /// <summary>
-        /// <para>LineReference.</para>
-        /// <para>Represents the following element tag in the schema: a:lnRef.</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main
-        /// </remarks>
-        public OfficeOpenXml.Drawing.LineReference? LineReference
-        {
-            get => GetElement(OfficeOpenXml.Drawing.LineReference.ElementType) as OfficeOpenXml.Drawing.LineReference;
-            set => SetElement(value, OfficeOpenXml.Drawing.LineReference.ElementType);
-        }
-
-        /// <summary>
-        /// <para>FillReference.</para>
-        /// <para>Represents the following element tag in the schema: a:fillRef.</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main
-        /// </remarks>
-        public OfficeOpenXml.Drawing.FillReference? FillReference
-        {
-            get => GetElement(OfficeOpenXml.Drawing.FillReference.ElementType) as OfficeOpenXml.Drawing.FillReference;
-            set => SetElement(value, OfficeOpenXml.Drawing.FillReference.ElementType);
-        }
-
-        /// <summary>
-        /// <para>EffectReference.</para>
-        /// <para>Represents the following element tag in the schema: a:effectRef.</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main
-        /// </remarks>
-        public OfficeOpenXml.Drawing.EffectReference? EffectReference
-        {
-            get => GetElement(OfficeOpenXml.Drawing.EffectReference.ElementType) as OfficeOpenXml.Drawing.EffectReference;
-            set => SetElement(value, OfficeOpenXml.Drawing.EffectReference.ElementType);
-        }
-
-        /// <summary>
-        /// <para>Font Reference.</para>
-        /// <para>Represents the following element tag in the schema: a:fontRef.</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main
-        /// </remarks>
-        public OfficeOpenXml.Drawing.FontReference? FontReference
-        {
-            get => GetElement(OfficeOpenXml.Drawing.FontReference.ElementType) as OfficeOpenXml.Drawing.FontReference;
-            set => SetElement(value, OfficeOpenXml.Drawing.FontReference.ElementType);
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<ShapeStyle>(deep);
-    }
-
-    /// <summary>
-    /// <para>Defines the TextBody Class.</para>
-    /// <para>This class is available in Office 2010 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is dsp:txBody.</para>
-    /// </summary>
-    /// <remarks>
-    /// <para>The following table lists the possible child types:</para>
-    /// <list type="bullet">
-    ///   <item><description><see cref="OfficeOpenXml.Drawing.BodyProperties" /> <c>&lt;a:bodyPr></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Drawing.ListStyle" /> <c>&lt;a:lstStyle></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Drawing.Paragraph" /> <c>&lt;a:p></c></description></item>
-    /// </list>
-    /// </remarks>
-    public partial class TextBody : OpenXmlCompositeElement
-    {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2008/diagram", "txBody");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_TextBody");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the TextBody class.
-        /// </summary>
-        public TextBody()
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the TextBody class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public TextBody(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the TextBody class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public TextBody(params OpenXmlElement[] childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the TextBody class from outer XML.
-        /// </summary>
-        /// <param name="outerXml">Specifies the outer XML of the element.</param>
-        public TextBody(string outerXml) : base(outerXml)
-        {
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-            builder.Availability = FileFormatVersions.Office2010;
-            builder.AddChild(OfficeOpenXml.Drawing.BodyProperties.ElementType, static () => new OfficeOpenXml.Drawing.BodyProperties());
-            builder.AddChild(OfficeOpenXml.Drawing.ListStyle.ElementType, static () => new OfficeOpenXml.Drawing.ListStyle());
-            builder.AddChild(OfficeOpenXml.Drawing.Paragraph.ElementType, static () => new OfficeOpenXml.Drawing.Paragraph());
-            builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-            {
-                new ElementParticle(OfficeOpenXml.Drawing.BodyProperties.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.Drawing.ListStyle.ElementType, 0, 1),
-                new ElementParticle(OfficeOpenXml.Drawing.Paragraph.ElementType, 1, 0)
-            };
-        }
-
-        /// <summary>
-        /// <para>Body Properties.</para>
-        /// <para>Represents the following element tag in the schema: a:bodyPr.</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main
-        /// </remarks>
-        public OfficeOpenXml.Drawing.BodyProperties? BodyProperties
-        {
-            get => GetElement(OfficeOpenXml.Drawing.BodyProperties.ElementType) as OfficeOpenXml.Drawing.BodyProperties;
-            set => SetElement(value, OfficeOpenXml.Drawing.BodyProperties.ElementType);
-        }
-
-        /// <summary>
-        /// <para>Text List Styles.</para>
-        /// <para>Represents the following element tag in the schema: a:lstStyle.</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main
-        /// </remarks>
-        public OfficeOpenXml.Drawing.ListStyle? ListStyle
-        {
-            get => GetElement(OfficeOpenXml.Drawing.ListStyle.ElementType) as OfficeOpenXml.Drawing.ListStyle;
-            set => SetElement(value, OfficeOpenXml.Drawing.ListStyle.ElementType);
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<TextBody>(deep);
-    }
-
-    /// <summary>
-    /// <para>Defines the Transform2D Class.</para>
-    /// <para>This class is available in Office 2010 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is dsp:txXfrm.</para>
-    /// </summary>
-    /// <remarks>
-    /// <para>The following table lists the possible child types:</para>
-    /// <list type="bullet">
-    ///   <item><description><see cref="OfficeOpenXml.Drawing.Offset" /> <c>&lt;a:off></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Drawing.Extents" /> <c>&lt;a:ext></c></description></item>
-    /// </list>
-    /// </remarks>
-    public partial class Transform2D : OpenXmlCompositeElement
-    {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2008/diagram", "txXfrm");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_Transform2D");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the Transform2D class.
-        /// </summary>
-        public Transform2D()
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the Transform2D class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public Transform2D(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the Transform2D class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public Transform2D(params OpenXmlElement[] childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the Transform2D class from outer XML.
-        /// </summary>
-        /// <param name="outerXml">Specifies the outer XML of the element.</param>
-        public Transform2D(string outerXml) : base(outerXml)
-        {
-        }
-
-        /// <summary>
-        /// <para>Rotation</para>
-        /// <para>Represents the following attribute in the schema: rot</para>
-        /// </summary>
-        public Int32Value? Rotation
-        {
-            get => GetAttribute<Int32Value>();
-            set => SetAttribute(value);
-        }
-
-        /// <summary>
-        /// <para>Horizontal Flip</para>
-        /// <para>Represents the following attribute in the schema: flipH</para>
-        /// </summary>
-        public BooleanValue? HorizontalFlip
-        {
-            get => GetAttribute<BooleanValue>();
-            set => SetAttribute(value);
-        }
-
-        /// <summary>
-        /// <para>Vertical Flip</para>
-        /// <para>Represents the following attribute in the schema: flipV</para>
-        /// </summary>
-        public BooleanValue? VerticalFlip
-        {
-            get => GetAttribute<BooleanValue>();
-            set => SetAttribute(value);
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-            builder.Availability = FileFormatVersions.Office2010;
-            builder.AddChild(OfficeOpenXml.Drawing.Offset.ElementType, static () => new OfficeOpenXml.Drawing.Offset());
-            builder.AddChild(OfficeOpenXml.Drawing.Extents.ElementType, static () => new OfficeOpenXml.Drawing.Extents());
-            builder.AddElement<Transform2D>()
-                .AddAttribute("rot", a => a.Rotation)
-                .AddAttribute("flipH", a => a.HorizontalFlip)
-                .AddAttribute("flipV", a => a.VerticalFlip);
-            builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-            {
-                new ElementParticle(OfficeOpenXml.Drawing.Offset.ElementType, 0, 1),
-                new ElementParticle(OfficeOpenXml.Drawing.Extents.ElementType, 0, 1)
-            };
-        }
-
-        /// <summary>
-        /// <para>Offset.</para>
-        /// <para>Represents the following element tag in the schema: a:off.</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main
-        /// </remarks>
-        public OfficeOpenXml.Drawing.Offset? Offset
-        {
-            get => GetElement(OfficeOpenXml.Drawing.Offset.ElementType) as OfficeOpenXml.Drawing.Offset;
-            set => SetElement(value, OfficeOpenXml.Drawing.Offset.ElementType);
-        }
-
-        /// <summary>
-        /// <para>Extents.</para>
-        /// <para>Represents the following element tag in the schema: a:ext.</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main
-        /// </remarks>
-        public OfficeOpenXml.Drawing.Extents? Extents
-        {
-            get => GetElement(OfficeOpenXml.Drawing.Extents.ElementType) as OfficeOpenXml.Drawing.Extents;
-            set => SetElement(value, OfficeOpenXml.Drawing.Extents.ElementType);
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<Transform2D>(deep);
-    }
-
-    /// <summary>
-    /// <para>Defines the OfficeArtExtensionList Class.</para>
-    /// <para>This class is available in Office 2010 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is dsp:extLst.</para>
-    /// </summary>
-    /// <remarks>
-    /// <para>The following table lists the possible child types:</para>
-    /// <list type="bullet">
-    ///   <item><description><see cref="OfficeOpenXml.Drawing.Extension" /> <c>&lt;a:ext></c></description></item>
-    /// </list>
-    /// </remarks>
-    public partial class OfficeArtExtensionList : OpenXmlCompositeElement
-    {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2008/diagram", "extLst");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_OfficeArtExtensionList");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the OfficeArtExtensionList class.
-        /// </summary>
-        public OfficeArtExtensionList()
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the OfficeArtExtensionList class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public OfficeArtExtensionList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the OfficeArtExtensionList class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public OfficeArtExtensionList(params OpenXmlElement[] childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the OfficeArtExtensionList class from outer XML.
-        /// </summary>
-        /// <param name="outerXml">Specifies the outer XML of the element.</param>
-        public OfficeArtExtensionList(string outerXml) : base(outerXml)
-        {
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-            builder.Availability = FileFormatVersions.Office2010;
-            builder.AddChild(OfficeOpenXml.Drawing.Extension.ElementType, static () => new OfficeOpenXml.Drawing.Extension());
-            builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-            {
-                new CompositeParticle.Builder(ParticleType.Group, 1, 1)
-                {
-                    new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-                    {
-                        new ElementParticle(OfficeOpenXml.Drawing.Extension.ElementType, 0, 0)
-                    }
+                    new ElementParticle(OfficeOpenXml.Drawing.CustomGeometry.ElementType, 1, 1),
+                    new ElementParticle(OfficeOpenXml.Drawing.PresetGeometry.ElementType, 1, 1)
                 }
-            };
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<OfficeArtExtensionList>(deep);
-    }
-
-    /// <summary>
-    /// <para>Defines the NonVisualGroupDrawingShapeProperties Class.</para>
-    /// <para>This class is available in Office 2010 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is dsp:cNvGrpSpPr.</para>
-    /// </summary>
-    /// <remarks>
-    /// <para>The following table lists the possible child types:</para>
-    /// <list type="bullet">
-    ///   <item><description><see cref="OfficeOpenXml.Drawing.GroupShapeLocks" /> <c>&lt;a:grpSpLocks></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Drawing.NonVisualGroupDrawingShapePropsExtensionList" /> <c>&lt;a:extLst></c></description></item>
-    /// </list>
-    /// </remarks>
-    public partial class NonVisualGroupDrawingShapeProperties : OpenXmlCompositeElement
-    {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2008/diagram", "cNvGrpSpPr");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_NonVisualGroupDrawingShapeProps");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the NonVisualGroupDrawingShapeProperties class.
-        /// </summary>
-        public NonVisualGroupDrawingShapeProperties()
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the NonVisualGroupDrawingShapeProperties class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public NonVisualGroupDrawingShapeProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the NonVisualGroupDrawingShapeProperties class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public NonVisualGroupDrawingShapeProperties(params OpenXmlElement[] childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the NonVisualGroupDrawingShapeProperties class from outer XML.
-        /// </summary>
-        /// <param name="outerXml">Specifies the outer XML of the element.</param>
-        public NonVisualGroupDrawingShapeProperties(string outerXml) : base(outerXml)
-        {
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-            builder.Availability = FileFormatVersions.Office2010;
-            builder.AddChild(OfficeOpenXml.Drawing.GroupShapeLocks.ElementType, static () => new OfficeOpenXml.Drawing.GroupShapeLocks());
-            builder.AddChild(OfficeOpenXml.Drawing.NonVisualGroupDrawingShapePropsExtensionList.ElementType, static () => new OfficeOpenXml.Drawing.NonVisualGroupDrawingShapePropsExtensionList());
-            builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
+            },
+            new CompositeParticle.Builder(ParticleType.Group, 0, 1)
             {
-                new ElementParticle(OfficeOpenXml.Drawing.GroupShapeLocks.ElementType, 0, 1),
-                new ElementParticle(OfficeOpenXml.Drawing.NonVisualGroupDrawingShapePropsExtensionList.ElementType, 0, 1)
-            };
-        }
-
-        /// <summary>
-        /// <para>GroupShapeLocks.</para>
-        /// <para>Represents the following element tag in the schema: a:grpSpLocks.</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main
-        /// </remarks>
-        public OfficeOpenXml.Drawing.GroupShapeLocks? GroupShapeLocks
-        {
-            get => GetElement(OfficeOpenXml.Drawing.GroupShapeLocks.ElementType) as OfficeOpenXml.Drawing.GroupShapeLocks;
-            set => SetElement(value, OfficeOpenXml.Drawing.GroupShapeLocks.ElementType);
-        }
-
-        /// <summary>
-        /// <para>NonVisualGroupDrawingShapePropsExtensionList.</para>
-        /// <para>Represents the following element tag in the schema: a:extLst.</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main
-        /// </remarks>
-        public OfficeOpenXml.Drawing.NonVisualGroupDrawingShapePropsExtensionList? NonVisualGroupDrawingShapePropsExtensionList
-        {
-            get => GetElement(OfficeOpenXml.Drawing.NonVisualGroupDrawingShapePropsExtensionList.ElementType) as OfficeOpenXml.Drawing.NonVisualGroupDrawingShapePropsExtensionList;
-            set => SetElement(value, OfficeOpenXml.Drawing.NonVisualGroupDrawingShapePropsExtensionList.ElementType);
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<NonVisualGroupDrawingShapeProperties>(deep);
-    }
-
-    /// <summary>
-    /// <para>Defines the GroupShapeNonVisualProperties Class.</para>
-    /// <para>This class is available in Office 2010 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is dsp:nvGrpSpPr.</para>
-    /// </summary>
-    /// <remarks>
-    /// <para>The following table lists the possible child types:</para>
-    /// <list type="bullet">
-    ///   <item><description><see cref="OfficeOpenXml.Office.Drawing.NonVisualDrawingProperties" /> <c>&lt;dsp:cNvPr></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Office.Drawing.NonVisualGroupDrawingShapeProperties" /> <c>&lt;dsp:cNvGrpSpPr></c></description></item>
-    /// </list>
-    /// </remarks>
-    public partial class GroupShapeNonVisualProperties : OpenXmlCompositeElement
-    {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2008/diagram", "nvGrpSpPr");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2008/diagram", "CT_GroupShapeNonVisual");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the GroupShapeNonVisualProperties class.
-        /// </summary>
-        public GroupShapeNonVisualProperties()
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the GroupShapeNonVisualProperties class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public GroupShapeNonVisualProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the GroupShapeNonVisualProperties class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public GroupShapeNonVisualProperties(params OpenXmlElement[] childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the GroupShapeNonVisualProperties class from outer XML.
-        /// </summary>
-        /// <param name="outerXml">Specifies the outer XML of the element.</param>
-        public GroupShapeNonVisualProperties(string outerXml) : base(outerXml)
-        {
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-            builder.Availability = FileFormatVersions.Office2010;
-            builder.AddChild(OfficeOpenXml.Office.Drawing.NonVisualDrawingProperties.ElementType, static () => new OfficeOpenXml.Office.Drawing.NonVisualDrawingProperties());
-            builder.AddChild(OfficeOpenXml.Office.Drawing.NonVisualGroupDrawingShapeProperties.ElementType, static () => new OfficeOpenXml.Office.Drawing.NonVisualGroupDrawingShapeProperties());
-            builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-            {
-                new ElementParticle(OfficeOpenXml.Office.Drawing.NonVisualDrawingProperties.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                new ElementParticle(OfficeOpenXml.Office.Drawing.NonVisualGroupDrawingShapeProperties.ElementType, 1, 1, version: FileFormatVersions.Office2010)
-            };
-        }
-
-        /// <summary>
-        /// <para>NonVisualDrawingProperties.</para>
-        /// <para>Represents the following element tag in the schema: dsp:cNvPr.</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:dsp = http://schemas.microsoft.com/office/drawing/2008/diagram
-        /// </remarks>
-        public OfficeOpenXml.Office.Drawing.NonVisualDrawingProperties? NonVisualDrawingProperties
-        {
-            get => GetElement(OfficeOpenXml.Office.Drawing.NonVisualDrawingProperties.ElementType) as OfficeOpenXml.Office.Drawing.NonVisualDrawingProperties;
-            set => SetElement(value, OfficeOpenXml.Office.Drawing.NonVisualDrawingProperties.ElementType);
-        }
-
-        /// <summary>
-        /// <para>NonVisualGroupDrawingShapeProperties.</para>
-        /// <para>Represents the following element tag in the schema: dsp:cNvGrpSpPr.</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:dsp = http://schemas.microsoft.com/office/drawing/2008/diagram
-        /// </remarks>
-        public OfficeOpenXml.Office.Drawing.NonVisualGroupDrawingShapeProperties? NonVisualGroupDrawingShapeProperties
-        {
-            get => GetElement(OfficeOpenXml.Office.Drawing.NonVisualGroupDrawingShapeProperties.ElementType) as OfficeOpenXml.Office.Drawing.NonVisualGroupDrawingShapeProperties;
-            set => SetElement(value, OfficeOpenXml.Office.Drawing.NonVisualGroupDrawingShapeProperties.ElementType);
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<GroupShapeNonVisualProperties>(deep);
-    }
-
-    /// <summary>
-    /// <para>Defines the GroupShapeProperties Class.</para>
-    /// <para>This class is available in Office 2010 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is dsp:grpSpPr.</para>
-    /// </summary>
-    /// <remarks>
-    /// <para>The following table lists the possible child types:</para>
-    /// <list type="bullet">
-    ///   <item><description><see cref="OfficeOpenXml.Drawing.BlipFill" /> <c>&lt;a:blipFill></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Drawing.EffectDag" /> <c>&lt;a:effectDag></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Drawing.EffectList" /> <c>&lt;a:effectLst></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Drawing.GradientFill" /> <c>&lt;a:gradFill></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Drawing.GroupFill" /> <c>&lt;a:grpFill></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Drawing.TransformGroup" /> <c>&lt;a:xfrm></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Drawing.NoFill" /> <c>&lt;a:noFill></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Drawing.ExtensionList" /> <c>&lt;a:extLst></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Drawing.PatternFill" /> <c>&lt;a:pattFill></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Drawing.Scene3DType" /> <c>&lt;a:scene3d></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Drawing.SolidFill" /> <c>&lt;a:solidFill></c></description></item>
-    /// </list>
-    /// </remarks>
-    public partial class GroupShapeProperties : OpenXmlCompositeElement
-    {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2008/diagram", "grpSpPr");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_GroupShapeProperties");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the GroupShapeProperties class.
-        /// </summary>
-        public GroupShapeProperties()
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the GroupShapeProperties class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public GroupShapeProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the GroupShapeProperties class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public GroupShapeProperties(params OpenXmlElement[] childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the GroupShapeProperties class from outer XML.
-        /// </summary>
-        /// <param name="outerXml">Specifies the outer XML of the element.</param>
-        public GroupShapeProperties(string outerXml) : base(outerXml)
-        {
-        }
-
-        /// <summary>
-        /// <para>Black and White Mode</para>
-        /// <para>Represents the following attribute in the schema: bwMode</para>
-        /// </summary>
-        public EnumValue<OfficeOpenXml.Drawing.BlackWhiteModeValues>? BlackWhiteMode
-        {
-            get => GetAttribute<EnumValue<OfficeOpenXml.Drawing.BlackWhiteModeValues>>();
-            set => SetAttribute(value);
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-            builder.Availability = FileFormatVersions.Office2010;
-            builder.AddChild(OfficeOpenXml.Drawing.BlipFill.ElementType, static () => new OfficeOpenXml.Drawing.BlipFill());
-            builder.AddChild(OfficeOpenXml.Drawing.EffectDag.ElementType, static () => new OfficeOpenXml.Drawing.EffectDag());
-            builder.AddChild(OfficeOpenXml.Drawing.EffectList.ElementType, static () => new OfficeOpenXml.Drawing.EffectList());
-            builder.AddChild(OfficeOpenXml.Drawing.GradientFill.ElementType, static () => new OfficeOpenXml.Drawing.GradientFill());
-            builder.AddChild(OfficeOpenXml.Drawing.GroupFill.ElementType, static () => new OfficeOpenXml.Drawing.GroupFill());
-            builder.AddChild(OfficeOpenXml.Drawing.TransformGroup.ElementType, static () => new OfficeOpenXml.Drawing.TransformGroup());
-            builder.AddChild(OfficeOpenXml.Drawing.NoFill.ElementType, static () => new OfficeOpenXml.Drawing.NoFill());
-            builder.AddChild(OfficeOpenXml.Drawing.ExtensionList.ElementType, static () => new OfficeOpenXml.Drawing.ExtensionList());
-            builder.AddChild(OfficeOpenXml.Drawing.PatternFill.ElementType, static () => new OfficeOpenXml.Drawing.PatternFill());
-            builder.AddChild(OfficeOpenXml.Drawing.Scene3DType.ElementType, static () => new OfficeOpenXml.Drawing.Scene3DType());
-            builder.AddChild(OfficeOpenXml.Drawing.SolidFill.ElementType, static () => new OfficeOpenXml.Drawing.SolidFill());
-            builder.AddElement<GroupShapeProperties>()
-                .AddAttribute("bwMode", a => a.BlackWhiteMode, aBuilder =>
+                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
                 {
-                    aBuilder.AddValidator(new StringValidator() { IsToken = (true) });
+                    new ElementParticle(OfficeOpenXml.Drawing.NoFill.ElementType, 1, 1),
+                    new ElementParticle(OfficeOpenXml.Drawing.SolidFill.ElementType, 1, 1),
+                    new ElementParticle(OfficeOpenXml.Drawing.GradientFill.ElementType, 1, 1),
+                    new ElementParticle(OfficeOpenXml.Drawing.BlipFill.ElementType, 1, 1),
+                    new ElementParticle(OfficeOpenXml.Drawing.PatternFill.ElementType, 1, 1),
+                    new ElementParticle(OfficeOpenXml.Drawing.GroupFill.ElementType, 1, 1)
+                }
+            },
+            new ElementParticle(OfficeOpenXml.Drawing.Outline.ElementType, 0, 1),
+            new CompositeParticle.Builder(ParticleType.Group, 0, 1)
+            {
+                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
+                {
+                    new ElementParticle(OfficeOpenXml.Drawing.EffectList.ElementType, 1, 1),
+                    new ElementParticle(OfficeOpenXml.Drawing.EffectDag.ElementType, 1, 1)
+                }
+            },
+            new ElementParticle(OfficeOpenXml.Drawing.Scene3DType.ElementType, 0, 1),
+            new ElementParticle(OfficeOpenXml.Drawing.Shape3DType.ElementType, 0, 1),
+            new ElementParticle(OfficeOpenXml.Drawing.ShapePropertiesExtensionList.ElementType, 0, 1)
+        };
+    }
+
+    /// <summary>
+    /// <para>2D Transform for Individual Objects.</para>
+    /// <para>Represents the following element tag in the schema: a:xfrm.</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main
+    /// </remarks>
+    public OfficeOpenXml.Drawing.Transform2D? Transform2D
+    {
+        get => GetElement(OfficeOpenXml.Drawing.Transform2D.ElementType) as OfficeOpenXml.Drawing.Transform2D;
+        set => SetElement(value, OfficeOpenXml.Drawing.Transform2D.ElementType);
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<ShapeProperties>(deep);
+}
+
+/// <summary>
+/// <para>Defines the ShapeStyle Class.</para>
+/// <para>This class is available in Office 2010 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is dsp:style.</para>
+/// </summary>
+/// <remarks>
+/// <para>The following table lists the possible child types:</para>
+/// <list type="bullet">
+///   <item><see cref="OfficeOpenXml.Drawing.FontReference" /> <c>&lt;a:fontRef></c></item>
+///   <item><see cref="OfficeOpenXml.Drawing.LineReference" /> <c>&lt;a:lnRef></c></item>
+///   <item><see cref="OfficeOpenXml.Drawing.FillReference" /> <c>&lt;a:fillRef></c></item>
+///   <item><see cref="OfficeOpenXml.Drawing.EffectReference" /> <c>&lt;a:effectRef></c></item>
+/// </list>
+/// </remarks>
+public partial class ShapeStyle : OpenXmlCompositeElement
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2008/diagram", "style");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_ShapeStyle");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+
+    /// <summary>
+    /// Initializes a new instance of the ShapeStyle class.
+    /// </summary>
+    public ShapeStyle()
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the ShapeStyle class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public ShapeStyle(IEnumerable<OpenXmlElement> childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the ShapeStyle class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public ShapeStyle(params OpenXmlElement[] childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the ShapeStyle class from outer XML.
+    /// </summary>
+    /// <param name="outerXml">Specifies the outer XML of the element.</param>
+    public ShapeStyle(string outerXml) : base(outerXml)
+    {
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.Availability = FileFormatVersions.Office2010;
+        builder.AddChild(OfficeOpenXml.Drawing.FontReference.ElementType, static () => new OfficeOpenXml.Drawing.FontReference());
+        builder.AddChild(OfficeOpenXml.Drawing.LineReference.ElementType, static () => new OfficeOpenXml.Drawing.LineReference());
+        builder.AddChild(OfficeOpenXml.Drawing.FillReference.ElementType, static () => new OfficeOpenXml.Drawing.FillReference());
+        builder.AddChild(OfficeOpenXml.Drawing.EffectReference.ElementType, static () => new OfficeOpenXml.Drawing.EffectReference());
+        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
+        {
+            new ElementParticle(OfficeOpenXml.Drawing.LineReference.ElementType, 1, 1),
+            new ElementParticle(OfficeOpenXml.Drawing.FillReference.ElementType, 1, 1),
+            new ElementParticle(OfficeOpenXml.Drawing.EffectReference.ElementType, 1, 1),
+            new ElementParticle(OfficeOpenXml.Drawing.FontReference.ElementType, 1, 1)
+        };
+    }
+
+    /// <summary>
+    /// <para>LineReference.</para>
+    /// <para>Represents the following element tag in the schema: a:lnRef.</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main
+    /// </remarks>
+    public OfficeOpenXml.Drawing.LineReference? LineReference
+    {
+        get => GetElement(OfficeOpenXml.Drawing.LineReference.ElementType) as OfficeOpenXml.Drawing.LineReference;
+        set => SetElement(value, OfficeOpenXml.Drawing.LineReference.ElementType);
+    }
+
+    /// <summary>
+    /// <para>FillReference.</para>
+    /// <para>Represents the following element tag in the schema: a:fillRef.</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main
+    /// </remarks>
+    public OfficeOpenXml.Drawing.FillReference? FillReference
+    {
+        get => GetElement(OfficeOpenXml.Drawing.FillReference.ElementType) as OfficeOpenXml.Drawing.FillReference;
+        set => SetElement(value, OfficeOpenXml.Drawing.FillReference.ElementType);
+    }
+
+    /// <summary>
+    /// <para>EffectReference.</para>
+    /// <para>Represents the following element tag in the schema: a:effectRef.</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main
+    /// </remarks>
+    public OfficeOpenXml.Drawing.EffectReference? EffectReference
+    {
+        get => GetElement(OfficeOpenXml.Drawing.EffectReference.ElementType) as OfficeOpenXml.Drawing.EffectReference;
+        set => SetElement(value, OfficeOpenXml.Drawing.EffectReference.ElementType);
+    }
+
+    /// <summary>
+    /// <para>Font Reference.</para>
+    /// <para>Represents the following element tag in the schema: a:fontRef.</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main
+    /// </remarks>
+    public OfficeOpenXml.Drawing.FontReference? FontReference
+    {
+        get => GetElement(OfficeOpenXml.Drawing.FontReference.ElementType) as OfficeOpenXml.Drawing.FontReference;
+        set => SetElement(value, OfficeOpenXml.Drawing.FontReference.ElementType);
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<ShapeStyle>(deep);
+}
+
+/// <summary>
+/// <para>Defines the TextBody Class.</para>
+/// <para>This class is available in Office 2010 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is dsp:txBody.</para>
+/// </summary>
+/// <remarks>
+/// <para>The following table lists the possible child types:</para>
+/// <list type="bullet">
+///   <item><see cref="OfficeOpenXml.Drawing.BodyProperties" /> <c>&lt;a:bodyPr></c></item>
+///   <item><see cref="OfficeOpenXml.Drawing.ListStyle" /> <c>&lt;a:lstStyle></c></item>
+///   <item><see cref="OfficeOpenXml.Drawing.Paragraph" /> <c>&lt;a:p></c></item>
+/// </list>
+/// </remarks>
+public partial class TextBody : OpenXmlCompositeElement
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2008/diagram", "txBody");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_TextBody");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+
+    /// <summary>
+    /// Initializes a new instance of the TextBody class.
+    /// </summary>
+    public TextBody()
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the TextBody class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public TextBody(IEnumerable<OpenXmlElement> childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the TextBody class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public TextBody(params OpenXmlElement[] childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the TextBody class from outer XML.
+    /// </summary>
+    /// <param name="outerXml">Specifies the outer XML of the element.</param>
+    public TextBody(string outerXml) : base(outerXml)
+    {
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.Availability = FileFormatVersions.Office2010;
+        builder.AddChild(OfficeOpenXml.Drawing.BodyProperties.ElementType, static () => new OfficeOpenXml.Drawing.BodyProperties());
+        builder.AddChild(OfficeOpenXml.Drawing.ListStyle.ElementType, static () => new OfficeOpenXml.Drawing.ListStyle());
+        builder.AddChild(OfficeOpenXml.Drawing.Paragraph.ElementType, static () => new OfficeOpenXml.Drawing.Paragraph());
+        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
+        {
+            new ElementParticle(OfficeOpenXml.Drawing.BodyProperties.ElementType, 1, 1),
+            new ElementParticle(OfficeOpenXml.Drawing.ListStyle.ElementType, 0, 1),
+            new ElementParticle(OfficeOpenXml.Drawing.Paragraph.ElementType, 1, 0)
+        };
+    }
+
+    /// <summary>
+    /// <para>Body Properties.</para>
+    /// <para>Represents the following element tag in the schema: a:bodyPr.</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main
+    /// </remarks>
+    public OfficeOpenXml.Drawing.BodyProperties? BodyProperties
+    {
+        get => GetElement(OfficeOpenXml.Drawing.BodyProperties.ElementType) as OfficeOpenXml.Drawing.BodyProperties;
+        set => SetElement(value, OfficeOpenXml.Drawing.BodyProperties.ElementType);
+    }
+
+    /// <summary>
+    /// <para>Text List Styles.</para>
+    /// <para>Represents the following element tag in the schema: a:lstStyle.</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main
+    /// </remarks>
+    public OfficeOpenXml.Drawing.ListStyle? ListStyle
+    {
+        get => GetElement(OfficeOpenXml.Drawing.ListStyle.ElementType) as OfficeOpenXml.Drawing.ListStyle;
+        set => SetElement(value, OfficeOpenXml.Drawing.ListStyle.ElementType);
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<TextBody>(deep);
+}
+
+/// <summary>
+/// <para>Defines the Transform2D Class.</para>
+/// <para>This class is available in Office 2010 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is dsp:txXfrm.</para>
+/// </summary>
+/// <remarks>
+/// <para>The following table lists the possible child types:</para>
+/// <list type="bullet">
+///   <item><see cref="OfficeOpenXml.Drawing.Offset" /> <c>&lt;a:off></c></item>
+///   <item><see cref="OfficeOpenXml.Drawing.Extents" /> <c>&lt;a:ext></c></item>
+/// </list>
+/// </remarks>
+public partial class Transform2D : OpenXmlCompositeElement
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2008/diagram", "txXfrm");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_Transform2D");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+
+    /// <summary>
+    /// Initializes a new instance of the Transform2D class.
+    /// </summary>
+    public Transform2D()
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the Transform2D class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public Transform2D(IEnumerable<OpenXmlElement> childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the Transform2D class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public Transform2D(params OpenXmlElement[] childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the Transform2D class from outer XML.
+    /// </summary>
+    /// <param name="outerXml">Specifies the outer XML of the element.</param>
+    public Transform2D(string outerXml) : base(outerXml)
+    {
+    }
+
+    /// <summary>
+    /// <para>Rotation</para>
+    /// <para>Represents the following attribute in the schema: rot</para>
+    /// </summary>
+    public Int32Value? Rotation
+    {
+        get => GetAttribute<Int32Value>();
+        set => SetAttribute(value);
+    }
+
+    /// <summary>
+    /// <para>Horizontal Flip</para>
+    /// <para>Represents the following attribute in the schema: flipH</para>
+    /// </summary>
+    public BooleanValue? HorizontalFlip
+    {
+        get => GetAttribute<BooleanValue>();
+        set => SetAttribute(value);
+    }
+
+    /// <summary>
+    /// <para>Vertical Flip</para>
+    /// <para>Represents the following attribute in the schema: flipV</para>
+    /// </summary>
+    public BooleanValue? VerticalFlip
+    {
+        get => GetAttribute<BooleanValue>();
+        set => SetAttribute(value);
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.Availability = FileFormatVersions.Office2010;
+        builder.AddChild(OfficeOpenXml.Drawing.Offset.ElementType, static () => new OfficeOpenXml.Drawing.Offset());
+        builder.AddChild(OfficeOpenXml.Drawing.Extents.ElementType, static () => new OfficeOpenXml.Drawing.Extents());
+        builder.AddElement<Transform2D>()
+            .AddAttribute("rot", a => a.Rotation)
+            .AddAttribute("flipH", a => a.HorizontalFlip)
+            .AddAttribute("flipV", a => a.VerticalFlip);
+        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
+        {
+            new ElementParticle(OfficeOpenXml.Drawing.Offset.ElementType, 0, 1),
+            new ElementParticle(OfficeOpenXml.Drawing.Extents.ElementType, 0, 1)
+        };
+    }
+
+    /// <summary>
+    /// <para>Offset.</para>
+    /// <para>Represents the following element tag in the schema: a:off.</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main
+    /// </remarks>
+    public OfficeOpenXml.Drawing.Offset? Offset
+    {
+        get => GetElement(OfficeOpenXml.Drawing.Offset.ElementType) as OfficeOpenXml.Drawing.Offset;
+        set => SetElement(value, OfficeOpenXml.Drawing.Offset.ElementType);
+    }
+
+    /// <summary>
+    /// <para>Extents.</para>
+    /// <para>Represents the following element tag in the schema: a:ext.</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main
+    /// </remarks>
+    public OfficeOpenXml.Drawing.Extents? Extents
+    {
+        get => GetElement(OfficeOpenXml.Drawing.Extents.ElementType) as OfficeOpenXml.Drawing.Extents;
+        set => SetElement(value, OfficeOpenXml.Drawing.Extents.ElementType);
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<Transform2D>(deep);
+}
+
+/// <summary>
+/// <para>Defines the OfficeArtExtensionList Class.</para>
+/// <para>This class is available in Office 2010 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is dsp:extLst.</para>
+/// </summary>
+/// <remarks>
+/// <para>The following table lists the possible child types:</para>
+/// <list type="bullet">
+///   <item><see cref="OfficeOpenXml.Drawing.Extension" /> <c>&lt;a:ext></c></item>
+/// </list>
+/// </remarks>
+public partial class OfficeArtExtensionList : OpenXmlCompositeElement
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2008/diagram", "extLst");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_OfficeArtExtensionList");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+
+    /// <summary>
+    /// Initializes a new instance of the OfficeArtExtensionList class.
+    /// </summary>
+    public OfficeArtExtensionList()
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the OfficeArtExtensionList class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public OfficeArtExtensionList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the OfficeArtExtensionList class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public OfficeArtExtensionList(params OpenXmlElement[] childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the OfficeArtExtensionList class from outer XML.
+    /// </summary>
+    /// <param name="outerXml">Specifies the outer XML of the element.</param>
+    public OfficeArtExtensionList(string outerXml) : base(outerXml)
+    {
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.Availability = FileFormatVersions.Office2010;
+        builder.AddChild(OfficeOpenXml.Drawing.Extension.ElementType, static () => new OfficeOpenXml.Drawing.Extension());
+        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
+        {
+            new CompositeParticle.Builder(ParticleType.Group, 1, 1)
+            {
+                new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
+                {
+                    new ElementParticle(OfficeOpenXml.Drawing.Extension.ElementType, 0, 0)
+                }
+            }
+        };
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<OfficeArtExtensionList>(deep);
+}
+
+/// <summary>
+/// <para>Defines the NonVisualGroupDrawingShapeProperties Class.</para>
+/// <para>This class is available in Office 2010 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is dsp:cNvGrpSpPr.</para>
+/// </summary>
+/// <remarks>
+/// <para>The following table lists the possible child types:</para>
+/// <list type="bullet">
+///   <item><see cref="OfficeOpenXml.Drawing.GroupShapeLocks" /> <c>&lt;a:grpSpLocks></c></item>
+///   <item><see cref="OfficeOpenXml.Drawing.NonVisualGroupDrawingShapePropsExtensionList" /> <c>&lt;a:extLst></c></item>
+/// </list>
+/// </remarks>
+public partial class NonVisualGroupDrawingShapeProperties : OpenXmlCompositeElement
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2008/diagram", "cNvGrpSpPr");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_NonVisualGroupDrawingShapeProps");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+
+    /// <summary>
+    /// Initializes a new instance of the NonVisualGroupDrawingShapeProperties class.
+    /// </summary>
+    public NonVisualGroupDrawingShapeProperties()
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the NonVisualGroupDrawingShapeProperties class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public NonVisualGroupDrawingShapeProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the NonVisualGroupDrawingShapeProperties class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public NonVisualGroupDrawingShapeProperties(params OpenXmlElement[] childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the NonVisualGroupDrawingShapeProperties class from outer XML.
+    /// </summary>
+    /// <param name="outerXml">Specifies the outer XML of the element.</param>
+    public NonVisualGroupDrawingShapeProperties(string outerXml) : base(outerXml)
+    {
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.Availability = FileFormatVersions.Office2010;
+        builder.AddChild(OfficeOpenXml.Drawing.GroupShapeLocks.ElementType, static () => new OfficeOpenXml.Drawing.GroupShapeLocks());
+        builder.AddChild(OfficeOpenXml.Drawing.NonVisualGroupDrawingShapePropsExtensionList.ElementType, static () => new OfficeOpenXml.Drawing.NonVisualGroupDrawingShapePropsExtensionList());
+        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
+        {
+            new ElementParticle(OfficeOpenXml.Drawing.GroupShapeLocks.ElementType, 0, 1),
+            new ElementParticle(OfficeOpenXml.Drawing.NonVisualGroupDrawingShapePropsExtensionList.ElementType, 0, 1)
+        };
+    }
+
+    /// <summary>
+    /// <para>GroupShapeLocks.</para>
+    /// <para>Represents the following element tag in the schema: a:grpSpLocks.</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main
+    /// </remarks>
+    public OfficeOpenXml.Drawing.GroupShapeLocks? GroupShapeLocks
+    {
+        get => GetElement(OfficeOpenXml.Drawing.GroupShapeLocks.ElementType) as OfficeOpenXml.Drawing.GroupShapeLocks;
+        set => SetElement(value, OfficeOpenXml.Drawing.GroupShapeLocks.ElementType);
+    }
+
+    /// <summary>
+    /// <para>NonVisualGroupDrawingShapePropsExtensionList.</para>
+    /// <para>Represents the following element tag in the schema: a:extLst.</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main
+    /// </remarks>
+    public OfficeOpenXml.Drawing.NonVisualGroupDrawingShapePropsExtensionList? NonVisualGroupDrawingShapePropsExtensionList
+    {
+        get => GetElement(OfficeOpenXml.Drawing.NonVisualGroupDrawingShapePropsExtensionList.ElementType) as OfficeOpenXml.Drawing.NonVisualGroupDrawingShapePropsExtensionList;
+        set => SetElement(value, OfficeOpenXml.Drawing.NonVisualGroupDrawingShapePropsExtensionList.ElementType);
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<NonVisualGroupDrawingShapeProperties>(deep);
+}
+
+/// <summary>
+/// <para>Defines the GroupShapeNonVisualProperties Class.</para>
+/// <para>This class is available in Office 2010 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is dsp:nvGrpSpPr.</para>
+/// </summary>
+/// <remarks>
+/// <para>The following table lists the possible child types:</para>
+/// <list type="bullet">
+///   <item><see cref="OfficeOpenXml.Office.Drawing.NonVisualDrawingProperties" /> <c>&lt;dsp:cNvPr></c></item>
+///   <item><see cref="OfficeOpenXml.Office.Drawing.NonVisualGroupDrawingShapeProperties" /> <c>&lt;dsp:cNvGrpSpPr></c></item>
+/// </list>
+/// </remarks>
+public partial class GroupShapeNonVisualProperties : OpenXmlCompositeElement
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2008/diagram", "nvGrpSpPr");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2008/diagram", "CT_GroupShapeNonVisual");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+
+    /// <summary>
+    /// Initializes a new instance of the GroupShapeNonVisualProperties class.
+    /// </summary>
+    public GroupShapeNonVisualProperties()
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the GroupShapeNonVisualProperties class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public GroupShapeNonVisualProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the GroupShapeNonVisualProperties class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public GroupShapeNonVisualProperties(params OpenXmlElement[] childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the GroupShapeNonVisualProperties class from outer XML.
+    /// </summary>
+    /// <param name="outerXml">Specifies the outer XML of the element.</param>
+    public GroupShapeNonVisualProperties(string outerXml) : base(outerXml)
+    {
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.Availability = FileFormatVersions.Office2010;
+        builder.AddChild(OfficeOpenXml.Office.Drawing.NonVisualDrawingProperties.ElementType, static () => new OfficeOpenXml.Office.Drawing.NonVisualDrawingProperties());
+        builder.AddChild(OfficeOpenXml.Office.Drawing.NonVisualGroupDrawingShapeProperties.ElementType, static () => new OfficeOpenXml.Office.Drawing.NonVisualGroupDrawingShapeProperties());
+        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
+        {
+            new ElementParticle(OfficeOpenXml.Office.Drawing.NonVisualDrawingProperties.ElementType, 1, 1, version: FileFormatVersions.Office2010),
+            new ElementParticle(OfficeOpenXml.Office.Drawing.NonVisualGroupDrawingShapeProperties.ElementType, 1, 1, version: FileFormatVersions.Office2010)
+        };
+    }
+
+    /// <summary>
+    /// <para>NonVisualDrawingProperties.</para>
+    /// <para>Represents the following element tag in the schema: dsp:cNvPr.</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:dsp = http://schemas.microsoft.com/office/drawing/2008/diagram
+    /// </remarks>
+    public OfficeOpenXml.Office.Drawing.NonVisualDrawingProperties? NonVisualDrawingProperties
+    {
+        get => GetElement(OfficeOpenXml.Office.Drawing.NonVisualDrawingProperties.ElementType) as OfficeOpenXml.Office.Drawing.NonVisualDrawingProperties;
+        set => SetElement(value, OfficeOpenXml.Office.Drawing.NonVisualDrawingProperties.ElementType);
+    }
+
+    /// <summary>
+    /// <para>NonVisualGroupDrawingShapeProperties.</para>
+    /// <para>Represents the following element tag in the schema: dsp:cNvGrpSpPr.</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:dsp = http://schemas.microsoft.com/office/drawing/2008/diagram
+    /// </remarks>
+    public OfficeOpenXml.Office.Drawing.NonVisualGroupDrawingShapeProperties? NonVisualGroupDrawingShapeProperties
+    {
+        get => GetElement(OfficeOpenXml.Office.Drawing.NonVisualGroupDrawingShapeProperties.ElementType) as OfficeOpenXml.Office.Drawing.NonVisualGroupDrawingShapeProperties;
+        set => SetElement(value, OfficeOpenXml.Office.Drawing.NonVisualGroupDrawingShapeProperties.ElementType);
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<GroupShapeNonVisualProperties>(deep);
+}
+
+/// <summary>
+/// <para>Defines the GroupShapeProperties Class.</para>
+/// <para>This class is available in Office 2010 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is dsp:grpSpPr.</para>
+/// </summary>
+/// <remarks>
+/// <para>The following table lists the possible child types:</para>
+/// <list type="bullet">
+///   <item><see cref="OfficeOpenXml.Drawing.BlipFill" /> <c>&lt;a:blipFill></c></item>
+///   <item><see cref="OfficeOpenXml.Drawing.EffectDag" /> <c>&lt;a:effectDag></c></item>
+///   <item><see cref="OfficeOpenXml.Drawing.EffectList" /> <c>&lt;a:effectLst></c></item>
+///   <item><see cref="OfficeOpenXml.Drawing.GradientFill" /> <c>&lt;a:gradFill></c></item>
+///   <item><see cref="OfficeOpenXml.Drawing.GroupFill" /> <c>&lt;a:grpFill></c></item>
+///   <item><see cref="OfficeOpenXml.Drawing.TransformGroup" /> <c>&lt;a:xfrm></c></item>
+///   <item><see cref="OfficeOpenXml.Drawing.NoFill" /> <c>&lt;a:noFill></c></item>
+///   <item><see cref="OfficeOpenXml.Drawing.ExtensionList" /> <c>&lt;a:extLst></c></item>
+///   <item><see cref="OfficeOpenXml.Drawing.PatternFill" /> <c>&lt;a:pattFill></c></item>
+///   <item><see cref="OfficeOpenXml.Drawing.Scene3DType" /> <c>&lt;a:scene3d></c></item>
+///   <item><see cref="OfficeOpenXml.Drawing.SolidFill" /> <c>&lt;a:solidFill></c></item>
+/// </list>
+/// </remarks>
+public partial class GroupShapeProperties : OpenXmlCompositeElement
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2008/diagram", "grpSpPr");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_GroupShapeProperties");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+
+    /// <summary>
+    /// Initializes a new instance of the GroupShapeProperties class.
+    /// </summary>
+    public GroupShapeProperties()
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the GroupShapeProperties class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public GroupShapeProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the GroupShapeProperties class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public GroupShapeProperties(params OpenXmlElement[] childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the GroupShapeProperties class from outer XML.
+    /// </summary>
+    /// <param name="outerXml">Specifies the outer XML of the element.</param>
+    public GroupShapeProperties(string outerXml) : base(outerXml)
+    {
+    }
+
+    /// <summary>
+    /// <para>Black and White Mode</para>
+    /// <para>Represents the following attribute in the schema: bwMode</para>
+    /// </summary>
+    public EnumValue<OfficeOpenXml.Drawing.BlackWhiteModeValues>? BlackWhiteMode
+    {
+        get => GetAttribute<EnumValue<OfficeOpenXml.Drawing.BlackWhiteModeValues>>();
+        set => SetAttribute(value);
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.Availability = FileFormatVersions.Office2010;
+        builder.AddChild(OfficeOpenXml.Drawing.BlipFill.ElementType, static () => new OfficeOpenXml.Drawing.BlipFill());
+        builder.AddChild(OfficeOpenXml.Drawing.EffectDag.ElementType, static () => new OfficeOpenXml.Drawing.EffectDag());
+        builder.AddChild(OfficeOpenXml.Drawing.EffectList.ElementType, static () => new OfficeOpenXml.Drawing.EffectList());
+        builder.AddChild(OfficeOpenXml.Drawing.GradientFill.ElementType, static () => new OfficeOpenXml.Drawing.GradientFill());
+        builder.AddChild(OfficeOpenXml.Drawing.GroupFill.ElementType, static () => new OfficeOpenXml.Drawing.GroupFill());
+        builder.AddChild(OfficeOpenXml.Drawing.TransformGroup.ElementType, static () => new OfficeOpenXml.Drawing.TransformGroup());
+        builder.AddChild(OfficeOpenXml.Drawing.NoFill.ElementType, static () => new OfficeOpenXml.Drawing.NoFill());
+        builder.AddChild(OfficeOpenXml.Drawing.ExtensionList.ElementType, static () => new OfficeOpenXml.Drawing.ExtensionList());
+        builder.AddChild(OfficeOpenXml.Drawing.PatternFill.ElementType, static () => new OfficeOpenXml.Drawing.PatternFill());
+        builder.AddChild(OfficeOpenXml.Drawing.Scene3DType.ElementType, static () => new OfficeOpenXml.Drawing.Scene3DType());
+        builder.AddChild(OfficeOpenXml.Drawing.SolidFill.ElementType, static () => new OfficeOpenXml.Drawing.SolidFill());
+        builder.AddElement<GroupShapeProperties>()
+            .AddAttribute("bwMode", a => a.BlackWhiteMode, aBuilder =>
+            {
+                aBuilder.AddValidator(new StringValidator() { IsToken = (true) });
+            });
+        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
+        {
+            new ElementParticle(OfficeOpenXml.Drawing.TransformGroup.ElementType, 0, 1),
+            new CompositeParticle.Builder(ParticleType.Group, 0, 1)
+            {
+                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
+                {
+                    new ElementParticle(OfficeOpenXml.Drawing.NoFill.ElementType, 1, 1),
+                    new ElementParticle(OfficeOpenXml.Drawing.SolidFill.ElementType, 1, 1),
+                    new ElementParticle(OfficeOpenXml.Drawing.GradientFill.ElementType, 1, 1),
+                    new ElementParticle(OfficeOpenXml.Drawing.BlipFill.ElementType, 1, 1),
+                    new ElementParticle(OfficeOpenXml.Drawing.PatternFill.ElementType, 1, 1),
+                    new ElementParticle(OfficeOpenXml.Drawing.GroupFill.ElementType, 1, 1)
+                }
+            },
+            new CompositeParticle.Builder(ParticleType.Group, 0, 1)
+            {
+                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
+                {
+                    new ElementParticle(OfficeOpenXml.Drawing.EffectList.ElementType, 1, 1),
+                    new ElementParticle(OfficeOpenXml.Drawing.EffectDag.ElementType, 1, 1)
+                }
+            },
+            new ElementParticle(OfficeOpenXml.Drawing.Scene3DType.ElementType, 0, 1),
+            new ElementParticle(OfficeOpenXml.Drawing.ExtensionList.ElementType, 0, 1)
+        };
+    }
+
+    /// <summary>
+    /// <para>2D Transform for Grouped Objects.</para>
+    /// <para>Represents the following element tag in the schema: a:xfrm.</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main
+    /// </remarks>
+    public OfficeOpenXml.Drawing.TransformGroup? TransformGroup
+    {
+        get => GetElement(OfficeOpenXml.Drawing.TransformGroup.ElementType) as OfficeOpenXml.Drawing.TransformGroup;
+        set => SetElement(value, OfficeOpenXml.Drawing.TransformGroup.ElementType);
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<GroupShapeProperties>(deep);
+}
+
+/// <summary>
+/// <para>Defines the Shape Class.</para>
+/// <para>This class is available in Office 2010 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is dsp:sp.</para>
+/// </summary>
+/// <remarks>
+/// <para>The following table lists the possible child types:</para>
+/// <list type="bullet">
+///   <item><see cref="OfficeOpenXml.Office.Drawing.OfficeArtExtensionList" /> <c>&lt;dsp:extLst></c></item>
+///   <item><see cref="OfficeOpenXml.Office.Drawing.ShapeProperties" /> <c>&lt;dsp:spPr></c></item>
+///   <item><see cref="OfficeOpenXml.Office.Drawing.ShapeStyle" /> <c>&lt;dsp:style></c></item>
+///   <item><see cref="OfficeOpenXml.Office.Drawing.TextBody" /> <c>&lt;dsp:txBody></c></item>
+///   <item><see cref="OfficeOpenXml.Office.Drawing.Transform2D" /> <c>&lt;dsp:txXfrm></c></item>
+///   <item><see cref="OfficeOpenXml.Office.Drawing.ShapeNonVisualProperties" /> <c>&lt;dsp:nvSpPr></c></item>
+/// </list>
+/// </remarks>
+public partial class Shape : OpenXmlCompositeElement
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2008/diagram", "sp");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2008/diagram", "CT_Shape");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+
+    /// <summary>
+    /// Initializes a new instance of the Shape class.
+    /// </summary>
+    public Shape()
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the Shape class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public Shape(IEnumerable<OpenXmlElement> childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the Shape class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public Shape(params OpenXmlElement[] childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the Shape class from outer XML.
+    /// </summary>
+    /// <param name="outerXml">Specifies the outer XML of the element.</param>
+    public Shape(string outerXml) : base(outerXml)
+    {
+    }
+
+    /// <summary>
+    /// <para>modelId, this property is only available in Office 2010 and later.</para>
+    /// <para>Represents the following attribute in the schema: modelId</para>
+    /// </summary>
+    public StringValue? ModelId
+    {
+        get => GetAttribute<StringValue>();
+        set => SetAttribute(value);
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.Availability = FileFormatVersions.Office2010;
+        builder.AddChild(OfficeOpenXml.Office.Drawing.OfficeArtExtensionList.ElementType, static () => new OfficeOpenXml.Office.Drawing.OfficeArtExtensionList());
+        builder.AddChild(OfficeOpenXml.Office.Drawing.ShapeProperties.ElementType, static () => new OfficeOpenXml.Office.Drawing.ShapeProperties());
+        builder.AddChild(OfficeOpenXml.Office.Drawing.ShapeStyle.ElementType, static () => new OfficeOpenXml.Office.Drawing.ShapeStyle());
+        builder.AddChild(OfficeOpenXml.Office.Drawing.TextBody.ElementType, static () => new OfficeOpenXml.Office.Drawing.TextBody());
+        builder.AddChild(OfficeOpenXml.Office.Drawing.Transform2D.ElementType, static () => new OfficeOpenXml.Office.Drawing.Transform2D());
+        builder.AddChild(OfficeOpenXml.Office.Drawing.ShapeNonVisualProperties.ElementType, static () => new OfficeOpenXml.Office.Drawing.ShapeNonVisualProperties());
+        builder.AddElement<Shape>()
+            .AddAttribute("modelId", a => a.ModelId, aBuilder =>
+            {
+                aBuilder.AddValidator(RequiredValidator.Instance);
+                aBuilder.AddUnion(union =>
+                {
+                    union.AddValidator<Int32Value>(NumberValidator.Instance);
+                    union.AddValidator(new StringValidator() { Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
                 });
-            builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-            {
-                new ElementParticle(OfficeOpenXml.Drawing.TransformGroup.ElementType, 0, 1),
-                new CompositeParticle.Builder(ParticleType.Group, 0, 1)
-                {
-                    new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                    {
-                        new ElementParticle(OfficeOpenXml.Drawing.NoFill.ElementType, 1, 1),
-                        new ElementParticle(OfficeOpenXml.Drawing.SolidFill.ElementType, 1, 1),
-                        new ElementParticle(OfficeOpenXml.Drawing.GradientFill.ElementType, 1, 1),
-                        new ElementParticle(OfficeOpenXml.Drawing.BlipFill.ElementType, 1, 1),
-                        new ElementParticle(OfficeOpenXml.Drawing.PatternFill.ElementType, 1, 1),
-                        new ElementParticle(OfficeOpenXml.Drawing.GroupFill.ElementType, 1, 1)
-                    }
-                },
-                new CompositeParticle.Builder(ParticleType.Group, 0, 1)
-                {
-                    new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                    {
-                        new ElementParticle(OfficeOpenXml.Drawing.EffectList.ElementType, 1, 1),
-                        new ElementParticle(OfficeOpenXml.Drawing.EffectDag.ElementType, 1, 1)
-                    }
-                },
-                new ElementParticle(OfficeOpenXml.Drawing.Scene3DType.ElementType, 0, 1),
-                new ElementParticle(OfficeOpenXml.Drawing.ExtensionList.ElementType, 0, 1)
-            };
-        }
-
-        /// <summary>
-        /// <para>2D Transform for Grouped Objects.</para>
-        /// <para>Represents the following element tag in the schema: a:xfrm.</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main
-        /// </remarks>
-        public OfficeOpenXml.Drawing.TransformGroup? TransformGroup
+            });
+        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            get => GetElement(OfficeOpenXml.Drawing.TransformGroup.ElementType) as OfficeOpenXml.Drawing.TransformGroup;
-            set => SetElement(value, OfficeOpenXml.Drawing.TransformGroup.ElementType);
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<GroupShapeProperties>(deep);
+            new ElementParticle(OfficeOpenXml.Office.Drawing.ShapeNonVisualProperties.ElementType, 1, 1, version: FileFormatVersions.Office2010),
+            new ElementParticle(OfficeOpenXml.Office.Drawing.ShapeProperties.ElementType, 1, 1, version: FileFormatVersions.Office2010),
+            new ElementParticle(OfficeOpenXml.Office.Drawing.ShapeStyle.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+            new ElementParticle(OfficeOpenXml.Office.Drawing.TextBody.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+            new ElementParticle(OfficeOpenXml.Office.Drawing.Transform2D.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+            new ElementParticle(OfficeOpenXml.Office.Drawing.OfficeArtExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2010)
+        };
     }
 
     /// <summary>
-    /// <para>Defines the Shape Class.</para>
-    /// <para>This class is available in Office 2010 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is dsp:sp.</para>
+    /// <para>ShapeNonVisualProperties.</para>
+    /// <para>Represents the following element tag in the schema: dsp:nvSpPr.</para>
     /// </summary>
     /// <remarks>
-    /// <para>The following table lists the possible child types:</para>
-    /// <list type="bullet">
-    ///   <item><description><see cref="OfficeOpenXml.Office.Drawing.OfficeArtExtensionList" /> <c>&lt;dsp:extLst></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Office.Drawing.ShapeProperties" /> <c>&lt;dsp:spPr></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Office.Drawing.ShapeStyle" /> <c>&lt;dsp:style></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Office.Drawing.TextBody" /> <c>&lt;dsp:txBody></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Office.Drawing.Transform2D" /> <c>&lt;dsp:txXfrm></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Office.Drawing.ShapeNonVisualProperties" /> <c>&lt;dsp:nvSpPr></c></description></item>
-    /// </list>
+    /// xmlns:dsp = http://schemas.microsoft.com/office/drawing/2008/diagram
     /// </remarks>
-    public partial class Shape : OpenXmlCompositeElement
+    public OfficeOpenXml.Office.Drawing.ShapeNonVisualProperties? ShapeNonVisualProperties
     {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2008/diagram", "sp");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2008/diagram", "CT_Shape");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the Shape class.
-        /// </summary>
-        public Shape()
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the Shape class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public Shape(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the Shape class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public Shape(params OpenXmlElement[] childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the Shape class from outer XML.
-        /// </summary>
-        /// <param name="outerXml">Specifies the outer XML of the element.</param>
-        public Shape(string outerXml) : base(outerXml)
-        {
-        }
-
-        /// <summary>
-        /// <para>modelId, this property is only available in Office 2010 and later.</para>
-        /// <para>Represents the following attribute in the schema: modelId</para>
-        /// </summary>
-        public StringValue? ModelId
-        {
-            get => GetAttribute<StringValue>();
-            set => SetAttribute(value);
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-            builder.Availability = FileFormatVersions.Office2010;
-            builder.AddChild(OfficeOpenXml.Office.Drawing.OfficeArtExtensionList.ElementType, static () => new OfficeOpenXml.Office.Drawing.OfficeArtExtensionList());
-            builder.AddChild(OfficeOpenXml.Office.Drawing.ShapeProperties.ElementType, static () => new OfficeOpenXml.Office.Drawing.ShapeProperties());
-            builder.AddChild(OfficeOpenXml.Office.Drawing.ShapeStyle.ElementType, static () => new OfficeOpenXml.Office.Drawing.ShapeStyle());
-            builder.AddChild(OfficeOpenXml.Office.Drawing.TextBody.ElementType, static () => new OfficeOpenXml.Office.Drawing.TextBody());
-            builder.AddChild(OfficeOpenXml.Office.Drawing.Transform2D.ElementType, static () => new OfficeOpenXml.Office.Drawing.Transform2D());
-            builder.AddChild(OfficeOpenXml.Office.Drawing.ShapeNonVisualProperties.ElementType, static () => new OfficeOpenXml.Office.Drawing.ShapeNonVisualProperties());
-            builder.AddElement<Shape>()
-                .AddAttribute("modelId", a => a.ModelId, aBuilder =>
-                {
-                    aBuilder.AddValidator(RequiredValidator.Instance);
-                    aBuilder.AddUnion(union =>
-                    {
-                        union.AddValidator<Int32Value>(NumberValidator.Instance);
-                        union.AddValidator(new StringValidator() { Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
-                    });
-                });
-            builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-            {
-                new ElementParticle(OfficeOpenXml.Office.Drawing.ShapeNonVisualProperties.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                new ElementParticle(OfficeOpenXml.Office.Drawing.ShapeProperties.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                new ElementParticle(OfficeOpenXml.Office.Drawing.ShapeStyle.ElementType, 0, 1, version: FileFormatVersions.Office2010),
-                new ElementParticle(OfficeOpenXml.Office.Drawing.TextBody.ElementType, 0, 1, version: FileFormatVersions.Office2010),
-                new ElementParticle(OfficeOpenXml.Office.Drawing.Transform2D.ElementType, 0, 1, version: FileFormatVersions.Office2010),
-                new ElementParticle(OfficeOpenXml.Office.Drawing.OfficeArtExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2010)
-            };
-        }
-
-        /// <summary>
-        /// <para>ShapeNonVisualProperties.</para>
-        /// <para>Represents the following element tag in the schema: dsp:nvSpPr.</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:dsp = http://schemas.microsoft.com/office/drawing/2008/diagram
-        /// </remarks>
-        public OfficeOpenXml.Office.Drawing.ShapeNonVisualProperties? ShapeNonVisualProperties
-        {
-            get => GetElement(OfficeOpenXml.Office.Drawing.ShapeNonVisualProperties.ElementType) as OfficeOpenXml.Office.Drawing.ShapeNonVisualProperties;
-            set => SetElement(value, OfficeOpenXml.Office.Drawing.ShapeNonVisualProperties.ElementType);
-        }
-
-        /// <summary>
-        /// <para>ShapeProperties.</para>
-        /// <para>Represents the following element tag in the schema: dsp:spPr.</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:dsp = http://schemas.microsoft.com/office/drawing/2008/diagram
-        /// </remarks>
-        public OfficeOpenXml.Office.Drawing.ShapeProperties? ShapeProperties
-        {
-            get => GetElement(OfficeOpenXml.Office.Drawing.ShapeProperties.ElementType) as OfficeOpenXml.Office.Drawing.ShapeProperties;
-            set => SetElement(value, OfficeOpenXml.Office.Drawing.ShapeProperties.ElementType);
-        }
-
-        /// <summary>
-        /// <para>ShapeStyle.</para>
-        /// <para>Represents the following element tag in the schema: dsp:style.</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:dsp = http://schemas.microsoft.com/office/drawing/2008/diagram
-        /// </remarks>
-        public OfficeOpenXml.Office.Drawing.ShapeStyle? ShapeStyle
-        {
-            get => GetElement(OfficeOpenXml.Office.Drawing.ShapeStyle.ElementType) as OfficeOpenXml.Office.Drawing.ShapeStyle;
-            set => SetElement(value, OfficeOpenXml.Office.Drawing.ShapeStyle.ElementType);
-        }
-
-        /// <summary>
-        /// <para>TextBody.</para>
-        /// <para>Represents the following element tag in the schema: dsp:txBody.</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:dsp = http://schemas.microsoft.com/office/drawing/2008/diagram
-        /// </remarks>
-        public OfficeOpenXml.Office.Drawing.TextBody? TextBody
-        {
-            get => GetElement(OfficeOpenXml.Office.Drawing.TextBody.ElementType) as OfficeOpenXml.Office.Drawing.TextBody;
-            set => SetElement(value, OfficeOpenXml.Office.Drawing.TextBody.ElementType);
-        }
-
-        /// <summary>
-        /// <para>Transform2D.</para>
-        /// <para>Represents the following element tag in the schema: dsp:txXfrm.</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:dsp = http://schemas.microsoft.com/office/drawing/2008/diagram
-        /// </remarks>
-        public OfficeOpenXml.Office.Drawing.Transform2D? Transform2D
-        {
-            get => GetElement(OfficeOpenXml.Office.Drawing.Transform2D.ElementType) as OfficeOpenXml.Office.Drawing.Transform2D;
-            set => SetElement(value, OfficeOpenXml.Office.Drawing.Transform2D.ElementType);
-        }
-
-        /// <summary>
-        /// <para>OfficeArtExtensionList.</para>
-        /// <para>Represents the following element tag in the schema: dsp:extLst.</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:dsp = http://schemas.microsoft.com/office/drawing/2008/diagram
-        /// </remarks>
-        public OfficeOpenXml.Office.Drawing.OfficeArtExtensionList? OfficeArtExtensionList
-        {
-            get => GetElement(OfficeOpenXml.Office.Drawing.OfficeArtExtensionList.ElementType) as OfficeOpenXml.Office.Drawing.OfficeArtExtensionList;
-            set => SetElement(value, OfficeOpenXml.Office.Drawing.OfficeArtExtensionList.ElementType);
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<Shape>(deep);
+        get => GetElement(OfficeOpenXml.Office.Drawing.ShapeNonVisualProperties.ElementType) as OfficeOpenXml.Office.Drawing.ShapeNonVisualProperties;
+        set => SetElement(value, OfficeOpenXml.Office.Drawing.ShapeNonVisualProperties.ElementType);
     }
 
     /// <summary>
-    /// <para>Defines the GroupShape Class.</para>
-    /// <para>This class is available in Office 2010 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is dsp:grpSp.</para>
+    /// <para>ShapeProperties.</para>
+    /// <para>Represents the following element tag in the schema: dsp:spPr.</para>
     /// </summary>
     /// <remarks>
-    /// <para>The following table lists the possible child types:</para>
-    /// <list type="bullet">
-    ///   <item><description><see cref="OfficeOpenXml.Office.Drawing.GroupShapeProperties" /> <c>&lt;dsp:grpSpPr></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Office.Drawing.OfficeArtExtensionList" /> <c>&lt;dsp:extLst></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Office.Drawing.GroupShape" /> <c>&lt;dsp:grpSp></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Office.Drawing.GroupShapeNonVisualProperties" /> <c>&lt;dsp:nvGrpSpPr></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Office.Drawing.Shape" /> <c>&lt;dsp:sp></c></description></item>
-    /// </list>
+    /// xmlns:dsp = http://schemas.microsoft.com/office/drawing/2008/diagram
     /// </remarks>
-    public partial class GroupShape : GroupShapeType
+    public OfficeOpenXml.Office.Drawing.ShapeProperties? ShapeProperties
     {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2008/diagram", "grpSp");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2008/diagram", "CT_GroupShape");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the GroupShape class.
-        /// </summary>
-        public GroupShape()
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the GroupShape class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public GroupShape(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the GroupShape class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public GroupShape(params OpenXmlElement[] childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the GroupShape class from outer XML.
-        /// </summary>
-        /// <param name="outerXml">Specifies the outer XML of the element.</param>
-        public GroupShape(string outerXml) : base(outerXml)
-        {
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-            builder.Availability = FileFormatVersions.Office2010;
-            builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-            {
-                new ElementParticle(OfficeOpenXml.Office.Drawing.GroupShapeNonVisualProperties.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                new ElementParticle(OfficeOpenXml.Office.Drawing.GroupShapeProperties.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                new CompositeParticle.Builder(ParticleType.Choice, 0, 0)
-                {
-                    new ElementParticle(OfficeOpenXml.Office.Drawing.Shape.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                    new ElementParticle(OfficeOpenXml.Office.Drawing.GroupShape.ElementType, 1, 1, version: FileFormatVersions.Office2010)
-                },
-                new ElementParticle(OfficeOpenXml.Office.Drawing.OfficeArtExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2010)
-            };
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<GroupShape>(deep);
+        get => GetElement(OfficeOpenXml.Office.Drawing.ShapeProperties.ElementType) as OfficeOpenXml.Office.Drawing.ShapeProperties;
+        set => SetElement(value, OfficeOpenXml.Office.Drawing.ShapeProperties.ElementType);
     }
 
     /// <summary>
-    /// <para>Defines the ShapeTree Class.</para>
-    /// <para>This class is available in Office 2010 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is dsp:spTree.</para>
+    /// <para>ShapeStyle.</para>
+    /// <para>Represents the following element tag in the schema: dsp:style.</para>
     /// </summary>
     /// <remarks>
-    /// <para>The following table lists the possible child types:</para>
-    /// <list type="bullet">
-    ///   <item><description><see cref="OfficeOpenXml.Office.Drawing.GroupShapeProperties" /> <c>&lt;dsp:grpSpPr></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Office.Drawing.OfficeArtExtensionList" /> <c>&lt;dsp:extLst></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Office.Drawing.GroupShape" /> <c>&lt;dsp:grpSp></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Office.Drawing.GroupShapeNonVisualProperties" /> <c>&lt;dsp:nvGrpSpPr></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Office.Drawing.Shape" /> <c>&lt;dsp:sp></c></description></item>
-    /// </list>
+    /// xmlns:dsp = http://schemas.microsoft.com/office/drawing/2008/diagram
     /// </remarks>
-    public partial class ShapeTree : GroupShapeType
+    public OfficeOpenXml.Office.Drawing.ShapeStyle? ShapeStyle
     {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2008/diagram", "spTree");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2008/diagram", "CT_GroupShape");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the ShapeTree class.
-        /// </summary>
-        public ShapeTree()
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the ShapeTree class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public ShapeTree(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the ShapeTree class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public ShapeTree(params OpenXmlElement[] childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the ShapeTree class from outer XML.
-        /// </summary>
-        /// <param name="outerXml">Specifies the outer XML of the element.</param>
-        public ShapeTree(string outerXml) : base(outerXml)
-        {
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-            builder.Availability = FileFormatVersions.Office2010;
-            builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-            {
-                new ElementParticle(OfficeOpenXml.Office.Drawing.GroupShapeNonVisualProperties.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                new ElementParticle(OfficeOpenXml.Office.Drawing.GroupShapeProperties.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                new CompositeParticle.Builder(ParticleType.Choice, 0, 0)
-                {
-                    new ElementParticle(OfficeOpenXml.Office.Drawing.Shape.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                    new ElementParticle(OfficeOpenXml.Office.Drawing.GroupShape.ElementType, 1, 1, version: FileFormatVersions.Office2010)
-                },
-                new ElementParticle(OfficeOpenXml.Office.Drawing.OfficeArtExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2010)
-            };
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<ShapeTree>(deep);
+        get => GetElement(OfficeOpenXml.Office.Drawing.ShapeStyle.ElementType) as OfficeOpenXml.Office.Drawing.ShapeStyle;
+        set => SetElement(value, OfficeOpenXml.Office.Drawing.ShapeStyle.ElementType);
     }
 
     /// <summary>
-    /// <para>Defines the GroupShapeType Class.</para>
-    /// <para>This class is available in Office 2010 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is :.</para>
+    /// <para>TextBody.</para>
+    /// <para>Represents the following element tag in the schema: dsp:txBody.</para>
     /// </summary>
     /// <remarks>
-    /// <para>The following table lists the possible child types:</para>
-    /// <list type="bullet">
-    ///   <item><description><see cref="OfficeOpenXml.Office.Drawing.GroupShapeProperties" /> <c>&lt;dsp:grpSpPr></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Office.Drawing.OfficeArtExtensionList" /> <c>&lt;dsp:extLst></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Office.Drawing.GroupShape" /> <c>&lt;dsp:grpSp></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Office.Drawing.GroupShapeNonVisualProperties" /> <c>&lt;dsp:nvGrpSpPr></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Office.Drawing.Shape" /> <c>&lt;dsp:sp></c></description></item>
-    /// </list>
+    /// xmlns:dsp = http://schemas.microsoft.com/office/drawing/2008/diagram
     /// </remarks>
-    public abstract partial class GroupShapeType : OpenXmlCompositeElement
+    public OfficeOpenXml.Office.Drawing.TextBody? TextBody
     {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new(string.Empty, string.Empty);
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2008/diagram", "CT_GroupShape");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+        get => GetElement(OfficeOpenXml.Office.Drawing.TextBody.ElementType) as OfficeOpenXml.Office.Drawing.TextBody;
+        set => SetElement(value, OfficeOpenXml.Office.Drawing.TextBody.ElementType);
+    }
 
-        /// <summary>
-        /// Initializes a new instance of the GroupShapeType class.
-        /// </summary>
-        protected GroupShapeType()
-        {
-        }
+    /// <summary>
+    /// <para>Transform2D.</para>
+    /// <para>Represents the following element tag in the schema: dsp:txXfrm.</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:dsp = http://schemas.microsoft.com/office/drawing/2008/diagram
+    /// </remarks>
+    public OfficeOpenXml.Office.Drawing.Transform2D? Transform2D
+    {
+        get => GetElement(OfficeOpenXml.Office.Drawing.Transform2D.ElementType) as OfficeOpenXml.Office.Drawing.Transform2D;
+        set => SetElement(value, OfficeOpenXml.Office.Drawing.Transform2D.ElementType);
+    }
 
-        /// <summary>
-        /// Initializes a new instance of the GroupShapeType class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        protected GroupShapeType(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-        {
-        }
+    /// <summary>
+    /// <para>OfficeArtExtensionList.</para>
+    /// <para>Represents the following element tag in the schema: dsp:extLst.</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:dsp = http://schemas.microsoft.com/office/drawing/2008/diagram
+    /// </remarks>
+    public OfficeOpenXml.Office.Drawing.OfficeArtExtensionList? OfficeArtExtensionList
+    {
+        get => GetElement(OfficeOpenXml.Office.Drawing.OfficeArtExtensionList.ElementType) as OfficeOpenXml.Office.Drawing.OfficeArtExtensionList;
+        set => SetElement(value, OfficeOpenXml.Office.Drawing.OfficeArtExtensionList.ElementType);
+    }
 
-        /// <summary>
-        /// Initializes a new instance of the GroupShapeType class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        protected GroupShapeType(params OpenXmlElement[] childElements) : base(childElements)
-        {
-        }
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<Shape>(deep);
+}
 
-        /// <summary>
-        /// Initializes a new instance of the GroupShapeType class from outer XML.
-        /// </summary>
-        /// <param name="outerXml">Specifies the outer XML of the element.</param>
-        protected GroupShapeType(string outerXml) : base(outerXml)
-        {
-        }
+/// <summary>
+/// <para>Defines the GroupShape Class.</para>
+/// <para>This class is available in Office 2010 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is dsp:grpSp.</para>
+/// </summary>
+/// <remarks>
+/// <para>The following table lists the possible child types:</para>
+/// <list type="bullet">
+///   <item><see cref="OfficeOpenXml.Office.Drawing.GroupShapeProperties" /> <c>&lt;dsp:grpSpPr></c></item>
+///   <item><see cref="OfficeOpenXml.Office.Drawing.OfficeArtExtensionList" /> <c>&lt;dsp:extLst></c></item>
+///   <item><see cref="OfficeOpenXml.Office.Drawing.GroupShape" /> <c>&lt;dsp:grpSp></c></item>
+///   <item><see cref="OfficeOpenXml.Office.Drawing.GroupShapeNonVisualProperties" /> <c>&lt;dsp:nvGrpSpPr></c></item>
+///   <item><see cref="OfficeOpenXml.Office.Drawing.Shape" /> <c>&lt;dsp:sp></c></item>
+/// </list>
+/// </remarks>
+public partial class GroupShape : GroupShapeType
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2008/diagram", "grpSp");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2008/diagram", "CT_GroupShape");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
 
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.AddChild(OfficeOpenXml.Office.Drawing.GroupShapeProperties.ElementType, static () => new OfficeOpenXml.Office.Drawing.GroupShapeProperties());
-            builder.AddChild(OfficeOpenXml.Office.Drawing.OfficeArtExtensionList.ElementType, static () => new OfficeOpenXml.Office.Drawing.OfficeArtExtensionList());
-            builder.AddChild(OfficeOpenXml.Office.Drawing.GroupShape.ElementType, static () => new OfficeOpenXml.Office.Drawing.GroupShape());
-            builder.AddChild(OfficeOpenXml.Office.Drawing.GroupShapeNonVisualProperties.ElementType, static () => new OfficeOpenXml.Office.Drawing.GroupShapeNonVisualProperties());
-            builder.AddChild(OfficeOpenXml.Office.Drawing.Shape.ElementType, static () => new OfficeOpenXml.Office.Drawing.Shape());
-        }
+    /// <summary>
+    /// Initializes a new instance of the GroupShape class.
+    /// </summary>
+    public GroupShape()
+    {
+    }
 
-        /// <summary>
-        /// <para>GroupShapeNonVisualProperties.</para>
-        /// <para>Represents the following element tag in the schema: dsp:nvGrpSpPr.</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:dsp = http://schemas.microsoft.com/office/drawing/2008/diagram
-        /// </remarks>
-        public OfficeOpenXml.Office.Drawing.GroupShapeNonVisualProperties? GroupShapeNonVisualProperties
-        {
-            get => GetElement(OfficeOpenXml.Office.Drawing.GroupShapeNonVisualProperties.ElementType) as OfficeOpenXml.Office.Drawing.GroupShapeNonVisualProperties;
-            set => SetElement(value, OfficeOpenXml.Office.Drawing.GroupShapeNonVisualProperties.ElementType);
-        }
+    /// <summary>
+    /// Initializes a new instance of the GroupShape class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public GroupShape(IEnumerable<OpenXmlElement> childElements) : base(childElements)
+    {
+    }
 
-        /// <summary>
-        /// <para>GroupShapeProperties.</para>
-        /// <para>Represents the following element tag in the schema: dsp:grpSpPr.</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:dsp = http://schemas.microsoft.com/office/drawing/2008/diagram
-        /// </remarks>
-        public OfficeOpenXml.Office.Drawing.GroupShapeProperties? GroupShapeProperties
+    /// <summary>
+    /// Initializes a new instance of the GroupShape class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public GroupShape(params OpenXmlElement[] childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the GroupShape class from outer XML.
+    /// </summary>
+    /// <param name="outerXml">Specifies the outer XML of the element.</param>
+    public GroupShape(string outerXml) : base(outerXml)
+    {
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.Availability = FileFormatVersions.Office2010;
+        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            get => GetElement(OfficeOpenXml.Office.Drawing.GroupShapeProperties.ElementType) as OfficeOpenXml.Office.Drawing.GroupShapeProperties;
-            set => SetElement(value, OfficeOpenXml.Office.Drawing.GroupShapeProperties.ElementType);
-        }
+            new ElementParticle(OfficeOpenXml.Office.Drawing.GroupShapeNonVisualProperties.ElementType, 1, 1, version: FileFormatVersions.Office2010),
+            new ElementParticle(OfficeOpenXml.Office.Drawing.GroupShapeProperties.ElementType, 1, 1, version: FileFormatVersions.Office2010),
+            new CompositeParticle.Builder(ParticleType.Choice, 0, 0)
+            {
+                new ElementParticle(OfficeOpenXml.Office.Drawing.Shape.ElementType, 1, 1, version: FileFormatVersions.Office2010),
+                new ElementParticle(OfficeOpenXml.Office.Drawing.GroupShape.ElementType, 1, 1, version: FileFormatVersions.Office2010)
+            },
+            new ElementParticle(OfficeOpenXml.Office.Drawing.OfficeArtExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2010)
+        };
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<GroupShape>(deep);
+}
+
+/// <summary>
+/// <para>Defines the ShapeTree Class.</para>
+/// <para>This class is available in Office 2010 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is dsp:spTree.</para>
+/// </summary>
+/// <remarks>
+/// <para>The following table lists the possible child types:</para>
+/// <list type="bullet">
+///   <item><see cref="OfficeOpenXml.Office.Drawing.GroupShapeProperties" /> <c>&lt;dsp:grpSpPr></c></item>
+///   <item><see cref="OfficeOpenXml.Office.Drawing.OfficeArtExtensionList" /> <c>&lt;dsp:extLst></c></item>
+///   <item><see cref="OfficeOpenXml.Office.Drawing.GroupShape" /> <c>&lt;dsp:grpSp></c></item>
+///   <item><see cref="OfficeOpenXml.Office.Drawing.GroupShapeNonVisualProperties" /> <c>&lt;dsp:nvGrpSpPr></c></item>
+///   <item><see cref="OfficeOpenXml.Office.Drawing.Shape" /> <c>&lt;dsp:sp></c></item>
+/// </list>
+/// </remarks>
+public partial class ShapeTree : GroupShapeType
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2008/diagram", "spTree");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2008/diagram", "CT_GroupShape");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+
+    /// <summary>
+    /// Initializes a new instance of the ShapeTree class.
+    /// </summary>
+    public ShapeTree()
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the ShapeTree class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public ShapeTree(IEnumerable<OpenXmlElement> childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the ShapeTree class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public ShapeTree(params OpenXmlElement[] childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the ShapeTree class from outer XML.
+    /// </summary>
+    /// <param name="outerXml">Specifies the outer XML of the element.</param>
+    public ShapeTree(string outerXml) : base(outerXml)
+    {
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.Availability = FileFormatVersions.Office2010;
+        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
+        {
+            new ElementParticle(OfficeOpenXml.Office.Drawing.GroupShapeNonVisualProperties.ElementType, 1, 1, version: FileFormatVersions.Office2010),
+            new ElementParticle(OfficeOpenXml.Office.Drawing.GroupShapeProperties.ElementType, 1, 1, version: FileFormatVersions.Office2010),
+            new CompositeParticle.Builder(ParticleType.Choice, 0, 0)
+            {
+                new ElementParticle(OfficeOpenXml.Office.Drawing.Shape.ElementType, 1, 1, version: FileFormatVersions.Office2010),
+                new ElementParticle(OfficeOpenXml.Office.Drawing.GroupShape.ElementType, 1, 1, version: FileFormatVersions.Office2010)
+            },
+            new ElementParticle(OfficeOpenXml.Office.Drawing.OfficeArtExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2010)
+        };
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<ShapeTree>(deep);
+}
+
+/// <summary>
+/// <para>Defines the GroupShapeType Class.</para>
+/// <para>This class is available in Office 2010 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is :.</para>
+/// </summary>
+/// <remarks>
+/// <para>The following table lists the possible child types:</para>
+/// <list type="bullet">
+///   <item><see cref="OfficeOpenXml.Office.Drawing.GroupShapeProperties" /> <c>&lt;dsp:grpSpPr></c></item>
+///   <item><see cref="OfficeOpenXml.Office.Drawing.OfficeArtExtensionList" /> <c>&lt;dsp:extLst></c></item>
+///   <item><see cref="OfficeOpenXml.Office.Drawing.GroupShape" /> <c>&lt;dsp:grpSp></c></item>
+///   <item><see cref="OfficeOpenXml.Office.Drawing.GroupShapeNonVisualProperties" /> <c>&lt;dsp:nvGrpSpPr></c></item>
+///   <item><see cref="OfficeOpenXml.Office.Drawing.Shape" /> <c>&lt;dsp:sp></c></item>
+/// </list>
+/// </remarks>
+public abstract partial class GroupShapeType : OpenXmlCompositeElement
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new(string.Empty, string.Empty);
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2008/diagram", "CT_GroupShape");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+
+    /// <summary>
+    /// Initializes a new instance of the GroupShapeType class.
+    /// </summary>
+    protected GroupShapeType()
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the GroupShapeType class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    protected GroupShapeType(IEnumerable<OpenXmlElement> childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the GroupShapeType class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    protected GroupShapeType(params OpenXmlElement[] childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the GroupShapeType class from outer XML.
+    /// </summary>
+    /// <param name="outerXml">Specifies the outer XML of the element.</param>
+    protected GroupShapeType(string outerXml) : base(outerXml)
+    {
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.AddChild(OfficeOpenXml.Office.Drawing.GroupShapeProperties.ElementType, static () => new OfficeOpenXml.Office.Drawing.GroupShapeProperties());
+        builder.AddChild(OfficeOpenXml.Office.Drawing.OfficeArtExtensionList.ElementType, static () => new OfficeOpenXml.Office.Drawing.OfficeArtExtensionList());
+        builder.AddChild(OfficeOpenXml.Office.Drawing.GroupShape.ElementType, static () => new OfficeOpenXml.Office.Drawing.GroupShape());
+        builder.AddChild(OfficeOpenXml.Office.Drawing.GroupShapeNonVisualProperties.ElementType, static () => new OfficeOpenXml.Office.Drawing.GroupShapeNonVisualProperties());
+        builder.AddChild(OfficeOpenXml.Office.Drawing.Shape.ElementType, static () => new OfficeOpenXml.Office.Drawing.Shape());
+    }
+
+    /// <summary>
+    /// <para>GroupShapeNonVisualProperties.</para>
+    /// <para>Represents the following element tag in the schema: dsp:nvGrpSpPr.</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:dsp = http://schemas.microsoft.com/office/drawing/2008/diagram
+    /// </remarks>
+    public OfficeOpenXml.Office.Drawing.GroupShapeNonVisualProperties? GroupShapeNonVisualProperties
+    {
+        get => GetElement(OfficeOpenXml.Office.Drawing.GroupShapeNonVisualProperties.ElementType) as OfficeOpenXml.Office.Drawing.GroupShapeNonVisualProperties;
+        set => SetElement(value, OfficeOpenXml.Office.Drawing.GroupShapeNonVisualProperties.ElementType);
+    }
+
+    /// <summary>
+    /// <para>GroupShapeProperties.</para>
+    /// <para>Represents the following element tag in the schema: dsp:grpSpPr.</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:dsp = http://schemas.microsoft.com/office/drawing/2008/diagram
+    /// </remarks>
+    public OfficeOpenXml.Office.Drawing.GroupShapeProperties? GroupShapeProperties
+    {
+        get => GetElement(OfficeOpenXml.Office.Drawing.GroupShapeProperties.ElementType) as OfficeOpenXml.Office.Drawing.GroupShapeProperties;
+        set => SetElement(value, OfficeOpenXml.Office.Drawing.GroupShapeProperties.ElementType);
     }
 }

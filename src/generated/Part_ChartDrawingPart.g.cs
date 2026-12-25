@@ -11,101 +11,100 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 
-namespace OfficeOpenXml.Packaging
+namespace OfficeOpenXml.Packaging;
+
+/// <summary>
+/// Defines the ChartDrawingPart
+/// </summary>
+public partial class ChartDrawingPart : OpenXmlPart,
+    IFixedContentTypePart,
+    ISupportedRelationship<ImagePart>
 {
+    internal const string ContentTypeConstant = "application/vnd.openxmlformats-officedocument.drawingml.chartshapes+xml";
+    internal const string RelationshipTypeConstant = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/chartUserShapes";
+    private OfficeOpenXml.Drawing.Charts.UserShapes? _rootElement;
+
     /// <summary>
-    /// Defines the ChartDrawingPart
+    /// Creates an instance of the ChartDrawingPart OpenXmlType
     /// </summary>
-    public partial class ChartDrawingPart : OpenXmlPart,
-        IFixedContentTypePart,
-        ISupportedRelationship<ImagePart>
+    internal ChartDrawingPart()
     {
-        internal const string ContentTypeConstant = "application/vnd.openxmlformats-officedocument.drawingml.chartshapes+xml";
-        internal const string RelationshipTypeConstant = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/chartUserShapes";
-        private OfficeOpenXml.Drawing.Charts.UserShapes? _rootElement;
-
-        /// <summary>
-        /// Creates an instance of the ChartDrawingPart OpenXmlType
-        /// </summary>
-        internal ChartDrawingPart()
-        {
-        }
-
-        /// <summary>
-        /// Gets the ChartPart of the ChartDrawingPart
-        /// </summary>
-        public ChartPart? ChartPart => GetSubPartOfType<ChartPart>();
-
-        /// <inheritdoc/>
-        public sealed override string ContentType => ContentTypeConstant;
-
-        /// <summary>
-        /// Gets the ExtendedChartPart of the ChartDrawingPart
-        /// </summary>
-        public ExtendedChartPart? ExtendedChartPart => GetSubPartOfType<ExtendedChartPart>();
-
-        /// <summary>
-        /// Gets the ImageParts of the ChartDrawingPart
-        /// </summary>
-        public IEnumerable<ImagePart> ImageParts => GetPartsOfType<ImagePart>();
-
-        private protected override OpenXmlPartRootElement? InternalRootElement
-        {
-            get
-            {
-                return _rootElement;
-            }
-
-            set
-            {
-                _rootElement = value as OfficeOpenXml.Drawing.Charts.UserShapes;
-            }
-        }
-
-        internal override OpenXmlPartRootElement? PartRootElement => UserShapes;
-
-        /// <inheritdoc/>
-        public sealed override string RelationshipType => RelationshipTypeConstant;
-
-        /// <summary>
-        /// Gets or sets the root element of this part.
-        /// </summary>
-        public OfficeOpenXml.Drawing.Charts.UserShapes? UserShapes
-        {
-            get
-            {
-                if (_rootElement is null)
-                {
-                    LoadDomTree<OfficeOpenXml.Drawing.Charts.UserShapes>();
-                }
-
-                return _rootElement!;
-            }
-
-            set
-            {
-                ArgumentNullException.ThrowIfNull(value);
-                SetDomTree(value);
-            }
-        }
-        
-        /// <inheritdoc/>
-        public override IFeatureCollection Features => _features ??= new GeneratedFeatures(this);
-        
-        private sealed class GeneratedFeatures : TypedPartFeatureCollection, ITargetFeature, IPartConstraintFeature
-        {
-            public GeneratedFeatures(OpenXmlPart part) : base(part) { }
-            string ITargetFeature.Name => "drawing";
-            string ITargetFeature.Path => "../drawings";
-            private static readonly PartConstraints _partConstraints = new ()
-            {
-                { "http://schemas.openxmlformats.org/officeDocument/2006/relationships/chart", "application/vnd.openxmlformats-officedocument.drawingml.chart+xml", false, false, FileFormatVersions.Office2007 },
-                { "http://schemas.microsoft.com/office/2014/relationships/chartEx", "application/vnd.ms-office.chartex+xml", false, false, FileFormatVersions.Office2007 },
-                { "http://schemas.openxmlformats.org/officeDocument/2006/relationships/image", null, false, true, FileFormatVersions.Office2007 },
-            };
-            bool IPartConstraintFeature.TryGetRule(string relationshipId, out PartConstraintRule rule) => _partConstraints.TryGetRule(relationshipId, out rule);
-            IEnumerable<PartConstraintRule> IPartConstraintFeature.Rules => _partConstraints.Rules;
-        }
-    
     }
+
+    /// <summary>
+    /// Gets the ChartPart of the ChartDrawingPart
+    /// </summary>
+    public ChartPart? ChartPart => GetSubPartOfType<ChartPart>();
+
+    /// <inheritdoc/>
+    public sealed override string ContentType => ContentTypeConstant;
+
+    /// <summary>
+    /// Gets the ExtendedChartPart of the ChartDrawingPart
+    /// </summary>
+    public ExtendedChartPart? ExtendedChartPart => GetSubPartOfType<ExtendedChartPart>();
+
+    /// <summary>
+    /// Gets the ImageParts of the ChartDrawingPart
+    /// </summary>
+    public IEnumerable<ImagePart> ImageParts => GetPartsOfType<ImagePart>();
+
+    private protected override OpenXmlPartRootElement? InternalRootElement
+    {
+        get
+        {
+            return _rootElement;
+        }
+
+        set
+        {
+            _rootElement = value as OfficeOpenXml.Drawing.Charts.UserShapes;
+        }
+    }
+
+    internal override OpenXmlPartRootElement? PartRootElement => UserShapes;
+
+    /// <inheritdoc/>
+    public sealed override string RelationshipType => RelationshipTypeConstant;
+
+    /// <summary>
+    /// Gets or sets the root element of this part.
+    /// </summary>
+    public OfficeOpenXml.Drawing.Charts.UserShapes? UserShapes
+    {
+        get
+        {
+            if (_rootElement is null)
+            {
+                LoadDomTree<OfficeOpenXml.Drawing.Charts.UserShapes>();
+            }
+
+            return _rootElement!;
+        }
+
+        set
+        {
+            ArgumentNullException.ThrowIfNull(value);
+            SetDomTree(value);
+        }
+    }
+    
+    /// <inheritdoc/>
+    public override IFeatureCollection Features => _features ??= new GeneratedFeatures(this);
+    
+    private sealed class GeneratedFeatures : TypedPartFeatureCollection, ITargetFeature, IPartConstraintFeature
+    {
+        public GeneratedFeatures(OpenXmlPart part) : base(part) { }
+        string ITargetFeature.Name => "drawing";
+        string ITargetFeature.Path => "../drawings";
+        private static readonly PartConstraints _partConstraints = new ()
+        {
+            { "http://schemas.openxmlformats.org/officeDocument/2006/relationships/chart", "application/vnd.openxmlformats-officedocument.drawingml.chart+xml", false, false, FileFormatVersions.Office2007 },
+            { "http://schemas.microsoft.com/office/2014/relationships/chartEx", "application/vnd.ms-office.chartex+xml", false, false, FileFormatVersions.Office2007 },
+            { "http://schemas.openxmlformats.org/officeDocument/2006/relationships/image", null, false, true, FileFormatVersions.Office2007 },
+        };
+        bool IPartConstraintFeature.TryGetRule(string relationshipId, out PartConstraintRule rule) => _partConstraints.TryGetRule(relationshipId, out rule);
+        IEnumerable<PartConstraintRule> IPartConstraintFeature.Rules => _partConstraints.Rules;
+    }
+
 }

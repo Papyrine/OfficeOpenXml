@@ -13,88 +13,87 @@ using System;
 using System.Collections.Generic;
 using System.IO.Packaging;
 
-namespace OfficeOpenXml.Office2016.Drawing.ChartsAc
+namespace OfficeOpenXml.Office2016.Drawing.ChartsAc;
+
+/// <summary>
+/// <para>Defines the MultiLvlStrData Class.</para>
+/// <para>This class is available in Office 2016 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is c16ac:multiLvlStrLit.</para>
+/// </summary>
+/// <remarks>
+/// <para>The following table lists the possible child types:</para>
+/// <list type="bullet">
+///   <item><see cref="OfficeOpenXml.Drawing.Charts.ExtensionList" /> <c>&lt;c:extLst></c></item>
+///   <item><see cref="OfficeOpenXml.Drawing.Charts.Level" /> <c>&lt;c:lvl></c></item>
+///   <item><see cref="OfficeOpenXml.Drawing.Charts.PointCount" /> <c>&lt;c:ptCount></c></item>
+/// </list>
+/// </remarks>
+public partial class MultiLvlStrData : OpenXmlCompositeElement
 {
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2014/chart/ac", "multiLvlStrLit");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/chart", "CT_MultiLvlStrData");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+
     /// <summary>
-    /// <para>Defines the MultiLvlStrData Class.</para>
-    /// <para>This class is available in Office 2016 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is c16ac:multiLvlStrLit.</para>
+    /// Initializes a new instance of the MultiLvlStrData class.
+    /// </summary>
+    public MultiLvlStrData()
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the MultiLvlStrData class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public MultiLvlStrData(IEnumerable<OpenXmlElement> childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the MultiLvlStrData class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public MultiLvlStrData(params OpenXmlElement[] childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the MultiLvlStrData class from outer XML.
+    /// </summary>
+    /// <param name="outerXml">Specifies the outer XML of the element.</param>
+    public MultiLvlStrData(string outerXml) : base(outerXml)
+    {
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.Availability = FileFormatVersions.Office2016;
+        builder.AddChild(OfficeOpenXml.Drawing.Charts.ExtensionList.ElementType, static () => new OfficeOpenXml.Drawing.Charts.ExtensionList());
+        builder.AddChild(OfficeOpenXml.Drawing.Charts.Level.ElementType, static () => new OfficeOpenXml.Drawing.Charts.Level());
+        builder.AddChild(OfficeOpenXml.Drawing.Charts.PointCount.ElementType, static () => new OfficeOpenXml.Drawing.Charts.PointCount());
+        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
+        {
+            new ElementParticle(OfficeOpenXml.Drawing.Charts.PointCount.ElementType, 0, 1),
+            new ElementParticle(OfficeOpenXml.Drawing.Charts.Level.ElementType, 0, 0),
+            new ElementParticle(OfficeOpenXml.Drawing.Charts.ExtensionList.ElementType, 0, 1)
+        };
+    }
+
+    /// <summary>
+    /// <para>PointCount.</para>
+    /// <para>Represents the following element tag in the schema: c:ptCount.</para>
     /// </summary>
     /// <remarks>
-    /// <para>The following table lists the possible child types:</para>
-    /// <list type="bullet">
-    ///   <item><description><see cref="OfficeOpenXml.Drawing.Charts.ExtensionList" /> <c>&lt;c:extLst></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Drawing.Charts.Level" /> <c>&lt;c:lvl></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Drawing.Charts.PointCount" /> <c>&lt;c:ptCount></c></description></item>
-    /// </list>
+    /// xmlns:c = http://schemas.openxmlformats.org/drawingml/2006/chart
     /// </remarks>
-    public partial class MultiLvlStrData : OpenXmlCompositeElement
+    public OfficeOpenXml.Drawing.Charts.PointCount? PointCount
     {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2014/chart/ac", "multiLvlStrLit");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/chart", "CT_MultiLvlStrData");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the MultiLvlStrData class.
-        /// </summary>
-        public MultiLvlStrData()
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the MultiLvlStrData class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public MultiLvlStrData(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the MultiLvlStrData class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public MultiLvlStrData(params OpenXmlElement[] childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the MultiLvlStrData class from outer XML.
-        /// </summary>
-        /// <param name="outerXml">Specifies the outer XML of the element.</param>
-        public MultiLvlStrData(string outerXml) : base(outerXml)
-        {
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-            builder.Availability = FileFormatVersions.Office2016;
-            builder.AddChild(OfficeOpenXml.Drawing.Charts.ExtensionList.ElementType, static () => new OfficeOpenXml.Drawing.Charts.ExtensionList());
-            builder.AddChild(OfficeOpenXml.Drawing.Charts.Level.ElementType, static () => new OfficeOpenXml.Drawing.Charts.Level());
-            builder.AddChild(OfficeOpenXml.Drawing.Charts.PointCount.ElementType, static () => new OfficeOpenXml.Drawing.Charts.PointCount());
-            builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-            {
-                new ElementParticle(OfficeOpenXml.Drawing.Charts.PointCount.ElementType, 0, 1),
-                new ElementParticle(OfficeOpenXml.Drawing.Charts.Level.ElementType, 0, 0),
-                new ElementParticle(OfficeOpenXml.Drawing.Charts.ExtensionList.ElementType, 0, 1)
-            };
-        }
-
-        /// <summary>
-        /// <para>PointCount.</para>
-        /// <para>Represents the following element tag in the schema: c:ptCount.</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:c = http://schemas.openxmlformats.org/drawingml/2006/chart
-        /// </remarks>
-        public OfficeOpenXml.Drawing.Charts.PointCount? PointCount
-        {
-            get => GetElement(OfficeOpenXml.Drawing.Charts.PointCount.ElementType) as OfficeOpenXml.Drawing.Charts.PointCount;
-            set => SetElement(value, OfficeOpenXml.Drawing.Charts.PointCount.ElementType);
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<MultiLvlStrData>(deep);
+        get => GetElement(OfficeOpenXml.Drawing.Charts.PointCount.ElementType) as OfficeOpenXml.Drawing.Charts.PointCount;
+        set => SetElement(value, OfficeOpenXml.Drawing.Charts.PointCount.ElementType);
     }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<MultiLvlStrData>(deep);
 }

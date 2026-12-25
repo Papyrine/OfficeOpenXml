@@ -6,79 +6,63 @@
 
 using System.Xml.Linq;
 
-namespace OfficeOpenXml.Linq
+namespace OfficeOpenXml.Linq;
+
+/// <summary>
+/// Declares XNamespace and XName fields for the xmlns:a16="http://schemas.microsoft.com/office/drawing/2014/main" namespace.
+/// </summary>
+public static partial class A16
 {
     /// <summary>
-    /// Declares XNamespace and XName fields for the xmlns:a16="http://schemas.microsoft.com/office/drawing/2014/main" namespace.
+    /// Defines the XML namespace associated with the a16 prefix.
     /// </summary>
-    public static partial class A16
-    {
-        /// <summary>
-        /// Defines the XML namespace associated with the a16 prefix.
-        /// </summary>
-        public static readonly XNamespace a16 = "http://schemas.microsoft.com/office/drawing/2014/main";
+    public static readonly XNamespace a16 = "http://schemas.microsoft.com/office/drawing/2014/main";
 
-        /// <summary>
-        /// Represents the a16:colId XML element.
-        /// </summary>
-        /// <remarks>
-        /// <para>As an XML element, it:</para>
-        /// <list type="bullet">
-        /// <item><description>has the following parent XML elements: <see cref="A.graphicData" />.</description></item>
-        /// <item><description>corresponds to the following strongly-typed classes: ColIdIdentifier.</description></item>
-        /// </list>
-        /// </remarks>
-        public static readonly XName colId = a16 + "colId";
+    /// <remarks>
+    /// <para>As an XML element:</para>
+    /// <list type="bullet">
+    /// <item>parent XML elements: <see cref="A.graphicData" />.</item>
+    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2016.Drawing.ColIdIdentifier" />.</item>
+    /// </list>
+    /// </remarks>
+    public static readonly XName colId = a16 + "colId";
 
-        /// <summary>
-        /// Represents the a16:creationId XML element.
-        /// </summary>
-        /// <remarks>
-        /// <para>As an XML element, it:</para>
-        /// <list type="bullet">
-        /// <item><description>has the following parent XML elements: <see cref="A.ext" />, <see cref="A.graphicData" />.</description></item>
-        /// <item><description>has the following XML attributes: <see cref="NoNamespace.id" />.</description></item>
-        /// <item><description>corresponds to the following strongly-typed classes: CreationId.</description></item>
-        /// </list>
-        /// </remarks>
-        public static readonly XName creationId = a16 + "creationId";
+    /// <remarks>
+    /// <para>As an XML element:</para>
+    /// <list type="bullet">
+    /// <item>parent XML elements: <see cref="A.ext" />, <see cref="A.graphicData" />.</item>
+    /// <item>XML attributes: <see cref="NoNamespace.id" />.</item>
+    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2016.Drawing.CreationId" />.</item>
+    /// </list>
+    /// </remarks>
+    public static readonly XName creationId = a16 + "creationId";
 
-        /// <summary>
-        /// Represents the a16:cxnDERefs XML element.
-        /// </summary>
-        /// <remarks>
-        /// <para>As an XML element, it:</para>
-        /// <list type="bullet">
-        /// <item><description>has the following parent XML elements: <see cref="A.graphicData" />.</description></item>
-        /// <item><description>has the following XML attributes: <see cref="NoNamespace.end" />, <see cref="NoNamespace.st" />.</description></item>
-        /// <item><description>corresponds to the following strongly-typed classes: ConnectableReferences.</description></item>
-        /// </list>
-        /// </remarks>
-        public static readonly XName cxnDERefs = a16 + "cxnDERefs";
+    /// <remarks>
+    /// <para>As an XML element:</para>
+    /// <list type="bullet">
+    /// <item>parent XML elements: <see cref="A.graphicData" />.</item>
+    /// <item>XML attributes: <see cref="NoNamespace.end" />, <see cref="NoNamespace.st" />.</item>
+    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2016.Drawing.ConnectableReferences" />.</item>
+    /// </list>
+    /// </remarks>
+    public static readonly XName cxnDERefs = a16 + "cxnDERefs";
 
-        /// <summary>
-        /// Represents the a16:predDERef XML element.
-        /// </summary>
-        /// <remarks>
-        /// <para>As an XML element, it:</para>
-        /// <list type="bullet">
-        /// <item><description>has the following parent XML elements: <see cref="A.ext" />, <see cref="A.graphicData" />.</description></item>
-        /// <item><description>has the following XML attributes: <see cref="NoNamespace.pred" />.</description></item>
-        /// <item><description>corresponds to the following strongly-typed classes: PredecessorDrawingElementReference.</description></item>
-        /// </list>
-        /// </remarks>
-        public static readonly XName predDERef = a16 + "predDERef";
+    /// <remarks>
+    /// <para>As an XML element:</para>
+    /// <list type="bullet">
+    /// <item>parent XML elements: <see cref="A.ext" />, <see cref="A.graphicData" />.</item>
+    /// <item>XML attributes: <see cref="NoNamespace.pred" />.</item>
+    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2016.Drawing.PredecessorDrawingElementReference" />.</item>
+    /// </list>
+    /// </remarks>
+    public static readonly XName predDERef = a16 + "predDERef";
 
-        /// <summary>
-        /// Represents the a16:rowId XML element.
-        /// </summary>
-        /// <remarks>
-        /// <para>As an XML element, it:</para>
-        /// <list type="bullet">
-        /// <item><description>has the following parent XML elements: <see cref="A.graphicData" />.</description></item>
-        /// <item><description>corresponds to the following strongly-typed classes: RowIdIdentifier.</description></item>
-        /// </list>
-        /// </remarks>
-        public static readonly XName rowId = a16 + "rowId";
-    }
+    /// <remarks>
+    /// <para>As an XML element:</para>
+    /// <list type="bullet">
+    /// <item>parent XML elements: <see cref="A.graphicData" />.</item>
+    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2016.Drawing.RowIdIdentifier" />.</item>
+    /// </list>
+    /// </remarks>
+    public static readonly XName rowId = a16 + "rowId";
 }

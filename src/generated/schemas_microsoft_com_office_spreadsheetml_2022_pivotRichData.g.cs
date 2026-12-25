@@ -12,77 +12,70 @@ using System;
 using System.Collections.Generic;
 using System.IO.Packaging;
 
-namespace OfficeOpenXml.Office.SpreadSheetML.Y2022.PivotRichData
+namespace OfficeOpenXml.Office.SpreadSheetML.Y2022.PivotRichData;
+
+/// <summary>
+/// <para>Defines the PivotCacheRichInfo Class.</para>
+/// <para>This class is available in Microsoft365 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is xprd:richInfo.</para>
+/// </summary>
+[Obsolete("Unused class, will be removed in a future version.", false)]
+[System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)] 
+public partial class PivotCacheRichInfo : OpenXmlLeafElement
 {
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2022/pivotRichData", "richInfo");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2022/pivotRichData", "CT_PivotCacheRichInfo");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    
+
     /// <summary>
-    /// <para>Defines the PivotCacheRichInfo Class.</para>
-    /// <para>This class is available in Microsoft365 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is xprd:richInfo.</para>
+    /// <para>pivotCacheGuid, this property is only available in Microsoft365 and later.</para>
+    /// <para>Represents the following attribute in the schema: pivotCacheGuid</para>
     /// </summary>
-    [Obsolete("Unused class, will be removed in a future version.", false)]
-    [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)] 
-    public partial class PivotCacheRichInfo : OpenXmlLeafElement
+    public StringValue? PivotCacheGuid
     {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2022/pivotRichData", "richInfo");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2022/pivotRichData", "CT_PivotCacheRichInfo");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the PivotCacheRichInfo class.
-        /// </summary>
-        public PivotCacheRichInfo()
-        {
-        }
-
-        /// <summary>
-        /// <para>pivotCacheGuid, this property is only available in Microsoft365 and later.</para>
-        /// <para>Represents the following attribute in the schema: pivotCacheGuid</para>
-        /// </summary>
-        public StringValue? PivotCacheGuid
-        {
-            get => GetAttribute<StringValue>();
-            set => SetAttribute(value);
-        }
-
-        /// <summary>
-        /// <para>pivotIgnoreInvalidCache, this property is only available in Microsoft365 and later.</para>
-        /// <para>Represents the following attribute in the schema: pivotIgnoreInvalidCache</para>
-        /// </summary>
-        public BooleanValue? PivotIgnoreInvalidCache
-        {
-            get => GetAttribute<BooleanValue>();
-            set => SetAttribute(value);
-        }
-
-        /// <summary>
-        /// <para>id, this property is only available in Microsoft365 and later.</para>
-        /// <para>Represents the following attribute in the schema: r:id</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:r=http://schemas.openxmlformats.org/officeDocument/2006/relationships
-        /// </remarks>
-        public StringValue? Id
-        {
-            get => GetAttribute<StringValue>();
-            set => SetAttribute(value);
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-            builder.Availability = FileFormatVersions.Microsoft365;
-            builder.AddElement<PivotCacheRichInfo>()
-                .AddAttribute("pivotCacheGuid", a => a.PivotCacheGuid, aBuilder =>
-                {
-                    aBuilder.AddValidator(RequiredValidator.Instance);
-                    aBuilder.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
-                })
-                .AddAttribute("pivotIgnoreInvalidCache", a => a.PivotIgnoreInvalidCache)
-                .AddAttribute("r:id", a => a.Id);
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<PivotCacheRichInfo>(deep);
+        get => GetAttribute<StringValue>();
+        set => SetAttribute(value);
     }
+
+    /// <summary>
+    /// <para>pivotIgnoreInvalidCache, this property is only available in Microsoft365 and later.</para>
+    /// <para>Represents the following attribute in the schema: pivotIgnoreInvalidCache</para>
+    /// </summary>
+    public BooleanValue? PivotIgnoreInvalidCache
+    {
+        get => GetAttribute<BooleanValue>();
+        set => SetAttribute(value);
+    }
+
+    /// <summary>
+    /// <para>id, this property is only available in Microsoft365 and later.</para>
+    /// <para>Represents the following attribute in the schema: r:id</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:r=http://schemas.openxmlformats.org/officeDocument/2006/relationships
+    /// </remarks>
+    public StringValue? Id
+    {
+        get => GetAttribute<StringValue>();
+        set => SetAttribute(value);
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.Availability = FileFormatVersions.Microsoft365;
+        builder.AddElement<PivotCacheRichInfo>()
+            .AddAttribute("pivotCacheGuid", a => a.PivotCacheGuid, aBuilder =>
+            {
+                aBuilder.AddValidator(RequiredValidator.Instance);
+                aBuilder.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
+            })
+            .AddAttribute("pivotIgnoreInvalidCache", a => a.PivotIgnoreInvalidCache)
+            .AddAttribute("r:id", a => a.Id);
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<PivotCacheRichInfo>(deep);
 }

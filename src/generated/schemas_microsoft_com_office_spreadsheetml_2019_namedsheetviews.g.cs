@@ -15,1341 +15,1328 @@ using System;
 using System.Collections.Generic;
 using System.IO.Packaging;
 
-namespace OfficeOpenXml.Office2021.Excel.NamedSheetViews
+namespace OfficeOpenXml.Office2021.Excel.NamedSheetViews;
+
+/// <summary>
+/// <para>Defines the NamedSheetViews Class.</para>
+/// <para>This class is available in Office 2021 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is xnsv:namedSheetViews.</para>
+/// </summary>
+/// <remarks>
+/// <para>The following table lists the possible child types:</para>
+/// <list type="bullet">
+///   <item><see cref="OfficeOpenXml.Office2021.Excel.NamedSheetViews.ExtensionList" /> <c>&lt;xnsv:extLst></c></item>
+///   <item><see cref="OfficeOpenXml.Office2021.Excel.NamedSheetViews.NamedSheetView" /> <c>&lt;xnsv:namedSheetView></c></item>
+/// </list>
+/// </remarks>
+public partial class NamedSheetViews : OpenXmlPartRootElement
 {
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2019/namedsheetviews", "namedSheetViews");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2019/namedsheetviews", "CT_NamedSheetViews");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+
     /// <summary>
-    /// <para>Defines the NamedSheetViews Class.</para>
-    /// <para>This class is available in Office 2021 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is xnsv:namedSheetViews.</para>
+    /// Initializes a new instance of the NamedSheetViews class.
     /// </summary>
-    /// <remarks>
-    /// <para>The following table lists the possible child types:</para>
-    /// <list type="bullet">
-    ///   <item><description><see cref="OfficeOpenXml.Office2021.Excel.NamedSheetViews.ExtensionList" /> <c>&lt;xnsv:extLst></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Office2021.Excel.NamedSheetViews.NamedSheetView" /> <c>&lt;xnsv:namedSheetView></c></description></item>
-    /// </list>
-    /// </remarks>
-    public partial class NamedSheetViews : OpenXmlPartRootElement
+    public NamedSheetViews()
     {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2019/namedsheetviews", "namedSheetViews");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2019/namedsheetviews", "CT_NamedSheetViews");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the NamedSheetViews class.
-        /// </summary>
-        public NamedSheetViews()
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the NamedSheetViews class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public NamedSheetViews(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the NamedSheetViews class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public NamedSheetViews(params OpenXmlElement[] childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the NamedSheetViews class from outer XML.
-        /// </summary>
-        /// <param name="outerXml">Specifies the outer XML of the element.</param>
-        public NamedSheetViews(string outerXml) : base(outerXml)
-        {
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-            builder.Availability = FileFormatVersions.Office2021;
-            builder.AddChild(OfficeOpenXml.Office2021.Excel.NamedSheetViews.ExtensionList.ElementType, static () => new OfficeOpenXml.Office2021.Excel.NamedSheetViews.ExtensionList());
-            builder.AddChild(OfficeOpenXml.Office2021.Excel.NamedSheetViews.NamedSheetView.ElementType, static () => new OfficeOpenXml.Office2021.Excel.NamedSheetViews.NamedSheetView());
-            builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-            {
-                new ElementParticle(OfficeOpenXml.Office2021.Excel.NamedSheetViews.NamedSheetView.ElementType, 0, 0, version: FileFormatVersions.Office2021),
-                new ElementParticle(OfficeOpenXml.Office2021.Excel.NamedSheetViews.ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2021)
-            };
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<NamedSheetViews>(deep);
-
-        internal NamedSheetViews(NamedSheetViewsPart ownerPart) : base(ownerPart)
-        {
-        }
-
-        /// <summary>
-        /// Loads the DOM from the NamedSheetViewsPart
-        /// </summary>
-        /// <param name="openXmlPart">Specifies the part to be loaded.</param>
-        public void Load(NamedSheetViewsPart openXmlPart)
-        {
-            LoadFromPart(openXmlPart);
-        }
-
-        /// <summary>
-        /// Saves the DOM into the NamedSheetViewsPart.
-        /// </summary>
-        /// <param name="openXmlPart">Specifies the part to save to.</param>
-        public void Save(NamedSheetViewsPart openXmlPart)
-        {
-            base.SaveToPart(openXmlPart);
-        }
-
-        /// <summary>
-        /// Gets the NamedSheetViewsPart associated with this element.
-        /// </summary>
-        public NamedSheetViewsPart? NamedSheetViewsPart
-        {
-            get => OpenXmlPart as NamedSheetViewsPart;
-            internal set => OpenXmlPart = value;
-        }
     }
 
     /// <summary>
-    /// <para>Defines the NamedSheetView Class.</para>
-    /// <para>This class is available in Office 2021 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is xnsv:namedSheetView.</para>
+    /// Initializes a new instance of the NamedSheetViews class with the specified child elements.
     /// </summary>
-    /// <remarks>
-    /// <para>The following table lists the possible child types:</para>
-    /// <list type="bullet">
-    ///   <item><description><see cref="OfficeOpenXml.Office2021.Excel.NamedSheetViews.ExtensionList" /> <c>&lt;xnsv:extLst></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Office2021.Excel.NamedSheetViews.NsvFilter" /> <c>&lt;xnsv:nsvFilter></c></description></item>
-    /// </list>
-    /// </remarks>
-    public partial class NamedSheetView : OpenXmlCompositeElement
+    /// <param name="childElements">Specifies the child elements.</param>
+    public NamedSheetViews(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2019/namedsheetviews", "namedSheetView");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2019/namedsheetviews", "CT_NamedSheetView");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the NamedSheetView class.
-        /// </summary>
-        public NamedSheetView()
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the NamedSheetView class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public NamedSheetView(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the NamedSheetView class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public NamedSheetView(params OpenXmlElement[] childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the NamedSheetView class from outer XML.
-        /// </summary>
-        /// <param name="outerXml">Specifies the outer XML of the element.</param>
-        public NamedSheetView(string outerXml) : base(outerXml)
-        {
-        }
-
-        /// <summary>
-        /// <para>name, this property is only available in Office 2021 and later.</para>
-        /// <para>Represents the following attribute in the schema: name</para>
-        /// </summary>
-        public StringValue? Name
-        {
-            get => GetAttribute<StringValue>();
-            set => SetAttribute(value);
-        }
-
-        /// <summary>
-        /// <para>id, this property is only available in Office 2021 and later.</para>
-        /// <para>Represents the following attribute in the schema: id</para>
-        /// </summary>
-        public StringValue? Id
-        {
-            get => GetAttribute<StringValue>();
-            set => SetAttribute(value);
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-            builder.Availability = FileFormatVersions.Office2021;
-            builder.AddChild(OfficeOpenXml.Office2021.Excel.NamedSheetViews.ExtensionList.ElementType, static () => new OfficeOpenXml.Office2021.Excel.NamedSheetViews.ExtensionList());
-            builder.AddChild(OfficeOpenXml.Office2021.Excel.NamedSheetViews.NsvFilter.ElementType, static () => new OfficeOpenXml.Office2021.Excel.NamedSheetViews.NsvFilter());
-            builder.AddElement<NamedSheetView>()
-                .AddAttribute("name", a => a.Name, aBuilder =>
-                {
-                    aBuilder.AddValidator(RequiredValidator.Instance);
-                })
-                .AddAttribute("id", a => a.Id, aBuilder =>
-                {
-                    aBuilder.AddValidator(RequiredValidator.Instance);
-                    aBuilder.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
-                });
-            builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-            {
-                new ElementParticle(OfficeOpenXml.Office2021.Excel.NamedSheetViews.NsvFilter.ElementType, 0, 0, version: FileFormatVersions.Office2021),
-                new ElementParticle(OfficeOpenXml.Office2021.Excel.NamedSheetViews.ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2021)
-            };
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<NamedSheetView>(deep);
     }
 
     /// <summary>
-    /// <para>Defines the ExtensionList Class.</para>
-    /// <para>This class is available in Office 2021 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is xnsv:extLst.</para>
+    /// Initializes a new instance of the NamedSheetViews class with the specified child elements.
     /// </summary>
-    /// <remarks>
-    /// <para>The following table lists the possible child types:</para>
-    /// <list type="bullet">
-    ///   <item><description><see cref="OfficeOpenXml.Spreadsheet.Extension" /> <c>&lt;x:ext></c></description></item>
-    /// </list>
-    /// </remarks>
-    public partial class ExtensionList : OpenXmlCompositeElement
+    /// <param name="childElements">Specifies the child elements.</param>
+    public NamedSheetViews(params OpenXmlElement[] childElements) : base(childElements)
     {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2019/namedsheetviews", "extLst");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/spreadsheetml/2006/main", "CT_ExtensionList");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    }
 
-        /// <summary>
-        /// Initializes a new instance of the ExtensionList class.
-        /// </summary>
-        public ExtensionList()
-        {
-        }
+    /// <summary>
+    /// Initializes a new instance of the NamedSheetViews class from outer XML.
+    /// </summary>
+    /// <param name="outerXml">Specifies the outer XML of the element.</param>
+    public NamedSheetViews(string outerXml) : base(outerXml)
+    {
+    }
 
-        /// <summary>
-        /// Initializes a new instance of the ExtensionList class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public ExtensionList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.Availability = FileFormatVersions.Office2021;
+        builder.AddChild(OfficeOpenXml.Office2021.Excel.NamedSheetViews.ExtensionList.ElementType, static () => new OfficeOpenXml.Office2021.Excel.NamedSheetViews.ExtensionList());
+        builder.AddChild(OfficeOpenXml.Office2021.Excel.NamedSheetViews.NamedSheetView.ElementType, static () => new OfficeOpenXml.Office2021.Excel.NamedSheetViews.NamedSheetView());
+        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-        }
+            new ElementParticle(OfficeOpenXml.Office2021.Excel.NamedSheetViews.NamedSheetView.ElementType, 0, 0, version: FileFormatVersions.Office2021),
+            new ElementParticle(OfficeOpenXml.Office2021.Excel.NamedSheetViews.ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2021)
+        };
+    }
 
-        /// <summary>
-        /// Initializes a new instance of the ExtensionList class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public ExtensionList(params OpenXmlElement[] childElements) : base(childElements)
-        {
-        }
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<NamedSheetViews>(deep);
 
-        /// <summary>
-        /// Initializes a new instance of the ExtensionList class from outer XML.
-        /// </summary>
-        /// <param name="outerXml">Specifies the outer XML of the element.</param>
-        public ExtensionList(string outerXml) : base(outerXml)
-        {
-        }
+    internal NamedSheetViews(NamedSheetViewsPart ownerPart) : base(ownerPart)
+    {
+    }
 
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-            builder.Availability = FileFormatVersions.Office2021;
-            builder.AddChild(OfficeOpenXml.Spreadsheet.Extension.ElementType, static () => new OfficeOpenXml.Spreadsheet.Extension());
-            builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
+    /// <summary>
+    /// Loads the DOM from the NamedSheetViewsPart
+    /// </summary>
+    /// <param name="openXmlPart">Specifies the part to be loaded.</param>
+    public void Load(NamedSheetViewsPart openXmlPart)
+    {
+        LoadFromPart(openXmlPart);
+    }
+
+    /// <summary>
+    /// Saves the DOM into the NamedSheetViewsPart.
+    /// </summary>
+    /// <param name="openXmlPart">Specifies the part to save to.</param>
+    public void Save(NamedSheetViewsPart openXmlPart)
+    {
+        base.SaveToPart(openXmlPart);
+    }
+
+    /// <summary>
+    /// Gets the NamedSheetViewsPart associated with this element.
+    /// </summary>
+    public NamedSheetViewsPart? NamedSheetViewsPart
+    {
+        get => OpenXmlPart as NamedSheetViewsPart;
+        internal set => OpenXmlPart = value;
+    }
+}
+
+/// <summary>
+/// <para>Defines the NamedSheetView Class.</para>
+/// <para>This class is available in Office 2021 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is xnsv:namedSheetView.</para>
+/// </summary>
+/// <remarks>
+/// <para>The following table lists the possible child types:</para>
+/// <list type="bullet">
+///   <item><see cref="OfficeOpenXml.Office2021.Excel.NamedSheetViews.ExtensionList" /> <c>&lt;xnsv:extLst></c></item>
+///   <item><see cref="OfficeOpenXml.Office2021.Excel.NamedSheetViews.NsvFilter" /> <c>&lt;xnsv:nsvFilter></c></item>
+/// </list>
+/// </remarks>
+public partial class NamedSheetView : OpenXmlCompositeElement
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2019/namedsheetviews", "namedSheetView");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2019/namedsheetviews", "CT_NamedSheetView");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+
+    /// <summary>
+    /// Initializes a new instance of the NamedSheetView class.
+    /// </summary>
+    public NamedSheetView()
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the NamedSheetView class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public NamedSheetView(IEnumerable<OpenXmlElement> childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the NamedSheetView class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public NamedSheetView(params OpenXmlElement[] childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the NamedSheetView class from outer XML.
+    /// </summary>
+    /// <param name="outerXml">Specifies the outer XML of the element.</param>
+    public NamedSheetView(string outerXml) : base(outerXml)
+    {
+    }
+
+    /// <summary>
+    /// <para>name, this property is only available in Office 2021 and later.</para>
+    /// <para>Represents the following attribute in the schema: name</para>
+    /// </summary>
+    public StringValue? Name
+    {
+        get => GetAttribute<StringValue>();
+        set => SetAttribute(value);
+    }
+
+    /// <summary>
+    /// <para>id, this property is only available in Office 2021 and later.</para>
+    /// <para>Represents the following attribute in the schema: id</para>
+    /// </summary>
+    public StringValue? Id
+    {
+        get => GetAttribute<StringValue>();
+        set => SetAttribute(value);
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.Availability = FileFormatVersions.Office2021;
+        builder.AddChild(OfficeOpenXml.Office2021.Excel.NamedSheetViews.ExtensionList.ElementType, static () => new OfficeOpenXml.Office2021.Excel.NamedSheetViews.ExtensionList());
+        builder.AddChild(OfficeOpenXml.Office2021.Excel.NamedSheetViews.NsvFilter.ElementType, static () => new OfficeOpenXml.Office2021.Excel.NamedSheetViews.NsvFilter());
+        builder.AddElement<NamedSheetView>()
+            .AddAttribute("name", a => a.Name, aBuilder =>
             {
-                new CompositeParticle.Builder(ParticleType.Group, 0, 1)
+                aBuilder.AddValidator(RequiredValidator.Instance);
+            })
+            .AddAttribute("id", a => a.Id, aBuilder =>
+            {
+                aBuilder.AddValidator(RequiredValidator.Instance);
+                aBuilder.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
+            });
+        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
+        {
+            new ElementParticle(OfficeOpenXml.Office2021.Excel.NamedSheetViews.NsvFilter.ElementType, 0, 0, version: FileFormatVersions.Office2021),
+            new ElementParticle(OfficeOpenXml.Office2021.Excel.NamedSheetViews.ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2021)
+        };
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<NamedSheetView>(deep);
+}
+
+/// <summary>
+/// <para>Defines the ExtensionList Class.</para>
+/// <para>This class is available in Office 2021 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is xnsv:extLst.</para>
+/// </summary>
+/// <remarks>
+/// <para>The following table lists the possible child types:</para>
+/// <list type="bullet">
+///   <item><see cref="OfficeOpenXml.Spreadsheet.Extension" /> <c>&lt;x:ext></c></item>
+/// </list>
+/// </remarks>
+public partial class ExtensionList : OpenXmlCompositeElement
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2019/namedsheetviews", "extLst");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/spreadsheetml/2006/main", "CT_ExtensionList");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+
+    /// <summary>
+    /// Initializes a new instance of the ExtensionList class.
+    /// </summary>
+    public ExtensionList()
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the ExtensionList class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public ExtensionList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the ExtensionList class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public ExtensionList(params OpenXmlElement[] childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the ExtensionList class from outer XML.
+    /// </summary>
+    /// <param name="outerXml">Specifies the outer XML of the element.</param>
+    public ExtensionList(string outerXml) : base(outerXml)
+    {
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.Availability = FileFormatVersions.Office2021;
+        builder.AddChild(OfficeOpenXml.Spreadsheet.Extension.ElementType, static () => new OfficeOpenXml.Spreadsheet.Extension());
+        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
+        {
+            new CompositeParticle.Builder(ParticleType.Group, 0, 1)
+            {
+                new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
                 {
-                    new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-                    {
-                        new ElementParticle(OfficeOpenXml.Spreadsheet.Extension.ElementType, 0, 0)
-                    }
+                    new ElementParticle(OfficeOpenXml.Spreadsheet.Extension.ElementType, 0, 0)
                 }
-            };
-        }
+            }
+        };
+    }
 
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<ExtensionList>(deep);
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<ExtensionList>(deep);
+}
+
+/// <summary>
+/// <para>Defines the NsvFilter Class.</para>
+/// <para>This class is available in Office 2021 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is xnsv:nsvFilter.</para>
+/// </summary>
+/// <remarks>
+/// <para>The following table lists the possible child types:</para>
+/// <list type="bullet">
+///   <item><see cref="OfficeOpenXml.Office2021.Excel.NamedSheetViews.ExtensionList" /> <c>&lt;xnsv:extLst></c></item>
+///   <item><see cref="OfficeOpenXml.Office2021.Excel.NamedSheetViews.ColumnFilter" /> <c>&lt;xnsv:columnFilter></c></item>
+///   <item><see cref="OfficeOpenXml.Office2021.Excel.NamedSheetViews.SortRules" /> <c>&lt;xnsv:sortRules></c></item>
+/// </list>
+/// </remarks>
+public partial class NsvFilter : OpenXmlCompositeElement
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2019/namedsheetviews", "nsvFilter");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2019/namedsheetviews", "CT_NsvFilter");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+
+    /// <summary>
+    /// Initializes a new instance of the NsvFilter class.
+    /// </summary>
+    public NsvFilter()
+    {
     }
 
     /// <summary>
-    /// <para>Defines the NsvFilter Class.</para>
-    /// <para>This class is available in Office 2021 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is xnsv:nsvFilter.</para>
+    /// Initializes a new instance of the NsvFilter class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public NsvFilter(IEnumerable<OpenXmlElement> childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the NsvFilter class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public NsvFilter(params OpenXmlElement[] childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the NsvFilter class from outer XML.
+    /// </summary>
+    /// <param name="outerXml">Specifies the outer XML of the element.</param>
+    public NsvFilter(string outerXml) : base(outerXml)
+    {
+    }
+
+    /// <summary>
+    /// <para>filterId, this property is only available in Office 2021 and later.</para>
+    /// <para>Represents the following attribute in the schema: filterId</para>
+    /// </summary>
+    public StringValue? FilterId
+    {
+        get => GetAttribute<StringValue>();
+        set => SetAttribute(value);
+    }
+
+    /// <summary>
+    /// <para>ref, this property is only available in Office 2021 and later.</para>
+    /// <para>Represents the following attribute in the schema: ref</para>
+    /// </summary>
+    public StringValue? Ref
+    {
+        get => GetAttribute<StringValue>();
+        set => SetAttribute(value);
+    }
+
+    /// <summary>
+    /// <para>tableId, this property is only available in Office 2021 and later.</para>
+    /// <para>Represents the following attribute in the schema: tableId</para>
+    /// </summary>
+    public UInt32Value? TableId
+    {
+        get => GetAttribute<UInt32Value>();
+        set => SetAttribute(value);
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.Availability = FileFormatVersions.Office2021;
+        builder.AddChild(OfficeOpenXml.Office2021.Excel.NamedSheetViews.ExtensionList.ElementType, static () => new OfficeOpenXml.Office2021.Excel.NamedSheetViews.ExtensionList());
+        builder.AddChild(OfficeOpenXml.Office2021.Excel.NamedSheetViews.ColumnFilter.ElementType, static () => new OfficeOpenXml.Office2021.Excel.NamedSheetViews.ColumnFilter());
+        builder.AddChild(OfficeOpenXml.Office2021.Excel.NamedSheetViews.SortRules.ElementType, static () => new OfficeOpenXml.Office2021.Excel.NamedSheetViews.SortRules());
+        builder.AddElement<NsvFilter>()
+            .AddAttribute("filterId", a => a.FilterId, aBuilder =>
+            {
+                aBuilder.AddValidator(RequiredValidator.Instance);
+                aBuilder.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
+            })
+            .AddAttribute("ref", a => a.Ref)
+            .AddAttribute("tableId", a => a.TableId);
+        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
+        {
+            new ElementParticle(OfficeOpenXml.Office2021.Excel.NamedSheetViews.ColumnFilter.ElementType, 0, 0, version: FileFormatVersions.Office2021),
+            new ElementParticle(OfficeOpenXml.Office2021.Excel.NamedSheetViews.SortRules.ElementType, 0, 1, version: FileFormatVersions.Office2021),
+            new ElementParticle(OfficeOpenXml.Office2021.Excel.NamedSheetViews.ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2021)
+        };
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<NsvFilter>(deep);
+}
+
+/// <summary>
+/// <para>Defines the ColumnFilter Class.</para>
+/// <para>This class is available in Office 2021 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is xnsv:columnFilter.</para>
+/// </summary>
+/// <remarks>
+/// <para>The following table lists the possible child types:</para>
+/// <list type="bullet">
+///   <item><see cref="OfficeOpenXml.Office2021.Excel.NamedSheetViews.DifferentialFormatType" /> <c>&lt;xnsv:dxf></c></item>
+///   <item><see cref="OfficeOpenXml.Office2021.Excel.NamedSheetViews.ExtensionList" /> <c>&lt;xnsv:extLst></c></item>
+///   <item><see cref="OfficeOpenXml.Office2021.Excel.NamedSheetViews.FilterColumn" /> <c>&lt;xnsv:filter></c></item>
+/// </list>
+/// </remarks>
+public partial class ColumnFilter : OpenXmlCompositeElement
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2019/namedsheetviews", "columnFilter");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2019/namedsheetviews", "CT_ColumnFilter");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+
+    /// <summary>
+    /// Initializes a new instance of the ColumnFilter class.
+    /// </summary>
+    public ColumnFilter()
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the ColumnFilter class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public ColumnFilter(IEnumerable<OpenXmlElement> childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the ColumnFilter class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public ColumnFilter(params OpenXmlElement[] childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the ColumnFilter class from outer XML.
+    /// </summary>
+    /// <param name="outerXml">Specifies the outer XML of the element.</param>
+    public ColumnFilter(string outerXml) : base(outerXml)
+    {
+    }
+
+    /// <summary>
+    /// <para>colId, this property is only available in Office 2021 and later.</para>
+    /// <para>Represents the following attribute in the schema: colId</para>
+    /// </summary>
+    public UInt32Value? ColId
+    {
+        get => GetAttribute<UInt32Value>();
+        set => SetAttribute(value);
+    }
+
+    /// <summary>
+    /// <para>id, this property is only available in Office 2021 and later.</para>
+    /// <para>Represents the following attribute in the schema: id</para>
+    /// </summary>
+    public StringValue? Id
+    {
+        get => GetAttribute<StringValue>();
+        set => SetAttribute(value);
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.Availability = FileFormatVersions.Office2021;
+        builder.AddChild(OfficeOpenXml.Office2021.Excel.NamedSheetViews.DifferentialFormatType.ElementType, static () => new OfficeOpenXml.Office2021.Excel.NamedSheetViews.DifferentialFormatType());
+        builder.AddChild(OfficeOpenXml.Office2021.Excel.NamedSheetViews.ExtensionList.ElementType, static () => new OfficeOpenXml.Office2021.Excel.NamedSheetViews.ExtensionList());
+        builder.AddChild(OfficeOpenXml.Office2021.Excel.NamedSheetViews.FilterColumn.ElementType, static () => new OfficeOpenXml.Office2021.Excel.NamedSheetViews.FilterColumn());
+        builder.AddElement<ColumnFilter>()
+            .AddAttribute("colId", a => a.ColId, aBuilder =>
+            {
+                aBuilder.AddValidator(RequiredValidator.Instance);
+            })
+            .AddAttribute("id", a => a.Id, aBuilder =>
+            {
+                aBuilder.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
+            });
+        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
+        {
+            new ElementParticle(OfficeOpenXml.Office2021.Excel.NamedSheetViews.DifferentialFormatType.ElementType, 0, 1, version: FileFormatVersions.Office2021),
+            new ElementParticle(OfficeOpenXml.Office2021.Excel.NamedSheetViews.FilterColumn.ElementType, 0, 0, version: FileFormatVersions.Office2021),
+            new ElementParticle(OfficeOpenXml.Office2021.Excel.NamedSheetViews.ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2021)
+        };
+    }
+
+    /// <summary>
+    /// <para>DifferentialFormatType.</para>
+    /// <para>Represents the following element tag in the schema: xnsv:dxf.</para>
     /// </summary>
     /// <remarks>
-    /// <para>The following table lists the possible child types:</para>
-    /// <list type="bullet">
-    ///   <item><description><see cref="OfficeOpenXml.Office2021.Excel.NamedSheetViews.ExtensionList" /> <c>&lt;xnsv:extLst></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Office2021.Excel.NamedSheetViews.ColumnFilter" /> <c>&lt;xnsv:columnFilter></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Office2021.Excel.NamedSheetViews.SortRules" /> <c>&lt;xnsv:sortRules></c></description></item>
-    /// </list>
+    /// xmlns:xnsv = http://schemas.microsoft.com/office/spreadsheetml/2019/namedsheetviews
     /// </remarks>
-    public partial class NsvFilter : OpenXmlCompositeElement
+    public OfficeOpenXml.Office2021.Excel.NamedSheetViews.DifferentialFormatType? DifferentialFormatType
     {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2019/namedsheetviews", "nsvFilter");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2019/namedsheetviews", "CT_NsvFilter");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+        get => GetElement(OfficeOpenXml.Office2021.Excel.NamedSheetViews.DifferentialFormatType.ElementType) as OfficeOpenXml.Office2021.Excel.NamedSheetViews.DifferentialFormatType;
+        set => SetElement(value, OfficeOpenXml.Office2021.Excel.NamedSheetViews.DifferentialFormatType.ElementType);
+    }
 
-        /// <summary>
-        /// Initializes a new instance of the NsvFilter class.
-        /// </summary>
-        public NsvFilter()
-        {
-        }
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<ColumnFilter>(deep);
+}
 
-        /// <summary>
-        /// Initializes a new instance of the NsvFilter class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public NsvFilter(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-        {
-        }
+/// <summary>
+/// <para>Defines the SortRules Class.</para>
+/// <para>This class is available in Office 2021 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is xnsv:sortRules.</para>
+/// </summary>
+/// <remarks>
+/// <para>The following table lists the possible child types:</para>
+/// <list type="bullet">
+///   <item><see cref="OfficeOpenXml.Office2021.Excel.NamedSheetViews.ExtensionList" /> <c>&lt;xnsv:extLst></c></item>
+///   <item><see cref="OfficeOpenXml.Office2021.Excel.NamedSheetViews.SortRule" /> <c>&lt;xnsv:sortRule></c></item>
+/// </list>
+/// </remarks>
+public partial class SortRules : OpenXmlCompositeElement
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2019/namedsheetviews", "sortRules");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2019/namedsheetviews", "CT_SortRules");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
 
-        /// <summary>
-        /// Initializes a new instance of the NsvFilter class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public NsvFilter(params OpenXmlElement[] childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the NsvFilter class from outer XML.
-        /// </summary>
-        /// <param name="outerXml">Specifies the outer XML of the element.</param>
-        public NsvFilter(string outerXml) : base(outerXml)
-        {
-        }
-
-        /// <summary>
-        /// <para>filterId, this property is only available in Office 2021 and later.</para>
-        /// <para>Represents the following attribute in the schema: filterId</para>
-        /// </summary>
-        public StringValue? FilterId
-        {
-            get => GetAttribute<StringValue>();
-            set => SetAttribute(value);
-        }
-
-        /// <summary>
-        /// <para>ref, this property is only available in Office 2021 and later.</para>
-        /// <para>Represents the following attribute in the schema: ref</para>
-        /// </summary>
-        public StringValue? Ref
-        {
-            get => GetAttribute<StringValue>();
-            set => SetAttribute(value);
-        }
-
-        /// <summary>
-        /// <para>tableId, this property is only available in Office 2021 and later.</para>
-        /// <para>Represents the following attribute in the schema: tableId</para>
-        /// </summary>
-        public UInt32Value? TableId
-        {
-            get => GetAttribute<UInt32Value>();
-            set => SetAttribute(value);
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-            builder.Availability = FileFormatVersions.Office2021;
-            builder.AddChild(OfficeOpenXml.Office2021.Excel.NamedSheetViews.ExtensionList.ElementType, static () => new OfficeOpenXml.Office2021.Excel.NamedSheetViews.ExtensionList());
-            builder.AddChild(OfficeOpenXml.Office2021.Excel.NamedSheetViews.ColumnFilter.ElementType, static () => new OfficeOpenXml.Office2021.Excel.NamedSheetViews.ColumnFilter());
-            builder.AddChild(OfficeOpenXml.Office2021.Excel.NamedSheetViews.SortRules.ElementType, static () => new OfficeOpenXml.Office2021.Excel.NamedSheetViews.SortRules());
-            builder.AddElement<NsvFilter>()
-                .AddAttribute("filterId", a => a.FilterId, aBuilder =>
-                {
-                    aBuilder.AddValidator(RequiredValidator.Instance);
-                    aBuilder.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
-                })
-                .AddAttribute("ref", a => a.Ref)
-                .AddAttribute("tableId", a => a.TableId);
-            builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-            {
-                new ElementParticle(OfficeOpenXml.Office2021.Excel.NamedSheetViews.ColumnFilter.ElementType, 0, 0, version: FileFormatVersions.Office2021),
-                new ElementParticle(OfficeOpenXml.Office2021.Excel.NamedSheetViews.SortRules.ElementType, 0, 1, version: FileFormatVersions.Office2021),
-                new ElementParticle(OfficeOpenXml.Office2021.Excel.NamedSheetViews.ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2021)
-            };
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<NsvFilter>(deep);
+    /// <summary>
+    /// Initializes a new instance of the SortRules class.
+    /// </summary>
+    public SortRules()
+    {
     }
 
     /// <summary>
-    /// <para>Defines the ColumnFilter Class.</para>
-    /// <para>This class is available in Office 2021 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is xnsv:columnFilter.</para>
+    /// Initializes a new instance of the SortRules class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public SortRules(IEnumerable<OpenXmlElement> childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the SortRules class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public SortRules(params OpenXmlElement[] childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the SortRules class from outer XML.
+    /// </summary>
+    /// <param name="outerXml">Specifies the outer XML of the element.</param>
+    public SortRules(string outerXml) : base(outerXml)
+    {
+    }
+
+    /// <summary>
+    /// <para>sortMethod, this property is only available in Office 2021 and later.</para>
+    /// <para>Represents the following attribute in the schema: sortMethod</para>
+    /// </summary>
+    public EnumValue<OfficeOpenXml.Spreadsheet.SortMethodValues>? SortMethod
+    {
+        get => GetAttribute<EnumValue<OfficeOpenXml.Spreadsheet.SortMethodValues>>();
+        set => SetAttribute(value);
+    }
+
+    /// <summary>
+    /// <para>caseSensitive, this property is only available in Office 2021 and later.</para>
+    /// <para>Represents the following attribute in the schema: caseSensitive</para>
+    /// </summary>
+    public BooleanValue? CaseSensitive
+    {
+        get => GetAttribute<BooleanValue>();
+        set => SetAttribute(value);
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.Availability = FileFormatVersions.Office2021;
+        builder.AddChild(OfficeOpenXml.Office2021.Excel.NamedSheetViews.ExtensionList.ElementType, static () => new OfficeOpenXml.Office2021.Excel.NamedSheetViews.ExtensionList());
+        builder.AddChild(OfficeOpenXml.Office2021.Excel.NamedSheetViews.SortRule.ElementType, static () => new OfficeOpenXml.Office2021.Excel.NamedSheetViews.SortRule());
+        builder.AddElement<SortRules>()
+            .AddAttribute("sortMethod", a => a.SortMethod)
+            .AddAttribute("caseSensitive", a => a.CaseSensitive);
+        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
+        {
+            new ElementParticle(OfficeOpenXml.Office2021.Excel.NamedSheetViews.SortRule.ElementType, 0, 64, version: FileFormatVersions.Office2021),
+            new ElementParticle(OfficeOpenXml.Office2021.Excel.NamedSheetViews.ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2021)
+        };
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<SortRules>(deep);
+}
+
+/// <summary>
+/// <para>Defines the DifferentialFormatType Class.</para>
+/// <para>This class is available in Office 2021 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is xnsv:dxf.</para>
+/// </summary>
+/// <remarks>
+/// <para>The following table lists the possible child types:</para>
+/// <list type="bullet">
+///   <item><see cref="OfficeOpenXml.Spreadsheet.Border" /> <c>&lt;x:border></c></item>
+///   <item><see cref="OfficeOpenXml.Spreadsheet.Alignment" /> <c>&lt;x:alignment></c></item>
+///   <item><see cref="OfficeOpenXml.Spreadsheet.Protection" /> <c>&lt;x:protection></c></item>
+///   <item><see cref="OfficeOpenXml.Spreadsheet.ExtensionList" /> <c>&lt;x:extLst></c></item>
+///   <item><see cref="OfficeOpenXml.Spreadsheet.Fill" /> <c>&lt;x:fill></c></item>
+///   <item><see cref="OfficeOpenXml.Spreadsheet.Font" /> <c>&lt;x:font></c></item>
+///   <item><see cref="OfficeOpenXml.Spreadsheet.NumberingFormat" /> <c>&lt;x:numFmt></c></item>
+/// </list>
+/// </remarks>
+public partial class DifferentialFormatType : OpenXmlCompositeElement
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2019/namedsheetviews", "dxf");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/spreadsheetml/2006/main", "CT_Dxf");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+
+    /// <summary>
+    /// Initializes a new instance of the DifferentialFormatType class.
+    /// </summary>
+    public DifferentialFormatType()
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the DifferentialFormatType class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public DifferentialFormatType(IEnumerable<OpenXmlElement> childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the DifferentialFormatType class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public DifferentialFormatType(params OpenXmlElement[] childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the DifferentialFormatType class from outer XML.
+    /// </summary>
+    /// <param name="outerXml">Specifies the outer XML of the element.</param>
+    public DifferentialFormatType(string outerXml) : base(outerXml)
+    {
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.Availability = FileFormatVersions.Office2021;
+        builder.AddChild(OfficeOpenXml.Spreadsheet.Border.ElementType, static () => new OfficeOpenXml.Spreadsheet.Border());
+        builder.AddChild(OfficeOpenXml.Spreadsheet.Alignment.ElementType, static () => new OfficeOpenXml.Spreadsheet.Alignment());
+        builder.AddChild(OfficeOpenXml.Spreadsheet.Protection.ElementType, static () => new OfficeOpenXml.Spreadsheet.Protection());
+        builder.AddChild(OfficeOpenXml.Spreadsheet.ExtensionList.ElementType, static () => new OfficeOpenXml.Spreadsheet.ExtensionList());
+        builder.AddChild(OfficeOpenXml.Spreadsheet.Fill.ElementType, static () => new OfficeOpenXml.Spreadsheet.Fill());
+        builder.AddChild(OfficeOpenXml.Spreadsheet.Font.ElementType, static () => new OfficeOpenXml.Spreadsheet.Font());
+        builder.AddChild(OfficeOpenXml.Spreadsheet.NumberingFormat.ElementType, static () => new OfficeOpenXml.Spreadsheet.NumberingFormat());
+        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
+        {
+            new ElementParticle(OfficeOpenXml.Spreadsheet.Font.ElementType, 0, 1),
+            new ElementParticle(OfficeOpenXml.Spreadsheet.NumberingFormat.ElementType, 0, 1),
+            new ElementParticle(OfficeOpenXml.Spreadsheet.Fill.ElementType, 0, 1),
+            new ElementParticle(OfficeOpenXml.Spreadsheet.Alignment.ElementType, 0, 1),
+            new ElementParticle(OfficeOpenXml.Spreadsheet.Border.ElementType, 0, 1),
+            new ElementParticle(OfficeOpenXml.Spreadsheet.Protection.ElementType, 0, 1),
+            new ElementParticle(OfficeOpenXml.Spreadsheet.ExtensionList.ElementType, 0, 1)
+        };
+    }
+
+    /// <summary>
+    /// <para>Font Properties.</para>
+    /// <para>Represents the following element tag in the schema: x:font.</para>
     /// </summary>
     /// <remarks>
-    /// <para>The following table lists the possible child types:</para>
-    /// <list type="bullet">
-    ///   <item><description><see cref="OfficeOpenXml.Office2021.Excel.NamedSheetViews.DifferentialFormatType" /> <c>&lt;xnsv:dxf></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Office2021.Excel.NamedSheetViews.ExtensionList" /> <c>&lt;xnsv:extLst></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Office2021.Excel.NamedSheetViews.FilterColumn" /> <c>&lt;xnsv:filter></c></description></item>
-    /// </list>
+    /// xmlns:x = http://schemas.openxmlformats.org/spreadsheetml/2006/main
     /// </remarks>
-    public partial class ColumnFilter : OpenXmlCompositeElement
+    public OfficeOpenXml.Spreadsheet.Font? Font
     {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2019/namedsheetviews", "columnFilter");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2019/namedsheetviews", "CT_ColumnFilter");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the ColumnFilter class.
-        /// </summary>
-        public ColumnFilter()
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the ColumnFilter class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public ColumnFilter(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the ColumnFilter class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public ColumnFilter(params OpenXmlElement[] childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the ColumnFilter class from outer XML.
-        /// </summary>
-        /// <param name="outerXml">Specifies the outer XML of the element.</param>
-        public ColumnFilter(string outerXml) : base(outerXml)
-        {
-        }
-
-        /// <summary>
-        /// <para>colId, this property is only available in Office 2021 and later.</para>
-        /// <para>Represents the following attribute in the schema: colId</para>
-        /// </summary>
-        public UInt32Value? ColId
-        {
-            get => GetAttribute<UInt32Value>();
-            set => SetAttribute(value);
-        }
-
-        /// <summary>
-        /// <para>id, this property is only available in Office 2021 and later.</para>
-        /// <para>Represents the following attribute in the schema: id</para>
-        /// </summary>
-        public StringValue? Id
-        {
-            get => GetAttribute<StringValue>();
-            set => SetAttribute(value);
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-            builder.Availability = FileFormatVersions.Office2021;
-            builder.AddChild(OfficeOpenXml.Office2021.Excel.NamedSheetViews.DifferentialFormatType.ElementType, static () => new OfficeOpenXml.Office2021.Excel.NamedSheetViews.DifferentialFormatType());
-            builder.AddChild(OfficeOpenXml.Office2021.Excel.NamedSheetViews.ExtensionList.ElementType, static () => new OfficeOpenXml.Office2021.Excel.NamedSheetViews.ExtensionList());
-            builder.AddChild(OfficeOpenXml.Office2021.Excel.NamedSheetViews.FilterColumn.ElementType, static () => new OfficeOpenXml.Office2021.Excel.NamedSheetViews.FilterColumn());
-            builder.AddElement<ColumnFilter>()
-                .AddAttribute("colId", a => a.ColId, aBuilder =>
-                {
-                    aBuilder.AddValidator(RequiredValidator.Instance);
-                })
-                .AddAttribute("id", a => a.Id, aBuilder =>
-                {
-                    aBuilder.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
-                });
-            builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-            {
-                new ElementParticle(OfficeOpenXml.Office2021.Excel.NamedSheetViews.DifferentialFormatType.ElementType, 0, 1, version: FileFormatVersions.Office2021),
-                new ElementParticle(OfficeOpenXml.Office2021.Excel.NamedSheetViews.FilterColumn.ElementType, 0, 0, version: FileFormatVersions.Office2021),
-                new ElementParticle(OfficeOpenXml.Office2021.Excel.NamedSheetViews.ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2021)
-            };
-        }
-
-        /// <summary>
-        /// <para>DifferentialFormatType.</para>
-        /// <para>Represents the following element tag in the schema: xnsv:dxf.</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:xnsv = http://schemas.microsoft.com/office/spreadsheetml/2019/namedsheetviews
-        /// </remarks>
-        public OfficeOpenXml.Office2021.Excel.NamedSheetViews.DifferentialFormatType? DifferentialFormatType
-        {
-            get => GetElement(OfficeOpenXml.Office2021.Excel.NamedSheetViews.DifferentialFormatType.ElementType) as OfficeOpenXml.Office2021.Excel.NamedSheetViews.DifferentialFormatType;
-            set => SetElement(value, OfficeOpenXml.Office2021.Excel.NamedSheetViews.DifferentialFormatType.ElementType);
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<ColumnFilter>(deep);
+        get => GetElement(OfficeOpenXml.Spreadsheet.Font.ElementType) as OfficeOpenXml.Spreadsheet.Font;
+        set => SetElement(value, OfficeOpenXml.Spreadsheet.Font.ElementType);
     }
 
     /// <summary>
-    /// <para>Defines the SortRules Class.</para>
-    /// <para>This class is available in Office 2021 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is xnsv:sortRules.</para>
+    /// <para>Number Format.</para>
+    /// <para>Represents the following element tag in the schema: x:numFmt.</para>
     /// </summary>
     /// <remarks>
-    /// <para>The following table lists the possible child types:</para>
-    /// <list type="bullet">
-    ///   <item><description><see cref="OfficeOpenXml.Office2021.Excel.NamedSheetViews.ExtensionList" /> <c>&lt;xnsv:extLst></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Office2021.Excel.NamedSheetViews.SortRule" /> <c>&lt;xnsv:sortRule></c></description></item>
-    /// </list>
+    /// xmlns:x = http://schemas.openxmlformats.org/spreadsheetml/2006/main
     /// </remarks>
-    public partial class SortRules : OpenXmlCompositeElement
+    public OfficeOpenXml.Spreadsheet.NumberingFormat? NumberingFormat
     {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2019/namedsheetviews", "sortRules");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2019/namedsheetviews", "CT_SortRules");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the SortRules class.
-        /// </summary>
-        public SortRules()
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the SortRules class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public SortRules(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the SortRules class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public SortRules(params OpenXmlElement[] childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the SortRules class from outer XML.
-        /// </summary>
-        /// <param name="outerXml">Specifies the outer XML of the element.</param>
-        public SortRules(string outerXml) : base(outerXml)
-        {
-        }
-
-        /// <summary>
-        /// <para>sortMethod, this property is only available in Office 2021 and later.</para>
-        /// <para>Represents the following attribute in the schema: sortMethod</para>
-        /// </summary>
-        public EnumValue<OfficeOpenXml.Spreadsheet.SortMethodValues>? SortMethod
-        {
-            get => GetAttribute<EnumValue<OfficeOpenXml.Spreadsheet.SortMethodValues>>();
-            set => SetAttribute(value);
-        }
-
-        /// <summary>
-        /// <para>caseSensitive, this property is only available in Office 2021 and later.</para>
-        /// <para>Represents the following attribute in the schema: caseSensitive</para>
-        /// </summary>
-        public BooleanValue? CaseSensitive
-        {
-            get => GetAttribute<BooleanValue>();
-            set => SetAttribute(value);
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-            builder.Availability = FileFormatVersions.Office2021;
-            builder.AddChild(OfficeOpenXml.Office2021.Excel.NamedSheetViews.ExtensionList.ElementType, static () => new OfficeOpenXml.Office2021.Excel.NamedSheetViews.ExtensionList());
-            builder.AddChild(OfficeOpenXml.Office2021.Excel.NamedSheetViews.SortRule.ElementType, static () => new OfficeOpenXml.Office2021.Excel.NamedSheetViews.SortRule());
-            builder.AddElement<SortRules>()
-                .AddAttribute("sortMethod", a => a.SortMethod)
-                .AddAttribute("caseSensitive", a => a.CaseSensitive);
-            builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-            {
-                new ElementParticle(OfficeOpenXml.Office2021.Excel.NamedSheetViews.SortRule.ElementType, 0, 64, version: FileFormatVersions.Office2021),
-                new ElementParticle(OfficeOpenXml.Office2021.Excel.NamedSheetViews.ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2021)
-            };
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<SortRules>(deep);
+        get => GetElement(OfficeOpenXml.Spreadsheet.NumberingFormat.ElementType) as OfficeOpenXml.Spreadsheet.NumberingFormat;
+        set => SetElement(value, OfficeOpenXml.Spreadsheet.NumberingFormat.ElementType);
     }
 
     /// <summary>
-    /// <para>Defines the DifferentialFormatType Class.</para>
-    /// <para>This class is available in Office 2021 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is xnsv:dxf.</para>
+    /// <para>Fill.</para>
+    /// <para>Represents the following element tag in the schema: x:fill.</para>
     /// </summary>
     /// <remarks>
-    /// <para>The following table lists the possible child types:</para>
-    /// <list type="bullet">
-    ///   <item><description><see cref="OfficeOpenXml.Spreadsheet.Border" /> <c>&lt;x:border></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Spreadsheet.Alignment" /> <c>&lt;x:alignment></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Spreadsheet.Protection" /> <c>&lt;x:protection></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Spreadsheet.ExtensionList" /> <c>&lt;x:extLst></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Spreadsheet.Fill" /> <c>&lt;x:fill></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Spreadsheet.Font" /> <c>&lt;x:font></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Spreadsheet.NumberingFormat" /> <c>&lt;x:numFmt></c></description></item>
-    /// </list>
+    /// xmlns:x = http://schemas.openxmlformats.org/spreadsheetml/2006/main
     /// </remarks>
-    public partial class DifferentialFormatType : OpenXmlCompositeElement
+    public OfficeOpenXml.Spreadsheet.Fill? Fill
     {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2019/namedsheetviews", "dxf");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/spreadsheetml/2006/main", "CT_Dxf");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the DifferentialFormatType class.
-        /// </summary>
-        public DifferentialFormatType()
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the DifferentialFormatType class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public DifferentialFormatType(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the DifferentialFormatType class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public DifferentialFormatType(params OpenXmlElement[] childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the DifferentialFormatType class from outer XML.
-        /// </summary>
-        /// <param name="outerXml">Specifies the outer XML of the element.</param>
-        public DifferentialFormatType(string outerXml) : base(outerXml)
-        {
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-            builder.Availability = FileFormatVersions.Office2021;
-            builder.AddChild(OfficeOpenXml.Spreadsheet.Border.ElementType, static () => new OfficeOpenXml.Spreadsheet.Border());
-            builder.AddChild(OfficeOpenXml.Spreadsheet.Alignment.ElementType, static () => new OfficeOpenXml.Spreadsheet.Alignment());
-            builder.AddChild(OfficeOpenXml.Spreadsheet.Protection.ElementType, static () => new OfficeOpenXml.Spreadsheet.Protection());
-            builder.AddChild(OfficeOpenXml.Spreadsheet.ExtensionList.ElementType, static () => new OfficeOpenXml.Spreadsheet.ExtensionList());
-            builder.AddChild(OfficeOpenXml.Spreadsheet.Fill.ElementType, static () => new OfficeOpenXml.Spreadsheet.Fill());
-            builder.AddChild(OfficeOpenXml.Spreadsheet.Font.ElementType, static () => new OfficeOpenXml.Spreadsheet.Font());
-            builder.AddChild(OfficeOpenXml.Spreadsheet.NumberingFormat.ElementType, static () => new OfficeOpenXml.Spreadsheet.NumberingFormat());
-            builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-            {
-                new ElementParticle(OfficeOpenXml.Spreadsheet.Font.ElementType, 0, 1),
-                new ElementParticle(OfficeOpenXml.Spreadsheet.NumberingFormat.ElementType, 0, 1),
-                new ElementParticle(OfficeOpenXml.Spreadsheet.Fill.ElementType, 0, 1),
-                new ElementParticle(OfficeOpenXml.Spreadsheet.Alignment.ElementType, 0, 1),
-                new ElementParticle(OfficeOpenXml.Spreadsheet.Border.ElementType, 0, 1),
-                new ElementParticle(OfficeOpenXml.Spreadsheet.Protection.ElementType, 0, 1),
-                new ElementParticle(OfficeOpenXml.Spreadsheet.ExtensionList.ElementType, 0, 1)
-            };
-        }
-
-        /// <summary>
-        /// <para>Font Properties.</para>
-        /// <para>Represents the following element tag in the schema: x:font.</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:x = http://schemas.openxmlformats.org/spreadsheetml/2006/main
-        /// </remarks>
-        public OfficeOpenXml.Spreadsheet.Font? Font
-        {
-            get => GetElement(OfficeOpenXml.Spreadsheet.Font.ElementType) as OfficeOpenXml.Spreadsheet.Font;
-            set => SetElement(value, OfficeOpenXml.Spreadsheet.Font.ElementType);
-        }
-
-        /// <summary>
-        /// <para>Number Format.</para>
-        /// <para>Represents the following element tag in the schema: x:numFmt.</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:x = http://schemas.openxmlformats.org/spreadsheetml/2006/main
-        /// </remarks>
-        public OfficeOpenXml.Spreadsheet.NumberingFormat? NumberingFormat
-        {
-            get => GetElement(OfficeOpenXml.Spreadsheet.NumberingFormat.ElementType) as OfficeOpenXml.Spreadsheet.NumberingFormat;
-            set => SetElement(value, OfficeOpenXml.Spreadsheet.NumberingFormat.ElementType);
-        }
-
-        /// <summary>
-        /// <para>Fill.</para>
-        /// <para>Represents the following element tag in the schema: x:fill.</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:x = http://schemas.openxmlformats.org/spreadsheetml/2006/main
-        /// </remarks>
-        public OfficeOpenXml.Spreadsheet.Fill? Fill
-        {
-            get => GetElement(OfficeOpenXml.Spreadsheet.Fill.ElementType) as OfficeOpenXml.Spreadsheet.Fill;
-            set => SetElement(value, OfficeOpenXml.Spreadsheet.Fill.ElementType);
-        }
-
-        /// <summary>
-        /// <para>Alignment.</para>
-        /// <para>Represents the following element tag in the schema: x:alignment.</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:x = http://schemas.openxmlformats.org/spreadsheetml/2006/main
-        /// </remarks>
-        public OfficeOpenXml.Spreadsheet.Alignment? Alignment
-        {
-            get => GetElement(OfficeOpenXml.Spreadsheet.Alignment.ElementType) as OfficeOpenXml.Spreadsheet.Alignment;
-            set => SetElement(value, OfficeOpenXml.Spreadsheet.Alignment.ElementType);
-        }
-
-        /// <summary>
-        /// <para>Border Properties.</para>
-        /// <para>Represents the following element tag in the schema: x:border.</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:x = http://schemas.openxmlformats.org/spreadsheetml/2006/main
-        /// </remarks>
-        public OfficeOpenXml.Spreadsheet.Border? Border
-        {
-            get => GetElement(OfficeOpenXml.Spreadsheet.Border.ElementType) as OfficeOpenXml.Spreadsheet.Border;
-            set => SetElement(value, OfficeOpenXml.Spreadsheet.Border.ElementType);
-        }
-
-        /// <summary>
-        /// <para>Protection Properties.</para>
-        /// <para>Represents the following element tag in the schema: x:protection.</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:x = http://schemas.openxmlformats.org/spreadsheetml/2006/main
-        /// </remarks>
-        public OfficeOpenXml.Spreadsheet.Protection? Protection
-        {
-            get => GetElement(OfficeOpenXml.Spreadsheet.Protection.ElementType) as OfficeOpenXml.Spreadsheet.Protection;
-            set => SetElement(value, OfficeOpenXml.Spreadsheet.Protection.ElementType);
-        }
-
-        /// <summary>
-        /// <para>Future Feature Data Storage Area.</para>
-        /// <para>Represents the following element tag in the schema: x:extLst.</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:x = http://schemas.openxmlformats.org/spreadsheetml/2006/main
-        /// </remarks>
-        public OfficeOpenXml.Spreadsheet.ExtensionList? ExtensionList
-        {
-            get => GetElement(OfficeOpenXml.Spreadsheet.ExtensionList.ElementType) as OfficeOpenXml.Spreadsheet.ExtensionList;
-            set => SetElement(value, OfficeOpenXml.Spreadsheet.ExtensionList.ElementType);
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<DifferentialFormatType>(deep);
+        get => GetElement(OfficeOpenXml.Spreadsheet.Fill.ElementType) as OfficeOpenXml.Spreadsheet.Fill;
+        set => SetElement(value, OfficeOpenXml.Spreadsheet.Fill.ElementType);
     }
 
     /// <summary>
-    /// <para>Defines the FilterColumn Class.</para>
-    /// <para>This class is available in Office 2021 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is xnsv:filter.</para>
+    /// <para>Alignment.</para>
+    /// <para>Represents the following element tag in the schema: x:alignment.</para>
     /// </summary>
     /// <remarks>
-    /// <para>The following table lists the possible child types:</para>
-    /// <list type="bullet">
-    ///   <item><description><see cref="OfficeOpenXml.Spreadsheet.ColorFilter" /> <c>&lt;x:colorFilter></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Spreadsheet.CustomFilters" /> <c>&lt;x:customFilters></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Spreadsheet.DynamicFilter" /> <c>&lt;x:dynamicFilter></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Spreadsheet.ExtensionList" /> <c>&lt;x:extLst></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Spreadsheet.Filters" /> <c>&lt;x:filters></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Spreadsheet.IconFilter" /> <c>&lt;x:iconFilter></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Spreadsheet.Top10" /> <c>&lt;x:top10></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Office2010.Excel.CustomFilters" /> <c>&lt;x14:customFilters></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Office2010.Excel.IconFilter" /> <c>&lt;x14:iconFilter></c></description></item>
-    /// </list>
+    /// xmlns:x = http://schemas.openxmlformats.org/spreadsheetml/2006/main
     /// </remarks>
-    public partial class FilterColumn : OpenXmlCompositeElement
+    public OfficeOpenXml.Spreadsheet.Alignment? Alignment
     {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2019/namedsheetviews", "filter");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/spreadsheetml/2006/main", "CT_FilterColumn");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the FilterColumn class.
-        /// </summary>
-        public FilterColumn()
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the FilterColumn class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public FilterColumn(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the FilterColumn class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public FilterColumn(params OpenXmlElement[] childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the FilterColumn class from outer XML.
-        /// </summary>
-        /// <param name="outerXml">Specifies the outer XML of the element.</param>
-        public FilterColumn(string outerXml) : base(outerXml)
-        {
-        }
-
-        /// <summary>
-        /// <para>Filter Column Data</para>
-        /// <para>Represents the following attribute in the schema: colId</para>
-        /// </summary>
-        public UInt32Value? ColumnId
-        {
-            get => GetAttribute<UInt32Value>();
-            set => SetAttribute(value);
-        }
-
-        /// <summary>
-        /// <para>Hidden AutoFilter Button</para>
-        /// <para>Represents the following attribute in the schema: hiddenButton</para>
-        /// </summary>
-        public BooleanValue? HiddenButton
-        {
-            get => GetAttribute<BooleanValue>();
-            set => SetAttribute(value);
-        }
-
-        /// <summary>
-        /// <para>Show Filter Button</para>
-        /// <para>Represents the following attribute in the schema: showButton</para>
-        /// </summary>
-        public BooleanValue? ShowButton
-        {
-            get => GetAttribute<BooleanValue>();
-            set => SetAttribute(value);
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-            builder.Availability = FileFormatVersions.Office2021;
-            builder.AddChild(OfficeOpenXml.Spreadsheet.ColorFilter.ElementType, static () => new OfficeOpenXml.Spreadsheet.ColorFilter());
-            builder.AddChild(OfficeOpenXml.Spreadsheet.CustomFilters.ElementType, static () => new OfficeOpenXml.Spreadsheet.CustomFilters());
-            builder.AddChild(OfficeOpenXml.Spreadsheet.DynamicFilter.ElementType, static () => new OfficeOpenXml.Spreadsheet.DynamicFilter());
-            builder.AddChild(OfficeOpenXml.Spreadsheet.ExtensionList.ElementType, static () => new OfficeOpenXml.Spreadsheet.ExtensionList());
-            builder.AddChild(OfficeOpenXml.Spreadsheet.Filters.ElementType, static () => new OfficeOpenXml.Spreadsheet.Filters());
-            builder.AddChild(OfficeOpenXml.Spreadsheet.IconFilter.ElementType, static () => new OfficeOpenXml.Spreadsheet.IconFilter());
-            builder.AddChild(OfficeOpenXml.Spreadsheet.Top10.ElementType, static () => new OfficeOpenXml.Spreadsheet.Top10());
-            builder.AddChild(OfficeOpenXml.Office2010.Excel.CustomFilters.ElementType, static () => new OfficeOpenXml.Office2010.Excel.CustomFilters());
-            builder.AddChild(OfficeOpenXml.Office2010.Excel.IconFilter.ElementType, static () => new OfficeOpenXml.Office2010.Excel.IconFilter());
-            builder.AddElement<FilterColumn>()
-                .AddAttribute("colId", a => a.ColumnId, aBuilder =>
-                {
-                    aBuilder.AddValidator(RequiredValidator.Instance);
-                })
-                .AddAttribute("hiddenButton", a => a.HiddenButton)
-                .AddAttribute("showButton", a => a.ShowButton);
-            builder.Particle = new CompositeParticle.Builder(ParticleType.Choice, 0, 1)
-            {
-                new ElementParticle(OfficeOpenXml.Spreadsheet.Filters.ElementType, 0, 1),
-                new ElementParticle(OfficeOpenXml.Spreadsheet.Top10.ElementType, 0, 1),
-                new ElementParticle(OfficeOpenXml.Office2010.Excel.CustomFilters.ElementType, 0, 1, version: FileFormatVersions.Office2010),
-                new ElementParticle(OfficeOpenXml.Spreadsheet.CustomFilters.ElementType, 0, 1),
-                new ElementParticle(OfficeOpenXml.Spreadsheet.DynamicFilter.ElementType, 0, 1),
-                new ElementParticle(OfficeOpenXml.Spreadsheet.ColorFilter.ElementType, 0, 1),
-                new ElementParticle(OfficeOpenXml.Office2010.Excel.IconFilter.ElementType, 0, 1, version: FileFormatVersions.Office2010),
-                new ElementParticle(OfficeOpenXml.Spreadsheet.IconFilter.ElementType, 0, 1),
-                new ElementParticle(OfficeOpenXml.Spreadsheet.ExtensionList.ElementType, 0, 1)
-            };
-        }
-
-        /// <summary>
-        /// <para>Filter Criteria.</para>
-        /// <para>Represents the following element tag in the schema: x:filters.</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:x = http://schemas.openxmlformats.org/spreadsheetml/2006/main
-        /// </remarks>
-        public OfficeOpenXml.Spreadsheet.Filters? Filters
-        {
-            get => GetElement(OfficeOpenXml.Spreadsheet.Filters.ElementType) as OfficeOpenXml.Spreadsheet.Filters;
-            set => SetElement(value, OfficeOpenXml.Spreadsheet.Filters.ElementType);
-        }
-
-        /// <summary>
-        /// <para>Top 10.</para>
-        /// <para>Represents the following element tag in the schema: x:top10.</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:x = http://schemas.openxmlformats.org/spreadsheetml/2006/main
-        /// </remarks>
-        public OfficeOpenXml.Spreadsheet.Top10? Top10
-        {
-            get => GetElement(OfficeOpenXml.Spreadsheet.Top10.ElementType) as OfficeOpenXml.Spreadsheet.Top10;
-            set => SetElement(value, OfficeOpenXml.Spreadsheet.Top10.ElementType);
-        }
-
-        /// <summary>
-        /// <para>CustomFilters14.</para>
-        /// <para>Represents the following element tag in the schema: x14:customFilters.</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:x14 = http://schemas.microsoft.com/office/spreadsheetml/2009/9/main
-        /// </remarks>
-        public OfficeOpenXml.Office2010.Excel.CustomFilters? CustomFilters14
-        {
-            get => GetElement(OfficeOpenXml.Office2010.Excel.CustomFilters.ElementType) as OfficeOpenXml.Office2010.Excel.CustomFilters;
-            set => SetElement(value, OfficeOpenXml.Office2010.Excel.CustomFilters.ElementType);
-        }
-
-        /// <summary>
-        /// <para>Custom Filters.</para>
-        /// <para>Represents the following element tag in the schema: x:customFilters.</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:x = http://schemas.openxmlformats.org/spreadsheetml/2006/main
-        /// </remarks>
-        public OfficeOpenXml.Spreadsheet.CustomFilters? CustomFilters
-        {
-            get => GetElement(OfficeOpenXml.Spreadsheet.CustomFilters.ElementType) as OfficeOpenXml.Spreadsheet.CustomFilters;
-            set => SetElement(value, OfficeOpenXml.Spreadsheet.CustomFilters.ElementType);
-        }
-
-        /// <summary>
-        /// <para>Dynamic Filter.</para>
-        /// <para>Represents the following element tag in the schema: x:dynamicFilter.</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:x = http://schemas.openxmlformats.org/spreadsheetml/2006/main
-        /// </remarks>
-        public OfficeOpenXml.Spreadsheet.DynamicFilter? DynamicFilter
-        {
-            get => GetElement(OfficeOpenXml.Spreadsheet.DynamicFilter.ElementType) as OfficeOpenXml.Spreadsheet.DynamicFilter;
-            set => SetElement(value, OfficeOpenXml.Spreadsheet.DynamicFilter.ElementType);
-        }
-
-        /// <summary>
-        /// <para>Color Filter Criteria.</para>
-        /// <para>Represents the following element tag in the schema: x:colorFilter.</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:x = http://schemas.openxmlformats.org/spreadsheetml/2006/main
-        /// </remarks>
-        public OfficeOpenXml.Spreadsheet.ColorFilter? ColorFilter
-        {
-            get => GetElement(OfficeOpenXml.Spreadsheet.ColorFilter.ElementType) as OfficeOpenXml.Spreadsheet.ColorFilter;
-            set => SetElement(value, OfficeOpenXml.Spreadsheet.ColorFilter.ElementType);
-        }
-
-        /// <summary>
-        /// <para>IconFilter14.</para>
-        /// <para>Represents the following element tag in the schema: x14:iconFilter.</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:x14 = http://schemas.microsoft.com/office/spreadsheetml/2009/9/main
-        /// </remarks>
-        public OfficeOpenXml.Office2010.Excel.IconFilter? IconFilter14
-        {
-            get => GetElement(OfficeOpenXml.Office2010.Excel.IconFilter.ElementType) as OfficeOpenXml.Office2010.Excel.IconFilter;
-            set => SetElement(value, OfficeOpenXml.Office2010.Excel.IconFilter.ElementType);
-        }
-
-        /// <summary>
-        /// <para>Icon Filter.</para>
-        /// <para>Represents the following element tag in the schema: x:iconFilter.</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:x = http://schemas.openxmlformats.org/spreadsheetml/2006/main
-        /// </remarks>
-        public OfficeOpenXml.Spreadsheet.IconFilter? IconFilter
-        {
-            get => GetElement(OfficeOpenXml.Spreadsheet.IconFilter.ElementType) as OfficeOpenXml.Spreadsheet.IconFilter;
-            set => SetElement(value, OfficeOpenXml.Spreadsheet.IconFilter.ElementType);
-        }
-
-        /// <summary>
-        /// <para>ExtensionList.</para>
-        /// <para>Represents the following element tag in the schema: x:extLst.</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:x = http://schemas.openxmlformats.org/spreadsheetml/2006/main
-        /// </remarks>
-        public OfficeOpenXml.Spreadsheet.ExtensionList? ExtensionList
-        {
-            get => GetElement(OfficeOpenXml.Spreadsheet.ExtensionList.ElementType) as OfficeOpenXml.Spreadsheet.ExtensionList;
-            set => SetElement(value, OfficeOpenXml.Spreadsheet.ExtensionList.ElementType);
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<FilterColumn>(deep);
+        get => GetElement(OfficeOpenXml.Spreadsheet.Alignment.ElementType) as OfficeOpenXml.Spreadsheet.Alignment;
+        set => SetElement(value, OfficeOpenXml.Spreadsheet.Alignment.ElementType);
     }
 
     /// <summary>
-    /// <para>Defines the SortRule Class.</para>
-    /// <para>This class is available in Office 2021 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is xnsv:sortRule.</para>
+    /// <para>Border Properties.</para>
+    /// <para>Represents the following element tag in the schema: x:border.</para>
     /// </summary>
     /// <remarks>
-    /// <para>The following table lists the possible child types:</para>
-    /// <list type="bullet">
-    ///   <item><description><see cref="OfficeOpenXml.Office2021.Excel.NamedSheetViews.DifferentialFormatType" /> <c>&lt;xnsv:dxf></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Office2021.Excel.NamedSheetViews.SortCondition" /> <c>&lt;xnsv:sortCondition></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Office2021.Excel.NamedSheetViews.RichSortCondition" /> <c>&lt;xnsv:richSortCondition></c></description></item>
-    /// </list>
+    /// xmlns:x = http://schemas.openxmlformats.org/spreadsheetml/2006/main
     /// </remarks>
-    public partial class SortRule : OpenXmlCompositeElement
+    public OfficeOpenXml.Spreadsheet.Border? Border
     {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2019/namedsheetviews", "sortRule");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2019/namedsheetviews", "CT_SortRule");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+        get => GetElement(OfficeOpenXml.Spreadsheet.Border.ElementType) as OfficeOpenXml.Spreadsheet.Border;
+        set => SetElement(value, OfficeOpenXml.Spreadsheet.Border.ElementType);
+    }
 
-        /// <summary>
-        /// Initializes a new instance of the SortRule class.
-        /// </summary>
-        public SortRule()
-        {
-        }
+    /// <summary>
+    /// <para>Protection Properties.</para>
+    /// <para>Represents the following element tag in the schema: x:protection.</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:x = http://schemas.openxmlformats.org/spreadsheetml/2006/main
+    /// </remarks>
+    public OfficeOpenXml.Spreadsheet.Protection? Protection
+    {
+        get => GetElement(OfficeOpenXml.Spreadsheet.Protection.ElementType) as OfficeOpenXml.Spreadsheet.Protection;
+        set => SetElement(value, OfficeOpenXml.Spreadsheet.Protection.ElementType);
+    }
 
-        /// <summary>
-        /// Initializes a new instance of the SortRule class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public SortRule(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-        {
-        }
+    /// <summary>
+    /// <para>Future Feature Data Storage Area.</para>
+    /// <para>Represents the following element tag in the schema: x:extLst.</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:x = http://schemas.openxmlformats.org/spreadsheetml/2006/main
+    /// </remarks>
+    public OfficeOpenXml.Spreadsheet.ExtensionList? ExtensionList
+    {
+        get => GetElement(OfficeOpenXml.Spreadsheet.ExtensionList.ElementType) as OfficeOpenXml.Spreadsheet.ExtensionList;
+        set => SetElement(value, OfficeOpenXml.Spreadsheet.ExtensionList.ElementType);
+    }
 
-        /// <summary>
-        /// Initializes a new instance of the SortRule class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public SortRule(params OpenXmlElement[] childElements) : base(childElements)
-        {
-        }
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<DifferentialFormatType>(deep);
+}
 
-        /// <summary>
-        /// Initializes a new instance of the SortRule class from outer XML.
-        /// </summary>
-        /// <param name="outerXml">Specifies the outer XML of the element.</param>
-        public SortRule(string outerXml) : base(outerXml)
-        {
-        }
+/// <summary>
+/// <para>Defines the FilterColumn Class.</para>
+/// <para>This class is available in Office 2021 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is xnsv:filter.</para>
+/// </summary>
+/// <remarks>
+/// <para>The following table lists the possible child types:</para>
+/// <list type="bullet">
+///   <item><see cref="OfficeOpenXml.Spreadsheet.ColorFilter" /> <c>&lt;x:colorFilter></c></item>
+///   <item><see cref="OfficeOpenXml.Spreadsheet.CustomFilters" /> <c>&lt;x:customFilters></c></item>
+///   <item><see cref="OfficeOpenXml.Spreadsheet.DynamicFilter" /> <c>&lt;x:dynamicFilter></c></item>
+///   <item><see cref="OfficeOpenXml.Spreadsheet.ExtensionList" /> <c>&lt;x:extLst></c></item>
+///   <item><see cref="OfficeOpenXml.Spreadsheet.Filters" /> <c>&lt;x:filters></c></item>
+///   <item><see cref="OfficeOpenXml.Spreadsheet.IconFilter" /> <c>&lt;x:iconFilter></c></item>
+///   <item><see cref="OfficeOpenXml.Spreadsheet.Top10" /> <c>&lt;x:top10></c></item>
+///   <item><see cref="OfficeOpenXml.Office2010.Excel.CustomFilters" /> <c>&lt;x14:customFilters></c></item>
+///   <item><see cref="OfficeOpenXml.Office2010.Excel.IconFilter" /> <c>&lt;x14:iconFilter></c></item>
+/// </list>
+/// </remarks>
+public partial class FilterColumn : OpenXmlCompositeElement
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2019/namedsheetviews", "filter");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/spreadsheetml/2006/main", "CT_FilterColumn");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
 
-        /// <summary>
-        /// <para>colId, this property is only available in Office 2021 and later.</para>
-        /// <para>Represents the following attribute in the schema: colId</para>
-        /// </summary>
-        public UInt32Value? ColId
-        {
-            get => GetAttribute<UInt32Value>();
-            set => SetAttribute(value);
-        }
+    /// <summary>
+    /// Initializes a new instance of the FilterColumn class.
+    /// </summary>
+    public FilterColumn()
+    {
+    }
 
-        /// <summary>
-        /// <para>id, this property is only available in Office 2021 and later.</para>
-        /// <para>Represents the following attribute in the schema: id</para>
-        /// </summary>
-        public StringValue? Id
-        {
-            get => GetAttribute<StringValue>();
-            set => SetAttribute(value);
-        }
+    /// <summary>
+    /// Initializes a new instance of the FilterColumn class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public FilterColumn(IEnumerable<OpenXmlElement> childElements) : base(childElements)
+    {
+    }
 
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-            builder.Availability = FileFormatVersions.Office2021;
-            builder.AddChild(OfficeOpenXml.Office2021.Excel.NamedSheetViews.DifferentialFormatType.ElementType, static () => new OfficeOpenXml.Office2021.Excel.NamedSheetViews.DifferentialFormatType());
-            builder.AddChild(OfficeOpenXml.Office2021.Excel.NamedSheetViews.SortCondition.ElementType, static () => new OfficeOpenXml.Office2021.Excel.NamedSheetViews.SortCondition());
-            builder.AddChild(OfficeOpenXml.Office2021.Excel.NamedSheetViews.RichSortCondition.ElementType, static () => new OfficeOpenXml.Office2021.Excel.NamedSheetViews.RichSortCondition());
-            builder.AddElement<SortRule>()
-                .AddAttribute("colId", a => a.ColId, aBuilder =>
-                {
-                    aBuilder.AddValidator(RequiredValidator.Instance);
-                })
-                .AddAttribute("id", a => a.Id, aBuilder =>
-                {
-                    aBuilder.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
-                });
-            builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
+    /// <summary>
+    /// Initializes a new instance of the FilterColumn class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public FilterColumn(params OpenXmlElement[] childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the FilterColumn class from outer XML.
+    /// </summary>
+    /// <param name="outerXml">Specifies the outer XML of the element.</param>
+    public FilterColumn(string outerXml) : base(outerXml)
+    {
+    }
+
+    /// <summary>
+    /// <para>Filter Column Data</para>
+    /// <para>Represents the following attribute in the schema: colId</para>
+    /// </summary>
+    public UInt32Value? ColumnId
+    {
+        get => GetAttribute<UInt32Value>();
+        set => SetAttribute(value);
+    }
+
+    /// <summary>
+    /// <para>Hidden AutoFilter Button</para>
+    /// <para>Represents the following attribute in the schema: hiddenButton</para>
+    /// </summary>
+    public BooleanValue? HiddenButton
+    {
+        get => GetAttribute<BooleanValue>();
+        set => SetAttribute(value);
+    }
+
+    /// <summary>
+    /// <para>Show Filter Button</para>
+    /// <para>Represents the following attribute in the schema: showButton</para>
+    /// </summary>
+    public BooleanValue? ShowButton
+    {
+        get => GetAttribute<BooleanValue>();
+        set => SetAttribute(value);
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.Availability = FileFormatVersions.Office2021;
+        builder.AddChild(OfficeOpenXml.Spreadsheet.ColorFilter.ElementType, static () => new OfficeOpenXml.Spreadsheet.ColorFilter());
+        builder.AddChild(OfficeOpenXml.Spreadsheet.CustomFilters.ElementType, static () => new OfficeOpenXml.Spreadsheet.CustomFilters());
+        builder.AddChild(OfficeOpenXml.Spreadsheet.DynamicFilter.ElementType, static () => new OfficeOpenXml.Spreadsheet.DynamicFilter());
+        builder.AddChild(OfficeOpenXml.Spreadsheet.ExtensionList.ElementType, static () => new OfficeOpenXml.Spreadsheet.ExtensionList());
+        builder.AddChild(OfficeOpenXml.Spreadsheet.Filters.ElementType, static () => new OfficeOpenXml.Spreadsheet.Filters());
+        builder.AddChild(OfficeOpenXml.Spreadsheet.IconFilter.ElementType, static () => new OfficeOpenXml.Spreadsheet.IconFilter());
+        builder.AddChild(OfficeOpenXml.Spreadsheet.Top10.ElementType, static () => new OfficeOpenXml.Spreadsheet.Top10());
+        builder.AddChild(OfficeOpenXml.Office2010.Excel.CustomFilters.ElementType, static () => new OfficeOpenXml.Office2010.Excel.CustomFilters());
+        builder.AddChild(OfficeOpenXml.Office2010.Excel.IconFilter.ElementType, static () => new OfficeOpenXml.Office2010.Excel.IconFilter());
+        builder.AddElement<FilterColumn>()
+            .AddAttribute("colId", a => a.ColumnId, aBuilder =>
             {
-                new ElementParticle(OfficeOpenXml.Office2021.Excel.NamedSheetViews.DifferentialFormatType.ElementType, 0, 1, version: FileFormatVersions.Office2021),
-                new CompositeParticle.Builder(ParticleType.Choice, 0, 1)
-                {
-                    new ElementParticle(OfficeOpenXml.Office2021.Excel.NamedSheetViews.SortCondition.ElementType, 0, 1, version: FileFormatVersions.Office2021),
-                    new ElementParticle(OfficeOpenXml.Office2021.Excel.NamedSheetViews.RichSortCondition.ElementType, 0, 1, version: FileFormatVersions.Office2021)
-                }
-            };
-        }
-
-        /// <summary>
-        /// <para>DifferentialFormatType.</para>
-        /// <para>Represents the following element tag in the schema: xnsv:dxf.</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:xnsv = http://schemas.microsoft.com/office/spreadsheetml/2019/namedsheetviews
-        /// </remarks>
-        public OfficeOpenXml.Office2021.Excel.NamedSheetViews.DifferentialFormatType? DifferentialFormatType
+                aBuilder.AddValidator(RequiredValidator.Instance);
+            })
+            .AddAttribute("hiddenButton", a => a.HiddenButton)
+            .AddAttribute("showButton", a => a.ShowButton);
+        builder.Particle = new CompositeParticle.Builder(ParticleType.Choice, 0, 1)
         {
-            get => GetElement(OfficeOpenXml.Office2021.Excel.NamedSheetViews.DifferentialFormatType.ElementType) as OfficeOpenXml.Office2021.Excel.NamedSheetViews.DifferentialFormatType;
-            set => SetElement(value, OfficeOpenXml.Office2021.Excel.NamedSheetViews.DifferentialFormatType.ElementType);
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<SortRule>(deep);
+            new ElementParticle(OfficeOpenXml.Spreadsheet.Filters.ElementType, 0, 1),
+            new ElementParticle(OfficeOpenXml.Spreadsheet.Top10.ElementType, 0, 1),
+            new ElementParticle(OfficeOpenXml.Office2010.Excel.CustomFilters.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+            new ElementParticle(OfficeOpenXml.Spreadsheet.CustomFilters.ElementType, 0, 1),
+            new ElementParticle(OfficeOpenXml.Spreadsheet.DynamicFilter.ElementType, 0, 1),
+            new ElementParticle(OfficeOpenXml.Spreadsheet.ColorFilter.ElementType, 0, 1),
+            new ElementParticle(OfficeOpenXml.Office2010.Excel.IconFilter.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+            new ElementParticle(OfficeOpenXml.Spreadsheet.IconFilter.ElementType, 0, 1),
+            new ElementParticle(OfficeOpenXml.Spreadsheet.ExtensionList.ElementType, 0, 1)
+        };
     }
 
     /// <summary>
-    /// <para>Defines the SortCondition Class.</para>
-    /// <para>This class is available in Office 2021 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is xnsv:sortCondition.</para>
+    /// <para>Filter Criteria.</para>
+    /// <para>Represents the following element tag in the schema: x:filters.</para>
     /// </summary>
-    public partial class SortCondition : OpenXmlLeafElement
+    /// <remarks>
+    /// xmlns:x = http://schemas.openxmlformats.org/spreadsheetml/2006/main
+    /// </remarks>
+    public OfficeOpenXml.Spreadsheet.Filters? Filters
     {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2019/namedsheetviews", "sortCondition");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_SortCondition");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the SortCondition class.
-        /// </summary>
-        public SortCondition()
-        {
-        }
-
-        /// <summary>
-        /// <para>descending, this property is only available in Office 2010 and later.</para>
-        /// <para>Represents the following attribute in the schema: descending</para>
-        /// </summary>
-        public BooleanValue? Descending
-        {
-            get => GetAttribute<BooleanValue>();
-            set => SetAttribute(value);
-        }
-
-        /// <summary>
-        /// <para>sortBy, this property is only available in Office 2010 and later.</para>
-        /// <para>Represents the following attribute in the schema: sortBy</para>
-        /// </summary>
-        public EnumValue<OfficeOpenXml.Spreadsheet.SortByValues>? SortBy
-        {
-            get => GetAttribute<EnumValue<OfficeOpenXml.Spreadsheet.SortByValues>>();
-            set => SetAttribute(value);
-        }
-
-        /// <summary>
-        /// <para>ref, this property is only available in Office 2010 and later.</para>
-        /// <para>Represents the following attribute in the schema: ref</para>
-        /// </summary>
-        public StringValue? Reference
-        {
-            get => GetAttribute<StringValue>();
-            set => SetAttribute(value);
-        }
-
-        /// <summary>
-        /// <para>customList, this property is only available in Office 2010 and later.</para>
-        /// <para>Represents the following attribute in the schema: customList</para>
-        /// </summary>
-        public StringValue? CustomList
-        {
-            get => GetAttribute<StringValue>();
-            set => SetAttribute(value);
-        }
-
-        /// <summary>
-        /// <para>dxfId, this property is only available in Office 2010 and later.</para>
-        /// <para>Represents the following attribute in the schema: dxfId</para>
-        /// </summary>
-        public UInt32Value? FormatId
-        {
-            get => GetAttribute<UInt32Value>();
-            set => SetAttribute(value);
-        }
-
-        /// <summary>
-        /// <para>iconSet, this property is only available in Office 2010 and later.</para>
-        /// <para>Represents the following attribute in the schema: iconSet</para>
-        /// </summary>
-        public EnumValue<OfficeOpenXml.Office2010.Excel.IconSetTypeValues>? IconSet
-        {
-            get => GetAttribute<EnumValue<OfficeOpenXml.Office2010.Excel.IconSetTypeValues>>();
-            set => SetAttribute(value);
-        }
-
-        /// <summary>
-        /// <para>iconId, this property is only available in Office 2010 and later.</para>
-        /// <para>Represents the following attribute in the schema: iconId</para>
-        /// </summary>
-        public UInt32Value? IconId
-        {
-            get => GetAttribute<UInt32Value>();
-            set => SetAttribute(value);
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-            builder.Availability = FileFormatVersions.Office2021;
-            builder.AddElement<SortCondition>()
-                .AddAttribute("descending", a => a.Descending)
-                .AddAttribute("sortBy", a => a.SortBy)
-                .AddAttribute("ref", a => a.Reference, aBuilder =>
-                {
-                    aBuilder.AddValidator(RequiredValidator.Instance);
-                })
-                .AddAttribute("customList", a => a.CustomList)
-                .AddAttribute("dxfId", a => a.FormatId)
-                .AddAttribute("iconSet", a => a.IconSet)
-                .AddAttribute("iconId", a => a.IconId);
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<SortCondition>(deep);
+        get => GetElement(OfficeOpenXml.Spreadsheet.Filters.ElementType) as OfficeOpenXml.Spreadsheet.Filters;
+        set => SetElement(value, OfficeOpenXml.Spreadsheet.Filters.ElementType);
     }
 
     /// <summary>
-    /// <para>Defines the RichSortCondition Class.</para>
-    /// <para>This class is available in Office 2021 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is xnsv:richSortCondition.</para>
+    /// <para>Top 10.</para>
+    /// <para>Represents the following element tag in the schema: x:top10.</para>
     /// </summary>
-    public partial class RichSortCondition : OpenXmlLeafElement
+    /// <remarks>
+    /// xmlns:x = http://schemas.openxmlformats.org/spreadsheetml/2006/main
+    /// </remarks>
+    public OfficeOpenXml.Spreadsheet.Top10? Top10
     {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2019/namedsheetviews", "richSortCondition");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2", "CT_RichSortCondition");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the RichSortCondition class.
-        /// </summary>
-        public RichSortCondition()
-        {
-        }
-
-        /// <summary>
-        /// <para>richSortKey, this property is only available in Office 2019 and later.</para>
-        /// <para>Represents the following attribute in the schema: richSortKey</para>
-        /// </summary>
-        public StringValue? RichSortKey
-        {
-            get => GetAttribute<StringValue>();
-            set => SetAttribute(value);
-        }
-
-        /// <summary>
-        /// <para>descending, this property is only available in Office 2010 and later.</para>
-        /// <para>Represents the following attribute in the schema: descending</para>
-        /// </summary>
-        public BooleanValue? Descending
-        {
-            get => GetAttribute<BooleanValue>();
-            set => SetAttribute(value);
-        }
-
-        /// <summary>
-        /// <para>sortBy, this property is only available in Office 2010 and later.</para>
-        /// <para>Represents the following attribute in the schema: sortBy</para>
-        /// </summary>
-        public EnumValue<OfficeOpenXml.Spreadsheet.SortByValues>? SortBy
-        {
-            get => GetAttribute<EnumValue<OfficeOpenXml.Spreadsheet.SortByValues>>();
-            set => SetAttribute(value);
-        }
-
-        /// <summary>
-        /// <para>ref, this property is only available in Office 2010 and later.</para>
-        /// <para>Represents the following attribute in the schema: ref</para>
-        /// </summary>
-        public StringValue? Reference
-        {
-            get => GetAttribute<StringValue>();
-            set => SetAttribute(value);
-        }
-
-        /// <summary>
-        /// <para>customList, this property is only available in Office 2010 and later.</para>
-        /// <para>Represents the following attribute in the schema: customList</para>
-        /// </summary>
-        public StringValue? CustomList
-        {
-            get => GetAttribute<StringValue>();
-            set => SetAttribute(value);
-        }
-
-        /// <summary>
-        /// <para>dxfId, this property is only available in Office 2010 and later.</para>
-        /// <para>Represents the following attribute in the schema: dxfId</para>
-        /// </summary>
-        public UInt32Value? FormatId
-        {
-            get => GetAttribute<UInt32Value>();
-            set => SetAttribute(value);
-        }
-
-        /// <summary>
-        /// <para>iconSet, this property is only available in Office 2010 and later.</para>
-        /// <para>Represents the following attribute in the schema: iconSet</para>
-        /// </summary>
-        public EnumValue<OfficeOpenXml.Office2010.Excel.IconSetTypeValues>? IconSet
-        {
-            get => GetAttribute<EnumValue<OfficeOpenXml.Office2010.Excel.IconSetTypeValues>>();
-            set => SetAttribute(value);
-        }
-
-        /// <summary>
-        /// <para>iconId, this property is only available in Office 2010 and later.</para>
-        /// <para>Represents the following attribute in the schema: iconId</para>
-        /// </summary>
-        public UInt32Value? IconId
-        {
-            get => GetAttribute<UInt32Value>();
-            set => SetAttribute(value);
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-            builder.Availability = FileFormatVersions.Office2021;
-            builder.AddElement<RichSortCondition>()
-                .AddAttribute("richSortKey", a => a.RichSortKey)
-                .AddAttribute("descending", a => a.Descending)
-                .AddAttribute("sortBy", a => a.SortBy)
-                .AddAttribute("ref", a => a.Reference, aBuilder =>
-                {
-                    aBuilder.AddValidator(RequiredValidator.Instance);
-                })
-                .AddAttribute("customList", a => a.CustomList)
-                .AddAttribute("dxfId", a => a.FormatId)
-                .AddAttribute("iconSet", a => a.IconSet)
-                .AddAttribute("iconId", a => a.IconId);
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<RichSortCondition>(deep);
+        get => GetElement(OfficeOpenXml.Spreadsheet.Top10.ElementType) as OfficeOpenXml.Spreadsheet.Top10;
+        set => SetElement(value, OfficeOpenXml.Spreadsheet.Top10.ElementType);
     }
+
+    /// <summary>
+    /// <para>CustomFilters14.</para>
+    /// <para>Represents the following element tag in the schema: x14:customFilters.</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:x14 = http://schemas.microsoft.com/office/spreadsheetml/2009/9/main
+    /// </remarks>
+    public OfficeOpenXml.Office2010.Excel.CustomFilters? CustomFilters14
+    {
+        get => GetElement(OfficeOpenXml.Office2010.Excel.CustomFilters.ElementType) as OfficeOpenXml.Office2010.Excel.CustomFilters;
+        set => SetElement(value, OfficeOpenXml.Office2010.Excel.CustomFilters.ElementType);
+    }
+
+    /// <summary>
+    /// <para>Custom Filters.</para>
+    /// <para>Represents the following element tag in the schema: x:customFilters.</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:x = http://schemas.openxmlformats.org/spreadsheetml/2006/main
+    /// </remarks>
+    public OfficeOpenXml.Spreadsheet.CustomFilters? CustomFilters
+    {
+        get => GetElement(OfficeOpenXml.Spreadsheet.CustomFilters.ElementType) as OfficeOpenXml.Spreadsheet.CustomFilters;
+        set => SetElement(value, OfficeOpenXml.Spreadsheet.CustomFilters.ElementType);
+    }
+
+    /// <summary>
+    /// <para>Dynamic Filter.</para>
+    /// <para>Represents the following element tag in the schema: x:dynamicFilter.</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:x = http://schemas.openxmlformats.org/spreadsheetml/2006/main
+    /// </remarks>
+    public OfficeOpenXml.Spreadsheet.DynamicFilter? DynamicFilter
+    {
+        get => GetElement(OfficeOpenXml.Spreadsheet.DynamicFilter.ElementType) as OfficeOpenXml.Spreadsheet.DynamicFilter;
+        set => SetElement(value, OfficeOpenXml.Spreadsheet.DynamicFilter.ElementType);
+    }
+
+    /// <summary>
+    /// <para>Color Filter Criteria.</para>
+    /// <para>Represents the following element tag in the schema: x:colorFilter.</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:x = http://schemas.openxmlformats.org/spreadsheetml/2006/main
+    /// </remarks>
+    public OfficeOpenXml.Spreadsheet.ColorFilter? ColorFilter
+    {
+        get => GetElement(OfficeOpenXml.Spreadsheet.ColorFilter.ElementType) as OfficeOpenXml.Spreadsheet.ColorFilter;
+        set => SetElement(value, OfficeOpenXml.Spreadsheet.ColorFilter.ElementType);
+    }
+
+    /// <summary>
+    /// <para>IconFilter14.</para>
+    /// <para>Represents the following element tag in the schema: x14:iconFilter.</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:x14 = http://schemas.microsoft.com/office/spreadsheetml/2009/9/main
+    /// </remarks>
+    public OfficeOpenXml.Office2010.Excel.IconFilter? IconFilter14
+    {
+        get => GetElement(OfficeOpenXml.Office2010.Excel.IconFilter.ElementType) as OfficeOpenXml.Office2010.Excel.IconFilter;
+        set => SetElement(value, OfficeOpenXml.Office2010.Excel.IconFilter.ElementType);
+    }
+
+    /// <summary>
+    /// <para>Icon Filter.</para>
+    /// <para>Represents the following element tag in the schema: x:iconFilter.</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:x = http://schemas.openxmlformats.org/spreadsheetml/2006/main
+    /// </remarks>
+    public OfficeOpenXml.Spreadsheet.IconFilter? IconFilter
+    {
+        get => GetElement(OfficeOpenXml.Spreadsheet.IconFilter.ElementType) as OfficeOpenXml.Spreadsheet.IconFilter;
+        set => SetElement(value, OfficeOpenXml.Spreadsheet.IconFilter.ElementType);
+    }
+
+    /// <summary>
+    /// <para>ExtensionList.</para>
+    /// <para>Represents the following element tag in the schema: x:extLst.</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:x = http://schemas.openxmlformats.org/spreadsheetml/2006/main
+    /// </remarks>
+    public OfficeOpenXml.Spreadsheet.ExtensionList? ExtensionList
+    {
+        get => GetElement(OfficeOpenXml.Spreadsheet.ExtensionList.ElementType) as OfficeOpenXml.Spreadsheet.ExtensionList;
+        set => SetElement(value, OfficeOpenXml.Spreadsheet.ExtensionList.ElementType);
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<FilterColumn>(deep);
+}
+
+/// <summary>
+/// <para>Defines the SortRule Class.</para>
+/// <para>This class is available in Office 2021 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is xnsv:sortRule.</para>
+/// </summary>
+/// <remarks>
+/// <para>The following table lists the possible child types:</para>
+/// <list type="bullet">
+///   <item><see cref="OfficeOpenXml.Office2021.Excel.NamedSheetViews.DifferentialFormatType" /> <c>&lt;xnsv:dxf></c></item>
+///   <item><see cref="OfficeOpenXml.Office2021.Excel.NamedSheetViews.SortCondition" /> <c>&lt;xnsv:sortCondition></c></item>
+///   <item><see cref="OfficeOpenXml.Office2021.Excel.NamedSheetViews.RichSortCondition" /> <c>&lt;xnsv:richSortCondition></c></item>
+/// </list>
+/// </remarks>
+public partial class SortRule : OpenXmlCompositeElement
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2019/namedsheetviews", "sortRule");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2019/namedsheetviews", "CT_SortRule");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+
+    /// <summary>
+    /// Initializes a new instance of the SortRule class.
+    /// </summary>
+    public SortRule()
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the SortRule class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public SortRule(IEnumerable<OpenXmlElement> childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the SortRule class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public SortRule(params OpenXmlElement[] childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the SortRule class from outer XML.
+    /// </summary>
+    /// <param name="outerXml">Specifies the outer XML of the element.</param>
+    public SortRule(string outerXml) : base(outerXml)
+    {
+    }
+
+    /// <summary>
+    /// <para>colId, this property is only available in Office 2021 and later.</para>
+    /// <para>Represents the following attribute in the schema: colId</para>
+    /// </summary>
+    public UInt32Value? ColId
+    {
+        get => GetAttribute<UInt32Value>();
+        set => SetAttribute(value);
+    }
+
+    /// <summary>
+    /// <para>id, this property is only available in Office 2021 and later.</para>
+    /// <para>Represents the following attribute in the schema: id</para>
+    /// </summary>
+    public StringValue? Id
+    {
+        get => GetAttribute<StringValue>();
+        set => SetAttribute(value);
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.Availability = FileFormatVersions.Office2021;
+        builder.AddChild(OfficeOpenXml.Office2021.Excel.NamedSheetViews.DifferentialFormatType.ElementType, static () => new OfficeOpenXml.Office2021.Excel.NamedSheetViews.DifferentialFormatType());
+        builder.AddChild(OfficeOpenXml.Office2021.Excel.NamedSheetViews.SortCondition.ElementType, static () => new OfficeOpenXml.Office2021.Excel.NamedSheetViews.SortCondition());
+        builder.AddChild(OfficeOpenXml.Office2021.Excel.NamedSheetViews.RichSortCondition.ElementType, static () => new OfficeOpenXml.Office2021.Excel.NamedSheetViews.RichSortCondition());
+        builder.AddElement<SortRule>()
+            .AddAttribute("colId", a => a.ColId, aBuilder =>
+            {
+                aBuilder.AddValidator(RequiredValidator.Instance);
+            })
+            .AddAttribute("id", a => a.Id, aBuilder =>
+            {
+                aBuilder.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
+            });
+        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
+        {
+            new ElementParticle(OfficeOpenXml.Office2021.Excel.NamedSheetViews.DifferentialFormatType.ElementType, 0, 1, version: FileFormatVersions.Office2021),
+            new CompositeParticle.Builder(ParticleType.Choice, 0, 1)
+            {
+                new ElementParticle(OfficeOpenXml.Office2021.Excel.NamedSheetViews.SortCondition.ElementType, 0, 1, version: FileFormatVersions.Office2021),
+                new ElementParticle(OfficeOpenXml.Office2021.Excel.NamedSheetViews.RichSortCondition.ElementType, 0, 1, version: FileFormatVersions.Office2021)
+            }
+        };
+    }
+
+    /// <summary>
+    /// <para>DifferentialFormatType.</para>
+    /// <para>Represents the following element tag in the schema: xnsv:dxf.</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:xnsv = http://schemas.microsoft.com/office/spreadsheetml/2019/namedsheetviews
+    /// </remarks>
+    public OfficeOpenXml.Office2021.Excel.NamedSheetViews.DifferentialFormatType? DifferentialFormatType
+    {
+        get => GetElement(OfficeOpenXml.Office2021.Excel.NamedSheetViews.DifferentialFormatType.ElementType) as OfficeOpenXml.Office2021.Excel.NamedSheetViews.DifferentialFormatType;
+        set => SetElement(value, OfficeOpenXml.Office2021.Excel.NamedSheetViews.DifferentialFormatType.ElementType);
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<SortRule>(deep);
+}
+
+/// <summary>
+/// <para>Defines the SortCondition Class.</para>
+/// <para>This class is available in Office 2021 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is xnsv:sortCondition.</para>
+/// </summary>
+public partial class SortCondition : OpenXmlLeafElement
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2019/namedsheetviews", "sortCondition");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_SortCondition");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    
+
+    /// <summary>
+    /// <para>descending, this property is only available in Office 2010 and later.</para>
+    /// <para>Represents the following attribute in the schema: descending</para>
+    /// </summary>
+    public BooleanValue? Descending
+    {
+        get => GetAttribute<BooleanValue>();
+        set => SetAttribute(value);
+    }
+
+    /// <summary>
+    /// <para>sortBy, this property is only available in Office 2010 and later.</para>
+    /// <para>Represents the following attribute in the schema: sortBy</para>
+    /// </summary>
+    public EnumValue<OfficeOpenXml.Spreadsheet.SortByValues>? SortBy
+    {
+        get => GetAttribute<EnumValue<OfficeOpenXml.Spreadsheet.SortByValues>>();
+        set => SetAttribute(value);
+    }
+
+    /// <summary>
+    /// <para>ref, this property is only available in Office 2010 and later.</para>
+    /// <para>Represents the following attribute in the schema: ref</para>
+    /// </summary>
+    public StringValue? Reference
+    {
+        get => GetAttribute<StringValue>();
+        set => SetAttribute(value);
+    }
+
+    /// <summary>
+    /// <para>customList, this property is only available in Office 2010 and later.</para>
+    /// <para>Represents the following attribute in the schema: customList</para>
+    /// </summary>
+    public StringValue? CustomList
+    {
+        get => GetAttribute<StringValue>();
+        set => SetAttribute(value);
+    }
+
+    /// <summary>
+    /// <para>dxfId, this property is only available in Office 2010 and later.</para>
+    /// <para>Represents the following attribute in the schema: dxfId</para>
+    /// </summary>
+    public UInt32Value? FormatId
+    {
+        get => GetAttribute<UInt32Value>();
+        set => SetAttribute(value);
+    }
+
+    /// <summary>
+    /// <para>iconSet, this property is only available in Office 2010 and later.</para>
+    /// <para>Represents the following attribute in the schema: iconSet</para>
+    /// </summary>
+    public EnumValue<OfficeOpenXml.Office2010.Excel.IconSetTypeValues>? IconSet
+    {
+        get => GetAttribute<EnumValue<OfficeOpenXml.Office2010.Excel.IconSetTypeValues>>();
+        set => SetAttribute(value);
+    }
+
+    /// <summary>
+    /// <para>iconId, this property is only available in Office 2010 and later.</para>
+    /// <para>Represents the following attribute in the schema: iconId</para>
+    /// </summary>
+    public UInt32Value? IconId
+    {
+        get => GetAttribute<UInt32Value>();
+        set => SetAttribute(value);
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.Availability = FileFormatVersions.Office2021;
+        builder.AddElement<SortCondition>()
+            .AddAttribute("descending", a => a.Descending)
+            .AddAttribute("sortBy", a => a.SortBy)
+            .AddAttribute("ref", a => a.Reference, aBuilder =>
+            {
+                aBuilder.AddValidator(RequiredValidator.Instance);
+            })
+            .AddAttribute("customList", a => a.CustomList)
+            .AddAttribute("dxfId", a => a.FormatId)
+            .AddAttribute("iconSet", a => a.IconSet)
+            .AddAttribute("iconId", a => a.IconId);
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<SortCondition>(deep);
+}
+
+/// <summary>
+/// <para>Defines the RichSortCondition Class.</para>
+/// <para>This class is available in Office 2021 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is xnsv:richSortCondition.</para>
+/// </summary>
+public partial class RichSortCondition : OpenXmlLeafElement
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2019/namedsheetviews", "richSortCondition");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2", "CT_RichSortCondition");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    
+
+    /// <summary>
+    /// <para>richSortKey, this property is only available in Office 2019 and later.</para>
+    /// <para>Represents the following attribute in the schema: richSortKey</para>
+    /// </summary>
+    public StringValue? RichSortKey
+    {
+        get => GetAttribute<StringValue>();
+        set => SetAttribute(value);
+    }
+
+    /// <summary>
+    /// <para>descending, this property is only available in Office 2010 and later.</para>
+    /// <para>Represents the following attribute in the schema: descending</para>
+    /// </summary>
+    public BooleanValue? Descending
+    {
+        get => GetAttribute<BooleanValue>();
+        set => SetAttribute(value);
+    }
+
+    /// <summary>
+    /// <para>sortBy, this property is only available in Office 2010 and later.</para>
+    /// <para>Represents the following attribute in the schema: sortBy</para>
+    /// </summary>
+    public EnumValue<OfficeOpenXml.Spreadsheet.SortByValues>? SortBy
+    {
+        get => GetAttribute<EnumValue<OfficeOpenXml.Spreadsheet.SortByValues>>();
+        set => SetAttribute(value);
+    }
+
+    /// <summary>
+    /// <para>ref, this property is only available in Office 2010 and later.</para>
+    /// <para>Represents the following attribute in the schema: ref</para>
+    /// </summary>
+    public StringValue? Reference
+    {
+        get => GetAttribute<StringValue>();
+        set => SetAttribute(value);
+    }
+
+    /// <summary>
+    /// <para>customList, this property is only available in Office 2010 and later.</para>
+    /// <para>Represents the following attribute in the schema: customList</para>
+    /// </summary>
+    public StringValue? CustomList
+    {
+        get => GetAttribute<StringValue>();
+        set => SetAttribute(value);
+    }
+
+    /// <summary>
+    /// <para>dxfId, this property is only available in Office 2010 and later.</para>
+    /// <para>Represents the following attribute in the schema: dxfId</para>
+    /// </summary>
+    public UInt32Value? FormatId
+    {
+        get => GetAttribute<UInt32Value>();
+        set => SetAttribute(value);
+    }
+
+    /// <summary>
+    /// <para>iconSet, this property is only available in Office 2010 and later.</para>
+    /// <para>Represents the following attribute in the schema: iconSet</para>
+    /// </summary>
+    public EnumValue<OfficeOpenXml.Office2010.Excel.IconSetTypeValues>? IconSet
+    {
+        get => GetAttribute<EnumValue<OfficeOpenXml.Office2010.Excel.IconSetTypeValues>>();
+        set => SetAttribute(value);
+    }
+
+    /// <summary>
+    /// <para>iconId, this property is only available in Office 2010 and later.</para>
+    /// <para>Represents the following attribute in the schema: iconId</para>
+    /// </summary>
+    public UInt32Value? IconId
+    {
+        get => GetAttribute<UInt32Value>();
+        set => SetAttribute(value);
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.Availability = FileFormatVersions.Office2021;
+        builder.AddElement<RichSortCondition>()
+            .AddAttribute("richSortKey", a => a.RichSortKey)
+            .AddAttribute("descending", a => a.Descending)
+            .AddAttribute("sortBy", a => a.SortBy)
+            .AddAttribute("ref", a => a.Reference, aBuilder =>
+            {
+                aBuilder.AddValidator(RequiredValidator.Instance);
+            })
+            .AddAttribute("customList", a => a.CustomList)
+            .AddAttribute("dxfId", a => a.FormatId)
+            .AddAttribute("iconSet", a => a.IconSet)
+            .AddAttribute("iconId", a => a.IconId);
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<RichSortCondition>(deep);
 }

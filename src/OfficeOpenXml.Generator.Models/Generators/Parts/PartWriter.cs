@@ -54,125 +54,120 @@ public static class PartWriter
 
         writer.WriteLine();
 
-        writer.WriteLine("namespace OfficeOpenXml.Packaging");
+        writer.WriteLine("namespace OfficeOpenXml.Packaging;");
+        writer.WriteLine();
+        writer.WriteDocumentationComment($"Defines the {type.Name}");
+        writer.Write("public partial class ");
+        writer.Write(type.Name);
+
+        writer.Write(" : ");
+        writer.Write(type.Base);
+
+        writer.Indent++;
+
+        foreach (var i in GetInterfaces(type).Order(StringComparer.Ordinal))
+        {
+            writer.WriteLine(",");
+            writer.Write(i);
+        }
+
+        writer.Indent--;
+
+        writer.WriteLine();
+
         using (writer.AddBlock(options with
                {
                    AddNewLineBeforeClosing = true
                }))
         {
-            writer.WriteDocumentationComment($"Defines the {type.Name}");
-            writer.Write("public partial class ");
-            writer.Write(type.Name);
-
-            writer.Write(" : ");
-            writer.Write(type.Base);
-
-            writer.Indent++;
-
-            foreach (var i in GetInterfaces(type).Order(StringComparer.Ordinal))
+            if (!type.IsPackage)
             {
-                writer.WriteLine(",");
-                writer.Write(i);
-            }
+                var newLine = false;
 
-            writer.Indent--;
-
-            writer.WriteLine();
-
-            using (writer.AddBlock(options with
-                   {
-                       AddNewLineBeforeClosing = true
-                   }))
-            {
-                if (!type.IsPackage)
+                foreach (var member in GetMembers(services, type))
                 {
-                    var newLine = false;
-
-                    foreach (var member in GetMembers(services, type))
+                    if (newLine)
                     {
-                        if (newLine)
+                        if (member.Type != ItemType.Field)
                         {
-                            if (member.Type != ItemType.Field)
-                            {
-                                writer.WriteDoubleLines();
-                            }
-                            else
-                            {
-                                writer.WriteLine();
-                            }
+                            writer.WriteDoubleLines();
                         }
-
-                        member.Action(writer);
-
-                        newLine = true;
+                        else
+                        {
+                            writer.WriteLine();
+                        }
                     }
 
-                    writer.WriteLine();
-                    writer.WriteLine();
+                    member.Action(writer);
 
-                    writer.WriteLine("/// <inheritdoc/>");
-                    writer.WriteLine("public override IFeatureCollection Features => _features ??= new GeneratedFeatures(this);");
-                    writer.WriteLine();
-                }
-
-                var impls = new List<(string, Action<IndentedTextWriter, OpenXmlGeneratorServices, Part>)>();
-
-                if (type.IsPackage)
-                {
-                    writer.Write("private partial class ");
-                    writer.Write(type.Name);
-                    writer.Write("Features");
-                }
-                else
-                {
-                    impls.Add(("TypedPartFeatureCollection", (writer, _, _) => writer.WriteLine("public GeneratedFeatures(OpenXmlPart part) : base(part) { }")));
-                    writer.Write("private sealed class GeneratedFeatures");
-                }
-
-                if (!type.IsPackage)
-                {
-                    impls.Add(("ITargetFeature", WriteTargetPaths));
-                }
-
-                if (type.GetPartConstraints().Any())
-                {
-                    impls.Add(("IPartConstraintFeature", WritePartConstraints));
-                }
-
-                if (type.GetDataPartConstraints().Any())
-                {
-                    impls.Add(("IKnownDataPartFeature", WriteDataPartConstraints));
-                }
-
-                var count = 0;
-                foreach (var (interfaceName, _) in impls)
-                {
-                    if (count == 0)
-                    {
-                        writer.Write(" : ");
-                    }
-                    else
-                    {
-                        writer.Write(", ");
-                    }
-
-                    writer.Write(interfaceName);
-
-                    count++;
+                    newLine = true;
                 }
 
                 writer.WriteLine();
+                writer.WriteLine();
 
-                using (writer.AddBlock())
+                writer.WriteLine("/// <inheritdoc/>");
+                writer.WriteLine("public override IFeatureCollection Features => _features ??= new GeneratedFeatures(this);");
+                writer.WriteLine();
+            }
+
+            var impls = new List<(string, Action<IndentedTextWriter, OpenXmlGeneratorServices, Part>)>();
+
+            if (type.IsPackage)
+            {
+                writer.Write("private partial class ");
+                writer.Write(type.Name);
+                writer.Write("Features");
+            }
+            else
+            {
+                impls.Add(("TypedPartFeatureCollection", (writer, _, _) => writer.WriteLine("public GeneratedFeatures(OpenXmlPart part) : base(part) { }")));
+                writer.Write("private sealed class GeneratedFeatures");
+            }
+
+            if (!type.IsPackage)
+            {
+                impls.Add(("ITargetFeature", WriteTargetPaths));
+            }
+
+            if (type.GetPartConstraints().Any())
+            {
+                impls.Add(("IPartConstraintFeature", WritePartConstraints));
+            }
+
+            if (type.GetDataPartConstraints().Any())
+            {
+                impls.Add(("IKnownDataPartFeature", WriteDataPartConstraints));
+            }
+
+            var count = 0;
+            foreach (var (interfaceName, _) in impls)
+            {
+                if (count == 0)
                 {
-                    if (!type.IsPackage)
-                    {
-                    }
+                    writer.Write(" : ");
+                }
+                else
+                {
+                    writer.Write(", ");
+                }
 
-                    foreach (var (_, a) in impls)
-                    {
-                        a(writer, services, type);
-                    }
+                writer.Write(interfaceName);
+
+                count++;
+            }
+
+            writer.WriteLine();
+
+            using (writer.AddBlock())
+            {
+                if (!type.IsPackage)
+                {
+                }
+
+                foreach (var (_, a) in impls)
+                {
+                    a(writer, services, type);
                 }
             }
         }

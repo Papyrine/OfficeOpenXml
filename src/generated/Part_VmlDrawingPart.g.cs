@@ -11,58 +11,57 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 
-namespace OfficeOpenXml.Packaging
+namespace OfficeOpenXml.Packaging;
+
+/// <summary>
+/// Defines the VmlDrawingPart
+/// </summary>
+public partial class VmlDrawingPart : OpenXmlPart,
+    IFixedContentTypePart,
+    ISupportedRelationship<ImagePart>
 {
+    internal const string ContentTypeConstant = "application/vnd.openxmlformats-officedocument.vmlDrawing";
+    internal const string RelationshipTypeConstant = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/vmlDrawing";
+
     /// <summary>
-    /// Defines the VmlDrawingPart
+    /// Creates an instance of the VmlDrawingPart OpenXmlType
     /// </summary>
-    public partial class VmlDrawingPart : OpenXmlPart,
-        IFixedContentTypePart,
-        ISupportedRelationship<ImagePart>
+    internal VmlDrawingPart()
     {
-        internal const string ContentTypeConstant = "application/vnd.openxmlformats-officedocument.vmlDrawing";
-        internal const string RelationshipTypeConstant = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/vmlDrawing";
-
-        /// <summary>
-        /// Creates an instance of the VmlDrawingPart OpenXmlType
-        /// </summary>
-        internal VmlDrawingPart()
-        {
-        }
-
-        /// <inheritdoc/>
-        public sealed override string ContentType => ContentTypeConstant;
-
-        /// <summary>
-        /// Gets the ImageParts of the VmlDrawingPart
-        /// </summary>
-        public IEnumerable<ImagePart> ImageParts => GetPartsOfType<ImagePart>();
-
-        /// <summary>
-        /// Gets the LegacyDiagramTextParts of the VmlDrawingPart
-        /// </summary>
-        public IEnumerable<LegacyDiagramTextPart> LegacyDiagramTextParts => GetPartsOfType<LegacyDiagramTextPart>();
-
-        /// <inheritdoc/>
-        public sealed override string RelationshipType => RelationshipTypeConstant;
-        
-        /// <inheritdoc/>
-        public override IFeatureCollection Features => _features ??= new GeneratedFeatures(this);
-        
-        private sealed class GeneratedFeatures : TypedPartFeatureCollection, ITargetFeature, IPartConstraintFeature
-        {
-            public GeneratedFeatures(OpenXmlPart part) : base(part) { }
-            string ITargetFeature.Extension => ".vml";
-            string ITargetFeature.Name => "vmldrawing";
-            string ITargetFeature.Path => "../drawings";
-            private static readonly PartConstraints _partConstraints = new ()
-            {
-                { "http://schemas.openxmlformats.org/officeDocument/2006/relationships/image", null, false, true, FileFormatVersions.Office2007 },
-                { "http://schemas.microsoft.com/office/2006/relationships/legacyDiagramText", "application/vnd.ms-office.legacyDiagramText", false, true, FileFormatVersions.Office2007 },
-            };
-            bool IPartConstraintFeature.TryGetRule(string relationshipId, out PartConstraintRule rule) => _partConstraints.TryGetRule(relationshipId, out rule);
-            IEnumerable<PartConstraintRule> IPartConstraintFeature.Rules => _partConstraints.Rules;
-        }
-    
     }
+
+    /// <inheritdoc/>
+    public sealed override string ContentType => ContentTypeConstant;
+
+    /// <summary>
+    /// Gets the ImageParts of the VmlDrawingPart
+    /// </summary>
+    public IEnumerable<ImagePart> ImageParts => GetPartsOfType<ImagePart>();
+
+    /// <summary>
+    /// Gets the LegacyDiagramTextParts of the VmlDrawingPart
+    /// </summary>
+    public IEnumerable<LegacyDiagramTextPart> LegacyDiagramTextParts => GetPartsOfType<LegacyDiagramTextPart>();
+
+    /// <inheritdoc/>
+    public sealed override string RelationshipType => RelationshipTypeConstant;
+    
+    /// <inheritdoc/>
+    public override IFeatureCollection Features => _features ??= new GeneratedFeatures(this);
+    
+    private sealed class GeneratedFeatures : TypedPartFeatureCollection, ITargetFeature, IPartConstraintFeature
+    {
+        public GeneratedFeatures(OpenXmlPart part) : base(part) { }
+        string ITargetFeature.Extension => ".vml";
+        string ITargetFeature.Name => "vmldrawing";
+        string ITargetFeature.Path => "../drawings";
+        private static readonly PartConstraints _partConstraints = new ()
+        {
+            { "http://schemas.openxmlformats.org/officeDocument/2006/relationships/image", null, false, true, FileFormatVersions.Office2007 },
+            { "http://schemas.microsoft.com/office/2006/relationships/legacyDiagramText", "application/vnd.ms-office.legacyDiagramText", false, true, FileFormatVersions.Office2007 },
+        };
+        bool IPartConstraintFeature.TryGetRule(string relationshipId, out PartConstraintRule rule) => _partConstraints.TryGetRule(relationshipId, out rule);
+        IEnumerable<PartConstraintRule> IPartConstraintFeature.Rules => _partConstraints.Rules;
+    }
+
 }

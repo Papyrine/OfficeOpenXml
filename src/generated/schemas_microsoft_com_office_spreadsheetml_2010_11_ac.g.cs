@@ -12,50 +12,43 @@ using System;
 using System.Collections.Generic;
 using System.IO.Packaging;
 
-namespace OfficeOpenXml.Office2013.ExcelAc
+namespace OfficeOpenXml.Office2013.ExcelAc;
+
+/// <summary>
+/// <para>Defines the AbsolutePath Class.</para>
+/// <para>This class is available in Office 2013 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is x15ac:absPath.</para>
+/// </summary>
+public partial class AbsolutePath : OpenXmlLeafElement
 {
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2010/11/ac", "absPath");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2010/11/ac", "CT_AbsolutePath");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    
+
     /// <summary>
-    /// <para>Defines the AbsolutePath Class.</para>
-    /// <para>This class is available in Office 2013 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is x15ac:absPath.</para>
+    /// <para>url, this property is only available in Office 2013 and later.</para>
+    /// <para>Represents the following attribute in the schema: url</para>
     /// </summary>
-    public partial class AbsolutePath : OpenXmlLeafElement
+    public StringValue? Url
     {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/spreadsheetml/2010/11/ac", "absPath");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/spreadsheetml/2010/11/ac", "CT_AbsolutePath");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the AbsolutePath class.
-        /// </summary>
-        public AbsolutePath()
-        {
-        }
-
-        /// <summary>
-        /// <para>url, this property is only available in Office 2013 and later.</para>
-        /// <para>Represents the following attribute in the schema: url</para>
-        /// </summary>
-        public StringValue? Url
-        {
-            get => GetAttribute<StringValue>();
-            set => SetAttribute(value);
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-            builder.Availability = FileFormatVersions.Office2013;
-            builder.AddElement<AbsolutePath>()
-                .AddAttribute("url", a => a.Url, aBuilder =>
-                {
-                    aBuilder.AddValidator(RequiredValidator.Instance);
-                });
-            builder.AddConstraint(new AttributeValueLengthConstraint(builder.CreateQName("x15ac:url"), 1, 1000) { Application = ApplicationType.Excel, Version = FileFormatVersions.Office2013 });
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<AbsolutePath>(deep);
+        get => GetAttribute<StringValue>();
+        set => SetAttribute(value);
     }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.Availability = FileFormatVersions.Office2013;
+        builder.AddElement<AbsolutePath>()
+            .AddAttribute("url", a => a.Url, aBuilder =>
+            {
+                aBuilder.AddValidator(RequiredValidator.Instance);
+            });
+        builder.AddConstraint(new AttributeValueLengthConstraint(builder.CreateQName("x15ac:url"), 1, 1000) { Application = ApplicationType.Excel, Version = FileFormatVersions.Office2013 });
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<AbsolutePath>(deep);
 }

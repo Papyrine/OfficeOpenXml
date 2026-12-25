@@ -6,41 +6,34 @@
 
 using System.Xml.Linq;
 
-namespace OfficeOpenXml.Linq
+namespace OfficeOpenXml.Linq;
+
+/// <summary>
+/// Declares XNamespace and XName fields for the xmlns:ac="http://schemas.openxmlformats.org/officeDocument/2006/characteristics" namespace.
+/// </summary>
+public static partial class AC
 {
     /// <summary>
-    /// Declares XNamespace and XName fields for the xmlns:ac="http://schemas.openxmlformats.org/officeDocument/2006/characteristics" namespace.
+    /// Defines the XML namespace associated with the ac prefix.
     /// </summary>
-    public static partial class AC
-    {
-        /// <summary>
-        /// Defines the XML namespace associated with the ac prefix.
-        /// </summary>
-        public static readonly XNamespace ac = "http://schemas.openxmlformats.org/officeDocument/2006/characteristics";
+    public static readonly XNamespace ac = "http://schemas.openxmlformats.org/officeDocument/2006/characteristics";
 
-        /// <summary>
-        /// Represents the ac:additionalCharacteristics XML element.
-        /// </summary>
-        /// <remarks>
-        /// <para>As an XML element, it:</para>
-        /// <list type="bullet">
-        /// <item><description>has the following child XML elements: <see cref="characteristic" />.</description></item>
-        /// <item><description>corresponds to the following strongly-typed classes: AdditionalCharacteristicsInfo.</description></item>
-        /// </list>
-        /// </remarks>
-        public static readonly XName additionalCharacteristics = ac + "additionalCharacteristics";
+    /// <remarks>
+    /// <para>As an XML element:</para>
+    /// <list type="bullet">
+    /// <item>child XML elements: <see cref="characteristic" />.</item>
+    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.AdditionalCharacteristics.AdditionalCharacteristicsInfo" />.</item>
+    /// </list>
+    /// </remarks>
+    public static readonly XName additionalCharacteristics = ac + "additionalCharacteristics";
 
-        /// <summary>
-        /// Represents the ac:characteristic XML element.
-        /// </summary>
-        /// <remarks>
-        /// <para>As an XML element, it:</para>
-        /// <list type="bullet">
-        /// <item><description>has the following parent XML elements: <see cref="additionalCharacteristics" />.</description></item>
-        /// <item><description>has the following XML attributes: <see cref="NoNamespace.name" />, <see cref="NoNamespace.relation" />, <see cref="NoNamespace.val" />, <see cref="NoNamespace.vocabulary" />.</description></item>
-        /// <item><description>corresponds to the following strongly-typed classes: Characteristic.</description></item>
-        /// </list>
-        /// </remarks>
-        public static readonly XName characteristic = ac + "characteristic";
-    }
+    /// <remarks>
+    /// <para>As an XML element:</para>
+    /// <list type="bullet">
+    /// <item>parent XML elements: <see cref="additionalCharacteristics" />.</item>
+    /// <item>XML attributes: <see cref="NoNamespace.name" />, <see cref="NoNamespace.relation" />, <see cref="NoNamespace.val" />, <see cref="NoNamespace.vocabulary" />.</item>
+    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.AdditionalCharacteristics.Characteristic" />.</item>
+    /// </list>
+    /// </remarks>
+    public static readonly XName characteristic = ac + "characteristic";
 }

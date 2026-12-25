@@ -12,52 +12,45 @@ using System;
 using System.Collections.Generic;
 using System.IO.Packaging;
 
-namespace OfficeOpenXml.Office2019.Drawing
+namespace OfficeOpenXml.Office2019.Drawing;
+
+/// <summary>
+/// <para>Defines the PictureAttributionSourceURL Class.</para>
+/// <para>This class is available in Office 2019 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is a1611:picAttrSrcUrl.</para>
+/// </summary>
+public partial class PictureAttributionSourceURL : OpenXmlLeafElement
 {
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2016/11/main", "picAttrSrcUrl");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2016/11/main", "CT_PictureAttributionSourceURL");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    
+
     /// <summary>
-    /// <para>Defines the PictureAttributionSourceURL Class.</para>
-    /// <para>This class is available in Office 2019 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is a1611:picAttrSrcUrl.</para>
+    /// <para>id, this property is only available in Office 2019 and later.</para>
+    /// <para>Represents the following attribute in the schema: r:id</para>
     /// </summary>
-    public partial class PictureAttributionSourceURL : OpenXmlLeafElement
+    /// <remarks>
+    /// xmlns:r=http://schemas.openxmlformats.org/officeDocument/2006/relationships
+    /// </remarks>
+    public StringValue? Id
     {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2016/11/main", "picAttrSrcUrl");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2016/11/main", "CT_PictureAttributionSourceURL");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the PictureAttributionSourceURL class.
-        /// </summary>
-        public PictureAttributionSourceURL()
-        {
-        }
-
-        /// <summary>
-        /// <para>id, this property is only available in Office 2019 and later.</para>
-        /// <para>Represents the following attribute in the schema: r:id</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:r=http://schemas.openxmlformats.org/officeDocument/2006/relationships
-        /// </remarks>
-        public StringValue? Id
-        {
-            get => GetAttribute<StringValue>();
-            set => SetAttribute(value);
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-            builder.Availability = FileFormatVersions.Office2019;
-            builder.AddElement<PictureAttributionSourceURL>()
-                .AddAttribute("r:id", a => a.Id, aBuilder =>
-                {
-                    aBuilder.AddValidator(RequiredValidator.Instance);
-                });
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<PictureAttributionSourceURL>(deep);
+        get => GetAttribute<StringValue>();
+        set => SetAttribute(value);
     }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.Availability = FileFormatVersions.Office2019;
+        builder.AddElement<PictureAttributionSourceURL>()
+            .AddAttribute("r:id", a => a.Id, aBuilder =>
+            {
+                aBuilder.AddValidator(RequiredValidator.Instance);
+            });
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<PictureAttributionSourceURL>(deep);
 }

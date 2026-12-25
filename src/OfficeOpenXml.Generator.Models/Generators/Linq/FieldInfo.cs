@@ -101,7 +101,7 @@ class FieldInfo : IComparable<FieldInfo>,
 
     public IEnumerable<string> ElementClassNames =>
         elementMetadata
-            .Select(e => services.FindClassName(e.Name, fullyQualified: false))
+            .Select(_ => services.FindClassName(_.Name))
             .Distinct()
             .Order(StringComparer.Ordinal);
 
@@ -126,7 +126,7 @@ class FieldInfo : IComparable<FieldInfo>,
         attributeContainerMetadata.Add(element);
         attributeMetadata.Add(attribute);
 
-        var className = services.FindClassName(element.Name, fullyQualified: false);
+        var className = services.FindClassName(element.Name);
         attributePropertyNames.Add(className + "." + attribute.PropertyName);
     }
 

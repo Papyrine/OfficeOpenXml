@@ -12,2558 +12,2545 @@ using System;
 using System.Collections.Generic;
 using System.IO.Packaging;
 
-namespace OfficeOpenXml.VariantTypes
+namespace OfficeOpenXml.VariantTypes;
+
+/// <summary>
+/// <para>Variant.</para>
+/// <para>This class is available in Office 2007 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is vt:variant.</para>
+/// </summary>
+/// <remarks>
+/// <para>The following table lists the possible child types:</para>
+/// <list type="bullet">
+///   <item><see cref="OfficeOpenXml.VariantTypes.VTArray" /> <c>&lt;vt:array></c></item>
+///   <item><see cref="OfficeOpenXml.VariantTypes.VTClipboardData" /> <c>&lt;vt:cf></c></item>
+///   <item><see cref="OfficeOpenXml.VariantTypes.VTEmpty" /> <c>&lt;vt:empty></c></item>
+///   <item><see cref="OfficeOpenXml.VariantTypes.VTNull" /> <c>&lt;vt:null></c></item>
+///   <item><see cref="OfficeOpenXml.VariantTypes.Variant" /> <c>&lt;vt:variant></c></item>
+///   <item><see cref="OfficeOpenXml.VariantTypes.VTVector" /> <c>&lt;vt:vector></c></item>
+///   <item><see cref="OfficeOpenXml.VariantTypes.VTVStreamData" /> <c>&lt;vt:vstream></c></item>
+///   <item><see cref="OfficeOpenXml.VariantTypes.VTClassId" /> <c>&lt;vt:clsid></c></item>
+///   <item><see cref="OfficeOpenXml.VariantTypes.VTCurrency" /> <c>&lt;vt:cy></c></item>
+///   <item><see cref="OfficeOpenXml.VariantTypes.VTError" /> <c>&lt;vt:error></c></item>
+///   <item><see cref="OfficeOpenXml.VariantTypes.VTBlob" /> <c>&lt;vt:blob></c></item>
+///   <item><see cref="OfficeOpenXml.VariantTypes.VTOBlob" /> <c>&lt;vt:oblob></c></item>
+///   <item><see cref="OfficeOpenXml.VariantTypes.VTStreamData" /> <c>&lt;vt:stream></c></item>
+///   <item><see cref="OfficeOpenXml.VariantTypes.VTOStreamData" /> <c>&lt;vt:ostream></c></item>
+///   <item><see cref="OfficeOpenXml.VariantTypes.VTStorage" /> <c>&lt;vt:storage></c></item>
+///   <item><see cref="OfficeOpenXml.VariantTypes.VTOStorage" /> <c>&lt;vt:ostorage></c></item>
+///   <item><see cref="OfficeOpenXml.VariantTypes.VTBool" /> <c>&lt;vt:bool></c></item>
+///   <item><see cref="OfficeOpenXml.VariantTypes.VTByte" /> <c>&lt;vt:i1></c></item>
+///   <item><see cref="OfficeOpenXml.VariantTypes.VTDate" /> <c>&lt;vt:date></c></item>
+///   <item><see cref="OfficeOpenXml.VariantTypes.VTFileTime" /> <c>&lt;vt:filetime></c></item>
+///   <item><see cref="OfficeOpenXml.VariantTypes.VTDecimal" /> <c>&lt;vt:decimal></c></item>
+///   <item><see cref="OfficeOpenXml.VariantTypes.VTDouble" /> <c>&lt;vt:r8></c></item>
+///   <item><see cref="OfficeOpenXml.VariantTypes.VTFloat" /> <c>&lt;vt:r4></c></item>
+///   <item><see cref="OfficeOpenXml.VariantTypes.VTInt32" /> <c>&lt;vt:i4></c></item>
+///   <item><see cref="OfficeOpenXml.VariantTypes.VTInteger" /> <c>&lt;vt:int></c></item>
+///   <item><see cref="OfficeOpenXml.VariantTypes.VTInt64" /> <c>&lt;vt:i8></c></item>
+///   <item><see cref="OfficeOpenXml.VariantTypes.VTShort" /> <c>&lt;vt:i2></c></item>
+///   <item><see cref="OfficeOpenXml.VariantTypes.VTLPSTR" /> <c>&lt;vt:lpstr></c></item>
+///   <item><see cref="OfficeOpenXml.VariantTypes.VTLPWSTR" /> <c>&lt;vt:lpwstr></c></item>
+///   <item><see cref="OfficeOpenXml.VariantTypes.VTBString" /> <c>&lt;vt:bstr></c></item>
+///   <item><see cref="OfficeOpenXml.VariantTypes.VTUnsignedByte" /> <c>&lt;vt:ui1></c></item>
+///   <item><see cref="OfficeOpenXml.VariantTypes.VTUnsignedInt32" /> <c>&lt;vt:ui4></c></item>
+///   <item><see cref="OfficeOpenXml.VariantTypes.VTUnsignedInteger" /> <c>&lt;vt:uint></c></item>
+///   <item><see cref="OfficeOpenXml.VariantTypes.VTUnsignedInt64" /> <c>&lt;vt:ui8></c></item>
+///   <item><see cref="OfficeOpenXml.VariantTypes.VTUnsignedShort" /> <c>&lt;vt:ui2></c></item>
+/// </list>
+/// </remarks>
+public partial class Variant : OpenXmlCompositeElement
 {
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes", "variant");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes", "CT_Variant");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+
+    /// <summary>
+    /// Initializes a new instance of the Variant class.
+    /// </summary>
+    public Variant()
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the Variant class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public Variant(IEnumerable<OpenXmlElement> childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the Variant class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public Variant(params OpenXmlElement[] childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the Variant class from outer XML.
+    /// </summary>
+    /// <param name="outerXml">Specifies the outer XML of the element.</param>
+    public Variant(string outerXml) : base(outerXml)
+    {
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.AddChild(OfficeOpenXml.VariantTypes.VTArray.ElementType, static () => new OfficeOpenXml.VariantTypes.VTArray());
+        builder.AddChild(OfficeOpenXml.VariantTypes.VTClipboardData.ElementType, static () => new OfficeOpenXml.VariantTypes.VTClipboardData());
+        builder.AddChild(OfficeOpenXml.VariantTypes.VTEmpty.ElementType, static () => new OfficeOpenXml.VariantTypes.VTEmpty());
+        builder.AddChild(OfficeOpenXml.VariantTypes.VTNull.ElementType, static () => new OfficeOpenXml.VariantTypes.VTNull());
+        builder.AddChild(OfficeOpenXml.VariantTypes.Variant.ElementType, static () => new OfficeOpenXml.VariantTypes.Variant());
+        builder.AddChild(OfficeOpenXml.VariantTypes.VTVector.ElementType, static () => new OfficeOpenXml.VariantTypes.VTVector());
+        builder.AddChild(OfficeOpenXml.VariantTypes.VTVStreamData.ElementType, static () => new OfficeOpenXml.VariantTypes.VTVStreamData());
+        builder.AddChild(OfficeOpenXml.VariantTypes.VTClassId.ElementType, static () => new OfficeOpenXml.VariantTypes.VTClassId());
+        builder.AddChild(OfficeOpenXml.VariantTypes.VTCurrency.ElementType, static () => new OfficeOpenXml.VariantTypes.VTCurrency());
+        builder.AddChild(OfficeOpenXml.VariantTypes.VTError.ElementType, static () => new OfficeOpenXml.VariantTypes.VTError());
+        builder.AddChild(OfficeOpenXml.VariantTypes.VTBlob.ElementType, static () => new OfficeOpenXml.VariantTypes.VTBlob());
+        builder.AddChild(OfficeOpenXml.VariantTypes.VTOBlob.ElementType, static () => new OfficeOpenXml.VariantTypes.VTOBlob());
+        builder.AddChild(OfficeOpenXml.VariantTypes.VTStreamData.ElementType, static () => new OfficeOpenXml.VariantTypes.VTStreamData());
+        builder.AddChild(OfficeOpenXml.VariantTypes.VTOStreamData.ElementType, static () => new OfficeOpenXml.VariantTypes.VTOStreamData());
+        builder.AddChild(OfficeOpenXml.VariantTypes.VTStorage.ElementType, static () => new OfficeOpenXml.VariantTypes.VTStorage());
+        builder.AddChild(OfficeOpenXml.VariantTypes.VTOStorage.ElementType, static () => new OfficeOpenXml.VariantTypes.VTOStorage());
+        builder.AddChild(OfficeOpenXml.VariantTypes.VTBool.ElementType, static () => new OfficeOpenXml.VariantTypes.VTBool());
+        builder.AddChild(OfficeOpenXml.VariantTypes.VTByte.ElementType, static () => new OfficeOpenXml.VariantTypes.VTByte());
+        builder.AddChild(OfficeOpenXml.VariantTypes.VTDate.ElementType, static () => new OfficeOpenXml.VariantTypes.VTDate());
+        builder.AddChild(OfficeOpenXml.VariantTypes.VTFileTime.ElementType, static () => new OfficeOpenXml.VariantTypes.VTFileTime());
+        builder.AddChild(OfficeOpenXml.VariantTypes.VTDecimal.ElementType, static () => new OfficeOpenXml.VariantTypes.VTDecimal());
+        builder.AddChild(OfficeOpenXml.VariantTypes.VTDouble.ElementType, static () => new OfficeOpenXml.VariantTypes.VTDouble());
+        builder.AddChild(OfficeOpenXml.VariantTypes.VTFloat.ElementType, static () => new OfficeOpenXml.VariantTypes.VTFloat());
+        builder.AddChild(OfficeOpenXml.VariantTypes.VTInt32.ElementType, static () => new OfficeOpenXml.VariantTypes.VTInt32());
+        builder.AddChild(OfficeOpenXml.VariantTypes.VTInteger.ElementType, static () => new OfficeOpenXml.VariantTypes.VTInteger());
+        builder.AddChild(OfficeOpenXml.VariantTypes.VTInt64.ElementType, static () => new OfficeOpenXml.VariantTypes.VTInt64());
+        builder.AddChild(OfficeOpenXml.VariantTypes.VTShort.ElementType, static () => new OfficeOpenXml.VariantTypes.VTShort());
+        builder.AddChild(OfficeOpenXml.VariantTypes.VTLPSTR.ElementType, static () => new OfficeOpenXml.VariantTypes.VTLPSTR());
+        builder.AddChild(OfficeOpenXml.VariantTypes.VTLPWSTR.ElementType, static () => new OfficeOpenXml.VariantTypes.VTLPWSTR());
+        builder.AddChild(OfficeOpenXml.VariantTypes.VTBString.ElementType, static () => new OfficeOpenXml.VariantTypes.VTBString());
+        builder.AddChild(OfficeOpenXml.VariantTypes.VTUnsignedByte.ElementType, static () => new OfficeOpenXml.VariantTypes.VTUnsignedByte());
+        builder.AddChild(OfficeOpenXml.VariantTypes.VTUnsignedInt32.ElementType, static () => new OfficeOpenXml.VariantTypes.VTUnsignedInt32());
+        builder.AddChild(OfficeOpenXml.VariantTypes.VTUnsignedInteger.ElementType, static () => new OfficeOpenXml.VariantTypes.VTUnsignedInteger());
+        builder.AddChild(OfficeOpenXml.VariantTypes.VTUnsignedInt64.ElementType, static () => new OfficeOpenXml.VariantTypes.VTUnsignedInt64());
+        builder.AddChild(OfficeOpenXml.VariantTypes.VTUnsignedShort.ElementType, static () => new OfficeOpenXml.VariantTypes.VTUnsignedShort());
+        builder.Particle = new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
+        {
+            new ElementParticle(OfficeOpenXml.VariantTypes.Variant.ElementType, 1, 1),
+            new ElementParticle(OfficeOpenXml.VariantTypes.VTVector.ElementType, 1, 1),
+            new ElementParticle(OfficeOpenXml.VariantTypes.VTArray.ElementType, 1, 1),
+            new ElementParticle(OfficeOpenXml.VariantTypes.VTBlob.ElementType, 1, 1),
+            new ElementParticle(OfficeOpenXml.VariantTypes.VTOBlob.ElementType, 1, 1),
+            new ElementParticle(OfficeOpenXml.VariantTypes.VTEmpty.ElementType, 1, 1),
+            new ElementParticle(OfficeOpenXml.VariantTypes.VTNull.ElementType, 1, 1),
+            new ElementParticle(OfficeOpenXml.VariantTypes.VTByte.ElementType, 1, 1),
+            new ElementParticle(OfficeOpenXml.VariantTypes.VTShort.ElementType, 1, 1),
+            new ElementParticle(OfficeOpenXml.VariantTypes.VTInt32.ElementType, 1, 1),
+            new ElementParticle(OfficeOpenXml.VariantTypes.VTInt64.ElementType, 1, 1),
+            new ElementParticle(OfficeOpenXml.VariantTypes.VTInteger.ElementType, 1, 1),
+            new ElementParticle(OfficeOpenXml.VariantTypes.VTUnsignedByte.ElementType, 1, 1),
+            new ElementParticle(OfficeOpenXml.VariantTypes.VTUnsignedShort.ElementType, 1, 1),
+            new ElementParticle(OfficeOpenXml.VariantTypes.VTUnsignedInt32.ElementType, 1, 1),
+            new ElementParticle(OfficeOpenXml.VariantTypes.VTUnsignedInt64.ElementType, 1, 1),
+            new ElementParticle(OfficeOpenXml.VariantTypes.VTUnsignedInteger.ElementType, 1, 1),
+            new ElementParticle(OfficeOpenXml.VariantTypes.VTFloat.ElementType, 1, 1),
+            new ElementParticle(OfficeOpenXml.VariantTypes.VTDouble.ElementType, 1, 1),
+            new ElementParticle(OfficeOpenXml.VariantTypes.VTDecimal.ElementType, 1, 1),
+            new ElementParticle(OfficeOpenXml.VariantTypes.VTLPSTR.ElementType, 1, 1),
+            new ElementParticle(OfficeOpenXml.VariantTypes.VTLPWSTR.ElementType, 1, 1),
+            new ElementParticle(OfficeOpenXml.VariantTypes.VTBString.ElementType, 1, 1),
+            new ElementParticle(OfficeOpenXml.VariantTypes.VTDate.ElementType, 1, 1),
+            new ElementParticle(OfficeOpenXml.VariantTypes.VTFileTime.ElementType, 1, 1),
+            new ElementParticle(OfficeOpenXml.VariantTypes.VTBool.ElementType, 1, 1),
+            new ElementParticle(OfficeOpenXml.VariantTypes.VTCurrency.ElementType, 1, 1),
+            new ElementParticle(OfficeOpenXml.VariantTypes.VTError.ElementType, 1, 1),
+            new ElementParticle(OfficeOpenXml.VariantTypes.VTStreamData.ElementType, 1, 1),
+            new ElementParticle(OfficeOpenXml.VariantTypes.VTOStreamData.ElementType, 1, 1),
+            new ElementParticle(OfficeOpenXml.VariantTypes.VTStorage.ElementType, 1, 1),
+            new ElementParticle(OfficeOpenXml.VariantTypes.VTOStorage.ElementType, 1, 1),
+            new ElementParticle(OfficeOpenXml.VariantTypes.VTVStreamData.ElementType, 1, 1),
+            new ElementParticle(OfficeOpenXml.VariantTypes.VTClassId.ElementType, 1, 1),
+            new ElementParticle(OfficeOpenXml.VariantTypes.VTClipboardData.ElementType, 1, 1)
+        };
+    }
+
     /// <summary>
     /// <para>Variant.</para>
-    /// <para>This class is available in Office 2007 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is vt:variant.</para>
+    /// <para>Represents the following element tag in the schema: vt:variant.</para>
     /// </summary>
     /// <remarks>
-    /// <para>The following table lists the possible child types:</para>
-    /// <list type="bullet">
-    ///   <item><description><see cref="OfficeOpenXml.VariantTypes.VTArray" /> <c>&lt;vt:array></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.VariantTypes.VTClipboardData" /> <c>&lt;vt:cf></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.VariantTypes.VTEmpty" /> <c>&lt;vt:empty></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.VariantTypes.VTNull" /> <c>&lt;vt:null></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.VariantTypes.Variant" /> <c>&lt;vt:variant></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.VariantTypes.VTVector" /> <c>&lt;vt:vector></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.VariantTypes.VTVStreamData" /> <c>&lt;vt:vstream></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.VariantTypes.VTClassId" /> <c>&lt;vt:clsid></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.VariantTypes.VTCurrency" /> <c>&lt;vt:cy></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.VariantTypes.VTError" /> <c>&lt;vt:error></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.VariantTypes.VTBlob" /> <c>&lt;vt:blob></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.VariantTypes.VTOBlob" /> <c>&lt;vt:oblob></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.VariantTypes.VTStreamData" /> <c>&lt;vt:stream></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.VariantTypes.VTOStreamData" /> <c>&lt;vt:ostream></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.VariantTypes.VTStorage" /> <c>&lt;vt:storage></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.VariantTypes.VTOStorage" /> <c>&lt;vt:ostorage></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.VariantTypes.VTBool" /> <c>&lt;vt:bool></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.VariantTypes.VTByte" /> <c>&lt;vt:i1></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.VariantTypes.VTDate" /> <c>&lt;vt:date></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.VariantTypes.VTFileTime" /> <c>&lt;vt:filetime></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.VariantTypes.VTDecimal" /> <c>&lt;vt:decimal></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.VariantTypes.VTDouble" /> <c>&lt;vt:r8></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.VariantTypes.VTFloat" /> <c>&lt;vt:r4></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.VariantTypes.VTInt32" /> <c>&lt;vt:i4></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.VariantTypes.VTInteger" /> <c>&lt;vt:int></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.VariantTypes.VTInt64" /> <c>&lt;vt:i8></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.VariantTypes.VTShort" /> <c>&lt;vt:i2></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.VariantTypes.VTLPSTR" /> <c>&lt;vt:lpstr></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.VariantTypes.VTLPWSTR" /> <c>&lt;vt:lpwstr></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.VariantTypes.VTBString" /> <c>&lt;vt:bstr></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.VariantTypes.VTUnsignedByte" /> <c>&lt;vt:ui1></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.VariantTypes.VTUnsignedInt32" /> <c>&lt;vt:ui4></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.VariantTypes.VTUnsignedInteger" /> <c>&lt;vt:uint></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.VariantTypes.VTUnsignedInt64" /> <c>&lt;vt:ui8></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.VariantTypes.VTUnsignedShort" /> <c>&lt;vt:ui2></c></description></item>
-    /// </list>
+    /// xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes
     /// </remarks>
-    public partial class Variant : OpenXmlCompositeElement
+    public OfficeOpenXml.VariantTypes.Variant? InnerVariant
     {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes", "variant");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes", "CT_Variant");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the Variant class.
-        /// </summary>
-        public Variant()
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the Variant class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public Variant(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the Variant class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public Variant(params OpenXmlElement[] childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the Variant class from outer XML.
-        /// </summary>
-        /// <param name="outerXml">Specifies the outer XML of the element.</param>
-        public Variant(string outerXml) : base(outerXml)
-        {
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-            builder.AddChild(OfficeOpenXml.VariantTypes.VTArray.ElementType, static () => new OfficeOpenXml.VariantTypes.VTArray());
-            builder.AddChild(OfficeOpenXml.VariantTypes.VTClipboardData.ElementType, static () => new OfficeOpenXml.VariantTypes.VTClipboardData());
-            builder.AddChild(OfficeOpenXml.VariantTypes.VTEmpty.ElementType, static () => new OfficeOpenXml.VariantTypes.VTEmpty());
-            builder.AddChild(OfficeOpenXml.VariantTypes.VTNull.ElementType, static () => new OfficeOpenXml.VariantTypes.VTNull());
-            builder.AddChild(OfficeOpenXml.VariantTypes.Variant.ElementType, static () => new OfficeOpenXml.VariantTypes.Variant());
-            builder.AddChild(OfficeOpenXml.VariantTypes.VTVector.ElementType, static () => new OfficeOpenXml.VariantTypes.VTVector());
-            builder.AddChild(OfficeOpenXml.VariantTypes.VTVStreamData.ElementType, static () => new OfficeOpenXml.VariantTypes.VTVStreamData());
-            builder.AddChild(OfficeOpenXml.VariantTypes.VTClassId.ElementType, static () => new OfficeOpenXml.VariantTypes.VTClassId());
-            builder.AddChild(OfficeOpenXml.VariantTypes.VTCurrency.ElementType, static () => new OfficeOpenXml.VariantTypes.VTCurrency());
-            builder.AddChild(OfficeOpenXml.VariantTypes.VTError.ElementType, static () => new OfficeOpenXml.VariantTypes.VTError());
-            builder.AddChild(OfficeOpenXml.VariantTypes.VTBlob.ElementType, static () => new OfficeOpenXml.VariantTypes.VTBlob());
-            builder.AddChild(OfficeOpenXml.VariantTypes.VTOBlob.ElementType, static () => new OfficeOpenXml.VariantTypes.VTOBlob());
-            builder.AddChild(OfficeOpenXml.VariantTypes.VTStreamData.ElementType, static () => new OfficeOpenXml.VariantTypes.VTStreamData());
-            builder.AddChild(OfficeOpenXml.VariantTypes.VTOStreamData.ElementType, static () => new OfficeOpenXml.VariantTypes.VTOStreamData());
-            builder.AddChild(OfficeOpenXml.VariantTypes.VTStorage.ElementType, static () => new OfficeOpenXml.VariantTypes.VTStorage());
-            builder.AddChild(OfficeOpenXml.VariantTypes.VTOStorage.ElementType, static () => new OfficeOpenXml.VariantTypes.VTOStorage());
-            builder.AddChild(OfficeOpenXml.VariantTypes.VTBool.ElementType, static () => new OfficeOpenXml.VariantTypes.VTBool());
-            builder.AddChild(OfficeOpenXml.VariantTypes.VTByte.ElementType, static () => new OfficeOpenXml.VariantTypes.VTByte());
-            builder.AddChild(OfficeOpenXml.VariantTypes.VTDate.ElementType, static () => new OfficeOpenXml.VariantTypes.VTDate());
-            builder.AddChild(OfficeOpenXml.VariantTypes.VTFileTime.ElementType, static () => new OfficeOpenXml.VariantTypes.VTFileTime());
-            builder.AddChild(OfficeOpenXml.VariantTypes.VTDecimal.ElementType, static () => new OfficeOpenXml.VariantTypes.VTDecimal());
-            builder.AddChild(OfficeOpenXml.VariantTypes.VTDouble.ElementType, static () => new OfficeOpenXml.VariantTypes.VTDouble());
-            builder.AddChild(OfficeOpenXml.VariantTypes.VTFloat.ElementType, static () => new OfficeOpenXml.VariantTypes.VTFloat());
-            builder.AddChild(OfficeOpenXml.VariantTypes.VTInt32.ElementType, static () => new OfficeOpenXml.VariantTypes.VTInt32());
-            builder.AddChild(OfficeOpenXml.VariantTypes.VTInteger.ElementType, static () => new OfficeOpenXml.VariantTypes.VTInteger());
-            builder.AddChild(OfficeOpenXml.VariantTypes.VTInt64.ElementType, static () => new OfficeOpenXml.VariantTypes.VTInt64());
-            builder.AddChild(OfficeOpenXml.VariantTypes.VTShort.ElementType, static () => new OfficeOpenXml.VariantTypes.VTShort());
-            builder.AddChild(OfficeOpenXml.VariantTypes.VTLPSTR.ElementType, static () => new OfficeOpenXml.VariantTypes.VTLPSTR());
-            builder.AddChild(OfficeOpenXml.VariantTypes.VTLPWSTR.ElementType, static () => new OfficeOpenXml.VariantTypes.VTLPWSTR());
-            builder.AddChild(OfficeOpenXml.VariantTypes.VTBString.ElementType, static () => new OfficeOpenXml.VariantTypes.VTBString());
-            builder.AddChild(OfficeOpenXml.VariantTypes.VTUnsignedByte.ElementType, static () => new OfficeOpenXml.VariantTypes.VTUnsignedByte());
-            builder.AddChild(OfficeOpenXml.VariantTypes.VTUnsignedInt32.ElementType, static () => new OfficeOpenXml.VariantTypes.VTUnsignedInt32());
-            builder.AddChild(OfficeOpenXml.VariantTypes.VTUnsignedInteger.ElementType, static () => new OfficeOpenXml.VariantTypes.VTUnsignedInteger());
-            builder.AddChild(OfficeOpenXml.VariantTypes.VTUnsignedInt64.ElementType, static () => new OfficeOpenXml.VariantTypes.VTUnsignedInt64());
-            builder.AddChild(OfficeOpenXml.VariantTypes.VTUnsignedShort.ElementType, static () => new OfficeOpenXml.VariantTypes.VTUnsignedShort());
-            builder.Particle = new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-            {
-                new ElementParticle(OfficeOpenXml.VariantTypes.Variant.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.VariantTypes.VTVector.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.VariantTypes.VTArray.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.VariantTypes.VTBlob.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.VariantTypes.VTOBlob.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.VariantTypes.VTEmpty.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.VariantTypes.VTNull.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.VariantTypes.VTByte.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.VariantTypes.VTShort.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.VariantTypes.VTInt32.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.VariantTypes.VTInt64.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.VariantTypes.VTInteger.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.VariantTypes.VTUnsignedByte.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.VariantTypes.VTUnsignedShort.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.VariantTypes.VTUnsignedInt32.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.VariantTypes.VTUnsignedInt64.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.VariantTypes.VTUnsignedInteger.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.VariantTypes.VTFloat.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.VariantTypes.VTDouble.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.VariantTypes.VTDecimal.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.VariantTypes.VTLPSTR.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.VariantTypes.VTLPWSTR.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.VariantTypes.VTBString.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.VariantTypes.VTDate.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.VariantTypes.VTFileTime.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.VariantTypes.VTBool.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.VariantTypes.VTCurrency.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.VariantTypes.VTError.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.VariantTypes.VTStreamData.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.VariantTypes.VTOStreamData.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.VariantTypes.VTStorage.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.VariantTypes.VTOStorage.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.VariantTypes.VTVStreamData.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.VariantTypes.VTClassId.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.VariantTypes.VTClipboardData.ElementType, 1, 1)
-            };
-        }
-
-        /// <summary>
-        /// <para>Variant.</para>
-        /// <para>Represents the following element tag in the schema: vt:variant.</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes
-        /// </remarks>
-        public OfficeOpenXml.VariantTypes.Variant? InnerVariant
-        {
-            get => GetElement(OfficeOpenXml.VariantTypes.Variant.ElementType) as OfficeOpenXml.VariantTypes.Variant;
-            set => SetElement(value, OfficeOpenXml.VariantTypes.Variant.ElementType);
-        }
-
-        /// <summary>
-        /// <para>Vector.</para>
-        /// <para>Represents the following element tag in the schema: vt:vector.</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes
-        /// </remarks>
-        public OfficeOpenXml.VariantTypes.VTVector? VTVector
-        {
-            get => GetElement(OfficeOpenXml.VariantTypes.VTVector.ElementType) as OfficeOpenXml.VariantTypes.VTVector;
-            set => SetElement(value, OfficeOpenXml.VariantTypes.VTVector.ElementType);
-        }
-
-        /// <summary>
-        /// <para>Array.</para>
-        /// <para>Represents the following element tag in the schema: vt:array.</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes
-        /// </remarks>
-        public OfficeOpenXml.VariantTypes.VTArray? VTArray
-        {
-            get => GetElement(OfficeOpenXml.VariantTypes.VTArray.ElementType) as OfficeOpenXml.VariantTypes.VTArray;
-            set => SetElement(value, OfficeOpenXml.VariantTypes.VTArray.ElementType);
-        }
-
-        /// <summary>
-        /// <para>Binary Blob.</para>
-        /// <para>Represents the following element tag in the schema: vt:blob.</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes
-        /// </remarks>
-        public OfficeOpenXml.VariantTypes.VTBlob? VTBlob
-        {
-            get => GetElement(OfficeOpenXml.VariantTypes.VTBlob.ElementType) as OfficeOpenXml.VariantTypes.VTBlob;
-            set => SetElement(value, OfficeOpenXml.VariantTypes.VTBlob.ElementType);
-        }
-
-        /// <summary>
-        /// <para>Binary Blob Object.</para>
-        /// <para>Represents the following element tag in the schema: vt:oblob.</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes
-        /// </remarks>
-        public OfficeOpenXml.VariantTypes.VTOBlob? VTOBlob
-        {
-            get => GetElement(OfficeOpenXml.VariantTypes.VTOBlob.ElementType) as OfficeOpenXml.VariantTypes.VTOBlob;
-            set => SetElement(value, OfficeOpenXml.VariantTypes.VTOBlob.ElementType);
-        }
-
-        /// <summary>
-        /// <para>Empty.</para>
-        /// <para>Represents the following element tag in the schema: vt:empty.</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes
-        /// </remarks>
-        public OfficeOpenXml.VariantTypes.VTEmpty? VTEmpty
-        {
-            get => GetElement(OfficeOpenXml.VariantTypes.VTEmpty.ElementType) as OfficeOpenXml.VariantTypes.VTEmpty;
-            set => SetElement(value, OfficeOpenXml.VariantTypes.VTEmpty.ElementType);
-        }
-
-        /// <summary>
-        /// <para>Null.</para>
-        /// <para>Represents the following element tag in the schema: vt:null.</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes
-        /// </remarks>
-        public OfficeOpenXml.VariantTypes.VTNull? VTNull
-        {
-            get => GetElement(OfficeOpenXml.VariantTypes.VTNull.ElementType) as OfficeOpenXml.VariantTypes.VTNull;
-            set => SetElement(value, OfficeOpenXml.VariantTypes.VTNull.ElementType);
-        }
-
-        /// <summary>
-        /// <para>1-Byte Signed Integer.</para>
-        /// <para>Represents the following element tag in the schema: vt:i1.</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes
-        /// </remarks>
-        public OfficeOpenXml.VariantTypes.VTByte? VTByte
-        {
-            get => GetElement(OfficeOpenXml.VariantTypes.VTByte.ElementType) as OfficeOpenXml.VariantTypes.VTByte;
-            set => SetElement(value, OfficeOpenXml.VariantTypes.VTByte.ElementType);
-        }
-
-        /// <summary>
-        /// <para>2-Byte Signed Integer.</para>
-        /// <para>Represents the following element tag in the schema: vt:i2.</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes
-        /// </remarks>
-        public OfficeOpenXml.VariantTypes.VTShort? VTShort
-        {
-            get => GetElement(OfficeOpenXml.VariantTypes.VTShort.ElementType) as OfficeOpenXml.VariantTypes.VTShort;
-            set => SetElement(value, OfficeOpenXml.VariantTypes.VTShort.ElementType);
-        }
-
-        /// <summary>
-        /// <para>4-Byte Signed Integer.</para>
-        /// <para>Represents the following element tag in the schema: vt:i4.</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes
-        /// </remarks>
-        public OfficeOpenXml.VariantTypes.VTInt32? VTInt32
-        {
-            get => GetElement(OfficeOpenXml.VariantTypes.VTInt32.ElementType) as OfficeOpenXml.VariantTypes.VTInt32;
-            set => SetElement(value, OfficeOpenXml.VariantTypes.VTInt32.ElementType);
-        }
-
-        /// <summary>
-        /// <para>8-Byte Signed Integer.</para>
-        /// <para>Represents the following element tag in the schema: vt:i8.</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes
-        /// </remarks>
-        public OfficeOpenXml.VariantTypes.VTInt64? VTInt64
-        {
-            get => GetElement(OfficeOpenXml.VariantTypes.VTInt64.ElementType) as OfficeOpenXml.VariantTypes.VTInt64;
-            set => SetElement(value, OfficeOpenXml.VariantTypes.VTInt64.ElementType);
-        }
-
-        /// <summary>
-        /// <para>Integer.</para>
-        /// <para>Represents the following element tag in the schema: vt:int.</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes
-        /// </remarks>
-        public OfficeOpenXml.VariantTypes.VTInteger? VTInteger
-        {
-            get => GetElement(OfficeOpenXml.VariantTypes.VTInteger.ElementType) as OfficeOpenXml.VariantTypes.VTInteger;
-            set => SetElement(value, OfficeOpenXml.VariantTypes.VTInteger.ElementType);
-        }
-
-        /// <summary>
-        /// <para>1-Byte Unsigned Integer.</para>
-        /// <para>Represents the following element tag in the schema: vt:ui1.</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes
-        /// </remarks>
-        public OfficeOpenXml.VariantTypes.VTUnsignedByte? VTUnsignedByte
-        {
-            get => GetElement(OfficeOpenXml.VariantTypes.VTUnsignedByte.ElementType) as OfficeOpenXml.VariantTypes.VTUnsignedByte;
-            set => SetElement(value, OfficeOpenXml.VariantTypes.VTUnsignedByte.ElementType);
-        }
-
-        /// <summary>
-        /// <para>2-Byte Unsigned Integer.</para>
-        /// <para>Represents the following element tag in the schema: vt:ui2.</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes
-        /// </remarks>
-        public OfficeOpenXml.VariantTypes.VTUnsignedShort? VTUnsignedShort
-        {
-            get => GetElement(OfficeOpenXml.VariantTypes.VTUnsignedShort.ElementType) as OfficeOpenXml.VariantTypes.VTUnsignedShort;
-            set => SetElement(value, OfficeOpenXml.VariantTypes.VTUnsignedShort.ElementType);
-        }
-
-        /// <summary>
-        /// <para>4-Byte Unsigned Integer.</para>
-        /// <para>Represents the following element tag in the schema: vt:ui4.</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes
-        /// </remarks>
-        public OfficeOpenXml.VariantTypes.VTUnsignedInt32? VTUnsignedInt32
-        {
-            get => GetElement(OfficeOpenXml.VariantTypes.VTUnsignedInt32.ElementType) as OfficeOpenXml.VariantTypes.VTUnsignedInt32;
-            set => SetElement(value, OfficeOpenXml.VariantTypes.VTUnsignedInt32.ElementType);
-        }
-
-        /// <summary>
-        /// <para>8-Byte Unsigned Integer.</para>
-        /// <para>Represents the following element tag in the schema: vt:ui8.</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes
-        /// </remarks>
-        public OfficeOpenXml.VariantTypes.VTUnsignedInt64? VTUnsignedInt64
-        {
-            get => GetElement(OfficeOpenXml.VariantTypes.VTUnsignedInt64.ElementType) as OfficeOpenXml.VariantTypes.VTUnsignedInt64;
-            set => SetElement(value, OfficeOpenXml.VariantTypes.VTUnsignedInt64.ElementType);
-        }
-
-        /// <summary>
-        /// <para>Unsigned Integer.</para>
-        /// <para>Represents the following element tag in the schema: vt:uint.</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes
-        /// </remarks>
-        public OfficeOpenXml.VariantTypes.VTUnsignedInteger? VTUnsignedInteger
-        {
-            get => GetElement(OfficeOpenXml.VariantTypes.VTUnsignedInteger.ElementType) as OfficeOpenXml.VariantTypes.VTUnsignedInteger;
-            set => SetElement(value, OfficeOpenXml.VariantTypes.VTUnsignedInteger.ElementType);
-        }
-
-        /// <summary>
-        /// <para>4-Byte Real Number.</para>
-        /// <para>Represents the following element tag in the schema: vt:r4.</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes
-        /// </remarks>
-        public OfficeOpenXml.VariantTypes.VTFloat? VTFloat
-        {
-            get => GetElement(OfficeOpenXml.VariantTypes.VTFloat.ElementType) as OfficeOpenXml.VariantTypes.VTFloat;
-            set => SetElement(value, OfficeOpenXml.VariantTypes.VTFloat.ElementType);
-        }
-
-        /// <summary>
-        /// <para>8-Byte Real Number.</para>
-        /// <para>Represents the following element tag in the schema: vt:r8.</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes
-        /// </remarks>
-        public OfficeOpenXml.VariantTypes.VTDouble? VTDouble
-        {
-            get => GetElement(OfficeOpenXml.VariantTypes.VTDouble.ElementType) as OfficeOpenXml.VariantTypes.VTDouble;
-            set => SetElement(value, OfficeOpenXml.VariantTypes.VTDouble.ElementType);
-        }
-
-        /// <summary>
-        /// <para>Decimal.</para>
-        /// <para>Represents the following element tag in the schema: vt:decimal.</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes
-        /// </remarks>
-        public OfficeOpenXml.VariantTypes.VTDecimal? VTDecimal
-        {
-            get => GetElement(OfficeOpenXml.VariantTypes.VTDecimal.ElementType) as OfficeOpenXml.VariantTypes.VTDecimal;
-            set => SetElement(value, OfficeOpenXml.VariantTypes.VTDecimal.ElementType);
-        }
-
-        /// <summary>
-        /// <para>LPSTR.</para>
-        /// <para>Represents the following element tag in the schema: vt:lpstr.</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes
-        /// </remarks>
-        public OfficeOpenXml.VariantTypes.VTLPSTR? VTLPSTR
-        {
-            get => GetElement(OfficeOpenXml.VariantTypes.VTLPSTR.ElementType) as OfficeOpenXml.VariantTypes.VTLPSTR;
-            set => SetElement(value, OfficeOpenXml.VariantTypes.VTLPSTR.ElementType);
-        }
-
-        /// <summary>
-        /// <para>LPWSTR.</para>
-        /// <para>Represents the following element tag in the schema: vt:lpwstr.</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes
-        /// </remarks>
-        public OfficeOpenXml.VariantTypes.VTLPWSTR? VTLPWSTR
-        {
-            get => GetElement(OfficeOpenXml.VariantTypes.VTLPWSTR.ElementType) as OfficeOpenXml.VariantTypes.VTLPWSTR;
-            set => SetElement(value, OfficeOpenXml.VariantTypes.VTLPWSTR.ElementType);
-        }
-
-        /// <summary>
-        /// <para>Basic String.</para>
-        /// <para>Represents the following element tag in the schema: vt:bstr.</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes
-        /// </remarks>
-        public OfficeOpenXml.VariantTypes.VTBString? VTBString
-        {
-            get => GetElement(OfficeOpenXml.VariantTypes.VTBString.ElementType) as OfficeOpenXml.VariantTypes.VTBString;
-            set => SetElement(value, OfficeOpenXml.VariantTypes.VTBString.ElementType);
-        }
-
-        /// <summary>
-        /// <para>Date and Time.</para>
-        /// <para>Represents the following element tag in the schema: vt:date.</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes
-        /// </remarks>
-        public OfficeOpenXml.VariantTypes.VTDate? VTDate
-        {
-            get => GetElement(OfficeOpenXml.VariantTypes.VTDate.ElementType) as OfficeOpenXml.VariantTypes.VTDate;
-            set => SetElement(value, OfficeOpenXml.VariantTypes.VTDate.ElementType);
-        }
-
-        /// <summary>
-        /// <para>File Time.</para>
-        /// <para>Represents the following element tag in the schema: vt:filetime.</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes
-        /// </remarks>
-        public OfficeOpenXml.VariantTypes.VTFileTime? VTFileTime
-        {
-            get => GetElement(OfficeOpenXml.VariantTypes.VTFileTime.ElementType) as OfficeOpenXml.VariantTypes.VTFileTime;
-            set => SetElement(value, OfficeOpenXml.VariantTypes.VTFileTime.ElementType);
-        }
-
-        /// <summary>
-        /// <para>Boolean.</para>
-        /// <para>Represents the following element tag in the schema: vt:bool.</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes
-        /// </remarks>
-        public OfficeOpenXml.VariantTypes.VTBool? VTBool
-        {
-            get => GetElement(OfficeOpenXml.VariantTypes.VTBool.ElementType) as OfficeOpenXml.VariantTypes.VTBool;
-            set => SetElement(value, OfficeOpenXml.VariantTypes.VTBool.ElementType);
-        }
-
-        /// <summary>
-        /// <para>Currency.</para>
-        /// <para>Represents the following element tag in the schema: vt:cy.</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes
-        /// </remarks>
-        public OfficeOpenXml.VariantTypes.VTCurrency? VTCurrency
-        {
-            get => GetElement(OfficeOpenXml.VariantTypes.VTCurrency.ElementType) as OfficeOpenXml.VariantTypes.VTCurrency;
-            set => SetElement(value, OfficeOpenXml.VariantTypes.VTCurrency.ElementType);
-        }
-
-        /// <summary>
-        /// <para>Error Status Code.</para>
-        /// <para>Represents the following element tag in the schema: vt:error.</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes
-        /// </remarks>
-        public OfficeOpenXml.VariantTypes.VTError? VTError
-        {
-            get => GetElement(OfficeOpenXml.VariantTypes.VTError.ElementType) as OfficeOpenXml.VariantTypes.VTError;
-            set => SetElement(value, OfficeOpenXml.VariantTypes.VTError.ElementType);
-        }
-
-        /// <summary>
-        /// <para>Binary Stream.</para>
-        /// <para>Represents the following element tag in the schema: vt:stream.</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes
-        /// </remarks>
-        public OfficeOpenXml.VariantTypes.VTStreamData? VTStreamData
-        {
-            get => GetElement(OfficeOpenXml.VariantTypes.VTStreamData.ElementType) as OfficeOpenXml.VariantTypes.VTStreamData;
-            set => SetElement(value, OfficeOpenXml.VariantTypes.VTStreamData.ElementType);
-        }
-
-        /// <summary>
-        /// <para>Binary Stream Object.</para>
-        /// <para>Represents the following element tag in the schema: vt:ostream.</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes
-        /// </remarks>
-        public OfficeOpenXml.VariantTypes.VTOStreamData? VTOStreamData
-        {
-            get => GetElement(OfficeOpenXml.VariantTypes.VTOStreamData.ElementType) as OfficeOpenXml.VariantTypes.VTOStreamData;
-            set => SetElement(value, OfficeOpenXml.VariantTypes.VTOStreamData.ElementType);
-        }
-
-        /// <summary>
-        /// <para>Binary Storage.</para>
-        /// <para>Represents the following element tag in the schema: vt:storage.</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes
-        /// </remarks>
-        public OfficeOpenXml.VariantTypes.VTStorage? VTStorage
-        {
-            get => GetElement(OfficeOpenXml.VariantTypes.VTStorage.ElementType) as OfficeOpenXml.VariantTypes.VTStorage;
-            set => SetElement(value, OfficeOpenXml.VariantTypes.VTStorage.ElementType);
-        }
-
-        /// <summary>
-        /// <para>Binary Storage Object.</para>
-        /// <para>Represents the following element tag in the schema: vt:ostorage.</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes
-        /// </remarks>
-        public OfficeOpenXml.VariantTypes.VTOStorage? VTOStorage
-        {
-            get => GetElement(OfficeOpenXml.VariantTypes.VTOStorage.ElementType) as OfficeOpenXml.VariantTypes.VTOStorage;
-            set => SetElement(value, OfficeOpenXml.VariantTypes.VTOStorage.ElementType);
-        }
-
-        /// <summary>
-        /// <para>Binary Versioned Stream.</para>
-        /// <para>Represents the following element tag in the schema: vt:vstream.</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes
-        /// </remarks>
-        public OfficeOpenXml.VariantTypes.VTVStreamData? VTVStreamData
-        {
-            get => GetElement(OfficeOpenXml.VariantTypes.VTVStreamData.ElementType) as OfficeOpenXml.VariantTypes.VTVStreamData;
-            set => SetElement(value, OfficeOpenXml.VariantTypes.VTVStreamData.ElementType);
-        }
-
-        /// <summary>
-        /// <para>Class ID.</para>
-        /// <para>Represents the following element tag in the schema: vt:clsid.</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes
-        /// </remarks>
-        public OfficeOpenXml.VariantTypes.VTClassId? VTClassId
-        {
-            get => GetElement(OfficeOpenXml.VariantTypes.VTClassId.ElementType) as OfficeOpenXml.VariantTypes.VTClassId;
-            set => SetElement(value, OfficeOpenXml.VariantTypes.VTClassId.ElementType);
-        }
-
-        /// <summary>
-        /// <para>Clipboard Data.</para>
-        /// <para>Represents the following element tag in the schema: vt:cf.</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes
-        /// </remarks>
-        public OfficeOpenXml.VariantTypes.VTClipboardData? VTClipboardData
-        {
-            get => GetElement(OfficeOpenXml.VariantTypes.VTClipboardData.ElementType) as OfficeOpenXml.VariantTypes.VTClipboardData;
-            set => SetElement(value, OfficeOpenXml.VariantTypes.VTClipboardData.ElementType);
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<Variant>(deep);
+        get => GetElement(OfficeOpenXml.VariantTypes.Variant.ElementType) as OfficeOpenXml.VariantTypes.Variant;
+        set => SetElement(value, OfficeOpenXml.VariantTypes.Variant.ElementType);
     }
 
     /// <summary>
     /// <para>Vector.</para>
-    /// <para>This class is available in Office 2007 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is vt:vector.</para>
+    /// <para>Represents the following element tag in the schema: vt:vector.</para>
     /// </summary>
     /// <remarks>
-    /// <para>The following table lists the possible child types:</para>
-    /// <list type="bullet">
-    ///   <item><description><see cref="OfficeOpenXml.VariantTypes.VTClipboardData" /> <c>&lt;vt:cf></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.VariantTypes.Variant" /> <c>&lt;vt:variant></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.VariantTypes.VTClassId" /> <c>&lt;vt:clsid></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.VariantTypes.VTCurrency" /> <c>&lt;vt:cy></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.VariantTypes.VTError" /> <c>&lt;vt:error></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.VariantTypes.VTBool" /> <c>&lt;vt:bool></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.VariantTypes.VTByte" /> <c>&lt;vt:i1></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.VariantTypes.VTDate" /> <c>&lt;vt:date></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.VariantTypes.VTFileTime" /> <c>&lt;vt:filetime></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.VariantTypes.VTDouble" /> <c>&lt;vt:r8></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.VariantTypes.VTFloat" /> <c>&lt;vt:r4></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.VariantTypes.VTInt32" /> <c>&lt;vt:i4></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.VariantTypes.VTInt64" /> <c>&lt;vt:i8></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.VariantTypes.VTShort" /> <c>&lt;vt:i2></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.VariantTypes.VTLPSTR" /> <c>&lt;vt:lpstr></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.VariantTypes.VTLPWSTR" /> <c>&lt;vt:lpwstr></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.VariantTypes.VTBString" /> <c>&lt;vt:bstr></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.VariantTypes.VTUnsignedByte" /> <c>&lt;vt:ui1></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.VariantTypes.VTUnsignedInt32" /> <c>&lt;vt:ui4></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.VariantTypes.VTUnsignedInt64" /> <c>&lt;vt:ui8></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.VariantTypes.VTUnsignedShort" /> <c>&lt;vt:ui2></c></description></item>
-    /// </list>
+    /// xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes
     /// </remarks>
-    public partial class VTVector : OpenXmlCompositeElement
+    public OfficeOpenXml.VariantTypes.VTVector? VTVector
     {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes", "vector");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes", "CT_Vector");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the VTVector class.
-        /// </summary>
-        public VTVector()
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the VTVector class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public VTVector(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the VTVector class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public VTVector(params OpenXmlElement[] childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the VTVector class from outer XML.
-        /// </summary>
-        /// <param name="outerXml">Specifies the outer XML of the element.</param>
-        public VTVector(string outerXml) : base(outerXml)
-        {
-        }
-
-        /// <summary>
-        /// <para>Vector Base Type</para>
-        /// <para>Represents the following attribute in the schema: baseType</para>
-        /// </summary>
-        public EnumValue<OfficeOpenXml.VariantTypes.VectorBaseValues>? BaseType
-        {
-            get => GetAttribute<EnumValue<OfficeOpenXml.VariantTypes.VectorBaseValues>>();
-            set => SetAttribute(value);
-        }
-
-        /// <summary>
-        /// <para>Vector Size</para>
-        /// <para>Represents the following attribute in the schema: size</para>
-        /// </summary>
-        public UInt32Value? Size
-        {
-            get => GetAttribute<UInt32Value>();
-            set => SetAttribute(value);
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-            builder.AddChild(OfficeOpenXml.VariantTypes.VTClipboardData.ElementType, static () => new OfficeOpenXml.VariantTypes.VTClipboardData());
-            builder.AddChild(OfficeOpenXml.VariantTypes.Variant.ElementType, static () => new OfficeOpenXml.VariantTypes.Variant());
-            builder.AddChild(OfficeOpenXml.VariantTypes.VTClassId.ElementType, static () => new OfficeOpenXml.VariantTypes.VTClassId());
-            builder.AddChild(OfficeOpenXml.VariantTypes.VTCurrency.ElementType, static () => new OfficeOpenXml.VariantTypes.VTCurrency());
-            builder.AddChild(OfficeOpenXml.VariantTypes.VTError.ElementType, static () => new OfficeOpenXml.VariantTypes.VTError());
-            builder.AddChild(OfficeOpenXml.VariantTypes.VTBool.ElementType, static () => new OfficeOpenXml.VariantTypes.VTBool());
-            builder.AddChild(OfficeOpenXml.VariantTypes.VTByte.ElementType, static () => new OfficeOpenXml.VariantTypes.VTByte());
-            builder.AddChild(OfficeOpenXml.VariantTypes.VTDate.ElementType, static () => new OfficeOpenXml.VariantTypes.VTDate());
-            builder.AddChild(OfficeOpenXml.VariantTypes.VTFileTime.ElementType, static () => new OfficeOpenXml.VariantTypes.VTFileTime());
-            builder.AddChild(OfficeOpenXml.VariantTypes.VTDouble.ElementType, static () => new OfficeOpenXml.VariantTypes.VTDouble());
-            builder.AddChild(OfficeOpenXml.VariantTypes.VTFloat.ElementType, static () => new OfficeOpenXml.VariantTypes.VTFloat());
-            builder.AddChild(OfficeOpenXml.VariantTypes.VTInt32.ElementType, static () => new OfficeOpenXml.VariantTypes.VTInt32());
-            builder.AddChild(OfficeOpenXml.VariantTypes.VTInt64.ElementType, static () => new OfficeOpenXml.VariantTypes.VTInt64());
-            builder.AddChild(OfficeOpenXml.VariantTypes.VTShort.ElementType, static () => new OfficeOpenXml.VariantTypes.VTShort());
-            builder.AddChild(OfficeOpenXml.VariantTypes.VTLPSTR.ElementType, static () => new OfficeOpenXml.VariantTypes.VTLPSTR());
-            builder.AddChild(OfficeOpenXml.VariantTypes.VTLPWSTR.ElementType, static () => new OfficeOpenXml.VariantTypes.VTLPWSTR());
-            builder.AddChild(OfficeOpenXml.VariantTypes.VTBString.ElementType, static () => new OfficeOpenXml.VariantTypes.VTBString());
-            builder.AddChild(OfficeOpenXml.VariantTypes.VTUnsignedByte.ElementType, static () => new OfficeOpenXml.VariantTypes.VTUnsignedByte());
-            builder.AddChild(OfficeOpenXml.VariantTypes.VTUnsignedInt32.ElementType, static () => new OfficeOpenXml.VariantTypes.VTUnsignedInt32());
-            builder.AddChild(OfficeOpenXml.VariantTypes.VTUnsignedInt64.ElementType, static () => new OfficeOpenXml.VariantTypes.VTUnsignedInt64());
-            builder.AddChild(OfficeOpenXml.VariantTypes.VTUnsignedShort.ElementType, static () => new OfficeOpenXml.VariantTypes.VTUnsignedShort());
-            builder.AddElement<VTVector>()
-                .AddAttribute("baseType", a => a.BaseType, aBuilder =>
-                {
-                    aBuilder.AddValidator(RequiredValidator.Instance);
-                })
-                .AddAttribute("size", a => a.Size, aBuilder =>
-                {
-                    aBuilder.AddValidator(RequiredValidator.Instance);
-                });
-            builder.Particle = new CompositeParticle.Builder(ParticleType.Choice, 1, 0)
-            {
-                new ElementParticle(OfficeOpenXml.VariantTypes.Variant.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.VariantTypes.VTByte.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.VariantTypes.VTShort.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.VariantTypes.VTInt32.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.VariantTypes.VTInt64.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.VariantTypes.VTUnsignedByte.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.VariantTypes.VTUnsignedShort.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.VariantTypes.VTUnsignedInt32.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.VariantTypes.VTUnsignedInt64.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.VariantTypes.VTFloat.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.VariantTypes.VTDouble.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.VariantTypes.VTLPSTR.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.VariantTypes.VTLPWSTR.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.VariantTypes.VTBString.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.VariantTypes.VTDate.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.VariantTypes.VTFileTime.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.VariantTypes.VTBool.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.VariantTypes.VTCurrency.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.VariantTypes.VTError.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.VariantTypes.VTClassId.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.VariantTypes.VTClipboardData.ElementType, 1, 1)
-            };
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<VTVector>(deep);
+        get => GetElement(OfficeOpenXml.VariantTypes.VTVector.ElementType) as OfficeOpenXml.VariantTypes.VTVector;
+        set => SetElement(value, OfficeOpenXml.VariantTypes.VTVector.ElementType);
     }
 
     /// <summary>
     /// <para>Array.</para>
-    /// <para>This class is available in Office 2007 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is vt:array.</para>
+    /// <para>Represents the following element tag in the schema: vt:array.</para>
     /// </summary>
     /// <remarks>
-    /// <para>The following table lists the possible child types:</para>
-    /// <list type="bullet">
-    ///   <item><description><see cref="OfficeOpenXml.VariantTypes.Variant" /> <c>&lt;vt:variant></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.VariantTypes.VTCurrency" /> <c>&lt;vt:cy></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.VariantTypes.VTError" /> <c>&lt;vt:error></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.VariantTypes.VTBool" /> <c>&lt;vt:bool></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.VariantTypes.VTByte" /> <c>&lt;vt:i1></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.VariantTypes.VTDate" /> <c>&lt;vt:date></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.VariantTypes.VTDecimal" /> <c>&lt;vt:decimal></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.VariantTypes.VTDouble" /> <c>&lt;vt:r8></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.VariantTypes.VTFloat" /> <c>&lt;vt:r4></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.VariantTypes.VTInt32" /> <c>&lt;vt:i4></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.VariantTypes.VTInteger" /> <c>&lt;vt:int></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.VariantTypes.VTShort" /> <c>&lt;vt:i2></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.VariantTypes.VTBString" /> <c>&lt;vt:bstr></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.VariantTypes.VTUnsignedByte" /> <c>&lt;vt:ui1></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.VariantTypes.VTUnsignedInt32" /> <c>&lt;vt:ui4></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.VariantTypes.VTUnsignedInteger" /> <c>&lt;vt:uint></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.VariantTypes.VTUnsignedShort" /> <c>&lt;vt:ui2></c></description></item>
-    /// </list>
+    /// xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes
     /// </remarks>
-    public partial class VTArray : OpenXmlCompositeElement
+    public OfficeOpenXml.VariantTypes.VTArray? VTArray
     {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes", "array");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes", "CT_Array");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the VTArray class.
-        /// </summary>
-        public VTArray()
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the VTArray class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public VTArray(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the VTArray class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public VTArray(params OpenXmlElement[] childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the VTArray class from outer XML.
-        /// </summary>
-        /// <param name="outerXml">Specifies the outer XML of the element.</param>
-        public VTArray(string outerXml) : base(outerXml)
-        {
-        }
-
-        /// <summary>
-        /// <para>Array Lower Bounds Attribute</para>
-        /// <para>Represents the following attribute in the schema: lBound</para>
-        /// </summary>
-        public Int32Value? LowerBounds
-        {
-            get => GetAttribute<Int32Value>();
-            set => SetAttribute(value);
-        }
-
-        /// <summary>
-        /// <para>Array Upper Bounds Attribute</para>
-        /// <para>Represents the following attribute in the schema: uBound</para>
-        /// </summary>
-        public Int32Value? UpperBounds
-        {
-            get => GetAttribute<Int32Value>();
-            set => SetAttribute(value);
-        }
-
-        /// <summary>
-        /// <para>Array Base Type</para>
-        /// <para>Represents the following attribute in the schema: baseType</para>
-        /// </summary>
-        public EnumValue<OfficeOpenXml.VariantTypes.ArrayBaseValues>? BaseType
-        {
-            get => GetAttribute<EnumValue<OfficeOpenXml.VariantTypes.ArrayBaseValues>>();
-            set => SetAttribute(value);
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-            builder.AddChild(OfficeOpenXml.VariantTypes.Variant.ElementType, static () => new OfficeOpenXml.VariantTypes.Variant());
-            builder.AddChild(OfficeOpenXml.VariantTypes.VTCurrency.ElementType, static () => new OfficeOpenXml.VariantTypes.VTCurrency());
-            builder.AddChild(OfficeOpenXml.VariantTypes.VTError.ElementType, static () => new OfficeOpenXml.VariantTypes.VTError());
-            builder.AddChild(OfficeOpenXml.VariantTypes.VTBool.ElementType, static () => new OfficeOpenXml.VariantTypes.VTBool());
-            builder.AddChild(OfficeOpenXml.VariantTypes.VTByte.ElementType, static () => new OfficeOpenXml.VariantTypes.VTByte());
-            builder.AddChild(OfficeOpenXml.VariantTypes.VTDate.ElementType, static () => new OfficeOpenXml.VariantTypes.VTDate());
-            builder.AddChild(OfficeOpenXml.VariantTypes.VTDecimal.ElementType, static () => new OfficeOpenXml.VariantTypes.VTDecimal());
-            builder.AddChild(OfficeOpenXml.VariantTypes.VTDouble.ElementType, static () => new OfficeOpenXml.VariantTypes.VTDouble());
-            builder.AddChild(OfficeOpenXml.VariantTypes.VTFloat.ElementType, static () => new OfficeOpenXml.VariantTypes.VTFloat());
-            builder.AddChild(OfficeOpenXml.VariantTypes.VTInt32.ElementType, static () => new OfficeOpenXml.VariantTypes.VTInt32());
-            builder.AddChild(OfficeOpenXml.VariantTypes.VTInteger.ElementType, static () => new OfficeOpenXml.VariantTypes.VTInteger());
-            builder.AddChild(OfficeOpenXml.VariantTypes.VTShort.ElementType, static () => new OfficeOpenXml.VariantTypes.VTShort());
-            builder.AddChild(OfficeOpenXml.VariantTypes.VTBString.ElementType, static () => new OfficeOpenXml.VariantTypes.VTBString());
-            builder.AddChild(OfficeOpenXml.VariantTypes.VTUnsignedByte.ElementType, static () => new OfficeOpenXml.VariantTypes.VTUnsignedByte());
-            builder.AddChild(OfficeOpenXml.VariantTypes.VTUnsignedInt32.ElementType, static () => new OfficeOpenXml.VariantTypes.VTUnsignedInt32());
-            builder.AddChild(OfficeOpenXml.VariantTypes.VTUnsignedInteger.ElementType, static () => new OfficeOpenXml.VariantTypes.VTUnsignedInteger());
-            builder.AddChild(OfficeOpenXml.VariantTypes.VTUnsignedShort.ElementType, static () => new OfficeOpenXml.VariantTypes.VTUnsignedShort());
-            builder.AddElement<VTArray>()
-                .AddAttribute("lBound", a => a.LowerBounds, aBuilder =>
-                {
-                    aBuilder.AddValidator(RequiredValidator.Instance);
-                })
-                .AddAttribute("uBound", a => a.UpperBounds, aBuilder =>
-                {
-                    aBuilder.AddValidator(RequiredValidator.Instance);
-                })
-                .AddAttribute("baseType", a => a.BaseType, aBuilder =>
-                {
-                    aBuilder.AddValidator(RequiredValidator.Instance);
-                });
-            builder.Particle = new CompositeParticle.Builder(ParticleType.Choice, 1, 0)
-            {
-                new ElementParticle(OfficeOpenXml.VariantTypes.Variant.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.VariantTypes.VTByte.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.VariantTypes.VTShort.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.VariantTypes.VTInt32.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.VariantTypes.VTInteger.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.VariantTypes.VTUnsignedByte.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.VariantTypes.VTUnsignedShort.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.VariantTypes.VTUnsignedInt32.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.VariantTypes.VTUnsignedInteger.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.VariantTypes.VTFloat.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.VariantTypes.VTDouble.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.VariantTypes.VTDecimal.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.VariantTypes.VTBString.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.VariantTypes.VTDate.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.VariantTypes.VTBool.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.VariantTypes.VTError.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.VariantTypes.VTCurrency.ElementType, 1, 1)
-            };
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<VTArray>(deep);
+        get => GetElement(OfficeOpenXml.VariantTypes.VTArray.ElementType) as OfficeOpenXml.VariantTypes.VTArray;
+        set => SetElement(value, OfficeOpenXml.VariantTypes.VTArray.ElementType);
     }
 
     /// <summary>
     /// <para>Binary Blob.</para>
-    /// <para>This class is available in Office 2007 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is vt:blob.</para>
+    /// <para>Represents the following element tag in the schema: vt:blob.</para>
     /// </summary>
-    public partial class VTBlob : OpenXmlLeafTextElement
+    /// <remarks>
+    /// xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes
+    /// </remarks>
+    public OfficeOpenXml.VariantTypes.VTBlob? VTBlob
     {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes", "blob");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://www.w3.org/2001/XMLSchema", "base64Binary");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the VTBlob class.
-        /// </summary>
-        public VTBlob()
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the VTBlob class with the specified text content.
-        /// </summary>
-        /// <param name="text">Specifies the text content of the element.</param>
-        public VTBlob(string text) : base(text)
-        {
-        }
-
-        internal override OpenXmlSimpleType InnerTextToValue(string text)
-        {
-            return new Base64BinaryValue { InnerText = text };
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.AddValidator<Base64BinaryValue>(NumberValidator.Instance);
-            builder.SetSchema(ElementType);
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<VTBlob>(deep);
+        get => GetElement(OfficeOpenXml.VariantTypes.VTBlob.ElementType) as OfficeOpenXml.VariantTypes.VTBlob;
+        set => SetElement(value, OfficeOpenXml.VariantTypes.VTBlob.ElementType);
     }
 
     /// <summary>
     /// <para>Binary Blob Object.</para>
-    /// <para>This class is available in Office 2007 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is vt:oblob.</para>
+    /// <para>Represents the following element tag in the schema: vt:oblob.</para>
     /// </summary>
-    public partial class VTOBlob : OpenXmlLeafTextElement
+    /// <remarks>
+    /// xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes
+    /// </remarks>
+    public OfficeOpenXml.VariantTypes.VTOBlob? VTOBlob
     {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes", "oblob");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://www.w3.org/2001/XMLSchema", "base64Binary");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the VTOBlob class.
-        /// </summary>
-        public VTOBlob()
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the VTOBlob class with the specified text content.
-        /// </summary>
-        /// <param name="text">Specifies the text content of the element.</param>
-        public VTOBlob(string text) : base(text)
-        {
-        }
-
-        internal override OpenXmlSimpleType InnerTextToValue(string text)
-        {
-            return new Base64BinaryValue { InnerText = text };
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.AddValidator<Base64BinaryValue>(NumberValidator.Instance);
-            builder.SetSchema(ElementType);
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<VTOBlob>(deep);
-    }
-
-    /// <summary>
-    /// <para>Binary Stream.</para>
-    /// <para>This class is available in Office 2007 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is vt:stream.</para>
-    /// </summary>
-    public partial class VTStreamData : OpenXmlLeafTextElement
-    {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes", "stream");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://www.w3.org/2001/XMLSchema", "base64Binary");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the VTStreamData class.
-        /// </summary>
-        public VTStreamData()
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the VTStreamData class with the specified text content.
-        /// </summary>
-        /// <param name="text">Specifies the text content of the element.</param>
-        public VTStreamData(string text) : base(text)
-        {
-        }
-
-        internal override OpenXmlSimpleType InnerTextToValue(string text)
-        {
-            return new Base64BinaryValue { InnerText = text };
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.AddValidator<Base64BinaryValue>(NumberValidator.Instance);
-            builder.SetSchema(ElementType);
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<VTStreamData>(deep);
-    }
-
-    /// <summary>
-    /// <para>Binary Stream Object.</para>
-    /// <para>This class is available in Office 2007 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is vt:ostream.</para>
-    /// </summary>
-    public partial class VTOStreamData : OpenXmlLeafTextElement
-    {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes", "ostream");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://www.w3.org/2001/XMLSchema", "base64Binary");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the VTOStreamData class.
-        /// </summary>
-        public VTOStreamData()
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the VTOStreamData class with the specified text content.
-        /// </summary>
-        /// <param name="text">Specifies the text content of the element.</param>
-        public VTOStreamData(string text) : base(text)
-        {
-        }
-
-        internal override OpenXmlSimpleType InnerTextToValue(string text)
-        {
-            return new Base64BinaryValue { InnerText = text };
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.AddValidator<Base64BinaryValue>(NumberValidator.Instance);
-            builder.SetSchema(ElementType);
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<VTOStreamData>(deep);
-    }
-
-    /// <summary>
-    /// <para>Binary Storage.</para>
-    /// <para>This class is available in Office 2007 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is vt:storage.</para>
-    /// </summary>
-    public partial class VTStorage : OpenXmlLeafTextElement
-    {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes", "storage");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://www.w3.org/2001/XMLSchema", "base64Binary");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the VTStorage class.
-        /// </summary>
-        public VTStorage()
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the VTStorage class with the specified text content.
-        /// </summary>
-        /// <param name="text">Specifies the text content of the element.</param>
-        public VTStorage(string text) : base(text)
-        {
-        }
-
-        internal override OpenXmlSimpleType InnerTextToValue(string text)
-        {
-            return new Base64BinaryValue { InnerText = text };
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.AddValidator<Base64BinaryValue>(NumberValidator.Instance);
-            builder.SetSchema(ElementType);
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<VTStorage>(deep);
-    }
-
-    /// <summary>
-    /// <para>Binary Storage Object.</para>
-    /// <para>This class is available in Office 2007 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is vt:ostorage.</para>
-    /// </summary>
-    public partial class VTOStorage : OpenXmlLeafTextElement
-    {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes", "ostorage");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://www.w3.org/2001/XMLSchema", "base64Binary");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the VTOStorage class.
-        /// </summary>
-        public VTOStorage()
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the VTOStorage class with the specified text content.
-        /// </summary>
-        /// <param name="text">Specifies the text content of the element.</param>
-        public VTOStorage(string text) : base(text)
-        {
-        }
-
-        internal override OpenXmlSimpleType InnerTextToValue(string text)
-        {
-            return new Base64BinaryValue { InnerText = text };
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.AddValidator<Base64BinaryValue>(NumberValidator.Instance);
-            builder.SetSchema(ElementType);
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<VTOStorage>(deep);
+        get => GetElement(OfficeOpenXml.VariantTypes.VTOBlob.ElementType) as OfficeOpenXml.VariantTypes.VTOBlob;
+        set => SetElement(value, OfficeOpenXml.VariantTypes.VTOBlob.ElementType);
     }
 
     /// <summary>
     /// <para>Empty.</para>
-    /// <para>This class is available in Office 2007 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is vt:empty.</para>
+    /// <para>Represents the following element tag in the schema: vt:empty.</para>
     /// </summary>
-    public partial class VTEmpty : OpenXmlLeafElement
+    /// <remarks>
+    /// xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes
+    /// </remarks>
+    public OfficeOpenXml.VariantTypes.VTEmpty? VTEmpty
     {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes", "empty");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes", "CT_Empty");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the VTEmpty class.
-        /// </summary>
-        public VTEmpty()
-        {
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<VTEmpty>(deep);
+        get => GetElement(OfficeOpenXml.VariantTypes.VTEmpty.ElementType) as OfficeOpenXml.VariantTypes.VTEmpty;
+        set => SetElement(value, OfficeOpenXml.VariantTypes.VTEmpty.ElementType);
     }
 
     /// <summary>
     /// <para>Null.</para>
-    /// <para>This class is available in Office 2007 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is vt:null.</para>
+    /// <para>Represents the following element tag in the schema: vt:null.</para>
     /// </summary>
-    public partial class VTNull : OpenXmlLeafElement
+    /// <remarks>
+    /// xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes
+    /// </remarks>
+    public OfficeOpenXml.VariantTypes.VTNull? VTNull
     {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes", "null");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes", "CT_Null");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the VTNull class.
-        /// </summary>
-        public VTNull()
-        {
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<VTNull>(deep);
+        get => GetElement(OfficeOpenXml.VariantTypes.VTNull.ElementType) as OfficeOpenXml.VariantTypes.VTNull;
+        set => SetElement(value, OfficeOpenXml.VariantTypes.VTNull.ElementType);
     }
 
     /// <summary>
     /// <para>1-Byte Signed Integer.</para>
-    /// <para>This class is available in Office 2007 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is vt:i1.</para>
+    /// <para>Represents the following element tag in the schema: vt:i1.</para>
     /// </summary>
-    public partial class VTByte : OpenXmlLeafTextElement
+    /// <remarks>
+    /// xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes
+    /// </remarks>
+    public OfficeOpenXml.VariantTypes.VTByte? VTByte
     {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes", "i1");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://www.w3.org/2001/XMLSchema", "byte");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the VTByte class.
-        /// </summary>
-        public VTByte()
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the VTByte class with the specified text content.
-        /// </summary>
-        /// <param name="text">Specifies the text content of the element.</param>
-        public VTByte(string text) : base(text)
-        {
-        }
-
-        internal override OpenXmlSimpleType InnerTextToValue(string text)
-        {
-            return new SByteValue { InnerText = text };
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.AddValidator<SByteValue>(NumberValidator.Instance);
-            builder.SetSchema(ElementType);
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<VTByte>(deep);
+        get => GetElement(OfficeOpenXml.VariantTypes.VTByte.ElementType) as OfficeOpenXml.VariantTypes.VTByte;
+        set => SetElement(value, OfficeOpenXml.VariantTypes.VTByte.ElementType);
     }
 
     /// <summary>
     /// <para>2-Byte Signed Integer.</para>
-    /// <para>This class is available in Office 2007 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is vt:i2.</para>
+    /// <para>Represents the following element tag in the schema: vt:i2.</para>
     /// </summary>
-    public partial class VTShort : OpenXmlLeafTextElement
+    /// <remarks>
+    /// xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes
+    /// </remarks>
+    public OfficeOpenXml.VariantTypes.VTShort? VTShort
     {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes", "i2");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://www.w3.org/2001/XMLSchema", "short");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the VTShort class.
-        /// </summary>
-        public VTShort()
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the VTShort class with the specified text content.
-        /// </summary>
-        /// <param name="text">Specifies the text content of the element.</param>
-        public VTShort(string text) : base(text)
-        {
-        }
-
-        internal override OpenXmlSimpleType InnerTextToValue(string text)
-        {
-            return new Int16Value { InnerText = text };
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.AddValidator<Int16Value>(NumberValidator.Instance);
-            builder.SetSchema(ElementType);
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<VTShort>(deep);
+        get => GetElement(OfficeOpenXml.VariantTypes.VTShort.ElementType) as OfficeOpenXml.VariantTypes.VTShort;
+        set => SetElement(value, OfficeOpenXml.VariantTypes.VTShort.ElementType);
     }
 
     /// <summary>
     /// <para>4-Byte Signed Integer.</para>
-    /// <para>This class is available in Office 2007 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is vt:i4.</para>
+    /// <para>Represents the following element tag in the schema: vt:i4.</para>
     /// </summary>
-    public partial class VTInt32 : OpenXmlLeafTextElement
+    /// <remarks>
+    /// xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes
+    /// </remarks>
+    public OfficeOpenXml.VariantTypes.VTInt32? VTInt32
     {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes", "i4");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://www.w3.org/2001/XMLSchema", "int");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the VTInt32 class.
-        /// </summary>
-        public VTInt32()
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the VTInt32 class with the specified text content.
-        /// </summary>
-        /// <param name="text">Specifies the text content of the element.</param>
-        public VTInt32(string text) : base(text)
-        {
-        }
-
-        internal override OpenXmlSimpleType InnerTextToValue(string text)
-        {
-            return new Int32Value { InnerText = text };
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.AddValidator<Int32Value>(NumberValidator.Instance);
-            builder.SetSchema(ElementType);
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<VTInt32>(deep);
-    }
-
-    /// <summary>
-    /// <para>Integer.</para>
-    /// <para>This class is available in Office 2007 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is vt:int.</para>
-    /// </summary>
-    public partial class VTInteger : OpenXmlLeafTextElement
-    {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes", "int");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://www.w3.org/2001/XMLSchema", "int");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the VTInteger class.
-        /// </summary>
-        public VTInteger()
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the VTInteger class with the specified text content.
-        /// </summary>
-        /// <param name="text">Specifies the text content of the element.</param>
-        public VTInteger(string text) : base(text)
-        {
-        }
-
-        internal override OpenXmlSimpleType InnerTextToValue(string text)
-        {
-            return new Int32Value { InnerText = text };
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.AddValidator<Int32Value>(NumberValidator.Instance);
-            builder.SetSchema(ElementType);
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<VTInteger>(deep);
+        get => GetElement(OfficeOpenXml.VariantTypes.VTInt32.ElementType) as OfficeOpenXml.VariantTypes.VTInt32;
+        set => SetElement(value, OfficeOpenXml.VariantTypes.VTInt32.ElementType);
     }
 
     /// <summary>
     /// <para>8-Byte Signed Integer.</para>
-    /// <para>This class is available in Office 2007 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is vt:i8.</para>
+    /// <para>Represents the following element tag in the schema: vt:i8.</para>
     /// </summary>
-    public partial class VTInt64 : OpenXmlLeafTextElement
+    /// <remarks>
+    /// xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes
+    /// </remarks>
+    public OfficeOpenXml.VariantTypes.VTInt64? VTInt64
     {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes", "i8");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://www.w3.org/2001/XMLSchema", "long");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+        get => GetElement(OfficeOpenXml.VariantTypes.VTInt64.ElementType) as OfficeOpenXml.VariantTypes.VTInt64;
+        set => SetElement(value, OfficeOpenXml.VariantTypes.VTInt64.ElementType);
+    }
 
-        /// <summary>
-        /// Initializes a new instance of the VTInt64 class.
-        /// </summary>
-        public VTInt64()
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the VTInt64 class with the specified text content.
-        /// </summary>
-        /// <param name="text">Specifies the text content of the element.</param>
-        public VTInt64(string text) : base(text)
-        {
-        }
-
-        internal override OpenXmlSimpleType InnerTextToValue(string text)
-        {
-            return new Int64Value { InnerText = text };
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.AddValidator<Int64Value>(NumberValidator.Instance);
-            builder.SetSchema(ElementType);
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<VTInt64>(deep);
+    /// <summary>
+    /// <para>Integer.</para>
+    /// <para>Represents the following element tag in the schema: vt:int.</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes
+    /// </remarks>
+    public OfficeOpenXml.VariantTypes.VTInteger? VTInteger
+    {
+        get => GetElement(OfficeOpenXml.VariantTypes.VTInteger.ElementType) as OfficeOpenXml.VariantTypes.VTInteger;
+        set => SetElement(value, OfficeOpenXml.VariantTypes.VTInteger.ElementType);
     }
 
     /// <summary>
     /// <para>1-Byte Unsigned Integer.</para>
-    /// <para>This class is available in Office 2007 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is vt:ui1.</para>
+    /// <para>Represents the following element tag in the schema: vt:ui1.</para>
     /// </summary>
-    public partial class VTUnsignedByte : OpenXmlLeafTextElement
+    /// <remarks>
+    /// xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes
+    /// </remarks>
+    public OfficeOpenXml.VariantTypes.VTUnsignedByte? VTUnsignedByte
     {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes", "ui1");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://www.w3.org/2001/XMLSchema", "unsignedByte");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the VTUnsignedByte class.
-        /// </summary>
-        public VTUnsignedByte()
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the VTUnsignedByte class with the specified text content.
-        /// </summary>
-        /// <param name="text">Specifies the text content of the element.</param>
-        public VTUnsignedByte(string text) : base(text)
-        {
-        }
-
-        internal override OpenXmlSimpleType InnerTextToValue(string text)
-        {
-            return new ByteValue { InnerText = text };
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.AddValidator<ByteValue>(NumberValidator.Instance);
-            builder.SetSchema(ElementType);
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<VTUnsignedByte>(deep);
+        get => GetElement(OfficeOpenXml.VariantTypes.VTUnsignedByte.ElementType) as OfficeOpenXml.VariantTypes.VTUnsignedByte;
+        set => SetElement(value, OfficeOpenXml.VariantTypes.VTUnsignedByte.ElementType);
     }
 
     /// <summary>
     /// <para>2-Byte Unsigned Integer.</para>
-    /// <para>This class is available in Office 2007 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is vt:ui2.</para>
+    /// <para>Represents the following element tag in the schema: vt:ui2.</para>
     /// </summary>
-    public partial class VTUnsignedShort : OpenXmlLeafTextElement
+    /// <remarks>
+    /// xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes
+    /// </remarks>
+    public OfficeOpenXml.VariantTypes.VTUnsignedShort? VTUnsignedShort
     {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes", "ui2");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://www.w3.org/2001/XMLSchema", "unsignedShort");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the VTUnsignedShort class.
-        /// </summary>
-        public VTUnsignedShort()
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the VTUnsignedShort class with the specified text content.
-        /// </summary>
-        /// <param name="text">Specifies the text content of the element.</param>
-        public VTUnsignedShort(string text) : base(text)
-        {
-        }
-
-        internal override OpenXmlSimpleType InnerTextToValue(string text)
-        {
-            return new UInt16Value { InnerText = text };
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.AddValidator<UInt16Value>(NumberValidator.Instance);
-            builder.SetSchema(ElementType);
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<VTUnsignedShort>(deep);
+        get => GetElement(OfficeOpenXml.VariantTypes.VTUnsignedShort.ElementType) as OfficeOpenXml.VariantTypes.VTUnsignedShort;
+        set => SetElement(value, OfficeOpenXml.VariantTypes.VTUnsignedShort.ElementType);
     }
 
     /// <summary>
     /// <para>4-Byte Unsigned Integer.</para>
-    /// <para>This class is available in Office 2007 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is vt:ui4.</para>
+    /// <para>Represents the following element tag in the schema: vt:ui4.</para>
     /// </summary>
-    public partial class VTUnsignedInt32 : OpenXmlLeafTextElement
+    /// <remarks>
+    /// xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes
+    /// </remarks>
+    public OfficeOpenXml.VariantTypes.VTUnsignedInt32? VTUnsignedInt32
     {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes", "ui4");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://www.w3.org/2001/XMLSchema", "unsignedInt");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the VTUnsignedInt32 class.
-        /// </summary>
-        public VTUnsignedInt32()
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the VTUnsignedInt32 class with the specified text content.
-        /// </summary>
-        /// <param name="text">Specifies the text content of the element.</param>
-        public VTUnsignedInt32(string text) : base(text)
-        {
-        }
-
-        internal override OpenXmlSimpleType InnerTextToValue(string text)
-        {
-            return new UInt32Value { InnerText = text };
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.AddValidator<UInt32Value>(NumberValidator.Instance);
-            builder.SetSchema(ElementType);
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<VTUnsignedInt32>(deep);
-    }
-
-    /// <summary>
-    /// <para>Unsigned Integer.</para>
-    /// <para>This class is available in Office 2007 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is vt:uint.</para>
-    /// </summary>
-    public partial class VTUnsignedInteger : OpenXmlLeafTextElement
-    {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes", "uint");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://www.w3.org/2001/XMLSchema", "unsignedInt");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the VTUnsignedInteger class.
-        /// </summary>
-        public VTUnsignedInteger()
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the VTUnsignedInteger class with the specified text content.
-        /// </summary>
-        /// <param name="text">Specifies the text content of the element.</param>
-        public VTUnsignedInteger(string text) : base(text)
-        {
-        }
-
-        internal override OpenXmlSimpleType InnerTextToValue(string text)
-        {
-            return new UInt32Value { InnerText = text };
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.AddValidator<UInt32Value>(NumberValidator.Instance);
-            builder.SetSchema(ElementType);
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<VTUnsignedInteger>(deep);
+        get => GetElement(OfficeOpenXml.VariantTypes.VTUnsignedInt32.ElementType) as OfficeOpenXml.VariantTypes.VTUnsignedInt32;
+        set => SetElement(value, OfficeOpenXml.VariantTypes.VTUnsignedInt32.ElementType);
     }
 
     /// <summary>
     /// <para>8-Byte Unsigned Integer.</para>
-    /// <para>This class is available in Office 2007 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is vt:ui8.</para>
+    /// <para>Represents the following element tag in the schema: vt:ui8.</para>
     /// </summary>
-    public partial class VTUnsignedInt64 : OpenXmlLeafTextElement
+    /// <remarks>
+    /// xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes
+    /// </remarks>
+    public OfficeOpenXml.VariantTypes.VTUnsignedInt64? VTUnsignedInt64
     {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes", "ui8");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://www.w3.org/2001/XMLSchema", "unsignedLong");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+        get => GetElement(OfficeOpenXml.VariantTypes.VTUnsignedInt64.ElementType) as OfficeOpenXml.VariantTypes.VTUnsignedInt64;
+        set => SetElement(value, OfficeOpenXml.VariantTypes.VTUnsignedInt64.ElementType);
+    }
 
-        /// <summary>
-        /// Initializes a new instance of the VTUnsignedInt64 class.
-        /// </summary>
-        public VTUnsignedInt64()
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the VTUnsignedInt64 class with the specified text content.
-        /// </summary>
-        /// <param name="text">Specifies the text content of the element.</param>
-        public VTUnsignedInt64(string text) : base(text)
-        {
-        }
-
-        internal override OpenXmlSimpleType InnerTextToValue(string text)
-        {
-            return new UInt64Value { InnerText = text };
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.AddValidator<UInt64Value>(NumberValidator.Instance);
-            builder.SetSchema(ElementType);
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<VTUnsignedInt64>(deep);
+    /// <summary>
+    /// <para>Unsigned Integer.</para>
+    /// <para>Represents the following element tag in the schema: vt:uint.</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes
+    /// </remarks>
+    public OfficeOpenXml.VariantTypes.VTUnsignedInteger? VTUnsignedInteger
+    {
+        get => GetElement(OfficeOpenXml.VariantTypes.VTUnsignedInteger.ElementType) as OfficeOpenXml.VariantTypes.VTUnsignedInteger;
+        set => SetElement(value, OfficeOpenXml.VariantTypes.VTUnsignedInteger.ElementType);
     }
 
     /// <summary>
     /// <para>4-Byte Real Number.</para>
-    /// <para>This class is available in Office 2007 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is vt:r4.</para>
+    /// <para>Represents the following element tag in the schema: vt:r4.</para>
     /// </summary>
-    public partial class VTFloat : OpenXmlLeafTextElement
+    /// <remarks>
+    /// xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes
+    /// </remarks>
+    public OfficeOpenXml.VariantTypes.VTFloat? VTFloat
     {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes", "r4");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://www.w3.org/2001/XMLSchema", "float");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the VTFloat class.
-        /// </summary>
-        public VTFloat()
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the VTFloat class with the specified text content.
-        /// </summary>
-        /// <param name="text">Specifies the text content of the element.</param>
-        public VTFloat(string text) : base(text)
-        {
-        }
-
-        internal override OpenXmlSimpleType InnerTextToValue(string text)
-        {
-            return new SingleValue { InnerText = text };
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.AddValidator<SingleValue>(NumberValidator.Instance);
-            builder.SetSchema(ElementType);
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<VTFloat>(deep);
+        get => GetElement(OfficeOpenXml.VariantTypes.VTFloat.ElementType) as OfficeOpenXml.VariantTypes.VTFloat;
+        set => SetElement(value, OfficeOpenXml.VariantTypes.VTFloat.ElementType);
     }
 
     /// <summary>
     /// <para>8-Byte Real Number.</para>
-    /// <para>This class is available in Office 2007 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is vt:r8.</para>
+    /// <para>Represents the following element tag in the schema: vt:r8.</para>
     /// </summary>
-    public partial class VTDouble : OpenXmlLeafTextElement
+    /// <remarks>
+    /// xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes
+    /// </remarks>
+    public OfficeOpenXml.VariantTypes.VTDouble? VTDouble
     {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes", "r8");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://www.w3.org/2001/XMLSchema", "double");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the VTDouble class.
-        /// </summary>
-        public VTDouble()
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the VTDouble class with the specified text content.
-        /// </summary>
-        /// <param name="text">Specifies the text content of the element.</param>
-        public VTDouble(string text) : base(text)
-        {
-        }
-
-        internal override OpenXmlSimpleType InnerTextToValue(string text)
-        {
-            return new DoubleValue { InnerText = text };
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.AddValidator<DoubleValue>(NumberValidator.Instance);
-            builder.SetSchema(ElementType);
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<VTDouble>(deep);
+        get => GetElement(OfficeOpenXml.VariantTypes.VTDouble.ElementType) as OfficeOpenXml.VariantTypes.VTDouble;
+        set => SetElement(value, OfficeOpenXml.VariantTypes.VTDouble.ElementType);
     }
 
     /// <summary>
     /// <para>Decimal.</para>
-    /// <para>This class is available in Office 2007 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is vt:decimal.</para>
+    /// <para>Represents the following element tag in the schema: vt:decimal.</para>
     /// </summary>
-    public partial class VTDecimal : OpenXmlLeafTextElement
+    /// <remarks>
+    /// xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes
+    /// </remarks>
+    public OfficeOpenXml.VariantTypes.VTDecimal? VTDecimal
     {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes", "decimal");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://www.w3.org/2001/XMLSchema", "decimal");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the VTDecimal class.
-        /// </summary>
-        public VTDecimal()
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the VTDecimal class with the specified text content.
-        /// </summary>
-        /// <param name="text">Specifies the text content of the element.</param>
-        public VTDecimal(string text) : base(text)
-        {
-        }
-
-        internal override OpenXmlSimpleType InnerTextToValue(string text)
-        {
-            return new DecimalValue { InnerText = text };
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.AddValidator<DecimalValue>(NumberValidator.Instance);
-            builder.SetSchema(ElementType);
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<VTDecimal>(deep);
+        get => GetElement(OfficeOpenXml.VariantTypes.VTDecimal.ElementType) as OfficeOpenXml.VariantTypes.VTDecimal;
+        set => SetElement(value, OfficeOpenXml.VariantTypes.VTDecimal.ElementType);
     }
 
     /// <summary>
     /// <para>LPSTR.</para>
-    /// <para>This class is available in Office 2007 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is vt:lpstr.</para>
+    /// <para>Represents the following element tag in the schema: vt:lpstr.</para>
     /// </summary>
-    public partial class VTLPSTR : OpenXmlLeafTextElement
+    /// <remarks>
+    /// xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes
+    /// </remarks>
+    public OfficeOpenXml.VariantTypes.VTLPSTR? VTLPSTR
     {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes", "lpstr");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://www.w3.org/2001/XMLSchema", "string");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the VTLPSTR class.
-        /// </summary>
-        public VTLPSTR()
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the VTLPSTR class with the specified text content.
-        /// </summary>
-        /// <param name="text">Specifies the text content of the element.</param>
-        public VTLPSTR(string text) : base(text)
-        {
-        }
-
-        internal override OpenXmlSimpleType InnerTextToValue(string text)
-        {
-            return new StringValue { InnerText = text };
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<VTLPSTR>(deep);
+        get => GetElement(OfficeOpenXml.VariantTypes.VTLPSTR.ElementType) as OfficeOpenXml.VariantTypes.VTLPSTR;
+        set => SetElement(value, OfficeOpenXml.VariantTypes.VTLPSTR.ElementType);
     }
 
     /// <summary>
     /// <para>LPWSTR.</para>
-    /// <para>This class is available in Office 2007 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is vt:lpwstr.</para>
+    /// <para>Represents the following element tag in the schema: vt:lpwstr.</para>
     /// </summary>
-    public partial class VTLPWSTR : OpenXmlLeafTextElement
+    /// <remarks>
+    /// xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes
+    /// </remarks>
+    public OfficeOpenXml.VariantTypes.VTLPWSTR? VTLPWSTR
     {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes", "lpwstr");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://www.w3.org/2001/XMLSchema", "string");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the VTLPWSTR class.
-        /// </summary>
-        public VTLPWSTR()
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the VTLPWSTR class with the specified text content.
-        /// </summary>
-        /// <param name="text">Specifies the text content of the element.</param>
-        public VTLPWSTR(string text) : base(text)
-        {
-        }
-
-        internal override OpenXmlSimpleType InnerTextToValue(string text)
-        {
-            return new StringValue { InnerText = text };
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<VTLPWSTR>(deep);
+        get => GetElement(OfficeOpenXml.VariantTypes.VTLPWSTR.ElementType) as OfficeOpenXml.VariantTypes.VTLPWSTR;
+        set => SetElement(value, OfficeOpenXml.VariantTypes.VTLPWSTR.ElementType);
     }
 
     /// <summary>
     /// <para>Basic String.</para>
-    /// <para>This class is available in Office 2007 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is vt:bstr.</para>
+    /// <para>Represents the following element tag in the schema: vt:bstr.</para>
     /// </summary>
-    public partial class VTBString : OpenXmlLeafTextElement
+    /// <remarks>
+    /// xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes
+    /// </remarks>
+    public OfficeOpenXml.VariantTypes.VTBString? VTBString
     {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes", "bstr");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://www.w3.org/2001/XMLSchema", "string");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the VTBString class.
-        /// </summary>
-        public VTBString()
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the VTBString class with the specified text content.
-        /// </summary>
-        /// <param name="text">Specifies the text content of the element.</param>
-        public VTBString(string text) : base(text)
-        {
-        }
-
-        internal override OpenXmlSimpleType InnerTextToValue(string text)
-        {
-            return new StringValue { InnerText = text };
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<VTBString>(deep);
+        get => GetElement(OfficeOpenXml.VariantTypes.VTBString.ElementType) as OfficeOpenXml.VariantTypes.VTBString;
+        set => SetElement(value, OfficeOpenXml.VariantTypes.VTBString.ElementType);
     }
 
     /// <summary>
     /// <para>Date and Time.</para>
-    /// <para>This class is available in Office 2007 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is vt:date.</para>
+    /// <para>Represents the following element tag in the schema: vt:date.</para>
     /// </summary>
-    public partial class VTDate : OpenXmlLeafTextElement
+    /// <remarks>
+    /// xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes
+    /// </remarks>
+    public OfficeOpenXml.VariantTypes.VTDate? VTDate
     {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes", "date");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://www.w3.org/2001/XMLSchema", "dateTime");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the VTDate class.
-        /// </summary>
-        public VTDate()
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the VTDate class with the specified text content.
-        /// </summary>
-        /// <param name="text">Specifies the text content of the element.</param>
-        public VTDate(string text) : base(text)
-        {
-        }
-
-        internal override OpenXmlSimpleType InnerTextToValue(string text)
-        {
-            return new DateTimeValue { InnerText = text };
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.AddValidator<DateTimeValue>(NumberValidator.Instance);
-            builder.SetSchema(ElementType);
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<VTDate>(deep);
+        get => GetElement(OfficeOpenXml.VariantTypes.VTDate.ElementType) as OfficeOpenXml.VariantTypes.VTDate;
+        set => SetElement(value, OfficeOpenXml.VariantTypes.VTDate.ElementType);
     }
 
     /// <summary>
     /// <para>File Time.</para>
-    /// <para>This class is available in Office 2007 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is vt:filetime.</para>
+    /// <para>Represents the following element tag in the schema: vt:filetime.</para>
     /// </summary>
-    public partial class VTFileTime : OpenXmlLeafTextElement
+    /// <remarks>
+    /// xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes
+    /// </remarks>
+    public OfficeOpenXml.VariantTypes.VTFileTime? VTFileTime
     {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes", "filetime");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://www.w3.org/2001/XMLSchema", "dateTime");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the VTFileTime class.
-        /// </summary>
-        public VTFileTime()
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the VTFileTime class with the specified text content.
-        /// </summary>
-        /// <param name="text">Specifies the text content of the element.</param>
-        public VTFileTime(string text) : base(text)
-        {
-        }
-
-        internal override OpenXmlSimpleType InnerTextToValue(string text)
-        {
-            return new DateTimeValue { InnerText = text };
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.AddValidator<DateTimeValue>(NumberValidator.Instance);
-            builder.SetSchema(ElementType);
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<VTFileTime>(deep);
+        get => GetElement(OfficeOpenXml.VariantTypes.VTFileTime.ElementType) as OfficeOpenXml.VariantTypes.VTFileTime;
+        set => SetElement(value, OfficeOpenXml.VariantTypes.VTFileTime.ElementType);
     }
 
     /// <summary>
     /// <para>Boolean.</para>
-    /// <para>This class is available in Office 2007 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is vt:bool.</para>
+    /// <para>Represents the following element tag in the schema: vt:bool.</para>
     /// </summary>
-    public partial class VTBool : OpenXmlLeafTextElement
+    /// <remarks>
+    /// xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes
+    /// </remarks>
+    public OfficeOpenXml.VariantTypes.VTBool? VTBool
     {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes", "bool");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://www.w3.org/2001/XMLSchema", "boolean");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the VTBool class.
-        /// </summary>
-        public VTBool()
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the VTBool class with the specified text content.
-        /// </summary>
-        /// <param name="text">Specifies the text content of the element.</param>
-        public VTBool(string text) : base(text)
-        {
-        }
-
-        internal override OpenXmlSimpleType InnerTextToValue(string text)
-        {
-            return new BooleanValue { InnerText = text };
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.AddValidator<BooleanValue>(NumberValidator.Instance);
-            builder.SetSchema(ElementType);
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<VTBool>(deep);
+        get => GetElement(OfficeOpenXml.VariantTypes.VTBool.ElementType) as OfficeOpenXml.VariantTypes.VTBool;
+        set => SetElement(value, OfficeOpenXml.VariantTypes.VTBool.ElementType);
     }
 
     /// <summary>
     /// <para>Currency.</para>
-    /// <para>This class is available in Office 2007 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is vt:cy.</para>
+    /// <para>Represents the following element tag in the schema: vt:cy.</para>
     /// </summary>
-    public partial class VTCurrency : OpenXmlLeafTextElement
+    /// <remarks>
+    /// xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes
+    /// </remarks>
+    public OfficeOpenXml.VariantTypes.VTCurrency? VTCurrency
     {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes", "cy");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes", "ST_Cy");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the VTCurrency class.
-        /// </summary>
-        public VTCurrency()
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the VTCurrency class with the specified text content.
-        /// </summary>
-        /// <param name="text">Specifies the text content of the element.</param>
-        public VTCurrency(string text) : base(text)
-        {
-        }
-
-        internal override OpenXmlSimpleType InnerTextToValue(string text)
-        {
-            return new StringValue { InnerText = text };
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.AddValidator(new StringValidator() { Pattern = ("\\s*[0-9]*\\.[0-9]{4}\\s*") });
-            builder.SetSchema(ElementType);
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<VTCurrency>(deep);
+        get => GetElement(OfficeOpenXml.VariantTypes.VTCurrency.ElementType) as OfficeOpenXml.VariantTypes.VTCurrency;
+        set => SetElement(value, OfficeOpenXml.VariantTypes.VTCurrency.ElementType);
     }
 
     /// <summary>
     /// <para>Error Status Code.</para>
-    /// <para>This class is available in Office 2007 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is vt:error.</para>
+    /// <para>Represents the following element tag in the schema: vt:error.</para>
     /// </summary>
-    public partial class VTError : OpenXmlLeafTextElement
+    /// <remarks>
+    /// xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes
+    /// </remarks>
+    public OfficeOpenXml.VariantTypes.VTError? VTError
     {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes", "error");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes", "ST_Error");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+        get => GetElement(OfficeOpenXml.VariantTypes.VTError.ElementType) as OfficeOpenXml.VariantTypes.VTError;
+        set => SetElement(value, OfficeOpenXml.VariantTypes.VTError.ElementType);
+    }
 
-        /// <summary>
-        /// Initializes a new instance of the VTError class.
-        /// </summary>
-        public VTError()
-        {
-        }
+    /// <summary>
+    /// <para>Binary Stream.</para>
+    /// <para>Represents the following element tag in the schema: vt:stream.</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes
+    /// </remarks>
+    public OfficeOpenXml.VariantTypes.VTStreamData? VTStreamData
+    {
+        get => GetElement(OfficeOpenXml.VariantTypes.VTStreamData.ElementType) as OfficeOpenXml.VariantTypes.VTStreamData;
+        set => SetElement(value, OfficeOpenXml.VariantTypes.VTStreamData.ElementType);
+    }
 
-        /// <summary>
-        /// Initializes a new instance of the VTError class with the specified text content.
-        /// </summary>
-        /// <param name="text">Specifies the text content of the element.</param>
-        public VTError(string text) : base(text)
-        {
-        }
+    /// <summary>
+    /// <para>Binary Stream Object.</para>
+    /// <para>Represents the following element tag in the schema: vt:ostream.</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes
+    /// </remarks>
+    public OfficeOpenXml.VariantTypes.VTOStreamData? VTOStreamData
+    {
+        get => GetElement(OfficeOpenXml.VariantTypes.VTOStreamData.ElementType) as OfficeOpenXml.VariantTypes.VTOStreamData;
+        set => SetElement(value, OfficeOpenXml.VariantTypes.VTOStreamData.ElementType);
+    }
 
-        internal override OpenXmlSimpleType InnerTextToValue(string text)
-        {
-            return new StringValue { InnerText = text };
-        }
+    /// <summary>
+    /// <para>Binary Storage.</para>
+    /// <para>Represents the following element tag in the schema: vt:storage.</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes
+    /// </remarks>
+    public OfficeOpenXml.VariantTypes.VTStorage? VTStorage
+    {
+        get => GetElement(OfficeOpenXml.VariantTypes.VTStorage.ElementType) as OfficeOpenXml.VariantTypes.VTStorage;
+        set => SetElement(value, OfficeOpenXml.VariantTypes.VTStorage.ElementType);
+    }
 
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.AddValidator(new StringValidator() { Pattern = ("0x[0-9A-Fa-f]{8}") });
-            builder.SetSchema(ElementType);
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<VTError>(deep);
+    /// <summary>
+    /// <para>Binary Storage Object.</para>
+    /// <para>Represents the following element tag in the schema: vt:ostorage.</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes
+    /// </remarks>
+    public OfficeOpenXml.VariantTypes.VTOStorage? VTOStorage
+    {
+        get => GetElement(OfficeOpenXml.VariantTypes.VTOStorage.ElementType) as OfficeOpenXml.VariantTypes.VTOStorage;
+        set => SetElement(value, OfficeOpenXml.VariantTypes.VTOStorage.ElementType);
     }
 
     /// <summary>
     /// <para>Binary Versioned Stream.</para>
-    /// <para>This class is available in Office 2007 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is vt:vstream.</para>
+    /// <para>Represents the following element tag in the schema: vt:vstream.</para>
     /// </summary>
-    public partial class VTVStreamData : OpenXmlLeafTextElement
+    /// <remarks>
+    /// xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes
+    /// </remarks>
+    public OfficeOpenXml.VariantTypes.VTVStreamData? VTVStreamData
     {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes", "vstream");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes", "CT_Vstream");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the VTVStreamData class.
-        /// </summary>
-        public VTVStreamData()
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the VTVStreamData class with the specified text content.
-        /// </summary>
-        /// <param name="text">Specifies the text content of the element.</param>
-        public VTVStreamData(string text) : base(text)
-        {
-        }
-
-        internal override OpenXmlSimpleType InnerTextToValue(string text)
-        {
-            return new Base64BinaryValue { InnerText = text };
-        }
-
-        /// <summary>
-        /// <para>VSTREAM Version Attribute</para>
-        /// <para>Represents the following attribute in the schema: version</para>
-        /// </summary>
-        public StringValue? Version
-        {
-            get => GetAttribute<StringValue>();
-            set => SetAttribute(value);
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-            builder.AddElement<VTVStreamData>()
-                .AddAttribute("version", a => a.Version, aBuilder =>
-                {
-                    aBuilder.AddValidator(RequiredValidator.Instance);
-                    aBuilder.AddValidator(new StringValidator() { Pattern = ("\\s*\\{[a-fA-F0-9]{8}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{12}\\}\\s*") });
-                });
-            builder.AddConstraint(new UniqueAttributeValueConstraint(builder.CreateQName("vt:version"), true, null));
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<VTVStreamData>(deep);
+        get => GetElement(OfficeOpenXml.VariantTypes.VTVStreamData.ElementType) as OfficeOpenXml.VariantTypes.VTVStreamData;
+        set => SetElement(value, OfficeOpenXml.VariantTypes.VTVStreamData.ElementType);
     }
 
     /// <summary>
     /// <para>Class ID.</para>
-    /// <para>This class is available in Office 2007 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is vt:clsid.</para>
+    /// <para>Represents the following element tag in the schema: vt:clsid.</para>
     /// </summary>
-    public partial class VTClassId : OpenXmlLeafTextElement
+    /// <remarks>
+    /// xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes
+    /// </remarks>
+    public OfficeOpenXml.VariantTypes.VTClassId? VTClassId
     {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes", "clsid");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes", "ST_Clsid");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the VTClassId class.
-        /// </summary>
-        public VTClassId()
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the VTClassId class with the specified text content.
-        /// </summary>
-        /// <param name="text">Specifies the text content of the element.</param>
-        public VTClassId(string text) : base(text)
-        {
-        }
-
-        internal override OpenXmlSimpleType InnerTextToValue(string text)
-        {
-            return new StringValue { InnerText = text };
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.AddValidator(new StringValidator() { Pattern = ("\\s*\\{[a-fA-F0-9]{8}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{12}\\}\\s*") });
-            builder.SetSchema(ElementType);
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<VTClassId>(deep);
+        get => GetElement(OfficeOpenXml.VariantTypes.VTClassId.ElementType) as OfficeOpenXml.VariantTypes.VTClassId;
+        set => SetElement(value, OfficeOpenXml.VariantTypes.VTClassId.ElementType);
     }
 
     /// <summary>
     /// <para>Clipboard Data.</para>
-    /// <para>This class is available in Office 2007 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is vt:cf.</para>
+    /// <para>Represents the following element tag in the schema: vt:cf.</para>
     /// </summary>
-    public partial class VTClipboardData : OpenXmlLeafTextElement
+    /// <remarks>
+    /// xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes
+    /// </remarks>
+    public OfficeOpenXml.VariantTypes.VTClipboardData? VTClipboardData
     {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes", "cf");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes", "CT_Cf");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+        get => GetElement(OfficeOpenXml.VariantTypes.VTClipboardData.ElementType) as OfficeOpenXml.VariantTypes.VTClipboardData;
+        set => SetElement(value, OfficeOpenXml.VariantTypes.VTClipboardData.ElementType);
+    }
 
-        /// <summary>
-        /// Initializes a new instance of the VTClipboardData class.
-        /// </summary>
-        public VTClipboardData()
-        {
-        }
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<Variant>(deep);
+}
 
-        /// <summary>
-        /// Initializes a new instance of the VTClipboardData class with the specified text content.
-        /// </summary>
-        /// <param name="text">Specifies the text content of the element.</param>
-        public VTClipboardData(string text) : base(text)
-        {
-        }
+/// <summary>
+/// <para>Vector.</para>
+/// <para>This class is available in Office 2007 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is vt:vector.</para>
+/// </summary>
+/// <remarks>
+/// <para>The following table lists the possible child types:</para>
+/// <list type="bullet">
+///   <item><see cref="OfficeOpenXml.VariantTypes.VTClipboardData" /> <c>&lt;vt:cf></c></item>
+///   <item><see cref="OfficeOpenXml.VariantTypes.Variant" /> <c>&lt;vt:variant></c></item>
+///   <item><see cref="OfficeOpenXml.VariantTypes.VTClassId" /> <c>&lt;vt:clsid></c></item>
+///   <item><see cref="OfficeOpenXml.VariantTypes.VTCurrency" /> <c>&lt;vt:cy></c></item>
+///   <item><see cref="OfficeOpenXml.VariantTypes.VTError" /> <c>&lt;vt:error></c></item>
+///   <item><see cref="OfficeOpenXml.VariantTypes.VTBool" /> <c>&lt;vt:bool></c></item>
+///   <item><see cref="OfficeOpenXml.VariantTypes.VTByte" /> <c>&lt;vt:i1></c></item>
+///   <item><see cref="OfficeOpenXml.VariantTypes.VTDate" /> <c>&lt;vt:date></c></item>
+///   <item><see cref="OfficeOpenXml.VariantTypes.VTFileTime" /> <c>&lt;vt:filetime></c></item>
+///   <item><see cref="OfficeOpenXml.VariantTypes.VTDouble" /> <c>&lt;vt:r8></c></item>
+///   <item><see cref="OfficeOpenXml.VariantTypes.VTFloat" /> <c>&lt;vt:r4></c></item>
+///   <item><see cref="OfficeOpenXml.VariantTypes.VTInt32" /> <c>&lt;vt:i4></c></item>
+///   <item><see cref="OfficeOpenXml.VariantTypes.VTInt64" /> <c>&lt;vt:i8></c></item>
+///   <item><see cref="OfficeOpenXml.VariantTypes.VTShort" /> <c>&lt;vt:i2></c></item>
+///   <item><see cref="OfficeOpenXml.VariantTypes.VTLPSTR" /> <c>&lt;vt:lpstr></c></item>
+///   <item><see cref="OfficeOpenXml.VariantTypes.VTLPWSTR" /> <c>&lt;vt:lpwstr></c></item>
+///   <item><see cref="OfficeOpenXml.VariantTypes.VTBString" /> <c>&lt;vt:bstr></c></item>
+///   <item><see cref="OfficeOpenXml.VariantTypes.VTUnsignedByte" /> <c>&lt;vt:ui1></c></item>
+///   <item><see cref="OfficeOpenXml.VariantTypes.VTUnsignedInt32" /> <c>&lt;vt:ui4></c></item>
+///   <item><see cref="OfficeOpenXml.VariantTypes.VTUnsignedInt64" /> <c>&lt;vt:ui8></c></item>
+///   <item><see cref="OfficeOpenXml.VariantTypes.VTUnsignedShort" /> <c>&lt;vt:ui2></c></item>
+/// </list>
+/// </remarks>
+public partial class VTVector : OpenXmlCompositeElement
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes", "vector");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes", "CT_Vector");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
 
-        internal override OpenXmlSimpleType InnerTextToValue(string text)
-        {
-            return new Base64BinaryValue { InnerText = text };
-        }
-
-        /// <summary>
-        /// <para>Format Attribute</para>
-        /// <para>Represents the following attribute in the schema: format</para>
-        /// </summary>
-        public Int32Value? Format
-        {
-            get => GetAttribute<Int32Value>();
-            set => SetAttribute(value);
-        }
-
-        /// <summary>
-        /// <para>size</para>
-        /// <para>Represents the following attribute in the schema: size</para>
-        /// </summary>
-        public UInt32Value? Size
-        {
-            get => GetAttribute<UInt32Value>();
-            set => SetAttribute(value);
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-            builder.AddElement<VTClipboardData>()
-                .AddAttribute("format", a => a.Format, aBuilder =>
-                {
-                    aBuilder.AddValidator(new NumberValidator() { MinInclusive = (-3L) });
-                })
-                .AddAttribute("size", a => a.Size, aBuilder =>
-                {
-                    aBuilder.AddValidator(RequiredValidator.Instance);
-                });
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<VTClipboardData>(deep);
+    /// <summary>
+    /// Initializes a new instance of the VTVector class.
+    /// </summary>
+    public VTVector()
+    {
     }
 
     /// <summary>
-    /// Vector Base Type Simple Type
+    /// Initializes a new instance of the VTVector class with the specified child elements.
     /// </summary>
-    public readonly record struct VectorBaseValues : IEnumValue, IEnumValueFactory<VectorBaseValues>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public VTVector(IEnumerable<OpenXmlElement> childElements) : base(childElements)
     {
-        private readonly string? _value;
-        /// <summary>
-        /// Creates a new VectorBaseValues enum instance
-        /// </summary>
-        public VectorBaseValues(string value) => _value = value;
-        VectorBaseValues IEnumValueFactory<VectorBaseValues>.Create(string name) => new(name);
-        bool IEnumValue.IsValid => InternalValue switch
-        {
-            "variant" => true,
-            "i1" => true,
-            "i2" => true,
-            "i4" => true,
-            "i8" => true,
-            "ui1" => true,
-            "ui2" => true,
-            "ui4" => true,
-            "ui8" => true,
-            "r4" => true,
-            "r8" => true,
-            "lpstr" => true,
-            "lpwstr" => true,
-            "bstr" => true,
-            "date" => true,
-            "filetime" => true,
-            "bool" => true,
-            "cy" => true,
-            "error" => true,
-            "clsid" => true,
-            "cf" => true,
-            _ => false
-        };
-        string IEnumValue.Value => InternalValue;
-        private string InternalValue => _value ?? "variant";
-        FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
-        /// <summary>
-        /// Variant Base Type.
-        /// <para>When the item is serialized out as xml, its value is "variant".</para>
-        /// </summary>
-        public static VectorBaseValues Variant => new("variant");
-        /// <summary>
-        /// Vector Base Type Enumeration Value.
-        /// <para>When the item is serialized out as xml, its value is "i1".</para>
-        /// </summary>
-        public static VectorBaseValues OneByteSignedInteger => new("i1");
-        /// <summary>
-        /// 2-Byte Signed Integer Base Type.
-        /// <para>When the item is serialized out as xml, its value is "i2".</para>
-        /// </summary>
-        public static VectorBaseValues TwoBytesSignedInteger => new("i2");
-        /// <summary>
-        /// 4-Byte Signed Integer Base Type.
-        /// <para>When the item is serialized out as xml, its value is "i4".</para>
-        /// </summary>
-        public static VectorBaseValues FourBytesSignedInteger => new("i4");
-        /// <summary>
-        /// 8-Byte Signed Integer Base Type.
-        /// <para>When the item is serialized out as xml, its value is "i8".</para>
-        /// </summary>
-        public static VectorBaseValues EightBytesSignedInteger => new("i8");
-        /// <summary>
-        /// 1-Byte Unsigned Integer Base Type.
-        /// <para>When the item is serialized out as xml, its value is "ui1".</para>
-        /// </summary>
-        public static VectorBaseValues OneByteUnsignedInteger => new("ui1");
-        /// <summary>
-        /// 2-Byte Unsigned Integer Base Type.
-        /// <para>When the item is serialized out as xml, its value is "ui2".</para>
-        /// </summary>
-        public static VectorBaseValues TwoBytesUnsignedInteger => new("ui2");
-        /// <summary>
-        /// 4-Byte Unsigned Integer Base Type.
-        /// <para>When the item is serialized out as xml, its value is "ui4".</para>
-        /// </summary>
-        public static VectorBaseValues FourBytesUnsignedInteger => new("ui4");
-        /// <summary>
-        /// 8-Byte Unsigned Integer Base Type.
-        /// <para>When the item is serialized out as xml, its value is "ui8".</para>
-        /// </summary>
-        public static VectorBaseValues EightBytesUnsignedInteger => new("ui8");
-        /// <summary>
-        /// 4-Byte Real Number Base Type.
-        /// <para>When the item is serialized out as xml, its value is "r4".</para>
-        /// </summary>
-        public static VectorBaseValues FourBytesReal => new("r4");
-        /// <summary>
-        /// 8-Byte Real Number Base Type.
-        /// <para>When the item is serialized out as xml, its value is "r8".</para>
-        /// </summary>
-        public static VectorBaseValues EightBytesReal => new("r8");
-        /// <summary>
-        /// LPSTR Base Type.
-        /// <para>When the item is serialized out as xml, its value is "lpstr".</para>
-        /// </summary>
-        public static VectorBaseValues Lpstr => new("lpstr");
-        /// <summary>
-        /// LPWSTR Base Type.
-        /// <para>When the item is serialized out as xml, its value is "lpwstr".</para>
-        /// </summary>
-        public static VectorBaseValues Lpwstr => new("lpwstr");
-        /// <summary>
-        /// Basic String Base Type.
-        /// <para>When the item is serialized out as xml, its value is "bstr".</para>
-        /// </summary>
-        public static VectorBaseValues Bstr => new("bstr");
-        /// <summary>
-        /// Date and Time Base Type.
-        /// <para>When the item is serialized out as xml, its value is "date".</para>
-        /// </summary>
-        public static VectorBaseValues Date => new("date");
-        /// <summary>
-        /// File Time Base Type.
-        /// <para>When the item is serialized out as xml, its value is "filetime".</para>
-        /// </summary>
-        public static VectorBaseValues Filetime => new("filetime");
-        /// <summary>
-        /// Boolean Base Type.
-        /// <para>When the item is serialized out as xml, its value is "bool".</para>
-        /// </summary>
-        public static VectorBaseValues Bool => new("bool");
-        /// <summary>
-        /// Currency Base Type.
-        /// <para>When the item is serialized out as xml, its value is "cy".</para>
-        /// </summary>
-        public static VectorBaseValues Currency => new("cy");
-        /// <summary>
-        /// Error Status Code Base Type.
-        /// <para>When the item is serialized out as xml, its value is "error".</para>
-        /// </summary>
-        public static VectorBaseValues Error => new("error");
-        /// <summary>
-        /// Class ID Base Type.
-        /// <para>When the item is serialized out as xml, its value is "clsid".</para>
-        /// </summary>
-        public static VectorBaseValues ClassId => new("clsid");
-        /// <summary>
-        /// Clipboard Data Base Type.
-        /// <para>When the item is serialized out as xml, its value is "cf".</para>
-        /// </summary>
-        public static VectorBaseValues ClipboardData => new("cf");
-    
     }
 
     /// <summary>
-    /// Array Base Type Simple Type
+    /// Initializes a new instance of the VTVector class with the specified child elements.
     /// </summary>
-    public readonly record struct ArrayBaseValues : IEnumValue, IEnumValueFactory<ArrayBaseValues>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public VTVector(params OpenXmlElement[] childElements) : base(childElements)
     {
-        private readonly string? _value;
-        /// <summary>
-        /// Creates a new ArrayBaseValues enum instance
-        /// </summary>
-        public ArrayBaseValues(string value) => _value = value;
-        ArrayBaseValues IEnumValueFactory<ArrayBaseValues>.Create(string name) => new(name);
-        bool IEnumValue.IsValid => InternalValue switch
-        {
-            "variant" => true,
-            "i1" => true,
-            "i2" => true,
-            "i4" => true,
-            "int" => true,
-            "ui1" => true,
-            "ui2" => true,
-            "ui4" => true,
-            "uint" => true,
-            "r4" => true,
-            "r8" => true,
-            "decimal" => true,
-            "bstr" => true,
-            "date" => true,
-            "bool" => true,
-            "cy" => true,
-            "error" => true,
-            _ => false
-        };
-        string IEnumValue.Value => InternalValue;
-        private string InternalValue => _value ?? "variant";
-        FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
-        /// <summary>
-        /// Variant Base Type.
-        /// <para>When the item is serialized out as xml, its value is "variant".</para>
-        /// </summary>
-        public static ArrayBaseValues Variant => new("variant");
-        /// <summary>
-        /// 1-Byte Signed Integer Base Type.
-        /// <para>When the item is serialized out as xml, its value is "i1".</para>
-        /// </summary>
-        public static ArrayBaseValues OneByteSignedInteger => new("i1");
-        /// <summary>
-        /// 2-Byte Signed Integer Base Type.
-        /// <para>When the item is serialized out as xml, its value is "i2".</para>
-        /// </summary>
-        public static ArrayBaseValues TwoBytesSignedInteger => new("i2");
-        /// <summary>
-        /// 4-Byte Signed Integer Base Type.
-        /// <para>When the item is serialized out as xml, its value is "i4".</para>
-        /// </summary>
-        public static ArrayBaseValues FourBytesSignedInteger => new("i4");
-        /// <summary>
-        /// Integer Base Type.
-        /// <para>When the item is serialized out as xml, its value is "int".</para>
-        /// </summary>
-        public static ArrayBaseValues Integer => new("int");
-        /// <summary>
-        /// 1-Byte Unsigned Integer Base Type.
-        /// <para>When the item is serialized out as xml, its value is "ui1".</para>
-        /// </summary>
-        public static ArrayBaseValues OneByteUnsignedInteger => new("ui1");
-        /// <summary>
-        /// 2-Byte Unsigned Integer Base Type.
-        /// <para>When the item is serialized out as xml, its value is "ui2".</para>
-        /// </summary>
-        public static ArrayBaseValues TwoBytesUnsignedInteger => new("ui2");
-        /// <summary>
-        /// 4-Byte Unsigned Integer Base Type.
-        /// <para>When the item is serialized out as xml, its value is "ui4".</para>
-        /// </summary>
-        public static ArrayBaseValues FourBytesUnsignedInteger => new("ui4");
-        /// <summary>
-        /// Unsigned Integer Base Type.
-        /// <para>When the item is serialized out as xml, its value is "uint".</para>
-        /// </summary>
-        public static ArrayBaseValues UnsignedInteger => new("uint");
-        /// <summary>
-        /// 4-Byte Real Number Base Type.
-        /// <para>When the item is serialized out as xml, its value is "r4".</para>
-        /// </summary>
-        public static ArrayBaseValues FourBytesReal => new("r4");
-        /// <summary>
-        /// 8-Byte Real Number Base Type.
-        /// <para>When the item is serialized out as xml, its value is "r8".</para>
-        /// </summary>
-        public static ArrayBaseValues EightBytesReal => new("r8");
-        /// <summary>
-        /// Decimal Base Type.
-        /// <para>When the item is serialized out as xml, its value is "decimal".</para>
-        /// </summary>
-        public static ArrayBaseValues Decimal => new("decimal");
-        /// <summary>
-        /// Basic String Base Type.
-        /// <para>When the item is serialized out as xml, its value is "bstr".</para>
-        /// </summary>
-        public static ArrayBaseValues Bstr => new("bstr");
-        /// <summary>
-        /// Date and Time Base Type.
-        /// <para>When the item is serialized out as xml, its value is "date".</para>
-        /// </summary>
-        public static ArrayBaseValues Date => new("date");
-        /// <summary>
-        /// Boolean Base Type.
-        /// <para>When the item is serialized out as xml, its value is "bool".</para>
-        /// </summary>
-        public static ArrayBaseValues Bool => new("bool");
-        /// <summary>
-        /// Currency Base Type.
-        /// <para>When the item is serialized out as xml, its value is "cy".</para>
-        /// </summary>
-        public static ArrayBaseValues Currency => new("cy");
-        /// <summary>
-        /// Error Status Code Base Type.
-        /// <para>When the item is serialized out as xml, its value is "error".</para>
-        /// </summary>
-        public static ArrayBaseValues Error => new("error");
-    
     }
+
+    /// <summary>
+    /// Initializes a new instance of the VTVector class from outer XML.
+    /// </summary>
+    /// <param name="outerXml">Specifies the outer XML of the element.</param>
+    public VTVector(string outerXml) : base(outerXml)
+    {
+    }
+
+    /// <summary>
+    /// <para>Vector Base Type</para>
+    /// <para>Represents the following attribute in the schema: baseType</para>
+    /// </summary>
+    public EnumValue<OfficeOpenXml.VariantTypes.VectorBaseValues>? BaseType
+    {
+        get => GetAttribute<EnumValue<OfficeOpenXml.VariantTypes.VectorBaseValues>>();
+        set => SetAttribute(value);
+    }
+
+    /// <summary>
+    /// <para>Vector Size</para>
+    /// <para>Represents the following attribute in the schema: size</para>
+    /// </summary>
+    public UInt32Value? Size
+    {
+        get => GetAttribute<UInt32Value>();
+        set => SetAttribute(value);
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.AddChild(OfficeOpenXml.VariantTypes.VTClipboardData.ElementType, static () => new OfficeOpenXml.VariantTypes.VTClipboardData());
+        builder.AddChild(OfficeOpenXml.VariantTypes.Variant.ElementType, static () => new OfficeOpenXml.VariantTypes.Variant());
+        builder.AddChild(OfficeOpenXml.VariantTypes.VTClassId.ElementType, static () => new OfficeOpenXml.VariantTypes.VTClassId());
+        builder.AddChild(OfficeOpenXml.VariantTypes.VTCurrency.ElementType, static () => new OfficeOpenXml.VariantTypes.VTCurrency());
+        builder.AddChild(OfficeOpenXml.VariantTypes.VTError.ElementType, static () => new OfficeOpenXml.VariantTypes.VTError());
+        builder.AddChild(OfficeOpenXml.VariantTypes.VTBool.ElementType, static () => new OfficeOpenXml.VariantTypes.VTBool());
+        builder.AddChild(OfficeOpenXml.VariantTypes.VTByte.ElementType, static () => new OfficeOpenXml.VariantTypes.VTByte());
+        builder.AddChild(OfficeOpenXml.VariantTypes.VTDate.ElementType, static () => new OfficeOpenXml.VariantTypes.VTDate());
+        builder.AddChild(OfficeOpenXml.VariantTypes.VTFileTime.ElementType, static () => new OfficeOpenXml.VariantTypes.VTFileTime());
+        builder.AddChild(OfficeOpenXml.VariantTypes.VTDouble.ElementType, static () => new OfficeOpenXml.VariantTypes.VTDouble());
+        builder.AddChild(OfficeOpenXml.VariantTypes.VTFloat.ElementType, static () => new OfficeOpenXml.VariantTypes.VTFloat());
+        builder.AddChild(OfficeOpenXml.VariantTypes.VTInt32.ElementType, static () => new OfficeOpenXml.VariantTypes.VTInt32());
+        builder.AddChild(OfficeOpenXml.VariantTypes.VTInt64.ElementType, static () => new OfficeOpenXml.VariantTypes.VTInt64());
+        builder.AddChild(OfficeOpenXml.VariantTypes.VTShort.ElementType, static () => new OfficeOpenXml.VariantTypes.VTShort());
+        builder.AddChild(OfficeOpenXml.VariantTypes.VTLPSTR.ElementType, static () => new OfficeOpenXml.VariantTypes.VTLPSTR());
+        builder.AddChild(OfficeOpenXml.VariantTypes.VTLPWSTR.ElementType, static () => new OfficeOpenXml.VariantTypes.VTLPWSTR());
+        builder.AddChild(OfficeOpenXml.VariantTypes.VTBString.ElementType, static () => new OfficeOpenXml.VariantTypes.VTBString());
+        builder.AddChild(OfficeOpenXml.VariantTypes.VTUnsignedByte.ElementType, static () => new OfficeOpenXml.VariantTypes.VTUnsignedByte());
+        builder.AddChild(OfficeOpenXml.VariantTypes.VTUnsignedInt32.ElementType, static () => new OfficeOpenXml.VariantTypes.VTUnsignedInt32());
+        builder.AddChild(OfficeOpenXml.VariantTypes.VTUnsignedInt64.ElementType, static () => new OfficeOpenXml.VariantTypes.VTUnsignedInt64());
+        builder.AddChild(OfficeOpenXml.VariantTypes.VTUnsignedShort.ElementType, static () => new OfficeOpenXml.VariantTypes.VTUnsignedShort());
+        builder.AddElement<VTVector>()
+            .AddAttribute("baseType", a => a.BaseType, aBuilder =>
+            {
+                aBuilder.AddValidator(RequiredValidator.Instance);
+            })
+            .AddAttribute("size", a => a.Size, aBuilder =>
+            {
+                aBuilder.AddValidator(RequiredValidator.Instance);
+            });
+        builder.Particle = new CompositeParticle.Builder(ParticleType.Choice, 1, 0)
+        {
+            new ElementParticle(OfficeOpenXml.VariantTypes.Variant.ElementType, 1, 1),
+            new ElementParticle(OfficeOpenXml.VariantTypes.VTByte.ElementType, 1, 1),
+            new ElementParticle(OfficeOpenXml.VariantTypes.VTShort.ElementType, 1, 1),
+            new ElementParticle(OfficeOpenXml.VariantTypes.VTInt32.ElementType, 1, 1),
+            new ElementParticle(OfficeOpenXml.VariantTypes.VTInt64.ElementType, 1, 1),
+            new ElementParticle(OfficeOpenXml.VariantTypes.VTUnsignedByte.ElementType, 1, 1),
+            new ElementParticle(OfficeOpenXml.VariantTypes.VTUnsignedShort.ElementType, 1, 1),
+            new ElementParticle(OfficeOpenXml.VariantTypes.VTUnsignedInt32.ElementType, 1, 1),
+            new ElementParticle(OfficeOpenXml.VariantTypes.VTUnsignedInt64.ElementType, 1, 1),
+            new ElementParticle(OfficeOpenXml.VariantTypes.VTFloat.ElementType, 1, 1),
+            new ElementParticle(OfficeOpenXml.VariantTypes.VTDouble.ElementType, 1, 1),
+            new ElementParticle(OfficeOpenXml.VariantTypes.VTLPSTR.ElementType, 1, 1),
+            new ElementParticle(OfficeOpenXml.VariantTypes.VTLPWSTR.ElementType, 1, 1),
+            new ElementParticle(OfficeOpenXml.VariantTypes.VTBString.ElementType, 1, 1),
+            new ElementParticle(OfficeOpenXml.VariantTypes.VTDate.ElementType, 1, 1),
+            new ElementParticle(OfficeOpenXml.VariantTypes.VTFileTime.ElementType, 1, 1),
+            new ElementParticle(OfficeOpenXml.VariantTypes.VTBool.ElementType, 1, 1),
+            new ElementParticle(OfficeOpenXml.VariantTypes.VTCurrency.ElementType, 1, 1),
+            new ElementParticle(OfficeOpenXml.VariantTypes.VTError.ElementType, 1, 1),
+            new ElementParticle(OfficeOpenXml.VariantTypes.VTClassId.ElementType, 1, 1),
+            new ElementParticle(OfficeOpenXml.VariantTypes.VTClipboardData.ElementType, 1, 1)
+        };
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<VTVector>(deep);
+}
+
+/// <summary>
+/// <para>Array.</para>
+/// <para>This class is available in Office 2007 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is vt:array.</para>
+/// </summary>
+/// <remarks>
+/// <para>The following table lists the possible child types:</para>
+/// <list type="bullet">
+///   <item><see cref="OfficeOpenXml.VariantTypes.Variant" /> <c>&lt;vt:variant></c></item>
+///   <item><see cref="OfficeOpenXml.VariantTypes.VTCurrency" /> <c>&lt;vt:cy></c></item>
+///   <item><see cref="OfficeOpenXml.VariantTypes.VTError" /> <c>&lt;vt:error></c></item>
+///   <item><see cref="OfficeOpenXml.VariantTypes.VTBool" /> <c>&lt;vt:bool></c></item>
+///   <item><see cref="OfficeOpenXml.VariantTypes.VTByte" /> <c>&lt;vt:i1></c></item>
+///   <item><see cref="OfficeOpenXml.VariantTypes.VTDate" /> <c>&lt;vt:date></c></item>
+///   <item><see cref="OfficeOpenXml.VariantTypes.VTDecimal" /> <c>&lt;vt:decimal></c></item>
+///   <item><see cref="OfficeOpenXml.VariantTypes.VTDouble" /> <c>&lt;vt:r8></c></item>
+///   <item><see cref="OfficeOpenXml.VariantTypes.VTFloat" /> <c>&lt;vt:r4></c></item>
+///   <item><see cref="OfficeOpenXml.VariantTypes.VTInt32" /> <c>&lt;vt:i4></c></item>
+///   <item><see cref="OfficeOpenXml.VariantTypes.VTInteger" /> <c>&lt;vt:int></c></item>
+///   <item><see cref="OfficeOpenXml.VariantTypes.VTShort" /> <c>&lt;vt:i2></c></item>
+///   <item><see cref="OfficeOpenXml.VariantTypes.VTBString" /> <c>&lt;vt:bstr></c></item>
+///   <item><see cref="OfficeOpenXml.VariantTypes.VTUnsignedByte" /> <c>&lt;vt:ui1></c></item>
+///   <item><see cref="OfficeOpenXml.VariantTypes.VTUnsignedInt32" /> <c>&lt;vt:ui4></c></item>
+///   <item><see cref="OfficeOpenXml.VariantTypes.VTUnsignedInteger" /> <c>&lt;vt:uint></c></item>
+///   <item><see cref="OfficeOpenXml.VariantTypes.VTUnsignedShort" /> <c>&lt;vt:ui2></c></item>
+/// </list>
+/// </remarks>
+public partial class VTArray : OpenXmlCompositeElement
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes", "array");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes", "CT_Array");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+
+    /// <summary>
+    /// Initializes a new instance of the VTArray class.
+    /// </summary>
+    public VTArray()
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the VTArray class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public VTArray(IEnumerable<OpenXmlElement> childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the VTArray class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public VTArray(params OpenXmlElement[] childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the VTArray class from outer XML.
+    /// </summary>
+    /// <param name="outerXml">Specifies the outer XML of the element.</param>
+    public VTArray(string outerXml) : base(outerXml)
+    {
+    }
+
+    /// <summary>
+    /// <para>Array Lower Bounds Attribute</para>
+    /// <para>Represents the following attribute in the schema: lBound</para>
+    /// </summary>
+    public Int32Value? LowerBounds
+    {
+        get => GetAttribute<Int32Value>();
+        set => SetAttribute(value);
+    }
+
+    /// <summary>
+    /// <para>Array Upper Bounds Attribute</para>
+    /// <para>Represents the following attribute in the schema: uBound</para>
+    /// </summary>
+    public Int32Value? UpperBounds
+    {
+        get => GetAttribute<Int32Value>();
+        set => SetAttribute(value);
+    }
+
+    /// <summary>
+    /// <para>Array Base Type</para>
+    /// <para>Represents the following attribute in the schema: baseType</para>
+    /// </summary>
+    public EnumValue<OfficeOpenXml.VariantTypes.ArrayBaseValues>? BaseType
+    {
+        get => GetAttribute<EnumValue<OfficeOpenXml.VariantTypes.ArrayBaseValues>>();
+        set => SetAttribute(value);
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.AddChild(OfficeOpenXml.VariantTypes.Variant.ElementType, static () => new OfficeOpenXml.VariantTypes.Variant());
+        builder.AddChild(OfficeOpenXml.VariantTypes.VTCurrency.ElementType, static () => new OfficeOpenXml.VariantTypes.VTCurrency());
+        builder.AddChild(OfficeOpenXml.VariantTypes.VTError.ElementType, static () => new OfficeOpenXml.VariantTypes.VTError());
+        builder.AddChild(OfficeOpenXml.VariantTypes.VTBool.ElementType, static () => new OfficeOpenXml.VariantTypes.VTBool());
+        builder.AddChild(OfficeOpenXml.VariantTypes.VTByte.ElementType, static () => new OfficeOpenXml.VariantTypes.VTByte());
+        builder.AddChild(OfficeOpenXml.VariantTypes.VTDate.ElementType, static () => new OfficeOpenXml.VariantTypes.VTDate());
+        builder.AddChild(OfficeOpenXml.VariantTypes.VTDecimal.ElementType, static () => new OfficeOpenXml.VariantTypes.VTDecimal());
+        builder.AddChild(OfficeOpenXml.VariantTypes.VTDouble.ElementType, static () => new OfficeOpenXml.VariantTypes.VTDouble());
+        builder.AddChild(OfficeOpenXml.VariantTypes.VTFloat.ElementType, static () => new OfficeOpenXml.VariantTypes.VTFloat());
+        builder.AddChild(OfficeOpenXml.VariantTypes.VTInt32.ElementType, static () => new OfficeOpenXml.VariantTypes.VTInt32());
+        builder.AddChild(OfficeOpenXml.VariantTypes.VTInteger.ElementType, static () => new OfficeOpenXml.VariantTypes.VTInteger());
+        builder.AddChild(OfficeOpenXml.VariantTypes.VTShort.ElementType, static () => new OfficeOpenXml.VariantTypes.VTShort());
+        builder.AddChild(OfficeOpenXml.VariantTypes.VTBString.ElementType, static () => new OfficeOpenXml.VariantTypes.VTBString());
+        builder.AddChild(OfficeOpenXml.VariantTypes.VTUnsignedByte.ElementType, static () => new OfficeOpenXml.VariantTypes.VTUnsignedByte());
+        builder.AddChild(OfficeOpenXml.VariantTypes.VTUnsignedInt32.ElementType, static () => new OfficeOpenXml.VariantTypes.VTUnsignedInt32());
+        builder.AddChild(OfficeOpenXml.VariantTypes.VTUnsignedInteger.ElementType, static () => new OfficeOpenXml.VariantTypes.VTUnsignedInteger());
+        builder.AddChild(OfficeOpenXml.VariantTypes.VTUnsignedShort.ElementType, static () => new OfficeOpenXml.VariantTypes.VTUnsignedShort());
+        builder.AddElement<VTArray>()
+            .AddAttribute("lBound", a => a.LowerBounds, aBuilder =>
+            {
+                aBuilder.AddValidator(RequiredValidator.Instance);
+            })
+            .AddAttribute("uBound", a => a.UpperBounds, aBuilder =>
+            {
+                aBuilder.AddValidator(RequiredValidator.Instance);
+            })
+            .AddAttribute("baseType", a => a.BaseType, aBuilder =>
+            {
+                aBuilder.AddValidator(RequiredValidator.Instance);
+            });
+        builder.Particle = new CompositeParticle.Builder(ParticleType.Choice, 1, 0)
+        {
+            new ElementParticle(OfficeOpenXml.VariantTypes.Variant.ElementType, 1, 1),
+            new ElementParticle(OfficeOpenXml.VariantTypes.VTByte.ElementType, 1, 1),
+            new ElementParticle(OfficeOpenXml.VariantTypes.VTShort.ElementType, 1, 1),
+            new ElementParticle(OfficeOpenXml.VariantTypes.VTInt32.ElementType, 1, 1),
+            new ElementParticle(OfficeOpenXml.VariantTypes.VTInteger.ElementType, 1, 1),
+            new ElementParticle(OfficeOpenXml.VariantTypes.VTUnsignedByte.ElementType, 1, 1),
+            new ElementParticle(OfficeOpenXml.VariantTypes.VTUnsignedShort.ElementType, 1, 1),
+            new ElementParticle(OfficeOpenXml.VariantTypes.VTUnsignedInt32.ElementType, 1, 1),
+            new ElementParticle(OfficeOpenXml.VariantTypes.VTUnsignedInteger.ElementType, 1, 1),
+            new ElementParticle(OfficeOpenXml.VariantTypes.VTFloat.ElementType, 1, 1),
+            new ElementParticle(OfficeOpenXml.VariantTypes.VTDouble.ElementType, 1, 1),
+            new ElementParticle(OfficeOpenXml.VariantTypes.VTDecimal.ElementType, 1, 1),
+            new ElementParticle(OfficeOpenXml.VariantTypes.VTBString.ElementType, 1, 1),
+            new ElementParticle(OfficeOpenXml.VariantTypes.VTDate.ElementType, 1, 1),
+            new ElementParticle(OfficeOpenXml.VariantTypes.VTBool.ElementType, 1, 1),
+            new ElementParticle(OfficeOpenXml.VariantTypes.VTError.ElementType, 1, 1),
+            new ElementParticle(OfficeOpenXml.VariantTypes.VTCurrency.ElementType, 1, 1)
+        };
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<VTArray>(deep);
+}
+
+/// <summary>
+/// <para>Binary Blob.</para>
+/// <para>This class is available in Office 2007 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is vt:blob.</para>
+/// </summary>
+public partial class VTBlob : OpenXmlLeafTextElement
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes", "blob");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://www.w3.org/2001/XMLSchema", "base64Binary");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+
+    /// <summary>
+    /// Initializes a new instance of the VTBlob class.
+    /// </summary>
+    public VTBlob()
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the VTBlob class with the specified text content.
+    /// </summary>
+    /// <param name="text">Specifies the text content of the element.</param>
+    public VTBlob(string text) : base(text)
+    {
+    }
+
+    internal override OpenXmlSimpleType InnerTextToValue(string text)
+    {
+        return new Base64BinaryValue { InnerText = text };
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.AddValidator<Base64BinaryValue>(NumberValidator.Instance);
+        builder.SetSchema(ElementType);
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<VTBlob>(deep);
+}
+
+/// <summary>
+/// <para>Binary Blob Object.</para>
+/// <para>This class is available in Office 2007 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is vt:oblob.</para>
+/// </summary>
+public partial class VTOBlob : OpenXmlLeafTextElement
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes", "oblob");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://www.w3.org/2001/XMLSchema", "base64Binary");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+
+    /// <summary>
+    /// Initializes a new instance of the VTOBlob class.
+    /// </summary>
+    public VTOBlob()
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the VTOBlob class with the specified text content.
+    /// </summary>
+    /// <param name="text">Specifies the text content of the element.</param>
+    public VTOBlob(string text) : base(text)
+    {
+    }
+
+    internal override OpenXmlSimpleType InnerTextToValue(string text)
+    {
+        return new Base64BinaryValue { InnerText = text };
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.AddValidator<Base64BinaryValue>(NumberValidator.Instance);
+        builder.SetSchema(ElementType);
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<VTOBlob>(deep);
+}
+
+/// <summary>
+/// <para>Binary Stream.</para>
+/// <para>This class is available in Office 2007 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is vt:stream.</para>
+/// </summary>
+public partial class VTStreamData : OpenXmlLeafTextElement
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes", "stream");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://www.w3.org/2001/XMLSchema", "base64Binary");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+
+    /// <summary>
+    /// Initializes a new instance of the VTStreamData class.
+    /// </summary>
+    public VTStreamData()
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the VTStreamData class with the specified text content.
+    /// </summary>
+    /// <param name="text">Specifies the text content of the element.</param>
+    public VTStreamData(string text) : base(text)
+    {
+    }
+
+    internal override OpenXmlSimpleType InnerTextToValue(string text)
+    {
+        return new Base64BinaryValue { InnerText = text };
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.AddValidator<Base64BinaryValue>(NumberValidator.Instance);
+        builder.SetSchema(ElementType);
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<VTStreamData>(deep);
+}
+
+/// <summary>
+/// <para>Binary Stream Object.</para>
+/// <para>This class is available in Office 2007 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is vt:ostream.</para>
+/// </summary>
+public partial class VTOStreamData : OpenXmlLeafTextElement
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes", "ostream");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://www.w3.org/2001/XMLSchema", "base64Binary");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+
+    /// <summary>
+    /// Initializes a new instance of the VTOStreamData class.
+    /// </summary>
+    public VTOStreamData()
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the VTOStreamData class with the specified text content.
+    /// </summary>
+    /// <param name="text">Specifies the text content of the element.</param>
+    public VTOStreamData(string text) : base(text)
+    {
+    }
+
+    internal override OpenXmlSimpleType InnerTextToValue(string text)
+    {
+        return new Base64BinaryValue { InnerText = text };
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.AddValidator<Base64BinaryValue>(NumberValidator.Instance);
+        builder.SetSchema(ElementType);
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<VTOStreamData>(deep);
+}
+
+/// <summary>
+/// <para>Binary Storage.</para>
+/// <para>This class is available in Office 2007 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is vt:storage.</para>
+/// </summary>
+public partial class VTStorage : OpenXmlLeafTextElement
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes", "storage");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://www.w3.org/2001/XMLSchema", "base64Binary");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+
+    /// <summary>
+    /// Initializes a new instance of the VTStorage class.
+    /// </summary>
+    public VTStorage()
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the VTStorage class with the specified text content.
+    /// </summary>
+    /// <param name="text">Specifies the text content of the element.</param>
+    public VTStorage(string text) : base(text)
+    {
+    }
+
+    internal override OpenXmlSimpleType InnerTextToValue(string text)
+    {
+        return new Base64BinaryValue { InnerText = text };
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.AddValidator<Base64BinaryValue>(NumberValidator.Instance);
+        builder.SetSchema(ElementType);
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<VTStorage>(deep);
+}
+
+/// <summary>
+/// <para>Binary Storage Object.</para>
+/// <para>This class is available in Office 2007 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is vt:ostorage.</para>
+/// </summary>
+public partial class VTOStorage : OpenXmlLeafTextElement
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes", "ostorage");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://www.w3.org/2001/XMLSchema", "base64Binary");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+
+    /// <summary>
+    /// Initializes a new instance of the VTOStorage class.
+    /// </summary>
+    public VTOStorage()
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the VTOStorage class with the specified text content.
+    /// </summary>
+    /// <param name="text">Specifies the text content of the element.</param>
+    public VTOStorage(string text) : base(text)
+    {
+    }
+
+    internal override OpenXmlSimpleType InnerTextToValue(string text)
+    {
+        return new Base64BinaryValue { InnerText = text };
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.AddValidator<Base64BinaryValue>(NumberValidator.Instance);
+        builder.SetSchema(ElementType);
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<VTOStorage>(deep);
+}
+
+/// <summary>
+/// <para>Empty.</para>
+/// <para>This class is available in Office 2007 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is vt:empty.</para>
+/// </summary>
+public partial class VTEmpty : OpenXmlLeafElement
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes", "empty");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes", "CT_Empty");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<VTEmpty>(deep);
+}
+
+/// <summary>
+/// <para>Null.</para>
+/// <para>This class is available in Office 2007 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is vt:null.</para>
+/// </summary>
+public partial class VTNull : OpenXmlLeafElement
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes", "null");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes", "CT_Null");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<VTNull>(deep);
+}
+
+/// <summary>
+/// <para>1-Byte Signed Integer.</para>
+/// <para>This class is available in Office 2007 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is vt:i1.</para>
+/// </summary>
+public partial class VTByte : OpenXmlLeafTextElement
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes", "i1");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://www.w3.org/2001/XMLSchema", "byte");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+
+    /// <summary>
+    /// Initializes a new instance of the VTByte class.
+    /// </summary>
+    public VTByte()
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the VTByte class with the specified text content.
+    /// </summary>
+    /// <param name="text">Specifies the text content of the element.</param>
+    public VTByte(string text) : base(text)
+    {
+    }
+
+    internal override OpenXmlSimpleType InnerTextToValue(string text)
+    {
+        return new SByteValue { InnerText = text };
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.AddValidator<SByteValue>(NumberValidator.Instance);
+        builder.SetSchema(ElementType);
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<VTByte>(deep);
+}
+
+/// <summary>
+/// <para>2-Byte Signed Integer.</para>
+/// <para>This class is available in Office 2007 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is vt:i2.</para>
+/// </summary>
+public partial class VTShort : OpenXmlLeafTextElement
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes", "i2");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://www.w3.org/2001/XMLSchema", "short");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+
+    /// <summary>
+    /// Initializes a new instance of the VTShort class.
+    /// </summary>
+    public VTShort()
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the VTShort class with the specified text content.
+    /// </summary>
+    /// <param name="text">Specifies the text content of the element.</param>
+    public VTShort(string text) : base(text)
+    {
+    }
+
+    internal override OpenXmlSimpleType InnerTextToValue(string text)
+    {
+        return new Int16Value { InnerText = text };
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.AddValidator<Int16Value>(NumberValidator.Instance);
+        builder.SetSchema(ElementType);
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<VTShort>(deep);
+}
+
+/// <summary>
+/// <para>4-Byte Signed Integer.</para>
+/// <para>This class is available in Office 2007 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is vt:i4.</para>
+/// </summary>
+public partial class VTInt32 : OpenXmlLeafTextElement
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes", "i4");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://www.w3.org/2001/XMLSchema", "int");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+
+    /// <summary>
+    /// Initializes a new instance of the VTInt32 class.
+    /// </summary>
+    public VTInt32()
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the VTInt32 class with the specified text content.
+    /// </summary>
+    /// <param name="text">Specifies the text content of the element.</param>
+    public VTInt32(string text) : base(text)
+    {
+    }
+
+    internal override OpenXmlSimpleType InnerTextToValue(string text)
+    {
+        return new Int32Value { InnerText = text };
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.AddValidator<Int32Value>(NumberValidator.Instance);
+        builder.SetSchema(ElementType);
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<VTInt32>(deep);
+}
+
+/// <summary>
+/// <para>Integer.</para>
+/// <para>This class is available in Office 2007 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is vt:int.</para>
+/// </summary>
+public partial class VTInteger : OpenXmlLeafTextElement
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes", "int");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://www.w3.org/2001/XMLSchema", "int");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+
+    /// <summary>
+    /// Initializes a new instance of the VTInteger class.
+    /// </summary>
+    public VTInteger()
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the VTInteger class with the specified text content.
+    /// </summary>
+    /// <param name="text">Specifies the text content of the element.</param>
+    public VTInteger(string text) : base(text)
+    {
+    }
+
+    internal override OpenXmlSimpleType InnerTextToValue(string text)
+    {
+        return new Int32Value { InnerText = text };
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.AddValidator<Int32Value>(NumberValidator.Instance);
+        builder.SetSchema(ElementType);
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<VTInteger>(deep);
+}
+
+/// <summary>
+/// <para>8-Byte Signed Integer.</para>
+/// <para>This class is available in Office 2007 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is vt:i8.</para>
+/// </summary>
+public partial class VTInt64 : OpenXmlLeafTextElement
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes", "i8");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://www.w3.org/2001/XMLSchema", "long");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+
+    /// <summary>
+    /// Initializes a new instance of the VTInt64 class.
+    /// </summary>
+    public VTInt64()
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the VTInt64 class with the specified text content.
+    /// </summary>
+    /// <param name="text">Specifies the text content of the element.</param>
+    public VTInt64(string text) : base(text)
+    {
+    }
+
+    internal override OpenXmlSimpleType InnerTextToValue(string text)
+    {
+        return new Int64Value { InnerText = text };
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.AddValidator<Int64Value>(NumberValidator.Instance);
+        builder.SetSchema(ElementType);
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<VTInt64>(deep);
+}
+
+/// <summary>
+/// <para>1-Byte Unsigned Integer.</para>
+/// <para>This class is available in Office 2007 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is vt:ui1.</para>
+/// </summary>
+public partial class VTUnsignedByte : OpenXmlLeafTextElement
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes", "ui1");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://www.w3.org/2001/XMLSchema", "unsignedByte");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+
+    /// <summary>
+    /// Initializes a new instance of the VTUnsignedByte class.
+    /// </summary>
+    public VTUnsignedByte()
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the VTUnsignedByte class with the specified text content.
+    /// </summary>
+    /// <param name="text">Specifies the text content of the element.</param>
+    public VTUnsignedByte(string text) : base(text)
+    {
+    }
+
+    internal override OpenXmlSimpleType InnerTextToValue(string text)
+    {
+        return new ByteValue { InnerText = text };
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.AddValidator<ByteValue>(NumberValidator.Instance);
+        builder.SetSchema(ElementType);
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<VTUnsignedByte>(deep);
+}
+
+/// <summary>
+/// <para>2-Byte Unsigned Integer.</para>
+/// <para>This class is available in Office 2007 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is vt:ui2.</para>
+/// </summary>
+public partial class VTUnsignedShort : OpenXmlLeafTextElement
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes", "ui2");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://www.w3.org/2001/XMLSchema", "unsignedShort");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+
+    /// <summary>
+    /// Initializes a new instance of the VTUnsignedShort class.
+    /// </summary>
+    public VTUnsignedShort()
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the VTUnsignedShort class with the specified text content.
+    /// </summary>
+    /// <param name="text">Specifies the text content of the element.</param>
+    public VTUnsignedShort(string text) : base(text)
+    {
+    }
+
+    internal override OpenXmlSimpleType InnerTextToValue(string text)
+    {
+        return new UInt16Value { InnerText = text };
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.AddValidator<UInt16Value>(NumberValidator.Instance);
+        builder.SetSchema(ElementType);
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<VTUnsignedShort>(deep);
+}
+
+/// <summary>
+/// <para>4-Byte Unsigned Integer.</para>
+/// <para>This class is available in Office 2007 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is vt:ui4.</para>
+/// </summary>
+public partial class VTUnsignedInt32 : OpenXmlLeafTextElement
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes", "ui4");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://www.w3.org/2001/XMLSchema", "unsignedInt");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+
+    /// <summary>
+    /// Initializes a new instance of the VTUnsignedInt32 class.
+    /// </summary>
+    public VTUnsignedInt32()
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the VTUnsignedInt32 class with the specified text content.
+    /// </summary>
+    /// <param name="text">Specifies the text content of the element.</param>
+    public VTUnsignedInt32(string text) : base(text)
+    {
+    }
+
+    internal override OpenXmlSimpleType InnerTextToValue(string text)
+    {
+        return new UInt32Value { InnerText = text };
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.AddValidator<UInt32Value>(NumberValidator.Instance);
+        builder.SetSchema(ElementType);
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<VTUnsignedInt32>(deep);
+}
+
+/// <summary>
+/// <para>Unsigned Integer.</para>
+/// <para>This class is available in Office 2007 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is vt:uint.</para>
+/// </summary>
+public partial class VTUnsignedInteger : OpenXmlLeafTextElement
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes", "uint");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://www.w3.org/2001/XMLSchema", "unsignedInt");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+
+    /// <summary>
+    /// Initializes a new instance of the VTUnsignedInteger class.
+    /// </summary>
+    public VTUnsignedInteger()
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the VTUnsignedInteger class with the specified text content.
+    /// </summary>
+    /// <param name="text">Specifies the text content of the element.</param>
+    public VTUnsignedInteger(string text) : base(text)
+    {
+    }
+
+    internal override OpenXmlSimpleType InnerTextToValue(string text)
+    {
+        return new UInt32Value { InnerText = text };
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.AddValidator<UInt32Value>(NumberValidator.Instance);
+        builder.SetSchema(ElementType);
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<VTUnsignedInteger>(deep);
+}
+
+/// <summary>
+/// <para>8-Byte Unsigned Integer.</para>
+/// <para>This class is available in Office 2007 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is vt:ui8.</para>
+/// </summary>
+public partial class VTUnsignedInt64 : OpenXmlLeafTextElement
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes", "ui8");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://www.w3.org/2001/XMLSchema", "unsignedLong");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+
+    /// <summary>
+    /// Initializes a new instance of the VTUnsignedInt64 class.
+    /// </summary>
+    public VTUnsignedInt64()
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the VTUnsignedInt64 class with the specified text content.
+    /// </summary>
+    /// <param name="text">Specifies the text content of the element.</param>
+    public VTUnsignedInt64(string text) : base(text)
+    {
+    }
+
+    internal override OpenXmlSimpleType InnerTextToValue(string text)
+    {
+        return new UInt64Value { InnerText = text };
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.AddValidator<UInt64Value>(NumberValidator.Instance);
+        builder.SetSchema(ElementType);
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<VTUnsignedInt64>(deep);
+}
+
+/// <summary>
+/// <para>4-Byte Real Number.</para>
+/// <para>This class is available in Office 2007 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is vt:r4.</para>
+/// </summary>
+public partial class VTFloat : OpenXmlLeafTextElement
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes", "r4");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://www.w3.org/2001/XMLSchema", "float");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+
+    /// <summary>
+    /// Initializes a new instance of the VTFloat class.
+    /// </summary>
+    public VTFloat()
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the VTFloat class with the specified text content.
+    /// </summary>
+    /// <param name="text">Specifies the text content of the element.</param>
+    public VTFloat(string text) : base(text)
+    {
+    }
+
+    internal override OpenXmlSimpleType InnerTextToValue(string text)
+    {
+        return new SingleValue { InnerText = text };
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.AddValidator<SingleValue>(NumberValidator.Instance);
+        builder.SetSchema(ElementType);
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<VTFloat>(deep);
+}
+
+/// <summary>
+/// <para>8-Byte Real Number.</para>
+/// <para>This class is available in Office 2007 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is vt:r8.</para>
+/// </summary>
+public partial class VTDouble : OpenXmlLeafTextElement
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes", "r8");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://www.w3.org/2001/XMLSchema", "double");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+
+    /// <summary>
+    /// Initializes a new instance of the VTDouble class.
+    /// </summary>
+    public VTDouble()
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the VTDouble class with the specified text content.
+    /// </summary>
+    /// <param name="text">Specifies the text content of the element.</param>
+    public VTDouble(string text) : base(text)
+    {
+    }
+
+    internal override OpenXmlSimpleType InnerTextToValue(string text)
+    {
+        return new DoubleValue { InnerText = text };
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.AddValidator<DoubleValue>(NumberValidator.Instance);
+        builder.SetSchema(ElementType);
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<VTDouble>(deep);
+}
+
+/// <summary>
+/// <para>Decimal.</para>
+/// <para>This class is available in Office 2007 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is vt:decimal.</para>
+/// </summary>
+public partial class VTDecimal : OpenXmlLeafTextElement
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes", "decimal");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://www.w3.org/2001/XMLSchema", "decimal");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+
+    /// <summary>
+    /// Initializes a new instance of the VTDecimal class.
+    /// </summary>
+    public VTDecimal()
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the VTDecimal class with the specified text content.
+    /// </summary>
+    /// <param name="text">Specifies the text content of the element.</param>
+    public VTDecimal(string text) : base(text)
+    {
+    }
+
+    internal override OpenXmlSimpleType InnerTextToValue(string text)
+    {
+        return new DecimalValue { InnerText = text };
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.AddValidator<DecimalValue>(NumberValidator.Instance);
+        builder.SetSchema(ElementType);
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<VTDecimal>(deep);
+}
+
+/// <summary>
+/// <para>LPSTR.</para>
+/// <para>This class is available in Office 2007 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is vt:lpstr.</para>
+/// </summary>
+public partial class VTLPSTR : OpenXmlLeafTextElement
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes", "lpstr");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://www.w3.org/2001/XMLSchema", "string");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+
+    /// <summary>
+    /// Initializes a new instance of the VTLPSTR class.
+    /// </summary>
+    public VTLPSTR()
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the VTLPSTR class with the specified text content.
+    /// </summary>
+    /// <param name="text">Specifies the text content of the element.</param>
+    public VTLPSTR(string text) : base(text)
+    {
+    }
+
+    internal override OpenXmlSimpleType InnerTextToValue(string text)
+    {
+        return new StringValue { InnerText = text };
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<VTLPSTR>(deep);
+}
+
+/// <summary>
+/// <para>LPWSTR.</para>
+/// <para>This class is available in Office 2007 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is vt:lpwstr.</para>
+/// </summary>
+public partial class VTLPWSTR : OpenXmlLeafTextElement
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes", "lpwstr");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://www.w3.org/2001/XMLSchema", "string");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+
+    /// <summary>
+    /// Initializes a new instance of the VTLPWSTR class.
+    /// </summary>
+    public VTLPWSTR()
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the VTLPWSTR class with the specified text content.
+    /// </summary>
+    /// <param name="text">Specifies the text content of the element.</param>
+    public VTLPWSTR(string text) : base(text)
+    {
+    }
+
+    internal override OpenXmlSimpleType InnerTextToValue(string text)
+    {
+        return new StringValue { InnerText = text };
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<VTLPWSTR>(deep);
+}
+
+/// <summary>
+/// <para>Basic String.</para>
+/// <para>This class is available in Office 2007 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is vt:bstr.</para>
+/// </summary>
+public partial class VTBString : OpenXmlLeafTextElement
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes", "bstr");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://www.w3.org/2001/XMLSchema", "string");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+
+    /// <summary>
+    /// Initializes a new instance of the VTBString class.
+    /// </summary>
+    public VTBString()
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the VTBString class with the specified text content.
+    /// </summary>
+    /// <param name="text">Specifies the text content of the element.</param>
+    public VTBString(string text) : base(text)
+    {
+    }
+
+    internal override OpenXmlSimpleType InnerTextToValue(string text)
+    {
+        return new StringValue { InnerText = text };
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<VTBString>(deep);
+}
+
+/// <summary>
+/// <para>Date and Time.</para>
+/// <para>This class is available in Office 2007 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is vt:date.</para>
+/// </summary>
+public partial class VTDate : OpenXmlLeafTextElement
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes", "date");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://www.w3.org/2001/XMLSchema", "dateTime");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+
+    /// <summary>
+    /// Initializes a new instance of the VTDate class.
+    /// </summary>
+    public VTDate()
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the VTDate class with the specified text content.
+    /// </summary>
+    /// <param name="text">Specifies the text content of the element.</param>
+    public VTDate(string text) : base(text)
+    {
+    }
+
+    internal override OpenXmlSimpleType InnerTextToValue(string text)
+    {
+        return new DateTimeValue { InnerText = text };
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.AddValidator<DateTimeValue>(NumberValidator.Instance);
+        builder.SetSchema(ElementType);
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<VTDate>(deep);
+}
+
+/// <summary>
+/// <para>File Time.</para>
+/// <para>This class is available in Office 2007 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is vt:filetime.</para>
+/// </summary>
+public partial class VTFileTime : OpenXmlLeafTextElement
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes", "filetime");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://www.w3.org/2001/XMLSchema", "dateTime");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+
+    /// <summary>
+    /// Initializes a new instance of the VTFileTime class.
+    /// </summary>
+    public VTFileTime()
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the VTFileTime class with the specified text content.
+    /// </summary>
+    /// <param name="text">Specifies the text content of the element.</param>
+    public VTFileTime(string text) : base(text)
+    {
+    }
+
+    internal override OpenXmlSimpleType InnerTextToValue(string text)
+    {
+        return new DateTimeValue { InnerText = text };
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.AddValidator<DateTimeValue>(NumberValidator.Instance);
+        builder.SetSchema(ElementType);
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<VTFileTime>(deep);
+}
+
+/// <summary>
+/// <para>Boolean.</para>
+/// <para>This class is available in Office 2007 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is vt:bool.</para>
+/// </summary>
+public partial class VTBool : OpenXmlLeafTextElement
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes", "bool");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://www.w3.org/2001/XMLSchema", "boolean");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+
+    /// <summary>
+    /// Initializes a new instance of the VTBool class.
+    /// </summary>
+    public VTBool()
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the VTBool class with the specified text content.
+    /// </summary>
+    /// <param name="text">Specifies the text content of the element.</param>
+    public VTBool(string text) : base(text)
+    {
+    }
+
+    internal override OpenXmlSimpleType InnerTextToValue(string text)
+    {
+        return new BooleanValue { InnerText = text };
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.AddValidator<BooleanValue>(NumberValidator.Instance);
+        builder.SetSchema(ElementType);
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<VTBool>(deep);
+}
+
+/// <summary>
+/// <para>Currency.</para>
+/// <para>This class is available in Office 2007 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is vt:cy.</para>
+/// </summary>
+public partial class VTCurrency : OpenXmlLeafTextElement
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes", "cy");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes", "ST_Cy");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+
+    /// <summary>
+    /// Initializes a new instance of the VTCurrency class.
+    /// </summary>
+    public VTCurrency()
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the VTCurrency class with the specified text content.
+    /// </summary>
+    /// <param name="text">Specifies the text content of the element.</param>
+    public VTCurrency(string text) : base(text)
+    {
+    }
+
+    internal override OpenXmlSimpleType InnerTextToValue(string text)
+    {
+        return new StringValue { InnerText = text };
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.AddValidator(new StringValidator() { Pattern = ("\\s*[0-9]*\\.[0-9]{4}\\s*") });
+        builder.SetSchema(ElementType);
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<VTCurrency>(deep);
+}
+
+/// <summary>
+/// <para>Error Status Code.</para>
+/// <para>This class is available in Office 2007 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is vt:error.</para>
+/// </summary>
+public partial class VTError : OpenXmlLeafTextElement
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes", "error");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes", "ST_Error");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+
+    /// <summary>
+    /// Initializes a new instance of the VTError class.
+    /// </summary>
+    public VTError()
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the VTError class with the specified text content.
+    /// </summary>
+    /// <param name="text">Specifies the text content of the element.</param>
+    public VTError(string text) : base(text)
+    {
+    }
+
+    internal override OpenXmlSimpleType InnerTextToValue(string text)
+    {
+        return new StringValue { InnerText = text };
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.AddValidator(new StringValidator() { Pattern = ("0x[0-9A-Fa-f]{8}") });
+        builder.SetSchema(ElementType);
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<VTError>(deep);
+}
+
+/// <summary>
+/// <para>Binary Versioned Stream.</para>
+/// <para>This class is available in Office 2007 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is vt:vstream.</para>
+/// </summary>
+public partial class VTVStreamData : OpenXmlLeafTextElement
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes", "vstream");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes", "CT_Vstream");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+
+    /// <summary>
+    /// Initializes a new instance of the VTVStreamData class.
+    /// </summary>
+    public VTVStreamData()
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the VTVStreamData class with the specified text content.
+    /// </summary>
+    /// <param name="text">Specifies the text content of the element.</param>
+    public VTVStreamData(string text) : base(text)
+    {
+    }
+
+    internal override OpenXmlSimpleType InnerTextToValue(string text)
+    {
+        return new Base64BinaryValue { InnerText = text };
+    }
+
+    /// <summary>
+    /// <para>VSTREAM Version Attribute</para>
+    /// <para>Represents the following attribute in the schema: version</para>
+    /// </summary>
+    public StringValue? Version
+    {
+        get => GetAttribute<StringValue>();
+        set => SetAttribute(value);
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.AddElement<VTVStreamData>()
+            .AddAttribute("version", a => a.Version, aBuilder =>
+            {
+                aBuilder.AddValidator(RequiredValidator.Instance);
+                aBuilder.AddValidator(new StringValidator() { Pattern = ("\\s*\\{[a-fA-F0-9]{8}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{12}\\}\\s*") });
+            });
+        builder.AddConstraint(new UniqueAttributeValueConstraint(builder.CreateQName("vt:version"), true, null));
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<VTVStreamData>(deep);
+}
+
+/// <summary>
+/// <para>Class ID.</para>
+/// <para>This class is available in Office 2007 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is vt:clsid.</para>
+/// </summary>
+public partial class VTClassId : OpenXmlLeafTextElement
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes", "clsid");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes", "ST_Clsid");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+
+    /// <summary>
+    /// Initializes a new instance of the VTClassId class.
+    /// </summary>
+    public VTClassId()
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the VTClassId class with the specified text content.
+    /// </summary>
+    /// <param name="text">Specifies the text content of the element.</param>
+    public VTClassId(string text) : base(text)
+    {
+    }
+
+    internal override OpenXmlSimpleType InnerTextToValue(string text)
+    {
+        return new StringValue { InnerText = text };
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.AddValidator(new StringValidator() { Pattern = ("\\s*\\{[a-fA-F0-9]{8}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{12}\\}\\s*") });
+        builder.SetSchema(ElementType);
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<VTClassId>(deep);
+}
+
+/// <summary>
+/// <para>Clipboard Data.</para>
+/// <para>This class is available in Office 2007 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is vt:cf.</para>
+/// </summary>
+public partial class VTClipboardData : OpenXmlLeafTextElement
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes", "cf");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes", "CT_Cf");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+
+    /// <summary>
+    /// Initializes a new instance of the VTClipboardData class.
+    /// </summary>
+    public VTClipboardData()
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the VTClipboardData class with the specified text content.
+    /// </summary>
+    /// <param name="text">Specifies the text content of the element.</param>
+    public VTClipboardData(string text) : base(text)
+    {
+    }
+
+    internal override OpenXmlSimpleType InnerTextToValue(string text)
+    {
+        return new Base64BinaryValue { InnerText = text };
+    }
+
+    /// <summary>
+    /// <para>Format Attribute</para>
+    /// <para>Represents the following attribute in the schema: format</para>
+    /// </summary>
+    public Int32Value? Format
+    {
+        get => GetAttribute<Int32Value>();
+        set => SetAttribute(value);
+    }
+
+    /// <summary>
+    /// <para>size</para>
+    /// <para>Represents the following attribute in the schema: size</para>
+    /// </summary>
+    public UInt32Value? Size
+    {
+        get => GetAttribute<UInt32Value>();
+        set => SetAttribute(value);
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.AddElement<VTClipboardData>()
+            .AddAttribute("format", a => a.Format, aBuilder =>
+            {
+                aBuilder.AddValidator(new NumberValidator() { MinInclusive = (-3L) });
+            })
+            .AddAttribute("size", a => a.Size, aBuilder =>
+            {
+                aBuilder.AddValidator(RequiredValidator.Instance);
+            });
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<VTClipboardData>(deep);
+}
+
+/// <summary>
+/// Vector Base Type Simple Type
+/// </summary>
+public readonly record struct VectorBaseValues : IEnumValue, IEnumValueFactory<VectorBaseValues>
+{
+    private readonly string? _value;
+    /// <summary>
+    /// Creates a new VectorBaseValues enum instance
+    /// </summary>
+    public VectorBaseValues(string value) => _value = value;
+    VectorBaseValues IEnumValueFactory<VectorBaseValues>.Create(string name) => new(name);
+    bool IEnumValue.IsValid => InternalValue switch
+    {
+        "variant" => true,
+        "i1" => true,
+        "i2" => true,
+        "i4" => true,
+        "i8" => true,
+        "ui1" => true,
+        "ui2" => true,
+        "ui4" => true,
+        "ui8" => true,
+        "r4" => true,
+        "r8" => true,
+        "lpstr" => true,
+        "lpwstr" => true,
+        "bstr" => true,
+        "date" => true,
+        "filetime" => true,
+        "bool" => true,
+        "cy" => true,
+        "error" => true,
+        "clsid" => true,
+        "cf" => true,
+        _ => false
+    };
+    string IEnumValue.Value => InternalValue;
+    private string InternalValue => _value ?? "variant";
+    FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
+    /// <summary>
+    /// Variant Base Type.
+    /// <para>When the item is serialized out as xml, its value is "variant".</para>
+    /// </summary>
+    public static VectorBaseValues Variant => new("variant");
+    /// <summary>
+    /// Vector Base Type Enumeration Value.
+    /// <para>When the item is serialized out as xml, its value is "i1".</para>
+    /// </summary>
+    public static VectorBaseValues OneByteSignedInteger => new("i1");
+    /// <summary>
+    /// 2-Byte Signed Integer Base Type.
+    /// <para>When the item is serialized out as xml, its value is "i2".</para>
+    /// </summary>
+    public static VectorBaseValues TwoBytesSignedInteger => new("i2");
+    /// <summary>
+    /// 4-Byte Signed Integer Base Type.
+    /// <para>When the item is serialized out as xml, its value is "i4".</para>
+    /// </summary>
+    public static VectorBaseValues FourBytesSignedInteger => new("i4");
+    /// <summary>
+    /// 8-Byte Signed Integer Base Type.
+    /// <para>When the item is serialized out as xml, its value is "i8".</para>
+    /// </summary>
+    public static VectorBaseValues EightBytesSignedInteger => new("i8");
+    /// <summary>
+    /// 1-Byte Unsigned Integer Base Type.
+    /// <para>When the item is serialized out as xml, its value is "ui1".</para>
+    /// </summary>
+    public static VectorBaseValues OneByteUnsignedInteger => new("ui1");
+    /// <summary>
+    /// 2-Byte Unsigned Integer Base Type.
+    /// <para>When the item is serialized out as xml, its value is "ui2".</para>
+    /// </summary>
+    public static VectorBaseValues TwoBytesUnsignedInteger => new("ui2");
+    /// <summary>
+    /// 4-Byte Unsigned Integer Base Type.
+    /// <para>When the item is serialized out as xml, its value is "ui4".</para>
+    /// </summary>
+    public static VectorBaseValues FourBytesUnsignedInteger => new("ui4");
+    /// <summary>
+    /// 8-Byte Unsigned Integer Base Type.
+    /// <para>When the item is serialized out as xml, its value is "ui8".</para>
+    /// </summary>
+    public static VectorBaseValues EightBytesUnsignedInteger => new("ui8");
+    /// <summary>
+    /// 4-Byte Real Number Base Type.
+    /// <para>When the item is serialized out as xml, its value is "r4".</para>
+    /// </summary>
+    public static VectorBaseValues FourBytesReal => new("r4");
+    /// <summary>
+    /// 8-Byte Real Number Base Type.
+    /// <para>When the item is serialized out as xml, its value is "r8".</para>
+    /// </summary>
+    public static VectorBaseValues EightBytesReal => new("r8");
+    /// <summary>
+    /// LPSTR Base Type.
+    /// <para>When the item is serialized out as xml, its value is "lpstr".</para>
+    /// </summary>
+    public static VectorBaseValues Lpstr => new("lpstr");
+    /// <summary>
+    /// LPWSTR Base Type.
+    /// <para>When the item is serialized out as xml, its value is "lpwstr".</para>
+    /// </summary>
+    public static VectorBaseValues Lpwstr => new("lpwstr");
+    /// <summary>
+    /// Basic String Base Type.
+    /// <para>When the item is serialized out as xml, its value is "bstr".</para>
+    /// </summary>
+    public static VectorBaseValues Bstr => new("bstr");
+    /// <summary>
+    /// Date and Time Base Type.
+    /// <para>When the item is serialized out as xml, its value is "date".</para>
+    /// </summary>
+    public static VectorBaseValues Date => new("date");
+    /// <summary>
+    /// File Time Base Type.
+    /// <para>When the item is serialized out as xml, its value is "filetime".</para>
+    /// </summary>
+    public static VectorBaseValues Filetime => new("filetime");
+    /// <summary>
+    /// Boolean Base Type.
+    /// <para>When the item is serialized out as xml, its value is "bool".</para>
+    /// </summary>
+    public static VectorBaseValues Bool => new("bool");
+    /// <summary>
+    /// Currency Base Type.
+    /// <para>When the item is serialized out as xml, its value is "cy".</para>
+    /// </summary>
+    public static VectorBaseValues Currency => new("cy");
+    /// <summary>
+    /// Error Status Code Base Type.
+    /// <para>When the item is serialized out as xml, its value is "error".</para>
+    /// </summary>
+    public static VectorBaseValues Error => new("error");
+    /// <summary>
+    /// Class ID Base Type.
+    /// <para>When the item is serialized out as xml, its value is "clsid".</para>
+    /// </summary>
+    public static VectorBaseValues ClassId => new("clsid");
+    /// <summary>
+    /// Clipboard Data Base Type.
+    /// <para>When the item is serialized out as xml, its value is "cf".</para>
+    /// </summary>
+    public static VectorBaseValues ClipboardData => new("cf");
+
+}
+
+/// <summary>
+/// Array Base Type Simple Type
+/// </summary>
+public readonly record struct ArrayBaseValues : IEnumValue, IEnumValueFactory<ArrayBaseValues>
+{
+    private readonly string? _value;
+    /// <summary>
+    /// Creates a new ArrayBaseValues enum instance
+    /// </summary>
+    public ArrayBaseValues(string value) => _value = value;
+    ArrayBaseValues IEnumValueFactory<ArrayBaseValues>.Create(string name) => new(name);
+    bool IEnumValue.IsValid => InternalValue switch
+    {
+        "variant" => true,
+        "i1" => true,
+        "i2" => true,
+        "i4" => true,
+        "int" => true,
+        "ui1" => true,
+        "ui2" => true,
+        "ui4" => true,
+        "uint" => true,
+        "r4" => true,
+        "r8" => true,
+        "decimal" => true,
+        "bstr" => true,
+        "date" => true,
+        "bool" => true,
+        "cy" => true,
+        "error" => true,
+        _ => false
+    };
+    string IEnumValue.Value => InternalValue;
+    private string InternalValue => _value ?? "variant";
+    FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
+    /// <summary>
+    /// Variant Base Type.
+    /// <para>When the item is serialized out as xml, its value is "variant".</para>
+    /// </summary>
+    public static ArrayBaseValues Variant => new("variant");
+    /// <summary>
+    /// 1-Byte Signed Integer Base Type.
+    /// <para>When the item is serialized out as xml, its value is "i1".</para>
+    /// </summary>
+    public static ArrayBaseValues OneByteSignedInteger => new("i1");
+    /// <summary>
+    /// 2-Byte Signed Integer Base Type.
+    /// <para>When the item is serialized out as xml, its value is "i2".</para>
+    /// </summary>
+    public static ArrayBaseValues TwoBytesSignedInteger => new("i2");
+    /// <summary>
+    /// 4-Byte Signed Integer Base Type.
+    /// <para>When the item is serialized out as xml, its value is "i4".</para>
+    /// </summary>
+    public static ArrayBaseValues FourBytesSignedInteger => new("i4");
+    /// <summary>
+    /// Integer Base Type.
+    /// <para>When the item is serialized out as xml, its value is "int".</para>
+    /// </summary>
+    public static ArrayBaseValues Integer => new("int");
+    /// <summary>
+    /// 1-Byte Unsigned Integer Base Type.
+    /// <para>When the item is serialized out as xml, its value is "ui1".</para>
+    /// </summary>
+    public static ArrayBaseValues OneByteUnsignedInteger => new("ui1");
+    /// <summary>
+    /// 2-Byte Unsigned Integer Base Type.
+    /// <para>When the item is serialized out as xml, its value is "ui2".</para>
+    /// </summary>
+    public static ArrayBaseValues TwoBytesUnsignedInteger => new("ui2");
+    /// <summary>
+    /// 4-Byte Unsigned Integer Base Type.
+    /// <para>When the item is serialized out as xml, its value is "ui4".</para>
+    /// </summary>
+    public static ArrayBaseValues FourBytesUnsignedInteger => new("ui4");
+    /// <summary>
+    /// Unsigned Integer Base Type.
+    /// <para>When the item is serialized out as xml, its value is "uint".</para>
+    /// </summary>
+    public static ArrayBaseValues UnsignedInteger => new("uint");
+    /// <summary>
+    /// 4-Byte Real Number Base Type.
+    /// <para>When the item is serialized out as xml, its value is "r4".</para>
+    /// </summary>
+    public static ArrayBaseValues FourBytesReal => new("r4");
+    /// <summary>
+    /// 8-Byte Real Number Base Type.
+    /// <para>When the item is serialized out as xml, its value is "r8".</para>
+    /// </summary>
+    public static ArrayBaseValues EightBytesReal => new("r8");
+    /// <summary>
+    /// Decimal Base Type.
+    /// <para>When the item is serialized out as xml, its value is "decimal".</para>
+    /// </summary>
+    public static ArrayBaseValues Decimal => new("decimal");
+    /// <summary>
+    /// Basic String Base Type.
+    /// <para>When the item is serialized out as xml, its value is "bstr".</para>
+    /// </summary>
+    public static ArrayBaseValues Bstr => new("bstr");
+    /// <summary>
+    /// Date and Time Base Type.
+    /// <para>When the item is serialized out as xml, its value is "date".</para>
+    /// </summary>
+    public static ArrayBaseValues Date => new("date");
+    /// <summary>
+    /// Boolean Base Type.
+    /// <para>When the item is serialized out as xml, its value is "bool".</para>
+    /// </summary>
+    public static ArrayBaseValues Bool => new("bool");
+    /// <summary>
+    /// Currency Base Type.
+    /// <para>When the item is serialized out as xml, its value is "cy".</para>
+    /// </summary>
+    public static ArrayBaseValues Currency => new("cy");
+    /// <summary>
+    /// Error Status Code Base Type.
+    /// <para>When the item is serialized out as xml, its value is "error".</para>
+    /// </summary>
+    public static ArrayBaseValues Error => new("error");
+
 }

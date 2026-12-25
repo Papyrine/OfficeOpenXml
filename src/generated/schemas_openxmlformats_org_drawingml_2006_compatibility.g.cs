@@ -12,50 +12,43 @@ using System;
 using System.Collections.Generic;
 using System.IO.Packaging;
 
-namespace OfficeOpenXml.Drawing.LegacyCompatibility
+namespace OfficeOpenXml.Drawing.LegacyCompatibility;
+
+/// <summary>
+/// <para>Legacy Drawing Object.</para>
+/// <para>This class is available in Office 2007 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is comp:legacyDrawing.</para>
+/// </summary>
+public partial class LegacyDrawing : OpenXmlLeafElement
 {
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/drawingml/2006/compatibility", "legacyDrawing");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/compatibility", "CT_Compat");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    
+
     /// <summary>
-    /// <para>Legacy Drawing Object.</para>
-    /// <para>This class is available in Office 2007 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is comp:legacyDrawing.</para>
+    /// <para>Shape ID</para>
+    /// <para>Represents the following attribute in the schema: spid</para>
     /// </summary>
-    public partial class LegacyDrawing : OpenXmlLeafElement
+    public StringValue? ShapeId
     {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.openxmlformats.org/drawingml/2006/compatibility", "legacyDrawing");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.openxmlformats.org/drawingml/2006/compatibility", "CT_Compat");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the LegacyDrawing class.
-        /// </summary>
-        public LegacyDrawing()
-        {
-        }
-
-        /// <summary>
-        /// <para>Shape ID</para>
-        /// <para>Represents the following attribute in the schema: spid</para>
-        /// </summary>
-        public StringValue? ShapeId
-        {
-            get => GetAttribute<StringValue>();
-            set => SetAttribute(value);
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-            builder.AddElement<LegacyDrawing>()
-                .AddAttribute("spid", a => a.ShapeId, aBuilder =>
-                {
-                    aBuilder.AddValidator(RequiredValidator.Instance);
-                    aBuilder.AddValidator(new StringValidator() { IsToken = (true) });
-                });
-            builder.AddConstraint(new UniqueAttributeValueConstraint(builder.CreateQName("comp:spid"), true, null));
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<LegacyDrawing>(deep);
+        get => GetAttribute<StringValue>();
+        set => SetAttribute(value);
     }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.AddElement<LegacyDrawing>()
+            .AddAttribute("spid", a => a.ShapeId, aBuilder =>
+            {
+                aBuilder.AddValidator(RequiredValidator.Instance);
+                aBuilder.AddValidator(new StringValidator() { IsToken = (true) });
+            });
+        builder.AddConstraint(new UniqueAttributeValueConstraint(builder.CreateQName("comp:spid"), true, null));
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<LegacyDrawing>(deep);
 }

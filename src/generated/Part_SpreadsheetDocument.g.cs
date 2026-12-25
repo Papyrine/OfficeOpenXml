@@ -11,34 +11,33 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 
-namespace OfficeOpenXml.Packaging
+namespace OfficeOpenXml.Packaging;
+
+/// <summary>
+/// Defines the SpreadsheetDocument
+/// </summary>
+public partial class SpreadsheetDocument : OpenXmlPackage,
+    ISupportedRelationship<ThumbnailPart>,
+    ISupportedRelationship<WorkbookPart>
 {
-    /// <summary>
-    /// Defines the SpreadsheetDocument
-    /// </summary>
-    public partial class SpreadsheetDocument : OpenXmlPackage,
-        ISupportedRelationship<ThumbnailPart>,
-        ISupportedRelationship<WorkbookPart>
+    private partial class SpreadsheetDocumentFeatures : IPartConstraintFeature
     {
-        private partial class SpreadsheetDocumentFeatures : IPartConstraintFeature
+        private static readonly PartConstraints _partConstraints = new ()
         {
-            private static readonly PartConstraints _partConstraints = new ()
-            {
-                { "http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument", null, true, false, FileFormatVersions.Office2007 },
-                { "http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties", "application/vnd.openxmlformats-package.core-properties+xml", false, false, FileFormatVersions.Office2007 },
-                { "http://schemas.openxmlformats.org/officeDocument/2006/relationships/extended-properties", "application/vnd.openxmlformats-officedocument.extended-properties+xml", false, false, FileFormatVersions.Office2007 },
-                { "http://schemas.openxmlformats.org/officeDocument/2006/relationships/custom-properties", "application/vnd.openxmlformats-officedocument.custom-properties+xml", false, false, FileFormatVersions.Office2007 },
-                { "http://schemas.openxmlformats.org/package/2006/relationships/metadata/thumbnail", null, false, false, FileFormatVersions.Office2007 },
-                { "http://schemas.openxmlformats.org/package/2006/relationships/digital-signature/origin", "application/vnd.openxmlformats-package.digital-signature-origin", false, false, FileFormatVersions.Office2007 },
-                { "http://schemas.microsoft.com/office/2006/relationships/ui/userCustomization", "application/xml", false, false, FileFormatVersions.Office2007 },
-                { "http://schemas.microsoft.com/office/2006/relationships/ui/extensibility", "application/xml", false, false, FileFormatVersions.Office2007 },
-                { "http://schemas.microsoft.com/office/2007/relationships/ui/extensibility", "application/xml", false, false, FileFormatVersions.Office2010 },
-                { "http://schemas.microsoft.com/office/2011/relationships/webextensiontaskpanes", "application/vnd.ms-office.webextensiontaskpanes+xml", false, false, FileFormatVersions.Office2013 },
-                { "http://schemas.microsoft.com/office/2020/02/relationships/classificationlabels", "application/vnd.ms-office.classificationlabels+xml", false, false, FileFormatVersions.Office2021 },
-            };
-            bool IPartConstraintFeature.TryGetRule(string relationshipId, out PartConstraintRule rule) => _partConstraints.TryGetRule(relationshipId, out rule);
-            IEnumerable<PartConstraintRule> IPartConstraintFeature.Rules => _partConstraints.Rules;
-        }
-    
+            { "http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument", null, true, false, FileFormatVersions.Office2007 },
+            { "http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties", "application/vnd.openxmlformats-package.core-properties+xml", false, false, FileFormatVersions.Office2007 },
+            { "http://schemas.openxmlformats.org/officeDocument/2006/relationships/extended-properties", "application/vnd.openxmlformats-officedocument.extended-properties+xml", false, false, FileFormatVersions.Office2007 },
+            { "http://schemas.openxmlformats.org/officeDocument/2006/relationships/custom-properties", "application/vnd.openxmlformats-officedocument.custom-properties+xml", false, false, FileFormatVersions.Office2007 },
+            { "http://schemas.openxmlformats.org/package/2006/relationships/metadata/thumbnail", null, false, false, FileFormatVersions.Office2007 },
+            { "http://schemas.openxmlformats.org/package/2006/relationships/digital-signature/origin", "application/vnd.openxmlformats-package.digital-signature-origin", false, false, FileFormatVersions.Office2007 },
+            { "http://schemas.microsoft.com/office/2006/relationships/ui/userCustomization", "application/xml", false, false, FileFormatVersions.Office2007 },
+            { "http://schemas.microsoft.com/office/2006/relationships/ui/extensibility", "application/xml", false, false, FileFormatVersions.Office2007 },
+            { "http://schemas.microsoft.com/office/2007/relationships/ui/extensibility", "application/xml", false, false, FileFormatVersions.Office2010 },
+            { "http://schemas.microsoft.com/office/2011/relationships/webextensiontaskpanes", "application/vnd.ms-office.webextensiontaskpanes+xml", false, false, FileFormatVersions.Office2013 },
+            { "http://schemas.microsoft.com/office/2020/02/relationships/classificationlabels", "application/vnd.ms-office.classificationlabels+xml", false, false, FileFormatVersions.Office2021 },
+        };
+        bool IPartConstraintFeature.TryGetRule(string relationshipId, out PartConstraintRule rule) => _partConstraints.TryGetRule(relationshipId, out rule);
+        IEnumerable<PartConstraintRule> IPartConstraintFeature.Rules => _partConstraints.Rules;
     }
+
 }

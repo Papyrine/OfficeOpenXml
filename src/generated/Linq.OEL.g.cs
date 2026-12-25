@@ -6,29 +6,25 @@
 
 using System.Xml.Linq;
 
-namespace OfficeOpenXml.Linq
+namespace OfficeOpenXml.Linq;
+
+/// <summary>
+/// Declares XNamespace and XName fields for the xmlns:oel="http://schemas.microsoft.com/office/2019/extlst" namespace.
+/// </summary>
+public static partial class OEL
 {
     /// <summary>
-    /// Declares XNamespace and XName fields for the xmlns:oel="http://schemas.microsoft.com/office/2019/extlst" namespace.
+    /// Defines the XML namespace associated with the oel prefix.
     /// </summary>
-    public static partial class OEL
-    {
-        /// <summary>
-        /// Defines the XML namespace associated with the oel prefix.
-        /// </summary>
-        public static readonly XNamespace oel = "http://schemas.microsoft.com/office/2019/extlst";
+    public static readonly XNamespace oel = "http://schemas.microsoft.com/office/2019/extlst";
 
-        /// <summary>
-        /// Represents the oel:ext XML element.
-        /// </summary>
-        /// <remarks>
-        /// <para>As an XML element, it:</para>
-        /// <list type="bullet">
-        /// <item><description>has the following parent XML elements: <see cref="T.extLst" />.</description></item>
-        /// <item><description>has the following XML attributes: <see cref="NoNamespace.uri" />.</description></item>
-        /// <item><description>corresponds to the following strongly-typed classes: Extension.</description></item>
-        /// </list>
-        /// </remarks>
-        public static readonly XName ext = oel + "ext";
-    }
+    /// <remarks>
+    /// <para>As an XML element:</para>
+    /// <list type="bullet">
+    /// <item>parent XML elements: <see cref="T.extLst" />.</item>
+    /// <item>XML attributes: <see cref="NoNamespace.uri" />.</item>
+    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2021.OfficeExtLst.Extension" />.</item>
+    /// </list>
+    /// </remarks>
+    public static readonly XName ext = oel + "ext";
 }

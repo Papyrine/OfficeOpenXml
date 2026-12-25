@@ -6,41 +6,34 @@
 
 using System.Xml.Linq;
 
-namespace OfficeOpenXml.Linq
+namespace OfficeOpenXml.Linq;
+
+/// <summary>
+/// Declares XNamespace and XName fields for the xmlns:pvml="urn:schemas-microsoft-com:office:powerpoint" namespace.
+/// </summary>
+public static partial class PVML
 {
     /// <summary>
-    /// Declares XNamespace and XName fields for the xmlns:pvml="urn:schemas-microsoft-com:office:powerpoint" namespace.
+    /// Defines the XML namespace associated with the pvml prefix.
     /// </summary>
-    public static partial class PVML
-    {
-        /// <summary>
-        /// Defines the XML namespace associated with the pvml prefix.
-        /// </summary>
-        public static readonly XNamespace pvml = "urn:schemas-microsoft-com:office:powerpoint";
+    public static readonly XNamespace pvml = "urn:schemas-microsoft-com:office:powerpoint";
 
-        /// <summary>
-        /// Represents the pvml:iscomment XML element.
-        /// </summary>
-        /// <remarks>
-        /// <para>As an XML element, it:</para>
-        /// <list type="bullet">
-        /// <item><description>has the following parent XML elements: <see cref="A.graphicData" />, <see cref="V.shape" />.</description></item>
-        /// <item><description>corresponds to the following strongly-typed classes: InkAnnotationFlag.</description></item>
-        /// </list>
-        /// </remarks>
-        public static readonly XName iscomment = pvml + "iscomment";
+    /// <remarks>
+    /// <para>As an XML element:</para>
+    /// <list type="bullet">
+    /// <item>parent XML elements: <see cref="A.graphicData" />, <see cref="V.shape" />.</item>
+    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Vml.Presentation.InkAnnotationFlag" />.</item>
+    /// </list>
+    /// </remarks>
+    public static readonly XName iscomment = pvml + "iscomment";
 
-        /// <summary>
-        /// Represents the pvml:textdata XML element.
-        /// </summary>
-        /// <remarks>
-        /// <para>As an XML element, it:</para>
-        /// <list type="bullet">
-        /// <item><description>has the following parent XML elements: <see cref="A.graphicData" />, <see cref="V.arc" />, <see cref="V.curve" />, <see cref="V.image" />, <see cref="V.line" />, <see cref="V.oval" />, <see cref="V.polyline" />, <see cref="V.rect" />, <see cref="V.roundrect" />, <see cref="V.shape" />, <see cref="V.shapetype" />.</description></item>
-        /// <item><description>has the following XML attributes: <see cref="NoNamespace.id" />.</description></item>
-        /// <item><description>corresponds to the following strongly-typed classes: TextData.</description></item>
-        /// </list>
-        /// </remarks>
-        public static readonly XName textdata = pvml + "textdata";
-    }
+    /// <remarks>
+    /// <para>As an XML element:</para>
+    /// <list type="bullet">
+    /// <item>parent XML elements: <see cref="A.graphicData" />, <see cref="V.arc" />, <see cref="V.curve" />, <see cref="V.image" />, <see cref="V.line" />, <see cref="V.oval" />, <see cref="V.polyline" />, <see cref="V.rect" />, <see cref="V.roundrect" />, <see cref="V.shape" />, <see cref="V.shapetype" />.</item>
+    /// <item>XML attributes: <see cref="NoNamespace.id" />.</item>
+    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Vml.Presentation.TextData" />.</item>
+    /// </list>
+    /// </remarks>
+    public static readonly XName textdata = pvml + "textdata";
 }

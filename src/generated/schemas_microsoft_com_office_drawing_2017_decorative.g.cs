@@ -12,46 +12,39 @@ using System;
 using System.Collections.Generic;
 using System.IO.Packaging;
 
-namespace OfficeOpenXml.Office2019.Drawing
+namespace OfficeOpenXml.Office2019.Drawing;
+
+/// <summary>
+/// <para>Defines the Decorative Class.</para>
+/// <para>This class is available in Office 2019 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is adec:decorative.</para>
+/// </summary>
+public partial class Decorative : OpenXmlLeafElement
 {
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2017/decorative", "decorative");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2017/decorative", "CT_Decorative");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    
+
     /// <summary>
-    /// <para>Defines the Decorative Class.</para>
-    /// <para>This class is available in Office 2019 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is adec:decorative.</para>
+    /// <para>val, this property is only available in Office 2019 and later.</para>
+    /// <para>Represents the following attribute in the schema: val</para>
     /// </summary>
-    public partial class Decorative : OpenXmlLeafElement
+    public BooleanValue? Val
     {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2017/decorative", "decorative");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2017/decorative", "CT_Decorative");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the Decorative class.
-        /// </summary>
-        public Decorative()
-        {
-        }
-
-        /// <summary>
-        /// <para>val, this property is only available in Office 2019 and later.</para>
-        /// <para>Represents the following attribute in the schema: val</para>
-        /// </summary>
-        public BooleanValue? Val
-        {
-            get => GetAttribute<BooleanValue>();
-            set => SetAttribute(value);
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-            builder.Availability = FileFormatVersions.Office2019;
-            builder.AddElement<Decorative>()
-                .AddAttribute("val", a => a.Val);
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<Decorative>(deep);
+        get => GetAttribute<BooleanValue>();
+        set => SetAttribute(value);
     }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.Availability = FileFormatVersions.Office2019;
+        builder.AddElement<Decorative>()
+            .AddAttribute("val", a => a.Val);
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<Decorative>(deep);
 }

@@ -12,292 +12,285 @@ using System;
 using System.Collections.Generic;
 using System.IO.Packaging;
 
-namespace OfficeOpenXml.Office2019.Presentation
+namespace OfficeOpenXml.Office2019.Presentation;
+
+/// <summary>
+/// <para>Defines the TracksInfo Class.</para>
+/// <para>This class is available in Office 2019 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is p173:tracksInfo.</para>
+/// </summary>
+/// <remarks>
+/// <para>The following table lists the possible child types:</para>
+/// <list type="bullet">
+///   <item><see cref="OfficeOpenXml.Office2019.Presentation.TrackList" /> <c>&lt;p173:trackLst></c></item>
+/// </list>
+/// </remarks>
+public partial class TracksInfo : OpenXmlCompositeElement
 {
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/powerpoint/2017/3/main", "tracksInfo");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/powerpoint/2017/3/main", "CT_TracksInfo");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+
     /// <summary>
-    /// <para>Defines the TracksInfo Class.</para>
-    /// <para>This class is available in Office 2019 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is p173:tracksInfo.</para>
+    /// Initializes a new instance of the TracksInfo class.
     /// </summary>
-    /// <remarks>
-    /// <para>The following table lists the possible child types:</para>
-    /// <list type="bullet">
-    ///   <item><description><see cref="OfficeOpenXml.Office2019.Presentation.TrackList" /> <c>&lt;p173:trackLst></c></description></item>
-    /// </list>
-    /// </remarks>
-    public partial class TracksInfo : OpenXmlCompositeElement
+    public TracksInfo()
     {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/powerpoint/2017/3/main", "tracksInfo");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/powerpoint/2017/3/main", "CT_TracksInfo");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    }
 
-        /// <summary>
-        /// Initializes a new instance of the TracksInfo class.
-        /// </summary>
-        public TracksInfo()
-        {
-        }
+    /// <summary>
+    /// Initializes a new instance of the TracksInfo class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public TracksInfo(IEnumerable<OpenXmlElement> childElements) : base(childElements)
+    {
+    }
 
-        /// <summary>
-        /// Initializes a new instance of the TracksInfo class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public TracksInfo(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-        {
-        }
+    /// <summary>
+    /// Initializes a new instance of the TracksInfo class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public TracksInfo(params OpenXmlElement[] childElements) : base(childElements)
+    {
+    }
 
-        /// <summary>
-        /// Initializes a new instance of the TracksInfo class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public TracksInfo(params OpenXmlElement[] childElements) : base(childElements)
-        {
-        }
+    /// <summary>
+    /// Initializes a new instance of the TracksInfo class from outer XML.
+    /// </summary>
+    /// <param name="outerXml">Specifies the outer XML of the element.</param>
+    public TracksInfo(string outerXml) : base(outerXml)
+    {
+    }
 
-        /// <summary>
-        /// Initializes a new instance of the TracksInfo class from outer XML.
-        /// </summary>
-        /// <param name="outerXml">Specifies the outer XML of the element.</param>
-        public TracksInfo(string outerXml) : base(outerXml)
-        {
-        }
+    /// <summary>
+    /// <para>displayLoc, this property is only available in Office 2019 and later.</para>
+    /// <para>Represents the following attribute in the schema: displayLoc</para>
+    /// </summary>
+    public EnumValue<OfficeOpenXml.Office2019.Presentation.DisplayLocation>? DisplayLoc
+    {
+        get => GetAttribute<EnumValue<OfficeOpenXml.Office2019.Presentation.DisplayLocation>>();
+        set => SetAttribute(value);
+    }
 
-        /// <summary>
-        /// <para>displayLoc, this property is only available in Office 2019 and later.</para>
-        /// <para>Represents the following attribute in the schema: displayLoc</para>
-        /// </summary>
-        public EnumValue<OfficeOpenXml.Office2019.Presentation.DisplayLocation>? DisplayLoc
-        {
-            get => GetAttribute<EnumValue<OfficeOpenXml.Office2019.Presentation.DisplayLocation>>();
-            set => SetAttribute(value);
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-            builder.Availability = FileFormatVersions.Office2019;
-            builder.AddChild(OfficeOpenXml.Office2019.Presentation.TrackList.ElementType, static () => new OfficeOpenXml.Office2019.Presentation.TrackList());
-            builder.AddElement<TracksInfo>()
-                .AddAttribute("displayLoc", a => a.DisplayLoc, aBuilder =>
-                {
-                    aBuilder.AddValidator(RequiredValidator.Instance);
-                });
-            builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.Availability = FileFormatVersions.Office2019;
+        builder.AddChild(OfficeOpenXml.Office2019.Presentation.TrackList.ElementType, static () => new OfficeOpenXml.Office2019.Presentation.TrackList());
+        builder.AddElement<TracksInfo>()
+            .AddAttribute("displayLoc", a => a.DisplayLoc, aBuilder =>
             {
-                new ElementParticle(OfficeOpenXml.Office2019.Presentation.TrackList.ElementType, 0, 1, version: FileFormatVersions.Office2019)
-            };
-        }
-
-        /// <summary>
-        /// <para>TrackList.</para>
-        /// <para>Represents the following element tag in the schema: p173:trackLst.</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:p173 = http://schemas.microsoft.com/office/powerpoint/2017/3/main
-        /// </remarks>
-        public OfficeOpenXml.Office2019.Presentation.TrackList? TrackList
+                aBuilder.AddValidator(RequiredValidator.Instance);
+            });
+        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
         {
-            get => GetElement(OfficeOpenXml.Office2019.Presentation.TrackList.ElementType) as OfficeOpenXml.Office2019.Presentation.TrackList;
-            set => SetElement(value, OfficeOpenXml.Office2019.Presentation.TrackList.ElementType);
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<TracksInfo>(deep);
-    }
-
-    /// <summary>
-    /// <para>Defines the Track Class.</para>
-    /// <para>This class is available in Office 2019 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is p173:track.</para>
-    /// </summary>
-    public partial class Track : OpenXmlLeafElement
-    {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/powerpoint/2017/3/main", "track");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/powerpoint/2017/3/main", "CT_Track");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the Track class.
-        /// </summary>
-        public Track()
-        {
-        }
-
-        /// <summary>
-        /// <para>id, this property is only available in Office 2019 and later.</para>
-        /// <para>Represents the following attribute in the schema: id</para>
-        /// </summary>
-        public StringValue? Id
-        {
-            get => GetAttribute<StringValue>();
-            set => SetAttribute(value);
-        }
-
-        /// <summary>
-        /// <para>label, this property is only available in Office 2019 and later.</para>
-        /// <para>Represents the following attribute in the schema: label</para>
-        /// </summary>
-        public StringValue? Label
-        {
-            get => GetAttribute<StringValue>();
-            set => SetAttribute(value);
-        }
-
-        /// <summary>
-        /// <para>lang, this property is only available in Office 2019 and later.</para>
-        /// <para>Represents the following attribute in the schema: lang</para>
-        /// </summary>
-        public StringValue? Lang
-        {
-            get => GetAttribute<StringValue>();
-            set => SetAttribute(value);
-        }
-
-        /// <summary>
-        /// <para>Embedded Picture Reference</para>
-        /// <para>Represents the following attribute in the schema: r:embed</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:r=http://schemas.openxmlformats.org/officeDocument/2006/relationships
-        /// </remarks>
-        public StringValue? Embed
-        {
-            get => GetAttribute<StringValue>();
-            set => SetAttribute(value);
-        }
-
-        /// <summary>
-        /// <para>Linked Picture Reference</para>
-        /// <para>Represents the following attribute in the schema: r:link</para>
-        /// </summary>
-        /// <remarks>
-        /// xmlns:r=http://schemas.openxmlformats.org/officeDocument/2006/relationships
-        /// </remarks>
-        public StringValue? Link
-        {
-            get => GetAttribute<StringValue>();
-            set => SetAttribute(value);
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-            builder.Availability = FileFormatVersions.Office2019;
-            builder.AddElement<Track>()
-                .AddAttribute("id", a => a.Id, aBuilder =>
-                {
-                    aBuilder.AddValidator(RequiredValidator.Instance);
-                    aBuilder.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
-                })
-                .AddAttribute("label", a => a.Label, aBuilder =>
-                {
-                    aBuilder.AddValidator(RequiredValidator.Instance);
-                })
-                .AddAttribute("lang", a => a.Lang)
-                .AddAttribute("r:embed", a => a.Embed)
-                .AddAttribute("r:link", a => a.Link);
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<Track>(deep);
-    }
-
-    /// <summary>
-    /// <para>Defines the TrackList Class.</para>
-    /// <para>This class is available in Office 2019 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is p173:trackLst.</para>
-    /// </summary>
-    /// <remarks>
-    /// <para>The following table lists the possible child types:</para>
-    /// <list type="bullet">
-    ///   <item><description><see cref="OfficeOpenXml.Office2019.Presentation.Track" /> <c>&lt;p173:track></c></description></item>
-    /// </list>
-    /// </remarks>
-    public partial class TrackList : OpenXmlCompositeElement
-    {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/powerpoint/2017/3/main", "trackLst");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/powerpoint/2017/3/main", "CT_TrackList");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the TrackList class.
-        /// </summary>
-        public TrackList()
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the TrackList class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public TrackList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the TrackList class with the specified child elements.
-        /// </summary>
-        /// <param name="childElements">Specifies the child elements.</param>
-        public TrackList(params OpenXmlElement[] childElements) : base(childElements)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the TrackList class from outer XML.
-        /// </summary>
-        /// <param name="outerXml">Specifies the outer XML of the element.</param>
-        public TrackList(string outerXml) : base(outerXml)
-        {
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-            builder.Availability = FileFormatVersions.Office2019;
-            builder.AddChild(OfficeOpenXml.Office2019.Presentation.Track.ElementType, static () => new OfficeOpenXml.Office2019.Presentation.Track());
-            builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-            {
-                new ElementParticle(OfficeOpenXml.Office2019.Presentation.Track.ElementType, 0, 0, version: FileFormatVersions.Office2019)
-            };
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<TrackList>(deep);
-    }
-
-    /// <summary>
-    /// Defines the DisplayLocation enumeration.
-    /// </summary>
-    public readonly record struct DisplayLocation : IEnumValue, IEnumValueFactory<DisplayLocation>
-    {
-        private readonly string? _value;
-        /// <summary>
-        /// Creates a new DisplayLocation enum instance
-        /// </summary>
-        public DisplayLocation(string value) => _value = value;
-        DisplayLocation IEnumValueFactory<DisplayLocation>.Create(string name) => new(name);
-        bool IEnumValue.IsValid => InternalValue switch
-        {
-            "media" => true,
-            "slide" => true,
-            _ => false
+            new ElementParticle(OfficeOpenXml.Office2019.Presentation.TrackList.ElementType, 0, 1, version: FileFormatVersions.Office2019)
         };
-        string IEnumValue.Value => InternalValue;
-        private string InternalValue => _value ?? "media";
-        FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2019;
-        /// <summary>
-        /// media.
-        /// <para>When the item is serialized out as xml, its value is "media".</para>
-        /// </summary>
-        public static DisplayLocation Media => new("media");
-        /// <summary>
-        /// slide.
-        /// <para>When the item is serialized out as xml, its value is "slide".</para>
-        /// </summary>
-        public static DisplayLocation Slide => new("slide");
-    
     }
+
+    /// <summary>
+    /// <para>TrackList.</para>
+    /// <para>Represents the following element tag in the schema: p173:trackLst.</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:p173 = http://schemas.microsoft.com/office/powerpoint/2017/3/main
+    /// </remarks>
+    public OfficeOpenXml.Office2019.Presentation.TrackList? TrackList
+    {
+        get => GetElement(OfficeOpenXml.Office2019.Presentation.TrackList.ElementType) as OfficeOpenXml.Office2019.Presentation.TrackList;
+        set => SetElement(value, OfficeOpenXml.Office2019.Presentation.TrackList.ElementType);
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<TracksInfo>(deep);
+}
+
+/// <summary>
+/// <para>Defines the Track Class.</para>
+/// <para>This class is available in Office 2019 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is p173:track.</para>
+/// </summary>
+public partial class Track : OpenXmlLeafElement
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/powerpoint/2017/3/main", "track");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/powerpoint/2017/3/main", "CT_Track");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    
+
+    /// <summary>
+    /// <para>id, this property is only available in Office 2019 and later.</para>
+    /// <para>Represents the following attribute in the schema: id</para>
+    /// </summary>
+    public StringValue? Id
+    {
+        get => GetAttribute<StringValue>();
+        set => SetAttribute(value);
+    }
+
+    /// <summary>
+    /// <para>label, this property is only available in Office 2019 and later.</para>
+    /// <para>Represents the following attribute in the schema: label</para>
+    /// </summary>
+    public StringValue? Label
+    {
+        get => GetAttribute<StringValue>();
+        set => SetAttribute(value);
+    }
+
+    /// <summary>
+    /// <para>lang, this property is only available in Office 2019 and later.</para>
+    /// <para>Represents the following attribute in the schema: lang</para>
+    /// </summary>
+    public StringValue? Lang
+    {
+        get => GetAttribute<StringValue>();
+        set => SetAttribute(value);
+    }
+
+    /// <summary>
+    /// <para>Embedded Picture Reference</para>
+    /// <para>Represents the following attribute in the schema: r:embed</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:r=http://schemas.openxmlformats.org/officeDocument/2006/relationships
+    /// </remarks>
+    public StringValue? Embed
+    {
+        get => GetAttribute<StringValue>();
+        set => SetAttribute(value);
+    }
+
+    /// <summary>
+    /// <para>Linked Picture Reference</para>
+    /// <para>Represents the following attribute in the schema: r:link</para>
+    /// </summary>
+    /// <remarks>
+    /// xmlns:r=http://schemas.openxmlformats.org/officeDocument/2006/relationships
+    /// </remarks>
+    public StringValue? Link
+    {
+        get => GetAttribute<StringValue>();
+        set => SetAttribute(value);
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.Availability = FileFormatVersions.Office2019;
+        builder.AddElement<Track>()
+            .AddAttribute("id", a => a.Id, aBuilder =>
+            {
+                aBuilder.AddValidator(RequiredValidator.Instance);
+                aBuilder.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
+            })
+            .AddAttribute("label", a => a.Label, aBuilder =>
+            {
+                aBuilder.AddValidator(RequiredValidator.Instance);
+            })
+            .AddAttribute("lang", a => a.Lang)
+            .AddAttribute("r:embed", a => a.Embed)
+            .AddAttribute("r:link", a => a.Link);
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<Track>(deep);
+}
+
+/// <summary>
+/// <para>Defines the TrackList Class.</para>
+/// <para>This class is available in Office 2019 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is p173:trackLst.</para>
+/// </summary>
+/// <remarks>
+/// <para>The following table lists the possible child types:</para>
+/// <list type="bullet">
+///   <item><see cref="OfficeOpenXml.Office2019.Presentation.Track" /> <c>&lt;p173:track></c></item>
+/// </list>
+/// </remarks>
+public partial class TrackList : OpenXmlCompositeElement
+{
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/powerpoint/2017/3/main", "trackLst");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/powerpoint/2017/3/main", "CT_TrackList");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+
+    /// <summary>
+    /// Initializes a new instance of the TrackList class.
+    /// </summary>
+    public TrackList()
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the TrackList class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public TrackList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the TrackList class with the specified child elements.
+    /// </summary>
+    /// <param name="childElements">Specifies the child elements.</param>
+    public TrackList(params OpenXmlElement[] childElements) : base(childElements)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the TrackList class from outer XML.
+    /// </summary>
+    /// <param name="outerXml">Specifies the outer XML of the element.</param>
+    public TrackList(string outerXml) : base(outerXml)
+    {
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.Availability = FileFormatVersions.Office2019;
+        builder.AddChild(OfficeOpenXml.Office2019.Presentation.Track.ElementType, static () => new OfficeOpenXml.Office2019.Presentation.Track());
+        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
+        {
+            new ElementParticle(OfficeOpenXml.Office2019.Presentation.Track.ElementType, 0, 0, version: FileFormatVersions.Office2019)
+        };
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<TrackList>(deep);
+}
+
+/// <summary>
+/// Defines the DisplayLocation enumeration.
+/// </summary>
+public readonly record struct DisplayLocation : IEnumValue, IEnumValueFactory<DisplayLocation>
+{
+    private readonly string? _value;
+    /// <summary>
+    /// Creates a new DisplayLocation enum instance
+    /// </summary>
+    public DisplayLocation(string value) => _value = value;
+    DisplayLocation IEnumValueFactory<DisplayLocation>.Create(string name) => new(name);
+    bool IEnumValue.IsValid => InternalValue switch
+    {
+        "media" => true,
+        "slide" => true,
+        _ => false
+    };
+    string IEnumValue.Value => InternalValue;
+    private string InternalValue => _value ?? "media";
+    FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2019;
+    /// <summary>
+    /// media.
+    /// <para>When the item is serialized out as xml, its value is "media".</para>
+    /// </summary>
+    public static DisplayLocation Media => new("media");
+    /// <summary>
+    /// slide.
+    /// <para>When the item is serialized out as xml, its value is "slide".</para>
+    /// </summary>
+    public static DisplayLocation Slide => new("slide");
+
 }

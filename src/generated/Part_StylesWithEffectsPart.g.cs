@@ -11,43 +11,42 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 
-namespace OfficeOpenXml.Packaging
+namespace OfficeOpenXml.Packaging;
+
+/// <summary>
+/// Defines the StylesWithEffectsPart
+/// </summary>
+public partial class StylesWithEffectsPart : StylesPart,
+    IFixedContentTypePart
 {
+    internal const string ContentTypeConstant = "application/vnd.ms-word.stylesWithEffects+xml";
+    internal const string RelationshipTypeConstant = "http://schemas.microsoft.com/office/2007/relationships/stylesWithEffects";
+
     /// <summary>
-    /// Defines the StylesWithEffectsPart
+    /// Creates an instance of the StylesWithEffectsPart OpenXmlType
     /// </summary>
-    public partial class StylesWithEffectsPart : StylesPart,
-        IFixedContentTypePart
+    internal StylesWithEffectsPart()
     {
-        internal const string ContentTypeConstant = "application/vnd.ms-word.stylesWithEffects+xml";
-        internal const string RelationshipTypeConstant = "http://schemas.microsoft.com/office/2007/relationships/stylesWithEffects";
-
-        /// <summary>
-        /// Creates an instance of the StylesWithEffectsPart OpenXmlType
-        /// </summary>
-        internal StylesWithEffectsPart()
-        {
-        }
-
-        /// <inheritdoc/>
-        public sealed override string ContentType => ContentTypeConstant;
-
-        /// <inheritdoc/>
-        public sealed override string RelationshipType => RelationshipTypeConstant;
-
-        internal override bool IsInVersion(FileFormatVersions version)
-        {
-            return version.AtLeast(FileFormatVersions.Office2010);
-        }
-        
-        /// <inheritdoc/>
-        public override IFeatureCollection Features => _features ??= new GeneratedFeatures(this);
-        
-        private sealed class GeneratedFeatures : TypedPartFeatureCollection, ITargetFeature
-        {
-            public GeneratedFeatures(OpenXmlPart part) : base(part) { }
-            string ITargetFeature.Name => "stylesWithEffects";
-        }
-    
     }
+
+    /// <inheritdoc/>
+    public sealed override string ContentType => ContentTypeConstant;
+
+    /// <inheritdoc/>
+    public sealed override string RelationshipType => RelationshipTypeConstant;
+
+    internal override bool IsInVersion(FileFormatVersions version)
+    {
+        return version.AtLeast(FileFormatVersions.Office2010);
+    }
+    
+    /// <inheritdoc/>
+    public override IFeatureCollection Features => _features ??= new GeneratedFeatures(this);
+    
+    private sealed class GeneratedFeatures : TypedPartFeatureCollection, ITargetFeature
+    {
+        public GeneratedFeatures(OpenXmlPart part) : base(part) { }
+        string ITargetFeature.Name => "stylesWithEffects";
+    }
+
 }

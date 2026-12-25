@@ -12,117 +12,116 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 
-namespace OfficeOpenXml.Packaging
+namespace OfficeOpenXml.Packaging;
+
+/// <summary>
+/// Defines the MainDocumentPart
+/// </summary>
+public partial class MainDocumentPart : OpenXmlPart,
+    IFixedContentTypePart,
+    ISupportedRelationship<ImagePart>
 {
+    internal const string ContentTypeConstant = "application/sample+xml";
+    internal const string RelationshipTypeConstant = "http://sample.org/relationships/document";
+    private Sample.Main.Document? _rootElement;
+
     /// <summary>
-    /// Defines the MainDocumentPart
+    /// Creates an instance of the MainDocumentPart OpenXmlType
     /// </summary>
-    public partial class MainDocumentPart : OpenXmlPart,
-        IFixedContentTypePart,
-        ISupportedRelationship<ImagePart>
+    internal MainDocumentPart()
     {
-        internal const string ContentTypeConstant = "application/sample+xml";
-        internal const string RelationshipTypeConstant = "http://sample.org/relationships/document";
-        private Sample.Main.Document? _rootElement;
-
-        /// <summary>
-        /// Creates an instance of the MainDocumentPart OpenXmlType
-        /// </summary>
-        internal MainDocumentPart()
-        {
-        }
-
-        /// <inheritdoc/>
-        public sealed override string ContentType => ContentTypeConstant;
-
-        /// <summary>
-        /// Gets or sets the root element of this part.
-        /// </summary>
-        public Sample.Main.Document? Document
-        {
-            get
-            {
-                if (_rootElement is null)
-                {
-                    LoadDomTree<Sample.Main.Document>();
-                }
-
-                return _rootElement!;
-            }
-
-            set
-            {
-                ArgumentNullException.ThrowIfNull(value);
-                SetDomTree(value);
-            }
-        }
-
-        /// <summary>
-        /// Gets the ImageParts of the MainDocumentPart
-        /// </summary>
-        public IEnumerable<ImagePart> ImageParts => GetPartsOfType<ImagePart>();
-
-        private protected override OpenXmlPartRootElement? InternalRootElement
-        {
-            get
-            {
-                return _rootElement;
-            }
-
-            set
-            {
-                _rootElement = value as Sample.Main.Document;
-            }
-        }
-
-        /// <summary>
-        /// Gets the NotesPart of the MainDocumentPart
-        /// </summary>
-        public NotesPart? NotesPart => GetSubPartOfType<NotesPart>();
-
-        internal override OpenXmlPartRootElement? PartRootElement => Document;
-
-        /// <inheritdoc/>
-        public sealed override string RelationshipType => RelationshipTypeConstant;
-
-        /// <summary>
-        /// Adds a VideoRelationship to the MainDocumentPart
-        /// </summary>
-        /// <param name="mediaDataPart">The part type of the VideoRelationship</param>
-        /// <return>The newly added part</return>
-        public VideoRelationship AddVideoRelationship(MediaDataPart mediaDataPart)
-        {
-            return AddDataPartReferenceRelationship<VideoRelationship>(mediaDataPart);
-        }
-
-        /// <summary>
-        /// Adds a VideoRelationship to the MainDocumentPart
-        /// </summary>
-        /// <param name="mediaDataPart">The part type of the VideoRelationship</param>
-        /// <param name="id">The relationship id</param>
-        /// <return>The newly added part</return>
-        public VideoRelationship AddVideoRelationship(MediaDataPart mediaDataPart, string id)
-        {
-            return AddDataPartReferenceRelationship<VideoRelationship>(mediaDataPart, id);
-        }
-        
-        /// <inheritdoc/>
-        public override IFeatureCollection Features => _features ??= new GeneratedFeatures(this);
-        
-        private sealed class GeneratedFeatures : TypedPartFeatureCollection, ITargetFeature, IPartConstraintFeature, IKnownDataPartFeature
-        {
-            public GeneratedFeatures(OpenXmlPart part) : base(part) { }
-            string ITargetFeature.Name => "document";
-            string ITargetFeature.Path => "word";
-            private static readonly PartConstraints _partConstraints = new ()
-            {
-                { "http://sample.org/relationships/notes", "application/notes+xml", false, false, FileFormatVersions.Office2013 },
-                { "http://sample.org/relationships/image", null, false, true, FileFormatVersions.Office2007 },
-            };
-            bool IPartConstraintFeature.TryGetRule(string relationshipId, out PartConstraintRule rule) => _partConstraints.TryGetRule(relationshipId, out rule);
-            IEnumerable<PartConstraintRule> IPartConstraintFeature.Rules => _partConstraints.Rules;
-            bool IKnownDataPartFeature.IsKnown(string relationshipId) => relationshipId is VideoRelationship.RelationshipTypeConst;
-        }
-    
     }
+
+    /// <inheritdoc/>
+    public sealed override string ContentType => ContentTypeConstant;
+
+    /// <summary>
+    /// Gets or sets the root element of this part.
+    /// </summary>
+    public Sample.Main.Document? Document
+    {
+        get
+        {
+            if (_rootElement is null)
+            {
+                LoadDomTree<Sample.Main.Document>();
+            }
+
+            return _rootElement!;
+        }
+
+        set
+        {
+            ArgumentNullException.ThrowIfNull(value);
+            SetDomTree(value);
+        }
+    }
+
+    /// <summary>
+    /// Gets the ImageParts of the MainDocumentPart
+    /// </summary>
+    public IEnumerable<ImagePart> ImageParts => GetPartsOfType<ImagePart>();
+
+    private protected override OpenXmlPartRootElement? InternalRootElement
+    {
+        get
+        {
+            return _rootElement;
+        }
+
+        set
+        {
+            _rootElement = value as Sample.Main.Document;
+        }
+    }
+
+    /// <summary>
+    /// Gets the NotesPart of the MainDocumentPart
+    /// </summary>
+    public NotesPart? NotesPart => GetSubPartOfType<NotesPart>();
+
+    internal override OpenXmlPartRootElement? PartRootElement => Document;
+
+    /// <inheritdoc/>
+    public sealed override string RelationshipType => RelationshipTypeConstant;
+
+    /// <summary>
+    /// Adds a VideoRelationship to the MainDocumentPart
+    /// </summary>
+    /// <param name="mediaDataPart">The part type of the VideoRelationship</param>
+    /// <return>The newly added part</return>
+    public VideoRelationship AddVideoRelationship(MediaDataPart mediaDataPart)
+    {
+        return AddDataPartReferenceRelationship<VideoRelationship>(mediaDataPart);
+    }
+
+    /// <summary>
+    /// Adds a VideoRelationship to the MainDocumentPart
+    /// </summary>
+    /// <param name="mediaDataPart">The part type of the VideoRelationship</param>
+    /// <param name="id">The relationship id</param>
+    /// <return>The newly added part</return>
+    public VideoRelationship AddVideoRelationship(MediaDataPart mediaDataPart, string id)
+    {
+        return AddDataPartReferenceRelationship<VideoRelationship>(mediaDataPart, id);
+    }
+    
+    /// <inheritdoc/>
+    public override IFeatureCollection Features => _features ??= new GeneratedFeatures(this);
+    
+    private sealed class GeneratedFeatures : TypedPartFeatureCollection, ITargetFeature, IPartConstraintFeature, IKnownDataPartFeature
+    {
+        public GeneratedFeatures(OpenXmlPart part) : base(part) { }
+        string ITargetFeature.Name => "document";
+        string ITargetFeature.Path => "word";
+        private static readonly PartConstraints _partConstraints = new ()
+        {
+            { "http://sample.org/relationships/notes", "application/notes+xml", false, false, FileFormatVersions.Office2013 },
+            { "http://sample.org/relationships/image", null, false, true, FileFormatVersions.Office2007 },
+        };
+        bool IPartConstraintFeature.TryGetRule(string relationshipId, out PartConstraintRule rule) => _partConstraints.TryGetRule(relationshipId, out rule);
+        IEnumerable<PartConstraintRule> IPartConstraintFeature.Rules => _partConstraints.Rules;
+        bool IKnownDataPartFeature.IsKnown(string relationshipId) => relationshipId is VideoRelationship.RelationshipTypeConst;
+    }
+
 }

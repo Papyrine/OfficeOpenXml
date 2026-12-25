@@ -6,43 +6,36 @@
 
 using System.Xml.Linq;
 
-namespace OfficeOpenXml.Linq
+namespace OfficeOpenXml.Linq;
+
+/// <summary>
+/// Declares XNamespace and XName fields for the xmlns:tsle="http://schemas.microsoft.com/office/drawing/2012/timeslicer" namespace.
+/// </summary>
+public static partial class TSLE
 {
     /// <summary>
-    /// Declares XNamespace and XName fields for the xmlns:tsle="http://schemas.microsoft.com/office/drawing/2012/timeslicer" namespace.
+    /// Defines the XML namespace associated with the tsle prefix.
     /// </summary>
-    public static partial class TSLE
-    {
-        /// <summary>
-        /// Defines the XML namespace associated with the tsle prefix.
-        /// </summary>
-        public static readonly XNamespace tsle = "http://schemas.microsoft.com/office/drawing/2012/timeslicer";
+    public static readonly XNamespace tsle = "http://schemas.microsoft.com/office/drawing/2012/timeslicer";
 
-        /// <summary>
-        /// Represents the tsle:extLst XML element.
-        /// </summary>
-        /// <remarks>
-        /// <para>As an XML element, it:</para>
-        /// <list type="bullet">
-        /// <item><description>has the following parent XML elements: <see cref="timeslicer" />.</description></item>
-        /// <item><description>has the following child XML elements: <see cref="A.ext" />.</description></item>
-        /// <item><description>corresponds to the following strongly-typed classes: OfficeArtExtensionList.</description></item>
-        /// </list>
-        /// </remarks>
-        public static readonly XName extLst = tsle + "extLst";
+    /// <remarks>
+    /// <para>As an XML element:</para>
+    /// <list type="bullet">
+    /// <item>parent XML elements: <see cref="timeslicer" />.</item>
+    /// <item>child XML elements: <see cref="A.ext" />.</item>
+    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2013.Drawing.TimeSlicer.OfficeArtExtensionList" />.</item>
+    /// </list>
+    /// </remarks>
+    public static readonly XName extLst = tsle + "extLst";
 
-        /// <summary>
-        /// Represents the tsle:timeslicer XML element.
-        /// </summary>
-        /// <remarks>
-        /// <para>As an XML element, it:</para>
-        /// <list type="bullet">
-        /// <item><description>has the following parent XML elements: <see cref="A.graphicData" />.</description></item>
-        /// <item><description>has the following child XML elements: <see cref="extLst" />.</description></item>
-        /// <item><description>has the following XML attributes: <see cref="NoNamespace.name" />.</description></item>
-        /// <item><description>corresponds to the following strongly-typed classes: TimeSlicer.</description></item>
-        /// </list>
-        /// </remarks>
-        public static readonly XName timeslicer = tsle + "timeslicer";
-    }
+    /// <remarks>
+    /// <para>As an XML element:</para>
+    /// <list type="bullet">
+    /// <item>parent XML elements: <see cref="A.graphicData" />.</item>
+    /// <item>child XML elements: <see cref="extLst" />.</item>
+    /// <item>XML attributes: <see cref="NoNamespace.name" />.</item>
+    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office2013.Drawing.TimeSlicer.TimeSlicer" />.</item>
+    /// </list>
+    /// </remarks>
+    public static readonly XName timeslicer = tsle + "timeslicer";
 }

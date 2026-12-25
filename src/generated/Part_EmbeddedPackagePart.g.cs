@@ -11,35 +11,34 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 
-namespace OfficeOpenXml.Packaging
+namespace OfficeOpenXml.Packaging;
+
+/// <summary>
+/// Defines the EmbeddedPackagePart
+/// </summary>
+public partial class EmbeddedPackagePart : OpenXmlPart
 {
+    internal const string RelationshipTypeConstant = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/package";
+
     /// <summary>
-    /// Defines the EmbeddedPackagePart
+    /// Creates an instance of the EmbeddedPackagePart OpenXmlType
     /// </summary>
-    public partial class EmbeddedPackagePart : OpenXmlPart
+    internal EmbeddedPackagePart()
     {
-        internal const string RelationshipTypeConstant = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/package";
-
-        /// <summary>
-        /// Creates an instance of the EmbeddedPackagePart OpenXmlType
-        /// </summary>
-        internal EmbeddedPackagePart()
-        {
-        }
-
-        /// <inheritdoc/>
-        public sealed override string RelationshipType => RelationshipTypeConstant;
-        
-        /// <inheritdoc/>
-        public override IFeatureCollection Features => _features ??= new GeneratedFeatures(this);
-        
-        private sealed class GeneratedFeatures : TypedPartFeatureCollection, ITargetFeature
-        {
-            public GeneratedFeatures(OpenXmlPart part) : base(part) { }
-            string ITargetFeature.Extension => ".bin";
-            string ITargetFeature.Name => "package";
-            string ITargetFeature.Path => "embeddings";
-        }
-    
     }
+
+    /// <inheritdoc/>
+    public sealed override string RelationshipType => RelationshipTypeConstant;
+    
+    /// <inheritdoc/>
+    public override IFeatureCollection Features => _features ??= new GeneratedFeatures(this);
+    
+    private sealed class GeneratedFeatures : TypedPartFeatureCollection, ITargetFeature
+    {
+        public GeneratedFeatures(OpenXmlPart part) : base(part) { }
+        string ITargetFeature.Extension => ".bin";
+        string ITargetFeature.Name => "package";
+        string ITargetFeature.Path => "embeddings";
+    }
+
 }

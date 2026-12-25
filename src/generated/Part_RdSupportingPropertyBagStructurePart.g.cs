@@ -11,82 +11,81 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 
-namespace OfficeOpenXml.Packaging
+namespace OfficeOpenXml.Packaging;
+
+/// <summary>
+/// Defines the RdSupportingPropertyBagStructurePart
+/// </summary>
+public partial class RdSupportingPropertyBagStructurePart : OpenXmlPart,
+    IFixedContentTypePart
 {
+    internal const string ContentTypeConstant = "application/vnd.ms-excel.rdsupportingpropertybagstructure+xml";
+    internal const string RelationshipTypeConstant = "http://schemas.microsoft.com/office/2017/06/relationships/rdSupportingPropertyBagStructure";
+    private OfficeOpenXml.Office2019.Excel.RichData2.SupportingPropertyBagStructures? _rootElement;
+
     /// <summary>
-    /// Defines the RdSupportingPropertyBagStructurePart
+    /// Creates an instance of the RdSupportingPropertyBagStructurePart OpenXmlType
     /// </summary>
-    public partial class RdSupportingPropertyBagStructurePart : OpenXmlPart,
-        IFixedContentTypePart
+    internal RdSupportingPropertyBagStructurePart()
     {
-        internal const string ContentTypeConstant = "application/vnd.ms-excel.rdsupportingpropertybagstructure+xml";
-        internal const string RelationshipTypeConstant = "http://schemas.microsoft.com/office/2017/06/relationships/rdSupportingPropertyBagStructure";
-        private OfficeOpenXml.Office2019.Excel.RichData2.SupportingPropertyBagStructures? _rootElement;
-
-        /// <summary>
-        /// Creates an instance of the RdSupportingPropertyBagStructurePart OpenXmlType
-        /// </summary>
-        internal RdSupportingPropertyBagStructurePart()
-        {
-        }
-
-        /// <inheritdoc/>
-        public sealed override string ContentType => ContentTypeConstant;
-
-        private protected override OpenXmlPartRootElement? InternalRootElement
-        {
-            get
-            {
-                return _rootElement;
-            }
-
-            set
-            {
-                _rootElement = value as OfficeOpenXml.Office2019.Excel.RichData2.SupportingPropertyBagStructures;
-            }
-        }
-
-        internal override OpenXmlPartRootElement? PartRootElement => SupportingPropertyBagStructures;
-
-        /// <inheritdoc/>
-        public sealed override string RelationshipType => RelationshipTypeConstant;
-
-        /// <summary>
-        /// Gets or sets the root element of this part.
-        /// </summary>
-        public OfficeOpenXml.Office2019.Excel.RichData2.SupportingPropertyBagStructures? SupportingPropertyBagStructures
-        {
-            get
-            {
-                if (_rootElement is null)
-                {
-                    LoadDomTree<OfficeOpenXml.Office2019.Excel.RichData2.SupportingPropertyBagStructures>();
-                }
-
-                return _rootElement!;
-            }
-
-            set
-            {
-                ArgumentNullException.ThrowIfNull(value);
-                SetDomTree(value);
-            }
-        }
-
-        internal override bool IsInVersion(FileFormatVersions version)
-        {
-            return version.AtLeast(FileFormatVersions.Office2019);
-        }
-        
-        /// <inheritdoc/>
-        public override IFeatureCollection Features => _features ??= new GeneratedFeatures(this);
-        
-        private sealed class GeneratedFeatures : TypedPartFeatureCollection, ITargetFeature
-        {
-            public GeneratedFeatures(OpenXmlPart part) : base(part) { }
-            string ITargetFeature.Name => "rdsupportingpropertybagstructure";
-            string ITargetFeature.Path => "richData";
-        }
-    
     }
+
+    /// <inheritdoc/>
+    public sealed override string ContentType => ContentTypeConstant;
+
+    private protected override OpenXmlPartRootElement? InternalRootElement
+    {
+        get
+        {
+            return _rootElement;
+        }
+
+        set
+        {
+            _rootElement = value as OfficeOpenXml.Office2019.Excel.RichData2.SupportingPropertyBagStructures;
+        }
+    }
+
+    internal override OpenXmlPartRootElement? PartRootElement => SupportingPropertyBagStructures;
+
+    /// <inheritdoc/>
+    public sealed override string RelationshipType => RelationshipTypeConstant;
+
+    /// <summary>
+    /// Gets or sets the root element of this part.
+    /// </summary>
+    public OfficeOpenXml.Office2019.Excel.RichData2.SupportingPropertyBagStructures? SupportingPropertyBagStructures
+    {
+        get
+        {
+            if (_rootElement is null)
+            {
+                LoadDomTree<OfficeOpenXml.Office2019.Excel.RichData2.SupportingPropertyBagStructures>();
+            }
+
+            return _rootElement!;
+        }
+
+        set
+        {
+            ArgumentNullException.ThrowIfNull(value);
+            SetDomTree(value);
+        }
+    }
+
+    internal override bool IsInVersion(FileFormatVersions version)
+    {
+        return version.AtLeast(FileFormatVersions.Office2019);
+    }
+    
+    /// <inheritdoc/>
+    public override IFeatureCollection Features => _features ??= new GeneratedFeatures(this);
+    
+    private sealed class GeneratedFeatures : TypedPartFeatureCollection, ITargetFeature
+    {
+        public GeneratedFeatures(OpenXmlPart part) : base(part) { }
+        string ITargetFeature.Name => "rdsupportingpropertybagstructure";
+        string ITargetFeature.Path => "richData";
+    }
+
 }

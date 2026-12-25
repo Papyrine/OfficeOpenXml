@@ -11,35 +11,34 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 
-namespace OfficeOpenXml.Packaging
+namespace OfficeOpenXml.Packaging;
+
+/// <summary>
+/// Defines the ThumbnailPart
+/// </summary>
+public partial class ThumbnailPart : OpenXmlPart
 {
+    internal const string RelationshipTypeConstant = "http://schemas.openxmlformats.org/package/2006/relationships/metadata/thumbnail";
+
     /// <summary>
-    /// Defines the ThumbnailPart
+    /// Creates an instance of the ThumbnailPart OpenXmlType
     /// </summary>
-    public partial class ThumbnailPart : OpenXmlPart
+    internal ThumbnailPart()
     {
-        internal const string RelationshipTypeConstant = "http://schemas.openxmlformats.org/package/2006/relationships/metadata/thumbnail";
-
-        /// <summary>
-        /// Creates an instance of the ThumbnailPart OpenXmlType
-        /// </summary>
-        internal ThumbnailPart()
-        {
-        }
-
-        /// <inheritdoc/>
-        public sealed override string RelationshipType => RelationshipTypeConstant;
-        
-        /// <inheritdoc/>
-        public override IFeatureCollection Features => _features ??= new GeneratedFeatures(this);
-        
-        private sealed class GeneratedFeatures : TypedPartFeatureCollection, ITargetFeature
-        {
-            public GeneratedFeatures(OpenXmlPart part) : base(part) { }
-            string ITargetFeature.Extension => ".bin";
-            string ITargetFeature.Name => "thumbnail";
-            string ITargetFeature.Path => "docProps";
-        }
-    
     }
+
+    /// <inheritdoc/>
+    public sealed override string RelationshipType => RelationshipTypeConstant;
+    
+    /// <inheritdoc/>
+    public override IFeatureCollection Features => _features ??= new GeneratedFeatures(this);
+    
+    private sealed class GeneratedFeatures : TypedPartFeatureCollection, ITargetFeature
+    {
+        public GeneratedFeatures(OpenXmlPart part) : base(part) { }
+        string ITargetFeature.Extension => ".bin";
+        string ITargetFeature.Name => "thumbnail";
+        string ITargetFeature.Path => "docProps";
+    }
+
 }

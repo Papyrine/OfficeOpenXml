@@ -13,34 +13,33 @@ using System;
 using System.Collections.Generic;
 using System.IO.Packaging;
 
-namespace Sample.Extra
+namespace Sample.Extra;
+
+/// <summary>
+/// <para>Sample effect.</para>
+/// <para>This class is available in Office 2010 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is s14:effect.</para>
+/// </summary>
+public partial class Effect : ShapeType
 {
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("urn:sample-org:extra", "effect");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("urn:sample-org:extra", "CT_Effect");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+
     /// <summary>
-    /// <para>Sample effect.</para>
-    /// <para>This class is available in Office 2010 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is s14:effect.</para>
+    /// Initializes a new instance of the Effect class.
     /// </summary>
-    public partial class Effect : ShapeType
+    public Effect()
     {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("urn:sample-org:extra", "effect");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("urn:sample-org:extra", "CT_Effect");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the Effect class.
-        /// </summary>
-        public Effect()
-        {
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-            builder.Availability = FileFormatVersions.Office2010;
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<Effect>(deep);
     }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.Availability = FileFormatVersions.Office2010;
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<Effect>(deep);
 }

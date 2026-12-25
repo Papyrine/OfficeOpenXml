@@ -11,301 +11,300 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 
-namespace OfficeOpenXml.Packaging
+namespace OfficeOpenXml.Packaging;
+
+/// <summary>
+/// Defines the GlossaryDocumentPart
+/// </summary>
+public partial class GlossaryDocumentPart : OpenXmlPart,
+    IFixedContentTypePart,
+    ISupportedRelationship<AlternativeFormatImportPart>,
+    ISupportedRelationship<EmbeddedControlPersistencePart>,
+    ISupportedRelationship<EmbeddedObjectPart>,
+    ISupportedRelationship<EmbeddedPackagePart>,
+    ISupportedRelationship<ImagePart>
 {
+    internal const string ContentTypeConstant = "application/vnd.openxmlformats-officedocument.wordprocessingml.document.glossary+xml";
+    internal const string RelationshipTypeConstant = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/glossaryDocument";
+    private OfficeOpenXml.Wordprocessing.GlossaryDocument? _rootElement;
+
     /// <summary>
-    /// Defines the GlossaryDocumentPart
+    /// Creates an instance of the GlossaryDocumentPart OpenXmlType
     /// </summary>
-    public partial class GlossaryDocumentPart : OpenXmlPart,
-        IFixedContentTypePart,
-        ISupportedRelationship<AlternativeFormatImportPart>,
-        ISupportedRelationship<EmbeddedControlPersistencePart>,
-        ISupportedRelationship<EmbeddedObjectPart>,
-        ISupportedRelationship<EmbeddedPackagePart>,
-        ISupportedRelationship<ImagePart>
+    internal GlossaryDocumentPart()
     {
-        internal const string ContentTypeConstant = "application/vnd.openxmlformats-officedocument.wordprocessingml.document.glossary+xml";
-        internal const string RelationshipTypeConstant = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/glossaryDocument";
-        private OfficeOpenXml.Wordprocessing.GlossaryDocument? _rootElement;
-
-        /// <summary>
-        /// Creates an instance of the GlossaryDocumentPart OpenXmlType
-        /// </summary>
-        internal GlossaryDocumentPart()
-        {
-        }
-
-        /// <summary>
-        /// Gets the AlternativeFormatImportParts of the GlossaryDocumentPart
-        /// </summary>
-        public IEnumerable<AlternativeFormatImportPart> AlternativeFormatImportParts => GetPartsOfType<AlternativeFormatImportPart>();
-
-        /// <summary>
-        /// Gets the ChartParts of the GlossaryDocumentPart
-        /// </summary>
-        public IEnumerable<ChartPart> ChartParts => GetPartsOfType<ChartPart>();
-
-        /// <inheritdoc/>
-        public sealed override string ContentType => ContentTypeConstant;
-
-        /// <summary>
-        /// Gets the CustomizationPart of the GlossaryDocumentPart
-        /// </summary>
-        public CustomizationPart? CustomizationPart => GetSubPartOfType<CustomizationPart>();
-
-        /// <summary>
-        /// Gets the DiagramColorsParts of the GlossaryDocumentPart
-        /// </summary>
-        public IEnumerable<DiagramColorsPart> DiagramColorsParts => GetPartsOfType<DiagramColorsPart>();
-
-        /// <summary>
-        /// Gets the DiagramDataParts of the GlossaryDocumentPart
-        /// </summary>
-        public IEnumerable<DiagramDataPart> DiagramDataParts => GetPartsOfType<DiagramDataPart>();
-
-        /// <summary>
-        /// Gets the DiagramLayoutDefinitionParts of the GlossaryDocumentPart
-        /// </summary>
-        public IEnumerable<DiagramLayoutDefinitionPart> DiagramLayoutDefinitionParts => GetPartsOfType<DiagramLayoutDefinitionPart>();
-
-        /// <summary>
-        /// Gets the DiagramPersistLayoutParts of the GlossaryDocumentPart
-        /// </summary>
-        public IEnumerable<DiagramPersistLayoutPart> DiagramPersistLayoutParts => GetPartsOfType<DiagramPersistLayoutPart>();
-
-        /// <summary>
-        /// Gets the DiagramStyleParts of the GlossaryDocumentPart
-        /// </summary>
-        public IEnumerable<DiagramStylePart> DiagramStyleParts => GetPartsOfType<DiagramStylePart>();
-
-        /// <summary>
-        /// Gets the DocumentSettingsPart of the GlossaryDocumentPart
-        /// </summary>
-        public DocumentSettingsPart? DocumentSettingsPart => GetSubPartOfType<DocumentSettingsPart>();
-
-        /// <summary>
-        /// Gets the DocumentTasksPart of the GlossaryDocumentPart
-        /// </summary>
-        public DocumentTasksPart? DocumentTasksPart => GetSubPartOfType<DocumentTasksPart>();
-
-        /// <summary>
-        /// Gets the EmbeddedControlPersistenceParts of the GlossaryDocumentPart
-        /// </summary>
-        public IEnumerable<EmbeddedControlPersistencePart> EmbeddedControlPersistenceParts => GetPartsOfType<EmbeddedControlPersistencePart>();
-
-        /// <summary>
-        /// Gets the EmbeddedObjectParts of the GlossaryDocumentPart
-        /// </summary>
-        public IEnumerable<EmbeddedObjectPart> EmbeddedObjectParts => GetPartsOfType<EmbeddedObjectPart>();
-
-        /// <summary>
-        /// Gets the EmbeddedPackageParts of the GlossaryDocumentPart
-        /// </summary>
-        public IEnumerable<EmbeddedPackagePart> EmbeddedPackageParts => GetPartsOfType<EmbeddedPackagePart>();
-
-        /// <summary>
-        /// Gets the EndnotesPart of the GlossaryDocumentPart
-        /// </summary>
-        public EndnotesPart? EndnotesPart => GetSubPartOfType<EndnotesPart>();
-
-        /// <summary>
-        /// Gets the ExtendedChartParts of the GlossaryDocumentPart
-        /// </summary>
-        public IEnumerable<ExtendedChartPart> ExtendedChartParts => GetPartsOfType<ExtendedChartPart>();
-
-        /// <summary>
-        /// Gets the FontTablePart of the GlossaryDocumentPart
-        /// </summary>
-        public FontTablePart? FontTablePart => GetSubPartOfType<FontTablePart>();
-
-        /// <summary>
-        /// Gets the FooterParts of the GlossaryDocumentPart
-        /// </summary>
-        public IEnumerable<FooterPart> FooterParts => GetPartsOfType<FooterPart>();
-
-        /// <summary>
-        /// Gets the FootnotesPart of the GlossaryDocumentPart
-        /// </summary>
-        public FootnotesPart? FootnotesPart => GetSubPartOfType<FootnotesPart>();
-
-        /// <summary>
-        /// Gets or sets the root element of this part.
-        /// </summary>
-        public OfficeOpenXml.Wordprocessing.GlossaryDocument? GlossaryDocument
-        {
-            get
-            {
-                if (_rootElement is null)
-                {
-                    LoadDomTree<OfficeOpenXml.Wordprocessing.GlossaryDocument>();
-                }
-
-                return _rootElement!;
-            }
-
-            set
-            {
-                ArgumentNullException.ThrowIfNull(value);
-                SetDomTree(value);
-            }
-        }
-
-        /// <summary>
-        /// Gets the HeaderParts of the GlossaryDocumentPart
-        /// </summary>
-        public IEnumerable<HeaderPart> HeaderParts => GetPartsOfType<HeaderPart>();
-
-        /// <summary>
-        /// Gets the ImageParts of the GlossaryDocumentPart
-        /// </summary>
-        public IEnumerable<ImagePart> ImageParts => GetPartsOfType<ImagePart>();
-
-        private protected override OpenXmlPartRootElement? InternalRootElement
-        {
-            get
-            {
-                return _rootElement;
-            }
-
-            set
-            {
-                _rootElement = value as OfficeOpenXml.Wordprocessing.GlossaryDocument;
-            }
-        }
-
-        /// <summary>
-        /// Gets the Model3DReferenceRelationshipParts of the GlossaryDocumentPart
-        /// </summary>
-        public IEnumerable<Model3DReferenceRelationshipPart> Model3DReferenceRelationshipParts => GetPartsOfType<Model3DReferenceRelationshipPart>();
-
-        /// <summary>
-        /// Gets the NumberingDefinitionsPart of the GlossaryDocumentPart
-        /// </summary>
-        public NumberingDefinitionsPart? NumberingDefinitionsPart => GetSubPartOfType<NumberingDefinitionsPart>();
-
-        internal override OpenXmlPartRootElement? PartRootElement => GlossaryDocument;
-
-        /// <inheritdoc/>
-        public sealed override string RelationshipType => RelationshipTypeConstant;
-
-        /// <summary>
-        /// Gets the StyleDefinitionsPart of the GlossaryDocumentPart
-        /// </summary>
-        public StyleDefinitionsPart? StyleDefinitionsPart => GetSubPartOfType<StyleDefinitionsPart>();
-
-        /// <summary>
-        /// Gets the StylesWithEffectsPart of the GlossaryDocumentPart
-        /// </summary>
-        public StylesWithEffectsPart? StylesWithEffectsPart => GetSubPartOfType<StylesWithEffectsPart>();
-
-        /// <summary>
-        /// Gets the VbaProjectPart of the GlossaryDocumentPart
-        /// </summary>
-        public VbaProjectPart? VbaProjectPart => GetSubPartOfType<VbaProjectPart>();
-
-        /// <summary>
-        /// Gets the WebSettingsPart of the GlossaryDocumentPart
-        /// </summary>
-        public WebSettingsPart? WebSettingsPart => GetSubPartOfType<WebSettingsPart>();
-
-        /// <summary>
-        /// Gets the WordCommentsExtensiblePart of the GlossaryDocumentPart
-        /// </summary>
-        public WordCommentsExtensiblePart? WordCommentsExtensiblePart => GetSubPartOfType<WordCommentsExtensiblePart>();
-
-        /// <summary>
-        /// Gets the WordprocessingCommentsExPart of the GlossaryDocumentPart
-        /// </summary>
-        public WordprocessingCommentsExPart? WordprocessingCommentsExPart => GetSubPartOfType<WordprocessingCommentsExPart>();
-
-        /// <summary>
-        /// Gets the WordprocessingCommentsIdsPart of the GlossaryDocumentPart
-        /// </summary>
-        public WordprocessingCommentsIdsPart? WordprocessingCommentsIdsPart => GetSubPartOfType<WordprocessingCommentsIdsPart>();
-
-        /// <summary>
-        /// Gets the WordprocessingCommentsPart of the GlossaryDocumentPart
-        /// </summary>
-        public WordprocessingCommentsPart? WordprocessingCommentsPart => GetSubPartOfType<WordprocessingCommentsPart>();
-
-        /// <summary>
-        /// Gets the WordprocessingPeoplePart of the GlossaryDocumentPart
-        /// </summary>
-        public WordprocessingPeoplePart? WordprocessingPeoplePart => GetSubPartOfType<WordprocessingPeoplePart>();
-
-        /// <summary>
-        /// Gets the WordprocessingPrinterSettingsParts of the GlossaryDocumentPart
-        /// </summary>
-        public IEnumerable<WordprocessingPrinterSettingsPart> WordprocessingPrinterSettingsParts => GetPartsOfType<WordprocessingPrinterSettingsPart>();
-
-        /// <summary>
-        /// Adds a VideoReferenceRelationship to the GlossaryDocumentPart
-        /// </summary>
-        /// <param name="mediaDataPart">The part type of the VideoReferenceRelationship</param>
-        /// <return>The newly added part</return>
-        public VideoReferenceRelationship AddVideoReferenceRelationship(MediaDataPart mediaDataPart)
-        {
-            return AddDataPartReferenceRelationship<VideoReferenceRelationship>(mediaDataPart);
-        }
-
-        /// <summary>
-        /// Adds a VideoReferenceRelationship to the GlossaryDocumentPart
-        /// </summary>
-        /// <param name="mediaDataPart">The part type of the VideoReferenceRelationship</param>
-        /// <param name="id">The relationship id</param>
-        /// <return>The newly added part</return>
-        public VideoReferenceRelationship AddVideoReferenceRelationship(MediaDataPart mediaDataPart, string id)
-        {
-            return AddDataPartReferenceRelationship<VideoReferenceRelationship>(mediaDataPart, id);
-        }
-        
-        /// <inheritdoc/>
-        public override IFeatureCollection Features => _features ??= new GeneratedFeatures(this);
-        
-        private sealed class GeneratedFeatures : TypedPartFeatureCollection, ITargetFeature, IPartConstraintFeature, IKnownDataPartFeature
-        {
-            public GeneratedFeatures(OpenXmlPart part) : base(part) { }
-            string ITargetFeature.Name => "document";
-            string ITargetFeature.Path => "glossary";
-            private static readonly PartConstraints _partConstraints = new ()
-            {
-                { "http://schemas.openxmlformats.org/officeDocument/2006/relationships/comments", "application/vnd.openxmlformats-officedocument.wordprocessingml.comments+xml", false, false, FileFormatVersions.Office2007 },
-                { "http://schemas.openxmlformats.org/officeDocument/2006/relationships/settings", "application/vnd.openxmlformats-officedocument.wordprocessingml.settings+xml", false, false, FileFormatVersions.Office2007 },
-                { "http://schemas.openxmlformats.org/officeDocument/2006/relationships/endnotes", "application/vnd.openxmlformats-officedocument.wordprocessingml.endnotes+xml", false, false, FileFormatVersions.Office2007 },
-                { "http://schemas.openxmlformats.org/officeDocument/2006/relationships/fontTable", "application/vnd.openxmlformats-officedocument.wordprocessingml.fontTable+xml", false, false, FileFormatVersions.Office2007 },
-                { "http://schemas.openxmlformats.org/officeDocument/2006/relationships/footnotes", "application/vnd.openxmlformats-officedocument.wordprocessingml.footnotes+xml", false, false, FileFormatVersions.Office2007 },
-                { "http://schemas.openxmlformats.org/officeDocument/2006/relationships/numbering", "application/vnd.openxmlformats-officedocument.wordprocessingml.numbering+xml", false, false, FileFormatVersions.Office2007 },
-                { "http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles", "application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml", false, false, FileFormatVersions.Office2007 },
-                { "http://schemas.microsoft.com/office/2007/relationships/stylesWithEffects", "application/vnd.ms-word.stylesWithEffects+xml", false, false, FileFormatVersions.Office2010 },
-                { "http://schemas.openxmlformats.org/officeDocument/2006/relationships/webSettings", "application/vnd.openxmlformats-officedocument.wordprocessingml.webSettings+xml", false, false, FileFormatVersions.Office2007 },
-                { "http://schemas.openxmlformats.org/officeDocument/2006/relationships/footer", "application/vnd.openxmlformats-officedocument.wordprocessingml.footer+xml", false, true, FileFormatVersions.Office2007 },
-                { "http://schemas.openxmlformats.org/officeDocument/2006/relationships/header", "application/vnd.openxmlformats-officedocument.wordprocessingml.header+xml", false, true, FileFormatVersions.Office2007 },
-                { "http://schemas.openxmlformats.org/officeDocument/2006/relationships/printerSettings", "application/vnd.openxmlformats-officedocument.wordprocessingml.printerSettings", false, true, FileFormatVersions.Office2007 },
-                { "http://schemas.microsoft.com/office/2006/relationships/keyMapCustomizations", "application/vnd.ms-word.keyMapCustomizations+xml", false, false, FileFormatVersions.Office2007 },
-                { "http://schemas.microsoft.com/office/2006/relationships/vbaProject", "application/vnd.ms-office.vbaProject", false, false, FileFormatVersions.Office2007 },
-                { "http://schemas.microsoft.com/office/2011/relationships/commentsExtended", "application/vnd.openxmlformats-officedocument.wordprocessingml.commentsExtended+xml", false, false, FileFormatVersions.Office2013 },
-                { "http://schemas.microsoft.com/office/2011/relationships/people", "application/vnd.openxmlformats-officedocument.wordprocessingml.people+xml", false, false, FileFormatVersions.Office2013 },
-                { "http://schemas.microsoft.com/office/2016/09/relationships/commentsIds", "application/vnd.openxmlformats-officedocument.wordprocessingml.commentsIds+xml", false, false, FileFormatVersions.Office2019 },
-                { "http://schemas.microsoft.com/office/2019/05/relationships/documenttasks", "application/vnd.ms-office.documenttasks+xml", false, false, FileFormatVersions.Office2021 },
-                { "http://schemas.microsoft.com/office/2018/08/relationships/commentsExtensible", "application/vnd.openxmlformats-officedocument.wordprocessingml.commentsExtensible+xml", false, false, FileFormatVersions.Office2021 },
-                { "http://schemas.openxmlformats.org/officeDocument/2006/relationships/aFChunk", null, false, true, FileFormatVersions.Office2007 },
-                { "http://schemas.openxmlformats.org/officeDocument/2006/relationships/chart", "application/vnd.openxmlformats-officedocument.drawingml.chart+xml", false, true, FileFormatVersions.Office2007 },
-                { "http://schemas.microsoft.com/office/2014/relationships/chartEx", "application/vnd.ms-office.chartex+xml", false, true, FileFormatVersions.Office2007 },
-                { "http://schemas.openxmlformats.org/officeDocument/2006/relationships/diagramColors", "application/vnd.openxmlformats-officedocument.drawingml.diagramColors+xml", false, true, FileFormatVersions.Office2007 },
-                { "http://schemas.openxmlformats.org/officeDocument/2006/relationships/diagramData", "application/vnd.openxmlformats-officedocument.drawingml.diagramData+xml", false, true, FileFormatVersions.Office2007 },
-                { "http://schemas.microsoft.com/office/2007/relationships/diagramDrawing", "application/vnd.ms-office.drawingml.diagramDrawing+xml", false, true, FileFormatVersions.Office2007 },
-                { "http://schemas.openxmlformats.org/officeDocument/2006/relationships/diagramLayout", "application/vnd.openxmlformats-officedocument.drawingml.diagramLayout+xml", false, true, FileFormatVersions.Office2007 },
-                { "http://schemas.openxmlformats.org/officeDocument/2006/relationships/diagramQuickStyle", "application/vnd.openxmlformats-officedocument.drawingml.diagramStyle+xml", false, true, FileFormatVersions.Office2007 },
-                { "http://schemas.openxmlformats.org/officeDocument/2006/relationships/control", null, false, true, FileFormatVersions.Office2007 },
-                { "http://schemas.openxmlformats.org/officeDocument/2006/relationships/oleObject", null, false, true, FileFormatVersions.Office2007 },
-                { "http://schemas.openxmlformats.org/officeDocument/2006/relationships/package", null, false, true, FileFormatVersions.Office2007 },
-                { "http://schemas.openxmlformats.org/officeDocument/2006/relationships/image", null, false, true, FileFormatVersions.Office2007 },
-                { "http://schemas.microsoft.com/office/2017/06/relationships/model3d", "model/gltf-binary", false, true, FileFormatVersions.Office2019 },
-            };
-            bool IPartConstraintFeature.TryGetRule(string relationshipId, out PartConstraintRule rule) => _partConstraints.TryGetRule(relationshipId, out rule);
-            IEnumerable<PartConstraintRule> IPartConstraintFeature.Rules => _partConstraints.Rules;
-            bool IKnownDataPartFeature.IsKnown(string relationshipId) => relationshipId is VideoReferenceRelationship.RelationshipTypeConst;
-        }
-    
     }
+
+    /// <summary>
+    /// Gets the AlternativeFormatImportParts of the GlossaryDocumentPart
+    /// </summary>
+    public IEnumerable<AlternativeFormatImportPart> AlternativeFormatImportParts => GetPartsOfType<AlternativeFormatImportPart>();
+
+    /// <summary>
+    /// Gets the ChartParts of the GlossaryDocumentPart
+    /// </summary>
+    public IEnumerable<ChartPart> ChartParts => GetPartsOfType<ChartPart>();
+
+    /// <inheritdoc/>
+    public sealed override string ContentType => ContentTypeConstant;
+
+    /// <summary>
+    /// Gets the CustomizationPart of the GlossaryDocumentPart
+    /// </summary>
+    public CustomizationPart? CustomizationPart => GetSubPartOfType<CustomizationPart>();
+
+    /// <summary>
+    /// Gets the DiagramColorsParts of the GlossaryDocumentPart
+    /// </summary>
+    public IEnumerable<DiagramColorsPart> DiagramColorsParts => GetPartsOfType<DiagramColorsPart>();
+
+    /// <summary>
+    /// Gets the DiagramDataParts of the GlossaryDocumentPart
+    /// </summary>
+    public IEnumerable<DiagramDataPart> DiagramDataParts => GetPartsOfType<DiagramDataPart>();
+
+    /// <summary>
+    /// Gets the DiagramLayoutDefinitionParts of the GlossaryDocumentPart
+    /// </summary>
+    public IEnumerable<DiagramLayoutDefinitionPart> DiagramLayoutDefinitionParts => GetPartsOfType<DiagramLayoutDefinitionPart>();
+
+    /// <summary>
+    /// Gets the DiagramPersistLayoutParts of the GlossaryDocumentPart
+    /// </summary>
+    public IEnumerable<DiagramPersistLayoutPart> DiagramPersistLayoutParts => GetPartsOfType<DiagramPersistLayoutPart>();
+
+    /// <summary>
+    /// Gets the DiagramStyleParts of the GlossaryDocumentPart
+    /// </summary>
+    public IEnumerable<DiagramStylePart> DiagramStyleParts => GetPartsOfType<DiagramStylePart>();
+
+    /// <summary>
+    /// Gets the DocumentSettingsPart of the GlossaryDocumentPart
+    /// </summary>
+    public DocumentSettingsPart? DocumentSettingsPart => GetSubPartOfType<DocumentSettingsPart>();
+
+    /// <summary>
+    /// Gets the DocumentTasksPart of the GlossaryDocumentPart
+    /// </summary>
+    public DocumentTasksPart? DocumentTasksPart => GetSubPartOfType<DocumentTasksPart>();
+
+    /// <summary>
+    /// Gets the EmbeddedControlPersistenceParts of the GlossaryDocumentPart
+    /// </summary>
+    public IEnumerable<EmbeddedControlPersistencePart> EmbeddedControlPersistenceParts => GetPartsOfType<EmbeddedControlPersistencePart>();
+
+    /// <summary>
+    /// Gets the EmbeddedObjectParts of the GlossaryDocumentPart
+    /// </summary>
+    public IEnumerable<EmbeddedObjectPart> EmbeddedObjectParts => GetPartsOfType<EmbeddedObjectPart>();
+
+    /// <summary>
+    /// Gets the EmbeddedPackageParts of the GlossaryDocumentPart
+    /// </summary>
+    public IEnumerable<EmbeddedPackagePart> EmbeddedPackageParts => GetPartsOfType<EmbeddedPackagePart>();
+
+    /// <summary>
+    /// Gets the EndnotesPart of the GlossaryDocumentPart
+    /// </summary>
+    public EndnotesPart? EndnotesPart => GetSubPartOfType<EndnotesPart>();
+
+    /// <summary>
+    /// Gets the ExtendedChartParts of the GlossaryDocumentPart
+    /// </summary>
+    public IEnumerable<ExtendedChartPart> ExtendedChartParts => GetPartsOfType<ExtendedChartPart>();
+
+    /// <summary>
+    /// Gets the FontTablePart of the GlossaryDocumentPart
+    /// </summary>
+    public FontTablePart? FontTablePart => GetSubPartOfType<FontTablePart>();
+
+    /// <summary>
+    /// Gets the FooterParts of the GlossaryDocumentPart
+    /// </summary>
+    public IEnumerable<FooterPart> FooterParts => GetPartsOfType<FooterPart>();
+
+    /// <summary>
+    /// Gets the FootnotesPart of the GlossaryDocumentPart
+    /// </summary>
+    public FootnotesPart? FootnotesPart => GetSubPartOfType<FootnotesPart>();
+
+    /// <summary>
+    /// Gets or sets the root element of this part.
+    /// </summary>
+    public OfficeOpenXml.Wordprocessing.GlossaryDocument? GlossaryDocument
+    {
+        get
+        {
+            if (_rootElement is null)
+            {
+                LoadDomTree<OfficeOpenXml.Wordprocessing.GlossaryDocument>();
+            }
+
+            return _rootElement!;
+        }
+
+        set
+        {
+            ArgumentNullException.ThrowIfNull(value);
+            SetDomTree(value);
+        }
+    }
+
+    /// <summary>
+    /// Gets the HeaderParts of the GlossaryDocumentPart
+    /// </summary>
+    public IEnumerable<HeaderPart> HeaderParts => GetPartsOfType<HeaderPart>();
+
+    /// <summary>
+    /// Gets the ImageParts of the GlossaryDocumentPart
+    /// </summary>
+    public IEnumerable<ImagePart> ImageParts => GetPartsOfType<ImagePart>();
+
+    private protected override OpenXmlPartRootElement? InternalRootElement
+    {
+        get
+        {
+            return _rootElement;
+        }
+
+        set
+        {
+            _rootElement = value as OfficeOpenXml.Wordprocessing.GlossaryDocument;
+        }
+    }
+
+    /// <summary>
+    /// Gets the Model3DReferenceRelationshipParts of the GlossaryDocumentPart
+    /// </summary>
+    public IEnumerable<Model3DReferenceRelationshipPart> Model3DReferenceRelationshipParts => GetPartsOfType<Model3DReferenceRelationshipPart>();
+
+    /// <summary>
+    /// Gets the NumberingDefinitionsPart of the GlossaryDocumentPart
+    /// </summary>
+    public NumberingDefinitionsPart? NumberingDefinitionsPart => GetSubPartOfType<NumberingDefinitionsPart>();
+
+    internal override OpenXmlPartRootElement? PartRootElement => GlossaryDocument;
+
+    /// <inheritdoc/>
+    public sealed override string RelationshipType => RelationshipTypeConstant;
+
+    /// <summary>
+    /// Gets the StyleDefinitionsPart of the GlossaryDocumentPart
+    /// </summary>
+    public StyleDefinitionsPart? StyleDefinitionsPart => GetSubPartOfType<StyleDefinitionsPart>();
+
+    /// <summary>
+    /// Gets the StylesWithEffectsPart of the GlossaryDocumentPart
+    /// </summary>
+    public StylesWithEffectsPart? StylesWithEffectsPart => GetSubPartOfType<StylesWithEffectsPart>();
+
+    /// <summary>
+    /// Gets the VbaProjectPart of the GlossaryDocumentPart
+    /// </summary>
+    public VbaProjectPart? VbaProjectPart => GetSubPartOfType<VbaProjectPart>();
+
+    /// <summary>
+    /// Gets the WebSettingsPart of the GlossaryDocumentPart
+    /// </summary>
+    public WebSettingsPart? WebSettingsPart => GetSubPartOfType<WebSettingsPart>();
+
+    /// <summary>
+    /// Gets the WordCommentsExtensiblePart of the GlossaryDocumentPart
+    /// </summary>
+    public WordCommentsExtensiblePart? WordCommentsExtensiblePart => GetSubPartOfType<WordCommentsExtensiblePart>();
+
+    /// <summary>
+    /// Gets the WordprocessingCommentsExPart of the GlossaryDocumentPart
+    /// </summary>
+    public WordprocessingCommentsExPart? WordprocessingCommentsExPart => GetSubPartOfType<WordprocessingCommentsExPart>();
+
+    /// <summary>
+    /// Gets the WordprocessingCommentsIdsPart of the GlossaryDocumentPart
+    /// </summary>
+    public WordprocessingCommentsIdsPart? WordprocessingCommentsIdsPart => GetSubPartOfType<WordprocessingCommentsIdsPart>();
+
+    /// <summary>
+    /// Gets the WordprocessingCommentsPart of the GlossaryDocumentPart
+    /// </summary>
+    public WordprocessingCommentsPart? WordprocessingCommentsPart => GetSubPartOfType<WordprocessingCommentsPart>();
+
+    /// <summary>
+    /// Gets the WordprocessingPeoplePart of the GlossaryDocumentPart
+    /// </summary>
+    public WordprocessingPeoplePart? WordprocessingPeoplePart => GetSubPartOfType<WordprocessingPeoplePart>();
+
+    /// <summary>
+    /// Gets the WordprocessingPrinterSettingsParts of the GlossaryDocumentPart
+    /// </summary>
+    public IEnumerable<WordprocessingPrinterSettingsPart> WordprocessingPrinterSettingsParts => GetPartsOfType<WordprocessingPrinterSettingsPart>();
+
+    /// <summary>
+    /// Adds a VideoReferenceRelationship to the GlossaryDocumentPart
+    /// </summary>
+    /// <param name="mediaDataPart">The part type of the VideoReferenceRelationship</param>
+    /// <return>The newly added part</return>
+    public VideoReferenceRelationship AddVideoReferenceRelationship(MediaDataPart mediaDataPart)
+    {
+        return AddDataPartReferenceRelationship<VideoReferenceRelationship>(mediaDataPart);
+    }
+
+    /// <summary>
+    /// Adds a VideoReferenceRelationship to the GlossaryDocumentPart
+    /// </summary>
+    /// <param name="mediaDataPart">The part type of the VideoReferenceRelationship</param>
+    /// <param name="id">The relationship id</param>
+    /// <return>The newly added part</return>
+    public VideoReferenceRelationship AddVideoReferenceRelationship(MediaDataPart mediaDataPart, string id)
+    {
+        return AddDataPartReferenceRelationship<VideoReferenceRelationship>(mediaDataPart, id);
+    }
+    
+    /// <inheritdoc/>
+    public override IFeatureCollection Features => _features ??= new GeneratedFeatures(this);
+    
+    private sealed class GeneratedFeatures : TypedPartFeatureCollection, ITargetFeature, IPartConstraintFeature, IKnownDataPartFeature
+    {
+        public GeneratedFeatures(OpenXmlPart part) : base(part) { }
+        string ITargetFeature.Name => "document";
+        string ITargetFeature.Path => "glossary";
+        private static readonly PartConstraints _partConstraints = new ()
+        {
+            { "http://schemas.openxmlformats.org/officeDocument/2006/relationships/comments", "application/vnd.openxmlformats-officedocument.wordprocessingml.comments+xml", false, false, FileFormatVersions.Office2007 },
+            { "http://schemas.openxmlformats.org/officeDocument/2006/relationships/settings", "application/vnd.openxmlformats-officedocument.wordprocessingml.settings+xml", false, false, FileFormatVersions.Office2007 },
+            { "http://schemas.openxmlformats.org/officeDocument/2006/relationships/endnotes", "application/vnd.openxmlformats-officedocument.wordprocessingml.endnotes+xml", false, false, FileFormatVersions.Office2007 },
+            { "http://schemas.openxmlformats.org/officeDocument/2006/relationships/fontTable", "application/vnd.openxmlformats-officedocument.wordprocessingml.fontTable+xml", false, false, FileFormatVersions.Office2007 },
+            { "http://schemas.openxmlformats.org/officeDocument/2006/relationships/footnotes", "application/vnd.openxmlformats-officedocument.wordprocessingml.footnotes+xml", false, false, FileFormatVersions.Office2007 },
+            { "http://schemas.openxmlformats.org/officeDocument/2006/relationships/numbering", "application/vnd.openxmlformats-officedocument.wordprocessingml.numbering+xml", false, false, FileFormatVersions.Office2007 },
+            { "http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles", "application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml", false, false, FileFormatVersions.Office2007 },
+            { "http://schemas.microsoft.com/office/2007/relationships/stylesWithEffects", "application/vnd.ms-word.stylesWithEffects+xml", false, false, FileFormatVersions.Office2010 },
+            { "http://schemas.openxmlformats.org/officeDocument/2006/relationships/webSettings", "application/vnd.openxmlformats-officedocument.wordprocessingml.webSettings+xml", false, false, FileFormatVersions.Office2007 },
+            { "http://schemas.openxmlformats.org/officeDocument/2006/relationships/footer", "application/vnd.openxmlformats-officedocument.wordprocessingml.footer+xml", false, true, FileFormatVersions.Office2007 },
+            { "http://schemas.openxmlformats.org/officeDocument/2006/relationships/header", "application/vnd.openxmlformats-officedocument.wordprocessingml.header+xml", false, true, FileFormatVersions.Office2007 },
+            { "http://schemas.openxmlformats.org/officeDocument/2006/relationships/printerSettings", "application/vnd.openxmlformats-officedocument.wordprocessingml.printerSettings", false, true, FileFormatVersions.Office2007 },
+            { "http://schemas.microsoft.com/office/2006/relationships/keyMapCustomizations", "application/vnd.ms-word.keyMapCustomizations+xml", false, false, FileFormatVersions.Office2007 },
+            { "http://schemas.microsoft.com/office/2006/relationships/vbaProject", "application/vnd.ms-office.vbaProject", false, false, FileFormatVersions.Office2007 },
+            { "http://schemas.microsoft.com/office/2011/relationships/commentsExtended", "application/vnd.openxmlformats-officedocument.wordprocessingml.commentsExtended+xml", false, false, FileFormatVersions.Office2013 },
+            { "http://schemas.microsoft.com/office/2011/relationships/people", "application/vnd.openxmlformats-officedocument.wordprocessingml.people+xml", false, false, FileFormatVersions.Office2013 },
+            { "http://schemas.microsoft.com/office/2016/09/relationships/commentsIds", "application/vnd.openxmlformats-officedocument.wordprocessingml.commentsIds+xml", false, false, FileFormatVersions.Office2019 },
+            { "http://schemas.microsoft.com/office/2019/05/relationships/documenttasks", "application/vnd.ms-office.documenttasks+xml", false, false, FileFormatVersions.Office2021 },
+            { "http://schemas.microsoft.com/office/2018/08/relationships/commentsExtensible", "application/vnd.openxmlformats-officedocument.wordprocessingml.commentsExtensible+xml", false, false, FileFormatVersions.Office2021 },
+            { "http://schemas.openxmlformats.org/officeDocument/2006/relationships/aFChunk", null, false, true, FileFormatVersions.Office2007 },
+            { "http://schemas.openxmlformats.org/officeDocument/2006/relationships/chart", "application/vnd.openxmlformats-officedocument.drawingml.chart+xml", false, true, FileFormatVersions.Office2007 },
+            { "http://schemas.microsoft.com/office/2014/relationships/chartEx", "application/vnd.ms-office.chartex+xml", false, true, FileFormatVersions.Office2007 },
+            { "http://schemas.openxmlformats.org/officeDocument/2006/relationships/diagramColors", "application/vnd.openxmlformats-officedocument.drawingml.diagramColors+xml", false, true, FileFormatVersions.Office2007 },
+            { "http://schemas.openxmlformats.org/officeDocument/2006/relationships/diagramData", "application/vnd.openxmlformats-officedocument.drawingml.diagramData+xml", false, true, FileFormatVersions.Office2007 },
+            { "http://schemas.microsoft.com/office/2007/relationships/diagramDrawing", "application/vnd.ms-office.drawingml.diagramDrawing+xml", false, true, FileFormatVersions.Office2007 },
+            { "http://schemas.openxmlformats.org/officeDocument/2006/relationships/diagramLayout", "application/vnd.openxmlformats-officedocument.drawingml.diagramLayout+xml", false, true, FileFormatVersions.Office2007 },
+            { "http://schemas.openxmlformats.org/officeDocument/2006/relationships/diagramQuickStyle", "application/vnd.openxmlformats-officedocument.drawingml.diagramStyle+xml", false, true, FileFormatVersions.Office2007 },
+            { "http://schemas.openxmlformats.org/officeDocument/2006/relationships/control", null, false, true, FileFormatVersions.Office2007 },
+            { "http://schemas.openxmlformats.org/officeDocument/2006/relationships/oleObject", null, false, true, FileFormatVersions.Office2007 },
+            { "http://schemas.openxmlformats.org/officeDocument/2006/relationships/package", null, false, true, FileFormatVersions.Office2007 },
+            { "http://schemas.openxmlformats.org/officeDocument/2006/relationships/image", null, false, true, FileFormatVersions.Office2007 },
+            { "http://schemas.microsoft.com/office/2017/06/relationships/model3d", "model/gltf-binary", false, true, FileFormatVersions.Office2019 },
+        };
+        bool IPartConstraintFeature.TryGetRule(string relationshipId, out PartConstraintRule rule) => _partConstraints.TryGetRule(relationshipId, out rule);
+        IEnumerable<PartConstraintRule> IPartConstraintFeature.Rules => _partConstraints.Rules;
+        bool IKnownDataPartFeature.IsKnown(string relationshipId) => relationshipId is VideoReferenceRelationship.RelationshipTypeConst;
+    }
+
 }

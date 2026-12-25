@@ -6,28 +6,24 @@
 
 using System.Xml.Linq;
 
-namespace OfficeOpenXml.Linq
+namespace OfficeOpenXml.Linq;
+
+/// <summary>
+/// Declares XNamespace and XName fields for the xmlns:xlpar="http://schemas.microsoft.com/office/spreadsheetml/2024/pivotAutoRefresh" namespace.
+/// </summary>
+public static partial class XLPAR
 {
     /// <summary>
-    /// Declares XNamespace and XName fields for the xmlns:xlpar="http://schemas.microsoft.com/office/spreadsheetml/2024/pivotAutoRefresh" namespace.
+    /// Defines the XML namespace associated with the xlpar prefix.
     /// </summary>
-    public static partial class XLPAR
-    {
-        /// <summary>
-        /// Defines the XML namespace associated with the xlpar prefix.
-        /// </summary>
-        public static readonly XNamespace xlpar = "http://schemas.microsoft.com/office/spreadsheetml/2024/pivotAutoRefresh";
+    public static readonly XNamespace xlpar = "http://schemas.microsoft.com/office/spreadsheetml/2024/pivotAutoRefresh";
 
-        /// <summary>
-        /// Represents the xlpar:autoRefresh XML element.
-        /// </summary>
-        /// <remarks>
-        /// <para>As an XML element, it:</para>
-        /// <list type="bullet">
-        /// <item><description>has the following parent XML elements: <see cref="X.ext" />.</description></item>
-        /// <item><description>corresponds to the following strongly-typed classes: Xsdboolean.</description></item>
-        /// </list>
-        /// </remarks>
-        public static readonly XName autoRefresh = xlpar + "autoRefresh";
-    }
+    /// <remarks>
+    /// <para>As an XML element:</para>
+    /// <list type="bullet">
+    /// <item>parent XML elements: <see cref="X.ext" />.</item>
+    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office.SpreadSheetML.Y2024.PivotAutoRefresh.Xsdboolean" />.</item>
+    /// </list>
+    /// </remarks>
+    public static readonly XName autoRefresh = xlpar + "autoRefresh";
 }

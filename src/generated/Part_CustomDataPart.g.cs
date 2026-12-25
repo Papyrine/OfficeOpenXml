@@ -11,44 +11,43 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 
-namespace OfficeOpenXml.Packaging
+namespace OfficeOpenXml.Packaging;
+
+/// <summary>
+/// Defines the CustomDataPart
+/// </summary>
+public partial class CustomDataPart : OpenXmlPart,
+    IFixedContentTypePart
 {
+    internal const string ContentTypeConstant = "application/binary";
+    internal const string RelationshipTypeConstant = "http://schemas.microsoft.com/office/2007/relationships/customData";
+
     /// <summary>
-    /// Defines the CustomDataPart
+    /// Creates an instance of the CustomDataPart OpenXmlType
     /// </summary>
-    public partial class CustomDataPart : OpenXmlPart,
-        IFixedContentTypePart
+    internal CustomDataPart()
     {
-        internal const string ContentTypeConstant = "application/binary";
-        internal const string RelationshipTypeConstant = "http://schemas.microsoft.com/office/2007/relationships/customData";
-
-        /// <summary>
-        /// Creates an instance of the CustomDataPart OpenXmlType
-        /// </summary>
-        internal CustomDataPart()
-        {
-        }
-
-        /// <inheritdoc/>
-        public sealed override string ContentType => ContentTypeConstant;
-
-        /// <inheritdoc/>
-        public sealed override string RelationshipType => RelationshipTypeConstant;
-
-        internal override bool IsInVersion(FileFormatVersions version)
-        {
-            return version.AtLeast(FileFormatVersions.Office2010);
-        }
-        
-        /// <inheritdoc/>
-        public override IFeatureCollection Features => _features ??= new GeneratedFeatures(this);
-        
-        private sealed class GeneratedFeatures : TypedPartFeatureCollection, ITargetFeature
-        {
-            public GeneratedFeatures(OpenXmlPart part) : base(part) { }
-            string ITargetFeature.Name => "customData";
-            string ITargetFeature.Path => "customData";
-        }
-    
     }
+
+    /// <inheritdoc/>
+    public sealed override string ContentType => ContentTypeConstant;
+
+    /// <inheritdoc/>
+    public sealed override string RelationshipType => RelationshipTypeConstant;
+
+    internal override bool IsInVersion(FileFormatVersions version)
+    {
+        return version.AtLeast(FileFormatVersions.Office2010);
+    }
+    
+    /// <inheritdoc/>
+    public override IFeatureCollection Features => _features ??= new GeneratedFeatures(this);
+    
+    private sealed class GeneratedFeatures : TypedPartFeatureCollection, ITargetFeature
+    {
+        public GeneratedFeatures(OpenXmlPart part) : base(part) { }
+        string ITargetFeature.Name => "customData";
+        string ITargetFeature.Path => "customData";
+    }
+
 }

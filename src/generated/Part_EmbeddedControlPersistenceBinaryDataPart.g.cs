@@ -11,34 +11,33 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 
-namespace OfficeOpenXml.Packaging
+namespace OfficeOpenXml.Packaging;
+
+/// <summary>
+/// Defines the EmbeddedControlPersistenceBinaryDataPart
+/// </summary>
+public partial class EmbeddedControlPersistenceBinaryDataPart : OpenXmlPart
 {
+    internal const string RelationshipTypeConstant = "http://schemas.microsoft.com/office/2006/relationships/activeXControlBinary";
+
     /// <summary>
-    /// Defines the EmbeddedControlPersistenceBinaryDataPart
+    /// Creates an instance of the EmbeddedControlPersistenceBinaryDataPart OpenXmlType
     /// </summary>
-    public partial class EmbeddedControlPersistenceBinaryDataPart : OpenXmlPart
+    internal EmbeddedControlPersistenceBinaryDataPart()
     {
-        internal const string RelationshipTypeConstant = "http://schemas.microsoft.com/office/2006/relationships/activeXControlBinary";
-
-        /// <summary>
-        /// Creates an instance of the EmbeddedControlPersistenceBinaryDataPart OpenXmlType
-        /// </summary>
-        internal EmbeddedControlPersistenceBinaryDataPart()
-        {
-        }
-
-        /// <inheritdoc/>
-        public sealed override string RelationshipType => RelationshipTypeConstant;
-        
-        /// <inheritdoc/>
-        public override IFeatureCollection Features => _features ??= new GeneratedFeatures(this);
-        
-        private sealed class GeneratedFeatures : TypedPartFeatureCollection, ITargetFeature
-        {
-            public GeneratedFeatures(OpenXmlPart part) : base(part) { }
-            string ITargetFeature.Extension => ".bin";
-            string ITargetFeature.Name => "ActiveXControl";
-        }
-    
     }
+
+    /// <inheritdoc/>
+    public sealed override string RelationshipType => RelationshipTypeConstant;
+    
+    /// <inheritdoc/>
+    public override IFeatureCollection Features => _features ??= new GeneratedFeatures(this);
+    
+    private sealed class GeneratedFeatures : TypedPartFeatureCollection, ITargetFeature
+    {
+        public GeneratedFeatures(OpenXmlPart part) : base(part) { }
+        string ITargetFeature.Extension => ".bin";
+        string ITargetFeature.Name => "ActiveXControl";
+    }
+
 }

@@ -153,35 +153,30 @@ public static class DataModelWriterExtensions
         writer.WriteLine();
 
         writer.Write("namespace ");
-        writer.WriteLine(services.GetNamespaceApi(model.TargetNamespace));
+        writer.Write(services.GetNamespaceApi(model.TargetNamespace));
+        writer.WriteLine(";");
+        writer.WriteLine();
 
         var delimiter = writer.TrackDelimiter(separator: string.Empty, newLineCount: 2);
 
-        using (writer.AddBlock(new()
-               {
-                   AddNewLineBeforeClosing = true,
-                   IncludeTrailingNewline = false
-               }))
+        foreach (var type in model.Types)
         {
-            foreach (var type in model.Types)
+            // TODO: remove them if this line:
+            //  <xsd:element name="openxmlsdk_49BECFFA_3B03_4D13_8272_D6CCB22579E3" type="xsd:unsignedInt" />
+            // is removed from O16Path_V30.xml
+            if (type.Name.QName.Name == "openxmlsdk_49BECFFA_3B03_4D13_8272_D6CCB22579E3")
             {
-                // TODO: remove them if this line:
-                //  <xsd:element name="openxmlsdk_49BECFFA_3B03_4D13_8272_D6CCB22579E3" type="xsd:unsignedInt" />
-                // is removed from O16Path_V30.xml
-                if (type.Name.QName.Name == "openxmlsdk_49BECFFA_3B03_4D13_8272_D6CCB22579E3")
-                {
-                    continue;
-                }
-
-                delimiter.AddDelimiter();
-                writer.WriteType(services, type);
+                continue;
             }
 
-            foreach (var @enum in model.Enums)
-            {
-                delimiter.AddDelimiter();
-                writer.WriteEnumType(@enum);
-            }
+            delimiter.AddDelimiter();
+            writer.WriteType(services, type);
+        }
+
+        foreach (var @enum in model.Enums)
+        {
+            delimiter.AddDelimiter();
+            writer.WriteEnumType(@enum);
         }
 
         return delimiter.Count > 0;
@@ -197,7 +192,8 @@ public static class DataModelWriterExtensions
         return type.BaseClass;
     }
 
-    static void WriteTypeDetails(this IndentedTextWriter writer, OpenXmlGeneratorServices services, SchemaType element)
+    // Without endLastLine, the last line is left open, as a block is. What separates the members then starts the next line
+    static void WriteTypeDetails(this IndentedTextWriter writer, OpenXmlGeneratorServices services, SchemaType element, bool endLastLine)
     {
         // Some types don't hide a field of a base class, so their "new" gets CS0109. The start of the file turns that off
         writer.Write("internal static readonly new OpenXmlQualifiedName ElementQName = ");
@@ -208,7 +204,11 @@ public static class DataModelWriterExtensions
         writer.WriteQName(services, element.Name.Type);
         writer.WriteLine(";");
 
-        writer.WriteLine("internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);");
+        writer.Write("internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);");
+        if (endLastLine)
+        {
+            writer.WriteLine();
+        }
     }
 
     static void WriteType(this IndentedTextWriter writer, OpenXmlGeneratorServices services, SchemaType element)
@@ -252,20 +252,28 @@ public static class DataModelWriterExtensions
 
             delimiter.AddDelimiter();
 
-            writer.WriteTypeDetails(services, element);
-            writer.WriteLineNoTabs();
+            // A leaf element that isn't text has no other constructor, so the compiler adds this one:
+            // public, or protected for an abstract class
+            var hasConstructors = !element.IsLeafElement || element.IsLeafText;
 
-            writer.WriteDocumentationComment($"Initializes a new instance of the {className} class.");
-            writer.Write(element.GetAccessibility());
-            writer.Write(" ");
-            writer.Write(className);
-            writer.WriteLine("()");
+            writer.WriteTypeDetails(services, element, endLastLine: hasConstructors);
 
-            using (writer.AddBlock(new()
-                   {
-                       IncludeTrailingNewline = false
-                   }))
+            if (hasConstructors)
             {
+                writer.WriteLineNoTabs();
+
+                writer.WriteDocumentationComment($"Initializes a new instance of the {className} class.");
+                writer.Write(element.GetAccessibility());
+                writer.Write(" ");
+                writer.Write(className);
+                writer.WriteLine("()");
+
+                using (writer.AddBlock(new()
+                       {
+                           IncludeTrailingNewline = false
+                       }))
+                {
+                }
             }
 
             writer.WriteConstructors(services, element, ref delimiter);
@@ -326,7 +334,7 @@ public static class DataModelWriterExtensions
             foreach (var child in element.KnownChildren)
             {
                 var name = services.FindClassName(child);
-                list.Add($"<description><see cref=\"{name}\" /> <c>&lt;{child.QName}></c></description>");
+                list.Add($"<see cref=\"{name}\" /> <c>&lt;{child.QName}></c>");
             }
 
             var paragraphs = list.Count == 0

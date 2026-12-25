@@ -12,46 +12,39 @@ using System;
 using System.Collections.Generic;
 using System.IO.Packaging;
 
-namespace OfficeOpenXml.Office.Drawing.Y2022.ImageFormula
+namespace OfficeOpenXml.Office.Drawing.Y2022.ImageFormula;
+
+/// <summary>
+/// <para>Defines the ImageFormula Class.</para>
+/// <para>This class is available in Microsoft365 and above.</para>
+/// <para>When the object is serialized out as xml, it's qualified name is aif:imageFormula.</para>
+/// </summary>
+public partial class ImageFormula : OpenXmlLeafElement
 {
+    internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2022/imageformula", "imageFormula");
+    internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2022/imageformula", "CT_ImageFormula");
+    internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
+    
+
     /// <summary>
-    /// <para>Defines the ImageFormula Class.</para>
-    /// <para>This class is available in Microsoft365 and above.</para>
-    /// <para>When the object is serialized out as xml, it's qualified name is aif:imageFormula.</para>
+    /// <para>formula, this property is only available in Microsoft365 and later.</para>
+    /// <para>Represents the following attribute in the schema: formula</para>
     /// </summary>
-    public partial class ImageFormula : OpenXmlLeafElement
+    public StringValue? Formula
     {
-        internal static readonly new OpenXmlQualifiedName ElementQName = new("http://schemas.microsoft.com/office/drawing/2022/imageformula", "imageFormula");
-        internal static readonly new OpenXmlQualifiedName ElementTypeName = new("http://schemas.microsoft.com/office/drawing/2022/imageformula", "CT_ImageFormula");
-        internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);
-
-        /// <summary>
-        /// Initializes a new instance of the ImageFormula class.
-        /// </summary>
-        public ImageFormula()
-        {
-        }
-
-        /// <summary>
-        /// <para>formula, this property is only available in Microsoft365 and later.</para>
-        /// <para>Represents the following attribute in the schema: formula</para>
-        /// </summary>
-        public StringValue? Formula
-        {
-            get => GetAttribute<StringValue>();
-            set => SetAttribute(value);
-        }
-
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-        {
-            base.ConfigureMetadata(builder);
-            builder.SetSchema(ElementType);
-            builder.Availability = FileFormatVersions.Microsoft365;
-            builder.AddElement<ImageFormula>()
-                .AddAttribute("formula", a => a.Formula);
-        }
-
-        /// <inheritdoc/>
-        public override OpenXmlElement CloneNode(bool deep) => CloneImp<ImageFormula>(deep);
+        get => GetAttribute<StringValue>();
+        set => SetAttribute(value);
     }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.Availability = FileFormatVersions.Microsoft365;
+        builder.AddElement<ImageFormula>()
+            .AddAttribute("formula", a => a.Formula);
+    }
+
+    /// <inheritdoc/>
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<ImageFormula>(deep);
 }

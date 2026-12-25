@@ -12,23 +12,22 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 
-namespace OfficeOpenXml.Packaging
+namespace OfficeOpenXml.Packaging;
+
+/// <summary>
+/// Defines the WordprocessingDocument
+/// </summary>
+public partial class WordprocessingDocument : OpenXmlPackage,
+    ISupportedRelationship<MainDocumentPart>
 {
-    /// <summary>
-    /// Defines the WordprocessingDocument
-    /// </summary>
-    public partial class WordprocessingDocument : OpenXmlPackage,
-        ISupportedRelationship<MainDocumentPart>
+    private partial class WordprocessingDocumentFeatures : IPartConstraintFeature
     {
-        private partial class WordprocessingDocumentFeatures : IPartConstraintFeature
+        private static readonly PartConstraints _partConstraints = new ()
         {
-            private static readonly PartConstraints _partConstraints = new ()
-            {
-                { "http://sample.org/relationships/document", "application/sample+xml", true, false, FileFormatVersions.Office2007 },
-            };
-            bool IPartConstraintFeature.TryGetRule(string relationshipId, out PartConstraintRule rule) => _partConstraints.TryGetRule(relationshipId, out rule);
-            IEnumerable<PartConstraintRule> IPartConstraintFeature.Rules => _partConstraints.Rules;
-        }
-    
+            { "http://sample.org/relationships/document", "application/sample+xml", true, false, FileFormatVersions.Office2007 },
+        };
+        bool IPartConstraintFeature.TryGetRule(string relationshipId, out PartConstraintRule rule) => _partConstraints.TryGetRule(relationshipId, out rule);
+        IEnumerable<PartConstraintRule> IPartConstraintFeature.Rules => _partConstraints.Rules;
     }
+
 }

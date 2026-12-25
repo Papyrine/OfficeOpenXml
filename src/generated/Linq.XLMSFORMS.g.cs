@@ -6,55 +6,45 @@
 
 using System.Xml.Linq;
 
-namespace OfficeOpenXml.Linq
+namespace OfficeOpenXml.Linq;
+
+/// <summary>
+/// Declares XNamespace and XName fields for the xmlns:xlmsforms="http://schemas.microsoft.com/office/spreadsheetml/2023/msForms" namespace.
+/// </summary>
+public static partial class XLMSFORMS
 {
     /// <summary>
-    /// Declares XNamespace and XName fields for the xmlns:xlmsforms="http://schemas.microsoft.com/office/spreadsheetml/2023/msForms" namespace.
+    /// Defines the XML namespace associated with the xlmsforms prefix.
     /// </summary>
-    public static partial class XLMSFORMS
-    {
-        /// <summary>
-        /// Defines the XML namespace associated with the xlmsforms prefix.
-        /// </summary>
-        public static readonly XNamespace xlmsforms = "http://schemas.microsoft.com/office/spreadsheetml/2023/msForms";
+    public static readonly XNamespace xlmsforms = "http://schemas.microsoft.com/office/spreadsheetml/2023/msForms";
 
-        /// <summary>
-        /// Represents the xlmsforms:extLst XML element.
-        /// </summary>
-        /// <remarks>
-        /// <para>As an XML element, it:</para>
-        /// <list type="bullet">
-        /// <item><description>has the following parent XML elements: <see cref="msForm" />.</description></item>
-        /// <item><description>has the following child XML elements: <see cref="X.ext" />.</description></item>
-        /// <item><description>corresponds to the following strongly-typed classes: ExtensionList.</description></item>
-        /// </list>
-        /// </remarks>
-        public static readonly XName extLst = xlmsforms + "extLst";
+    /// <remarks>
+    /// <para>As an XML element:</para>
+    /// <list type="bullet">
+    /// <item>parent XML elements: <see cref="msForm" />.</item>
+    /// <item>child XML elements: <see cref="X.ext" />.</item>
+    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office.SpreadSheetML.Y2023.MsForms.ExtensionList" />.</item>
+    /// </list>
+    /// </remarks>
+    public static readonly XName extLst = xlmsforms + "extLst";
 
-        /// <summary>
-        /// Represents the xlmsforms:msForm XML element.
-        /// </summary>
-        /// <remarks>
-        /// <para>As an XML element, it:</para>
-        /// <list type="bullet">
-        /// <item><description>has the following parent XML elements: <see cref="X.ext" />.</description></item>
-        /// <item><description>has the following child XML elements: <see cref="extLst" />, <see cref="syncedQuestionId" />.</description></item>
-        /// <item><description>has the following XML attributes: <see cref="NoNamespace.id" />, <see cref="NoNamespace.isFormConnected" />, <see cref="NoNamespace.latestEventMarker" />, <see cref="NoNamespace.maxResponseId" />.</description></item>
-        /// <item><description>corresponds to the following strongly-typed classes: MsForm.</description></item>
-        /// </list>
-        /// </remarks>
-        public static readonly XName msForm = xlmsforms + "msForm";
+    /// <remarks>
+    /// <para>As an XML element:</para>
+    /// <list type="bullet">
+    /// <item>parent XML elements: <see cref="X.ext" />.</item>
+    /// <item>child XML elements: <see cref="extLst" />, <see cref="syncedQuestionId" />.</item>
+    /// <item>XML attributes: <see cref="NoNamespace.id" />, <see cref="NoNamespace.isFormConnected" />, <see cref="NoNamespace.latestEventMarker" />, <see cref="NoNamespace.maxResponseId" />.</item>
+    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office.SpreadSheetML.Y2023.MsForms.MsForm" />.</item>
+    /// </list>
+    /// </remarks>
+    public static readonly XName msForm = xlmsforms + "msForm";
 
-        /// <summary>
-        /// Represents the xlmsforms:syncedQuestionId XML element.
-        /// </summary>
-        /// <remarks>
-        /// <para>As an XML element, it:</para>
-        /// <list type="bullet">
-        /// <item><description>has the following parent XML elements: <see cref="msForm" />.</description></item>
-        /// <item><description>corresponds to the following strongly-typed classes: SyncedQuestionId.</description></item>
-        /// </list>
-        /// </remarks>
-        public static readonly XName syncedQuestionId = xlmsforms + "syncedQuestionId";
-    }
+    /// <remarks>
+    /// <para>As an XML element:</para>
+    /// <list type="bullet">
+    /// <item>parent XML elements: <see cref="msForm" />.</item>
+    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Office.SpreadSheetML.Y2023.MsForms.SyncedQuestionId" />.</item>
+    /// </list>
+    /// </remarks>
+    public static readonly XName syncedQuestionId = xlmsforms + "syncedQuestionId";
 }

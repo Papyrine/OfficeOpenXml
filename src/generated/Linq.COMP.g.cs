@@ -6,29 +6,25 @@
 
 using System.Xml.Linq;
 
-namespace OfficeOpenXml.Linq
+namespace OfficeOpenXml.Linq;
+
+/// <summary>
+/// Declares XNamespace and XName fields for the xmlns:comp="http://schemas.openxmlformats.org/drawingml/2006/compatibility" namespace.
+/// </summary>
+public static partial class COMP
 {
     /// <summary>
-    /// Declares XNamespace and XName fields for the xmlns:comp="http://schemas.openxmlformats.org/drawingml/2006/compatibility" namespace.
+    /// Defines the XML namespace associated with the comp prefix.
     /// </summary>
-    public static partial class COMP
-    {
-        /// <summary>
-        /// Defines the XML namespace associated with the comp prefix.
-        /// </summary>
-        public static readonly XNamespace comp = "http://schemas.openxmlformats.org/drawingml/2006/compatibility";
+    public static readonly XNamespace comp = "http://schemas.openxmlformats.org/drawingml/2006/compatibility";
 
-        /// <summary>
-        /// Represents the comp:legacyDrawing XML element.
-        /// </summary>
-        /// <remarks>
-        /// <para>As an XML element, it:</para>
-        /// <list type="bullet">
-        /// <item><description>has the following parent XML elements: <see cref="A.graphicData" />.</description></item>
-        /// <item><description>has the following XML attributes: <see cref="NoNamespace.spid" />.</description></item>
-        /// <item><description>corresponds to the following strongly-typed classes: LegacyDrawing.</description></item>
-        /// </list>
-        /// </remarks>
-        public static readonly XName legacyDrawing = comp + "legacyDrawing";
-    }
+    /// <remarks>
+    /// <para>As an XML element:</para>
+    /// <list type="bullet">
+    /// <item>parent XML elements: <see cref="A.graphicData" />.</item>
+    /// <item>XML attributes: <see cref="NoNamespace.spid" />.</item>
+    /// <item>corresponds to the following classes: <see cref="OfficeOpenXml.Drawing.LegacyCompatibility.LegacyDrawing" />.</item>
+    /// </list>
+    /// </remarks>
+    public static readonly XName legacyDrawing = comp + "legacyDrawing";
 }
