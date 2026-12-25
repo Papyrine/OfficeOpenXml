@@ -3,7 +3,6 @@
 
 using System.IO.Packaging;
 using OfficeOpenXml.Packaging;
-using OfficeOpenXml.Validation;
 using static OfficeOpenXml.Tests.TestAssets;
 using S = OfficeOpenXml.Spreadsheet;
 

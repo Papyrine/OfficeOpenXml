@@ -3,7 +3,6 @@
 
 using OfficeOpenXml.Packaging;
 using OfficeOpenXml.Tests.WebExtensionClass;
-using OfficeOpenXml.Validation;
 using static OfficeOpenXml.Tests.TestAssets;
 using A = OfficeOpenXml.Drawing;
 using We = OfficeOpenXml.Office2013.WebExtension;

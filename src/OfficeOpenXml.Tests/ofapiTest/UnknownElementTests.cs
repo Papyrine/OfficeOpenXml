@@ -2,7 +2,6 @@
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
 using NSubstitute;
-using OfficeOpenXml.Packaging;
 
 namespace OfficeOpenXml.Tests;
 
@@ -48,13 +47,13 @@ public class UnknownElementTests
     {
         var container = GetContainer();
 
-        var rawxml = @"<dgm14:cNvPr xmlns:dgm14=""http://schemas.microsoft.com/officeart/2007/7/20/diagram"" id=""0"" name="""" />";
+        var rawxml = """<dgm14:cNvPr xmlns:dgm14="http://schemas.microsoft.com/officeart/2007/7/20/diagram" id="0" name="" />""";
         var ele = container.CreateUnknownElement(rawxml);
 
         await Assert.That(ele.GetAttributes().Count).IsEqualTo(2);
         await Assert.That(ele.OuterXml).IsEqualTo(rawxml);
 
-        var clone = ele.Clone() as OpenXmlUnknownElement;
+        var clone = (OpenXmlUnknownElement)ele.Clone();
         await Assert.That(clone.GetAttributes().Count).IsEqualTo(2);
         await Assert.That(clone.OuterXml).IsEqualTo(rawxml);
     }
@@ -72,9 +71,9 @@ public class UnknownElementTests
         var unknownElement = container.CreateUnknownElement(outerXml);
 
         await Assert.That(unknownElement.FirstChild).IsTypeOf<OpenXmlUnknownElement>();
-        await Assert.That(unknownElement.FirstChild.FirstChild).IsTypeOf<OpenXmlUnknownElement>();
-        await Assert.That(unknownElement.FirstChild.FirstChild.FirstChild).IsTypeOf<OpenXmlUnknownElement>();
-        await Assert.That((unknownElement.FirstChild.FirstChild.FirstChild as OpenXmlUnknownElement).Text).IsEqualTo("Text in <drawing>.");
+        await Assert.That(unknownElement.FirstChild!.FirstChild).IsTypeOf<OpenXmlUnknownElement>();
+        await Assert.That(unknownElement.FirstChild.FirstChild!.FirstChild).IsTypeOf<OpenXmlUnknownElement>();
+        await Assert.That(((OpenXmlUnknownElement)unknownElement.FirstChild.FirstChild.FirstChild!).Text).IsEqualTo("Text in <drawing>.");
 
         await Assert.That(unknownElement.OuterXml).IsEqualTo(outerXml);
 
@@ -86,9 +85,9 @@ public class UnknownElementTests
         await Assert.That(clonedElement).IsTypeOf<OpenXmlUnknownElement>();
 
         await Assert.That(clonedElement.FirstChild).IsTypeOf<OpenXmlUnknownElement>();
-        await Assert.That(clonedElement.FirstChild.FirstChild).IsTypeOf<OpenXmlUnknownElement>();
-        await Assert.That(clonedElement.FirstChild.FirstChild.FirstChild).IsTypeOf<OpenXmlUnknownElement>();
-        await Assert.That((clonedElement.FirstChild.FirstChild.FirstChild as OpenXmlUnknownElement).Text).IsEqualTo("Text in <drawing>.");
+        await Assert.That(clonedElement.FirstChild!.FirstChild).IsTypeOf<OpenXmlUnknownElement>();
+        await Assert.That(clonedElement.FirstChild!.FirstChild!.FirstChild).IsTypeOf<OpenXmlUnknownElement>();
+        await Assert.That((( OpenXmlUnknownElement)clonedElement.FirstChild.FirstChild.FirstChild!).Text).IsEqualTo("Text in <drawing>.");
 
         await Assert.That(clonedElement.OuterXml).IsEqualTo(outerXml);
 
@@ -100,7 +99,7 @@ public class UnknownElementTests
         await Assert.That(clonedElement.FirstChild).IsNull();
     }
 
-    OpenXmlPartContainer GetContainer()
+    static OpenXmlPartContainer GetContainer()
     {
         var container = Substitute.ForPartsOf<OpenXmlPartContainer>();
 

@@ -1,8 +1,6 @@
 #nullable enable
 
-using OfficeOpenXml;
 using OfficeOpenXml.Packaging;
-using OfficeOpenXml.Validation;
 using OfficeOpenXml.Word;
 
 /// <summary>

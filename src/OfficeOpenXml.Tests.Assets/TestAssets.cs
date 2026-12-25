@@ -31,10 +31,8 @@ public static partial class TestAssets
         {
             return new MemoryFile(GetStream(name).AsMemoryStream(), name);
         }
-        else
-        {
-            return new MemoryFile(GetStream(name), name);
-        }
+
+        return new MemoryFile(GetStream(name), name);
     }
 
     /// <summary>
@@ -54,7 +52,6 @@ public static partial class TestAssets
     {
         var assembly = typeof(TestFiles).GetTypeInfo().Assembly;
         var stream = assembly.GetManifestResourceStream($"{prefix}{name}");
-        var names = assembly.GetManifestResourceNames().OrderBy(t => t).ToList();
 
         if (stream is null)
         {
@@ -89,12 +86,10 @@ public static partial class TestAssets
     {
         var tempPath = Path.Combine(Path.GetTempPath(), Guid.NewGuid() + Path.GetExtension(resourceName));
 
-        using (var stream = GetStream(resourceName, false))
-        using (var fileStream = File.Create(tempPath))
-        {
-            stream.CopyTo(fileStream);
-            return tempPath;
-        }
+        using var stream = GetStream(resourceName, false);
+        using var fileStream = File.Create(tempPath);
+        stream.CopyTo(fileStream);
+        return tempPath;
     }
 
     static Stream AsMemoryStream(this Stream stream)
@@ -103,28 +98,18 @@ public static partial class TestAssets
         {
             return ms;
         }
-        else
+
+        using (stream)
         {
-            using (stream)
-            {
-                var result = new MemoryStream();
-                stream.CopyTo(result);
-                return result;
-            }
+            var result = new MemoryStream();
+            stream.CopyTo(result);
+            return result;
         }
     }
 
-    class MemoryFile : IFile
+    class MemoryFile(Stream stream, string path) : IFile
     {
-        readonly Stream stream;
-
-        public MemoryFile(Stream stream, string path)
-        {
-            Path = path;
-            this.stream = stream;
-        }
-
-        public string Path { get; }
+        public string Path { get; } = path;
 
         public bool IsEditable => stream.CanWrite;
 

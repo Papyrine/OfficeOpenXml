@@ -2,10 +2,8 @@
 
 #region Namespaces
 
-using OfficeOpenXml;
 using OfficeOpenXml.Linq;
 using OfficeOpenXml.Packaging;
-using OfficeOpenXml.Validation;
 using OfficeOpenXml.Wordprocessing;
 
 #endregion

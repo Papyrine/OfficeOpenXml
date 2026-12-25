@@ -3,10 +3,8 @@
 
 #nullable enable
 
-using OfficeOpenXml;
 using OfficeOpenXml.Office2016.Drawing;
 using OfficeOpenXml.Office2019.Drawing.SVG;
-using OfficeOpenXml.Packaging;
 using Drawing = OfficeOpenXml.Drawing;
 using Presentation = OfficeOpenXml.Presentation;
 
@@ -129,8 +127,8 @@ public static class SvgStronglyTypedSample
         var slideCy = (int)slideSize.Cy!;
 
         var extentSize = (long)(slideCy * percentageOfCy);
-        var offsetX = (slideCx / 2) - (extentSize / 2);
-        var offsetY = (slideCy / 2) - (extentSize / 2);
+        var offsetX = slideCx / 2 - extentSize / 2;
+        var offsetY = slideCy / 2 - extentSize / 2;
 
         return new(
             new Drawing.Transform2D(

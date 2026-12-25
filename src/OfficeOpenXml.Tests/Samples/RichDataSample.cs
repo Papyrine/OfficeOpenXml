@@ -24,33 +24,31 @@ public static class RichDataSample
             throw new ArgumentNullException(nameof(xlsxPath));
         }
 
-        using (var spreadsheetDocument = SpreadsheetDocument.Open(xlsxPath, true))
-        {
-            var workbookPart = spreadsheetDocument.WorkbookPart;
+        using var spreadsheetDocument = SpreadsheetDocument.Open(xlsxPath, true);
+        var workbookPart = spreadsheetDocument.WorkbookPart;
 
-            AddRdRichValueWebImagePart(workbookPart);
+        AddRdRichValueWebImagePart(workbookPart);
 
-            AddRdRichValuePart(workbookPart);
+        AddRdRichValuePart(workbookPart);
 
-            AddRdRichValueStructurePart(workbookPart);
+        AddRdRichValueStructurePart(workbookPart);
 
-            AddRdArrayPart(workbookPart);
+        AddRdArrayPart(workbookPart);
 
-            AddRichStylesPart(workbookPart);
+        AddRichStylesPart(workbookPart);
 
-            AddRdSupportingPropertyBagStructurePart(workbookPart);
+        AddRdSupportingPropertyBagStructurePart(workbookPart);
 
-            AddRdSupportingPropertyBagPart(workbookPart);
+        AddRdSupportingPropertyBagPart(workbookPart);
 
-            AddRdRichValueTypesPart(workbookPart);
+        AddRdRichValueTypesPart(workbookPart);
 
-            AddSheetData(spreadsheetDocument);
+        AddSheetData(spreadsheetDocument);
 
-            AddMetaDataPart(workbookPart);
+        AddMetaDataPart(workbookPart);
 
-            // Save the spreadsheet
-            spreadsheetDocument.Save();
-        }
+        // Save the spreadsheet
+        spreadsheetDocument.Save();
     }
 
     static void AddRdRichValueWebImagePart(WorkbookPart workbookPart)

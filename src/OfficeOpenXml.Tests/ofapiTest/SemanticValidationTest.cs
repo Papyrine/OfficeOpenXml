@@ -2,7 +2,6 @@
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
 using OfficeOpenXml.Spreadsheet;
-using OfficeOpenXml.Validation;
 
 namespace OfficeOpenXml.Tests;
 

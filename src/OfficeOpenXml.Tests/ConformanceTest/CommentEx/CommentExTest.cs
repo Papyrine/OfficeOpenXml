@@ -3,7 +3,6 @@
 
 using OfficeOpenXml.Packaging;
 using OfficeOpenXml.Tests.CommentExClass;
-using OfficeOpenXml.Validation;
 using static OfficeOpenXml.Tests.TestAssets;
 
 namespace OfficeOpenXml.Tests.CommentEx;

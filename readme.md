@@ -26,13 +26,11 @@ The examples use these namespaces, apart from the one for `OfficeOpenXml.Word`:
 <!-- snippet: Namespaces -->
 <a id='snippet-Namespaces'></a>
 ```cs
-using OfficeOpenXml;
 using OfficeOpenXml.Linq;
 using OfficeOpenXml.Packaging;
-using OfficeOpenXml.Validation;
 using OfficeOpenXml.Wordprocessing;
 ```
-<sup><a href='/src/OfficeOpenXml.Tests/Snippets/ReadmeSnippets.cs#L3-L11' title='Snippet source file'>snippet source</a> | <a href='#snippet-Namespaces' title='Start of snippet'>anchor</a></sup>
+<sup><a href='/src/OfficeOpenXml.Tests/Snippets/ReadmeSnippets.cs#L3-L9' title='Snippet source file'>snippet source</a> | <a href='#snippet-Namespaces' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 
@@ -49,7 +47,7 @@ mainPart.Document = new(
             new Run(
                 new Text("Hello")))));
 ```
-<sup><a href='/src/OfficeOpenXml.Tests/Snippets/ReadmeSnippets.cs#L44-L54' title='Snippet source file'>snippet source</a> | <a href='#snippet-CreateDocument' title='Start of snippet'>anchor</a></sup>
+<sup><a href='/src/OfficeOpenXml.Tests/Snippets/ReadmeSnippets.cs#L42-L52' title='Snippet source file'>snippet source</a> | <a href='#snippet-CreateDocument' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 
@@ -89,7 +87,7 @@ foreach (var paragraph in body.Elements<Paragraph>())
     Console.WriteLine(paragraph.InnerText);
 }
 ```
-<sup><a href='/src/OfficeOpenXml.Tests/Snippets/ReadmeSnippets.cs#L59-L68' title='Snippet source file'>snippet source</a> | <a href='#snippet-ReadDocument' title='Start of snippet'>anchor</a></sup>
+<sup><a href='/src/OfficeOpenXml.Tests/Snippets/ReadmeSnippets.cs#L57-L66' title='Snippet source file'>snippet source</a> | <a href='#snippet-ReadDocument' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 
@@ -107,7 +105,7 @@ foreach (var error in validator.Validate(document))
     Console.WriteLine($"{error.Path?.XPath}: {error.Description}");
 }
 ```
-<sup><a href='/src/OfficeOpenXml.Tests/Snippets/ReadmeSnippets.cs#L73-L82' title='Snippet source file'>snippet source</a> | <a href='#snippet-ValidateDocument' title='Start of snippet'>anchor</a></sup>
+<sup><a href='/src/OfficeOpenXml.Tests/Snippets/ReadmeSnippets.cs#L71-L80' title='Snippet source file'>snippet source</a> | <a href='#snippet-ValidateDocument' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 
@@ -125,7 +123,7 @@ foreach (var text in xml.Descendants(W.t))
     Console.WriteLine(text.Value);
 }
 ```
-<sup><a href='/src/OfficeOpenXml.Tests/Snippets/ReadmeSnippets.cs#L87-L96' title='Snippet source file'>snippet source</a> | <a href='#snippet-QueryDocument' title='Start of snippet'>anchor</a></sup>
+<sup><a href='/src/OfficeOpenXml.Tests/Snippets/ReadmeSnippets.cs#L85-L94' title='Snippet source file'>snippet source</a> | <a href='#snippet-QueryDocument' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 For more, see the [samples](docs/Samples.md).

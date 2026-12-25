@@ -3,7 +3,6 @@
 
 using OfficeOpenXml.Packaging;
 using OfficeOpenXml.Spreadsheet;
-using OfficeOpenXml.Validation;
 using static OfficeOpenXml.Tests.TestAssets;
 using X14 = OfficeOpenXml.Office2010.Excel;
 

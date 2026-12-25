@@ -3,7 +3,6 @@
 
 using OfficeOpenXml.Packaging;
 using OfficeOpenXml.Presentation;
-using OfficeOpenXml.Validation;
 using OfficeOpenXml.Wordprocessing;
 using static OfficeOpenXml.Tests.TestAssets;
 

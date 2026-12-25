@@ -3,7 +3,6 @@
 
 using OfficeOpenXml.Presentation;
 using OfficeOpenXml.Spreadsheet;
-using OfficeOpenXml.Validation;
 using OfficeOpenXml.Wordprocessing;
 
 namespace OfficeOpenXml.Tests;

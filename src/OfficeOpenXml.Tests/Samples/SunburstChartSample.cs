@@ -1,8 +1,6 @@
 // Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using OfficeOpenXml;
-using OfficeOpenXml.Packaging;
 using OfficeOpenXml.Presentation;
 using A = OfficeOpenXml.Drawing;
 using C = OfficeOpenXml.Drawing.Charts;
@@ -56,7 +54,7 @@ public static class SunburstChartSample
         };
         var defaultTextStyle1 = new DefaultTextStyle();
 
-        presentationPart.Presentation.Append(slideMasterIdList1, slideIdList1, slideSize1, notesSize1, defaultTextStyle1);
+        presentationPart.Presentation!.Append(slideMasterIdList1, slideIdList1, slideSize1, notesSize1, defaultTextStyle1);
 
         SlidePart slidePart1;
         SlideLayoutPart slideLayoutPart1;
@@ -439,10 +437,8 @@ public static class SunburstChartSample
     // Generates content of embeddedPackagePart1.
     static void GenerateEmbeddedPackagePart1Content(EmbeddedPackagePart embeddedPackagePart1)
     {
-        using (var data = GetBinaryDataStream(embeddedPackagePart1Data))
-        {
-            embeddedPackagePart1.FeedData(data);
-        }
+        using var data = GetBinaryDataStream(embeddedPackagePart1Data);
+        embeddedPackagePart1.FeedData(data);
     }
 
     // Generates content of chartStylePart1.
@@ -2452,10 +2448,8 @@ public static class SunburstChartSample
     // Generates the content of imagePart1
     static void GenerateImagePart1Content(ImagePart imagePart1)
     {
-        using (var data = GetBinaryDataStream(imagePart1Data))
-        {
-            imagePart1.FeedData(data);
-        }
+        using var data = GetBinaryDataStream(imagePart1Data);
+        imagePart1.FeedData(data);
     }
 
     #region Binary Data
@@ -2696,7 +2690,7 @@ public static class SunburstChartSample
         tform1.Append(extents3);
         var prstGeom1 = new A.PresetGeometry
         {
-            Preset = OfficeOpenXml.Drawing.ShapeTypeValues.Rectangle
+            Preset = A.ShapeTypeValues.Rectangle
         };
         var avLst1 = new A.AdjustValueList();
         prstGeom1.Append(avLst1);

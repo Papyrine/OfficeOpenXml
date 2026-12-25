@@ -51,8 +51,8 @@ public class OpenXmlPartReaderTests
     {
         // Arrange
         var stream = new MemoryStream();
-        ExtendedPart extPart;
-        const string xmlContent = """
+        const string xmlContent =
+            """
             <?xml version='1.0' encoding='utf-8' standalone='yes'?>
             <a:root xmlns:a="http://www.tests.com/">
                 <a:child>Test</a:child>
@@ -63,33 +63,31 @@ public class OpenXmlPartReaderTests
         const string prefix = "a";
         const string localName = "root";
         {
-            using (var package = SpreadsheetDocument.Create(stream, SpreadsheetDocumentType.Workbook))
+            using var package = SpreadsheetDocument.Create(stream, SpreadsheetDocumentType.Workbook);
+            var workbook = package.AddWorkbookPart();
+            var extPart = workbook.AddExtendedPart(nsUri, "application/xml", ".xml");
+
+            // Write some custom elements which are unknown to the OpenXmlPartReader
+            using (var writer = new StreamWriter(extPart.GetStream(FileMode.Create)))
             {
-                var workbook = package.AddWorkbookPart();
-                extPart = workbook.AddExtendedPart(nsUri, "application/xml", ".xml");
+                writer.Write(xmlContent);
+            }
 
-                // Write some custom elements which are unknown to the OpenXmlPartReader
-                using (var writer = new StreamWriter(extPart.GetStream(FileMode.Create)))
+            var reader = OpenXmlReader.Create(extPart);
+
+            // Assert
+            while (reader.Read())
+            {
+                await Assert.That(reader.Prefix).IsEqualTo(prefix);
+                await Assert.That(reader.NamespaceUri).IsEqualTo(nsUri);
+
+                if (!reader.LocalName.Equals(localName))
                 {
-                    writer.Write(xmlContent);
+                    await Assert.That(reader.LocalName).IsEqualTo("child");
                 }
-
-                var reader = OpenXmlReader.Create(extPart);
-
-                // Assert
-                while (reader.Read())
+                else
                 {
-                    await Assert.That(reader.Prefix).IsEqualTo(prefix);
-                    await Assert.That(reader.NamespaceUri).IsEqualTo(nsUri);
-
-                    if (!reader.LocalName.Equals(localName))
-                    {
-                        await Assert.That(reader.LocalName).IsEqualTo("child");
-                    }
-                    else
-                    {
-                        await Assert.That(reader.LocalName).IsEqualTo(localName);
-                    }
+                    await Assert.That(reader.LocalName).IsEqualTo(localName);
                 }
             }
         }

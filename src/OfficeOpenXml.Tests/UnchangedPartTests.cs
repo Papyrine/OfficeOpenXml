@@ -3,7 +3,6 @@ using System.Reflection;
 using OfficeOpenXml.Features;
 using OfficeOpenXml.Packaging;
 using OfficeOpenXml.Spreadsheet;
-using OfficeOpenXml.Validation;
 using OfficeOpenXml.Wordprocessing;
 using static OfficeOpenXml.Tests.TestAssets;
 using Bold = OfficeOpenXml.Wordprocessing.Bold;

@@ -1,7 +1,6 @@
 #nullable enable
 
 using System.Text.RegularExpressions;
-using OfficeOpenXml;
 using OfficeOpenXml.Packaging;
 using OfficeOpenXml.Word;
 using W = OfficeOpenXml.Wordprocessing;

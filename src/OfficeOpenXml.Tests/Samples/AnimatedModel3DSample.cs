@@ -1,8 +1,6 @@
 // Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using OfficeOpenXml;
-using OfficeOpenXml.Packaging;
 using OfficeOpenXml.Presentation;
 using Timing = OfficeOpenXml.Presentation.Timing;
 
@@ -18,17 +16,17 @@ public static class AnimatedModel3DSample
     {
         if (pptxPath == null)
         {
-            throw new ArgumentNullException("pptxPath");
+            throw new ArgumentNullException(nameof(pptxPath));
         }
 
         if (pngPath == null)
         {
-            throw new ArgumentNullException("pngPath");
+            throw new ArgumentNullException(nameof(pngPath));
         }
 
         if (glbPath == null)
         {
-            throw new ArgumentNullException("glbPath");
+            throw new ArgumentNullException(nameof(glbPath));
         }
 
         // mc:AternateContent & p:timing
@@ -39,13 +37,16 @@ public static class AnimatedModel3DSample
         var presentationPart = presentationDocument.PresentationPart;
 
         // Verify that the presentation part and presentation exist.
-        if (presentationPart != null && presentationPart.Presentation != null)
+        if (presentationPart is
+            {
+                Presentation: not null
+            })
         {
-            var slideIds = presentationPart.Presentation.SlideIdList.ChildElements;
+            var slideIds = presentationPart.Presentation.SlideIdList!.ChildElements;
 
             if (slideIds.Count > 0)
             {
-                string relId = (slideIds[0] as SlideId).RelationshipId;
+                string relId = ((SlideId)slideIds[0]).RelationshipId;
                 var slidePart = (SlidePart)presentationPart.GetPartById(relId);
                 var partsCount = slidePart.Parts.Count();
 
@@ -62,10 +63,10 @@ public static class AnimatedModel3DSample
                 var pngImagePart = slidePart.AddImagePart(ImagePartType.Png, pngId);
                 pngImagePart.FeedData(pngFileStream);
 
-                var commonSlideDataPart = slidePart.RootElement.Descendants<CommonSlideData>().FirstOrDefault();
+                var commonSlideDataPart = slidePart.RootElement!.Descendants<CommonSlideData>().Single();
 
                 // Add an AlternateContent element to the shape tree
-                var alternateContent = commonSlideDataPart.ShapeTree.AppendChild(new AlternateContent());
+                var alternateContent = commonSlideDataPart.ShapeTree!.AppendChild(new AlternateContent());
 
                 // Add mc:Choice element to AlternateContent
                 var alternateContentChoice = alternateContent.AppendChild(new AlternateContentChoice());
@@ -83,7 +84,6 @@ public static class AnimatedModel3DSample
 
                 // Clone the creationId
                 var creationId2 = (OfficeOpenXml.Office2016.Drawing.CreationId)creationId.Clone();
-                var creationIdPartenId = guidId;
                 var threeDModelId = new UInt32Value(2U);
 
                 // Create modId in with the correct namespace xmlns:p14="http://schemas.microsoft.com/office/powerpoint/2010/main" val="3636546711"

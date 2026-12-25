@@ -1,6 +1,5 @@
 using System.IO.Packaging;
 using OfficeOpenXml.Packaging;
-using OfficeOpenXml.Validation;
 using OfficeOpenXml.Wordprocessing;
 
 namespace OfficeOpenXml.Tests.Validation;

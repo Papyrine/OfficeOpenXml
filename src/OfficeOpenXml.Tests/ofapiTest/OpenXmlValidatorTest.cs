@@ -4,7 +4,6 @@
 using System.Xml;
 using OfficeOpenXml.Drawing;
 using OfficeOpenXml.Packaging;
-using OfficeOpenXml.Validation;
 using OfficeOpenXml.Wordprocessing;
 using static OfficeOpenXml.Tests.TestAssets;
 using Sources = OfficeOpenXml.Bibliography.Sources;

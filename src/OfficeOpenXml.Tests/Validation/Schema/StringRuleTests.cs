@@ -1,5 +1,3 @@
-using OfficeOpenXml.Validation;
-
 namespace OfficeOpenXml.Tests.Validation.Schema;
 
 /// <summary>

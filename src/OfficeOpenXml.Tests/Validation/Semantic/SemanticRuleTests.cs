@@ -1,5 +1,4 @@
 using OfficeOpenXml.Packaging;
-using OfficeOpenXml.Validation;
 using C = OfficeOpenXml.Drawing.Charts;
 using D = OfficeOpenXml.Drawing;
 using P = OfficeOpenXml.Presentation;
