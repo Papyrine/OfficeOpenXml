@@ -16,8 +16,9 @@
   </ItemGroup>
 
   <ItemGroup Condition=" '$(Upstream)' != 'true' ">
-    <!-- The generator needs a later one than BenchmarkDotNet -->
+    <!-- The generator needs later ones than BenchmarkDotNet -->
     <PackageReference Include="Microsoft.Bcl.AsyncInterfaces" />
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp" />
     <ProjectReference Include="..\OfficeOpenXml\OfficeOpenXml.csproj" />
     <ProjectReference Include="..\OfficeOpenXml.Generator\OfficeOpenXml.Generator.csproj" />
     <ProjectReference Include="..\OfficeOpenXml.Generator.Models\OfficeOpenXml.Generator.Models.csproj" />

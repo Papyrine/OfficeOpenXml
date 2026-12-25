@@ -169,12 +169,18 @@ Do these in order.
 
 Dependabot is paused here, so these don't arrive on their own.
 
-- [ ] Roslyn packages ([#2162]) and the 11.0.0 versions of the .NET libraries ([#2158]). Check that the generator still loads in the compilers it has to support.
-- [ ] BenchmarkDotNet 0.16.0, once it is released. The benchmarks use preview 2, which they need for .NET 11. Then check whether `OfficeOpenXml.Benchmarks.csproj` still needs its reference to `Microsoft.Bcl.AsyncInterfaces`.
+- [ ] The 11.0 versions of `Microsoft.Bcl.Memory`, `System.Collections.Immutable` and `System.Text.Json` ([#2158]). Not yet. The generator is built with the last two, so it then asks for version 11.0.0.0 of them, and a compiler only has that when it runs on .NET 11. Tried with 11.0.1 on 2026-12-25:
+  - The library still built, because the SDK in `global.json` runs its compiler on .NET 11.
+  - The generator tests failed on both frameworks, on net10.0 with `FileNotFoundException: System.Text.Json, Version=11.0.0.0`. They would have to run on net11.0, or reference the packages themselves.
+  - The compiler of Visual Studio 18.13 has `System.Collections.Immutable` 10.0.10, so it couldn't load the generator. That wasn't run: the Build Tools on this computer can't build .NET projects.
+  - Rider 2026.3.2 comes with .NET 10.0.15. Not checked which runtime it runs generators on.
+- [ ] `Microsoft.CodeAnalysis.CSharp` 5.13.0 and later, once `global.json` asks for an SDK that has that compiler. With SDK 11.0.101, which has 5.12.0, the build fails with `CS9057`.
+- [ ] BenchmarkDotNet 0.16.0, once it is released. The benchmarks use preview 2, which they need for .NET 11. Then check whether `OfficeOpenXml.Benchmarks.csproj` still needs its references to `Microsoft.Bcl.AsyncInterfaces` and `Microsoft.CodeAnalysis.CSharp`.
 - [ ] Turn Dependabot back on. It was only paused until the fork had settled.
   - Remove the two `open-pull-requests-limit: 0` lines from `.github/dependabot.yml`, and the parts for things that are no longer here: `github/gh-aw-actions`, `coverlet.*`, `Microsoft.NET.Test.Sdk` and `Microsoft.Testing.Extensions.*`.
   - Turn on Dependabot security updates in the settings of the repository.
   - It may skip the versions in the five pull requests that were closed on 2026-12-24, until there are newer ones.
+  - It will propose the versions in the first two items of this section, which break the build or the generator tests. Add `ignore` rules for them, or expect those pull requests to fail.
 
 ## 7. Release and other packages
 
@@ -450,7 +456,6 @@ The last commit of each pull request with something left to do. If one has newer
 | [#2150] | `f5c01f40` |
 | [#2151] | `0d74d1bc` |
 | [#2158] | `84974905` |
-| [#2162] | `36c6772f` |
 | [#2167] | `753379ee` |
 | [#2169] | `62058e0e` |
 | [#2173] | `056d309f` |
@@ -485,7 +490,6 @@ The last commit of each pull request with something left to do. If one has newer
 [#2151]: https://github.com/dotnet/Open-XML-SDK/pull/2151
 [#2158]: https://github.com/dotnet/Open-XML-SDK/pull/2158
 [#2161]: https://github.com/dotnet/Open-XML-SDK/pull/2161
-[#2162]: https://github.com/dotnet/Open-XML-SDK/pull/2162
 [#2164]: https://github.com/dotnet/Open-XML-SDK/pull/2164
 [#2167]: https://github.com/dotnet/Open-XML-SDK/pull/2167
 [#2168]: https://github.com/dotnet/Open-XML-SDK/pull/2168
