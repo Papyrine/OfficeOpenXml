@@ -91,10 +91,10 @@ jobs:
 
       - name: Install fonts (Ubuntu)
         if: runner.os == 'Linux'
+        # Morph, which draws the png snapshots, doesn't look in ~/.local/share/fonts
         run: |
-          mkdir -p ~/.local/share/fonts
-          cp src/Fonts/* ~/.local/share/fonts
-          fc-cache -f
+          sudo mkdir -p /usr/local/share/fonts
+          sudo cp src/Fonts/* /usr/local/share/fonts
 
       - name: Set up .NET
         uses: actions/setup-dotnet@v6

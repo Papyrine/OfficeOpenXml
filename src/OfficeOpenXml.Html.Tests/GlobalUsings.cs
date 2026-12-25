@@ -28,3 +28,4 @@ global using WRunProperties = OfficeOpenXml.Wordprocessing.RunProperties;
 global using WRun = OfficeOpenXml.Wordprocessing.Run;
 global using WText = OfficeOpenXml.Wordprocessing.Text;
 global using TUnit.Assertions.Enums;
+global using TUnit.Core.Enums;

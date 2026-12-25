@@ -11,6 +11,7 @@
     <PackageReference Include="Morph.Skia" />
     <PackageReference Include="ProjectDefaults" PrivateAssets="all" />
     <PackageReference Include="ProjectFiles" PrivateAssets="all" />
+    <PackageReference Include="SkiaSharp.NativeAssets.Linux.NoDependencies" />
     <PackageReference Include="TUnit" />
     <PackageReference Include="Verify.OpenXML" />
     <PackageReference Include="Verify.TUnit" />

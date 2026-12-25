@@ -53,6 +53,7 @@ public class SpreadsheetIntegrationTests
     }
 
     [Test]
+    [RunOn(OS.Windows)]
     public Task NestedListXlsx()
     {
         using var stream = new MemoryStream();
@@ -225,6 +226,7 @@ public class SpreadsheetIntegrationTests
     }
 
     [Test]
+    [RunOn(OS.Windows)]
     public Task MultipleLinkNoHyperlink()
     {
         using var stream = new MemoryStream();

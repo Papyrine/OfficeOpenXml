@@ -107,6 +107,7 @@ public class SpreadsheetSamples
     }
 
     [Test]
+    [RunOn(OS.Windows)]
     public Task BugReportSpreadsheet()
     {
         using var stream = new MemoryStream();

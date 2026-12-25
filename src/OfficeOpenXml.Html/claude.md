@@ -31,6 +31,7 @@ Tests use [Verify](https://github.com/VerifyTests/Verify) with TUnit.
 
 - **PNG moved, docx identical**: the rasteriser changed. Every `Morph.Skia` bump has done this to the text-heavy full-page tests. Re-accept the pngs.
 - **PNG moved and docx moved**: read the docx diff before judging the render. Morph is not Word: it renders a `w:tblHeader` row slightly taller, though Word lays the page out identically.
+- **Only fails on Linux**: tests whose snapshots can't match there have `[RunOn(OS.Windows)]`. Either Linux lacks a font they use (Courier New, Verdana), the text is drawn slightly differently, or a cell holds a newline, which saving writes as `\r\n` on Windows and `\n` on Linux. Linux gets SkiaSharp's library from `SkiaSharp.NativeAssets.Linux.NoDependencies`, whose version has to follow `Morph.Skia`.
 
 ## Architecture
 

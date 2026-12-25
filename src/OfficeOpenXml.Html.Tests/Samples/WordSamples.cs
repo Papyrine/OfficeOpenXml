@@ -103,6 +103,7 @@ public class WordSamples
     }
 
     [Test]
+    [RunOn(OS.Windows)]
     public Task EmployeeOnboardingGuide()
     {
         var logo = "iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAIAAAD91JpzAAAAEElEQVR4nGP4z8AARAwQCgAf7gP9i18U1AAAAABJRU5ErkJggg==";

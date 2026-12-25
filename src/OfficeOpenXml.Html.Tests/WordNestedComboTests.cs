@@ -1,6 +1,7 @@
 public class WordNestedComboTests
 {
     [Test]
+    [RunOn(OS.Windows)]
     public Task NestedCombinations()
     {
         using var stream = new MemoryStream();

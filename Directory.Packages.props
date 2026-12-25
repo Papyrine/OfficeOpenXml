@@ -23,6 +23,8 @@
     <PackageVersion Include="Polyfill" Version="12.1.0" />
     <PackageVersion Include="ProjectDefaults" Version="1.0.195" />
     <PackageVersion Include="ProjectFiles" Version="1.8.2" />
+    <!-- Has to be the version of SkiaSharp that Morph.Skia uses, which only comes with the Windows and macOS libraries -->
+    <PackageVersion Include="SkiaSharp.NativeAssets.Linux.NoDependencies" Version="4.159.0" />
     <PackageVersion Include="Squash" Version="2.2.0" />
     <PackageVersion Include="Svg" Version="3.4.8" />
     <PackageVersion Include="System.Collections.Immutable" Version="10.0.10" />

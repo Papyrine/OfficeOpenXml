@@ -1,6 +1,7 @@
 public class WordStyleComboTests
 {
     [Test]
+    [RunOn(OS.Windows)]
     public Task FullFeatureDocx()
     {
         using var stream = new MemoryStream();

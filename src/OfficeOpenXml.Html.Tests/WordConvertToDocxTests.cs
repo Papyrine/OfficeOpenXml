@@ -32,6 +32,7 @@ public class WordConvertToDocxTests
     }
 
     [Test]
+    [RunOn(OS.Windows)]
     public Task FormattedContent()
     {
         using var stream = new MemoryStream();
@@ -136,6 +137,7 @@ public class WordConvertToDocxTests
     }
 
     [Test]
+    [RunOn(OS.Windows)]
     public Task CssStyles()
     {
         using var stream = new MemoryStream();
