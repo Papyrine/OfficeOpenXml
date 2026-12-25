@@ -10,9 +10,17 @@ static class WriteableStreamExtensions
     /// <summary>
     /// Attempts to replace the underlying stream so that we can modify it even in readonly situations via a copy
     /// </summary>
-    public static bool EnableWriteableStream(this IFeatureCollection features)
+    public static bool EnableWriteableStream(this IFeatureCollection features) =>
+        features.Get<IPackageStreamFeature>() is {Stream.CanWrite: false} &&
+        features.UseCopyOfStream();
+
+    /// <summary>
+    /// Attempts to replace the underlying stream with a copy of it, whether it can be written to or not.
+    /// What is written from then on doesn't reach the stream that the package was opened on.
+    /// </summary>
+    public static bool UseCopyOfStream(this IFeatureCollection features)
     {
-        if (features.Get<IPackageStreamFeature>() is { Stream: { CanWrite: false, CanSeek: true } } feature &&
+        if (features.Get<IPackageStreamFeature>() is {Stream.CanSeek: true} feature &&
             features.Get<IPackageFeature>() is { } packageFeature &&
             packageFeature.Capabilities.HasFlag(PackageCapabilities.Reload))
         {

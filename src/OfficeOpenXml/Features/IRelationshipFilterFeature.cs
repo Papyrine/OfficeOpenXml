@@ -4,4 +4,21 @@
 interface IRelationshipFilterFeature
 {
     void AddFilter(Action<PackageRelationshipBuilder> action);
+
+    /// <summary>
+    /// Adds an action that is called for each relationship that is created, after it has been added.
+    /// </summary>
+    void AddCreated(Action<PackageRelationshipBuilder> action);
+
+    /// <summary>
+    /// Adds an action that is called with the URI of a part, or of the package, before its relationships are
+    /// read, added to or removed from. That is when the package may read the part that holds them.
+    /// </summary>
+    void AddReading(Action<Uri> action);
+
+    /// <summary>
+    /// Writes the relationships that were added or removed since they were read to their parts. Until then,
+    /// the package replaces what is written to such a part when it is saved or closed.
+    /// </summary>
+    void WriteChangedRelationships();
 }

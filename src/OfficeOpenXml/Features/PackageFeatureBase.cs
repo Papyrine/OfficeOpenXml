@@ -7,10 +7,16 @@ using OfficeOpenXml;
 using OfficeOpenXml.Features;
 using OfficeOpenXml.Packaging;
 
-abstract class PackageFeatureBase : IPackage, IPackageFeature, IRelationshipFilterFeature, IPackageProperties, IPackageInitializer
+abstract class PackageFeatureBase : IPackage,
+    IPackageFeature,
+    IRelationshipFilterFeature,
+    IPackageProperties,
+    IPackageInitializer
 {
     RelationshipCollection? relationships;
     Action<PackageRelationshipBuilder>? relationshipFilter;
+    Action<PackageRelationshipBuilder>? relationshipCreated;
+    Action<Uri>? relationshipsReading;
     Dictionary<Uri, PackagePart>? parts;
 
     protected PackageFeatureBase()
@@ -114,6 +120,19 @@ abstract class PackageFeatureBase : IPackage, IPackageFeature, IRelationshipFilt
     void IRelationshipFilterFeature.AddFilter(Action<PackageRelationshipBuilder> action)
         => relationshipFilter += action;
 
+    internal void RunCreated(PackageRelationshipBuilder relationship) => relationshipCreated?.Invoke(relationship);
+
+    void IRelationshipFilterFeature.AddCreated(Action<PackageRelationshipBuilder> action)
+        => relationshipCreated += action;
+
+    internal void RunReading(Uri partUri) => relationshipsReading?.Invoke(partUri);
+
+    void IRelationshipFilterFeature.AddReading(Action<Uri> action)
+        => relationshipsReading += action;
+
+    // On .NET this doesn't write to the file or stream, because the archive is only written when it is closed
+    void IRelationshipFilterFeature.WriteChangedRelationships() => Package.Flush();
+
     protected virtual void Register(IFeatureCollection features)
     {
         features.Set<IPackageFeature>(this);
@@ -124,37 +143,101 @@ abstract class PackageFeatureBase : IPackage, IPackageFeature, IRelationshipFilt
 
     IPackageProperties IPackage.PackageProperties => this;
 
-    string? IPackageProperties.Title { get => Package.PackageProperties.Title; set => Package.PackageProperties.Title = value; }
+    string? IPackageProperties.Title
+    {
+        get => Package.PackageProperties.Title;
+        set => Package.PackageProperties.Title = value;
+    }
 
-    string? IPackageProperties.Subject { get => Package.PackageProperties.Subject; set => Package.PackageProperties.Subject = value; }
+    string? IPackageProperties.Subject
+    {
+        get => Package.PackageProperties.Subject;
+        set => Package.PackageProperties.Subject = value;
+    }
 
-    string? IPackageProperties.Creator { get => Package.PackageProperties.Creator; set => Package.PackageProperties.Creator = value; }
+    string? IPackageProperties.Creator
+    {
+        get => Package.PackageProperties.Creator;
+        set => Package.PackageProperties.Creator = value;
+    }
 
-    string? IPackageProperties.Keywords { get => Package.PackageProperties.Keywords; set => Package.PackageProperties.Keywords = value; }
+    string? IPackageProperties.Keywords
+    {
+        get => Package.PackageProperties.Keywords;
+        set => Package.PackageProperties.Keywords = value;
+    }
 
-    string? IPackageProperties.Description { get => Package.PackageProperties.Description; set => Package.PackageProperties.Description = value; }
+    string? IPackageProperties.Description
+    {
+        get => Package.PackageProperties.Description;
+        set => Package.PackageProperties.Description = value;
+    }
 
-    string? IPackageProperties.LastModifiedBy { get => Package.PackageProperties.LastModifiedBy; set => Package.PackageProperties.LastModifiedBy = value; }
+    string? IPackageProperties.LastModifiedBy
+    {
+        get => Package.PackageProperties.LastModifiedBy;
+        set => Package.PackageProperties.LastModifiedBy = value;
+    }
 
-    string? IPackageProperties.Revision { get => Package.PackageProperties.Revision; set => Package.PackageProperties.Revision = value; }
+    string? IPackageProperties.Revision
+    {
+        get => Package.PackageProperties.Revision;
+        set => Package.PackageProperties.Revision = value;
+    }
 
-    DateTime? IPackageProperties.LastPrinted { get => Package.PackageProperties.LastPrinted; set => Package.PackageProperties.LastPrinted = value; }
+    DateTime? IPackageProperties.LastPrinted
+    {
+        get => Package.PackageProperties.LastPrinted;
+        set => Package.PackageProperties.LastPrinted = value;
+    }
 
-    DateTime? IPackageProperties.Created { get => Package.PackageProperties.Created; set => Package.PackageProperties.Created = value; }
+    DateTime? IPackageProperties.Created
+    {
+        get => Package.PackageProperties.Created;
+        set => Package.PackageProperties.Created = value;
+    }
 
-    DateTime? IPackageProperties.Modified { get => Package.PackageProperties.Modified; set => Package.PackageProperties.Modified = value; }
+    DateTime? IPackageProperties.Modified
+    {
+        get => Package.PackageProperties.Modified;
+        set => Package.PackageProperties.Modified = value;
+    }
 
-    string? IPackageProperties.Category { get => Package.PackageProperties.Category; set => Package.PackageProperties.Category = value; }
+    string? IPackageProperties.Category
+    {
+        get => Package.PackageProperties.Category;
+        set => Package.PackageProperties.Category = value;
+    }
 
-    string? IPackageProperties.Identifier { get => Package.PackageProperties.Identifier; set => Package.PackageProperties.Identifier = value; }
+    string? IPackageProperties.Identifier
+    {
+        get => Package.PackageProperties.Identifier;
+        set => Package.PackageProperties.Identifier = value;
+    }
 
-    string? IPackageProperties.ContentType { get => Package.PackageProperties.ContentType; set => Package.PackageProperties.ContentType = value; }
+    string? IPackageProperties.ContentType
+    {
+        get => Package.PackageProperties.ContentType;
+        set => Package.PackageProperties.ContentType = value;
+    }
 
-    string? IPackageProperties.Language { get => Package.PackageProperties.Language; set => Package.PackageProperties.Language = value; }
+    string? IPackageProperties.Language
+    {
+        get => Package.PackageProperties.Language;
+        set => Package.PackageProperties.Language = value;
+    }
 
-    string? IPackageProperties.Version { get => Package.PackageProperties.Version; set => Package.PackageProperties.Version = value; }
+    string? IPackageProperties.Version
+    {
+        get => Package.PackageProperties.Version;
+        set => Package.PackageProperties.Version = value;
+    }
 
-    string? IPackageProperties.ContentStatus { get => Package.PackageProperties.ContentStatus; set => Package.PackageProperties.ContentStatus = value; }
+    string? IPackageProperties.ContentStatus
+    {
+        get => Package.PackageProperties.ContentStatus;
+        set => Package.PackageProperties.ContentStatus = value;
+    }
 
     sealed class PackagePart : IPackagePart
     {
@@ -248,6 +331,7 @@ abstract class PackageFeatureBase : IPackage, IPackageFeature, IRelationshipFilt
             if (relationships is null)
             {
                 relationships = [];
+                Feature.RunReading(Uri);
 
                 foreach (var relationship in GetRelationships())
                 {
@@ -274,14 +358,19 @@ abstract class PackageFeatureBase : IPackage, IPackageFeature, IRelationshipFilt
         {
             Load();
 
+            // After the package was opened again, it reads the relationships again before it changes them
+            Feature.RunReading(Uri);
+
             var relationship = new PackageRelationshipBuilder(Uri, CreateRelationshipInternal(targetUri, targetMode, relationshipType, id));
             Relationships.Add(relationship.Id, relationship);
+            Feature.RunCreated(relationship);
             return relationship;
         }
 
         public void Remove(string id)
         {
             Relationships.Remove(id);
+            Feature.RunReading(Uri);
             Delete(id);
         }
 

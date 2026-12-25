@@ -43,6 +43,12 @@ sealed class FilePackageFeature : StreamPackageFeature,
             return Stream;
         }
 
+        // Once the package uses a copy of the file, it doesn't go back to the file
+        if (IsReplaced)
+        {
+            return Stream;
+        }
+
         DisposeStreamIfOwned();
 
         var share = access == FileAccess.ReadWrite ? FileShare.None : FileShare.Read;

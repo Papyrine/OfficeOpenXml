@@ -69,6 +69,9 @@ class StreamPackageFeature : PackageFeatureBase,
 
     protected FileMode Mode { get; }
 
+    // Whether the package now uses another stream than the one it was opened on
+    protected bool IsReplaced { get; private set; }
+
     public Stream Stream
     {
         get => stream;
@@ -78,6 +81,7 @@ class StreamPackageFeature : PackageFeatureBase,
             {
                 // Once we set a new stream, it will be owned by the package
                 isOwned = true;
+                IsReplaced = true;
 
                 Reload();
             }

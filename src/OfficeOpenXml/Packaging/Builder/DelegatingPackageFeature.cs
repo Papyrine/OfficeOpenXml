@@ -4,7 +4,8 @@
 using System.IO.Packaging;
 using OfficeOpenXml.Packaging;
 
-abstract class DelegatingPackageFeature : IPackage, IPackageFeature
+abstract class DelegatingPackageFeature : IPackage,
+    IPackageFeature
 {
     protected DelegatingPackageFeature(IPackageFeature package) => Feature = package;
 
@@ -35,6 +36,6 @@ abstract class DelegatingPackageFeature : IPackage, IPackageFeature
 
     public virtual IRelationshipCollection Relationships => Package.Relationships;
 
-    public void Reload(FileMode? mode = null, FileAccess? access = null)
+    public virtual void Reload(FileMode? mode = null, FileAccess? access = null)
         => Feature.Reload(mode, access);
 }
