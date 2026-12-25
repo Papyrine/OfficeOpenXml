@@ -31,7 +31,6 @@ Paths to code are relative to `src/OfficeOpenXml`, unless they start with `src/`
 
 ## 2. Bug fixes
 
-- [ ] **Event tests that can't fail ([#2160]).** The insert and remove tests in `src/OfficeOpenXml.Tests/OpenXmlElementContextTests.cs` pass `(element, element)`, so they wouldn't notice if the element and its parent were swapped. Pass `(element, parent)` and assert on both.
 - [ ] **Edits to list values are lost.** Changing an item of a list value such as `sqref` can do nothing, and saving then keeps the old text. Upstream 3.5.1 does the same (only checked on net10.0). In `SimpleTypes/ListValue.cs`.
   - It happens after reading `HasValue` or validating the element. It also happens when `InnerText` is read, or the element is written, after the items were read.
   - The cause is that `InnerText` returns the text it has cached, and only adding or removing items clears that.
@@ -492,7 +491,6 @@ The last commit of each pull request with something left to do. If one has newer
 | [#2150] | `f5c01f40` |
 | [#2151] | `0d74d1bc` |
 | [#2158] | `84974905` |
-| [#2160] | `5b96d48e` |
 | [#2162] | `36c6772f` |
 | [#2167] | `753379ee` |
 | [#2169] | `62058e0e` |
@@ -530,7 +528,6 @@ The last commit of each pull request with something left to do. If one has newer
 [#2150]: https://github.com/dotnet/Open-XML-SDK/pull/2150
 [#2151]: https://github.com/dotnet/Open-XML-SDK/pull/2151
 [#2158]: https://github.com/dotnet/Open-XML-SDK/pull/2158
-[#2160]: https://github.com/dotnet/Open-XML-SDK/pull/2160
 [#2161]: https://github.com/dotnet/Open-XML-SDK/pull/2161
 [#2162]: https://github.com/dotnet/Open-XML-SDK/pull/2162
 [#2164]: https://github.com/dotnet/Open-XML-SDK/pull/2164

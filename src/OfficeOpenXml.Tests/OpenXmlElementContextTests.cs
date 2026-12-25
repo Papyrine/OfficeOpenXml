@@ -54,7 +54,7 @@ public class OpenXmlElementContextTests
         var element = Substitute.For<OpenXmlElement>();
         var parent = Substitute.For<OpenXmlElement>();
 
-        context.ElementInsertingEvent(element, element);
+        context.ElementInsertingEvent(element, parent);
 
         object sender = null;
         ElementEventArgs args = null;
@@ -65,12 +65,12 @@ public class OpenXmlElementContextTests
             args = e;
         };
 
-        context.ElementInsertingEvent(element, element);
+        context.ElementInsertingEvent(element, parent);
 
         await Assert.That(args).IsNotNull();
         await Assert.That(sender).IsSameReferenceAs(context);
         await Assert.That(args.Element).IsSameReferenceAs(element);
-        await Assert.That(args.ParentElement).IsSameReferenceAs(element);
+        await Assert.That(args.ParentElement).IsSameReferenceAs(parent);
     }
 
     [Test]
@@ -80,7 +80,7 @@ public class OpenXmlElementContextTests
         var element = Substitute.For<OpenXmlElement>();
         var parent = Substitute.For<OpenXmlElement>();
 
-        context.ElementInsertedEvent(element, element);
+        context.ElementInsertedEvent(element, parent);
 
         object sender = null;
         ElementEventArgs args = null;
@@ -91,12 +91,12 @@ public class OpenXmlElementContextTests
             args = e;
         };
 
-        context.ElementInsertedEvent(element, element);
+        context.ElementInsertedEvent(element, parent);
 
         await Assert.That(args).IsNotNull();
         await Assert.That(sender).IsSameReferenceAs(context);
         await Assert.That(args.Element).IsSameReferenceAs(element);
-        await Assert.That(args.ParentElement).IsSameReferenceAs(element);
+        await Assert.That(args.ParentElement).IsSameReferenceAs(parent);
     }
 
     [Test]
@@ -106,7 +106,7 @@ public class OpenXmlElementContextTests
         var element = Substitute.For<OpenXmlElement>();
         var parent = Substitute.For<OpenXmlElement>();
 
-        context.ElementRemovingEvent(element, element);
+        context.ElementRemovingEvent(element, parent);
 
         object sender = null;
         ElementEventArgs args = null;
@@ -117,12 +117,12 @@ public class OpenXmlElementContextTests
             args = e;
         };
 
-        context.ElementRemovingEvent(element, element);
+        context.ElementRemovingEvent(element, parent);
 
         await Assert.That(args).IsNotNull();
         await Assert.That(sender).IsSameReferenceAs(context);
         await Assert.That(args.Element).IsSameReferenceAs(element);
-        await Assert.That(args.ParentElement).IsSameReferenceAs(element);
+        await Assert.That(args.ParentElement).IsSameReferenceAs(parent);
     }
 
     [Test]
@@ -132,7 +132,7 @@ public class OpenXmlElementContextTests
         var element = Substitute.For<OpenXmlElement>();
         var parent = Substitute.For<OpenXmlElement>();
 
-        context.ElementRemovedEvent(element, element);
+        context.ElementRemovedEvent(element, parent);
 
         object sender = null;
         ElementEventArgs args = null;
@@ -143,12 +143,12 @@ public class OpenXmlElementContextTests
             args = e;
         };
 
-        context.ElementRemovedEvent(element, element);
+        context.ElementRemovedEvent(element, parent);
 
         await Assert.That(args).IsNotNull();
         await Assert.That(sender).IsSameReferenceAs(context);
         await Assert.That(args.Element).IsSameReferenceAs(element);
-        await Assert.That(args.ParentElement).IsSameReferenceAs(element);
+        await Assert.That(args.ParentElement).IsSameReferenceAs(parent);
     }
 
     public static IEnumerable<Func<XmlReaderSettings>> GetXmlReaders()
