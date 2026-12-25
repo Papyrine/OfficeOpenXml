@@ -128,8 +128,8 @@ public class CompiledParticleTests
         var t1 = new T1();
         var t2 = new T2();
 
-        await Assert.That(particle.Set(data, t2)).IsTrue();
         await Assert.That(particle.Set(data, t1)).IsTrue();
+        await Assert.That(particle.Set(data, t2)).IsTrue();
 
         var items = data.ToList();
         await Assert.That(items).Count().IsEqualTo(2);

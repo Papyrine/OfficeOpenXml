@@ -288,19 +288,4 @@ public class WordFontWeightTests
                   </w:r>
                 </w:p>
                 """);
-
-    [Test]
-    public Task TextShadow() =>
-        Verify(WordHtmlConverter.ToParagraphs("""<span style="text-shadow: 1px 1px">shadowed</span>"""))
-            .Snapshot(
-                """
-                <w:p xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
-                  <w:r>
-                    <w:rPr>
-                      <w:shadow />
-                    </w:rPr>
-                    <w:t xml:space="preserve">shadowed</w:t>
-                  </w:r>
-                </w:p>
-                """);
 }

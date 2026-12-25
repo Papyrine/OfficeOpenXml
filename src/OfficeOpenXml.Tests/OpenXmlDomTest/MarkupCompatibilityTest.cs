@@ -461,7 +461,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
                 MarkupCompatibilityProcessSettings = new(MarkupCompatibilityProcessMode.ProcessAllParts, FileFormatVersions.Office2007),
             };
 
-            using (var package = WordprocessingDocument.Open(stream, false))
+            using (var package = WordprocessingDocument.Open(stream, false, settings))
             {
                 var host = await LocateElements(package, partUri, hostPath);
 
@@ -528,7 +528,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
                 MarkupCompatibilityProcessSettings = new(MarkupCompatibilityProcessMode.NoProcess, FileFormatVersions.Office2007),
             };
 
-            using (var package = WordprocessingDocument.Open(stream, false))
+            using (var package = WordprocessingDocument.Open(stream, false, settings))
             {
                 var (host, target) = await LocateElements(package, partUri, hostPath, targetPath);
 
@@ -577,11 +577,11 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
                 MarkupCompatibilityProcessSettings = new(MarkupCompatibilityProcessMode.ProcessAllParts, FileFormatVersions.Office2007),
             };
 
-            using (var package = WordprocessingDocument.Open(stream, false))
+            using (var package = WordprocessingDocument.Open(stream, false, settings))
             {
                 var (_, target) = await LocateElements(package, partUri, hostPath, targetPath);
 
-                await VerifyUnknownElement(target.LastChild, unknownElement11);
+                VerifyNoUnkownChild(target, unknownElement11.GetFullName());
             }
         }
     }
@@ -643,7 +643,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
                 MarkupCompatibilityProcessSettings = new(MarkupCompatibilityProcessMode.NoProcess, FileFormatVersions.Office2007),
             };
 
-            using (var package = WordprocessingDocument.Open(stream, false))
+            using (var package = WordprocessingDocument.Open(stream, false, settings))
             {
                 var (host, target) = await LocateElements(package, partUri, hostPath, targetPath);
 
@@ -685,7 +685,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
                 MarkupCompatibilityProcessSettings = new(MarkupCompatibilityProcessMode.ProcessAllParts, FileFormatVersions.Office2007),
             };
 
-            using (var package = WordprocessingDocument.Open(stream, false))
+            using (var package = WordprocessingDocument.Open(stream, false, settings))
             {
                 var (_, target) = await LocateElements(package, partUri, hostPath, targetPath);
 
@@ -1151,7 +1151,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
         {
             (Uri, string, string, OpenXmlElement) Setup()
             {
-                using (var package = WordprocessingDocument.Open(stream, false))
+                using (var package = WordprocessingDocument.Open(stream, true))
                 {
                     var part = package.MainPart();
                     var host = part
@@ -1172,7 +1172,12 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
 
             var (partUri, hostPath, targetPath, expected) = Setup();
 
-            using (var package = WordprocessingDocument.Open(stream, false))
+            var settings = new OpenSettings
+            {
+                MarkupCompatibilityProcessSettings = new(MarkupCompatibilityProcessMode.ProcessAllParts, FileFormatVersions.Office2007),
+            };
+
+            using (var package = WordprocessingDocument.Open(stream, false, settings))
             {
                 var (_, target) = await LocateElements(package, partUri, hostPath, targetPath);
 
@@ -2268,11 +2273,11 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
     [Test]
     public async Task Preserve_NoElement_UnknownAttribute_O12Mode()
     {
-        using (var stream = GetStream(TestDataStorage.V2FxTestFiles.Bvt.Complex2005_12rtm))
+        using (var stream = GetStream(TestDataStorage.V2FxTestFiles.Bvt.Complex2005_12rtm, true))
         {
-            (Uri Part, string Host, string Target) Setup()
+            (Uri, string, string, List<OpenXmlElement>) Setup()
             {
-                using (var package = WordprocessingDocument.Open(stream, false))
+                using (var package = WordprocessingDocument.Open(stream, true))
                 {
                     var part = package.MainPart();
                     var host = part
@@ -2288,22 +2293,21 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
                     var unknownAttribute2 = new OpenXmlAttribute(prefixUnknown1, a2Unknown1, nsUnknown1, "attribute2 from unknown namespace1.");
                     var unprefixedAttribute = new OpenXmlAttribute(string.Empty, "name", null, "unprefixed attributes");
 
+                    var children = target.ChildElements.Select(_ => _.CloneNode(true)).ToList();
                     target.AppendChild(unknownElement);
                     unknownElement.SetAttribute(unknownAttribute1);
                     unknownElement.SetAttribute(unknownAttribute2);
                     unknownElement.SetAttribute(unprefixedAttribute);
 
-                    var expectedElement = unknownElement.CloneNode(true);
-
                     host.SetIgnorable(unknownElement.Prefix);
                     host.AddNamespaceDeclaration(unknownAttribute1.Prefix, unknownAttribute1.NamespaceUri);
                     host.SetPreserveAttributes(unknownAttribute1.GetFullName());
 
-                    return (part.Uri, host.Path(), target.Path());
+                    return (part.Uri, host.Path(), target.Path(), children);
                 }
             }
 
-            var paths = Setup();
+            var (partUri, hostPath, targetPath, expected) = Setup();
 
             var settings = new OpenSettings
             {
@@ -2312,7 +2316,11 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
 
             using (var package = WordprocessingDocument.Open(stream, false, settings))
             {
-                await LocateElements(package, paths.Part, paths.Host, paths.Target);
+                var (_, target) = await LocateElements(package, partUri, hostPath, targetPath);
+
+                VerifyNoUnkownChild(target, unknownElement11.GetFullName());
+                VerifyKnownChildren(target, expected);
+                await Assert.That(target.ChildElements.Count).IsEqualTo(expected.Count);
             }
         }
     }

@@ -212,6 +212,9 @@ public class WordBlockTests
     public Task MixedNestedLists() =>
         Verify(WordHtmlConverter.ToParagraphs("<ul><li>bullet</li><li><ol><li>numbered</li></ol></li></ul>"));
 
+    // The break belongs on the paragraph it breaks before. Spending it on an empty paragraph of its
+    // own leaves a blank line at the top of the new page, and renderers collapse the empty paragraph
+    // and drop the break with it.
     [Test]
     public Task PageBreakBefore() =>
         Verify(WordHtmlConverter.ToElements(
@@ -233,6 +236,7 @@ public class WordBlockTests
                 </w:p>
                 """);
 
+    // Word has no "break after", so it has to become a break before whatever follows.
     [Test]
     public Task PageBreakAfter() =>
         Verify(WordHtmlConverter.ToElements(

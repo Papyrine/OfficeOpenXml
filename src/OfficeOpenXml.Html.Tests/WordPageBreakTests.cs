@@ -46,44 +46,6 @@ public class WordPageBreakTests
         return Verify(stream, "docx");
     }
 
-    // The break belongs on the paragraph it breaks before. Spending it on an empty paragraph of its
-    // own leaves a blank line at the top of the new page, and renderers collapse the empty paragraph
-    // and drop the break with it.
-    [Test]
-    public async Task BreakBeforeLandsOnTheBlocksOwnParagraph()
-    {
-        var paragraphs = WordHtmlConverter
-            .ToElements("""<p>Page one</p><p style="page-break-before: always">Page two</p>""")
-            .OfType<Paragraph>()
-            .ToList();
-
-        await Assert.That(paragraphs).Count().IsEqualTo(2);
-        using (Assert.Multiple())
-        {
-            await Assert.That(paragraphs[0].ParagraphProperties?.PageBreakBefore).IsNull();
-            await Assert.That(paragraphs[1].ParagraphProperties?.PageBreakBefore).IsNotNull();
-            await Assert.That(paragraphs[1].InnerText).IsEqualTo("Page two");
-        }
-    }
-
-    // Word has no "break after", so it has to become a break before whatever follows.
-    [Test]
-    public async Task BreakAfterLandsOnTheFollowingParagraph()
-    {
-        var paragraphs = WordHtmlConverter
-            .ToElements("""<p style="page-break-after: always">Page one</p><p>Page two</p>""")
-            .OfType<Paragraph>()
-            .ToList();
-
-        await Assert.That(paragraphs).Count().IsEqualTo(2);
-        using (Assert.Multiple())
-        {
-            await Assert.That(paragraphs[0].ParagraphProperties?.PageBreakBefore).IsNull();
-            await Assert.That(paragraphs[1].ParagraphProperties?.PageBreakBefore).IsNotNull();
-            await Assert.That(paragraphs[1].InnerText).IsEqualTo("Page two");
-        }
-    }
-
     // With no block of its own to break before, an empty one is the whole point: it is how a break
     // gets written between two things that are not otherwise separated.
     [Test]

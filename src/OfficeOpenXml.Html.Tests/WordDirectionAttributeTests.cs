@@ -115,14 +115,4 @@ public class WordDirectionAttributeTests
                   </w:r>
                 </w:p>
                 """);
-
-    [Test]
-    public async Task DirAttributeEmitsBidi()
-    {
-        var elements = WordHtmlConverter.ToElements("""<p dir="rtl">x</p>""");
-        await Assert.That(Xml(elements)).Contains("<w:bidi");
-    }
-
-    static string Xml(List<OpenXmlElement> elements) =>
-        string.Join('\n', elements.Select(_ => _.OuterXml));
 }

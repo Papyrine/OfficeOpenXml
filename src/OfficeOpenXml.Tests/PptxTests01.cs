@@ -47,35 +47,15 @@ public class PptxTests01
     }
 
     [Test]
-    public async Task P005_PptxCreation_Package_Settings()
-    {
-        using (var stream = GetStream(TestFiles.Presentation))
-        using (var package = Package.Open(stream))
-        {
-            var openSettings = new OpenSettings
-            {
-                MarkupCompatibilityProcessSettings = new(MarkupCompatibilityProcessMode.ProcessAllParts, FileFormatVersions.Office2013),
-            };
-
-            using (var doc = PresentationDocument.Open(package, openSettings))
-            {
-                var v = new OpenXmlValidator(FileFormatVersions.Office2013);
-
-                await Assert.That(v.Validate(doc)).IsEmpty();
-            }
-        }
-    }
-
-    [Test]
-    public async Task P004_SpreadsheetDocument_Open()
+    public async Task P004_PresentationDocument_Open_Editable()
     {
         var openSettings = new OpenSettings
         {
             MarkupCompatibilityProcessSettings = new(MarkupCompatibilityProcessMode.ProcessAllParts, FileFormatVersions.Office2013),
         };
 
-        using (var stream = GetStream(TestFiles.Presentation))
-        using (var doc = PresentationDocument.Open(stream, false))
+        using (var stream = GetStream(TestFiles.Presentation, true))
+        using (var doc = PresentationDocument.Open(stream, true, openSettings))
         {
             var v = new OpenXmlValidator(FileFormatVersions.Office2013);
 

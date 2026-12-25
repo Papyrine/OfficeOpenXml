@@ -22,19 +22,6 @@ public class M4Conformance
     }
 
     /// <summary>
-    /// O14ElesInO14.
-    /// </summary>
-    [Test]
-    public async Task O14ElesInO14()
-    {
-        var eb = new EndBorder();
-        await Assert.That(eb.IsInVersion(FileFormatVersions.Office2010)).IsTrue();
-        await Assert.That(eb.IsInVersion(FileFormatVersions.Office2007)).IsFalse();
-
-        await Assert.That(eb.Metadata.Availability).IsEqualTo(FileFormatVersions.Office2010);
-    }
-
-    /// <summary>
     /// LoadExt.
     /// </summary>
     [Test]

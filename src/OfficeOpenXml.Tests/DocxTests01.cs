@@ -441,28 +441,6 @@ public class DocxTests01
     }
 
     [Test]
-    public async Task W033_DocxCreation()
-    {
-        using (var ms = new MemoryStream())
-        using (var doc = WordprocessingDocument.Create(ms, WordprocessingDocumentType.Document))
-        {
-            doc.AddMainDocumentPart();
-            doc.MainDocumentPart.Document =
-                new(
-                    new W.Body(
-                        new W.Paragraph(
-                            new W.Run(
-                                new W.Text("Hello World!")))));
-            doc.MainDocumentPart.Document.Save();
-
-            var v = new OpenXmlValidator(FileFormatVersions.Office2013);
-            var errs = v.Validate(doc);
-
-            await Assert.That(errs).IsEmpty();
-        }
-    }
-
-    [Test]
     public async Task W032_AnnotationsOnElements()
     {
         using (var stream = GetStream(TestFiles.Document))
@@ -1189,33 +1167,6 @@ public class DocxTests01
                 {
                     Id = id
                 }), cmtEnd);
-            var v = new OpenXmlValidator(FileFormatVersions.Office2013);
-            var errs = v.Validate(doc);
-
-            await Assert.That(errs).IsEmpty();
-        }
-    }
-
-    [Test]
-    public async Task W004_DocxCreation()
-    {
-        using (var ms = new MemoryStream())
-        using (var doc = WordprocessingDocument.Create(ms, WordprocessingDocumentType.Document))
-        {
-            // Add a new main document part.
-            doc.AddMainDocumentPart();
-
-            // Create the Document DOM.
-            doc.MainDocumentPart.Document =
-                new(
-                    new W.Body(
-                        new W.Paragraph(
-                            new W.Run(
-                                new W.Text("Hello World!")))));
-
-            // Save changes to the main document part.
-            doc.MainDocumentPart.Document.Save();
-
             var v = new OpenXmlValidator(FileFormatVersions.Office2013);
             var errs = v.Validate(doc);
 

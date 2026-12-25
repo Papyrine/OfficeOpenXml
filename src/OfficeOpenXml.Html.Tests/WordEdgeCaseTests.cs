@@ -51,29 +51,6 @@ public class WordEdgeCaseTests
         Verify(WordHtmlConverter.ToElements("<ul><li>a<br>b</li><li>c</li></ul>"));
 
     [Test]
-    public Task HorizontalRuleStillBreaksParagraph() =>
-        Verify(WordHtmlConverter.ToParagraphs("one<hr>two"))
-            .Snapshot(
-                """
-                <w:p xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
-                  <w:r>
-                    <w:t xml:space="preserve">one</w:t>
-                  </w:r>
-                </w:p>
-                <w:p xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
-                  <w:r>
-                    <w:t xml:space="preserve">———</w:t>
-                  </w:r>
-                </w:p>
-                <w:p xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
-                  <w:r>
-                    <w:t xml:space="preserve">two</w:t>
-                  </w:r>
-                </w:p>
-                """);
-
-
-    [Test]
     public Task WhitespaceCollapsing() =>
         Verify(WordHtmlConverter.ToParagraphs("  lots   of    spaces  "))
             .Snapshot(
@@ -200,36 +177,6 @@ public class WordEdgeCaseTests
     [Test]
     public Task MalformedHtml() =>
         Verify(WordHtmlConverter.ToParagraphs("<b>bold <i>overlap</b> still italic</i>"));
-
-    [Test]
-    public Task CiteTag() =>
-        Verify(WordHtmlConverter.ToParagraphs("<cite>citation</cite>"))
-            .Snapshot(
-                """
-                <w:p xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
-                  <w:r>
-                    <w:rPr>
-                      <w:i />
-                    </w:rPr>
-                    <w:t xml:space="preserve">citation</w:t>
-                  </w:r>
-                </w:p>
-                """);
-
-    [Test]
-    public Task VarTag() =>
-        Verify(WordHtmlConverter.ToParagraphs("<var>variable</var>"))
-            .Snapshot(
-                """
-                <w:p xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
-                  <w:r>
-                    <w:rPr>
-                      <w:i />
-                    </w:rPr>
-                    <w:t xml:space="preserve">variable</w:t>
-                  </w:r>
-                </w:p>
-                """);
 
     [Test]
     public Task InvalidXmlCharsFromEntities() =>

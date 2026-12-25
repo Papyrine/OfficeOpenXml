@@ -143,29 +143,6 @@ public class SpreadsheetMiscElementTests
                 """);
 
     [Test]
-    public Task DtWithBold() =>
-        Verify(SpreadsheetHtmlConverter.ToInlineString(
-            "<dl><dt>Term</dt><dd>Definition of the term</dd></dl>"))
-            .Snapshot(
-                """
-                <x:is xmlns:x="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
-                  <x:r>
-                    <x:rPr>
-                      <x:b />
-                    </x:rPr>
-                    <x:t xml:space="preserve">Term</x:t>
-                  </x:r>
-                  <x:r>
-                    <x:t xml:space="preserve">
-                </x:t>
-                  </x:r>
-                  <x:r>
-                    <x:t xml:space="preserve">Definition of the term</x:t>
-                  </x:r>
-                </x:is>
-                """);
-
-    [Test]
     public Task BlockquoteWithQ() =>
         Verify(SpreadsheetHtmlConverter.ToInlineString(
             "<blockquote><q>To be or not to be</q></blockquote>"))
