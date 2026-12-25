@@ -31,7 +31,6 @@ Paths to code are relative to `src/OfficeOpenXml`, unless they start with `src/`
 
 ## 2. Bug fixes
 
-- [ ] **A root element ignores its own prefix (part of [#2180]).** A worksheet that declares `xmlns:main` is written as `<x:worksheet>`, with children that use `main:`. `OpenXmlPartRootElement.WriteTo` calls `LookupNamespaceLocal(NamespaceUri)`, but needs `LookupPrefixLocal`.
 - [ ] **Event tests that can't fail ([#2160]).** The insert and remove tests in `src/OfficeOpenXml.Tests/OpenXmlElementContextTests.cs` pass `(element, element)`, so they wouldn't notice if the element and its parent were swapped. Pass `(element, parent)` and assert on both.
 - [ ] **Edits to list values are lost.** Changing an item of a list value such as `sqref` can do nothing, and saving then keeps the old text. Upstream 3.5.1 does the same (only checked on net10.0). In `SimpleTypes/ListValue.cs`.
   - It happens after reading `HasValue` or validating the element. It also happens when `InnerText` is read, or the element is written, after the items were read.
@@ -262,16 +261,6 @@ using (var reader = new StreamReader(zip.GetEntry("[Content_Types].xml").Open())
 // Now: True
 // Now: True
 // Should be: False, twice, if the investigation finds that they do harm.
-```
-
-### A root element ignores its own prefix
-
-```cs
-var sheet = new S.Worksheet(new S.SheetData());
-sheet.AddNamespaceDeclaration("main", sheet.NamespaceUri);
-Console.WriteLine(Regex.Replace(sheet.OuterXml, " xmlns:[^>]*", ""));
-// Now: <x:worksheet><main:sheetData /></x:worksheet>
-// Should be: <main:worksheet><main:sheetData /></main:worksheet>
 ```
 
 ### Edits to list values are lost

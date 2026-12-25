@@ -85,10 +85,10 @@ public class OpenXmlElementTest
         await Assert.That(target.Type).IsNotNull();
         await Assert.That(target.Type.HasValue).IsTrue();
         await Assert.That(target.Type.Value).IsEqualTo(HeaderFooterValues.Default);
-        await Assert.That((HeaderFooterValues)target.Type).IsEqualTo(HeaderFooterValues.Default);
+        await Assert.That((HeaderFooterValues) target.Type).IsEqualTo(HeaderFooterValues.Default);
 
         await Assert.That(target.Id).IsNotNull();
-        await Assert.That((string)target.Id).IsEqualTo("1");
+        await Assert.That((string) target.Id).IsEqualTo("1");
 
         // Remove the custom attribute
         target.RemoveAttribute(openXmlAttribute.LocalName, openXmlAttribute.NamespaceUri);
@@ -99,10 +99,10 @@ public class OpenXmlElementTest
         await Assert.That(target.Type).IsNotNull();
         await Assert.That(target.Type.HasValue).IsTrue();
         await Assert.That(target.Type.Value).IsEqualTo(HeaderFooterValues.Default);
-        await Assert.That((HeaderFooterValues)target.Type).IsEqualTo(HeaderFooterValues.Default);
+        await Assert.That((HeaderFooterValues) target.Type).IsEqualTo(HeaderFooterValues.Default);
 
         await Assert.That(target.Id).IsNotNull();
-        await Assert.That((string)target.Id).IsEqualTo("1");
+        await Assert.That((string) target.Id).IsEqualTo("1");
 
         // remove the .Id
         openXmlAttribute = target.GetAttributes()[1];
@@ -114,7 +114,7 @@ public class OpenXmlElementTest
         await Assert.That(target.Type).IsNotNull();
         await Assert.That(target.Type.HasValue).IsTrue();
         await Assert.That(target.Type.Value).IsEqualTo(HeaderFooterValues.Default);
-        await Assert.That((HeaderFooterValues)target.Type).IsEqualTo(HeaderFooterValues.Default);
+        await Assert.That((HeaderFooterValues) target.Type).IsEqualTo(HeaderFooterValues.Default);
 
         await Assert.That(target.Id).IsNull();
 
@@ -417,7 +417,7 @@ public class OpenXmlElementTest
 
         await Assert.That(other).IsEqualTo(target);
         await Assert.That(target.Equals(other)).IsTrue();
-        await Assert.That(target.Equals((object)other)).IsTrue();
+        await Assert.That(target.Equals((object) other)).IsTrue();
         await Assert.That(Equals(target, other)).IsTrue();
         await Assert.That(other.GetHashCode()).IsEqualTo(target.GetHashCode());
     }
@@ -430,7 +430,7 @@ public class OpenXmlElementTest
 
         await Assert.That(other).IsEqualTo(target);
         await Assert.That(target.Equals(other)).IsTrue();
-        await Assert.That(target.Equals((object)other)).IsTrue();
+        await Assert.That(target.Equals((object) other)).IsTrue();
         await Assert.That(Equals(target, other)).IsTrue();
         await Assert.That(other.GetHashCode()).IsEqualTo(target.GetHashCode());
     }
@@ -443,7 +443,7 @@ public class OpenXmlElementTest
 
         await Assert.That(other).IsNotEqualTo(target);
         await Assert.That(target.Equals(other)).IsFalse();
-        await Assert.That(target.Equals((object)other)).IsFalse();
+        await Assert.That(target.Equals((object) other)).IsFalse();
         await Assert.That(Equals(target, other)).IsFalse();
         await Assert.That(other.GetHashCode()).IsNotEqualTo(target.GetHashCode());
     }
@@ -456,7 +456,7 @@ public class OpenXmlElementTest
 
         await Assert.That(other).IsNotEqualTo(target);
         await Assert.That(target.Equals(other)).IsFalse();
-        await Assert.That(target.Equals((object)other)).IsFalse();
+        await Assert.That(target.Equals((object) other)).IsFalse();
         await Assert.That(Equals(target, other)).IsFalse();
         await Assert.That(other.GetHashCode()).IsNotEqualTo(target.GetHashCode());
     }
@@ -472,7 +472,7 @@ public class OpenXmlElementTest
         var wordWrapInnerText = "<invalidElement />";
 
         var p = new Paragraph(paragraphOuterXml);
-        var pPr = (ParagraphProperties)p.FirstChild;
+        var pPr = (ParagraphProperties) p.FirstChild;
 
         await Assert.That(p.OuterXml).IsEqualTo(paragraphOuterXml);
         await Assert.That(p.InnerXml).IsEqualTo(paragraphInnerXml);
@@ -499,8 +499,8 @@ public class OpenXmlElementTest
         var text2InnerXml = "Text 2.<invalidElement />";
 
         var p = new Paragraph(paragraphOuterXml);
-        var text1 = (Text)p.FirstChild.FirstChild;
-        var text2 = (Text)p.FirstChild.LastChild;
+        var text1 = (Text) p.FirstChild.FirstChild;
+        var text2 = (Text) p.FirstChild.LastChild;
 
         await Assert.That(text1.InnerXml).IsEqualTo(text1Text);
         await Assert.That(text1.Text).IsEqualTo(text1Text);
@@ -568,7 +568,7 @@ public class OpenXmlElementTest
                 await Assert.That(elem.MCAttributes is null).IsEqualTo(curElem.MCAttributes is null);
                 if (curElem is OpenXmlLeafTextElement)
                 {
-                    await Assert.That(((OpenXmlLeafTextElement)elem).Text).IsEqualTo(((OpenXmlLeafTextElement)curElem).Text);
+                    await Assert.That(((OpenXmlLeafTextElement) elem).Text).IsEqualTo(((OpenXmlLeafTextElement) curElem).Text);
                 }
             }
 
@@ -627,8 +627,8 @@ public class OpenXmlElementTest
 
         // verify bug #671248
         var paragraphXml = "<w:p xmlns:mc=\"http://schemas.openxmlformats.org/markup-compatibility/2006\" mc:Ignorable=\"w14\" " +
-                    "xmlns:w14=\"http://schemas.microsoft.com/office/word/2007/5/30/wordml\" " +
-                    "xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\" w14:paraId=\"017B6C57\" w14:editId=\"32F17AD3\" w:rsidR=\"00A35C47\"  />";
+                           "xmlns:w14=\"http://schemas.microsoft.com/office/word/2007/5/30/wordml\" " +
+                           "xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\" w14:paraId=\"017B6C57\" w14:editId=\"32F17AD3\" w:rsidR=\"00A35C47\"  />";
         var p = new Paragraph(paragraphXml);
         await Assert.That(p.MCAttributes).IsNotNull();
         await Assert.That(p.ExtendedAttributes.Count()).IsEqualTo(2);
@@ -739,6 +739,58 @@ public class OpenXmlElementTest
 
         p.RemoveNamespaceDeclaration("t");
         await Assert.That(p.LookupPrefix("http://t")).IsNull();
+    }
+
+    const string spreadsheetNamespace = "http://schemas.openxmlformats.org/spreadsheetml/2006/main";
+
+    // The root element of a part looked for a prefix with the name of its namespace, so it never found
+    // its own declaration. It was written as x:worksheet, and its children as main:sheetData.
+    [Test]
+    public async Task RootElementIsWrittenWithThePrefixItDeclares()
+    {
+        var sheet = new Spreadsheet.Worksheet(new Spreadsheet.SheetData());
+        sheet.AddNamespaceDeclaration("main", sheet.NamespaceUri);
+
+        await Assert.That(sheet.Prefix).IsEqualTo("main");
+        await Assert.That(sheet.OuterXml).IsEqualTo($"""<main:worksheet xmlns:main="{spreadsheetNamespace}"><main:sheetData /></main:worksheet>""");
+    }
+
+    [Test]
+    public async Task RootElementWithoutDeclarationIsWrittenWithTheBuiltInPrefix()
+    {
+        var sheet = new Spreadsheet.Worksheet(new Spreadsheet.SheetData());
+
+        await Assert.That(sheet.Prefix).IsEqualTo("x");
+        await Assert.That(sheet.OuterXml).IsEqualTo($"""<x:worksheet xmlns:x="{spreadsheetNamespace}"><x:sheetData /></x:worksheet>""");
+    }
+
+    [Test]
+    public async Task RootElementKeepsItsPrefixWhenThePartIsSaved()
+    {
+        using var stream = new MemoryStream();
+
+        using (var excel = SpreadsheetDocument.Create(stream, SpreadsheetDocumentType.Workbook))
+        {
+            var workbook = excel.AddWorkbookPart();
+            workbook.Workbook = new(new Spreadsheet.Sheets());
+
+            using var writer = new StreamWriter(workbook.AddNewPart<WorksheetPart>().GetStream(FileMode.Create));
+            writer.Write($"""<main:worksheet xmlns:main="{spreadsheetNamespace}"><main:sheetData/></main:worksheet>""");
+        }
+
+        using (var excel = SpreadsheetDocument.Open(stream, true))
+        {
+            var sheet = excel.WorkbookPart!.WorksheetParts.Single().Worksheet!;
+            sheet.GetFirstChild<Spreadsheet.SheetData>()!.AppendChild(new Spreadsheet.Row());
+        }
+
+        using (var excel = SpreadsheetDocument.Open(stream, false))
+        {
+            using var reader = new StreamReader(excel.WorkbookPart!.WorksheetParts.Single().GetStream());
+            var xml = reader.ReadToEnd();
+
+            await Assert.That(xml).EndsWith($"""<main:worksheet xmlns:main="{spreadsheetNamespace}"><main:sheetData><main:row /></main:sheetData></main:worksheet>""");
+        }
     }
 
     /// <summary>
@@ -856,8 +908,8 @@ public class OpenXmlElementTest
     public async Task LeafAndLeafTextElementLoadTest()
     {
         var runOuterXml = "<w:r xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\">" +
-        "<w:rPr><w:strike /><w:vanish><!-- comments is ok --></w:vanish><w:webHidden><w:invalidChild /></w:webHidden></w:rPr>" +
-        "<w:t>Run Text.</w:t><w:t><!-- comments is ok -->Text 2</w:t><w:t>Text 3.<invalidElement /></w:t></w:r>";
+                          "<w:rPr><w:strike /><w:vanish><!-- comments is ok --></w:vanish><w:webHidden><w:invalidChild /></w:webHidden></w:rPr>" +
+                          "<w:t>Run Text.</w:t><w:t><!-- comments is ok -->Text 2</w:t><w:t>Text 3.<invalidElement /></w:t></w:r>";
 
         var openxmlElement = new Run(runOuterXml);
 
