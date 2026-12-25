@@ -215,13 +215,13 @@ public static class DataModelWriterExtensions
     {
         writer.WriteDocumentationComment(BuildTypeComments(services, element));
 
-        if (attributeData.TryGetValue(element.Name, out Dictionary<TypedQName, List<string>> ctAttributeData))
+        if (attributeData.TryGetValue(element.Name, out var ctAttributeData))
         {
             // if the fully qualified CT/tag name is also one of the children of the dictionary that means the attributes of that
             // child's list need to be applied to the whole class, for example, if we're obsoleting an entire class.
-            if (ctAttributeData.TryGetValue(element.Name, out List<string> attributeStrings))
+            if (ctAttributeData.TryGetValue(element.Name, out var attributeStrings))
             {
-                foreach (string attributeString in attributeStrings)
+                foreach (var attributeString in attributeStrings)
                 {
                     writer.WriteLine(attributeString);
                 }
@@ -274,8 +274,8 @@ public static class DataModelWriterExtensions
             {
                 delimiter.AddDelimiter();
 
-                if (attributeData.TryGetValue(element.Name, out Dictionary<TypedQName, List<string>> attrAttributeData)
-                    && attrAttributeData.TryGetValue(":" + attribute.Type + "/" + attribute.QName.ToString(), out List<string> attrAttributeStrings))
+                if (attributeData.TryGetValue(element.Name, out var attrAttributeData) &&
+                    attrAttributeData.TryGetValue($":{attribute.Type}/{attribute.QName}", out List<string> attrAttributeStrings))
                 {
                     writer.WriteAttributeProperty(services, attribute, attrAttributeStrings);
                 }
@@ -292,8 +292,8 @@ public static class DataModelWriterExtensions
             {
                 foreach (var node in element.Children)
                 {
-                    if (attributeData.TryGetValue(element.Name, out Dictionary<TypedQName, List<string>> childAttributeData)
-                        && childAttributeData.TryGetValue(node.Name, out List<string> childAttributeStrings))
+                    if (attributeData.TryGetValue(element.Name, out var childAttributeData)
+                        && childAttributeData.TryGetValue(node.Name, out var childAttributeStrings))
                     {
                         writer.WriteElement(services, element, node, ref delimiter, childAttributeStrings);
                     }
@@ -385,7 +385,11 @@ public static class DataModelWriterExtensions
                 writer.WriteLine("builder.SetSchema(ElementType);");
             }
 
-            if (!containingType.IsAbstract && containingType.Version > OfficeVersion.Office2007)
+            if (containingType is
+                {
+                    IsAbstract: false,
+                    Version: > OfficeVersion.Office2007
+                })
             {
                 writer.Write("builder.Availability = ");
                 writer.WriteItem(containingType.Version);
@@ -528,7 +532,7 @@ public static class DataModelWriterExtensions
 
         if (attributeStrings is not null)
         {
-            foreach (string attributeString in attributeStrings)
+            foreach (var attributeString in attributeStrings)
             {
                 writer.WriteLine(attributeString);
             }
@@ -600,7 +604,7 @@ public static class DataModelWriterExtensions
 
         if (attributeStrings is not null)
         {
-            foreach (string attributeString in attributeStrings)
+            foreach (var attributeString in attributeStrings)
             {
                 writer.WriteLine(attributeString);
             }

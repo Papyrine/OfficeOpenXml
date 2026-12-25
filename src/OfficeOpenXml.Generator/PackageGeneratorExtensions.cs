@@ -165,5 +165,5 @@ static class PackageGeneratorExtensions
         }
     }
 
-    sealed record class DefinedPackage(string PackageName, string Namespace, ParentClass Chain);
+    sealed record DefinedPackage(string PackageName, string Namespace, ParentClass Chain);
 }

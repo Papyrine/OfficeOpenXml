@@ -23,12 +23,9 @@ record Schematron3_3(ElementReference Type, AttributeReference Attribute, bool I
 
             var para1 = ParseContext.ParseAttribute(paraNodes[2].Text);
 
-            var partName = paraNodes[0].Text.Replace("/Part:", string.Empty);
-            partName = partName[1..^1];
-
-            var para2 = partName;
-
-            var caseInsensitive = !tree.PreorderTraverse().Select(n => n.Text).Contains("fn:lower-case");
+            var caseInsensitive = !tree.PreorderTraverse()
+                .Select(n => n.Text)
+                .Contains("fn:lower-case");
 
             yield return new Schematron3_3(type, para1, caseInsensitive);
         }

@@ -103,8 +103,10 @@ public class TestEntities
             {
                 Uri = ChartTrackingReferenceBasedExtUri
             };
-            var chartTrackingReferenceBased = new P15.ChartTrackingReferenceBased();
-            chartTrackingReferenceBased.Val = true;
+            var chartTrackingReferenceBased = new P15.ChartTrackingReferenceBased
+            {
+                Val = true
+            };
 
             presentationPropertiesExtension.AppendChild(chartTrackingReferenceBased);
             package.PresentationPart.PresentationPropertiesPart.PresentationProperties.PresentationPropertiesExtensionList.AppendChild(presentationPropertiesExtension);

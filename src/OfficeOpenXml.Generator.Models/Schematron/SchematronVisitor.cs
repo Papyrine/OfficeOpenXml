@@ -28,7 +28,8 @@ class SchematronVisitor<T>
         {
             return Visit(a1_4);
         }
-        else if (schematron is Schematron1_10 a1_10)
+
+        if (schematron is Schematron1_10 a1_10)
         {
             return Visit(a1_10);
         }

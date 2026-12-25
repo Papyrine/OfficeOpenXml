@@ -67,7 +67,8 @@ static class ParseContext
         {
             return [new(elements[0])];
         }
-        else if (elements.Length == 2)
+
+        if (elements.Length == 2)
         {
             return [new(elements[1])];
         }
@@ -91,10 +92,8 @@ static class ParseContext
         {
             return (string.Empty, attribute.ToString());
         }
-        else
-        {
-            return (attribute.Slice(0, index).ToString(), attribute.Slice(index + 1).ToString());
-        }
+
+        return (attribute.Slice(0, index).ToString(), attribute.Slice(index + 1).ToString());
     }
 
     public static AttributeReference ParseAttribute(string attribute)

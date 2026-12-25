@@ -131,20 +131,23 @@ public static class GeneratorExtensions
     static readonly Dictionary<string, HashSet<string>> invalidParts = new()
     {
         {
-            "PresentationDocument", new()
+            "PresentationDocument",
+            new()
             {
                 "WorksheetCommentsPart",
                 "SpreadsheetPrinterSettingsPart"
             }
         },
         {
-            "SpreadsheetDocument", new()
+            "SpreadsheetDocument",
+            new()
             {
                 "SlideCommentsPart"
             }
         },
         {
-            "WordprocessingDocument", new()
+            "WordprocessingDocument",
+            new()
             {
                 "WorksheetCommentsPart",
                 "SlideCommentsPart",

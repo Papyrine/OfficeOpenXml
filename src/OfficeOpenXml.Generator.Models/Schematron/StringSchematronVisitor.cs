@@ -94,13 +94,14 @@ class StringSchematronVisitor : SchematronVisitor<string>
         }
     }
 
-    string Literal(object obj)
+    static string Literal(object obj)
     {
         if (obj is AttributeReference a)
         {
             return Literal(a);
         }
-        else if (obj is string s)
+
+        if (obj is string s)
         {
             return $@"@""{s}""";
         }
@@ -108,7 +109,7 @@ class StringSchematronVisitor : SchematronVisitor<string>
         throw new InvalidOperationException();
     }
 
-    string Combine(string name, params object[] args)
+    static string Combine(string name, params object[] args)
     {
         var argStr = string.Join(", ", args.Select(Literal));
 
@@ -241,10 +242,8 @@ class StringSchematronVisitor : SchematronVisitor<string>
         {
             return "null";
         }
-        else
-        {
-            return $"typeof({name})";
-        }
+
+        return $"typeof({name})";
     }
 
     static string TypeOf(ElementReference name) => name is null ? "null" : $"builder.CreateQName(\"{name.Name}\")";
@@ -269,7 +268,8 @@ class StringSchematronVisitor : SchematronVisitor<string>
         {
             return "double.PositiveInfinity";
         }
-        else if (double.IsNegativeInfinity(d))
+
+        if (double.IsNegativeInfinity(d))
         {
             return "double.NegativeInfinity";
         }

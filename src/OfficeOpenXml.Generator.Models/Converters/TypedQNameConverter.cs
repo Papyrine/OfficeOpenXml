@@ -1,13 +1,11 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System.Text.Json;
-using System.Text.Json.Serialization;
 using OfficeOpenXml.Generator.Models;
 
 class TypedQNameConverter : JsonConverter<TypedQName>
 {
-    public override TypedQName? Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
+    public override TypedQName Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
     {
         if (reader.TokenType != JsonTokenType.String)
         {
@@ -17,16 +15,14 @@ class TypedQNameConverter : JsonConverter<TypedQName>
         var str = reader.GetString() ?? string.Empty;
         var split = str.Split('/');
 
-        if (split.Length != 2)
+        if (split.Length == 2)
         {
-            throw new InvalidOperationException("TypedQName must be encoded with two parts.");
+            return new(QName.Parse(split[0]), QName.Parse(split[1]));
         }
 
-        return new(QName.Parse(split[0]), QName.Parse(split[1]));
+        throw new InvalidOperationException("TypedQName must be encoded with two parts.");
     }
 
-    public override void Write(Utf8JsonWriter writer, TypedQName value, JsonSerializerOptions options)
-    {
+    public override void Write(Utf8JsonWriter writer, TypedQName value, JsonSerializerOptions options) =>
         throw new NotImplementedException();
-    }
 }

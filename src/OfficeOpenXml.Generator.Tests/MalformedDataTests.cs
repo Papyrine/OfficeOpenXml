@@ -15,12 +15,12 @@ public class MalformedDataTests
     [Arguments("Schematron")]
     [Arguments("TypedNamespace")]
     [Arguments("TypedSchema")]
-    public async Task InvalidJson(string type)
+    public Task InvalidJson(string type)
     {
         // On its second line, to see that the line is there too
         var driver = GeneratorRunner.Run([.. SampleData.All, new(type, "\nnot json")], GeneratorRunner.AllSwitches);
 
-        await AssertNamesTheFile(driver, type, line: 1);
+        return AssertNamesTheFile(driver, type, line: 1);
     }
 
     /// <summary>

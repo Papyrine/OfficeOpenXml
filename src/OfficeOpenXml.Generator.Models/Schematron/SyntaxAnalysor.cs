@@ -112,26 +112,24 @@ public static class SyntaxAnalysor
             {
                 continue;
             }
-            else
-            {
-                var isKeyWord = true;
-                for (var i = 0; i < targetLength; i++)
-                {
-                    if (text[pos + i] != candidate[i])
-                    {
-                        isKeyWord = false;
-                        break;
-                    }
-                }
 
-                if (isKeyWord)
+            var isKeyWord = true;
+            for (var i = 0; i < targetLength; i++)
+            {
+                if (text[pos + i] != candidate[i])
                 {
-                    // always match longest keyword.
-                    // for example in "a <= b", we need return "<=" instead of "<".
-                    if (result == null || result.Length < candidate.Length)
-                    {
-                        result = candidate;
-                    }
+                    isKeyWord = false;
+                    break;
+                }
+            }
+
+            if (isKeyWord)
+            {
+                // always match longest keyword.
+                // for example in "a <= b", we need return "<=" instead of "<".
+                if (result == null || result.Length < candidate.Length)
+                {
+                    result = candidate;
                 }
             }
         }
@@ -202,7 +200,8 @@ public static class SyntaxAnalysor
 
                 continue;
             }
-            else if (text[i] == '"' || text[i] == '\'')
+
+            if (text[i] == '"' || text[i] == '\'')
             {
                 quotationStack.Push(text[i]);
                 currentNode.Text += text[i].ToString();

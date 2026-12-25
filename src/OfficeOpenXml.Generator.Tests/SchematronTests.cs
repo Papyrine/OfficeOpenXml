@@ -8,7 +8,7 @@ namespace OfficeOpenXml.Generator.Tests;
 public class SchematronTests
 {
     [Test]
-    public async Task Rules()
+    public Task Rules()
     {
         string[] rules =
         [
@@ -37,14 +37,14 @@ public class SchematronTests
             "@s:i < count(document('Part:.')//s:field) + 0",
         ];
 
-        await VerifyConstraints(rules);
+        return VerifyConstraints(rules);
     }
 
     /// <summary>
     /// These rules from the real data are wrong, so other constraints are generated for them.
     /// </summary>
     [Test]
-    public async Task CorrectedRules()
+    public Task CorrectedRules()
     {
         string[] rules =
         [
@@ -53,7 +53,7 @@ public class SchematronTests
             "@x:s < count(document('Part:/WorkbookPart/WorkbookStylesPart')//x:cellStyle) + 0",
         ];
 
-        await VerifyConstraints(rules);
+        return VerifyConstraints(rules);
     }
 
     [Test]

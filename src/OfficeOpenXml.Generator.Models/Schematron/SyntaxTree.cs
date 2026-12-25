@@ -21,7 +21,7 @@ public class SyntaxTree
         return list;
     }
 
-    void PreorderTraverseNode(SyntaxTreeNode node, List<SyntaxTreeNode> list)
+    static void PreorderTraverseNode(SyntaxTreeNode node, List<SyntaxTreeNode> list)
     {
         list.Add(node);
 
@@ -29,12 +29,10 @@ public class SyntaxTree
         {
             return;
         }
-        else
+
+        foreach (var child in node.Children)
         {
-            foreach (var child in node.Children)
-            {
-                PreorderTraverseNode(child, list);
-            }
+            PreorderTraverseNode(child, list);
         }
     }
 }

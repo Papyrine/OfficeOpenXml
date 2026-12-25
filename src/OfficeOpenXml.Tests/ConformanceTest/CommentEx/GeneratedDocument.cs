@@ -1,7 +1,6 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using OfficeOpenXml.Packaging;
 using OfficeOpenXml.Wordprocessing;
 using A = OfficeOpenXml.Drawing;
 using Ap = OfficeOpenXml.ExtendedProperties;
@@ -18,40 +17,38 @@ public static class GeneratedDocument
 {
     public static void Generate(Stream stream)
     {
-        using (var package = WordprocessingDocument.Create(stream, WordprocessingDocumentType.Document))
-        {
-            CreateParts(package);
-        }
+        using var package = WordprocessingDocument.Create(stream, WordprocessingDocumentType.Document);
+        CreateParts(package);
     }
 
     // Adds child parts and generates content of the specified part.
     static void CreateParts(WordprocessingDocument document)
     {
-        ExtendedFilePropertiesPart extendedFilePropertiesPart1 = document.AddNewPart<ExtendedFilePropertiesPart>("rId3");
+        var extendedFilePropertiesPart1 = document.AddNewPart<ExtendedFilePropertiesPart>("rId3");
         GenerateExtendedFilePropertiesPart1Content(extendedFilePropertiesPart1);
 
-        MainDocumentPart mainDocumentPart1 = document.AddMainDocumentPart();
+        var mainDocumentPart1 = document.AddMainDocumentPart();
         GenerateMainDocumentPart1Content(mainDocumentPart1);
 
-        WebSettingsPart webSettingsPart1 = mainDocumentPart1.AddNewPart<WebSettingsPart>("rId3");
+        var webSettingsPart1 = mainDocumentPart1.AddNewPart<WebSettingsPart>("rId3");
         GenerateWebSettingsPart1Content(webSettingsPart1);
 
-        ThemePart themePart1 = mainDocumentPart1.AddNewPart<ThemePart>("rId7");
+        var themePart1 = mainDocumentPart1.AddNewPart<ThemePart>("rId7");
         GenerateThemePart1Content(themePart1);
 
-        DocumentSettingsPart documentSettingsPart1 = mainDocumentPart1.AddNewPart<DocumentSettingsPart>("rId2");
+        var documentSettingsPart1 = mainDocumentPart1.AddNewPart<DocumentSettingsPart>("rId2");
         GenerateDocumentSettingsPart1Content(documentSettingsPart1);
 
-        StyleDefinitionsPart styleDefinitionsPart1 = mainDocumentPart1.AddNewPart<StyleDefinitionsPart>("rId1");
+        var styleDefinitionsPart1 = mainDocumentPart1.AddNewPart<StyleDefinitionsPart>("rId1");
         GenerateStyleDefinitionsPart1Content(styleDefinitionsPart1);
 
-        FontTablePart fontTablePart1 = mainDocumentPart1.AddNewPart<FontTablePart>("rId6");
+        var fontTablePart1 = mainDocumentPart1.AddNewPart<FontTablePart>("rId6");
         GenerateFontTablePart1Content(fontTablePart1);
 
-        WordprocessingCommentsExPart wordprocessingCommentsExPart1 = mainDocumentPart1.AddNewPart<WordprocessingCommentsExPart>("rId5");
+        var wordprocessingCommentsExPart1 = mainDocumentPart1.AddNewPart<WordprocessingCommentsExPart>("rId5");
         GenerateWordprocessingCommentsExPart1Content(wordprocessingCommentsExPart1);
 
-        WordprocessingCommentsPart wordprocessingCommentsPart1 = mainDocumentPart1.AddNewPart<WordprocessingCommentsPart>("rId4");
+        var wordprocessingCommentsPart1 = mainDocumentPart1.AddNewPart<WordprocessingCommentsPart>("rId4");
         GenerateWordprocessingCommentsPart1Content(wordprocessingCommentsPart1);
 
         SetPackageProperties(document);
@@ -60,57 +57,57 @@ public static class GeneratedDocument
     // Generates content of extendedFilePropertiesPart1.
     static void GenerateExtendedFilePropertiesPart1Content(ExtendedFilePropertiesPart extendedFilePropertiesPart1)
     {
-        Ap.Properties properties1 = new Ap.Properties();
+        var properties1 = new Ap.Properties();
         properties1.AddNamespaceDeclaration("vt", "http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes");
-        Ap.Template template1 = new Ap.Template();
+        var template1 = new Ap.Template();
         template1.Text = "Normal.dotm";
-        Ap.TotalTime totalTime1 = new Ap.TotalTime();
+        var totalTime1 = new Ap.TotalTime();
         totalTime1.Text = "0";
-        Ap.Pages pages1 = new Ap.Pages();
+        var pages1 = new Ap.Pages();
         pages1.Text = "1";
-        Ap.Words words1 = new Ap.Words();
+        var words1 = new Ap.Words();
         words1.Text = "2";
-        Ap.Characters characters1 = new Ap.Characters();
+        var characters1 = new Ap.Characters();
         characters1.Text = "13";
-        Ap.Application application1 = new Ap.Application();
+        var application1 = new Ap.Application();
         application1.Text = "Microsoft Office Word";
-        Ap.DocumentSecurity documentSecurity1 = new Ap.DocumentSecurity();
+        var documentSecurity1 = new Ap.DocumentSecurity();
         documentSecurity1.Text = "0";
-        Ap.Lines lines1 = new Ap.Lines();
+        var lines1 = new Ap.Lines();
         lines1.Text = "1";
-        Ap.Paragraphs paragraphs1 = new Ap.Paragraphs();
+        var paragraphs1 = new Ap.Paragraphs();
         paragraphs1.Text = "1";
-        Ap.ScaleCrop scaleCrop1 = new Ap.ScaleCrop();
+        var scaleCrop1 = new Ap.ScaleCrop();
         scaleCrop1.Text = "false";
 
-        Ap.HeadingPairs headingPairs1 = new Ap.HeadingPairs();
+        var headingPairs1 = new Ap.HeadingPairs();
 
-        Vt.VTVector vTVector1 = new Vt.VTVector
+        var vTVector1 = new Vt.VTVector
         {
             BaseType = Vt.VectorBaseValues.Variant,
             Size = 4U
         };
 
-        Vt.Variant variant1 = new Vt.Variant();
-        Vt.VTLPSTR vTLPSTR1 = new Vt.VTLPSTR();
+        var variant1 = new Vt.Variant();
+        var vTLPSTR1 = new Vt.VTLPSTR();
         vTLPSTR1.Text = "タイトル";
 
         variant1.Append(vTLPSTR1);
 
-        Vt.Variant variant2 = new Vt.Variant();
-        Vt.VTInt32 vTInt321 = new Vt.VTInt32();
+        var variant2 = new Vt.Variant();
+        var vTInt321 = new Vt.VTInt32();
         vTInt321.Text = "1";
 
         variant2.Append(vTInt321);
 
-        Vt.Variant variant3 = new Vt.Variant();
-        Vt.VTLPSTR vTLPSTR2 = new Vt.VTLPSTR();
+        var variant3 = new Vt.Variant();
+        var vTLPSTR2 = new Vt.VTLPSTR();
         vTLPSTR2.Text = "Title";
 
         variant3.Append(vTLPSTR2);
 
-        Vt.Variant variant4 = new Vt.Variant();
-        Vt.VTInt32 vTInt322 = new Vt.VTInt32();
+        var variant4 = new Vt.Variant();
+        var vTInt322 = new Vt.VTInt32();
         vTInt322.Text = "1";
 
         variant4.Append(vTInt322);
@@ -122,33 +119,33 @@ public static class GeneratedDocument
 
         headingPairs1.Append(vTVector1);
 
-        Ap.TitlesOfParts titlesOfParts1 = new Ap.TitlesOfParts();
+        var titlesOfParts1 = new Ap.TitlesOfParts();
 
-        Vt.VTVector vTVector2 = new Vt.VTVector
+        var vTVector2 = new Vt.VTVector
         {
             BaseType = Vt.VectorBaseValues.Lpstr,
             Size = 2U
         };
-        Vt.VTLPSTR vTLPSTR3 = new Vt.VTLPSTR();
+        var vTLPSTR3 = new Vt.VTLPSTR();
         vTLPSTR3.Text = string.Empty;
-        Vt.VTLPSTR vTLPSTR4 = new Vt.VTLPSTR();
+        var vTLPSTR4 = new Vt.VTLPSTR();
         vTLPSTR4.Text = string.Empty;
 
         vTVector2.Append(vTLPSTR3);
         vTVector2.Append(vTLPSTR4);
 
         titlesOfParts1.Append(vTVector2);
-        Ap.Company company1 = new Ap.Company();
+        var company1 = new Ap.Company();
         company1.Text = string.Empty;
-        Ap.LinksUpToDate linksUpToDate1 = new Ap.LinksUpToDate();
+        var linksUpToDate1 = new Ap.LinksUpToDate();
         linksUpToDate1.Text = "false";
-        Ap.CharactersWithSpaces charactersWithSpaces1 = new Ap.CharactersWithSpaces();
+        var charactersWithSpaces1 = new Ap.CharactersWithSpaces();
         charactersWithSpaces1.Text = "14";
-        Ap.SharedDocument sharedDocument1 = new Ap.SharedDocument();
+        var sharedDocument1 = new Ap.SharedDocument();
         sharedDocument1.Text = "false";
-        Ap.HyperlinksChanged hyperlinksChanged1 = new Ap.HyperlinksChanged();
+        var hyperlinksChanged1 = new Ap.HyperlinksChanged();
         hyperlinksChanged1.Text = "false";
-        Ap.ApplicationVersion applicationVersion1 = new Ap.ApplicationVersion();
+        var applicationVersion1 = new Ap.ApplicationVersion();
         applicationVersion1.Text = "15.0000";
 
         properties1.Append(template1);
@@ -176,7 +173,7 @@ public static class GeneratedDocument
     // Generates content of mainDocumentPart1.
     static void GenerateMainDocumentPart1Content(MainDocumentPart mainDocumentPart1)
     {
-        Document document1 = new Document
+        var document1 = new Document
         {
             MCAttributes = new MarkupCompatibilityAttributes
             {
@@ -200,9 +197,9 @@ public static class GeneratedDocument
         document1.AddNamespaceDeclaration("wne", "http://schemas.microsoft.com/office/word/2006/wordml");
         document1.AddNamespaceDeclaration("wps", "http://schemas.microsoft.com/office/word/2010/wordprocessingShape");
 
-        Body body1 = new Body();
+        var body1 = new Body();
 
-        Paragraph paragraph1 = new Paragraph
+        var paragraph1 = new Paragraph
         {
             RsidParagraphAddition = "0008591D",
             RsidParagraphProperties = "009423EF",
@@ -210,74 +207,74 @@ public static class GeneratedDocument
             ParagraphId = "0F416DF1",
             TextId = "77777777"
         };
-        BookmarkStart bookmarkStart1 = new BookmarkStart
+        var bookmarkStart1 = new BookmarkStart
         {
             Name = "_GoBack",
             Id = "0"
         };
-        BookmarkEnd bookmarkEnd1 = new BookmarkEnd
+        var bookmarkEnd1 = new BookmarkEnd
         {
             Id = "0"
         };
-        CommentRangeStart commentRangeStart1 = new CommentRangeStart
+        var commentRangeStart1 = new CommentRangeStart
         {
             Id = "1"
         };
-        CommentRangeStart commentRangeStart2 = new CommentRangeStart
+        var commentRangeStart2 = new CommentRangeStart
         {
             Id = "2"
         };
 
-        Run run1 = new Run();
+        var run1 = new Run();
 
-        RunProperties runProperties1 = new RunProperties();
-        RunFonts runFonts1 = new RunFonts
+        var runProperties1 = new RunProperties();
+        var runFonts1 = new RunFonts
         {
             Hint = FontTypeHintValues.EastAsia
         };
 
         runProperties1.Append(runFonts1);
-        Text text1 = new Text();
+        var text1 = new Text();
         text1.Text = "Test1";
 
         run1.Append(runProperties1);
         run1.Append(text1);
-        CommentRangeEnd commentRangeEnd1 = new CommentRangeEnd
+        var commentRangeEnd1 = new CommentRangeEnd
         {
             Id = "1"
         };
 
-        Run run2 = new Run();
+        var run2 = new Run();
 
-        RunProperties runProperties2 = new RunProperties();
-        RunStyle runStyle1 = new RunStyle
+        var runProperties2 = new RunProperties();
+        var runStyle1 = new RunStyle
         {
             Val = "a3"
         };
 
         runProperties2.Append(runStyle1);
-        CommentReference commentReference1 = new CommentReference
+        var commentReference1 = new CommentReference
         {
             Id = "1"
         };
 
         run2.Append(runProperties2);
         run2.Append(commentReference1);
-        CommentRangeEnd commentRangeEnd2 = new CommentRangeEnd
+        var commentRangeEnd2 = new CommentRangeEnd
         {
             Id = "2"
         };
 
-        Run run3 = new Run();
+        var run3 = new Run();
 
-        RunProperties runProperties3 = new RunProperties();
-        RunStyle runStyle2 = new RunStyle
+        var runProperties3 = new RunProperties();
+        var runStyle2 = new RunStyle
         {
             Val = "a3"
         };
 
         runProperties3.Append(runStyle2);
-        CommentReference commentReference2 = new CommentReference
+        var commentReference2 = new CommentReference
         {
             Id = "2"
         };
@@ -295,7 +292,7 @@ public static class GeneratedDocument
         paragraph1.Append(commentRangeEnd2);
         paragraph1.Append(run3);
 
-        Paragraph paragraph2 = new Paragraph
+        var paragraph2 = new Paragraph
         {
             RsidParagraphMarkRevision = "009423EF",
             RsidParagraphAddition = "009423EF",
@@ -304,40 +301,40 @@ public static class GeneratedDocument
             ParagraphId = "5C236322",
             TextId = "77777777"
         };
-        CommentRangeStart commentRangeStart3 = new CommentRangeStart
+        var commentRangeStart3 = new CommentRangeStart
         {
             Id = "3"
         };
 
-        Run run4 = new Run();
+        var run4 = new Run();
 
-        RunProperties runProperties4 = new RunProperties();
-        RunFonts runFonts2 = new RunFonts
+        var runProperties4 = new RunProperties();
+        var runFonts2 = new RunFonts
         {
             Hint = FontTypeHintValues.EastAsia
         };
 
         runProperties4.Append(runFonts2);
-        Text text2 = new Text();
+        var text2 = new Text();
         text2.Text = "Test2";
 
         run4.Append(runProperties4);
         run4.Append(text2);
-        CommentRangeEnd commentRangeEnd3 = new CommentRangeEnd
+        var commentRangeEnd3 = new CommentRangeEnd
         {
             Id = "3"
         };
 
-        Run run5 = new Run();
+        var run5 = new Run();
 
-        RunProperties runProperties5 = new RunProperties();
-        RunStyle runStyle3 = new RunStyle
+        var runProperties5 = new RunProperties();
+        var runStyle3 = new RunStyle
         {
             Val = "a3"
         };
 
         runProperties5.Append(runStyle3);
-        CommentReference commentReference3 = new CommentReference
+        var commentReference3 = new CommentReference
         {
             Id = "3"
         };
@@ -350,17 +347,17 @@ public static class GeneratedDocument
         paragraph2.Append(commentRangeEnd3);
         paragraph2.Append(run5);
 
-        SectionProperties sectionProperties1 = new SectionProperties
+        var sectionProperties1 = new SectionProperties
         {
             RsidRPr = "009423EF",
             RsidR = "009423EF"
         };
-        PageSize pageSize1 = new PageSize
+        var pageSize1 = new PageSize
         {
             Width = 11906U,
             Height = 16838U
         };
-        PageMargin pageMargin1 = new PageMargin
+        var pageMargin1 = new PageMargin
         {
             Top = 1985,
             Right = 1701U,
@@ -370,11 +367,11 @@ public static class GeneratedDocument
             Footer = 992U,
             Gutter = 0U
         };
-        Columns columns1 = new Columns
+        var columns1 = new Columns
         {
             Space = "425"
         };
-        DocGrid docGrid1 = new DocGrid
+        var docGrid1 = new DocGrid
         {
             Type = DocGridValues.Lines,
             LinePitch = 360
@@ -397,7 +394,7 @@ public static class GeneratedDocument
     // Generates content of webSettingsPart1.
     static void GenerateWebSettingsPart1Content(WebSettingsPart webSettingsPart1)
     {
-        WebSettings webSettings1 = new WebSettings
+        var webSettings1 = new WebSettings
         {
             MCAttributes = new MarkupCompatibilityAttributes
             {
@@ -409,8 +406,8 @@ public static class GeneratedDocument
         webSettings1.AddNamespaceDeclaration("w", "http://schemas.openxmlformats.org/wordprocessingml/2006/main");
         webSettings1.AddNamespaceDeclaration("w14", "http://schemas.microsoft.com/office/word/2010/wordml");
         webSettings1.AddNamespaceDeclaration("w15", "http://schemas.microsoft.com/office/word/2012/wordml");
-        OptimizeForBrowser optimizeForBrowser1 = new OptimizeForBrowser();
-        AllowPNG allowPNG1 = new AllowPNG();
+        var optimizeForBrowser1 = new OptimizeForBrowser();
+        var allowPNG1 = new AllowPNG();
 
         webSettings1.Append(optimizeForBrowser1);
         webSettings1.Append(allowPNG1);
@@ -421,21 +418,21 @@ public static class GeneratedDocument
     // Generates content of themePart1.
     static void GenerateThemePart1Content(ThemePart themePart1)
     {
-        A.Theme theme1 = new A.Theme
+        var theme1 = new A.Theme
         {
             Name = "Office Theme"
         };
         theme1.AddNamespaceDeclaration("a", "http://schemas.openxmlformats.org/drawingml/2006/main");
 
-        A.ThemeElements themeElements1 = new A.ThemeElements();
+        var themeElements1 = new A.ThemeElements();
 
-        A.ColorScheme colorScheme1 = new A.ColorScheme
+        var colorScheme1 = new A.ColorScheme
         {
             Name = "Office"
         };
 
-        A.Dark1Color dark1Color1 = new A.Dark1Color();
-        A.SystemColor systemColor1 = new A.SystemColor
+        var dark1Color1 = new A.Dark1Color();
+        var systemColor1 = new A.SystemColor
         {
             Val = A.SystemColorValues.WindowText,
             LastColor = "000000"
@@ -443,8 +440,8 @@ public static class GeneratedDocument
 
         dark1Color1.Append(systemColor1);
 
-        A.Light1Color light1Color1 = new A.Light1Color();
-        A.SystemColor systemColor2 = new A.SystemColor
+        var light1Color1 = new A.Light1Color();
+        var systemColor2 = new A.SystemColor
         {
             Val = A.SystemColorValues.Window,
             LastColor = "FFFFFF"
@@ -452,80 +449,80 @@ public static class GeneratedDocument
 
         light1Color1.Append(systemColor2);
 
-        A.Dark2Color dark2Color1 = new A.Dark2Color();
-        A.RgbColorModelHex rgbColorModelHex1 = new A.RgbColorModelHex
+        var dark2Color1 = new A.Dark2Color();
+        var rgbColorModelHex1 = new A.RgbColorModelHex
         {
             Val = "6E747A"
         };
 
         dark2Color1.Append(rgbColorModelHex1);
 
-        A.Light2Color light2Color1 = new A.Light2Color();
-        A.RgbColorModelHex rgbColorModelHex2 = new A.RgbColorModelHex
+        var light2Color1 = new A.Light2Color();
+        var rgbColorModelHex2 = new A.RgbColorModelHex
         {
             Val = "E7E6E6"
         };
 
         light2Color1.Append(rgbColorModelHex2);
 
-        A.Accent1Color accent1Color1 = new A.Accent1Color();
-        A.RgbColorModelHex rgbColorModelHex3 = new A.RgbColorModelHex
+        var accent1Color1 = new A.Accent1Color();
+        var rgbColorModelHex3 = new A.RgbColorModelHex
         {
             Val = "5B9BD5"
         };
 
         accent1Color1.Append(rgbColorModelHex3);
 
-        A.Accent2Color accent2Color1 = new A.Accent2Color();
-        A.RgbColorModelHex rgbColorModelHex4 = new A.RgbColorModelHex
+        var accent2Color1 = new A.Accent2Color();
+        var rgbColorModelHex4 = new A.RgbColorModelHex
         {
             Val = "ED7D31"
         };
 
         accent2Color1.Append(rgbColorModelHex4);
 
-        A.Accent3Color accent3Color1 = new A.Accent3Color();
-        A.RgbColorModelHex rgbColorModelHex5 = new A.RgbColorModelHex
+        var accent3Color1 = new A.Accent3Color();
+        var rgbColorModelHex5 = new A.RgbColorModelHex
         {
             Val = "A5A5A5"
         };
 
         accent3Color1.Append(rgbColorModelHex5);
 
-        A.Accent4Color accent4Color1 = new A.Accent4Color();
-        A.RgbColorModelHex rgbColorModelHex6 = new A.RgbColorModelHex
+        var accent4Color1 = new A.Accent4Color();
+        var rgbColorModelHex6 = new A.RgbColorModelHex
         {
             Val = "FFC000"
         };
 
         accent4Color1.Append(rgbColorModelHex6);
 
-        A.Accent5Color accent5Color1 = new A.Accent5Color();
-        A.RgbColorModelHex rgbColorModelHex7 = new A.RgbColorModelHex
+        var accent5Color1 = new A.Accent5Color();
+        var rgbColorModelHex7 = new A.RgbColorModelHex
         {
             Val = "4472C4"
         };
 
         accent5Color1.Append(rgbColorModelHex7);
 
-        A.Accent6Color accent6Color1 = new A.Accent6Color();
-        A.RgbColorModelHex rgbColorModelHex8 = new A.RgbColorModelHex
+        var accent6Color1 = new A.Accent6Color();
+        var rgbColorModelHex8 = new A.RgbColorModelHex
         {
             Val = "70AD47"
         };
 
         accent6Color1.Append(rgbColorModelHex8);
 
-        A.Hyperlink hyperlink1 = new A.Hyperlink();
-        A.RgbColorModelHex rgbColorModelHex9 = new A.RgbColorModelHex
+        var hyperlink1 = new A.Hyperlink();
+        var rgbColorModelHex9 = new A.RgbColorModelHex
         {
             Val = "085296"
         };
 
         hyperlink1.Append(rgbColorModelHex9);
 
-        A.FollowedHyperlinkColor followedHyperlinkColor1 = new A.FollowedHyperlinkColor();
-        A.RgbColorModelHex rgbColorModelHex10 = new A.RgbColorModelHex
+        var followedHyperlinkColor1 = new A.FollowedHyperlinkColor();
+        var rgbColorModelHex10 = new A.RgbColorModelHex
         {
             Val = "993366"
         };
@@ -545,170 +542,170 @@ public static class GeneratedDocument
         colorScheme1.Append(hyperlink1);
         colorScheme1.Append(followedHyperlinkColor1);
 
-        A.FontScheme fontScheme1 = new A.FontScheme
+        var fontScheme1 = new A.FontScheme
         {
             Name = "Office"
         };
 
-        A.MajorFont majorFont1 = new A.MajorFont();
-        A.LatinFont latinFont1 = new A.LatinFont
+        var majorFont1 = new A.MajorFont();
+        var latinFont1 = new A.LatinFont
         {
             Typeface = "Arial"
         };
-        A.EastAsianFont eastAsianFont1 = new A.EastAsianFont
+        var eastAsianFont1 = new A.EastAsianFont
         {
             Typeface = string.Empty
         };
-        A.ComplexScriptFont complexScriptFont1 = new A.ComplexScriptFont
+        var complexScriptFont1 = new A.ComplexScriptFont
         {
             Typeface = string.Empty
         };
-        A.SupplementalFont supplementalFont1 = new A.SupplementalFont
+        var supplementalFont1 = new A.SupplementalFont
         {
             Script = "Jpan",
             Typeface = "ＭＳ ゴシック"
         };
-        A.SupplementalFont supplementalFont2 = new A.SupplementalFont
+        var supplementalFont2 = new A.SupplementalFont
         {
             Script = "Hang",
             Typeface = "맑은 고딕"
         };
-        A.SupplementalFont supplementalFont3 = new A.SupplementalFont
+        var supplementalFont3 = new A.SupplementalFont
         {
             Script = "Hans",
             Typeface = "宋体"
         };
-        A.SupplementalFont supplementalFont4 = new A.SupplementalFont
+        var supplementalFont4 = new A.SupplementalFont
         {
             Script = "Hant",
             Typeface = "新細明體"
         };
-        A.SupplementalFont supplementalFont5 = new A.SupplementalFont
+        var supplementalFont5 = new A.SupplementalFont
         {
             Script = "Arab",
             Typeface = "Times New Roman"
         };
-        A.SupplementalFont supplementalFont6 = new A.SupplementalFont
+        var supplementalFont6 = new A.SupplementalFont
         {
             Script = "Hebr",
             Typeface = "Times New Roman"
         };
-        A.SupplementalFont supplementalFont7 = new A.SupplementalFont
+        var supplementalFont7 = new A.SupplementalFont
         {
             Script = "Thai",
             Typeface = "Angsana New"
         };
-        A.SupplementalFont supplementalFont8 = new A.SupplementalFont
+        var supplementalFont8 = new A.SupplementalFont
         {
             Script = "Ethi",
             Typeface = "Nyala"
         };
-        A.SupplementalFont supplementalFont9 = new A.SupplementalFont
+        var supplementalFont9 = new A.SupplementalFont
         {
             Script = "Beng",
             Typeface = "Vrinda"
         };
-        A.SupplementalFont supplementalFont10 = new A.SupplementalFont
+        var supplementalFont10 = new A.SupplementalFont
         {
             Script = "Gujr",
             Typeface = "Shruti"
         };
-        A.SupplementalFont supplementalFont11 = new A.SupplementalFont
+        var supplementalFont11 = new A.SupplementalFont
         {
             Script = "Khmr",
             Typeface = "MoolBoran"
         };
-        A.SupplementalFont supplementalFont12 = new A.SupplementalFont
+        var supplementalFont12 = new A.SupplementalFont
         {
             Script = "Knda",
             Typeface = "Tunga"
         };
-        A.SupplementalFont supplementalFont13 = new A.SupplementalFont
+        var supplementalFont13 = new A.SupplementalFont
         {
             Script = "Guru",
             Typeface = "Raavi"
         };
-        A.SupplementalFont supplementalFont14 = new A.SupplementalFont
+        var supplementalFont14 = new A.SupplementalFont
         {
             Script = "Cans",
             Typeface = "Euphemia"
         };
-        A.SupplementalFont supplementalFont15 = new A.SupplementalFont
+        var supplementalFont15 = new A.SupplementalFont
         {
             Script = "Cher",
             Typeface = "Plantagenet Cherokee"
         };
-        A.SupplementalFont supplementalFont16 = new A.SupplementalFont
+        var supplementalFont16 = new A.SupplementalFont
         {
             Script = "Yiii",
             Typeface = "Microsoft Yi Baiti"
         };
-        A.SupplementalFont supplementalFont17 = new A.SupplementalFont
+        var supplementalFont17 = new A.SupplementalFont
         {
             Script = "Tibt",
             Typeface = "Microsoft Himalaya"
         };
-        A.SupplementalFont supplementalFont18 = new A.SupplementalFont
+        var supplementalFont18 = new A.SupplementalFont
         {
             Script = "Thaa",
             Typeface = "MV Boli"
         };
-        A.SupplementalFont supplementalFont19 = new A.SupplementalFont
+        var supplementalFont19 = new A.SupplementalFont
         {
             Script = "Deva",
             Typeface = "Mangal"
         };
-        A.SupplementalFont supplementalFont20 = new A.SupplementalFont
+        var supplementalFont20 = new A.SupplementalFont
         {
             Script = "Telu",
             Typeface = "Gautami"
         };
-        A.SupplementalFont supplementalFont21 = new A.SupplementalFont
+        var supplementalFont21 = new A.SupplementalFont
         {
             Script = "Taml",
             Typeface = "Latha"
         };
-        A.SupplementalFont supplementalFont22 = new A.SupplementalFont
+        var supplementalFont22 = new A.SupplementalFont
         {
             Script = "Syrc",
             Typeface = "Estrangelo Edessa"
         };
-        A.SupplementalFont supplementalFont23 = new A.SupplementalFont
+        var supplementalFont23 = new A.SupplementalFont
         {
             Script = "Orya",
             Typeface = "Kalinga"
         };
-        A.SupplementalFont supplementalFont24 = new A.SupplementalFont
+        var supplementalFont24 = new A.SupplementalFont
         {
             Script = "Mlym",
             Typeface = "Kartika"
         };
-        A.SupplementalFont supplementalFont25 = new A.SupplementalFont
+        var supplementalFont25 = new A.SupplementalFont
         {
             Script = "Laoo",
             Typeface = "DokChampa"
         };
-        A.SupplementalFont supplementalFont26 = new A.SupplementalFont
+        var supplementalFont26 = new A.SupplementalFont
         {
             Script = "Sinh",
             Typeface = "Iskoola Pota"
         };
-        A.SupplementalFont supplementalFont27 = new A.SupplementalFont
+        var supplementalFont27 = new A.SupplementalFont
         {
             Script = "Mong",
             Typeface = "Mongolian Baiti"
         };
-        A.SupplementalFont supplementalFont28 = new A.SupplementalFont
+        var supplementalFont28 = new A.SupplementalFont
         {
             Script = "Viet",
             Typeface = "Times New Roman"
         };
-        A.SupplementalFont supplementalFont29 = new A.SupplementalFont
+        var supplementalFont29 = new A.SupplementalFont
         {
             Script = "Uigh",
             Typeface = "Microsoft Uighur"
         };
-        A.SupplementalFont supplementalFont30 = new A.SupplementalFont
+        var supplementalFont30 = new A.SupplementalFont
         {
             Script = "Geor",
             Typeface = "Sylfaen"
@@ -748,165 +745,165 @@ public static class GeneratedDocument
         majorFont1.Append(supplementalFont29);
         majorFont1.Append(supplementalFont30);
 
-        A.MinorFont minorFont1 = new A.MinorFont();
-        A.LatinFont latinFont2 = new A.LatinFont
+        var minorFont1 = new A.MinorFont();
+        var latinFont2 = new A.LatinFont
         {
             Typeface = "Century"
         };
-        A.EastAsianFont eastAsianFont2 = new A.EastAsianFont
+        var eastAsianFont2 = new A.EastAsianFont
         {
             Typeface = string.Empty
         };
-        A.ComplexScriptFont complexScriptFont2 = new A.ComplexScriptFont
+        var complexScriptFont2 = new A.ComplexScriptFont
         {
             Typeface = string.Empty
         };
-        A.SupplementalFont supplementalFont31 = new A.SupplementalFont
+        var supplementalFont31 = new A.SupplementalFont
         {
             Script = "Jpan",
             Typeface = "ＭＳ 明朝"
         };
-        A.SupplementalFont supplementalFont32 = new A.SupplementalFont
+        var supplementalFont32 = new A.SupplementalFont
         {
             Script = "Hang",
             Typeface = "맑은 고딕"
         };
-        A.SupplementalFont supplementalFont33 = new A.SupplementalFont
+        var supplementalFont33 = new A.SupplementalFont
         {
             Script = "Hans",
             Typeface = "宋体"
         };
-        A.SupplementalFont supplementalFont34 = new A.SupplementalFont
+        var supplementalFont34 = new A.SupplementalFont
         {
             Script = "Hant",
             Typeface = "新細明體"
         };
-        A.SupplementalFont supplementalFont35 = new A.SupplementalFont
+        var supplementalFont35 = new A.SupplementalFont
         {
             Script = "Arab",
             Typeface = "Arial"
         };
-        A.SupplementalFont supplementalFont36 = new A.SupplementalFont
+        var supplementalFont36 = new A.SupplementalFont
         {
             Script = "Hebr",
             Typeface = "Arial"
         };
-        A.SupplementalFont supplementalFont37 = new A.SupplementalFont
+        var supplementalFont37 = new A.SupplementalFont
         {
             Script = "Thai",
             Typeface = "Cordia New"
         };
-        A.SupplementalFont supplementalFont38 = new A.SupplementalFont
+        var supplementalFont38 = new A.SupplementalFont
         {
             Script = "Ethi",
             Typeface = "Nyala"
         };
-        A.SupplementalFont supplementalFont39 = new A.SupplementalFont
+        var supplementalFont39 = new A.SupplementalFont
         {
             Script = "Beng",
             Typeface = "Vrinda"
         };
-        A.SupplementalFont supplementalFont40 = new A.SupplementalFont
+        var supplementalFont40 = new A.SupplementalFont
         {
             Script = "Gujr",
             Typeface = "Shruti"
         };
-        A.SupplementalFont supplementalFont41 = new A.SupplementalFont
+        var supplementalFont41 = new A.SupplementalFont
         {
             Script = "Khmr",
             Typeface = "DaunPenh"
         };
-        A.SupplementalFont supplementalFont42 = new A.SupplementalFont
+        var supplementalFont42 = new A.SupplementalFont
         {
             Script = "Knda",
             Typeface = "Tunga"
         };
-        A.SupplementalFont supplementalFont43 = new A.SupplementalFont
+        var supplementalFont43 = new A.SupplementalFont
         {
             Script = "Guru",
             Typeface = "Raavi"
         };
-        A.SupplementalFont supplementalFont44 = new A.SupplementalFont
+        var supplementalFont44 = new A.SupplementalFont
         {
             Script = "Cans",
             Typeface = "Euphemia"
         };
-        A.SupplementalFont supplementalFont45 = new A.SupplementalFont
+        var supplementalFont45 = new A.SupplementalFont
         {
             Script = "Cher",
             Typeface = "Plantagenet Cherokee"
         };
-        A.SupplementalFont supplementalFont46 = new A.SupplementalFont
+        var supplementalFont46 = new A.SupplementalFont
         {
             Script = "Yiii",
             Typeface = "Microsoft Yi Baiti"
         };
-        A.SupplementalFont supplementalFont47 = new A.SupplementalFont
+        var supplementalFont47 = new A.SupplementalFont
         {
             Script = "Tibt",
             Typeface = "Microsoft Himalaya"
         };
-        A.SupplementalFont supplementalFont48 = new A.SupplementalFont
+        var supplementalFont48 = new A.SupplementalFont
         {
             Script = "Thaa",
             Typeface = "MV Boli"
         };
-        A.SupplementalFont supplementalFont49 = new A.SupplementalFont
+        var supplementalFont49 = new A.SupplementalFont
         {
             Script = "Deva",
             Typeface = "Mangal"
         };
-        A.SupplementalFont supplementalFont50 = new A.SupplementalFont
+        var supplementalFont50 = new A.SupplementalFont
         {
             Script = "Telu",
             Typeface = "Gautami"
         };
-        A.SupplementalFont supplementalFont51 = new A.SupplementalFont
+        var supplementalFont51 = new A.SupplementalFont
         {
             Script = "Taml",
             Typeface = "Latha"
         };
-        A.SupplementalFont supplementalFont52 = new A.SupplementalFont
+        var supplementalFont52 = new A.SupplementalFont
         {
             Script = "Syrc",
             Typeface = "Estrangelo Edessa"
         };
-        A.SupplementalFont supplementalFont53 = new A.SupplementalFont
+        var supplementalFont53 = new A.SupplementalFont
         {
             Script = "Orya",
             Typeface = "Kalinga"
         };
-        A.SupplementalFont supplementalFont54 = new A.SupplementalFont
+        var supplementalFont54 = new A.SupplementalFont
         {
             Script = "Mlym",
             Typeface = "Kartika"
         };
-        A.SupplementalFont supplementalFont55 = new A.SupplementalFont
+        var supplementalFont55 = new A.SupplementalFont
         {
             Script = "Laoo",
             Typeface = "DokChampa"
         };
-        A.SupplementalFont supplementalFont56 = new A.SupplementalFont
+        var supplementalFont56 = new A.SupplementalFont
         {
             Script = "Sinh",
             Typeface = "Iskoola Pota"
         };
-        A.SupplementalFont supplementalFont57 = new A.SupplementalFont
+        var supplementalFont57 = new A.SupplementalFont
         {
             Script = "Mong",
             Typeface = "Mongolian Baiti"
         };
-        A.SupplementalFont supplementalFont58 = new A.SupplementalFont
+        var supplementalFont58 = new A.SupplementalFont
         {
             Script = "Viet",
             Typeface = "Arial"
         };
-        A.SupplementalFont supplementalFont59 = new A.SupplementalFont
+        var supplementalFont59 = new A.SupplementalFont
         {
             Script = "Uigh",
             Typeface = "Microsoft Uighur"
         };
-        A.SupplementalFont supplementalFont60 = new A.SupplementalFont
+        var supplementalFont60 = new A.SupplementalFont
         {
             Script = "Geor",
             Typeface = "Sylfaen"
@@ -949,42 +946,42 @@ public static class GeneratedDocument
         fontScheme1.Append(majorFont1);
         fontScheme1.Append(minorFont1);
 
-        A.FormatScheme formatScheme1 = new A.FormatScheme
+        var formatScheme1 = new A.FormatScheme
         {
             Name = "Office"
         };
 
-        A.FillStyleList fillStyleList1 = new A.FillStyleList();
+        var fillStyleList1 = new A.FillStyleList();
 
-        A.SolidFill solidFill1 = new A.SolidFill();
-        A.SchemeColor schemeColor1 = new A.SchemeColor
+        var solidFill1 = new A.SolidFill();
+        var schemeColor1 = new A.SchemeColor
         {
             Val = A.SchemeColorValues.PhColor
         };
 
         solidFill1.Append(schemeColor1);
 
-        A.GradientFill gradientFill1 = new A.GradientFill
+        var gradientFill1 = new A.GradientFill
         {
             RotateWithShape = true
         };
 
-        A.GradientStopList gradientStopList1 = new A.GradientStopList();
+        var gradientStopList1 = new A.GradientStopList();
 
-        A.GradientStop gradientStop1 = new A.GradientStop
+        var gradientStop1 = new A.GradientStop
         {
             Position = 0
         };
 
-        A.SchemeColor schemeColor2 = new A.SchemeColor
+        var schemeColor2 = new A.SchemeColor
         {
             Val = A.SchemeColorValues.PhColor
         };
-        A.LuminanceModulation luminanceModulation1 = new A.LuminanceModulation
+        var luminanceModulation1 = new A.LuminanceModulation
         {
             Val = 157000
         };
-        A.SaturationModulation saturationModulation1 = new A.SaturationModulation
+        var saturationModulation1 = new A.SaturationModulation
         {
             Val = 101000
         };
@@ -994,20 +991,20 @@ public static class GeneratedDocument
 
         gradientStop1.Append(schemeColor2);
 
-        A.GradientStop gradientStop2 = new A.GradientStop
+        var gradientStop2 = new A.GradientStop
         {
             Position = 50000
         };
 
-        A.SchemeColor schemeColor3 = new A.SchemeColor
+        var schemeColor3 = new A.SchemeColor
         {
             Val = A.SchemeColorValues.PhColor
         };
-        A.LuminanceModulation luminanceModulation2 = new A.LuminanceModulation
+        var luminanceModulation2 = new A.LuminanceModulation
         {
             Val = 137000
         };
-        A.SaturationModulation saturationModulation2 = new A.SaturationModulation
+        var saturationModulation2 = new A.SaturationModulation
         {
             Val = 103000
         };
@@ -1017,20 +1014,20 @@ public static class GeneratedDocument
 
         gradientStop2.Append(schemeColor3);
 
-        A.GradientStop gradientStop3 = new A.GradientStop
+        var gradientStop3 = new A.GradientStop
         {
             Position = 100000
         };
 
-        A.SchemeColor schemeColor4 = new A.SchemeColor
+        var schemeColor4 = new A.SchemeColor
         {
             Val = A.SchemeColorValues.PhColor
         };
-        A.LuminanceModulation luminanceModulation3 = new A.LuminanceModulation
+        var luminanceModulation3 = new A.LuminanceModulation
         {
             Val = 115000
         };
-        A.SaturationModulation saturationModulation3 = new A.SaturationModulation
+        var saturationModulation3 = new A.SaturationModulation
         {
             Val = 109000
         };
@@ -1043,7 +1040,7 @@ public static class GeneratedDocument
         gradientStopList1.Append(gradientStop1);
         gradientStopList1.Append(gradientStop2);
         gradientStopList1.Append(gradientStop3);
-        A.LinearGradientFill linearGradientFill1 = new A.LinearGradientFill
+        var linearGradientFill1 = new A.LinearGradientFill
         {
             Angle = 5400000,
             Scaled = false
@@ -1052,27 +1049,27 @@ public static class GeneratedDocument
         gradientFill1.Append(gradientStopList1);
         gradientFill1.Append(linearGradientFill1);
 
-        A.GradientFill gradientFill2 = new A.GradientFill
+        var gradientFill2 = new A.GradientFill
         {
             RotateWithShape = true
         };
 
-        A.GradientStopList gradientStopList2 = new A.GradientStopList();
+        var gradientStopList2 = new A.GradientStopList();
 
-        A.GradientStop gradientStop4 = new A.GradientStop
+        var gradientStop4 = new A.GradientStop
         {
             Position = 0
         };
 
-        A.SchemeColor schemeColor5 = new A.SchemeColor
+        var schemeColor5 = new A.SchemeColor
         {
             Val = A.SchemeColorValues.PhColor
         };
-        A.SaturationModulation saturationModulation4 = new A.SaturationModulation
+        var saturationModulation4 = new A.SaturationModulation
         {
             Val = 103000
         };
-        A.LuminanceModulation luminanceModulation4 = new A.LuminanceModulation
+        var luminanceModulation4 = new A.LuminanceModulation
         {
             Val = 118000
         };
@@ -1082,20 +1079,20 @@ public static class GeneratedDocument
 
         gradientStop4.Append(schemeColor5);
 
-        A.GradientStop gradientStop5 = new A.GradientStop
+        var gradientStop5 = new A.GradientStop
         {
             Position = 50000
         };
 
-        A.SchemeColor schemeColor6 = new A.SchemeColor
+        var schemeColor6 = new A.SchemeColor
         {
             Val = A.SchemeColorValues.PhColor
         };
-        A.SaturationModulation saturationModulation5 = new A.SaturationModulation
+        var saturationModulation5 = new A.SaturationModulation
         {
             Val = 89000
         };
-        A.LuminanceModulation luminanceModulation5 = new A.LuminanceModulation
+        var luminanceModulation5 = new A.LuminanceModulation
         {
             Val = 91000
         };
@@ -1105,16 +1102,16 @@ public static class GeneratedDocument
 
         gradientStop5.Append(schemeColor6);
 
-        A.GradientStop gradientStop6 = new A.GradientStop
+        var gradientStop6 = new A.GradientStop
         {
             Position = 100000
         };
 
-        A.SchemeColor schemeColor7 = new A.SchemeColor
+        var schemeColor7 = new A.SchemeColor
         {
             Val = A.SchemeColorValues.PhColor
         };
-        A.LuminanceModulation luminanceModulation6 = new A.LuminanceModulation
+        var luminanceModulation6 = new A.LuminanceModulation
         {
             Val = 69000
         };
@@ -1126,7 +1123,7 @@ public static class GeneratedDocument
         gradientStopList2.Append(gradientStop4);
         gradientStopList2.Append(gradientStop5);
         gradientStopList2.Append(gradientStop6);
-        A.LinearGradientFill linearGradientFill2 = new A.LinearGradientFill
+        var linearGradientFill2 = new A.LinearGradientFill
         {
             Angle = 5400000,
             Scaled = false
@@ -1139,9 +1136,9 @@ public static class GeneratedDocument
         fillStyleList1.Append(gradientFill1);
         fillStyleList1.Append(gradientFill2);
 
-        A.LineStyleList lineStyleList1 = new A.LineStyleList();
+        var lineStyleList1 = new A.LineStyleList();
 
-        A.Outline outline1 = new A.Outline
+        var outline1 = new A.Outline
         {
             Width = 6350,
             CapType = A.LineCapValues.Flat,
@@ -1149,14 +1146,14 @@ public static class GeneratedDocument
             Alignment = A.PenAlignmentValues.Center
         };
 
-        A.SolidFill solidFill2 = new A.SolidFill();
-        A.SchemeColor schemeColor8 = new A.SchemeColor
+        var solidFill2 = new A.SolidFill();
+        var schemeColor8 = new A.SchemeColor
         {
             Val = A.SchemeColorValues.PhColor
         };
 
         solidFill2.Append(schemeColor8);
-        A.PresetDash presetDash1 = new A.PresetDash
+        var presetDash1 = new A.PresetDash
         {
             Val = A.PresetLineDashValues.Solid
         };
@@ -1164,7 +1161,7 @@ public static class GeneratedDocument
         outline1.Append(solidFill2);
         outline1.Append(presetDash1);
 
-        A.Outline outline2 = new A.Outline
+        var outline2 = new A.Outline
         {
             Width = 12700,
             CapType = A.LineCapValues.Flat,
@@ -1172,14 +1169,14 @@ public static class GeneratedDocument
             Alignment = A.PenAlignmentValues.Center
         };
 
-        A.SolidFill solidFill3 = new A.SolidFill();
-        A.SchemeColor schemeColor9 = new A.SchemeColor
+        var solidFill3 = new A.SolidFill();
+        var schemeColor9 = new A.SchemeColor
         {
             Val = A.SchemeColorValues.PhColor
         };
 
         solidFill3.Append(schemeColor9);
-        A.PresetDash presetDash2 = new A.PresetDash
+        var presetDash2 = new A.PresetDash
         {
             Val = A.PresetLineDashValues.Solid
         };
@@ -1187,7 +1184,7 @@ public static class GeneratedDocument
         outline2.Append(solidFill3);
         outline2.Append(presetDash2);
 
-        A.Outline outline3 = new A.Outline
+        var outline3 = new A.Outline
         {
             Width = 19050,
             CapType = A.LineCapValues.Flat,
@@ -1195,14 +1192,14 @@ public static class GeneratedDocument
             Alignment = A.PenAlignmentValues.Center
         };
 
-        A.SolidFill solidFill4 = new A.SolidFill();
-        A.SchemeColor schemeColor10 = new A.SchemeColor
+        var solidFill4 = new A.SolidFill();
+        var schemeColor10 = new A.SchemeColor
         {
             Val = A.SchemeColorValues.PhColor
         };
 
         solidFill4.Append(schemeColor10);
-        A.PresetDash presetDash3 = new A.PresetDash
+        var presetDash3 = new A.PresetDash
         {
             Val = A.PresetLineDashValues.Solid
         };
@@ -1214,23 +1211,23 @@ public static class GeneratedDocument
         lineStyleList1.Append(outline2);
         lineStyleList1.Append(outline3);
 
-        A.EffectStyleList effectStyleList1 = new A.EffectStyleList();
+        var effectStyleList1 = new A.EffectStyleList();
 
-        A.EffectStyle effectStyle1 = new A.EffectStyle();
-        A.EffectList effectList1 = new A.EffectList();
+        var effectStyle1 = new A.EffectStyle();
+        var effectList1 = new A.EffectList();
 
         effectStyle1.Append(effectList1);
 
-        A.EffectStyle effectStyle2 = new A.EffectStyle();
-        A.EffectList effectList2 = new A.EffectList();
+        var effectStyle2 = new A.EffectStyle();
+        var effectList2 = new A.EffectList();
 
         effectStyle2.Append(effectList2);
 
-        A.EffectStyle effectStyle3 = new A.EffectStyle();
+        var effectStyle3 = new A.EffectStyle();
 
-        A.EffectList effectList3 = new A.EffectList();
+        var effectList3 = new A.EffectList();
 
-        A.OuterShadow outerShadow1 = new A.OuterShadow
+        var outerShadow1 = new A.OuterShadow
         {
             BlurRadius = 57150L,
             Distance = 19050L,
@@ -1239,11 +1236,11 @@ public static class GeneratedDocument
             RotateWithShape = false
         };
 
-        A.RgbColorModelHex rgbColorModelHex11 = new A.RgbColorModelHex
+        var rgbColorModelHex11 = new A.RgbColorModelHex
         {
             Val = "000000"
         };
-        A.Alpha alpha1 = new A.Alpha
+        var alpha1 = new A.Alpha
         {
             Val = 63000
         };
@@ -1260,41 +1257,41 @@ public static class GeneratedDocument
         effectStyleList1.Append(effectStyle2);
         effectStyleList1.Append(effectStyle3);
 
-        A.BackgroundFillStyleList backgroundFillStyleList1 = new A.BackgroundFillStyleList();
+        var backgroundFillStyleList1 = new A.BackgroundFillStyleList();
 
-        A.SolidFill solidFill5 = new A.SolidFill();
-        A.SchemeColor schemeColor11 = new A.SchemeColor
+        var solidFill5 = new A.SolidFill();
+        var schemeColor11 = new A.SchemeColor
         {
             Val = A.SchemeColorValues.PhColor
         };
 
         solidFill5.Append(schemeColor11);
 
-        A.GradientFill gradientFill3 = new A.GradientFill
+        var gradientFill3 = new A.GradientFill
         {
             RotateWithShape = true
         };
 
-        A.GradientStopList gradientStopList3 = new A.GradientStopList();
+        var gradientStopList3 = new A.GradientStopList();
 
-        A.GradientStop gradientStop7 = new A.GradientStop
+        var gradientStop7 = new A.GradientStop
         {
             Position = 0
         };
 
-        A.SchemeColor schemeColor12 = new A.SchemeColor
+        var schemeColor12 = new A.SchemeColor
         {
             Val = A.SchemeColorValues.PhColor
         };
-        A.Tint tint1 = new A.Tint
+        var tint1 = new A.Tint
         {
             Val = 100000
         };
-        A.SaturationModulation saturationModulation6 = new A.SaturationModulation
+        var saturationModulation6 = new A.SaturationModulation
         {
             Val = 100000
         };
-        A.Shade shade1 = new A.Shade
+        var shade1 = new A.Shade
         {
             Val = 0
         };
@@ -1305,11 +1302,11 @@ public static class GeneratedDocument
 
         gradientStop7.Append(schemeColor12);
 
-        A.GradientStop gradientStop8 = new A.GradientStop
+        var gradientStop8 = new A.GradientStop
         {
             Position = 0
         };
-        A.RgbColorModelPercentage rgbColorModelPercentage1 = new A.RgbColorModelPercentage
+        var rgbColorModelPercentage1 = new A.RgbColorModelPercentage
         {
             RedPortion = 0,
             GreenPortion = 0,
@@ -1318,20 +1315,20 @@ public static class GeneratedDocument
 
         gradientStop8.Append(rgbColorModelPercentage1);
 
-        A.GradientStop gradientStop9 = new A.GradientStop
+        var gradientStop9 = new A.GradientStop
         {
             Position = 100000
         };
 
-        A.SchemeColor schemeColor13 = new A.SchemeColor
+        var schemeColor13 = new A.SchemeColor
         {
             Val = A.SchemeColorValues.PhColor
         };
-        A.Shade shade2 = new A.Shade
+        var shade2 = new A.Shade
         {
             Val = 100000
         };
-        A.SaturationModulation saturationModulation7 = new A.SaturationModulation
+        var saturationModulation7 = new A.SaturationModulation
         {
             Val = 100000
         };
@@ -1344,7 +1341,7 @@ public static class GeneratedDocument
         gradientStopList3.Append(gradientStop7);
         gradientStopList3.Append(gradientStop8);
         gradientStopList3.Append(gradientStop9);
-        A.LinearGradientFill linearGradientFill3 = new A.LinearGradientFill
+        var linearGradientFill3 = new A.LinearGradientFill
         {
             Angle = 5400000,
             Scaled = false
@@ -1353,27 +1350,27 @@ public static class GeneratedDocument
         gradientFill3.Append(gradientStopList3);
         gradientFill3.Append(linearGradientFill3);
 
-        A.GradientFill gradientFill4 = new A.GradientFill
+        var gradientFill4 = new A.GradientFill
         {
             RotateWithShape = true
         };
 
-        A.GradientStopList gradientStopList4 = new A.GradientStopList();
+        var gradientStopList4 = new A.GradientStopList();
 
-        A.GradientStop gradientStop10 = new A.GradientStop
+        var gradientStop10 = new A.GradientStop
         {
             Position = 0
         };
 
-        A.SchemeColor schemeColor14 = new A.SchemeColor
+        var schemeColor14 = new A.SchemeColor
         {
             Val = A.SchemeColorValues.PhColor
         };
-        A.Tint tint2 = new A.Tint
+        var tint2 = new A.Tint
         {
             Val = 80000
         };
-        A.SaturationModulation saturationModulation8 = new A.SaturationModulation
+        var saturationModulation8 = new A.SaturationModulation
         {
             Val = 300000
         };
@@ -1383,20 +1380,20 @@ public static class GeneratedDocument
 
         gradientStop10.Append(schemeColor14);
 
-        A.GradientStop gradientStop11 = new A.GradientStop
+        var gradientStop11 = new A.GradientStop
         {
             Position = 100000
         };
 
-        A.SchemeColor schemeColor15 = new A.SchemeColor
+        var schemeColor15 = new A.SchemeColor
         {
             Val = A.SchemeColorValues.PhColor
         };
-        A.Shade shade3 = new A.Shade
+        var shade3 = new A.Shade
         {
             Val = 30000
         };
-        A.SaturationModulation saturationModulation9 = new A.SaturationModulation
+        var saturationModulation9 = new A.SaturationModulation
         {
             Val = 200000
         };
@@ -1409,11 +1406,11 @@ public static class GeneratedDocument
         gradientStopList4.Append(gradientStop10);
         gradientStopList4.Append(gradientStop11);
 
-        A.PathGradientFill pathGradientFill1 = new A.PathGradientFill
+        var pathGradientFill1 = new A.PathGradientFill
         {
             Path = A.PathShadeValues.Circle
         };
-        A.FillToRectangle fillToRectangle1 = new A.FillToRectangle
+        var fillToRectangle1 = new A.FillToRectangle
         {
             Left = 50000,
             Top = 50000,
@@ -1438,8 +1435,8 @@ public static class GeneratedDocument
         themeElements1.Append(colorScheme1);
         themeElements1.Append(fontScheme1);
         themeElements1.Append(formatScheme1);
-        A.ObjectDefaults objectDefaults1 = new A.ObjectDefaults();
-        A.ExtraColorSchemeList extraColorSchemeList1 = new A.ExtraColorSchemeList();
+        var objectDefaults1 = new A.ObjectDefaults();
+        var extraColorSchemeList1 = new A.ExtraColorSchemeList();
 
         theme1.Append(themeElements1);
         theme1.Append(objectDefaults1);
@@ -1451,7 +1448,7 @@ public static class GeneratedDocument
     // Generates content of documentSettingsPart1.
     static void GenerateDocumentSettingsPart1Content(DocumentSettingsPart documentSettingsPart1)
     {
-        Settings settings1 = new Settings
+        var settings1 = new Settings
         {
             MCAttributes = new MarkupCompatibilityAttributes
             {
@@ -1468,68 +1465,68 @@ public static class GeneratedDocument
         settings1.AddNamespaceDeclaration("w14", "http://schemas.microsoft.com/office/word/2010/wordml");
         settings1.AddNamespaceDeclaration("w15", "http://schemas.microsoft.com/office/word/2012/wordml");
         settings1.AddNamespaceDeclaration("sl", "http://schemas.openxmlformats.org/schemaLibrary/2006/main");
-        Zoom zoom1 = new Zoom
+        var zoom1 = new Zoom
         {
             Percent = "120"
         };
-        DoNotDisplayPageBoundaries doNotDisplayPageBoundaries1 = new DoNotDisplayPageBoundaries();
-        BordersDoNotSurroundHeader bordersDoNotSurroundHeader1 = new BordersDoNotSurroundHeader();
-        BordersDoNotSurroundFooter bordersDoNotSurroundFooter1 = new BordersDoNotSurroundFooter();
-        ProofState proofState1 = new ProofState
+        var doNotDisplayPageBoundaries1 = new DoNotDisplayPageBoundaries();
+        var bordersDoNotSurroundHeader1 = new BordersDoNotSurroundHeader();
+        var bordersDoNotSurroundFooter1 = new BordersDoNotSurroundFooter();
+        var proofState1 = new ProofState
         {
             Spelling = ProofingStateValues.Clean,
             Grammar = ProofingStateValues.Clean
         };
-        DefaultTabStop defaultTabStop1 = new DefaultTabStop
+        var defaultTabStop1 = new DefaultTabStop
         {
             Val = 840
         };
-        DisplayHorizontalDrawingGrid displayHorizontalDrawingGrid1 = new DisplayHorizontalDrawingGrid
+        var displayHorizontalDrawingGrid1 = new DisplayHorizontalDrawingGrid
         {
             Val = 0
         };
-        DisplayVerticalDrawingGrid displayVerticalDrawingGrid1 = new DisplayVerticalDrawingGrid
+        var displayVerticalDrawingGrid1 = new DisplayVerticalDrawingGrid
         {
             Val = 2
         };
-        CharacterSpacingControl characterSpacingControl1 = new CharacterSpacingControl
+        var characterSpacingControl1 = new CharacterSpacingControl
         {
             Val = CharacterSpacingValues.CompressPunctuation
         };
 
-        Compatibility compatibility1 = new Compatibility();
-        SpaceForUnderline spaceForUnderline1 = new SpaceForUnderline();
-        BalanceSingleByteDoubleByteWidth balanceSingleByteDoubleByteWidth1 = new BalanceSingleByteDoubleByteWidth();
-        DoNotLeaveBackslashAlone doNotLeaveBackslashAlone1 = new DoNotLeaveBackslashAlone();
-        UnderlineTrailingSpaces underlineTrailingSpaces1 = new UnderlineTrailingSpaces();
-        DoNotExpandShiftReturn doNotExpandShiftReturn1 = new DoNotExpandShiftReturn();
-        AdjustLineHeightInTable adjustLineHeightInTable1 = new AdjustLineHeightInTable();
-        UseFarEastLayout useFarEastLayout1 = new UseFarEastLayout();
-        CompatibilitySetting compatibilitySetting1 = new CompatibilitySetting
+        var compatibility1 = new Compatibility();
+        var spaceForUnderline1 = new SpaceForUnderline();
+        var balanceSingleByteDoubleByteWidth1 = new BalanceSingleByteDoubleByteWidth();
+        var doNotLeaveBackslashAlone1 = new DoNotLeaveBackslashAlone();
+        var underlineTrailingSpaces1 = new UnderlineTrailingSpaces();
+        var doNotExpandShiftReturn1 = new DoNotExpandShiftReturn();
+        var adjustLineHeightInTable1 = new AdjustLineHeightInTable();
+        var useFarEastLayout1 = new UseFarEastLayout();
+        var compatibilitySetting1 = new CompatibilitySetting
         {
             Name = CompatSettingNameValues.CompatibilityMode,
             Uri = "http://schemas.microsoft.com/office/word",
             Val = "15"
         };
-        CompatibilitySetting compatibilitySetting2 = new CompatibilitySetting
+        var compatibilitySetting2 = new CompatibilitySetting
         {
             Name = CompatSettingNameValues.OverrideTableStyleFontSizeAndJustification,
             Uri = "http://schemas.microsoft.com/office/word",
             Val = "1"
         };
-        CompatibilitySetting compatibilitySetting3 = new CompatibilitySetting
+        var compatibilitySetting3 = new CompatibilitySetting
         {
             Name = CompatSettingNameValues.EnableOpenTypeFeatures,
             Uri = "http://schemas.microsoft.com/office/word",
             Val = "1"
         };
-        CompatibilitySetting compatibilitySetting4 = new CompatibilitySetting
+        var compatibilitySetting4 = new CompatibilitySetting
         {
             Name = CompatSettingNameValues.DoNotFlipMirrorIndents,
             Uri = "http://schemas.microsoft.com/office/word",
             Val = "1"
         };
-        CompatibilitySetting compatibilitySetting5 = new CompatibilitySetting
+        var compatibilitySetting5 = new CompatibilitySetting
         {
             Name = CompatSettingNameValues.DifferentiateMultirowTableHeaders,
             Uri = "http://schemas.microsoft.com/office/word",
@@ -1549,20 +1546,20 @@ public static class GeneratedDocument
         compatibility1.Append(compatibilitySetting4);
         compatibility1.Append(compatibilitySetting5);
 
-        Rsids rsids1 = new Rsids();
-        RsidRoot rsidRoot1 = new RsidRoot
+        var rsids1 = new Rsids();
+        var rsidRoot1 = new RsidRoot
         {
             Val = "009423EF"
         };
-        Rsid rsid1 = new Rsid
+        var rsid1 = new Rsid
         {
             Val = "0008591D"
         };
-        Rsid rsid2 = new Rsid
+        var rsid2 = new Rsid
         {
             Val = "000F6BB9"
         };
-        Rsid rsid3 = new Rsid
+        var rsid3 = new Rsid
         {
             Val = "009423EF"
         };
@@ -1572,45 +1569,45 @@ public static class GeneratedDocument
         rsids1.Append(rsid2);
         rsids1.Append(rsid3);
 
-        M.MathProperties mathProperties1 = new M.MathProperties();
-        M.MathFont mathFont1 = new M.MathFont
+        var mathProperties1 = new M.MathProperties();
+        var mathFont1 = new M.MathFont
         {
             Val = "Cambria Math"
         };
-        M.BreakBinary breakBinary1 = new M.BreakBinary
+        var breakBinary1 = new M.BreakBinary
         {
             Val = M.BreakBinaryOperatorValues.Before
         };
-        M.BreakBinarySubtraction breakBinarySubtraction1 = new M.BreakBinarySubtraction
+        var breakBinarySubtraction1 = new M.BreakBinarySubtraction
         {
             Val = M.BreakBinarySubtractionValues.MinusMinus
         };
-        M.SmallFraction smallFraction1 = new M.SmallFraction
+        var smallFraction1 = new M.SmallFraction
         {
             Val = M.BooleanValues.Zero
         };
-        M.DisplayDefaults displayDefaults1 = new M.DisplayDefaults();
-        M.LeftMargin leftMargin1 = new M.LeftMargin
+        var displayDefaults1 = new M.DisplayDefaults();
+        var leftMargin1 = new M.LeftMargin
         {
             Val = 0U
         };
-        M.RightMargin rightMargin1 = new M.RightMargin
+        var rightMargin1 = new M.RightMargin
         {
             Val = 0U
         };
-        M.DefaultJustification defaultJustification1 = new M.DefaultJustification
+        var defaultJustification1 = new M.DefaultJustification
         {
             Val = M.JustificationValues.CenterGroup
         };
-        M.WrapIndent wrapIndent1 = new M.WrapIndent
+        var wrapIndent1 = new M.WrapIndent
         {
             Val = 1440U
         };
-        M.IntegralLimitLocation integralLimitLocation1 = new M.IntegralLimitLocation
+        var integralLimitLocation1 = new M.IntegralLimitLocation
         {
             Val = M.LimitLocationValues.SubscriptSuperscript
         };
-        M.NaryLimitLocation naryLimitLocation1 = new M.NaryLimitLocation
+        var naryLimitLocation1 = new M.NaryLimitLocation
         {
             Val = M.LimitLocationValues.UnderOver
         };
@@ -1626,12 +1623,12 @@ public static class GeneratedDocument
         mathProperties1.Append(wrapIndent1);
         mathProperties1.Append(integralLimitLocation1);
         mathProperties1.Append(naryLimitLocation1);
-        ThemeFontLanguages themeFontLanguages1 = new ThemeFontLanguages
+        var themeFontLanguages1 = new ThemeFontLanguages
         {
             Val = "en-US",
             EastAsia = "ja-JP"
         };
-        ColorSchemeMapping colorSchemeMapping1 = new ColorSchemeMapping
+        var colorSchemeMapping1 = new ColorSchemeMapping
         {
             Background1 = ColorSchemeIndexValues.Light1,
             Text1 = ColorSchemeIndexValues.Dark1,
@@ -1647,25 +1644,25 @@ public static class GeneratedDocument
             FollowedHyperlink = ColorSchemeIndexValues.FollowedHyperlink
         };
 
-        ShapeDefaults shapeDefaults1 = new ShapeDefaults();
+        var shapeDefaults1 = new ShapeDefaults();
 
-        Ovml.ShapeDefaults shapeDefaults2 = new Ovml.ShapeDefaults
+        var shapeDefaults2 = new Ovml.ShapeDefaults
         {
             Extension = V.ExtensionHandlingBehaviorValues.Edit,
             MaxShapeId = 1026
         };
-        V.TextBox textBox1 = new V.TextBox
+        var textBox1 = new V.TextBox
         {
             Inset = "5.85pt,.7pt,5.85pt,.7pt"
         };
 
         shapeDefaults2.Append(textBox1);
 
-        Ovml.ShapeLayout shapeLayout1 = new Ovml.ShapeLayout
+        var shapeLayout1 = new Ovml.ShapeLayout
         {
             Extension = V.ExtensionHandlingBehaviorValues.Edit
         };
-        Ovml.ShapeIdMap shapeIdMap1 = new Ovml.ShapeIdMap
+        var shapeIdMap1 = new Ovml.ShapeIdMap
         {
             Extension = V.ExtensionHandlingBehaviorValues.Edit,
             Data = "1"
@@ -1675,20 +1672,20 @@ public static class GeneratedDocument
 
         shapeDefaults1.Append(shapeDefaults2);
         shapeDefaults1.Append(shapeLayout1);
-        DecimalSymbol decimalSymbol1 = new DecimalSymbol
+        var decimalSymbol1 = new DecimalSymbol
         {
             Val = "."
         };
-        ListSeparator listSeparator1 = new ListSeparator
+        var listSeparator1 = new ListSeparator
         {
             Val = ","
         };
-        W14.DocumentId documentId1 = new W14.DocumentId
+        var documentId1 = new W14.DocumentId
         {
             Val = "5F9C04B8"
         };
-        W15.ChartTrackingRefBased chartTrackingRefBased1 = new W15.ChartTrackingRefBased();
-        W15.PersistentDocumentId persistentDocumentId1 = new W15.PersistentDocumentId
+        var chartTrackingRefBased1 = new W15.ChartTrackingRefBased();
+        var persistentDocumentId1 = new W15.PersistentDocumentId
         {
             Val = "{F93C67B3-65D9-4EFC-B3C8-42982111CA48}"
         };
@@ -1720,7 +1717,7 @@ public static class GeneratedDocument
     // Generates content of styleDefinitionsPart1.
     static void GenerateStyleDefinitionsPart1Content(StyleDefinitionsPart styleDefinitionsPart1)
     {
-        Styles styles1 = new Styles
+        var styles1 = new Styles
         {
             MCAttributes = new MarkupCompatibilityAttributes
             {
@@ -1733,31 +1730,31 @@ public static class GeneratedDocument
         styles1.AddNamespaceDeclaration("w14", "http://schemas.microsoft.com/office/word/2010/wordml");
         styles1.AddNamespaceDeclaration("w15", "http://schemas.microsoft.com/office/word/2012/wordml");
 
-        DocDefaults docDefaults1 = new DocDefaults();
+        var docDefaults1 = new DocDefaults();
 
-        RunPropertiesDefault runPropertiesDefault1 = new RunPropertiesDefault();
+        var runPropertiesDefault1 = new RunPropertiesDefault();
 
-        RunPropertiesBaseStyle runPropertiesBaseStyle1 = new RunPropertiesBaseStyle();
-        RunFonts runFonts3 = new RunFonts
+        var runPropertiesBaseStyle1 = new RunPropertiesBaseStyle();
+        var runFonts3 = new RunFonts
         {
             AsciiTheme = ThemeFontValues.MinorHighAnsi,
             HighAnsiTheme = ThemeFontValues.MinorHighAnsi,
             EastAsiaTheme = ThemeFontValues.MinorEastAsia,
             ComplexScriptTheme = ThemeFontValues.MinorBidi
         };
-        Kern kern1 = new Kern
+        var kern1 = new Kern
         {
             Val = 2U
         };
-        FontSize fontSize1 = new FontSize
+        var fontSize1 = new FontSize
         {
             Val = "21"
         };
-        FontSizeComplexScript fontSizeComplexScript1 = new FontSizeComplexScript
+        var fontSizeComplexScript1 = new FontSizeComplexScript
         {
             Val = "22"
         };
-        Languages languages1 = new Languages
+        var languages1 = new Languages
         {
             Val = "en-US",
             EastAsia = "ja-JP",
@@ -1771,12 +1768,12 @@ public static class GeneratedDocument
         runPropertiesBaseStyle1.Append(languages1);
 
         runPropertiesDefault1.Append(runPropertiesBaseStyle1);
-        ParagraphPropertiesDefault paragraphPropertiesDefault1 = new ParagraphPropertiesDefault();
+        var paragraphPropertiesDefault1 = new ParagraphPropertiesDefault();
 
         docDefaults1.Append(runPropertiesDefault1);
         docDefaults1.Append(paragraphPropertiesDefault1);
 
-        LatentStyles latentStyles1 = new LatentStyles
+        var latentStyles1 = new LatentStyles
         {
             DefaultLockedState = false,
             DefaultUiPriority = 99,
@@ -1785,19 +1782,19 @@ public static class GeneratedDocument
             DefaultPrimaryStyle = false,
             Count = 371
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo1 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo1 = new LatentStyleExceptionInfo
         {
             Name = "Normal",
             UiPriority = 0,
             PrimaryStyle = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo2 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo2 = new LatentStyleExceptionInfo
         {
             Name = "heading 1",
             UiPriority = 9,
             PrimaryStyle = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo3 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo3 = new LatentStyleExceptionInfo
         {
             Name = "heading 2",
             UiPriority = 9,
@@ -1805,7 +1802,7 @@ public static class GeneratedDocument
             UnhideWhenUsed = true,
             PrimaryStyle = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo4 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo4 = new LatentStyleExceptionInfo
         {
             Name = "heading 3",
             UiPriority = 9,
@@ -1813,7 +1810,7 @@ public static class GeneratedDocument
             UnhideWhenUsed = true,
             PrimaryStyle = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo5 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo5 = new LatentStyleExceptionInfo
         {
             Name = "heading 4",
             UiPriority = 9,
@@ -1821,7 +1818,7 @@ public static class GeneratedDocument
             UnhideWhenUsed = true,
             PrimaryStyle = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo6 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo6 = new LatentStyleExceptionInfo
         {
             Name = "heading 5",
             UiPriority = 9,
@@ -1829,7 +1826,7 @@ public static class GeneratedDocument
             UnhideWhenUsed = true,
             PrimaryStyle = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo7 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo7 = new LatentStyleExceptionInfo
         {
             Name = "heading 6",
             UiPriority = 9,
@@ -1837,7 +1834,7 @@ public static class GeneratedDocument
             UnhideWhenUsed = true,
             PrimaryStyle = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo8 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo8 = new LatentStyleExceptionInfo
         {
             Name = "heading 7",
             UiPriority = 9,
@@ -1845,7 +1842,7 @@ public static class GeneratedDocument
             UnhideWhenUsed = true,
             PrimaryStyle = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo9 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo9 = new LatentStyleExceptionInfo
         {
             Name = "heading 8",
             UiPriority = 9,
@@ -1853,7 +1850,7 @@ public static class GeneratedDocument
             UnhideWhenUsed = true,
             PrimaryStyle = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo10 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo10 = new LatentStyleExceptionInfo
         {
             Name = "heading 9",
             UiPriority = 9,
@@ -1861,160 +1858,160 @@ public static class GeneratedDocument
             UnhideWhenUsed = true,
             PrimaryStyle = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo11 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo11 = new LatentStyleExceptionInfo
         {
             Name = "index 1",
             SemiHidden = true,
             UnhideWhenUsed = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo12 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo12 = new LatentStyleExceptionInfo
         {
             Name = "index 2",
             SemiHidden = true,
             UnhideWhenUsed = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo13 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo13 = new LatentStyleExceptionInfo
         {
             Name = "index 3",
             SemiHidden = true,
             UnhideWhenUsed = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo14 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo14 = new LatentStyleExceptionInfo
         {
             Name = "index 4",
             SemiHidden = true,
             UnhideWhenUsed = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo15 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo15 = new LatentStyleExceptionInfo
         {
             Name = "index 5",
             SemiHidden = true,
             UnhideWhenUsed = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo16 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo16 = new LatentStyleExceptionInfo
         {
             Name = "index 6",
             SemiHidden = true,
             UnhideWhenUsed = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo17 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo17 = new LatentStyleExceptionInfo
         {
             Name = "index 7",
             SemiHidden = true,
             UnhideWhenUsed = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo18 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo18 = new LatentStyleExceptionInfo
         {
             Name = "index 8",
             SemiHidden = true,
             UnhideWhenUsed = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo19 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo19 = new LatentStyleExceptionInfo
         {
             Name = "index 9",
             SemiHidden = true,
             UnhideWhenUsed = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo20 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo20 = new LatentStyleExceptionInfo
         {
             Name = "toc 1",
             UiPriority = 39,
             SemiHidden = true,
             UnhideWhenUsed = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo21 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo21 = new LatentStyleExceptionInfo
         {
             Name = "toc 2",
             UiPriority = 39,
             SemiHidden = true,
             UnhideWhenUsed = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo22 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo22 = new LatentStyleExceptionInfo
         {
             Name = "toc 3",
             UiPriority = 39,
             SemiHidden = true,
             UnhideWhenUsed = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo23 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo23 = new LatentStyleExceptionInfo
         {
             Name = "toc 4",
             UiPriority = 39,
             SemiHidden = true,
             UnhideWhenUsed = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo24 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo24 = new LatentStyleExceptionInfo
         {
             Name = "toc 5",
             UiPriority = 39,
             SemiHidden = true,
             UnhideWhenUsed = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo25 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo25 = new LatentStyleExceptionInfo
         {
             Name = "toc 6",
             UiPriority = 39,
             SemiHidden = true,
             UnhideWhenUsed = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo26 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo26 = new LatentStyleExceptionInfo
         {
             Name = "toc 7",
             UiPriority = 39,
             SemiHidden = true,
             UnhideWhenUsed = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo27 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo27 = new LatentStyleExceptionInfo
         {
             Name = "toc 8",
             UiPriority = 39,
             SemiHidden = true,
             UnhideWhenUsed = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo28 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo28 = new LatentStyleExceptionInfo
         {
             Name = "toc 9",
             UiPriority = 39,
             SemiHidden = true,
             UnhideWhenUsed = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo29 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo29 = new LatentStyleExceptionInfo
         {
             Name = "Normal Indent",
             SemiHidden = true,
             UnhideWhenUsed = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo30 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo30 = new LatentStyleExceptionInfo
         {
             Name = "footnote text",
             SemiHidden = true,
             UnhideWhenUsed = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo31 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo31 = new LatentStyleExceptionInfo
         {
             Name = "annotation text",
             SemiHidden = true,
             UnhideWhenUsed = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo32 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo32 = new LatentStyleExceptionInfo
         {
             Name = "header",
             SemiHidden = true,
             UnhideWhenUsed = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo33 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo33 = new LatentStyleExceptionInfo
         {
             Name = "footer",
             SemiHidden = true,
             UnhideWhenUsed = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo34 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo34 = new LatentStyleExceptionInfo
         {
             Name = "index heading",
             SemiHidden = true,
             UnhideWhenUsed = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo35 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo35 = new LatentStyleExceptionInfo
         {
             Name = "caption",
             UiPriority = 35,
@@ -2022,1294 +2019,1294 @@ public static class GeneratedDocument
             UnhideWhenUsed = true,
             PrimaryStyle = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo36 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo36 = new LatentStyleExceptionInfo
         {
             Name = "table of figures",
             SemiHidden = true,
             UnhideWhenUsed = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo37 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo37 = new LatentStyleExceptionInfo
         {
             Name = "envelope address",
             SemiHidden = true,
             UnhideWhenUsed = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo38 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo38 = new LatentStyleExceptionInfo
         {
             Name = "envelope return",
             SemiHidden = true,
             UnhideWhenUsed = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo39 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo39 = new LatentStyleExceptionInfo
         {
             Name = "footnote reference",
             SemiHidden = true,
             UnhideWhenUsed = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo40 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo40 = new LatentStyleExceptionInfo
         {
             Name = "annotation reference",
             SemiHidden = true,
             UnhideWhenUsed = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo41 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo41 = new LatentStyleExceptionInfo
         {
             Name = "line number",
             SemiHidden = true,
             UnhideWhenUsed = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo42 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo42 = new LatentStyleExceptionInfo
         {
             Name = "page number",
             SemiHidden = true,
             UnhideWhenUsed = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo43 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo43 = new LatentStyleExceptionInfo
         {
             Name = "endnote reference",
             SemiHidden = true,
             UnhideWhenUsed = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo44 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo44 = new LatentStyleExceptionInfo
         {
             Name = "endnote text",
             SemiHidden = true,
             UnhideWhenUsed = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo45 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo45 = new LatentStyleExceptionInfo
         {
             Name = "table of authorities",
             SemiHidden = true,
             UnhideWhenUsed = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo46 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo46 = new LatentStyleExceptionInfo
         {
             Name = "macro",
             SemiHidden = true,
             UnhideWhenUsed = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo47 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo47 = new LatentStyleExceptionInfo
         {
             Name = "toa heading",
             SemiHidden = true,
             UnhideWhenUsed = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo48 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo48 = new LatentStyleExceptionInfo
         {
             Name = "List",
             SemiHidden = true,
             UnhideWhenUsed = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo49 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo49 = new LatentStyleExceptionInfo
         {
             Name = "List Bullet",
             SemiHidden = true,
             UnhideWhenUsed = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo50 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo50 = new LatentStyleExceptionInfo
         {
             Name = "List Number",
             SemiHidden = true,
             UnhideWhenUsed = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo51 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo51 = new LatentStyleExceptionInfo
         {
             Name = "List 2",
             SemiHidden = true,
             UnhideWhenUsed = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo52 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo52 = new LatentStyleExceptionInfo
         {
             Name = "List 3",
             SemiHidden = true,
             UnhideWhenUsed = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo53 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo53 = new LatentStyleExceptionInfo
         {
             Name = "List 4",
             SemiHidden = true,
             UnhideWhenUsed = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo54 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo54 = new LatentStyleExceptionInfo
         {
             Name = "List 5",
             SemiHidden = true,
             UnhideWhenUsed = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo55 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo55 = new LatentStyleExceptionInfo
         {
             Name = "List Bullet 2",
             SemiHidden = true,
             UnhideWhenUsed = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo56 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo56 = new LatentStyleExceptionInfo
         {
             Name = "List Bullet 3",
             SemiHidden = true,
             UnhideWhenUsed = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo57 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo57 = new LatentStyleExceptionInfo
         {
             Name = "List Bullet 4",
             SemiHidden = true,
             UnhideWhenUsed = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo58 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo58 = new LatentStyleExceptionInfo
         {
             Name = "List Bullet 5",
             SemiHidden = true,
             UnhideWhenUsed = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo59 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo59 = new LatentStyleExceptionInfo
         {
             Name = "List Number 2",
             SemiHidden = true,
             UnhideWhenUsed = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo60 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo60 = new LatentStyleExceptionInfo
         {
             Name = "List Number 3",
             SemiHidden = true,
             UnhideWhenUsed = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo61 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo61 = new LatentStyleExceptionInfo
         {
             Name = "List Number 4",
             SemiHidden = true,
             UnhideWhenUsed = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo62 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo62 = new LatentStyleExceptionInfo
         {
             Name = "List Number 5",
             SemiHidden = true,
             UnhideWhenUsed = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo63 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo63 = new LatentStyleExceptionInfo
         {
             Name = "Title",
             UiPriority = 10,
             PrimaryStyle = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo64 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo64 = new LatentStyleExceptionInfo
         {
             Name = "Closing",
             SemiHidden = true,
             UnhideWhenUsed = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo65 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo65 = new LatentStyleExceptionInfo
         {
             Name = "Signature",
             SemiHidden = true,
             UnhideWhenUsed = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo66 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo66 = new LatentStyleExceptionInfo
         {
             Name = "Default Paragraph Font",
             UiPriority = 1,
             SemiHidden = true,
             UnhideWhenUsed = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo67 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo67 = new LatentStyleExceptionInfo
         {
             Name = "Body Text",
             SemiHidden = true,
             UnhideWhenUsed = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo68 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo68 = new LatentStyleExceptionInfo
         {
             Name = "Body Text Indent",
             SemiHidden = true,
             UnhideWhenUsed = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo69 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo69 = new LatentStyleExceptionInfo
         {
             Name = "List Continue",
             SemiHidden = true,
             UnhideWhenUsed = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo70 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo70 = new LatentStyleExceptionInfo
         {
             Name = "List Continue 2",
             SemiHidden = true,
             UnhideWhenUsed = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo71 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo71 = new LatentStyleExceptionInfo
         {
             Name = "List Continue 3",
             SemiHidden = true,
             UnhideWhenUsed = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo72 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo72 = new LatentStyleExceptionInfo
         {
             Name = "List Continue 4",
             SemiHidden = true,
             UnhideWhenUsed = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo73 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo73 = new LatentStyleExceptionInfo
         {
             Name = "List Continue 5",
             SemiHidden = true,
             UnhideWhenUsed = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo74 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo74 = new LatentStyleExceptionInfo
         {
             Name = "Message Header",
             SemiHidden = true,
             UnhideWhenUsed = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo75 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo75 = new LatentStyleExceptionInfo
         {
             Name = "Subtitle",
             UiPriority = 11,
             PrimaryStyle = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo76 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo76 = new LatentStyleExceptionInfo
         {
             Name = "Salutation",
             SemiHidden = true,
             UnhideWhenUsed = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo77 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo77 = new LatentStyleExceptionInfo
         {
             Name = "Date",
             SemiHidden = true,
             UnhideWhenUsed = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo78 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo78 = new LatentStyleExceptionInfo
         {
             Name = "Body Text First Indent",
             SemiHidden = true,
             UnhideWhenUsed = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo79 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo79 = new LatentStyleExceptionInfo
         {
             Name = "Body Text First Indent 2",
             SemiHidden = true,
             UnhideWhenUsed = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo80 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo80 = new LatentStyleExceptionInfo
         {
             Name = "Note Heading",
             SemiHidden = true,
             UnhideWhenUsed = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo81 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo81 = new LatentStyleExceptionInfo
         {
             Name = "Body Text 2",
             SemiHidden = true,
             UnhideWhenUsed = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo82 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo82 = new LatentStyleExceptionInfo
         {
             Name = "Body Text 3",
             SemiHidden = true,
             UnhideWhenUsed = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo83 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo83 = new LatentStyleExceptionInfo
         {
             Name = "Body Text Indent 2",
             SemiHidden = true,
             UnhideWhenUsed = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo84 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo84 = new LatentStyleExceptionInfo
         {
             Name = "Body Text Indent 3",
             SemiHidden = true,
             UnhideWhenUsed = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo85 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo85 = new LatentStyleExceptionInfo
         {
             Name = "Block Text",
             SemiHidden = true,
             UnhideWhenUsed = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo86 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo86 = new LatentStyleExceptionInfo
         {
             Name = "Hyperlink",
             SemiHidden = true,
             UnhideWhenUsed = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo87 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo87 = new LatentStyleExceptionInfo
         {
             Name = "FollowedHyperlink",
             SemiHidden = true,
             UnhideWhenUsed = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo88 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo88 = new LatentStyleExceptionInfo
         {
             Name = "Strong",
             UiPriority = 22,
             PrimaryStyle = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo89 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo89 = new LatentStyleExceptionInfo
         {
             Name = "Emphasis",
             UiPriority = 20,
             PrimaryStyle = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo90 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo90 = new LatentStyleExceptionInfo
         {
             Name = "Document Map",
             SemiHidden = true,
             UnhideWhenUsed = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo91 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo91 = new LatentStyleExceptionInfo
         {
             Name = "Plain Text",
             SemiHidden = true,
             UnhideWhenUsed = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo92 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo92 = new LatentStyleExceptionInfo
         {
             Name = "E-mail Signature",
             SemiHidden = true,
             UnhideWhenUsed = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo93 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo93 = new LatentStyleExceptionInfo
         {
             Name = "HTML Top of Form",
             SemiHidden = true,
             UnhideWhenUsed = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo94 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo94 = new LatentStyleExceptionInfo
         {
             Name = "HTML Bottom of Form",
             SemiHidden = true,
             UnhideWhenUsed = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo95 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo95 = new LatentStyleExceptionInfo
         {
             Name = "Normal (Web)",
             SemiHidden = true,
             UnhideWhenUsed = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo96 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo96 = new LatentStyleExceptionInfo
         {
             Name = "HTML Acronym",
             SemiHidden = true,
             UnhideWhenUsed = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo97 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo97 = new LatentStyleExceptionInfo
         {
             Name = "HTML Address",
             SemiHidden = true,
             UnhideWhenUsed = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo98 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo98 = new LatentStyleExceptionInfo
         {
             Name = "HTML Cite",
             SemiHidden = true,
             UnhideWhenUsed = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo99 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo99 = new LatentStyleExceptionInfo
         {
             Name = "HTML Code",
             SemiHidden = true,
             UnhideWhenUsed = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo100 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo100 = new LatentStyleExceptionInfo
         {
             Name = "HTML Definition",
             SemiHidden = true,
             UnhideWhenUsed = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo101 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo101 = new LatentStyleExceptionInfo
         {
             Name = "HTML Keyboard",
             SemiHidden = true,
             UnhideWhenUsed = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo102 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo102 = new LatentStyleExceptionInfo
         {
             Name = "HTML Preformatted",
             SemiHidden = true,
             UnhideWhenUsed = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo103 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo103 = new LatentStyleExceptionInfo
         {
             Name = "HTML Sample",
             SemiHidden = true,
             UnhideWhenUsed = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo104 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo104 = new LatentStyleExceptionInfo
         {
             Name = "HTML Typewriter",
             SemiHidden = true,
             UnhideWhenUsed = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo105 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo105 = new LatentStyleExceptionInfo
         {
             Name = "HTML Variable",
             SemiHidden = true,
             UnhideWhenUsed = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo106 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo106 = new LatentStyleExceptionInfo
         {
             Name = "Normal Table",
             SemiHidden = true,
             UnhideWhenUsed = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo107 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo107 = new LatentStyleExceptionInfo
         {
             Name = "annotation subject",
             SemiHidden = true,
             UnhideWhenUsed = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo108 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo108 = new LatentStyleExceptionInfo
         {
             Name = "No List",
             SemiHidden = true,
             UnhideWhenUsed = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo109 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo109 = new LatentStyleExceptionInfo
         {
             Name = "Outline List 1",
             SemiHidden = true,
             UnhideWhenUsed = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo110 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo110 = new LatentStyleExceptionInfo
         {
             Name = "Outline List 2",
             SemiHidden = true,
             UnhideWhenUsed = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo111 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo111 = new LatentStyleExceptionInfo
         {
             Name = "Outline List 3",
             SemiHidden = true,
             UnhideWhenUsed = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo112 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo112 = new LatentStyleExceptionInfo
         {
             Name = "Table Simple 1",
             SemiHidden = true,
             UnhideWhenUsed = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo113 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo113 = new LatentStyleExceptionInfo
         {
             Name = "Table Simple 2",
             SemiHidden = true,
             UnhideWhenUsed = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo114 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo114 = new LatentStyleExceptionInfo
         {
             Name = "Table Simple 3",
             SemiHidden = true,
             UnhideWhenUsed = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo115 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo115 = new LatentStyleExceptionInfo
         {
             Name = "Table Classic 1",
             SemiHidden = true,
             UnhideWhenUsed = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo116 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo116 = new LatentStyleExceptionInfo
         {
             Name = "Table Classic 2",
             SemiHidden = true,
             UnhideWhenUsed = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo117 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo117 = new LatentStyleExceptionInfo
         {
             Name = "Table Classic 3",
             SemiHidden = true,
             UnhideWhenUsed = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo118 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo118 = new LatentStyleExceptionInfo
         {
             Name = "Table Classic 4",
             SemiHidden = true,
             UnhideWhenUsed = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo119 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo119 = new LatentStyleExceptionInfo
         {
             Name = "Table Colorful 1",
             SemiHidden = true,
             UnhideWhenUsed = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo120 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo120 = new LatentStyleExceptionInfo
         {
             Name = "Table Colorful 2",
             SemiHidden = true,
             UnhideWhenUsed = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo121 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo121 = new LatentStyleExceptionInfo
         {
             Name = "Table Colorful 3",
             SemiHidden = true,
             UnhideWhenUsed = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo122 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo122 = new LatentStyleExceptionInfo
         {
             Name = "Table Columns 1",
             SemiHidden = true,
             UnhideWhenUsed = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo123 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo123 = new LatentStyleExceptionInfo
         {
             Name = "Table Columns 2",
             SemiHidden = true,
             UnhideWhenUsed = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo124 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo124 = new LatentStyleExceptionInfo
         {
             Name = "Table Columns 3",
             SemiHidden = true,
             UnhideWhenUsed = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo125 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo125 = new LatentStyleExceptionInfo
         {
             Name = "Table Columns 4",
             SemiHidden = true,
             UnhideWhenUsed = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo126 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo126 = new LatentStyleExceptionInfo
         {
             Name = "Table Columns 5",
             SemiHidden = true,
             UnhideWhenUsed = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo127 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo127 = new LatentStyleExceptionInfo
         {
             Name = "Table Grid 1",
             SemiHidden = true,
             UnhideWhenUsed = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo128 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo128 = new LatentStyleExceptionInfo
         {
             Name = "Table Grid 2",
             SemiHidden = true,
             UnhideWhenUsed = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo129 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo129 = new LatentStyleExceptionInfo
         {
             Name = "Table Grid 3",
             SemiHidden = true,
             UnhideWhenUsed = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo130 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo130 = new LatentStyleExceptionInfo
         {
             Name = "Table Grid 4",
             SemiHidden = true,
             UnhideWhenUsed = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo131 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo131 = new LatentStyleExceptionInfo
         {
             Name = "Table Grid 5",
             SemiHidden = true,
             UnhideWhenUsed = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo132 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo132 = new LatentStyleExceptionInfo
         {
             Name = "Table Grid 6",
             SemiHidden = true,
             UnhideWhenUsed = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo133 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo133 = new LatentStyleExceptionInfo
         {
             Name = "Table Grid 7",
             SemiHidden = true,
             UnhideWhenUsed = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo134 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo134 = new LatentStyleExceptionInfo
         {
             Name = "Table Grid 8",
             SemiHidden = true,
             UnhideWhenUsed = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo135 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo135 = new LatentStyleExceptionInfo
         {
             Name = "Table List 1",
             SemiHidden = true,
             UnhideWhenUsed = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo136 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo136 = new LatentStyleExceptionInfo
         {
             Name = "Table List 2",
             SemiHidden = true,
             UnhideWhenUsed = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo137 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo137 = new LatentStyleExceptionInfo
         {
             Name = "Table List 3",
             SemiHidden = true,
             UnhideWhenUsed = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo138 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo138 = new LatentStyleExceptionInfo
         {
             Name = "Table List 4",
             SemiHidden = true,
             UnhideWhenUsed = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo139 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo139 = new LatentStyleExceptionInfo
         {
             Name = "Table List 5",
             SemiHidden = true,
             UnhideWhenUsed = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo140 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo140 = new LatentStyleExceptionInfo
         {
             Name = "Table List 6",
             SemiHidden = true,
             UnhideWhenUsed = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo141 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo141 = new LatentStyleExceptionInfo
         {
             Name = "Table List 7",
             SemiHidden = true,
             UnhideWhenUsed = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo142 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo142 = new LatentStyleExceptionInfo
         {
             Name = "Table List 8",
             SemiHidden = true,
             UnhideWhenUsed = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo143 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo143 = new LatentStyleExceptionInfo
         {
             Name = "Table 3D effects 1",
             SemiHidden = true,
             UnhideWhenUsed = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo144 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo144 = new LatentStyleExceptionInfo
         {
             Name = "Table 3D effects 2",
             SemiHidden = true,
             UnhideWhenUsed = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo145 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo145 = new LatentStyleExceptionInfo
         {
             Name = "Table 3D effects 3",
             SemiHidden = true,
             UnhideWhenUsed = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo146 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo146 = new LatentStyleExceptionInfo
         {
             Name = "Table Contemporary",
             SemiHidden = true,
             UnhideWhenUsed = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo147 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo147 = new LatentStyleExceptionInfo
         {
             Name = "Table Elegant",
             SemiHidden = true,
             UnhideWhenUsed = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo148 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo148 = new LatentStyleExceptionInfo
         {
             Name = "Table Professional",
             SemiHidden = true,
             UnhideWhenUsed = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo149 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo149 = new LatentStyleExceptionInfo
         {
             Name = "Table Subtle 1",
             SemiHidden = true,
             UnhideWhenUsed = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo150 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo150 = new LatentStyleExceptionInfo
         {
             Name = "Table Subtle 2",
             SemiHidden = true,
             UnhideWhenUsed = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo151 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo151 = new LatentStyleExceptionInfo
         {
             Name = "Table Web 1",
             SemiHidden = true,
             UnhideWhenUsed = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo152 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo152 = new LatentStyleExceptionInfo
         {
             Name = "Table Web 2",
             SemiHidden = true,
             UnhideWhenUsed = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo153 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo153 = new LatentStyleExceptionInfo
         {
             Name = "Table Web 3",
             SemiHidden = true,
             UnhideWhenUsed = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo154 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo154 = new LatentStyleExceptionInfo
         {
             Name = "Balloon Text",
             SemiHidden = true,
             UnhideWhenUsed = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo155 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo155 = new LatentStyleExceptionInfo
         {
             Name = "Table Grid",
             UiPriority = 59
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo156 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo156 = new LatentStyleExceptionInfo
         {
             Name = "Table Theme",
             SemiHidden = true,
             UnhideWhenUsed = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo157 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo157 = new LatentStyleExceptionInfo
         {
             Name = "Placeholder Text",
             SemiHidden = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo158 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo158 = new LatentStyleExceptionInfo
         {
             Name = "No Spacing",
             UiPriority = 36,
             PrimaryStyle = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo159 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo159 = new LatentStyleExceptionInfo
         {
             Name = "Light Shading",
             UiPriority = 60
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo160 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo160 = new LatentStyleExceptionInfo
         {
             Name = "Light List",
             UiPriority = 61
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo161 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo161 = new LatentStyleExceptionInfo
         {
             Name = "Light Grid",
             UiPriority = 62
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo162 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo162 = new LatentStyleExceptionInfo
         {
             Name = "Medium Shading 1",
             UiPriority = 63
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo163 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo163 = new LatentStyleExceptionInfo
         {
             Name = "Medium Shading 2",
             UiPriority = 64
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo164 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo164 = new LatentStyleExceptionInfo
         {
             Name = "Medium List 1",
             UiPriority = 65
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo165 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo165 = new LatentStyleExceptionInfo
         {
             Name = "Medium List 2",
             UiPriority = 66
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo166 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo166 = new LatentStyleExceptionInfo
         {
             Name = "Medium Grid 1",
             UiPriority = 67
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo167 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo167 = new LatentStyleExceptionInfo
         {
             Name = "Medium Grid 2",
             UiPriority = 68
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo168 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo168 = new LatentStyleExceptionInfo
         {
             Name = "Medium Grid 3",
             UiPriority = 69
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo169 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo169 = new LatentStyleExceptionInfo
         {
             Name = "Dark List",
             UiPriority = 70
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo170 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo170 = new LatentStyleExceptionInfo
         {
             Name = "Colorful Shading",
             UiPriority = 71
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo171 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo171 = new LatentStyleExceptionInfo
         {
             Name = "Colorful List",
             UiPriority = 72
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo172 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo172 = new LatentStyleExceptionInfo
         {
             Name = "Colorful Grid",
             UiPriority = 73
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo173 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo173 = new LatentStyleExceptionInfo
         {
             Name = "Light Shading Accent 1",
             UiPriority = 60
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo174 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo174 = new LatentStyleExceptionInfo
         {
             Name = "Light List Accent 1",
             UiPriority = 61
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo175 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo175 = new LatentStyleExceptionInfo
         {
             Name = "Light Grid Accent 1",
             UiPriority = 62
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo176 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo176 = new LatentStyleExceptionInfo
         {
             Name = "Medium Shading 1 Accent 1",
             UiPriority = 63
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo177 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo177 = new LatentStyleExceptionInfo
         {
             Name = "Medium Shading 2 Accent 1",
             UiPriority = 64
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo178 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo178 = new LatentStyleExceptionInfo
         {
             Name = "Medium List 1 Accent 1",
             UiPriority = 65
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo179 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo179 = new LatentStyleExceptionInfo
         {
             Name = "Revision",
             SemiHidden = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo180 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo180 = new LatentStyleExceptionInfo
         {
             Name = "List Paragraph",
             UiPriority = 34,
             PrimaryStyle = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo181 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo181 = new LatentStyleExceptionInfo
         {
             Name = "Quote",
             UiPriority = 29,
             PrimaryStyle = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo182 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo182 = new LatentStyleExceptionInfo
         {
             Name = "Intense Quote",
             UiPriority = 30,
             PrimaryStyle = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo183 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo183 = new LatentStyleExceptionInfo
         {
             Name = "Medium List 2 Accent 1",
             UiPriority = 66
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo184 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo184 = new LatentStyleExceptionInfo
         {
             Name = "Medium Grid 1 Accent 1",
             UiPriority = 67
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo185 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo185 = new LatentStyleExceptionInfo
         {
             Name = "Medium Grid 2 Accent 1",
             UiPriority = 68
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo186 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo186 = new LatentStyleExceptionInfo
         {
             Name = "Medium Grid 3 Accent 1",
             UiPriority = 69
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo187 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo187 = new LatentStyleExceptionInfo
         {
             Name = "Dark List Accent 1",
             UiPriority = 70
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo188 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo188 = new LatentStyleExceptionInfo
         {
             Name = "Colorful Shading Accent 1",
             UiPriority = 71
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo189 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo189 = new LatentStyleExceptionInfo
         {
             Name = "Colorful List Accent 1",
             UiPriority = 72
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo190 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo190 = new LatentStyleExceptionInfo
         {
             Name = "Colorful Grid Accent 1",
             UiPriority = 73
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo191 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo191 = new LatentStyleExceptionInfo
         {
             Name = "Light Shading Accent 2",
             UiPriority = 60
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo192 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo192 = new LatentStyleExceptionInfo
         {
             Name = "Light List Accent 2",
             UiPriority = 61
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo193 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo193 = new LatentStyleExceptionInfo
         {
             Name = "Light Grid Accent 2",
             UiPriority = 62
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo194 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo194 = new LatentStyleExceptionInfo
         {
             Name = "Medium Shading 1 Accent 2",
             UiPriority = 63
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo195 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo195 = new LatentStyleExceptionInfo
         {
             Name = "Medium Shading 2 Accent 2",
             UiPriority = 64
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo196 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo196 = new LatentStyleExceptionInfo
         {
             Name = "Medium List 1 Accent 2",
             UiPriority = 65
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo197 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo197 = new LatentStyleExceptionInfo
         {
             Name = "Medium List 2 Accent 2",
             UiPriority = 66
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo198 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo198 = new LatentStyleExceptionInfo
         {
             Name = "Medium Grid 1 Accent 2",
             UiPriority = 67
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo199 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo199 = new LatentStyleExceptionInfo
         {
             Name = "Medium Grid 2 Accent 2",
             UiPriority = 68
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo200 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo200 = new LatentStyleExceptionInfo
         {
             Name = "Medium Grid 3 Accent 2",
             UiPriority = 69
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo201 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo201 = new LatentStyleExceptionInfo
         {
             Name = "Dark List Accent 2",
             UiPriority = 70
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo202 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo202 = new LatentStyleExceptionInfo
         {
             Name = "Colorful Shading Accent 2",
             UiPriority = 71
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo203 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo203 = new LatentStyleExceptionInfo
         {
             Name = "Colorful List Accent 2",
             UiPriority = 72
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo204 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo204 = new LatentStyleExceptionInfo
         {
             Name = "Colorful Grid Accent 2",
             UiPriority = 73
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo205 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo205 = new LatentStyleExceptionInfo
         {
             Name = "Light Shading Accent 3",
             UiPriority = 60
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo206 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo206 = new LatentStyleExceptionInfo
         {
             Name = "Light List Accent 3",
             UiPriority = 61
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo207 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo207 = new LatentStyleExceptionInfo
         {
             Name = "Light Grid Accent 3",
             UiPriority = 62
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo208 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo208 = new LatentStyleExceptionInfo
         {
             Name = "Medium Shading 1 Accent 3",
             UiPriority = 63
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo209 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo209 = new LatentStyleExceptionInfo
         {
             Name = "Medium Shading 2 Accent 3",
             UiPriority = 64
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo210 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo210 = new LatentStyleExceptionInfo
         {
             Name = "Medium List 1 Accent 3",
             UiPriority = 65
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo211 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo211 = new LatentStyleExceptionInfo
         {
             Name = "Medium List 2 Accent 3",
             UiPriority = 66
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo212 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo212 = new LatentStyleExceptionInfo
         {
             Name = "Medium Grid 1 Accent 3",
             UiPriority = 67
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo213 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo213 = new LatentStyleExceptionInfo
         {
             Name = "Medium Grid 2 Accent 3",
             UiPriority = 68
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo214 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo214 = new LatentStyleExceptionInfo
         {
             Name = "Medium Grid 3 Accent 3",
             UiPriority = 69
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo215 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo215 = new LatentStyleExceptionInfo
         {
             Name = "Dark List Accent 3",
             UiPriority = 70
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo216 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo216 = new LatentStyleExceptionInfo
         {
             Name = "Colorful Shading Accent 3",
             UiPriority = 71
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo217 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo217 = new LatentStyleExceptionInfo
         {
             Name = "Colorful List Accent 3",
             UiPriority = 72
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo218 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo218 = new LatentStyleExceptionInfo
         {
             Name = "Colorful Grid Accent 3",
             UiPriority = 73
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo219 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo219 = new LatentStyleExceptionInfo
         {
             Name = "Light Shading Accent 4",
             UiPriority = 60
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo220 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo220 = new LatentStyleExceptionInfo
         {
             Name = "Light List Accent 4",
             UiPriority = 61
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo221 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo221 = new LatentStyleExceptionInfo
         {
             Name = "Light Grid Accent 4",
             UiPriority = 62
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo222 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo222 = new LatentStyleExceptionInfo
         {
             Name = "Medium Shading 1 Accent 4",
             UiPriority = 63
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo223 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo223 = new LatentStyleExceptionInfo
         {
             Name = "Medium Shading 2 Accent 4",
             UiPriority = 64
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo224 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo224 = new LatentStyleExceptionInfo
         {
             Name = "Medium List 1 Accent 4",
             UiPriority = 65
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo225 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo225 = new LatentStyleExceptionInfo
         {
             Name = "Medium List 2 Accent 4",
             UiPriority = 66
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo226 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo226 = new LatentStyleExceptionInfo
         {
             Name = "Medium Grid 1 Accent 4",
             UiPriority = 67
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo227 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo227 = new LatentStyleExceptionInfo
         {
             Name = "Medium Grid 2 Accent 4",
             UiPriority = 68
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo228 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo228 = new LatentStyleExceptionInfo
         {
             Name = "Medium Grid 3 Accent 4",
             UiPriority = 69
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo229 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo229 = new LatentStyleExceptionInfo
         {
             Name = "Dark List Accent 4",
             UiPriority = 70
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo230 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo230 = new LatentStyleExceptionInfo
         {
             Name = "Colorful Shading Accent 4",
             UiPriority = 71
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo231 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo231 = new LatentStyleExceptionInfo
         {
             Name = "Colorful List Accent 4",
             UiPriority = 72
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo232 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo232 = new LatentStyleExceptionInfo
         {
             Name = "Colorful Grid Accent 4",
             UiPriority = 73
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo233 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo233 = new LatentStyleExceptionInfo
         {
             Name = "Light Shading Accent 5",
             UiPriority = 60
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo234 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo234 = new LatentStyleExceptionInfo
         {
             Name = "Light List Accent 5",
             UiPriority = 61
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo235 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo235 = new LatentStyleExceptionInfo
         {
             Name = "Light Grid Accent 5",
             UiPriority = 62
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo236 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo236 = new LatentStyleExceptionInfo
         {
             Name = "Medium Shading 1 Accent 5",
             UiPriority = 63
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo237 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo237 = new LatentStyleExceptionInfo
         {
             Name = "Medium Shading 2 Accent 5",
             UiPriority = 64
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo238 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo238 = new LatentStyleExceptionInfo
         {
             Name = "Medium List 1 Accent 5",
             UiPriority = 65
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo239 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo239 = new LatentStyleExceptionInfo
         {
             Name = "Medium List 2 Accent 5",
             UiPriority = 66
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo240 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo240 = new LatentStyleExceptionInfo
         {
             Name = "Medium Grid 1 Accent 5",
             UiPriority = 67
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo241 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo241 = new LatentStyleExceptionInfo
         {
             Name = "Medium Grid 2 Accent 5",
             UiPriority = 68
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo242 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo242 = new LatentStyleExceptionInfo
         {
             Name = "Medium Grid 3 Accent 5",
             UiPriority = 69
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo243 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo243 = new LatentStyleExceptionInfo
         {
             Name = "Dark List Accent 5",
             UiPriority = 70
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo244 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo244 = new LatentStyleExceptionInfo
         {
             Name = "Colorful Shading Accent 5",
             UiPriority = 71
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo245 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo245 = new LatentStyleExceptionInfo
         {
             Name = "Colorful List Accent 5",
             UiPriority = 72
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo246 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo246 = new LatentStyleExceptionInfo
         {
             Name = "Colorful Grid Accent 5",
             UiPriority = 73
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo247 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo247 = new LatentStyleExceptionInfo
         {
             Name = "Light Shading Accent 6",
             UiPriority = 60
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo248 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo248 = new LatentStyleExceptionInfo
         {
             Name = "Light List Accent 6",
             UiPriority = 61
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo249 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo249 = new LatentStyleExceptionInfo
         {
             Name = "Light Grid Accent 6",
             UiPriority = 62
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo250 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo250 = new LatentStyleExceptionInfo
         {
             Name = "Medium Shading 1 Accent 6",
             UiPriority = 63
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo251 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo251 = new LatentStyleExceptionInfo
         {
             Name = "Medium Shading 2 Accent 6",
             UiPriority = 64
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo252 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo252 = new LatentStyleExceptionInfo
         {
             Name = "Medium List 1 Accent 6",
             UiPriority = 65
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo253 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo253 = new LatentStyleExceptionInfo
         {
             Name = "Medium List 2 Accent 6",
             UiPriority = 66
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo254 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo254 = new LatentStyleExceptionInfo
         {
             Name = "Medium Grid 1 Accent 6",
             UiPriority = 67
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo255 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo255 = new LatentStyleExceptionInfo
         {
             Name = "Medium Grid 2 Accent 6",
             UiPriority = 68
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo256 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo256 = new LatentStyleExceptionInfo
         {
             Name = "Medium Grid 3 Accent 6",
             UiPriority = 69
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo257 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo257 = new LatentStyleExceptionInfo
         {
             Name = "Dark List Accent 6",
             UiPriority = 70
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo258 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo258 = new LatentStyleExceptionInfo
         {
             Name = "Colorful Shading Accent 6",
             UiPriority = 71
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo259 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo259 = new LatentStyleExceptionInfo
         {
             Name = "Colorful List Accent 6",
             UiPriority = 72
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo260 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo260 = new LatentStyleExceptionInfo
         {
             Name = "Colorful Grid Accent 6",
             UiPriority = 73
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo261 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo261 = new LatentStyleExceptionInfo
         {
             Name = "Subtle Emphasis",
             UiPriority = 19,
             PrimaryStyle = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo262 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo262 = new LatentStyleExceptionInfo
         {
             Name = "Intense Emphasis",
             UiPriority = 21,
             PrimaryStyle = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo263 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo263 = new LatentStyleExceptionInfo
         {
             Name = "Subtle Reference",
             UiPriority = 31,
             PrimaryStyle = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo264 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo264 = new LatentStyleExceptionInfo
         {
             Name = "Intense Reference",
             UiPriority = 32,
             PrimaryStyle = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo265 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo265 = new LatentStyleExceptionInfo
         {
             Name = "Book Title",
             UiPriority = 33,
             PrimaryStyle = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo266 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo266 = new LatentStyleExceptionInfo
         {
             Name = "Bibliography",
             UiPriority = 37,
             SemiHidden = true,
             UnhideWhenUsed = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo267 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo267 = new LatentStyleExceptionInfo
         {
             Name = "TOC Heading",
             UiPriority = 39,
@@ -3317,522 +3314,522 @@ public static class GeneratedDocument
             UnhideWhenUsed = true,
             PrimaryStyle = true
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo268 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo268 = new LatentStyleExceptionInfo
         {
             Name = "Plain Table 1",
             UiPriority = 41
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo269 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo269 = new LatentStyleExceptionInfo
         {
             Name = "Plain Table 2",
             UiPriority = 42
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo270 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo270 = new LatentStyleExceptionInfo
         {
             Name = "Plain Table 3",
             UiPriority = 43
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo271 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo271 = new LatentStyleExceptionInfo
         {
             Name = "Plain Table 4",
             UiPriority = 44
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo272 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo272 = new LatentStyleExceptionInfo
         {
             Name = "Plain Table 5",
             UiPriority = 45
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo273 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo273 = new LatentStyleExceptionInfo
         {
             Name = "Grid Table Light",
             UiPriority = 40
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo274 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo274 = new LatentStyleExceptionInfo
         {
             Name = "Grid Table 1 Light",
             UiPriority = 46
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo275 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo275 = new LatentStyleExceptionInfo
         {
             Name = "Grid Table 2",
             UiPriority = 47
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo276 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo276 = new LatentStyleExceptionInfo
         {
             Name = "Grid Table 3",
             UiPriority = 48
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo277 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo277 = new LatentStyleExceptionInfo
         {
             Name = "Grid Table 4",
             UiPriority = 49
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo278 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo278 = new LatentStyleExceptionInfo
         {
             Name = "Grid Table 5 Dark",
             UiPriority = 50
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo279 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo279 = new LatentStyleExceptionInfo
         {
             Name = "Grid Table 6 Colorful",
             UiPriority = 51
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo280 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo280 = new LatentStyleExceptionInfo
         {
             Name = "Grid Table 7 Colorful",
             UiPriority = 52
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo281 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo281 = new LatentStyleExceptionInfo
         {
             Name = "Grid Table 1 Light Accent 1",
             UiPriority = 46
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo282 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo282 = new LatentStyleExceptionInfo
         {
             Name = "Grid Table 2 Accent 1",
             UiPriority = 47
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo283 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo283 = new LatentStyleExceptionInfo
         {
             Name = "Grid Table 3 Accent 1",
             UiPriority = 48
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo284 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo284 = new LatentStyleExceptionInfo
         {
             Name = "Grid Table 4 Accent 1",
             UiPriority = 49
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo285 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo285 = new LatentStyleExceptionInfo
         {
             Name = "Grid Table 5 Dark Accent 1",
             UiPriority = 50
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo286 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo286 = new LatentStyleExceptionInfo
         {
             Name = "Grid Table 6 Colorful Accent 1",
             UiPriority = 51
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo287 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo287 = new LatentStyleExceptionInfo
         {
             Name = "Grid Table 7 Colorful Accent 1",
             UiPriority = 52
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo288 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo288 = new LatentStyleExceptionInfo
         {
             Name = "Grid Table 1 Light Accent 2",
             UiPriority = 46
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo289 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo289 = new LatentStyleExceptionInfo
         {
             Name = "Grid Table 2 Accent 2",
             UiPriority = 47
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo290 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo290 = new LatentStyleExceptionInfo
         {
             Name = "Grid Table 3 Accent 2",
             UiPriority = 48
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo291 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo291 = new LatentStyleExceptionInfo
         {
             Name = "Grid Table 4 Accent 2",
             UiPriority = 49
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo292 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo292 = new LatentStyleExceptionInfo
         {
             Name = "Grid Table 5 Dark Accent 2",
             UiPriority = 50
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo293 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo293 = new LatentStyleExceptionInfo
         {
             Name = "Grid Table 6 Colorful Accent 2",
             UiPriority = 51
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo294 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo294 = new LatentStyleExceptionInfo
         {
             Name = "Grid Table 7 Colorful Accent 2",
             UiPriority = 52
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo295 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo295 = new LatentStyleExceptionInfo
         {
             Name = "Grid Table 1 Light Accent 3",
             UiPriority = 46
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo296 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo296 = new LatentStyleExceptionInfo
         {
             Name = "Grid Table 2 Accent 3",
             UiPriority = 47
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo297 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo297 = new LatentStyleExceptionInfo
         {
             Name = "Grid Table 3 Accent 3",
             UiPriority = 48
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo298 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo298 = new LatentStyleExceptionInfo
         {
             Name = "Grid Table 4 Accent 3",
             UiPriority = 49
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo299 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo299 = new LatentStyleExceptionInfo
         {
             Name = "Grid Table 5 Dark Accent 3",
             UiPriority = 50
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo300 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo300 = new LatentStyleExceptionInfo
         {
             Name = "Grid Table 6 Colorful Accent 3",
             UiPriority = 51
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo301 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo301 = new LatentStyleExceptionInfo
         {
             Name = "Grid Table 7 Colorful Accent 3",
             UiPriority = 52
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo302 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo302 = new LatentStyleExceptionInfo
         {
             Name = "Grid Table 1 Light Accent 4",
             UiPriority = 46
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo303 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo303 = new LatentStyleExceptionInfo
         {
             Name = "Grid Table 2 Accent 4",
             UiPriority = 47
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo304 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo304 = new LatentStyleExceptionInfo
         {
             Name = "Grid Table 3 Accent 4",
             UiPriority = 48
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo305 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo305 = new LatentStyleExceptionInfo
         {
             Name = "Grid Table 4 Accent 4",
             UiPriority = 49
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo306 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo306 = new LatentStyleExceptionInfo
         {
             Name = "Grid Table 5 Dark Accent 4",
             UiPriority = 50
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo307 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo307 = new LatentStyleExceptionInfo
         {
             Name = "Grid Table 6 Colorful Accent 4",
             UiPriority = 51
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo308 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo308 = new LatentStyleExceptionInfo
         {
             Name = "Grid Table 7 Colorful Accent 4",
             UiPriority = 52
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo309 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo309 = new LatentStyleExceptionInfo
         {
             Name = "Grid Table 1 Light Accent 5",
             UiPriority = 46
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo310 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo310 = new LatentStyleExceptionInfo
         {
             Name = "Grid Table 2 Accent 5",
             UiPriority = 47
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo311 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo311 = new LatentStyleExceptionInfo
         {
             Name = "Grid Table 3 Accent 5",
             UiPriority = 48
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo312 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo312 = new LatentStyleExceptionInfo
         {
             Name = "Grid Table 4 Accent 5",
             UiPriority = 49
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo313 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo313 = new LatentStyleExceptionInfo
         {
             Name = "Grid Table 5 Dark Accent 5",
             UiPriority = 50
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo314 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo314 = new LatentStyleExceptionInfo
         {
             Name = "Grid Table 6 Colorful Accent 5",
             UiPriority = 51
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo315 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo315 = new LatentStyleExceptionInfo
         {
             Name = "Grid Table 7 Colorful Accent 5",
             UiPriority = 52
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo316 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo316 = new LatentStyleExceptionInfo
         {
             Name = "Grid Table 1 Light Accent 6",
             UiPriority = 46
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo317 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo317 = new LatentStyleExceptionInfo
         {
             Name = "Grid Table 2 Accent 6",
             UiPriority = 47
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo318 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo318 = new LatentStyleExceptionInfo
         {
             Name = "Grid Table 3 Accent 6",
             UiPriority = 48
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo319 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo319 = new LatentStyleExceptionInfo
         {
             Name = "Grid Table 4 Accent 6",
             UiPriority = 49
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo320 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo320 = new LatentStyleExceptionInfo
         {
             Name = "Grid Table 5 Dark Accent 6",
             UiPriority = 50
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo321 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo321 = new LatentStyleExceptionInfo
         {
             Name = "Grid Table 6 Colorful Accent 6",
             UiPriority = 51
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo322 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo322 = new LatentStyleExceptionInfo
         {
             Name = "Grid Table 7 Colorful Accent 6",
             UiPriority = 52
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo323 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo323 = new LatentStyleExceptionInfo
         {
             Name = "List Table 1 Light",
             UiPriority = 46
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo324 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo324 = new LatentStyleExceptionInfo
         {
             Name = "List Table 2",
             UiPriority = 47
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo325 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo325 = new LatentStyleExceptionInfo
         {
             Name = "List Table 3",
             UiPriority = 48
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo326 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo326 = new LatentStyleExceptionInfo
         {
             Name = "List Table 4",
             UiPriority = 49
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo327 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo327 = new LatentStyleExceptionInfo
         {
             Name = "List Table 5 Dark",
             UiPriority = 50
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo328 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo328 = new LatentStyleExceptionInfo
         {
             Name = "List Table 6 Colorful",
             UiPriority = 51
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo329 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo329 = new LatentStyleExceptionInfo
         {
             Name = "List Table 7 Colorful",
             UiPriority = 52
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo330 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo330 = new LatentStyleExceptionInfo
         {
             Name = "List Table 1 Light Accent 1",
             UiPriority = 46
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo331 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo331 = new LatentStyleExceptionInfo
         {
             Name = "List Table 2 Accent 1",
             UiPriority = 47
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo332 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo332 = new LatentStyleExceptionInfo
         {
             Name = "List Table 3 Accent 1",
             UiPriority = 48
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo333 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo333 = new LatentStyleExceptionInfo
         {
             Name = "List Table 4 Accent 1",
             UiPriority = 49
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo334 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo334 = new LatentStyleExceptionInfo
         {
             Name = "List Table 5 Dark Accent 1",
             UiPriority = 50
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo335 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo335 = new LatentStyleExceptionInfo
         {
             Name = "List Table 6 Colorful Accent 1",
             UiPriority = 51
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo336 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo336 = new LatentStyleExceptionInfo
         {
             Name = "List Table 7 Colorful Accent 1",
             UiPriority = 52
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo337 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo337 = new LatentStyleExceptionInfo
         {
             Name = "List Table 1 Light Accent 2",
             UiPriority = 46
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo338 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo338 = new LatentStyleExceptionInfo
         {
             Name = "List Table 2 Accent 2",
             UiPriority = 47
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo339 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo339 = new LatentStyleExceptionInfo
         {
             Name = "List Table 3 Accent 2",
             UiPriority = 48
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo340 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo340 = new LatentStyleExceptionInfo
         {
             Name = "List Table 4 Accent 2",
             UiPriority = 49
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo341 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo341 = new LatentStyleExceptionInfo
         {
             Name = "List Table 5 Dark Accent 2",
             UiPriority = 50
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo342 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo342 = new LatentStyleExceptionInfo
         {
             Name = "List Table 6 Colorful Accent 2",
             UiPriority = 51
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo343 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo343 = new LatentStyleExceptionInfo
         {
             Name = "List Table 7 Colorful Accent 2",
             UiPriority = 52
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo344 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo344 = new LatentStyleExceptionInfo
         {
             Name = "List Table 1 Light Accent 3",
             UiPriority = 46
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo345 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo345 = new LatentStyleExceptionInfo
         {
             Name = "List Table 2 Accent 3",
             UiPriority = 47
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo346 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo346 = new LatentStyleExceptionInfo
         {
             Name = "List Table 3 Accent 3",
             UiPriority = 48
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo347 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo347 = new LatentStyleExceptionInfo
         {
             Name = "List Table 4 Accent 3",
             UiPriority = 49
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo348 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo348 = new LatentStyleExceptionInfo
         {
             Name = "List Table 5 Dark Accent 3",
             UiPriority = 50
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo349 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo349 = new LatentStyleExceptionInfo
         {
             Name = "List Table 6 Colorful Accent 3",
             UiPriority = 51
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo350 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo350 = new LatentStyleExceptionInfo
         {
             Name = "List Table 7 Colorful Accent 3",
             UiPriority = 52
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo351 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo351 = new LatentStyleExceptionInfo
         {
             Name = "List Table 1 Light Accent 4",
             UiPriority = 46
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo352 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo352 = new LatentStyleExceptionInfo
         {
             Name = "List Table 2 Accent 4",
             UiPriority = 47
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo353 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo353 = new LatentStyleExceptionInfo
         {
             Name = "List Table 3 Accent 4",
             UiPriority = 48
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo354 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo354 = new LatentStyleExceptionInfo
         {
             Name = "List Table 4 Accent 4",
             UiPriority = 49
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo355 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo355 = new LatentStyleExceptionInfo
         {
             Name = "List Table 5 Dark Accent 4",
             UiPriority = 50
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo356 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo356 = new LatentStyleExceptionInfo
         {
             Name = "List Table 6 Colorful Accent 4",
             UiPriority = 51
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo357 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo357 = new LatentStyleExceptionInfo
         {
             Name = "List Table 7 Colorful Accent 4",
             UiPriority = 52
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo358 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo358 = new LatentStyleExceptionInfo
         {
             Name = "List Table 1 Light Accent 5",
             UiPriority = 46
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo359 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo359 = new LatentStyleExceptionInfo
         {
             Name = "List Table 2 Accent 5",
             UiPriority = 47
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo360 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo360 = new LatentStyleExceptionInfo
         {
             Name = "List Table 3 Accent 5",
             UiPriority = 48
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo361 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo361 = new LatentStyleExceptionInfo
         {
             Name = "List Table 4 Accent 5",
             UiPriority = 49
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo362 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo362 = new LatentStyleExceptionInfo
         {
             Name = "List Table 5 Dark Accent 5",
             UiPriority = 50
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo363 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo363 = new LatentStyleExceptionInfo
         {
             Name = "List Table 6 Colorful Accent 5",
             UiPriority = 51
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo364 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo364 = new LatentStyleExceptionInfo
         {
             Name = "List Table 7 Colorful Accent 5",
             UiPriority = 52
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo365 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo365 = new LatentStyleExceptionInfo
         {
             Name = "List Table 1 Light Accent 6",
             UiPriority = 46
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo366 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo366 = new LatentStyleExceptionInfo
         {
             Name = "List Table 2 Accent 6",
             UiPriority = 47
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo367 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo367 = new LatentStyleExceptionInfo
         {
             Name = "List Table 3 Accent 6",
             UiPriority = 48
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo368 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo368 = new LatentStyleExceptionInfo
         {
             Name = "List Table 4 Accent 6",
             UiPriority = 49
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo369 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo369 = new LatentStyleExceptionInfo
         {
             Name = "List Table 5 Dark Accent 6",
             UiPriority = 50
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo370 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo370 = new LatentStyleExceptionInfo
         {
             Name = "List Table 6 Colorful Accent 6",
             UiPriority = 51
         };
-        LatentStyleExceptionInfo latentStyleExceptionInfo371 = new LatentStyleExceptionInfo
+        var latentStyleExceptionInfo371 = new LatentStyleExceptionInfo
         {
             Name = "List Table 7 Colorful Accent 6",
             UiPriority = 52
@@ -4210,24 +4207,24 @@ public static class GeneratedDocument
         latentStyles1.Append(latentStyleExceptionInfo370);
         latentStyles1.Append(latentStyleExceptionInfo371);
 
-        Style style1 = new Style
+        var style1 = new Style
         {
             Type = StyleValues.Paragraph,
             StyleId = "a",
             Default = true
         };
-        StyleName styleName1 = new StyleName
+        var styleName1 = new StyleName
         {
             Val = "Normal"
         };
-        PrimaryStyle primaryStyle1 = new PrimaryStyle();
+        var primaryStyle1 = new PrimaryStyle();
 
-        StyleParagraphProperties styleParagraphProperties1 = new StyleParagraphProperties();
-        WidowControl widowControl1 = new WidowControl
+        var styleParagraphProperties1 = new StyleParagraphProperties();
+        var widowControl1 = new WidowControl
         {
             Val = false
         };
-        Justification justification1 = new Justification
+        var justification1 = new Justification
         {
             Val = JustificationValues.Both
         };
@@ -4239,69 +4236,69 @@ public static class GeneratedDocument
         style1.Append(primaryStyle1);
         style1.Append(styleParagraphProperties1);
 
-        Style style2 = new Style
+        var style2 = new Style
         {
             Type = StyleValues.Character,
             StyleId = "a0",
             Default = true
         };
-        StyleName styleName2 = new StyleName
+        var styleName2 = new StyleName
         {
             Val = "Default Paragraph Font"
         };
-        UIPriority uIPriority1 = new UIPriority
+        var uIPriority1 = new UIPriority
         {
             Val = 1
         };
-        SemiHidden semiHidden1 = new SemiHidden();
-        UnhideWhenUsed unhideWhenUsed1 = new UnhideWhenUsed();
+        var semiHidden1 = new SemiHidden();
+        var unhideWhenUsed1 = new UnhideWhenUsed();
 
         style2.Append(styleName2);
         style2.Append(uIPriority1);
         style2.Append(semiHidden1);
         style2.Append(unhideWhenUsed1);
 
-        Style style3 = new Style
+        var style3 = new Style
         {
             Type = StyleValues.Table,
             StyleId = "a1",
             Default = true
         };
-        StyleName styleName3 = new StyleName
+        var styleName3 = new StyleName
         {
             Val = "Normal Table"
         };
-        UIPriority uIPriority2 = new UIPriority
+        var uIPriority2 = new UIPriority
         {
             Val = 99
         };
-        SemiHidden semiHidden2 = new SemiHidden();
-        UnhideWhenUsed unhideWhenUsed2 = new UnhideWhenUsed();
+        var semiHidden2 = new SemiHidden();
+        var unhideWhenUsed2 = new UnhideWhenUsed();
 
-        StyleTableProperties styleTableProperties1 = new StyleTableProperties();
-        TableIndentation tableIndentation1 = new TableIndentation
+        var styleTableProperties1 = new StyleTableProperties();
+        var tableIndentation1 = new TableIndentation
         {
             Width = 0,
             Type = TableWidthUnitValues.Dxa
         };
 
-        TableCellMarginDefault tableCellMarginDefault1 = new TableCellMarginDefault();
-        TopMargin topMargin1 = new TopMargin
+        var tableCellMarginDefault1 = new TableCellMarginDefault();
+        var topMargin1 = new TopMargin
         {
             Width = "0",
             Type = TableWidthUnitValues.Dxa
         };
-        TableCellLeftMargin tableCellLeftMargin1 = new TableCellLeftMargin
+        var tableCellLeftMargin1 = new TableCellLeftMargin
         {
             Width = 108,
             Type = TableWidthValues.Dxa
         };
-        BottomMargin bottomMargin1 = new BottomMargin
+        var bottomMargin1 = new BottomMargin
         {
             Width = "0",
             Type = TableWidthUnitValues.Dxa
         };
-        TableCellRightMargin tableCellRightMargin1 = new TableCellRightMargin
+        var tableCellRightMargin1 = new TableCellRightMargin
         {
             Width = 108,
             Type = TableWidthValues.Dxa
@@ -4321,58 +4318,58 @@ public static class GeneratedDocument
         style3.Append(unhideWhenUsed2);
         style3.Append(styleTableProperties1);
 
-        Style style4 = new Style
+        var style4 = new Style
         {
             Type = StyleValues.Numbering,
             StyleId = "a2",
             Default = true
         };
-        StyleName styleName4 = new StyleName
+        var styleName4 = new StyleName
         {
             Val = "No List"
         };
-        UIPriority uIPriority3 = new UIPriority
+        var uIPriority3 = new UIPriority
         {
             Val = 99
         };
-        SemiHidden semiHidden3 = new SemiHidden();
-        UnhideWhenUsed unhideWhenUsed3 = new UnhideWhenUsed();
+        var semiHidden3 = new SemiHidden();
+        var unhideWhenUsed3 = new UnhideWhenUsed();
 
         style4.Append(styleName4);
         style4.Append(uIPriority3);
         style4.Append(semiHidden3);
         style4.Append(unhideWhenUsed3);
 
-        Style style5 = new Style
+        var style5 = new Style
         {
             Type = StyleValues.Character,
             StyleId = "a3"
         };
-        StyleName styleName5 = new StyleName
+        var styleName5 = new StyleName
         {
             Val = "annotation reference"
         };
-        BasedOn basedOn1 = new BasedOn
+        var basedOn1 = new BasedOn
         {
             Val = "a0"
         };
-        UIPriority uIPriority4 = new UIPriority
+        var uIPriority4 = new UIPriority
         {
             Val = 99
         };
-        SemiHidden semiHidden4 = new SemiHidden();
-        UnhideWhenUsed unhideWhenUsed4 = new UnhideWhenUsed();
-        Rsid rsid4 = new Rsid
+        var semiHidden4 = new SemiHidden();
+        var unhideWhenUsed4 = new UnhideWhenUsed();
+        var rsid4 = new Rsid
         {
             Val = "009423EF"
         };
 
-        StyleRunProperties styleRunProperties1 = new StyleRunProperties();
-        FontSize fontSize2 = new FontSize
+        var styleRunProperties1 = new StyleRunProperties();
+        var fontSize2 = new FontSize
         {
             Val = "18"
         };
-        FontSizeComplexScript fontSizeComplexScript2 = new FontSizeComplexScript
+        var fontSizeComplexScript2 = new FontSizeComplexScript
         {
             Val = "18"
         };
@@ -4388,36 +4385,36 @@ public static class GeneratedDocument
         style5.Append(rsid4);
         style5.Append(styleRunProperties1);
 
-        Style style6 = new Style
+        var style6 = new Style
         {
             Type = StyleValues.Paragraph,
             StyleId = "a4"
         };
-        StyleName styleName6 = new StyleName
+        var styleName6 = new StyleName
         {
             Val = "annotation text"
         };
-        BasedOn basedOn2 = new BasedOn
+        var basedOn2 = new BasedOn
         {
             Val = "a"
         };
-        LinkedStyle linkedStyle1 = new LinkedStyle
+        var linkedStyle1 = new LinkedStyle
         {
             Val = "a5"
         };
-        UIPriority uIPriority5 = new UIPriority
+        var uIPriority5 = new UIPriority
         {
             Val = 99
         };
-        SemiHidden semiHidden5 = new SemiHidden();
-        UnhideWhenUsed unhideWhenUsed5 = new UnhideWhenUsed();
-        Rsid rsid5 = new Rsid
+        var semiHidden5 = new SemiHidden();
+        var unhideWhenUsed5 = new UnhideWhenUsed();
+        var rsid5 = new Rsid
         {
             Val = "009423EF"
         };
 
-        StyleParagraphProperties styleParagraphProperties2 = new StyleParagraphProperties();
-        Justification justification2 = new Justification
+        var styleParagraphProperties2 = new StyleParagraphProperties();
+        var justification2 = new Justification
         {
             Val = JustificationValues.Left
         };
@@ -4433,30 +4430,30 @@ public static class GeneratedDocument
         style6.Append(rsid5);
         style6.Append(styleParagraphProperties2);
 
-        Style style7 = new Style
+        var style7 = new Style
         {
             Type = StyleValues.Character,
             StyleId = "a5",
             CustomStyle = true
         };
-        StyleName styleName7 = new StyleName
+        var styleName7 = new StyleName
         {
             Val = "コメント文字列 (文字)"
         };
-        BasedOn basedOn3 = new BasedOn
+        var basedOn3 = new BasedOn
         {
             Val = "a0"
         };
-        LinkedStyle linkedStyle2 = new LinkedStyle
+        var linkedStyle2 = new LinkedStyle
         {
             Val = "a4"
         };
-        UIPriority uIPriority6 = new UIPriority
+        var uIPriority6 = new UIPriority
         {
             Val = 99
         };
-        SemiHidden semiHidden6 = new SemiHidden();
-        Rsid rsid6 = new Rsid
+        var semiHidden6 = new SemiHidden();
+        var rsid6 = new Rsid
         {
             Val = "009423EF"
         };
@@ -4468,41 +4465,41 @@ public static class GeneratedDocument
         style7.Append(semiHidden6);
         style7.Append(rsid6);
 
-        Style style8 = new Style
+        var style8 = new Style
         {
             Type = StyleValues.Paragraph,
             StyleId = "a6"
         };
-        StyleName styleName8 = new StyleName
+        var styleName8 = new StyleName
         {
             Val = "annotation subject"
         };
-        BasedOn basedOn4 = new BasedOn
+        var basedOn4 = new BasedOn
         {
             Val = "a4"
         };
-        NextParagraphStyle nextParagraphStyle1 = new NextParagraphStyle
+        var nextParagraphStyle1 = new NextParagraphStyle
         {
             Val = "a4"
         };
-        LinkedStyle linkedStyle3 = new LinkedStyle
+        var linkedStyle3 = new LinkedStyle
         {
             Val = "a7"
         };
-        UIPriority uIPriority7 = new UIPriority
+        var uIPriority7 = new UIPriority
         {
             Val = 99
         };
-        SemiHidden semiHidden7 = new SemiHidden();
-        UnhideWhenUsed unhideWhenUsed6 = new UnhideWhenUsed();
-        Rsid rsid7 = new Rsid
+        var semiHidden7 = new SemiHidden();
+        var unhideWhenUsed6 = new UnhideWhenUsed();
+        var rsid7 = new Rsid
         {
             Val = "009423EF"
         };
 
-        StyleRunProperties styleRunProperties2 = new StyleRunProperties();
-        Bold bold1 = new Bold();
-        BoldComplexScript boldComplexScript1 = new BoldComplexScript();
+        var styleRunProperties2 = new StyleRunProperties();
+        var bold1 = new Bold();
+        var boldComplexScript1 = new BoldComplexScript();
 
         styleRunProperties2.Append(bold1);
         styleRunProperties2.Append(boldComplexScript1);
@@ -4517,37 +4514,37 @@ public static class GeneratedDocument
         style8.Append(rsid7);
         style8.Append(styleRunProperties2);
 
-        Style style9 = new Style
+        var style9 = new Style
         {
             Type = StyleValues.Character,
             StyleId = "a7",
             CustomStyle = true
         };
-        StyleName styleName9 = new StyleName
+        var styleName9 = new StyleName
         {
             Val = "コメント内容 (文字)"
         };
-        BasedOn basedOn5 = new BasedOn
+        var basedOn5 = new BasedOn
         {
             Val = "a5"
         };
-        LinkedStyle linkedStyle4 = new LinkedStyle
+        var linkedStyle4 = new LinkedStyle
         {
             Val = "a6"
         };
-        UIPriority uIPriority8 = new UIPriority
+        var uIPriority8 = new UIPriority
         {
             Val = 99
         };
-        SemiHidden semiHidden8 = new SemiHidden();
-        Rsid rsid8 = new Rsid
+        var semiHidden8 = new SemiHidden();
+        var rsid8 = new Rsid
         {
             Val = "009423EF"
         };
 
-        StyleRunProperties styleRunProperties3 = new StyleRunProperties();
-        Bold bold2 = new Bold();
-        BoldComplexScript boldComplexScript2 = new BoldComplexScript();
+        var styleRunProperties3 = new StyleRunProperties();
+        var bold2 = new Bold();
+        var boldComplexScript2 = new BoldComplexScript();
 
         styleRunProperties3.Append(bold2);
         styleRunProperties3.Append(boldComplexScript2);
@@ -4560,47 +4557,47 @@ public static class GeneratedDocument
         style9.Append(rsid8);
         style9.Append(styleRunProperties3);
 
-        Style style10 = new Style
+        var style10 = new Style
         {
             Type = StyleValues.Paragraph,
             StyleId = "a8"
         };
-        StyleName styleName10 = new StyleName
+        var styleName10 = new StyleName
         {
             Val = "Balloon Text"
         };
-        BasedOn basedOn6 = new BasedOn
+        var basedOn6 = new BasedOn
         {
             Val = "a"
         };
-        LinkedStyle linkedStyle5 = new LinkedStyle
+        var linkedStyle5 = new LinkedStyle
         {
             Val = "a9"
         };
-        UIPriority uIPriority9 = new UIPriority
+        var uIPriority9 = new UIPriority
         {
             Val = 99
         };
-        SemiHidden semiHidden9 = new SemiHidden();
-        UnhideWhenUsed unhideWhenUsed7 = new UnhideWhenUsed();
-        Rsid rsid9 = new Rsid
+        var semiHidden9 = new SemiHidden();
+        var unhideWhenUsed7 = new UnhideWhenUsed();
+        var rsid9 = new Rsid
         {
             Val = "009423EF"
         };
 
-        StyleRunProperties styleRunProperties4 = new StyleRunProperties();
-        RunFonts runFonts4 = new RunFonts
+        var styleRunProperties4 = new StyleRunProperties();
+        var runFonts4 = new RunFonts
         {
             AsciiTheme = ThemeFontValues.MajorHighAnsi,
             HighAnsiTheme = ThemeFontValues.MajorHighAnsi,
             EastAsiaTheme = ThemeFontValues.MajorEastAsia,
             ComplexScriptTheme = ThemeFontValues.MajorBidi
         };
-        FontSize fontSize3 = new FontSize
+        var fontSize3 = new FontSize
         {
             Val = "16"
         };
-        FontSizeComplexScript fontSizeComplexScript3 = new FontSizeComplexScript
+        var fontSizeComplexScript3 = new FontSizeComplexScript
         {
             Val = "16"
         };
@@ -4618,47 +4615,47 @@ public static class GeneratedDocument
         style10.Append(rsid9);
         style10.Append(styleRunProperties4);
 
-        Style style11 = new Style
+        var style11 = new Style
         {
             Type = StyleValues.Character,
             StyleId = "a9",
             CustomStyle = true
         };
-        StyleName styleName11 = new StyleName
+        var styleName11 = new StyleName
         {
             Val = "吹き出し (文字)"
         };
-        BasedOn basedOn7 = new BasedOn
+        var basedOn7 = new BasedOn
         {
             Val = "a0"
         };
-        LinkedStyle linkedStyle6 = new LinkedStyle
+        var linkedStyle6 = new LinkedStyle
         {
             Val = "a8"
         };
-        UIPriority uIPriority10 = new UIPriority
+        var uIPriority10 = new UIPriority
         {
             Val = 99
         };
-        SemiHidden semiHidden10 = new SemiHidden();
-        Rsid rsid10 = new Rsid
+        var semiHidden10 = new SemiHidden();
+        var rsid10 = new Rsid
         {
             Val = "009423EF"
         };
 
-        StyleRunProperties styleRunProperties5 = new StyleRunProperties();
-        RunFonts runFonts5 = new RunFonts
+        var styleRunProperties5 = new StyleRunProperties();
+        var runFonts5 = new RunFonts
         {
             AsciiTheme = ThemeFontValues.MajorHighAnsi,
             HighAnsiTheme = ThemeFontValues.MajorHighAnsi,
             EastAsiaTheme = ThemeFontValues.MajorEastAsia,
             ComplexScriptTheme = ThemeFontValues.MajorBidi
         };
-        FontSize fontSize4 = new FontSize
+        var fontSize4 = new FontSize
         {
             Val = "16"
         };
-        FontSizeComplexScript fontSizeComplexScript4 = new FontSizeComplexScript
+        var fontSizeComplexScript4 = new FontSizeComplexScript
         {
             Val = "16"
         };
@@ -4695,7 +4692,7 @@ public static class GeneratedDocument
     // Generates content of fontTablePart1.
     static void GenerateFontTablePart1Content(FontTablePart fontTablePart1)
     {
-        Fonts fonts1 = new Fonts
+        var fonts1 = new Fonts
         {
             MCAttributes = new MarkupCompatibilityAttributes
             {
@@ -4708,27 +4705,27 @@ public static class GeneratedDocument
         fonts1.AddNamespaceDeclaration("w14", "http://schemas.microsoft.com/office/word/2010/wordml");
         fonts1.AddNamespaceDeclaration("w15", "http://schemas.microsoft.com/office/word/2012/wordml");
 
-        Font font1 = new Font
+        var font1 = new Font
         {
             Name = "Century"
         };
-        Panose1Number panose1Number1 = new Panose1Number
+        var panose1Number1 = new Panose1Number
         {
             Val = "02040604050505020304"
         };
-        FontCharSet fontCharSet1 = new FontCharSet
+        var fontCharSet1 = new FontCharSet
         {
             Val = "00"
         };
-        FontFamily fontFamily1 = new FontFamily
+        var fontFamily1 = new FontFamily
         {
             Val = FontFamilyValues.Roman
         };
-        Pitch pitch1 = new Pitch
+        var pitch1 = new Pitch
         {
             Val = FontPitchValues.Variable
         };
-        FontSignature fontSignature1 = new FontSignature
+        var fontSignature1 = new FontSignature
         {
             UnicodeSignature0 = "00000287",
             UnicodeSignature1 = "00000000",
@@ -4744,31 +4741,31 @@ public static class GeneratedDocument
         font1.Append(pitch1);
         font1.Append(fontSignature1);
 
-        Font font2 = new Font
+        var font2 = new Font
         {
             Name = "ＭＳ 明朝"
         };
-        AltName altName1 = new AltName
+        var altName1 = new AltName
         {
             Val = "MS Mincho"
         };
-        Panose1Number panose1Number2 = new Panose1Number
+        var panose1Number2 = new Panose1Number
         {
             Val = "02020609040205080304"
         };
-        FontCharSet fontCharSet2 = new FontCharSet
+        var fontCharSet2 = new FontCharSet
         {
             Val = "80"
         };
-        FontFamily fontFamily2 = new FontFamily
+        var fontFamily2 = new FontFamily
         {
             Val = FontFamilyValues.Roman
         };
-        Pitch pitch2 = new Pitch
+        var pitch2 = new Pitch
         {
             Val = FontPitchValues.Fixed
         };
-        FontSignature fontSignature2 = new FontSignature
+        var fontSignature2 = new FontSignature
         {
             UnicodeSignature0 = "E00002FF",
             UnicodeSignature1 = "6AC7FDFB",
@@ -4785,27 +4782,27 @@ public static class GeneratedDocument
         font2.Append(pitch2);
         font2.Append(fontSignature2);
 
-        Font font3 = new Font
+        var font3 = new Font
         {
             Name = "Times New Roman"
         };
-        Panose1Number panose1Number3 = new Panose1Number
+        var panose1Number3 = new Panose1Number
         {
             Val = "02020603050405020304"
         };
-        FontCharSet fontCharSet3 = new FontCharSet
+        var fontCharSet3 = new FontCharSet
         {
             Val = "00"
         };
-        FontFamily fontFamily3 = new FontFamily
+        var fontFamily3 = new FontFamily
         {
             Val = FontFamilyValues.Roman
         };
-        Pitch pitch3 = new Pitch
+        var pitch3 = new Pitch
         {
             Val = FontPitchValues.Variable
         };
-        FontSignature fontSignature3 = new FontSignature
+        var fontSignature3 = new FontSignature
         {
             UnicodeSignature0 = "E0002AFF",
             UnicodeSignature1 = "C0007843",
@@ -4821,27 +4818,27 @@ public static class GeneratedDocument
         font3.Append(pitch3);
         font3.Append(fontSignature3);
 
-        Font font4 = new Font
+        var font4 = new Font
         {
             Name = "Arial"
         };
-        Panose1Number panose1Number4 = new Panose1Number
+        var panose1Number4 = new Panose1Number
         {
             Val = "020B0604020202020204"
         };
-        FontCharSet fontCharSet4 = new FontCharSet
+        var fontCharSet4 = new FontCharSet
         {
             Val = "00"
         };
-        FontFamily fontFamily4 = new FontFamily
+        var fontFamily4 = new FontFamily
         {
             Val = FontFamilyValues.Swiss
         };
-        Pitch pitch4 = new Pitch
+        var pitch4 = new Pitch
         {
             Val = FontPitchValues.Variable
         };
-        FontSignature fontSignature4 = new FontSignature
+        var fontSignature4 = new FontSignature
         {
             UnicodeSignature0 = "E0002AFF",
             UnicodeSignature1 = "C0007843",
@@ -4857,31 +4854,31 @@ public static class GeneratedDocument
         font4.Append(pitch4);
         font4.Append(fontSignature4);
 
-        Font font5 = new Font
+        var font5 = new Font
         {
             Name = "ＭＳ ゴシック"
         };
-        AltName altName2 = new AltName
+        var altName2 = new AltName
         {
             Val = "MS Gothic"
         };
-        Panose1Number panose1Number5 = new Panose1Number
+        var panose1Number5 = new Panose1Number
         {
             Val = "020B0609070205080204"
         };
-        FontCharSet fontCharSet5 = new FontCharSet
+        var fontCharSet5 = new FontCharSet
         {
             Val = "80"
         };
-        FontFamily fontFamily5 = new FontFamily
+        var fontFamily5 = new FontFamily
         {
             Val = FontFamilyValues.Modern
         };
-        Pitch pitch5 = new Pitch
+        var pitch5 = new Pitch
         {
             Val = FontPitchValues.Fixed
         };
-        FontSignature fontSignature5 = new FontSignature
+        var fontSignature5 = new FontSignature
         {
             UnicodeSignature0 = "E00002FF",
             UnicodeSignature1 = "6AC7FDFB",
@@ -4910,7 +4907,7 @@ public static class GeneratedDocument
     // Generates content of wordprocessingCommentsExPart1.
     static void GenerateWordprocessingCommentsExPart1Content(WordprocessingCommentsExPart wordprocessingCommentsExPart1)
     {
-        W15.CommentsEx commentsEx1 = new W15.CommentsEx
+        var commentsEx1 = new W15.CommentsEx
         {
             MCAttributes = new MarkupCompatibilityAttributes
             {
@@ -4933,18 +4930,18 @@ public static class GeneratedDocument
         commentsEx1.AddNamespaceDeclaration("wpi", "http://schemas.microsoft.com/office/word/2010/wordprocessingInk");
         commentsEx1.AddNamespaceDeclaration("wne", "http://schemas.microsoft.com/office/word/2006/wordml");
         commentsEx1.AddNamespaceDeclaration("wps", "http://schemas.microsoft.com/office/word/2010/wordprocessingShape");
-        W15.CommentEx commentEx1 = new W15.CommentEx
+        var commentEx1 = new W15.CommentEx
         {
             ParaId = "549EEC1D",
             Done = false
         };
-        W15.CommentEx commentEx2 = new W15.CommentEx
+        var commentEx2 = new W15.CommentEx
         {
             ParaId = "6FD4E96D",
             ParaIdParent = "549EEC1D",
             Done = false
         };
-        W15.CommentEx commentEx3 = new W15.CommentEx
+        var commentEx3 = new W15.CommentEx
         {
             ParaId = "560BF315",
             Done = true
@@ -4960,7 +4957,7 @@ public static class GeneratedDocument
     // Generates content of wordprocessingCommentsPart1.
     static void GenerateWordprocessingCommentsPart1Content(WordprocessingCommentsPart wordprocessingCommentsPart1)
     {
-        Comments comments1 = new Comments
+        var comments1 = new Comments
         {
             MCAttributes = new MarkupCompatibilityAttributes
             {
@@ -4984,7 +4981,7 @@ public static class GeneratedDocument
         comments1.AddNamespaceDeclaration("wne", "http://schemas.microsoft.com/office/word/2006/wordml");
         comments1.AddNamespaceDeclaration("wps", "http://schemas.microsoft.com/office/word/2010/wordprocessingShape");
 
-        Comment comment1 = new Comment
+        var comment1 = new Comment
         {
             Initials = "M.T",
             Author = "Masaki Tamura (Pasona Tech)",
@@ -4992,7 +4989,7 @@ public static class GeneratedDocument
             Id = "1"
         };
 
-        Paragraph paragraph3 = new Paragraph
+        var paragraph3 = new Paragraph
         {
             RsidParagraphAddition = "009423EF",
             RsidRunAdditionDefault = "009423EF",
@@ -5000,38 +4997,38 @@ public static class GeneratedDocument
             TextId = "77777777"
         };
 
-        ParagraphProperties paragraphProperties1 = new ParagraphProperties();
-        ParagraphStyleId paragraphStyleId1 = new ParagraphStyleId
+        var paragraphProperties1 = new ParagraphProperties();
+        var paragraphStyleId1 = new ParagraphStyleId
         {
             Val = "a4"
         };
 
         paragraphProperties1.Append(paragraphStyleId1);
 
-        Run run6 = new Run();
+        var run6 = new Run();
 
-        RunProperties runProperties6 = new RunProperties();
-        RunStyle runStyle4 = new RunStyle
+        var runProperties6 = new RunProperties();
+        var runStyle4 = new RunStyle
         {
             Val = "a3"
         };
 
         runProperties6.Append(runStyle4);
-        AnnotationReferenceMark annotationReferenceMark1 = new AnnotationReferenceMark();
+        var annotationReferenceMark1 = new AnnotationReferenceMark();
 
         run6.Append(runProperties6);
         run6.Append(annotationReferenceMark1);
 
-        Run run7 = new Run();
+        var run7 = new Run();
 
-        RunProperties runProperties7 = new RunProperties();
-        RunFonts runFonts6 = new RunFonts
+        var runProperties7 = new RunProperties();
+        var runFonts6 = new RunFonts
         {
             Hint = FontTypeHintValues.EastAsia
         };
 
         runProperties7.Append(runFonts6);
-        Text text3 = new Text();
+        var text3 = new Text();
         text3.Text = "Comment1";
 
         run7.Append(runProperties7);
@@ -5043,7 +5040,7 @@ public static class GeneratedDocument
 
         comment1.Append(paragraph3);
 
-        Comment comment2 = new Comment
+        var comment2 = new Comment
         {
             Initials = "M.T",
             Author = "Masaki Tamura (Pasona Tech)",
@@ -5051,7 +5048,7 @@ public static class GeneratedDocument
             Id = "2"
         };
 
-        Paragraph paragraph4 = new Paragraph
+        var paragraph4 = new Paragraph
         {
             RsidParagraphAddition = "009423EF",
             RsidRunAdditionDefault = "009423EF",
@@ -5059,38 +5056,38 @@ public static class GeneratedDocument
             TextId = "77777777"
         };
 
-        ParagraphProperties paragraphProperties2 = new ParagraphProperties();
-        ParagraphStyleId paragraphStyleId2 = new ParagraphStyleId
+        var paragraphProperties2 = new ParagraphProperties();
+        var paragraphStyleId2 = new ParagraphStyleId
         {
             Val = "a4"
         };
 
         paragraphProperties2.Append(paragraphStyleId2);
 
-        Run run8 = new Run();
+        var run8 = new Run();
 
-        RunProperties runProperties8 = new RunProperties();
-        RunStyle runStyle5 = new RunStyle
+        var runProperties8 = new RunProperties();
+        var runStyle5 = new RunStyle
         {
             Val = "a3"
         };
 
         runProperties8.Append(runStyle5);
-        AnnotationReferenceMark annotationReferenceMark2 = new AnnotationReferenceMark();
+        var annotationReferenceMark2 = new AnnotationReferenceMark();
 
         run8.Append(runProperties8);
         run8.Append(annotationReferenceMark2);
 
-        Run run9 = new Run();
+        var run9 = new Run();
 
-        RunProperties runProperties9 = new RunProperties();
-        RunFonts runFonts7 = new RunFonts
+        var runProperties9 = new RunProperties();
+        var runFonts7 = new RunFonts
         {
             Hint = FontTypeHintValues.EastAsia
         };
 
         runProperties9.Append(runFonts7);
-        Text text4 = new Text();
+        var text4 = new Text();
         text4.Text = "Comment2";
 
         run9.Append(runProperties9);
@@ -5102,7 +5099,7 @@ public static class GeneratedDocument
 
         comment2.Append(paragraph4);
 
-        Comment comment3 = new Comment
+        var comment3 = new Comment
         {
             Initials = "M.T",
             Author = "Masaki Tamura (Pasona Tech)",
@@ -5110,7 +5107,7 @@ public static class GeneratedDocument
             Id = "3"
         };
 
-        Paragraph paragraph5 = new Paragraph
+        var paragraph5 = new Paragraph
         {
             RsidParagraphAddition = "009423EF",
             RsidRunAdditionDefault = "009423EF",
@@ -5118,38 +5115,38 @@ public static class GeneratedDocument
             TextId = "77777777"
         };
 
-        ParagraphProperties paragraphProperties3 = new ParagraphProperties();
-        ParagraphStyleId paragraphStyleId3 = new ParagraphStyleId
+        var paragraphProperties3 = new ParagraphProperties();
+        var paragraphStyleId3 = new ParagraphStyleId
         {
             Val = "a4"
         };
 
         paragraphProperties3.Append(paragraphStyleId3);
 
-        Run run10 = new Run();
+        var run10 = new Run();
 
-        RunProperties runProperties10 = new RunProperties();
-        RunStyle runStyle6 = new RunStyle
+        var runProperties10 = new RunProperties();
+        var runStyle6 = new RunStyle
         {
             Val = "a3"
         };
 
         runProperties10.Append(runStyle6);
-        AnnotationReferenceMark annotationReferenceMark3 = new AnnotationReferenceMark();
+        var annotationReferenceMark3 = new AnnotationReferenceMark();
 
         run10.Append(runProperties10);
         run10.Append(annotationReferenceMark3);
 
-        Run run11 = new Run();
+        var run11 = new Run();
 
-        RunProperties runProperties11 = new RunProperties();
-        RunFonts runFonts8 = new RunFonts
+        var runProperties11 = new RunProperties();
+        var runFonts8 = new RunFonts
         {
             Hint = FontTypeHintValues.EastAsia
         };
 
         runProperties11.Append(runFonts8);
-        Text text5 = new Text();
+        var text5 = new Text();
         text5.Text = "Comment3";
 
         run11.Append(runProperties11);

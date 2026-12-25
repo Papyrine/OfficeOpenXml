@@ -33,7 +33,7 @@ public class OpenXmlGeneratorServices
             .ToDictionary(t => t.Name);
         partLookup = context.TypedClasses
             .Where(n => n.PartClassName != null)
-            .ToLookup(n => (n.Name.Type, n.Name.QName.Name!))
+            .ToLookup(n => (n.Name.Type, n.Name.QName.Name))
             .Where(n => n.Count() == 1)
             .ToDictionary(n => n.Key, n => n.First());
         enums = context.Namespaces

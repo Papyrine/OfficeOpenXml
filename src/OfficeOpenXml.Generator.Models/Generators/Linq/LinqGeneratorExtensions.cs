@@ -130,22 +130,22 @@ public static class LinqGeneratorExtensions
         var className = GetClassName(prefix);
 
         // Emit the class comment.
-        output.WriteLine(@"    /// <summary>");
+        output.WriteLine("    /// <summary>");
         output.WriteLine($"    /// Declares {theSubjectMatter} for the {xmlnsAttribute} namespace.");
-        output.WriteLine(@"    /// </summary>");
+        output.WriteLine("    /// </summary>");
 
         // Begin the class declaration.
         output.WriteLine($"    public static partial class {className}");
-        output.WriteLine(@"    {");
+        output.WriteLine("    {");
 
         // Emit the XNamespace field and determine the RHS prefix of the field declaration.
         string fieldRhsPrefix;
 
         if (!string.IsNullOrEmpty(namespaceName))
         {
-            output.WriteLine(@"        /// <summary>");
+            output.WriteLine("        /// <summary>");
             output.WriteLine($"        /// Defines the XML namespace associated with the {prefix} prefix.");
-            output.WriteLine(@"        /// </summary>");
+            output.WriteLine("        /// </summary>");
 
             if (!string.IsNullOrEmpty(prefix))
             {
@@ -194,9 +194,9 @@ public static class LinqGeneratorExtensions
                 : elements + attributes;
 
             output.WriteLine(string.Empty);
-            output.WriteLine(@"        /// <summary>");
+            output.WriteLine("        /// <summary>");
             output.WriteLine($"        /// Represents the {qualifiedName} XML {elementsAndOrAttributes}.");
-            output.WriteLine(@"        /// </summary>");
+            output.WriteLine("        /// </summary>");
 
             string See(QName qName)
             {
@@ -208,26 +208,25 @@ public static class LinqGeneratorExtensions
 
                     return $"<see cref=\"{reference}\" />";
                 }
-                else if (string.IsNullOrEmpty(qName.Prefix))
+
+                if (string.IsNullOrEmpty(qName.Prefix))
                 {
                     return $"<see cref=\"{emptyNamespace}.{qName.Name.Trim('_')}\" />";
                 }
-                else
-                {
-                    return $"<see cref=\"{qName}\" />";
-                }
+
+                return $"<see cref=\"{qName}\" />";
             }
 
             var hasRemarks = elements != string.Empty || attributes != string.Empty;
             if (hasRemarks)
             {
-                output.WriteLine(@"        /// <remarks>");
+                output.WriteLine("        /// <remarks>");
             }
 
             if (elements != string.Empty)
             {
-                output.WriteLine(@"        /// <para>As an XML element, it:</para>");
-                output.WriteLine(@"        /// <list type=""bullet"">");
+                output.WriteLine("        /// <para>As an XML element, it:</para>");
+                output.WriteLine("""        /// <list type="bullet">""");
 
                 if (parentQualifiedNames.Any())
                 {
@@ -253,13 +252,13 @@ public static class LinqGeneratorExtensions
                     output.WriteLine($"        /// <item><description>corresponds to the following strongly-typed classes: {csv}.</description></item>");
                 }
 
-                output.WriteLine(@"        /// </list>");
+                output.WriteLine("        /// </list>");
             }
 
             if (attributes != string.Empty)
             {
-                output.WriteLine(@"        /// <para>As an XML attribute, it:</para>");
-                output.WriteLine(@"        /// <list type=""bullet"">");
+                output.WriteLine("        /// <para>As an XML attribute, it:</para>");
+                output.WriteLine("""        /// <list type="bullet">""");
 
                 if (attributeContainerQualifiedNames.Any())
                 {
@@ -273,12 +272,12 @@ public static class LinqGeneratorExtensions
                     output.WriteLine($"        /// <item><description>corresponds to the following strongly-typed properties: {csv}.</description></item>");
                 }
 
-                output.WriteLine(@"        /// </list>");
+                output.WriteLine("        /// </list>");
             }
 
             if (hasRemarks)
             {
-                output.WriteLine(@"        /// </remarks>");
+                output.WriteLine("        /// </remarks>");
             }
 
             // Emit field declaration.
@@ -286,6 +285,6 @@ public static class LinqGeneratorExtensions
         }
 
         // End class declaration.
-        output.WriteLine(@"    }");
+        output.WriteLine("    }");
     }
 }
