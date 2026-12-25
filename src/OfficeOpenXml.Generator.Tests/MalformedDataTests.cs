@@ -91,6 +91,22 @@ public class MalformedDataTests
         await AssertFailed<InvalidOperationException>(driver);
     }
 
+    /// <summary>
+    /// SchemaCorrections expects a type in this namespace that it can correct.
+    /// </summary>
+    [Test]
+    public async Task CorrectionThatNoLongerMatches()
+    {
+        var schema = new DataFile(
+            "Schema",
+            """{ "TargetNamespace": "http://schemas.openxmlformats.org/spreadsheetml/2006/main", "Types": [] }""");
+
+        var driver = GeneratorRunner.Run([schema], ["Schemas"]);
+
+        var exception = await AssertFailed<InvalidOperationException>(driver);
+        await Assert.That(exception.Message).Contains("x:CT_Filters/x:filters");
+    }
+
     static async Task<TException> AssertFailed<TException>(GeneratorDriver driver)
         where TException : Exception
     {
@@ -101,6 +117,6 @@ public class MalformedDataTests
         // The warning is how a build shows it
         await Assert.That(result.Diagnostics.Select(_ => _.Id)).IsEquivalentTo(["CS8785"]);
 
-        return (TException)result.Exception!;
+        return (TException) result.Exception!;
     }
 }

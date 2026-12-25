@@ -24,8 +24,18 @@ public record OpenXmlGeneratorDataSource
     /// <summary>
     /// Reads the JSON of a data file. This changes <paramref name="json"/>.
     /// </summary>
-    public static T? Deserialize<T>(Span<char> json) =>
-        JsonSerializer.Deserialize<T>(RenameNamespaces(json), options);
+    public static T? Deserialize<T>(Span<char> json)
+    {
+        var result = JsonSerializer.Deserialize<T>(RenameNamespaces(json), options);
+
+        // Before anything reads the types, because SchemaType keeps what it works out from them
+        if (result is SchemaNamespace schema)
+        {
+            SchemaCorrections.Apply(schema);
+        }
+
+        return result;
+    }
 
     /// <remarks>
     /// The data files are kept the same as upstream's, so they use its namespaces.

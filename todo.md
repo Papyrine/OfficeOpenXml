@@ -35,13 +35,13 @@ Nothing is left here. [docs/Differences.md](docs/Differences.md) lists the fixes
 
 ## 3. Schema fixes
 
-`data/` has to stay the same as upstream's, so these can't be ported as edits to it.
+`data/` has to stay the same as upstream's, so these can't be ported as edits to it. Add each to `SchemaCorrections` in `src/OfficeOpenXml.Generator.Models`, as the one for the filters of Excel:
 
-- [ ] **Add `SchemaCorrections` to `src/OfficeOpenXml.Generator.Models`**, like `SchematronCorrections`.
-  - Apply it as soon as a `SchemaNamespace` is deserialized, because `SchemaType.KnownChildren` is cached. That is in `src/OfficeOpenXml.Generator/GeneratorExtensions.cs`, and in `GeneratorData.cs` for the benchmarks.
-  - After changing the generator, build and commit `src/generated/` and the `*.verified.json` files.
-  - Each correction should fail the build when it no longer matches anything, so that it is noticed when upstream fixes the data.
-- [ ] **Excel filters that mix values and dates ([#2146]).** A valid `x:filters` with both `filter` and `dateGroupItem` reports `Sch_UnexpectedElementContentExpectingComplex`. Make `CT_Filters` a sequence that starts with an optional choice of filters.
+- A correction first checks that the data is still wrong in the way it expects, and throws when it isn't. That fails the build, so it is noticed when upstream fixes the data.
+- It only changes the schema files. [#1860] also needs a class name from `data/typed`, which `SchemaCorrections` can't give yet.
+- After changing the generator, build and commit `src/generated/` and the `*.verified.json` files.
+- Check with the Office application what it reads and writes, where there is one to check with. For the filters, Microsoft's notes on the standard say that Excel wants values or dates, but Excel 16.0 reads and writes both in one list.
+
 - [ ] **PowerPoint equations ([#1941]).** `a14:m` is generated without children. Cloning it drops the equation (only checked on net10.0), and validating reports `Sch_InvalidChildinLeafElement`.
   - The pull request only allows `m:oMath`, but the document in [the bug report](https://github.com/dotnet/Open-XML-SDK/issues/1033) has `m:oMathPara`. Allow both, once section 5 confirms it.
   - Changes the base class of `TextMath`, so it is breaking after 1.0.0.
@@ -51,7 +51,7 @@ Nothing is left here. [docs/Differences.md](docs/Differences.md) lists the fixes
   - Only `BottomMargin` is affected: a missing `w:type` or `w:w` isn't reported (only checked on net10.0). `BottomBorder` gets the same two rules, but doesn't have those attributes. The three for hyperlinks have the wrong name as well, `@a:id` and not `@r:id`, but a missing `r:id` is already reported by another rule.
   - The other margins don't have such a rule, so it may be better to leave them out in `SchematronCorrections` than to fix them. A fix makes some documents fail that pass today.
 
-None of the test documents has `a14:m`, `a16:rowId`, `a16:colId` or mixed filters, so each needs a new one.
+None of the test documents has `a14:m`, `a16:rowId` or `a16:colId`, so each needs a new one.
 
 ## 4. Performance
 
@@ -244,27 +244,6 @@ using (var reader = new StreamReader(zip.GetEntry("[Content_Types].xml").Open())
 // Should be: False, twice, if the investigation finds that they do harm.
 ```
 
-### Excel filters that mix values and dates
-
-```cs
-var filters = new S.Filters(
-    new S.Filter
-    {
-        Val = "a"
-    },
-    new S.DateGroupItem
-    {
-        Year = 2020,
-        DateTimeGrouping = S.DateTimeGroupingValues.Year
-    });
-foreach (var error in new OpenXmlValidator(FileFormatVersions.Microsoft365).Validate(filters))
-{
-    Console.WriteLine(error.Id);
-}
-// Now: Sch_UnexpectedElementContentExpectingComplex
-// Should be: nothing
-```
-
 ### PowerPoint equations
 
 ```cs
@@ -411,7 +390,6 @@ The last commit of each pull request with something left to do. If one has newer
 | [#2075] | `7aa9cc01` |
 | [#2094] | `bb603858` |
 | [#2127] | `ffa44640` |
-| [#2146] | `5aeb307c` |
 | [#2148] | `321b2be8` |
 | [#2149] | `40a4c53e` |
 | [#2150] | `f5c01f40` |
@@ -448,7 +426,6 @@ The last commit of each pull request with something left to do. If one has newer
 [#2136]: https://github.com/dotnet/Open-XML-SDK/pull/2136
 [#2137]: https://github.com/dotnet/Open-XML-SDK/pull/2137
 [#2138]: https://github.com/dotnet/Open-XML-SDK/pull/2138
-[#2146]: https://github.com/dotnet/Open-XML-SDK/pull/2146
 [#2148]: https://github.com/dotnet/Open-XML-SDK/pull/2148
 [#2149]: https://github.com/dotnet/Open-XML-SDK/pull/2149
 [#2150]: https://github.com/dotnet/Open-XML-SDK/pull/2150

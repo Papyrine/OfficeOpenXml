@@ -78,6 +78,11 @@ public partial class TestAssets
 
         public const string MissingCalcChainPart = "TestFiles.missingcalcchainpart.xlsx";
 
+        /// <summary>
+        /// Saved by Excel 16.0 build 20625. One column is filtered on a value and on a year of dates.
+        /// </summary>
+        public const string MixedFilters = "TestFiles.MixedFilters.xlsx";
+
         public const string O09_Performance_typical_pptx = "TestFiles.o09_Performance_typical.pptx";
 
         public const string Plain = "TestFiles.Plain.docx";

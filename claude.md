@@ -75,7 +75,7 @@ dotnet run --project src/OfficeOpenXml.Benchmarks -c Release -- --filter "*Scena
 
 The element and part classes come from a Roslyn source generator, not from files in `src/OfficeOpenXml`:
 
-1. `data/` holds JSON describing the schemas, parts, namespaces and schematron rules. Its readme says it is produced by a separate Microsoft back end and shouldn't be edited by hand. It is kept the same as upstream's, so it uses their namespaces. `OpenXmlGeneratorDataSource.Deserialize` renames them as it reads. To fix a wrong schematron rule, add it to `SchematronCorrections` in the models project.
+1. `data/` holds JSON describing the schemas, parts, namespaces and schematron rules. Its readme says it is produced by a separate Microsoft back end and shouldn't be edited by hand. It is kept the same as upstream's, so it uses their namespaces. `OpenXmlGeneratorDataSource.Deserialize` renames them as it reads. To fix a wrong schematron rule, add it to `SchematronCorrections` in the models project, and a wrong type to `SchemaCorrections`. A correction of a type throws when the data isn't wrong in the way it expects, which fails the build. Remove it then, if upstream corrected the data.
 2. `src/OfficeOpenXml.Generator` is the source generator. The models and code writers it uses are in `src/OfficeOpenXml.Generator.Models`.
 3. `OfficeOpenXml_Generator_*` properties in the csproj pick what to generate.
 4. `src/generated/` is a copy of the output, written when the net10.0 version of `src/OfficeOpenXml` compiles. It is not compiled, but it is committed so changes can be reviewed.
