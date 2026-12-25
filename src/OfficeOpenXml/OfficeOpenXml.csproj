@@ -24,19 +24,16 @@
   </PropertyGroup>
 
   <PropertyGroup>
-    <Summary>The Open XML SDK provides tools for working with Office Word, Excel, and PowerPoint documents</Summary>
+    <Summary>A .NET library for reading, writing and validating Word, Excel and PowerPoint files</Summary>
     <Description>
-      <![CDATA[The Open XML SDK provides tools for working with Office Word, Excel, and PowerPoint documents. It supports scenarios such as:
+      <![CDATA[A .NET library for reading, writing and validating Word, Excel and PowerPoint files (docx, xlsx and pptx). Office is not required.
 
-- Building and reading Word documents without having to know the file format in detail.
-- Writing documents to streams that can't seek, such as HTTP responses.
-- High-performance generation of word-processing documents, spreadsheets, and presentations.
-- Populating content in Word files from an XML data source.
-- Splitting up (shredding) a Word or PowerPoint file into multiple files, and combining multiple Word/PowerPoint files into a single file.
-- Extraction of data from Excel documents.
-- Searching and replacing content in Word/PowerPoint using regular expressions.
-- Updating cached data and embedded spreadsheets for charts in Word/PowerPoint.
-- Document modification, such as removing tracked revisions or removing unacceptable content from documents.]]>
+This is a fork of Microsoft's Open XML SDK. It is not maintained or supported by Microsoft. This one package replaces DocumentFormat.OpenXml, DocumentFormat.OpenXml.Framework, DocumentFormat.OpenXml.Features and DocumentFormat.OpenXml.Linq.
+
+Most of the API is low level, with a class for each XML element in the file formats. On top of that, there are two APIs that the Open XML SDK doesn't have:
+
+- OfficeOpenXml.Word builds and reads Word documents, and takes care of the details that are easy to get wrong.
+- OfficeOpenXml.Streaming writes Word, Excel and PowerPoint files to streams that can't seek, such as HTTP responses. It needs .NET 10 or later.]]>
     </Description>
     <PackageTags>openxml office</PackageTags>
     <!-- ProjectDefaults would replace this, but the MIT license requires keeping these notices -->

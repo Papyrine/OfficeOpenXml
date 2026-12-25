@@ -195,7 +195,6 @@ Do these in order.
   - On nuget.org, add a trusted publishing policy for this repository, `build.yml` and the `nuget` environment. The job logs in as `SimonCropp`, so only the owner of that account can do this.
 - [ ] **Publish 0.1.0.** A first version, so that the packages below can move before the breaking changes of 1.0.0 are decided. The version in `Directory.Build.props`, `changelog.md` and the docs were made ready for it on 2026-12-25.
   - The ID of a package on nuget.org can't be changed, and a version can be unlisted but not deleted. So this needs the name checked, as 1.0.0 would.
-  - Read the description of the package in `src/OfficeOpenXml/OfficeOpenXml.csproj` once more. It still starts with "The Open XML SDK provides tools", as upstream's does.
   - Push `main` first and wait for the Build and AOT workflows. The run of the tag builds and tests again before it publishes, but a tag on a commit that fails has to be moved.
   - Pushing the tag `0.1.0` publishes it. See the CI section of [claude.md](claude.md).
   - Afterwards, remove "It is not on NuGet yet" from `readme.md`. The upgrade guide links to that section.
