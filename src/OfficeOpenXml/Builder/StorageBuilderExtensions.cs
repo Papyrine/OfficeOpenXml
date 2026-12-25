@@ -43,7 +43,7 @@ static class StorageBuilderExtensions
 
         if (packageFeature is IPackageStreamFeature streamFeature)
         {
-            features.Set<IPackageStreamFeature>(streamFeature);
+            features.Set(streamFeature);
         }
     }
 }

@@ -46,18 +46,14 @@ class ElementMetadata : IElementMetadata
 
     public CompiledParticle? Particle { get; }
 
-    public class Builder : ValidatorBuilder
+    public class Builder(IOpenXmlNamespaceResolver resolver) : ValidatorBuilder
     {
         static readonly Lazy<ElementFactoryCollection> lazy = new(() => ElementFactoryCollection.Empty, true);
-
-        readonly IOpenXmlNamespaceResolver resolver;
 
         List<IMetadataBuilder<AttributeMetadata>>? attributes;
         List<ElementFactory>? children;
         List<IValidator>? constraints;
         OpenXmlSchemaType type;
-
-        public Builder(IOpenXmlNamespaceResolver resolver) => this.resolver = resolver;
 
         public Builder<TElement> AddElement<TElement>()
             where TElement : OpenXmlElement => new(this);
@@ -118,12 +114,10 @@ class ElementMetadata : IElementMetadata
         }
     }
 
-    public class Builder<TElement> : ValidatorBuilder
+    public class Builder<TElement>(Builder builder) : ValidatorBuilder
       where TElement : OpenXmlElement
     {
-        readonly Builder builder;
-
-        public Builder(Builder builder) => this.builder = builder;
+        readonly Builder builder = builder;
 
         public Builder<TElement> AddAttribute<TSimpleType>(string name, Expression<Func<TElement, TSimpleType?>> expression, Action<AttributeMetadata.Builder<TSimpleType>>? action = null)
             where TSimpleType : OpenXmlSimpleType, new()

@@ -7,7 +7,7 @@ using OfficeOpenXml.Features;
 [DebuggerDisplay("Count = {GetCount()}")]
 [DebuggerTypeProxy(typeof(FeatureCollectionDebugView))]
 [DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.Interfaces)]
-abstract class FeatureCollectionBase : IFeatureCollection
+abstract class FeatureCollectionBase(IFeatureCollection? parent = null) : IFeatureCollection
 {
     static readonly HashSet<Type> ignored =
     [
@@ -18,9 +18,7 @@ abstract class FeatureCollectionBase : IFeatureCollection
 
     FeatureContainer container;
 
-    public FeatureCollectionBase(IFeatureCollection? parent = null) => Parent = parent;
-
-    protected virtual IFeatureCollection? Parent { get; }
+    protected virtual IFeatureCollection? Parent { get; } = parent;
 
     public object? this[Type key]
     {

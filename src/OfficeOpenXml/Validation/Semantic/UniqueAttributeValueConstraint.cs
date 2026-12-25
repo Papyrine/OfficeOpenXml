@@ -7,19 +7,11 @@ using OfficeOpenXml.Validation;
 /// <summary>
 /// 2.3 Element's attribute value should be unique within specified type of element.
 /// </summary>
-class UniqueAttributeValueConstraint : SemanticConstraint
+class UniqueAttributeValueConstraint(OpenXmlQualifiedName attribute, bool caseSensitive, OpenXmlQualifiedName? parent) : SemanticConstraint(SemanticValidationLevel.Part)
 {
-    readonly OpenXmlQualifiedName attribute;
-    readonly OpenXmlQualifiedName? parent;
-    readonly StringComparer comparer;
-
-    public UniqueAttributeValueConstraint(OpenXmlQualifiedName attribute, bool caseSensitive, OpenXmlQualifiedName? parent)
-        : base(SemanticValidationLevel.Part)
-    {
-        this.attribute = attribute;
-        this.parent = parent;
-        comparer = caseSensitive ? StringComparer.Ordinal : StringComparer.OrdinalIgnoreCase;
-    }
+    readonly OpenXmlQualifiedName attribute = attribute;
+    readonly OpenXmlQualifiedName? parent = parent;
+    readonly StringComparer comparer = caseSensitive ? StringComparer.Ordinal : StringComparer.OrdinalIgnoreCase;
 
     public override ValidationErrorInfo? ValidateCore(ValidationContext context)
     {
@@ -113,15 +105,11 @@ class UniqueAttributeValueConstraint : SemanticConstraint
         return null;
     }
 
-    class DuplicateFinder
+    class DuplicateFinder(StringComparer comparer)
     {
-        readonly StringComparer comparer;
-
         bool isCompleted;
         HashSet<string?>? set;
         HashSet<string?>? duplicate;
-
-        public DuplicateFinder(StringComparer comparer) => this.comparer = comparer;
 
         /// <summary>
         /// Add a text value and track whether it has been seen before or not.

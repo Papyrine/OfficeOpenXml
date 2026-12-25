@@ -76,16 +76,9 @@ abstract class OpenXmlPackageBuilder<TPackage> : IPackageBuilder<TPackage>
         return this.pipeline = pipeline;
     }
 
-    sealed class Factory : IPackageFactory<TPackage>
+    sealed class Factory(Func<TPackage> package, PackageDelegate<TPackage> pipeline) : IPackageFactory<TPackage>
     {
-        readonly Func<TPackage> package;
-        readonly PackageDelegate<TPackage> pipeline;
-
-        public Factory(Func<TPackage> package, PackageDelegate<TPackage> pipeline)
-        {
-            this.package = package;
-            this.pipeline = pipeline;
-        }
+        readonly Func<TPackage> package = package;
 
         public PackageDelegate<TPackage>? Template { get; set; }
 
@@ -105,12 +98,8 @@ abstract class OpenXmlPackageBuilder<TPackage> : IPackageBuilder<TPackage>
         }
     }
 
-    sealed class PackageFactoryFeature : IPackageFactoryFeature<TPackage>
+    sealed class PackageFactoryFeature(IPackageBuilder<TPackage> builder) : IPackageFactoryFeature<TPackage>
     {
-        readonly IPackageBuilder<TPackage> builder;
-
-        public PackageFactoryFeature(IPackageBuilder<TPackage> builder) => this.builder = builder;
-
         public IPackageBuilder<TPackage> Create() => builder.Clone();
 
         public void PipelineTerminator(TPackage package)
@@ -124,12 +113,8 @@ abstract class OpenXmlPackageBuilder<TPackage> : IPackageBuilder<TPackage>
         }
     }
 
-    sealed class TemplateFeature
+    sealed class TemplateFeature(PackageDelegate<TPackage>? initializer)
     {
-        readonly PackageDelegate<TPackage>? initializer;
-
-        public TemplateFeature(PackageDelegate<TPackage>? initializer) => this.initializer = initializer;
-
         public void Initialize(TPackage package) => initializer?.Invoke(package);
     }
 }

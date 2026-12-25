@@ -3,12 +3,9 @@
 
 using OfficeOpenXml.Validation;
 
-class RelationshipExistConstraint : SemanticConstraint
+class RelationshipExistConstraint(OpenXmlQualifiedName attribute) : SemanticConstraint(SemanticValidationLevel.Part)
 {
-    readonly OpenXmlQualifiedName attribute;
-
-    public RelationshipExistConstraint(OpenXmlQualifiedName attribute)
-        : base(SemanticValidationLevel.Part) => this.attribute = attribute;
+    readonly OpenXmlQualifiedName attribute = attribute;
 
     public override ValidationErrorInfo? ValidateCore(ValidationContext context)
     {

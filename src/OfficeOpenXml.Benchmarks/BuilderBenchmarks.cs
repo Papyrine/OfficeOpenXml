@@ -61,13 +61,8 @@ public class BuilderBenchmarks
     [Benchmark]
     public object SubsequentCall() => builder.OpenEmpty();
 
-    class TestBuilder : OpenXmlPackageBuilder<MyPackage>
+    class TestBuilder(TestBuilder builder = null) : OpenXmlPackageBuilder<MyPackage>(builder)
     {
-        public TestBuilder(TestBuilder builder = null)
-            : base(builder)
-        {
-        }
-
         public override MyPackage Create() => new();
 
         public override IPackageBuilder<MyPackage> Clone() => new TestBuilder(this);

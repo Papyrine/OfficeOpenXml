@@ -94,17 +94,9 @@ sealed class ElementEventFeature : IDisposable, IElementEventFeature
 
     public void Dispose() => rootEvents.Change -= RootEventsChange;
 
-    readonly struct ElementContextHolder
+    readonly struct ElementContextHolder(OpenXmlElementContext context, Action action)
     {
-        readonly Action action;
-
-        public ElementContextHolder(OpenXmlElementContext context, Action action)
-        {
-            Context = context;
-            this.action = action;
-        }
-
-        public OpenXmlElementContext Context { get; }
+        public OpenXmlElementContext Context { get; } = context;
 
         public void Dispose() => action();
     }

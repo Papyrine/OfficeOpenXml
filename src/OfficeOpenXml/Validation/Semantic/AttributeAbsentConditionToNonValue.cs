@@ -6,19 +6,10 @@ using OfficeOpenXml.Validation;
 /// <summary>
 /// 1.15 attribute should be absent if another attribute not equals some value
 /// </summary>
-class AttributeAbsentConditionToNonValue : SemanticConstraint
+class AttributeAbsentConditionToNonValue(OpenXmlQualifiedName absentAttribute, OpenXmlQualifiedName conditionAttribute, params string[] values) : SemanticConstraint(SemanticValidationLevel.Element)
 {
-    readonly OpenXmlQualifiedName absentAttribute;
-    readonly OpenXmlQualifiedName conditionAttribute;
-    readonly string[] values;
-
-    public AttributeAbsentConditionToNonValue(OpenXmlQualifiedName absentAttribute, OpenXmlQualifiedName conditionAttribute, params string[] values)
-        : base(SemanticValidationLevel.Element)
-    {
-        this.absentAttribute = absentAttribute;
-        this.conditionAttribute = conditionAttribute;
-        this.values = values;
-    }
+    readonly OpenXmlQualifiedName absentAttribute = absentAttribute;
+    readonly OpenXmlQualifiedName conditionAttribute = conditionAttribute;
 
     public override ValidationErrorInfo? ValidateCore(ValidationContext context)
     {

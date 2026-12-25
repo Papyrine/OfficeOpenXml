@@ -5,8 +5,8 @@ using System.Diagnostics.CodeAnalysis;
 using OfficeOpenXml.Features;
 using OfficeOpenXml.Packaging;
 
-partial class PackageFeatureCollection :
-    FeatureCollectionBase,
+partial class PackageFeatureCollection(OpenXmlPackage package) :
+    FeatureCollectionBase(FeatureCollection.Default),
     IFeatureCollection,
     IPartFactoryFeature,
     IApplicationTypeFeature,
@@ -28,10 +28,7 @@ partial class PackageFeatureCollection :
 
     static readonly Type[] known = [typeof(IPartUriFeature), typeof(AnnotationsFeature), typeof(IPartExtensionFeature)];
 
-    public PackageFeatureCollection(OpenXmlPackage package)
-        : base(FeatureCollection.Default) => Package = package;
-
-    protected OpenXmlPackage Package { get; }
+    protected OpenXmlPackage Package { get; } = package;
 
     ApplicationType IApplicationTypeFeature.Type => ApplicationType.None;
 

@@ -9,8 +9,6 @@ using OfficeOpenXml;
 [DebuggerDisplay("ParticleType={ParticleType}")]
 class CompositeParticle : ParticleConstraint
 {
-    IParticleValidator? particleValidator;
-
     /// <summary>
     /// Initializes a new instance of the CompositeParticle.
     /// </summary>
@@ -48,15 +46,7 @@ class CompositeParticle : ParticleConstraint
     }
 
     /// <inheritdoc/>
-    internal override IParticleValidator ParticleValidator
-    {
-        get
-        {
-            particleValidator ??= CreateParticleValidator();
-
-            return particleValidator;
-        }
-    }
+    internal override IParticleValidator ParticleValidator => field ??= CreateParticleValidator();
 
     ParticleValidator CreateParticleValidator()
         => ParticleType switch
@@ -103,28 +93,9 @@ class CompositeParticle : ParticleConstraint
 
     public override int GetHashCode() => HashCode.Combine(base.GetHashCode(), ChildrenParticles.Length);
 
-    public struct Builder : IEnumerable<ParticleConstraint>
+    public struct Builder(ParticleType particleType, int minOccurs, int maxOccurs, bool requireFilter = false, FileFormatVersions version = FileFormatVersions.Office2007, bool filterVersion = false) : IEnumerable<ParticleConstraint>
     {
-        readonly ParticleType particleType;
-        readonly int minOccurs;
-        readonly int maxOccurs;
-        readonly bool requireFilter;
-        readonly FileFormatVersions version;
-        readonly bool filterVersion;
-
         List<ParticleConstraint>? children;
-
-        public Builder(ParticleType particleType, int minOccurs, int maxOccurs, bool requireFilter = false, FileFormatVersions version = FileFormatVersions.Office2007, bool filterVersion = false)
-        {
-            this.particleType = particleType;
-            this.minOccurs = minOccurs;
-            this.maxOccurs = maxOccurs;
-            this.requireFilter = requireFilter;
-            this.version = version;
-            this.filterVersion = filterVersion;
-
-            children = null;
-        }
 
         public void Add(ParticleConstraint? constraint)
         {

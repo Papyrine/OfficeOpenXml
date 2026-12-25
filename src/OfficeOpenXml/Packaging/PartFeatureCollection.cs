@@ -4,7 +4,7 @@
 using OfficeOpenXml.Features;
 using OfficeOpenXml.Packaging;
 
-partial class PartFeatureCollection :
+partial class PartFeatureCollection(OpenXmlPart part) :
     FeatureCollectionBase,
     ITargetFeature,
     IPartConstraintFeature,
@@ -13,11 +13,8 @@ partial class PartFeatureCollection :
     IDisposableFeature,
     IContainerDisposableFeature
 {
-    readonly OpenXmlPart part;
     Action? disposable;
     AnnotationsFeature? annotationsFeature;
-
-    public PartFeatureCollection(OpenXmlPart part) => this.part = part;
 
     protected override IFeatureCollection? Parent => part?._openXmlPackage?.Features;
 

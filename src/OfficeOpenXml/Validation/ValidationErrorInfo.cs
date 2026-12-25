@@ -13,7 +13,6 @@ public class ValidationErrorInfo
 {
     XmlPath? xmlPath;
     OpenXmlElement? element;
-    OpenXmlPart? part;
 
     /// <summary>
     /// Gets the unique identifier of this error.
@@ -72,11 +71,11 @@ public class ValidationErrorInfo
     /// </summary>
     public OpenXmlPart? Part
     {
-        get => part;
+        get;
 
         internal set
         {
-            part = value;
+            field = value;
             element = null;
             xmlPath = null;
         }

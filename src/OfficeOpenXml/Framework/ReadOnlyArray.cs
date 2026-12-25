@@ -23,16 +23,9 @@ readonly struct ReadOnlyArray<T> : IEnumerable<T>
 
     IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
 
-    public struct Enumerator : IEnumerator<T>
+    public struct Enumerator(T[]? array) : IEnumerator<T>
     {
-        readonly T[]? array;
-        int index;
-
-        public Enumerator(T[]? array)
-        {
-            this.array = array;
-            index = -1;
-        }
+        int index = -1;
 
         public ref T Current => ref array![index];
 

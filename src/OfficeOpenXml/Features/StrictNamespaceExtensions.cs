@@ -85,11 +85,9 @@ static class StrictNamespaceExtensions
         }
     }
 
-    sealed class StrictNamespaceFeature : IStrictNamespaceFeature
+    sealed class StrictNamespaceFeature(OpenXmlPackage package) : IStrictNamespaceFeature
     {
-        OpenXmlPackage? package;
-
-        public StrictNamespaceFeature(OpenXmlPackage package) => this.package = package;
+        OpenXmlPackage? package = package;
 
         bool IStrictNamespaceFeature.Found
         {

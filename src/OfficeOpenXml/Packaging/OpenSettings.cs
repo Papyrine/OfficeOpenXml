@@ -8,9 +8,6 @@ namespace OfficeOpenXml.Packaging;
 /// </summary>
 public class OpenSettings
 {
-    MarkupCompatibilityProcessSettings? mcSettings;
-    CompatibilityLevel compatibilityLevel;
-
     /// <summary>
     /// Initializes a new instance of the <see cref="OpenSettings"/> class.
     /// </summary>
@@ -43,8 +40,8 @@ public class OpenSettings
     /// </summary>
     public CompatibilityLevel CompatibilityLevel
     {
-        get => compatibilityLevel == CompatibilityLevel.Default ? CompatibilityLevel.Version_3_0 : compatibilityLevel;
-        set => compatibilityLevel = value;
+        get => field == CompatibilityLevel.Default ? CompatibilityLevel.Version_3_0 : field;
+        set;
     }
 
     /// <summary>
@@ -52,14 +49,8 @@ public class OpenSettings
     /// </summary>
     public MarkupCompatibilityProcessSettings MarkupCompatibilityProcessSettings
     {
-        get
-        {
-            mcSettings ??= new(MarkupCompatibilityProcessMode.NoProcess, FileFormatVersions.Office2007);
-
-            return mcSettings;
-        }
-
-        set => mcSettings = value;
+        get => field ??= new(MarkupCompatibilityProcessMode.NoProcess, FileFormatVersions.Office2007);
+        set;
     }
 
     /// <summary>

@@ -3,16 +3,9 @@
 
 using OfficeOpenXml.Packaging;
 
-sealed class PackagePartUriHelper : IPartUriFeature
+sealed class PackagePartUriHelper(IPackage package) : IPartUriFeature
 {
-    readonly PartUriHelper other;
-    readonly IPackage package;
-
-    public PackagePartUriHelper(IPackage package)
-    {
-        other = new();
-        this.package = package;
-    }
+    readonly PartUriHelper other = new();
 
     public Uri CreatePartUri(string contentType, Uri parentUri, string targetPath, string targetName, string targetExt, bool forceUnique = true)
     {

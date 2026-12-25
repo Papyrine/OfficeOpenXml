@@ -14,8 +14,8 @@ public class ExtendedPart : OpenXmlPart
     /// Initialize a new instance of ExtendedPart.
     /// </summary>
     /// <param name="relationshipType"></param>
-    internal ExtendedPart(string relationshipType)
-        : base() => RelationshipType = relationshipType;
+    internal ExtendedPart(string relationshipType) =>
+        RelationshipType = relationshipType;
 
     /// <inheritdoc/>
     public override string RelationshipType { get; }
@@ -51,12 +51,10 @@ public class ExtendedPart : OpenXmlPart
                     // Do NOT allow one sub part is referenced more than once.
                     throw new InvalidOperationException(ExceptionMessages.PartExistsWithDifferentRelationshipId);
                 }
-                else
-                {
-                    // just return it
-                    // an shared part
-                    return subPart;
-                }
+
+                // just return it
+                // an shared part
+                return subPart;
             }
         }
 
@@ -88,13 +86,8 @@ public class ExtendedPart : OpenXmlPart
     /// <inheritdoc/>
     public override IFeatureCollection Features => _features ??= new ExtendPartFeatures(this);
 
-    sealed class ExtendPartFeatures : PartFeatureCollection, ITargetFeature
+    sealed class ExtendPartFeatures(OpenXmlPart part) : PartFeatureCollection(part), ITargetFeature
     {
-        public ExtendPartFeatures(OpenXmlPart part)
-            : base(part)
-        {
-        }
-
         string ITargetFeature.Extension => ".dat";
 
         string ITargetFeature.Path => "udata";

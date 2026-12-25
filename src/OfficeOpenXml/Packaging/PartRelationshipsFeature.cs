@@ -7,16 +7,12 @@ using OfficeOpenXml;
 using OfficeOpenXml.Features;
 using OfficeOpenXml.Packaging;
 
-sealed class PartRelationshipsFeature :
+sealed class PartRelationshipsFeature(OpenXmlPartContainer owner) :
     IPartRelationshipsFeature,
     IReferenceRelationshipsFeature
 {
-    readonly OpenXmlPartContainer owner;
-
     Dictionary<string, OpenXmlPart>? parts;
     Dictionary<string, ReferenceRelationship>? referenceRelationships;
-
-    public PartRelationshipsFeature(OpenXmlPartContainer owner) => this.owner = owner;
 
     IPartEventsFeature? Events => owner.Features.Get<IPartEventsFeature>();
 

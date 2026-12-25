@@ -43,13 +43,8 @@ public partial class WordprocessingDocument : OpenXmlPackage
     [Obsolete(ExperimentalApis.Message, DiagnosticId = ExperimentalApis.PackageBuilder, UrlFormat = ExperimentalApis.UrlFormat)]
     internal static IPackageFactory<WordprocessingDocument> DefaultFactory { get; } = defaultBuilder.Build();
 
-    sealed class Builder : OpenXmlPackageBuilder<WordprocessingDocument>
+    sealed class Builder(Builder? builder = null) : OpenXmlPackageBuilder<WordprocessingDocument>(builder)
     {
-        public Builder(Builder? builder = null)
-            : base(builder)
-        {
-        }
-
         public override WordprocessingDocument Create() => new();
 
         public override IPackageBuilder<WordprocessingDocument> Clone() => new Builder(this);
@@ -509,16 +504,11 @@ public partial class WordprocessingDocument : OpenXmlPackage
     public override IFeatureCollection Features => _features ??= new WordprocessingDocumentFeatures(this);
 
     [OpenXmlPackage("WordprocessingDocument")]
-    partial class WordprocessingDocumentFeatures : TypedPackageFeatureCollection<WordprocessingDocumentType, MainDocumentPart>,
+    partial class WordprocessingDocumentFeatures(OpenXmlPackage package) : TypedPackageFeatureCollection<WordprocessingDocumentType, MainDocumentPart>(package),
         IApplicationTypeFeature,
         IMainPartFeature,
         IProgrammaticIdentifierFeature
     {
-        public WordprocessingDocumentFeatures(OpenXmlPackage package)
-            : base(package)
-        {
-        }
-
         ApplicationType IApplicationTypeFeature.Type => ApplicationType.Word;
 
         protected override MainDocumentPart CreateMainPart() => new();

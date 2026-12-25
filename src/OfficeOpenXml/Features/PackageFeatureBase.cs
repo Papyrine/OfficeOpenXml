@@ -239,18 +239,11 @@ abstract class PackageFeatureBase : IPackage,
         set => Package.PackageProperties.ContentStatus = value;
     }
 
-    sealed class PackagePart : IPackagePart
+    sealed class PackagePart(PackageFeatureBase package, System.IO.Packaging.PackagePart part) : IPackagePart
     {
-        readonly PartRelationshipCollection relationships;
+        readonly PartRelationshipCollection relationships = new(package, part.Uri);
 
-        public PackagePart(PackageFeatureBase package, System.IO.Packaging.PackagePart part)
-        {
-            relationships = new(package, part.Uri);
-
-            Part = part;
-        }
-
-        public System.IO.Packaging.PackagePart Part { get; set; }
+        public System.IO.Packaging.PackagePart Part { get; set; } = part;
 
         IPackage IPackagePart.Package => relationships.Feature;
 
@@ -264,13 +257,8 @@ abstract class PackageFeatureBase : IPackage,
             => Part.GetStream(open, write);
     }
 
-    sealed class PackageRelationshipCollection : RelationshipCollection
+    sealed class PackageRelationshipCollection(PackageFeatureBase feature) : RelationshipCollection(feature)
     {
-        public PackageRelationshipCollection(PackageFeatureBase feature)
-            : base(feature)
-        {
-        }
-
         protected override Uri Uri => OpenXmlPackage.Uri;
 
         protected override PackageRelationship CreateRelationshipInternal(Uri targetUri, TargetMode targetMode, string relationshipType, string? id = null)
@@ -283,12 +271,9 @@ abstract class PackageFeatureBase : IPackage,
             => Feature.Package.GetRelationships();
     }
 
-    sealed class PartRelationshipCollection : RelationshipCollection
+    sealed class PartRelationshipCollection(PackageFeatureBase feature, Uri uri) : RelationshipCollection(feature)
     {
-        public PartRelationshipCollection(PackageFeatureBase feature, Uri uri)
-            : base(feature) => Uri = uri;
-
-        protected override Uri Uri { get; }
+        protected override Uri Uri { get; } = uri;
 
         protected override PackageRelationship CreateRelationshipInternal(Uri targetUri, TargetMode targetMode, string relationshipType, string? id = null)
             => Feature.Package.GetPart(Uri).CreateRelationship(targetUri, targetMode, relationshipType, id);
@@ -309,11 +294,9 @@ abstract class PackageFeatureBase : IPackage,
         }
     }
 
-    abstract class RelationshipCollection : IRelationshipCollection
+    abstract class RelationshipCollection(PackageFeatureBase feature) : IRelationshipCollection
     {
         Dictionary<string, PackageRelationshipBuilder>? relationships;
-
-        public RelationshipCollection(PackageFeatureBase feature) => Feature = feature;
 
         Dictionary<string, PackageRelationshipBuilder> Relationships
         {
@@ -390,7 +373,7 @@ abstract class PackageFeatureBase : IPackage,
 
         IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
 
-        public PackageFeatureBase Feature { get; }
+        public PackageFeatureBase Feature { get; } = feature;
 
         public int Count => Relationships.Count;
     }

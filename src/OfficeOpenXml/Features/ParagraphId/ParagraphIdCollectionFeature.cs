@@ -3,13 +3,11 @@
 
 using OfficeOpenXml.Features;
 
-sealed class ParagraphIdCollectionFeature : IParagraphIdCollectionFeature
+sealed class ParagraphIdCollectionFeature(IEnumerable<string> set) : IParagraphIdCollectionFeature
 {
     internal static readonly StringComparer Comparer = StringComparer.OrdinalIgnoreCase;
 
-    readonly HashSet<string> set;
-
-    public ParagraphIdCollectionFeature(IEnumerable<string> set) => this.set = new(set, Comparer);
+    readonly HashSet<string> set = new(set, Comparer);
 
     public int Count => set.Count;
 

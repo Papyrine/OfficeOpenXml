@@ -3,18 +3,11 @@
 
 using OfficeOpenXml;
 
-class ValidationCache
+class ValidationCache(FileFormatVersions version)
 {
-    readonly ConcurrentDictionary<ParticleConstraint, ParticleConstraint?> constraints;
+    readonly ConcurrentDictionary<ParticleConstraint, ParticleConstraint?> constraints = new();
 
-    public ValidationCache(FileFormatVersions version)
-    {
-        Version = version;
-
-        constraints = new();
-    }
-
-    public FileFormatVersions Version { get; }
+    public FileFormatVersions Version { get; } = version;
 
     public ParticleConstraint? GetConstraint(OpenXmlElement element)
     {

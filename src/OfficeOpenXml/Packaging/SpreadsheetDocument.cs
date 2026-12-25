@@ -42,13 +42,8 @@ public partial class SpreadsheetDocument : OpenXmlPackage
     [Obsolete(ExperimentalApis.Message, DiagnosticId = ExperimentalApis.PackageBuilder, UrlFormat = ExperimentalApis.UrlFormat)]
     internal static IPackageFactory<SpreadsheetDocument> DefaultFactory { get; } = defaultBuilder.Build();
 
-    sealed class Builder : OpenXmlPackageBuilder<SpreadsheetDocument>
+    sealed class Builder(Builder? builder = null) : OpenXmlPackageBuilder<SpreadsheetDocument>(builder)
     {
-        public Builder(Builder? builder = null)
-            : base(builder)
-        {
-        }
-
         public override IPackageBuilder<SpreadsheetDocument> Clone() => new Builder(this);
 
         public override SpreadsheetDocument Create() => new();
@@ -462,15 +457,10 @@ public partial class SpreadsheetDocument : OpenXmlPackage
     public override IFeatureCollection Features => _features ??= new SpreadsheetDocumentFeatures(this);
 
     [OpenXmlPackage("SpreadsheetDocument")]
-    partial class SpreadsheetDocumentFeatures : TypedPackageFeatureCollection<SpreadsheetDocumentType, WorkbookPart>,
+    partial class SpreadsheetDocumentFeatures(OpenXmlPackage package) : TypedPackageFeatureCollection<SpreadsheetDocumentType, WorkbookPart>(package),
         IApplicationTypeFeature,
         IMainPartFeature
     {
-        public SpreadsheetDocumentFeatures(OpenXmlPackage package)
-            : base(package)
-        {
-        }
-
         ApplicationType IApplicationTypeFeature.Type => ApplicationType.Excel;
 
         protected override WorkbookPart CreateMainPart() => new();

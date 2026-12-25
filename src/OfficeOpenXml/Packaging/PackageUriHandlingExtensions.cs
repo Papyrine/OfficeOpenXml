@@ -143,21 +143,12 @@ static class PackageUriHandlingExtensions
         return true;
     }
 
-    sealed class MalformedUriHandlingPackage : DelegatingPackageFeature,
+    sealed class MalformedUriHandlingPackage(IPackageFeature package, IFeatureCollection features, IRelationshipFilterFeature relationships) : DelegatingPackageFeature(package),
         IDisposable
     {
         readonly Dictionary<Uri, RewrittenUriCollection?> rewritten = [];
-        readonly IFeatureCollection features;
-        readonly IRelationshipFilterFeature relationships;
 
         public override PackageCapabilities Capabilities => base.Capabilities | PackageCapabilities.MalformedUri;
-
-        public MalformedUriHandlingPackage(IPackageFeature package, IFeatureCollection features, IRelationshipFilterFeature relationships)
-            : base(package)
-        {
-            this.features = features;
-            this.relationships = relationships;
-        }
 
         public override IPackagePart GetPart(Uri uriTarget)
             => WrapPartIfNeeded(base.GetPart(uriTarget));
@@ -368,16 +359,13 @@ static class PackageUriHandlingExtensions
     }
 
 #if NET
-    sealed class RewrittenUri : Uri,
+    sealed class RewrittenUri(string uriString, string original) : Uri(uriString),
         ISpanFormattable
 #else
-    sealed class RewrittenUri : Uri
+    sealed class RewrittenUri(string uriString, string original) : Uri(uriString)
 #endif
     {
-        public RewrittenUri(string uriString, string original)
-            : base(uriString) => Target = original;
-
-        public string Target { get; }
+        public string Target { get; } = original;
 
         public string Rewritten => OriginalString;
 

@@ -3,20 +3,8 @@
 
 namespace OfficeOpenXml.Generator.Editor;
 
-public struct Delimiter
+public struct Delimiter(IndentedTextWriter writer, string separator, int newLineCount = 0)
 {
-    readonly IndentedTextWriter writer;
-    readonly int newLineCount;
-    readonly string separator;
-
-    public Delimiter(IndentedTextWriter writer, string separator, int newLineCount = 0)
-    {
-        this.writer = writer;
-        this.newLineCount = newLineCount;
-        this.separator = separator;
-        Count = 0;
-    }
-
     public int Count { get; private set; }
 
     public void AddDelimiter()

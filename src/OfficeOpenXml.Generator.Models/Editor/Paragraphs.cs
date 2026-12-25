@@ -1,16 +1,11 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-class Paragraphs : IEnumerable<object>
+class Paragraphs(bool includeTagOnFirstItem = true) : IEnumerable<object>
 {
     readonly List<object> paragraphs = [];
 
-    public Paragraphs(bool includeTagOnFirstItem = true)
-    {
-        WriteParaTagOnFirstItem = includeTagOnFirstItem;
-    }
-
-    public bool WriteParaTagOnFirstItem { get; }
+    public bool WriteParaTagOnFirstItem { get; } = includeTagOnFirstItem;
 
     public void Add(string? paragraph)
     {

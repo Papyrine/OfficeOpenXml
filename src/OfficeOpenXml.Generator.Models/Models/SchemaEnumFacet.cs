@@ -5,23 +5,20 @@ namespace OfficeOpenXml.Generator.Models;
 
 public class SchemaEnumFacet
 {
-    string? comments;
-    string? name;
-
     public OfficeVersion Version { get; set; }
 
     public string Comments
     {
-        get => comments ?? Value;
-        set => comments = value;
+        get => field ?? Value;
+        set;
     }
 
     public string Value { get; set; } = null!;
 
     public string Name
     {
-        get => name ?? CreateName(Value);
-        set => name = value;
+        get => field ?? CreateName(Value);
+        set;
     }
 
     static string CreateName(string value)

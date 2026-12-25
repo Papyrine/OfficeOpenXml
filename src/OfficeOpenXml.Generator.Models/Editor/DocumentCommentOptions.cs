@@ -3,25 +3,14 @@
 
 class DocumentCommentOptions
 {
-    Parameters? parameters;
-
     public Paragraphs? Summary { get; set; }
 
     public Paragraphs? Remarks { get; set; }
 
     public Parameters Parameters
     {
-        get
-        {
-            if (parameters is null)
-            {
-                parameters = [];
-            }
-
-            return parameters;
-        }
-
-        set => parameters = value;
+        get => field ??= [];
+        set;
     }
 
     public string? Return { get; set; }

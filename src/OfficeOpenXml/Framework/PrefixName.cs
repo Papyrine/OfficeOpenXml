@@ -1,17 +1,11 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-readonly struct PrefixName
+readonly struct PrefixName(string prefix, string name)
 {
-    public PrefixName(string prefix, string name)
-    {
-        Prefix = prefix;
-        Name = name;
-    }
+    public string Prefix { get; } = prefix;
 
-    public string Prefix { get; }
-
-    public string Name { get; }
+    public string Name { get; } = name;
 
     public static PrefixName Parse(string name)
     {

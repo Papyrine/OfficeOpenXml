@@ -6,19 +6,9 @@ using OfficeOpenXml.Validation;
 /// <summary>
 /// 1.17 value of one attribute must be less than or equal another's
 /// </summary>
-class AttributeValueLessEqualToAnother : SemanticConstraint
+class AttributeValueLessEqualToAnother(OpenXmlQualifiedName attribute, OpenXmlQualifiedName otherAttribute, bool canEqual) : SemanticConstraint(SemanticValidationLevel.Element)
 {
-    readonly OpenXmlQualifiedName attribute;
-    readonly OpenXmlQualifiedName otherAttribute;
-    readonly bool canEqual;
-
-    public AttributeValueLessEqualToAnother(OpenXmlQualifiedName attribute, OpenXmlQualifiedName otherAttribute, bool canEqual)
-        : base(SemanticValidationLevel.Element)
-    {
-        this.attribute = attribute;
-        this.otherAttribute = otherAttribute;
-        this.canEqual = canEqual;
-    }
+    readonly OpenXmlQualifiedName attribute = attribute;
 
     public override ValidationErrorInfo? ValidateCore(ValidationContext context)
     {

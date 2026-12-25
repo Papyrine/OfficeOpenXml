@@ -4,23 +4,16 @@
 using OfficeOpenXml;
 using OfficeOpenXml.Packaging;
 
-readonly struct PartElementEventArgs
+readonly struct PartElementEventArgs(OpenXmlPart part, OpenXmlElement element, OpenXmlElement? parent)
 {
-    public PartElementEventArgs(OpenXmlPart part, OpenXmlElement element, OpenXmlElement? parent)
-    {
-        Part = part;
-        Element = element;
-        Parent = parent;
-    }
-
     internal PartElementEventArgs(OpenXmlPart part, ElementEventArgs args)
         : this(part, args.Element, args.ParentElement)
     {
     }
 
-    public OpenXmlPart Part { get; }
+    public OpenXmlPart Part { get; } = part;
 
-    public OpenXmlElement Element { get; }
+    public OpenXmlElement Element { get; } = element;
 
-    public OpenXmlElement? Parent { get; }
+    public OpenXmlElement? Parent { get; } = parent;
 }

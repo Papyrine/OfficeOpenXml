@@ -6,21 +6,10 @@ using OfficeOpenXml.Validation;
 /// <summary>
 /// 1.19 attribute should be of some value if another attribute is of some value
 /// </summary>
-class AttributeValueConditionToAnother : SemanticConstraint
+class AttributeValueConditionToAnother(OpenXmlQualifiedName attribute, OpenXmlQualifiedName conditionAttribute, string[] values, string[] otherValues) : SemanticConstraint(SemanticValidationLevel.Element)
 {
-    readonly OpenXmlQualifiedName attribute;
-    readonly OpenXmlQualifiedName conditionAttribute;
-    readonly string[] values;
-    readonly string[] otherValues;
-
-    public AttributeValueConditionToAnother(OpenXmlQualifiedName attribute, OpenXmlQualifiedName conditionAttribute, string[] values, string[] otherValues)
-        : base(SemanticValidationLevel.Element)
-    {
-        this.attribute = attribute;
-        this.conditionAttribute = conditionAttribute;
-        this.values = values;
-        this.otherValues = otherValues;
-    }
+    readonly OpenXmlQualifiedName attribute = attribute;
+    readonly OpenXmlQualifiedName conditionAttribute = conditionAttribute;
 
     public override ValidationErrorInfo? ValidateCore(ValidationContext context)
     {

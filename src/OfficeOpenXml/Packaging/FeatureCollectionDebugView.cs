@@ -4,12 +4,8 @@
 using System.Diagnostics.CodeAnalysis;
 using OfficeOpenXml.Features;
 
-sealed class FeatureCollectionDebugView
+sealed class FeatureCollectionDebugView(IFeatureCollection features)
 {
-    readonly IFeatureCollection features;
-
-    public FeatureCollectionDebugView(IFeatureCollection features) => this.features = features;
-
     public bool IsReadOnly => features.IsReadOnly;
 
     public int Revision => features.Revision;
@@ -19,55 +15,33 @@ sealed class FeatureCollectionDebugView
 
     [DebuggerTypeProxy(typeof(FeatureItemDebugView))]
     [DebuggerDisplay("{Value.ToString(),nq}", Name = "{Type.ToString(),nq}", Type = "{Value.GetType().ToString(),nq}")]
-    internal sealed class FeatureItem
+    internal sealed class FeatureItem(Type type, object value)
     {
-        public FeatureItem(Type type, object value)
-        {
-            Type = type;
-            Value = value;
-        }
+        public Type Type { get; } = type;
 
-        public Type Type { get; }
-
-        public object Value { get; }
+        public object Value { get; } = value;
     }
 
-    sealed class FeatureItemDebugView
+    sealed class FeatureItemDebugView(FeatureItem view)
     {
         [DebuggerDisplay("{Value}", Name = "{Name,nq}", Type = "{Type.ToString(),nq}")]
-        internal readonly struct Member
+        internal readonly struct Member(string name, object? value, Type type)
         {
-            public Member(string name, object? value, Type type)
-            {
-                Name = name;
-                Value = value;
-                Type = type;
-            }
+            public string Name { get; } = name;
 
-            public string Name { get; }
+            public object? Value { get; } = value;
 
-            public object? Value { get; }
-
-            public Type Type { get; }
+            public Type Type { get; } = type;
         }
 
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        readonly object target;
+        readonly object target = view.Value;
 
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        readonly Type type;
-
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        Member[]? memberList;
+        readonly Type type = view.Type;
 
         [DebuggerBrowsable(DebuggerBrowsableState.RootHidden)]
-        internal Member[] Items => memberList ??= BuildMemberList().ToArray();
-
-        public FeatureItemDebugView(FeatureItem view)
-        {
-            target = view.Value;
-            type = view.Type;
-        }
+        internal Member[] Items => field ??= BuildMemberList().ToArray();
 
         [UnconditionalSuppressMessage("ReflectionAnalysis", "IL2080", Justification = "This is only required for debug views")]
         List<Member> BuildMemberList()

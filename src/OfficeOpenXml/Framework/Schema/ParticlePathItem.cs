@@ -1,17 +1,11 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-class ParticlePathItem : IEquatable<ParticlePathItem>
+class ParticlePathItem(ParticleType type, byte index) : IEquatable<ParticlePathItem>
 {
-    public ParticlePathItem(ParticleType type, byte index)
-    {
-        Type = type;
-        Index = index;
-    }
+    public ParticleType Type { get; } = type;
 
-    public ParticleType Type { get; }
-
-    public byte Index { get; }
+    public byte Index { get; } = index;
 
     public void Deconstruct(out ParticleType type, out byte index)
     {

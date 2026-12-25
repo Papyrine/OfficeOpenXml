@@ -2,9 +2,7 @@
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
 [AttributeUsage(AttributeTargets.Class, AllowMultiple = false)]
-sealed class ContentTypeAttribute : Attribute
+sealed class ContentTypeAttribute(string contentType) : Attribute
 {
-    public ContentTypeAttribute(string contentType) => ContentType = contentType;
-
-    public string ContentType { get; }
+    public string ContentType { get; } = contentType;
 }

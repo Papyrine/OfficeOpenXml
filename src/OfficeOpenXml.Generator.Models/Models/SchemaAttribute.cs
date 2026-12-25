@@ -5,22 +5,20 @@ namespace OfficeOpenXml.Generator.Models;
 
 public class SchemaAttribute
 {
-    string? propertyName;
-
     public QName QName { get; set; } = null!;
 
     public string PropertyName
     {
         get
         {
-            if (propertyName is null && QName.Name is not null)
+            if (field is null && QName.Name is not null)
             {
-                propertyName = QName.Name[..1].ToUpperInvariant() + QName.Name[1..];
+                field = QName.Name[..1].ToUpperInvariant() + QName.Name[1..];
             }
 
-            return propertyName ?? string.Empty;
+            return field ?? string.Empty;
         }
-        set => propertyName = value;
+        set;
     }
 
     public string Type { get; set; } = null!;

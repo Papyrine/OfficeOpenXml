@@ -93,12 +93,8 @@ class ValidationStack
         return new();
     }
 
-    sealed class ValidationContextDisposable : IDisposable
+    sealed class ValidationContextDisposable(ValidationStack stack) : IDisposable
     {
-        readonly ValidationStack stack;
-
-        public ValidationContextDisposable(ValidationStack stack) => this.stack = stack;
-
         public void Dispose()
         {
             var available = stack.elements.Pop();

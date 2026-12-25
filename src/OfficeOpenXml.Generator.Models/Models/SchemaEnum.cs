@@ -5,16 +5,14 @@ namespace OfficeOpenXml.Generator.Models;
 
 public class SchemaEnum
 {
-    string? summary;
-
     public QName Type { get; set; } = null!;
 
     public string Name { get; set; } = null!;
 
     public string Summary
     {
-        get => summary ?? $"Defines the {Name} enumeration.";
-        set => summary = value;
+        get => field ?? $"Defines the {Name} enumeration.";
+        set;
     }
 
     public IEnumerable<SchemaEnumFacet> Facets { get; set; } = [];

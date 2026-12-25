@@ -19,7 +19,6 @@ public abstract partial class OpenXmlPart : OpenXmlPartContainer
     /// Create an instance of <see cref="OpenXmlPart"/>
     /// </summary>
     private protected OpenXmlPart()
-        : base()
     {
     }
 
@@ -30,7 +29,7 @@ public abstract partial class OpenXmlPart : OpenXmlPartContainer
 
         SetPackage(openXmlPackage, parent);
 
-        IPackagePart? part = null;
+        IPackagePart? part;
         try
         {
             // TODO: should we delay load?
@@ -96,7 +95,8 @@ public abstract partial class OpenXmlPart : OpenXmlPartContainer
         {
             throw new ArgumentNullException(ExceptionMessages.PackageRelatedArgumentNullException);
         }
-        else if (parent is not null && openXmlPackage is not null && parent.OpenXmlPackage != openXmlPackage)
+
+        if (parent is not null && openXmlPackage is not null && parent.OpenXmlPackage != openXmlPackage)
         {
             throw new ArgumentOutOfRangeException(nameof(parent));
         }
@@ -162,21 +162,13 @@ public abstract partial class OpenXmlPart : OpenXmlPartContainer
         return targets;
     }
 
-    sealed class UpdatedExtensionTargetFeature : ITargetFeature
+    sealed class UpdatedExtensionTargetFeature(ITargetFeature other, string extension) : ITargetFeature
     {
-        readonly ITargetFeature other;
-
-        public UpdatedExtensionTargetFeature(ITargetFeature other, string extension)
-        {
-            this.other = other;
-            Extension = extension;
-        }
-
         public string Path => other.Path;
 
         public string Name => other.Name;
 
-        public string Extension { get; }
+        public string Extension { get; } = extension;
     }
 
     #region public properties
@@ -438,10 +430,8 @@ public abstract partial class OpenXmlPart : OpenXmlPartContainer
             return false;
         }
 
-        using (var stream = GetStream())
-        {
-            return stream.Length == 0;
-        }
+        using var stream = GetStream();
+        return stream.Length == 0;
     }
 
     #endregion
@@ -482,38 +472,36 @@ public abstract partial class OpenXmlPart : OpenXmlPartContainer
             // Accessed before stream as it may cause the stream to reload
             var strictRelationshipFound = OpenXmlPackage.StrictRelationshipFound;
 
-            using (var stream = GetStream(FileMode.OpenOrCreate, FileAccess.Read))
+            using var stream = GetStream(FileMode.OpenOrCreate, FileAccess.Read);
+            if (stream.Length < 4)
             {
-                if (stream.Length < 4)
-                {
-                    // The OpenXmlPartRootElement.LoadFromPart() method requires at least four
-                    // bytes from the data stream. The shortest well-formed XML document would
-                    // be something like "<a/>".
-                    return;
-                }
+                // The OpenXmlPartRootElement.LoadFromPart() method requires at least four
+                // bytes from the data stream. The shortest well-formed XML document would
+                // be something like "<a/>".
+                return;
+            }
 
-                try
+            try
+            {
+                // Set OpenXmlPart before loading from part to be able to access
+                // OpenXmlPart and OpenXmlPackage while loading. If the OpenXmlPart
+                // property is set by the OpenXmlPartRootElement.LoadFromPart() method,
+                // OpenXmlReaderWriterTest.bug247883() unit test fails.
+                var rootElement = new T
                 {
-                    // Set OpenXmlPart before loading from part to be able to access
-                    // OpenXmlPart and OpenXmlPackage while loading. If the OpenXmlPart
-                    // property is set by the OpenXmlPartRootElement.LoadFromPart() method,
-                    // OpenXmlReaderWriterTest.bug247883() unit test fails.
-                    var rootElement = new T
-                    {
-                        OpenXmlPart = this
-                    };
+                    OpenXmlPart = this
+                };
 
-                    if (rootElement.LoadFromPart(this, stream, strictRelationshipFound))
-                    {
-                        // associate the root element with this part.
-                        InternalRootElement = rootElement;
-                        events?.OnChange(EventType.Created, this);
-                    }
-                }
-                catch (InvalidDataException e)
+                if (rootElement.LoadFromPart(this, stream, strictRelationshipFound))
                 {
-                    throw new InvalidDataException(ExceptionMessages.CannotLoadRootElement, e);
+                    // associate the root element with this part.
+                    InternalRootElement = rootElement;
+                    events?.OnChange(EventType.Created, this);
                 }
+            }
+            catch (InvalidDataException e)
+            {
+                throw new InvalidDataException(ExceptionMessages.CannotLoadRootElement, e);
             }
         }
         finally
@@ -629,14 +617,9 @@ public abstract partial class OpenXmlPart : OpenXmlPartContainer
     /// <summary>
     /// A <see cref="Stream"/> used by <see cref="GetStream(FileMode, FileAccess)" /> to unload the root if updated.
     /// </summary>
-    sealed class UnloadingRootElementStream : DelegatingStream
+    sealed class UnloadingRootElementStream(OpenXmlPart part, Stream innerStream) : DelegatingStream(innerStream)
     {
-        readonly OpenXmlPart part;
-
         bool hasWritten;
-
-        public UnloadingRootElementStream(OpenXmlPart part, Stream innerStream)
-            : base(innerStream) => this.part = part;
 
         protected override void Dispose(bool disposing)
         {

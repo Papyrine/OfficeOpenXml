@@ -114,16 +114,10 @@ public class ElementLookupTests
         public IEnumerable<OpenXmlTypeProxy> Children { get; }
     }
 
-    class OpenXmlTypeProxy
+    class OpenXmlTypeProxy(OpenXmlSchemaType type)
     {
-        public OpenXmlTypeProxy(OpenXmlSchemaType type)
-        {
-            Name = type.Name;
-            Type = type.Type;
-        }
+        public OpenXmlQualifiedName Name { get; } = type.Name;
 
-        public OpenXmlQualifiedName Name { get; }
-
-        public OpenXmlQualifiedName Type { get; }
+        public OpenXmlQualifiedName Type { get; } = type.Type;
     }
 }

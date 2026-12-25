@@ -42,13 +42,8 @@ public partial class PresentationDocument : OpenXmlPackage
     [Obsolete(ExperimentalApis.Message, DiagnosticId = ExperimentalApis.PackageBuilder, UrlFormat = ExperimentalApis.UrlFormat)]
     internal static IPackageFactory<PresentationDocument> DefaultFactory { get; } = defaultBuilder.Build();
 
-    sealed class Builder : OpenXmlPackageBuilder<PresentationDocument>
+    sealed class Builder(Builder? builder = null) : OpenXmlPackageBuilder<PresentationDocument>(builder)
     {
-        public Builder(Builder? builder = null)
-            : base(builder)
-        {
-        }
-
         public override IPackageBuilder<PresentationDocument> Clone() => new Builder(this);
 
         public override PresentationDocument Create() => new();
@@ -462,16 +457,11 @@ public partial class PresentationDocument : OpenXmlPackage
     public override IFeatureCollection Features => _features ??= new PresentationDocumentFeatures(this);
 
     [OpenXmlPackage("PresentationDocument")]
-    partial class PresentationDocumentFeatures : TypedPackageFeatureCollection<PresentationDocumentType, PresentationPart>,
+    partial class PresentationDocumentFeatures(OpenXmlPackage package) : TypedPackageFeatureCollection<PresentationDocumentType, PresentationPart>(package),
         IApplicationTypeFeature,
         IMainPartFeature,
         IProgrammaticIdentifierFeature
     {
-        public PresentationDocumentFeatures(OpenXmlPackage package)
-            : base(package)
-        {
-        }
-
         ApplicationType IApplicationTypeFeature.Type => ApplicationType.PowerPoint;
 
         protected override string RelationshipType => PresentationPart.RelationshipTypeConstant;

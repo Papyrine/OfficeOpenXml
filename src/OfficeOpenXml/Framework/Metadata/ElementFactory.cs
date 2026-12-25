@@ -4,17 +4,9 @@
 using OfficeOpenXml;
 
 [DebuggerDisplay("{QName,nq}")]
-sealed class ElementFactory
+sealed class ElementFactory(in OpenXmlSchemaType type, Func<OpenXmlElement> factory)
 {
-    readonly Func<OpenXmlElement> factory;
-
-    public ElementFactory(in OpenXmlSchemaType type, Func<OpenXmlElement> factory)
-    {
-        Type = type;
-        this.factory = factory;
-    }
-
-    public OpenXmlSchemaType Type { get; }
+    public OpenXmlSchemaType Type { get; } = type;
 
     public OpenXmlElement Create() => factory();
 

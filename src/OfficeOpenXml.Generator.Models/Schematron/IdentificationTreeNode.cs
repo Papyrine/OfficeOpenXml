@@ -3,19 +3,13 @@
 
 #nullable disable
 
-class IdentificationTreeNode
+class IdentificationTreeNode(string text)
 {
-    public string Text { get; set; }
+    public string Text { get; set; } = text;
 
-    public List<IdentificationTreeNode> Children { get; set; }
+    public List<IdentificationTreeNode> Children { get; set; } = [];
 
     public string Category { get; set; }
-
-    public IdentificationTreeNode(string text)
-    {
-        Text = text;
-        Children = [];
-    }
 
     public IdentificationTreeNode GetChildByText(string text)
     {

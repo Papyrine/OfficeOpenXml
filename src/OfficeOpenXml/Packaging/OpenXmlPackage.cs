@@ -14,13 +14,11 @@ public abstract partial class OpenXmlPackage : OpenXmlPartContainer, IDisposable
     internal static Uri Uri { get; } = new("/", UriKind.Relative);
 
     bool isDisposed;
-    OpenSettings? settings;
 
     /// <summary>
     /// Initializes a new instance of the OpenXmlPackage class.
     /// </summary>
     private protected OpenXmlPackage()
-        : base()
     {
     }
 
@@ -31,8 +29,8 @@ public abstract partial class OpenXmlPackage : OpenXmlPartContainer, IDisposable
 
     internal OpenSettings OpenSettings
     {
-        get => settings ??= new();
-        set => settings = value;
+        get => field ??= new();
+        set;
     }
 
     /// <summary>
@@ -217,10 +215,8 @@ public abstract partial class OpenXmlPackage : OpenXmlPartContainer, IDisposable
             dataPart.Destroy();
             return Features.GetRequired<IDataPartsFeature>().Remove(dataPart);
         }
-        else
-        {
-            throw new InvalidOperationException(ExceptionMessages.DataPartIsInUse);
-        }
+
+        throw new InvalidOperationException(ExceptionMessages.DataPartIsInUse);
     }
 
     #endregion
@@ -394,61 +390,59 @@ public abstract partial class OpenXmlPackage : OpenXmlPartContainer, IDisposable
 
         try
         {
-            using (var memoryStream = mainPart.CopyToMemoryStream())
+            using var memoryStream = mainPart.CopyToMemoryStream();
+            var tempPart = AddExtendedPart(@"http://temp", MainPartContentType, @".xml");
+
+            // Make a copy as we will remove old parts and need the originals later
+            foreach (var idPartPair in mainPart.ChildrenRelationshipParts)
             {
-                var tempPart = AddExtendedPart(@"http://temp", MainPartContentType, @".xml");
-
-                // Make a copy as we will remove old parts and need the originals later
-                foreach (var idPartPair in mainPart.ChildrenRelationshipParts)
-                {
-                    childParts.Add(idPartPair.Key, idPartPair.Value);
-                }
-
-                var referenceRelationships = mainPart.Features.GetRequired<IReferenceRelationshipsFeature>().Relationships.ToArray();
-
-                var uri = mainPart.Uri;
-                var id = GetIdOfPart(mainPart);
-
-                // remove the old part
-                ChildrenRelationshipParts.Remove(id);
-                mainPart.Destroy();
-
-                // do not call this.InitPart( ).  copy the code here
-                newMainPart.CreateInternal(this, null, MainPartContentType, uri);
-
-                // add it and get the id
-                ChildrenRelationshipParts.Add(newMainPart, id);
-
-                // copy the stream back
-                memoryStream.Position = 0;
-                newMainPart.FeedData(memoryStream);
-
-                // add back all relationships
-                foreach (var idPartPair in childParts)
-                {
-                    newMainPart.ChildrenRelationshipParts.Add(idPartPair.Value, idPartPair.Key);
-                }
-
-                foreach (var externalRel in referenceRelationships.OfType<ExternalRelationship>())
-                {
-                    newMainPart.AddExternalRelationship(externalRel.RelationshipType, externalRel.Uri, externalRel.Id);
-                }
-
-                foreach (var hyperlinkRel in referenceRelationships.OfType<HyperlinkRelationship>())
-                {
-                    newMainPart.AddHyperlinkRelationship(hyperlinkRel.Uri, hyperlinkRel.IsExternal, hyperlinkRel.Id);
-                }
-
-                foreach (var dataPartReference in referenceRelationships.OfType<DataPartReferenceRelationship>())
-                {
-                    newMainPart.AddDataPartReferenceRelationship(dataPartReference);
-                }
-
-                // delete the temp part
-                id = GetIdOfPart(tempPart);
-                ChildrenRelationshipParts.Remove(id);
-                tempPart.Destroy();
+                childParts.Add(idPartPair.Key, idPartPair.Value);
             }
+
+            var referenceRelationships = mainPart.Features.GetRequired<IReferenceRelationshipsFeature>().Relationships.ToArray();
+
+            var uri = mainPart.Uri;
+            var id = GetIdOfPart(mainPart);
+
+            // remove the old part
+            ChildrenRelationshipParts.Remove(id);
+            mainPart.Destroy();
+
+            // do not call this.InitPart( ).  copy the code here
+            newMainPart.CreateInternal(this, null, MainPartContentType, uri);
+
+            // add it and get the id
+            ChildrenRelationshipParts.Add(newMainPart, id);
+
+            // copy the stream back
+            memoryStream.Position = 0;
+            newMainPart.FeedData(memoryStream);
+
+            // add back all relationships
+            foreach (var idPartPair in childParts)
+            {
+                newMainPart.ChildrenRelationshipParts.Add(idPartPair.Value, idPartPair.Key);
+            }
+
+            foreach (var externalRel in referenceRelationships.OfType<ExternalRelationship>())
+            {
+                newMainPart.AddExternalRelationship(externalRel.RelationshipType, externalRel.Uri, externalRel.Id);
+            }
+
+            foreach (var hyperlinkRel in referenceRelationships.OfType<HyperlinkRelationship>())
+            {
+                newMainPart.AddHyperlinkRelationship(hyperlinkRel.Uri, hyperlinkRel.IsExternal, hyperlinkRel.Id);
+            }
+
+            foreach (var dataPartReference in referenceRelationships.OfType<DataPartReferenceRelationship>())
+            {
+                newMainPart.AddDataPartReferenceRelationship(dataPartReference);
+            }
+
+            // delete the temp part
+            id = GetIdOfPart(tempPart);
+            ChildrenRelationshipParts.Remove(id);
+            tempPart.Destroy();
         }
         catch (OpenXmlPackageException e)
         {
@@ -615,14 +609,12 @@ public abstract partial class OpenXmlPackage : OpenXmlPartContainer, IDisposable
             // If not OLE, try to open as package and check for encrypted part
             try
             {
-                using (var package = System.IO.Packaging.Package.Open(inputStream, FileMode.Open, FileAccess.Read))
+                using var package = System.IO.Packaging.Package.Open(inputStream, FileMode.Open, FileAccess.Read);
+                foreach (var part in package.GetParts())
                 {
-                    foreach (var part in package.GetParts())
+                    if (part.ContentType.Equals("application/vnd.openxmlformats-officedocument.encrypted-package", StringComparison.OrdinalIgnoreCase))
                     {
-                        if (part.ContentType.Equals("application/vnd.openxmlformats-officedocument.encrypted-package", StringComparison.OrdinalIgnoreCase))
-                        {
-                            return true;
-                        }
+                        return true;
                     }
                 }
             }
@@ -654,9 +646,7 @@ public abstract partial class OpenXmlPackage : OpenXmlPartContainer, IDisposable
     {
         ArgumentNullException.ThrowIfNull(filePath);
 
-        using (var fileStream = File.Open(filePath, FileMode.Open, FileAccess.Read, FileShare.Read))
-        {
-            return IsEncryptedOfficeFile(fileStream);
-        }
+        using var fileStream = File.Open(filePath, FileMode.Open, FileAccess.Read, FileShare.Read);
+        return IsEncryptedOfficeFile(fileStream);
     }
 }

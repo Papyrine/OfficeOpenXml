@@ -45,11 +45,9 @@ public abstract class OpenXmlSimpleType : ICloneable
     /// </summary>
     internal bool IsAsLoaded
     {
-        get => asLoaded && (!ItemsHandedOut || ItemsAreAsLoaded());
-        private protected set => asLoaded = value;
+        get => field && (!ItemsHandedOut || ItemsAreAsLoaded());
+        private protected set;
     }
-
-    bool asLoaded;
 
     /// <summary>
     /// Gets or sets a value indicating whether a list has handed out its items. They can then be changed without the

@@ -185,20 +185,13 @@ readonly struct ParticleCollection : IEnumerable<OpenXmlElement>
         void IEnumerator.Reset() => throw new NotImplementedException();
     }
 
-    struct OpenXmlCompositeElementEnumerator
+    struct OpenXmlCompositeElementEnumerator(in ParticleCollection collection)
     {
-        ParticleCollection collection;
+        ParticleCollection collection = collection;
 
-        public OpenXmlCompositeElementEnumerator(in ParticleCollection collection)
-        {
-            this.collection = collection;
-            Current = default!;
-            Path = null!;
-        }
+        public OpenXmlElement Current { get; private set; } = default!;
 
-        public OpenXmlElement Current { get; private set; }
-
-        public ParticlePath Path { get; private set; }
+        public ParticlePath Path { get; private set; } = null!;
 
         bool Complete()
         {

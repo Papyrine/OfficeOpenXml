@@ -6,22 +6,8 @@ using OfficeOpenXml.Validation;
 /// <summary>
 /// Two attributes of one element must appear as a pair.
 /// </summary>
-class AttributePairConstraint : SemanticConstraint
+class AttributePairConstraint(string attribute1Namespace, string attribute1LocalName, string attribute2Namespace, string attribute2LocalName) : SemanticConstraint(SemanticValidationLevel.Element)
 {
-    readonly string attribute1LocalName;
-    readonly string attribute1Namespace;
-    readonly string attribute2LocalName;
-    readonly string attribute2Namespace;
-
-    public AttributePairConstraint(string attribute1Namespace, string attribute1LocalName, string attribute2Namespace, string attribute2LocalName)
-        : base(SemanticValidationLevel.Element)
-    {
-        this.attribute1Namespace = attribute1Namespace;
-        this.attribute1LocalName = attribute1LocalName;
-        this.attribute2Namespace = attribute2Namespace;
-        this.attribute2LocalName = attribute2LocalName;
-    }
-
     public override ValidationErrorInfo? ValidateCore(ValidationContext context)
     {
         var element = context.Stack.Current?.Element;

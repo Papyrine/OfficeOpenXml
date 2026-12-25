@@ -9,8 +9,6 @@ using OfficeOpenXml;
 [DebuggerDisplay("Match={Match}")]
 class ParticleMatchInfo
 {
-    ExpectedChildren? expectedChildren;
-
     /// <summary>
     /// Initializes a new instance of the ParticleMatchInfo.
     /// </summary>
@@ -57,15 +55,7 @@ class ParticleMatchInfo
     /// Will be null if matched or not matched.
     /// Will contains the expected child element types if partial match.
     /// </remarks>
-    internal ExpectedChildren ExpectedChildren
-    {
-        get
-        {
-            expectedChildren ??= new();
-
-            return expectedChildren;
-        }
-    }
+    internal ExpectedChildren ExpectedChildren => field ??= new();
 
     /// <summary>
     /// Purpose:

@@ -3,17 +3,8 @@
 
 using OfficeOpenXml.Features;
 
-sealed class ParagraphIdGeneratorFeature : IParagraphIdGeneratorFeature
+sealed class ParagraphIdGeneratorFeature(IFeatureCollection features, IRandomNumberGeneratorFeature randomNumber) : IParagraphIdGeneratorFeature
 {
-    readonly IFeatureCollection features;
-    readonly IRandomNumberGeneratorFeature randomNumber;
-
-    public ParagraphIdGeneratorFeature(IFeatureCollection features, IRandomNumberGeneratorFeature randomNumber)
-    {
-        this.features = features;
-        this.randomNumber = randomNumber;
-    }
-
     public string CreateUniqueParagraphId()
     {
         // Lazily retrieve it as the collection may be updated in the feature collection and we want to react to that change.

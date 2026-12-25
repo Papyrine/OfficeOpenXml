@@ -70,16 +70,10 @@ readonly struct AttributeCollection : IEnumerable<AttributeCollection.AttributeE
 
     IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
 
-    public struct Enumerator : IEnumerator<AttributeEntry>
+    public struct Enumerator(in AttributeCollection collection) : IEnumerator<AttributeEntry>
     {
-        readonly AttributeCollection collection;
-        int index;
-
-        public Enumerator(in AttributeCollection collection)
-        {
-            this.collection = collection;
-            index = -1;
-        }
+        readonly AttributeCollection collection = collection;
+        int index = -1;
 
         public AttributeEntry Current => collection[index];
 
@@ -94,17 +88,9 @@ readonly struct AttributeCollection : IEnumerable<AttributeCollection.AttributeE
         void IEnumerator.Reset() => throw new NotImplementedException();
     }
 
-    public readonly struct AttributeEntry
+    public readonly struct AttributeEntry(in AttributeCollection collection, int index)
     {
-        readonly AttributeCollection collection;
-
-        readonly int index;
-
-        public AttributeEntry(in AttributeCollection collection, int index)
-        {
-            this.collection = collection;
-            this.index = index;
-        }
+        readonly AttributeCollection collection = collection;
 
         public bool IsNil => index == -1 || collection.attributes.IsNull || collection.data is null;
 

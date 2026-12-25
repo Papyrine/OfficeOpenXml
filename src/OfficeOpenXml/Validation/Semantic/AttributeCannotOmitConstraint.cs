@@ -3,12 +3,9 @@
 
 using OfficeOpenXml.Validation;
 
-class AttributeCannotOmitConstraint : SemanticConstraint
+class AttributeCannotOmitConstraint(OpenXmlQualifiedName attribute) : SemanticConstraint(SemanticValidationLevel.Element)
 {
-    readonly OpenXmlQualifiedName attribute;
-
-    public AttributeCannotOmitConstraint(OpenXmlQualifiedName attribute)
-        : base(SemanticValidationLevel.Element) => this.attribute = attribute;
+    readonly OpenXmlQualifiedName attribute = attribute;
 
     public override ValidationErrorInfo? ValidateCore(ValidationContext context)
     {

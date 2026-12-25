@@ -29,13 +29,8 @@ static class SavePackageExtensions
         return features;
     }
 
-    sealed class SaveablePackage : DelegatingPackageFeature
+    sealed class SaveablePackage(IPackageFeature package) : DelegatingPackageFeature(package)
     {
-        public SaveablePackage(IPackageFeature package)
-            : base(package)
-        {
-        }
-
         public override PackageCapabilities Capabilities => base.Capabilities | PackageCapabilities.Save;
 
         public override void Save() => Feature.Reload();

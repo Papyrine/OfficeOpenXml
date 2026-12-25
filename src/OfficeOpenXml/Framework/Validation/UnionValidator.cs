@@ -3,17 +3,9 @@
 
 using OfficeOpenXml.Validation;
 
-class UnionValidator : IValidator
+class UnionValidator(ReadOnlyArray<IValidator> others, byte id) : IValidator
 {
-    readonly ReadOnlyArray<IValidator> others;
-
-    public UnionValidator(ReadOnlyArray<IValidator> others, byte id)
-    {
-        this.others = others;
-        Id = id;
-    }
-
-    public byte Id { get; }
+    public byte Id { get; } = id;
 
     public IEnumerable<IValidator> Validators => others;
 

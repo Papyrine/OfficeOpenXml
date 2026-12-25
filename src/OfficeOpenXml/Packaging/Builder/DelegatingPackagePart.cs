@@ -3,17 +3,11 @@
 
 using OfficeOpenXml.Packaging;
 
-abstract class DelegatingPackagePart : IPackagePart
+abstract class DelegatingPackagePart(IPackage package, IPackagePart part) : IPackagePart
 {
-    protected DelegatingPackagePart(IPackage package, IPackagePart part)
-    {
-        OriginalPart = part;
-        Package = package;
-    }
+    public IPackagePart OriginalPart { get; } = part;
 
-    public IPackagePart OriginalPart { get; }
-
-    public IPackage Package { get; }
+    public IPackage Package { get; } = package;
 
     public virtual Uri Uri => OriginalPart.Uri;
 

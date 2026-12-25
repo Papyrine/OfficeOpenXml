@@ -1,13 +1,8 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-sealed class ReadOnlyStream : DelegatingStream
+sealed class ReadOnlyStream(Stream innerStream) : DelegatingStream(innerStream)
 {
-    public ReadOnlyStream(Stream innerStream)
-        : base(innerStream)
-    {
-    }
-
     public override bool CanWrite => false;
 
     public override void Flush()

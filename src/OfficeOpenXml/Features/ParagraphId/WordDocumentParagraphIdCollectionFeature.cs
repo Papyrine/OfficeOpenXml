@@ -5,26 +5,15 @@ using OfficeOpenXml;
 using OfficeOpenXml.Features;
 using OfficeOpenXml.Packaging;
 
-sealed class WordDocumentParagraphIdCollectionFeature : IParagraphIdCollectionFeature, IDisposable
+sealed class WordDocumentParagraphIdCollectionFeature(
+    WordprocessingDocument doc,
+    ParagraphIdOptions options,
+    IPartEventsFeature partEvents,
+    IElementEventFeature elementEvents) :
+    IParagraphIdCollectionFeature,
+    IDisposable
 {
     readonly Dictionary<OpenXmlPart, HashSet<string>> parts = [];
-    readonly WordprocessingDocument doc;
-    readonly ParagraphIdOptions options;
-    readonly IPartEventsFeature partEvents;
-    readonly IElementEventFeature elementEvents;
-
-    public WordDocumentParagraphIdCollectionFeature(
-        WordprocessingDocument doc,
-        ParagraphIdOptions options,
-        IPartEventsFeature partEvents,
-        IElementEventFeature elementEvents)
-    {
-        this.doc = doc;
-        this.options = options;
-
-        this.partEvents = partEvents;
-        this.elementEvents = elementEvents;
-    }
 
     internal void Initialize()
     {

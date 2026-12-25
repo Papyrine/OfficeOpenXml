@@ -1,13 +1,9 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-class StateManager
+class StateManager(ValidationContext context)
 {
-    readonly ValidationContext context;
-
     Dictionary<object, object>? state;
-
-    public StateManager(ValidationContext context) => this.context = context;
 
     /// <summary>
     /// Method to get or create a cached value. To minimize allocations, the key should track everything that is

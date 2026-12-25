@@ -208,7 +208,7 @@ public static class CloneableExtensions
 
             destination.OpenSettings = settings ?? new(source.OpenSettings);
 
-            destination.Features.Set<IPartUriFeature>(existing);
+            destination.Features.Set(existing);
 
             return destination;
         }
@@ -232,12 +232,8 @@ public static class CloneableExtensions
         return openXmlPackage;
     }
 
-    sealed class CloningFeatures : IPartUriFeature
+    sealed class CloningFeatures(IPartUriFeature other) : IPartUriFeature
     {
-        readonly IPartUriFeature other;
-
-        public CloningFeatures(IPartUriFeature other) => this.other = other;
-
         Uri IPartUriFeature.CreatePartUri(string contentType, Uri parentUri, string targetPath, string targetName, string targetExt, bool forceUnique)
             => other.CreatePartUri(contentType, parentUri, targetPath, targetName, targetExt, forceUnique: false);
 

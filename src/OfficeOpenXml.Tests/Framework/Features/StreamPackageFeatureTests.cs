@@ -406,13 +406,8 @@ public class StreamPackageFeatureTests
         await Assert.That(stream.IsDisposed).IsEqualTo(isOwned);
     }
 
-    sealed class DisposingWatcherInvalidStream : DelegatingStream
+    sealed class DisposingWatcherInvalidStream(byte[] bytes) : DelegatingStream(new MemoryStream(bytes))
     {
-        public DisposingWatcherInvalidStream(byte[] bytes)
-            : base(new MemoryStream(bytes))
-        {
-        }
-
         public bool IsDisposed { get; private set; }
 
         protected override void Dispose(bool disposing)

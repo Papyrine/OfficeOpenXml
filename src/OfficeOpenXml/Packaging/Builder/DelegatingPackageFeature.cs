@@ -4,14 +4,12 @@
 using System.IO.Packaging;
 using OfficeOpenXml.Packaging;
 
-abstract class DelegatingPackageFeature : IPackage,
+abstract class DelegatingPackageFeature(IPackageFeature package) : IPackage,
     IPackageFeature
 {
-    protected DelegatingPackageFeature(IPackageFeature package) => Feature = package;
-
     protected IPackage Package => Feature.Package;
 
-    protected IPackageFeature Feature { get; }
+    protected IPackageFeature Feature { get; } = package;
 
     public virtual FileAccess FileOpenAccess => Package.FileOpenAccess;
 

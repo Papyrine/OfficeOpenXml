@@ -132,16 +132,10 @@ class ParticlePath : IComparable<ParticlePath>, IEquatable<ParticlePath>
         return true;
     }
 
-    struct Enumerator
+    struct Enumerator(ParticlePath path)
     {
-        readonly ParticlePathItem[] path;
-        int idx;
-
-        public Enumerator(ParticlePath path)
-        {
-            this.path = path.values;
-            idx = -1;
-        }
+        readonly ParticlePathItem[] path = path.values;
+        int idx = -1;
 
         public ParticlePathItem Current => path[idx];
 

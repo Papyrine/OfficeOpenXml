@@ -6,15 +6,10 @@ using OfficeOpenXml.Packaging;
 /// <summary>
 /// An implementation that is used to provide information for strongly typed <see cref="OpenXmlPart"/>.
 /// </summary>
-abstract class TypedPartFeatureCollection : PartFeatureCollection,
+abstract class TypedPartFeatureCollection(OpenXmlPart part) : PartFeatureCollection(part),
     IPartConstraintFeature,
     IKnownDataPartFeature
 {
-    protected TypedPartFeatureCollection(OpenXmlPart part)
-        : base(part)
-    {
-    }
-
     IEnumerable<PartConstraintRule> IPartConstraintFeature.Rules => [];
 
     bool IKnownDataPartFeature.IsKnown(string relationshipId) => false;

@@ -254,13 +254,8 @@ public class OpenXmlPackageBuilderTests
         }
     }
 
-    sealed class Builder : OpenXmlPackageBuilder<TestPackage>
+    sealed class Builder(Builder? other = null) : OpenXmlPackageBuilder<TestPackage>(other)
     {
-        public Builder(Builder? other = null)
-            : base(other)
-        {
-        }
-
         public override IPackageBuilder<TestPackage> Clone() => new Builder(this);
 
         public override TestPackage Create() => new();

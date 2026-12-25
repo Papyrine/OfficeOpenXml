@@ -10,8 +10,8 @@ using OfficeOpenXml.Packaging;
 /// <summary>
 /// An implementation of <see cref="OpenXmlPackage"/> that provides strongly-typed services.
 /// </summary>
-abstract partial class TypedPackageFeatureCollection<TDocumentType, TMainPart> :
-    PackageFeatureCollection,
+abstract partial class TypedPackageFeatureCollection<TDocumentType, TMainPart>(OpenXmlPackage package) :
+    PackageFeatureCollection(package),
     IMainPartFeature,
     IDocumentTypeFeature<TDocumentType>,
     IKnownDataPartFeature
@@ -19,11 +19,6 @@ abstract partial class TypedPackageFeatureCollection<TDocumentType, TMainPart> :
     where TMainPart : OpenXmlPart
 {
     TDocumentType? documentType;
-
-    protected TypedPackageFeatureCollection(OpenXmlPackage package)
-        : base(package)
-    {
-    }
 
     string IMainPartFeature.RelationshipType => RelationshipType;
 

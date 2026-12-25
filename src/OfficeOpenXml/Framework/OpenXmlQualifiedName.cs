@@ -10,12 +10,10 @@ using System.Diagnostics.CodeAnalysis;
 [Obsolete(ExperimentalApis.Message, DiagnosticId = ExperimentalApis.Framework, UrlFormat = ExperimentalApis.UrlFormat)]
 readonly struct OpenXmlQualifiedName : IComparable<OpenXmlQualifiedName>, IEquatable<OpenXmlQualifiedName>
 {
-    readonly string? name;
-
     internal OpenXmlQualifiedName(in OpenXmlNamespace ns, string name)
     {
         Namespace = ns;
-        this.name = name;
+        Name = name;
     }
 
     /// <summary>
@@ -26,7 +24,7 @@ readonly struct OpenXmlQualifiedName : IComparable<OpenXmlQualifiedName>, IEquat
     /// <summary>
     /// Gets the name of the qualified name.
     /// </summary>
-    public string Name => name ?? string.Empty;
+    public string Name => field ?? string.Empty;
 
     /// <inheritdoc/>
     public override bool Equals(object? obj) => obj is OpenXmlQualifiedName qname && Equals(qname);

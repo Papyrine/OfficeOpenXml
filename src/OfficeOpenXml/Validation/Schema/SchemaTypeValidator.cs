@@ -238,17 +238,9 @@ class SchemaTypeValidator
     }
 
     [DebuggerDisplay("{PropertyName,nq}")]
-    class LeafAccessor : AttributeMetadata
+    class LeafAccessor(OpenXmlLeafTextElement element) : AttributeMetadata
     {
-        readonly OpenXmlLeafTextElement element;
-
-        public LeafAccessor(OpenXmlLeafTextElement element)
-        {
-            this.element = element;
-            Value = element.InnerTextToValue(element.Text);
-        }
-
-        public OpenXmlSimpleType Value { get; }
+        public OpenXmlSimpleType Value { get; } = element.InnerTextToValue(element.Text);
 
         public override string PropertyName => "Value";
 

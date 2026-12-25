@@ -10,11 +10,9 @@ using OfficeOpenXml.Validation;
 /// <summary>
 /// Base class for each semantic constraint category.
 /// </summary>
-abstract class SemanticConstraint : IValidator
+abstract class SemanticConstraint(SemanticValidationLevel level) : IValidator
 {
-    public SemanticConstraint(SemanticValidationLevel level) => SemanticValidationLevel = level;
-
-    public SemanticValidationLevel SemanticValidationLevel { get; }
+    public SemanticValidationLevel SemanticValidationLevel { get; } = level;
 
     public virtual SemanticValidationLevel StateScope => SemanticValidationLevel;
 
@@ -254,16 +252,10 @@ abstract class SemanticConstraint : IValidator
         return foundPart;
     }
 
-    protected readonly struct PartHolder<T>
+    protected readonly struct PartHolder<T>(T item, OpenXmlPart? part)
     {
-        public PartHolder(T item, OpenXmlPart? part)
-        {
-            Item = item;
-            Part = part;
-        }
+        public T Item { get; } = item;
 
-        public T Item { get; }
-
-        public OpenXmlPart? Part { get; }
+        public OpenXmlPart? Part { get; } = part;
     }
 }

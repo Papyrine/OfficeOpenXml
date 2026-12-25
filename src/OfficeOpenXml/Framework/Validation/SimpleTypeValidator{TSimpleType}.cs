@@ -4,13 +4,9 @@
 using System.Diagnostics.CodeAnalysis;
 using OfficeOpenXml;
 
-class SimpleTypeValidator<TSimpleType> : IValidator
+class SimpleTypeValidator<TSimpleType>(IValidator other) : IValidator
     where TSimpleType : OpenXmlSimpleType, new()
 {
-    readonly IValidator other;
-
-    public SimpleTypeValidator(IValidator other) => this.other = other;
-
     public void Validate(ValidationContext context)
     {
         if (context.Stack.Current is not ValidationElement current)
