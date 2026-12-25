@@ -39,6 +39,10 @@ static class StrictNamespaceExtensions
         {
             package.Features.GetRequired<ISaveFeature>().Register(container =>
             {
+                // The package is saved first. Relationships that are only loaded after that would be noticed too late,
+                // and those of the package would keep their strict types.
+                foundFeature.EnsureAllPartsLoaded();
+
                 if (alteredRelationships.Count == 0)
                 {
                     return;
@@ -48,12 +52,7 @@ static class StrictNamespaceExtensions
                 {
                     if (alteredRelationships.TryGetValue(OpenXmlPackage.Uri, out var list))
                     {
-                        foreach (var toReplace in list)
-                        {
-                            package.Relationships.Remove(toReplace.Id);
-                            package.Relationships.Create(toReplace.TargetUri, toReplace.TargetMode, toReplace.RelationshipType, toReplace.Id);
-                        }
-
+                        ReplaceRelationships(package.Relationships, list);
                         alteredRelationships.Remove(OpenXmlPackage.Uri);
                     }
                 }
@@ -61,16 +60,28 @@ static class StrictNamespaceExtensions
                 {
                     if (alteredRelationships.TryGetValue(part.Uri, out var list))
                     {
-                        foreach (var toReplace in list)
-                        {
-                            part.Relationships.Remove(toReplace.Id);
-                            part.Relationships.Create(toReplace.TargetUri, toReplace.TargetMode, toReplace.RelationshipType, toReplace.Id);
-                        }
-
+                        ReplaceRelationships(part.Relationships, list);
                         alteredRelationships.Remove(part.Uri);
                     }
                 }
             });
+        }
+    }
+
+    static void ReplaceRelationships(IRelationshipCollection relationships, List<PackageRelationshipBuilder> list)
+    {
+        foreach (var toReplace in list)
+        {
+            // An ignored relationship was never in the collection, so nothing can have removed it, and it is still in the file.
+            // Any other may have been removed since it was loaded, for example with its part, and its id may have been used again.
+            if (!toReplace.IsRemoved &&
+                (!relationships.Contains(toReplace.Id) || !ReferenceEquals(relationships[toReplace.Id], toReplace)))
+            {
+                continue;
+            }
+
+            relationships.Remove(toReplace.Id);
+            relationships.Create(toReplace.TargetUri, toReplace.TargetMode, toReplace.RelationshipType, toReplace.Id);
         }
     }
 
@@ -84,16 +95,22 @@ static class StrictNamespaceExtensions
         {
             get
             {
-                if (this.package is { } package)
-                {
-                    this.package = null;
-                    package.LoadAllParts();
-                }
+                EnsureAllPartsLoaded();
 
                 return Found;
             }
         }
 
         public bool Found { get; set; }
+
+        // Loading the parts loads their relationships. Only the first call does anything.
+        public void EnsureAllPartsLoaded()
+        {
+            if (this.package is { } package)
+            {
+                this.package = null;
+                package.LoadAllParts();
+            }
+        }
     }
 }

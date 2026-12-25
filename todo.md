@@ -31,7 +31,6 @@ Paths to code are relative to `src/OfficeOpenXml`, unless they start with `src/`
 
 ## 2. Bug fixes
 
-- [ ] **Strict files corrupted after deleting a part ([#2156]).** After deleting a worksheet and saving, its relationship is still in the file. Opening the file again works, but reading its worksheets throws `Part: /xl/worksheets/sheet1.xml doesn't exist in the package`. Opening and closing a strict file without reading anything also leaves strict relationship types in `_rels/.rels`. In `Features/StrictNamespaceExtensions.cs`.
 - [ ] **Comparing elements ([#2179]).** In `Equality/OpenXmlElementEqualityComparer.cs`. Keep the fix for comments and text nodes from `780e4400`.
   - A malformed attribute value throws a `FormatException`.
   - Unknown elements with different names or text are equal.
@@ -246,46 +245,6 @@ using P = OfficeOpenXml.Presentation;
 using S = OfficeOpenXml.Spreadsheet;
 
 const string assets = "C:/Code/OfficeOpenXml/src/OfficeOpenXml.Tests.Assets/assets";
-```
-
-### Strict files corrupted after deleting a part
-
-```cs
-const string path = $"{assets}/TestDataStorage/O14ISOStrict/Excel/2D Rotation-O12-XL-OartEffects.xlsx";
-
-// Without reading anything
-var stream = new MemoryStream();
-stream.Write(File.ReadAllBytes(path));
-using (SpreadsheetDocument.Open(stream, true))
-{
-}
-
-using (var zip = new ZipArchive(stream, ZipArchiveMode.Read, true))
-using (var reader = new StreamReader(zip.GetEntry("_rels/.rels").Open()))
-{
-    Console.WriteLine(reader.ReadToEnd().Contains("purl.oclc.org"));
-}
-
-// Deleting a worksheet
-stream = new();
-stream.Write(File.ReadAllBytes(path));
-using (var excel = SpreadsheetDocument.Open(stream, true))
-{
-    var workbook = excel.WorkbookPart;
-    var sheet = workbook.WorksheetParts.Last();
-    var id = workbook.GetIdOfPart(sheet);
-    workbook.Workbook.Descendants<S.Sheet>().Single(_ => _.Id == id).Remove();
-    workbook.DeletePart(sheet);
-}
-
-using (var excel = SpreadsheetDocument.Open(stream, false))
-{
-    Console.WriteLine(excel.WorkbookPart.WorksheetParts.Count());
-}
-// Now: True
-// Now: throws InvalidOperationException
-// Should be: False
-// Should be: 2
 ```
 
 ### Comparing elements
@@ -654,7 +613,6 @@ The last commit of each pull request with something left to do. If one has newer
 | [#2149] | `40a4c53e` |
 | [#2150] | `f5c01f40` |
 | [#2151] | `0d74d1bc` |
-| [#2156] | `a3458988` |
 | [#2158] | `84974905` |
 | [#2160] | `5b96d48e` |
 | [#2162] | `36c6772f` |
@@ -697,7 +655,6 @@ The last commit of each pull request with something left to do. If one has newer
 [#2149]: https://github.com/dotnet/Open-XML-SDK/pull/2149
 [#2150]: https://github.com/dotnet/Open-XML-SDK/pull/2150
 [#2151]: https://github.com/dotnet/Open-XML-SDK/pull/2151
-[#2156]: https://github.com/dotnet/Open-XML-SDK/pull/2156
 [#2158]: https://github.com/dotnet/Open-XML-SDK/pull/2158
 [#2160]: https://github.com/dotnet/Open-XML-SDK/pull/2160
 [#2161]: https://github.com/dotnet/Open-XML-SDK/pull/2161
