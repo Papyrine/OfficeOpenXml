@@ -26,7 +26,6 @@ public static class GeneratorExtensions
     const string optionsGenerateNamespace = $"{optionsPrefix}NamespaceLookup";
     const string optionsGeneratePart = $"{optionsPrefix}Parts";
     const string optionsGenerateSchemas = $"{optionsPrefix}Schemas";
-    const string optionsGenerateFactories = $"{optionsPrefix}Factories";
     const string optionsGenerateLinq = $"{optionsPrefix}Linq";
 
     public static IncrementalValueProvider<T?> When<T>(this IncrementalValueProvider<T> services, IncrementalValueProvider<OpenXmlGeneratorOptions> options, Func<OpenXmlGeneratorOptions, bool> predicate)
@@ -42,7 +41,6 @@ public static class GeneratorExtensions
                 GenerateNamespaces = IsEnabled(options, optionsGenerateNamespace),
                 GenerateParts = IsEnabled(options, optionsGeneratePart),
                 GenerateSchema = IsEnabled(options, optionsGenerateSchemas),
-                GenerateFactories = IsEnabled(options, optionsGenerateFactories),
                 GenerateLinq = IsEnabled(options, optionsGenerateLinq),
             };
 
@@ -188,27 +186,6 @@ public static class GeneratorExtensions
 
         return result.ToImmutable();
     }
-
-    public static IncrementalValueProvider<ImmutableArray<PackageInformation>> GetPackageFactories(this IncrementalValueProvider<OpenXmlGeneratorServices?> services)
-        => services.Select((o, token) =>
-        {
-            if (o is null)
-            {
-                return [];
-            }
-
-            var result = ImmutableArray.CreateBuilder<PackageInformation>();
-
-            var dict = o.DataSource.Parts.ToDictionary(p => p.Name);
-
-            foreach (var doc in o.DataSource.Packages)
-            {
-                var partResults = o.GetParts(doc.Name);
-                result.Add(new(doc.Name, partResults));
-            }
-
-            return result.ToImmutable();
-        });
 
     static IncrementalValuesProvider<AdditionalText> IsOpenXmlType(this IncrementalOpenXmlTextValuesProvider types, string type)
         => types.Where(t => string.Equals(t.Type, type, StringComparison.Ordinal)).Select((t, _) => t.Text);

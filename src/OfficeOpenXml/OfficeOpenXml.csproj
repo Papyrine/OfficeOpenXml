@@ -20,7 +20,6 @@
     <OfficeOpenXml_Generator_NamespaceLookup>true</OfficeOpenXml_Generator_NamespaceLookup>
     <OfficeOpenXml_Generator_Parts>true</OfficeOpenXml_Generator_Parts>
     <OfficeOpenXml_Generator_Schemas>true</OfficeOpenXml_Generator_Schemas>
-    <OfficeOpenXml_Generator_Factories>true</OfficeOpenXml_Generator_Factories>
     <OfficeOpenXml_Generator_Linq>true</OfficeOpenXml_Generator_Linq>
   </PropertyGroup>
 

@@ -21,7 +21,6 @@
     <CompilerVisibleProperty Include="OfficeOpenXml_Generator_NamespaceLookup" />
     <CompilerVisibleProperty Include="OfficeOpenXml_Generator_Parts" />
     <CompilerVisibleProperty Include="OfficeOpenXml_Generator_Schemas" />
-    <CompilerVisibleProperty Include="OfficeOpenXml_Generator_Factories" />
     <CompilerVisibleProperty Include="OfficeOpenXml_Generator_Linq" />
   </ItemGroup>
 </Project>
