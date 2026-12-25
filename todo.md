@@ -31,9 +31,6 @@ Paths to code are relative to `src/OfficeOpenXml`, unless they start with `src/`
 
 ## 2. Bug fixes
 
-- [ ] **Attributes lost when processing markup compatibility ([#2181]).** Opening with `ProcessAllParts` for Office 2013 or later drops attributes from earlier versions, such as the value of `w14:ligatures`, and saving loses them.
-  - `HasVersion` in `Framework/NamespaceExtensions.cs` compares with `==`. Change it to `version.AtLeast(resolver.GetVersion(ns))`.
-  - In `src/OfficeOpenXml.Tests`, `OpenXmlNamespaceTests.NamespacePrefixTest` and many error counts in `DocxTests01` expect the wrong behavior. Check each new count, because this fork's validation differs from upstream's.
 - [ ] **Strict files corrupted after deleting a part ([#2156]).** After deleting a worksheet and saving, its relationship is still in the file. Opening the file again works, but reading its worksheets throws `Part: /xl/worksheets/sheet1.xml doesn't exist in the package`. Opening and closing a strict file without reading anything also leaves strict relationship types in `_rels/.rels`. In `Features/StrictNamespaceExtensions.cs`.
 - [ ] **Comparing elements ([#2179]).** In `Equality/OpenXmlElementEqualityComparer.cs`. Keep the fix for comments and text nodes from `780e4400`.
   - A malformed attribute value throws a `FormatException`.
@@ -247,50 +244,8 @@ using OfficeOpenXml.Wordprocessing;
 using A = OfficeOpenXml.Drawing;
 using P = OfficeOpenXml.Presentation;
 using S = OfficeOpenXml.Spreadsheet;
-using W14 = OfficeOpenXml.Office2010.Word;
 
 const string assets = "C:/Code/OfficeOpenXml/src/OfficeOpenXml.Tests.Assets/assets";
-```
-
-### Attributes lost when processing markup compatibility
-
-```cs
-var ligatures = new W14.Ligatures
-{
-    Val = W14.LigaturesValues.StandardContextual
-};
-var document = new Document(new Body(new Paragraph(new Run(new RunProperties(ligatures), new Text("x")))))
-{
-    MCAttributes = new()
-    {
-        Ignorable = "w14"
-    }
-};
-document.AddNamespaceDeclaration("w14", ligatures.NamespaceUri);
-
-var stream = new MemoryStream();
-using (var word = WordprocessingDocument.Create(stream, WordprocessingDocumentType.Document))
-{
-    word.AddMainDocumentPart().Document = document;
-}
-
-// Office2010 works
-var settings = new OpenSettings
-{
-    MarkupCompatibilityProcessSettings = new(MarkupCompatibilityProcessMode.ProcessAllParts, FileFormatVersions.Office2013)
-};
-using (var word = WordprocessingDocument.Open(stream, true, settings))
-{
-    word.Save();
-}
-
-using (var word = WordprocessingDocument.Open(stream, false))
-{
-    var saved = word.MainDocumentPart.Document.Descendants<W14.Ligatures>().Single();
-    Console.WriteLine(saved.Val?.InnerText ?? "lost");
-}
-// Now: lost
-// Should be: standardContextual
 ```
 
 ### Strict files corrupted after deleting a part
@@ -710,7 +665,6 @@ The last commit of each pull request with something left to do. If one has newer
 | [#2175] | `8607be11` |
 | [#2179] | `ea747cb2` |
 | [#2180] | `bb81df48` |
-| [#2181] | `da521db6` |
 
 [#1844]: https://github.com/dotnet/Open-XML-SDK/pull/1844
 [#1860]: https://github.com/dotnet/Open-XML-SDK/pull/1860
@@ -763,4 +717,3 @@ The last commit of each pull request with something left to do. If one has newer
 [#2178]: https://github.com/dotnet/Open-XML-SDK/pull/2178
 [#2179]: https://github.com/dotnet/Open-XML-SDK/pull/2179
 [#2180]: https://github.com/dotnet/Open-XML-SDK/pull/2180
-[#2181]: https://github.com/dotnet/Open-XML-SDK/pull/2181

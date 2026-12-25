@@ -11,8 +11,9 @@ static class NamespaceExtensions
     public static bool IsKnown(this IOpenXmlNamespaceResolver resolver, OpenXmlNamespace ns)
         => resolver.GetVersion(ns) != FileFormatVersions.None;
 
+    // GetVersion returns the first version that understands the namespace, and every later version understands it too
     public static bool HasVersion(this IOpenXmlNamespaceResolver resolver, OpenXmlNamespace ns, FileFormatVersions version)
-        => resolver.GetVersion(ns) == version;
+        => version.AtLeast(resolver.GetVersion(ns));
 
     public static OpenXmlQualifiedName ParseQName(this IOpenXmlNamespaceResolver resolver, string name, string? nsUri = null)
     {

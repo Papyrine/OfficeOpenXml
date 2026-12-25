@@ -110,10 +110,25 @@ public class OpenXmlNamespaceTests
         await Assert.That(resolver.LookupNamespace(prefix)).IsEqualTo(ns);
         await Assert.That(resolver.LookupPrefix(ns)).IsEqualTo(prefix);
 
-        foreach (var v in FileFormatVersionExtensions.AllVersions)
+        await Assert.That(resolver.GetVersion(nsFromNs)).IsEqualTo(version);
+
+        foreach (var target in FileFormatVersionExtensions.AllVersions)
         {
-            await Assert.That(resolver.GetVersion(nsFromNs) == v).IsEqualTo(v == version);
-            await Assert.That(resolver.HasVersion(nsFromNs, v)).IsEqualTo(v == version);
+            await Assert.That(resolver.HasVersion(nsFromNs, target)).IsEqualTo(version.AndLater().Includes(target));
+        }
+    }
+
+    [Test]
+    public async Task UnknownNamespaceIsNotSupported()
+    {
+        var resolver = new OpenXmlNamespaceResolver();
+        var ns = new OpenXmlNamespace("urn:unknown");
+
+        await Assert.That(resolver.GetVersion(ns)).IsEqualTo(FileFormatVersions.None);
+
+        foreach (var target in FileFormatVersionExtensions.AllVersions)
+        {
+            await Assert.That(resolver.HasVersion(ns, target)).IsFalse();
         }
     }
 }

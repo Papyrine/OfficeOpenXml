@@ -9,6 +9,84 @@ namespace OfficeOpenXml.Tests;
 
 public class MCSupport
 {
+    [Test]
+    [Arguments(FileFormatVersions.Office2007, false)]
+    [Arguments(FileFormatVersions.Office2010, true)]
+    [Arguments(FileFormatVersions.Office2013, true)]
+    [Arguments(FileFormatVersions.Microsoft365, true)]
+    public async Task ProcessIgnorableLigatures(FileFormatVersions version, bool supported)
+    {
+        var ligatures = new Office2010.Word.Ligatures
+        {
+            Val = Office2010.Word.LigaturesValues.StandardContextual
+        };
+        var document = new Document(new Body(new Paragraph(new Run(new RunProperties(ligatures), new Text("office")))))
+        {
+            MCAttributes = new()
+            {
+                Ignorable = "w14"
+            }
+        };
+        document.AddNamespaceDeclaration("w14", ligatures.NamespaceUri);
+
+        using var stream = ProcessAndSave(document, version);
+        using var saved = WordprocessingDocument.Open(stream, false);
+        var values = saved.MainDocumentPart.Document
+            .Descendants<Office2010.Word.Ligatures>()
+            .Select(_ => _.Val?.InnerText)
+            .ToList();
+
+        if (supported)
+        {
+            await Assert.That(values).IsEquivalentTo(["standardContextual"], CollectionOrdering.Matching);
+        }
+        else
+        {
+            await Assert.That(values).IsEmpty();
+        }
+    }
+
+    [Test]
+    [Arguments(FileFormatVersions.Office2007, "fallback")]
+    [Arguments(FileFormatVersions.Office2010, "choice")]
+    [Arguments(FileFormatVersions.Office2013, "choice")]
+    [Arguments(FileFormatVersions.Microsoft365, "choice")]
+    public async Task ProcessChoiceWithEarlierNamespace(FileFormatVersions version, string expected)
+    {
+        var choice = new AlternateContentChoice(new Run(new Text("choice")))
+        {
+            Requires = "w14"
+        };
+        var fallback = new AlternateContentFallback(new Run(new Text("fallback")));
+        var document = new Document(new Body(new Paragraph(new AlternateContent(choice, fallback))));
+        document.AddNamespaceDeclaration("w14", new Office2010.Word.Ligatures().NamespaceUri);
+
+        using var stream = ProcessAndSave(document, version);
+        using var saved = WordprocessingDocument.Open(stream, false);
+        await Assert.That(saved.MainDocumentPart.Document.InnerText).IsEqualTo(expected);
+    }
+
+    static MemoryStream ProcessAndSave(Document document, FileFormatVersions version)
+    {
+        var stream = new MemoryStream();
+        using (var created = WordprocessingDocument.Create(stream, WordprocessingDocumentType.Document))
+        {
+            created.AddMainDocumentPart().Document = document;
+        }
+
+        var settings = new OpenSettings
+        {
+            MarkupCompatibilityProcessSettings = new(MarkupCompatibilityProcessMode.ProcessAllParts, version)
+        };
+
+        using (var processed = WordprocessingDocument.Open(stream, true, settings))
+        {
+            processed.Save();
+        }
+
+        return stream;
+    }
+
     /// <summary>
     /// Load MC attribute
     /// set attributes

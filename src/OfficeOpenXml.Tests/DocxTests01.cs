@@ -84,8 +84,8 @@ public class DocxTests01
             using (var doc1 = WordprocessingDocument.Open(stream1, true))
             using (var doc2 = WordprocessingDocument.Open(stream2, true))
             {
-                var pkg1 = (OpenXmlPackage)doc1;
-                var pkg2 = (OpenXmlPackage)doc2;
+                var pkg1 = (OpenXmlPackage) doc1;
+                var pkg2 = (OpenXmlPackage) doc2;
 
                 var cp1 = pkg1.GetPartsOfType<CoreFilePropertiesPart>().First();
                 var cp2 = pkg2.GetPartsOfType<CoreFilePropertiesPart>().First();
@@ -337,7 +337,7 @@ public class DocxTests01
 
             var v = new OpenXmlValidator(FileFormatVersions.Office2013);
 
-            await Assert.That(v.Validate(doc)).HasSingleItem();
+            await Assert.That(v.Validate(doc)).IsEmpty();
         }
     }
 
@@ -351,7 +351,7 @@ public class DocxTests01
             var cnt = doc.MainDocumentPart.Document.Descendants().Count();
             var v = new OpenXmlValidator(FileFormatVersions.Office2013);
 
-            await Assert.That(v.Validate(doc)).HasSingleItem();
+            await Assert.That(v.Validate(doc)).IsEmpty();
         }
     }
 
@@ -373,7 +373,7 @@ public class DocxTests01
 
                 var v = new OpenXmlValidator(FileFormatVersions.Office2013);
 
-                await Assert.That(v.Validate(doc).Count()).IsEqualTo(35);
+                await Assert.That(v.Validate(doc)).IsEmpty();
             }
         }
     }
@@ -385,16 +385,16 @@ public class DocxTests01
         using (var doc = WordprocessingDocument.Open(stream, true))
         {
             Assert.ThrowsExactly<OpenXmlPackageException>(() =>
-                {
-                    doc.AddMainDocumentPart();
-                    doc.MainDocumentPart.Document =
-                        new(
+            {
+                doc.AddMainDocumentPart();
+                doc.MainDocumentPart.Document =
+                    new(
                         new W.Body(
                             new W.Paragraph(
-                            new W.Run(
-                                new W.Text("Hello World!")))));
-                    doc.MainDocumentPart.Document.Save();
-                });
+                                new W.Run(
+                                    new W.Text("Hello World!")))));
+                doc.MainDocumentPart.Document.Save();
+            });
         }
     }
 
@@ -408,10 +408,10 @@ public class DocxTests01
             doc.AddMainDocumentPart();
             doc.MainDocumentPart.Document =
                 new(
-                new W.Body(
-                    new W.Paragraph(
-                    new W.Run(
-                        new W.Text("Hello World!")))));
+                    new W.Body(
+                        new W.Paragraph(
+                            new W.Run(
+                                new W.Text("Hello World!")))));
             doc.MainDocumentPart.Document.Save();
 
             var v = new OpenXmlValidator(FileFormatVersions.Office2013);
@@ -430,10 +430,10 @@ public class DocxTests01
             doc.AddMainDocumentPart();
             doc.MainDocumentPart.Document =
                 new(
-                new W.Body(
-                    new W.Paragraph(
-                    new W.Run(
-                        new W.Text("Hello World!")))));
+                    new W.Body(
+                        new W.Paragraph(
+                            new W.Run(
+                                new W.Text("Hello World!")))));
             doc.MainDocumentPart.Document.Save();
 
             var v = new OpenXmlValidator(FileFormatVersions.Office2013);
@@ -452,10 +452,10 @@ public class DocxTests01
             doc.AddMainDocumentPart();
             doc.MainDocumentPart.Document =
                 new(
-                new W.Body(
-                    new W.Paragraph(
-                    new W.Run(
-                        new W.Text("Hello World!")))));
+                    new W.Body(
+                        new W.Paragraph(
+                            new W.Run(
+                                new W.Text("Hello World!")))));
             doc.MainDocumentPart.Document.Save();
 
             var v = new OpenXmlValidator(FileFormatVersions.Office2013);
@@ -486,7 +486,7 @@ public class DocxTests01
 
             var v = new OpenXmlValidator(FileFormatVersions.Office2013);
 
-            await Assert.That(v.Validate(doc)).HasSingleItem();
+            await Assert.That(v.Validate(doc)).IsEmpty();
         }
     }
 
@@ -509,7 +509,7 @@ public class DocxTests01
 
             var v = new OpenXmlValidator(FileFormatVersions.Office2013);
 
-            await Assert.That(v.Validate(doc)).HasSingleItem();
+            await Assert.That(v.Validate(doc)).IsEmpty();
         }
     }
 
@@ -526,7 +526,9 @@ public class DocxTests01
 
             var v = new OpenXmlValidator(FileFormatVersions.Office2013);
 
-            await Assert.That(v.Validate(doc).Count()).IsEqualTo(2);
+            var errors = v.Validate(doc).ToList();
+            await Assert.That(errors).Count().IsEqualTo(1);
+            await Assert.That(errors[0].Id).IsEqualTo("Sem_InvalidRelationshipId");
         }
     }
 
@@ -589,7 +591,7 @@ public class DocxTests01
 
             var v = new OpenXmlValidator(FileFormatVersions.Office2013);
 
-            await Assert.That(v.Validate(doc)).HasSingleItem();
+            await Assert.That(v.Validate(doc)).IsEmpty();
         }
     }
 
@@ -606,7 +608,7 @@ public class DocxTests01
 
             var v = new OpenXmlValidator(FileFormatVersions.Office2013);
 
-            await Assert.That(v.Validate(doc)).HasSingleItem();
+            await Assert.That(v.Validate(doc)).IsEmpty();
         }
     }
 
@@ -621,7 +623,7 @@ public class DocxTests01
             var p = firstPara.LookupPrefix("http://schemas.openxmlformats.org/wordprocessingml/2006/main");
             var v = new OpenXmlValidator(FileFormatVersions.Office2013);
 
-            await Assert.That(v.Validate(doc)).HasSingleItem();
+            await Assert.That(v.Validate(doc)).IsEmpty();
         }
     }
 
@@ -636,7 +638,7 @@ public class DocxTests01
             var ns = firstPara.NamespaceDeclarations;
             var v = new OpenXmlValidator(FileFormatVersions.Office2013);
 
-            await Assert.That(v.Validate(doc)).HasSingleItem();
+            await Assert.That(v.Validate(doc)).IsEmpty();
         }
     }
 
@@ -652,7 +654,7 @@ public class DocxTests01
             var s2 = firstPara.InnerText;
             var v = new OpenXmlValidator(FileFormatVersions.Office2013);
 
-            await Assert.That(v.Validate(doc)).HasSingleItem();
+            await Assert.That(v.Validate(doc)).IsEmpty();
         }
     }
 
@@ -667,7 +669,7 @@ public class DocxTests01
             var s = firstPara.OuterXml;
             var v = new OpenXmlValidator(FileFormatVersions.Office2013);
 
-            await Assert.That(v.Validate(doc)).HasSingleItem();
+            await Assert.That(v.Validate(doc)).IsEmpty();
         }
     }
 
@@ -686,7 +688,7 @@ public class DocxTests01
 
             var v = new OpenXmlValidator(FileFormatVersions.Office2013);
 
-            await Assert.That(v.Validate(doc)).HasSingleItem();
+            await Assert.That(v.Validate(doc)).IsEmpty();
         }
     }
 
@@ -709,7 +711,7 @@ public class DocxTests01
 
             var v = new OpenXmlValidator(FileFormatVersions.Office2013);
 
-            await Assert.That(v.Validate(doc)).HasSingleItem();
+            await Assert.That(v.Validate(doc)).IsEmpty();
         }
     }
 
@@ -725,7 +727,7 @@ public class DocxTests01
 
             var v = new OpenXmlValidator(FileFormatVersions.Office2013);
 
-            await Assert.That(v.Validate(doc)).HasSingleItem();
+            await Assert.That(v.Validate(doc)).IsEmpty();
         }
     }
 
@@ -742,12 +744,12 @@ public class DocxTests01
             var firstPara = mdp.Document.Body.Elements<W.Paragraph>().FirstOrDefault();
             mdp.Document.Body.InsertBefore(newPara, firstPara);
 
-            var newPara2 = (OpenXmlElement)newPara.Clone();
+            var newPara2 = (OpenXmlElement) newPara.Clone();
             mdp.Document.Body.InsertAfter(newPara2, firstPara);
 
             var v = new OpenXmlValidator(FileFormatVersions.Office2013);
 
-            await Assert.That(v.Validate(doc)).HasSingleItem();
+            await Assert.That(v.Validate(doc)).IsEmpty();
         }
     }
 
@@ -767,7 +769,7 @@ public class DocxTests01
 
             var v = new OpenXmlValidator(FileFormatVersions.Office2013);
 
-            await Assert.That(v.Validate(doc)).HasSingleItem();
+            await Assert.That(v.Validate(doc)).IsEmpty();
         }
     }
 
@@ -787,9 +789,7 @@ public class DocxTests01
 
             var v = new OpenXmlValidator(FileFormatVersions.Office2013);
 
-            var errors = v.Validate(doc).ToList();
-            await Assert.That(errors).Count().IsEqualTo(1);
-            await Assert.That(errors[0].Id).IsEqualTo("Sem_UniqueAttributeValue");
+            await Assert.That(v.Validate(doc)).IsEmpty();
         }
     }
 
@@ -1026,82 +1026,82 @@ public class DocxTests01
     {
         // Define the reference of the image.
         var element =
-             new W.Drawing(
-                 new DW.Inline(
-                     new DW.Extent
-                     {
-                         Cx = 990000L,
-                         Cy = 792000L
-                     },
-                     new DW.EffectExtent
-                     {
-                         LeftEdge = 0L,
-                         TopEdge = 0L,
-                         RightEdge = 0L,
-                         BottomEdge = 0L,
-                     },
-                     new DW.DocProperties
-                     {
-                         Id = 1U,
-                         Name = "Picture 1",
-                     },
-                     new DW.NonVisualGraphicFrameDrawingProperties(
-                         new A.GraphicFrameLocks
-                         {
-                             NoChangeAspect = true
-                         }),
-                     new A.Graphic(
-                         new A.GraphicData(
-                             new PIC.Picture(
-                                 new PIC.NonVisualPictureProperties(
-                                     new PIC.NonVisualDrawingProperties
-                                     {
-                                         Id = 0U,
-                                         Name = "New Bitmap Image.jpg",
-                                     },
-                                     new PIC.NonVisualPictureDrawingProperties()),
-                                 new PIC.BlipFill(
-                                     new A.Blip(
-                                         new A.BlipExtensionList(
-                                             new A.BlipExtension
-                                             {
-                                                 Uri =
-                                                   "{28A0092B-C50C-407E-A947-70E740481C1C}",
-                                             }))
-                                     {
-                                         Embed = relationshipId,
-                                         CompressionState =
-                                         A.BlipCompressionValues.Print,
-                                     },
-                                     new A.Stretch(
-                                         new A.FillRectangle())),
-                                 new PIC.ShapeProperties(
-                                     new A.Transform2D(
-                                         new A.Offset
-                                         {
-                                             X = 0L,
-                                             Y = 0L
-                                         },
-                                         new A.Extents
-                                         {
-                                             Cx = 990000L,
-                                             Cy = 792000L
-                                         }),
-                                     new A.PresetGeometry(
-                                         new A.AdjustValueList())
-                                     {
-                                         Preset = A.ShapeTypeValues.Rectangle
-                                     })))
-                         {
-                             Uri = "http://schemas.openxmlformats.org/drawingml/2006/picture"
-                         }))
-                 {
-                     DistanceFromTop = 0U,
-                     DistanceFromBottom = 0U,
-                     DistanceFromLeft = 0U,
-                     DistanceFromRight = 0U,
-                     EditId = "50D07946",
-                 });
+            new W.Drawing(
+                new DW.Inline(
+                    new DW.Extent
+                    {
+                        Cx = 990000L,
+                        Cy = 792000L
+                    },
+                    new DW.EffectExtent
+                    {
+                        LeftEdge = 0L,
+                        TopEdge = 0L,
+                        RightEdge = 0L,
+                        BottomEdge = 0L,
+                    },
+                    new DW.DocProperties
+                    {
+                        Id = 1U,
+                        Name = "Picture 1",
+                    },
+                    new DW.NonVisualGraphicFrameDrawingProperties(
+                        new A.GraphicFrameLocks
+                        {
+                            NoChangeAspect = true
+                        }),
+                    new A.Graphic(
+                        new A.GraphicData(
+                            new PIC.Picture(
+                                new PIC.NonVisualPictureProperties(
+                                    new PIC.NonVisualDrawingProperties
+                                    {
+                                        Id = 0U,
+                                        Name = "New Bitmap Image.jpg",
+                                    },
+                                    new PIC.NonVisualPictureDrawingProperties()),
+                                new PIC.BlipFill(
+                                    new A.Blip(
+                                        new A.BlipExtensionList(
+                                            new A.BlipExtension
+                                            {
+                                                Uri =
+                                                    "{28A0092B-C50C-407E-A947-70E740481C1C}",
+                                            }))
+                                    {
+                                        Embed = relationshipId,
+                                        CompressionState =
+                                            A.BlipCompressionValues.Print,
+                                    },
+                                    new A.Stretch(
+                                        new A.FillRectangle())),
+                                new PIC.ShapeProperties(
+                                    new A.Transform2D(
+                                        new A.Offset
+                                        {
+                                            X = 0L,
+                                            Y = 0L
+                                        },
+                                        new A.Extents
+                                        {
+                                            Cx = 990000L,
+                                            Cy = 792000L
+                                        }),
+                                    new A.PresetGeometry(
+                                        new A.AdjustValueList())
+                                    {
+                                        Preset = A.ShapeTypeValues.Rectangle
+                                    })))
+                        {
+                            Uri = "http://schemas.openxmlformats.org/drawingml/2006/picture"
+                        }))
+                {
+                    DistanceFromTop = 0U,
+                    DistanceFromBottom = 0U,
+                    DistanceFromLeft = 0U,
+                    DistanceFromRight = 0U,
+                    EditId = "50D07946",
+                });
         wordDoc.MainDocumentPart.Document.Body.AppendChild(new W.Paragraph(new W.Run(element)));
     }
 
@@ -1111,7 +1111,10 @@ public class DocxTests01
         using (var stream = GetStream(TestFiles.CommentsDocx, true))
         using (var doc = WordprocessingDocument.Open(stream, true))
         {
-            var partList = new[] { doc.MainDocumentPart.GetPartById("rId1") };
+            var partList = new[]
+            {
+                doc.MainDocumentPart.GetPartById("rId1")
+            };
             doc.MainDocumentPart.DeleteParts(partList);
 
             var v = new OpenXmlValidator(FileFormatVersions.Office2013);
@@ -1208,10 +1211,10 @@ public class DocxTests01
             // Create the Document DOM.
             doc.MainDocumentPart.Document =
                 new(
-                new W.Body(
-                    new W.Paragraph(
-                    new W.Run(
-                        new W.Text("Hello World!")))));
+                    new W.Body(
+                        new W.Paragraph(
+                            new W.Run(
+                                new W.Text("Hello World!")))));
 
             // Save changes to the main document part.
             doc.MainDocumentPart.Document.Save();
@@ -1226,7 +1229,7 @@ public class DocxTests01
     [Test]
     [Arguments(FileFormatVersions.Office2007, 415)]
     [Arguments(FileFormatVersions.Office2010, 0)]
-    [Arguments(FileFormatVersions.Office2013, 1)]
+    [Arguments(FileFormatVersions.Office2013, 0)]
     public async Task W003_DocxValidation(FileFormatVersions version, int count)
     {
         using (var stream = GetStream(TestFiles.Document, false))
