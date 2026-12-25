@@ -6,6 +6,8 @@
     <!-- System/ObsoleteAttribute.cs replaces the .NET Framework one -->
     <NoWarn Condition="$(IsFramework)">$(NoWarn);CS0436</NoWarn>
     <IsTrimmable Condition="$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net6.0'))">true</IsTrimmable>
+    <!-- Only Release runs the trim analyzer, which IsTrimmable turns on. It is slow, and only Release fails on what it finds -->
+    <EnableTrimAnalyzer Condition=" '$(Configuration)' != 'Release' ">false</EnableTrimAnalyzer>
   </PropertyGroup>
 
   <PropertyGroup>
