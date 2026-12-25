@@ -17,9 +17,45 @@ public class MalformedDataTests
     [Arguments("TypedSchema")]
     public async Task InvalidJson(string type)
     {
-        var driver = GeneratorRunner.Run([.. SampleData.All, new(type, "{ not json")], GeneratorRunner.AllSwitches);
+        // On its second line, to see that the line is there too
+        var driver = GeneratorRunner.Run([.. SampleData.All, new(type, "\nnot json")], GeneratorRunner.AllSwitches);
 
-        await AssertFailed<JsonException>(driver);
+        await AssertNamesTheFile(driver, type, line: 1);
+    }
+
+    /// <summary>
+    /// JSON that is valid, but an object where the file has a list, or a list where it has an object.
+    /// </summary>
+    [Test]
+    [Arguments("Namespace", "{}")]
+    [Arguments("Part", "[]")]
+    [Arguments("Schema", "[]")]
+    [Arguments("Schematron", "{}")]
+    [Arguments("TypedNamespace", "{}")]
+    [Arguments("TypedSchema", "{}")]
+    public async Task JsonOfAnotherType(string type, string json)
+    {
+        var driver = GeneratorRunner.Run([.. SampleData.All, new(type, json)], GeneratorRunner.AllSwitches);
+
+        await AssertNamesTheFile(driver, type, line: 0);
+    }
+
+    /// <summary>
+    /// A build only shows the type and the message of the exception, and there are more than 400 data files.
+    /// </summary>
+    static async Task AssertNamesTheFile(GeneratorDriver driver, string type, int line)
+    {
+        var exception = await AssertFailed<InvalidDataException>(driver);
+        await Assert.That(exception.InnerException).IsTypeOf<JsonException>();
+
+        var inner = (JsonException) exception.InnerException!;
+
+        await Assert.That(exception.Message).IsEqualTo($"The data file '{type}.json' can't be read: {inner.Message}");
+        await Assert.That(inner.LineNumber).IsEqualTo(line);
+
+        var warning = driver.GetResult().Diagnostics.Single();
+
+        await Assert.That(warning.GetMessage()).Contains(exception.Message);
     }
 
     [Test]

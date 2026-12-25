@@ -24,9 +24,25 @@ public record OpenXmlGeneratorDataSource
     /// <summary>
     /// Reads the JSON of a data file. This changes <paramref name="json"/>.
     /// </summary>
-    public static T? Deserialize<T>(Span<char> json)
+    /// <param name="json">The content of the file.</param>
+    /// <param name="path">
+    /// The path of the file. With it, the exception for a file that isn't valid JSON, or not the JSON of
+    /// <typeparamref name="T"/>, says which file that is.
+    /// </param>
+    public static T? Deserialize<T>(Span<char> json, string? path = null)
     {
-        var result = JsonSerializer.Deserialize<T>(RenameNamespaces(json), options);
+        T? result;
+
+        try
+        {
+            result = JsonSerializer.Deserialize<T>(RenameNamespaces(json), options);
+        }
+        catch (JsonException exception) when (path is not null)
+        {
+            // A build only shows the type and the message of an exception from a generator (CS8785),
+            // and the message of this one has the line but not the file
+            throw new InvalidDataException($"The data file '{path}' can't be read: {exception.Message}", exception);
+        }
 
         // Before anything reads the types, because SchemaType keeps what it works out from them
         if (result is SchemaNamespace schema)

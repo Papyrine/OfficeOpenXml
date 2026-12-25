@@ -9,8 +9,6 @@ namespace OfficeOpenXml.Generator.NamespaceGeneration;
 
 public static class NamespaceGenerator
 {
-    static readonly DiagnosticDescriptor malformedDataFileDescriptor = new("OOX3000", "Malformed data file", "Failed to load data file", "Data", DiagnosticSeverity.Error, isEnabledByDefault: true);
-
     public static void WriteNamespaces(SourceProductionContext context, ImmutableArray<NamespaceInfo> namespaces)
     {
         if (namespaces.IsDefaultOrEmpty)
@@ -18,13 +16,6 @@ public static class NamespaceGenerator
             return;
         }
 
-        try
-        {
-            context.AddSource("Namespaces.g.cs", namespaces.Generate());
-        }
-        catch (Exception)
-        {
-            context.ReportDiagnostic(Diagnostic.Create(malformedDataFileDescriptor, location: null));
-        }
+        context.AddSource("Namespaces.g.cs", namespaces.Generate());
     }
 }

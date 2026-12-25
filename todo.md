@@ -210,7 +210,6 @@ Do these in order.
 
 - [ ] **Run the benchmarks workflow once.** It last ran on 2026-12-23, before the move to .NET 11 and BenchmarkDotNet's preview. It runs every benchmark, which now includes the ones for the generator and the comparison with upstream, so check that it stays below GitHub's limit of 6 hours. If not, give the workflow a filter.
 - [ ] **Test the built package.** The tests use the project, so CI doesn't notice when something is wrong with the package itself. These were only checked by hand: using it from apps on net10.0 and net472, using it next to `DocumentFormat.OpenXml`, and `OfficeOpenXmlAliases`, which comes from an MSBuild file in the package.
-- [ ] **An error that never appears.** The generator should report `OOX3000`, "Malformed data file", but only `NamespaceGenerator.WriteNamespaces` does, and invalid JSON throws before that. The build then only shows the warning `CS8785`. Report it wherever the data files are read, or remove it. `MalformedDataTests` checks what happens now.
 - [ ] Optional: add `.github/FUNDING.yml`, as in the other Papyrine repositories.
 
 ## Reviewed, nothing to do

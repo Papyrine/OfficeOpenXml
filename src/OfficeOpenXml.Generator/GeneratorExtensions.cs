@@ -115,17 +115,17 @@ public static class GeneratorExtensions
 
     public static IncrementalOpenXmlTextValuesProvider GetOpenXmlDataFiles(this IncrementalGeneratorInitializationContext context)
         => context.AdditionalTextsProvider
-                .Combine(context.AnalyzerConfigOptionsProvider)
-                .Select((args, token) =>
+            .Combine(context.AnalyzerConfigOptionsProvider)
+            .Select((args, token) =>
+            {
+                if (args.Right.GetOptions(args.Left).TryGetValue("build_metadata.AdditionalFiles.OpenXml", out var result))
                 {
-                    if (args.Right.GetOptions(args.Left).TryGetValue("build_metadata.AdditionalFiles.OpenXml", out var result))
-                    {
-                        return (args.Left, result);
-                    }
+                    return (args.Left, result);
+                }
 
-                    return default;
-                })
-                .Where(args => args != default);
+                return default;
+            })
+            .Where(args => args != default);
 
     // Some parts serve in multiple places and end up getting pulled in here unintentionally
     static readonly Dictionary<string, HashSet<string>> invalidParts = new()
@@ -191,19 +191,21 @@ public static class GeneratorExtensions
         => types.Where(t => string.Equals(t.Type, type, StringComparison.Ordinal)).Select((t, _) => t.Text);
 
     static IncrementalValuesProvider<T> Deserialize<T>(this IncrementalValuesProvider<AdditionalText> texts)
-        => texts.Select((t, token) => t.GetText(token) is { } text ? text.Deserialize<T>() : default).Where(t => t is not null)!;
+        => texts.Select((file, token) => file.GetText(token) is { } text ? text.Deserialize<T>(file.Path) : default).Where(_ => _ is not null)!;
 
+    /// <param name="text">The content of a data file.</param>
+    /// <param name="path">The path of the file, for the exception to name when the file can't be read.</param>
     /// <remarks>
     /// The files are too big for a string each, so they share a buffer.
     /// </remarks>
-    public static T? Deserialize<T>(this SourceText text)
+    public static T? Deserialize<T>(this SourceText text, string? path = null)
     {
         var buffer = ArrayPool<char>.Shared.Rent(text.Length);
 
         try
         {
             text.CopyTo(0, buffer, 0, text.Length);
-            return OpenXmlGeneratorDataSource.Deserialize<T>(buffer.AsSpan(0, text.Length));
+            return OpenXmlGeneratorDataSource.Deserialize<T>(buffer.AsSpan(0, text.Length), path);
         }
         finally
         {

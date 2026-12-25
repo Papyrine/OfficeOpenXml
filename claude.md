@@ -82,6 +82,8 @@ The element and part classes come from a Roslyn source generator, not from files
 
 Never edit `src/generated/`. After changing the generator or `data/`, build and commit the updated files: CI deletes them, rebuilds and fails if anything differs. So the generator sorts and compares text by ordinal, never by the culture of the computer. To add members to a generated class, write a partial class under `src/OfficeOpenXml/Schema` or `Packaging` (`TableRow.cs` is a small example).
 
+A mistake in the data makes the generator throw. A build shows that as `CS8785`, with the type and the message of the exception and nothing else, so the message has to say what is wrong and where. For a file that isn't valid JSON, it names the file and the line. Diagnostics that the generator reports itself are dropped when it throws, so it doesn't report any.
+
 ### Where upstream's four projects went
 
 Upstream's projects are named `DocumentFormat.OpenXml*`, with separate ones for Framework, Features and Linq. They are all in `src/OfficeOpenXml` here:
