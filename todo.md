@@ -1,6 +1,9 @@
 # Todo
 
-What is left from reviewing the open pull requests of [dotnet/Open-XML-SDK](https://github.com/dotnet/Open-XML-SDK/pulls) on 2026-12-24. All 49 were read and compared with this fork, which already has everything on upstream's `main` up to `431ab05c`.
+What is left to do in this repository. It comes from two places:
+
+- Reviewing the open pull requests of [dotnet/Open-XML-SDK](https://github.com/dotnet/Open-XML-SDK/pulls) on 2026-12-24. All 49 were read and compared with this fork, which already has everything on upstream's `main` up to `431ab05c`.
+- The work on saving, allocations, streaming and [the guide for upgrading from OpenXmlKit](docs/UpgradeFromOpenXmlKit.md). Items without a pull request number are mostly from that.
 
 The bugs below were reproduced again on 2026-12-25 with commit `e55d85a5`, on net10.0 and net472 unless an item says otherwise. The upstream pull requests themselves were not run, so their speed and memory numbers are their authors' claims.
 
@@ -23,6 +26,7 @@ Paths to code are relative to `src/OfficeOpenXml`, unless they start with `src/`
 - [ ] **Default namespaces ([#2180]).** Saving `<workbook xmlns="...">` turns it into `<x:workbook xmlns:x="...">`. Should `OpenSettings.PreserveDefaultNamespace` be added, and should it be on by default? Matters less than it did, because parts that weren't changed now keep their exact content. Suggested: decide after section 4, which changes the same code. The bug it exposed is in section 2 and doesn't need this decision.
 - [ ] **Breaking schema changes.** Take [#1906] and [#1860] before 1.0.0, or not at all? Suggested: take both.
 - [ ] **`Append(null)`.** [#2173] adds a public `Append(OpenXmlElement)`, which makes a literal `Append(null)` ambiguous, so it no longer compiles. Suggested: accept that.
+- [ ] **Offer fixes to upstream.** Upstream still has the bugs that `docs/Differences.md` lists as fixed here. Should they be reported, or sent as pull requests? Suggested: start with the lost text of comments (`780e4400`) and the lost edits to list values in section 2, because both lose data without an error. A search on 2026-12-25 found no issue or pull request for those two, or for the crash in `HexBinaryValue.Create`. The other fixes weren't searched for.
 
 ## 2. Bug fixes
 
@@ -47,6 +51,15 @@ Paths to code are relative to `src/OfficeOpenXml`, unless they start with `src/`
   - Don't port the pull request's code. It edits a copy in memory, so changes never reach the caller's stream, and it hides every exception.
 - [ ] **A root element ignores its own prefix (part of [#2180]).** A worksheet that declares `xmlns:main` is written as `<x:worksheet>`, with children that use `main:`. `OpenXmlPartRootElement.WriteTo` calls `LookupNamespaceLocal(NamespaceUri)`, but needs `LookupPrefixLocal`.
 - [ ] **Event tests that can't fail ([#2160]).** The insert and remove tests in `src/OfficeOpenXml.Tests/OpenXmlElementContextTests.cs` pass `(element, element)`, so they wouldn't notice if the element and its parent were swapped. Pass `(element, parent)` and assert on both.
+- [ ] **Edits to list values are lost.** Changing an item of a list value such as `sqref` can do nothing, and saving then keeps the old text. Upstream 3.5.1 does the same (only checked on net10.0). In `SimpleTypes/ListValue.cs`.
+  - It happens after reading `HasValue` or validating the element. It also happens when `InnerText` is read, or the element is written, after the items were read.
+  - The cause is that `InnerText` returns the text it has cached, and only adding or removing items clears that.
+  - In the other cases it works, but only by accident. `Parse` subscribes to `CollectionChanged` before it adds the items, which clears the cache. `TryParse`, which `HasValue` uses, does it the other way around.
+  - The same accident makes reading `Items` or using `foreach` count as a change, so the whole part is written again. Fix both together. If only the order in `Parse` is changed, every edit is lost.
+  - Possible fix: mark the items as loaded when they are parsed, and have the list look at their `IsAsLoaded` before it returns its cached text or says that it is unchanged.
+  - `UnchangedPartTests.ValuesNoticeTheirChanges` skips one check for `ListValue`. Remove that exception, and add tests for editing an item after each way of reading.
+  - The part of [#2179] about list values changes how the same class is compared.
+- [ ] **Test large binary values.** `HexBinaryValue.Create` crashes upstream for arrays of about 260 KB, and was fixed here in `bbbcf72e`, but no test uses a large array. Add one with 400,000 bytes to `src/OfficeOpenXml.Tests/SimpleTypes/HexBinaryValueTests.cs`. If the bug comes back, the test run ends with a stack overflow instead of a failed test.
 
 ## 3. Schema fixes
 
@@ -69,7 +82,16 @@ None of the test documents has `a14:m`, `a16:rowId`, `a16:colId` or mixed filter
 
 Do these in order.
 
-- [ ] **Measure first.** The numbers in `docs/Differences.md` are from before the last three improvements. Run the `Scenarios` benchmarks again, and after each item below.
+- [ ] **Measure first.** The numbers in `docs/Differences.md` were measured at `7ee4f14f`, before the improvements in `d9b2f3e2` and `6132276a`. Run the `Scenarios` benchmarks again, and after each item below.
+  - Ask the maintainer before starting a run. All of them should take about 40 minutes, estimated from their settings, and the computer has to be idle.
+  - These were added for the improvements and have never been run: everything in `ElementScenarios`, and `ReadCellsOfEditable` in `SpreadsheetScenarios`. To only run those two classes, which should take about 25 minutes:
+
+    ```bash
+    dotnet run --project src/OfficeOpenXml.Benchmarks -c Release -- --filter "*ElementScenarios*" "*SpreadsheetScenarios*"
+    ```
+
+  - Rough numbers from before the improvements, on net10.0. Setting four child properties of `RunProperties` allocated 14,040 bytes, where `AppendChild` allocated 440. Opening a workbook with 100,000 cells for editing and only counting them took 187 ms, where it took 136 ms with `AutoSave` off.
+  - Then update the measurements in `docs/Differences.md`: the table, the commit, the summary in bold, and the sentence that says they are from before the changes.
 - [ ] **Look up child factories without allocating (part of [#2094]).** `Framework/Metadata/ElementFactoryCollection.cs` creates a temporary `ElementFactory` for each lookup. Only take that part, because [#2150] replaces the rest. It also makes [#1844] unnecessary.
 - [ ] **Port the four stacked pull requests, one commit each.** Each of them also contains the commits of the ones before it, so the diffs on GitHub show too much. Use these instead, after `git fetch --no-tags https://github.com/dotnet/Open-XML-SDK pull/2169/head`:
   1. [#2148], `git diff 431ab05c 321b2be8`: elements keep less in memory. Claimed: 31% less for a large worksheet, together with [#2149].
@@ -108,6 +130,11 @@ Do these in order.
   - Setting searches the list of allowed children for each existing child. [Issue 2163](https://github.com/dotnet/Open-XML-SDK/issues/2163) has two ideas: a dictionary in `CompiledParticle.Find`, and one pass over the children in `ParticleCollection.Set` where there are now two.
   - Reading compares each child, and gets its metadata through `Features`, in `Framework/Schema/ParticleExtensions.cs`. Measure again after [#2150], which gives elements their metadata when they are parsed.
 - [ ] **Escaping instead of removing.** Excel can store control characters in text as `_x0002_`. Check whether saving could do that where the schema allows it, so that nothing is lost. Relevant to [#2064].
+- [ ] **Why two uses are slower than upstream.** Validating a Word document and writing a large worksheet with `OpenXmlWriter` both took 8% longer than with upstream's 3.5.1. Nobody has looked for the cause.
+  - Measure them again first: `Validate` in `WordScenarios` and `CreateWithWriter` in `SpreadsheetScenarios`. `d9b2f3e2` changed code that both use.
+  - The extra memory of `OpenXmlWriter` is explained in `docs/Differences.md`, and [#2174] should remove it. That may not be all of the extra time.
+  - Find out whether it comes from this fork or from the 40 commits that upstream made after 3.5.1. To do that, compare with a build of `431ab05c`, which is in the history here. `nuget.config` blocks packages that nuget.org hasn't signed, so reference the built assemblies and not a package.
+- [ ] **Performance on net472.** All comparisons with upstream used net10.0. `docs/Differences.md` names two reasons why net472 can be different.
 - [ ] **An async reader ([#2075], [#1910]).** Neither can be ported. [#2075] still loads leaf elements synchronously, so it can block on a slow stream, and [#1910] is an unfinished draft. Needs its own design, if anyone needs it.
 
 ## 6. Dependencies
@@ -118,11 +145,30 @@ Dependabot is paused here, so these don't arrive on their own.
 - [ ] Svg 3.4.8 ([#2127]) and ObjectLayoutInspector 0.2.0 ([#2071]).
 - [ ] Optional: run `ObjectSizeTests` on net472 as well ([#2151]).
 
+## 7. Release and other packages
+
+Do these in order.
+
+- [ ] **Publish 1.0.0.** Decide on the breaking changes first: section 1, [#1906] and [#1941].
+  - Pushing the tag `1.0.0` publishes it. See the CI section of [claude.md](claude.md).
+  - Afterwards, set `PackageValidationBaselineVersion` in `src/OfficeOpenXml/OfficeOpenXml.csproj`, and remove "It is not on NuGet yet" from `readme.md`. The upgrade guide links to that section.
+- [ ] **Get a version of `Verify.OpenXml` for this library.** The packages below use it in their tests, and it only accepts documents from `DocumentFormat.OpenXml`. It can't be built until `OfficeOpenXml` is on NuGet.
+- [ ] **Move the packages that use OpenXmlKit**, by following [the guide](docs/UpgradeFromOpenXmlKit.md). They have to go in this order, because each uses the ones before it. All use OpenXmlKit 1.2.0 and `DocumentFormat.OpenXml` 3.5.1.
+  1. [OpenXmlHtml](https://github.com/Papyrine/OpenXmlHtml). The library compiled in a trial, after also renaming `WXmlChars`. Its tests weren't run.
+  2. [Excelsior](https://github.com/Papyrine/Excelsior). Not tried yet.
+  3. [Parchment](https://github.com/Papyrine/Parchment). Not tried yet.
+
+  Until a package has moved, apps that use it together with this library have to pass documents between them as bytes, because the types are different.
+- [ ] **Decide what happens to OpenXmlKit.** Suggested: once those packages have moved, deprecate it on NuGet with `OfficeOpenXml` as the replacement, and link to the guide from its readme.
+
 ## Reviewed, nothing to do
 
 - Already here: [#2164], [#2168], [#2172], [#2176], [#2177], [#2178].
 - [#2076] adds cancellation tokens that are only checked once, before opening.
 - [#1959] is a prototype for a single element.
+- Closed upstream, but already here: [#2171] is in `d9b2f3e2`, and [#2058] became `OfficeOpenXml.Streaming`.
+- A write-only mode for `Create`, like the one in [#2058], would gain little over streaming. Writing 10,000 rows of 10 cells took 50 ms with streaming and 54 ms with the normal API, although streaming allocated 8.5 MB and not 21.6 MB. Measured before `d9b2f3e2`.
+- Faster XML writing: writing a worksheet's elements took about as long as copying the same XML with .NET's own `XmlReader` and `XmlWriter`.
 - Upstream's own build, CI and versions: [#2059], [#2105], [#2124], [#2135], [#2136], [#2137], [#2138], [#2161], [#2170].
 
 ## Reproductions
@@ -366,6 +412,62 @@ Console.WriteLine(Regex.Replace(sheet.OuterXml, " xmlns:[^>]*", ""));
 // Should be: <main:worksheet><main:sheetData /></main:worksheet>
 ```
 
+### Edits to list values are lost
+
+```cs
+var stream = new MemoryStream();
+using (var excel = SpreadsheetDocument.Create(stream, SpreadsheetDocumentType.Workbook))
+{
+    var workbook = excel.AddWorkbookPart();
+    workbook.Workbook = new(new S.Sheets());
+    using var writer = new StreamWriter(workbook.AddNewPart<WorksheetPart>().GetStream(FileMode.Create));
+    writer.Write(
+        """
+        <worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
+          <sheetViews><sheetView workbookViewId="0"><selection sqref="A1 B2"/></sheetView></sheetViews>
+          <sheetData/>
+        </worksheet>
+        """);
+}
+
+ListValue<StringValue> Cells(SpreadsheetDocument excel) =>
+    excel.WorkbookPart.WorksheetParts.Single().Worksheet.Descendants<S.Selection>().Single().SequenceOfReferences;
+
+string Content()
+{
+    using var excel = SpreadsheetDocument.Open(stream, false);
+    using var reader = new StreamReader(excel.WorkbookPart.WorksheetParts.Single().GetStream());
+    return reader.ReadToEnd();
+}
+
+// Editing an item. It works without reading HasValue.
+using (var excel = SpreadsheetDocument.Open(stream, true))
+{
+    var cells = Cells(excel);
+    if (cells.HasValue)
+    {
+        cells.Items.First().Value = "C3";
+    }
+}
+
+Console.WriteLine(Content().Contains("C3 B2"));
+
+// Only reading the items
+var before = Content();
+using (var excel = SpreadsheetDocument.Open(stream, true))
+{
+    Console.WriteLine(Cells(excel).Items.Count);
+}
+
+Console.WriteLine(Content() == before);
+// Now: False
+// Now: 2
+// Now: False
+// Should be: True
+// Should be: 2
+// Should be: True
+```
+
 ### Excel filters that mix values and dates
 
 ```cs
@@ -535,6 +637,7 @@ The last commit of each pull request with something left to do. If one has newer
 [#1959]: https://github.com/dotnet/Open-XML-SDK/pull/1959
 [#2039]: https://github.com/dotnet/Open-XML-SDK/pull/2039
 [#2042]: https://github.com/dotnet/Open-XML-SDK/pull/2042
+[#2058]: https://github.com/dotnet/Open-XML-SDK/pull/2058
 [#2059]: https://github.com/dotnet/Open-XML-SDK/pull/2059
 [#2064]: https://github.com/dotnet/Open-XML-SDK/pull/2064
 [#2065]: https://github.com/dotnet/Open-XML-SDK/pull/2065
@@ -566,6 +669,7 @@ The last commit of each pull request with something left to do. If one has newer
 [#2168]: https://github.com/dotnet/Open-XML-SDK/pull/2168
 [#2169]: https://github.com/dotnet/Open-XML-SDK/pull/2169
 [#2170]: https://github.com/dotnet/Open-XML-SDK/pull/2170
+[#2171]: https://github.com/dotnet/Open-XML-SDK/pull/2171
 [#2172]: https://github.com/dotnet/Open-XML-SDK/pull/2172
 [#2173]: https://github.com/dotnet/Open-XML-SDK/pull/2173
 [#2174]: https://github.com/dotnet/Open-XML-SDK/pull/2174
