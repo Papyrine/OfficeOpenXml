@@ -8,7 +8,7 @@ Last compared on 2026-12-24, against upstream commit [`431ab05c`](https://github
 
 ## Packages and assemblies
 
-This fork will be published as one new package, `OfficeOpenXml`, starting at 1.0.0. It has one assembly, also named `OfficeOpenXml`, which contains everything from upstream's four:
+This fork will be published as one new package, `OfficeOpenXml`. It has one assembly, also named `OfficeOpenXml`, which contains everything from upstream's four:
 
 - DocumentFormat.OpenXml
 - DocumentFormat.OpenXml.Framework

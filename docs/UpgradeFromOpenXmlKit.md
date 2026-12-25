@@ -29,7 +29,7 @@ using var document = OfficeOpenXml.Word.Document.OpenForAppend(bytes);
 ```diff
 -<PackageReference Include="OpenXmlKit" Version="1.2.1" />
 -<PackageReference Include="DocumentFormat.OpenXml" Version="3.5.1" />
-+<PackageReference Include="OfficeOpenXml" Version="1.0.0" />
++<PackageReference Include="OfficeOpenXml" Version="0.1.0" />
 ```
 
 Also remove `DocumentFormat.OpenXml.Framework`, `DocumentFormat.OpenXml.Features` and `DocumentFormat.OpenXml.Linq`, which are included.

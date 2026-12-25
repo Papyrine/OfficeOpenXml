@@ -14,7 +14,7 @@ Most of the API is low level. It has a class for each XML element in the file fo
 
 ## NuGet package
 
-Everything is in one package, `OfficeOpenXml`. It is not on NuGet yet. The first release will be 1.0.0.
+Everything is in one package, `OfficeOpenXml`. It is not on NuGet yet. The first release will be 0.1.0, and versions before 1.0.0 can have breaking changes.
 
 It supports .NET 10 and later, and .NET Framework 4.7.2 and later.
 

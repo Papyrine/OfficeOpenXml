@@ -193,13 +193,21 @@ Do these in order.
 - [ ] **Set up publishing.** Without this, the `publish` job in `build.yml` fails.
   - On GitHub, add an environment named `nuget` that only accepts tags, and a ruleset for all tags that only lets admins create, move or delete them. [OpenXmlKit](https://github.com/Papyrine/OpenXmlKit) has both, so copy its settings. This repository had neither on 2026-12-25. Don't skip the environment: GitHub creates a missing one when the job runs, without the limit to tags.
   - On nuget.org, add a trusted publishing policy for this repository, `build.yml` and the `nuget` environment. The job logs in as `SimonCropp`, so only the owner of that account can do this.
-  - Replace `changelog.md`. It is still Microsoft's and ends at 3.4.1, and the whole file becomes the release notes of the package, in `OfficeOpenXml.csproj`.
-- [ ] **Publish 1.0.0.** Decide on the breaking changes first: section 1, [#1906] and [#1941].
-  - Pushing the tag `1.0.0` publishes it. See the CI section of [claude.md](claude.md).
-  - Afterwards, set `PackageValidationBaselineVersion` in `src/OfficeOpenXml/OfficeOpenXml.csproj`, and remove "It is not on NuGet yet" from `readme.md`. The upgrade guide links to that section.
+- [ ] **Publish 0.1.0.** A first version, so that the packages below can move before the breaking changes of 1.0.0 are decided. The version in `Directory.Build.props`, `changelog.md` and the docs were made ready for it on 2026-12-25.
+  - The ID of a package on nuget.org can't be changed, and a version can be unlisted but not deleted. So this needs the name checked, as 1.0.0 would.
+  - Read the description of the package in `src/OfficeOpenXml/OfficeOpenXml.csproj` once more. It still starts with "The Open XML SDK provides tools", as upstream's does.
+  - Push `main` first and wait for the Build and AOT workflows. The run of the tag builds and tests again before it publishes, but a tag on a commit that fails has to be moved.
+  - Pushing the tag `0.1.0` publishes it. See the CI section of [claude.md](claude.md).
+  - Afterwards, remove "It is not on NuGet yet" from `readme.md`. The upgrade guide links to that section.
+  - Leave `PackageValidationBaselineVersion` unset. With 0.1.0 as the baseline, the breaking changes that 1.0.0 is for would fail the build.
+- [ ] **Publish 1.0.0.** Decide on the breaking changes first: section 1, [#1906] and [#1941]. This doesn't have to come before the items below.
+  - Set the version in `Directory.Build.props` and add it to `changelog.md`. Pushing the tag `1.0.0` publishes it.
+  - Afterwards, set `PackageValidationBaselineVersion` in `src/OfficeOpenXml/OfficeOpenXml.csproj`, and change the version in the upgrade guide.
+  - A package that was built with 0.x needs a new release if it uses something that 1.0.0 removed or changed.
 - [ ] **Release `Verify.OfficeOpenXml`.** The packages below use `Verify.OpenXml` in their tests, and it only accepts documents from `DocumentFormat.OpenXml`. The version for this library is finished, in the repository VerifyTests/Verify.OfficeOpenXml, which isn't public yet.
-  - It references `OfficeOpenXml` 1.0.0, so its build fails until that is on NuGet (`NU1101`). All its tests passed with a local build of this library.
-  - Once 1.0.0 is published, run its Build workflow again, make the repository public, and release it.
+  - It references `OfficeOpenXml` 1.0.0, so its build fails until that is on NuGet (`NU1101`). Change that to 0.1.0. All its tests passed with a local build of this library.
+  - Once 0.1.0 is published, run its Build workflow again, make the repository public, and release it.
+  - On .NET it references Morph, which uses `DocumentFormat.OpenXml` (3.5.1, in Morph 1.48.1). The plan is to move Morph to this library as well. Decide whether that comes before this release: until Morph has moved, a project that uses `Verify.OfficeOpenXml` gets both libraries.
   - It is a copy of [Verify.OpenXml](https://github.com/VerifyTests/Verify.OpenXml) 2.2.3, so a fix in one is usually needed in the other.
 - [ ] **Move the packages that use OpenXmlKit**, by following [the guide](docs/UpgradeFromOpenXmlKit.md). They have to go in this order, because each uses the ones before it. All use OpenXmlKit 1.2.0 and `DocumentFormat.OpenXml` 3.5.1.
   1. [OpenXmlHtml](https://github.com/Papyrine/OpenXmlHtml). The library compiled in a trial, after also renaming `WXmlChars`. Its tests weren't run.

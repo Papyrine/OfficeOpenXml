@@ -16,7 +16,7 @@ Please provide a simple description of the issue encountered.
 **Information**
 
 - .NET Target: (ie .NET Framework, .NET Core, UWP, Xamarin, etc)
-- OfficeOpenXml Version: (ie 1.0.0)
+- OfficeOpenXml Version: (ie 0.1.0)
 
 **Repro**
 
