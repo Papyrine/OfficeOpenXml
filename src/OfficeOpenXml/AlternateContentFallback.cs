@@ -63,8 +63,7 @@ public class AlternateContentFallback : OpenXmlCompositeElement
     {
         var newElement = default(OpenXmlElement);
 
-        if (Parent is not null &&
-             Parent is AlternateContent)
+        if (Parent is AlternateContent)
         {
             var parentsParentElement = Parent.Parent;
             if (parentsParentElement is not null)

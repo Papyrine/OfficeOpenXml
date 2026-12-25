@@ -14,7 +14,7 @@ public struct Delimiter(IndentedTextWriter writer, string separator, int newLine
             writer.Write(separator);
             if (newLineCount > 0)
             {
-                for (int i = 0; i < newLineCount - 1; i++)
+                for (var i = 0; i < newLineCount - 1; i++)
                 {
                     writer.WriteLineNoTabs();
                 }

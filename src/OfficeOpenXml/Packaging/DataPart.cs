@@ -133,10 +133,8 @@ public class DataPart
 
         ArgumentNullException.ThrowIfNull(sourceStream);
 
-        using (var targetStream = GetStream(FileMode.Create))
-        {
-            sourceStream.CopyTo(targetStream);
-        }
+        using var targetStream = GetStream(FileMode.Create);
+        sourceStream.CopyTo(targetStream);
     }
 
     #endregion

@@ -22,7 +22,7 @@ class IdentificationTreeNode(string text)
             return null;
         }
 
-        Debug.Assert(nodes.Count() == 1);
+        Debug.Assert(nodes.Count == 1);
 
         return nodes.First();
     }

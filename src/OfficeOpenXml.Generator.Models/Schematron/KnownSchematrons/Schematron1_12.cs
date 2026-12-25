@@ -50,8 +50,6 @@ record Schematron1_12(ElementReference Type, AttributeReference Attribute, int M
         }
     }
 
-    static int ParseInt(ReadOnlySpan<char> input)
-    {
-        return int.Parse(input.ToString());
-    }
+    static int ParseInt(ReadOnlySpan<char> input) =>
+        int.Parse(input.ToString());
 }

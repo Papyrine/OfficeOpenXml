@@ -28,10 +28,8 @@ public partial class MailMergeRecipientDataPart
             {
                 return Recipients;
             }
-            else
-            {
-                return MailMergeRecipients;
-            }
+
+            return MailMergeRecipients;
         }
     }
 

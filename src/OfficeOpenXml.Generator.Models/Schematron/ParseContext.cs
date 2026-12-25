@@ -72,14 +72,13 @@ static class ParseContext
         {
             return [new(elements[1])];
         }
-        else if (elements.Length == 3)
+
+        if (elements.Length == 3)
         {
             return [new(elements[2])];
         }
-        else
-        {
-            throw new ArgumentException(); // should not arrive here
-        }
+
+        throw new ArgumentException(); // should not arrive here
     }
 
     static (string Ns, string Tag) ExtractNamespace(ReadOnlySpan<char> attribute)

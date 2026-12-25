@@ -119,8 +119,6 @@ class ValidIdentifierHelper
         return true;
     }
 
-    internal static bool IsKeyword(string value)
-    {
-        return keywords.Contains(value);
-    }
+    internal static bool IsKeyword(string value) =>
+        keywords.Contains(value);
 }

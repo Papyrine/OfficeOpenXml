@@ -81,10 +81,8 @@ public static class LinqGeneratorExtensions
         }
     }
 
-    static string GetClassName(string prefix)
-    {
-        return string.IsNullOrEmpty(prefix) ? emptyNamespace : prefix.ToUpperInvariant();
-    }
+    static string GetClassName(string prefix) =>
+        string.IsNullOrEmpty(prefix) ? emptyNamespace : prefix.ToUpperInvariant();
 
     static void GenerateClassFilePreamble(TextWriter output)
     {
@@ -99,11 +97,9 @@ public static class LinqGeneratorExtensions
         output.WriteLine("{");
     }
 
-    static void GenerateClassFilePostamble(TextWriter output)
-    {
+    static void GenerateClassFilePostamble(TextWriter output) =>
         // End namespace.
         output.WriteLine("}");
-    }
 
     static void GenerateClass(
         TextWriter output,

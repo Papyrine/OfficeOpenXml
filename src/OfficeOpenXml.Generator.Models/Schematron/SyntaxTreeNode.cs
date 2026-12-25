@@ -18,10 +18,8 @@ public class SyntaxTreeNode
 
     public int Weight { get; set; }
 
-    public SyntaxTreeNode()
-    {
+    public SyntaxTreeNode() =>
         Weight = 0;
-    }
 
     public SyntaxTreeNode AppendChild(string text) => AppendChild(new SyntaxTreeNode
     {

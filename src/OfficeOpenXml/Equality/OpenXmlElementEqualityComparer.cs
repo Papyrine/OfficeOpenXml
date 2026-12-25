@@ -147,7 +147,7 @@ sealed class OpenXmlElementEqualityComparer : IEqualityComparer<OpenXmlElement>
     }
 
     // A list value doesn't override Equals, so two lists with the same items aren't equal
-    static bool HasValueEquality(OpenXmlSimpleType value) => value is not System.Collections.IEnumerable;
+    static bool HasValueEquality(OpenXmlSimpleType value) => value is not IEnumerable;
 
     /// <summary>
     /// Handles checking of all options that changes the behavior of equality based on options in <see cref="OpenXmlElementEqualityOptions"/>.

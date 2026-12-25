@@ -107,10 +107,8 @@ class FieldInfo : IComparable<FieldInfo>,
 
     public IEnumerable<string> AttributePropertyNames => attributePropertyNames;
 
-    public void AddElementMetadata(SchemaType element)
-    {
+    public void AddElementMetadata(SchemaType element) =>
         elementMetadata.Add(element);
-    }
 
     public void AddParentElementMetadata(SchemaType? parent)
     {
@@ -120,10 +118,8 @@ class FieldInfo : IComparable<FieldInfo>,
         }
     }
 
-    public void AddChildElementMetadata(SchemaType child)
-    {
+    public void AddChildElementMetadata(SchemaType child) =>
         childMetadata.Add(child);
-    }
 
     public void AddAttributeMetadata(SchemaType element, SchemaAttribute attribute)
     {
@@ -137,7 +133,12 @@ class FieldInfo : IComparable<FieldInfo>,
     /// <inheritdoc />
     public int CompareTo(FieldInfo? other)
     {
-        return other is null ? 1 : QName.CompareTo(other.QName);
+        if (other is null)
+        {
+            return 1;
+        }
+
+        return QName.CompareTo(other.QName);
     }
 
     /// <inheritdoc />
@@ -161,18 +162,12 @@ class FieldInfo : IComparable<FieldInfo>,
     }
 
     /// <inheritdoc />
-    public override int GetHashCode()
-    {
-        return QName.GetHashCode();
-    }
+    public override int GetHashCode() =>
+        QName.GetHashCode();
 
-    public static bool operator ==(FieldInfo? left, FieldInfo? right)
-    {
-        return Equals(left, right);
-    }
+    public static bool operator ==(FieldInfo? left, FieldInfo? right) =>
+        Equals(left, right);
 
-    public static bool operator !=(FieldInfo? left, FieldInfo? right)
-    {
-        return !Equals(left, right);
-    }
+    public static bool operator !=(FieldInfo? left, FieldInfo? right) =>
+        !Equals(left, right);
 }

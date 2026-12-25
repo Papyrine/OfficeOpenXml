@@ -75,7 +75,8 @@ public class DataPartReferenceRelationship : ReferenceRelationship
         {
             return VideoReferenceRelationship.RelationshipTypeConst;
         }
-        else if (typeof(T) == typeof(AudioReferenceRelationship))
+
+        if (typeof(T) == typeof(AudioReferenceRelationship))
         {
             return AudioReferenceRelationship.RelationshipTypeConst;
         }

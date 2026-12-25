@@ -35,7 +35,7 @@ public static class PartWriter
             yield return "IFixedContentTypePart";
         }
 
-        foreach (var child in type.Children.Where(p => (!p.HasFixedContent && !p.IsDataPartReference)))
+        foreach (var child in type.Children.Where(p => !p.HasFixedContent && !p.IsDataPartReference))
         {
             yield return $"ISupportedRelationship<{child.Name}>";
         }

@@ -1,7 +1,6 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System.Xml;
 using OfficeOpenXml.Packaging;
 
 namespace OfficeOpenXml;
@@ -527,10 +526,8 @@ public class OpenXmlPartWriter : OpenXmlWriter
         {
             return xmlWriter.WriteStringAsync(text);
         }
-        else
-        {
-            throw new InvalidOperationException(ExceptionMessages.InvalidWriteStringCall);
-        }
+
+        throw new InvalidOperationException(ExceptionMessages.InvalidWriteStringCall);
 
         // can continue WriteStringAsync(), so don't set isLeafTextElementStart to false.
     }

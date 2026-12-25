@@ -116,8 +116,6 @@ class LinqVisitor(OpenXmlGeneratorServices services)
         { "SdtElement", ["w:CT_SdtPr/w:sdtPr", "w:CT_SdtPr/w:sdtEndPr"] },
     };
 
-    public FieldInfo VisitAttribute(SchemaAttribute attribute)
-    {
-        return GetInfo(attribute.QName);
-    }
+    public FieldInfo VisitAttribute(SchemaAttribute attribute) =>
+        GetInfo(attribute.QName);
 }

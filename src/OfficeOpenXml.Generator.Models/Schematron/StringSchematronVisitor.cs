@@ -103,7 +103,10 @@ class StringSchematronVisitor : SchematronVisitor<string>
 
         if (obj is string s)
         {
-            return $@"@""{s}""";
+            return
+                $"""
+                 @"{s}"
+                 """;
         }
 
         throw new InvalidOperationException();
@@ -116,95 +119,59 @@ class StringSchematronVisitor : SchematronVisitor<string>
         return $"new {name}({argStr})";
     }
 
-    public override string Visit(Schematron1_1 schematron)
-    {
-        return Combine("AttributeCannotOmitConstraint", schematron.Attribute);
-    }
+    public override string Visit(Schematron1_1 schematron) =>
+        Combine("AttributeCannotOmitConstraint", schematron.Attribute);
 
-    public override string Visit(Schematron1_2 schematron)
-    {
-        return Combine("AttributeValuePatternConstraint", schematron.Attribute, schematron.Text);
-    }
+    public override string Visit(Schematron1_2 schematron) =>
+        Combine("AttributeValuePatternConstraint", schematron.Attribute, schematron.Text);
 
-    public override string Visit(Schematron1_3 schematron)
-    {
-        return $"new AttributeValueRangeConstraint({Literal(schematron.Attribute)}, true, {Literal(schematron.MinValue)}, {Literal(schematron.MinInclusive)}, {Literal(schematron.MaxValue)}, {Literal(schematron.MaxInclusive)})";
-    }
+    public override string Visit(Schematron1_3 schematron) =>
+        $"new AttributeValueRangeConstraint({Literal(schematron.Attribute)}, true, {Literal(schematron.MinValue)}, {Literal(schematron.MinInclusive)}, {Literal(schematron.MaxValue)}, {Literal(schematron.MaxInclusive)})";
 
-    public override string Visit(Schematron1_4 schematron)
-    {
-        return $"new AttributeValueSetConstraint({Literal(schematron.Attribute)}, true, {Literal(schematron.Items)})";
-    }
+    public override string Visit(Schematron1_4 schematron) =>
+        $"new AttributeValueSetConstraint({Literal(schematron.Attribute)}, true, {Literal(schematron.Items)})";
 
-    public override string Visit(Schematron1_10 schematron)
-    {
-        return $"new AttributeValueSetConstraint({Literal(schematron.Attribute)}, false, {Literal(schematron.Items)})";
-    }
+    public override string Visit(Schematron1_10 schematron) =>
+        $"new AttributeValueSetConstraint({Literal(schematron.Attribute)}, false, {Literal(schematron.Items)})";
 
-    public override string Visit(Schematron1_12 schematron)
-    {
-        return $"new AttributeValueLengthConstraint({Literal(schematron.Attribute)}, {schematron.MinLength}, {Literal(schematron.MaxLength)})";
-    }
+    public override string Visit(Schematron1_12 schematron) =>
+        $"new AttributeValueLengthConstraint({Literal(schematron.Attribute)}, {schematron.MinLength}, {Literal(schematron.MaxLength)})";
 
-    public override string Visit(Schematron1_14 schematron)
-    {
-        return $"new AttributeAbsentConditionToValue({Literal(schematron.Attribute1)}, {Literal(schematron.Attribute2)}, {Literal(schematron.Items, @params: true)})";
-    }
+    public override string Visit(Schematron1_14 schematron) =>
+        $"new AttributeAbsentConditionToValue({Literal(schematron.Attribute1)}, {Literal(schematron.Attribute2)}, {Literal(schematron.Items, @params: true)})";
 
-    public override string Visit(Schematron1_15 schematron)
-    {
-        return $"new AttributeAbsentConditionToNonValue({Literal(schematron.Attribute1)}, {Literal(schematron.Attribute2)}, {Literal(schematron.Items, @params: true)})";
-    }
+    public override string Visit(Schematron1_15 schematron) =>
+        $"new AttributeAbsentConditionToNonValue({Literal(schematron.Attribute1)}, {Literal(schematron.Attribute2)}, {Literal(schematron.Items, @params: true)})";
 
-    public override string Visit(Schematron1_16 schematron)
-    {
-        return $"new AttributeMutualExclusive({Literal(schematron.Attributes)})";
-    }
+    public override string Visit(Schematron1_16 schematron) =>
+        $"new AttributeMutualExclusive({Literal(schematron.Attributes)})";
 
-    public override string Visit(Schematron1_17 schematron)
-    {
-        return $"new AttributeValueLessEqualToAnother({Literal(schematron.Attribute1)}, {Literal(schematron.Attribute2)}, {Literal(schematron.CanEqual)})";
-    }
+    public override string Visit(Schematron1_17 schematron) =>
+        $"new AttributeValueLessEqualToAnother({Literal(schematron.Attribute1)}, {Literal(schematron.Attribute2)}, {Literal(schematron.CanEqual)})";
 
-    public override string Visit(Schematron1_18 schematron)
-    {
-        return $"new AttributeRequiredConditionToValue({Literal(schematron.Attribute1)}, {Literal(schematron.Attribute2)} , {Literal(schematron.Items, @params: true)})";
-    }
+    public override string Visit(Schematron1_18 schematron) =>
+        $"new AttributeRequiredConditionToValue({Literal(schematron.Attribute1)}, {Literal(schematron.Attribute2)} , {Literal(schematron.Items, @params: true)})";
 
-    public override string Visit(Schematron1_19 schematron)
-    {
-        return $"new AttributeValueConditionToAnother({Literal(schematron.Attribute1)}, {Literal(schematron.Attribute2)}, {Literal(schematron.Items1)}, {Literal(schematron.Items2)})";
-    }
+    public override string Visit(Schematron1_19 schematron) =>
+        $"new AttributeValueConditionToAnother({Literal(schematron.Attribute1)}, {Literal(schematron.Attribute2)}, {Literal(schematron.Items1)}, {Literal(schematron.Items2)})";
 
-    public override string Visit(Schematron2_2 schematron)
-    {
-        return $"new RelationshipTypeConstraint({Literal(schematron.Attribute)}, \"{schematron.RelationshipType}\")";
-    }
+    public override string Visit(Schematron2_2 schematron) =>
+        $"new RelationshipTypeConstraint({Literal(schematron.Attribute)}, \"{schematron.RelationshipType}\")";
 
-    public override string Visit(Schematron2_3 schematron)
-    {
-        return $"new UniqueAttributeValueConstraint({Literal(schematron.Attribute)}, {Literal(schematron.IsLowerCase)}, {TypeOf(schematron.Parent)})";
-    }
+    public override string Visit(Schematron2_3 schematron) =>
+        $"new UniqueAttributeValueConstraint({Literal(schematron.Attribute)}, {Literal(schematron.IsLowerCase)}, {TypeOf(schematron.Parent)})";
 
-    public override string Visit(Schematron2_1 schematron)
-    {
-        return $"new RelationshipExistConstraint({Literal(schematron.Attribute)})";
-    }
+    public override string Visit(Schematron2_1 schematron) =>
+        $"new RelationshipExistConstraint({Literal(schematron.Attribute)})";
 
-    public override string Visit(Schematron3_1 schematron)
-    {
-        return $"new ReferenceExistConstraint({Literal(schematron.Attribute)}, \"{schematron.Part}\", {TypeOf(schematron.Element)}, \"{schematron.Element}\", {Literal(schematron.ElementAttribute)})";
-    }
+    public override string Visit(Schematron3_1 schematron) =>
+        $"new ReferenceExistConstraint({Literal(schematron.Attribute)}, \"{schematron.Part}\", {TypeOf(schematron.Element)}, \"{schematron.Element}\", {Literal(schematron.ElementAttribute)})";
 
-    public override string Visit(Schematron3_2 schematron)
-    {
-        return $"new IndexReferenceConstraint({Literal(schematron.Attribute)}, \"{schematron.Part}\", {TypeOf(schematron.Parent)}, {TypeOf(schematron.Element)}, \"{schematron.Element}\", {schematron.Index})";
-    }
+    public override string Visit(Schematron3_2 schematron) =>
+        $"new IndexReferenceConstraint({Literal(schematron.Attribute)}, \"{schematron.Part}\", {TypeOf(schematron.Parent)}, {TypeOf(schematron.Element)}, \"{schematron.Element}\", {schematron.Index})";
 
-    public override string Visit(Schematron3_3 schematron)
-    {
-        return $"new RootAttributeUniqueConstraint({Literal(schematron.Attribute)}, {Literal(schematron.IsCaseSensitive)})";
-    }
+    public override string Visit(Schematron3_3 schematron) =>
+        $"new RootAttributeUniqueConstraint({Literal(schematron.Attribute)}, {Literal(schematron.IsCaseSensitive)})";
 
     static string Literal(IEnumerable<string> array, bool @params = false)
     {
@@ -234,7 +201,7 @@ class StringSchematronVisitor : SchematronVisitor<string>
     }
 
     static string Literal(IEnumerable<AttributeReference> attributes)
-        => string.Join(", ", attributes.Select(a => Literal(a)));
+        => string.Join(", ", attributes.Select(Literal));
 
     static string TypeOf(string name)
     {
