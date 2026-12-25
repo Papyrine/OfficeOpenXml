@@ -1,11 +1,12 @@
 # Todo
 
-What is left to do in this repository. It comes from two places:
+What is left to do in this repository. It comes from three places:
 
 - Reviewing the open pull requests of [dotnet/Open-XML-SDK](https://github.com/dotnet/Open-XML-SDK/pulls) on 2026-12-24. All 49 were read and compared with this fork, which already has everything on upstream's `main` up to `431ab05c`.
 - The work on saving, allocations, streaming and [the guide for upgrading from OpenXmlKit](docs/UpgradeFromOpenXmlKit.md). Items without a pull request number are mostly from that.
+- Comparing the speed with upstream's package, and the earlier work on the generator, tests, CI and releases. These items were added later on 2026-12-25 and checked with commit `9e17832d`.
 
-The bugs below were reproduced again on 2026-12-25 with commit `e55d85a5`, on net10.0 and net472 unless an item says otherwise. The upstream pull requests themselves were not run, so their speed and memory numbers are their authors' claims.
+The bugs in sections 2 and 3 were reproduced again on 2026-12-25 with commit `e55d85a5`, on net10.0 and net472 unless an item says otherwise. The upstream pull requests themselves were not run, so their speed and memory numbers are their authors' claims.
 
 For every item:
 
@@ -75,6 +76,9 @@ Paths to code are relative to `src/OfficeOpenXml`, unless they start with `src/`
   - Changes the base class of `TextMath`, so it is breaking after 1.0.0.
 - [ ] **Remove obsolete chart properties ([#1906]).** `pictureOptions` and `bubble3D` were removed from five chart series types in Office 2013. Also remove their entries from `DataModelWriterExtensions`. Breaking after 1.0.0.
 - [ ] **IDs of PowerPoint table rows and columns ([#1860]).** `a16:rowId` and `a16:colId` load as `OpenXmlUnknownElement`. Lowest priority, because nothing is lost. It also changes `data/typed`, so that needs correcting too.
+- [ ] **A rule for bottom cell margins never runs.** Lowest priority. Seven rules are generated with the `@` still in the name, such as `new AttributeCannotOmitConstraint(builder.CreateQName("@w:type"))`, so they don't find the attribute and report nothing. They come from the five tests in `data/schematrons.json` that are only an attribute name.
+  - Only `BottomMargin` is affected: a missing `w:type` or `w:w` isn't reported (only checked on net10.0). `BottomBorder` gets the same two rules, but doesn't have those attributes. The three for hyperlinks have the wrong name as well, `@a:id` and not `@r:id`, but a missing `r:id` is already reported by another rule.
+  - The other margins don't have such a rule, so it may be better to leave them out in `SchematronCorrections` than to fix them. A fix makes some documents fail that pass today.
 
 None of the test documents has `a14:m`, `a16:rowId`, `a16:colId` or mixed filters, so each needs a new one.
 
@@ -83,15 +87,30 @@ None of the test documents has `a14:m`, `a16:rowId`, `a16:colId` or mixed filter
 Do these in order.
 
 - [ ] **Measure first.** The numbers in `docs/Differences.md` were measured at `7ee4f14f`, before the improvements in `d9b2f3e2` and `6132276a`. Run the `Scenarios` benchmarks again, and after each item below.
-  - Ask the maintainer before starting a run. All of them should take about 40 minutes, estimated from their settings, and the computer has to be idle.
-  - These were added for the improvements and have never been run: everything in `ElementScenarios`, and `ReadCellsOfEditable` in `SpreadsheetScenarios`. To only run those two classes, which should take about 25 minutes:
+  - Ask the maintainer before starting a run. All of them should take about 40 minutes, and the computer has to be idle.
+  - `ElementScenarios` is done. A run at `4a9792bb` was stopped on 2026-12-25, but it had finished that class and nothing disturbed it. These results aren't in `docs/Differences.md` yet:
+
+    | | Upstream 3.5.1 | This fork | Time ratio | Upstream allocated | This fork allocated |
+    |---|--:|--:|--:|--:|--:|
+    | `BuildRunProperties` | 4,759 ns | 1,520 ns | 0.32 | 13,176 B | 1,112 B |
+    | `BuildCell` | 117 ns | 79 ns | 0.68 | 416 B | 224 B |
+    | `GetChild` | 90 ns | 51 ns | 0.57 | 384 B | 0 B |
+    | `GetMissingChild` | 88 ns | 59 ns | 0.67 | 320 B | 0 B |
+    | `HasAttributes` | 47 ns | 6 ns | 0.13 | 216 B | 88 B |
+    | `WriteParagraphs` | 95.8 µs | 85.3 µs | 0.89 | 141,056 B | 113,056 B |
+
+  - The others still have to be measured. `ReadCellsOfEditable` in `SpreadsheetScenarios` was added for the improvements, and has never been measured. To run everything except `ElementScenarios`, which should take about 30 minutes:
 
     ```bash
-    dotnet run --project src/OfficeOpenXml.Benchmarks -c Release -- --filter "*ElementScenarios*" "*SpreadsheetScenarios*"
+    dotnet run --project src/OfficeOpenXml.Benchmarks -c Release -- --filter "*WordScenarios*" "*SpreadsheetScenarios*" "*PresentationScenarios*" "*StartupScenarios*"
     ```
 
+  - Start when the CPU use has been below 10% for half a minute, and log it during the run, for example with `typeperf`. Other builds on the same computer change the results.
+  - Each scenario runs in three processes. `*-report-full-compressed.json` has the times of each. Only trust a difference that shows in all three, because processes with the same library differed by up to 12%.
+  - A run that is stopped leaves the folder `src/OfficeOpenXml.Benchmarks/.bdn` behind. Git ignores it, and it can be deleted.
   - Rough numbers from before the improvements, on net10.0. Setting four child properties of `RunProperties` allocated 14,040 bytes, where `AppendChild` allocated 440. Opening a workbook with 100,000 cells for editing and only counting them took 187 ms, where it took 136 ms with `AutoSave` off.
   - Then update the measurements in `docs/Differences.md`: the table, the commit, the summary in bold, and the sentence that says they are from before the changes.
+- [ ] **Measure the streaming benchmarks here.** The numbers in `docs/Streaming.md` were measured in OpenXmlKit on .NET 10, and compare with upstream's package. The code is in `src/OfficeOpenXml.Benchmarks/Streaming`. Ask before starting this run too.
 - [ ] **Look up child factories without allocating (part of [#2094]).** `Framework/Metadata/ElementFactoryCollection.cs` creates a temporary `ElementFactory` for each lookup. Only take that part, because [#2150] replaces the rest. It also makes [#1844] unnecessary.
 - [ ] **Port the four stacked pull requests, one commit each.** Each of them also contains the commits of the ones before it, so the diffs on GitHub show too much. Use these instead, after `git fetch --no-tags https://github.com/dotnet/Open-XML-SDK pull/2169/head`:
   1. [#2148], `git diff 431ab05c 321b2be8`: elements keep less in memory. Claimed: 31% less for a large worksheet, together with [#2149].
@@ -106,6 +125,9 @@ Do these in order.
   - `HasAttributes` no longer creates state for elements without attributes. `AllocationTests` covers it.
   - The sizes in `ObjectSizeTests` change.
 - [ ] **Write start tags without a list of attributes ([#2174]).** In `OpenXmlPartWriter.WriteStartElement`. Should also remove the 4% extra memory of `OpenXmlWriter` that `docs/Differences.md` lists. After [#2149] it has to read `InnerText`, not `Value`, or it creates every value again. The async overload isn't covered by the pull request.
+- [ ] **Don't make room for every attribute.** Since [#2045], `OpenXmlElement.GetAttributes` creates its list with room for every attribute that the type of element can have, instead of those that are set. It allocates 472 bytes for a `Row` with one attribute and 248 for a `Cell` with two, where 3.5.1 allocates 184 for each (only checked on .NET 11).
+  - Count the attributes that have a value first.
+  - [#2174] only stops `WriteStartElement` from calling it. `WriteStartElementAsync`, `OpenXmlDomReader`, `Streaming/WorksheetXml.cs` and apps still do.
 - [ ] **`Append(OpenXmlElement)` ([#2173]).** Avoids an array for each call. Depends on the decision in section 1.
 - [ ] **Parse qualified names without an array ([#2042]).** In `Framework/PrefixName.cs` and `MCContext.cs`. Small gain.
 - [ ] **Remember the last namespace ([#2167]).** In `XmlConvertingReader.cs` and `Features/OpenXmlNamespaceResolver.cs`. Claimed: worksheets load 15% faster. It only remembers one namespace and allocates each time that changes, so also measure documents that switch often, such as Word documents with drawings.
@@ -130,12 +152,17 @@ Do these in order.
   - Setting searches the list of allowed children for each existing child. [Issue 2163](https://github.com/dotnet/Open-XML-SDK/issues/2163) has two ideas: a dictionary in `CompiledParticle.Find`, and one pass over the children in `ParticleCollection.Set` where there are now two.
   - Reading compares each child, and gets its metadata through `Features`, in `Framework/Schema/ParticleExtensions.cs`. Measure again after [#2150], which gives elements their metadata when they are parsed.
 - [ ] **Escaping instead of removing.** Excel can store control characters in text as `_x0002_`. Check whether saving could do that where the schema allows it, so that nothing is lost. Relevant to [#2064].
-- [ ] **Why two uses are slower than upstream.** Validating a Word document and writing a large worksheet with `OpenXmlWriter` both took 8% longer than with upstream's 3.5.1. Nobody has looked for the cause.
-  - Measure them again first: `Validate` in `WordScenarios` and `CreateWithWriter` in `SpreadsheetScenarios`. `d9b2f3e2` changed code that both use.
-  - The extra memory of `OpenXmlWriter` is explained in `docs/Differences.md`, and [#2174] should remove it. That may not be all of the extra time.
+- [ ] **Why two uses are slower than upstream.** Validating a Word document and writing a large worksheet with `OpenXmlWriter` both took 8% longer than with upstream's 3.5.1, measured at `7ee4f14f`. The cause isn't known.
+  - Measure them again first: `Validate` in `WordScenarios` and `CreateWithWriter` in `SpreadsheetScenarios`. `d9b2f3e2` changed code that both use. Opening and validating the same document now allocates 5% less than with upstream, where it allocated slightly more before.
+  - Both differences were in every process, so they weren't noise. Validating took 28.6 to 29.2 ms, and 26.7 to 27.3 ms with upstream. Writing took 108 to 114 ms, and 101 to 105 ms with upstream.
+  - Reading the differences with 3.5.1 in the validation code didn't show a cause. Apart from style, they are bug fixes and upstream's own changes.
+  - The writer allocated 352 bytes more for each row. `GetAttributes` explains 288 of them, see section 4. The other 64 aren't explained. They may be the enumerator of the list, which .NET can sometimes keep off the heap. [#2174] should remove both, but that may not be all of the extra time.
   - Find out whether it comes from this fork or from the 40 commits that upstream made after 3.5.1. To do that, compare with a build of `431ab05c`, which is in the history here. `nuget.config` blocks packages that nuget.org hasn't signed, so reference the built assemblies and not a package.
-- [ ] **Performance on net472.** All comparisons with upstream used net10.0. `docs/Differences.md` names two reasons why net472 can be different.
+  - If it comes from this fork, look at what changes the compiled code: the newer compiler, one assembly instead of two, and Squash. Removing the `Squash` package reference from `OfficeOpenXml.csproj` leaves that step out.
+  - One use was faster, also without a known cause: reading a Word document as the first thing in a new process took 3% less time.
+- [ ] **Performance on net472.** All comparisons with upstream used net10.0. `docs/Differences.md` names two reasons why net472 can be different. The benchmarks project only targets net11.0, so it needs net472 as well.
 - [ ] **An async reader ([#2075], [#1910]).** Neither can be ported. [#2075] still loads leaf elements synchronously, so it can block on a slow stream, and [#1910] is an unfinished draft. Needs its own design, if anyone needs it.
+- [ ] **Why the whole generator gained less than its stages.** Low priority, because it only affects building this repository. `302ae0aa` made the stages about 34 ms faster together, but a full run only 16 ms (from 196 to 181 ms). It may be garbage collection. Those were measured on .NET 10 with an older compiler, so measure both versions again: `--filter "*Generator*"`.
 
 ## 6. Dependencies
 
@@ -144,15 +171,28 @@ Dependabot is paused here, so these don't arrive on their own.
 - [ ] Roslyn packages ([#2162]) and the 11.0.0 versions of the .NET libraries ([#2158]). Check that the generator still loads in the compilers it has to support.
 - [ ] Svg 3.4.8 ([#2127]) and ObjectLayoutInspector 0.2.0 ([#2071]).
 - [ ] Optional: run `ObjectSizeTests` on net472 as well ([#2151]).
+- [ ] BenchmarkDotNet 0.16.0, once it is released. The benchmarks use preview 2, which they need for .NET 11. Then check whether `OfficeOpenXml.Benchmarks.csproj` still needs its reference to `Microsoft.Bcl.AsyncInterfaces`.
+- [ ] Turn Dependabot back on. It was only paused until the fork had settled.
+  - Remove the two `open-pull-requests-limit: 0` lines from `.github/dependabot.yml`, and the parts for things that are no longer here: `github/gh-aw-actions`, `coverlet.*`, `Microsoft.NET.Test.Sdk` and `Microsoft.Testing.Extensions.*`.
+  - Turn on Dependabot security updates in the settings of the repository.
+  - It may skip the versions in the five pull requests that were closed on 2026-12-24, until there are newer ones.
 
 ## 7. Release and other packages
 
 Do these in order.
 
+- [ ] **Check the name.** Nobody has looked into whether Microsoft has a claim on `OfficeOpenXml`, which is close to "Office Open XML", the name of the file formats. The package ID was still free on 2026-12-25. That EPPlus uses the same namespace is known and accepted.
+- [ ] **Set up publishing.** Without this, the `publish` job in `build.yml` fails.
+  - On GitHub, add an environment named `nuget` that only accepts tags, and a ruleset for all tags that only lets admins create, move or delete them. [OpenXmlKit](https://github.com/Papyrine/OpenXmlKit) has both, so copy its settings. This repository had neither on 2026-12-25. Don't skip the environment: GitHub creates a missing one when the job runs, without the limit to tags.
+  - On nuget.org, add a trusted publishing policy for this repository, `build.yml` and the `nuget` environment. The job logs in as `SimonCropp`, so only the owner of that account can do this.
+  - Replace `changelog.md`. It is still Microsoft's and ends at 3.4.1, and the whole file becomes the release notes of the package, in `OfficeOpenXml.csproj`.
 - [ ] **Publish 1.0.0.** Decide on the breaking changes first: section 1, [#1906] and [#1941].
   - Pushing the tag `1.0.0` publishes it. See the CI section of [claude.md](claude.md).
   - Afterwards, set `PackageValidationBaselineVersion` in `src/OfficeOpenXml/OfficeOpenXml.csproj`, and remove "It is not on NuGet yet" from `readme.md`. The upgrade guide links to that section.
-- [ ] **Get a version of `Verify.OpenXml` for this library.** The packages below use it in their tests, and it only accepts documents from `DocumentFormat.OpenXml`. It can't be built until `OfficeOpenXml` is on NuGet.
+- [ ] **Release `Verify.OfficeOpenXml`.** The packages below use `Verify.OpenXml` in their tests, and it only accepts documents from `DocumentFormat.OpenXml`. The version for this library is finished, in the repository VerifyTests/Verify.OfficeOpenXml, which isn't public yet.
+  - It references `OfficeOpenXml` 1.0.0, so its build fails until that is on NuGet (`NU1101`). All its tests passed with a local build of this library.
+  - Once 1.0.0 is published, run its Build workflow again, make the repository public, and release it.
+  - It is a copy of [Verify.OpenXml](https://github.com/VerifyTests/Verify.OpenXml) 2.2.3, so a fix in one is usually needed in the other.
 - [ ] **Move the packages that use OpenXmlKit**, by following [the guide](docs/UpgradeFromOpenXmlKit.md). They have to go in this order, because each uses the ones before it. All use OpenXmlKit 1.2.0 and `DocumentFormat.OpenXml` 3.5.1.
   1. [OpenXmlHtml](https://github.com/Papyrine/OpenXmlHtml). The library compiled in a trial, after also renaming `WXmlChars`. Its tests weren't run.
   2. [Excelsior](https://github.com/Papyrine/Excelsior). Not tried yet.
@@ -160,6 +200,23 @@ Do these in order.
 
   Until a package has moved, apps that use it together with this library have to pass documents between them as bytes, because the types are different.
 - [ ] **Decide what happens to OpenXmlKit.** Suggested: once those packages have moved, deprecate it on NuGet with `OfficeOpenXml` as the replacement, and link to the guide from its readme.
+
+## 8. Cleanup and CI
+
+- [ ] **Run the benchmarks workflow once.** It last ran on 2026-12-23, before the move to .NET 11 and BenchmarkDotNet's preview. It runs every benchmark, which now includes the ones for the generator and the comparison with upstream, so check that it stays below GitHub's limit of 6 hours. If not, give the workflow a filter.
+- [ ] **Test the built package.** The tests use the project, so CI doesn't notice when something is wrong with the package itself. These were only checked by hand: using it from apps on net10.0 and net472, using it next to `DocumentFormat.OpenXml`, and `OfficeOpenXmlAliases`, which comes from an MSBuild file in the package.
+- [ ] **Sort by ordinal in the generator.** `QName.CompareTo` and most calls to `OrderBy` compare text by the culture of the computer. In Danish, `aa` sorts after `z`, so `src/generated/` could come out in another order there, and CI would fail. This wasn't tried with a whole build. The change may reorder the generated files once.
+- [ ] **An error that never appears.** The generator should report `OOX3000`, "Malformed data file", but only `NamespaceGenerator.WriteNamespaces` does, and invalid JSON throws before that. The build then only shows the warning `CS8785`. Report it wherever the data files are read, or remove it. `MalformedDataTests` checks what happens now.
+- [ ] **Remove code that nothing uses.** All of it is internal and came from upstream:
+  - `Builder/SchemaTrackingExtensions.cs` and `Features/ISchemaTrackingFeature.cs`
+  - `Validation/Semantic/ParentTypeConstraint.cs`
+  - `GetPackageFactories` and the option `OfficeOpenXml_Generator_Factories` in the generator
+- [ ] **Three skipped tests expect the wrong result.** They are in `src/OfficeOpenXml.Tests/OpenXmlDomTest/MarkupCompatibilityTest.cs`, and were already skipped upstream. All three still failed on 2026-12-25 on net10.0, but the library seems to be right each time:
+  - `Preserve_Ignored_UnknownElement_Wildcard_O12Mode` opens the document with `NoProcess`, and still expects an attribute to be removed.
+  - `Validate_Preserve_Ignored_UnknownElement_Wildcard` uses `*` without a prefix in `PreserveElements` and `PreserveAttributes`. The validator reports both. It only accepts names with a prefix, so check in part 3 of ECMA-376 that this is correct.
+  - `Validate_MultipleChoice_OneFallback_UnPrefixedMCAttributes` puts an `Ignorable` without a prefix and an unknown element in an `AlternateContent`. The validator reports both, with `MC_ErrorOnUnprefixedAttributeName` and `Sch_InvalidElementContentExpectingComplex`. It no longer fails with the exception that the skip message mentions.
+  - Suggested: expect these results, and stop skipping the tests.
+- [ ] Optional: add `.github/FUNDING.yml`, as in the other Papyrine repositories.
 
 ## Reviewed, nothing to do
 
@@ -531,6 +588,32 @@ Console.WriteLine(row.Descendants().Last().GetType().Name);
 // Should be: the name of a new generated class
 ```
 
+### A rule for bottom cell margins never runs
+
+```cs
+var margins = new TableCellMarginDefault(new BottomMargin());
+Console.WriteLine(new OpenXmlValidator(FileFormatVersions.Microsoft365).Validate(margins).Count());
+// Now: 0
+// Should be: 2, or still 0 if the rules are left out
+```
+
+### Room for every attribute
+
+```cs
+var row = new S.Row
+{
+    RowIndex = 1
+};
+
+// The first call allocates more
+row.GetAttributes();
+var before = GC.GetAllocatedBytesForCurrentThread();
+row.GetAttributes();
+Console.WriteLine(GC.GetAllocatedBytesForCurrentThread() - before);
+// Now: 472
+// Should be: at most 184, as in 3.5.1
+```
+
 ### Invalid XML characters
 
 ```cs
@@ -637,6 +720,7 @@ The last commit of each pull request with something left to do. If one has newer
 [#1959]: https://github.com/dotnet/Open-XML-SDK/pull/1959
 [#2039]: https://github.com/dotnet/Open-XML-SDK/pull/2039
 [#2042]: https://github.com/dotnet/Open-XML-SDK/pull/2042
+[#2045]: https://github.com/dotnet/Open-XML-SDK/pull/2045
 [#2058]: https://github.com/dotnet/Open-XML-SDK/pull/2058
 [#2059]: https://github.com/dotnet/Open-XML-SDK/pull/2059
 [#2064]: https://github.com/dotnet/Open-XML-SDK/pull/2064
