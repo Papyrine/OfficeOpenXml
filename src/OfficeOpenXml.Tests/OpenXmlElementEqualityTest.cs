@@ -354,6 +354,31 @@ public class OpenXmlElementEqualityTest
         await Assert.That(parsedComparer.Equals(first, second)).IsFalse();
     }
 
+    // HasValue parses the items but keeps the text, which was then still compared after an item was changed
+    [Test]
+    public async Task ChangedItemOfAListValueIsCompared()
+    {
+        var first = new Spreadsheet.SheetView(sheetViewXml).GetFirstChild<Spreadsheet.Selection>();
+        var second = new Spreadsheet.SheetView(sheetViewXml).GetFirstChild<Spreadsheet.Selection>();
+        var references = second.SequenceOfReferences;
+
+        await Assert.That(references.HasValue).IsTrue();
+        await Assert.That(parsedComparer.Equals(first, second)).IsTrue();
+        var hash = parsedComparer.GetHashCode(second);
+
+        var item = references.Items.First();
+        var original = item.Value;
+        item.Value = "Z9";
+
+        await Assert.That(parsedComparer.Equals(first, second)).IsFalse();
+        await Assert.That(parsedComparer.GetHashCode(second)).IsNotEqualTo(hash);
+
+        item.Value = original;
+
+        await Assert.That(parsedComparer.Equals(first, second)).IsTrue();
+        await Assert.That(parsedComparer.GetHashCode(second)).IsEqualTo(hash);
+    }
+
     [Test]
     public async Task ElementsWithEqualListValuesAreFoundInHashSet()
     {

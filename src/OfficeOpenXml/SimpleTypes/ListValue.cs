@@ -3,6 +3,7 @@
 
 using System.Collections.ObjectModel;
 using System.Collections.Specialized;
+using System.Diagnostics.CodeAnalysis;
 
 namespace OfficeOpenXml;
 
@@ -10,12 +11,15 @@ namespace OfficeOpenXml;
 /// Represents the list value attributes (xsd:list).
 /// </summary>
 [DebuggerDisplay("{InnerText}")]
-public class ListValue<T> : OpenXmlSimpleType, IEnumerable<T>
+public class ListValue<T> : OpenXmlSimpleType,
+    IEnumerable<T>
     where T : OpenXmlSimpleType, new()
 {
     [DebuggerBrowsable(DebuggerBrowsableState.Never)]
     const string listSeparator = " ";
 
+    // An item doesn't know its list, so changing one doesn't tell the list. Once the items were handed out,
+    // the list compares them with TextValue to find out.
     ObservableCollection<T>? list;
 
     /// <summary>
@@ -40,7 +44,7 @@ public class ListValue<T> : OpenXmlSimpleType, IEnumerable<T>
 
         foreach (var item in list)
         {
-            this.list.Add((T)item.Clone());
+            this.list.Add((T) item.Clone());
         }
     }
 
@@ -49,7 +53,7 @@ public class ListValue<T> : OpenXmlSimpleType, IEnumerable<T>
     /// </summary>
     /// <param name="list">The source <see cref="ListValue{T}"/> class.</param>
     public ListValue(ListValue<T> list)
-        : this(list?.Items!)
+        : this(list?.ParsedItems()!)
     {
     }
 
@@ -59,7 +63,7 @@ public class ListValue<T> : OpenXmlSimpleType, IEnumerable<T>
         {
             if (HasValue)
             {
-                foreach (var itemValue in this)
+                foreach (var itemValue in list!)
                 {
                     if (itemValue is not null && !itemValue.IsValid)
                     {
@@ -79,22 +83,12 @@ public class ListValue<T> : OpenXmlSimpleType, IEnumerable<T>
     {
         get
         {
-            if (list is null)
+            if (list is null && !string.IsNullOrEmpty(TextValue))
             {
-                if (!string.IsNullOrEmpty(TextValue))
-                {
-                    TryParse();
-                }
+                Parse();
             }
 
-            if (list is null)
-            {
-                return false;
-            }
-            else
-            {
-                return list.Count > 0;
-            }
+            return list is {Count: > 0};
         }
     }
 
@@ -105,76 +99,52 @@ public class ListValue<T> : OpenXmlSimpleType, IEnumerable<T>
     {
         get
         {
-            if (list is null)
-            {
-                if (!string.IsNullOrEmpty(TextValue))
-                {
-                    Parse();
-                }
-                else
-                {
-                    list = [];
-                    list.CollectionChanged += CollectionChanged;
-                }
-            }
+            var items = ParsedItems();
 
-            Debug.Assert(list is not null);
-            return list!;
+            // Whoever has the items can change them at any time
+            ItemsHandedOut = true;
+            return items;
         }
     }
 
     /// <summary>
-    /// Convert the text to meaningful value.
+    /// Gets the items for code that doesn't keep or change them, so that it doesn't count as handing them out.
     /// </summary>
+    ObservableCollection<T> ParsedItems()
+    {
+        if (list is null)
+        {
+            Parse();
+        }
+
+        return list;
+    }
+
+    /// <summary>
+    /// Convert the text to meaningful value. Reading the items isn't a change, so this keeps the text and
+    /// <see cref="OpenXmlSimpleType.IsAsLoaded"/> as they are.
+    /// </summary>
+    [MemberNotNull(nameof(list))]
     void Parse()
     {
-        list = [];
-        list.CollectionChanged += CollectionChanged;
+        var items = new ObservableCollection<T>();
 
         if (!string.IsNullOrEmpty(TextValue))
         {
             // split the string by white-space characters as the delimiters.
-            var items = TextValue!.Split((char[])null!, StringSplitOptions.RemoveEmptyEntries);
-
-            foreach (var item in items)
+            foreach (var text in TextValue!.Split((char[]) null!, StringSplitOptions.RemoveEmptyEntries))
             {
-                var itemValue = new T
-                {
-                    InnerText = item,
-                };
-                list.Add(itemValue);
+                items.Add(
+                    new()
+                    {
+                        InnerText = text,
+                    });
             }
         }
-    }
 
-    /// <summary>
-    /// Convert the text to meaningful value.
-    /// </summary>
-    /// <returns></returns>
-    bool TryParse()
-    {
-        if (!string.IsNullOrEmpty(TextValue))
-        {
-            // split the string by white-space characters as the delimiters.
-            var items = TextValue!.Split((char[])null!, StringSplitOptions.RemoveEmptyEntries);
-
-            var list = new ObservableCollection<T>();
-
-            foreach (var item in items)
-            {
-                var itemValue = new T
-                {
-                    InnerText = item,
-                };
-                list.Add(itemValue);
-            }
-
-            this.list = list;
-            this.list.CollectionChanged += CollectionChanged;
-            return true;
-        }
-
-        return false;
+        // Only what is added or removed from here on is a change
+        items.CollectionChanged += CollectionChanged;
+        list = items;
     }
 
     /// <summary>
@@ -184,22 +154,19 @@ public class ListValue<T> : OpenXmlSimpleType, IEnumerable<T>
     {
         get
         {
-            if (TextValue is null && list is not null)
+            if (list is not null)
             {
-                var textString = new StringBuilder();
-                var separator = string.Empty;
-
-                foreach (var value in list)
+                if (TextValue is null)
                 {
-                    if (value is not null)
-                    {
-                        textString.Append(separator);
-                        textString.Append(value.ToString());
-                        separator = listSeparator;
-                    }
+                    WriteText();
                 }
-
-                TextValue = textString.ToString();
+                else if (ItemsHandedOut && !TextMatchesItems(TextValue, list))
+                {
+                    // An item was changed after the text was read or written. Writing the text makes it match
+                    // the items again, so this is the last time that the change can be seen.
+                    IsAsLoaded = false;
+                    WriteText();
+                }
             }
 
             return TextValue;
@@ -209,8 +176,80 @@ public class ListValue<T> : OpenXmlSimpleType, IEnumerable<T>
         {
             TextValue = value;
             list = null;
+            ItemsHandedOut = false;
             IsAsLoaded = false;
         }
+    }
+
+    void WriteText()
+    {
+        var textString = new StringBuilder();
+        var separator = string.Empty;
+
+        foreach (var value in list!)
+        {
+            if (value is not null)
+            {
+                textString.Append(separator);
+                textString.Append(value.ToString());
+                separator = listSeparator;
+            }
+        }
+
+        TextValue = textString.ToString();
+    }
+
+    private protected override bool ItemsAreAsLoaded() =>
+        list is null ||
+        (TextValue is not null && TextMatchesItems(TextValue, list));
+
+    /// <summary>
+    /// Gets whether the items still have the texts that they were read from, or that was written for them.
+    /// It splits the text as <see cref="Parse"/> does, but without allocating.
+    /// </summary>
+    static bool TextMatchesItems(string text, ObservableCollection<T> items)
+    {
+        var position = 0;
+
+        for (var i = 0; i < items.Count; i++)
+        {
+            var item = items[i];
+
+            // WriteText leaves these out
+            if (item is null)
+            {
+                continue;
+            }
+
+            while (position < text.Length && char.IsWhiteSpace(text[position]))
+            {
+                position++;
+            }
+
+            var start = position;
+
+            while (position < text.Length && !char.IsWhiteSpace(text[position]))
+            {
+                position++;
+            }
+
+            var length = position - start;
+            var itemText = item.InnerText;
+
+            if (itemText is null ||
+                itemText.Length != length ||
+                string.CompareOrdinal(text, start, itemText, 0, length) != 0)
+            {
+                return false;
+            }
+        }
+
+        while (position < text.Length && char.IsWhiteSpace(text[position]))
+        {
+            position++;
+        }
+
+        return position == text.Length;
     }
 
     private protected override OpenXmlSimpleType CloneImpl() => new ListValue<T>(this);

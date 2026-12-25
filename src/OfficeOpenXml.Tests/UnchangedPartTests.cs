@@ -332,6 +332,125 @@ public class UnchangedPartTests
     }
 
     /// <summary>
+    /// The ways to read a list value. Some of them parse the items, and some keep the text that was written for them.
+    /// </summary>
+    static readonly (string Name, Action<ListValue<StringValue>> Read)[] listReads =
+    [
+        ("Nothing", _ =>
+        {
+        }),
+        ("HasValue", _ => Use(_.HasValue)),
+        ("IsValid", _ => Use(_.IsValid)),
+        ("InnerText", _ => Use(_.InnerText)),
+        ("Items", _ => Use(_.Items.Count)),
+        ("foreach", _ => Use(_.Count())),
+        ("Clone", _ => Use(_.Clone())),
+        ("HasValue, then Items", _ => Use(_.HasValue, _.Items.Count)),
+        ("Items, then InnerText", _ => Use(_.Items.Count, _.InnerText)),
+        ("Items, then ToString", _ => Use(_.Items.Count, _.ToString())),
+        ("Items, then Clone", _ => Use(_.Items.Count, _.Clone())),
+        ("foreach, then IsValid and InnerText", _ => Use(_.Count(), _.IsValid, _.InnerText))
+    ];
+
+    static void Use(params object[] values)
+    {
+    }
+
+    public static IEnumerable<Func<(string, Action<ListValue<StringValue>>)>> ListReads() =>
+        listReads.Select(_ => new Func<(string, Action<ListValue<StringValue>>)>(() => _));
+
+    public static IEnumerable<Func<(string, Action<ListValue<StringValue>>, bool, bool)>> ListItemChanges()
+    {
+        foreach (var read in listReads)
+        {
+            foreach (var takeItemFirst in new[]
+                     {
+                         false,
+                         true
+                     })
+            {
+                foreach (var readTextAfterwards in new[]
+                         {
+                             false,
+                             true
+                         })
+                {
+                    yield return () => (read.Name, read.Read, takeItemFirst, readTextAfterwards);
+                }
+            }
+        }
+    }
+
+    static MemoryStream CreateWorkbook()
+    {
+        var stream = new MemoryStream();
+        using (var document = SpreadsheetDocument.Create(stream, SpreadsheetDocumentType.Workbook))
+        {
+            var workbook = document.AddWorkbookPart();
+            workbook.Workbook = new();
+            workbook.AddNewPart<WorksheetPart>().FeedData(new MemoryStream(Encoding.UTF8.GetBytes(worksheetXml)));
+        }
+
+        return stream;
+    }
+
+    /// <summary>
+    /// An item of a list doesn't know its list. However the list was read before, changing an item has to be saved.
+    /// </summary>
+    [Test]
+    [MethodDataSource(nameof(ListItemChanges))]
+    public async Task ChangedItemOfAListIsSaved(string name, Action<ListValue<StringValue>> read, bool takeItemFirst, bool readTextAfterwards)
+    {
+        using var stream = CreateWorkbook();
+
+        using (var document = SpreadsheetDocument.Open(stream, true))
+        {
+            var spans = First<Row>(document.WorkbookPart.WorksheetParts.Single().Worksheet).Spans;
+            var taken = takeItemFirst ? spans.Items.First() : null;
+            read(spans);
+            (taken ?? spans.Items.First()).Value = "5:6";
+
+            await Assert.That(spans.IsAsLoaded).IsFalse().Because(name);
+
+            if (readTextAfterwards)
+            {
+                // Reading the text writes it for the changed items, which must not hide the change
+                await Assert.That(spans.InnerText).IsEqualTo("5:6 3:4").Because(name);
+                await Assert.That(spans.IsAsLoaded).IsFalse().Because(name);
+            }
+        }
+
+        using (var document = SpreadsheetDocument.Open(stream, false))
+        {
+            var spans = First<Row>(document.WorkbookPart.WorksheetParts.Single().Worksheet).Spans;
+            await Assert.That(spans.InnerText).IsEqualTo("5:6 3:4").Because(name);
+        }
+    }
+
+    /// <summary>
+    /// Reading the items of a list used to count as a change.
+    /// </summary>
+    [Test]
+    [MethodDataSource(nameof(ListReads))]
+    public async Task ReadingAListDoesNotRewriteThePart(string name, Action<ListValue<StringValue>> read)
+    {
+        using var stream = CreateWorkbook();
+
+        using (var document = SpreadsheetDocument.Open(stream, true))
+        {
+            var spans = First<Row>(document.WorkbookPart.WorksheetParts.Single().Worksheet).Spans;
+            read(spans);
+            var item = spans.Items.First();
+            read(spans);
+
+            await Assert.That(item.Value).IsEqualTo("1:2").Because(name);
+            await Assert.That(spans.IsAsLoaded).IsTrue().Because(name);
+        }
+
+        await Assert.That(ReadPart(stream, "/xl/worksheets/sheet1.xml")).IsEqualTo(worksheetXml).Because(name);
+    }
+
+    /// <summary>
     /// A value that two documents share has to be saved in both.
     /// </summary>
     [Test]
@@ -510,10 +629,7 @@ public class UnchangedPartTests
             _ = value.IsValid;
             _ = value.ToString();
             _ = value.Clone();
-            if (type != typeof(ListValue<StringValue>))
-            {
-                await Assert.That(value.IsAsLoaded).IsTrue();
-            }
+            await Assert.That(value.IsAsLoaded).IsTrue();
 
             property.SetValue(value, current);
             await Assert.That(value.IsAsLoaded).IsFalse();

@@ -27,18 +27,10 @@ Paths to code are relative to `src/OfficeOpenXml`, unless they start with `src/`
 - [ ] **Default namespaces ([#2180]).** Saving `<workbook xmlns="...">` turns it into `<x:workbook xmlns:x="...">`. Should `OpenSettings.PreserveDefaultNamespace` be added, and should it be on by default? Matters less than it did, because parts that weren't changed now keep their exact content. Suggested: decide after section 4, which changes the same code. The bug it exposed is in section 2 and doesn't need this decision.
 - [ ] **Breaking schema changes.** Take [#1906] and [#1860] before 1.0.0, or not at all? Suggested: take both.
 - [ ] **`Append(null)`.** [#2173] adds a public `Append(OpenXmlElement)`, which makes a literal `Append(null)` ambiguous, so it no longer compiles. Suggested: accept that.
-- [ ] **Offer fixes to upstream.** Upstream still has the bugs that `docs/Differences.md` lists as fixed here. Should they be reported, or sent as pull requests? Suggested: start with the lost text of comments (`780e4400`) and the lost edits to list values in section 2, because both lose data without an error. A search on 2026-12-25 found no issue or pull request for those two, or for the crash in `HexBinaryValue.Create`. The other fixes weren't searched for.
+- [ ] **Offer fixes to upstream.** Upstream still has the bugs that `docs/Differences.md` lists as fixed here. Should they be reported, or sent as pull requests? Suggested: start with the lost text of comments (`780e4400`) and the lost edits to list values, because both lose data without an error. `docs/Differences.md` links the commit of each. A search on 2026-12-25 found no issue or pull request for those two, or for the crash in `HexBinaryValue.Create`. The other fixes weren't searched for.
 
 ## 2. Bug fixes
 
-- [ ] **Edits to list values are lost.** Changing an item of a list value such as `sqref` can do nothing, and saving then keeps the old text. Upstream 3.5.1 does the same (only checked on net10.0). In `SimpleTypes/ListValue.cs`.
-  - It happens after reading `HasValue` or validating the element. It also happens when `InnerText` is read, or the element is written, after the items were read.
-  - The cause is that `InnerText` returns the text it has cached, and only adding or removing items clears that.
-  - In the other cases it works, but only by accident. `Parse` subscribes to `CollectionChanged` before it adds the items, which clears the cache. `TryParse`, which `HasValue` uses, does it the other way around.
-  - The same accident makes reading `Items` or using `foreach` count as a change, so the whole part is written again. Fix both together. If only the order in `Parse` is changed, every edit is lost.
-  - Possible fix: mark the items as loaded when they are parsed, and have the list look at their `IsAsLoaded` before it returns its cached text or says that it is unchanged.
-  - `UnchangedPartTests.ValuesNoticeTheirChanges` skips one check for `ListValue`. Remove that exception, and add tests for editing an item after each way of reading.
-  - `Equality/OpenXmlElementEqualityComparer.cs` compares list values by their `InnerText`, so it sees the old text as well.
 - [ ] **Test large binary values.** `HexBinaryValue.Create` crashes upstream for arrays of about 260 KB, and was fixed here in `bbbcf72e`, but no test uses a large array. Add one with 400,000 bytes to `src/OfficeOpenXml.Tests/SimpleTypes/HexBinaryValueTests.cs`. If the bug comes back, the test run ends with a stack overflow instead of a failed test.
 
 ## 3. Schema fixes
@@ -260,62 +252,6 @@ using (var reader = new StreamReader(zip.GetEntry("[Content_Types].xml").Open())
 // Now: True
 // Now: True
 // Should be: False, twice, if the investigation finds that they do harm.
-```
-
-### Edits to list values are lost
-
-```cs
-var stream = new MemoryStream();
-using (var excel = SpreadsheetDocument.Create(stream, SpreadsheetDocumentType.Workbook))
-{
-    var workbook = excel.AddWorkbookPart();
-    workbook.Workbook = new(new S.Sheets());
-    using var writer = new StreamWriter(workbook.AddNewPart<WorksheetPart>().GetStream(FileMode.Create));
-    writer.Write(
-        """
-        <worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
-          <sheetViews><sheetView workbookViewId="0"><selection sqref="A1 B2"/></sheetView></sheetViews>
-          <sheetData/>
-        </worksheet>
-        """);
-}
-
-ListValue<StringValue> Cells(SpreadsheetDocument excel) =>
-    excel.WorkbookPart.WorksheetParts.Single().Worksheet.Descendants<S.Selection>().Single().SequenceOfReferences;
-
-string Content()
-{
-    using var excel = SpreadsheetDocument.Open(stream, false);
-    using var reader = new StreamReader(excel.WorkbookPart.WorksheetParts.Single().GetStream());
-    return reader.ReadToEnd();
-}
-
-// Editing an item. It works without reading HasValue.
-using (var excel = SpreadsheetDocument.Open(stream, true))
-{
-    var cells = Cells(excel);
-    if (cells.HasValue)
-    {
-        cells.Items.First().Value = "C3";
-    }
-}
-
-Console.WriteLine(Content().Contains("C3 B2"));
-
-// Only reading the items
-var before = Content();
-using (var excel = SpreadsheetDocument.Open(stream, true))
-{
-    Console.WriteLine(Cells(excel).Items.Count);
-}
-
-Console.WriteLine(Content() == before);
-// Now: False
-// Now: 2
-// Now: False
-// Should be: True
-// Should be: 2
-// Should be: True
 ```
 
 ### Excel filters that mix values and dates

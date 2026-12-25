@@ -43,7 +43,22 @@ public abstract class OpenXmlSimpleType : ICloneable
     /// Gets a value indicating whether this still has the value it had when its element was loaded. A value doesn't know
     /// its element, so this is how saving finds values that were changed. Everything that sets the value must clear it.
     /// </summary>
-    internal bool IsAsLoaded { get; private protected set; }
+    internal bool IsAsLoaded
+    {
+        get => asLoaded && (!ItemsHandedOut || ItemsAreAsLoaded());
+        private protected set => asLoaded = value;
+    }
+
+    bool asLoaded;
+
+    /// <summary>
+    /// Gets or sets a value indicating whether a list has handed out its items. They can then be changed without the
+    /// list noticing, so from then on <see cref="IsAsLoaded"/> has to look at them. No other value sets this, so that
+    /// it costs them no more than reading a field.
+    /// </summary>
+    private protected bool ItemsHandedOut { get; set; }
+
+    private protected virtual bool ItemsAreAsLoaded() => true;
 
     internal void MarkAsLoaded() => IsAsLoaded = true;
 
