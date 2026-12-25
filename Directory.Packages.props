@@ -21,11 +21,11 @@
     <PackageVersion Include="NuGet.Packaging" Version="6.13.2" />
     <PackageVersion Include="NuGet.Protocol" Version="6.12.1" />
     <PackageVersion Include="NuGet.Resolver" Version="6.12.1" />
-    <PackageVersion Include="ObjectLayoutInspector" Version="0.1.4" />
+    <PackageVersion Include="ObjectLayoutInspector" Version="0.2.0" />
     <PackageVersion Include="Polyfill" Version="12.1.0" />
     <PackageVersion Include="ProjectDefaults" Version="1.0.195" />
     <PackageVersion Include="Squash" Version="2.2.0" />
-    <PackageVersion Include="Svg" Version="3.4.7" />
+    <PackageVersion Include="Svg" Version="3.4.8" />
     <PackageVersion Include="System.CodeDom" Version="8.0.0" />
     <PackageVersion Include="System.Collections.Immutable" Version="10.0.10" />
     <PackageVersion Include="System.IO.Packaging" Version="10.0.2" />

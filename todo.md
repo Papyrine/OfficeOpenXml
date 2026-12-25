@@ -170,8 +170,6 @@ Do these in order.
 Dependabot is paused here, so these don't arrive on their own.
 
 - [ ] Roslyn packages ([#2162]) and the 11.0.0 versions of the .NET libraries ([#2158]). Check that the generator still loads in the compilers it has to support.
-- [ ] Svg 3.4.8 ([#2127]) and ObjectLayoutInspector 0.2.0 ([#2071]).
-- [ ] Optional: run `ObjectSizeTests` on net472 as well ([#2151]).
 - [ ] BenchmarkDotNet 0.16.0, once it is released. The benchmarks use preview 2, which they need for .NET 11. Then check whether `OfficeOpenXml.Benchmarks.csproj` still needs its reference to `Microsoft.Bcl.AsyncInterfaces`.
 - [ ] Turn Dependabot back on. It was only paused until the fork had settled.
   - Remove the two `open-pull-requests-limit: 0` lines from `.github/dependabot.yml`, and the parts for things that are no longer here: `github/gh-aw-actions`, `coverlet.*`, `Microsoft.NET.Test.Sdk` and `Microsoft.Testing.Extensions.*`.
@@ -214,6 +212,7 @@ Do these in order.
 - Already here: [#2164], [#2168], [#2172], [#2176], [#2177], [#2178].
 - [#2076] adds cancellation tokens that are only checked once, before opening.
 - [#1959] is a prototype for a single element.
+- [#2151] would run `ObjectSizeTests` on net472 as well. It doesn't compile there (`CS8002`), because the tests are signed and ObjectLayoutInspector 0.2.0 has no strong name.
 - Closed upstream, but already here: [#2171] is in `d9b2f3e2`, and [#2058] became `OfficeOpenXml.Streaming`.
 - A write-only mode for `Create`, like the one in [#2058], would gain little over streaming. Writing 10,000 rows of 10 cells took 50 ms with streaming and 54 ms with the normal API, although streaming allocated 8.5 MB and not 21.6 MB. Measured before `d9b2f3e2`.
 - Faster XML writing: writing a worksheet's elements took about as long as copying the same XML with .NET's own `XmlReader` and `XmlWriter`.
@@ -443,11 +442,9 @@ The last commit of each pull request with something left to do. If one has newer
 | [#2039] | `b460faee` |
 | [#2042] | `77a5b309` |
 | [#2064] | `318fadb0` |
-| [#2071] | `ce2b8917` |
 | [#2074] | `84dad9ce` |
 | [#2075] | `7aa9cc01` |
 | [#2094] | `bb603858` |
-| [#2127] | `ffa44640` |
 | [#2148] | `321b2be8` |
 | [#2149] | `40a4c53e` |
 | [#2150] | `f5c01f40` |
@@ -472,14 +469,12 @@ The last commit of each pull request with something left to do. If one has newer
 [#2058]: https://github.com/dotnet/Open-XML-SDK/pull/2058
 [#2059]: https://github.com/dotnet/Open-XML-SDK/pull/2059
 [#2064]: https://github.com/dotnet/Open-XML-SDK/pull/2064
-[#2071]: https://github.com/dotnet/Open-XML-SDK/pull/2071
 [#2074]: https://github.com/dotnet/Open-XML-SDK/pull/2074
 [#2075]: https://github.com/dotnet/Open-XML-SDK/pull/2075
 [#2076]: https://github.com/dotnet/Open-XML-SDK/pull/2076
 [#2094]: https://github.com/dotnet/Open-XML-SDK/pull/2094
 [#2105]: https://github.com/dotnet/Open-XML-SDK/pull/2105
 [#2124]: https://github.com/dotnet/Open-XML-SDK/pull/2124
-[#2127]: https://github.com/dotnet/Open-XML-SDK/pull/2127
 [#2135]: https://github.com/dotnet/Open-XML-SDK/pull/2135
 [#2136]: https://github.com/dotnet/Open-XML-SDK/pull/2136
 [#2137]: https://github.com/dotnet/Open-XML-SDK/pull/2137
