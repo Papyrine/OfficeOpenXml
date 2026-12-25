@@ -1,6 +1,7 @@
 # OfficeOpenXml
 
 [![Build](https://github.com/Papyrine/OfficeOpenXml/actions/workflows/build.yml/badge.svg)](https://github.com/Papyrine/OfficeOpenXml/actions/workflows/build.yml)
+[![NuGet Status](https://img.shields.io/nuget/v/OfficeOpenXml.svg)](https://www.nuget.org/packages/OfficeOpenXml/)
 
 A .NET library for reading, writing and validating Word, Excel and PowerPoint files (docx, xlsx and pptx). Office is not required.
 
@@ -14,7 +15,7 @@ Most of the API is low level. It has a class for each XML element in the file fo
 
 ## NuGet package
 
-Everything is in one package, `OfficeOpenXml`. It is not on NuGet yet. The first release will be 0.1.0, and versions before 1.0.0 can have breaking changes.
+Everything is in one package, [`OfficeOpenXml`](https://www.nuget.org/packages/OfficeOpenXml/). The first release is 0.1.0, and versions before 1.0.0 can have breaking changes.
 
 It supports .NET 10 and later, and .NET Framework 4.7.2 and later.
 

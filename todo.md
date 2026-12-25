@@ -189,23 +189,17 @@ Dependabot is paused here, so these don't arrive on their own.
 
 Do these in order.
 
-- [ ] **Check the name.** Nobody has looked into whether Microsoft has a claim on `OfficeOpenXml`, which is close to "Office Open XML", the name of the file formats. The package ID was still free on 2026-12-25. That EPPlus uses the same namespace is known and accepted.
-- [ ] **Set up publishing.** Without this, the `publish` job in `build.yml` fails.
-  - On GitHub, add an environment named `nuget` that only accepts tags, and a ruleset for all tags that only lets admins create, move or delete them. [OpenXmlKit](https://github.com/Papyrine/OpenXmlKit) has both, so copy its settings. This repository had neither on 2026-12-25. Don't skip the environment: GitHub creates a missing one when the job runs, without the limit to tags.
-  - On nuget.org, add a trusted publishing policy for this repository, `build.yml` and the `nuget` environment. The job logs in as `SimonCropp`, so only the owner of that account can do this.
-- [ ] **Publish 0.1.0.** A first version, so that the packages below can move before the breaking changes of 1.0.0 are decided. The version in `Directory.Build.props`, `changelog.md` and the docs were made ready for it on 2026-12-25.
-  - The ID of a package on nuget.org can't be changed, and a version can be unlisted but not deleted. So this needs the name checked, as 1.0.0 would.
-  - Push `main` first and wait for the Build and AOT workflows. The run of the tag builds and tests again before it publishes, but a tag on a commit that fails has to be moved.
-  - Pushing the tag `0.1.0` publishes it. See the CI section of [claude.md](claude.md).
-  - Afterwards, remove "It is not on NuGet yet" from `readme.md`. The upgrade guide links to that section.
-  - Leave `PackageValidationBaselineVersion` unset. With 0.1.0 as the baseline, the breaking changes that 1.0.0 is for would fail the build.
+0.1.0 was published on 2026-12-25, from the tag `0.1.0`. Releasing a version is described in the CI section of [claude.md](claude.md).
+
+- [ ] **Check the name.** Nobody has looked into whether Microsoft has a claim on `OfficeOpenXml`, which is close to "Office Open XML", the name of the file formats. The ID of a package on nuget.org can't be changed, and a version can be unlisted but not deleted. So a new name would mean a new package, which costs more with each release and each package that moves to this one. That EPPlus uses the same namespace is known and accepted.
 - [ ] **Publish 1.0.0.** Decide on the breaking changes first: section 1, [#1906] and [#1941]. This doesn't have to come before the items below.
   - Set the version in `Directory.Build.props` and add it to `changelog.md`. Pushing the tag `1.0.0` publishes it.
-  - Afterwards, set `PackageValidationBaselineVersion` in `src/OfficeOpenXml/OfficeOpenXml.csproj`, and change the version in the upgrade guide.
+  - Push `main` first and wait for the Build and AOT workflows. The run of the tag builds and tests again before it publishes, but a tag on a commit that fails has to be moved.
+  - Afterwards, set `PackageValidationBaselineVersion` in `src/OfficeOpenXml/OfficeOpenXml.csproj`, and change the version in the upgrade guide. Leave it unset until then: with 0.1.0 as the baseline, the breaking changes that 1.0.0 is for would fail the build.
   - A package that was built with 0.x needs a new release if it uses something that 1.0.0 removed or changed.
 - [ ] **Release `Verify.OfficeOpenXml`.** The packages below use `Verify.OpenXml` in their tests, and it only accepts documents from `DocumentFormat.OpenXml`. The version for this library is finished, in the repository VerifyTests/Verify.OfficeOpenXml, which isn't public yet.
-  - It references `OfficeOpenXml` 1.0.0, so its build fails until that is on NuGet (`NU1101`). Change that to 0.1.0. All its tests passed with a local build of this library.
-  - Once 0.1.0 is published, run its Build workflow again, make the repository public, and release it.
+  - It references `OfficeOpenXml` 1.0.0, which isn't on NuGet, so its build fails (`NU1101`). Change that to 0.1.0. All its tests passed with a local build of this library.
+  - Then run its Build workflow again, make the repository public, and release it.
   - On .NET it references Morph, which uses `DocumentFormat.OpenXml` (3.5.1, in Morph 1.48.1). The plan is to move Morph to this library as well. Decide whether that comes before this release: until Morph has moved, a project that uses `Verify.OfficeOpenXml` gets both libraries.
   - It is a copy of [Verify.OpenXml](https://github.com/VerifyTests/Verify.OpenXml) 2.2.3, so a fix in one is usually needed in the other.
 - [ ] **Move the packages that use OpenXmlKit**, by following [the guide](docs/UpgradeFromOpenXmlKit.md). They have to go in this order, because each uses the ones before it. All use OpenXmlKit 1.2.0 and `DocumentFormat.OpenXml` 3.5.1.
