@@ -28,7 +28,7 @@ namespace OfficeOpenXml.Office.Drawing.Y2022.ImageFormula
         /// <summary>
         /// Initializes a new instance of the ImageFormula class.
         /// </summary>
-        public ImageFormula() : base()
+        public ImageFormula()
         {
         }
 

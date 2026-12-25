@@ -30,7 +30,7 @@ namespace OfficeOpenXml.Drawing.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the WrapNone class.
         /// </summary>
-        public WrapNone() : base()
+        public WrapNone()
         {
         }
 
@@ -64,7 +64,7 @@ namespace OfficeOpenXml.Drawing.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the WrapSquare class.
         /// </summary>
-        public WrapSquare() : base()
+        public WrapSquare()
         {
         }
 
@@ -200,7 +200,7 @@ namespace OfficeOpenXml.Drawing.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the WrapTight class.
         /// </summary>
-        public WrapTight() : base()
+        public WrapTight()
         {
         }
 
@@ -314,7 +314,7 @@ namespace OfficeOpenXml.Drawing.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the WrapThrough class.
         /// </summary>
-        public WrapThrough() : base()
+        public WrapThrough()
         {
         }
 
@@ -428,7 +428,7 @@ namespace OfficeOpenXml.Drawing.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the WrapTopBottom class.
         /// </summary>
-        public WrapTopBottom() : base()
+        public WrapTopBottom()
         {
         }
 
@@ -531,7 +531,7 @@ namespace OfficeOpenXml.Drawing.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the Inline class.
         /// </summary>
-        public Inline() : base()
+        public Inline()
         {
         }
 
@@ -762,7 +762,7 @@ namespace OfficeOpenXml.Drawing.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the Anchor class.
         /// </summary>
-        public Anchor() : base()
+        public Anchor()
         {
         }
 
@@ -1094,7 +1094,7 @@ namespace OfficeOpenXml.Drawing.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the StartPoint class.
         /// </summary>
-        public StartPoint() : base()
+        public StartPoint()
         {
         }
 
@@ -1122,7 +1122,7 @@ namespace OfficeOpenXml.Drawing.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the LineTo class.
         /// </summary>
-        public LineTo() : base()
+        public LineTo()
         {
         }
 
@@ -1150,7 +1150,7 @@ namespace OfficeOpenXml.Drawing.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the SimplePosition class.
         /// </summary>
-        public SimplePosition() : base()
+        public SimplePosition()
         {
         }
 
@@ -1178,7 +1178,7 @@ namespace OfficeOpenXml.Drawing.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the Point2DType class.
         /// </summary>
-        protected Point2DType() : base()
+        protected Point2DType()
         {
         }
 
@@ -1233,7 +1233,7 @@ namespace OfficeOpenXml.Drawing.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the EffectExtent class.
         /// </summary>
-        public EffectExtent() : base()
+        public EffectExtent()
         {
         }
 
@@ -1329,7 +1329,7 @@ namespace OfficeOpenXml.Drawing.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the WrapPolygon class.
         /// </summary>
-        public WrapPolygon() : base()
+        public WrapPolygon()
         {
         }
 
@@ -1421,7 +1421,7 @@ namespace OfficeOpenXml.Drawing.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the HorizontalPosition class.
         /// </summary>
-        public HorizontalPosition() : base()
+        public HorizontalPosition()
         {
         }
 
@@ -1548,7 +1548,7 @@ namespace OfficeOpenXml.Drawing.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the VerticalPosition class.
         /// </summary>
-        public VerticalPosition() : base()
+        public VerticalPosition()
         {
         }
 
@@ -1667,7 +1667,7 @@ namespace OfficeOpenXml.Drawing.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the Extent class.
         /// </summary>
-        public Extent() : base()
+        public Extent()
         {
         }
 
@@ -1734,7 +1734,7 @@ namespace OfficeOpenXml.Drawing.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the DocProperties class.
         /// </summary>
-        public DocProperties() : base()
+        public DocProperties()
         {
         }
 
@@ -1904,7 +1904,7 @@ namespace OfficeOpenXml.Drawing.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the NonVisualGraphicFrameDrawingProperties class.
         /// </summary>
-        public NonVisualGraphicFrameDrawingProperties() : base()
+        public NonVisualGraphicFrameDrawingProperties()
         {
         }
 
@@ -1989,7 +1989,7 @@ namespace OfficeOpenXml.Drawing.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the VerticalAlignment class.
         /// </summary>
-        public VerticalAlignment() : base()
+        public VerticalAlignment()
         {
         }
 
@@ -2032,7 +2032,7 @@ namespace OfficeOpenXml.Drawing.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the PositionOffset class.
         /// </summary>
-        public PositionOffset() : base()
+        public PositionOffset()
         {
         }
 
@@ -2074,7 +2074,7 @@ namespace OfficeOpenXml.Drawing.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the HorizontalAlignment class.
         /// </summary>
-        public HorizontalAlignment() : base()
+        public HorizontalAlignment()
         {
         }
 

@@ -46,7 +46,7 @@ namespace OfficeOpenXml.Office2010.Word.DrawingGroup
         /// <summary>
         /// Initializes a new instance of the WordprocessingGroup class.
         /// </summary>
-        public WordprocessingGroup() : base()
+        public WordprocessingGroup()
         {
         }
 
@@ -128,7 +128,7 @@ namespace OfficeOpenXml.Office2010.Word.DrawingGroup
         /// <summary>
         /// Initializes a new instance of the GroupShape class.
         /// </summary>
-        public GroupShape() : base()
+        public GroupShape()
         {
         }
 
@@ -210,7 +210,7 @@ namespace OfficeOpenXml.Office2010.Word.DrawingGroup
         /// <summary>
         /// Initializes a new instance of the WordprocessingGroupType class.
         /// </summary>
-        protected WordprocessingGroupType() : base()
+        protected WordprocessingGroupType()
         {
         }
 
@@ -314,7 +314,7 @@ namespace OfficeOpenXml.Office2010.Word.DrawingGroup
         /// <summary>
         /// Initializes a new instance of the NonVisualDrawingProperties class.
         /// </summary>
-        public NonVisualDrawingProperties() : base()
+        public NonVisualDrawingProperties()
         {
         }
 
@@ -484,7 +484,7 @@ namespace OfficeOpenXml.Office2010.Word.DrawingGroup
         /// <summary>
         /// Initializes a new instance of the NonVisualGraphicFrameProperties class.
         /// </summary>
-        public NonVisualGraphicFrameProperties() : base()
+        public NonVisualGraphicFrameProperties()
         {
         }
 
@@ -577,7 +577,7 @@ namespace OfficeOpenXml.Office2010.Word.DrawingGroup
         /// <summary>
         /// Initializes a new instance of the Transform2D class.
         /// </summary>
-        public Transform2D() : base()
+        public Transform2D()
         {
         }
 
@@ -703,7 +703,7 @@ namespace OfficeOpenXml.Office2010.Word.DrawingGroup
         /// <summary>
         /// Initializes a new instance of the OfficeArtExtensionList class.
         /// </summary>
-        public OfficeArtExtensionList() : base()
+        public OfficeArtExtensionList()
         {
         }
 
@@ -774,7 +774,7 @@ namespace OfficeOpenXml.Office2010.Word.DrawingGroup
         /// <summary>
         /// Initializes a new instance of the NonVisualGroupDrawingShapeProperties class.
         /// </summary>
-        public NonVisualGroupDrawingShapeProperties() : base()
+        public NonVisualGroupDrawingShapeProperties()
         {
         }
 
@@ -876,7 +876,7 @@ namespace OfficeOpenXml.Office2010.Word.DrawingGroup
         /// <summary>
         /// Initializes a new instance of the GroupShapeProperties class.
         /// </summary>
-        public GroupShapeProperties() : base()
+        public GroupShapeProperties()
         {
         }
 
@@ -1004,7 +1004,7 @@ namespace OfficeOpenXml.Office2010.Word.DrawingGroup
         /// <summary>
         /// Initializes a new instance of the GraphicFrame class.
         /// </summary>
-        public GraphicFrame() : base()
+        public GraphicFrame()
         {
         }
 

@@ -39,7 +39,7 @@ namespace OfficeOpenXml.Office2010.PowerPoint
         /// <summary>
         /// Initializes a new instance of the NonVisualContentPartProperties class.
         /// </summary>
-        public NonVisualContentPartProperties() : base()
+        public NonVisualContentPartProperties()
         {
         }
 
@@ -147,7 +147,7 @@ namespace OfficeOpenXml.Office2010.PowerPoint
         /// <summary>
         /// Initializes a new instance of the Transform2D class.
         /// </summary>
-        public Transform2D() : base()
+        public Transform2D()
         {
         }
 
@@ -273,7 +273,7 @@ namespace OfficeOpenXml.Office2010.PowerPoint
         /// <summary>
         /// Initializes a new instance of the ExtensionListModify class.
         /// </summary>
-        public ExtensionListModify() : base()
+        public ExtensionListModify()
         {
         }
 
@@ -358,7 +358,7 @@ namespace OfficeOpenXml.Office2010.PowerPoint
         /// <summary>
         /// Initializes a new instance of the Media class.
         /// </summary>
-        public Media() : base()
+        public Media()
         {
         }
 
@@ -505,7 +505,7 @@ namespace OfficeOpenXml.Office2010.PowerPoint
         /// <summary>
         /// Initializes a new instance of the VortexTransition class.
         /// </summary>
-        public VortexTransition() : base()
+        public VortexTransition()
         {
         }
 
@@ -534,7 +534,7 @@ namespace OfficeOpenXml.Office2010.PowerPoint
         /// <summary>
         /// Initializes a new instance of the PanTransition class.
         /// </summary>
-        public PanTransition() : base()
+        public PanTransition()
         {
         }
 
@@ -563,7 +563,7 @@ namespace OfficeOpenXml.Office2010.PowerPoint
         /// <summary>
         /// Initializes a new instance of the SideDirectionTransitionType class.
         /// </summary>
-        protected SideDirectionTransitionType() : base()
+        protected SideDirectionTransitionType()
         {
         }
 
@@ -602,7 +602,7 @@ namespace OfficeOpenXml.Office2010.PowerPoint
         /// <summary>
         /// Initializes a new instance of the SwitchTransition class.
         /// </summary>
-        public SwitchTransition() : base()
+        public SwitchTransition()
         {
         }
 
@@ -631,7 +631,7 @@ namespace OfficeOpenXml.Office2010.PowerPoint
         /// <summary>
         /// Initializes a new instance of the FlipTransition class.
         /// </summary>
-        public FlipTransition() : base()
+        public FlipTransition()
         {
         }
 
@@ -660,7 +660,7 @@ namespace OfficeOpenXml.Office2010.PowerPoint
         /// <summary>
         /// Initializes a new instance of the FerrisTransition class.
         /// </summary>
-        public FerrisTransition() : base()
+        public FerrisTransition()
         {
         }
 
@@ -689,7 +689,7 @@ namespace OfficeOpenXml.Office2010.PowerPoint
         /// <summary>
         /// Initializes a new instance of the GalleryTransition class.
         /// </summary>
-        public GalleryTransition() : base()
+        public GalleryTransition()
         {
         }
 
@@ -718,7 +718,7 @@ namespace OfficeOpenXml.Office2010.PowerPoint
         /// <summary>
         /// Initializes a new instance of the ConveyorTransition class.
         /// </summary>
-        public ConveyorTransition() : base()
+        public ConveyorTransition()
         {
         }
 
@@ -747,7 +747,7 @@ namespace OfficeOpenXml.Office2010.PowerPoint
         /// <summary>
         /// Initializes a new instance of the LeftRightDirectionTransitionType class.
         /// </summary>
-        protected LeftRightDirectionTransitionType() : base()
+        protected LeftRightDirectionTransitionType()
         {
         }
 
@@ -786,7 +786,7 @@ namespace OfficeOpenXml.Office2010.PowerPoint
         /// <summary>
         /// Initializes a new instance of the RippleTransition class.
         /// </summary>
-        public RippleTransition() : base()
+        public RippleTransition()
         {
         }
 
@@ -834,7 +834,7 @@ namespace OfficeOpenXml.Office2010.PowerPoint
         /// <summary>
         /// Initializes a new instance of the HoneycombTransition class.
         /// </summary>
-        public HoneycombTransition() : base()
+        public HoneycombTransition()
         {
         }
 
@@ -863,7 +863,7 @@ namespace OfficeOpenXml.Office2010.PowerPoint
         /// <summary>
         /// Initializes a new instance of the FlashTransition class.
         /// </summary>
-        public FlashTransition() : base()
+        public FlashTransition()
         {
         }
 
@@ -892,7 +892,7 @@ namespace OfficeOpenXml.Office2010.PowerPoint
         /// <summary>
         /// Initializes a new instance of the EmptyType class.
         /// </summary>
-        protected EmptyType() : base()
+        protected EmptyType()
         {
         }
 
@@ -916,7 +916,7 @@ namespace OfficeOpenXml.Office2010.PowerPoint
         /// <summary>
         /// Initializes a new instance of the PrismTransition class.
         /// </summary>
-        public PrismTransition() : base()
+        public PrismTransition()
         {
         }
 
@@ -982,7 +982,7 @@ namespace OfficeOpenXml.Office2010.PowerPoint
         /// <summary>
         /// Initializes a new instance of the DoorsTransition class.
         /// </summary>
-        public DoorsTransition() : base()
+        public DoorsTransition()
         {
         }
 
@@ -1011,7 +1011,7 @@ namespace OfficeOpenXml.Office2010.PowerPoint
         /// <summary>
         /// Initializes a new instance of the WindowTransition class.
         /// </summary>
-        public WindowTransition() : base()
+        public WindowTransition()
         {
         }
 
@@ -1040,7 +1040,7 @@ namespace OfficeOpenXml.Office2010.PowerPoint
         /// <summary>
         /// Initializes a new instance of the OrientationTransitionType class.
         /// </summary>
-        protected OrientationTransitionType() : base()
+        protected OrientationTransitionType()
         {
         }
 
@@ -1079,7 +1079,7 @@ namespace OfficeOpenXml.Office2010.PowerPoint
         /// <summary>
         /// Initializes a new instance of the GlitterTransition class.
         /// </summary>
-        public GlitterTransition() : base()
+        public GlitterTransition()
         {
         }
 
@@ -1137,7 +1137,7 @@ namespace OfficeOpenXml.Office2010.PowerPoint
         /// <summary>
         /// Initializes a new instance of the WarpTransition class.
         /// </summary>
-        public WarpTransition() : base()
+        public WarpTransition()
         {
         }
 
@@ -1181,7 +1181,7 @@ namespace OfficeOpenXml.Office2010.PowerPoint
         /// <summary>
         /// Initializes a new instance of the FlythroughTransition class.
         /// </summary>
-        public FlythroughTransition() : base()
+        public FlythroughTransition()
         {
         }
 
@@ -1236,7 +1236,7 @@ namespace OfficeOpenXml.Office2010.PowerPoint
         /// <summary>
         /// Initializes a new instance of the ShredTransition class.
         /// </summary>
-        public ShredTransition() : base()
+        public ShredTransition()
         {
         }
 
@@ -1294,7 +1294,7 @@ namespace OfficeOpenXml.Office2010.PowerPoint
         /// <summary>
         /// Initializes a new instance of the RevealTransition class.
         /// </summary>
-        public RevealTransition() : base()
+        public RevealTransition()
         {
         }
 
@@ -1349,7 +1349,7 @@ namespace OfficeOpenXml.Office2010.PowerPoint
         /// <summary>
         /// Initializes a new instance of the WheelReverseTransition class.
         /// </summary>
-        public WheelReverseTransition() : base()
+        public WheelReverseTransition()
         {
         }
 
@@ -1390,7 +1390,7 @@ namespace OfficeOpenXml.Office2010.PowerPoint
         /// <summary>
         /// Initializes a new instance of the BookmarkTarget class.
         /// </summary>
-        public BookmarkTarget() : base()
+        public BookmarkTarget()
         {
         }
 
@@ -1454,7 +1454,7 @@ namespace OfficeOpenXml.Office2010.PowerPoint
         /// <summary>
         /// Initializes a new instance of the SectionProperties class.
         /// </summary>
-        public SectionProperties() : base()
+        public SectionProperties()
         {
         }
 
@@ -1518,7 +1518,7 @@ namespace OfficeOpenXml.Office2010.PowerPoint
         /// <summary>
         /// Initializes a new instance of the SectionList class.
         /// </summary>
-        public SectionList() : base()
+        public SectionList()
         {
         }
 
@@ -1576,7 +1576,7 @@ namespace OfficeOpenXml.Office2010.PowerPoint
         /// <summary>
         /// Initializes a new instance of the BrowseMode class.
         /// </summary>
-        public BrowseMode() : base()
+        public BrowseMode()
         {
         }
 
@@ -1628,7 +1628,7 @@ namespace OfficeOpenXml.Office2010.PowerPoint
         /// <summary>
         /// Initializes a new instance of the LaserColor class.
         /// </summary>
-        public LaserColor() : base()
+        public LaserColor()
         {
         }
 
@@ -1780,7 +1780,7 @@ namespace OfficeOpenXml.Office2010.PowerPoint
         /// <summary>
         /// Initializes a new instance of the DefaultImageDpi class.
         /// </summary>
-        public DefaultImageDpi() : base()
+        public DefaultImageDpi()
         {
         }
 
@@ -1824,7 +1824,7 @@ namespace OfficeOpenXml.Office2010.PowerPoint
         /// <summary>
         /// Initializes a new instance of the DiscardImageEditData class.
         /// </summary>
-        public DiscardImageEditData() : base()
+        public DiscardImageEditData()
         {
         }
 
@@ -1868,7 +1868,7 @@ namespace OfficeOpenXml.Office2010.PowerPoint
         /// <summary>
         /// Initializes a new instance of the ShowMediaControls class.
         /// </summary>
-        public ShowMediaControls() : base()
+        public ShowMediaControls()
         {
         }
 
@@ -1918,7 +1918,7 @@ namespace OfficeOpenXml.Office2010.PowerPoint
         /// <summary>
         /// Initializes a new instance of the LaserTraceList class.
         /// </summary>
-        public LaserTraceList() : base()
+        public LaserTraceList()
         {
         }
 
@@ -1976,7 +1976,7 @@ namespace OfficeOpenXml.Office2010.PowerPoint
         /// <summary>
         /// Initializes a new instance of the CreationId class.
         /// </summary>
-        public CreationId() : base()
+        public CreationId()
         {
         }
 
@@ -2005,7 +2005,7 @@ namespace OfficeOpenXml.Office2010.PowerPoint
         /// <summary>
         /// Initializes a new instance of the ModificationId class.
         /// </summary>
-        public ModificationId() : base()
+        public ModificationId()
         {
         }
 
@@ -2034,7 +2034,7 @@ namespace OfficeOpenXml.Office2010.PowerPoint
         /// <summary>
         /// Initializes a new instance of the RandomIdType class.
         /// </summary>
-        protected RandomIdType() : base()
+        protected RandomIdType()
         {
         }
 
@@ -2085,7 +2085,7 @@ namespace OfficeOpenXml.Office2010.PowerPoint
         /// <summary>
         /// Initializes a new instance of the ShowEventRecordList class.
         /// </summary>
-        public ShowEventRecordList() : base()
+        public ShowEventRecordList()
         {
         }
 
@@ -2257,7 +2257,7 @@ namespace OfficeOpenXml.Office2010.PowerPoint
         /// <summary>
         /// Initializes a new instance of the NonVisualDrawingProperties class.
         /// </summary>
-        public NonVisualDrawingProperties() : base()
+        public NonVisualDrawingProperties()
         {
         }
 
@@ -2427,7 +2427,7 @@ namespace OfficeOpenXml.Office2010.PowerPoint
         /// <summary>
         /// Initializes a new instance of the NonVisualInkContentPartProperties class.
         /// </summary>
-        public NonVisualInkContentPartProperties() : base()
+        public NonVisualInkContentPartProperties()
         {
         }
 
@@ -2538,7 +2538,7 @@ namespace OfficeOpenXml.Office2010.PowerPoint
         /// <summary>
         /// Initializes a new instance of the ApplicationNonVisualDrawingProperties class.
         /// </summary>
-        public ApplicationNonVisualDrawingProperties() : base()
+        public ApplicationNonVisualDrawingProperties()
         {
         }
 
@@ -2652,7 +2652,7 @@ namespace OfficeOpenXml.Office2010.PowerPoint
         /// <summary>
         /// Initializes a new instance of the MediaBookmark class.
         /// </summary>
-        public MediaBookmark() : base()
+        public MediaBookmark()
         {
         }
 
@@ -2706,7 +2706,7 @@ namespace OfficeOpenXml.Office2010.PowerPoint
         /// <summary>
         /// Initializes a new instance of the MediaTrim class.
         /// </summary>
-        public MediaTrim() : base()
+        public MediaTrim()
         {
         }
 
@@ -2758,7 +2758,7 @@ namespace OfficeOpenXml.Office2010.PowerPoint
         /// <summary>
         /// Initializes a new instance of the MediaFade class.
         /// </summary>
-        public MediaFade() : base()
+        public MediaFade()
         {
         }
 
@@ -2816,7 +2816,7 @@ namespace OfficeOpenXml.Office2010.PowerPoint
         /// <summary>
         /// Initializes a new instance of the MediaBookmarkList class.
         /// </summary>
-        public MediaBookmarkList() : base()
+        public MediaBookmarkList()
         {
         }
 
@@ -2880,7 +2880,7 @@ namespace OfficeOpenXml.Office2010.PowerPoint
         /// <summary>
         /// Initializes a new instance of the ExtensionList class.
         /// </summary>
-        public ExtensionList() : base()
+        public ExtensionList()
         {
         }
 
@@ -2950,7 +2950,7 @@ namespace OfficeOpenXml.Office2010.PowerPoint
         /// <summary>
         /// Initializes a new instance of the SectionOld class.
         /// </summary>
-        public SectionOld() : base()
+        public SectionOld()
         {
         }
 
@@ -3061,7 +3061,7 @@ namespace OfficeOpenXml.Office2010.PowerPoint
         /// <summary>
         /// Initializes a new instance of the SectionSlideIdListEntry class.
         /// </summary>
-        public SectionSlideIdListEntry() : base()
+        public SectionSlideIdListEntry()
         {
         }
 
@@ -3112,7 +3112,7 @@ namespace OfficeOpenXml.Office2010.PowerPoint
         /// <summary>
         /// Initializes a new instance of the SectionSlideIdList class.
         /// </summary>
-        public SectionSlideIdList() : base()
+        public SectionSlideIdList()
         {
         }
 
@@ -3177,7 +3177,7 @@ namespace OfficeOpenXml.Office2010.PowerPoint
         /// <summary>
         /// Initializes a new instance of the Section class.
         /// </summary>
-        public Section() : base()
+        public Section()
         {
         }
 
@@ -3289,7 +3289,7 @@ namespace OfficeOpenXml.Office2010.PowerPoint
         /// <summary>
         /// Initializes a new instance of the TracePoint class.
         /// </summary>
-        public TracePoint() : base()
+        public TracePoint()
         {
         }
 
@@ -3369,7 +3369,7 @@ namespace OfficeOpenXml.Office2010.PowerPoint
         /// <summary>
         /// Initializes a new instance of the TracePointList class.
         /// </summary>
-        public TracePointList() : base()
+        public TracePointList()
         {
         }
 
@@ -3427,7 +3427,7 @@ namespace OfficeOpenXml.Office2010.PowerPoint
         /// <summary>
         /// Initializes a new instance of the TriggerEventRecord class.
         /// </summary>
-        public TriggerEventRecord() : base()
+        public TriggerEventRecord()
         {
         }
 
@@ -3500,7 +3500,7 @@ namespace OfficeOpenXml.Office2010.PowerPoint
         /// <summary>
         /// Initializes a new instance of the PlayEventRecord class.
         /// </summary>
-        public PlayEventRecord() : base()
+        public PlayEventRecord()
         {
         }
 
@@ -3529,7 +3529,7 @@ namespace OfficeOpenXml.Office2010.PowerPoint
         /// <summary>
         /// Initializes a new instance of the StopEventRecord class.
         /// </summary>
-        public StopEventRecord() : base()
+        public StopEventRecord()
         {
         }
 
@@ -3558,7 +3558,7 @@ namespace OfficeOpenXml.Office2010.PowerPoint
         /// <summary>
         /// Initializes a new instance of the PauseEventRecord class.
         /// </summary>
-        public PauseEventRecord() : base()
+        public PauseEventRecord()
         {
         }
 
@@ -3587,7 +3587,7 @@ namespace OfficeOpenXml.Office2010.PowerPoint
         /// <summary>
         /// Initializes a new instance of the ResumeEventRecord class.
         /// </summary>
-        public ResumeEventRecord() : base()
+        public ResumeEventRecord()
         {
         }
 
@@ -3616,7 +3616,7 @@ namespace OfficeOpenXml.Office2010.PowerPoint
         /// <summary>
         /// Initializes a new instance of the MediaPlaybackEventRecordType class.
         /// </summary>
-        protected MediaPlaybackEventRecordType() : base()
+        protected MediaPlaybackEventRecordType()
         {
         }
 
@@ -3669,7 +3669,7 @@ namespace OfficeOpenXml.Office2010.PowerPoint
         /// <summary>
         /// Initializes a new instance of the SeekEventRecord class.
         /// </summary>
-        public SeekEventRecord() : base()
+        public SeekEventRecord()
         {
         }
 
@@ -3741,7 +3741,7 @@ namespace OfficeOpenXml.Office2010.PowerPoint
         /// <summary>
         /// Initializes a new instance of the NullEventRecord class.
         /// </summary>
-        public NullEventRecord() : base()
+        public NullEventRecord()
         {
         }
 

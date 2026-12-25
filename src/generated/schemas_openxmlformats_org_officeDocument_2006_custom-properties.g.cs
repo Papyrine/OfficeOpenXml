@@ -35,7 +35,7 @@ namespace OfficeOpenXml.CustomProperties
         /// <summary>
         /// Initializes a new instance of the Properties class.
         /// </summary>
-        public Properties() : base()
+        public Properties()
         {
         }
 
@@ -162,7 +162,7 @@ namespace OfficeOpenXml.CustomProperties
         /// <summary>
         /// Initializes a new instance of the CustomDocumentProperty class.
         /// </summary>
-        public CustomDocumentProperty() : base()
+        public CustomDocumentProperty()
         {
         }
 

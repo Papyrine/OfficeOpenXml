@@ -42,7 +42,7 @@ namespace OfficeOpenXml.Office2013.Drawing.ChartStyle
         /// <summary>
         /// Initializes a new instance of the ColorStyle class.
         /// </summary>
-        public ColorStyle() : base()
+        public ColorStyle()
         {
         }
 
@@ -219,7 +219,7 @@ namespace OfficeOpenXml.Office2013.Drawing.ChartStyle
         /// <summary>
         /// Initializes a new instance of the ChartStyle class.
         /// </summary>
-        public ChartStyle() : base()
+        public ChartStyle()
         {
         }
 
@@ -831,7 +831,7 @@ namespace OfficeOpenXml.Office2013.Drawing.ChartStyle
         /// <summary>
         /// Initializes a new instance of the ColorStyleVariation class.
         /// </summary>
-        public ColorStyleVariation() : base()
+        public ColorStyleVariation()
         {
         }
 
@@ -955,7 +955,7 @@ namespace OfficeOpenXml.Office2013.Drawing.ChartStyle
         /// <summary>
         /// Initializes a new instance of the OfficeArtExtensionList class.
         /// </summary>
-        public OfficeArtExtensionList() : base()
+        public OfficeArtExtensionList()
         {
         }
 
@@ -1052,7 +1052,7 @@ namespace OfficeOpenXml.Office2013.Drawing.ChartStyle
         /// <summary>
         /// Initializes a new instance of the StyleColor class.
         /// </summary>
-        public StyleColor() : base()
+        public StyleColor()
         {
         }
 
@@ -1202,7 +1202,7 @@ namespace OfficeOpenXml.Office2013.Drawing.ChartStyle
         /// <summary>
         /// Initializes a new instance of the LineReference class.
         /// </summary>
-        public LineReference() : base()
+        public LineReference()
         {
         }
 
@@ -1283,7 +1283,7 @@ namespace OfficeOpenXml.Office2013.Drawing.ChartStyle
         /// <summary>
         /// Initializes a new instance of the FillReference class.
         /// </summary>
-        public FillReference() : base()
+        public FillReference()
         {
         }
 
@@ -1364,7 +1364,7 @@ namespace OfficeOpenXml.Office2013.Drawing.ChartStyle
         /// <summary>
         /// Initializes a new instance of the EffectReference class.
         /// </summary>
-        public EffectReference() : base()
+        public EffectReference()
         {
         }
 
@@ -1445,7 +1445,7 @@ namespace OfficeOpenXml.Office2013.Drawing.ChartStyle
         /// <summary>
         /// Initializes a new instance of the StyleReference class.
         /// </summary>
-        protected StyleReference() : base()
+        protected StyleReference()
         {
         }
 
@@ -1526,7 +1526,7 @@ namespace OfficeOpenXml.Office2013.Drawing.ChartStyle
         /// <summary>
         /// Initializes a new instance of the LineWidthScale class.
         /// </summary>
-        public LineWidthScale() : base()
+        public LineWidthScale()
         {
         }
 
@@ -1581,7 +1581,7 @@ namespace OfficeOpenXml.Office2013.Drawing.ChartStyle
         /// <summary>
         /// Initializes a new instance of the FontReference class.
         /// </summary>
-        public FontReference() : base()
+        public FontReference()
         {
         }
 
@@ -1704,7 +1704,7 @@ namespace OfficeOpenXml.Office2013.Drawing.ChartStyle
         /// <summary>
         /// Initializes a new instance of the ShapeProperties class.
         /// </summary>
-        public ShapeProperties() : base()
+        public ShapeProperties()
         {
         }
 
@@ -1863,7 +1863,7 @@ namespace OfficeOpenXml.Office2013.Drawing.ChartStyle
         /// <summary>
         /// Initializes a new instance of the TextCharacterPropertiesType class.
         /// </summary>
-        public TextCharacterPropertiesType() : base()
+        public TextCharacterPropertiesType()
         {
         }
 
@@ -2241,7 +2241,7 @@ namespace OfficeOpenXml.Office2013.Drawing.ChartStyle
         /// <summary>
         /// Initializes a new instance of the TextBodyProperties class.
         /// </summary>
-        public TextBodyProperties() : base()
+        public TextBodyProperties()
         {
         }
 
@@ -2569,7 +2569,7 @@ namespace OfficeOpenXml.Office2013.Drawing.ChartStyle
         /// <summary>
         /// Initializes a new instance of the CategoryAxisProperties class.
         /// </summary>
-        public CategoryAxisProperties() : base()
+        public CategoryAxisProperties()
         {
         }
 
@@ -2598,7 +2598,7 @@ namespace OfficeOpenXml.Office2013.Drawing.ChartStyle
         /// <summary>
         /// Initializes a new instance of the SeriesAxisProperties class.
         /// </summary>
-        public SeriesAxisProperties() : base()
+        public SeriesAxisProperties()
         {
         }
 
@@ -2627,7 +2627,7 @@ namespace OfficeOpenXml.Office2013.Drawing.ChartStyle
         /// <summary>
         /// Initializes a new instance of the ValueAxisProperties class.
         /// </summary>
-        public ValueAxisProperties() : base()
+        public ValueAxisProperties()
         {
         }
 
@@ -2656,7 +2656,7 @@ namespace OfficeOpenXml.Office2013.Drawing.ChartStyle
         /// <summary>
         /// Initializes a new instance of the AxisProperties class.
         /// </summary>
-        protected AxisProperties() : base()
+        protected AxisProperties()
         {
         }
 
@@ -2779,7 +2779,7 @@ namespace OfficeOpenXml.Office2013.Drawing.ChartStyle
         /// <summary>
         /// Initializes a new instance of the DataSeries class.
         /// </summary>
-        public DataSeries() : base()
+        public DataSeries()
         {
         }
 
@@ -2921,7 +2921,7 @@ namespace OfficeOpenXml.Office2013.Drawing.ChartStyle
         /// <summary>
         /// Initializes a new instance of the DataLabels class.
         /// </summary>
-        public DataLabels() : base()
+        public DataLabels()
         {
         }
 
@@ -3035,7 +3035,7 @@ namespace OfficeOpenXml.Office2013.Drawing.ChartStyle
         /// <summary>
         /// Initializes a new instance of the DataTable class.
         /// </summary>
-        public DataTable() : base()
+        public DataTable()
         {
         }
 
@@ -3121,7 +3121,7 @@ namespace OfficeOpenXml.Office2013.Drawing.ChartStyle
         /// <summary>
         /// Initializes a new instance of the Legend class.
         /// </summary>
-        public Legend() : base()
+        public Legend()
         {
         }
 
@@ -3193,7 +3193,7 @@ namespace OfficeOpenXml.Office2013.Drawing.ChartStyle
         /// <summary>
         /// Initializes a new instance of the Title class.
         /// </summary>
-        public Title() : base()
+        public Title()
         {
         }
 
@@ -3237,7 +3237,7 @@ namespace OfficeOpenXml.Office2013.Drawing.ChartStyle
         /// <summary>
         /// Initializes a new instance of the Trendline class.
         /// </summary>
-        public Trendline() : base()
+        public Trendline()
         {
         }
 
@@ -3309,7 +3309,7 @@ namespace OfficeOpenXml.Office2013.Drawing.ChartStyle
         /// <summary>
         /// Initializes a new instance of the View3DProperties class.
         /// </summary>
-        public View3DProperties() : base()
+        public View3DProperties()
         {
         }
 
@@ -3437,7 +3437,7 @@ namespace OfficeOpenXml.Office2013.Drawing.ChartStyle
         /// <summary>
         /// Initializes a new instance of the AxisTitle class.
         /// </summary>
-        public AxisTitle() : base()
+        public AxisTitle()
         {
         }
 
@@ -3516,7 +3516,7 @@ namespace OfficeOpenXml.Office2013.Drawing.ChartStyle
         /// <summary>
         /// Initializes a new instance of the CategoryAxis class.
         /// </summary>
-        public CategoryAxis() : base()
+        public CategoryAxis()
         {
         }
 
@@ -3595,7 +3595,7 @@ namespace OfficeOpenXml.Office2013.Drawing.ChartStyle
         /// <summary>
         /// Initializes a new instance of the ChartArea class.
         /// </summary>
-        public ChartArea() : base()
+        public ChartArea()
         {
         }
 
@@ -3674,7 +3674,7 @@ namespace OfficeOpenXml.Office2013.Drawing.ChartStyle
         /// <summary>
         /// Initializes a new instance of the DataLabel class.
         /// </summary>
-        public DataLabel() : base()
+        public DataLabel()
         {
         }
 
@@ -3753,7 +3753,7 @@ namespace OfficeOpenXml.Office2013.Drawing.ChartStyle
         /// <summary>
         /// Initializes a new instance of the DataLabelCallout class.
         /// </summary>
-        public DataLabelCallout() : base()
+        public DataLabelCallout()
         {
         }
 
@@ -3832,7 +3832,7 @@ namespace OfficeOpenXml.Office2013.Drawing.ChartStyle
         /// <summary>
         /// Initializes a new instance of the DataPoint class.
         /// </summary>
-        public DataPoint() : base()
+        public DataPoint()
         {
         }
 
@@ -3911,7 +3911,7 @@ namespace OfficeOpenXml.Office2013.Drawing.ChartStyle
         /// <summary>
         /// Initializes a new instance of the DataPoint3D class.
         /// </summary>
-        public DataPoint3D() : base()
+        public DataPoint3D()
         {
         }
 
@@ -3990,7 +3990,7 @@ namespace OfficeOpenXml.Office2013.Drawing.ChartStyle
         /// <summary>
         /// Initializes a new instance of the DataPointLine class.
         /// </summary>
-        public DataPointLine() : base()
+        public DataPointLine()
         {
         }
 
@@ -4069,7 +4069,7 @@ namespace OfficeOpenXml.Office2013.Drawing.ChartStyle
         /// <summary>
         /// Initializes a new instance of the DataPointMarker class.
         /// </summary>
-        public DataPointMarker() : base()
+        public DataPointMarker()
         {
         }
 
@@ -4148,7 +4148,7 @@ namespace OfficeOpenXml.Office2013.Drawing.ChartStyle
         /// <summary>
         /// Initializes a new instance of the DataPointWireframe class.
         /// </summary>
-        public DataPointWireframe() : base()
+        public DataPointWireframe()
         {
         }
 
@@ -4227,7 +4227,7 @@ namespace OfficeOpenXml.Office2013.Drawing.ChartStyle
         /// <summary>
         /// Initializes a new instance of the DataTableStyle class.
         /// </summary>
-        public DataTableStyle() : base()
+        public DataTableStyle()
         {
         }
 
@@ -4306,7 +4306,7 @@ namespace OfficeOpenXml.Office2013.Drawing.ChartStyle
         /// <summary>
         /// Initializes a new instance of the DownBar class.
         /// </summary>
-        public DownBar() : base()
+        public DownBar()
         {
         }
 
@@ -4385,7 +4385,7 @@ namespace OfficeOpenXml.Office2013.Drawing.ChartStyle
         /// <summary>
         /// Initializes a new instance of the DropLine class.
         /// </summary>
-        public DropLine() : base()
+        public DropLine()
         {
         }
 
@@ -4464,7 +4464,7 @@ namespace OfficeOpenXml.Office2013.Drawing.ChartStyle
         /// <summary>
         /// Initializes a new instance of the ErrorBar class.
         /// </summary>
-        public ErrorBar() : base()
+        public ErrorBar()
         {
         }
 
@@ -4543,7 +4543,7 @@ namespace OfficeOpenXml.Office2013.Drawing.ChartStyle
         /// <summary>
         /// Initializes a new instance of the Floor class.
         /// </summary>
-        public Floor() : base()
+        public Floor()
         {
         }
 
@@ -4622,7 +4622,7 @@ namespace OfficeOpenXml.Office2013.Drawing.ChartStyle
         /// <summary>
         /// Initializes a new instance of the GridlineMajor class.
         /// </summary>
-        public GridlineMajor() : base()
+        public GridlineMajor()
         {
         }
 
@@ -4701,7 +4701,7 @@ namespace OfficeOpenXml.Office2013.Drawing.ChartStyle
         /// <summary>
         /// Initializes a new instance of the GridlineMinor class.
         /// </summary>
-        public GridlineMinor() : base()
+        public GridlineMinor()
         {
         }
 
@@ -4780,7 +4780,7 @@ namespace OfficeOpenXml.Office2013.Drawing.ChartStyle
         /// <summary>
         /// Initializes a new instance of the HiLoLine class.
         /// </summary>
-        public HiLoLine() : base()
+        public HiLoLine()
         {
         }
 
@@ -4859,7 +4859,7 @@ namespace OfficeOpenXml.Office2013.Drawing.ChartStyle
         /// <summary>
         /// Initializes a new instance of the LeaderLine class.
         /// </summary>
-        public LeaderLine() : base()
+        public LeaderLine()
         {
         }
 
@@ -4938,7 +4938,7 @@ namespace OfficeOpenXml.Office2013.Drawing.ChartStyle
         /// <summary>
         /// Initializes a new instance of the LegendStyle class.
         /// </summary>
-        public LegendStyle() : base()
+        public LegendStyle()
         {
         }
 
@@ -5017,7 +5017,7 @@ namespace OfficeOpenXml.Office2013.Drawing.ChartStyle
         /// <summary>
         /// Initializes a new instance of the PlotArea class.
         /// </summary>
-        public PlotArea() : base()
+        public PlotArea()
         {
         }
 
@@ -5096,7 +5096,7 @@ namespace OfficeOpenXml.Office2013.Drawing.ChartStyle
         /// <summary>
         /// Initializes a new instance of the PlotArea3D class.
         /// </summary>
-        public PlotArea3D() : base()
+        public PlotArea3D()
         {
         }
 
@@ -5175,7 +5175,7 @@ namespace OfficeOpenXml.Office2013.Drawing.ChartStyle
         /// <summary>
         /// Initializes a new instance of the SeriesAxis class.
         /// </summary>
-        public SeriesAxis() : base()
+        public SeriesAxis()
         {
         }
 
@@ -5254,7 +5254,7 @@ namespace OfficeOpenXml.Office2013.Drawing.ChartStyle
         /// <summary>
         /// Initializes a new instance of the SeriesLine class.
         /// </summary>
-        public SeriesLine() : base()
+        public SeriesLine()
         {
         }
 
@@ -5333,7 +5333,7 @@ namespace OfficeOpenXml.Office2013.Drawing.ChartStyle
         /// <summary>
         /// Initializes a new instance of the TitleStyle class.
         /// </summary>
-        public TitleStyle() : base()
+        public TitleStyle()
         {
         }
 
@@ -5412,7 +5412,7 @@ namespace OfficeOpenXml.Office2013.Drawing.ChartStyle
         /// <summary>
         /// Initializes a new instance of the TrendlineStyle class.
         /// </summary>
-        public TrendlineStyle() : base()
+        public TrendlineStyle()
         {
         }
 
@@ -5491,7 +5491,7 @@ namespace OfficeOpenXml.Office2013.Drawing.ChartStyle
         /// <summary>
         /// Initializes a new instance of the TrendlineLabel class.
         /// </summary>
-        public TrendlineLabel() : base()
+        public TrendlineLabel()
         {
         }
 
@@ -5570,7 +5570,7 @@ namespace OfficeOpenXml.Office2013.Drawing.ChartStyle
         /// <summary>
         /// Initializes a new instance of the UpBar class.
         /// </summary>
-        public UpBar() : base()
+        public UpBar()
         {
         }
 
@@ -5649,7 +5649,7 @@ namespace OfficeOpenXml.Office2013.Drawing.ChartStyle
         /// <summary>
         /// Initializes a new instance of the ValueAxis class.
         /// </summary>
-        public ValueAxis() : base()
+        public ValueAxis()
         {
         }
 
@@ -5728,7 +5728,7 @@ namespace OfficeOpenXml.Office2013.Drawing.ChartStyle
         /// <summary>
         /// Initializes a new instance of the Wall class.
         /// </summary>
-        public Wall() : base()
+        public Wall()
         {
         }
 
@@ -5807,7 +5807,7 @@ namespace OfficeOpenXml.Office2013.Drawing.ChartStyle
         /// <summary>
         /// Initializes a new instance of the StyleEntry class.
         /// </summary>
-        protected StyleEntry() : base()
+        protected StyleEntry()
         {
         }
 
@@ -5993,7 +5993,7 @@ namespace OfficeOpenXml.Office2013.Drawing.ChartStyle
         /// <summary>
         /// Initializes a new instance of the MarkerLayoutProperties class.
         /// </summary>
-        public MarkerLayoutProperties() : base()
+        public MarkerLayoutProperties()
         {
         }
 

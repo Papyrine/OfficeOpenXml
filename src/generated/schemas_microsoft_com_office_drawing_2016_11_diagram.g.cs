@@ -35,7 +35,7 @@ namespace OfficeOpenXml.Office2019.Drawing.Diagram11
         /// <summary>
         /// Initializes a new instance of the NumberDiagramInfoList class.
         /// </summary>
-        public NumberDiagramInfoList() : base()
+        public NumberDiagramInfoList()
         {
         }
 
@@ -102,7 +102,7 @@ namespace OfficeOpenXml.Office2019.Drawing.Diagram11
         /// <summary>
         /// Initializes a new instance of the DiagramAutoBullet class.
         /// </summary>
-        public DiagramAutoBullet() : base()
+        public DiagramAutoBullet()
         {
         }
 
@@ -250,7 +250,7 @@ namespace OfficeOpenXml.Office2019.Drawing.Diagram11
         /// <summary>
         /// Initializes a new instance of the NumberDiagramInfo class.
         /// </summary>
-        public NumberDiagramInfo() : base()
+        public NumberDiagramInfo()
         {
         }
 

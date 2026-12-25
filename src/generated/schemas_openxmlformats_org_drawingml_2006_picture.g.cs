@@ -39,7 +39,7 @@ namespace OfficeOpenXml.Drawing.Pictures
         /// <summary>
         /// Initializes a new instance of the Picture class.
         /// </summary>
-        public Picture() : base()
+        public Picture()
         {
         }
 
@@ -177,7 +177,7 @@ namespace OfficeOpenXml.Drawing.Pictures
         /// <summary>
         /// Initializes a new instance of the NonVisualDrawingProperties class.
         /// </summary>
-        public NonVisualDrawingProperties() : base()
+        public NonVisualDrawingProperties()
         {
         }
 
@@ -347,7 +347,7 @@ namespace OfficeOpenXml.Drawing.Pictures
         /// <summary>
         /// Initializes a new instance of the NonVisualPictureDrawingProperties class.
         /// </summary>
-        public NonVisualPictureDrawingProperties() : base()
+        public NonVisualPictureDrawingProperties()
         {
         }
 
@@ -451,7 +451,7 @@ namespace OfficeOpenXml.Drawing.Pictures
         /// <summary>
         /// Initializes a new instance of the NonVisualPictureProperties class.
         /// </summary>
-        public NonVisualPictureProperties() : base()
+        public NonVisualPictureProperties()
         {
         }
 
@@ -545,7 +545,7 @@ namespace OfficeOpenXml.Drawing.Pictures
         /// <summary>
         /// Initializes a new instance of the BlipFill class.
         /// </summary>
-        public BlipFill() : base()
+        public BlipFill()
         {
         }
 
@@ -683,7 +683,7 @@ namespace OfficeOpenXml.Drawing.Pictures
         /// <summary>
         /// Initializes a new instance of the ShapeProperties class.
         /// </summary>
-        public ShapeProperties() : base()
+        public ShapeProperties()
         {
         }
 

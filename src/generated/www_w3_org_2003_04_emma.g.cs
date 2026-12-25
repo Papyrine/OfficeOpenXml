@@ -29,7 +29,7 @@ namespace OfficeOpenXml.EMMA
         /// <summary>
         /// Initializes a new instance of the DerivedFrom class.
         /// </summary>
-        public DerivedFrom() : base()
+        public DerivedFrom()
         {
         }
 
@@ -84,7 +84,7 @@ namespace OfficeOpenXml.EMMA
         /// <summary>
         /// Initializes a new instance of the Info class.
         /// </summary>
-        public Info() : base()
+        public Info()
         {
         }
 
@@ -162,7 +162,7 @@ namespace OfficeOpenXml.EMMA
         /// <summary>
         /// Initializes a new instance of the Lattice class.
         /// </summary>
-        public Lattice() : base()
+        public Lattice()
         {
         }
 
@@ -279,7 +279,7 @@ namespace OfficeOpenXml.EMMA
         /// <summary>
         /// Initializes a new instance of the Literal class.
         /// </summary>
-        public Literal() : base()
+        public Literal()
         {
         }
 
@@ -330,7 +330,7 @@ namespace OfficeOpenXml.EMMA
         /// <summary>
         /// Initializes a new instance of the Interpretation class.
         /// </summary>
-        public Interpretation() : base()
+        public Interpretation()
         {
         }
 
@@ -783,7 +783,7 @@ namespace OfficeOpenXml.EMMA
         /// <summary>
         /// Initializes a new instance of the OneOf class.
         /// </summary>
-        public OneOf() : base()
+        public OneOf()
         {
         }
 
@@ -1221,7 +1221,7 @@ namespace OfficeOpenXml.EMMA
         /// <summary>
         /// Initializes a new instance of the Group class.
         /// </summary>
-        public Group() : base()
+        public Group()
         {
         }
 
@@ -1648,7 +1648,7 @@ namespace OfficeOpenXml.EMMA
         /// <summary>
         /// Initializes a new instance of the Sequence class.
         /// </summary>
-        public Sequence() : base()
+        public Sequence()
         {
         }
 
@@ -2062,7 +2062,7 @@ namespace OfficeOpenXml.EMMA
         /// <summary>
         /// Initializes a new instance of the GroupInfo class.
         /// </summary>
-        public GroupInfo() : base()
+        public GroupInfo()
         {
         }
 
@@ -2142,7 +2142,7 @@ namespace OfficeOpenXml.EMMA
         /// <summary>
         /// Initializes a new instance of the Derivation class.
         /// </summary>
-        public Derivation() : base()
+        public Derivation()
         {
         }
 
@@ -2205,7 +2205,7 @@ namespace OfficeOpenXml.EMMA
         /// <summary>
         /// Initializes a new instance of the Grammar class.
         /// </summary>
-        public Grammar() : base()
+        public Grammar()
         {
         }
 
@@ -2264,7 +2264,7 @@ namespace OfficeOpenXml.EMMA
         /// <summary>
         /// Initializes a new instance of the Model class.
         /// </summary>
-        public Model() : base()
+        public Model()
         {
         }
 
@@ -2356,7 +2356,7 @@ namespace OfficeOpenXml.EMMA
         /// <summary>
         /// Initializes a new instance of the EndPointInfo class.
         /// </summary>
-        public EndPointInfo() : base()
+        public EndPointInfo()
         {
         }
 
@@ -2429,7 +2429,7 @@ namespace OfficeOpenXml.EMMA
         /// <summary>
         /// Initializes a new instance of the EndPoint class.
         /// </summary>
-        public EndPoint() : base()
+        public EndPoint()
         {
         }
 
@@ -2647,7 +2647,7 @@ namespace OfficeOpenXml.EMMA
         /// <summary>
         /// Initializes a new instance of the Node class.
         /// </summary>
-        public Node() : base()
+        public Node()
         {
         }
 
@@ -2760,7 +2760,7 @@ namespace OfficeOpenXml.EMMA
         /// <summary>
         /// Initializes a new instance of the Arc class.
         /// </summary>
-        public Arc() : base()
+        public Arc()
         {
         }
 
@@ -3008,7 +3008,7 @@ namespace OfficeOpenXml.EMMA
         /// <summary>
         /// Initializes a new instance of the Emma class.
         /// </summary>
-        public Emma() : base()
+        public Emma()
         {
         }
 

@@ -33,7 +33,7 @@ namespace OfficeOpenXml.Vml
         /// <summary>
         /// Initializes a new instance of the Path class.
         /// </summary>
-        public Path() : base()
+        public Path()
         {
         }
 
@@ -246,7 +246,7 @@ namespace OfficeOpenXml.Vml
         /// <summary>
         /// Initializes a new instance of the Formulas class.
         /// </summary>
-        public Formulas() : base()
+        public Formulas()
         {
         }
 
@@ -309,7 +309,7 @@ namespace OfficeOpenXml.Vml
         /// <summary>
         /// Initializes a new instance of the ShapeHandles class.
         /// </summary>
-        public ShapeHandles() : base()
+        public ShapeHandles()
         {
         }
 
@@ -372,7 +372,7 @@ namespace OfficeOpenXml.Vml
         /// <summary>
         /// Initializes a new instance of the Fill class.
         /// </summary>
-        public Fill() : base()
+        public Fill()
         {
         }
 
@@ -764,7 +764,7 @@ namespace OfficeOpenXml.Vml
         /// <summary>
         /// Initializes a new instance of the Stroke class.
         /// </summary>
-        public Stroke() : base()
+        public Stroke()
         {
         }
 
@@ -1223,7 +1223,7 @@ namespace OfficeOpenXml.Vml
         /// <summary>
         /// Initializes a new instance of the Shadow class.
         /// </summary>
-        public Shadow() : base()
+        public Shadow()
         {
         }
 
@@ -1380,7 +1380,7 @@ namespace OfficeOpenXml.Vml
         /// <summary>
         /// Initializes a new instance of the TextBox class.
         /// </summary>
-        public TextBox() : base()
+        public TextBox()
         {
         }
 
@@ -1487,7 +1487,7 @@ namespace OfficeOpenXml.Vml
         /// <summary>
         /// Initializes a new instance of the TextPath class.
         /// </summary>
-        public TextPath() : base()
+        public TextPath()
         {
         }
 
@@ -1605,7 +1605,7 @@ namespace OfficeOpenXml.Vml
         /// <summary>
         /// Initializes a new instance of the ImageData class.
         /// </summary>
-        public ImageData() : base()
+        public ImageData()
         {
         }
 
@@ -1899,7 +1899,7 @@ namespace OfficeOpenXml.Vml
         /// <summary>
         /// Initializes a new instance of the Shape class.
         /// </summary>
-        public Shape() : base()
+        public Shape()
         {
         }
 
@@ -2767,7 +2767,7 @@ namespace OfficeOpenXml.Vml
         /// <summary>
         /// Initializes a new instance of the Shapetype class.
         /// </summary>
-        public Shapetype() : base()
+        public Shapetype()
         {
         }
 
@@ -3604,7 +3604,7 @@ namespace OfficeOpenXml.Vml
         /// <summary>
         /// Initializes a new instance of the Group class.
         /// </summary>
-        public Group() : base()
+        public Group()
         {
         }
 
@@ -4144,7 +4144,7 @@ namespace OfficeOpenXml.Vml
         /// <summary>
         /// Initializes a new instance of the Background class.
         /// </summary>
-        public Background() : base()
+        public Background()
         {
         }
 
@@ -4336,7 +4336,7 @@ namespace OfficeOpenXml.Vml
         /// <summary>
         /// Initializes a new instance of the Arc class.
         /// </summary>
-        public Arc() : base()
+        public Arc()
         {
         }
 
@@ -5172,7 +5172,7 @@ namespace OfficeOpenXml.Vml
         /// <summary>
         /// Initializes a new instance of the Curve class.
         /// </summary>
-        public Curve() : base()
+        public Curve()
         {
         }
 
@@ -6036,7 +6036,7 @@ namespace OfficeOpenXml.Vml
         /// <summary>
         /// Initializes a new instance of the ImageFile class.
         /// </summary>
-        public ImageFile() : base()
+        public ImageFile()
         {
         }
 
@@ -6955,7 +6955,7 @@ namespace OfficeOpenXml.Vml
         /// <summary>
         /// Initializes a new instance of the Line class.
         /// </summary>
-        public Line() : base()
+        public Line()
         {
         }
 
@@ -7795,7 +7795,7 @@ namespace OfficeOpenXml.Vml
         /// <summary>
         /// Initializes a new instance of the Oval class.
         /// </summary>
-        public Oval() : base()
+        public Oval()
         {
         }
 
@@ -8616,7 +8616,7 @@ namespace OfficeOpenXml.Vml
         /// <summary>
         /// Initializes a new instance of the PolyLine class.
         /// </summary>
-        public PolyLine() : base()
+        public PolyLine()
         {
         }
 
@@ -9448,7 +9448,7 @@ namespace OfficeOpenXml.Vml
         /// <summary>
         /// Initializes a new instance of the Rectangle class.
         /// </summary>
-        public Rectangle() : base()
+        public Rectangle()
         {
         }
 
@@ -10268,7 +10268,7 @@ namespace OfficeOpenXml.Vml
         /// <summary>
         /// Initializes a new instance of the RoundRectangle class.
         /// </summary>
-        public RoundRectangle() : base()
+        public RoundRectangle()
         {
         }
 
@@ -11060,7 +11060,7 @@ namespace OfficeOpenXml.Vml
         /// <summary>
         /// Initializes a new instance of the ShapeHandle class.
         /// </summary>
-        public ShapeHandle() : base()
+        public ShapeHandle()
         {
         }
 
@@ -11188,7 +11188,7 @@ namespace OfficeOpenXml.Vml
         /// <summary>
         /// Initializes a new instance of the Formula class.
         /// </summary>
-        public Formula() : base()
+        public Formula()
         {
         }
 

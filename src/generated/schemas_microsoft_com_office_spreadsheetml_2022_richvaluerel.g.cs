@@ -36,7 +36,7 @@ namespace OfficeOpenXml.Office.Y2022.RichValueRel
         /// <summary>
         /// Initializes a new instance of the RichValueRels class.
         /// </summary>
-        public RichValueRels() : base()
+        public RichValueRels()
         {
         }
 
@@ -96,7 +96,7 @@ namespace OfficeOpenXml.Office.Y2022.RichValueRel
         /// <summary>
         /// Initializes a new instance of the RichValueRelRelationship class.
         /// </summary>
-        public RichValueRelRelationship() : base()
+        public RichValueRelRelationship()
         {
         }
 
@@ -149,7 +149,7 @@ namespace OfficeOpenXml.Office.Y2022.RichValueRel
         /// <summary>
         /// Initializes a new instance of the ExtensionList class.
         /// </summary>
-        public ExtensionList() : base()
+        public ExtensionList()
         {
         }
 

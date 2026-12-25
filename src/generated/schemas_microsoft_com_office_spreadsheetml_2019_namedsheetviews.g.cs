@@ -38,7 +38,7 @@ namespace OfficeOpenXml.Office2021.Excel.NamedSheetViews
         /// <summary>
         /// Initializes a new instance of the NamedSheetViews class.
         /// </summary>
-        public NamedSheetViews() : base()
+        public NamedSheetViews()
         {
         }
 
@@ -136,7 +136,7 @@ namespace OfficeOpenXml.Office2021.Excel.NamedSheetViews
         /// <summary>
         /// Initializes a new instance of the NamedSheetView class.
         /// </summary>
-        public NamedSheetView() : base()
+        public NamedSheetView()
         {
         }
 
@@ -232,7 +232,7 @@ namespace OfficeOpenXml.Office2021.Excel.NamedSheetViews
         /// <summary>
         /// Initializes a new instance of the ExtensionList class.
         /// </summary>
-        public ExtensionList() : base()
+        public ExtensionList()
         {
         }
 
@@ -304,7 +304,7 @@ namespace OfficeOpenXml.Office2021.Excel.NamedSheetViews
         /// <summary>
         /// Initializes a new instance of the NsvFilter class.
         /// </summary>
-        public NsvFilter() : base()
+        public NsvFilter()
         {
         }
 
@@ -412,7 +412,7 @@ namespace OfficeOpenXml.Office2021.Excel.NamedSheetViews
         /// <summary>
         /// Initializes a new instance of the ColumnFilter class.
         /// </summary>
-        public ColumnFilter() : base()
+        public ColumnFilter()
         {
         }
 
@@ -523,7 +523,7 @@ namespace OfficeOpenXml.Office2021.Excel.NamedSheetViews
         /// <summary>
         /// Initializes a new instance of the SortRules class.
         /// </summary>
-        public SortRules() : base()
+        public SortRules()
         {
         }
 
@@ -618,7 +618,7 @@ namespace OfficeOpenXml.Office2021.Excel.NamedSheetViews
         /// <summary>
         /// Initializes a new instance of the DifferentialFormatType class.
         /// </summary>
-        public DifferentialFormatType() : base()
+        public DifferentialFormatType()
         {
         }
 
@@ -793,7 +793,7 @@ namespace OfficeOpenXml.Office2021.Excel.NamedSheetViews
         /// <summary>
         /// Initializes a new instance of the FilterColumn class.
         /// </summary>
-        public FilterColumn() : base()
+        public FilterColumn()
         {
         }
 
@@ -1029,7 +1029,7 @@ namespace OfficeOpenXml.Office2021.Excel.NamedSheetViews
         /// <summary>
         /// Initializes a new instance of the SortRule class.
         /// </summary>
-        public SortRule() : base()
+        public SortRule()
         {
         }
 
@@ -1136,7 +1136,7 @@ namespace OfficeOpenXml.Office2021.Excel.NamedSheetViews
         /// <summary>
         /// Initializes a new instance of the SortCondition class.
         /// </summary>
-        public SortCondition() : base()
+        public SortCondition()
         {
         }
 
@@ -1246,7 +1246,7 @@ namespace OfficeOpenXml.Office2021.Excel.NamedSheetViews
         /// <summary>
         /// Initializes a new instance of the RichSortCondition class.
         /// </summary>
-        public RichSortCondition() : base()
+        public RichSortCondition()
         {
         }
 

@@ -36,7 +36,7 @@ namespace OfficeOpenXml.Office2021.DocumentTasks
         /// <summary>
         /// Initializes a new instance of the Tasks class.
         /// </summary>
-        public Tasks() : base()
+        public Tasks()
         {
         }
 
@@ -135,7 +135,7 @@ namespace OfficeOpenXml.Office2021.DocumentTasks
         /// <summary>
         /// Initializes a new instance of the Task class.
         /// </summary>
-        public Task() : base()
+        public Task()
         {
         }
 
@@ -258,7 +258,7 @@ namespace OfficeOpenXml.Office2021.DocumentTasks
         /// <summary>
         /// Initializes a new instance of the ExtensionList class.
         /// </summary>
-        public ExtensionList() : base()
+        public ExtensionList()
         {
         }
 
@@ -323,7 +323,7 @@ namespace OfficeOpenXml.Office2021.DocumentTasks
         /// <summary>
         /// Initializes a new instance of the TaskAnchor class.
         /// </summary>
-        public TaskAnchor() : base()
+        public TaskAnchor()
         {
         }
 
@@ -415,7 +415,7 @@ namespace OfficeOpenXml.Office2021.DocumentTasks
         /// <summary>
         /// Initializes a new instance of the TaskHistory class.
         /// </summary>
-        public TaskHistory() : base()
+        public TaskHistory()
         {
         }
 
@@ -492,7 +492,7 @@ namespace OfficeOpenXml.Office2021.DocumentTasks
         /// <summary>
         /// Initializes a new instance of the TaskHistoryEvent class.
         /// </summary>
-        public TaskHistoryEvent() : base()
+        public TaskHistoryEvent()
         {
         }
 
@@ -635,7 +635,7 @@ namespace OfficeOpenXml.Office2021.DocumentTasks
         /// <summary>
         /// Initializes a new instance of the AttributionTaskUser class.
         /// </summary>
-        public AttributionTaskUser() : base()
+        public AttributionTaskUser()
         {
         }
 
@@ -664,7 +664,7 @@ namespace OfficeOpenXml.Office2021.DocumentTasks
         /// <summary>
         /// Initializes a new instance of the AssignTaskUser class.
         /// </summary>
-        public AssignTaskUser() : base()
+        public AssignTaskUser()
         {
         }
 
@@ -693,7 +693,7 @@ namespace OfficeOpenXml.Office2021.DocumentTasks
         /// <summary>
         /// Initializes a new instance of the UnassignTaskUser class.
         /// </summary>
-        public UnassignTaskUser() : base()
+        public UnassignTaskUser()
         {
         }
 
@@ -722,7 +722,7 @@ namespace OfficeOpenXml.Office2021.DocumentTasks
         /// <summary>
         /// Initializes a new instance of the OpenXmlTaskUserElement class.
         /// </summary>
-        protected OpenXmlTaskUserElement() : base()
+        protected OpenXmlTaskUserElement()
         {
         }
 
@@ -789,7 +789,7 @@ namespace OfficeOpenXml.Office2021.DocumentTasks
         /// <summary>
         /// Initializes a new instance of the TaskCreateEventInfo class.
         /// </summary>
-        public TaskCreateEventInfo() : base()
+        public TaskCreateEventInfo()
         {
         }
 
@@ -818,7 +818,7 @@ namespace OfficeOpenXml.Office2021.DocumentTasks
         /// <summary>
         /// Initializes a new instance of the TaskTitleEventInfo class.
         /// </summary>
-        public TaskTitleEventInfo() : base()
+        public TaskTitleEventInfo()
         {
         }
 
@@ -862,7 +862,7 @@ namespace OfficeOpenXml.Office2021.DocumentTasks
         /// <summary>
         /// Initializes a new instance of the TaskScheduleEventInfo class.
         /// </summary>
-        public TaskScheduleEventInfo() : base()
+        public TaskScheduleEventInfo()
         {
         }
 
@@ -914,7 +914,7 @@ namespace OfficeOpenXml.Office2021.DocumentTasks
         /// <summary>
         /// Initializes a new instance of the TaskProgressEventInfo class.
         /// </summary>
-        public TaskProgressEventInfo() : base()
+        public TaskProgressEventInfo()
         {
         }
 
@@ -959,7 +959,7 @@ namespace OfficeOpenXml.Office2021.DocumentTasks
         /// <summary>
         /// Initializes a new instance of the TaskPriorityEventInfo class.
         /// </summary>
-        public TaskPriorityEventInfo() : base()
+        public TaskPriorityEventInfo()
         {
         }
 
@@ -1004,7 +1004,7 @@ namespace OfficeOpenXml.Office2021.DocumentTasks
         /// <summary>
         /// Initializes a new instance of the TaskDeleteEventInfo class.
         /// </summary>
-        public TaskDeleteEventInfo() : base()
+        public TaskDeleteEventInfo()
         {
         }
 
@@ -1033,7 +1033,7 @@ namespace OfficeOpenXml.Office2021.DocumentTasks
         /// <summary>
         /// Initializes a new instance of the TaskUndeleteEventInfo class.
         /// </summary>
-        public TaskUndeleteEventInfo() : base()
+        public TaskUndeleteEventInfo()
         {
         }
 
@@ -1062,7 +1062,7 @@ namespace OfficeOpenXml.Office2021.DocumentTasks
         /// <summary>
         /// Initializes a new instance of the TaskUnassignAll class.
         /// </summary>
-        public TaskUnassignAll() : base()
+        public TaskUnassignAll()
         {
         }
 
@@ -1091,7 +1091,7 @@ namespace OfficeOpenXml.Office2021.DocumentTasks
         /// <summary>
         /// Initializes a new instance of the TaskUndo class.
         /// </summary>
-        public TaskUndo() : base()
+        public TaskUndo()
         {
         }
 
@@ -1136,7 +1136,7 @@ namespace OfficeOpenXml.Office2021.DocumentTasks
         /// <summary>
         /// Initializes a new instance of the CommentAnchor class.
         /// </summary>
-        public CommentAnchor() : base()
+        public CommentAnchor()
         {
         }
 

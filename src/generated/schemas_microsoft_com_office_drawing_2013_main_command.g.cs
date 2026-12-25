@@ -29,7 +29,7 @@ namespace OfficeOpenXml.Office2016.Drawing.Command
         /// <summary>
         /// Initializes a new instance of the ShapeMoniker class.
         /// </summary>
-        public ShapeMoniker() : base()
+        public ShapeMoniker()
         {
         }
 
@@ -87,7 +87,7 @@ namespace OfficeOpenXml.Office2016.Drawing.Command
         /// <summary>
         /// Initializes a new instance of the GroupShapeMoniker class.
         /// </summary>
-        public GroupShapeMoniker() : base()
+        public GroupShapeMoniker()
         {
         }
 
@@ -145,7 +145,7 @@ namespace OfficeOpenXml.Office2016.Drawing.Command
         /// <summary>
         /// Initializes a new instance of the GraphicFrameMoniker class.
         /// </summary>
-        public GraphicFrameMoniker() : base()
+        public GraphicFrameMoniker()
         {
         }
 
@@ -203,7 +203,7 @@ namespace OfficeOpenXml.Office2016.Drawing.Command
         /// <summary>
         /// Initializes a new instance of the ConnectorMoniker class.
         /// </summary>
-        public ConnectorMoniker() : base()
+        public ConnectorMoniker()
         {
         }
 
@@ -261,7 +261,7 @@ namespace OfficeOpenXml.Office2016.Drawing.Command
         /// <summary>
         /// Initializes a new instance of the PictureMoniker class.
         /// </summary>
-        public PictureMoniker() : base()
+        public PictureMoniker()
         {
         }
 
@@ -319,7 +319,7 @@ namespace OfficeOpenXml.Office2016.Drawing.Command
         /// <summary>
         /// Initializes a new instance of the InkMoniker class.
         /// </summary>
-        public InkMoniker() : base()
+        public InkMoniker()
         {
         }
 
@@ -377,7 +377,7 @@ namespace OfficeOpenXml.Office2016.Drawing.Command
         /// <summary>
         /// Initializes a new instance of the DrawingMonikerList class.
         /// </summary>
-        public DrawingMonikerList() : base()
+        public DrawingMonikerList()
         {
         }
 
@@ -441,7 +441,7 @@ namespace OfficeOpenXml.Office2016.Drawing.Command
         /// <summary>
         /// Initializes a new instance of the Transform2D class.
         /// </summary>
-        public Transform2D() : base()
+        public Transform2D()
         {
         }
 
@@ -561,7 +561,7 @@ namespace OfficeOpenXml.Office2016.Drawing.Command
         /// <summary>
         /// Initializes a new instance of the GroupShapeMonikerList class.
         /// </summary>
-        public GroupShapeMonikerList() : base()
+        public GroupShapeMonikerList()
         {
         }
 
@@ -618,7 +618,7 @@ namespace OfficeOpenXml.Office2016.Drawing.Command
         /// <summary>
         /// Initializes a new instance of the DrawingElementPackage class.
         /// </summary>
-        public DrawingElementPackage() : base()
+        public DrawingElementPackage()
         {
         }
 
@@ -647,7 +647,7 @@ namespace OfficeOpenXml.Office2016.Drawing.Command
         /// <summary>
         /// Initializes a new instance of the DeMkLstDrawingElementMonikerList class.
         /// </summary>
-        public DeMkLstDrawingElementMonikerList() : base()
+        public DeMkLstDrawingElementMonikerList()
         {
         }
 
@@ -704,7 +704,7 @@ namespace OfficeOpenXml.Office2016.Drawing.Command
         /// <summary>
         /// Initializes a new instance of the DeMasterMkLstDrawingElementMonikerList class.
         /// </summary>
-        public DeMasterMkLstDrawingElementMonikerList() : base()
+        public DeMasterMkLstDrawingElementMonikerList()
         {
         }
 
@@ -761,7 +761,7 @@ namespace OfficeOpenXml.Office2016.Drawing.Command
         /// <summary>
         /// Initializes a new instance of the DeSrcMkLstDrawingElementMonikerList class.
         /// </summary>
-        public DeSrcMkLstDrawingElementMonikerList() : base()
+        public DeSrcMkLstDrawingElementMonikerList()
         {
         }
 
@@ -818,7 +818,7 @@ namespace OfficeOpenXml.Office2016.Drawing.Command
         /// <summary>
         /// Initializes a new instance of the DeTgtMkLstDrawingElementMonikerList class.
         /// </summary>
-        public DeTgtMkLstDrawingElementMonikerList() : base()
+        public DeTgtMkLstDrawingElementMonikerList()
         {
         }
 
@@ -875,7 +875,7 @@ namespace OfficeOpenXml.Office2016.Drawing.Command
         /// <summary>
         /// Initializes a new instance of the OpenXmlDrawingElementMonikerListElement class.
         /// </summary>
-        protected OpenXmlDrawingElementMonikerListElement() : base()
+        protected OpenXmlDrawingElementMonikerListElement()
         {
         }
 
@@ -923,7 +923,7 @@ namespace OfficeOpenXml.Office2016.Drawing.Command
         /// <summary>
         /// Initializes a new instance of the ImgDataImgData class.
         /// </summary>
-        public ImgDataImgData() : base()
+        public ImgDataImgData()
         {
         }
 
@@ -965,7 +965,7 @@ namespace OfficeOpenXml.Office2016.Drawing.Command
         /// <summary>
         /// Initializes a new instance of the OrigImgDataImgData class.
         /// </summary>
-        public OrigImgDataImgData() : base()
+        public OrigImgDataImgData()
         {
         }
 
@@ -1007,7 +1007,7 @@ namespace OfficeOpenXml.Office2016.Drawing.Command
         /// <summary>
         /// Initializes a new instance of the SndDataImgData class.
         /// </summary>
-        public SndDataImgData() : base()
+        public SndDataImgData()
         {
         }
 
@@ -1049,7 +1049,7 @@ namespace OfficeOpenXml.Office2016.Drawing.Command
         /// <summary>
         /// Initializes a new instance of the OpenXmlImgDataElement class.
         /// </summary>
-        protected OpenXmlImgDataElement() : base()
+        protected OpenXmlImgDataElement()
         {
         }
 
@@ -1086,7 +1086,7 @@ namespace OfficeOpenXml.Office2016.Drawing.Command
         /// <summary>
         /// Initializes a new instance of the ResourceUrl class.
         /// </summary>
-        public ResourceUrl() : base()
+        public ResourceUrl()
         {
         }
 
@@ -1144,7 +1144,7 @@ namespace OfficeOpenXml.Office2016.Drawing.Command
         /// <summary>
         /// Initializes a new instance of the TextBodyPackage class.
         /// </summary>
-        public TextBodyPackage() : base()
+        public TextBodyPackage()
         {
         }
 
@@ -1188,7 +1188,7 @@ namespace OfficeOpenXml.Office2016.Drawing.Command
         /// <summary>
         /// Initializes a new instance of the GroupCommand class.
         /// </summary>
-        public GroupCommand() : base()
+        public GroupCommand()
         {
         }
 
@@ -1317,7 +1317,7 @@ namespace OfficeOpenXml.Office2016.Drawing.Command
         /// <summary>
         /// Initializes a new instance of the ImgLink class.
         /// </summary>
-        public ImgLink() : base()
+        public ImgLink()
         {
         }
 
@@ -1362,7 +1362,7 @@ namespace OfficeOpenXml.Office2016.Drawing.Command
         /// <summary>
         /// Initializes a new instance of the DocumentContextMonikerList class.
         /// </summary>
-        public DocumentContextMonikerList() : base()
+        public DocumentContextMonikerList()
         {
         }
 
@@ -1419,7 +1419,7 @@ namespace OfficeOpenXml.Office2016.Drawing.Command
         /// <summary>
         /// Initializes a new instance of the GraphicParentMonikerList class.
         /// </summary>
-        public GraphicParentMonikerList() : base()
+        public GraphicParentMonikerList()
         {
         }
 
@@ -1476,7 +1476,7 @@ namespace OfficeOpenXml.Office2016.Drawing.Command
         /// <summary>
         /// Initializes a new instance of the ShapeMonikerList class.
         /// </summary>
-        public ShapeMonikerList() : base()
+        public ShapeMonikerList()
         {
         }
 
@@ -1533,7 +1533,7 @@ namespace OfficeOpenXml.Office2016.Drawing.Command
         /// <summary>
         /// Initializes a new instance of the GraphicFrameMonikerList class.
         /// </summary>
-        public GraphicFrameMonikerList() : base()
+        public GraphicFrameMonikerList()
         {
         }
 
@@ -1590,7 +1590,7 @@ namespace OfficeOpenXml.Office2016.Drawing.Command
         /// <summary>
         /// Initializes a new instance of the ConnectorMonikerList class.
         /// </summary>
-        public ConnectorMonikerList() : base()
+        public ConnectorMonikerList()
         {
         }
 
@@ -1647,7 +1647,7 @@ namespace OfficeOpenXml.Office2016.Drawing.Command
         /// <summary>
         /// Initializes a new instance of the PictureMonikerList class.
         /// </summary>
-        public PictureMonikerList() : base()
+        public PictureMonikerList()
         {
         }
 
@@ -1704,7 +1704,7 @@ namespace OfficeOpenXml.Office2016.Drawing.Command
         /// <summary>
         /// Initializes a new instance of the InkMonikerList class.
         /// </summary>
-        public InkMonikerList() : base()
+        public InkMonikerList()
         {
         }
 
@@ -1761,7 +1761,7 @@ namespace OfficeOpenXml.Office2016.Drawing.Command
         /// <summary>
         /// Initializes a new instance of the TextBodyMonikerList class.
         /// </summary>
-        public TextBodyMonikerList() : base()
+        public TextBodyMonikerList()
         {
         }
 
@@ -1818,7 +1818,7 @@ namespace OfficeOpenXml.Office2016.Drawing.Command
         /// <summary>
         /// Initializes a new instance of the TextCharRangeMonikerList class.
         /// </summary>
-        public TextCharRangeMonikerList() : base()
+        public TextCharRangeMonikerList()
         {
         }
 
@@ -1875,7 +1875,7 @@ namespace OfficeOpenXml.Office2016.Drawing.Command
         /// <summary>
         /// Initializes a new instance of the HyperlinkMonikerList class.
         /// </summary>
-        public HyperlinkMonikerList() : base()
+        public HyperlinkMonikerList()
         {
         }
 
@@ -1932,7 +1932,7 @@ namespace OfficeOpenXml.Office2016.Drawing.Command
         /// <summary>
         /// Initializes a new instance of the Model3DMonikerList class.
         /// </summary>
-        public Model3DMonikerList() : base()
+        public Model3DMonikerList()
         {
         }
 
@@ -1989,7 +1989,7 @@ namespace OfficeOpenXml.Office2016.Drawing.Command
         /// <summary>
         /// Initializes a new instance of the ViewSelectionStgList class.
         /// </summary>
-        public ViewSelectionStgList() : base()
+        public ViewSelectionStgList()
         {
         }
 
@@ -2046,7 +2046,7 @@ namespace OfficeOpenXml.Office2016.Drawing.Command
         /// <summary>
         /// Initializes a new instance of the EditorSelectionStgList class.
         /// </summary>
-        public EditorSelectionStgList() : base()
+        public EditorSelectionStgList()
         {
         }
 
@@ -2103,7 +2103,7 @@ namespace OfficeOpenXml.Office2016.Drawing.Command
         /// <summary>
         /// Initializes a new instance of the DrawingSelectionStgList class.
         /// </summary>
-        public DrawingSelectionStgList() : base()
+        public DrawingSelectionStgList()
         {
         }
 
@@ -2160,7 +2160,7 @@ namespace OfficeOpenXml.Office2016.Drawing.Command
         /// <summary>
         /// Initializes a new instance of the TableMonikerList class.
         /// </summary>
-        public TableMonikerList() : base()
+        public TableMonikerList()
         {
         }
 
@@ -2217,7 +2217,7 @@ namespace OfficeOpenXml.Office2016.Drawing.Command
         /// <summary>
         /// Initializes a new instance of the TableCellMonikerList class.
         /// </summary>
-        public TableCellMonikerList() : base()
+        public TableCellMonikerList()
         {
         }
 
@@ -2274,7 +2274,7 @@ namespace OfficeOpenXml.Office2016.Drawing.Command
         /// <summary>
         /// Initializes a new instance of the TableRowMonikerList class.
         /// </summary>
-        public TableRowMonikerList() : base()
+        public TableRowMonikerList()
         {
         }
 
@@ -2331,7 +2331,7 @@ namespace OfficeOpenXml.Office2016.Drawing.Command
         /// <summary>
         /// Initializes a new instance of the TableColumnMonikerList class.
         /// </summary>
-        public TableColumnMonikerList() : base()
+        public TableColumnMonikerList()
         {
         }
 
@@ -2388,7 +2388,7 @@ namespace OfficeOpenXml.Office2016.Drawing.Command
         /// <summary>
         /// Initializes a new instance of the ModifyNonVisualDrawingProps class.
         /// </summary>
-        public ModifyNonVisualDrawingProps() : base()
+        public ModifyNonVisualDrawingProps()
         {
         }
 
@@ -2484,7 +2484,7 @@ namespace OfficeOpenXml.Office2016.Drawing.Command
         /// <summary>
         /// Initializes a new instance of the ModifyTransformProps class.
         /// </summary>
-        public ModifyTransformProps() : base()
+        public ModifyTransformProps()
         {
         }
 
@@ -2603,7 +2603,7 @@ namespace OfficeOpenXml.Office2016.Drawing.Command
         /// <summary>
         /// Initializes a new instance of the Point2DType class.
         /// </summary>
-        public Point2DType() : base()
+        public Point2DType()
         {
         }
 
@@ -2685,7 +2685,7 @@ namespace OfficeOpenXml.Office2016.Drawing.Command
         /// <summary>
         /// Initializes a new instance of the TextParagraphPropertiesType class.
         /// </summary>
-        public TextParagraphPropertiesType() : base()
+        public TextParagraphPropertiesType()
         {
         }
 
@@ -2991,7 +2991,7 @@ namespace OfficeOpenXml.Office2016.Drawing.Command
         /// <summary>
         /// Initializes a new instance of the TextBodyProperties class.
         /// </summary>
-        public TextBodyProperties() : base()
+        public TextBodyProperties()
         {
         }
 
@@ -3319,7 +3319,7 @@ namespace OfficeOpenXml.Office2016.Drawing.Command
         /// <summary>
         /// Initializes a new instance of the ModifyNonVisualDrawingShapeProps class.
         /// </summary>
-        public ModifyNonVisualDrawingShapeProps() : base()
+        public ModifyNonVisualDrawingShapeProps()
         {
         }
 
@@ -3481,7 +3481,7 @@ namespace OfficeOpenXml.Office2016.Drawing.Command
         /// <summary>
         /// Initializes a new instance of the ShapePropsMonikerList class.
         /// </summary>
-        public ShapePropsMonikerList() : base()
+        public ShapePropsMonikerList()
         {
         }
 
@@ -3558,7 +3558,7 @@ namespace OfficeOpenXml.Office2016.Drawing.Command
         /// <summary>
         /// Initializes a new instance of the ShapeProperties class.
         /// </summary>
-        public ShapeProperties() : base()
+        public ShapeProperties()
         {
         }
 
@@ -3690,7 +3690,7 @@ namespace OfficeOpenXml.Office2016.Drawing.Command
         /// <summary>
         /// Initializes a new instance of the XfrmEmpty class.
         /// </summary>
-        public XfrmEmpty() : base()
+        public XfrmEmpty()
         {
         }
 
@@ -3719,7 +3719,7 @@ namespace OfficeOpenXml.Office2016.Drawing.Command
         /// <summary>
         /// Initializes a new instance of the GeomEmpty class.
         /// </summary>
-        public GeomEmpty() : base()
+        public GeomEmpty()
         {
         }
 
@@ -3748,7 +3748,7 @@ namespace OfficeOpenXml.Office2016.Drawing.Command
         /// <summary>
         /// Initializes a new instance of the FillEmpty class.
         /// </summary>
-        public FillEmpty() : base()
+        public FillEmpty()
         {
         }
 
@@ -3777,7 +3777,7 @@ namespace OfficeOpenXml.Office2016.Drawing.Command
         /// <summary>
         /// Initializes a new instance of the LnEmpty class.
         /// </summary>
-        public LnEmpty() : base()
+        public LnEmpty()
         {
         }
 
@@ -3806,7 +3806,7 @@ namespace OfficeOpenXml.Office2016.Drawing.Command
         /// <summary>
         /// Initializes a new instance of the EffectEmpty class.
         /// </summary>
-        public EffectEmpty() : base()
+        public EffectEmpty()
         {
         }
 
@@ -3835,7 +3835,7 @@ namespace OfficeOpenXml.Office2016.Drawing.Command
         /// <summary>
         /// Initializes a new instance of the Scene3dEmpty class.
         /// </summary>
-        public Scene3dEmpty() : base()
+        public Scene3dEmpty()
         {
         }
 
@@ -3864,7 +3864,7 @@ namespace OfficeOpenXml.Office2016.Drawing.Command
         /// <summary>
         /// Initializes a new instance of the Sp3dEmpty class.
         /// </summary>
-        public Sp3dEmpty() : base()
+        public Sp3dEmpty()
         {
         }
 
@@ -3893,7 +3893,7 @@ namespace OfficeOpenXml.Office2016.Drawing.Command
         /// <summary>
         /// Initializes a new instance of the ExtLstEmpty class.
         /// </summary>
-        public ExtLstEmpty() : base()
+        public ExtLstEmpty()
         {
         }
 
@@ -3922,7 +3922,7 @@ namespace OfficeOpenXml.Office2016.Drawing.Command
         /// <summary>
         /// Initializes a new instance of the BwModeEmpty class.
         /// </summary>
-        public BwModeEmpty() : base()
+        public BwModeEmpty()
         {
         }
 
@@ -3951,7 +3951,7 @@ namespace OfficeOpenXml.Office2016.Drawing.Command
         /// <summary>
         /// Initializes a new instance of the SrcRectEmpty class.
         /// </summary>
-        public SrcRectEmpty() : base()
+        public SrcRectEmpty()
         {
         }
 
@@ -3980,7 +3980,7 @@ namespace OfficeOpenXml.Office2016.Drawing.Command
         /// <summary>
         /// Initializes a new instance of the FillModeEmpty class.
         /// </summary>
-        public FillModeEmpty() : base()
+        public FillModeEmpty()
         {
         }
 
@@ -4009,7 +4009,7 @@ namespace OfficeOpenXml.Office2016.Drawing.Command
         /// <summary>
         /// Initializes a new instance of the DpiEmpty class.
         /// </summary>
-        public DpiEmpty() : base()
+        public DpiEmpty()
         {
         }
 
@@ -4038,7 +4038,7 @@ namespace OfficeOpenXml.Office2016.Drawing.Command
         /// <summary>
         /// Initializes a new instance of the RotWithShapeEmpty class.
         /// </summary>
-        public RotWithShapeEmpty() : base()
+        public RotWithShapeEmpty()
         {
         }
 
@@ -4067,7 +4067,7 @@ namespace OfficeOpenXml.Office2016.Drawing.Command
         /// <summary>
         /// Initializes a new instance of the StCxnEmpty class.
         /// </summary>
-        public StCxnEmpty() : base()
+        public StCxnEmpty()
         {
         }
 
@@ -4096,7 +4096,7 @@ namespace OfficeOpenXml.Office2016.Drawing.Command
         /// <summary>
         /// Initializes a new instance of the EndCxnEmpty class.
         /// </summary>
-        public EndCxnEmpty() : base()
+        public EndCxnEmpty()
         {
         }
 
@@ -4125,7 +4125,7 @@ namespace OfficeOpenXml.Office2016.Drawing.Command
         /// <summary>
         /// Initializes a new instance of the NoGrpEmpty class.
         /// </summary>
-        public NoGrpEmpty() : base()
+        public NoGrpEmpty()
         {
         }
 
@@ -4154,7 +4154,7 @@ namespace OfficeOpenXml.Office2016.Drawing.Command
         /// <summary>
         /// Initializes a new instance of the NoSelectEmpty class.
         /// </summary>
-        public NoSelectEmpty() : base()
+        public NoSelectEmpty()
         {
         }
 
@@ -4183,7 +4183,7 @@ namespace OfficeOpenXml.Office2016.Drawing.Command
         /// <summary>
         /// Initializes a new instance of the NoRotEmpty class.
         /// </summary>
-        public NoRotEmpty() : base()
+        public NoRotEmpty()
         {
         }
 
@@ -4212,7 +4212,7 @@ namespace OfficeOpenXml.Office2016.Drawing.Command
         /// <summary>
         /// Initializes a new instance of the NoChangeAspectEmpty class.
         /// </summary>
-        public NoChangeAspectEmpty() : base()
+        public NoChangeAspectEmpty()
         {
         }
 
@@ -4241,7 +4241,7 @@ namespace OfficeOpenXml.Office2016.Drawing.Command
         /// <summary>
         /// Initializes a new instance of the NoMoveEmpty class.
         /// </summary>
-        public NoMoveEmpty() : base()
+        public NoMoveEmpty()
         {
         }
 
@@ -4270,7 +4270,7 @@ namespace OfficeOpenXml.Office2016.Drawing.Command
         /// <summary>
         /// Initializes a new instance of the NoResizeEmpty class.
         /// </summary>
-        public NoResizeEmpty() : base()
+        public NoResizeEmpty()
         {
         }
 
@@ -4299,7 +4299,7 @@ namespace OfficeOpenXml.Office2016.Drawing.Command
         /// <summary>
         /// Initializes a new instance of the NoEditPointsEmpty class.
         /// </summary>
-        public NoEditPointsEmpty() : base()
+        public NoEditPointsEmpty()
         {
         }
 
@@ -4328,7 +4328,7 @@ namespace OfficeOpenXml.Office2016.Drawing.Command
         /// <summary>
         /// Initializes a new instance of the NoAdjustHandlesEmpty class.
         /// </summary>
-        public NoAdjustHandlesEmpty() : base()
+        public NoAdjustHandlesEmpty()
         {
         }
 
@@ -4357,7 +4357,7 @@ namespace OfficeOpenXml.Office2016.Drawing.Command
         /// <summary>
         /// Initializes a new instance of the NoChangeArrowheadsEmpty class.
         /// </summary>
-        public NoChangeArrowheadsEmpty() : base()
+        public NoChangeArrowheadsEmpty()
         {
         }
 
@@ -4386,7 +4386,7 @@ namespace OfficeOpenXml.Office2016.Drawing.Command
         /// <summary>
         /// Initializes a new instance of the NoChangeShapeTypeEmpty class.
         /// </summary>
-        public NoChangeShapeTypeEmpty() : base()
+        public NoChangeShapeTypeEmpty()
         {
         }
 
@@ -4415,7 +4415,7 @@ namespace OfficeOpenXml.Office2016.Drawing.Command
         /// <summary>
         /// Initializes a new instance of the LfPrEmpty class.
         /// </summary>
-        public LfPrEmpty() : base()
+        public LfPrEmpty()
         {
         }
 
@@ -4444,7 +4444,7 @@ namespace OfficeOpenXml.Office2016.Drawing.Command
         /// <summary>
         /// Initializes a new instance of the HlinkClickEmpty class.
         /// </summary>
-        public HlinkClickEmpty() : base()
+        public HlinkClickEmpty()
         {
         }
 
@@ -4473,7 +4473,7 @@ namespace OfficeOpenXml.Office2016.Drawing.Command
         /// <summary>
         /// Initializes a new instance of the HlinkHoverEmpty class.
         /// </summary>
-        public HlinkHoverEmpty() : base()
+        public HlinkHoverEmpty()
         {
         }
 
@@ -4502,7 +4502,7 @@ namespace OfficeOpenXml.Office2016.Drawing.Command
         /// <summary>
         /// Initializes a new instance of the OpenXmlEmptyElement class.
         /// </summary>
-        protected OpenXmlEmptyElement() : base()
+        protected OpenXmlEmptyElement()
         {
         }
 
@@ -4540,7 +4540,7 @@ namespace OfficeOpenXml.Office2016.Drawing.Command
         /// <summary>
         /// Initializes a new instance of the ResetShapeProperties class.
         /// </summary>
-        public ResetShapeProperties() : base()
+        public ResetShapeProperties()
         {
         }
 
@@ -4742,7 +4742,7 @@ namespace OfficeOpenXml.Office2016.Drawing.Command
         /// <summary>
         /// Initializes a new instance of the LnRefStyleMatrixReference class.
         /// </summary>
-        public LnRefStyleMatrixReference() : base()
+        public LnRefStyleMatrixReference()
         {
         }
 
@@ -4821,7 +4821,7 @@ namespace OfficeOpenXml.Office2016.Drawing.Command
         /// <summary>
         /// Initializes a new instance of the FillRefStyleMatrixReference class.
         /// </summary>
-        public FillRefStyleMatrixReference() : base()
+        public FillRefStyleMatrixReference()
         {
         }
 
@@ -4900,7 +4900,7 @@ namespace OfficeOpenXml.Office2016.Drawing.Command
         /// <summary>
         /// Initializes a new instance of the EffectRefStyleMatrixReference class.
         /// </summary>
-        public EffectRefStyleMatrixReference() : base()
+        public EffectRefStyleMatrixReference()
         {
         }
 
@@ -4979,7 +4979,7 @@ namespace OfficeOpenXml.Office2016.Drawing.Command
         /// <summary>
         /// Initializes a new instance of the StyleMatrixReferenceType class.
         /// </summary>
-        protected StyleMatrixReferenceType() : base()
+        protected StyleMatrixReferenceType()
         {
         }
 
@@ -5137,7 +5137,7 @@ namespace OfficeOpenXml.Office2016.Drawing.Command
         /// <summary>
         /// Initializes a new instance of the FontReference class.
         /// </summary>
-        public FontReference() : base()
+        public FontReference()
         {
         }
 
@@ -5314,7 +5314,7 @@ namespace OfficeOpenXml.Office2016.Drawing.Command
         /// <summary>
         /// Initializes a new instance of the ModifyShapeStyleProps class.
         /// </summary>
-        public ModifyShapeStyleProps() : base()
+        public ModifyShapeStyleProps()
         {
         }
 
@@ -5430,7 +5430,7 @@ namespace OfficeOpenXml.Office2016.Drawing.Command
         /// <summary>
         /// Initializes a new instance of the ResetXsdboolean class.
         /// </summary>
-        public ResetXsdboolean() : base()
+        public ResetXsdboolean()
         {
         }
 
@@ -5473,7 +5473,7 @@ namespace OfficeOpenXml.Office2016.Drawing.Command
         /// <summary>
         /// Initializes a new instance of the UseBoundsXsdboolean class.
         /// </summary>
-        public UseBoundsXsdboolean() : base()
+        public UseBoundsXsdboolean()
         {
         }
 
@@ -5525,7 +5525,7 @@ namespace OfficeOpenXml.Office2016.Drawing.Command
         /// <summary>
         /// Initializes a new instance of the BlipFillProperties class.
         /// </summary>
-        public BlipFillProperties() : base()
+        public BlipFillProperties()
         {
         }
 
@@ -5644,7 +5644,7 @@ namespace OfficeOpenXml.Office2016.Drawing.Command
         /// <summary>
         /// Initializes a new instance of the FillRectRelativeRectProps class.
         /// </summary>
-        public FillRectRelativeRectProps() : base()
+        public FillRectRelativeRectProps()
         {
         }
 
@@ -5673,7 +5673,7 @@ namespace OfficeOpenXml.Office2016.Drawing.Command
         /// <summary>
         /// Initializes a new instance of the SrcRectRelativeRectProps class.
         /// </summary>
-        public SrcRectRelativeRectProps() : base()
+        public SrcRectRelativeRectProps()
         {
         }
 
@@ -5702,7 +5702,7 @@ namespace OfficeOpenXml.Office2016.Drawing.Command
         /// <summary>
         /// Initializes a new instance of the OpenXmlRelativeRectPropsElement class.
         /// </summary>
-        protected OpenXmlRelativeRectPropsElement() : base()
+        protected OpenXmlRelativeRectPropsElement()
         {
         }
 
@@ -5780,7 +5780,7 @@ namespace OfficeOpenXml.Office2016.Drawing.Command
         /// <summary>
         /// Initializes a new instance of the ResetBlipFillProperties class.
         /// </summary>
-        public ResetBlipFillProperties() : base()
+        public ResetBlipFillProperties()
         {
         }
 
@@ -5896,7 +5896,7 @@ namespace OfficeOpenXml.Office2016.Drawing.Command
         /// <summary>
         /// Initializes a new instance of the ModifyNonVisualGroupDrawingShapeProps class.
         /// </summary>
-        public ModifyNonVisualGroupDrawingShapeProps() : base()
+        public ModifyNonVisualGroupDrawingShapeProps()
         {
         }
 
@@ -6019,7 +6019,7 @@ namespace OfficeOpenXml.Office2016.Drawing.Command
         /// <summary>
         /// Initializes a new instance of the GroupShapeProperties class.
         /// </summary>
-        public GroupShapeProperties() : base()
+        public GroupShapeProperties()
         {
         }
 
@@ -6148,7 +6148,7 @@ namespace OfficeOpenXml.Office2016.Drawing.Command
         /// <summary>
         /// Initializes a new instance of the ResetGroupShapeProperties class.
         /// </summary>
-        public ResetGroupShapeProperties() : base()
+        public ResetGroupShapeProperties()
         {
         }
 
@@ -6302,7 +6302,7 @@ namespace OfficeOpenXml.Office2016.Drawing.Command
         /// <summary>
         /// Initializes a new instance of the NonVisualDrawingProps class.
         /// </summary>
-        public NonVisualDrawingProps() : base()
+        public NonVisualDrawingProps()
         {
         }
 
@@ -6472,7 +6472,7 @@ namespace OfficeOpenXml.Office2016.Drawing.Command
         /// <summary>
         /// Initializes a new instance of the NonVisualGroupDrawingShapeProps class.
         /// </summary>
-        public NonVisualGroupDrawingShapeProps() : base()
+        public NonVisualGroupDrawingShapeProps()
         {
         }
 
@@ -6558,7 +6558,7 @@ namespace OfficeOpenXml.Office2016.Drawing.Command
         /// <summary>
         /// Initializes a new instance of the ModifyNonVisualGraphicFrameProps class.
         /// </summary>
-        public ModifyNonVisualGraphicFrameProps() : base()
+        public ModifyNonVisualGraphicFrameProps()
         {
         }
 
@@ -6654,7 +6654,7 @@ namespace OfficeOpenXml.Office2016.Drawing.Command
         /// <summary>
         /// Initializes a new instance of the StCxnConnection class.
         /// </summary>
-        public StCxnConnection() : base()
+        public StCxnConnection()
         {
         }
 
@@ -6683,7 +6683,7 @@ namespace OfficeOpenXml.Office2016.Drawing.Command
         /// <summary>
         /// Initializes a new instance of the EndCxnConnection class.
         /// </summary>
-        public EndCxnConnection() : base()
+        public EndCxnConnection()
         {
         }
 
@@ -6712,7 +6712,7 @@ namespace OfficeOpenXml.Office2016.Drawing.Command
         /// <summary>
         /// Initializes a new instance of the ConnectionType class.
         /// </summary>
-        protected ConnectionType() : base()
+        protected ConnectionType()
         {
         }
 
@@ -6772,7 +6772,7 @@ namespace OfficeOpenXml.Office2016.Drawing.Command
         /// <summary>
         /// Initializes a new instance of the ModifyNonVisualConnectorProps class.
         /// </summary>
-        public ModifyNonVisualConnectorProps() : base()
+        public ModifyNonVisualConnectorProps()
         {
         }
 
@@ -6986,7 +6986,7 @@ namespace OfficeOpenXml.Office2016.Drawing.Command
         /// <summary>
         /// Initializes a new instance of the ResetNonVisualConnectorProps class.
         /// </summary>
-        public ResetNonVisualConnectorProps() : base()
+        public ResetNonVisualConnectorProps()
         {
         }
 
@@ -7222,7 +7222,7 @@ namespace OfficeOpenXml.Office2016.Drawing.Command
         /// <summary>
         /// Initializes a new instance of the CompressPictureProps class.
         /// </summary>
-        public CompressPictureProps() : base()
+        public CompressPictureProps()
         {
         }
 
@@ -7288,7 +7288,7 @@ namespace OfficeOpenXml.Office2016.Drawing.Command
         /// <summary>
         /// Initializes a new instance of the ModifyNonVisualPictureProps class.
         /// </summary>
-        public ModifyNonVisualPictureProps() : base()
+        public ModifyNonVisualPictureProps()
         {
         }
 
@@ -7456,7 +7456,7 @@ namespace OfficeOpenXml.Office2016.Drawing.Command
         /// <summary>
         /// Initializes a new instance of the ResetNonVisualPictureProps class.
         /// </summary>
-        public ResetNonVisualPictureProps() : base()
+        public ResetNonVisualPictureProps()
         {
         }
 
@@ -7527,7 +7527,7 @@ namespace OfficeOpenXml.Office2016.Drawing.Command
         /// <summary>
         /// Initializes a new instance of the BoundRect class.
         /// </summary>
-        public BoundRect() : base()
+        public BoundRect()
         {
         }
 
@@ -7617,7 +7617,7 @@ namespace OfficeOpenXml.Office2016.Drawing.Command
         /// <summary>
         /// Initializes a new instance of the SVGBlipMonikerList class.
         /// </summary>
-        public SVGBlipMonikerList() : base()
+        public SVGBlipMonikerList()
         {
         }
 
@@ -7691,7 +7691,7 @@ namespace OfficeOpenXml.Office2016.Drawing.Command
         /// <summary>
         /// Initializes a new instance of the LinePropertiesType class.
         /// </summary>
-        public LinePropertiesType() : base()
+        public LinePropertiesType()
         {
         }
 
@@ -7846,7 +7846,7 @@ namespace OfficeOpenXml.Office2016.Drawing.Command
         /// <summary>
         /// Initializes a new instance of the ModifyNonVisualInkProps class.
         /// </summary>
-        public ModifyNonVisualInkProps() : base()
+        public ModifyNonVisualInkProps()
         {
         }
 
@@ -8003,7 +8003,7 @@ namespace OfficeOpenXml.Office2016.Drawing.Command
         /// <summary>
         /// Initializes a new instance of the HlinkClickHyperlinkProps class.
         /// </summary>
-        public HlinkClickHyperlinkProps() : base()
+        public HlinkClickHyperlinkProps()
         {
         }
 
@@ -8066,7 +8066,7 @@ namespace OfficeOpenXml.Office2016.Drawing.Command
         /// <summary>
         /// Initializes a new instance of the HlinkHoverHyperlinkProps class.
         /// </summary>
-        public HlinkHoverHyperlinkProps() : base()
+        public HlinkHoverHyperlinkProps()
         {
         }
 
@@ -8129,7 +8129,7 @@ namespace OfficeOpenXml.Office2016.Drawing.Command
         /// <summary>
         /// Initializes a new instance of the OpenXmlHyperlinkPropsElement class.
         /// </summary>
-        protected OpenXmlHyperlinkPropsElement() : base()
+        protected OpenXmlHyperlinkPropsElement()
         {
         }
 
@@ -8276,7 +8276,7 @@ namespace OfficeOpenXml.Office2016.Drawing.Command
         /// <summary>
         /// Initializes a new instance of the ModifyHyperlinkProps class.
         /// </summary>
-        public ModifyHyperlinkProps() : base()
+        public ModifyHyperlinkProps()
         {
         }
 
@@ -8369,7 +8369,7 @@ namespace OfficeOpenXml.Office2016.Drawing.Command
         /// <summary>
         /// Initializes a new instance of the ResetHyperlinkProps class.
         /// </summary>
-        public ResetHyperlinkProps() : base()
+        public ResetHyperlinkProps()
         {
         }
 
@@ -8455,7 +8455,7 @@ namespace OfficeOpenXml.Office2016.Drawing.Command
         /// <summary>
         /// Initializes a new instance of the TextCharRangeContext class.
         /// </summary>
-        public TextCharRangeContext() : base()
+        public TextCharRangeContext()
         {
         }
 

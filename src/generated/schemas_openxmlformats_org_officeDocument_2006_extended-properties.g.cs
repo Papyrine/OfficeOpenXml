@@ -61,7 +61,7 @@ namespace OfficeOpenXml.ExtendedProperties
         /// <summary>
         /// Initializes a new instance of the Properties class.
         /// </summary>
-        public Properties() : base()
+        public Properties()
         {
         }
 
@@ -552,7 +552,7 @@ namespace OfficeOpenXml.ExtendedProperties
         /// <summary>
         /// Initializes a new instance of the Template class.
         /// </summary>
-        public Template() : base()
+        public Template()
         {
         }
 
@@ -593,7 +593,7 @@ namespace OfficeOpenXml.ExtendedProperties
         /// <summary>
         /// Initializes a new instance of the Manager class.
         /// </summary>
-        public Manager() : base()
+        public Manager()
         {
         }
 
@@ -634,7 +634,7 @@ namespace OfficeOpenXml.ExtendedProperties
         /// <summary>
         /// Initializes a new instance of the Company class.
         /// </summary>
-        public Company() : base()
+        public Company()
         {
         }
 
@@ -675,7 +675,7 @@ namespace OfficeOpenXml.ExtendedProperties
         /// <summary>
         /// Initializes a new instance of the PresentationFormat class.
         /// </summary>
-        public PresentationFormat() : base()
+        public PresentationFormat()
         {
         }
 
@@ -716,7 +716,7 @@ namespace OfficeOpenXml.ExtendedProperties
         /// <summary>
         /// Initializes a new instance of the HyperlinkBase class.
         /// </summary>
-        public HyperlinkBase() : base()
+        public HyperlinkBase()
         {
         }
 
@@ -757,7 +757,7 @@ namespace OfficeOpenXml.ExtendedProperties
         /// <summary>
         /// Initializes a new instance of the Application class.
         /// </summary>
-        public Application() : base()
+        public Application()
         {
         }
 
@@ -798,7 +798,7 @@ namespace OfficeOpenXml.ExtendedProperties
         /// <summary>
         /// Initializes a new instance of the ApplicationVersion class.
         /// </summary>
-        public ApplicationVersion() : base()
+        public ApplicationVersion()
         {
         }
 
@@ -839,7 +839,7 @@ namespace OfficeOpenXml.ExtendedProperties
         /// <summary>
         /// Initializes a new instance of the Pages class.
         /// </summary>
-        public Pages() : base()
+        public Pages()
         {
         }
 
@@ -881,7 +881,7 @@ namespace OfficeOpenXml.ExtendedProperties
         /// <summary>
         /// Initializes a new instance of the Words class.
         /// </summary>
-        public Words() : base()
+        public Words()
         {
         }
 
@@ -923,7 +923,7 @@ namespace OfficeOpenXml.ExtendedProperties
         /// <summary>
         /// Initializes a new instance of the Characters class.
         /// </summary>
-        public Characters() : base()
+        public Characters()
         {
         }
 
@@ -965,7 +965,7 @@ namespace OfficeOpenXml.ExtendedProperties
         /// <summary>
         /// Initializes a new instance of the Lines class.
         /// </summary>
-        public Lines() : base()
+        public Lines()
         {
         }
 
@@ -1007,7 +1007,7 @@ namespace OfficeOpenXml.ExtendedProperties
         /// <summary>
         /// Initializes a new instance of the Paragraphs class.
         /// </summary>
-        public Paragraphs() : base()
+        public Paragraphs()
         {
         }
 
@@ -1049,7 +1049,7 @@ namespace OfficeOpenXml.ExtendedProperties
         /// <summary>
         /// Initializes a new instance of the Slides class.
         /// </summary>
-        public Slides() : base()
+        public Slides()
         {
         }
 
@@ -1091,7 +1091,7 @@ namespace OfficeOpenXml.ExtendedProperties
         /// <summary>
         /// Initializes a new instance of the Notes class.
         /// </summary>
-        public Notes() : base()
+        public Notes()
         {
         }
 
@@ -1133,7 +1133,7 @@ namespace OfficeOpenXml.ExtendedProperties
         /// <summary>
         /// Initializes a new instance of the TotalTime class.
         /// </summary>
-        public TotalTime() : base()
+        public TotalTime()
         {
         }
 
@@ -1175,7 +1175,7 @@ namespace OfficeOpenXml.ExtendedProperties
         /// <summary>
         /// Initializes a new instance of the HiddenSlides class.
         /// </summary>
-        public HiddenSlides() : base()
+        public HiddenSlides()
         {
         }
 
@@ -1217,7 +1217,7 @@ namespace OfficeOpenXml.ExtendedProperties
         /// <summary>
         /// Initializes a new instance of the MultimediaClips class.
         /// </summary>
-        public MultimediaClips() : base()
+        public MultimediaClips()
         {
         }
 
@@ -1259,7 +1259,7 @@ namespace OfficeOpenXml.ExtendedProperties
         /// <summary>
         /// Initializes a new instance of the CharactersWithSpaces class.
         /// </summary>
-        public CharactersWithSpaces() : base()
+        public CharactersWithSpaces()
         {
         }
 
@@ -1301,7 +1301,7 @@ namespace OfficeOpenXml.ExtendedProperties
         /// <summary>
         /// Initializes a new instance of the DocumentSecurity class.
         /// </summary>
-        public DocumentSecurity() : base()
+        public DocumentSecurity()
         {
         }
 
@@ -1343,7 +1343,7 @@ namespace OfficeOpenXml.ExtendedProperties
         /// <summary>
         /// Initializes a new instance of the ScaleCrop class.
         /// </summary>
-        public ScaleCrop() : base()
+        public ScaleCrop()
         {
         }
 
@@ -1385,7 +1385,7 @@ namespace OfficeOpenXml.ExtendedProperties
         /// <summary>
         /// Initializes a new instance of the LinksUpToDate class.
         /// </summary>
-        public LinksUpToDate() : base()
+        public LinksUpToDate()
         {
         }
 
@@ -1427,7 +1427,7 @@ namespace OfficeOpenXml.ExtendedProperties
         /// <summary>
         /// Initializes a new instance of the SharedDocument class.
         /// </summary>
-        public SharedDocument() : base()
+        public SharedDocument()
         {
         }
 
@@ -1469,7 +1469,7 @@ namespace OfficeOpenXml.ExtendedProperties
         /// <summary>
         /// Initializes a new instance of the HyperlinksChanged class.
         /// </summary>
-        public HyperlinksChanged() : base()
+        public HyperlinksChanged()
         {
         }
 
@@ -1517,7 +1517,7 @@ namespace OfficeOpenXml.ExtendedProperties
         /// <summary>
         /// Initializes a new instance of the HeadingPairs class.
         /// </summary>
-        public HeadingPairs() : base()
+        public HeadingPairs()
         {
         }
 
@@ -1579,7 +1579,7 @@ namespace OfficeOpenXml.ExtendedProperties
         /// <summary>
         /// Initializes a new instance of the HyperlinkList class.
         /// </summary>
-        public HyperlinkList() : base()
+        public HyperlinkList()
         {
         }
 
@@ -1641,7 +1641,7 @@ namespace OfficeOpenXml.ExtendedProperties
         /// <summary>
         /// Initializes a new instance of the VectorVariantType class.
         /// </summary>
-        protected VectorVariantType() : base()
+        protected VectorVariantType()
         {
         }
 
@@ -1709,7 +1709,7 @@ namespace OfficeOpenXml.ExtendedProperties
         /// <summary>
         /// Initializes a new instance of the TitlesOfParts class.
         /// </summary>
-        public TitlesOfParts() : base()
+        public TitlesOfParts()
         {
         }
 
@@ -1785,7 +1785,7 @@ namespace OfficeOpenXml.ExtendedProperties
         /// <summary>
         /// Initializes a new instance of the DigitalSignature class.
         /// </summary>
-        public DigitalSignature() : base()
+        public DigitalSignature()
         {
         }
 

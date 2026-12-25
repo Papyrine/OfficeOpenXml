@@ -36,7 +36,7 @@ namespace OfficeOpenXml.Office.CustomDocumentInformationPanel
         /// <summary>
         /// Initializes a new instance of the CustomPropertyEditors class.
         /// </summary>
-        public CustomPropertyEditors() : base()
+        public CustomPropertyEditors()
         {
         }
 
@@ -123,7 +123,7 @@ namespace OfficeOpenXml.Office.CustomDocumentInformationPanel
         /// <summary>
         /// Initializes a new instance of the PropertyEditorNamespace class.
         /// </summary>
-        public PropertyEditorNamespace() : base()
+        public PropertyEditorNamespace()
         {
         }
 
@@ -165,7 +165,7 @@ namespace OfficeOpenXml.Office.CustomDocumentInformationPanel
         /// <summary>
         /// Initializes a new instance of the DefaultPropertyEditorNamespace class.
         /// </summary>
-        public DefaultPropertyEditorNamespace() : base()
+        public DefaultPropertyEditorNamespace()
         {
         }
 
@@ -207,7 +207,7 @@ namespace OfficeOpenXml.Office.CustomDocumentInformationPanel
         /// <summary>
         /// Initializes a new instance of the XsnFileLocation class.
         /// </summary>
-        public XsnFileLocation() : base()
+        public XsnFileLocation()
         {
         }
 
@@ -248,7 +248,7 @@ namespace OfficeOpenXml.Office.CustomDocumentInformationPanel
         /// <summary>
         /// Initializes a new instance of the ShowOnOpen class.
         /// </summary>
-        public ShowOnOpen() : base()
+        public ShowOnOpen()
         {
         }
 
@@ -297,7 +297,7 @@ namespace OfficeOpenXml.Office.CustomDocumentInformationPanel
         /// <summary>
         /// Initializes a new instance of the CustomPropertyEditor class.
         /// </summary>
-        public CustomPropertyEditor() : base()
+        public CustomPropertyEditor()
         {
         }
 

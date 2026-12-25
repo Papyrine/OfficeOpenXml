@@ -28,7 +28,7 @@ namespace OfficeOpenXml.Drawing.LegacyCompatibility
         /// <summary>
         /// Initializes a new instance of the LegacyDrawing class.
         /// </summary>
-        public LegacyDrawing() : base()
+        public LegacyDrawing()
         {
         }
 

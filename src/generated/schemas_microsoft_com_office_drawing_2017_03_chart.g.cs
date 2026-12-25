@@ -34,7 +34,7 @@ namespace OfficeOpenXml.Office2019.Drawing.Chart
         /// <summary>
         /// Initializes a new instance of the DataDisplayOptions16 class.
         /// </summary>
-        public DataDisplayOptions16() : base()
+        public DataDisplayOptions16()
         {
         }
 
@@ -105,7 +105,7 @@ namespace OfficeOpenXml.Office2019.Drawing.Chart
         /// <summary>
         /// Initializes a new instance of the BooleanFalse class.
         /// </summary>
-        public BooleanFalse() : base()
+        public BooleanFalse()
         {
         }
 

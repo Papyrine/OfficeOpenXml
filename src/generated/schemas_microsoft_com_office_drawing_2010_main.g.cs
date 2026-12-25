@@ -29,7 +29,7 @@ namespace OfficeOpenXml.Office2010.Drawing
         /// <summary>
         /// Initializes a new instance of the CameraTool class.
         /// </summary>
-        public CameraTool() : base()
+        public CameraTool()
         {
         }
 
@@ -82,7 +82,7 @@ namespace OfficeOpenXml.Office2010.Drawing
         /// <summary>
         /// Initializes a new instance of the CompatExtension class.
         /// </summary>
-        public CompatExtension() : base()
+        public CompatExtension()
         {
         }
 
@@ -124,7 +124,7 @@ namespace OfficeOpenXml.Office2010.Drawing
         /// <summary>
         /// Initializes a new instance of the IsCanvas class.
         /// </summary>
-        public IsCanvas() : base()
+        public IsCanvas()
         {
         }
 
@@ -176,7 +176,7 @@ namespace OfficeOpenXml.Office2010.Drawing
         /// <summary>
         /// Initializes a new instance of the GvmlContentPart class.
         /// </summary>
-        public GvmlContentPart() : base()
+        public GvmlContentPart()
         {
         }
 
@@ -309,7 +309,7 @@ namespace OfficeOpenXml.Office2010.Drawing
         /// <summary>
         /// Initializes a new instance of the ShadowObscured class.
         /// </summary>
-        public ShadowObscured() : base()
+        public ShadowObscured()
         {
         }
 
@@ -361,7 +361,7 @@ namespace OfficeOpenXml.Office2010.Drawing
         /// <summary>
         /// Initializes a new instance of the HiddenFillProperties class.
         /// </summary>
-        public HiddenFillProperties() : base()
+        public HiddenFillProperties()
         {
         }
 
@@ -530,7 +530,7 @@ namespace OfficeOpenXml.Office2010.Drawing
         /// <summary>
         /// Initializes a new instance of the HiddenLineProperties class.
         /// </summary>
-        public HiddenLineProperties() : base()
+        public HiddenLineProperties()
         {
         }
 
@@ -692,7 +692,7 @@ namespace OfficeOpenXml.Office2010.Drawing
         /// <summary>
         /// Initializes a new instance of the HiddenEffectsProperties class.
         /// </summary>
-        public HiddenEffectsProperties() : base()
+        public HiddenEffectsProperties()
         {
         }
 
@@ -793,7 +793,7 @@ namespace OfficeOpenXml.Office2010.Drawing
         /// <summary>
         /// Initializes a new instance of the HiddenScene3D class.
         /// </summary>
-        public HiddenScene3D() : base()
+        public HiddenScene3D()
         {
         }
 
@@ -919,7 +919,7 @@ namespace OfficeOpenXml.Office2010.Drawing
         /// <summary>
         /// Initializes a new instance of the HiddenShape3D class.
         /// </summary>
-        public HiddenShape3D() : base()
+        public HiddenShape3D()
         {
         }
 
@@ -1113,7 +1113,7 @@ namespace OfficeOpenXml.Office2010.Drawing
         /// <summary>
         /// Initializes a new instance of the ImageProperties class.
         /// </summary>
-        public ImageProperties() : base()
+        public ImageProperties()
         {
         }
 
@@ -1184,7 +1184,7 @@ namespace OfficeOpenXml.Office2010.Drawing
         /// <summary>
         /// Initializes a new instance of the UseLocalDpi class.
         /// </summary>
-        public UseLocalDpi() : base()
+        public UseLocalDpi()
         {
         }
 
@@ -1225,7 +1225,7 @@ namespace OfficeOpenXml.Office2010.Drawing
         /// <summary>
         /// Initializes a new instance of the TextMath class.
         /// </summary>
-        public TextMath() : base()
+        public TextMath()
         {
         }
 
@@ -1260,7 +1260,7 @@ namespace OfficeOpenXml.Office2010.Drawing
         /// <summary>
         /// Initializes a new instance of the OfficeArtExtensionList class.
         /// </summary>
-        public OfficeArtExtensionList() : base()
+        public OfficeArtExtensionList()
         {
         }
 
@@ -1330,7 +1330,7 @@ namespace OfficeOpenXml.Office2010.Drawing
         /// <summary>
         /// Initializes a new instance of the ContentPartLocks class.
         /// </summary>
-        public ContentPartLocks() : base()
+        public ContentPartLocks()
         {
         }
 
@@ -1512,7 +1512,7 @@ namespace OfficeOpenXml.Office2010.Drawing
         /// <summary>
         /// Initializes a new instance of the ForegroundMark class.
         /// </summary>
-        public ForegroundMark() : base()
+        public ForegroundMark()
         {
         }
 
@@ -1602,7 +1602,7 @@ namespace OfficeOpenXml.Office2010.Drawing
         /// <summary>
         /// Initializes a new instance of the BackgroundMark class.
         /// </summary>
-        public BackgroundMark() : base()
+        public BackgroundMark()
         {
         }
 
@@ -1692,7 +1692,7 @@ namespace OfficeOpenXml.Office2010.Drawing
         /// <summary>
         /// Initializes a new instance of the ArtisticBlur class.
         /// </summary>
-        public ArtisticBlur() : base()
+        public ArtisticBlur()
         {
         }
 
@@ -1736,7 +1736,7 @@ namespace OfficeOpenXml.Office2010.Drawing
         /// <summary>
         /// Initializes a new instance of the ArtisticCement class.
         /// </summary>
-        public ArtisticCement() : base()
+        public ArtisticCement()
         {
         }
 
@@ -1794,7 +1794,7 @@ namespace OfficeOpenXml.Office2010.Drawing
         /// <summary>
         /// Initializes a new instance of the ArtisticChalkSketch class.
         /// </summary>
-        public ArtisticChalkSketch() : base()
+        public ArtisticChalkSketch()
         {
         }
 
@@ -1852,7 +1852,7 @@ namespace OfficeOpenXml.Office2010.Drawing
         /// <summary>
         /// Initializes a new instance of the ArtisticCrisscrossEtching class.
         /// </summary>
-        public ArtisticCrisscrossEtching() : base()
+        public ArtisticCrisscrossEtching()
         {
         }
 
@@ -1910,7 +1910,7 @@ namespace OfficeOpenXml.Office2010.Drawing
         /// <summary>
         /// Initializes a new instance of the ArtisticCutout class.
         /// </summary>
-        public ArtisticCutout() : base()
+        public ArtisticCutout()
         {
         }
 
@@ -1968,7 +1968,7 @@ namespace OfficeOpenXml.Office2010.Drawing
         /// <summary>
         /// Initializes a new instance of the ArtisticFilmGrain class.
         /// </summary>
-        public ArtisticFilmGrain() : base()
+        public ArtisticFilmGrain()
         {
         }
 
@@ -2026,7 +2026,7 @@ namespace OfficeOpenXml.Office2010.Drawing
         /// <summary>
         /// Initializes a new instance of the ArtisticGlass class.
         /// </summary>
-        public ArtisticGlass() : base()
+        public ArtisticGlass()
         {
         }
 
@@ -2084,7 +2084,7 @@ namespace OfficeOpenXml.Office2010.Drawing
         /// <summary>
         /// Initializes a new instance of the ArtisticGlowDiffused class.
         /// </summary>
-        public ArtisticGlowDiffused() : base()
+        public ArtisticGlowDiffused()
         {
         }
 
@@ -2142,7 +2142,7 @@ namespace OfficeOpenXml.Office2010.Drawing
         /// <summary>
         /// Initializes a new instance of the ArtisticGlowEdges class.
         /// </summary>
-        public ArtisticGlowEdges() : base()
+        public ArtisticGlowEdges()
         {
         }
 
@@ -2200,7 +2200,7 @@ namespace OfficeOpenXml.Office2010.Drawing
         /// <summary>
         /// Initializes a new instance of the ArtisticLightScreen class.
         /// </summary>
-        public ArtisticLightScreen() : base()
+        public ArtisticLightScreen()
         {
         }
 
@@ -2258,7 +2258,7 @@ namespace OfficeOpenXml.Office2010.Drawing
         /// <summary>
         /// Initializes a new instance of the ArtisticLineDrawing class.
         /// </summary>
-        public ArtisticLineDrawing() : base()
+        public ArtisticLineDrawing()
         {
         }
 
@@ -2316,7 +2316,7 @@ namespace OfficeOpenXml.Office2010.Drawing
         /// <summary>
         /// Initializes a new instance of the ArtisticMarker class.
         /// </summary>
-        public ArtisticMarker() : base()
+        public ArtisticMarker()
         {
         }
 
@@ -2374,7 +2374,7 @@ namespace OfficeOpenXml.Office2010.Drawing
         /// <summary>
         /// Initializes a new instance of the ArtisticMosaicBubbles class.
         /// </summary>
-        public ArtisticMosaicBubbles() : base()
+        public ArtisticMosaicBubbles()
         {
         }
 
@@ -2432,7 +2432,7 @@ namespace OfficeOpenXml.Office2010.Drawing
         /// <summary>
         /// Initializes a new instance of the ArtisticPaintStrokes class.
         /// </summary>
-        public ArtisticPaintStrokes() : base()
+        public ArtisticPaintStrokes()
         {
         }
 
@@ -2490,7 +2490,7 @@ namespace OfficeOpenXml.Office2010.Drawing
         /// <summary>
         /// Initializes a new instance of the ArtisticPaintBrush class.
         /// </summary>
-        public ArtisticPaintBrush() : base()
+        public ArtisticPaintBrush()
         {
         }
 
@@ -2548,7 +2548,7 @@ namespace OfficeOpenXml.Office2010.Drawing
         /// <summary>
         /// Initializes a new instance of the ArtisticPastelsSmooth class.
         /// </summary>
-        public ArtisticPastelsSmooth() : base()
+        public ArtisticPastelsSmooth()
         {
         }
 
@@ -2606,7 +2606,7 @@ namespace OfficeOpenXml.Office2010.Drawing
         /// <summary>
         /// Initializes a new instance of the ArtisticPencilGrayscale class.
         /// </summary>
-        public ArtisticPencilGrayscale() : base()
+        public ArtisticPencilGrayscale()
         {
         }
 
@@ -2664,7 +2664,7 @@ namespace OfficeOpenXml.Office2010.Drawing
         /// <summary>
         /// Initializes a new instance of the ArtisticPencilSketch class.
         /// </summary>
-        public ArtisticPencilSketch() : base()
+        public ArtisticPencilSketch()
         {
         }
 
@@ -2722,7 +2722,7 @@ namespace OfficeOpenXml.Office2010.Drawing
         /// <summary>
         /// Initializes a new instance of the ArtisticPhotocopy class.
         /// </summary>
-        public ArtisticPhotocopy() : base()
+        public ArtisticPhotocopy()
         {
         }
 
@@ -2780,7 +2780,7 @@ namespace OfficeOpenXml.Office2010.Drawing
         /// <summary>
         /// Initializes a new instance of the ArtisticPlasticWrap class.
         /// </summary>
-        public ArtisticPlasticWrap() : base()
+        public ArtisticPlasticWrap()
         {
         }
 
@@ -2838,7 +2838,7 @@ namespace OfficeOpenXml.Office2010.Drawing
         /// <summary>
         /// Initializes a new instance of the ArtisticTexturizer class.
         /// </summary>
-        public ArtisticTexturizer() : base()
+        public ArtisticTexturizer()
         {
         }
 
@@ -2896,7 +2896,7 @@ namespace OfficeOpenXml.Office2010.Drawing
         /// <summary>
         /// Initializes a new instance of the ArtisticWatercolorSponge class.
         /// </summary>
-        public ArtisticWatercolorSponge() : base()
+        public ArtisticWatercolorSponge()
         {
         }
 
@@ -2961,7 +2961,7 @@ namespace OfficeOpenXml.Office2010.Drawing
         /// <summary>
         /// Initializes a new instance of the BackgroundRemoval class.
         /// </summary>
-        public BackgroundRemoval() : base()
+        public BackgroundRemoval()
         {
         }
 
@@ -3082,7 +3082,7 @@ namespace OfficeOpenXml.Office2010.Drawing
         /// <summary>
         /// Initializes a new instance of the BrightnessContrast class.
         /// </summary>
-        public BrightnessContrast() : base()
+        public BrightnessContrast()
         {
         }
 
@@ -3140,7 +3140,7 @@ namespace OfficeOpenXml.Office2010.Drawing
         /// <summary>
         /// Initializes a new instance of the ColorTemperature class.
         /// </summary>
-        public ColorTemperature() : base()
+        public ColorTemperature()
         {
         }
 
@@ -3184,7 +3184,7 @@ namespace OfficeOpenXml.Office2010.Drawing
         /// <summary>
         /// Initializes a new instance of the Saturation class.
         /// </summary>
-        public Saturation() : base()
+        public Saturation()
         {
         }
 
@@ -3228,7 +3228,7 @@ namespace OfficeOpenXml.Office2010.Drawing
         /// <summary>
         /// Initializes a new instance of the SharpenSoften class.
         /// </summary>
-        public SharpenSoften() : base()
+        public SharpenSoften()
         {
         }
 
@@ -3304,7 +3304,7 @@ namespace OfficeOpenXml.Office2010.Drawing
         /// <summary>
         /// Initializes a new instance of the ImageEffect class.
         /// </summary>
-        public ImageEffect() : base()
+        public ImageEffect()
         {
         }
 
@@ -3783,7 +3783,7 @@ namespace OfficeOpenXml.Office2010.Drawing
         /// <summary>
         /// Initializes a new instance of the ImageLayer class.
         /// </summary>
-        public ImageLayer() : base()
+        public ImageLayer()
         {
         }
 
@@ -3864,7 +3864,7 @@ namespace OfficeOpenXml.Office2010.Drawing
         /// <summary>
         /// Initializes a new instance of the NonVisualDrawingProperties class.
         /// </summary>
-        public NonVisualDrawingProperties() : base()
+        public NonVisualDrawingProperties()
         {
         }
 
@@ -4034,7 +4034,7 @@ namespace OfficeOpenXml.Office2010.Drawing
         /// <summary>
         /// Initializes a new instance of the NonVisualInkContentPartProperties class.
         /// </summary>
-        public NonVisualInkContentPartProperties() : base()
+        public NonVisualInkContentPartProperties()
         {
         }
 
@@ -4139,7 +4139,7 @@ namespace OfficeOpenXml.Office2010.Drawing
         /// <summary>
         /// Initializes a new instance of the NonVisualContentPartProperties class.
         /// </summary>
-        public NonVisualContentPartProperties() : base()
+        public NonVisualContentPartProperties()
         {
         }
 
@@ -4232,7 +4232,7 @@ namespace OfficeOpenXml.Office2010.Drawing
         /// <summary>
         /// Initializes a new instance of the Transform2D class.
         /// </summary>
-        public Transform2D() : base()
+        public Transform2D()
         {
         }
 

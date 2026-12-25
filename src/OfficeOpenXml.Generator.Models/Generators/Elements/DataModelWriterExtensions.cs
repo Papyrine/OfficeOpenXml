@@ -259,7 +259,7 @@ public static class DataModelWriterExtensions
             writer.Write(element.GetAccessibility());
             writer.Write(" ");
             writer.Write(className);
-            writer.WriteLine("() : base()");
+            writer.WriteLine("()");
 
             using (writer.AddBlock(new()
                    {

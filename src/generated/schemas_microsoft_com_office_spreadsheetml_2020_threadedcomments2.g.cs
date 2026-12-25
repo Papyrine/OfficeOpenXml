@@ -29,7 +29,7 @@ namespace OfficeOpenXml.Office2021.Excel.ThreadedComments2
         /// <summary>
         /// Initializes a new instance of the XsdunsignedInt class.
         /// </summary>
-        public XsdunsignedInt() : base()
+        public XsdunsignedInt()
         {
         }
 
@@ -78,7 +78,7 @@ namespace OfficeOpenXml.Office2021.Excel.ThreadedComments2
         /// <summary>
         /// Initializes a new instance of the CommentHyperlink class.
         /// </summary>
-        public CommentHyperlink() : base()
+        public CommentHyperlink()
         {
         }
 
@@ -198,7 +198,7 @@ namespace OfficeOpenXml.Office2021.Excel.ThreadedComments2
         /// <summary>
         /// Initializes a new instance of the ExtensionList class.
         /// </summary>
-        public ExtensionList() : base()
+        public ExtensionList()
         {
         }
 

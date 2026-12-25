@@ -28,7 +28,7 @@ namespace OfficeOpenXml.Office2021.Excel.ExternalLinks
         /// <summary>
         /// Initializes a new instance of the ExternalLinksPr class.
         /// </summary>
-        public ExternalLinksPr() : base()
+        public ExternalLinksPr()
         {
         }
 

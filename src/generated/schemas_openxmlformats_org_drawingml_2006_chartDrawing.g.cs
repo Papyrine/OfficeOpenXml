@@ -43,7 +43,7 @@ namespace OfficeOpenXml.Drawing.ChartDrawing
         /// <summary>
         /// Initializes a new instance of the RelativeAnchorSize class.
         /// </summary>
-        public RelativeAnchorSize() : base()
+        public RelativeAnchorSize()
         {
         }
 
@@ -162,7 +162,7 @@ namespace OfficeOpenXml.Drawing.ChartDrawing
         /// <summary>
         /// Initializes a new instance of the AbsoluteAnchorSize class.
         /// </summary>
-        public AbsoluteAnchorSize() : base()
+        public AbsoluteAnchorSize()
         {
         }
 
@@ -277,7 +277,7 @@ namespace OfficeOpenXml.Drawing.ChartDrawing
         /// <summary>
         /// Initializes a new instance of the Shape class.
         /// </summary>
-        public Shape() : base()
+        public Shape()
         {
         }
 
@@ -451,7 +451,7 @@ namespace OfficeOpenXml.Drawing.ChartDrawing
         /// <summary>
         /// Initializes a new instance of the GroupShape class.
         /// </summary>
-        public GroupShape() : base()
+        public GroupShape()
         {
         }
 
@@ -559,7 +559,7 @@ namespace OfficeOpenXml.Drawing.ChartDrawing
         /// <summary>
         /// Initializes a new instance of the GraphicFrame class.
         /// </summary>
-        public GraphicFrame() : base()
+        public GraphicFrame()
         {
         }
 
@@ -691,7 +691,7 @@ namespace OfficeOpenXml.Drawing.ChartDrawing
         /// <summary>
         /// Initializes a new instance of the ConnectionShape class.
         /// </summary>
-        public ConnectionShape() : base()
+        public ConnectionShape()
         {
         }
 
@@ -824,7 +824,7 @@ namespace OfficeOpenXml.Drawing.ChartDrawing
         /// <summary>
         /// Initializes a new instance of the Picture class.
         /// </summary>
-        public Picture() : base()
+        public Picture()
         {
         }
 
@@ -971,7 +971,7 @@ namespace OfficeOpenXml.Drawing.ChartDrawing
         /// <summary>
         /// Initializes a new instance of the NonVisualDrawingProperties class.
         /// </summary>
-        public NonVisualDrawingProperties() : base()
+        public NonVisualDrawingProperties()
         {
         }
 
@@ -1141,7 +1141,7 @@ namespace OfficeOpenXml.Drawing.ChartDrawing
         /// <summary>
         /// Initializes a new instance of the NonVisualShapeDrawingProperties class.
         /// </summary>
-        public NonVisualShapeDrawingProperties() : base()
+        public NonVisualShapeDrawingProperties()
         {
         }
 
@@ -1245,7 +1245,7 @@ namespace OfficeOpenXml.Drawing.ChartDrawing
         /// <summary>
         /// Initializes a new instance of the NonVisualShapeProperties class.
         /// </summary>
-        public NonVisualShapeProperties() : base()
+        public NonVisualShapeProperties()
         {
         }
 
@@ -1350,7 +1350,7 @@ namespace OfficeOpenXml.Drawing.ChartDrawing
         /// <summary>
         /// Initializes a new instance of the ShapeProperties class.
         /// </summary>
-        public ShapeProperties() : base()
+        public ShapeProperties()
         {
         }
 
@@ -1490,7 +1490,7 @@ namespace OfficeOpenXml.Drawing.ChartDrawing
         /// <summary>
         /// Initializes a new instance of the Style class.
         /// </summary>
-        public Style() : base()
+        public Style()
         {
         }
 
@@ -1613,7 +1613,7 @@ namespace OfficeOpenXml.Drawing.ChartDrawing
         /// <summary>
         /// Initializes a new instance of the TextBody class.
         /// </summary>
-        public TextBody() : base()
+        public TextBody()
         {
         }
 
@@ -1709,7 +1709,7 @@ namespace OfficeOpenXml.Drawing.ChartDrawing
         /// <summary>
         /// Initializes a new instance of the NonVisualConnectionShapeProperties class.
         /// </summary>
-        public NonVisualConnectionShapeProperties() : base()
+        public NonVisualConnectionShapeProperties()
         {
         }
 
@@ -1831,7 +1831,7 @@ namespace OfficeOpenXml.Drawing.ChartDrawing
         /// <summary>
         /// Initializes a new instance of the NonVisualConnectorShapeDrawingProperties class.
         /// </summary>
-        public NonVisualConnectorShapeDrawingProperties() : base()
+        public NonVisualConnectorShapeDrawingProperties()
         {
         }
 
@@ -1923,7 +1923,7 @@ namespace OfficeOpenXml.Drawing.ChartDrawing
         /// <summary>
         /// Initializes a new instance of the NonVisualPictureDrawingProperties class.
         /// </summary>
-        public NonVisualPictureDrawingProperties() : base()
+        public NonVisualPictureDrawingProperties()
         {
         }
 
@@ -2027,7 +2027,7 @@ namespace OfficeOpenXml.Drawing.ChartDrawing
         /// <summary>
         /// Initializes a new instance of the NonVisualPictureProperties class.
         /// </summary>
-        public NonVisualPictureProperties() : base()
+        public NonVisualPictureProperties()
         {
         }
 
@@ -2121,7 +2121,7 @@ namespace OfficeOpenXml.Drawing.ChartDrawing
         /// <summary>
         /// Initializes a new instance of the BlipFill class.
         /// </summary>
-        public BlipFill() : base()
+        public BlipFill()
         {
         }
 
@@ -2246,7 +2246,7 @@ namespace OfficeOpenXml.Drawing.ChartDrawing
         /// <summary>
         /// Initializes a new instance of the NonVisualGraphicFrameDrawingProperties class.
         /// </summary>
-        public NonVisualGraphicFrameDrawingProperties() : base()
+        public NonVisualGraphicFrameDrawingProperties()
         {
         }
 
@@ -2338,7 +2338,7 @@ namespace OfficeOpenXml.Drawing.ChartDrawing
         /// <summary>
         /// Initializes a new instance of the NonVisualGraphicFrameProperties class.
         /// </summary>
-        public NonVisualGraphicFrameProperties() : base()
+        public NonVisualGraphicFrameProperties()
         {
         }
 
@@ -2430,7 +2430,7 @@ namespace OfficeOpenXml.Drawing.ChartDrawing
         /// <summary>
         /// Initializes a new instance of the Transform class.
         /// </summary>
-        public Transform() : base()
+        public Transform()
         {
         }
 
@@ -2556,7 +2556,7 @@ namespace OfficeOpenXml.Drawing.ChartDrawing
         /// <summary>
         /// Initializes a new instance of the NonVisualGroupShapeDrawingProperties class.
         /// </summary>
-        public NonVisualGroupShapeDrawingProperties() : base()
+        public NonVisualGroupShapeDrawingProperties()
         {
         }
 
@@ -2641,7 +2641,7 @@ namespace OfficeOpenXml.Drawing.ChartDrawing
         /// <summary>
         /// Initializes a new instance of the XPosition class.
         /// </summary>
-        public XPosition() : base()
+        public XPosition()
         {
         }
 
@@ -2683,7 +2683,7 @@ namespace OfficeOpenXml.Drawing.ChartDrawing
         /// <summary>
         /// Initializes a new instance of the YPosition class.
         /// </summary>
-        public YPosition() : base()
+        public YPosition()
         {
         }
 
@@ -2732,7 +2732,7 @@ namespace OfficeOpenXml.Drawing.ChartDrawing
         /// <summary>
         /// Initializes a new instance of the FromAnchor class.
         /// </summary>
-        public FromAnchor() : base()
+        public FromAnchor()
         {
         }
 
@@ -2796,7 +2796,7 @@ namespace OfficeOpenXml.Drawing.ChartDrawing
         /// <summary>
         /// Initializes a new instance of the ToAnchor class.
         /// </summary>
-        public ToAnchor() : base()
+        public ToAnchor()
         {
         }
 
@@ -2860,7 +2860,7 @@ namespace OfficeOpenXml.Drawing.ChartDrawing
         /// <summary>
         /// Initializes a new instance of the MarkerType class.
         /// </summary>
-        protected MarkerType() : base()
+        protected MarkerType()
         {
         }
 
@@ -2936,7 +2936,7 @@ namespace OfficeOpenXml.Drawing.ChartDrawing
         /// <summary>
         /// Initializes a new instance of the Extent class.
         /// </summary>
-        public Extent() : base()
+        public Extent()
         {
         }
 
@@ -3002,7 +3002,7 @@ namespace OfficeOpenXml.Drawing.ChartDrawing
         /// <summary>
         /// Initializes a new instance of the NonVisualGroupShapeProperties class.
         /// </summary>
-        public NonVisualGroupShapeProperties() : base()
+        public NonVisualGroupShapeProperties()
         {
         }
 
@@ -3103,7 +3103,7 @@ namespace OfficeOpenXml.Drawing.ChartDrawing
         /// <summary>
         /// Initializes a new instance of the GroupShapeProperties class.
         /// </summary>
-        public GroupShapeProperties() : base()
+        public GroupShapeProperties()
         {
         }
 

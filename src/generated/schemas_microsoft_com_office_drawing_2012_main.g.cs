@@ -28,7 +28,7 @@ namespace OfficeOpenXml.Office2013.Drawing
         /// <summary>
         /// Initializes a new instance of the BackgroundProperties class.
         /// </summary>
-        public BackgroundProperties() : base()
+        public BackgroundProperties()
         {
         }
 
@@ -114,7 +114,7 @@ namespace OfficeOpenXml.Office2013.Drawing
         /// <summary>
         /// Initializes a new instance of the NonVisualGroupProperties class.
         /// </summary>
-        public NonVisualGroupProperties() : base()
+        public NonVisualGroupProperties()
         {
         }
 
@@ -155,7 +155,7 @@ namespace OfficeOpenXml.Office2013.Drawing
         /// <summary>
         /// Initializes a new instance of the ObjectProperties class.
         /// </summary>
-        public ObjectProperties() : base()
+        public ObjectProperties()
         {
         }
 
@@ -218,7 +218,7 @@ namespace OfficeOpenXml.Office2013.Drawing
         /// <summary>
         /// Initializes a new instance of the SignatureLine class.
         /// </summary>
-        public SignatureLine() : base()
+        public SignatureLine()
         {
         }
 

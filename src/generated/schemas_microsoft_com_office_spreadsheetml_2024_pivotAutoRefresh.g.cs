@@ -28,7 +28,7 @@ namespace OfficeOpenXml.Office.SpreadSheetML.Y2024.PivotAutoRefresh
         /// <summary>
         /// Initializes a new instance of the Xsdboolean class.
         /// </summary>
-        public Xsdboolean() : base()
+        public Xsdboolean()
         {
         }
 

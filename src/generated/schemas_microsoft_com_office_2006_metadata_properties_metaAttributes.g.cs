@@ -28,7 +28,7 @@ namespace OfficeOpenXml.Office.MetaAttributes
         /// <summary>
         /// Initializes a new instance of the Dummy class.
         /// </summary>
-        public Dummy() : base()
+        public Dummy()
         {
         }
 

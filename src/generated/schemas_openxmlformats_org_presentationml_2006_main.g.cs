@@ -36,7 +36,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the SlideAll class.
         /// </summary>
-        public SlideAll() : base()
+        public SlideAll()
         {
         }
 
@@ -64,7 +64,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the PresenterSlideMode class.
         /// </summary>
-        public PresenterSlideMode() : base()
+        public PresenterSlideMode()
         {
         }
 
@@ -92,7 +92,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the EndSoundAction class.
         /// </summary>
-        public EndSoundAction() : base()
+        public EndSoundAction()
         {
         }
 
@@ -120,7 +120,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the BuildAsOne class.
         /// </summary>
-        public BuildAsOne() : base()
+        public BuildAsOne()
         {
         }
 
@@ -148,7 +148,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the SlideTarget class.
         /// </summary>
-        public SlideTarget() : base()
+        public SlideTarget()
         {
         }
 
@@ -176,7 +176,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the BackgroundAnimation class.
         /// </summary>
-        public BackgroundAnimation() : base()
+        public BackgroundAnimation()
         {
         }
 
@@ -204,7 +204,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the CircleTransition class.
         /// </summary>
-        public CircleTransition() : base()
+        public CircleTransition()
         {
         }
 
@@ -232,7 +232,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the DissolveTransition class.
         /// </summary>
-        public DissolveTransition() : base()
+        public DissolveTransition()
         {
         }
 
@@ -260,7 +260,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the DiamondTransition class.
         /// </summary>
-        public DiamondTransition() : base()
+        public DiamondTransition()
         {
         }
 
@@ -288,7 +288,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the NewsflashTransition class.
         /// </summary>
-        public NewsflashTransition() : base()
+        public NewsflashTransition()
         {
         }
 
@@ -316,7 +316,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the PlusTransition class.
         /// </summary>
-        public PlusTransition() : base()
+        public PlusTransition()
         {
         }
 
@@ -344,7 +344,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the RandomTransition class.
         /// </summary>
-        public RandomTransition() : base()
+        public RandomTransition()
         {
         }
 
@@ -372,7 +372,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the WedgeTransition class.
         /// </summary>
-        public WedgeTransition() : base()
+        public WedgeTransition()
         {
         }
 
@@ -400,7 +400,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the EmptyType class.
         /// </summary>
-        protected EmptyType() : base()
+        protected EmptyType()
         {
         }
 
@@ -424,7 +424,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the SlideRange class.
         /// </summary>
-        public SlideRange() : base()
+        public SlideRange()
         {
         }
 
@@ -453,7 +453,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the CharRange class.
         /// </summary>
-        public CharRange() : base()
+        public CharRange()
         {
         }
 
@@ -481,7 +481,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the ParagraphIndexRange class.
         /// </summary>
-        public ParagraphIndexRange() : base()
+        public ParagraphIndexRange()
         {
         }
 
@@ -509,7 +509,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the IndexRangeType class.
         /// </summary>
-        protected IndexRangeType() : base()
+        protected IndexRangeType()
         {
         }
 
@@ -562,7 +562,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the CustomShowReference class.
         /// </summary>
-        public CustomShowReference() : base()
+        public CustomShowReference()
         {
         }
 
@@ -606,7 +606,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the Extension class.
         /// </summary>
-        public Extension() : base()
+        public Extension()
         {
         }
 
@@ -678,7 +678,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the BrowseSlideMode class.
         /// </summary>
-        public BrowseSlideMode() : base()
+        public BrowseSlideMode()
         {
         }
 
@@ -718,7 +718,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the KioskSlideMode class.
         /// </summary>
-        public KioskSlideMode() : base()
+        public KioskSlideMode()
         {
         }
 
@@ -764,7 +764,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the ColorMap class.
         /// </summary>
-        public ColorMap() : base()
+        public ColorMap()
         {
         }
 
@@ -1022,7 +1022,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the ColorMapOverride class.
         /// </summary>
-        public ColorMapOverride() : base()
+        public ColorMapOverride()
         {
         }
 
@@ -1123,7 +1123,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the BackgroundProperties class.
         /// </summary>
-        public BackgroundProperties() : base()
+        public BackgroundProperties()
         {
         }
 
@@ -1229,7 +1229,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the BackgroundStyleReference class.
         /// </summary>
-        public BackgroundStyleReference() : base()
+        public BackgroundStyleReference()
         {
         }
 
@@ -1402,7 +1402,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the CommentPropertiesExtension class.
         /// </summary>
-        public CommentPropertiesExtension() : base()
+        public CommentPropertiesExtension()
         {
         }
 
@@ -1494,7 +1494,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the CommentAuthorList class.
         /// </summary>
-        public CommentAuthorList() : base()
+        public CommentAuthorList()
         {
         }
 
@@ -1588,7 +1588,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the CommentList class.
         /// </summary>
-        public CommentList() : base()
+        public CommentList()
         {
         }
 
@@ -1684,7 +1684,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the OleObject class.
         /// </summary>
-        public OleObject() : base()
+        public OleObject()
         {
         }
 
@@ -1858,7 +1858,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the Presentation class.
         /// </summary>
-        public Presentation() : base()
+        public Presentation()
         {
         }
 
@@ -2302,7 +2302,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the PresentationProperties class.
         /// </summary>
-        public PresentationProperties() : base()
+        public PresentationProperties()
         {
         }
 
@@ -2488,7 +2488,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the Slide class.
         /// </summary>
-        public Slide() : base()
+        public Slide()
         {
         }
 
@@ -2701,7 +2701,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the SlideLayout class.
         /// </summary>
-        public SlideLayout() : base()
+        public SlideLayout()
         {
         }
 
@@ -2966,7 +2966,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the SlideMaster class.
         /// </summary>
-        public SlideMaster() : base()
+        public SlideMaster()
         {
         }
 
@@ -3199,7 +3199,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the HandoutMaster class.
         /// </summary>
-        public HandoutMaster() : base()
+        public HandoutMaster()
         {
         }
 
@@ -3361,7 +3361,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the NotesMaster class.
         /// </summary>
-        public NotesMaster() : base()
+        public NotesMaster()
         {
         }
 
@@ -3536,7 +3536,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the NotesSlide class.
         /// </summary>
-        public NotesSlide() : base()
+        public NotesSlide()
         {
         }
 
@@ -3702,7 +3702,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the SlideSyncProperties class.
         /// </summary>
-        public SlideSyncProperties() : base()
+        public SlideSyncProperties()
         {
         }
 
@@ -3852,7 +3852,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the TagList class.
         /// </summary>
-        public TagList() : base()
+        public TagList()
         {
         }
 
@@ -3953,7 +3953,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the ViewProperties class.
         /// </summary>
-        public ViewProperties() : base()
+        public ViewProperties()
         {
         }
 
@@ -4193,7 +4193,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the ContentPart class.
         /// </summary>
-        public ContentPart() : base()
+        public ContentPart()
         {
         }
 
@@ -4330,7 +4330,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the Sound class.
         /// </summary>
-        public Sound() : base()
+        public Sound()
         {
         }
 
@@ -4358,7 +4358,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the SoundTarget class.
         /// </summary>
-        public SoundTarget() : base()
+        public SoundTarget()
         {
         }
 
@@ -4386,7 +4386,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the EmbeddedWavAudioFileType class.
         /// </summary>
-        protected EmbeddedWavAudioFileType() : base()
+        protected EmbeddedWavAudioFileType()
         {
         }
 
@@ -4456,7 +4456,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the StartSoundAction class.
         /// </summary>
-        public StartSoundAction() : base()
+        public StartSoundAction()
         {
         }
 
@@ -4538,7 +4538,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the TimeAbsolute class.
         /// </summary>
-        public TimeAbsolute() : base()
+        public TimeAbsolute()
         {
         }
 
@@ -4591,7 +4591,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the TimePercentage class.
         /// </summary>
-        public TimePercentage() : base()
+        public TimePercentage()
         {
         }
 
@@ -4646,7 +4646,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the TargetElement class.
         /// </summary>
-        public TargetElement() : base()
+        public TargetElement()
         {
         }
 
@@ -4776,7 +4776,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the TimeNode class.
         /// </summary>
-        public TimeNode() : base()
+        public TimeNode()
         {
         }
 
@@ -4819,7 +4819,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the RuntimeNodeTrigger class.
         /// </summary>
-        public RuntimeNodeTrigger() : base()
+        public RuntimeNodeTrigger()
         {
         }
 
@@ -4871,7 +4871,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the Condition class.
         /// </summary>
-        public Condition() : base()
+        public Condition()
         {
         }
 
@@ -4937,7 +4937,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the EndSync class.
         /// </summary>
-        public EndSync() : base()
+        public EndSync()
         {
         }
 
@@ -5003,7 +5003,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the TimeListConditionalType class.
         /// </summary>
-        protected TimeListConditionalType() : base()
+        protected TimeListConditionalType()
         {
         }
 
@@ -5137,7 +5137,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the ParallelTimeNode class.
         /// </summary>
-        public ParallelTimeNode() : base()
+        public ParallelTimeNode()
         {
         }
 
@@ -5215,7 +5215,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the SequenceTimeNode class.
         /// </summary>
-        public SequenceTimeNode() : base()
+        public SequenceTimeNode()
         {
         }
 
@@ -5361,7 +5361,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the ExclusiveTimeNode class.
         /// </summary>
-        public ExclusiveTimeNode() : base()
+        public ExclusiveTimeNode()
         {
         }
 
@@ -5438,7 +5438,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the Animate class.
         /// </summary>
-        public Animate() : base()
+        public Animate()
         {
         }
 
@@ -5612,7 +5612,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the AnimateColor class.
         /// </summary>
-        public AnimateColor() : base()
+        public AnimateColor()
         {
         }
 
@@ -5763,7 +5763,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the AnimateEffect class.
         /// </summary>
-        public AnimateEffect() : base()
+        public AnimateEffect()
         {
         }
 
@@ -5895,7 +5895,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the AnimateMotion class.
         /// </summary>
-        public AnimateMotion() : base()
+        public AnimateMotion()
         {
         }
 
@@ -6112,7 +6112,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the AnimateRotation class.
         /// </summary>
-        public AnimateRotation() : base()
+        public AnimateRotation()
         {
         }
 
@@ -6246,7 +6246,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the AnimateScale class.
         /// </summary>
-        public AnimateScale() : base()
+        public AnimateScale()
         {
         }
 
@@ -6397,7 +6397,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the Command class.
         /// </summary>
-        public Command() : base()
+        public Command()
         {
         }
 
@@ -6500,7 +6500,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the SetBehavior class.
         /// </summary>
-        public SetBehavior() : base()
+        public SetBehavior()
         {
         }
 
@@ -6591,7 +6591,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the Audio class.
         /// </summary>
-        public Audio() : base()
+        public Audio()
         {
         }
 
@@ -6679,7 +6679,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the Video class.
         /// </summary>
-        public Video() : base()
+        public Video()
         {
         }
 
@@ -6772,7 +6772,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the CommonTimeNode class.
         /// </summary>
-        public CommonTimeNode() : base()
+        public CommonTimeNode()
         {
         }
 
@@ -7220,7 +7220,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the PreviousConditionList class.
         /// </summary>
-        public PreviousConditionList() : base()
+        public PreviousConditionList()
         {
         }
 
@@ -7282,7 +7282,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the NextConditionList class.
         /// </summary>
-        public NextConditionList() : base()
+        public NextConditionList()
         {
         }
 
@@ -7344,7 +7344,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the StartConditionList class.
         /// </summary>
-        public StartConditionList() : base()
+        public StartConditionList()
         {
         }
 
@@ -7406,7 +7406,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the EndConditionList class.
         /// </summary>
-        public EndConditionList() : base()
+        public EndConditionList()
         {
         }
 
@@ -7468,7 +7468,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the TimeListTimeConditionalListType class.
         /// </summary>
-        protected TimeListTimeConditionalListType() : base()
+        protected TimeListTimeConditionalListType()
         {
         }
 
@@ -7517,7 +7517,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the AttributeName class.
         /// </summary>
-        public AttributeName() : base()
+        public AttributeName()
         {
         }
 
@@ -7558,7 +7558,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the Text class.
         /// </summary>
-        public Text() : base()
+        public Text()
         {
         }
 
@@ -7605,7 +7605,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the AttributeNameList class.
         /// </summary>
-        public AttributeNameList() : base()
+        public AttributeNameList()
         {
         }
 
@@ -7662,7 +7662,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the BooleanVariantValue class.
         /// </summary>
-        public BooleanVariantValue() : base()
+        public BooleanVariantValue()
         {
         }
 
@@ -7705,7 +7705,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the IntegerVariantValue class.
         /// </summary>
-        public IntegerVariantValue() : base()
+        public IntegerVariantValue()
         {
         }
 
@@ -7748,7 +7748,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the FloatVariantValue class.
         /// </summary>
-        public FloatVariantValue() : base()
+        public FloatVariantValue()
         {
         }
 
@@ -7791,7 +7791,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the StringVariantValue class.
         /// </summary>
-        public StringVariantValue() : base()
+        public StringVariantValue()
         {
         }
 
@@ -7845,7 +7845,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the ColorValue class.
         /// </summary>
-        public ColorValue() : base()
+        public ColorValue()
         {
         }
 
@@ -7923,7 +7923,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the PenColor class.
         /// </summary>
-        public PenColor() : base()
+        public PenColor()
         {
         }
 
@@ -8001,7 +8001,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the ColorType class.
         /// </summary>
-        protected ColorType() : base()
+        protected ColorType()
         {
         }
 
@@ -8139,7 +8139,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the TimeAnimateValue class.
         /// </summary>
-        public TimeAnimateValue() : base()
+        public TimeAnimateValue()
         {
         }
 
@@ -8239,7 +8239,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the RgbColor class.
         /// </summary>
-        public RgbColor() : base()
+        public RgbColor()
         {
         }
 
@@ -8313,7 +8313,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the HslColor class.
         /// </summary>
-        public HslColor() : base()
+        public HslColor()
         {
         }
 
@@ -8394,7 +8394,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the CommonBehavior class.
         /// </summary>
-        public CommonBehavior() : base()
+        public CommonBehavior()
         {
         }
 
@@ -8601,7 +8601,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the Progress class.
         /// </summary>
-        public Progress() : base()
+        public Progress()
         {
         }
 
@@ -8681,7 +8681,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the ToVariantValue class.
         /// </summary>
-        public ToVariantValue() : base()
+        public ToVariantValue()
         {
         }
 
@@ -8751,7 +8751,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the VariantValue class.
         /// </summary>
-        public VariantValue() : base()
+        public VariantValue()
         {
         }
 
@@ -8821,7 +8821,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the TimeListAnimationVariantType class.
         /// </summary>
-        protected TimeListAnimationVariantType() : base()
+        protected TimeListAnimationVariantType()
         {
         }
 
@@ -8946,7 +8946,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the CommonMediaNode class.
         /// </summary>
-        public CommonMediaNode() : base()
+        public CommonMediaNode()
         {
         }
 
@@ -9085,7 +9085,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the TimeNodeList class.
         /// </summary>
-        public TimeNodeList() : base()
+        public TimeNodeList()
         {
         }
 
@@ -9161,7 +9161,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the Template class.
         /// </summary>
-        public Template() : base()
+        public Template()
         {
         }
 
@@ -9251,7 +9251,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the TemplateList class.
         /// </summary>
-        public TemplateList() : base()
+        public TemplateList()
         {
         }
 
@@ -9315,7 +9315,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the BuildSubElement class.
         /// </summary>
-        public BuildSubElement() : base()
+        public BuildSubElement()
         {
         }
 
@@ -9406,7 +9406,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the BuildParagraph class.
         /// </summary>
-        public BuildParagraph() : base()
+        public BuildParagraph()
         {
         }
 
@@ -9601,7 +9601,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the BuildDiagram class.
         /// </summary>
-        public BuildDiagram() : base()
+        public BuildDiagram()
         {
         }
 
@@ -9688,7 +9688,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the BuildOleChart class.
         /// </summary>
-        public BuildOleChart() : base()
+        public BuildOleChart()
         {
         }
 
@@ -9793,7 +9793,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the BuildGraphics class.
         /// </summary>
-        public BuildGraphics() : base()
+        public BuildGraphics()
         {
         }
 
@@ -9932,7 +9932,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the BuildList class.
         /// </summary>
-        public BuildList() : base()
+        public BuildList()
         {
         }
 
@@ -10001,7 +10001,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the ExtensionListWithModification class.
         /// </summary>
-        public ExtensionListWithModification() : base()
+        public ExtensionListWithModification()
         {
         }
 
@@ -10083,7 +10083,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the ByColor class.
         /// </summary>
-        public ByColor() : base()
+        public ByColor()
         {
         }
 
@@ -10179,7 +10179,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the FromColor class.
         /// </summary>
-        public FromColor() : base()
+        public FromColor()
         {
         }
 
@@ -10251,7 +10251,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the ToColor class.
         /// </summary>
-        public ToColor() : base()
+        public ToColor()
         {
         }
 
@@ -10323,7 +10323,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the Color3Type class.
         /// </summary>
-        protected Color3Type() : base()
+        protected Color3Type()
         {
         }
 
@@ -10455,7 +10455,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the SlideListEntry class.
         /// </summary>
-        public SlideListEntry() : base()
+        public SlideListEntry()
         {
         }
 
@@ -10502,7 +10502,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the CustomerData class.
         /// </summary>
-        public CustomerData() : base()
+        public CustomerData()
         {
         }
 
@@ -10548,7 +10548,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the CustomerDataTags class.
         /// </summary>
-        public CustomerDataTags() : base()
+        public CustomerDataTags()
         {
         }
 
@@ -10600,7 +10600,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the CommentAuthor class.
         /// </summary>
-        public CommentAuthor() : base()
+        public CommentAuthor()
         {
         }
 
@@ -10752,7 +10752,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the Comment class.
         /// </summary>
-        public Comment() : base()
+        public Comment()
         {
         }
 
@@ -10898,7 +10898,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the ExtensionList class.
         /// </summary>
-        public ExtensionList() : base()
+        public ExtensionList()
         {
         }
 
@@ -10968,7 +10968,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the Control class.
         /// </summary>
-        public Control() : base()
+        public Control()
         {
         }
 
@@ -11138,7 +11138,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the SlideId class.
         /// </summary>
-        public SlideId() : base()
+        public SlideId()
         {
         }
 
@@ -11249,7 +11249,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the SlideMasterId class.
         /// </summary>
-        public SlideMasterId() : base()
+        public SlideMasterId()
         {
         }
 
@@ -11359,7 +11359,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the NotesMasterId class.
         /// </summary>
-        public NotesMasterId() : base()
+        public NotesMasterId()
         {
         }
 
@@ -11454,7 +11454,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the HandoutMasterId class.
         /// </summary>
-        public HandoutMasterId() : base()
+        public HandoutMasterId()
         {
         }
 
@@ -11543,7 +11543,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the Font class.
         /// </summary>
-        public Font() : base()
+        public Font()
         {
         }
 
@@ -11619,7 +11619,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the RegularFont class.
         /// </summary>
-        public RegularFont() : base()
+        public RegularFont()
         {
         }
 
@@ -11647,7 +11647,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the BoldFont class.
         /// </summary>
-        public BoldFont() : base()
+        public BoldFont()
         {
         }
 
@@ -11675,7 +11675,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the ItalicFont class.
         /// </summary>
-        public ItalicFont() : base()
+        public ItalicFont()
         {
         }
 
@@ -11703,7 +11703,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the BoldItalicFont class.
         /// </summary>
-        public BoldItalicFont() : base()
+        public BoldItalicFont()
         {
         }
 
@@ -11731,7 +11731,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the EmbeddedFontDataIdType class.
         /// </summary>
-        protected EmbeddedFontDataIdType() : base()
+        protected EmbeddedFontDataIdType()
         {
         }
 
@@ -11783,7 +11783,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the EmbeddedFont class.
         /// </summary>
-        public EmbeddedFont() : base()
+        public EmbeddedFont()
         {
         }
 
@@ -11919,7 +11919,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the SlideList class.
         /// </summary>
-        public SlideList() : base()
+        public SlideList()
         {
         }
 
@@ -11983,7 +11983,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the CustomShow class.
         /// </summary>
-        public CustomShow() : base()
+        public CustomShow()
         {
         }
 
@@ -12106,7 +12106,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the NonVisualDrawingProperties class.
         /// </summary>
-        public NonVisualDrawingProperties() : base()
+        public NonVisualDrawingProperties()
         {
         }
 
@@ -12275,7 +12275,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the NonVisualShapeDrawingProperties class.
         /// </summary>
-        public NonVisualShapeDrawingProperties() : base()
+        public NonVisualShapeDrawingProperties()
         {
         }
 
@@ -12385,7 +12385,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the ApplicationNonVisualDrawingProperties class.
         /// </summary>
-        public ApplicationNonVisualDrawingProperties() : base()
+        public ApplicationNonVisualDrawingProperties()
         {
         }
 
@@ -12506,7 +12506,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the NonVisualShapeProperties class.
         /// </summary>
-        public NonVisualShapeProperties() : base()
+        public NonVisualShapeProperties()
         {
         }
 
@@ -12626,7 +12626,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the ShapeProperties class.
         /// </summary>
-        public ShapeProperties() : base()
+        public ShapeProperties()
         {
         }
 
@@ -12766,7 +12766,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the ShapeStyle class.
         /// </summary>
-        public ShapeStyle() : base()
+        public ShapeStyle()
         {
         }
 
@@ -12889,7 +12889,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the TextBody class.
         /// </summary>
-        public TextBody() : base()
+        public TextBody()
         {
         }
 
@@ -12985,7 +12985,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the NonVisualConnectorShapeDrawingProperties class.
         /// </summary>
-        public NonVisualConnectorShapeDrawingProperties() : base()
+        public NonVisualConnectorShapeDrawingProperties()
         {
         }
 
@@ -13108,7 +13108,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the NonVisualConnectionShapeProperties class.
         /// </summary>
-        public NonVisualConnectionShapeProperties() : base()
+        public NonVisualConnectionShapeProperties()
         {
         }
 
@@ -13215,7 +13215,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the NonVisualPictureDrawingProperties class.
         /// </summary>
-        public NonVisualPictureDrawingProperties() : base()
+        public NonVisualPictureDrawingProperties()
         {
         }
 
@@ -13320,7 +13320,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the NonVisualPictureProperties class.
         /// </summary>
-        public NonVisualPictureProperties() : base()
+        public NonVisualPictureProperties()
         {
         }
 
@@ -13429,7 +13429,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the BlipFill class.
         /// </summary>
-        public BlipFill() : base()
+        public BlipFill()
         {
         }
 
@@ -13554,7 +13554,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the NonVisualGraphicFrameDrawingProperties class.
         /// </summary>
-        public NonVisualGraphicFrameDrawingProperties() : base()
+        public NonVisualGraphicFrameDrawingProperties()
         {
         }
 
@@ -13647,7 +13647,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the NonVisualGraphicFrameProperties class.
         /// </summary>
-        public NonVisualGraphicFrameProperties() : base()
+        public NonVisualGraphicFrameProperties()
         {
         }
 
@@ -13754,7 +13754,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the Transform class.
         /// </summary>
-        public Transform() : base()
+        public Transform()
         {
         }
 
@@ -13880,7 +13880,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the NonVisualGroupShapeDrawingProperties class.
         /// </summary>
-        public NonVisualGroupShapeDrawingProperties() : base()
+        public NonVisualGroupShapeDrawingProperties()
         {
         }
 
@@ -13981,7 +13981,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the TitleStyle class.
         /// </summary>
-        public TitleStyle() : base()
+        public TitleStyle()
         {
         }
 
@@ -14063,7 +14063,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the BodyStyle class.
         /// </summary>
-        public BodyStyle() : base()
+        public BodyStyle()
         {
         }
 
@@ -14145,7 +14145,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the OtherStyle class.
         /// </summary>
-        public OtherStyle() : base()
+        public OtherStyle()
         {
         }
 
@@ -14227,7 +14227,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the DefaultTextStyle class.
         /// </summary>
-        public DefaultTextStyle() : base()
+        public DefaultTextStyle()
         {
         }
 
@@ -14309,7 +14309,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the NotesStyle class.
         /// </summary>
-        public NotesStyle() : base()
+        public NotesStyle()
         {
         }
 
@@ -14391,7 +14391,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the TextListStyleType class.
         /// </summary>
-        protected TextListStyleType() : base()
+        protected TextListStyleType()
         {
         }
 
@@ -14599,7 +14599,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the SlideLayoutId class.
         /// </summary>
-        public SlideLayoutId() : base()
+        public SlideLayoutId()
         {
         }
 
@@ -14713,7 +14713,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the CommonSlideData class.
         /// </summary>
-        public CommonSlideData() : base()
+        public CommonSlideData()
         {
         }
 
@@ -14855,7 +14855,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the Tag class.
         /// </summary>
-        public Tag() : base()
+        public Tag()
         {
         }
 
@@ -14913,7 +14913,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the RestoredLeft class.
         /// </summary>
-        public RestoredLeft() : base()
+        public RestoredLeft()
         {
         }
 
@@ -14941,7 +14941,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the RestoredTop class.
         /// </summary>
-        public RestoredTop() : base()
+        public RestoredTop()
         {
         }
 
@@ -14969,7 +14969,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the NormalViewPortionType class.
         /// </summary>
-        protected NormalViewPortionType() : base()
+        protected NormalViewPortionType()
         {
         }
 
@@ -15027,7 +15027,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the ScaleFactor class.
         /// </summary>
-        public ScaleFactor() : base()
+        public ScaleFactor()
         {
         }
 
@@ -15112,7 +15112,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the Origin class.
         /// </summary>
-        public Origin() : base()
+        public Origin()
         {
         }
 
@@ -15140,7 +15140,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the Position class.
         /// </summary>
-        public Position() : base()
+        public Position()
         {
         }
 
@@ -15168,7 +15168,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the Point2DType class.
         /// </summary>
-        protected Point2DType() : base()
+        protected Point2DType()
         {
         }
 
@@ -15230,7 +15230,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the CommonViewProperties class.
         /// </summary>
-        public CommonViewProperties() : base()
+        public CommonViewProperties()
         {
         }
 
@@ -15327,7 +15327,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the OutlineViewSlideListEntry class.
         /// </summary>
-        public OutlineViewSlideListEntry() : base()
+        public OutlineViewSlideListEntry()
         {
         }
 
@@ -15391,7 +15391,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the OutlineViewSlideList class.
         /// </summary>
-        public OutlineViewSlideList() : base()
+        public OutlineViewSlideList()
         {
         }
 
@@ -15448,7 +15448,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the Guide class.
         /// </summary>
-        public Guide() : base()
+        public Guide()
         {
         }
 
@@ -15508,7 +15508,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the GuideList class.
         /// </summary>
-        public GuideList() : base()
+        public GuideList()
         {
         }
 
@@ -15572,7 +15572,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the CommonSlideViewProperties class.
         /// </summary>
-        public CommonSlideViewProperties() : base()
+        public CommonSlideViewProperties()
         {
         }
 
@@ -15699,7 +15699,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the NormalViewProperties class.
         /// </summary>
-        public NormalViewProperties() : base()
+        public NormalViewProperties()
         {
         }
 
@@ -15868,7 +15868,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the SlideViewProperties class.
         /// </summary>
-        public SlideViewProperties() : base()
+        public SlideViewProperties()
         {
         }
 
@@ -15961,7 +15961,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the OutlineViewProperties class.
         /// </summary>
-        public OutlineViewProperties() : base()
+        public OutlineViewProperties()
         {
         }
 
@@ -16068,7 +16068,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the NotesTextViewProperties class.
         /// </summary>
-        public NotesTextViewProperties() : base()
+        public NotesTextViewProperties()
         {
         }
 
@@ -16160,7 +16160,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the SorterViewProperties class.
         /// </summary>
-        public SorterViewProperties() : base()
+        public SorterViewProperties()
         {
         }
 
@@ -16264,7 +16264,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the NotesViewProperties class.
         /// </summary>
-        public NotesViewProperties() : base()
+        public NotesViewProperties()
         {
         }
 
@@ -16349,7 +16349,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the GridSpacing class.
         /// </summary>
-        public GridSpacing() : base()
+        public GridSpacing()
         {
         }
 
@@ -16377,7 +16377,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the NotesSize class.
         /// </summary>
-        public NotesSize() : base()
+        public NotesSize()
         {
         }
 
@@ -16405,7 +16405,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the PositiveSize2DType class.
         /// </summary>
-        protected PositiveSize2DType() : base()
+        protected PositiveSize2DType()
         {
         }
 
@@ -16468,7 +16468,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the SlideExtension class.
         /// </summary>
-        public SlideExtension() : base()
+        public SlideExtension()
         {
         }
 
@@ -16552,7 +16552,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the CommonSlideDataExtension class.
         /// </summary>
-        public CommonSlideDataExtension() : base()
+        public CommonSlideDataExtension()
         {
         }
 
@@ -16634,7 +16634,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the ShowPropertiesExtension class.
         /// </summary>
-        public ShowPropertiesExtension() : base()
+        public ShowPropertiesExtension()
         {
         }
 
@@ -16722,7 +16722,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the Picture class.
         /// </summary>
-        public Picture() : base()
+        public Picture()
         {
         }
 
@@ -16858,7 +16858,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the OleObjectEmbed class.
         /// </summary>
-        public OleObjectEmbed() : base()
+        public OleObjectEmbed()
         {
         }
 
@@ -16949,7 +16949,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the OleObjectLink class.
         /// </summary>
-        public OleObjectLink() : base()
+        public OleObjectLink()
         {
         }
 
@@ -17079,7 +17079,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the Transition class.
         /// </summary>
-        public Transition() : base()
+        public Transition()
         {
         }
 
@@ -17291,7 +17291,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the Timing class.
         /// </summary>
-        public Timing() : base()
+        public Timing()
         {
         }
 
@@ -17397,7 +17397,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the SlideExtensionList class.
         /// </summary>
-        public SlideExtensionList() : base()
+        public SlideExtensionList()
         {
         }
 
@@ -17461,7 +17461,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the Background class.
         /// </summary>
-        public Background() : base()
+        public Background()
         {
         }
 
@@ -17581,7 +17581,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the ShapeTree class.
         /// </summary>
-        public ShapeTree() : base()
+        public ShapeTree()
         {
         }
 
@@ -17662,7 +17662,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the GroupShape class.
         /// </summary>
-        public GroupShape() : base()
+        public GroupShape()
         {
         }
 
@@ -17743,7 +17743,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the GroupShapeType class.
         /// </summary>
-        protected GroupShapeType() : base()
+        protected GroupShapeType()
         {
         }
 
@@ -17833,7 +17833,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the CustomerDataList class.
         /// </summary>
-        public CustomerDataList() : base()
+        public CustomerDataList()
         {
         }
 
@@ -17898,7 +17898,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the ControlList class.
         /// </summary>
-        public ControlList() : base()
+        public ControlList()
         {
         }
 
@@ -17961,7 +17961,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the CommonSlideDataExtensionList class.
         /// </summary>
-        public CommonSlideDataExtensionList() : base()
+        public CommonSlideDataExtensionList()
         {
         }
 
@@ -18026,7 +18026,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the NonVisualGroupShapeProperties class.
         /// </summary>
-        public NonVisualGroupShapeProperties() : base()
+        public NonVisualGroupShapeProperties()
         {
         }
 
@@ -18142,7 +18142,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the GroupShapeProperties class.
         /// </summary>
-        public GroupShapeProperties() : base()
+        public GroupShapeProperties()
         {
         }
 
@@ -18269,7 +18269,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the Shape class.
         /// </summary>
-        public Shape() : base()
+        public Shape()
         {
         }
 
@@ -18420,7 +18420,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the GraphicFrame class.
         /// </summary>
-        public GraphicFrame() : base()
+        public GraphicFrame()
         {
         }
 
@@ -18544,7 +18544,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the ConnectionShape class.
         /// </summary>
-        public ConnectionShape() : base()
+        public ConnectionShape()
         {
         }
 
@@ -18665,7 +18665,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the ShowPropertiesExtensionList class.
         /// </summary>
-        public ShowPropertiesExtensionList() : base()
+        public ShowPropertiesExtensionList()
         {
         }
 
@@ -18732,7 +18732,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the ShapeTarget class.
         /// </summary>
-        public ShapeTarget() : base()
+        public ShapeTarget()
         {
         }
 
@@ -18880,7 +18880,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the InkTarget class.
         /// </summary>
-        public InkTarget() : base()
+        public InkTarget()
         {
         }
 
@@ -18908,7 +18908,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the SubShape class.
         /// </summary>
-        public SubShape() : base()
+        public SubShape()
         {
         }
 
@@ -18936,7 +18936,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the TimeListSubShapeIdType class.
         /// </summary>
-        protected TimeListSubShapeIdType() : base()
+        protected TimeListSubShapeIdType()
         {
         }
 
@@ -18982,7 +18982,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the CommentAuthorExtension class.
         /// </summary>
-        public CommentAuthorExtension() : base()
+        public CommentAuthorExtension()
         {
         }
 
@@ -19062,7 +19062,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the CommentExtension class.
         /// </summary>
-        public CommentExtension() : base()
+        public CommentExtension()
         {
         }
 
@@ -19142,7 +19142,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the SlideLayoutExtension class.
         /// </summary>
-        public SlideLayoutExtension() : base()
+        public SlideLayoutExtension()
         {
         }
 
@@ -19222,7 +19222,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the SlideMasterExtension class.
         /// </summary>
-        public SlideMasterExtension() : base()
+        public SlideMasterExtension()
         {
         }
 
@@ -19302,7 +19302,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the HandoutMasterExtension class.
         /// </summary>
-        public HandoutMasterExtension() : base()
+        public HandoutMasterExtension()
         {
         }
 
@@ -19382,7 +19382,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the NotesMasterExtension class.
         /// </summary>
-        public NotesMasterExtension() : base()
+        public NotesMasterExtension()
         {
         }
 
@@ -19462,7 +19462,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the PlaceholderShape class.
         /// </summary>
-        public PlaceholderShape() : base()
+        public PlaceholderShape()
         {
         }
 
@@ -19603,7 +19603,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the ApplicationNonVisualDrawingPropertiesExtensionList class.
         /// </summary>
-        public ApplicationNonVisualDrawingPropertiesExtensionList() : base()
+        public ApplicationNonVisualDrawingPropertiesExtensionList()
         {
         }
 
@@ -19667,7 +19667,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the ApplicationNonVisualDrawingPropertiesExtension class.
         /// </summary>
-        public ApplicationNonVisualDrawingPropertiesExtension() : base()
+        public ApplicationNonVisualDrawingPropertiesExtension()
         {
         }
 
@@ -19750,7 +19750,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the Iterate class.
         /// </summary>
-        public Iterate() : base()
+        public Iterate()
         {
         }
 
@@ -19879,7 +19879,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the ChildTimeNodeList class.
         /// </summary>
-        public ChildTimeNodeList() : base()
+        public ChildTimeNodeList()
         {
         }
 
@@ -19965,7 +19965,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the SubTimeNodeList class.
         /// </summary>
-        public SubTimeNodeList() : base()
+        public SubTimeNodeList()
         {
         }
 
@@ -20051,7 +20051,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the TimeTypeListType class.
         /// </summary>
-        protected TimeTypeListType() : base()
+        protected TimeTypeListType()
         {
         }
 
@@ -20118,7 +20118,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the TimeAnimateValueList class.
         /// </summary>
-        public TimeAnimateValueList() : base()
+        public TimeAnimateValueList()
         {
         }
 
@@ -20175,7 +20175,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the ByPosition class.
         /// </summary>
-        public ByPosition() : base()
+        public ByPosition()
         {
         }
 
@@ -20203,7 +20203,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the FromPosition class.
         /// </summary>
-        public FromPosition() : base()
+        public FromPosition()
         {
         }
 
@@ -20231,7 +20231,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the ToPosition class.
         /// </summary>
-        public ToPosition() : base()
+        public ToPosition()
         {
         }
 
@@ -20259,7 +20259,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the RotationCenter class.
         /// </summary>
-        public RotationCenter() : base()
+        public RotationCenter()
         {
         }
 
@@ -20287,7 +20287,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the TimeListType class.
         /// </summary>
-        protected TimeListType() : base()
+        protected TimeListType()
         {
         }
 
@@ -20346,7 +20346,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the CommentAuthorExtensionList class.
         /// </summary>
-        public CommentAuthorExtensionList() : base()
+        public CommentAuthorExtensionList()
         {
         }
 
@@ -20409,7 +20409,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the CommentExtensionList class.
         /// </summary>
-        public CommentExtensionList() : base()
+        public CommentExtensionList()
         {
         }
 
@@ -20472,7 +20472,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the SlideMasterIdList class.
         /// </summary>
-        public SlideMasterIdList() : base()
+        public SlideMasterIdList()
         {
         }
 
@@ -20535,7 +20535,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the NotesMasterIdList class.
         /// </summary>
-        public NotesMasterIdList() : base()
+        public NotesMasterIdList()
         {
         }
 
@@ -20611,7 +20611,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the HandoutMasterIdList class.
         /// </summary>
-        public HandoutMasterIdList() : base()
+        public HandoutMasterIdList()
         {
         }
 
@@ -20687,7 +20687,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the SlideIdList class.
         /// </summary>
-        public SlideIdList() : base()
+        public SlideIdList()
         {
         }
 
@@ -20744,7 +20744,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the SlideSize class.
         /// </summary>
-        public SlideSize() : base()
+        public SlideSize()
         {
         }
 
@@ -20823,7 +20823,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the EmbeddedFontList class.
         /// </summary>
-        public EmbeddedFontList() : base()
+        public EmbeddedFontList()
         {
         }
 
@@ -20886,7 +20886,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the CustomShowList class.
         /// </summary>
-        public CustomShowList() : base()
+        public CustomShowList()
         {
         }
 
@@ -20949,7 +20949,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the PhotoAlbum class.
         /// </summary>
-        public PhotoAlbum() : base()
+        public PhotoAlbum()
         {
         }
 
@@ -21070,7 +21070,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the Kinsoku class.
         /// </summary>
-        public Kinsoku() : base()
+        public Kinsoku()
         {
         }
 
@@ -21138,7 +21138,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the ModificationVerifier class.
         /// </summary>
-        public ModificationVerifier() : base()
+        public ModificationVerifier()
         {
         }
 
@@ -21393,7 +21393,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the PresentationExtensionList class.
         /// </summary>
-        public PresentationExtensionList() : base()
+        public PresentationExtensionList()
         {
         }
 
@@ -21459,7 +21459,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the PresentationExtension class.
         /// </summary>
-        public PresentationExtension() : base()
+        public PresentationExtension()
         {
         }
 
@@ -21548,7 +21548,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the HtmlPublishProperties class.
         /// </summary>
-        public HtmlPublishProperties() : base()
+        public HtmlPublishProperties()
         {
         }
 
@@ -21666,7 +21666,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the WebProperties class.
         /// </summary>
-        public WebProperties() : base()
+        public WebProperties()
         {
         }
 
@@ -21848,7 +21848,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the PrintingProperties class.
         /// </summary>
-        public PrintingProperties() : base()
+        public PrintingProperties()
         {
         }
 
@@ -21993,7 +21993,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the ShowProperties class.
         /// </summary>
-        public ShowProperties() : base()
+        public ShowProperties()
         {
         }
 
@@ -22132,7 +22132,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the ColorMostRecentlyUsed class.
         /// </summary>
-        public ColorMostRecentlyUsed() : base()
+        public ColorMostRecentlyUsed()
         {
         }
 
@@ -22223,7 +22223,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the PresentationPropertiesExtensionList class.
         /// </summary>
-        public PresentationPropertiesExtensionList() : base()
+        public PresentationPropertiesExtensionList()
         {
         }
 
@@ -22289,7 +22289,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the PresentationPropertiesExtension class.
         /// </summary>
-        public PresentationPropertiesExtension() : base()
+        public PresentationPropertiesExtension()
         {
         }
 
@@ -22375,7 +22375,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the HeaderFooter class.
         /// </summary>
-        public HeaderFooter() : base()
+        public HeaderFooter()
         {
         }
 
@@ -22496,7 +22496,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the SlideLayoutExtensionList class.
         /// </summary>
-        public SlideLayoutExtensionList() : base()
+        public SlideLayoutExtensionList()
         {
         }
 
@@ -22559,7 +22559,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the SlideLayoutIdList class.
         /// </summary>
-        public SlideLayoutIdList() : base()
+        public SlideLayoutIdList()
         {
         }
 
@@ -22625,7 +22625,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the TextStyles class.
         /// </summary>
-        public TextStyles() : base()
+        public TextStyles()
         {
         }
 
@@ -22746,7 +22746,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the SlideMasterExtensionList class.
         /// </summary>
-        public SlideMasterExtensionList() : base()
+        public SlideMasterExtensionList()
         {
         }
 
@@ -22809,7 +22809,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the HandoutMasterExtensionList class.
         /// </summary>
-        public HandoutMasterExtensionList() : base()
+        public HandoutMasterExtensionList()
         {
         }
 
@@ -22872,7 +22872,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the NotesMasterExtensionList class.
         /// </summary>
-        public NotesMasterExtensionList() : base()
+        public NotesMasterExtensionList()
         {
         }
 
@@ -22929,7 +22929,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the OleChartElement class.
         /// </summary>
-        public OleChartElement() : base()
+        public OleChartElement()
         {
         }
 
@@ -22991,7 +22991,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the TextElement class.
         /// </summary>
-        public TextElement() : base()
+        public TextElement()
         {
         }
 
@@ -23083,7 +23083,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the GraphicElement class.
         /// </summary>
-        public GraphicElement() : base()
+        public GraphicElement()
         {
         }
 
@@ -23168,7 +23168,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the BlindsTransition class.
         /// </summary>
-        public BlindsTransition() : base()
+        public BlindsTransition()
         {
         }
 
@@ -23196,7 +23196,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the CheckerTransition class.
         /// </summary>
-        public CheckerTransition() : base()
+        public CheckerTransition()
         {
         }
 
@@ -23224,7 +23224,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the CombTransition class.
         /// </summary>
-        public CombTransition() : base()
+        public CombTransition()
         {
         }
 
@@ -23252,7 +23252,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the RandomBarTransition class.
         /// </summary>
-        public RandomBarTransition() : base()
+        public RandomBarTransition()
         {
         }
 
@@ -23280,7 +23280,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the OrientationTransitionType class.
         /// </summary>
-        protected OrientationTransitionType() : base()
+        protected OrientationTransitionType()
         {
         }
 
@@ -23319,7 +23319,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the CoverTransition class.
         /// </summary>
-        public CoverTransition() : base()
+        public CoverTransition()
         {
         }
 
@@ -23347,7 +23347,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the PullTransition class.
         /// </summary>
-        public PullTransition() : base()
+        public PullTransition()
         {
         }
 
@@ -23375,7 +23375,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the EightDirectionTransitionType class.
         /// </summary>
-        protected EightDirectionTransitionType() : base()
+        protected EightDirectionTransitionType()
         {
         }
 
@@ -23418,7 +23418,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the CutTransition class.
         /// </summary>
-        public CutTransition() : base()
+        public CutTransition()
         {
         }
 
@@ -23446,7 +23446,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the FadeTransition class.
         /// </summary>
-        public FadeTransition() : base()
+        public FadeTransition()
         {
         }
 
@@ -23474,7 +23474,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the OptionalBlackTransitionType class.
         /// </summary>
-        protected OptionalBlackTransitionType() : base()
+        protected OptionalBlackTransitionType()
         {
         }
 
@@ -23510,7 +23510,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the PushTransition class.
         /// </summary>
-        public PushTransition() : base()
+        public PushTransition()
         {
         }
 
@@ -23538,7 +23538,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the WipeTransition class.
         /// </summary>
-        public WipeTransition() : base()
+        public WipeTransition()
         {
         }
 
@@ -23566,7 +23566,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the SideDirectionTransitionType class.
         /// </summary>
-        protected SideDirectionTransitionType() : base()
+        protected SideDirectionTransitionType()
         {
         }
 
@@ -23605,7 +23605,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the SplitTransition class.
         /// </summary>
-        public SplitTransition() : base()
+        public SplitTransition()
         {
         }
 
@@ -23662,7 +23662,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the StripsTransition class.
         /// </summary>
-        public StripsTransition() : base()
+        public StripsTransition()
         {
         }
 
@@ -23705,7 +23705,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the WheelTransition class.
         /// </summary>
-        public WheelTransition() : base()
+        public WheelTransition()
         {
         }
 
@@ -23745,7 +23745,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the ZoomTransition class.
         /// </summary>
-        public ZoomTransition() : base()
+        public ZoomTransition()
         {
         }
 
@@ -23795,7 +23795,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the SoundAction class.
         /// </summary>
-        public SoundAction() : base()
+        public SoundAction()
         {
         }
 
@@ -23886,7 +23886,7 @@ namespace OfficeOpenXml.Presentation
         /// <summary>
         /// Initializes a new instance of the PlaceholderExtension class.
         /// </summary>
-        public PlaceholderExtension() : base()
+        public PlaceholderExtension()
         {
         }
 

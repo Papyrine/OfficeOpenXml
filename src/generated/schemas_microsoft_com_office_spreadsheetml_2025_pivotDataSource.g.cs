@@ -35,7 +35,7 @@ namespace OfficeOpenXml.Office.SpreadSheetML.Y2025.PivotDataSource
         /// <summary>
         /// Initializes a new instance of the PivotCacheDataSource class.
         /// </summary>
-        public PivotCacheDataSource() : base()
+        public PivotCacheDataSource()
         {
         }
 

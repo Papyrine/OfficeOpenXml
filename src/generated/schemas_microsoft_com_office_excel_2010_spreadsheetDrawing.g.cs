@@ -39,7 +39,7 @@ namespace OfficeOpenXml.Office2010.Excel.Drawing
         /// <summary>
         /// Initializes a new instance of the ContentPart class.
         /// </summary>
-        public ContentPart() : base()
+        public ContentPart()
         {
         }
 
@@ -195,7 +195,7 @@ namespace OfficeOpenXml.Office2010.Excel.Drawing
         /// <summary>
         /// Initializes a new instance of the NonVisualDrawingProperties class.
         /// </summary>
-        public NonVisualDrawingProperties() : base()
+        public NonVisualDrawingProperties()
         {
         }
 
@@ -365,7 +365,7 @@ namespace OfficeOpenXml.Office2010.Excel.Drawing
         /// <summary>
         /// Initializes a new instance of the NonVisualInkContentPartProperties class.
         /// </summary>
-        public NonVisualInkContentPartProperties() : base()
+        public NonVisualInkContentPartProperties()
         {
         }
 
@@ -470,7 +470,7 @@ namespace OfficeOpenXml.Office2010.Excel.Drawing
         /// <summary>
         /// Initializes a new instance of the ExcelNonVisualContentPartShapeProperties class.
         /// </summary>
-        public ExcelNonVisualContentPartShapeProperties() : base()
+        public ExcelNonVisualContentPartShapeProperties()
         {
         }
 
@@ -556,7 +556,7 @@ namespace OfficeOpenXml.Office2010.Excel.Drawing
         /// <summary>
         /// Initializes a new instance of the ApplicationNonVisualDrawingProperties class.
         /// </summary>
-        public ApplicationNonVisualDrawingProperties() : base()
+        public ApplicationNonVisualDrawingProperties()
         {
         }
 
@@ -615,7 +615,7 @@ namespace OfficeOpenXml.Office2010.Excel.Drawing
         /// <summary>
         /// Initializes a new instance of the Transform2D class.
         /// </summary>
-        public Transform2D() : base()
+        public Transform2D()
         {
         }
 
@@ -741,7 +741,7 @@ namespace OfficeOpenXml.Office2010.Excel.Drawing
         /// <summary>
         /// Initializes a new instance of the OfficeArtExtensionList class.
         /// </summary>
-        public OfficeArtExtensionList() : base()
+        public OfficeArtExtensionList()
         {
         }
 

@@ -35,7 +35,7 @@ namespace OfficeOpenXml.Office2019.Drawing.Animation
         /// <summary>
         /// Initializes a new instance of the AnimationProperties class.
         /// </summary>
-        public AnimationProperties() : base()
+        public AnimationProperties()
         {
         }
 
@@ -200,7 +200,7 @@ namespace OfficeOpenXml.Office2019.Drawing.Animation
         /// <summary>
         /// Initializes a new instance of the OfficeArtExtensionList class.
         /// </summary>
-        public OfficeArtExtensionList() : base()
+        public OfficeArtExtensionList()
         {
         }
 

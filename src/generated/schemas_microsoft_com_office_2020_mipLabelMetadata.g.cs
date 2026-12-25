@@ -35,7 +35,7 @@ namespace OfficeOpenXml.Office2021.MipLabelMetaData
         /// <summary>
         /// Initializes a new instance of the ClassificationLabelList class.
         /// </summary>
-        public ClassificationLabelList() : base()
+        public ClassificationLabelList()
         {
         }
 
@@ -126,7 +126,7 @@ namespace OfficeOpenXml.Office2021.MipLabelMetaData
         /// <summary>
         /// Initializes a new instance of the ClassificationExtension class.
         /// </summary>
-        public ClassificationExtension() : base()
+        public ClassificationExtension()
         {
         }
 
@@ -199,7 +199,7 @@ namespace OfficeOpenXml.Office2021.MipLabelMetaData
         /// <summary>
         /// Initializes a new instance of the ClassificationLabel class.
         /// </summary>
-        public ClassificationLabel() : base()
+        public ClassificationLabel()
         {
         }
 
@@ -350,7 +350,7 @@ namespace OfficeOpenXml.Office2021.MipLabelMetaData
         /// <summary>
         /// Initializes a new instance of the ClassificationExtensionList class.
         /// </summary>
-        public ClassificationExtensionList() : base()
+        public ClassificationExtensionList()
         {
         }
 

@@ -44,7 +44,7 @@ namespace OfficeOpenXml.Office2010.Word.DrawingShape
         /// <summary>
         /// Initializes a new instance of the WordprocessingShape class.
         /// </summary>
-        public WordprocessingShape() : base()
+        public WordprocessingShape()
         {
         }
 
@@ -155,7 +155,7 @@ namespace OfficeOpenXml.Office2010.Word.DrawingShape
         /// <summary>
         /// Initializes a new instance of the OfficeArtExtensionList class.
         /// </summary>
-        public OfficeArtExtensionList() : base()
+        public OfficeArtExtensionList()
         {
         }
 
@@ -227,7 +227,7 @@ namespace OfficeOpenXml.Office2010.Word.DrawingShape
         /// <summary>
         /// Initializes a new instance of the NonVisualDrawingProperties class.
         /// </summary>
-        public NonVisualDrawingProperties() : base()
+        public NonVisualDrawingProperties()
         {
         }
 
@@ -397,7 +397,7 @@ namespace OfficeOpenXml.Office2010.Word.DrawingShape
         /// <summary>
         /// Initializes a new instance of the NonVisualDrawingShapeProperties class.
         /// </summary>
-        public NonVisualDrawingShapeProperties() : base()
+        public NonVisualDrawingShapeProperties()
         {
         }
 
@@ -504,7 +504,7 @@ namespace OfficeOpenXml.Office2010.Word.DrawingShape
         /// <summary>
         /// Initializes a new instance of the NonVisualConnectorProperties class.
         /// </summary>
-        public NonVisualConnectorProperties() : base()
+        public NonVisualConnectorProperties()
         {
         }
 
@@ -640,7 +640,7 @@ namespace OfficeOpenXml.Office2010.Word.DrawingShape
         /// <summary>
         /// Initializes a new instance of the ShapeProperties class.
         /// </summary>
-        public ShapeProperties() : base()
+        public ShapeProperties()
         {
         }
 
@@ -781,7 +781,7 @@ namespace OfficeOpenXml.Office2010.Word.DrawingShape
         /// <summary>
         /// Initializes a new instance of the ShapeStyle class.
         /// </summary>
-        public ShapeStyle() : base()
+        public ShapeStyle()
         {
         }
 
@@ -904,7 +904,7 @@ namespace OfficeOpenXml.Office2010.Word.DrawingShape
         /// <summary>
         /// Initializes a new instance of the TextBoxInfo2 class.
         /// </summary>
-        public TextBoxInfo2() : base()
+        public TextBoxInfo2()
         {
         }
 
@@ -1008,7 +1008,7 @@ namespace OfficeOpenXml.Office2010.Word.DrawingShape
         /// <summary>
         /// Initializes a new instance of the LinkedTextBox class.
         /// </summary>
-        public LinkedTextBox() : base()
+        public LinkedTextBox()
         {
         }
 
@@ -1121,7 +1121,7 @@ namespace OfficeOpenXml.Office2010.Word.DrawingShape
         /// <summary>
         /// Initializes a new instance of the TextBodyProperties class.
         /// </summary>
-        public TextBodyProperties() : base()
+        public TextBodyProperties()
         {
         }
 

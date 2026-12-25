@@ -28,7 +28,7 @@ namespace OfficeOpenXml.Office2016.Drawing
         /// <summary>
         /// Initializes a new instance of the CreationId class.
         /// </summary>
-        public CreationId() : base()
+        public CreationId()
         {
         }
 
@@ -72,7 +72,7 @@ namespace OfficeOpenXml.Office2016.Drawing
         /// <summary>
         /// Initializes a new instance of the PredecessorDrawingElementReference class.
         /// </summary>
-        public PredecessorDrawingElementReference() : base()
+        public PredecessorDrawingElementReference()
         {
         }
 
@@ -116,7 +116,7 @@ namespace OfficeOpenXml.Office2016.Drawing
         /// <summary>
         /// Initializes a new instance of the ConnectableReferences class.
         /// </summary>
-        public ConnectableReferences() : base()
+        public ConnectableReferences()
         {
         }
 
@@ -174,7 +174,7 @@ namespace OfficeOpenXml.Office2016.Drawing
         /// <summary>
         /// Initializes a new instance of the RowIdIdentifier class.
         /// </summary>
-        public RowIdIdentifier() : base()
+        public RowIdIdentifier()
         {
         }
 
@@ -203,7 +203,7 @@ namespace OfficeOpenXml.Office2016.Drawing
         /// <summary>
         /// Initializes a new instance of the ColIdIdentifier class.
         /// </summary>
-        public ColIdIdentifier() : base()
+        public ColIdIdentifier()
         {
         }
 
@@ -232,7 +232,7 @@ namespace OfficeOpenXml.Office2016.Drawing
         /// <summary>
         /// Initializes a new instance of the OpenXmlIdentifierElement class.
         /// </summary>
-        protected OpenXmlIdentifierElement() : base()
+        protected OpenXmlIdentifierElement()
         {
         }
 

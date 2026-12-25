@@ -34,7 +34,7 @@ namespace OfficeOpenXml.Office2019.Presentation
         /// <summary>
         /// Initializes a new instance of the TracksInfo class.
         /// </summary>
-        public TracksInfo() : base()
+        public TracksInfo()
         {
         }
 
@@ -120,7 +120,7 @@ namespace OfficeOpenXml.Office2019.Presentation
         /// <summary>
         /// Initializes a new instance of the Track class.
         /// </summary>
-        public Track() : base()
+        public Track()
         {
         }
 
@@ -224,7 +224,7 @@ namespace OfficeOpenXml.Office2019.Presentation
         /// <summary>
         /// Initializes a new instance of the TrackList class.
         /// </summary>
-        public TrackList() : base()
+        public TrackList()
         {
         }
 

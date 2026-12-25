@@ -28,7 +28,7 @@ namespace OfficeOpenXml.Office2021.Excel.Pivot
         /// <summary>
         /// Initializes a new instance of the Xsdboolean class.
         /// </summary>
-        public Xsdboolean() : base()
+        public Xsdboolean()
         {
         }
 
@@ -71,7 +71,7 @@ namespace OfficeOpenXml.Office2021.Excel.Pivot
         /// <summary>
         /// Initializes a new instance of the Ignorable class.
         /// </summary>
-        public Ignorable() : base()
+        public Ignorable()
         {
         }
 
@@ -115,7 +115,7 @@ namespace OfficeOpenXml.Office2021.Excel.Pivot
         /// <summary>
         /// Initializes a new instance of the DataFieldFutureData class.
         /// </summary>
-        public DataFieldFutureData() : base()
+        public DataFieldFutureData()
         {
         }
 

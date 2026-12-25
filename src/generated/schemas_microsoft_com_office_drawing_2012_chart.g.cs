@@ -38,7 +38,7 @@ namespace OfficeOpenXml.Office2013.Drawing.Chart
         /// <summary>
         /// Initializes a new instance of the PivotSource class.
         /// </summary>
-        public PivotSource() : base()
+        public PivotSource()
         {
         }
 
@@ -139,7 +139,7 @@ namespace OfficeOpenXml.Office2013.Drawing.Chart
         /// <summary>
         /// Initializes a new instance of the NumberingFormat class.
         /// </summary>
-        public NumberingFormat() : base()
+        public NumberingFormat()
         {
         }
 
@@ -214,7 +214,7 @@ namespace OfficeOpenXml.Office2013.Drawing.Chart
         /// <summary>
         /// Initializes a new instance of the ShapeProperties class.
         /// </summary>
-        public ShapeProperties() : base()
+        public ShapeProperties()
         {
         }
 
@@ -353,7 +353,7 @@ namespace OfficeOpenXml.Office2013.Drawing.Chart
         /// <summary>
         /// Initializes a new instance of the Layout class.
         /// </summary>
-        public Layout() : base()
+        public Layout()
         {
         }
 
@@ -445,7 +445,7 @@ namespace OfficeOpenXml.Office2013.Drawing.Chart
         /// <summary>
         /// Initializes a new instance of the FullReference class.
         /// </summary>
-        public FullReference() : base()
+        public FullReference()
         {
         }
 
@@ -522,7 +522,7 @@ namespace OfficeOpenXml.Office2013.Drawing.Chart
         /// <summary>
         /// Initializes a new instance of the LevelReference class.
         /// </summary>
-        public LevelReference() : base()
+        public LevelReference()
         {
         }
 
@@ -599,7 +599,7 @@ namespace OfficeOpenXml.Office2013.Drawing.Chart
         /// <summary>
         /// Initializes a new instance of the FormulaReference class.
         /// </summary>
-        public FormulaReference() : base()
+        public FormulaReference()
         {
         }
 
@@ -676,7 +676,7 @@ namespace OfficeOpenXml.Office2013.Drawing.Chart
         /// <summary>
         /// Initializes a new instance of the FilteredSeriesTitle class.
         /// </summary>
-        public FilteredSeriesTitle() : base()
+        public FilteredSeriesTitle()
         {
         }
 
@@ -753,7 +753,7 @@ namespace OfficeOpenXml.Office2013.Drawing.Chart
         /// <summary>
         /// Initializes a new instance of the FilteredCategoryTitle class.
         /// </summary>
-        public FilteredCategoryTitle() : base()
+        public FilteredCategoryTitle()
         {
         }
 
@@ -830,7 +830,7 @@ namespace OfficeOpenXml.Office2013.Drawing.Chart
         /// <summary>
         /// Initializes a new instance of the FilteredAreaSeries class.
         /// </summary>
-        public FilteredAreaSeries() : base()
+        public FilteredAreaSeries()
         {
         }
 
@@ -907,7 +907,7 @@ namespace OfficeOpenXml.Office2013.Drawing.Chart
         /// <summary>
         /// Initializes a new instance of the FilteredBarSeries class.
         /// </summary>
-        public FilteredBarSeries() : base()
+        public FilteredBarSeries()
         {
         }
 
@@ -984,7 +984,7 @@ namespace OfficeOpenXml.Office2013.Drawing.Chart
         /// <summary>
         /// Initializes a new instance of the FilteredBubbleSeries class.
         /// </summary>
-        public FilteredBubbleSeries() : base()
+        public FilteredBubbleSeries()
         {
         }
 
@@ -1061,7 +1061,7 @@ namespace OfficeOpenXml.Office2013.Drawing.Chart
         /// <summary>
         /// Initializes a new instance of the FilteredLineSeriesExtension class.
         /// </summary>
-        public FilteredLineSeriesExtension() : base()
+        public FilteredLineSeriesExtension()
         {
         }
 
@@ -1138,7 +1138,7 @@ namespace OfficeOpenXml.Office2013.Drawing.Chart
         /// <summary>
         /// Initializes a new instance of the FilteredPieSeries class.
         /// </summary>
-        public FilteredPieSeries() : base()
+        public FilteredPieSeries()
         {
         }
 
@@ -1215,7 +1215,7 @@ namespace OfficeOpenXml.Office2013.Drawing.Chart
         /// <summary>
         /// Initializes a new instance of the FilteredRadarSeries class.
         /// </summary>
-        public FilteredRadarSeries() : base()
+        public FilteredRadarSeries()
         {
         }
 
@@ -1292,7 +1292,7 @@ namespace OfficeOpenXml.Office2013.Drawing.Chart
         /// <summary>
         /// Initializes a new instance of the FilteredScatterSeries class.
         /// </summary>
-        public FilteredScatterSeries() : base()
+        public FilteredScatterSeries()
         {
         }
 
@@ -1369,7 +1369,7 @@ namespace OfficeOpenXml.Office2013.Drawing.Chart
         /// <summary>
         /// Initializes a new instance of the FilteredSurfaceSeries class.
         /// </summary>
-        public FilteredSurfaceSeries() : base()
+        public FilteredSurfaceSeries()
         {
         }
 
@@ -1447,7 +1447,7 @@ namespace OfficeOpenXml.Office2013.Drawing.Chart
         /// <summary>
         /// Initializes a new instance of the DataLabelsRange class.
         /// </summary>
-        public DataLabelsRange() : base()
+        public DataLabelsRange()
         {
         }
 
@@ -1539,7 +1539,7 @@ namespace OfficeOpenXml.Office2013.Drawing.Chart
         /// <summary>
         /// Initializes a new instance of the CategoryFilterExceptions class.
         /// </summary>
-        public CategoryFilterExceptions() : base()
+        public CategoryFilterExceptions()
         {
         }
 
@@ -1603,7 +1603,7 @@ namespace OfficeOpenXml.Office2013.Drawing.Chart
         /// <summary>
         /// Initializes a new instance of the DataLabelFieldTable class.
         /// </summary>
-        public DataLabelFieldTable() : base()
+        public DataLabelFieldTable()
         {
         }
 
@@ -1661,7 +1661,7 @@ namespace OfficeOpenXml.Office2013.Drawing.Chart
         /// <summary>
         /// Initializes a new instance of the ExceptionForSave class.
         /// </summary>
-        public ExceptionForSave() : base()
+        public ExceptionForSave()
         {
         }
 
@@ -1690,7 +1690,7 @@ namespace OfficeOpenXml.Office2013.Drawing.Chart
         /// <summary>
         /// Initializes a new instance of the ShowDataLabelsRange class.
         /// </summary>
-        public ShowDataLabelsRange() : base()
+        public ShowDataLabelsRange()
         {
         }
 
@@ -1719,7 +1719,7 @@ namespace OfficeOpenXml.Office2013.Drawing.Chart
         /// <summary>
         /// Initializes a new instance of the ShowLeaderLines class.
         /// </summary>
-        public ShowLeaderLines() : base()
+        public ShowLeaderLines()
         {
         }
 
@@ -1748,7 +1748,7 @@ namespace OfficeOpenXml.Office2013.Drawing.Chart
         /// <summary>
         /// Initializes a new instance of the AutoGeneneratedCategories class.
         /// </summary>
-        public AutoGeneneratedCategories() : base()
+        public AutoGeneneratedCategories()
         {
         }
 
@@ -1777,7 +1777,7 @@ namespace OfficeOpenXml.Office2013.Drawing.Chart
         /// <summary>
         /// Initializes a new instance of the InvertIfNegativeBoolean class.
         /// </summary>
-        public InvertIfNegativeBoolean() : base()
+        public InvertIfNegativeBoolean()
         {
         }
 
@@ -1806,7 +1806,7 @@ namespace OfficeOpenXml.Office2013.Drawing.Chart
         /// <summary>
         /// Initializes a new instance of the Bubble3D class.
         /// </summary>
-        public Bubble3D() : base()
+        public Bubble3D()
         {
         }
 
@@ -1835,7 +1835,7 @@ namespace OfficeOpenXml.Office2013.Drawing.Chart
         /// <summary>
         /// Initializes a new instance of the BooleanType class.
         /// </summary>
-        protected BooleanType() : base()
+        protected BooleanType()
         {
         }
 
@@ -1879,7 +1879,7 @@ namespace OfficeOpenXml.Office2013.Drawing.Chart
         /// <summary>
         /// Initializes a new instance of the ChartText class.
         /// </summary>
-        public ChartText() : base()
+        public ChartText()
         {
         }
 
@@ -1989,7 +1989,7 @@ namespace OfficeOpenXml.Office2013.Drawing.Chart
         /// <summary>
         /// Initializes a new instance of the LeaderLines class.
         /// </summary>
-        public LeaderLines() : base()
+        public LeaderLines()
         {
         }
 
@@ -2060,7 +2060,7 @@ namespace OfficeOpenXml.Office2013.Drawing.Chart
         /// <summary>
         /// Initializes a new instance of the SequenceOfReferences class.
         /// </summary>
-        public SequenceOfReferences() : base()
+        public SequenceOfReferences()
         {
         }
 
@@ -2102,7 +2102,7 @@ namespace OfficeOpenXml.Office2013.Drawing.Chart
         /// <summary>
         /// Initializes a new instance of the Formula class.
         /// </summary>
-        public Formula() : base()
+        public Formula()
         {
         }
 
@@ -2144,7 +2144,7 @@ namespace OfficeOpenXml.Office2013.Drawing.Chart
         /// <summary>
         /// Initializes a new instance of the TextFieldGuid class.
         /// </summary>
-        public TextFieldGuid() : base()
+        public TextFieldGuid()
         {
         }
 
@@ -2196,7 +2196,7 @@ namespace OfficeOpenXml.Office2013.Drawing.Chart
         /// <summary>
         /// Initializes a new instance of the AxisDataSourceType class.
         /// </summary>
-        public AxisDataSourceType() : base()
+        public AxisDataSourceType()
         {
         }
 
@@ -2349,7 +2349,7 @@ namespace OfficeOpenXml.Office2013.Drawing.Chart
         /// <summary>
         /// Initializes a new instance of the BarChartSeries class.
         /// </summary>
-        public BarChartSeries() : base()
+        public BarChartSeries()
         {
         }
 
@@ -2536,7 +2536,7 @@ namespace OfficeOpenXml.Office2013.Drawing.Chart
         /// <summary>
         /// Initializes a new instance of the LineChartSeries class.
         /// </summary>
-        public LineChartSeries() : base()
+        public LineChartSeries()
         {
         }
 
@@ -2724,7 +2724,7 @@ namespace OfficeOpenXml.Office2013.Drawing.Chart
         /// <summary>
         /// Initializes a new instance of the ScatterChartSeries class.
         /// </summary>
-        public ScatterChartSeries() : base()
+        public ScatterChartSeries()
         {
         }
 
@@ -2894,7 +2894,7 @@ namespace OfficeOpenXml.Office2013.Drawing.Chart
         /// <summary>
         /// Initializes a new instance of the AreaChartSeries class.
         /// </summary>
-        public AreaChartSeries() : base()
+        public AreaChartSeries()
         {
         }
 
@@ -3061,7 +3061,7 @@ namespace OfficeOpenXml.Office2013.Drawing.Chart
         /// <summary>
         /// Initializes a new instance of the PieChartSeries class.
         /// </summary>
-        public PieChartSeries() : base()
+        public PieChartSeries()
         {
         }
 
@@ -3245,7 +3245,7 @@ namespace OfficeOpenXml.Office2013.Drawing.Chart
         /// <summary>
         /// Initializes a new instance of the BubbleChartSeries class.
         /// </summary>
-        public BubbleChartSeries() : base()
+        public BubbleChartSeries()
         {
         }
 
@@ -3433,7 +3433,7 @@ namespace OfficeOpenXml.Office2013.Drawing.Chart
         /// <summary>
         /// Initializes a new instance of the RadarChartSeries class.
         /// </summary>
-        public RadarChartSeries() : base()
+        public RadarChartSeries()
         {
         }
 
@@ -3611,7 +3611,7 @@ namespace OfficeOpenXml.Office2013.Drawing.Chart
         /// <summary>
         /// Initializes a new instance of the SurfaceChartSeries class.
         /// </summary>
-        public SurfaceChartSeries() : base()
+        public SurfaceChartSeries()
         {
         }
 
@@ -3820,7 +3820,7 @@ namespace OfficeOpenXml.Office2013.Drawing.Chart
         /// <summary>
         /// Initializes a new instance of the DataLabelsRangeChache class.
         /// </summary>
-        public DataLabelsRangeChache() : base()
+        public DataLabelsRangeChache()
         {
         }
 
@@ -3887,7 +3887,7 @@ namespace OfficeOpenXml.Office2013.Drawing.Chart
         /// <summary>
         /// Initializes a new instance of the DataLabelFieldTableCache class.
         /// </summary>
-        public DataLabelFieldTableCache() : base()
+        public DataLabelFieldTableCache()
         {
         }
 
@@ -3954,7 +3954,7 @@ namespace OfficeOpenXml.Office2013.Drawing.Chart
         /// <summary>
         /// Initializes a new instance of the StringDataType class.
         /// </summary>
-        protected StringDataType() : base()
+        protected StringDataType()
         {
         }
 
@@ -4018,7 +4018,7 @@ namespace OfficeOpenXml.Office2013.Drawing.Chart
         /// <summary>
         /// Initializes a new instance of the Explosion class.
         /// </summary>
-        public Explosion() : base()
+        public Explosion()
         {
         }
 
@@ -4071,7 +4071,7 @@ namespace OfficeOpenXml.Office2013.Drawing.Chart
         /// <summary>
         /// Initializes a new instance of the Marker class.
         /// </summary>
-        public Marker() : base()
+        public Marker()
         {
         }
 
@@ -4208,7 +4208,7 @@ namespace OfficeOpenXml.Office2013.Drawing.Chart
         /// <summary>
         /// Initializes a new instance of the DataLabel class.
         /// </summary>
-        public DataLabel() : base()
+        public DataLabel()
         {
         }
 
@@ -4336,7 +4336,7 @@ namespace OfficeOpenXml.Office2013.Drawing.Chart
         /// <summary>
         /// Initializes a new instance of the CategoryFilterException class.
         /// </summary>
-        public CategoryFilterException() : base()
+        public CategoryFilterException()
         {
         }
 
@@ -4505,7 +4505,7 @@ namespace OfficeOpenXml.Office2013.Drawing.Chart
         /// <summary>
         /// Initializes a new instance of the DataLabelFieldTableEntry class.
         /// </summary>
-        public DataLabelFieldTableEntry() : base()
+        public DataLabelFieldTableEntry()
         {
         }
 

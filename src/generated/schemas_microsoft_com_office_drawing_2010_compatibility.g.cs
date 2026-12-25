@@ -28,7 +28,7 @@ namespace OfficeOpenXml.Office2010.Drawing.LegacyCompatibility
         /// <summary>
         /// Initializes a new instance of the CompatibilityShape class.
         /// </summary>
-        public CompatibilityShape() : base()
+        public CompatibilityShape()
         {
         }
 

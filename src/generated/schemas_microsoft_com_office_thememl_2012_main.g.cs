@@ -35,7 +35,7 @@ namespace OfficeOpenXml.Office2013.Theme
         /// <summary>
         /// Initializes a new instance of the ThemeFamily class.
         /// </summary>
-        public ThemeFamily() : base()
+        public ThemeFamily()
         {
         }
 
@@ -158,7 +158,7 @@ namespace OfficeOpenXml.Office2013.Theme
         /// <summary>
         /// Initializes a new instance of the OfficeArtExtensionList class.
         /// </summary>
-        public OfficeArtExtensionList() : base()
+        public OfficeArtExtensionList()
         {
         }
 
@@ -228,7 +228,7 @@ namespace OfficeOpenXml.Office2013.Theme
         /// <summary>
         /// Initializes a new instance of the ThemeVariant class.
         /// </summary>
-        public ThemeVariant() : base()
+        public ThemeVariant()
         {
         }
 
@@ -382,7 +382,7 @@ namespace OfficeOpenXml.Office2013.Theme
         /// <summary>
         /// Initializes a new instance of the ThemeVariantList class.
         /// </summary>
-        public ThemeVariantList() : base()
+        public ThemeVariantList()
         {
         }
 

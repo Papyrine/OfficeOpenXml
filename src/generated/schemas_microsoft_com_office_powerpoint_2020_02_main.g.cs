@@ -35,7 +35,7 @@ namespace OfficeOpenXml.Office2021.PowerPoint.Designer
         /// <summary>
         /// Initializes a new instance of the DesignerTagList class.
         /// </summary>
-        public DesignerTagList() : base()
+        public DesignerTagList()
         {
         }
 
@@ -100,7 +100,7 @@ namespace OfficeOpenXml.Office2021.PowerPoint.Designer
         /// <summary>
         /// Initializes a new instance of the DesignerDrawingProps class.
         /// </summary>
-        public DesignerDrawingProps() : base()
+        public DesignerDrawingProps()
         {
         }
 
@@ -198,7 +198,7 @@ namespace OfficeOpenXml.Office2021.PowerPoint.Designer
         /// <summary>
         /// Initializes a new instance of the DesignerTag class.
         /// </summary>
-        public DesignerTag() : base()
+        public DesignerTag()
         {
         }
 
@@ -262,7 +262,7 @@ namespace OfficeOpenXml.Office2021.PowerPoint.Designer
         /// <summary>
         /// Initializes a new instance of the ExtensionList class.
         /// </summary>
-        public ExtensionList() : base()
+        public ExtensionList()
         {
         }
 

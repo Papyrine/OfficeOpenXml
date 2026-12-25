@@ -44,7 +44,7 @@ namespace OfficeOpenXml.Drawing.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the TwoCellAnchor class.
         /// </summary>
-        public TwoCellAnchor() : base()
+        public TwoCellAnchor()
         {
         }
 
@@ -181,7 +181,7 @@ namespace OfficeOpenXml.Drawing.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the OneCellAnchor class.
         /// </summary>
-        public OneCellAnchor() : base()
+        public OneCellAnchor()
         {
         }
 
@@ -303,7 +303,7 @@ namespace OfficeOpenXml.Drawing.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the AbsoluteAnchor class.
         /// </summary>
-        public AbsoluteAnchor() : base()
+        public AbsoluteAnchor()
         {
         }
 
@@ -420,7 +420,7 @@ namespace OfficeOpenXml.Drawing.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the Shape class.
         /// </summary>
-        public Shape() : base()
+        public Shape()
         {
         }
 
@@ -594,7 +594,7 @@ namespace OfficeOpenXml.Drawing.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the GroupShape class.
         /// </summary>
-        public GroupShape() : base()
+        public GroupShape()
         {
         }
 
@@ -702,7 +702,7 @@ namespace OfficeOpenXml.Drawing.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the GraphicFrame class.
         /// </summary>
-        public GraphicFrame() : base()
+        public GraphicFrame()
         {
         }
 
@@ -834,7 +834,7 @@ namespace OfficeOpenXml.Drawing.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the ConnectionShape class.
         /// </summary>
-        public ConnectionShape() : base()
+        public ConnectionShape()
         {
         }
 
@@ -967,7 +967,7 @@ namespace OfficeOpenXml.Drawing.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the Picture class.
         /// </summary>
-        public Picture() : base()
+        public Picture()
         {
         }
 
@@ -1114,7 +1114,7 @@ namespace OfficeOpenXml.Drawing.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the ContentPart class.
         /// </summary>
-        public ContentPart() : base()
+        public ContentPart()
         {
         }
 
@@ -1270,7 +1270,7 @@ namespace OfficeOpenXml.Drawing.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the WorksheetDrawing class.
         /// </summary>
-        public WorksheetDrawing() : base()
+        public WorksheetDrawing()
         {
         }
 
@@ -1375,7 +1375,7 @@ namespace OfficeOpenXml.Drawing.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the NonVisualShapeProperties class.
         /// </summary>
-        public NonVisualShapeProperties() : base()
+        public NonVisualShapeProperties()
         {
         }
 
@@ -1480,7 +1480,7 @@ namespace OfficeOpenXml.Drawing.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the ShapeProperties class.
         /// </summary>
-        public ShapeProperties() : base()
+        public ShapeProperties()
         {
         }
 
@@ -1620,7 +1620,7 @@ namespace OfficeOpenXml.Drawing.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the ShapeStyle class.
         /// </summary>
-        public ShapeStyle() : base()
+        public ShapeStyle()
         {
         }
 
@@ -1743,7 +1743,7 @@ namespace OfficeOpenXml.Drawing.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the TextBody class.
         /// </summary>
-        public TextBody() : base()
+        public TextBody()
         {
         }
 
@@ -1837,7 +1837,7 @@ namespace OfficeOpenXml.Drawing.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the NonVisualConnectionShapeProperties class.
         /// </summary>
-        public NonVisualConnectionShapeProperties() : base()
+        public NonVisualConnectionShapeProperties()
         {
         }
 
@@ -1929,7 +1929,7 @@ namespace OfficeOpenXml.Drawing.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the NonVisualPictureProperties class.
         /// </summary>
-        public NonVisualPictureProperties() : base()
+        public NonVisualPictureProperties()
         {
         }
 
@@ -2023,7 +2023,7 @@ namespace OfficeOpenXml.Drawing.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the BlipFill class.
         /// </summary>
-        public BlipFill() : base()
+        public BlipFill()
         {
         }
 
@@ -2137,7 +2137,7 @@ namespace OfficeOpenXml.Drawing.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the NonVisualGraphicFrameProperties class.
         /// </summary>
-        public NonVisualGraphicFrameProperties() : base()
+        public NonVisualGraphicFrameProperties()
         {
         }
 
@@ -2229,7 +2229,7 @@ namespace OfficeOpenXml.Drawing.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the Transform class.
         /// </summary>
-        public Transform() : base()
+        public Transform()
         {
         }
 
@@ -2348,7 +2348,7 @@ namespace OfficeOpenXml.Drawing.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the ColumnId class.
         /// </summary>
-        public ColumnId() : base()
+        public ColumnId()
         {
         }
 
@@ -2390,7 +2390,7 @@ namespace OfficeOpenXml.Drawing.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the ColumnOffset class.
         /// </summary>
-        public ColumnOffset() : base()
+        public ColumnOffset()
         {
         }
 
@@ -2432,7 +2432,7 @@ namespace OfficeOpenXml.Drawing.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the RowOffset class.
         /// </summary>
-        public RowOffset() : base()
+        public RowOffset()
         {
         }
 
@@ -2474,7 +2474,7 @@ namespace OfficeOpenXml.Drawing.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the RowId class.
         /// </summary>
-        public RowId() : base()
+        public RowId()
         {
         }
 
@@ -2525,7 +2525,7 @@ namespace OfficeOpenXml.Drawing.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the FromMarker class.
         /// </summary>
-        public FromMarker() : base()
+        public FromMarker()
         {
         }
 
@@ -2593,7 +2593,7 @@ namespace OfficeOpenXml.Drawing.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the ToMarker class.
         /// </summary>
-        public ToMarker() : base()
+        public ToMarker()
         {
         }
 
@@ -2661,7 +2661,7 @@ namespace OfficeOpenXml.Drawing.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the MarkerType class.
         /// </summary>
-        protected MarkerType() : base()
+        protected MarkerType()
         {
         }
 
@@ -2765,7 +2765,7 @@ namespace OfficeOpenXml.Drawing.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the ClientData class.
         /// </summary>
-        public ClientData() : base()
+        public ClientData()
         {
         }
 
@@ -2816,7 +2816,7 @@ namespace OfficeOpenXml.Drawing.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the Extent class.
         /// </summary>
-        public Extent() : base()
+        public Extent()
         {
         }
 
@@ -2875,7 +2875,7 @@ namespace OfficeOpenXml.Drawing.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the Position class.
         /// </summary>
-        public Position() : base()
+        public Position()
         {
         }
 
@@ -2942,7 +2942,7 @@ namespace OfficeOpenXml.Drawing.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the NonVisualDrawingProperties class.
         /// </summary>
-        public NonVisualDrawingProperties() : base()
+        public NonVisualDrawingProperties()
         {
         }
 
@@ -3112,7 +3112,7 @@ namespace OfficeOpenXml.Drawing.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the NonVisualShapeDrawingProperties class.
         /// </summary>
-        public NonVisualShapeDrawingProperties() : base()
+        public NonVisualShapeDrawingProperties()
         {
         }
 
@@ -3218,7 +3218,7 @@ namespace OfficeOpenXml.Drawing.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the NonVisualConnectorShapeDrawingProperties class.
         /// </summary>
-        public NonVisualConnectorShapeDrawingProperties() : base()
+        public NonVisualConnectorShapeDrawingProperties()
         {
         }
 
@@ -3340,7 +3340,7 @@ namespace OfficeOpenXml.Drawing.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the NonVisualPictureDrawingProperties class.
         /// </summary>
-        public NonVisualPictureDrawingProperties() : base()
+        public NonVisualPictureDrawingProperties()
         {
         }
 
@@ -3444,7 +3444,7 @@ namespace OfficeOpenXml.Drawing.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the NonVisualGraphicFrameDrawingProperties class.
         /// </summary>
-        public NonVisualGraphicFrameDrawingProperties() : base()
+        public NonVisualGraphicFrameDrawingProperties()
         {
         }
 
@@ -3536,7 +3536,7 @@ namespace OfficeOpenXml.Drawing.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the NonVisualGroupShapeDrawingProperties class.
         /// </summary>
-        public NonVisualGroupShapeDrawingProperties() : base()
+        public NonVisualGroupShapeDrawingProperties()
         {
         }
 
@@ -3628,7 +3628,7 @@ namespace OfficeOpenXml.Drawing.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the NonVisualGroupShapeProperties class.
         /// </summary>
-        public NonVisualGroupShapeProperties() : base()
+        public NonVisualGroupShapeProperties()
         {
         }
 
@@ -3729,7 +3729,7 @@ namespace OfficeOpenXml.Drawing.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the GroupShapeProperties class.
         /// </summary>
-        public GroupShapeProperties() : base()
+        public GroupShapeProperties()
         {
         }
 

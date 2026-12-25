@@ -34,7 +34,7 @@ namespace OfficeOpenXml.Office2021.Excel.RichValueRefreshIntervals
         /// <summary>
         /// Initializes a new instance of the RichValueRefreshIntervals class.
         /// </summary>
-        public RichValueRefreshIntervals() : base()
+        public RichValueRefreshIntervals()
         {
         }
 
@@ -92,7 +92,7 @@ namespace OfficeOpenXml.Office2021.Excel.RichValueRefreshIntervals
         /// <summary>
         /// Initializes a new instance of the RichValueRefreshInterval class.
         /// </summary>
-        public RichValueRefreshInterval() : base()
+        public RichValueRefreshInterval()
         {
         }
 

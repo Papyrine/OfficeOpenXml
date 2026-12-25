@@ -37,7 +37,7 @@ namespace OfficeOpenXml.Office2019.Drawing.Animation.Model3D
         /// <summary>
         /// Initializes a new instance of the EmbeddedAnimation class.
         /// </summary>
-        public EmbeddedAnimation() : base()
+        public EmbeddedAnimation()
         {
         }
 
@@ -138,7 +138,7 @@ namespace OfficeOpenXml.Office2019.Drawing.Animation.Model3D
         /// <summary>
         /// Initializes a new instance of the PosterFrame class.
         /// </summary>
-        public PosterFrame() : base()
+        public PosterFrame()
         {
         }
 
@@ -202,7 +202,7 @@ namespace OfficeOpenXml.Office2019.Drawing.Animation.Model3D
         /// <summary>
         /// Initializes a new instance of the AnimationProperties class.
         /// </summary>
-        public AnimationProperties() : base()
+        public AnimationProperties()
         {
         }
 
@@ -367,7 +367,7 @@ namespace OfficeOpenXml.Office2019.Drawing.Animation.Model3D
         /// <summary>
         /// Initializes a new instance of the OfficeArtExtensionList class.
         /// </summary>
-        public OfficeArtExtensionList() : base()
+        public OfficeArtExtensionList()
         {
         }
 

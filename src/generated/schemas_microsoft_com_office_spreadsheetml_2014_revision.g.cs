@@ -36,7 +36,7 @@ namespace OfficeOpenXml.Office2016.Excel
         /// <summary>
         /// Initializes a new instance of the RevExHeaders class.
         /// </summary>
-        public RevExHeaders() : base()
+        public RevExHeaders()
         {
         }
 
@@ -170,7 +170,7 @@ namespace OfficeOpenXml.Office2016.Excel
         /// <summary>
         /// Initializes a new instance of the RevExStream class.
         /// </summary>
-        public RevExStream() : base()
+        public RevExStream()
         {
         }
 
@@ -266,7 +266,7 @@ namespace OfficeOpenXml.Office2016.Excel
         /// <summary>
         /// Initializes a new instance of the DifferentialFormatType class.
         /// </summary>
-        public DifferentialFormatType() : base()
+        public DifferentialFormatType()
         {
         }
 
@@ -427,7 +427,7 @@ namespace OfficeOpenXml.Office2016.Excel
         /// <summary>
         /// Initializes a new instance of the RevisionPtr class.
         /// </summary>
-        public RevisionPtr() : base()
+        public RevisionPtr()
         {
         }
 
@@ -496,7 +496,7 @@ namespace OfficeOpenXml.Office2016.Excel
         /// <summary>
         /// Initializes a new instance of the StateBasedObject class.
         /// </summary>
-        public StateBasedObject() : base()
+        public StateBasedObject()
         {
         }
 
@@ -642,7 +642,7 @@ namespace OfficeOpenXml.Office2016.Excel
         /// <summary>
         /// Initializes a new instance of the RevExHeader class.
         /// </summary>
-        public RevExHeader() : base()
+        public RevExHeader()
         {
         }
 
@@ -731,7 +731,7 @@ namespace OfficeOpenXml.Office2016.Excel
         /// <summary>
         /// Initializes a new instance of the RevExFuture class.
         /// </summary>
-        public RevExFuture() : base()
+        public RevExFuture()
         {
         }
 
@@ -870,7 +870,7 @@ namespace OfficeOpenXml.Office2016.Excel
         /// <summary>
         /// Initializes a new instance of the RevExUnsupported class.
         /// </summary>
-        public RevExUnsupported() : base()
+        public RevExUnsupported()
         {
         }
 
@@ -969,7 +969,7 @@ namespace OfficeOpenXml.Office2016.Excel
         /// <summary>
         /// Initializes a new instance of the RevExTrimmed class.
         /// </summary>
-        public RevExTrimmed() : base()
+        public RevExTrimmed()
         {
         }
 
@@ -1068,7 +1068,7 @@ namespace OfficeOpenXml.Office2016.Excel
         /// <summary>
         /// Initializes a new instance of the RevExRowColumn class.
         /// </summary>
-        public RevExRowColumn() : base()
+        public RevExRowColumn()
         {
         }
 
@@ -1206,7 +1206,7 @@ namespace OfficeOpenXml.Office2016.Excel
         /// <summary>
         /// Initializes a new instance of the RevExMove class.
         /// </summary>
-        public RevExMove() : base()
+        public RevExMove()
         {
         }
 
@@ -1354,7 +1354,7 @@ namespace OfficeOpenXml.Office2016.Excel
         /// <summary>
         /// Initializes a new instance of the RevExChangeCell class.
         /// </summary>
-        public RevExChangeCell() : base()
+        public RevExChangeCell()
         {
         }
 
@@ -1552,7 +1552,7 @@ namespace OfficeOpenXml.Office2016.Excel
         /// <summary>
         /// Initializes a new instance of the RevExFormatting class.
         /// </summary>
-        public RevExFormatting() : base()
+        public RevExFormatting()
         {
         }
 
@@ -1875,7 +1875,7 @@ namespace OfficeOpenXml.Office2016.Excel
         /// <summary>
         /// Initializes a new instance of the RevExDefinedName class.
         /// </summary>
-        public RevExDefinedName() : base()
+        public RevExDefinedName()
         {
         }
 
@@ -2161,7 +2161,7 @@ namespace OfficeOpenXml.Office2016.Excel
         /// <summary>
         /// Initializes a new instance of the RevExDelObj class.
         /// </summary>
-        public RevExDelObj() : base()
+        public RevExDelObj()
         {
         }
 
@@ -2310,7 +2310,7 @@ namespace OfficeOpenXml.Office2016.Excel
         /// <summary>
         /// Initializes a new instance of the RevExChgObj class.
         /// </summary>
-        public RevExChgObj() : base()
+        public RevExChgObj()
         {
         }
 
@@ -2458,7 +2458,7 @@ namespace OfficeOpenXml.Office2016.Excel
         /// <summary>
         /// Initializes a new instance of the RevExSheetOp class.
         /// </summary>
-        public RevExSheetOp() : base()
+        public RevExSheetOp()
         {
         }
 
@@ -2604,7 +2604,7 @@ namespace OfficeOpenXml.Office2016.Excel
         /// <summary>
         /// Initializes a new instance of the RevisionList class.
         /// </summary>
-        public RevisionList() : base()
+        public RevisionList()
         {
         }
 
@@ -2797,7 +2797,7 @@ namespace OfficeOpenXml.Office2016.Excel
         /// <summary>
         /// Initializes a new instance of the RevListAutoExpandRw class.
         /// </summary>
-        public RevListAutoExpandRw() : base()
+        public RevListAutoExpandRw()
         {
         }
 
@@ -2943,7 +2943,7 @@ namespace OfficeOpenXml.Office2016.Excel
         /// <summary>
         /// Initializes a new instance of the RevGroup class.
         /// </summary>
-        public RevGroup() : base()
+        public RevGroup()
         {
         }
 
@@ -3095,7 +3095,7 @@ namespace OfficeOpenXml.Office2016.Excel
         /// <summary>
         /// Initializes a new instance of the RevExTest class.
         /// </summary>
-        public RevExTest() : base()
+        public RevExTest()
         {
         }
 
@@ -3132,7 +3132,7 @@ namespace OfficeOpenXml.Office2016.Excel
         /// <summary>
         /// Initializes a new instance of the RevCell class.
         /// </summary>
-        public RevCell() : base()
+        public RevCell()
         {
         }
 
@@ -3284,7 +3284,7 @@ namespace OfficeOpenXml.Office2016.Excel
         /// <summary>
         /// Initializes a new instance of the ChangeCellSubEdit class.
         /// </summary>
-        public ChangeCellSubEdit() : base()
+        public ChangeCellSubEdit()
         {
         }
 
@@ -3396,7 +3396,7 @@ namespace OfficeOpenXml.Office2016.Excel
         /// <summary>
         /// Initializes a new instance of the ExtensionList class.
         /// </summary>
-        public ExtensionList() : base()
+        public ExtensionList()
         {
         }
 
@@ -3460,7 +3460,7 @@ namespace OfficeOpenXml.Office2016.Excel
         /// <summary>
         /// Initializes a new instance of the FormulaFormula class.
         /// </summary>
-        public FormulaFormula() : base()
+        public FormulaFormula()
         {
         }
 
@@ -3502,7 +3502,7 @@ namespace OfficeOpenXml.Office2016.Excel
         /// <summary>
         /// Initializes a new instance of the FFormula class.
         /// </summary>
-        public FFormula() : base()
+        public FFormula()
         {
         }
 
@@ -3550,7 +3550,7 @@ namespace OfficeOpenXml.Office2016.Excel
         /// <summary>
         /// Initializes a new instance of the StateBasedHeader class.
         /// </summary>
-        public StateBasedHeader() : base()
+        public StateBasedHeader()
         {
         }
 
@@ -3684,7 +3684,7 @@ namespace OfficeOpenXml.Office2016.Excel
         /// <summary>
         /// Initializes a new instance of the RevisionStateLink class.
         /// </summary>
-        public RevisionStateLink() : base()
+        public RevisionStateLink()
         {
         }
 
@@ -3741,7 +3741,7 @@ namespace OfficeOpenXml.Office2016.Excel
         /// <summary>
         /// Initializes a new instance of the RevisionState class.
         /// </summary>
-        public RevisionState() : base()
+        public RevisionState()
         {
         }
 
@@ -3882,7 +3882,7 @@ namespace OfficeOpenXml.Office2016.Excel
         /// <summary>
         /// Initializes a new instance of the RefMap class.
         /// </summary>
-        public RefMap() : base()
+        public RefMap()
         {
         }
 
@@ -3948,7 +3948,7 @@ namespace OfficeOpenXml.Office2016.Excel
         /// <summary>
         /// Initializes a new instance of the RowColVisualOps class.
         /// </summary>
-        public RowColVisualOps() : base()
+        public RowColVisualOps()
         {
         }
 
@@ -4028,7 +4028,7 @@ namespace OfficeOpenXml.Office2016.Excel
         /// <summary>
         /// Initializes a new instance of the HideUnhideSheet class.
         /// </summary>
-        public HideUnhideSheet() : base()
+        public HideUnhideSheet()
         {
         }
 
@@ -4072,7 +4072,7 @@ namespace OfficeOpenXml.Office2016.Excel
         /// <summary>
         /// Initializes a new instance of the ShowGridlinesHeadings class.
         /// </summary>
-        public ShowGridlinesHeadings() : base()
+        public ShowGridlinesHeadings()
         {
         }
 
@@ -4130,7 +4130,7 @@ namespace OfficeOpenXml.Office2016.Excel
         /// <summary>
         /// Initializes a new instance of the FreezePanes class.
         /// </summary>
-        public FreezePanes() : base()
+        public FreezePanes()
         {
         }
 
@@ -4180,7 +4180,7 @@ namespace OfficeOpenXml.Office2016.Excel
         /// <summary>
         /// Initializes a new instance of the Outlines class.
         /// </summary>
-        public Outlines() : base()
+        public Outlines()
         {
         }
 
@@ -4253,7 +4253,7 @@ namespace OfficeOpenXml.Office2016.Excel
         /// <summary>
         /// Initializes a new instance of the Outline class.
         /// </summary>
-        public Outline() : base()
+        public Outline()
         {
         }
 
@@ -4311,7 +4311,7 @@ namespace OfficeOpenXml.Office2016.Excel
         /// <summary>
         /// Initializes a new instance of the Xstring class.
         /// </summary>
-        public Xstring() : base()
+        public Xstring()
         {
         }
 
@@ -4362,7 +4362,7 @@ namespace OfficeOpenXml.Office2016.Excel
         /// <summary>
         /// Initializes a new instance of the RstType class.
         /// </summary>
-        public RstType() : base()
+        public RstType()
         {
         }
 
@@ -4439,7 +4439,7 @@ namespace OfficeOpenXml.Office2016.Excel
         /// <summary>
         /// Initializes a new instance of the RefCell class.
         /// </summary>
-        public RefCell() : base()
+        public RefCell()
         {
         }
 
@@ -4561,7 +4561,7 @@ namespace OfficeOpenXml.Office2016.Excel
         /// <summary>
         /// Initializes a new instance of the SheetXluid class.
         /// </summary>
-        public SheetXluid() : base()
+        public SheetXluid()
         {
         }
 
@@ -4656,7 +4656,7 @@ namespace OfficeOpenXml.Office2016.Excel
         /// <summary>
         /// Initializes a new instance of the RefOartAnchor class.
         /// </summary>
-        public RefOartAnchor() : base()
+        public RefOartAnchor()
         {
         }
 
@@ -4873,7 +4873,7 @@ namespace OfficeOpenXml.Office2016.Excel
         /// <summary>
         /// Initializes a new instance of the RefFuture class.
         /// </summary>
-        public RefFuture() : base()
+        public RefFuture()
         {
         }
 
@@ -4902,7 +4902,7 @@ namespace OfficeOpenXml.Office2016.Excel
         /// <summary>
         /// Initializes a new instance of the RefTest class.
         /// </summary>
-        public RefTest() : base()
+        public RefTest()
         {
         }
 
@@ -4990,7 +4990,7 @@ namespace OfficeOpenXml.Office2016.Excel
         /// <summary>
         /// Initializes a new instance of the DataValidation class.
         /// </summary>
-        public DataValidation() : base()
+        public DataValidation()
         {
         }
 
@@ -5238,7 +5238,7 @@ namespace OfficeOpenXml.Office2016.Excel
         /// <summary>
         /// Initializes a new instance of the Hyperlink class.
         /// </summary>
-        public Hyperlink() : base()
+        public Hyperlink()
         {
         }
 
@@ -5344,7 +5344,7 @@ namespace OfficeOpenXml.Office2016.Excel
         /// <summary>
         /// Initializes a new instance of the SparklineGroup class.
         /// </summary>
-        public SparklineGroup() : base()
+        public SparklineGroup()
         {
         }
 
@@ -5746,7 +5746,7 @@ namespace OfficeOpenXml.Office2016.Excel
         /// <summary>
         /// Initializes a new instance of the Comments class.
         /// </summary>
-        public Comments() : base()
+        public Comments()
         {
         }
 
@@ -5855,7 +5855,7 @@ namespace OfficeOpenXml.Office2016.Excel
         /// <summary>
         /// Initializes a new instance of the AutoFilter class.
         /// </summary>
-        public AutoFilter() : base()
+        public AutoFilter()
         {
         }
 
@@ -5951,7 +5951,7 @@ namespace OfficeOpenXml.Office2016.Excel
         /// <summary>
         /// Initializes a new instance of the pivotTableDefinition class.
         /// </summary>
-        public pivotTableDefinition() : base()
+        public pivotTableDefinition()
         {
         }
 

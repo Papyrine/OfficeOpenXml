@@ -28,7 +28,7 @@ namespace OfficeOpenXml.Office2019.Excel.PivotDefaultLayout
         /// <summary>
         /// Initializes a new instance of the PivotTableDefinition16 class.
         /// </summary>
-        public PivotTableDefinition16() : base()
+        public PivotTableDefinition16()
         {
         }
 

@@ -29,7 +29,7 @@ namespace Sample.Extra
         /// <summary>
         /// Initializes a new instance of the Effect class.
         /// </summary>
-        public Effect() : base()
+        public Effect()
         {
         }
 

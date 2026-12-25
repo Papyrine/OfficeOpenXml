@@ -29,7 +29,7 @@ namespace OfficeOpenXml.Office2021.Drawing.SketchyShapes
         /// <summary>
         /// Initializes a new instance of the LineSketchNoneEmpty class.
         /// </summary>
-        public LineSketchNoneEmpty() : base()
+        public LineSketchNoneEmpty()
         {
         }
 
@@ -58,7 +58,7 @@ namespace OfficeOpenXml.Office2021.Drawing.SketchyShapes
         /// <summary>
         /// Initializes a new instance of the LineSketchCurvedEmpty class.
         /// </summary>
-        public LineSketchCurvedEmpty() : base()
+        public LineSketchCurvedEmpty()
         {
         }
 
@@ -87,7 +87,7 @@ namespace OfficeOpenXml.Office2021.Drawing.SketchyShapes
         /// <summary>
         /// Initializes a new instance of the LineSketchFreehandEmpty class.
         /// </summary>
-        public LineSketchFreehandEmpty() : base()
+        public LineSketchFreehandEmpty()
         {
         }
 
@@ -116,7 +116,7 @@ namespace OfficeOpenXml.Office2021.Drawing.SketchyShapes
         /// <summary>
         /// Initializes a new instance of the LineSketchScribbleEmpty class.
         /// </summary>
-        public LineSketchScribbleEmpty() : base()
+        public LineSketchScribbleEmpty()
         {
         }
 
@@ -145,7 +145,7 @@ namespace OfficeOpenXml.Office2021.Drawing.SketchyShapes
         /// <summary>
         /// Initializes a new instance of the OpenXmlEmptyElement class.
         /// </summary>
-        protected OpenXmlEmptyElement() : base()
+        protected OpenXmlEmptyElement()
         {
         }
 
@@ -179,7 +179,7 @@ namespace OfficeOpenXml.Office2021.Drawing.SketchyShapes
         /// <summary>
         /// Initializes a new instance of the LineSketchStyleProperties class.
         /// </summary>
-        public LineSketchStyleProperties() : base()
+        public LineSketchStyleProperties()
         {
         }
 
@@ -272,7 +272,7 @@ namespace OfficeOpenXml.Office2021.Drawing.SketchyShapes
         /// <summary>
         /// Initializes a new instance of the LineSketchTypeProperties class.
         /// </summary>
-        public LineSketchTypeProperties() : base()
+        public LineSketchTypeProperties()
         {
         }
 
@@ -394,7 +394,7 @@ namespace OfficeOpenXml.Office2021.Drawing.SketchyShapes
         /// <summary>
         /// Initializes a new instance of the LineSketchSeed class.
         /// </summary>
-        public LineSketchSeed() : base()
+        public LineSketchSeed()
         {
         }
 
@@ -443,7 +443,7 @@ namespace OfficeOpenXml.Office2021.Drawing.SketchyShapes
         /// <summary>
         /// Initializes a new instance of the OfficeArtExtensionList class.
         /// </summary>
-        public OfficeArtExtensionList() : base()
+        public OfficeArtExtensionList()
         {
         }
 

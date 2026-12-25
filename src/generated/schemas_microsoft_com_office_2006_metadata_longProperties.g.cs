@@ -34,7 +34,7 @@ namespace OfficeOpenXml.Office.LongProperties
         /// <summary>
         /// Initializes a new instance of the LongProperties class.
         /// </summary>
-        public LongProperties() : base()
+        public LongProperties()
         {
         }
 
@@ -91,7 +91,7 @@ namespace OfficeOpenXml.Office.LongProperties
         /// <summary>
         /// Initializes a new instance of the LongProperty class.
         /// </summary>
-        public LongProperty() : base()
+        public LongProperty()
         {
         }
 

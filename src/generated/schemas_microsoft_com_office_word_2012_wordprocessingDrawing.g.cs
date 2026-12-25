@@ -28,7 +28,7 @@ namespace OfficeOpenXml.Office2013.Word.Drawing
         /// <summary>
         /// Initializes a new instance of the WebVideoProperty class.
         /// </summary>
-        public WebVideoProperty() : base()
+        public WebVideoProperty()
         {
         }
 

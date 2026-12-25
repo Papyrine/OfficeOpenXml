@@ -35,7 +35,7 @@ namespace OfficeOpenXml.Office2021.Drawing.Livefeed
         /// <summary>
         /// Initializes a new instance of the BackgroundNormalProperties class.
         /// </summary>
-        public BackgroundNormalProperties() : base()
+        public BackgroundNormalProperties()
         {
         }
 
@@ -112,7 +112,7 @@ namespace OfficeOpenXml.Office2021.Drawing.Livefeed
         /// <summary>
         /// Initializes a new instance of the BackgroundRemovedProperties class.
         /// </summary>
-        public BackgroundRemovedProperties() : base()
+        public BackgroundRemovedProperties()
         {
         }
 
@@ -189,7 +189,7 @@ namespace OfficeOpenXml.Office2021.Drawing.Livefeed
         /// <summary>
         /// Initializes a new instance of the BackgroundBlurProperties class.
         /// </summary>
-        public BackgroundBlurProperties() : base()
+        public BackgroundBlurProperties()
         {
         }
 
@@ -266,7 +266,7 @@ namespace OfficeOpenXml.Office2021.Drawing.Livefeed
         /// <summary>
         /// Initializes a new instance of the BackgroundCustomProperties class.
         /// </summary>
-        public BackgroundCustomProperties() : base()
+        public BackgroundCustomProperties()
         {
         }
 
@@ -344,7 +344,7 @@ namespace OfficeOpenXml.Office2021.Drawing.Livefeed
         /// <summary>
         /// Initializes a new instance of the LiveFeedProperties class.
         /// </summary>
-        public LiveFeedProperties() : base()
+        public LiveFeedProperties()
         {
         }
 
@@ -436,7 +436,7 @@ namespace OfficeOpenXml.Office2021.Drawing.Livefeed
         /// <summary>
         /// Initializes a new instance of the OfficeArtExtensionList class.
         /// </summary>
-        public OfficeArtExtensionList() : base()
+        public OfficeArtExtensionList()
         {
         }
 
@@ -510,7 +510,7 @@ namespace OfficeOpenXml.Office2021.Drawing.Livefeed
         /// <summary>
         /// Initializes a new instance of the LiveFeedBackgroundProperties class.
         /// </summary>
-        public LiveFeedBackgroundProperties() : base()
+        public LiveFeedBackgroundProperties()
         {
         }
 

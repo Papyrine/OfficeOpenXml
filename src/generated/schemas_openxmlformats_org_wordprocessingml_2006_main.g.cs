@@ -35,7 +35,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the CellInsertion class.
         /// </summary>
-        public CellInsertion() : base()
+        public CellInsertion()
         {
         }
 
@@ -64,7 +64,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the CellDeletion class.
         /// </summary>
-        public CellDeletion() : base()
+        public CellDeletion()
         {
         }
 
@@ -93,7 +93,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the CustomXmlInsRangeStart class.
         /// </summary>
-        public CustomXmlInsRangeStart() : base()
+        public CustomXmlInsRangeStart()
         {
         }
 
@@ -122,7 +122,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the CustomXmlDelRangeStart class.
         /// </summary>
-        public CustomXmlDelRangeStart() : base()
+        public CustomXmlDelRangeStart()
         {
         }
 
@@ -151,7 +151,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the CustomXmlMoveFromRangeStart class.
         /// </summary>
-        public CustomXmlMoveFromRangeStart() : base()
+        public CustomXmlMoveFromRangeStart()
         {
         }
 
@@ -180,7 +180,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the CustomXmlMoveToRangeStart class.
         /// </summary>
-        public CustomXmlMoveToRangeStart() : base()
+        public CustomXmlMoveToRangeStart()
         {
         }
 
@@ -209,7 +209,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the Inserted class.
         /// </summary>
-        public Inserted() : base()
+        public Inserted()
         {
         }
 
@@ -238,7 +238,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the Deleted class.
         /// </summary>
-        public Deleted() : base()
+        public Deleted()
         {
         }
 
@@ -267,7 +267,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the MoveFrom class.
         /// </summary>
-        public MoveFrom() : base()
+        public MoveFrom()
         {
         }
 
@@ -296,7 +296,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the MoveTo class.
         /// </summary>
-        public MoveTo() : base()
+        public MoveTo()
         {
         }
 
@@ -325,7 +325,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the TrackChangeType class.
         /// </summary>
-        protected TrackChangeType() : base()
+        protected TrackChangeType()
         {
         }
 
@@ -421,7 +421,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the CellMerge class.
         /// </summary>
-        public CellMerge() : base()
+        public CellMerge()
         {
         }
 
@@ -550,7 +550,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the BookmarkStart class.
         /// </summary>
-        public BookmarkStart() : base()
+        public BookmarkStart()
         {
         }
 
@@ -662,7 +662,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the BookmarkEnd class.
         /// </summary>
-        public BookmarkEnd() : base()
+        public BookmarkEnd()
         {
         }
 
@@ -691,7 +691,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the CommentRangeStart class.
         /// </summary>
-        public CommentRangeStart() : base()
+        public CommentRangeStart()
         {
         }
 
@@ -721,7 +721,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the CommentRangeEnd class.
         /// </summary>
-        public CommentRangeEnd() : base()
+        public CommentRangeEnd()
         {
         }
 
@@ -751,7 +751,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the MoveFromRangeEnd class.
         /// </summary>
-        public MoveFromRangeEnd() : base()
+        public MoveFromRangeEnd()
         {
         }
 
@@ -780,7 +780,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the MoveToRangeEnd class.
         /// </summary>
-        public MoveToRangeEnd() : base()
+        public MoveToRangeEnd()
         {
         }
 
@@ -809,7 +809,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the MarkupRangeType class.
         /// </summary>
-        protected MarkupRangeType() : base()
+        protected MarkupRangeType()
         {
         }
 
@@ -870,7 +870,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the MoveFromRangeStart class.
         /// </summary>
-        public MoveFromRangeStart() : base()
+        public MoveFromRangeStart()
         {
         }
 
@@ -899,7 +899,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the MoveToRangeStart class.
         /// </summary>
-        public MoveToRangeStart() : base()
+        public MoveToRangeStart()
         {
         }
 
@@ -928,7 +928,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the MoveBookmarkType class.
         /// </summary>
-        protected MoveBookmarkType() : base()
+        protected MoveBookmarkType()
         {
         }
 
@@ -1069,7 +1069,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the CustomXmlInsRangeEnd class.
         /// </summary>
-        public CustomXmlInsRangeEnd() : base()
+        public CustomXmlInsRangeEnd()
         {
         }
 
@@ -1098,7 +1098,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the CustomXmlDelRangeEnd class.
         /// </summary>
-        public CustomXmlDelRangeEnd() : base()
+        public CustomXmlDelRangeEnd()
         {
         }
 
@@ -1127,7 +1127,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the CustomXmlMoveFromRangeEnd class.
         /// </summary>
-        public CustomXmlMoveFromRangeEnd() : base()
+        public CustomXmlMoveFromRangeEnd()
         {
         }
 
@@ -1156,7 +1156,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the CustomXmlMoveToRangeEnd class.
         /// </summary>
-        public CustomXmlMoveToRangeEnd() : base()
+        public CustomXmlMoveToRangeEnd()
         {
         }
 
@@ -1184,7 +1184,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the CommentReference class.
         /// </summary>
-        public CommentReference() : base()
+        public CommentReference()
         {
         }
 
@@ -1214,7 +1214,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the MarkupType class.
         /// </summary>
-        protected MarkupType() : base()
+        protected MarkupType()
         {
         }
 
@@ -1261,7 +1261,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the ParagraphStyleId class.
         /// </summary>
-        public ParagraphStyleId() : base()
+        public ParagraphStyleId()
         {
         }
 
@@ -1290,7 +1290,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the DateFormat class.
         /// </summary>
-        public DateFormat() : base()
+        public DateFormat()
         {
         }
 
@@ -1318,7 +1318,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the DocPartGallery class.
         /// </summary>
-        public DocPartGallery() : base()
+        public DocPartGallery()
         {
         }
 
@@ -1346,7 +1346,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the DocPartCategory class.
         /// </summary>
-        public DocPartCategory() : base()
+        public DocPartCategory()
         {
         }
 
@@ -1374,7 +1374,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the DocPartReference class.
         /// </summary>
-        public DocPartReference() : base()
+        public DocPartReference()
         {
         }
 
@@ -1402,7 +1402,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the CustomXmlPlaceholder class.
         /// </summary>
-        public CustomXmlPlaceholder() : base()
+        public CustomXmlPlaceholder()
         {
         }
 
@@ -1430,7 +1430,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the TableCaption class.
         /// </summary>
-        public TableCaption() : base()
+        public TableCaption()
         {
         }
 
@@ -1459,7 +1459,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the TableDescription class.
         /// </summary>
-        public TableDescription() : base()
+        public TableDescription()
         {
         }
 
@@ -1488,7 +1488,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the Name class.
         /// </summary>
-        public Name() : base()
+        public Name()
         {
         }
 
@@ -1517,7 +1517,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the MappedName class.
         /// </summary>
-        public MappedName() : base()
+        public MappedName()
         {
         }
 
@@ -1545,7 +1545,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the UdlConnectionString class.
         /// </summary>
-        public UdlConnectionString() : base()
+        public UdlConnectionString()
         {
         }
 
@@ -1573,7 +1573,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the DataSourceTableName class.
         /// </summary>
-        public DataSourceTableName() : base()
+        public DataSourceTableName()
         {
         }
 
@@ -1601,7 +1601,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the ConnectString class.
         /// </summary>
-        public ConnectString() : base()
+        public ConnectString()
         {
         }
 
@@ -1629,7 +1629,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the Query class.
         /// </summary>
-        public Query() : base()
+        public Query()
         {
         }
 
@@ -1657,7 +1657,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the AddressFieldName class.
         /// </summary>
-        public AddressFieldName() : base()
+        public AddressFieldName()
         {
         }
 
@@ -1685,7 +1685,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the MailSubject class.
         /// </summary>
-        public MailSubject() : base()
+        public MailSubject()
         {
         }
 
@@ -1713,7 +1713,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the FrameSize class.
         /// </summary>
-        public FrameSize() : base()
+        public FrameSize()
         {
         }
 
@@ -1741,7 +1741,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the StyleId class.
         /// </summary>
-        public StyleId() : base()
+        public StyleId()
         {
         }
 
@@ -1770,7 +1770,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the Description class.
         /// </summary>
-        public Description() : base()
+        public Description()
         {
         }
 
@@ -1798,7 +1798,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the SdtAlias class.
         /// </summary>
-        public SdtAlias() : base()
+        public SdtAlias()
         {
         }
 
@@ -1826,7 +1826,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the Tag class.
         /// </summary>
-        public Tag() : base()
+        public Tag()
         {
         }
 
@@ -1854,7 +1854,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the AttachedSchema class.
         /// </summary>
-        public AttachedSchema() : base()
+        public AttachedSchema()
         {
         }
 
@@ -1882,7 +1882,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the DecimalSymbol class.
         /// </summary>
-        public DecimalSymbol() : base()
+        public DecimalSymbol()
         {
         }
 
@@ -1911,7 +1911,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the ListSeparator class.
         /// </summary>
-        public ListSeparator() : base()
+        public ListSeparator()
         {
         }
 
@@ -1940,7 +1940,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the WebPageEncoding class.
         /// </summary>
-        public WebPageEncoding() : base()
+        public WebPageEncoding()
         {
         }
 
@@ -1968,7 +1968,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the AltName class.
         /// </summary>
-        public AltName() : base()
+        public AltName()
         {
         }
 
@@ -1996,7 +1996,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the StringType class.
         /// </summary>
-        protected StringType() : base()
+        protected StringType()
         {
         }
 
@@ -2038,7 +2038,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the KeepNext class.
         /// </summary>
-        public KeepNext() : base()
+        public KeepNext()
         {
         }
 
@@ -2066,7 +2066,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the KeepLines class.
         /// </summary>
-        public KeepLines() : base()
+        public KeepLines()
         {
         }
 
@@ -2094,7 +2094,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the PageBreakBefore class.
         /// </summary>
-        public PageBreakBefore() : base()
+        public PageBreakBefore()
         {
         }
 
@@ -2122,7 +2122,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the WidowControl class.
         /// </summary>
-        public WidowControl() : base()
+        public WidowControl()
         {
         }
 
@@ -2150,7 +2150,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the SuppressLineNumbers class.
         /// </summary>
-        public SuppressLineNumbers() : base()
+        public SuppressLineNumbers()
         {
         }
 
@@ -2178,7 +2178,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the SuppressAutoHyphens class.
         /// </summary>
-        public SuppressAutoHyphens() : base()
+        public SuppressAutoHyphens()
         {
         }
 
@@ -2206,7 +2206,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the Kinsoku class.
         /// </summary>
-        public Kinsoku() : base()
+        public Kinsoku()
         {
         }
 
@@ -2234,7 +2234,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the WordWrap class.
         /// </summary>
-        public WordWrap() : base()
+        public WordWrap()
         {
         }
 
@@ -2262,7 +2262,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the OverflowPunctuation class.
         /// </summary>
-        public OverflowPunctuation() : base()
+        public OverflowPunctuation()
         {
         }
 
@@ -2290,7 +2290,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the TopLinePunctuation class.
         /// </summary>
-        public TopLinePunctuation() : base()
+        public TopLinePunctuation()
         {
         }
 
@@ -2318,7 +2318,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the AutoSpaceDE class.
         /// </summary>
-        public AutoSpaceDE() : base()
+        public AutoSpaceDE()
         {
         }
 
@@ -2346,7 +2346,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the AutoSpaceDN class.
         /// </summary>
-        public AutoSpaceDN() : base()
+        public AutoSpaceDN()
         {
         }
 
@@ -2374,7 +2374,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the BiDi class.
         /// </summary>
-        public BiDi() : base()
+        public BiDi()
         {
         }
 
@@ -2402,7 +2402,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the AdjustRightIndent class.
         /// </summary>
-        public AdjustRightIndent() : base()
+        public AdjustRightIndent()
         {
         }
 
@@ -2430,7 +2430,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the SnapToGrid class.
         /// </summary>
-        public SnapToGrid() : base()
+        public SnapToGrid()
         {
         }
 
@@ -2458,7 +2458,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the ContextualSpacing class.
         /// </summary>
-        public ContextualSpacing() : base()
+        public ContextualSpacing()
         {
         }
 
@@ -2486,7 +2486,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the MirrorIndents class.
         /// </summary>
-        public MirrorIndents() : base()
+        public MirrorIndents()
         {
         }
 
@@ -2514,7 +2514,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the SuppressOverlap class.
         /// </summary>
-        public SuppressOverlap() : base()
+        public SuppressOverlap()
         {
         }
 
@@ -2542,7 +2542,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the Bold class.
         /// </summary>
-        public Bold() : base()
+        public Bold()
         {
         }
 
@@ -2570,7 +2570,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the BoldComplexScript class.
         /// </summary>
-        public BoldComplexScript() : base()
+        public BoldComplexScript()
         {
         }
 
@@ -2598,7 +2598,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the Italic class.
         /// </summary>
-        public Italic() : base()
+        public Italic()
         {
         }
 
@@ -2626,7 +2626,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the ItalicComplexScript class.
         /// </summary>
-        public ItalicComplexScript() : base()
+        public ItalicComplexScript()
         {
         }
 
@@ -2654,7 +2654,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the Caps class.
         /// </summary>
-        public Caps() : base()
+        public Caps()
         {
         }
 
@@ -2682,7 +2682,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the SmallCaps class.
         /// </summary>
-        public SmallCaps() : base()
+        public SmallCaps()
         {
         }
 
@@ -2710,7 +2710,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the Strike class.
         /// </summary>
-        public Strike() : base()
+        public Strike()
         {
         }
 
@@ -2738,7 +2738,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the DoubleStrike class.
         /// </summary>
-        public DoubleStrike() : base()
+        public DoubleStrike()
         {
         }
 
@@ -2766,7 +2766,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the Outline class.
         /// </summary>
-        public Outline() : base()
+        public Outline()
         {
         }
 
@@ -2794,7 +2794,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the Shadow class.
         /// </summary>
-        public Shadow() : base()
+        public Shadow()
         {
         }
 
@@ -2822,7 +2822,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the Emboss class.
         /// </summary>
-        public Emboss() : base()
+        public Emboss()
         {
         }
 
@@ -2850,7 +2850,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the Imprint class.
         /// </summary>
-        public Imprint() : base()
+        public Imprint()
         {
         }
 
@@ -2878,7 +2878,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the NoProof class.
         /// </summary>
-        public NoProof() : base()
+        public NoProof()
         {
         }
 
@@ -2906,7 +2906,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the Vanish class.
         /// </summary>
-        public Vanish() : base()
+        public Vanish()
         {
         }
 
@@ -2934,7 +2934,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the WebHidden class.
         /// </summary>
-        public WebHidden() : base()
+        public WebHidden()
         {
         }
 
@@ -2962,7 +2962,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the RightToLeftText class.
         /// </summary>
-        public RightToLeftText() : base()
+        public RightToLeftText()
         {
         }
 
@@ -2990,7 +2990,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the ComplexScript class.
         /// </summary>
-        public ComplexScript() : base()
+        public ComplexScript()
         {
         }
 
@@ -3018,7 +3018,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the SpecVanish class.
         /// </summary>
-        public SpecVanish() : base()
+        public SpecVanish()
         {
         }
 
@@ -3046,7 +3046,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the OfficeMath class.
         /// </summary>
-        public OfficeMath() : base()
+        public OfficeMath()
         {
         }
 
@@ -3074,7 +3074,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the Hidden class.
         /// </summary>
-        public Hidden() : base()
+        public Hidden()
         {
         }
 
@@ -3102,7 +3102,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the FormProtection class.
         /// </summary>
-        public FormProtection() : base()
+        public FormProtection()
         {
         }
 
@@ -3130,7 +3130,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the NoEndnote class.
         /// </summary>
-        public NoEndnote() : base()
+        public NoEndnote()
         {
         }
 
@@ -3158,7 +3158,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the TitlePage class.
         /// </summary>
-        public TitlePage() : base()
+        public TitlePage()
         {
         }
 
@@ -3186,7 +3186,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the GutterOnRight class.
         /// </summary>
-        public GutterOnRight() : base()
+        public GutterOnRight()
         {
         }
 
@@ -3214,7 +3214,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the Enabled class.
         /// </summary>
-        public Enabled() : base()
+        public Enabled()
         {
         }
 
@@ -3242,7 +3242,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the CalculateOnExit class.
         /// </summary>
-        public CalculateOnExit() : base()
+        public CalculateOnExit()
         {
         }
 
@@ -3270,7 +3270,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the AutomaticallySizeFormField class.
         /// </summary>
-        public AutomaticallySizeFormField() : base()
+        public AutomaticallySizeFormField()
         {
         }
 
@@ -3298,7 +3298,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the DefaultCheckBoxFormFieldState class.
         /// </summary>
-        public DefaultCheckBoxFormFieldState() : base()
+        public DefaultCheckBoxFormFieldState()
         {
         }
 
@@ -3326,7 +3326,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the Checked class.
         /// </summary>
-        public Checked() : base()
+        public Checked()
         {
         }
 
@@ -3354,7 +3354,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the MatchSource class.
         /// </summary>
-        public MatchSource() : base()
+        public MatchSource()
         {
         }
 
@@ -3382,7 +3382,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the Dirty class.
         /// </summary>
-        public Dirty() : base()
+        public Dirty()
         {
         }
 
@@ -3410,7 +3410,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the DocPartUnique class.
         /// </summary>
-        public DocPartUnique() : base()
+        public DocPartUnique()
         {
         }
 
@@ -3438,7 +3438,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the Active class.
         /// </summary>
-        public Active() : base()
+        public Active()
         {
         }
 
@@ -3466,7 +3466,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the DynamicAddress class.
         /// </summary>
-        public DynamicAddress() : base()
+        public DynamicAddress()
         {
         }
 
@@ -3494,7 +3494,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the FirstRowHeader class.
         /// </summary>
-        public FirstRowHeader() : base()
+        public FirstRowHeader()
         {
         }
 
@@ -3522,7 +3522,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the LinkToQuery class.
         /// </summary>
-        public LinkToQuery() : base()
+        public LinkToQuery()
         {
         }
 
@@ -3550,7 +3550,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the DoNotSuppressBlankLines class.
         /// </summary>
-        public DoNotSuppressBlankLines() : base()
+        public DoNotSuppressBlankLines()
         {
         }
 
@@ -3578,7 +3578,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the MailAsAttachment class.
         /// </summary>
-        public MailAsAttachment() : base()
+        public MailAsAttachment()
         {
         }
 
@@ -3606,7 +3606,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the ViewMergedData class.
         /// </summary>
-        public ViewMergedData() : base()
+        public ViewMergedData()
         {
         }
 
@@ -3634,7 +3634,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the IsLegalNumberingStyle class.
         /// </summary>
-        public IsLegalNumberingStyle() : base()
+        public IsLegalNumberingStyle()
         {
         }
 
@@ -3662,7 +3662,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the BlockQuote class.
         /// </summary>
-        public BlockQuote() : base()
+        public BlockQuote()
         {
         }
 
@@ -3690,7 +3690,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the BodyDiv class.
         /// </summary>
-        public BodyDiv() : base()
+        public BodyDiv()
         {
         }
 
@@ -3718,7 +3718,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the UseSingleBorderForContiguousCells class.
         /// </summary>
-        public UseSingleBorderForContiguousCells() : base()
+        public UseSingleBorderForContiguousCells()
         {
         }
 
@@ -3746,7 +3746,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the WordPerfectJustification class.
         /// </summary>
-        public WordPerfectJustification() : base()
+        public WordPerfectJustification()
         {
         }
 
@@ -3774,7 +3774,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the NoTabHangIndent class.
         /// </summary>
-        public NoTabHangIndent() : base()
+        public NoTabHangIndent()
         {
         }
 
@@ -3802,7 +3802,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the NoLeading class.
         /// </summary>
-        public NoLeading() : base()
+        public NoLeading()
         {
         }
 
@@ -3830,7 +3830,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the SpaceForUnderline class.
         /// </summary>
-        public SpaceForUnderline() : base()
+        public SpaceForUnderline()
         {
         }
 
@@ -3858,7 +3858,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the NoColumnBalance class.
         /// </summary>
-        public NoColumnBalance() : base()
+        public NoColumnBalance()
         {
         }
 
@@ -3886,7 +3886,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the BalanceSingleByteDoubleByteWidth class.
         /// </summary>
-        public BalanceSingleByteDoubleByteWidth() : base()
+        public BalanceSingleByteDoubleByteWidth()
         {
         }
 
@@ -3914,7 +3914,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the NoExtraLineSpacing class.
         /// </summary>
-        public NoExtraLineSpacing() : base()
+        public NoExtraLineSpacing()
         {
         }
 
@@ -3942,7 +3942,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the DoNotLeaveBackslashAlone class.
         /// </summary>
-        public DoNotLeaveBackslashAlone() : base()
+        public DoNotLeaveBackslashAlone()
         {
         }
 
@@ -3970,7 +3970,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the UnderlineTrailingSpaces class.
         /// </summary>
-        public UnderlineTrailingSpaces() : base()
+        public UnderlineTrailingSpaces()
         {
         }
 
@@ -3998,7 +3998,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the DoNotExpandShiftReturn class.
         /// </summary>
-        public DoNotExpandShiftReturn() : base()
+        public DoNotExpandShiftReturn()
         {
         }
 
@@ -4026,7 +4026,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the SpacingInWholePoints class.
         /// </summary>
-        public SpacingInWholePoints() : base()
+        public SpacingInWholePoints()
         {
         }
 
@@ -4054,7 +4054,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the LineWrapLikeWord6 class.
         /// </summary>
-        public LineWrapLikeWord6() : base()
+        public LineWrapLikeWord6()
         {
         }
 
@@ -4082,7 +4082,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the PrintBodyTextBeforeHeader class.
         /// </summary>
-        public PrintBodyTextBeforeHeader() : base()
+        public PrintBodyTextBeforeHeader()
         {
         }
 
@@ -4110,7 +4110,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the PrintColorBlackWhite class.
         /// </summary>
-        public PrintColorBlackWhite() : base()
+        public PrintColorBlackWhite()
         {
         }
 
@@ -4138,7 +4138,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the WordPerfectSpaceWidth class.
         /// </summary>
-        public WordPerfectSpaceWidth() : base()
+        public WordPerfectSpaceWidth()
         {
         }
 
@@ -4166,7 +4166,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the ShowBreaksInFrames class.
         /// </summary>
-        public ShowBreaksInFrames() : base()
+        public ShowBreaksInFrames()
         {
         }
 
@@ -4194,7 +4194,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the SubFontBySize class.
         /// </summary>
-        public SubFontBySize() : base()
+        public SubFontBySize()
         {
         }
 
@@ -4222,7 +4222,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the SuppressBottomSpacing class.
         /// </summary>
-        public SuppressBottomSpacing() : base()
+        public SuppressBottomSpacing()
         {
         }
 
@@ -4250,7 +4250,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the SuppressTopSpacing class.
         /// </summary>
-        public SuppressTopSpacing() : base()
+        public SuppressTopSpacing()
         {
         }
 
@@ -4278,7 +4278,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the SuppressSpacingAtTopOfPage class.
         /// </summary>
-        public SuppressSpacingAtTopOfPage() : base()
+        public SuppressSpacingAtTopOfPage()
         {
         }
 
@@ -4306,7 +4306,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the SuppressTopSpacingWordPerfect class.
         /// </summary>
-        public SuppressTopSpacingWordPerfect() : base()
+        public SuppressTopSpacingWordPerfect()
         {
         }
 
@@ -4334,7 +4334,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the SuppressSpacingBeforeAfterPageBreak class.
         /// </summary>
-        public SuppressSpacingBeforeAfterPageBreak() : base()
+        public SuppressSpacingBeforeAfterPageBreak()
         {
         }
 
@@ -4362,7 +4362,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the SwapBordersFacingPages class.
         /// </summary>
-        public SwapBordersFacingPages() : base()
+        public SwapBordersFacingPages()
         {
         }
 
@@ -4390,7 +4390,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the ConvertMailMergeEscape class.
         /// </summary>
-        public ConvertMailMergeEscape() : base()
+        public ConvertMailMergeEscape()
         {
         }
 
@@ -4418,7 +4418,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the TruncateFontHeightsLikeWordPerfect class.
         /// </summary>
-        public TruncateFontHeightsLikeWordPerfect() : base()
+        public TruncateFontHeightsLikeWordPerfect()
         {
         }
 
@@ -4446,7 +4446,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the MacWordSmallCaps class.
         /// </summary>
-        public MacWordSmallCaps() : base()
+        public MacWordSmallCaps()
         {
         }
 
@@ -4474,7 +4474,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the UsePrinterMetrics class.
         /// </summary>
-        public UsePrinterMetrics() : base()
+        public UsePrinterMetrics()
         {
         }
 
@@ -4502,7 +4502,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the DoNotSuppressParagraphBorders class.
         /// </summary>
-        public DoNotSuppressParagraphBorders() : base()
+        public DoNotSuppressParagraphBorders()
         {
         }
 
@@ -4530,7 +4530,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the WrapTrailSpaces class.
         /// </summary>
-        public WrapTrailSpaces() : base()
+        public WrapTrailSpaces()
         {
         }
 
@@ -4558,7 +4558,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the FootnoteLayoutLikeWord8 class.
         /// </summary>
-        public FootnoteLayoutLikeWord8() : base()
+        public FootnoteLayoutLikeWord8()
         {
         }
 
@@ -4586,7 +4586,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the ShapeLayoutLikeWord8 class.
         /// </summary>
-        public ShapeLayoutLikeWord8() : base()
+        public ShapeLayoutLikeWord8()
         {
         }
 
@@ -4614,7 +4614,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the AlignTablesRowByRow class.
         /// </summary>
-        public AlignTablesRowByRow() : base()
+        public AlignTablesRowByRow()
         {
         }
 
@@ -4642,7 +4642,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the ForgetLastTabAlignment class.
         /// </summary>
-        public ForgetLastTabAlignment() : base()
+        public ForgetLastTabAlignment()
         {
         }
 
@@ -4670,7 +4670,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the AdjustLineHeightInTable class.
         /// </summary>
-        public AdjustLineHeightInTable() : base()
+        public AdjustLineHeightInTable()
         {
         }
 
@@ -4698,7 +4698,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the AutoSpaceLikeWord95 class.
         /// </summary>
-        public AutoSpaceLikeWord95() : base()
+        public AutoSpaceLikeWord95()
         {
         }
 
@@ -4726,7 +4726,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the NoSpaceRaiseLower class.
         /// </summary>
-        public NoSpaceRaiseLower() : base()
+        public NoSpaceRaiseLower()
         {
         }
 
@@ -4754,7 +4754,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the DoNotUseHTMLParagraphAutoSpacing class.
         /// </summary>
-        public DoNotUseHTMLParagraphAutoSpacing() : base()
+        public DoNotUseHTMLParagraphAutoSpacing()
         {
         }
 
@@ -4782,7 +4782,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the LayoutRawTableWidth class.
         /// </summary>
-        public LayoutRawTableWidth() : base()
+        public LayoutRawTableWidth()
         {
         }
 
@@ -4810,7 +4810,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the LayoutTableRowsApart class.
         /// </summary>
-        public LayoutTableRowsApart() : base()
+        public LayoutTableRowsApart()
         {
         }
 
@@ -4838,7 +4838,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the UseWord97LineBreakRules class.
         /// </summary>
-        public UseWord97LineBreakRules() : base()
+        public UseWord97LineBreakRules()
         {
         }
 
@@ -4866,7 +4866,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the DoNotBreakWrappedTables class.
         /// </summary>
-        public DoNotBreakWrappedTables() : base()
+        public DoNotBreakWrappedTables()
         {
         }
 
@@ -4894,7 +4894,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the DoNotSnapToGridInCell class.
         /// </summary>
-        public DoNotSnapToGridInCell() : base()
+        public DoNotSnapToGridInCell()
         {
         }
 
@@ -4922,7 +4922,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the SelectFieldWithFirstOrLastChar class.
         /// </summary>
-        public SelectFieldWithFirstOrLastChar() : base()
+        public SelectFieldWithFirstOrLastChar()
         {
         }
 
@@ -4950,7 +4950,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the ApplyBreakingRules class.
         /// </summary>
-        public ApplyBreakingRules() : base()
+        public ApplyBreakingRules()
         {
         }
 
@@ -4978,7 +4978,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the DoNotWrapTextWithPunctuation class.
         /// </summary>
-        public DoNotWrapTextWithPunctuation() : base()
+        public DoNotWrapTextWithPunctuation()
         {
         }
 
@@ -5006,7 +5006,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the DoNotUseEastAsianBreakRules class.
         /// </summary>
-        public DoNotUseEastAsianBreakRules() : base()
+        public DoNotUseEastAsianBreakRules()
         {
         }
 
@@ -5034,7 +5034,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the UseWord2002TableStyleRules class.
         /// </summary>
-        public UseWord2002TableStyleRules() : base()
+        public UseWord2002TableStyleRules()
         {
         }
 
@@ -5062,7 +5062,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the GrowAutofit class.
         /// </summary>
-        public GrowAutofit() : base()
+        public GrowAutofit()
         {
         }
 
@@ -5090,7 +5090,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the UseFarEastLayout class.
         /// </summary>
-        public UseFarEastLayout() : base()
+        public UseFarEastLayout()
         {
         }
 
@@ -5118,7 +5118,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the UseNormalStyleForList class.
         /// </summary>
-        public UseNormalStyleForList() : base()
+        public UseNormalStyleForList()
         {
         }
 
@@ -5146,7 +5146,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the DoNotUseIndentAsNumberingTabStop class.
         /// </summary>
-        public DoNotUseIndentAsNumberingTabStop() : base()
+        public DoNotUseIndentAsNumberingTabStop()
         {
         }
 
@@ -5174,7 +5174,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the UseAltKinsokuLineBreakRules class.
         /// </summary>
-        public UseAltKinsokuLineBreakRules() : base()
+        public UseAltKinsokuLineBreakRules()
         {
         }
 
@@ -5202,7 +5202,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the AllowSpaceOfSameStyleInTable class.
         /// </summary>
-        public AllowSpaceOfSameStyleInTable() : base()
+        public AllowSpaceOfSameStyleInTable()
         {
         }
 
@@ -5230,7 +5230,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the DoNotSuppressIndentation class.
         /// </summary>
-        public DoNotSuppressIndentation() : base()
+        public DoNotSuppressIndentation()
         {
         }
 
@@ -5258,7 +5258,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the DoNotAutofitConstrainedTables class.
         /// </summary>
-        public DoNotAutofitConstrainedTables() : base()
+        public DoNotAutofitConstrainedTables()
         {
         }
 
@@ -5286,7 +5286,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the AutofitToFirstFixedWidthCell class.
         /// </summary>
-        public AutofitToFirstFixedWidthCell() : base()
+        public AutofitToFirstFixedWidthCell()
         {
         }
 
@@ -5314,7 +5314,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the UnderlineTabInNumberingList class.
         /// </summary>
-        public UnderlineTabInNumberingList() : base()
+        public UnderlineTabInNumberingList()
         {
         }
 
@@ -5342,7 +5342,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the DisplayHangulFixedWidth class.
         /// </summary>
-        public DisplayHangulFixedWidth() : base()
+        public DisplayHangulFixedWidth()
         {
         }
 
@@ -5370,7 +5370,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the SplitPageBreakAndParagraphMark class.
         /// </summary>
-        public SplitPageBreakAndParagraphMark() : base()
+        public SplitPageBreakAndParagraphMark()
         {
         }
 
@@ -5398,7 +5398,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the DoNotVerticallyAlignCellWithShape class.
         /// </summary>
-        public DoNotVerticallyAlignCellWithShape() : base()
+        public DoNotVerticallyAlignCellWithShape()
         {
         }
 
@@ -5426,7 +5426,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the DoNotBreakConstrainedForcedTable class.
         /// </summary>
-        public DoNotBreakConstrainedForcedTable() : base()
+        public DoNotBreakConstrainedForcedTable()
         {
         }
 
@@ -5454,7 +5454,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the DoNotVerticallyAlignInTextBox class.
         /// </summary>
-        public DoNotVerticallyAlignInTextBox() : base()
+        public DoNotVerticallyAlignInTextBox()
         {
         }
 
@@ -5482,7 +5482,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the UseAnsiKerningPairs class.
         /// </summary>
-        public UseAnsiKerningPairs() : base()
+        public UseAnsiKerningPairs()
         {
         }
 
@@ -5510,7 +5510,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the CachedColumnBalance class.
         /// </summary>
-        public CachedColumnBalance() : base()
+        public CachedColumnBalance()
         {
         }
 
@@ -5538,7 +5538,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the ShowingPlaceholder class.
         /// </summary>
-        public ShowingPlaceholder() : base()
+        public ShowingPlaceholder()
         {
         }
 
@@ -5566,7 +5566,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the TemporarySdt class.
         /// </summary>
-        public TemporarySdt() : base()
+        public TemporarySdt()
         {
         }
 
@@ -5594,7 +5594,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the RemovePersonalInformation class.
         /// </summary>
-        public RemovePersonalInformation() : base()
+        public RemovePersonalInformation()
         {
         }
 
@@ -5622,7 +5622,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the RemoveDateAndTime class.
         /// </summary>
-        public RemoveDateAndTime() : base()
+        public RemoveDateAndTime()
         {
         }
 
@@ -5650,7 +5650,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the DoNotDisplayPageBoundaries class.
         /// </summary>
-        public DoNotDisplayPageBoundaries() : base()
+        public DoNotDisplayPageBoundaries()
         {
         }
 
@@ -5678,7 +5678,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the DisplayBackgroundShape class.
         /// </summary>
-        public DisplayBackgroundShape() : base()
+        public DisplayBackgroundShape()
         {
         }
 
@@ -5706,7 +5706,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the PrintPostScriptOverText class.
         /// </summary>
-        public PrintPostScriptOverText() : base()
+        public PrintPostScriptOverText()
         {
         }
 
@@ -5734,7 +5734,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the PrintFractionalCharacterWidth class.
         /// </summary>
-        public PrintFractionalCharacterWidth() : base()
+        public PrintFractionalCharacterWidth()
         {
         }
 
@@ -5762,7 +5762,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the PrintFormsData class.
         /// </summary>
-        public PrintFormsData() : base()
+        public PrintFormsData()
         {
         }
 
@@ -5790,7 +5790,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the EmbedTrueTypeFonts class.
         /// </summary>
-        public EmbedTrueTypeFonts() : base()
+        public EmbedTrueTypeFonts()
         {
         }
 
@@ -5818,7 +5818,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the EmbedSystemFonts class.
         /// </summary>
-        public EmbedSystemFonts() : base()
+        public EmbedSystemFonts()
         {
         }
 
@@ -5846,7 +5846,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the SaveSubsetFonts class.
         /// </summary>
-        public SaveSubsetFonts() : base()
+        public SaveSubsetFonts()
         {
         }
 
@@ -5874,7 +5874,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the SaveFormsData class.
         /// </summary>
-        public SaveFormsData() : base()
+        public SaveFormsData()
         {
         }
 
@@ -5902,7 +5902,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the MirrorMargins class.
         /// </summary>
-        public MirrorMargins() : base()
+        public MirrorMargins()
         {
         }
 
@@ -5930,7 +5930,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the AlignBorderAndEdges class.
         /// </summary>
-        public AlignBorderAndEdges() : base()
+        public AlignBorderAndEdges()
         {
         }
 
@@ -5958,7 +5958,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the BordersDoNotSurroundHeader class.
         /// </summary>
-        public BordersDoNotSurroundHeader() : base()
+        public BordersDoNotSurroundHeader()
         {
         }
 
@@ -5986,7 +5986,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the BordersDoNotSurroundFooter class.
         /// </summary>
-        public BordersDoNotSurroundFooter() : base()
+        public BordersDoNotSurroundFooter()
         {
         }
 
@@ -6014,7 +6014,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the GutterAtTop class.
         /// </summary>
-        public GutterAtTop() : base()
+        public GutterAtTop()
         {
         }
 
@@ -6042,7 +6042,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the HideSpellingErrors class.
         /// </summary>
-        public HideSpellingErrors() : base()
+        public HideSpellingErrors()
         {
         }
 
@@ -6070,7 +6070,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the HideGrammaticalErrors class.
         /// </summary>
-        public HideGrammaticalErrors() : base()
+        public HideGrammaticalErrors()
         {
         }
 
@@ -6098,7 +6098,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the FormsDesign class.
         /// </summary>
-        public FormsDesign() : base()
+        public FormsDesign()
         {
         }
 
@@ -6126,7 +6126,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the LinkStyles class.
         /// </summary>
-        public LinkStyles() : base()
+        public LinkStyles()
         {
         }
 
@@ -6154,7 +6154,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the TrackRevisions class.
         /// </summary>
-        public TrackRevisions() : base()
+        public TrackRevisions()
         {
         }
 
@@ -6182,7 +6182,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the DoNotTrackMoves class.
         /// </summary>
-        public DoNotTrackMoves() : base()
+        public DoNotTrackMoves()
         {
         }
 
@@ -6210,7 +6210,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the DoNotTrackFormatting class.
         /// </summary>
-        public DoNotTrackFormatting() : base()
+        public DoNotTrackFormatting()
         {
         }
 
@@ -6238,7 +6238,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the AutoFormatOverride class.
         /// </summary>
-        public AutoFormatOverride() : base()
+        public AutoFormatOverride()
         {
         }
 
@@ -6266,7 +6266,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the StyleLockThemesPart class.
         /// </summary>
-        public StyleLockThemesPart() : base()
+        public StyleLockThemesPart()
         {
         }
 
@@ -6294,7 +6294,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the StyleLockStylesPart class.
         /// </summary>
-        public StyleLockStylesPart() : base()
+        public StyleLockStylesPart()
         {
         }
 
@@ -6322,7 +6322,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the AutoHyphenation class.
         /// </summary>
-        public AutoHyphenation() : base()
+        public AutoHyphenation()
         {
         }
 
@@ -6350,7 +6350,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the DoNotHyphenateCaps class.
         /// </summary>
-        public DoNotHyphenateCaps() : base()
+        public DoNotHyphenateCaps()
         {
         }
 
@@ -6378,7 +6378,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the ShowEnvelope class.
         /// </summary>
-        public ShowEnvelope() : base()
+        public ShowEnvelope()
         {
         }
 
@@ -6406,7 +6406,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the EvenAndOddHeaders class.
         /// </summary>
-        public EvenAndOddHeaders() : base()
+        public EvenAndOddHeaders()
         {
         }
 
@@ -6434,7 +6434,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the BookFoldReversePrinting class.
         /// </summary>
-        public BookFoldReversePrinting() : base()
+        public BookFoldReversePrinting()
         {
         }
 
@@ -6462,7 +6462,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the BookFoldPrinting class.
         /// </summary>
-        public BookFoldPrinting() : base()
+        public BookFoldPrinting()
         {
         }
 
@@ -6490,7 +6490,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the DoNotUseMarginsForDrawingGridOrigin class.
         /// </summary>
-        public DoNotUseMarginsForDrawingGridOrigin() : base()
+        public DoNotUseMarginsForDrawingGridOrigin()
         {
         }
 
@@ -6518,7 +6518,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the DoNotShadeFormData class.
         /// </summary>
-        public DoNotShadeFormData() : base()
+        public DoNotShadeFormData()
         {
         }
 
@@ -6546,7 +6546,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the NoPunctuationKerning class.
         /// </summary>
-        public NoPunctuationKerning() : base()
+        public NoPunctuationKerning()
         {
         }
 
@@ -6574,7 +6574,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the PrintTwoOnOne class.
         /// </summary>
-        public PrintTwoOnOne() : base()
+        public PrintTwoOnOne()
         {
         }
 
@@ -6602,7 +6602,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the StrictFirstAndLastChars class.
         /// </summary>
-        public StrictFirstAndLastChars() : base()
+        public StrictFirstAndLastChars()
         {
         }
 
@@ -6630,7 +6630,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the SavePreviewPicture class.
         /// </summary>
-        public SavePreviewPicture() : base()
+        public SavePreviewPicture()
         {
         }
 
@@ -6658,7 +6658,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the DoNotValidateAgainstSchema class.
         /// </summary>
-        public DoNotValidateAgainstSchema() : base()
+        public DoNotValidateAgainstSchema()
         {
         }
 
@@ -6686,7 +6686,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the SaveInvalidXml class.
         /// </summary>
-        public SaveInvalidXml() : base()
+        public SaveInvalidXml()
         {
         }
 
@@ -6714,7 +6714,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the IgnoreMixedContent class.
         /// </summary>
-        public IgnoreMixedContent() : base()
+        public IgnoreMixedContent()
         {
         }
 
@@ -6742,7 +6742,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the AlwaysShowPlaceholderText class.
         /// </summary>
-        public AlwaysShowPlaceholderText() : base()
+        public AlwaysShowPlaceholderText()
         {
         }
 
@@ -6770,7 +6770,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the DoNotDemarcateInvalidXml class.
         /// </summary>
-        public DoNotDemarcateInvalidXml() : base()
+        public DoNotDemarcateInvalidXml()
         {
         }
 
@@ -6798,7 +6798,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the SaveXmlDataOnly class.
         /// </summary>
-        public SaveXmlDataOnly() : base()
+        public SaveXmlDataOnly()
         {
         }
 
@@ -6826,7 +6826,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the UseXsltWhenSaving class.
         /// </summary>
-        public UseXsltWhenSaving() : base()
+        public UseXsltWhenSaving()
         {
         }
 
@@ -6854,7 +6854,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the ShowXmlTags class.
         /// </summary>
-        public ShowXmlTags() : base()
+        public ShowXmlTags()
         {
         }
 
@@ -6882,7 +6882,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the AlwaysMergeEmptyNamespace class.
         /// </summary>
-        public AlwaysMergeEmptyNamespace() : base()
+        public AlwaysMergeEmptyNamespace()
         {
         }
 
@@ -6910,7 +6910,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the UpdateFieldsOnOpen class.
         /// </summary>
-        public UpdateFieldsOnOpen() : base()
+        public UpdateFieldsOnOpen()
         {
         }
 
@@ -6938,7 +6938,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the UICompatibleWith97To2003 class.
         /// </summary>
-        public UICompatibleWith97To2003() : base()
+        public UICompatibleWith97To2003()
         {
         }
 
@@ -6966,7 +6966,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the DoNotIncludeSubdocsInStats class.
         /// </summary>
-        public DoNotIncludeSubdocsInStats() : base()
+        public DoNotIncludeSubdocsInStats()
         {
         }
 
@@ -6994,7 +6994,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the DoNotAutoCompressPictures class.
         /// </summary>
-        public DoNotAutoCompressPictures() : base()
+        public DoNotAutoCompressPictures()
         {
         }
 
@@ -7022,7 +7022,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the OptimizeForBrowser class.
         /// </summary>
-        public OptimizeForBrowser() : base()
+        public OptimizeForBrowser()
         {
         }
 
@@ -7050,7 +7050,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the RelyOnVML class.
         /// </summary>
-        public RelyOnVML() : base()
+        public RelyOnVML()
         {
         }
 
@@ -7078,7 +7078,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the AllowPNG class.
         /// </summary>
-        public AllowPNG() : base()
+        public AllowPNG()
         {
         }
 
@@ -7106,7 +7106,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the DoNotRelyOnCSS class.
         /// </summary>
-        public DoNotRelyOnCSS() : base()
+        public DoNotRelyOnCSS()
         {
         }
 
@@ -7134,7 +7134,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the DoNotSaveAsSingleFile class.
         /// </summary>
-        public DoNotSaveAsSingleFile() : base()
+        public DoNotSaveAsSingleFile()
         {
         }
 
@@ -7162,7 +7162,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the DoNotOrganizeInFolder class.
         /// </summary>
-        public DoNotOrganizeInFolder() : base()
+        public DoNotOrganizeInFolder()
         {
         }
 
@@ -7190,7 +7190,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the DoNotUseLongFileNames class.
         /// </summary>
-        public DoNotUseLongFileNames() : base()
+        public DoNotUseLongFileNames()
         {
         }
 
@@ -7218,7 +7218,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the NotTrueType class.
         /// </summary>
-        public NotTrueType() : base()
+        public NotTrueType()
         {
         }
 
@@ -7246,7 +7246,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the OnOffType class.
         /// </summary>
-        protected OnOffType() : base()
+        protected OnOffType()
         {
         }
 
@@ -7285,7 +7285,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the FrameProperties class.
         /// </summary>
-        public FrameProperties() : base()
+        public FrameProperties()
         {
         }
 
@@ -7579,7 +7579,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the NumberingProperties class.
         /// </summary>
-        public NumberingProperties() : base()
+        public NumberingProperties()
         {
         }
 
@@ -7705,7 +7705,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the ParagraphBorders class.
         /// </summary>
-        public ParagraphBorders() : base()
+        public ParagraphBorders()
         {
         }
 
@@ -7850,7 +7850,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the Shading class.
         /// </summary>
-        public Shading() : base()
+        public Shading()
         {
         }
 
@@ -8040,7 +8040,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the Tabs class.
         /// </summary>
-        public Tabs() : base()
+        public Tabs()
         {
         }
 
@@ -8097,7 +8097,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the SpacingBetweenLines class.
         /// </summary>
-        public SpacingBetweenLines() : base()
+        public SpacingBetweenLines()
         {
         }
 
@@ -8262,7 +8262,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the Indentation class.
         /// </summary>
-        public Indentation() : base()
+        public Indentation()
         {
         }
 
@@ -8515,7 +8515,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the Justification class.
         /// </summary>
-        public Justification() : base()
+        public Justification()
         {
         }
 
@@ -8561,7 +8561,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the TextDirection class.
         /// </summary>
-        public TextDirection() : base()
+        public TextDirection()
         {
         }
 
@@ -8607,7 +8607,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the TextAlignment class.
         /// </summary>
-        public TextAlignment() : base()
+        public TextAlignment()
         {
         }
 
@@ -8653,7 +8653,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the TextBoxTightWrap class.
         /// </summary>
-        public TextBoxTightWrap() : base()
+        public TextBoxTightWrap()
         {
         }
 
@@ -8699,7 +8699,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the OutlineLevel class.
         /// </summary>
-        public OutlineLevel() : base()
+        public OutlineLevel()
         {
         }
 
@@ -8728,7 +8728,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the GridSpan class.
         /// </summary>
-        public GridSpan() : base()
+        public GridSpan()
         {
         }
 
@@ -8756,7 +8756,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the GridBefore class.
         /// </summary>
-        public GridBefore() : base()
+        public GridBefore()
         {
         }
 
@@ -8784,7 +8784,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the GridAfter class.
         /// </summary>
-        public GridAfter() : base()
+        public GridAfter()
         {
         }
 
@@ -8812,7 +8812,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the DropDownListSelection class.
         /// </summary>
-        public DropDownListSelection() : base()
+        public DropDownListSelection()
         {
         }
 
@@ -8840,7 +8840,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the ActiveRecord class.
         /// </summary>
-        public ActiveRecord() : base()
+        public ActiveRecord()
         {
         }
 
@@ -8868,7 +8868,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the CheckErrors class.
         /// </summary>
-        public CheckErrors() : base()
+        public CheckErrors()
         {
         }
 
@@ -8896,7 +8896,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the LevelRestart class.
         /// </summary>
-        public LevelRestart() : base()
+        public LevelRestart()
         {
         }
 
@@ -8924,7 +8924,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the LevelPictureBulletId class.
         /// </summary>
-        public LevelPictureBulletId() : base()
+        public LevelPictureBulletId()
         {
         }
 
@@ -8952,7 +8952,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the StartOverrideNumberingValue class.
         /// </summary>
-        public StartOverrideNumberingValue() : base()
+        public StartOverrideNumberingValue()
         {
         }
 
@@ -8980,7 +8980,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the NumberingIdMacAtCleanup class.
         /// </summary>
-        public NumberingIdMacAtCleanup() : base()
+        public NumberingIdMacAtCleanup()
         {
         }
 
@@ -9008,7 +9008,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the SdtId class.
         /// </summary>
-        public SdtId() : base()
+        public SdtId()
         {
         }
 
@@ -9036,7 +9036,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the PixelsPerInch class.
         /// </summary>
-        public PixelsPerInch() : base()
+        public PixelsPerInch()
         {
         }
 
@@ -9064,7 +9064,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the DecimalNumberType class.
         /// </summary>
-        protected DecimalNumberType() : base()
+        protected DecimalNumberType()
         {
         }
 
@@ -9112,7 +9112,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the ParagraphPropertiesChange class.
         /// </summary>
-        public ParagraphPropertiesChange() : base()
+        public ParagraphPropertiesChange()
         {
         }
 
@@ -9258,7 +9258,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the HeaderReference class.
         /// </summary>
-        public HeaderReference() : base()
+        public HeaderReference()
         {
         }
 
@@ -9288,7 +9288,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the FooterReference class.
         /// </summary>
-        public FooterReference() : base()
+        public FooterReference()
         {
         }
 
@@ -9318,7 +9318,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the HeaderFooterReferenceType class.
         /// </summary>
-        protected HeaderFooterReferenceType() : base()
+        protected HeaderFooterReferenceType()
         {
         }
 
@@ -9377,7 +9377,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the Break class.
         /// </summary>
-        public Break() : base()
+        public Break()
         {
         }
 
@@ -9434,7 +9434,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the Text class.
         /// </summary>
-        public Text() : base()
+        public Text()
         {
         }
 
@@ -9475,7 +9475,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the DeletedText class.
         /// </summary>
-        public DeletedText() : base()
+        public DeletedText()
         {
         }
 
@@ -9516,7 +9516,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the FieldCode class.
         /// </summary>
-        public FieldCode() : base()
+        public FieldCode()
         {
         }
 
@@ -9557,7 +9557,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the DeletedFieldCode class.
         /// </summary>
-        public DeletedFieldCode() : base()
+        public DeletedFieldCode()
         {
         }
 
@@ -9598,7 +9598,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the TextType class.
         /// </summary>
-        protected TextType() : base()
+        protected TextType()
         {
         }
 
@@ -9650,7 +9650,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the NoBreakHyphen class.
         /// </summary>
-        public NoBreakHyphen() : base()
+        public NoBreakHyphen()
         {
         }
 
@@ -9678,7 +9678,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the SoftHyphen class.
         /// </summary>
-        public SoftHyphen() : base()
+        public SoftHyphen()
         {
         }
 
@@ -9706,7 +9706,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the DayShort class.
         /// </summary>
-        public DayShort() : base()
+        public DayShort()
         {
         }
 
@@ -9734,7 +9734,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the MonthShort class.
         /// </summary>
-        public MonthShort() : base()
+        public MonthShort()
         {
         }
 
@@ -9762,7 +9762,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the YearShort class.
         /// </summary>
-        public YearShort() : base()
+        public YearShort()
         {
         }
 
@@ -9790,7 +9790,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the DayLong class.
         /// </summary>
-        public DayLong() : base()
+        public DayLong()
         {
         }
 
@@ -9818,7 +9818,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the MonthLong class.
         /// </summary>
-        public MonthLong() : base()
+        public MonthLong()
         {
         }
 
@@ -9846,7 +9846,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the YearLong class.
         /// </summary>
-        public YearLong() : base()
+        public YearLong()
         {
         }
 
@@ -9874,7 +9874,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the AnnotationReferenceMark class.
         /// </summary>
-        public AnnotationReferenceMark() : base()
+        public AnnotationReferenceMark()
         {
         }
 
@@ -9902,7 +9902,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the FootnoteReferenceMark class.
         /// </summary>
-        public FootnoteReferenceMark() : base()
+        public FootnoteReferenceMark()
         {
         }
 
@@ -9930,7 +9930,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the EndnoteReferenceMark class.
         /// </summary>
-        public EndnoteReferenceMark() : base()
+        public EndnoteReferenceMark()
         {
         }
 
@@ -9958,7 +9958,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the SeparatorMark class.
         /// </summary>
-        public SeparatorMark() : base()
+        public SeparatorMark()
         {
         }
 
@@ -9986,7 +9986,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the ContinuationSeparatorMark class.
         /// </summary>
-        public ContinuationSeparatorMark() : base()
+        public ContinuationSeparatorMark()
         {
         }
 
@@ -10014,7 +10014,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the PageNumber class.
         /// </summary>
-        public PageNumber() : base()
+        public PageNumber()
         {
         }
 
@@ -10042,7 +10042,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the CarriageReturn class.
         /// </summary>
-        public CarriageReturn() : base()
+        public CarriageReturn()
         {
         }
 
@@ -10070,7 +10070,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the TabChar class.
         /// </summary>
-        public TabChar() : base()
+        public TabChar()
         {
         }
 
@@ -10098,7 +10098,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the LastRenderedPageBreak class.
         /// </summary>
-        public LastRenderedPageBreak() : base()
+        public LastRenderedPageBreak()
         {
         }
 
@@ -10126,7 +10126,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the SdtContentEquation class.
         /// </summary>
-        public SdtContentEquation() : base()
+        public SdtContentEquation()
         {
         }
 
@@ -10154,7 +10154,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the SdtContentPicture class.
         /// </summary>
-        public SdtContentPicture() : base()
+        public SdtContentPicture()
         {
         }
 
@@ -10182,7 +10182,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the SdtContentRichText class.
         /// </summary>
-        public SdtContentRichText() : base()
+        public SdtContentRichText()
         {
         }
 
@@ -10210,7 +10210,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the SdtContentCitation class.
         /// </summary>
-        public SdtContentCitation() : base()
+        public SdtContentCitation()
         {
         }
 
@@ -10238,7 +10238,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the SdtContentGroup class.
         /// </summary>
-        public SdtContentGroup() : base()
+        public SdtContentGroup()
         {
         }
 
@@ -10266,7 +10266,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the SdtContentBibliography class.
         /// </summary>
-        public SdtContentBibliography() : base()
+        public SdtContentBibliography()
         {
         }
 
@@ -10294,7 +10294,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the ForceUpgrade class.
         /// </summary>
-        public ForceUpgrade() : base()
+        public ForceUpgrade()
         {
         }
 
@@ -10322,7 +10322,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the EmptyType class.
         /// </summary>
-        protected EmptyType() : base()
+        protected EmptyType()
         {
         }
 
@@ -10346,7 +10346,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the SymbolChar class.
         /// </summary>
-        public SymbolChar() : base()
+        public SymbolChar()
         {
         }
 
@@ -10430,7 +10430,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the EmbeddedObject class.
         /// </summary>
-        public EmbeddedObject() : base()
+        public EmbeddedObject()
         {
         }
 
@@ -10598,7 +10598,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the Picture class.
         /// </summary>
-        public Picture() : base()
+        public Picture()
         {
         }
 
@@ -10720,7 +10720,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the FieldChar class.
         /// </summary>
-        public FieldChar() : base()
+        public FieldChar()
         {
         }
 
@@ -10874,7 +10874,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the Ruby class.
         /// </summary>
-        public Ruby() : base()
+        public Ruby()
         {
         }
 
@@ -10974,7 +10974,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the FootnoteReference class.
         /// </summary>
-        public FootnoteReference() : base()
+        public FootnoteReference()
         {
         }
 
@@ -11003,7 +11003,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the EndnoteReference class.
         /// </summary>
-        public EndnoteReference() : base()
+        public EndnoteReference()
         {
         }
 
@@ -11031,7 +11031,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the FootnoteEndnoteReferenceType class.
         /// </summary>
-        protected FootnoteEndnoteReferenceType() : base()
+        protected FootnoteEndnoteReferenceType()
         {
         }
 
@@ -11095,7 +11095,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the Drawing class.
         /// </summary>
-        public Drawing() : base()
+        public Drawing()
         {
         }
 
@@ -11180,7 +11180,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the PositionalTab class.
         /// </summary>
-        public PositionalTab() : base()
+        public PositionalTab()
         {
         }
 
@@ -11260,7 +11260,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the RunStyle class.
         /// </summary>
-        public RunStyle() : base()
+        public RunStyle()
         {
         }
 
@@ -11288,7 +11288,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the TableStyle class.
         /// </summary>
-        public TableStyle() : base()
+        public TableStyle()
         {
         }
 
@@ -11316,7 +11316,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the ParagraphStyleIdInLevel class.
         /// </summary>
-        public ParagraphStyleIdInLevel() : base()
+        public ParagraphStyleIdInLevel()
         {
         }
 
@@ -11345,7 +11345,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the AbstractNumDefinitionName class.
         /// </summary>
-        public AbstractNumDefinitionName() : base()
+        public AbstractNumDefinitionName()
         {
         }
 
@@ -11374,7 +11374,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the StyleLink class.
         /// </summary>
-        public StyleLink() : base()
+        public StyleLink()
         {
         }
 
@@ -11402,7 +11402,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the NumberingStyleLink class.
         /// </summary>
-        public NumberingStyleLink() : base()
+        public NumberingStyleLink()
         {
         }
 
@@ -11430,7 +11430,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the Aliases class.
         /// </summary>
-        public Aliases() : base()
+        public Aliases()
         {
         }
 
@@ -11458,7 +11458,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the BasedOn class.
         /// </summary>
-        public BasedOn() : base()
+        public BasedOn()
         {
         }
 
@@ -11486,7 +11486,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the NextParagraphStyle class.
         /// </summary>
-        public NextParagraphStyle() : base()
+        public NextParagraphStyle()
         {
         }
 
@@ -11514,7 +11514,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the LinkedStyle class.
         /// </summary>
-        public LinkedStyle() : base()
+        public LinkedStyle()
         {
         }
 
@@ -11542,7 +11542,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the ClickAndTypeStyle class.
         /// </summary>
-        public ClickAndTypeStyle() : base()
+        public ClickAndTypeStyle()
         {
         }
 
@@ -11570,7 +11570,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the DefaultTableStyle class.
         /// </summary>
-        public DefaultTableStyle() : base()
+        public DefaultTableStyle()
         {
         }
 
@@ -11598,7 +11598,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the String253Type class.
         /// </summary>
-        protected String253Type() : base()
+        protected String253Type()
         {
         }
 
@@ -11641,7 +11641,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the RunFonts class.
         /// </summary>
-        public RunFonts() : base()
+        public RunFonts()
         {
         }
 
@@ -11808,7 +11808,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the Color class.
         /// </summary>
-        public Color() : base()
+        public Color()
         {
         }
 
@@ -11907,7 +11907,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the Spacing class.
         /// </summary>
-        public Spacing() : base()
+        public Spacing()
         {
         }
 
@@ -11954,7 +11954,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the CharacterScale class.
         /// </summary>
-        public CharacterScale() : base()
+        public CharacterScale()
         {
         }
 
@@ -12000,7 +12000,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the Kern class.
         /// </summary>
-        public Kern() : base()
+        public Kern()
         {
         }
 
@@ -12047,7 +12047,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the Position class.
         /// </summary>
-        public Position() : base()
+        public Position()
         {
         }
 
@@ -12099,7 +12099,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the FontSize class.
         /// </summary>
-        public FontSize() : base()
+        public FontSize()
         {
         }
 
@@ -12127,7 +12127,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the FontSizeComplexScript class.
         /// </summary>
-        public FontSizeComplexScript() : base()
+        public FontSizeComplexScript()
         {
         }
 
@@ -12155,7 +12155,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the FormFieldSize class.
         /// </summary>
-        public FormFieldSize() : base()
+        public FormFieldSize()
         {
         }
 
@@ -12183,7 +12183,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the PhoneticGuideTextFontSize class.
         /// </summary>
-        public PhoneticGuideTextFontSize() : base()
+        public PhoneticGuideTextFontSize()
         {
         }
 
@@ -12211,7 +12211,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the PhoneticGuideBaseTextSize class.
         /// </summary>
-        public PhoneticGuideBaseTextSize() : base()
+        public PhoneticGuideBaseTextSize()
         {
         }
 
@@ -12239,7 +12239,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the HpsMeasureType class.
         /// </summary>
-        protected HpsMeasureType() : base()
+        protected HpsMeasureType()
         {
         }
 
@@ -12287,7 +12287,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the Highlight class.
         /// </summary>
-        public Highlight() : base()
+        public Highlight()
         {
         }
 
@@ -12333,7 +12333,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the Underline class.
         /// </summary>
-        public Underline() : base()
+        public Underline()
         {
         }
 
@@ -12445,7 +12445,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the TextEffect class.
         /// </summary>
-        public TextEffect() : base()
+        public TextEffect()
         {
         }
 
@@ -12491,7 +12491,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the Border class.
         /// </summary>
-        public Border() : base()
+        public Border()
         {
         }
 
@@ -12519,7 +12519,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the TopBorder class.
         /// </summary>
-        public TopBorder() : base()
+        public TopBorder()
         {
         }
 
@@ -12547,7 +12547,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the LeftBorder class.
         /// </summary>
-        public LeftBorder() : base()
+        public LeftBorder()
         {
         }
 
@@ -12575,7 +12575,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the BottomBorder class.
         /// </summary>
-        public BottomBorder() : base()
+        public BottomBorder()
         {
         }
 
@@ -12605,7 +12605,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the RightBorder class.
         /// </summary>
-        public RightBorder() : base()
+        public RightBorder()
         {
         }
 
@@ -12633,7 +12633,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the BetweenBorder class.
         /// </summary>
-        public BetweenBorder() : base()
+        public BetweenBorder()
         {
         }
 
@@ -12661,7 +12661,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the BarBorder class.
         /// </summary>
-        public BarBorder() : base()
+        public BarBorder()
         {
         }
 
@@ -12689,7 +12689,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the StartBorder class.
         /// </summary>
-        public StartBorder() : base()
+        public StartBorder()
         {
         }
 
@@ -12718,7 +12718,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the EndBorder class.
         /// </summary>
-        public EndBorder() : base()
+        public EndBorder()
         {
         }
 
@@ -12747,7 +12747,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the InsideHorizontalBorder class.
         /// </summary>
-        public InsideHorizontalBorder() : base()
+        public InsideHorizontalBorder()
         {
         }
 
@@ -12775,7 +12775,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the InsideVerticalBorder class.
         /// </summary>
-        public InsideVerticalBorder() : base()
+        public InsideVerticalBorder()
         {
         }
 
@@ -12803,7 +12803,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the TopLeftToBottomRightCellBorder class.
         /// </summary>
-        public TopLeftToBottomRightCellBorder() : base()
+        public TopLeftToBottomRightCellBorder()
         {
         }
 
@@ -12831,7 +12831,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the TopRightToBottomLeftCellBorder class.
         /// </summary>
-        public TopRightToBottomLeftCellBorder() : base()
+        public TopRightToBottomLeftCellBorder()
         {
         }
 
@@ -12859,7 +12859,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the BorderType class.
         /// </summary>
-        protected BorderType() : base()
+        protected BorderType()
         {
         }
 
@@ -13029,7 +13029,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the FitText class.
         /// </summary>
-        public FitText() : base()
+        public FitText()
         {
         }
 
@@ -13090,7 +13090,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the VerticalTextAlignment class.
         /// </summary>
-        public VerticalTextAlignment() : base()
+        public VerticalTextAlignment()
         {
         }
 
@@ -13136,7 +13136,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the Emphasis class.
         /// </summary>
-        public Emphasis() : base()
+        public Emphasis()
         {
         }
 
@@ -13182,7 +13182,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the Languages class.
         /// </summary>
-        public Languages() : base()
+        public Languages()
         {
         }
 
@@ -13210,7 +13210,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the ThemeFontLanguages class.
         /// </summary>
-        public ThemeFontLanguages() : base()
+        public ThemeFontLanguages()
         {
         }
 
@@ -13238,7 +13238,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the LanguageType class.
         /// </summary>
-        protected LanguageType() : base()
+        protected LanguageType()
         {
         }
 
@@ -13314,7 +13314,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the EastAsianLayout class.
         /// </summary>
-        public EastAsianLayout() : base()
+        public EastAsianLayout()
         {
         }
 
@@ -13419,7 +13419,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the RunPropertiesChange class.
         /// </summary>
-        public RunPropertiesChange() : base()
+        public RunPropertiesChange()
         {
         }
 
@@ -13621,7 +13621,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the RunProperties class.
         /// </summary>
-        public RunProperties() : base()
+        public RunProperties()
         {
         }
 
@@ -14514,7 +14514,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the InsertedMathControl class.
         /// </summary>
-        public InsertedMathControl() : base()
+        public InsertedMathControl()
         {
         }
 
@@ -14667,7 +14667,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the DeletedMathControl class.
         /// </summary>
-        public DeletedMathControl() : base()
+        public DeletedMathControl()
         {
         }
 
@@ -14814,7 +14814,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the MoveFromMathControl class.
         /// </summary>
-        public MoveFromMathControl() : base()
+        public MoveFromMathControl()
         {
         }
 
@@ -14902,7 +14902,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the MoveToMathControl class.
         /// </summary>
-        public MoveToMathControl() : base()
+        public MoveToMathControl()
         {
         }
 
@@ -14990,7 +14990,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the MathControlMoveType class.
         /// </summary>
-        protected MathControlMoveType() : base()
+        protected MathControlMoveType()
         {
         }
 
@@ -15176,7 +15176,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the CustomXmlRuby class.
         /// </summary>
-        public CustomXmlRuby() : base()
+        public CustomXmlRuby()
         {
         }
 
@@ -15476,7 +15476,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the SimpleFieldRuby class.
         /// </summary>
-        public SimpleFieldRuby() : base()
+        public SimpleFieldRuby()
         {
         }
 
@@ -15834,7 +15834,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the HyperlinkRuby class.
         /// </summary>
-        public HyperlinkRuby() : base()
+        public HyperlinkRuby()
         {
         }
 
@@ -16202,7 +16202,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the Run class.
         /// </summary>
-        public Run() : base()
+        public Run()
         {
         }
 
@@ -16428,7 +16428,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the SdtRunRuby class.
         /// </summary>
-        public SdtRunRuby() : base()
+        public SdtRunRuby()
         {
         }
 
@@ -16560,7 +16560,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the ProofError class.
         /// </summary>
-        public ProofError() : base()
+        public ProofError()
         {
         }
 
@@ -16606,7 +16606,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the PermStart class.
         /// </summary>
-        public PermStart() : base()
+        public PermStart()
         {
         }
 
@@ -16729,7 +16729,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the PermEnd class.
         /// </summary>
-        public PermEnd() : base()
+        public PermEnd()
         {
         }
 
@@ -16851,7 +16851,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the InsertedRun class.
         /// </summary>
-        public InsertedRun() : base()
+        public InsertedRun()
         {
         }
 
@@ -17105,7 +17105,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the DeletedRun class.
         /// </summary>
-        public DeletedRun() : base()
+        public DeletedRun()
         {
         }
 
@@ -17359,7 +17359,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the MoveFromRun class.
         /// </summary>
-        public MoveFromRun() : base()
+        public MoveFromRun()
         {
         }
 
@@ -17613,7 +17613,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the MoveToRun class.
         /// </summary>
-        public MoveToRun() : base()
+        public MoveToRun()
         {
         }
 
@@ -17867,7 +17867,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the RunTrackChangeType class.
         /// </summary>
-        protected RunTrackChangeType() : base()
+        protected RunTrackChangeType()
         {
         }
 
@@ -18043,7 +18043,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the ContentPart class.
         /// </summary>
-        public ContentPart() : base()
+        public ContentPart()
         {
         }
 
@@ -18118,7 +18118,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the SdtRun class.
         /// </summary>
-        public SdtRun() : base()
+        public SdtRun()
         {
         }
 
@@ -18290,7 +18290,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the CustomXmlBlock class.
         /// </summary>
-        public CustomXmlBlock() : base()
+        public CustomXmlBlock()
         {
         }
 
@@ -18491,7 +18491,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the SdtBlock class.
         /// </summary>
-        public SdtBlock() : base()
+        public SdtBlock()
         {
         }
 
@@ -18689,7 +18689,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the Paragraph class.
         /// </summary>
-        public Paragraph() : base()
+        public Paragraph()
         {
         }
 
@@ -19150,7 +19150,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the Table class.
         /// </summary>
-        public Table() : base()
+        public Table()
         {
         }
 
@@ -19395,7 +19395,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the TableRow class.
         /// </summary>
-        public TableRow() : base()
+        public TableRow()
         {
         }
 
@@ -19734,7 +19734,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the CustomXmlRow class.
         /// </summary>
-        public CustomXmlRow() : base()
+        public CustomXmlRow()
         {
         }
 
@@ -19927,7 +19927,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the SdtRow class.
         /// </summary>
-        public SdtRow() : base()
+        public SdtRow()
         {
         }
 
@@ -20100,7 +20100,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the TableCell class.
         /// </summary>
-        public TableCell() : base()
+        public TableCell()
         {
         }
 
@@ -20345,7 +20345,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the CustomXmlCell class.
         /// </summary>
-        public CustomXmlCell() : base()
+        public CustomXmlCell()
         {
         }
 
@@ -20538,7 +20538,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the SdtCell class.
         /// </summary>
-        public SdtCell() : base()
+        public SdtCell()
         {
         }
 
@@ -20736,7 +20736,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the CustomXmlRun class.
         /// </summary>
-        public CustomXmlRun() : base()
+        public CustomXmlRun()
         {
         }
 
@@ -21069,7 +21069,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the SimpleField class.
         /// </summary>
-        public SimpleField() : base()
+        public SimpleField()
         {
         }
 
@@ -21460,7 +21460,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the Hyperlink class.
         /// </summary>
-        public Hyperlink() : base()
+        public Hyperlink()
         {
         }
 
@@ -21885,7 +21885,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the BidirectionalOverride class.
         /// </summary>
-        public BidirectionalOverride() : base()
+        public BidirectionalOverride()
         {
         }
 
@@ -22228,7 +22228,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the BidirectionalEmbedding class.
         /// </summary>
-        public BidirectionalEmbedding() : base()
+        public BidirectionalEmbedding()
         {
         }
 
@@ -22506,7 +22506,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the SubDocumentReference class.
         /// </summary>
-        public SubDocumentReference() : base()
+        public SubDocumentReference()
         {
         }
 
@@ -22535,7 +22535,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the PrinterSettingsReference class.
         /// </summary>
-        public PrinterSettingsReference() : base()
+        public PrinterSettingsReference()
         {
         }
 
@@ -22564,7 +22564,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the SourceReference class.
         /// </summary>
-        public SourceReference() : base()
+        public SourceReference()
         {
         }
 
@@ -22593,7 +22593,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the RecipientDataReference class.
         /// </summary>
-        public RecipientDataReference() : base()
+        public RecipientDataReference()
         {
         }
 
@@ -22622,7 +22622,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the DataSourceReference class.
         /// </summary>
-        public DataSourceReference() : base()
+        public DataSourceReference()
         {
         }
 
@@ -22651,7 +22651,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the HeaderSource class.
         /// </summary>
-        public HeaderSource() : base()
+        public HeaderSource()
         {
         }
 
@@ -22679,7 +22679,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the SourceFileReference class.
         /// </summary>
-        public SourceFileReference() : base()
+        public SourceFileReference()
         {
         }
 
@@ -22708,7 +22708,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the MovieReference class.
         /// </summary>
-        public MovieReference() : base()
+        public MovieReference()
         {
         }
 
@@ -22736,7 +22736,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the AttachedTemplate class.
         /// </summary>
-        public AttachedTemplate() : base()
+        public AttachedTemplate()
         {
         }
 
@@ -22766,7 +22766,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the RelationshipType class.
         /// </summary>
-        protected RelationshipType() : base()
+        protected RelationshipType()
         {
         }
 
@@ -22808,7 +22808,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the ConditionalFormatStyle class.
         /// </summary>
-        public ConditionalFormatStyle() : base()
+        public ConditionalFormatStyle()
         {
         }
 
@@ -23061,7 +23061,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the TableCellWidth class.
         /// </summary>
-        public TableCellWidth() : base()
+        public TableCellWidth()
         {
         }
 
@@ -23089,7 +23089,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the WidthBeforeTableRow class.
         /// </summary>
-        public WidthBeforeTableRow() : base()
+        public WidthBeforeTableRow()
         {
         }
 
@@ -23117,7 +23117,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the WidthAfterTableRow class.
         /// </summary>
-        public WidthAfterTableRow() : base()
+        public WidthAfterTableRow()
         {
         }
 
@@ -23145,7 +23145,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the TableCellSpacing class.
         /// </summary>
-        public TableCellSpacing() : base()
+        public TableCellSpacing()
         {
         }
 
@@ -23173,7 +23173,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the TableWidth class.
         /// </summary>
-        public TableWidth() : base()
+        public TableWidth()
         {
         }
 
@@ -23201,7 +23201,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the TopMargin class.
         /// </summary>
-        public TopMargin() : base()
+        public TopMargin()
         {
         }
 
@@ -23229,7 +23229,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the StartMargin class.
         /// </summary>
-        public StartMargin() : base()
+        public StartMargin()
         {
         }
 
@@ -23258,7 +23258,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the BottomMargin class.
         /// </summary>
-        public BottomMargin() : base()
+        public BottomMargin()
         {
         }
 
@@ -23288,7 +23288,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the EndMargin class.
         /// </summary>
-        public EndMargin() : base()
+        public EndMargin()
         {
         }
 
@@ -23317,7 +23317,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the LeftMargin class.
         /// </summary>
-        public LeftMargin() : base()
+        public LeftMargin()
         {
         }
 
@@ -23345,7 +23345,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the RightMargin class.
         /// </summary>
-        public RightMargin() : base()
+        public RightMargin()
         {
         }
 
@@ -23373,7 +23373,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the TableWidthType class.
         /// </summary>
-        protected TableWidthType() : base()
+        protected TableWidthType()
         {
         }
 
@@ -23439,7 +23439,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the HorizontalMerge class.
         /// </summary>
-        public HorizontalMerge() : base()
+        public HorizontalMerge()
         {
         }
 
@@ -23482,7 +23482,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the VerticalMerge class.
         /// </summary>
-        public VerticalMerge() : base()
+        public VerticalMerge()
         {
         }
 
@@ -23540,7 +23540,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the TableCellBorders class.
         /// </summary>
-        public TableCellBorders() : base()
+        public TableCellBorders()
         {
         }
 
@@ -23745,7 +23745,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the NoWrap class.
         /// </summary>
-        public NoWrap() : base()
+        public NoWrap()
         {
         }
 
@@ -23773,7 +23773,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the TableCellFitText class.
         /// </summary>
-        public TableCellFitText() : base()
+        public TableCellFitText()
         {
         }
 
@@ -23801,7 +23801,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the HideMark class.
         /// </summary>
-        public HideMark() : base()
+        public HideMark()
         {
         }
 
@@ -23829,7 +23829,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the CantSplit class.
         /// </summary>
-        public CantSplit() : base()
+        public CantSplit()
         {
         }
 
@@ -23857,7 +23857,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the TableHeader class.
         /// </summary>
-        public TableHeader() : base()
+        public TableHeader()
         {
         }
 
@@ -23885,7 +23885,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the BiDiVisual class.
         /// </summary>
-        public BiDiVisual() : base()
+        public BiDiVisual()
         {
         }
 
@@ -23913,7 +23913,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the NoResizeAllowed class.
         /// </summary>
-        public NoResizeAllowed() : base()
+        public NoResizeAllowed()
         {
         }
 
@@ -23941,7 +23941,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the LinkedToFile class.
         /// </summary>
-        public LinkedToFile() : base()
+        public LinkedToFile()
         {
         }
 
@@ -23969,7 +23969,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the NoBorder class.
         /// </summary>
-        public NoBorder() : base()
+        public NoBorder()
         {
         }
 
@@ -23997,7 +23997,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the FlatBorders class.
         /// </summary>
-        public FlatBorders() : base()
+        public FlatBorders()
         {
         }
 
@@ -24025,7 +24025,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the AutoRedefine class.
         /// </summary>
-        public AutoRedefine() : base()
+        public AutoRedefine()
         {
         }
 
@@ -24053,7 +24053,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the StyleHidden class.
         /// </summary>
-        public StyleHidden() : base()
+        public StyleHidden()
         {
         }
 
@@ -24081,7 +24081,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the SemiHidden class.
         /// </summary>
-        public SemiHidden() : base()
+        public SemiHidden()
         {
         }
 
@@ -24109,7 +24109,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the UnhideWhenUsed class.
         /// </summary>
-        public UnhideWhenUsed() : base()
+        public UnhideWhenUsed()
         {
         }
 
@@ -24137,7 +24137,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the PrimaryStyle class.
         /// </summary>
-        public PrimaryStyle() : base()
+        public PrimaryStyle()
         {
         }
 
@@ -24165,7 +24165,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the Locked class.
         /// </summary>
-        public Locked() : base()
+        public Locked()
         {
         }
 
@@ -24193,7 +24193,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the Personal class.
         /// </summary>
-        public Personal() : base()
+        public Personal()
         {
         }
 
@@ -24221,7 +24221,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the PersonalCompose class.
         /// </summary>
-        public PersonalCompose() : base()
+        public PersonalCompose()
         {
         }
 
@@ -24249,7 +24249,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the PersonalReply class.
         /// </summary>
-        public PersonalReply() : base()
+        public PersonalReply()
         {
         }
 
@@ -24277,7 +24277,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the OnOffOnlyType class.
         /// </summary>
-        protected OnOffOnlyType() : base()
+        protected OnOffOnlyType()
         {
         }
 
@@ -24327,7 +24327,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the TableCellMargin class.
         /// </summary>
-        public TableCellMargin() : base()
+        public TableCellMargin()
         {
         }
 
@@ -24472,7 +24472,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the TableCellVerticalAlignment class.
         /// </summary>
-        public TableCellVerticalAlignment() : base()
+        public TableCellVerticalAlignment()
         {
         }
 
@@ -24518,7 +24518,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the DivId class.
         /// </summary>
-        public DivId() : base()
+        public DivId()
         {
         }
 
@@ -24570,7 +24570,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the TableRowHeight class.
         /// </summary>
-        public TableRowHeight() : base()
+        public TableRowHeight()
         {
         }
 
@@ -24630,7 +24630,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the TableJustification class.
         /// </summary>
-        public TableJustification() : base()
+        public TableJustification()
         {
         }
 
@@ -24676,7 +24676,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the TablePositionProperties class.
         /// </summary>
-        public TablePositionProperties() : base()
+        public TablePositionProperties()
         {
         }
 
@@ -24863,7 +24863,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the TableOverlap class.
         /// </summary>
-        public TableOverlap() : base()
+        public TableOverlap()
         {
         }
 
@@ -24909,7 +24909,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the TableStyleRowBandSize class.
         /// </summary>
-        public TableStyleRowBandSize() : base()
+        public TableStyleRowBandSize()
         {
         }
 
@@ -24937,7 +24937,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the TableStyleColumnBandSize class.
         /// </summary>
-        public TableStyleColumnBandSize() : base()
+        public TableStyleColumnBandSize()
         {
         }
 
@@ -24965,7 +24965,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the UnsignedDecimalNumberMax3Type class.
         /// </summary>
-        protected UnsignedDecimalNumberMax3Type() : base()
+        protected UnsignedDecimalNumberMax3Type()
         {
         }
 
@@ -25008,7 +25008,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the TableIndentation class.
         /// </summary>
-        public TableIndentation() : base()
+        public TableIndentation()
         {
         }
 
@@ -25078,7 +25078,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the TableBorders class.
         /// </summary>
-        public TableBorders() : base()
+        public TableBorders()
         {
         }
 
@@ -25253,7 +25253,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the TableLayout class.
         /// </summary>
-        public TableLayout() : base()
+        public TableLayout()
         {
         }
 
@@ -25307,7 +25307,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the TableCellMarginDefault class.
         /// </summary>
-        public TableCellMarginDefault() : base()
+        public TableCellMarginDefault()
         {
         }
 
@@ -25452,7 +25452,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the NumberingStart class.
         /// </summary>
-        public NumberingStart() : base()
+        public NumberingStart()
         {
         }
 
@@ -25498,7 +25498,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the NumberingRestart class.
         /// </summary>
-        public NumberingRestart() : base()
+        public NumberingRestart()
         {
         }
 
@@ -25550,7 +25550,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the AltChunk class.
         /// </summary>
-        public AltChunk() : base()
+        public AltChunk()
         {
         }
 
@@ -25637,7 +25637,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the TableLook class.
         /// </summary>
-        public TableLook() : base()
+        public TableLook()
         {
         }
 
@@ -25794,7 +25794,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the FootnoteProperties class.
         /// </summary>
-        public FootnoteProperties() : base()
+        public FootnoteProperties()
         {
         }
 
@@ -25924,7 +25924,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the EndnoteProperties class.
         /// </summary>
-        public EndnoteProperties() : base()
+        public EndnoteProperties()
         {
         }
 
@@ -26045,7 +26045,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the SectionType class.
         /// </summary>
-        public SectionType() : base()
+        public SectionType()
         {
         }
 
@@ -26091,7 +26091,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the PageSize class.
         /// </summary>
-        public PageSize() : base()
+        public PageSize()
         {
         }
 
@@ -26182,7 +26182,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the PageMargin class.
         /// </summary>
-        public PageMargin() : base()
+        public PageMargin()
         {
         }
 
@@ -26330,7 +26330,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the PaperSource class.
         /// </summary>
-        public PaperSource() : base()
+        public PaperSource()
         {
         }
 
@@ -26396,7 +26396,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the PageBorders class.
         /// </summary>
-        public PageBorders() : base()
+        public PageBorders()
         {
         }
 
@@ -26554,7 +26554,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the LineNumberType class.
         /// </summary>
-        public LineNumberType() : base()
+        public LineNumberType()
         {
         }
 
@@ -26653,7 +26653,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the PageNumberType class.
         /// </summary>
-        public PageNumberType() : base()
+        public PageNumberType()
         {
         }
 
@@ -26747,7 +26747,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the Columns class.
         /// </summary>
-        public Columns() : base()
+        public Columns()
         {
         }
 
@@ -26872,7 +26872,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the VerticalTextAlignmentOnPage class.
         /// </summary>
-        public VerticalTextAlignmentOnPage() : base()
+        public VerticalTextAlignmentOnPage()
         {
         }
 
@@ -26918,7 +26918,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the DocGrid class.
         /// </summary>
-        public DocGrid() : base()
+        public DocGrid()
         {
         }
 
@@ -26995,7 +26995,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the Recipients class.
         /// </summary>
-        public Recipients() : base()
+        public Recipients()
         {
         }
 
@@ -27092,7 +27092,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the TextBoxContent class.
         /// </summary>
-        public TextBoxContent() : base()
+        public TextBoxContent()
         {
         }
 
@@ -27286,7 +27286,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the Comments class.
         /// </summary>
-        public Comments() : base()
+        public Comments()
         {
         }
 
@@ -27380,7 +27380,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the Footnotes class.
         /// </summary>
-        public Footnotes() : base()
+        public Footnotes()
         {
         }
 
@@ -27474,7 +27474,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the Endnotes class.
         /// </summary>
-        public Endnotes() : base()
+        public Endnotes()
         {
         }
 
@@ -27602,7 +27602,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the Header class.
         /// </summary>
-        public Header() : base()
+        public Header()
         {
         }
 
@@ -27861,7 +27861,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the Footer class.
         /// </summary>
-        public Footer() : base()
+        public Footer()
         {
         }
 
@@ -28120,7 +28120,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the HeaderFooterType class.
         /// </summary>
-        protected HeaderFooterType() : base()
+        protected HeaderFooterType()
         {
         }
 
@@ -28311,7 +28311,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the Settings class.
         /// </summary>
-        public Settings() : base()
+        public Settings()
         {
         }
 
@@ -28893,7 +28893,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the WebSettings class.
         /// </summary>
-        public WebSettings() : base()
+        public WebSettings()
         {
         }
 
@@ -29165,7 +29165,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the Fonts class.
         /// </summary>
-        public Fonts() : base()
+        public Fonts()
         {
         }
 
@@ -29262,7 +29262,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the Numbering class.
         /// </summary>
-        public Numbering() : base()
+        public Numbering()
         {
         }
 
@@ -29364,7 +29364,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the Styles class.
         /// </summary>
-        public Styles() : base()
+        public Styles()
         {
         }
 
@@ -29458,7 +29458,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the Document class.
         /// </summary>
-        public Document() : base()
+        public Document()
         {
         }
 
@@ -29602,7 +29602,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the GlossaryDocument class.
         /// </summary>
-        public GlossaryDocument() : base()
+        public GlossaryDocument()
         {
         }
 
@@ -29738,7 +29738,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the PreviousTablePropertyExceptions class.
         /// </summary>
-        public PreviousTablePropertyExceptions() : base()
+        public PreviousTablePropertyExceptions()
         {
         }
 
@@ -29949,7 +29949,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the PreviousTableCellProperties class.
         /// </summary>
-        public PreviousTableCellProperties() : base()
+        public PreviousTableCellProperties()
         {
         }
 
@@ -30270,7 +30270,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the PreviousTableRowProperties class.
         /// </summary>
-        public PreviousTableRowProperties() : base()
+        public PreviousTableRowProperties()
         {
         }
 
@@ -30381,7 +30381,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the PreviousTableProperties class.
         /// </summary>
-        public PreviousTableProperties() : base()
+        public PreviousTableProperties()
         {
         }
 
@@ -30722,7 +30722,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the PreviousSectionProperties class.
         /// </summary>
-        public PreviousSectionProperties() : base()
+        public PreviousSectionProperties()
         {
         }
 
@@ -31190,7 +31190,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the ParagraphPropertiesExtended class.
         /// </summary>
-        public ParagraphPropertiesExtended() : base()
+        public ParagraphPropertiesExtended()
         {
         }
 
@@ -31813,7 +31813,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the PreviousRunProperties class.
         /// </summary>
-        public PreviousRunProperties() : base()
+        public PreviousRunProperties()
         {
         }
 
@@ -32084,7 +32084,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the PreviousParagraphMarkRunProperties class.
         /// </summary>
-        public PreviousParagraphMarkRunProperties() : base()
+        public PreviousParagraphMarkRunProperties()
         {
         }
 
@@ -32377,7 +32377,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the NumberingLevelReference class.
         /// </summary>
-        public NumberingLevelReference() : base()
+        public NumberingLevelReference()
         {
         }
 
@@ -32424,7 +32424,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the NumberingId class.
         /// </summary>
-        public NumberingId() : base()
+        public NumberingId()
         {
         }
 
@@ -32452,7 +32452,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the StartNumberingValue class.
         /// </summary>
-        public StartNumberingValue() : base()
+        public StartNumberingValue()
         {
         }
 
@@ -32480,7 +32480,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the AbstractNumId class.
         /// </summary>
-        public AbstractNumId() : base()
+        public AbstractNumId()
         {
         }
 
@@ -32508,7 +32508,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the NonNegativeDecimalNumberType class.
         /// </summary>
-        protected NonNegativeDecimalNumberType() : base()
+        protected NonNegativeDecimalNumberType()
         {
         }
 
@@ -32551,7 +32551,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the NumberingChange class.
         /// </summary>
-        public NumberingChange() : base()
+        public NumberingChange()
         {
         }
 
@@ -32667,7 +32667,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the TabStop class.
         /// </summary>
-        public TabStop() : base()
+        public TabStop()
         {
         }
 
@@ -32808,7 +32808,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the ParagraphMarkRunProperties class.
         /// </summary>
-        public ParagraphMarkRunProperties() : base()
+        public ParagraphMarkRunProperties()
         {
         }
 
@@ -33131,7 +33131,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the SectionProperties class.
         /// </summary>
-        public SectionProperties() : base()
+        public SectionProperties()
         {
         }
 
@@ -33313,7 +33313,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the FieldData class.
         /// </summary>
-        public FieldData() : base()
+        public FieldData()
         {
         }
 
@@ -33369,7 +33369,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the FormFieldData class.
         /// </summary>
-        public FormFieldData() : base()
+        public FormFieldData()
         {
         }
 
@@ -33447,7 +33447,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the FormFieldName class.
         /// </summary>
-        public FormFieldName() : base()
+        public FormFieldName()
         {
         }
 
@@ -33494,7 +33494,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the EntryMacro class.
         /// </summary>
-        public EntryMacro() : base()
+        public EntryMacro()
         {
         }
 
@@ -33522,7 +33522,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the ExitMacro class.
         /// </summary>
-        public ExitMacro() : base()
+        public ExitMacro()
         {
         }
 
@@ -33550,7 +33550,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the MacroNameType class.
         /// </summary>
-        protected MacroNameType() : base()
+        protected MacroNameType()
         {
         }
 
@@ -33593,7 +33593,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the HelpText class.
         /// </summary>
-        public HelpText() : base()
+        public HelpText()
         {
         }
 
@@ -33653,7 +33653,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the StatusText class.
         /// </summary>
-        public StatusText() : base()
+        public StatusText()
         {
         }
 
@@ -33723,7 +33723,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the CheckBox class.
         /// </summary>
-        public CheckBox() : base()
+        public CheckBox()
         {
         }
 
@@ -33797,7 +33797,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the DropDownListFormField class.
         /// </summary>
-        public DropDownListFormField() : base()
+        public DropDownListFormField()
         {
         }
 
@@ -33893,7 +33893,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the TextInput class.
         /// </summary>
-        public TextInput() : base()
+        public TextInput()
         {
         }
 
@@ -34008,7 +34008,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the DefaultDropDownListItemIndex class.
         /// </summary>
-        public DefaultDropDownListItemIndex() : base()
+        public DefaultDropDownListItemIndex()
         {
         }
 
@@ -34055,7 +34055,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the ListEntryFormField class.
         /// </summary>
-        public ListEntryFormField() : base()
+        public ListEntryFormField()
         {
         }
 
@@ -34083,7 +34083,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the DefaultTextBoxFormFieldString class.
         /// </summary>
-        public DefaultTextBoxFormFieldString() : base()
+        public DefaultTextBoxFormFieldString()
         {
         }
 
@@ -34111,7 +34111,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the FrameName class.
         /// </summary>
-        public FrameName() : base()
+        public FrameName()
         {
         }
 
@@ -34140,7 +34140,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the String255Type class.
         /// </summary>
-        protected String255Type() : base()
+        protected String255Type()
         {
         }
 
@@ -34183,7 +34183,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the TextBoxFormFieldType class.
         /// </summary>
-        public TextBoxFormFieldType() : base()
+        public TextBoxFormFieldType()
         {
         }
 
@@ -34229,7 +34229,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the MaxLength class.
         /// </summary>
-        public MaxLength() : base()
+        public MaxLength()
         {
         }
 
@@ -34276,7 +34276,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the Format class.
         /// </summary>
-        public Format() : base()
+        public Format()
         {
         }
 
@@ -34323,7 +34323,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the Column class.
         /// </summary>
-        public Column() : base()
+        public Column()
         {
         }
 
@@ -34402,7 +34402,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the SectionPropertiesChange class.
         /// </summary>
-        public SectionPropertiesChange() : base()
+        public SectionPropertiesChange()
         {
         }
 
@@ -34554,7 +34554,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the ParagraphMarkRunPropertiesChange class.
         /// </summary>
-        public ParagraphMarkRunPropertiesChange() : base()
+        public ParagraphMarkRunPropertiesChange()
         {
         }
 
@@ -34706,7 +34706,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the AltChunkProperties class.
         /// </summary>
-        public AltChunkProperties() : base()
+        public AltChunkProperties()
         {
         }
 
@@ -34776,7 +34776,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the RubyAlign class.
         /// </summary>
-        public RubyAlign() : base()
+        public RubyAlign()
         {
         }
 
@@ -34822,7 +34822,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the PhoneticGuideRaise class.
         /// </summary>
-        public PhoneticGuideRaise() : base()
+        public PhoneticGuideRaise()
         {
         }
 
@@ -34868,7 +34868,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the LanguageId class.
         /// </summary>
-        public LanguageId() : base()
+        public LanguageId()
         {
         }
 
@@ -34926,7 +34926,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the RubyProperties class.
         /// </summary>
-        public RubyProperties() : base()
+        public RubyProperties()
         {
         }
 
@@ -35133,7 +35133,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the RubyContent class.
         /// </summary>
-        public RubyContent() : base()
+        public RubyContent()
         {
         }
 
@@ -35370,7 +35370,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the RubyBase class.
         /// </summary>
-        public RubyBase() : base()
+        public RubyBase()
         {
         }
 
@@ -35607,7 +35607,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the RubyContentType class.
         /// </summary>
-        protected RubyContentType() : base()
+        protected RubyContentType()
         {
         }
 
@@ -35712,7 +35712,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the SdtDateMappingType class.
         /// </summary>
-        public SdtDateMappingType() : base()
+        public SdtDateMappingType()
         {
         }
 
@@ -35755,7 +35755,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the Calendar class.
         /// </summary>
-        public Calendar() : base()
+        public Calendar()
         {
         }
 
@@ -35798,7 +35798,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the ListItem class.
         /// </summary>
-        public ListItem() : base()
+        public ListItem()
         {
         }
 
@@ -35890,7 +35890,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the SdtProperties class.
         /// </summary>
-        public SdtProperties() : base()
+        public SdtProperties()
         {
         }
 
@@ -36017,7 +36017,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the SdtEndCharProperties class.
         /// </summary>
-        public SdtEndCharProperties() : base()
+        public SdtEndCharProperties()
         {
         }
 
@@ -36113,7 +36113,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the SdtContentBlock class.
         /// </summary>
-        public SdtContentBlock() : base()
+        public SdtContentBlock()
         {
         }
 
@@ -36346,7 +36346,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the SdtContentRun class.
         /// </summary>
-        public SdtContentRun() : base()
+        public SdtContentRun()
         {
         }
 
@@ -36680,7 +36680,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the SdtContentRunRuby class.
         /// </summary>
-        public SdtContentRunRuby() : base()
+        public SdtContentRunRuby()
         {
         }
 
@@ -36950,7 +36950,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the SdtContentCell class.
         /// </summary>
-        public SdtContentCell() : base()
+        public SdtContentCell()
         {
         }
 
@@ -37148,7 +37148,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the SdtContentRow class.
         /// </summary>
-        public SdtContentRow() : base()
+        public SdtContentRow()
         {
         }
 
@@ -37315,7 +37315,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the CustomXmlProperties class.
         /// </summary>
-        public CustomXmlProperties() : base()
+        public CustomXmlProperties()
         {
         }
 
@@ -37387,7 +37387,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the CustomXmlAttribute class.
         /// </summary>
-        public CustomXmlAttribute() : base()
+        public CustomXmlAttribute()
         {
         }
 
@@ -37465,7 +37465,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the GridColumn class.
         /// </summary>
-        public GridColumn() : base()
+        public GridColumn()
         {
         }
 
@@ -37522,7 +37522,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the TableGridChange class.
         /// </summary>
-        public TableGridChange() : base()
+        public TableGridChange()
         {
         }
 
@@ -37626,7 +37626,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the TableCellPropertiesChange class.
         /// </summary>
-        public TableCellPropertiesChange() : base()
+        public TableCellPropertiesChange()
         {
         }
 
@@ -37794,7 +37794,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the TableCellProperties class.
         /// </summary>
-        public TableCellProperties() : base()
+        public TableCellProperties()
         {
         }
 
@@ -38112,7 +38112,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the TablePropertiesChange class.
         /// </summary>
-        public TablePropertiesChange() : base()
+        public TablePropertiesChange()
         {
         }
 
@@ -38264,7 +38264,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the TablePropertyExceptionsChange class.
         /// </summary>
-        public TablePropertyExceptionsChange() : base()
+        public TablePropertyExceptionsChange()
         {
         }
 
@@ -38431,7 +38431,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the TableProperties class.
         /// </summary>
-        public TableProperties() : base()
+        public TableProperties()
         {
         }
 
@@ -38775,7 +38775,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the TableGrid class.
         /// </summary>
-        public TableGrid() : base()
+        public TableGrid()
         {
         }
 
@@ -38840,7 +38840,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the FootnotePosition class.
         /// </summary>
-        public FootnotePosition() : base()
+        public FootnotePosition()
         {
         }
 
@@ -38886,7 +38886,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the NumberingFormat class.
         /// </summary>
-        public NumberingFormat() : base()
+        public NumberingFormat()
         {
         }
 
@@ -38949,7 +38949,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the EndnotePosition class.
         /// </summary>
-        public EndnotePosition() : base()
+        public EndnotePosition()
         {
         }
 
@@ -38995,7 +38995,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the FootnoteSpecialReference class.
         /// </summary>
-        public FootnoteSpecialReference() : base()
+        public FootnoteSpecialReference()
         {
         }
 
@@ -39025,7 +39025,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the EndnoteSpecialReference class.
         /// </summary>
-        public EndnoteSpecialReference() : base()
+        public EndnoteSpecialReference()
         {
         }
 
@@ -39055,7 +39055,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the FootnoteEndnoteSeparatorReferenceType class.
         /// </summary>
-        protected FootnoteEndnoteSeparatorReferenceType() : base()
+        protected FootnoteEndnoteSeparatorReferenceType()
         {
         }
 
@@ -39098,7 +39098,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the ColumnIndex class.
         /// </summary>
-        public ColumnIndex() : base()
+        public ColumnIndex()
         {
         }
 
@@ -39126,7 +39126,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the ColumnDelimiter class.
         /// </summary>
-        public ColumnDelimiter() : base()
+        public ColumnDelimiter()
         {
         }
 
@@ -39154,7 +39154,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the UnsignedDecimalNumberType class.
         /// </summary>
-        protected UnsignedDecimalNumberType() : base()
+        protected UnsignedDecimalNumberType()
         {
         }
 
@@ -39196,7 +39196,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the UniqueTag class.
         /// </summary>
-        public UniqueTag() : base()
+        public UniqueTag()
         {
         }
 
@@ -39250,7 +39250,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the RecipientData class.
         /// </summary>
-        public RecipientData() : base()
+        public RecipientData()
         {
         }
 
@@ -39351,7 +39351,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the MailMergeFieldType class.
         /// </summary>
-        public MailMergeFieldType() : base()
+        public MailMergeFieldType()
         {
         }
 
@@ -39397,7 +39397,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the MailMergeSource class.
         /// </summary>
-        public MailMergeSource() : base()
+        public MailMergeSource()
         {
         }
 
@@ -39454,7 +39454,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the FieldMapData class.
         /// </summary>
-        public FieldMapData() : base()
+        public FieldMapData()
         {
         }
 
@@ -39599,7 +39599,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the MainDocumentType class.
         /// </summary>
-        public MainDocumentType() : base()
+        public MainDocumentType()
         {
         }
 
@@ -39645,7 +39645,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the DataType class.
         /// </summary>
-        public DataType() : base()
+        public DataType()
         {
         }
 
@@ -39691,7 +39691,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the Destination class.
         /// </summary>
-        public Destination() : base()
+        public Destination()
         {
         }
 
@@ -39750,7 +39750,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the DataSourceObject class.
         /// </summary>
-        public DataSourceObject() : base()
+        public DataSourceObject()
         {
         }
 
@@ -39899,7 +39899,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the DocumentVariable class.
         /// </summary>
-        public DocumentVariable() : base()
+        public DocumentVariable()
         {
         }
 
@@ -39964,7 +39964,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the RsidRoot class.
         /// </summary>
-        public RsidRoot() : base()
+        public RsidRoot()
         {
         }
 
@@ -39992,7 +39992,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the Rsid class.
         /// </summary>
-        public Rsid() : base()
+        public Rsid()
         {
         }
 
@@ -40020,7 +40020,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the Nsid class.
         /// </summary>
-        public Nsid() : base()
+        public Nsid()
         {
         }
 
@@ -40048,7 +40048,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the TemplateCode class.
         /// </summary>
-        public TemplateCode() : base()
+        public TemplateCode()
         {
         }
 
@@ -40076,7 +40076,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the LongHexNumberType class.
         /// </summary>
-        protected LongHexNumberType() : base()
+        protected LongHexNumberType()
         {
         }
 
@@ -40158,7 +40158,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the RunPropertiesBaseStyle class.
         /// </summary>
-        public RunPropertiesBaseStyle() : base()
+        public RunPropertiesBaseStyle()
         {
         }
 
@@ -40782,7 +40782,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the ParagraphPropertiesBaseStyle class.
         /// </summary>
-        public ParagraphPropertiesBaseStyle() : base()
+        public ParagraphPropertiesBaseStyle()
         {
         }
 
@@ -41299,7 +41299,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the RunPropertiesDefault class.
         /// </summary>
-        public RunPropertiesDefault() : base()
+        public RunPropertiesDefault()
         {
         }
 
@@ -41375,7 +41375,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the ParagraphPropertiesDefault class.
         /// </summary>
-        public ParagraphPropertiesDefault() : base()
+        public ParagraphPropertiesDefault()
         {
         }
 
@@ -41445,7 +41445,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the MarginWidth class.
         /// </summary>
-        public MarginWidth() : base()
+        public MarginWidth()
         {
         }
 
@@ -41473,7 +41473,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the MarginHeight class.
         /// </summary>
-        public MarginHeight() : base()
+        public MarginHeight()
         {
         }
 
@@ -41501,7 +41501,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the PixelsMeasureType class.
         /// </summary>
-        protected PixelsMeasureType() : base()
+        protected PixelsMeasureType()
         {
         }
 
@@ -41543,7 +41543,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the ScrollbarVisibility class.
         /// </summary>
-        public ScrollbarVisibility() : base()
+        public ScrollbarVisibility()
         {
         }
 
@@ -41589,7 +41589,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the Width class.
         /// </summary>
-        public Width() : base()
+        public Width()
         {
         }
 
@@ -41617,7 +41617,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the HyphenationZone class.
         /// </summary>
-        public HyphenationZone() : base()
+        public HyphenationZone()
         {
         }
 
@@ -41645,7 +41645,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the DrawingGridHorizontalSpacing class.
         /// </summary>
-        public DrawingGridHorizontalSpacing() : base()
+        public DrawingGridHorizontalSpacing()
         {
         }
 
@@ -41673,7 +41673,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the DrawingGridVerticalSpacing class.
         /// </summary>
-        public DrawingGridVerticalSpacing() : base()
+        public DrawingGridVerticalSpacing()
         {
         }
 
@@ -41701,7 +41701,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the DrawingGridHorizontalOrigin class.
         /// </summary>
-        public DrawingGridHorizontalOrigin() : base()
+        public DrawingGridHorizontalOrigin()
         {
         }
 
@@ -41729,7 +41729,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the DrawingGridVerticalOrigin class.
         /// </summary>
-        public DrawingGridVerticalOrigin() : base()
+        public DrawingGridVerticalOrigin()
         {
         }
 
@@ -41757,7 +41757,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the TwipsMeasureType class.
         /// </summary>
-        protected TwipsMeasureType() : base()
+        protected TwipsMeasureType()
         {
         }
 
@@ -41814,7 +41814,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the FramesetSplitbar class.
         /// </summary>
-        public FramesetSplitbar() : base()
+        public FramesetSplitbar()
         {
         }
 
@@ -41929,7 +41929,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the FrameLayout class.
         /// </summary>
-        public FrameLayout() : base()
+        public FrameLayout()
         {
         }
 
@@ -41985,7 +41985,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the Frameset class.
         /// </summary>
-        public Frameset() : base()
+        public Frameset()
         {
         }
 
@@ -42108,7 +42108,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the Frame class.
         /// </summary>
-        public Frame() : base()
+        public Frame()
         {
         }
 
@@ -42283,7 +42283,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the LevelSuffix class.
         /// </summary>
-        public LevelSuffix() : base()
+        public LevelSuffix()
         {
         }
 
@@ -42329,7 +42329,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the LevelText class.
         /// </summary>
-        public LevelText() : base()
+        public LevelText()
         {
         }
 
@@ -42386,7 +42386,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the LegacyNumbering class.
         /// </summary>
-        public LegacyNumbering() : base()
+        public LegacyNumbering()
         {
         }
 
@@ -42473,7 +42473,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the LevelJustification class.
         /// </summary>
-        public LevelJustification() : base()
+        public LevelJustification()
         {
         }
 
@@ -42555,7 +42555,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the PreviousParagraphProperties class.
         /// </summary>
-        public PreviousParagraphProperties() : base()
+        public PreviousParagraphProperties()
         {
         }
 
@@ -43128,7 +43128,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the NumberingSymbolRunProperties class.
         /// </summary>
-        public NumberingSymbolRunProperties() : base()
+        public NumberingSymbolRunProperties()
         {
         }
 
@@ -43747,7 +43747,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the MultiLevelType class.
         /// </summary>
-        public MultiLevelType() : base()
+        public MultiLevelType()
         {
         }
 
@@ -43810,7 +43810,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the Level class.
         /// </summary>
-        public Level() : base()
+        public Level()
         {
         }
 
@@ -44101,7 +44101,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the NumberingPictureBullet class.
         /// </summary>
-        public NumberingPictureBullet() : base()
+        public NumberingPictureBullet()
         {
         }
 
@@ -44220,7 +44220,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the AbstractNum class.
         /// </summary>
-        public AbstractNum() : base()
+        public AbstractNum()
         {
         }
 
@@ -44394,7 +44394,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the NumberingInstance class.
         /// </summary>
-        public NumberingInstance() : base()
+        public NumberingInstance()
         {
         }
 
@@ -44535,7 +44535,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the StyleParagraphProperties class.
         /// </summary>
-        public StyleParagraphProperties() : base()
+        public StyleParagraphProperties()
         {
         }
 
@@ -45084,7 +45084,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the TableStyleConditionalFormattingTableProperties class.
         /// </summary>
-        public TableStyleConditionalFormattingTableProperties() : base()
+        public TableStyleConditionalFormattingTableProperties()
         {
         }
 
@@ -45251,7 +45251,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the TableStyleConditionalFormattingTableRowProperties class.
         /// </summary>
-        public TableStyleConditionalFormattingTableRowProperties() : base()
+        public TableStyleConditionalFormattingTableRowProperties()
         {
         }
 
@@ -45332,7 +45332,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the TableStyleConditionalFormattingTableCellProperties class.
         /// </summary>
-        public TableStyleConditionalFormattingTableCellProperties() : base()
+        public TableStyleConditionalFormattingTableCellProperties()
         {
         }
 
@@ -45480,7 +45480,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the StyleName class.
         /// </summary>
-        public StyleName() : base()
+        public StyleName()
         {
         }
 
@@ -45528,7 +45528,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the UIPriority class.
         /// </summary>
-        public UIPriority() : base()
+        public UIPriority()
         {
         }
 
@@ -45615,7 +45615,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the StyleRunProperties class.
         /// </summary>
-        public StyleRunProperties() : base()
+        public StyleRunProperties()
         {
         }
 
@@ -46244,7 +46244,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the StyleTableProperties class.
         /// </summary>
-        public StyleTableProperties() : base()
+        public StyleTableProperties()
         {
         }
 
@@ -46446,7 +46446,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the StyleTableCellProperties class.
         /// </summary>
-        public StyleTableCellProperties() : base()
+        public StyleTableCellProperties()
         {
         }
 
@@ -46583,7 +46583,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the TableStyleProperties class.
         /// </summary>
-        public TableStyleProperties() : base()
+        public TableStyleProperties()
         {
         }
 
@@ -46731,7 +46731,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the LatentStyleExceptionInfo class.
         /// </summary>
-        public LatentStyleExceptionInfo() : base()
+        public LatentStyleExceptionInfo()
         {
         }
 
@@ -46857,7 +46857,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the DocDefaults class.
         /// </summary>
-        public DocDefaults() : base()
+        public DocDefaults()
         {
         }
 
@@ -46948,7 +46948,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the LatentStyles class.
         /// </summary>
-        public LatentStyles() : base()
+        public LatentStyles()
         {
         }
 
@@ -47120,7 +47120,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the Style class.
         /// </summary>
-        public Style() : base()
+        public Style()
         {
         }
 
@@ -47569,7 +47569,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the Font class.
         /// </summary>
-        public Font() : base()
+        public Font()
         {
         }
 
@@ -47807,7 +47807,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the LeftMarginDiv class.
         /// </summary>
-        public LeftMarginDiv() : base()
+        public LeftMarginDiv()
         {
         }
 
@@ -47835,7 +47835,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the RightMarginDiv class.
         /// </summary>
-        public RightMarginDiv() : base()
+        public RightMarginDiv()
         {
         }
 
@@ -47863,7 +47863,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the TopMarginDiv class.
         /// </summary>
-        public TopMarginDiv() : base()
+        public TopMarginDiv()
         {
         }
 
@@ -47891,7 +47891,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the BottomMarginDiv class.
         /// </summary>
-        public BottomMarginDiv() : base()
+        public BottomMarginDiv()
         {
         }
 
@@ -47919,7 +47919,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the SignedTwipsMeasureType class.
         /// </summary>
-        protected SignedTwipsMeasureType() : base()
+        protected SignedTwipsMeasureType()
         {
         }
 
@@ -47976,7 +47976,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the DivBorder class.
         /// </summary>
-        public DivBorder() : base()
+        public DivBorder()
         {
         }
 
@@ -48097,7 +48097,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the DivsChild class.
         /// </summary>
-        public DivsChild() : base()
+        public DivsChild()
         {
         }
 
@@ -48159,7 +48159,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the Divs class.
         /// </summary>
-        public Divs() : base()
+        public Divs()
         {
         }
 
@@ -48221,7 +48221,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the DivsType class.
         /// </summary>
-        protected DivsType() : base()
+        protected DivsType()
         {
         }
 
@@ -48283,7 +48283,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the Div class.
         /// </summary>
-        public Div() : base()
+        public Div()
         {
         }
 
@@ -48486,7 +48486,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the Comment class.
         /// </summary>
-        public Comment() : base()
+        public Comment()
         {
         }
 
@@ -48746,7 +48746,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the Footnote class.
         /// </summary>
-        public Footnote() : base()
+        public Footnote()
         {
         }
 
@@ -48944,7 +48944,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the Endnote class.
         /// </summary>
-        public Endnote() : base()
+        public Endnote()
         {
         }
 
@@ -49142,7 +49142,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the FootnoteEndnoteType class.
         /// </summary>
-        protected FootnoteEndnoteType() : base()
+        protected FootnoteEndnoteType()
         {
         }
 
@@ -49258,7 +49258,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the Behavior class.
         /// </summary>
-        public Behavior() : base()
+        public Behavior()
         {
         }
 
@@ -49304,7 +49304,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the DocPartType class.
         /// </summary>
-        public DocPartType() : base()
+        public DocPartType()
         {
         }
 
@@ -49350,7 +49350,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the Gallery class.
         /// </summary>
-        public Gallery() : base()
+        public Gallery()
         {
         }
 
@@ -49396,7 +49396,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the AutoCaption class.
         /// </summary>
-        public AutoCaption() : base()
+        public AutoCaption()
         {
         }
 
@@ -49462,7 +49462,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the Caption class.
         /// </summary>
-        public Caption() : base()
+        public Caption()
         {
         }
 
@@ -49599,7 +49599,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the AutoCaptions class.
         /// </summary>
-        public AutoCaptions() : base()
+        public AutoCaptions()
         {
         }
 
@@ -49662,7 +49662,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the DocumentBackground class.
         /// </summary>
-        public DocumentBackground() : base()
+        public DocumentBackground()
         {
         }
 
@@ -49808,7 +49808,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the DocParts class.
         /// </summary>
-        public DocParts() : base()
+        public DocParts()
         {
         }
 
@@ -49866,7 +49866,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the DocPartName class.
         /// </summary>
-        public DocPartName() : base()
+        public DocPartName()
         {
         }
 
@@ -49934,7 +49934,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the Category class.
         /// </summary>
-        public Category() : base()
+        public Category()
         {
         }
 
@@ -50025,7 +50025,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the DocPartTypes class.
         /// </summary>
-        public DocPartTypes() : base()
+        public DocPartTypes()
         {
         }
 
@@ -50103,7 +50103,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the Behaviors class.
         /// </summary>
-        public Behaviors() : base()
+        public Behaviors()
         {
         }
 
@@ -50160,7 +50160,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the DocPartId class.
         /// </summary>
-        public DocPartId() : base()
+        public DocPartId()
         {
         }
 
@@ -50219,7 +50219,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the DocPartProperties class.
         /// </summary>
-        public DocPartProperties() : base()
+        public DocPartProperties()
         {
         }
 
@@ -50420,7 +50420,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the DocPartBody class.
         /// </summary>
-        public DocPartBody() : base()
+        public DocPartBody()
         {
         }
 
@@ -50618,7 +50618,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the Body class.
         /// </summary>
-        public Body() : base()
+        public Body()
         {
         }
 
@@ -50816,7 +50816,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the BodyType class.
         /// </summary>
-        protected BodyType() : base()
+        protected BodyType()
         {
         }
 
@@ -50907,7 +50907,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the DocPart class.
         /// </summary>
-        public DocPart() : base()
+        public DocPart()
         {
         }
 
@@ -50992,7 +50992,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the CompatibilitySetting class.
         /// </summary>
-        public CompatibilitySetting() : base()
+        public CompatibilitySetting()
         {
         }
 
@@ -51073,7 +51073,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the TableCellLeftMargin class.
         /// </summary>
-        public TableCellLeftMargin() : base()
+        public TableCellLeftMargin()
         {
         }
 
@@ -51101,7 +51101,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the TableCellRightMargin class.
         /// </summary>
-        public TableCellRightMargin() : base()
+        public TableCellRightMargin()
         {
         }
 
@@ -51129,7 +51129,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the TableWidthDxaNilType class.
         /// </summary>
-        protected TableWidthDxaNilType() : base()
+        protected TableWidthDxaNilType()
         {
         }
 
@@ -51204,7 +51204,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the TablePropertyExceptions class.
         /// </summary>
-        public TablePropertyExceptions() : base()
+        public TablePropertyExceptions()
         {
         }
 
@@ -51437,7 +51437,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the TableRowProperties class.
         /// </summary>
-        public TableRowProperties() : base()
+        public TableRowProperties()
         {
         }
 
@@ -51556,7 +51556,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the TableRowPropertiesChange class.
         /// </summary>
-        public TableRowPropertiesChange() : base()
+        public TableRowPropertiesChange()
         {
         }
 
@@ -51743,7 +51743,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the ParagraphProperties class.
         /// </summary>
-        public ParagraphProperties() : base()
+        public ParagraphProperties()
         {
         }
 
@@ -52368,7 +52368,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the Control class.
         /// </summary>
-        public Control() : base()
+        public Control()
         {
         }
 
@@ -52450,7 +52450,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the PreviousTableGrid class.
         /// </summary>
-        public PreviousTableGrid() : base()
+        public PreviousTableGrid()
         {
         }
 
@@ -52507,7 +52507,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the ObjectEmbed class.
         /// </summary>
-        public ObjectEmbed() : base()
+        public ObjectEmbed()
         {
         }
 
@@ -52609,7 +52609,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the ObjectLink class.
         /// </summary>
-        public ObjectLink() : base()
+        public ObjectLink()
         {
         }
 
@@ -52742,7 +52742,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the Lock class.
         /// </summary>
-        public Lock() : base()
+        public Lock()
         {
         }
 
@@ -52791,7 +52791,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the SdtPlaceholder class.
         /// </summary>
-        public SdtPlaceholder() : base()
+        public SdtPlaceholder()
         {
         }
 
@@ -52861,7 +52861,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the DataBinding class.
         /// </summary>
-        public DataBinding() : base()
+        public DataBinding()
         {
         }
 
@@ -52944,7 +52944,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the SdtContentComboBox class.
         /// </summary>
-        public SdtContentComboBox() : base()
+        public SdtContentComboBox()
         {
         }
 
@@ -53025,7 +53025,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the SdtContentDate class.
         /// </summary>
-        public SdtContentDate() : base()
+        public SdtContentDate()
         {
         }
 
@@ -53163,7 +53163,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the SdtContentDocPartObject class.
         /// </summary>
-        public SdtContentDocPartObject() : base()
+        public SdtContentDocPartObject()
         {
         }
 
@@ -53229,7 +53229,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the SdtContentDocPartList class.
         /// </summary>
-        public SdtContentDocPartList() : base()
+        public SdtContentDocPartList()
         {
         }
 
@@ -53295,7 +53295,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the SdtDocPartType class.
         /// </summary>
-        protected SdtDocPartType() : base()
+        protected SdtDocPartType()
         {
         }
 
@@ -53391,7 +53391,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the SdtContentDropDownList class.
         /// </summary>
-        public SdtContentDropDownList() : base()
+        public SdtContentDropDownList()
         {
         }
 
@@ -53463,7 +53463,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the SdtContentText class.
         /// </summary>
-        public SdtContentText() : base()
+        public SdtContentText()
         {
         }
 
@@ -53506,7 +53506,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the WriteProtection class.
         /// </summary>
-        public WriteProtection() : base()
+        public WriteProtection()
         {
         }
 
@@ -53794,7 +53794,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the View class.
         /// </summary>
-        public View() : base()
+        public View()
         {
         }
 
@@ -53840,7 +53840,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the Zoom class.
         /// </summary>
-        public Zoom() : base()
+        public Zoom()
         {
         }
 
@@ -53910,7 +53910,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the ActiveWritingStyle class.
         /// </summary>
-        public ActiveWritingStyle() : base()
+        public ActiveWritingStyle()
         {
         }
 
@@ -54040,7 +54040,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the ProofState class.
         /// </summary>
-        public ProofState() : base()
+        public ProofState()
         {
         }
 
@@ -54097,7 +54097,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the StylePaneFormatFilter class.
         /// </summary>
-        public StylePaneFormatFilter() : base()
+        public StylePaneFormatFilter()
         {
         }
 
@@ -54399,7 +54399,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the StylePaneSortMethods class.
         /// </summary>
-        public StylePaneSortMethods() : base()
+        public StylePaneSortMethods()
         {
         }
 
@@ -54447,7 +54447,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the DocumentType class.
         /// </summary>
-        public DocumentType() : base()
+        public DocumentType()
         {
         }
 
@@ -54514,7 +54514,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the MailMerge class.
         /// </summary>
-        public MailMerge() : base()
+        public MailMerge()
         {
         }
 
@@ -54809,7 +54809,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the RevisionView class.
         /// </summary>
-        public RevisionView() : base()
+        public RevisionView()
         {
         }
 
@@ -54908,7 +54908,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the DocumentProtection class.
         /// </summary>
-        public DocumentProtection() : base()
+        public DocumentProtection()
         {
         }
 
@@ -55225,7 +55225,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the DefaultTabStop class.
         /// </summary>
-        public DefaultTabStop() : base()
+        public DefaultTabStop()
         {
         }
 
@@ -55253,7 +55253,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the BookFoldPrintingSheets class.
         /// </summary>
-        public BookFoldPrintingSheets() : base()
+        public BookFoldPrintingSheets()
         {
         }
 
@@ -55281,7 +55281,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the NonNegativeShortType class.
         /// </summary>
-        protected NonNegativeShortType() : base()
+        protected NonNegativeShortType()
         {
         }
 
@@ -55324,7 +55324,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the ConsecutiveHyphenLimit class.
         /// </summary>
-        public ConsecutiveHyphenLimit() : base()
+        public ConsecutiveHyphenLimit()
         {
         }
 
@@ -55370,7 +55370,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the SummaryLength class.
         /// </summary>
-        public SummaryLength() : base()
+        public SummaryLength()
         {
         }
 
@@ -55417,7 +55417,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the DisplayHorizontalDrawingGrid class.
         /// </summary>
-        public DisplayHorizontalDrawingGrid() : base()
+        public DisplayHorizontalDrawingGrid()
         {
         }
 
@@ -55445,7 +55445,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the DisplayVerticalDrawingGrid class.
         /// </summary>
-        public DisplayVerticalDrawingGrid() : base()
+        public DisplayVerticalDrawingGrid()
         {
         }
 
@@ -55473,7 +55473,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the UnsignedInt7Type class.
         /// </summary>
-        protected UnsignedInt7Type() : base()
+        protected UnsignedInt7Type()
         {
         }
 
@@ -55516,7 +55516,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the CharacterSpacingControl class.
         /// </summary>
-        public CharacterSpacingControl() : base()
+        public CharacterSpacingControl()
         {
         }
 
@@ -55562,7 +55562,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the NoLineBreaksAfterKinsoku class.
         /// </summary>
-        public NoLineBreaksAfterKinsoku() : base()
+        public NoLineBreaksAfterKinsoku()
         {
         }
 
@@ -55627,7 +55627,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the NoLineBreaksBeforeKinsoku class.
         /// </summary>
-        public NoLineBreaksBeforeKinsoku() : base()
+        public NoLineBreaksBeforeKinsoku()
         {
         }
 
@@ -55692,7 +55692,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the SaveThroughXslt class.
         /// </summary>
-        public SaveThroughXslt() : base()
+        public SaveThroughXslt()
         {
         }
 
@@ -55757,7 +55757,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the HeaderShapeDefaults class.
         /// </summary>
-        public HeaderShapeDefaults() : base()
+        public HeaderShapeDefaults()
         {
         }
 
@@ -55821,7 +55821,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the ShapeDefaults class.
         /// </summary>
-        public ShapeDefaults() : base()
+        public ShapeDefaults()
         {
         }
 
@@ -55885,7 +55885,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the ShapeDefaultsType class.
         /// </summary>
-        protected ShapeDefaultsType() : base()
+        protected ShapeDefaultsType()
         {
         }
 
@@ -55945,7 +55945,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the FootnoteDocumentWideProperties class.
         /// </summary>
-        public FootnoteDocumentWideProperties() : base()
+        public FootnoteDocumentWideProperties()
         {
         }
 
@@ -56084,7 +56084,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the EndnoteDocumentWideProperties class.
         /// </summary>
-        public EndnoteDocumentWideProperties() : base()
+        public EndnoteDocumentWideProperties()
         {
         }
 
@@ -56284,7 +56284,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the Compatibility class.
         /// </summary>
-        public Compatibility() : base()
+        public Compatibility()
         {
         }
 
@@ -57322,7 +57322,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the DocumentVariables class.
         /// </summary>
-        public DocumentVariables() : base()
+        public DocumentVariables()
         {
         }
 
@@ -57386,7 +57386,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the Rsids class.
         /// </summary>
-        public Rsids() : base()
+        public Rsids()
         {
         }
 
@@ -57458,7 +57458,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the ColorSchemeMapping class.
         /// </summary>
-        public ColorSchemeMapping() : base()
+        public ColorSchemeMapping()
         {
         }
 
@@ -57662,7 +57662,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the Captions class.
         /// </summary>
-        public Captions() : base()
+        public Captions()
         {
         }
 
@@ -57721,7 +57721,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the ReadModeInkLockDown class.
         /// </summary>
-        public ReadModeInkLockDown() : base()
+        public ReadModeInkLockDown()
         {
         }
 
@@ -57826,7 +57826,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the TargetScreenSize class.
         /// </summary>
-        public TargetScreenSize() : base()
+        public TargetScreenSize()
         {
         }
 
@@ -57886,7 +57886,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the PictureBulletBase class.
         /// </summary>
-        public PictureBulletBase() : base()
+        public PictureBulletBase()
         {
         }
 
@@ -57965,7 +57965,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the Panose1Number class.
         /// </summary>
-        public Panose1Number() : base()
+        public Panose1Number()
         {
         }
 
@@ -58012,7 +58012,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the FontCharSet class.
         /// </summary>
-        public FontCharSet() : base()
+        public FontCharSet()
         {
         }
 
@@ -58072,7 +58072,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the FontFamily class.
         /// </summary>
-        public FontFamily() : base()
+        public FontFamily()
         {
         }
 
@@ -58118,7 +58118,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the Pitch class.
         /// </summary>
-        public Pitch() : base()
+        public Pitch()
         {
         }
 
@@ -58164,7 +58164,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the FontSignature class.
         /// </summary>
-        public FontSignature() : base()
+        public FontSignature()
         {
         }
 
@@ -58303,7 +58303,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the EmbedRegularFont class.
         /// </summary>
-        public EmbedRegularFont() : base()
+        public EmbedRegularFont()
         {
         }
 
@@ -58333,7 +58333,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the EmbedBoldFont class.
         /// </summary>
-        public EmbedBoldFont() : base()
+        public EmbedBoldFont()
         {
         }
 
@@ -58362,7 +58362,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the EmbedItalicFont class.
         /// </summary>
-        public EmbedItalicFont() : base()
+        public EmbedItalicFont()
         {
         }
 
@@ -58391,7 +58391,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the EmbedBoldItalicFont class.
         /// </summary>
-        public EmbedBoldItalicFont() : base()
+        public EmbedBoldItalicFont()
         {
         }
 
@@ -58420,7 +58420,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the FontRelationshipType class.
         /// </summary>
-        protected FontRelationshipType() : base()
+        protected FontRelationshipType()
         {
         }
 
@@ -58500,7 +58500,7 @@ namespace OfficeOpenXml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the LevelOverride class.
         /// </summary>
-        public LevelOverride() : base()
+        public LevelOverride()
         {
         }
 

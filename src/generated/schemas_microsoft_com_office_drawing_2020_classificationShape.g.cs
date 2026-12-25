@@ -28,7 +28,7 @@ namespace OfficeOpenXml.Office2021.Drawing.DocumentClassification
         /// <summary>
         /// Initializes a new instance of the ClassificationOutcome class.
         /// </summary>
-        public ClassificationOutcome() : base()
+        public ClassificationOutcome()
         {
         }
 

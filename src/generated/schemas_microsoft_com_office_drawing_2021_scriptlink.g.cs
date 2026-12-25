@@ -35,7 +35,7 @@ namespace OfficeOpenXml.Office.Drawing.Y2021.ScriptLink
         /// <summary>
         /// Initializes a new instance of the ScriptLink class.
         /// </summary>
-        public ScriptLink() : base()
+        public ScriptLink()
         {
         }
 
@@ -124,7 +124,7 @@ namespace OfficeOpenXml.Office.Drawing.Y2021.ScriptLink
         /// <summary>
         /// Initializes a new instance of the OfficeArtExtensionList class.
         /// </summary>
-        public OfficeArtExtensionList() : base()
+        public OfficeArtExtensionList()
         {
         }
 

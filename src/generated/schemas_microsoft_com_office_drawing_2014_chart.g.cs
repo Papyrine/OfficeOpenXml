@@ -50,7 +50,7 @@ namespace OfficeOpenXml.Office2016.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the ShapeProperties class.
         /// </summary>
-        public ShapeProperties() : base()
+        public ShapeProperties()
         {
         }
 
@@ -182,7 +182,7 @@ namespace OfficeOpenXml.Office2016.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the UnsignedIntegerType class.
         /// </summary>
-        public UnsignedIntegerType() : base()
+        public UnsignedIntegerType()
         {
         }
 
@@ -226,7 +226,7 @@ namespace OfficeOpenXml.Office2016.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the InvertIfNegativeBoolean class.
         /// </summary>
-        public InvertIfNegativeBoolean() : base()
+        public InvertIfNegativeBoolean()
         {
         }
 
@@ -255,7 +255,7 @@ namespace OfficeOpenXml.Office2016.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the Bubble3DBoolean class.
         /// </summary>
-        public Bubble3DBoolean() : base()
+        public Bubble3DBoolean()
         {
         }
 
@@ -284,7 +284,7 @@ namespace OfficeOpenXml.Office2016.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the BooleanType class.
         /// </summary>
-        protected BooleanType() : base()
+        protected BooleanType()
         {
         }
 
@@ -329,7 +329,7 @@ namespace OfficeOpenXml.Office2016.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the Marker class.
         /// </summary>
-        public Marker() : base()
+        public Marker()
         {
         }
 
@@ -466,7 +466,7 @@ namespace OfficeOpenXml.Office2016.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the DLbl class.
         /// </summary>
-        public DLbl() : base()
+        public DLbl()
         {
         }
 
@@ -588,7 +588,7 @@ namespace OfficeOpenXml.Office2016.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the CategoryFilterExceptions class.
         /// </summary>
-        public CategoryFilterExceptions() : base()
+        public CategoryFilterExceptions()
         {
         }
 
@@ -652,7 +652,7 @@ namespace OfficeOpenXml.Office2016.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the PivotOptions16 class.
         /// </summary>
-        public PivotOptions16() : base()
+        public PivotOptions16()
         {
         }
 
@@ -729,7 +729,7 @@ namespace OfficeOpenXml.Office2016.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the ChartDataPointUniqueIDMap class.
         /// </summary>
-        public ChartDataPointUniqueIDMap() : base()
+        public ChartDataPointUniqueIDMap()
         {
         }
 
@@ -787,7 +787,7 @@ namespace OfficeOpenXml.Office2016.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the UniqueIdChartUniqueID class.
         /// </summary>
-        public UniqueIdChartUniqueID() : base()
+        public UniqueIdChartUniqueID()
         {
         }
 
@@ -816,7 +816,7 @@ namespace OfficeOpenXml.Office2016.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the UniqueID class.
         /// </summary>
-        public UniqueID() : base()
+        public UniqueID()
         {
         }
 
@@ -845,7 +845,7 @@ namespace OfficeOpenXml.Office2016.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the UniqueIDChart class.
         /// </summary>
-        protected UniqueIDChart() : base()
+        protected UniqueIDChart()
         {
         }
 
@@ -896,7 +896,7 @@ namespace OfficeOpenXml.Office2016.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the CategoryFilterException class.
         /// </summary>
-        public CategoryFilterException() : base()
+        public CategoryFilterException()
         {
         }
 
@@ -1066,7 +1066,7 @@ namespace OfficeOpenXml.Office2016.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the NumberDataType class.
         /// </summary>
-        public NumberDataType() : base()
+        public NumberDataType()
         {
         }
 
@@ -1162,7 +1162,7 @@ namespace OfficeOpenXml.Office2016.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the NumFilteredLiteralCache class.
         /// </summary>
-        public NumFilteredLiteralCache() : base()
+        public NumFilteredLiteralCache()
         {
         }
 
@@ -1241,7 +1241,7 @@ namespace OfficeOpenXml.Office2016.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the StringDataType class.
         /// </summary>
-        public StringDataType() : base()
+        public StringDataType()
         {
         }
 
@@ -1322,7 +1322,7 @@ namespace OfficeOpenXml.Office2016.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the StrFilteredLiteralCache class.
         /// </summary>
-        public StrFilteredLiteralCache() : base()
+        public StrFilteredLiteralCache()
         {
         }
 
@@ -1401,7 +1401,7 @@ namespace OfficeOpenXml.Office2016.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the MultiLvlStrData class.
         /// </summary>
-        public MultiLvlStrData() : base()
+        public MultiLvlStrData()
         {
         }
 
@@ -1482,7 +1482,7 @@ namespace OfficeOpenXml.Office2016.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the MultiLvlStrFilteredLiteralCache class.
         /// </summary>
-        public MultiLvlStrFilteredLiteralCache() : base()
+        public MultiLvlStrFilteredLiteralCache()
         {
         }
 
@@ -1553,7 +1553,7 @@ namespace OfficeOpenXml.Office2016.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the LiteralDataChart class.
         /// </summary>
-        public LiteralDataChart() : base()
+        public LiteralDataChart()
         {
         }
 
@@ -1597,7 +1597,7 @@ namespace OfficeOpenXml.Office2016.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the BooleanFalse class.
         /// </summary>
-        public BooleanFalse() : base()
+        public BooleanFalse()
         {
         }
 
@@ -1638,7 +1638,7 @@ namespace OfficeOpenXml.Office2016.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the XsdunsignedInt class.
         /// </summary>
-        public XsdunsignedInt() : base()
+        public XsdunsignedInt()
         {
         }
 
@@ -1688,7 +1688,7 @@ namespace OfficeOpenXml.Office2016.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the ChartDataPointUniqueIDMapEntry class.
         /// </summary>
-        public ChartDataPointUniqueIDMapEntry() : base()
+        public ChartDataPointUniqueIDMapEntry()
         {
         }
 

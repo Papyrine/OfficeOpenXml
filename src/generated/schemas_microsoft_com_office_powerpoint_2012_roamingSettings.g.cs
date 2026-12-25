@@ -28,7 +28,7 @@ namespace OfficeOpenXml.Office2013.PowerPoint.Roaming
         /// <summary>
         /// Initializes a new instance of the Key class.
         /// </summary>
-        public Key() : base()
+        public Key()
         {
         }
 
@@ -70,7 +70,7 @@ namespace OfficeOpenXml.Office2013.PowerPoint.Roaming
         /// <summary>
         /// Initializes a new instance of the Value class.
         /// </summary>
-        public Value() : base()
+        public Value()
         {
         }
 
@@ -119,7 +119,7 @@ namespace OfficeOpenXml.Office2013.PowerPoint.Roaming
         /// <summary>
         /// Initializes a new instance of the RoamingProperty class.
         /// </summary>
-        public RoamingProperty() : base()
+        public RoamingProperty()
         {
         }
 

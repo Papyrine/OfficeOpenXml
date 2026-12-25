@@ -28,7 +28,7 @@ namespace OfficeOpenXml.Office2019.Drawing.HyperLinkColor
         /// <summary>
         /// Initializes a new instance of the HyperlinkColor class.
         /// </summary>
-        public HyperlinkColor() : base()
+        public HyperlinkColor()
         {
         }
 

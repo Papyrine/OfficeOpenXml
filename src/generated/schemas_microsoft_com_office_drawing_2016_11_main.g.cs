@@ -28,7 +28,7 @@ namespace OfficeOpenXml.Office2019.Drawing
         /// <summary>
         /// Initializes a new instance of the PictureAttributionSourceURL class.
         /// </summary>
-        public PictureAttributionSourceURL() : base()
+        public PictureAttributionSourceURL()
         {
         }
 

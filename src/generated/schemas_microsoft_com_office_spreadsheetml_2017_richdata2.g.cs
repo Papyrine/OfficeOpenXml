@@ -39,7 +39,7 @@ namespace OfficeOpenXml.Office2019.Excel.RichData2
         /// <summary>
         /// Initializes a new instance of the RichFilterColumn class.
         /// </summary>
-        public RichFilterColumn() : base()
+        public RichFilterColumn()
         {
         }
 
@@ -170,7 +170,7 @@ namespace OfficeOpenXml.Office2019.Excel.RichData2
         /// <summary>
         /// Initializes a new instance of the RichSortCondition class.
         /// </summary>
-        public RichSortCondition() : base()
+        public RichSortCondition()
         {
         }
 
@@ -298,7 +298,7 @@ namespace OfficeOpenXml.Office2019.Excel.RichData2
         /// <summary>
         /// Initializes a new instance of the SupportingPropertyBags class.
         /// </summary>
-        public SupportingPropertyBags() : base()
+        public SupportingPropertyBags()
         {
         }
 
@@ -422,7 +422,7 @@ namespace OfficeOpenXml.Office2019.Excel.RichData2
         /// <summary>
         /// Initializes a new instance of the SupportingPropertyBagStructures class.
         /// </summary>
-        public SupportingPropertyBagStructures() : base()
+        public SupportingPropertyBagStructures()
         {
         }
 
@@ -535,7 +535,7 @@ namespace OfficeOpenXml.Office2019.Excel.RichData2
         /// <summary>
         /// Initializes a new instance of the ArrayData class.
         /// </summary>
-        public ArrayData() : base()
+        public ArrayData()
         {
         }
 
@@ -650,7 +650,7 @@ namespace OfficeOpenXml.Office2019.Excel.RichData2
         /// <summary>
         /// Initializes a new instance of the RichStylesheet class.
         /// </summary>
-        public RichStylesheet() : base()
+        public RichStylesheet()
         {
         }
 
@@ -805,7 +805,7 @@ namespace OfficeOpenXml.Office2019.Excel.RichData2
         /// <summary>
         /// Initializes a new instance of the RichValueTypesInfo class.
         /// </summary>
-        public RichValueTypesInfo() : base()
+        public RichValueTypesInfo()
         {
         }
 
@@ -945,7 +945,7 @@ namespace OfficeOpenXml.Office2019.Excel.RichData2
         /// <summary>
         /// Initializes a new instance of the RichFilters class.
         /// </summary>
-        public RichFilters() : base()
+        public RichFilters()
         {
         }
 
@@ -1007,7 +1007,7 @@ namespace OfficeOpenXml.Office2019.Excel.RichData2
         /// <summary>
         /// Initializes a new instance of the RichTop10 class.
         /// </summary>
-        public RichTop10() : base()
+        public RichTop10()
         {
         }
 
@@ -1102,7 +1102,7 @@ namespace OfficeOpenXml.Office2019.Excel.RichData2
         /// <summary>
         /// Initializes a new instance of the CustomRichFilters class.
         /// </summary>
-        public CustomRichFilters() : base()
+        public CustomRichFilters()
         {
         }
 
@@ -1177,7 +1177,7 @@ namespace OfficeOpenXml.Office2019.Excel.RichData2
         /// <summary>
         /// Initializes a new instance of the DynamicRichFilter class.
         /// </summary>
-        public DynamicRichFilter() : base()
+        public DynamicRichFilter()
         {
         }
 
@@ -1288,7 +1288,7 @@ namespace OfficeOpenXml.Office2019.Excel.RichData2
         /// <summary>
         /// Initializes a new instance of the ExtensionList class.
         /// </summary>
-        public ExtensionList() : base()
+        public ExtensionList()
         {
         }
 
@@ -1352,7 +1352,7 @@ namespace OfficeOpenXml.Office2019.Excel.RichData2
         /// <summary>
         /// Initializes a new instance of the RichFilter class.
         /// </summary>
-        public RichFilter() : base()
+        public RichFilter()
         {
         }
 
@@ -1426,7 +1426,7 @@ namespace OfficeOpenXml.Office2019.Excel.RichData2
         /// <summary>
         /// Initializes a new instance of the RichDateGroupItem class.
         /// </summary>
-        public RichDateGroupItem() : base()
+        public RichDateGroupItem()
         {
         }
 
@@ -1550,7 +1550,7 @@ namespace OfficeOpenXml.Office2019.Excel.RichData2
         /// <summary>
         /// Initializes a new instance of the CustomRichFilter class.
         /// </summary>
-        public CustomRichFilter() : base()
+        public CustomRichFilter()
         {
         }
 
@@ -1620,7 +1620,7 @@ namespace OfficeOpenXml.Office2019.Excel.RichData2
         /// <summary>
         /// Initializes a new instance of the SupportingPropertyBagArrayData class.
         /// </summary>
-        public SupportingPropertyBagArrayData() : base()
+        public SupportingPropertyBagArrayData()
         {
         }
 
@@ -1702,7 +1702,7 @@ namespace OfficeOpenXml.Office2019.Excel.RichData2
         /// <summary>
         /// Initializes a new instance of the SupportingPropertyBagData class.
         /// </summary>
-        public SupportingPropertyBagData() : base()
+        public SupportingPropertyBagData()
         {
         }
 
@@ -1783,7 +1783,7 @@ namespace OfficeOpenXml.Office2019.Excel.RichData2
         /// <summary>
         /// Initializes a new instance of the SupportingPropertyBag class.
         /// </summary>
-        public SupportingPropertyBag() : base()
+        public SupportingPropertyBag()
         {
         }
 
@@ -1856,7 +1856,7 @@ namespace OfficeOpenXml.Office2019.Excel.RichData2
         /// <summary>
         /// Initializes a new instance of the SupportingPropertyBagValue class.
         /// </summary>
-        public SupportingPropertyBagValue() : base()
+        public SupportingPropertyBagValue()
         {
         }
 
@@ -1904,7 +1904,7 @@ namespace OfficeOpenXml.Office2019.Excel.RichData2
         /// <summary>
         /// Initializes a new instance of the SupportingPropertyBagStructure class.
         /// </summary>
-        public SupportingPropertyBagStructure() : base()
+        public SupportingPropertyBagStructure()
         {
         }
 
@@ -1962,7 +1962,7 @@ namespace OfficeOpenXml.Office2019.Excel.RichData2
         /// <summary>
         /// Initializes a new instance of the SupportingPropertyBagKey class.
         /// </summary>
-        public SupportingPropertyBagKey() : base()
+        public SupportingPropertyBagKey()
         {
         }
 
@@ -2023,7 +2023,7 @@ namespace OfficeOpenXml.Office2019.Excel.RichData2
         /// <summary>
         /// Initializes a new instance of the SupportingPropertyBagArray class.
         /// </summary>
-        public SupportingPropertyBagArray() : base()
+        public SupportingPropertyBagArray()
         {
         }
 
@@ -2096,7 +2096,7 @@ namespace OfficeOpenXml.Office2019.Excel.RichData2
         /// <summary>
         /// Initializes a new instance of the SupportingPropertyBagArrayValue class.
         /// </summary>
-        public SupportingPropertyBagArrayValue() : base()
+        public SupportingPropertyBagArrayValue()
         {
         }
 
@@ -2156,7 +2156,7 @@ namespace OfficeOpenXml.Office2019.Excel.RichData2
         /// <summary>
         /// Initializes a new instance of the Array class.
         /// </summary>
-        public Array() : base()
+        public Array()
         {
         }
 
@@ -2240,7 +2240,7 @@ namespace OfficeOpenXml.Office2019.Excel.RichData2
         /// <summary>
         /// Initializes a new instance of the ArrayValue class.
         /// </summary>
-        public ArrayValue() : base()
+        public ArrayValue()
         {
         }
 
@@ -2300,7 +2300,7 @@ namespace OfficeOpenXml.Office2019.Excel.RichData2
         /// <summary>
         /// Initializes a new instance of the Dxfs class.
         /// </summary>
-        public Dxfs() : base()
+        public Dxfs()
         {
         }
 
@@ -2376,7 +2376,7 @@ namespace OfficeOpenXml.Office2019.Excel.RichData2
         /// <summary>
         /// Initializes a new instance of the RichFormatProperties class.
         /// </summary>
-        public RichFormatProperties() : base()
+        public RichFormatProperties()
         {
         }
 
@@ -2440,7 +2440,7 @@ namespace OfficeOpenXml.Office2019.Excel.RichData2
         /// <summary>
         /// Initializes a new instance of the RichStyles class.
         /// </summary>
-        public RichStyles() : base()
+        public RichStyles()
         {
         }
 
@@ -2498,7 +2498,7 @@ namespace OfficeOpenXml.Office2019.Excel.RichData2
         /// <summary>
         /// Initializes a new instance of the RichFormatProperty class.
         /// </summary>
-        public RichFormatProperty() : base()
+        public RichFormatProperty()
         {
         }
 
@@ -2562,7 +2562,7 @@ namespace OfficeOpenXml.Office2019.Excel.RichData2
         /// <summary>
         /// Initializes a new instance of the RichStyle class.
         /// </summary>
-        public RichStyle() : base()
+        public RichStyle()
         {
         }
 
@@ -2632,7 +2632,7 @@ namespace OfficeOpenXml.Office2019.Excel.RichData2
         /// <summary>
         /// Initializes a new instance of the RichStylePropertyValue class.
         /// </summary>
-        public RichStylePropertyValue() : base()
+        public RichStylePropertyValue()
         {
         }
 
@@ -2696,7 +2696,7 @@ namespace OfficeOpenXml.Office2019.Excel.RichData2
         /// <summary>
         /// Initializes a new instance of the RichValueGlobalType class.
         /// </summary>
-        public RichValueGlobalType() : base()
+        public RichValueGlobalType()
         {
         }
 
@@ -2788,7 +2788,7 @@ namespace OfficeOpenXml.Office2019.Excel.RichData2
         /// <summary>
         /// Initializes a new instance of the RichValueTypes class.
         /// </summary>
-        public RichValueTypes() : base()
+        public RichValueTypes()
         {
         }
 
@@ -2853,7 +2853,7 @@ namespace OfficeOpenXml.Office2019.Excel.RichData2
         /// <summary>
         /// Initializes a new instance of the RichValueType class.
         /// </summary>
-        public RichValueType() : base()
+        public RichValueType()
         {
         }
 
@@ -2960,7 +2960,7 @@ namespace OfficeOpenXml.Office2019.Excel.RichData2
         /// <summary>
         /// Initializes a new instance of the RichValueTypeKeyFlags class.
         /// </summary>
-        public RichValueTypeKeyFlags() : base()
+        public RichValueTypeKeyFlags()
         {
         }
 
@@ -3024,7 +3024,7 @@ namespace OfficeOpenXml.Office2019.Excel.RichData2
         /// <summary>
         /// Initializes a new instance of the RichValueTypeReservedKey class.
         /// </summary>
-        public RichValueTypeReservedKey() : base()
+        public RichValueTypeReservedKey()
         {
         }
 
@@ -3097,7 +3097,7 @@ namespace OfficeOpenXml.Office2019.Excel.RichData2
         /// <summary>
         /// Initializes a new instance of the RichValueTypeReservedKeyFlag class.
         /// </summary>
-        public RichValueTypeReservedKeyFlag() : base()
+        public RichValueTypeReservedKeyFlag()
         {
         }
 

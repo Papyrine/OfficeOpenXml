@@ -30,7 +30,7 @@ namespace OfficeOpenXml.Office2013.PowerPoint
         /// <summary>
         /// Initializes a new instance of the PresetTransition class.
         /// </summary>
-        public PresetTransition() : base()
+        public PresetTransition()
         {
         }
 
@@ -93,7 +93,7 @@ namespace OfficeOpenXml.Office2013.PowerPoint
         /// <summary>
         /// Initializes a new instance of the PresenceInfo class.
         /// </summary>
-        public PresenceInfo() : base()
+        public PresenceInfo()
         {
         }
 
@@ -159,7 +159,7 @@ namespace OfficeOpenXml.Office2013.PowerPoint
         /// <summary>
         /// Initializes a new instance of the ThreadingInfo class.
         /// </summary>
-        public ThreadingInfo() : base()
+        public ThreadingInfo()
         {
         }
 
@@ -249,7 +249,7 @@ namespace OfficeOpenXml.Office2013.PowerPoint
         /// <summary>
         /// Initializes a new instance of the SlideGuideList class.
         /// </summary>
-        public SlideGuideList() : base()
+        public SlideGuideList()
         {
         }
 
@@ -314,7 +314,7 @@ namespace OfficeOpenXml.Office2013.PowerPoint
         /// <summary>
         /// Initializes a new instance of the NotesGuideList class.
         /// </summary>
-        public NotesGuideList() : base()
+        public NotesGuideList()
         {
         }
 
@@ -379,7 +379,7 @@ namespace OfficeOpenXml.Office2013.PowerPoint
         /// <summary>
         /// Initializes a new instance of the ExtendedGuideList class.
         /// </summary>
-        protected ExtendedGuideList() : base()
+        protected ExtendedGuideList()
         {
         }
 
@@ -429,7 +429,7 @@ namespace OfficeOpenXml.Office2013.PowerPoint
         /// <summary>
         /// Initializes a new instance of the ChartTrackingReferenceBased class.
         /// </summary>
-        public ChartTrackingReferenceBased() : base()
+        public ChartTrackingReferenceBased()
         {
         }
 
@@ -473,7 +473,7 @@ namespace OfficeOpenXml.Office2013.PowerPoint
         /// <summary>
         /// Initializes a new instance of the ParentCommentIdentifier class.
         /// </summary>
-        public ParentCommentIdentifier() : base()
+        public ParentCommentIdentifier()
         {
         }
 
@@ -536,7 +536,7 @@ namespace OfficeOpenXml.Office2013.PowerPoint
         /// <summary>
         /// Initializes a new instance of the ColorType class.
         /// </summary>
-        public ColorType() : base()
+        public ColorType()
         {
         }
 
@@ -694,7 +694,7 @@ namespace OfficeOpenXml.Office2013.PowerPoint
         /// <summary>
         /// Initializes a new instance of the ExtensionList class.
         /// </summary>
-        public ExtensionList() : base()
+        public ExtensionList()
         {
         }
 
@@ -765,7 +765,7 @@ namespace OfficeOpenXml.Office2013.PowerPoint
         /// <summary>
         /// Initializes a new instance of the ExtendedGuide class.
         /// </summary>
-        public ExtendedGuide() : base()
+        public ExtendedGuide()
         {
         }
 

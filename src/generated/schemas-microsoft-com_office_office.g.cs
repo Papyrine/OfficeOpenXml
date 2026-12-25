@@ -45,7 +45,7 @@ namespace OfficeOpenXml.Vml.Office
         /// <summary>
         /// Initializes a new instance of the ShapeDefaults class.
         /// </summary>
-        public ShapeDefaults() : base()
+        public ShapeDefaults()
         {
         }
 
@@ -396,7 +396,7 @@ namespace OfficeOpenXml.Vml.Office
         /// <summary>
         /// Initializes a new instance of the ShapeLayout class.
         /// </summary>
-        public ShapeLayout() : base()
+        public ShapeLayout()
         {
         }
 
@@ -511,7 +511,7 @@ namespace OfficeOpenXml.Vml.Office
         /// <summary>
         /// Initializes a new instance of the SignatureLine class.
         /// </summary>
-        public SignatureLine() : base()
+        public SignatureLine()
         {
         }
 
@@ -702,7 +702,7 @@ namespace OfficeOpenXml.Vml.Office
         /// <summary>
         /// Initializes a new instance of the Ink class.
         /// </summary>
-        public Ink() : base()
+        public Ink()
         {
         }
 
@@ -759,7 +759,7 @@ namespace OfficeOpenXml.Vml.Office
         /// <summary>
         /// Initializes a new instance of the Diagram class.
         /// </summary>
-        public Diagram() : base()
+        public Diagram()
         {
         }
 
@@ -943,7 +943,7 @@ namespace OfficeOpenXml.Vml.Office
         /// <summary>
         /// Initializes a new instance of the Skew class.
         /// </summary>
-        public Skew() : base()
+        public Skew()
         {
         }
 
@@ -1041,7 +1041,7 @@ namespace OfficeOpenXml.Vml.Office
         /// <summary>
         /// Initializes a new instance of the Extrusion class.
         /// </summary>
-        public Extrusion() : base()
+        public Extrusion()
         {
         }
 
@@ -1418,7 +1418,7 @@ namespace OfficeOpenXml.Vml.Office
         /// <summary>
         /// Initializes a new instance of the Callout class.
         /// </summary>
-        public Callout() : base()
+        public Callout()
         {
         }
 
@@ -1605,7 +1605,7 @@ namespace OfficeOpenXml.Vml.Office
         /// <summary>
         /// Initializes a new instance of the Lock class.
         /// </summary>
-        public Lock() : base()
+        public Lock()
         {
         }
 
@@ -1777,7 +1777,7 @@ namespace OfficeOpenXml.Vml.Office
         /// <summary>
         /// Initializes a new instance of the OleObject class.
         /// </summary>
-        public OleObject() : base()
+        public OleObject()
         {
         }
 
@@ -1960,7 +1960,7 @@ namespace OfficeOpenXml.Vml.Office
         /// <summary>
         /// Initializes a new instance of the Complex class.
         /// </summary>
-        public Complex() : base()
+        public Complex()
         {
         }
 
@@ -2003,7 +2003,7 @@ namespace OfficeOpenXml.Vml.Office
         /// <summary>
         /// Initializes a new instance of the LeftStroke class.
         /// </summary>
-        public LeftStroke() : base()
+        public LeftStroke()
         {
         }
 
@@ -2031,7 +2031,7 @@ namespace OfficeOpenXml.Vml.Office
         /// <summary>
         /// Initializes a new instance of the TopStroke class.
         /// </summary>
-        public TopStroke() : base()
+        public TopStroke()
         {
         }
 
@@ -2059,7 +2059,7 @@ namespace OfficeOpenXml.Vml.Office
         /// <summary>
         /// Initializes a new instance of the RightStroke class.
         /// </summary>
-        public RightStroke() : base()
+        public RightStroke()
         {
         }
 
@@ -2087,7 +2087,7 @@ namespace OfficeOpenXml.Vml.Office
         /// <summary>
         /// Initializes a new instance of the BottomStroke class.
         /// </summary>
-        public BottomStroke() : base()
+        public BottomStroke()
         {
         }
 
@@ -2117,7 +2117,7 @@ namespace OfficeOpenXml.Vml.Office
         /// <summary>
         /// Initializes a new instance of the ColumnStroke class.
         /// </summary>
-        public ColumnStroke() : base()
+        public ColumnStroke()
         {
         }
 
@@ -2146,7 +2146,7 @@ namespace OfficeOpenXml.Vml.Office
         /// <summary>
         /// Initializes a new instance of the StrokeChildType class.
         /// </summary>
-        protected StrokeChildType() : base()
+        protected StrokeChildType()
         {
         }
 
@@ -2483,7 +2483,7 @@ namespace OfficeOpenXml.Vml.Office
         /// <summary>
         /// Initializes a new instance of the ClipPath class.
         /// </summary>
-        public ClipPath() : base()
+        public ClipPath()
         {
         }
 
@@ -2529,7 +2529,7 @@ namespace OfficeOpenXml.Vml.Office
         /// <summary>
         /// Initializes a new instance of the FillExtendedProperties class.
         /// </summary>
-        public FillExtendedProperties() : base()
+        public FillExtendedProperties()
         {
         }
 
@@ -2583,7 +2583,7 @@ namespace OfficeOpenXml.Vml.Office
         /// <summary>
         /// Initializes a new instance of the ShapeIdMap class.
         /// </summary>
-        public ShapeIdMap() : base()
+        public ShapeIdMap()
         {
         }
 
@@ -2643,7 +2643,7 @@ namespace OfficeOpenXml.Vml.Office
         /// <summary>
         /// Initializes a new instance of the RegroupTable class.
         /// </summary>
-        public RegroupTable() : base()
+        public RegroupTable()
         {
         }
 
@@ -2721,7 +2721,7 @@ namespace OfficeOpenXml.Vml.Office
         /// <summary>
         /// Initializes a new instance of the Rules class.
         /// </summary>
-        public Rules() : base()
+        public Rules()
         {
         }
 
@@ -2793,7 +2793,7 @@ namespace OfficeOpenXml.Vml.Office
         /// <summary>
         /// Initializes a new instance of the Entry class.
         /// </summary>
-        public Entry() : base()
+        public Entry()
         {
         }
 
@@ -2850,7 +2850,7 @@ namespace OfficeOpenXml.Vml.Office
         /// <summary>
         /// Initializes a new instance of the Rule class.
         /// </summary>
-        public Rule() : base()
+        public Rule()
         {
         }
 
@@ -2964,7 +2964,7 @@ namespace OfficeOpenXml.Vml.Office
         /// <summary>
         /// Initializes a new instance of the RelationTable class.
         /// </summary>
-        public RelationTable() : base()
+        public RelationTable()
         {
         }
 
@@ -3036,7 +3036,7 @@ namespace OfficeOpenXml.Vml.Office
         /// <summary>
         /// Initializes a new instance of the Relation class.
         /// </summary>
-        public Relation() : base()
+        public Relation()
         {
         }
 
@@ -3121,7 +3121,7 @@ namespace OfficeOpenXml.Vml.Office
         /// <summary>
         /// Initializes a new instance of the LinkType class.
         /// </summary>
-        public LinkType() : base()
+        public LinkType()
         {
         }
 
@@ -3163,7 +3163,7 @@ namespace OfficeOpenXml.Vml.Office
         /// <summary>
         /// Initializes a new instance of the LockedField class.
         /// </summary>
-        public LockedField() : base()
+        public LockedField()
         {
         }
 
@@ -3205,7 +3205,7 @@ namespace OfficeOpenXml.Vml.Office
         /// <summary>
         /// Initializes a new instance of the FieldCodes class.
         /// </summary>
-        public FieldCodes() : base()
+        public FieldCodes()
         {
         }
 
@@ -3246,7 +3246,7 @@ namespace OfficeOpenXml.Vml.Office
         /// <summary>
         /// Initializes a new instance of the Proxy class.
         /// </summary>
-        public Proxy() : base()
+        public Proxy()
         {
         }
 
@@ -3326,7 +3326,7 @@ namespace OfficeOpenXml.Vml.Office
         /// <summary>
         /// Initializes a new instance of the ColorMostRecentlyUsed class.
         /// </summary>
-        public ColorMostRecentlyUsed() : base()
+        public ColorMostRecentlyUsed()
         {
         }
 
@@ -3380,7 +3380,7 @@ namespace OfficeOpenXml.Vml.Office
         /// <summary>
         /// Initializes a new instance of the ColorMenu class.
         /// </summary>
-        public ColorMenu() : base()
+        public ColorMenu()
         {
         }
 

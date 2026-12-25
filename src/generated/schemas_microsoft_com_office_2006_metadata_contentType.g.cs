@@ -28,7 +28,7 @@ namespace OfficeOpenXml.Office.ContentType
         /// <summary>
         /// Initializes a new instance of the ContentTypeSchema class.
         /// </summary>
-        public ContentTypeSchema() : base()
+        public ContentTypeSchema()
         {
         }
 

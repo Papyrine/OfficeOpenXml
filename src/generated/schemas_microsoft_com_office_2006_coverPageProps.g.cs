@@ -39,7 +39,7 @@ namespace OfficeOpenXml.Office.CoverPageProps
         /// <summary>
         /// Initializes a new instance of the CoverPageProperties class.
         /// </summary>
-        public CoverPageProperties() : base()
+        public CoverPageProperties()
         {
         }
 
@@ -184,7 +184,7 @@ namespace OfficeOpenXml.Office.CoverPageProps
         /// <summary>
         /// Initializes a new instance of the PublishDate class.
         /// </summary>
-        public PublishDate() : base()
+        public PublishDate()
         {
         }
 
@@ -225,7 +225,7 @@ namespace OfficeOpenXml.Office.CoverPageProps
         /// <summary>
         /// Initializes a new instance of the DocumentAbstract class.
         /// </summary>
-        public DocumentAbstract() : base()
+        public DocumentAbstract()
         {
         }
 
@@ -266,7 +266,7 @@ namespace OfficeOpenXml.Office.CoverPageProps
         /// <summary>
         /// Initializes a new instance of the CompanyAddress class.
         /// </summary>
-        public CompanyAddress() : base()
+        public CompanyAddress()
         {
         }
 
@@ -307,7 +307,7 @@ namespace OfficeOpenXml.Office.CoverPageProps
         /// <summary>
         /// Initializes a new instance of the CompanyPhoneNumber class.
         /// </summary>
-        public CompanyPhoneNumber() : base()
+        public CompanyPhoneNumber()
         {
         }
 
@@ -348,7 +348,7 @@ namespace OfficeOpenXml.Office.CoverPageProps
         /// <summary>
         /// Initializes a new instance of the CompanyFaxNumber class.
         /// </summary>
-        public CompanyFaxNumber() : base()
+        public CompanyFaxNumber()
         {
         }
 
@@ -389,7 +389,7 @@ namespace OfficeOpenXml.Office.CoverPageProps
         /// <summary>
         /// Initializes a new instance of the CompanyEmailAddress class.
         /// </summary>
-        public CompanyEmailAddress() : base()
+        public CompanyEmailAddress()
         {
         }
 

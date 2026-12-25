@@ -28,7 +28,7 @@ namespace OfficeOpenXml.Office.SpreadSheetML.Y2025.ExternalCodeService2
         /// <summary>
         /// Initializes a new instance of the ExternalCodeServiceImageAsInput class.
         /// </summary>
-        public ExternalCodeServiceImageAsInput() : base()
+        public ExternalCodeServiceImageAsInput()
         {
         }
 

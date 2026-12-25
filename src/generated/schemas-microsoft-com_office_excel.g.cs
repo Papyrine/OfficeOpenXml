@@ -100,7 +100,7 @@ namespace OfficeOpenXml.Vml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the ClientData class.
         /// </summary>
-        public ClientData() : base()
+        public ClientData()
         {
         }
 
@@ -306,7 +306,7 @@ namespace OfficeOpenXml.Vml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the MoveWithCells class.
         /// </summary>
-        public MoveWithCells() : base()
+        public MoveWithCells()
         {
         }
 
@@ -348,7 +348,7 @@ namespace OfficeOpenXml.Vml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the ResizeWithCells class.
         /// </summary>
-        public ResizeWithCells() : base()
+        public ResizeWithCells()
         {
         }
 
@@ -390,7 +390,7 @@ namespace OfficeOpenXml.Vml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the Locked class.
         /// </summary>
-        public Locked() : base()
+        public Locked()
         {
         }
 
@@ -432,7 +432,7 @@ namespace OfficeOpenXml.Vml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the DefaultSize class.
         /// </summary>
-        public DefaultSize() : base()
+        public DefaultSize()
         {
         }
 
@@ -474,7 +474,7 @@ namespace OfficeOpenXml.Vml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the PrintObject class.
         /// </summary>
-        public PrintObject() : base()
+        public PrintObject()
         {
         }
 
@@ -516,7 +516,7 @@ namespace OfficeOpenXml.Vml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the Disabled class.
         /// </summary>
-        public Disabled() : base()
+        public Disabled()
         {
         }
 
@@ -558,7 +558,7 @@ namespace OfficeOpenXml.Vml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the AutoFill class.
         /// </summary>
-        public AutoFill() : base()
+        public AutoFill()
         {
         }
 
@@ -600,7 +600,7 @@ namespace OfficeOpenXml.Vml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the AutoLine class.
         /// </summary>
-        public AutoLine() : base()
+        public AutoLine()
         {
         }
 
@@ -642,7 +642,7 @@ namespace OfficeOpenXml.Vml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the AutoSizePicture class.
         /// </summary>
-        public AutoSizePicture() : base()
+        public AutoSizePicture()
         {
         }
 
@@ -684,7 +684,7 @@ namespace OfficeOpenXml.Vml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the LockText class.
         /// </summary>
-        public LockText() : base()
+        public LockText()
         {
         }
 
@@ -726,7 +726,7 @@ namespace OfficeOpenXml.Vml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the JustifyLastLine class.
         /// </summary>
-        public JustifyLastLine() : base()
+        public JustifyLastLine()
         {
         }
 
@@ -768,7 +768,7 @@ namespace OfficeOpenXml.Vml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the SecretEdit class.
         /// </summary>
-        public SecretEdit() : base()
+        public SecretEdit()
         {
         }
 
@@ -810,7 +810,7 @@ namespace OfficeOpenXml.Vml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the DefaultButton class.
         /// </summary>
-        public DefaultButton() : base()
+        public DefaultButton()
         {
         }
 
@@ -852,7 +852,7 @@ namespace OfficeOpenXml.Vml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the HelpButton class.
         /// </summary>
-        public HelpButton() : base()
+        public HelpButton()
         {
         }
 
@@ -894,7 +894,7 @@ namespace OfficeOpenXml.Vml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the CancelButton class.
         /// </summary>
-        public CancelButton() : base()
+        public CancelButton()
         {
         }
 
@@ -936,7 +936,7 @@ namespace OfficeOpenXml.Vml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the DismissButton class.
         /// </summary>
-        public DismissButton() : base()
+        public DismissButton()
         {
         }
 
@@ -978,7 +978,7 @@ namespace OfficeOpenXml.Vml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the Visible class.
         /// </summary>
-        public Visible() : base()
+        public Visible()
         {
         }
 
@@ -1020,7 +1020,7 @@ namespace OfficeOpenXml.Vml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the RowHidden class.
         /// </summary>
-        public RowHidden() : base()
+        public RowHidden()
         {
         }
 
@@ -1062,7 +1062,7 @@ namespace OfficeOpenXml.Vml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the ColumnHidden class.
         /// </summary>
-        public ColumnHidden() : base()
+        public ColumnHidden()
         {
         }
 
@@ -1104,7 +1104,7 @@ namespace OfficeOpenXml.Vml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the MultiLine class.
         /// </summary>
-        public MultiLine() : base()
+        public MultiLine()
         {
         }
 
@@ -1146,7 +1146,7 @@ namespace OfficeOpenXml.Vml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the VerticalScrollBar class.
         /// </summary>
-        public VerticalScrollBar() : base()
+        public VerticalScrollBar()
         {
         }
 
@@ -1188,7 +1188,7 @@ namespace OfficeOpenXml.Vml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the ValidIds class.
         /// </summary>
-        public ValidIds() : base()
+        public ValidIds()
         {
         }
 
@@ -1230,7 +1230,7 @@ namespace OfficeOpenXml.Vml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the Disable3DForListBoxAndDropDown class.
         /// </summary>
-        public Disable3DForListBoxAndDropDown() : base()
+        public Disable3DForListBoxAndDropDown()
         {
         }
 
@@ -1272,7 +1272,7 @@ namespace OfficeOpenXml.Vml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the Colored class.
         /// </summary>
-        public Colored() : base()
+        public Colored()
         {
         }
 
@@ -1314,7 +1314,7 @@ namespace OfficeOpenXml.Vml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the Disable3D class.
         /// </summary>
-        public Disable3D() : base()
+        public Disable3D()
         {
         }
 
@@ -1356,7 +1356,7 @@ namespace OfficeOpenXml.Vml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the FirstButton class.
         /// </summary>
-        public FirstButton() : base()
+        public FirstButton()
         {
         }
 
@@ -1398,7 +1398,7 @@ namespace OfficeOpenXml.Vml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the HorizontalScrollBar class.
         /// </summary>
-        public HorizontalScrollBar() : base()
+        public HorizontalScrollBar()
         {
         }
 
@@ -1440,7 +1440,7 @@ namespace OfficeOpenXml.Vml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the MapOcxControl class.
         /// </summary>
-        public MapOcxControl() : base()
+        public MapOcxControl()
         {
         }
 
@@ -1482,7 +1482,7 @@ namespace OfficeOpenXml.Vml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the CameraObject class.
         /// </summary>
-        public CameraObject() : base()
+        public CameraObject()
         {
         }
 
@@ -1524,7 +1524,7 @@ namespace OfficeOpenXml.Vml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the RecalculateAlways class.
         /// </summary>
-        public RecalculateAlways() : base()
+        public RecalculateAlways()
         {
         }
 
@@ -1566,7 +1566,7 @@ namespace OfficeOpenXml.Vml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the AutoScaleFont class.
         /// </summary>
-        public AutoScaleFont() : base()
+        public AutoScaleFont()
         {
         }
 
@@ -1608,7 +1608,7 @@ namespace OfficeOpenXml.Vml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the DdeObject class.
         /// </summary>
-        public DdeObject() : base()
+        public DdeObject()
         {
         }
 
@@ -1650,7 +1650,7 @@ namespace OfficeOpenXml.Vml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the UIObject class.
         /// </summary>
-        public UIObject() : base()
+        public UIObject()
         {
         }
 
@@ -1692,7 +1692,7 @@ namespace OfficeOpenXml.Vml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the Anchor class.
         /// </summary>
-        public Anchor() : base()
+        public Anchor()
         {
         }
 
@@ -1733,7 +1733,7 @@ namespace OfficeOpenXml.Vml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the HorizontalTextAlignment class.
         /// </summary>
-        public HorizontalTextAlignment() : base()
+        public HorizontalTextAlignment()
         {
         }
 
@@ -1774,7 +1774,7 @@ namespace OfficeOpenXml.Vml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the VerticalTextAlignment class.
         /// </summary>
-        public VerticalTextAlignment() : base()
+        public VerticalTextAlignment()
         {
         }
 
@@ -1815,7 +1815,7 @@ namespace OfficeOpenXml.Vml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the FormulaRange class.
         /// </summary>
-        public FormulaRange() : base()
+        public FormulaRange()
         {
         }
 
@@ -1856,7 +1856,7 @@ namespace OfficeOpenXml.Vml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the SelectionType class.
         /// </summary>
-        public SelectionType() : base()
+        public SelectionType()
         {
         }
 
@@ -1897,7 +1897,7 @@ namespace OfficeOpenXml.Vml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the MultiSelections class.
         /// </summary>
-        public MultiSelections() : base()
+        public MultiSelections()
         {
         }
 
@@ -1938,7 +1938,7 @@ namespace OfficeOpenXml.Vml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the ListBoxCallbackType class.
         /// </summary>
-        public ListBoxCallbackType() : base()
+        public ListBoxCallbackType()
         {
         }
 
@@ -1979,7 +1979,7 @@ namespace OfficeOpenXml.Vml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the ListItem class.
         /// </summary>
-        public ListItem() : base()
+        public ListItem()
         {
         }
 
@@ -2020,7 +2020,7 @@ namespace OfficeOpenXml.Vml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the DropStyle class.
         /// </summary>
-        public DropStyle() : base()
+        public DropStyle()
         {
         }
 
@@ -2061,7 +2061,7 @@ namespace OfficeOpenXml.Vml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the FormulaLink class.
         /// </summary>
-        public FormulaLink() : base()
+        public FormulaLink()
         {
         }
 
@@ -2102,7 +2102,7 @@ namespace OfficeOpenXml.Vml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the FormulaPicture class.
         /// </summary>
-        public FormulaPicture() : base()
+        public FormulaPicture()
         {
         }
 
@@ -2143,7 +2143,7 @@ namespace OfficeOpenXml.Vml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the FormulaGroup class.
         /// </summary>
-        public FormulaGroup() : base()
+        public FormulaGroup()
         {
         }
 
@@ -2184,7 +2184,7 @@ namespace OfficeOpenXml.Vml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the ScriptText class.
         /// </summary>
-        public ScriptText() : base()
+        public ScriptText()
         {
         }
 
@@ -2225,7 +2225,7 @@ namespace OfficeOpenXml.Vml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the ScriptExtended class.
         /// </summary>
-        public ScriptExtended() : base()
+        public ScriptExtended()
         {
         }
 
@@ -2266,7 +2266,7 @@ namespace OfficeOpenXml.Vml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the FormulaTextBox class.
         /// </summary>
-        public FormulaTextBox() : base()
+        public FormulaTextBox()
         {
         }
 
@@ -2307,7 +2307,7 @@ namespace OfficeOpenXml.Vml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the FormulaMacro class.
         /// </summary>
-        public FormulaMacro() : base()
+        public FormulaMacro()
         {
         }
 
@@ -2349,7 +2349,7 @@ namespace OfficeOpenXml.Vml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the AcceleratorPrimary class.
         /// </summary>
-        public AcceleratorPrimary() : base()
+        public AcceleratorPrimary()
         {
         }
 
@@ -2391,7 +2391,7 @@ namespace OfficeOpenXml.Vml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the AcceleratorSecondary class.
         /// </summary>
-        public AcceleratorSecondary() : base()
+        public AcceleratorSecondary()
         {
         }
 
@@ -2433,7 +2433,7 @@ namespace OfficeOpenXml.Vml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the CommentRowTarget class.
         /// </summary>
-        public CommentRowTarget() : base()
+        public CommentRowTarget()
         {
         }
 
@@ -2475,7 +2475,7 @@ namespace OfficeOpenXml.Vml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the CommentColumnTarget class.
         /// </summary>
-        public CommentColumnTarget() : base()
+        public CommentColumnTarget()
         {
         }
 
@@ -2517,7 +2517,7 @@ namespace OfficeOpenXml.Vml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the InputValidationType class.
         /// </summary>
-        public InputValidationType() : base()
+        public InputValidationType()
         {
         }
 
@@ -2559,7 +2559,7 @@ namespace OfficeOpenXml.Vml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the MinDropDownWidth class.
         /// </summary>
-        public MinDropDownWidth() : base()
+        public MinDropDownWidth()
         {
         }
 
@@ -2601,7 +2601,7 @@ namespace OfficeOpenXml.Vml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the SelectionEntry class.
         /// </summary>
-        public SelectionEntry() : base()
+        public SelectionEntry()
         {
         }
 
@@ -2643,7 +2643,7 @@ namespace OfficeOpenXml.Vml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the DropLines class.
         /// </summary>
-        public DropLines() : base()
+        public DropLines()
         {
         }
 
@@ -2685,7 +2685,7 @@ namespace OfficeOpenXml.Vml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the Checked class.
         /// </summary>
-        public Checked() : base()
+        public Checked()
         {
         }
 
@@ -2727,7 +2727,7 @@ namespace OfficeOpenXml.Vml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the ScrollBarPosition class.
         /// </summary>
-        public ScrollBarPosition() : base()
+        public ScrollBarPosition()
         {
         }
 
@@ -2769,7 +2769,7 @@ namespace OfficeOpenXml.Vml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the ScrollBarMin class.
         /// </summary>
-        public ScrollBarMin() : base()
+        public ScrollBarMin()
         {
         }
 
@@ -2811,7 +2811,7 @@ namespace OfficeOpenXml.Vml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the ScrollBarMax class.
         /// </summary>
-        public ScrollBarMax() : base()
+        public ScrollBarMax()
         {
         }
 
@@ -2853,7 +2853,7 @@ namespace OfficeOpenXml.Vml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the ScrollBarIncrement class.
         /// </summary>
-        public ScrollBarIncrement() : base()
+        public ScrollBarIncrement()
         {
         }
 
@@ -2895,7 +2895,7 @@ namespace OfficeOpenXml.Vml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the ScrollBarPageIncrement class.
         /// </summary>
-        public ScrollBarPageIncrement() : base()
+        public ScrollBarPageIncrement()
         {
         }
 
@@ -2937,7 +2937,7 @@ namespace OfficeOpenXml.Vml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the ScrollBarWidth class.
         /// </summary>
-        public ScrollBarWidth() : base()
+        public ScrollBarWidth()
         {
         }
 
@@ -2979,7 +2979,7 @@ namespace OfficeOpenXml.Vml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the ClipboardFormat class.
         /// </summary>
-        public ClipboardFormat() : base()
+        public ClipboardFormat()
         {
         }
 
@@ -3021,7 +3021,7 @@ namespace OfficeOpenXml.Vml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the ScriptLanguage class.
         /// </summary>
-        public ScriptLanguage() : base()
+        public ScriptLanguage()
         {
         }
 
@@ -3063,7 +3063,7 @@ namespace OfficeOpenXml.Vml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the ScriptLocation class.
         /// </summary>
-        public ScriptLocation() : base()
+        public ScriptLocation()
         {
         }
 

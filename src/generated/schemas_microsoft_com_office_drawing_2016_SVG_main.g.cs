@@ -28,7 +28,7 @@ namespace OfficeOpenXml.Office2019.Drawing.SVG
         /// <summary>
         /// Initializes a new instance of the SVGBlip class.
         /// </summary>
-        public SVGBlip() : base()
+        public SVGBlip()
         {
         }
 

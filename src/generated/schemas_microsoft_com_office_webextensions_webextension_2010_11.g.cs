@@ -40,7 +40,7 @@ namespace OfficeOpenXml.Office2013.WebExtension
         /// <summary>
         /// Initializes a new instance of the WebExtension class.
         /// </summary>
-        public WebExtension() : base()
+        public WebExtension()
         {
         }
 
@@ -244,7 +244,7 @@ namespace OfficeOpenXml.Office2013.WebExtension
         /// <summary>
         /// Initializes a new instance of the WebExtensionReference class.
         /// </summary>
-        public WebExtensionReference() : base()
+        public WebExtensionReference()
         {
         }
 
@@ -291,7 +291,7 @@ namespace OfficeOpenXml.Office2013.WebExtension
         /// <summary>
         /// Initializes a new instance of the WebExtensionProperty class.
         /// </summary>
-        public WebExtensionProperty() : base()
+        public WebExtensionProperty()
         {
         }
 
@@ -355,7 +355,7 @@ namespace OfficeOpenXml.Office2013.WebExtension
         /// <summary>
         /// Initializes a new instance of the OfficeArtExtensionList class.
         /// </summary>
-        public OfficeArtExtensionList() : base()
+        public OfficeArtExtensionList()
         {
         }
 
@@ -425,7 +425,7 @@ namespace OfficeOpenXml.Office2013.WebExtension
         /// <summary>
         /// Initializes a new instance of the WebExtensionBinding class.
         /// </summary>
-        public WebExtensionBinding() : base()
+        public WebExtensionBinding()
         {
         }
 
@@ -545,7 +545,7 @@ namespace OfficeOpenXml.Office2013.WebExtension
         /// <summary>
         /// Initializes a new instance of the WebExtensionStoreReference class.
         /// </summary>
-        public WebExtensionStoreReference() : base()
+        public WebExtensionStoreReference()
         {
         }
 
@@ -674,7 +674,7 @@ namespace OfficeOpenXml.Office2013.WebExtension
         /// <summary>
         /// Initializes a new instance of the WebExtensionReferenceList class.
         /// </summary>
-        public WebExtensionReferenceList() : base()
+        public WebExtensionReferenceList()
         {
         }
 
@@ -738,7 +738,7 @@ namespace OfficeOpenXml.Office2013.WebExtension
         /// <summary>
         /// Initializes a new instance of the WebExtensionPropertyBag class.
         /// </summary>
-        public WebExtensionPropertyBag() : base()
+        public WebExtensionPropertyBag()
         {
         }
 
@@ -802,7 +802,7 @@ namespace OfficeOpenXml.Office2013.WebExtension
         /// <summary>
         /// Initializes a new instance of the WebExtensionBindingList class.
         /// </summary>
-        public WebExtensionBindingList() : base()
+        public WebExtensionBindingList()
         {
         }
 
@@ -883,7 +883,7 @@ namespace OfficeOpenXml.Office2013.WebExtension
         /// <summary>
         /// Initializes a new instance of the Snapshot class.
         /// </summary>
-        public Snapshot() : base()
+        public Snapshot()
         {
         }
 

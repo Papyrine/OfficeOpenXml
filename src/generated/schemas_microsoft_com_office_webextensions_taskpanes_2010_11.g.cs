@@ -36,7 +36,7 @@ namespace OfficeOpenXml.Office2013.WebExtentionPane
         /// <summary>
         /// Initializes a new instance of the Taskpanes class.
         /// </summary>
-        public Taskpanes() : base()
+        public Taskpanes()
         {
         }
 
@@ -125,7 +125,7 @@ namespace OfficeOpenXml.Office2013.WebExtentionPane
         /// <summary>
         /// Initializes a new instance of the WebExtensionPartReference class.
         /// </summary>
-        public WebExtensionPartReference() : base()
+        public WebExtensionPartReference()
         {
         }
 
@@ -179,7 +179,7 @@ namespace OfficeOpenXml.Office2013.WebExtentionPane
         /// <summary>
         /// Initializes a new instance of the OfficeArtExtensionList class.
         /// </summary>
-        public OfficeArtExtensionList() : base()
+        public OfficeArtExtensionList()
         {
         }
 
@@ -250,7 +250,7 @@ namespace OfficeOpenXml.Office2013.WebExtentionPane
         /// <summary>
         /// Initializes a new instance of the WebExtensionTaskpane class.
         /// </summary>
-        public WebExtensionTaskpane() : base()
+        public WebExtensionTaskpane()
         {
         }
 

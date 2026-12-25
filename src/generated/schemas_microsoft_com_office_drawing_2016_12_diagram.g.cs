@@ -49,7 +49,7 @@ namespace OfficeOpenXml.Office2019.Drawing.Diagram12
         /// <summary>
         /// Initializes a new instance of the ShapeProperties class.
         /// </summary>
-        public ShapeProperties() : base()
+        public ShapeProperties()
         {
         }
 
@@ -197,7 +197,7 @@ namespace OfficeOpenXml.Office2019.Drawing.Diagram12
         /// <summary>
         /// Initializes a new instance of the TextListStyleType class.
         /// </summary>
-        public TextListStyleType() : base()
+        public TextListStyleType()
         {
         }
 

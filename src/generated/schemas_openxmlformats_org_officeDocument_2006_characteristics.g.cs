@@ -34,7 +34,7 @@ namespace OfficeOpenXml.AdditionalCharacteristics
         /// <summary>
         /// Initializes a new instance of the AdditionalCharacteristicsInfo class.
         /// </summary>
-        public AdditionalCharacteristicsInfo() : base()
+        public AdditionalCharacteristicsInfo()
         {
         }
 
@@ -91,7 +91,7 @@ namespace OfficeOpenXml.AdditionalCharacteristics
         /// <summary>
         /// Initializes a new instance of the Characteristic class.
         /// </summary>
-        public Characteristic() : base()
+        public Characteristic()
         {
         }
 

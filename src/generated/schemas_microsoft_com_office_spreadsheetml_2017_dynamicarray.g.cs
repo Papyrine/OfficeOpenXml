@@ -35,7 +35,7 @@ namespace OfficeOpenXml.Office2019.Excel.DynamicArray
         /// <summary>
         /// Initializes a new instance of the DynamicArrayProperties class.
         /// </summary>
-        public DynamicArrayProperties() : base()
+        public DynamicArrayProperties()
         {
         }
 
@@ -135,7 +135,7 @@ namespace OfficeOpenXml.Office2019.Excel.DynamicArray
         /// <summary>
         /// Initializes a new instance of the ExtensionList class.
         /// </summary>
-        public ExtensionList() : base()
+        public ExtensionList()
         {
         }
 

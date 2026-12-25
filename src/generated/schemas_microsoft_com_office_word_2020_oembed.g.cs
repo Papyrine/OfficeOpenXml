@@ -28,7 +28,7 @@ namespace OfficeOpenXml.Office.Word.Y2020.OEmbed
         /// <summary>
         /// Initializes a new instance of the OEmbed class.
         /// </summary>
-        public OEmbed() : base()
+        public OEmbed()
         {
         }
 

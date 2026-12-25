@@ -28,7 +28,7 @@ namespace OfficeOpenXml.Office2013.ExcelAc
         /// <summary>
         /// Initializes a new instance of the AbsolutePath class.
         /// </summary>
-        public AbsolutePath() : base()
+        public AbsolutePath()
         {
         }
 

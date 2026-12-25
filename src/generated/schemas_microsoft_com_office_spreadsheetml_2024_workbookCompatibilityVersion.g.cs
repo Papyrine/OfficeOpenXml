@@ -28,7 +28,7 @@ namespace OfficeOpenXml.Office.SpreadSheetML.Y2024.WorkbookCompatibilityVersion
         /// <summary>
         /// Initializes a new instance of the Version class.
         /// </summary>
-        public Version() : base()
+        public Version()
         {
         }
 

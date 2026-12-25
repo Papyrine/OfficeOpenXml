@@ -35,7 +35,7 @@ namespace OfficeOpenXml.Office.SpreadSheetML.Y2021.ExtLinks2021
         /// <summary>
         /// Initializes a new instance of the ExternalBookAlternateUrls class.
         /// </summary>
-        public ExternalBookAlternateUrls() : base()
+        public ExternalBookAlternateUrls()
         {
         }
 
@@ -144,7 +144,7 @@ namespace OfficeOpenXml.Office.SpreadSheetML.Y2021.ExtLinks2021
         /// <summary>
         /// Initializes a new instance of the AbsoluteUrlAlternateUrl class.
         /// </summary>
-        public AbsoluteUrlAlternateUrl() : base()
+        public AbsoluteUrlAlternateUrl()
         {
         }
 
@@ -173,7 +173,7 @@ namespace OfficeOpenXml.Office.SpreadSheetML.Y2021.ExtLinks2021
         /// <summary>
         /// Initializes a new instance of the RelativeUrlAlternateUrl class.
         /// </summary>
-        public RelativeUrlAlternateUrl() : base()
+        public RelativeUrlAlternateUrl()
         {
         }
 
@@ -202,7 +202,7 @@ namespace OfficeOpenXml.Office.SpreadSheetML.Y2021.ExtLinks2021
         /// <summary>
         /// Initializes a new instance of the OpenXmlAlternateUrlElement class.
         /// </summary>
-        protected OpenXmlAlternateUrlElement() : base()
+        protected OpenXmlAlternateUrlElement()
         {
         }
 

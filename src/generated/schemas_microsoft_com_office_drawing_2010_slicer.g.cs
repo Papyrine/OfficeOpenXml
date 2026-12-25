@@ -35,7 +35,7 @@ namespace OfficeOpenXml.Office2010.Drawing.Slicer
         /// <summary>
         /// Initializes a new instance of the Slicer class.
         /// </summary>
-        public Slicer() : base()
+        public Slicer()
         {
         }
 
@@ -127,7 +127,7 @@ namespace OfficeOpenXml.Office2010.Drawing.Slicer
         /// <summary>
         /// Initializes a new instance of the OfficeArtExtensionList class.
         /// </summary>
-        public OfficeArtExtensionList() : base()
+        public OfficeArtExtensionList()
         {
         }
 

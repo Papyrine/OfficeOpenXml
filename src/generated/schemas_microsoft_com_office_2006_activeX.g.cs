@@ -34,7 +34,7 @@ namespace OfficeOpenXml.Office.ActiveX
         /// <summary>
         /// Initializes a new instance of the ActiveXControlData class.
         /// </summary>
-        public ActiveXControlData() : base()
+        public ActiveXControlData()
         {
         }
 
@@ -161,7 +161,7 @@ namespace OfficeOpenXml.Office.ActiveX
         /// <summary>
         /// Initializes a new instance of the ActiveXObjectProperty class.
         /// </summary>
-        public ActiveXObjectProperty() : base()
+        public ActiveXObjectProperty()
         {
         }
 
@@ -287,7 +287,7 @@ namespace OfficeOpenXml.Office.ActiveX
         /// <summary>
         /// Initializes a new instance of the SharedComFont class.
         /// </summary>
-        public SharedComFont() : base()
+        public SharedComFont()
         {
         }
 
@@ -373,7 +373,7 @@ namespace OfficeOpenXml.Office.ActiveX
         /// <summary>
         /// Initializes a new instance of the SharedComPicture class.
         /// </summary>
-        public SharedComPicture() : base()
+        public SharedComPicture()
         {
         }
 

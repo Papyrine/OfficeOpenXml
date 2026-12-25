@@ -34,7 +34,7 @@ namespace OfficeOpenXml.Office2019.Word.Cid
         /// <summary>
         /// Initializes a new instance of the CommentsIds class.
         /// </summary>
-        public CommentsIds() : base()
+        public CommentsIds()
         {
         }
 
@@ -123,7 +123,7 @@ namespace OfficeOpenXml.Office2019.Word.Cid
         /// <summary>
         /// Initializes a new instance of the CommentId class.
         /// </summary>
-        public CommentId() : base()
+        public CommentId()
         {
         }
 

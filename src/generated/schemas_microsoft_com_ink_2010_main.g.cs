@@ -36,7 +36,7 @@ namespace OfficeOpenXml.Office2010.Ink
         /// <summary>
         /// Initializes a new instance of the ContextNode class.
         /// </summary>
-        public ContextNode() : base()
+        public ContextNode()
         {
         }
 
@@ -390,7 +390,7 @@ namespace OfficeOpenXml.Office2010.Ink
         /// <summary>
         /// Initializes a new instance of the ContextNodeProperty class.
         /// </summary>
-        public ContextNodeProperty() : base()
+        public ContextNodeProperty()
         {
         }
 
@@ -446,7 +446,7 @@ namespace OfficeOpenXml.Office2010.Ink
         /// <summary>
         /// Initializes a new instance of the SourceLink class.
         /// </summary>
-        public SourceLink() : base()
+        public SourceLink()
         {
         }
 
@@ -474,7 +474,7 @@ namespace OfficeOpenXml.Office2010.Ink
         /// <summary>
         /// Initializes a new instance of the DestinationLink class.
         /// </summary>
-        public DestinationLink() : base()
+        public DestinationLink()
         {
         }
 
@@ -502,7 +502,7 @@ namespace OfficeOpenXml.Office2010.Ink
         /// <summary>
         /// Initializes a new instance of the ContextLinkType class.
         /// </summary>
-        protected ContextLinkType() : base()
+        protected ContextLinkType()
         {
         }
 

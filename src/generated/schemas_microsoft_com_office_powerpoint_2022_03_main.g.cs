@@ -35,7 +35,7 @@ namespace OfficeOpenXml.Office.PowerPoint.Y2022.M03.Main
         /// <summary>
         /// Initializes a new instance of the Reactions class.
         /// </summary>
-        public Reactions() : base()
+        public Reactions()
         {
         }
 
@@ -99,7 +99,7 @@ namespace OfficeOpenXml.Office.PowerPoint.Y2022.M03.Main
         /// <summary>
         /// Initializes a new instance of the ExtensionList class.
         /// </summary>
-        public ExtensionList() : base()
+        public ExtensionList()
         {
         }
 
@@ -169,7 +169,7 @@ namespace OfficeOpenXml.Office.PowerPoint.Y2022.M03.Main
         /// <summary>
         /// Initializes a new instance of the ReactionInstance class.
         /// </summary>
-        public ReactionInstance() : base()
+        public ReactionInstance()
         {
         }
 
@@ -276,7 +276,7 @@ namespace OfficeOpenXml.Office.PowerPoint.Y2022.M03.Main
         /// <summary>
         /// Initializes a new instance of the Reaction class.
         /// </summary>
-        public Reaction() : base()
+        public Reaction()
         {
         }
 

@@ -30,7 +30,7 @@ namespace OfficeOpenXml.Office.SpreadSheetML.Y2024.PivotDynamicArrays
         /// <summary>
         /// Initializes a new instance of the PivotCacheDynamicArray class.
         /// </summary>
-        public PivotCacheDynamicArray() : base()
+        public PivotCacheDynamicArray()
         {
         }
 

@@ -45,7 +45,7 @@ namespace OfficeOpenXml.Drawing.LockedCanvas
         /// <summary>
         /// Initializes a new instance of the LockedCanvas class.
         /// </summary>
-        public LockedCanvas() : base()
+        public LockedCanvas()
         {
         }
 

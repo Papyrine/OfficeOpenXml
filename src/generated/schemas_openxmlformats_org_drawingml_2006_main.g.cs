@@ -53,7 +53,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the AudioFromCD class.
         /// </summary>
-        public AudioFromCD() : base()
+        public AudioFromCD()
         {
         }
 
@@ -153,7 +153,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the WaveAudioFile class.
         /// </summary>
-        public WaveAudioFile() : base()
+        public WaveAudioFile()
         {
         }
 
@@ -181,7 +181,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the HyperlinkSound class.
         /// </summary>
-        public HyperlinkSound() : base()
+        public HyperlinkSound()
         {
         }
 
@@ -209,7 +209,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the EmbeddedWavAudioFileType class.
         /// </summary>
-        protected EmbeddedWavAudioFileType() : base()
+        protected EmbeddedWavAudioFileType()
         {
         }
 
@@ -279,7 +279,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the AudioFromFile class.
         /// </summary>
-        public AudioFromFile() : base()
+        public AudioFromFile()
         {
         }
 
@@ -373,7 +373,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the VideoFromFile class.
         /// </summary>
-        public VideoFromFile() : base()
+        public VideoFromFile()
         {
         }
 
@@ -467,7 +467,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the QuickTimeFromFile class.
         /// </summary>
-        public QuickTimeFromFile() : base()
+        public QuickTimeFromFile()
         {
         }
 
@@ -555,7 +555,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the Tint class.
         /// </summary>
-        public Tint() : base()
+        public Tint()
         {
         }
 
@@ -583,7 +583,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the Shade class.
         /// </summary>
-        public Shade() : base()
+        public Shade()
         {
         }
 
@@ -611,7 +611,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the Alpha class.
         /// </summary>
-        public Alpha() : base()
+        public Alpha()
         {
         }
 
@@ -639,7 +639,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the PositiveFixedPercentageType class.
         /// </summary>
-        protected PositiveFixedPercentageType() : base()
+        protected PositiveFixedPercentageType()
         {
         }
 
@@ -679,7 +679,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the Complement class.
         /// </summary>
-        public Complement() : base()
+        public Complement()
         {
         }
 
@@ -707,7 +707,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the Inverse class.
         /// </summary>
-        public Inverse() : base()
+        public Inverse()
         {
         }
 
@@ -735,7 +735,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the Gray class.
         /// </summary>
-        public Gray() : base()
+        public Gray()
         {
         }
 
@@ -763,7 +763,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the AlphaOffset class.
         /// </summary>
-        public AlphaOffset() : base()
+        public AlphaOffset()
         {
         }
 
@@ -807,7 +807,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the AlphaModulation class.
         /// </summary>
-        public AlphaModulation() : base()
+        public AlphaModulation()
         {
         }
 
@@ -835,7 +835,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the HueModulation class.
         /// </summary>
-        public HueModulation() : base()
+        public HueModulation()
         {
         }
 
@@ -863,7 +863,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the PositivePercentageType class.
         /// </summary>
-        protected PositivePercentageType() : base()
+        protected PositivePercentageType()
         {
         }
 
@@ -903,7 +903,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the Hue class.
         /// </summary>
-        public Hue() : base()
+        public Hue()
         {
         }
 
@@ -947,7 +947,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the HueOffset class.
         /// </summary>
-        public HueOffset() : base()
+        public HueOffset()
         {
         }
 
@@ -990,7 +990,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the Saturation class.
         /// </summary>
-        public Saturation() : base()
+        public Saturation()
         {
         }
 
@@ -1018,7 +1018,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the SaturationOffset class.
         /// </summary>
-        public SaturationOffset() : base()
+        public SaturationOffset()
         {
         }
 
@@ -1046,7 +1046,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the SaturationModulation class.
         /// </summary>
-        public SaturationModulation() : base()
+        public SaturationModulation()
         {
         }
 
@@ -1074,7 +1074,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the Luminance class.
         /// </summary>
-        public Luminance() : base()
+        public Luminance()
         {
         }
 
@@ -1103,7 +1103,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the LuminanceOffset class.
         /// </summary>
-        public LuminanceOffset() : base()
+        public LuminanceOffset()
         {
         }
 
@@ -1131,7 +1131,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the LuminanceModulation class.
         /// </summary>
-        public LuminanceModulation() : base()
+        public LuminanceModulation()
         {
         }
 
@@ -1159,7 +1159,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the Red class.
         /// </summary>
-        public Red() : base()
+        public Red()
         {
         }
 
@@ -1187,7 +1187,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the RedOffset class.
         /// </summary>
-        public RedOffset() : base()
+        public RedOffset()
         {
         }
 
@@ -1215,7 +1215,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the RedModulation class.
         /// </summary>
-        public RedModulation() : base()
+        public RedModulation()
         {
         }
 
@@ -1243,7 +1243,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the Green class.
         /// </summary>
-        public Green() : base()
+        public Green()
         {
         }
 
@@ -1271,7 +1271,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the GreenOffset class.
         /// </summary>
-        public GreenOffset() : base()
+        public GreenOffset()
         {
         }
 
@@ -1299,7 +1299,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the GreenModulation class.
         /// </summary>
-        public GreenModulation() : base()
+        public GreenModulation()
         {
         }
 
@@ -1327,7 +1327,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the Blue class.
         /// </summary>
-        public Blue() : base()
+        public Blue()
         {
         }
 
@@ -1355,7 +1355,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the BlueOffset class.
         /// </summary>
-        public BlueOffset() : base()
+        public BlueOffset()
         {
         }
 
@@ -1383,7 +1383,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the BlueModulation class.
         /// </summary>
-        public BlueModulation() : base()
+        public BlueModulation()
         {
         }
 
@@ -1411,7 +1411,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the PercentageType class.
         /// </summary>
-        protected PercentageType() : base()
+        protected PercentageType()
         {
         }
 
@@ -1450,7 +1450,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the Gamma class.
         /// </summary>
-        public Gamma() : base()
+        public Gamma()
         {
         }
 
@@ -1478,7 +1478,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the InverseGamma class.
         /// </summary>
-        public InverseGamma() : base()
+        public InverseGamma()
         {
         }
 
@@ -1506,7 +1506,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the Extension class.
         /// </summary>
-        public Extension() : base()
+        public Extension()
         {
         }
 
@@ -1610,7 +1610,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the RgbColorModelPercentage class.
         /// </summary>
-        public RgbColorModelPercentage() : base()
+        public RgbColorModelPercentage()
         {
         }
 
@@ -1803,7 +1803,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the RgbColorModelHex class.
         /// </summary>
-        public RgbColorModelHex() : base()
+        public RgbColorModelHex()
         {
         }
 
@@ -1987,7 +1987,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the HslColor class.
         /// </summary>
-        public HslColor() : base()
+        public HslColor()
         {
         }
 
@@ -2181,7 +2181,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the SystemColor class.
         /// </summary>
-        public SystemColor() : base()
+        public SystemColor()
         {
         }
 
@@ -2361,7 +2361,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the SchemeColor class.
         /// </summary>
-        public SchemeColor() : base()
+        public SchemeColor()
         {
         }
 
@@ -2527,7 +2527,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the PresetColor class.
         /// </summary>
-        public PresetColor() : base()
+        public PresetColor()
         {
         }
 
@@ -2670,7 +2670,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the Shape3DType class.
         /// </summary>
-        public Shape3DType() : base()
+        public Shape3DType()
         {
         }
 
@@ -2857,7 +2857,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the FlatText class.
         /// </summary>
-        public FlatText() : base()
+        public FlatText()
         {
         }
 
@@ -2900,7 +2900,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the LinearGradientFill class.
         /// </summary>
-        public LinearGradientFill() : base()
+        public LinearGradientFill()
         {
         }
 
@@ -2960,7 +2960,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the PathGradientFill class.
         /// </summary>
-        public PathGradientFill() : base()
+        public PathGradientFill()
         {
         }
 
@@ -3045,7 +3045,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the Tile class.
         /// </summary>
-        public Tile() : base()
+        public Tile()
         {
         }
 
@@ -3158,7 +3158,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the Stretch class.
         /// </summary>
-        public Stretch() : base()
+        public Stretch()
         {
         }
 
@@ -3228,7 +3228,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the NoFill class.
         /// </summary>
-        public NoFill() : base()
+        public NoFill()
         {
         }
 
@@ -3267,7 +3267,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the SolidFill class.
         /// </summary>
-        public SolidFill() : base()
+        public SolidFill()
         {
         }
 
@@ -3427,7 +3427,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the GradientFill class.
         /// </summary>
-        public GradientFill() : base()
+        public GradientFill()
         {
         }
 
@@ -3544,7 +3544,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the BlipFill class.
         /// </summary>
-        public BlipFill() : base()
+        public BlipFill()
         {
         }
 
@@ -3669,7 +3669,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the PatternFill class.
         /// </summary>
-        public PatternFill() : base()
+        public PatternFill()
         {
         }
 
@@ -3769,7 +3769,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the GroupFill class.
         /// </summary>
-        public GroupFill() : base()
+        public GroupFill()
         {
         }
 
@@ -3832,7 +3832,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the EffectContainer class.
         /// </summary>
-        public EffectContainer() : base()
+        public EffectContainer()
         {
         }
 
@@ -3955,7 +3955,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the EffectDag class.
         /// </summary>
-        public EffectDag() : base()
+        public EffectDag()
         {
         }
 
@@ -4078,7 +4078,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the EffectContainerType class.
         /// </summary>
-        protected EffectContainerType() : base()
+        protected EffectContainerType()
         {
         }
 
@@ -4185,7 +4185,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the Effect class.
         /// </summary>
-        public Effect() : base()
+        public Effect()
         {
         }
 
@@ -4228,7 +4228,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the AlphaBiLevel class.
         /// </summary>
-        public AlphaBiLevel() : base()
+        public AlphaBiLevel()
         {
         }
 
@@ -4272,7 +4272,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the AlphaCeiling class.
         /// </summary>
-        public AlphaCeiling() : base()
+        public AlphaCeiling()
         {
         }
 
@@ -4300,7 +4300,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the AlphaFloor class.
         /// </summary>
-        public AlphaFloor() : base()
+        public AlphaFloor()
         {
         }
 
@@ -4339,7 +4339,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the AlphaInverse class.
         /// </summary>
-        public AlphaInverse() : base()
+        public AlphaInverse()
         {
         }
 
@@ -4496,7 +4496,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the AlphaModulationEffect class.
         /// </summary>
-        public AlphaModulationEffect() : base()
+        public AlphaModulationEffect()
         {
         }
 
@@ -4566,7 +4566,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the AlphaModulationFixed class.
         /// </summary>
-        public AlphaModulationFixed() : base()
+        public AlphaModulationFixed()
         {
         }
 
@@ -4609,7 +4609,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the AlphaOutset class.
         /// </summary>
-        public AlphaOutset() : base()
+        public AlphaOutset()
         {
         }
 
@@ -4652,7 +4652,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the AlphaReplace class.
         /// </summary>
-        public AlphaReplace() : base()
+        public AlphaReplace()
         {
         }
 
@@ -4696,7 +4696,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the BiLevel class.
         /// </summary>
-        public BiLevel() : base()
+        public BiLevel()
         {
         }
 
@@ -4746,7 +4746,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the Blend class.
         /// </summary>
-        public Blend() : base()
+        public Blend()
         {
         }
 
@@ -4832,7 +4832,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the Blur class.
         /// </summary>
-        public Blur() : base()
+        public Blur()
         {
         }
 
@@ -4893,7 +4893,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the ColorChange class.
         /// </summary>
-        public ColorChange() : base()
+        public ColorChange()
         {
         }
 
@@ -5001,7 +5001,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the ColorReplacement class.
         /// </summary>
-        public ColorReplacement() : base()
+        public ColorReplacement()
         {
         }
 
@@ -5163,7 +5163,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the Duotone class.
         /// </summary>
-        public Duotone() : base()
+        public Duotone()
         {
         }
 
@@ -5247,7 +5247,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the Fill class.
         /// </summary>
-        public Fill() : base()
+        public Fill()
         {
         }
 
@@ -5409,7 +5409,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the FillOverlay class.
         /// </summary>
-        public FillOverlay() : base()
+        public FillOverlay()
         {
         }
 
@@ -5587,7 +5587,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the Glow class.
         /// </summary>
-        public Glow() : base()
+        public Glow()
         {
         }
 
@@ -5753,7 +5753,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the Grayscale class.
         /// </summary>
-        public Grayscale() : base()
+        public Grayscale()
         {
         }
 
@@ -5781,7 +5781,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the Hsl class.
         /// </summary>
-        public Hsl() : base()
+        public Hsl()
         {
         }
 
@@ -5863,7 +5863,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the InnerShadow class.
         /// </summary>
-        public InnerShadow() : base()
+        public InnerShadow()
         {
         }
 
@@ -6057,7 +6057,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the LuminanceEffect class.
         /// </summary>
-        public LuminanceEffect() : base()
+        public LuminanceEffect()
         {
         }
 
@@ -6126,7 +6126,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the OuterShadow class.
         /// </summary>
-        public OuterShadow() : base()
+        public OuterShadow()
         {
         }
 
@@ -6406,7 +6406,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the PresetShadow class.
         /// </summary>
-        public PresetShadow() : base()
+        public PresetShadow()
         {
         }
 
@@ -6601,7 +6601,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the Reflection class.
         /// </summary>
-        public Reflection() : base()
+        public Reflection()
         {
         }
 
@@ -6817,7 +6817,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the RelativeOffset class.
         /// </summary>
-        public RelativeOffset() : base()
+        public RelativeOffset()
         {
         }
 
@@ -6868,7 +6868,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the SoftEdge class.
         /// </summary>
-        public SoftEdge() : base()
+        public SoftEdge()
         {
         }
 
@@ -6912,7 +6912,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the TintEffect class.
         /// </summary>
-        public TintEffect() : base()
+        public TintEffect()
         {
         }
 
@@ -6969,7 +6969,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the TransformEffect class.
         /// </summary>
-        public TransformEffect() : base()
+        public TransformEffect()
         {
         }
 
@@ -7089,7 +7089,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the EffectList class.
         /// </summary>
-        public EffectList() : base()
+        public EffectList()
         {
         }
 
@@ -7275,7 +7275,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the CustomGeometry class.
         /// </summary>
-        public CustomGeometry() : base()
+        public CustomGeometry()
         {
         }
 
@@ -7426,7 +7426,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the PresetGeometry class.
         /// </summary>
-        public PresetGeometry() : base()
+        public PresetGeometry()
         {
         }
 
@@ -7518,7 +7518,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the PresetTextWarp class.
         /// </summary>
-        public PresetTextWarp() : base()
+        public PresetTextWarp()
         {
         }
 
@@ -7604,7 +7604,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the Round class.
         /// </summary>
-        public Round() : base()
+        public Round()
         {
         }
 
@@ -7632,7 +7632,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the LineJoinBevel class.
         /// </summary>
-        public LineJoinBevel() : base()
+        public LineJoinBevel()
         {
         }
 
@@ -7660,7 +7660,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the Miter class.
         /// </summary>
-        public Miter() : base()
+        public Miter()
         {
         }
 
@@ -7703,7 +7703,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the PresetDash class.
         /// </summary>
-        public PresetDash() : base()
+        public PresetDash()
         {
         }
 
@@ -7752,7 +7752,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the CustomDash class.
         /// </summary>
-        public CustomDash() : base()
+        public CustomDash()
         {
         }
 
@@ -7820,7 +7820,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the FillProperties class.
         /// </summary>
-        public FillProperties() : base()
+        public FillProperties()
         {
         }
 
@@ -7982,7 +7982,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the FillReference class.
         /// </summary>
-        public FillReference() : base()
+        public FillReference()
         {
         }
 
@@ -8060,7 +8060,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the EffectReference class.
         /// </summary>
-        public EffectReference() : base()
+        public EffectReference()
         {
         }
 
@@ -8138,7 +8138,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the LineReference class.
         /// </summary>
-        public LineReference() : base()
+        public LineReference()
         {
         }
 
@@ -8216,7 +8216,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the StyleMatrixReferenceType class.
         /// </summary>
-        protected StyleMatrixReferenceType() : base()
+        protected StyleMatrixReferenceType()
         {
         }
 
@@ -8370,7 +8370,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the EffectPropertiesType class.
         /// </summary>
-        public EffectPropertiesType() : base()
+        public EffectPropertiesType()
         {
         }
 
@@ -8471,7 +8471,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the Fonts class.
         /// </summary>
-        public Fonts() : base()
+        public Fonts()
         {
         }
 
@@ -8541,7 +8541,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the MajorFont class.
         /// </summary>
-        public MajorFont() : base()
+        public MajorFont()
         {
         }
 
@@ -8611,7 +8611,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the MinorFont class.
         /// </summary>
-        public MinorFont() : base()
+        public MinorFont()
         {
         }
 
@@ -8681,7 +8681,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the FontCollectionType class.
         /// </summary>
-        protected FontCollectionType() : base()
+        protected FontCollectionType()
         {
         }
 
@@ -8784,7 +8784,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the FontReference class.
         /// </summary>
-        public FontReference() : base()
+        public FontReference()
         {
         }
 
@@ -8951,7 +8951,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the NoAutoFit class.
         /// </summary>
-        public NoAutoFit() : base()
+        public NoAutoFit()
         {
         }
 
@@ -8979,7 +8979,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the NormalAutoFit class.
         /// </summary>
-        public NormalAutoFit() : base()
+        public NormalAutoFit()
         {
         }
 
@@ -9036,7 +9036,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the ShapeAutoFit class.
         /// </summary>
-        public ShapeAutoFit() : base()
+        public ShapeAutoFit()
         {
         }
 
@@ -9064,7 +9064,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the BulletColorText class.
         /// </summary>
-        public BulletColorText() : base()
+        public BulletColorText()
         {
         }
 
@@ -9103,7 +9103,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the BulletColor class.
         /// </summary>
-        public BulletColor() : base()
+        public BulletColor()
         {
         }
 
@@ -9181,7 +9181,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the ExtrusionColor class.
         /// </summary>
-        public ExtrusionColor() : base()
+        public ExtrusionColor()
         {
         }
 
@@ -9259,7 +9259,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the ContourColor class.
         /// </summary>
-        public ContourColor() : base()
+        public ContourColor()
         {
         }
 
@@ -9337,7 +9337,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the ColorFrom class.
         /// </summary>
-        public ColorFrom() : base()
+        public ColorFrom()
         {
         }
 
@@ -9415,7 +9415,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the ColorTo class.
         /// </summary>
-        public ColorTo() : base()
+        public ColorTo()
         {
         }
 
@@ -9493,7 +9493,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the ForegroundColor class.
         /// </summary>
-        public ForegroundColor() : base()
+        public ForegroundColor()
         {
         }
 
@@ -9571,7 +9571,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the BackgroundColor class.
         /// </summary>
-        public BackgroundColor() : base()
+        public BackgroundColor()
         {
         }
 
@@ -9649,7 +9649,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the Highlight class.
         /// </summary>
-        public Highlight() : base()
+        public Highlight()
         {
         }
 
@@ -9727,7 +9727,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the ColorType class.
         /// </summary>
-        protected ColorType() : base()
+        protected ColorType()
         {
         }
 
@@ -9859,7 +9859,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the BulletSizeText class.
         /// </summary>
-        public BulletSizeText() : base()
+        public BulletSizeText()
         {
         }
 
@@ -9887,7 +9887,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the BulletSizePercentage class.
         /// </summary>
-        public BulletSizePercentage() : base()
+        public BulletSizePercentage()
         {
         }
 
@@ -9931,7 +9931,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the BulletSizePoints class.
         /// </summary>
-        public BulletSizePoints() : base()
+        public BulletSizePoints()
         {
         }
 
@@ -9975,7 +9975,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the BulletFontText class.
         /// </summary>
-        public BulletFontText() : base()
+        public BulletFontText()
         {
         }
 
@@ -10003,7 +10003,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the BulletFont class.
         /// </summary>
-        public BulletFont() : base()
+        public BulletFont()
         {
         }
 
@@ -10031,7 +10031,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the LatinFont class.
         /// </summary>
-        public LatinFont() : base()
+        public LatinFont()
         {
         }
 
@@ -10059,7 +10059,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the EastAsianFont class.
         /// </summary>
-        public EastAsianFont() : base()
+        public EastAsianFont()
         {
         }
 
@@ -10087,7 +10087,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the ComplexScriptFont class.
         /// </summary>
-        public ComplexScriptFont() : base()
+        public ComplexScriptFont()
         {
         }
 
@@ -10115,7 +10115,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the SymbolFont class.
         /// </summary>
-        public SymbolFont() : base()
+        public SymbolFont()
         {
         }
 
@@ -10143,7 +10143,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the TextFontType class.
         /// </summary>
-        protected TextFontType() : base()
+        protected TextFontType()
         {
         }
 
@@ -10215,7 +10215,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the NoBullet class.
         /// </summary>
-        public NoBullet() : base()
+        public NoBullet()
         {
         }
 
@@ -10243,7 +10243,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the AutoNumberedBullet class.
         /// </summary>
-        public AutoNumberedBullet() : base()
+        public AutoNumberedBullet()
         {
         }
 
@@ -10301,7 +10301,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the CharacterBullet class.
         /// </summary>
-        public CharacterBullet() : base()
+        public CharacterBullet()
         {
         }
 
@@ -10350,7 +10350,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the PictureBullet class.
         /// </summary>
-        public PictureBullet() : base()
+        public PictureBullet()
         {
         }
 
@@ -10420,7 +10420,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the UnderlineFollowsText class.
         /// </summary>
-        public UnderlineFollowsText() : base()
+        public UnderlineFollowsText()
         {
         }
 
@@ -10465,7 +10465,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the Underline class.
         /// </summary>
-        public Underline() : base()
+        public Underline()
         {
         }
 
@@ -10567,7 +10567,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the Outline class.
         /// </summary>
-        public Outline() : base()
+        public Outline()
         {
         }
 
@@ -10669,7 +10669,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the LeftBorderLineProperties class.
         /// </summary>
-        public LeftBorderLineProperties() : base()
+        public LeftBorderLineProperties()
         {
         }
 
@@ -10771,7 +10771,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the RightBorderLineProperties class.
         /// </summary>
-        public RightBorderLineProperties() : base()
+        public RightBorderLineProperties()
         {
         }
 
@@ -10873,7 +10873,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the TopBorderLineProperties class.
         /// </summary>
-        public TopBorderLineProperties() : base()
+        public TopBorderLineProperties()
         {
         }
 
@@ -10975,7 +10975,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the BottomBorderLineProperties class.
         /// </summary>
-        public BottomBorderLineProperties() : base()
+        public BottomBorderLineProperties()
         {
         }
 
@@ -11077,7 +11077,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the TopLeftToBottomRightBorderLineProperties class.
         /// </summary>
-        public TopLeftToBottomRightBorderLineProperties() : base()
+        public TopLeftToBottomRightBorderLineProperties()
         {
         }
 
@@ -11179,7 +11179,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the BottomLeftToTopRightBorderLineProperties class.
         /// </summary>
-        public BottomLeftToTopRightBorderLineProperties() : base()
+        public BottomLeftToTopRightBorderLineProperties()
         {
         }
 
@@ -11281,7 +11281,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the LinePropertiesType class.
         /// </summary>
-        protected LinePropertiesType() : base()
+        protected LinePropertiesType()
         {
         }
 
@@ -11398,7 +11398,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the UnderlineFillText class.
         /// </summary>
-        public UnderlineFillText() : base()
+        public UnderlineFillText()
         {
         }
 
@@ -11437,7 +11437,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the UnderlineFill class.
         /// </summary>
-        public UnderlineFill() : base()
+        public UnderlineFill()
         {
         }
 
@@ -11592,7 +11592,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the Run class.
         /// </summary>
-        public Run() : base()
+        public Run()
         {
         }
 
@@ -11683,7 +11683,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the Break class.
         /// </summary>
-        public Break() : base()
+        public Break()
         {
         }
 
@@ -11761,7 +11761,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the Field class.
         /// </summary>
-        public Field() : base()
+        public Field()
         {
         }
 
@@ -11894,7 +11894,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the Graphic class.
         /// </summary>
-        public Graphic() : base()
+        public Graphic()
         {
         }
 
@@ -11987,7 +11987,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the Blip class.
         /// </summary>
-        public Blip() : base()
+        public Blip()
         {
         }
 
@@ -12136,7 +12136,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the Theme class.
         /// </summary>
-        public Theme() : base()
+        public Theme()
         {
         }
 
@@ -12335,7 +12335,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the ThemeOverride class.
         /// </summary>
-        public ThemeOverride() : base()
+        public ThemeOverride()
         {
         }
 
@@ -12466,7 +12466,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the ThemeManager class.
         /// </summary>
-        public ThemeManager() : base()
+        public ThemeManager()
         {
         }
 
@@ -12494,7 +12494,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the MasterColorMapping class.
         /// </summary>
-        public MasterColorMapping() : base()
+        public MasterColorMapping()
         {
         }
 
@@ -12522,7 +12522,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the EmptyType class.
         /// </summary>
-        protected EmptyType() : base()
+        protected EmptyType()
         {
         }
 
@@ -12554,7 +12554,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the Table class.
         /// </summary>
-        public Table() : base()
+        public Table()
         {
         }
 
@@ -12647,7 +12647,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the TableStyleList class.
         /// </summary>
-        public TableStyleList() : base()
+        public TableStyleList()
         {
         }
 
@@ -12757,7 +12757,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the ExtensionList class.
         /// </summary>
-        public ExtensionList() : base()
+        public ExtensionList()
         {
         }
 
@@ -12820,7 +12820,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the StartTime class.
         /// </summary>
-        public StartTime() : base()
+        public StartTime()
         {
         }
 
@@ -12848,7 +12848,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the EndTime class.
         /// </summary>
-        public EndTime() : base()
+        public EndTime()
         {
         }
 
@@ -12876,7 +12876,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the AudioCDTimeType class.
         /// </summary>
-        protected AudioCDTimeType() : base()
+        protected AudioCDTimeType()
         {
         }
 
@@ -12937,7 +12937,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the CustomColor class.
         /// </summary>
-        public CustomColor() : base()
+        public CustomColor()
         {
         }
 
@@ -13100,7 +13100,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the SupplementalFont class.
         /// </summary>
-        public SupplementalFont() : base()
+        public SupplementalFont()
         {
         }
 
@@ -13166,7 +13166,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the Scene3DType class.
         /// </summary>
-        public Scene3DType() : base()
+        public Scene3DType()
         {
         }
 
@@ -13290,7 +13290,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the EffectStyle class.
         /// </summary>
-        public EffectStyle() : base()
+        public EffectStyle()
         {
         }
 
@@ -13370,7 +13370,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the FillStyleList class.
         /// </summary>
-        public FillStyleList() : base()
+        public FillStyleList()
         {
         }
 
@@ -13449,7 +13449,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the LineStyleList class.
         /// </summary>
-        public LineStyleList() : base()
+        public LineStyleList()
         {
         }
 
@@ -13512,7 +13512,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the EffectStyleList class.
         /// </summary>
-        public EffectStyleList() : base()
+        public EffectStyleList()
         {
         }
 
@@ -13580,7 +13580,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the BackgroundFillStyleList class.
         /// </summary>
-        public BackgroundFillStyleList() : base()
+        public BackgroundFillStyleList()
         {
         }
 
@@ -13671,7 +13671,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the ColorScheme class.
         /// </summary>
-        public ColorScheme() : base()
+        public ColorScheme()
         {
         }
 
@@ -13944,7 +13944,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the FontScheme class.
         /// </summary>
-        public FontScheme() : base()
+        public FontScheme()
         {
         }
 
@@ -14068,7 +14068,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the FormatScheme class.
         /// </summary>
-        public FormatScheme() : base()
+        public FormatScheme()
         {
         }
 
@@ -14205,7 +14205,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the Dark1Color class.
         /// </summary>
-        public Dark1Color() : base()
+        public Dark1Color()
         {
         }
 
@@ -14275,7 +14275,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the Light1Color class.
         /// </summary>
-        public Light1Color() : base()
+        public Light1Color()
         {
         }
 
@@ -14345,7 +14345,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the Dark2Color class.
         /// </summary>
-        public Dark2Color() : base()
+        public Dark2Color()
         {
         }
 
@@ -14415,7 +14415,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the Light2Color class.
         /// </summary>
-        public Light2Color() : base()
+        public Light2Color()
         {
         }
 
@@ -14485,7 +14485,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the Accent1Color class.
         /// </summary>
-        public Accent1Color() : base()
+        public Accent1Color()
         {
         }
 
@@ -14555,7 +14555,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the Accent2Color class.
         /// </summary>
-        public Accent2Color() : base()
+        public Accent2Color()
         {
         }
 
@@ -14625,7 +14625,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the Accent3Color class.
         /// </summary>
-        public Accent3Color() : base()
+        public Accent3Color()
         {
         }
 
@@ -14695,7 +14695,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the Accent4Color class.
         /// </summary>
-        public Accent4Color() : base()
+        public Accent4Color()
         {
         }
 
@@ -14765,7 +14765,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the Accent5Color class.
         /// </summary>
-        public Accent5Color() : base()
+        public Accent5Color()
         {
         }
 
@@ -14835,7 +14835,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the Accent6Color class.
         /// </summary>
-        public Accent6Color() : base()
+        public Accent6Color()
         {
         }
 
@@ -14905,7 +14905,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the Hyperlink class.
         /// </summary>
-        public Hyperlink() : base()
+        public Hyperlink()
         {
         }
 
@@ -14975,7 +14975,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the FollowedHyperlinkColor class.
         /// </summary>
-        public FollowedHyperlinkColor() : base()
+        public FollowedHyperlinkColor()
         {
         }
 
@@ -15045,7 +15045,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the Color2Type class.
         /// </summary>
-        protected Color2Type() : base()
+        protected Color2Type()
         {
         }
 
@@ -15163,7 +15163,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the ScaleX class.
         /// </summary>
-        public ScaleX() : base()
+        public ScaleX()
         {
         }
 
@@ -15191,7 +15191,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the ScaleY class.
         /// </summary>
-        public ScaleY() : base()
+        public ScaleY()
         {
         }
 
@@ -15219,7 +15219,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the RatioType class.
         /// </summary>
-        protected RatioType() : base()
+        protected RatioType()
         {
         }
 
@@ -15272,7 +15272,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the Offset class.
         /// </summary>
-        public Offset() : base()
+        public Offset()
         {
         }
 
@@ -15300,7 +15300,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the ChildOffset class.
         /// </summary>
-        public ChildOffset() : base()
+        public ChildOffset()
         {
         }
 
@@ -15328,7 +15328,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the Point2DType class.
         /// </summary>
-        protected Point2DType() : base()
+        protected Point2DType()
         {
         }
 
@@ -15383,7 +15383,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the Extents class.
         /// </summary>
-        public Extents() : base()
+        public Extents()
         {
         }
 
@@ -15411,7 +15411,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the ChildExtents class.
         /// </summary>
-        public ChildExtents() : base()
+        public ChildExtents()
         {
         }
 
@@ -15439,7 +15439,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the PositiveSize2DType class.
         /// </summary>
-        protected PositiveSize2DType() : base()
+        protected PositiveSize2DType()
         {
         }
 
@@ -15500,7 +15500,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the ShapeLocks class.
         /// </summary>
-        public ShapeLocks() : base()
+        public ShapeLocks()
         {
         }
 
@@ -15698,7 +15698,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the ConnectionShapeLocks class.
         /// </summary>
-        public ConnectionShapeLocks() : base()
+        public ConnectionShapeLocks()
         {
         }
 
@@ -15879,7 +15879,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the StartConnection class.
         /// </summary>
-        public StartConnection() : base()
+        public StartConnection()
         {
         }
 
@@ -15907,7 +15907,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the EndConnection class.
         /// </summary>
-        public EndConnection() : base()
+        public EndConnection()
         {
         }
 
@@ -15935,7 +15935,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the ConnectionType class.
         /// </summary>
-        protected ConnectionType() : base()
+        protected ConnectionType()
         {
         }
 
@@ -15994,7 +15994,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the GraphicFrameLocks class.
         /// </summary>
-        public GraphicFrameLocks() : base()
+        public GraphicFrameLocks()
         {
         }
 
@@ -16485,7 +16485,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the GraphicData class.
         /// </summary>
-        public GraphicData() : base()
+        public GraphicData()
         {
         }
 
@@ -16906,7 +16906,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the Diagram class.
         /// </summary>
-        public Diagram() : base()
+        public Diagram()
         {
         }
 
@@ -16963,7 +16963,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the Chart class.
         /// </summary>
-        public Chart() : base()
+        public Chart()
         {
         }
 
@@ -17029,7 +17029,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the BuildDiagram class.
         /// </summary>
-        public BuildDiagram() : base()
+        public BuildDiagram()
         {
         }
 
@@ -17087,7 +17087,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the BuildChart class.
         /// </summary>
-        public BuildChart() : base()
+        public BuildChart()
         {
         }
 
@@ -17153,7 +17153,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the TextBody class.
         /// </summary>
-        public TextBody() : base()
+        public TextBody()
         {
         }
 
@@ -17240,7 +17240,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the UseShapeRectangle class.
         /// </summary>
-        public UseShapeRectangle() : base()
+        public UseShapeRectangle()
         {
         }
 
@@ -17275,7 +17275,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the Transform2D class.
         /// </summary>
-        public Transform2D() : base()
+        public Transform2D()
         {
         }
 
@@ -17402,7 +17402,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the NonVisualDrawingProperties class.
         /// </summary>
-        public NonVisualDrawingProperties() : base()
+        public NonVisualDrawingProperties()
         {
         }
 
@@ -17571,7 +17571,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the NonVisualShapeDrawingProperties class.
         /// </summary>
-        public NonVisualShapeDrawingProperties() : base()
+        public NonVisualShapeDrawingProperties()
         {
         }
 
@@ -17675,7 +17675,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the NonVisualShapeProperties class.
         /// </summary>
-        public NonVisualShapeProperties() : base()
+        public NonVisualShapeProperties()
         {
         }
 
@@ -17780,7 +17780,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the ShapeProperties class.
         /// </summary>
-        public ShapeProperties() : base()
+        public ShapeProperties()
         {
         }
 
@@ -17920,7 +17920,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the TextShape class.
         /// </summary>
-        public TextShape() : base()
+        public TextShape()
         {
         }
 
@@ -18008,7 +18008,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the ShapeStyle class.
         /// </summary>
-        public ShapeStyle() : base()
+        public ShapeStyle()
         {
         }
 
@@ -18132,7 +18132,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the NonVisualConnectorShapeDrawingProperties class.
         /// </summary>
-        public NonVisualConnectorShapeDrawingProperties() : base()
+        public NonVisualConnectorShapeDrawingProperties()
         {
         }
 
@@ -18254,7 +18254,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the NonVisualConnectionShapeProperties class.
         /// </summary>
-        public NonVisualConnectionShapeProperties() : base()
+        public NonVisualConnectionShapeProperties()
         {
         }
 
@@ -18346,7 +18346,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the NonVisualPictureDrawingProperties class.
         /// </summary>
-        public NonVisualPictureDrawingProperties() : base()
+        public NonVisualPictureDrawingProperties()
         {
         }
 
@@ -18450,7 +18450,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the NonVisualPictureProperties class.
         /// </summary>
-        public NonVisualPictureProperties() : base()
+        public NonVisualPictureProperties()
         {
         }
 
@@ -18542,7 +18542,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the NonVisualGraphicFrameDrawingProperties class.
         /// </summary>
-        public NonVisualGraphicFrameDrawingProperties() : base()
+        public NonVisualGraphicFrameDrawingProperties()
         {
         }
 
@@ -18634,7 +18634,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the NonVisualGraphicFrameProperties class.
         /// </summary>
-        public NonVisualGraphicFrameProperties() : base()
+        public NonVisualGraphicFrameProperties()
         {
         }
 
@@ -18726,7 +18726,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the NonVisualGroupShapeDrawingProperties class.
         /// </summary>
-        public NonVisualGroupShapeDrawingProperties() : base()
+        public NonVisualGroupShapeDrawingProperties()
         {
         }
 
@@ -18811,7 +18811,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the Rotation class.
         /// </summary>
-        public Rotation() : base()
+        public Rotation()
         {
         }
 
@@ -18891,7 +18891,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the Camera class.
         /// </summary>
-        public Camera() : base()
+        public Camera()
         {
         }
 
@@ -19011,7 +19011,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the LightRig class.
         /// </summary>
-        public LightRig() : base()
+        public LightRig()
         {
         }
 
@@ -19121,7 +19121,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the Backdrop class.
         /// </summary>
-        public Backdrop() : base()
+        public Backdrop()
         {
         }
 
@@ -19236,7 +19236,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the Anchor class.
         /// </summary>
-        public Anchor() : base()
+        public Anchor()
         {
         }
 
@@ -19310,7 +19310,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the Normal class.
         /// </summary>
-        public Normal() : base()
+        public Normal()
         {
         }
 
@@ -19338,7 +19338,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the UpVector class.
         /// </summary>
-        public UpVector() : base()
+        public UpVector()
         {
         }
 
@@ -19366,7 +19366,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the Vector3DType class.
         /// </summary>
-        protected Vector3DType() : base()
+        protected Vector3DType()
         {
         }
 
@@ -19436,7 +19436,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the BevelTop class.
         /// </summary>
-        public BevelTop() : base()
+        public BevelTop()
         {
         }
 
@@ -19464,7 +19464,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the BevelBottom class.
         /// </summary>
-        public BevelBottom() : base()
+        public BevelBottom()
         {
         }
 
@@ -19492,7 +19492,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the Bevel class.
         /// </summary>
-        public Bevel() : base()
+        public Bevel()
         {
         }
 
@@ -19520,7 +19520,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the BevelType class.
         /// </summary>
-        protected BevelType() : base()
+        protected BevelType()
         {
         }
 
@@ -19587,7 +19587,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the FillToRectangle class.
         /// </summary>
-        public FillToRectangle() : base()
+        public FillToRectangle()
         {
         }
 
@@ -19615,7 +19615,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the TileRectangle class.
         /// </summary>
-        public TileRectangle() : base()
+        public TileRectangle()
         {
         }
 
@@ -19643,7 +19643,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the FillRectangle class.
         /// </summary>
-        public FillRectangle() : base()
+        public FillRectangle()
         {
         }
 
@@ -19671,7 +19671,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the SourceRectangle class.
         /// </summary>
-        public SourceRectangle() : base()
+        public SourceRectangle()
         {
         }
 
@@ -19699,7 +19699,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the RelativeRectangleType class.
         /// </summary>
-        protected RelativeRectangleType() : base()
+        protected RelativeRectangleType()
         {
         }
 
@@ -19779,7 +19779,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the GradientStop class.
         /// </summary>
-        public GradientStop() : base()
+        public GradientStop()
         {
         }
 
@@ -19952,7 +19952,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the GradientStopList class.
         /// </summary>
-        public GradientStopList() : base()
+        public GradientStopList()
         {
         }
 
@@ -20009,7 +20009,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the ShapeGuide class.
         /// </summary>
-        public ShapeGuide() : base()
+        public ShapeGuide()
         {
         }
 
@@ -20067,7 +20067,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the Position class.
         /// </summary>
-        public Position() : base()
+        public Position()
         {
         }
 
@@ -20095,7 +20095,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the Point class.
         /// </summary>
-        public Point() : base()
+        public Point()
         {
         }
 
@@ -20123,7 +20123,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the AdjustPoint2DType class.
         /// </summary>
-        protected AdjustPoint2DType() : base()
+        protected AdjustPoint2DType()
         {
         }
 
@@ -20192,7 +20192,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the AdjustHandleXY class.
         /// </summary>
-        public AdjustHandleXY() : base()
+        public AdjustHandleXY()
         {
         }
 
@@ -20369,7 +20369,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the AdjustHandlePolar class.
         /// </summary>
-        public AdjustHandlePolar() : base()
+        public AdjustHandlePolar()
         {
         }
 
@@ -20546,7 +20546,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the ConnectionSite class.
         /// </summary>
-        public ConnectionSite() : base()
+        public ConnectionSite()
         {
         }
 
@@ -20636,7 +20636,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the CloseShapePath class.
         /// </summary>
-        public CloseShapePath() : base()
+        public CloseShapePath()
         {
         }
 
@@ -20670,7 +20670,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the MoveTo class.
         /// </summary>
-        public MoveTo() : base()
+        public MoveTo()
         {
         }
 
@@ -20746,7 +20746,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the LineTo class.
         /// </summary>
-        public LineTo() : base()
+        public LineTo()
         {
         }
 
@@ -20816,7 +20816,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the ArcTo class.
         /// </summary>
-        public ArcTo() : base()
+        public ArcTo()
         {
         }
 
@@ -20927,7 +20927,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the QuadraticBezierCurveTo class.
         /// </summary>
-        public QuadraticBezierCurveTo() : base()
+        public QuadraticBezierCurveTo()
         {
         }
 
@@ -20990,7 +20990,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the CubicBezierCurveTo class.
         /// </summary>
-        public CubicBezierCurveTo() : base()
+        public CubicBezierCurveTo()
         {
         }
 
@@ -21058,7 +21058,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the Path class.
         /// </summary>
-        public Path() : base()
+        public Path()
         {
         }
 
@@ -21196,7 +21196,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the AdjustValueList class.
         /// </summary>
-        public AdjustValueList() : base()
+        public AdjustValueList()
         {
         }
 
@@ -21258,7 +21258,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the ShapeGuideList class.
         /// </summary>
-        public ShapeGuideList() : base()
+        public ShapeGuideList()
         {
         }
 
@@ -21320,7 +21320,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the GeometryGuideListType class.
         /// </summary>
-        protected GeometryGuideListType() : base()
+        protected GeometryGuideListType()
         {
         }
 
@@ -21376,7 +21376,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the AdjustHandleList class.
         /// </summary>
-        public AdjustHandleList() : base()
+        public AdjustHandleList()
         {
         }
 
@@ -21441,7 +21441,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the ConnectionSiteList class.
         /// </summary>
-        public ConnectionSiteList() : base()
+        public ConnectionSiteList()
         {
         }
 
@@ -21498,7 +21498,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the Rectangle class.
         /// </summary>
-        public Rectangle() : base()
+        public Rectangle()
         {
         }
 
@@ -21609,7 +21609,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the PathList class.
         /// </summary>
-        public PathList() : base()
+        public PathList()
         {
         }
 
@@ -21666,7 +21666,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the DashStop class.
         /// </summary>
-        public DashStop() : base()
+        public DashStop()
         {
         }
 
@@ -21736,7 +21736,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the TransformGroup class.
         /// </summary>
-        public TransformGroup() : base()
+        public TransformGroup()
         {
         }
 
@@ -21898,7 +21898,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the BodyProperties class.
         /// </summary>
-        public BodyProperties() : base()
+        public BodyProperties()
         {
         }
 
@@ -22241,7 +22241,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the ListStyle class.
         /// </summary>
-        public ListStyle() : base()
+        public ListStyle()
         {
         }
 
@@ -22471,7 +22471,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the ShapeDefault class.
         /// </summary>
-        public ShapeDefault() : base()
+        public ShapeDefault()
         {
         }
 
@@ -22541,7 +22541,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the LineDefault class.
         /// </summary>
-        public LineDefault() : base()
+        public LineDefault()
         {
         }
 
@@ -22611,7 +22611,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the TextDefault class.
         /// </summary>
-        public TextDefault() : base()
+        public TextDefault()
         {
         }
 
@@ -22681,7 +22681,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the DefaultShapeDefinitionType class.
         /// </summary>
-        protected DefaultShapeDefinitionType() : base()
+        protected DefaultShapeDefinitionType()
         {
         }
 
@@ -22805,7 +22805,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the OverrideColorMapping class.
         /// </summary>
-        public OverrideColorMapping() : base()
+        public OverrideColorMapping()
         {
         }
 
@@ -22867,7 +22867,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the ColorMap class.
         /// </summary>
-        public ColorMap() : base()
+        public ColorMap()
         {
         }
 
@@ -22929,7 +22929,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the ColorMappingType class.
         /// </summary>
-        protected ColorMappingType() : base()
+        protected ColorMappingType()
         {
         }
 
@@ -23179,7 +23179,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the ExtraColorScheme class.
         /// </summary>
-        public ExtraColorScheme() : base()
+        public ExtraColorScheme()
         {
         }
 
@@ -23273,7 +23273,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the ThemeElements class.
         /// </summary>
-        public ThemeElements() : base()
+        public ThemeElements()
         {
         }
 
@@ -23396,7 +23396,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the Cell3DProperties class.
         /// </summary>
-        public Cell3DProperties() : base()
+        public Cell3DProperties()
         {
         }
 
@@ -23530,7 +23530,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the TableCellProperties class.
         /// </summary>
-        public TableCellProperties() : base()
+        public TableCellProperties()
         {
         }
 
@@ -23816,7 +23816,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the TableCell class.
         /// </summary>
-        public TableCell() : base()
+        public TableCell()
         {
         }
 
@@ -23983,7 +23983,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the TableStyle class.
         /// </summary>
-        public TableStyle() : base()
+        public TableStyle()
         {
         }
 
@@ -24074,7 +24074,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the TableStyleEntry class.
         /// </summary>
-        public TableStyleEntry() : base()
+        public TableStyleEntry()
         {
         }
 
@@ -24165,7 +24165,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the TableStyleType class.
         /// </summary>
-        protected TableStyleType() : base()
+        protected TableStyleType()
         {
         }
 
@@ -24453,7 +24453,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the TableStyleId class.
         /// </summary>
-        public TableStyleId() : base()
+        public TableStyleId()
         {
         }
 
@@ -24501,7 +24501,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the GridColumn class.
         /// </summary>
-        public GridColumn() : base()
+        public GridColumn()
         {
         }
 
@@ -24603,7 +24603,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the TableProperties class.
         /// </summary>
-        public TableProperties() : base()
+        public TableProperties()
         {
         }
 
@@ -24779,7 +24779,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the TableGrid class.
         /// </summary>
-        public TableGrid() : base()
+        public TableGrid()
         {
         }
 
@@ -24843,7 +24843,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the TableRow class.
         /// </summary>
-        public TableRow() : base()
+        public TableRow()
         {
         }
 
@@ -24925,7 +24925,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the LeftBorder class.
         /// </summary>
-        public LeftBorder() : base()
+        public LeftBorder()
         {
         }
 
@@ -24989,7 +24989,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the RightBorder class.
         /// </summary>
-        public RightBorder() : base()
+        public RightBorder()
         {
         }
 
@@ -25053,7 +25053,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the TopBorder class.
         /// </summary>
-        public TopBorder() : base()
+        public TopBorder()
         {
         }
 
@@ -25117,7 +25117,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the BottomBorder class.
         /// </summary>
-        public BottomBorder() : base()
+        public BottomBorder()
         {
         }
 
@@ -25181,7 +25181,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the InsideHorizontalBorder class.
         /// </summary>
-        public InsideHorizontalBorder() : base()
+        public InsideHorizontalBorder()
         {
         }
 
@@ -25245,7 +25245,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the InsideVerticalBorder class.
         /// </summary>
-        public InsideVerticalBorder() : base()
+        public InsideVerticalBorder()
         {
         }
 
@@ -25309,7 +25309,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the TopLeftToBottomRightBorder class.
         /// </summary>
-        public TopLeftToBottomRightBorder() : base()
+        public TopLeftToBottomRightBorder()
         {
         }
 
@@ -25373,7 +25373,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the TopRightToBottomLeftBorder class.
         /// </summary>
-        public TopRightToBottomLeftBorder() : base()
+        public TopRightToBottomLeftBorder()
         {
         }
 
@@ -25437,7 +25437,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the ThemeableLineStyleType class.
         /// </summary>
-        protected ThemeableLineStyleType() : base()
+        protected ThemeableLineStyleType()
         {
         }
 
@@ -25527,7 +25527,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the TableCellBorders class.
         /// </summary>
-        public TableCellBorders() : base()
+        public TableCellBorders()
         {
         }
 
@@ -25731,7 +25731,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the TableCellTextStyle class.
         /// </summary>
-        public TableCellTextStyle() : base()
+        public TableCellTextStyle()
         {
         }
 
@@ -25854,7 +25854,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the TableCellStyle class.
         /// </summary>
-        public TableCellStyle() : base()
+        public TableCellStyle()
         {
         }
 
@@ -25945,7 +25945,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the TableBackground class.
         /// </summary>
-        public TableBackground() : base()
+        public TableBackground()
         {
         }
 
@@ -26027,7 +26027,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the WholeTable class.
         /// </summary>
-        public WholeTable() : base()
+        public WholeTable()
         {
         }
 
@@ -26091,7 +26091,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the Band1Horizontal class.
         /// </summary>
-        public Band1Horizontal() : base()
+        public Band1Horizontal()
         {
         }
 
@@ -26155,7 +26155,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the Band2Horizontal class.
         /// </summary>
-        public Band2Horizontal() : base()
+        public Band2Horizontal()
         {
         }
 
@@ -26219,7 +26219,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the Band1Vertical class.
         /// </summary>
-        public Band1Vertical() : base()
+        public Band1Vertical()
         {
         }
 
@@ -26283,7 +26283,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the Band2Vertical class.
         /// </summary>
-        public Band2Vertical() : base()
+        public Band2Vertical()
         {
         }
 
@@ -26347,7 +26347,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the LastColumn class.
         /// </summary>
-        public LastColumn() : base()
+        public LastColumn()
         {
         }
 
@@ -26411,7 +26411,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the FirstColumn class.
         /// </summary>
-        public FirstColumn() : base()
+        public FirstColumn()
         {
         }
 
@@ -26475,7 +26475,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the LastRow class.
         /// </summary>
-        public LastRow() : base()
+        public LastRow()
         {
         }
 
@@ -26539,7 +26539,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the SoutheastCell class.
         /// </summary>
-        public SoutheastCell() : base()
+        public SoutheastCell()
         {
         }
 
@@ -26603,7 +26603,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the SouthwestCell class.
         /// </summary>
-        public SouthwestCell() : base()
+        public SouthwestCell()
         {
         }
 
@@ -26667,7 +26667,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the FirstRow class.
         /// </summary>
-        public FirstRow() : base()
+        public FirstRow()
         {
         }
 
@@ -26731,7 +26731,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the NortheastCell class.
         /// </summary>
-        public NortheastCell() : base()
+        public NortheastCell()
         {
         }
 
@@ -26795,7 +26795,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the NorthwestCell class.
         /// </summary>
-        public NorthwestCell() : base()
+        public NorthwestCell()
         {
         }
 
@@ -26859,7 +26859,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the TablePartStyleType class.
         /// </summary>
-        protected TablePartStyleType() : base()
+        protected TablePartStyleType()
         {
         }
 
@@ -26957,7 +26957,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the ParagraphProperties class.
         /// </summary>
-        public ParagraphProperties() : base()
+        public ParagraphProperties()
         {
         }
 
@@ -27075,7 +27075,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the DefaultParagraphProperties class.
         /// </summary>
-        public DefaultParagraphProperties() : base()
+        public DefaultParagraphProperties()
         {
         }
 
@@ -27193,7 +27193,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the Level1ParagraphProperties class.
         /// </summary>
-        public Level1ParagraphProperties() : base()
+        public Level1ParagraphProperties()
         {
         }
 
@@ -27311,7 +27311,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the Level2ParagraphProperties class.
         /// </summary>
-        public Level2ParagraphProperties() : base()
+        public Level2ParagraphProperties()
         {
         }
 
@@ -27429,7 +27429,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the Level3ParagraphProperties class.
         /// </summary>
-        public Level3ParagraphProperties() : base()
+        public Level3ParagraphProperties()
         {
         }
 
@@ -27547,7 +27547,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the Level4ParagraphProperties class.
         /// </summary>
-        public Level4ParagraphProperties() : base()
+        public Level4ParagraphProperties()
         {
         }
 
@@ -27665,7 +27665,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the Level5ParagraphProperties class.
         /// </summary>
-        public Level5ParagraphProperties() : base()
+        public Level5ParagraphProperties()
         {
         }
 
@@ -27783,7 +27783,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the Level6ParagraphProperties class.
         /// </summary>
-        public Level6ParagraphProperties() : base()
+        public Level6ParagraphProperties()
         {
         }
 
@@ -27901,7 +27901,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the Level7ParagraphProperties class.
         /// </summary>
-        public Level7ParagraphProperties() : base()
+        public Level7ParagraphProperties()
         {
         }
 
@@ -28019,7 +28019,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the Level8ParagraphProperties class.
         /// </summary>
-        public Level8ParagraphProperties() : base()
+        public Level8ParagraphProperties()
         {
         }
 
@@ -28137,7 +28137,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the Level9ParagraphProperties class.
         /// </summary>
-        public Level9ParagraphProperties() : base()
+        public Level9ParagraphProperties()
         {
         }
 
@@ -28255,7 +28255,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the TextParagraphPropertiesType class.
         /// </summary>
-        protected TextParagraphPropertiesType() : base()
+        protected TextParagraphPropertiesType()
         {
         }
 
@@ -28526,7 +28526,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the EndParagraphRunProperties class.
         /// </summary>
-        public EndParagraphRunProperties() : base()
+        public EndParagraphRunProperties()
         {
         }
 
@@ -28654,7 +28654,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the RunProperties class.
         /// </summary>
-        public RunProperties() : base()
+        public RunProperties()
         {
         }
 
@@ -28782,7 +28782,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the DefaultRunProperties class.
         /// </summary>
-        public DefaultRunProperties() : base()
+        public DefaultRunProperties()
         {
         }
 
@@ -28910,7 +28910,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the TextCharacterPropertiesType class.
         /// </summary>
-        protected TextCharacterPropertiesType() : base()
+        protected TextCharacterPropertiesType()
         {
         }
 
@@ -29232,7 +29232,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the Paragraph class.
         /// </summary>
-        public Paragraph() : base()
+        public Paragraph()
         {
         }
 
@@ -29318,7 +29318,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the TabStop class.
         /// </summary>
-        public TabStop() : base()
+        public TabStop()
         {
         }
 
@@ -29372,7 +29372,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the SpacingPercent class.
         /// </summary>
-        public SpacingPercent() : base()
+        public SpacingPercent()
         {
         }
 
@@ -29416,7 +29416,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the SpacingPoints class.
         /// </summary>
-        public SpacingPoints() : base()
+        public SpacingPoints()
         {
         }
 
@@ -29467,7 +29467,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the LineSpacing class.
         /// </summary>
-        public LineSpacing() : base()
+        public LineSpacing()
         {
         }
 
@@ -29531,7 +29531,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the SpaceBefore class.
         /// </summary>
-        public SpaceBefore() : base()
+        public SpaceBefore()
         {
         }
 
@@ -29595,7 +29595,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the SpaceAfter class.
         /// </summary>
-        public SpaceAfter() : base()
+        public SpaceAfter()
         {
         }
 
@@ -29659,7 +29659,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the TextSpacingType class.
         /// </summary>
-        protected TextSpacingType() : base()
+        protected TextSpacingType()
         {
         }
 
@@ -29741,7 +29741,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the TabStopList class.
         /// </summary>
-        public TabStopList() : base()
+        public TabStopList()
         {
         }
 
@@ -29798,7 +29798,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the Text class.
         /// </summary>
-        public Text() : base()
+        public Text()
         {
         }
 
@@ -29850,7 +29850,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the ShapePropertiesExtension class.
         /// </summary>
-        public ShapePropertiesExtension() : base()
+        public ShapePropertiesExtension()
         {
         }
 
@@ -29940,7 +29940,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the GvmlGroupShapeExtension class.
         /// </summary>
-        public GvmlGroupShapeExtension() : base()
+        public GvmlGroupShapeExtension()
         {
         }
 
@@ -30020,7 +30020,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the ShapePropertiesExtensionList class.
         /// </summary>
-        public ShapePropertiesExtensionList() : base()
+        public ShapePropertiesExtensionList()
         {
         }
 
@@ -30084,7 +30084,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the NonVisualGroupShapeProperties class.
         /// </summary>
-        public NonVisualGroupShapeProperties() : base()
+        public NonVisualGroupShapeProperties()
         {
         }
 
@@ -30185,7 +30185,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the VisualGroupShapeProperties class.
         /// </summary>
-        public VisualGroupShapeProperties() : base()
+        public VisualGroupShapeProperties()
         {
         }
 
@@ -30312,7 +30312,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the Shape class.
         /// </summary>
-        public Shape() : base()
+        public Shape()
         {
         }
 
@@ -30451,7 +30451,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the ConnectionShape class.
         /// </summary>
-        public ConnectionShape() : base()
+        public ConnectionShape()
         {
         }
 
@@ -30576,7 +30576,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the Picture class.
         /// </summary>
-        public Picture() : base()
+        public Picture()
         {
         }
 
@@ -30715,7 +30715,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the GraphicFrame class.
         /// </summary>
-        public GraphicFrame() : base()
+        public GraphicFrame()
         {
         }
 
@@ -30845,7 +30845,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the GroupShape class.
         /// </summary>
-        public GroupShape() : base()
+        public GroupShape()
         {
         }
 
@@ -30955,7 +30955,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the GvmlGroupShapeExtensionList class.
         /// </summary>
-        public GvmlGroupShapeExtensionList() : base()
+        public GvmlGroupShapeExtensionList()
         {
         }
 
@@ -31018,7 +31018,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the NonVisualGroupDrawingShapePropsExtension class.
         /// </summary>
-        public NonVisualGroupDrawingShapePropsExtension() : base()
+        public NonVisualGroupDrawingShapePropsExtension()
         {
         }
 
@@ -31098,7 +31098,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the OfficeStyleSheetExtension class.
         /// </summary>
-        public OfficeStyleSheetExtension() : base()
+        public OfficeStyleSheetExtension()
         {
         }
 
@@ -31178,7 +31178,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the ConnectorLockingExtension class.
         /// </summary>
-        public ConnectorLockingExtension() : base()
+        public ConnectorLockingExtension()
         {
         }
 
@@ -31258,7 +31258,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the GroupShapeLocks class.
         /// </summary>
-        public GroupShapeLocks() : base()
+        public GroupShapeLocks()
         {
         }
 
@@ -31412,7 +31412,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the NonVisualGroupDrawingShapePropsExtensionList class.
         /// </summary>
-        public NonVisualGroupDrawingShapePropsExtensionList() : base()
+        public NonVisualGroupDrawingShapePropsExtensionList()
         {
         }
 
@@ -31478,7 +31478,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the ObjectDefaults class.
         /// </summary>
-        public ObjectDefaults() : base()
+        public ObjectDefaults()
         {
         }
 
@@ -31599,7 +31599,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the ExtraColorSchemeList class.
         /// </summary>
-        public ExtraColorSchemeList() : base()
+        public ExtraColorSchemeList()
         {
         }
 
@@ -31662,7 +31662,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the CustomColorList class.
         /// </summary>
-        public CustomColorList() : base()
+        public CustomColorList()
         {
         }
 
@@ -31725,7 +31725,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the OfficeStyleSheetExtensionList class.
         /// </summary>
-        public OfficeStyleSheetExtensionList() : base()
+        public OfficeStyleSheetExtensionList()
         {
         }
 
@@ -31789,7 +31789,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the HyperlinkOnClick class.
         /// </summary>
-        public HyperlinkOnClick() : base()
+        public HyperlinkOnClick()
         {
         }
 
@@ -31855,7 +31855,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the HyperlinkOnMouseOver class.
         /// </summary>
-        public HyperlinkOnMouseOver() : base()
+        public HyperlinkOnMouseOver()
         {
         }
 
@@ -31921,7 +31921,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the HyperlinkOnHover class.
         /// </summary>
-        public HyperlinkOnHover() : base()
+        public HyperlinkOnHover()
         {
         }
 
@@ -31986,7 +31986,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the HyperlinkType class.
         /// </summary>
-        protected HyperlinkType() : base()
+        protected HyperlinkType()
         {
         }
 
@@ -32154,7 +32154,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the RightToLeft class.
         /// </summary>
-        public RightToLeft() : base()
+        public RightToLeft()
         {
         }
 
@@ -32200,7 +32200,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the NonVisualDrawingPropertiesExtensionList class.
         /// </summary>
-        public NonVisualDrawingPropertiesExtensionList() : base()
+        public NonVisualDrawingPropertiesExtensionList()
         {
         }
 
@@ -32263,7 +32263,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the ConnectorLockingExtensionList class.
         /// </summary>
-        public ConnectorLockingExtensionList() : base()
+        public ConnectorLockingExtensionList()
         {
         }
 
@@ -32327,7 +32327,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the DataModelExtension class.
         /// </summary>
-        public DataModelExtension() : base()
+        public DataModelExtension()
         {
         }
 
@@ -32409,7 +32409,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the PtExtension class.
         /// </summary>
-        public PtExtension() : base()
+        public PtExtension()
         {
         }
 
@@ -32489,7 +32489,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the HyperlinkExtension class.
         /// </summary>
-        public HyperlinkExtension() : base()
+        public HyperlinkExtension()
         {
         }
 
@@ -32569,7 +32569,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the HyperlinkExtensionList class.
         /// </summary>
-        public HyperlinkExtensionList() : base()
+        public HyperlinkExtensionList()
         {
         }
 
@@ -32632,7 +32632,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the LinePropertiesExtension class.
         /// </summary>
-        public LinePropertiesExtension() : base()
+        public LinePropertiesExtension()
         {
         }
 
@@ -32706,7 +32706,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the HeadEnd class.
         /// </summary>
-        public HeadEnd() : base()
+        public HeadEnd()
         {
         }
 
@@ -32734,7 +32734,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the TailEnd class.
         /// </summary>
-        public TailEnd() : base()
+        public TailEnd()
         {
         }
 
@@ -32762,7 +32762,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the LineEndPropertiesType class.
         /// </summary>
-        protected LineEndPropertiesType() : base()
+        protected LineEndPropertiesType()
         {
         }
 
@@ -32835,7 +32835,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the LinePropertiesExtensionList class.
         /// </summary>
-        public LinePropertiesExtensionList() : base()
+        public LinePropertiesExtensionList()
         {
         }
 
@@ -32904,7 +32904,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the NonVisualDrawingPropertiesExtension class.
         /// </summary>
-        public NonVisualDrawingPropertiesExtension() : base()
+        public NonVisualDrawingPropertiesExtension()
         {
         }
 
@@ -32996,7 +32996,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the PictureLocks class.
         /// </summary>
-        public PictureLocks() : base()
+        public PictureLocks()
         {
         }
 
@@ -33194,7 +33194,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the NonVisualPicturePropertiesExtensionList class.
         /// </summary>
-        public NonVisualPicturePropertiesExtensionList() : base()
+        public NonVisualPicturePropertiesExtensionList()
         {
         }
 
@@ -33261,7 +33261,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the NonVisualPicturePropertiesExtension class.
         /// </summary>
-        public NonVisualPicturePropertiesExtension() : base()
+        public NonVisualPicturePropertiesExtension()
         {
         }
 
@@ -33349,7 +33349,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the BlipExtensionList class.
         /// </summary>
-        public BlipExtensionList() : base()
+        public BlipExtensionList()
         {
         }
 
@@ -33418,7 +33418,7 @@ namespace OfficeOpenXml.Drawing
         /// <summary>
         /// Initializes a new instance of the BlipExtension class.
         /// </summary>
-        public BlipExtension() : base()
+        public BlipExtension()
         {
         }
 

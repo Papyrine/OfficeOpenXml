@@ -28,7 +28,7 @@ namespace OfficeOpenXml.Office2016.Word.Symex
         /// <summary>
         /// Initializes a new instance of the SymEx class.
         /// </summary>
-        public SymEx() : base()
+        public SymEx()
         {
         }
 

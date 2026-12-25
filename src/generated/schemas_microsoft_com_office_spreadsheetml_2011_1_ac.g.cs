@@ -28,7 +28,7 @@ namespace OfficeOpenXml.Office2010.ExcelAc
         /// <summary>
         /// Initializes a new instance of the List class.
         /// </summary>
-        public List() : base()
+        public List()
         {
         }
 

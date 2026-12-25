@@ -29,7 +29,7 @@ namespace OfficeOpenXml.Office2013.Word
         /// <summary>
         /// Initializes a new instance of the Color class.
         /// </summary>
-        public Color() : base()
+        public Color()
         {
         }
 
@@ -129,7 +129,7 @@ namespace OfficeOpenXml.Office2013.Word
         /// <summary>
         /// Initializes a new instance of the DataBinding class.
         /// </summary>
-        public DataBinding() : base()
+        public DataBinding()
         {
         }
 
@@ -207,7 +207,7 @@ namespace OfficeOpenXml.Office2013.Word
         /// <summary>
         /// Initializes a new instance of the Appearance class.
         /// </summary>
-        public Appearance() : base()
+        public Appearance()
         {
         }
 
@@ -260,7 +260,7 @@ namespace OfficeOpenXml.Office2013.Word
         /// <summary>
         /// Initializes a new instance of the CommentsEx class.
         /// </summary>
-        public CommentsEx() : base()
+        public CommentsEx()
         {
         }
 
@@ -355,7 +355,7 @@ namespace OfficeOpenXml.Office2013.Word
         /// <summary>
         /// Initializes a new instance of the People class.
         /// </summary>
-        public People() : base()
+        public People()
         {
         }
 
@@ -451,7 +451,7 @@ namespace OfficeOpenXml.Office2013.Word
         /// <summary>
         /// Initializes a new instance of the SdtRepeatedSection class.
         /// </summary>
-        public SdtRepeatedSection() : base()
+        public SdtRepeatedSection()
         {
         }
 
@@ -537,7 +537,7 @@ namespace OfficeOpenXml.Office2013.Word
         /// <summary>
         /// Initializes a new instance of the SdtRepeatedSectionItem class.
         /// </summary>
-        public SdtRepeatedSectionItem() : base()
+        public SdtRepeatedSectionItem()
         {
         }
 
@@ -566,7 +566,7 @@ namespace OfficeOpenXml.Office2013.Word
         /// <summary>
         /// Initializes a new instance of the ChartTrackingRefBased class.
         /// </summary>
-        public ChartTrackingRefBased() : base()
+        public ChartTrackingRefBased()
         {
         }
 
@@ -595,7 +595,7 @@ namespace OfficeOpenXml.Office2013.Word
         /// <summary>
         /// Initializes a new instance of the DefaultCollapsed class.
         /// </summary>
-        public DefaultCollapsed() : base()
+        public DefaultCollapsed()
         {
         }
 
@@ -624,7 +624,7 @@ namespace OfficeOpenXml.Office2013.Word
         /// <summary>
         /// Initializes a new instance of the WebExtensionLinked class.
         /// </summary>
-        public WebExtensionLinked() : base()
+        public WebExtensionLinked()
         {
         }
 
@@ -653,7 +653,7 @@ namespace OfficeOpenXml.Office2013.Word
         /// <summary>
         /// Initializes a new instance of the WebExtensionCreated class.
         /// </summary>
-        public WebExtensionCreated() : base()
+        public WebExtensionCreated()
         {
         }
 
@@ -682,7 +682,7 @@ namespace OfficeOpenXml.Office2013.Word
         /// <summary>
         /// Initializes a new instance of the DoNotAllowInsertDeleteSection class.
         /// </summary>
-        public DoNotAllowInsertDeleteSection() : base()
+        public DoNotAllowInsertDeleteSection()
         {
         }
 
@@ -711,7 +711,7 @@ namespace OfficeOpenXml.Office2013.Word
         /// <summary>
         /// Initializes a new instance of the OnOffType class.
         /// </summary>
-        protected OnOffType() : base()
+        protected OnOffType()
         {
         }
 
@@ -750,7 +750,7 @@ namespace OfficeOpenXml.Office2013.Word
         /// <summary>
         /// Initializes a new instance of the PersistentDocumentId class.
         /// </summary>
-        public PersistentDocumentId() : base()
+        public PersistentDocumentId()
         {
         }
 
@@ -798,7 +798,7 @@ namespace OfficeOpenXml.Office2013.Word
         /// <summary>
         /// Initializes a new instance of the FootnoteColumns class.
         /// </summary>
-        public FootnoteColumns() : base()
+        public FootnoteColumns()
         {
         }
 
@@ -845,7 +845,7 @@ namespace OfficeOpenXml.Office2013.Word
         /// <summary>
         /// Initializes a new instance of the CommentEx class.
         /// </summary>
-        public CommentEx() : base()
+        public CommentEx()
         {
         }
 
@@ -937,7 +937,7 @@ namespace OfficeOpenXml.Office2013.Word
         /// <summary>
         /// Initializes a new instance of the Person class.
         /// </summary>
-        public Person() : base()
+        public Person()
         {
         }
 
@@ -1027,7 +1027,7 @@ namespace OfficeOpenXml.Office2013.Word
         /// <summary>
         /// Initializes a new instance of the PresenceInfo class.
         /// </summary>
-        public PresenceInfo() : base()
+        public PresenceInfo()
         {
         }
 
@@ -1095,7 +1095,7 @@ namespace OfficeOpenXml.Office2013.Word
         /// <summary>
         /// Initializes a new instance of the SectionTitle class.
         /// </summary>
-        public SectionTitle() : base()
+        public SectionTitle()
         {
         }
 

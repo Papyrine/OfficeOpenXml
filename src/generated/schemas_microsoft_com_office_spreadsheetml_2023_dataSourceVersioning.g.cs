@@ -36,7 +36,7 @@ namespace OfficeOpenXml.Office.SpreadSheetML.Y2023.DataSourceVersioning
         /// <summary>
         /// Initializes a new instance of the VersionInfo class.
         /// </summary>
-        public VersionInfo() : base()
+        public VersionInfo()
         {
         }
 
@@ -98,7 +98,7 @@ namespace OfficeOpenXml.Office.SpreadSheetML.Y2023.DataSourceVersioning
         /// <summary>
         /// Initializes a new instance of the RequiredFeatureXsdstring class.
         /// </summary>
-        public RequiredFeatureXsdstring() : base()
+        public RequiredFeatureXsdstring()
         {
         }
 
@@ -140,7 +140,7 @@ namespace OfficeOpenXml.Office.SpreadSheetML.Y2023.DataSourceVersioning
         /// <summary>
         /// Initializes a new instance of the LastRefreshFeatureXsdstring class.
         /// </summary>
-        public LastRefreshFeatureXsdstring() : base()
+        public LastRefreshFeatureXsdstring()
         {
         }
 
@@ -182,7 +182,7 @@ namespace OfficeOpenXml.Office.SpreadSheetML.Y2023.DataSourceVersioning
         /// <summary>
         /// Initializes a new instance of the LastEditFeatureXsdstring class.
         /// </summary>
-        public LastEditFeatureXsdstring() : base()
+        public LastEditFeatureXsdstring()
         {
         }
 

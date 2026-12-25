@@ -28,7 +28,7 @@ namespace OfficeOpenXml.Office2010.CustomUI
         /// <summary>
         /// Initializes a new instance of the ControlCloneRegular class.
         /// </summary>
-        public ControlCloneRegular() : base()
+        public ControlCloneRegular()
         {
         }
 
@@ -411,7 +411,7 @@ namespace OfficeOpenXml.Office2010.CustomUI
         /// <summary>
         /// Initializes a new instance of the ButtonRegular class.
         /// </summary>
-        public ButtonRegular() : base()
+        public ButtonRegular()
         {
         }
 
@@ -851,7 +851,7 @@ namespace OfficeOpenXml.Office2010.CustomUI
         /// <summary>
         /// Initializes a new instance of the CheckBox class.
         /// </summary>
-        public CheckBox() : base()
+        public CheckBox()
         {
         }
 
@@ -1218,7 +1218,7 @@ namespace OfficeOpenXml.Office2010.CustomUI
         /// <summary>
         /// Initializes a new instance of the GalleryRegular class.
         /// </summary>
-        public GalleryRegular() : base()
+        public GalleryRegular()
         {
         }
 
@@ -1947,7 +1947,7 @@ namespace OfficeOpenXml.Office2010.CustomUI
         /// <summary>
         /// Initializes a new instance of the ToggleButtonRegular class.
         /// </summary>
-        public ToggleButtonRegular() : base()
+        public ToggleButtonRegular()
         {
         }
 
@@ -2399,7 +2399,7 @@ namespace OfficeOpenXml.Office2010.CustomUI
         /// <summary>
         /// Initializes a new instance of the MenuSeparator class.
         /// </summary>
-        public MenuSeparator() : base()
+        public MenuSeparator()
         {
         }
 
@@ -2563,7 +2563,7 @@ namespace OfficeOpenXml.Office2010.CustomUI
         /// <summary>
         /// Initializes a new instance of the SplitButtonRegular class.
         /// </summary>
-        public SplitButtonRegular() : base()
+        public SplitButtonRegular()
         {
         }
 
@@ -2861,7 +2861,7 @@ namespace OfficeOpenXml.Office2010.CustomUI
         /// <summary>
         /// Initializes a new instance of the MenuRegular class.
         /// </summary>
-        public MenuRegular() : base()
+        public MenuRegular()
         {
         }
 
@@ -3359,7 +3359,7 @@ namespace OfficeOpenXml.Office2010.CustomUI
         /// <summary>
         /// Initializes a new instance of the DynamicMenuRegular class.
         /// </summary>
-        public DynamicMenuRegular() : base()
+        public DynamicMenuRegular()
         {
         }
 
@@ -3817,7 +3817,7 @@ namespace OfficeOpenXml.Office2010.CustomUI
         /// <summary>
         /// Initializes a new instance of the SplitButtonWithTitle class.
         /// </summary>
-        public SplitButtonWithTitle() : base()
+        public SplitButtonWithTitle()
         {
         }
 
@@ -4115,7 +4115,7 @@ namespace OfficeOpenXml.Office2010.CustomUI
         /// <summary>
         /// Initializes a new instance of the MenuWithTitle class.
         /// </summary>
-        public MenuWithTitle() : base()
+        public MenuWithTitle()
         {
         }
 
@@ -4613,7 +4613,7 @@ namespace OfficeOpenXml.Office2010.CustomUI
         /// <summary>
         /// Initializes a new instance of the MenuSeparatorNoTitle class.
         /// </summary>
-        public MenuSeparatorNoTitle() : base()
+        public MenuSeparatorNoTitle()
         {
         }
 
@@ -4741,7 +4741,7 @@ namespace OfficeOpenXml.Office2010.CustomUI
         /// <summary>
         /// Initializes a new instance of the ControlClone class.
         /// </summary>
-        public ControlClone() : base()
+        public ControlClone()
         {
         }
 
@@ -5177,7 +5177,7 @@ namespace OfficeOpenXml.Office2010.CustomUI
         /// <summary>
         /// Initializes a new instance of the LabelControl class.
         /// </summary>
-        public LabelControl() : base()
+        public LabelControl()
         {
         }
 
@@ -5478,7 +5478,7 @@ namespace OfficeOpenXml.Office2010.CustomUI
         /// <summary>
         /// Initializes a new instance of the Button class.
         /// </summary>
-        public Button() : base()
+        public Button()
         {
         }
 
@@ -5943,7 +5943,7 @@ namespace OfficeOpenXml.Office2010.CustomUI
         /// <summary>
         /// Initializes a new instance of the ToggleButton class.
         /// </summary>
-        public ToggleButton() : base()
+        public ToggleButton()
         {
         }
 
@@ -6420,7 +6420,7 @@ namespace OfficeOpenXml.Office2010.CustomUI
         /// <summary>
         /// Initializes a new instance of the EditBox class.
         /// </summary>
-        public EditBox() : base()
+        public EditBox()
         {
         }
 
@@ -6878,7 +6878,7 @@ namespace OfficeOpenXml.Office2010.CustomUI
         /// <summary>
         /// Initializes a new instance of the ComboBox class.
         /// </summary>
-        public ComboBox() : base()
+        public ComboBox()
         {
         }
 
@@ -7475,7 +7475,7 @@ namespace OfficeOpenXml.Office2010.CustomUI
         /// <summary>
         /// Initializes a new instance of the DropDownRegular class.
         /// </summary>
-        public DropDownRegular() : base()
+        public DropDownRegular()
         {
         }
 
@@ -8074,7 +8074,7 @@ namespace OfficeOpenXml.Office2010.CustomUI
         /// <summary>
         /// Initializes a new instance of the Gallery class.
         /// </summary>
-        public Gallery() : base()
+        public Gallery()
         {
         }
 
@@ -8845,7 +8845,7 @@ namespace OfficeOpenXml.Office2010.CustomUI
         /// <summary>
         /// Initializes a new instance of the Menu class.
         /// </summary>
-        public Menu() : base()
+        public Menu()
         {
         }
 
@@ -9371,7 +9371,7 @@ namespace OfficeOpenXml.Office2010.CustomUI
         /// <summary>
         /// Initializes a new instance of the DynamicMenu class.
         /// </summary>
-        public DynamicMenu() : base()
+        public DynamicMenu()
         {
         }
 
@@ -9854,7 +9854,7 @@ namespace OfficeOpenXml.Office2010.CustomUI
         /// <summary>
         /// Initializes a new instance of the SplitButton class.
         /// </summary>
-        public SplitButton() : base()
+        public SplitButton()
         {
         }
 
@@ -10185,7 +10185,7 @@ namespace OfficeOpenXml.Office2010.CustomUI
         /// <summary>
         /// Initializes a new instance of the Box class.
         /// </summary>
-        public Box() : base()
+        public Box()
         {
         }
 
@@ -10420,7 +10420,7 @@ namespace OfficeOpenXml.Office2010.CustomUI
         /// <summary>
         /// Initializes a new instance of the ButtonGroup class.
         /// </summary>
-        public ButtonGroup() : base()
+        public ButtonGroup()
         {
         }
 
@@ -10619,7 +10619,7 @@ namespace OfficeOpenXml.Office2010.CustomUI
         /// <summary>
         /// Initializes a new instance of the BackstageMenuButton class.
         /// </summary>
-        public BackstageMenuButton() : base()
+        public BackstageMenuButton()
         {
         }
 
@@ -10894,7 +10894,7 @@ namespace OfficeOpenXml.Office2010.CustomUI
         /// <summary>
         /// Initializes a new instance of the BackstageMenuCheckBox class.
         /// </summary>
-        public BackstageMenuCheckBox() : base()
+        public BackstageMenuCheckBox()
         {
         }
 
@@ -11134,7 +11134,7 @@ namespace OfficeOpenXml.Office2010.CustomUI
         /// <summary>
         /// Initializes a new instance of the BackstageSubMenu class.
         /// </summary>
-        public BackstageSubMenu() : base()
+        public BackstageSubMenu()
         {
         }
 
@@ -11417,7 +11417,7 @@ namespace OfficeOpenXml.Office2010.CustomUI
         /// <summary>
         /// Initializes a new instance of the BackstageMenuToggleButton class.
         /// </summary>
-        public BackstageMenuToggleButton() : base()
+        public BackstageMenuToggleButton()
         {
         }
 
@@ -11693,7 +11693,7 @@ namespace OfficeOpenXml.Office2010.CustomUI
         /// <summary>
         /// Initializes a new instance of the BackstageGroupButton class.
         /// </summary>
-        public BackstageGroupButton() : base()
+        public BackstageGroupButton()
         {
         }
 
@@ -12018,7 +12018,7 @@ namespace OfficeOpenXml.Office2010.CustomUI
         /// <summary>
         /// Initializes a new instance of the BackstageCheckBox class.
         /// </summary>
-        public BackstageCheckBox() : base()
+        public BackstageCheckBox()
         {
         }
 
@@ -12319,7 +12319,7 @@ namespace OfficeOpenXml.Office2010.CustomUI
         /// <summary>
         /// Initializes a new instance of the BackstageEditBox class.
         /// </summary>
-        public BackstageEditBox() : base()
+        public BackstageEditBox()
         {
         }
 
@@ -12581,7 +12581,7 @@ namespace OfficeOpenXml.Office2010.CustomUI
         /// <summary>
         /// Initializes a new instance of the BackstageDropDown class.
         /// </summary>
-        public BackstageDropDown() : base()
+        public BackstageDropDown()
         {
         }
 
@@ -12956,7 +12956,7 @@ namespace OfficeOpenXml.Office2010.CustomUI
         /// <summary>
         /// Initializes a new instance of the RadioGroup class.
         /// </summary>
-        public RadioGroup() : base()
+        public RadioGroup()
         {
         }
 
@@ -13261,7 +13261,7 @@ namespace OfficeOpenXml.Office2010.CustomUI
         /// <summary>
         /// Initializes a new instance of the BackstageComboBox class.
         /// </summary>
-        public BackstageComboBox() : base()
+        public BackstageComboBox()
         {
         }
 
@@ -13574,7 +13574,7 @@ namespace OfficeOpenXml.Office2010.CustomUI
         /// <summary>
         /// Initializes a new instance of the Hyperlink class.
         /// </summary>
-        public Hyperlink() : base()
+        public Hyperlink()
         {
         }
 
@@ -13914,7 +13914,7 @@ namespace OfficeOpenXml.Office2010.CustomUI
         /// <summary>
         /// Initializes a new instance of the BackstageLabelControl class.
         /// </summary>
-        public BackstageLabelControl() : base()
+        public BackstageLabelControl()
         {
         }
 
@@ -14113,7 +14113,7 @@ namespace OfficeOpenXml.Office2010.CustomUI
         /// <summary>
         /// Initializes a new instance of the GroupBox class.
         /// </summary>
-        public GroupBox() : base()
+        public GroupBox()
         {
         }
 
@@ -14295,7 +14295,7 @@ namespace OfficeOpenXml.Office2010.CustomUI
         /// <summary>
         /// Initializes a new instance of the LayoutContainer class.
         /// </summary>
-        public LayoutContainer() : base()
+        public LayoutContainer()
         {
         }
 
@@ -14455,7 +14455,7 @@ namespace OfficeOpenXml.Office2010.CustomUI
         /// <summary>
         /// Initializes a new instance of the ImageControl class.
         /// </summary>
-        public ImageControl() : base()
+        public ImageControl()
         {
         }
 
@@ -14655,7 +14655,7 @@ namespace OfficeOpenXml.Office2010.CustomUI
         /// <summary>
         /// Initializes a new instance of the BackstageGroup class.
         /// </summary>
-        public BackstageGroup() : base()
+        public BackstageGroup()
         {
         }
 
@@ -14970,7 +14970,7 @@ namespace OfficeOpenXml.Office2010.CustomUI
         /// <summary>
         /// Initializes a new instance of the TaskGroup class.
         /// </summary>
-        public TaskGroup() : base()
+        public TaskGroup()
         {
         }
 
@@ -15272,7 +15272,7 @@ namespace OfficeOpenXml.Office2010.CustomUI
         /// <summary>
         /// Initializes a new instance of the MenuRoot class.
         /// </summary>
-        public MenuRoot() : base()
+        public MenuRoot()
         {
         }
 
@@ -15410,7 +15410,7 @@ namespace OfficeOpenXml.Office2010.CustomUI
         /// <summary>
         /// Initializes a new instance of the CustomUI class.
         /// </summary>
-        public CustomUI() : base()
+        public CustomUI()
         {
         }
 
@@ -15586,7 +15586,7 @@ namespace OfficeOpenXml.Office2010.CustomUI
         /// <summary>
         /// Initializes a new instance of the Item class.
         /// </summary>
-        public Item() : base()
+        public Item()
         {
         }
 
@@ -15700,7 +15700,7 @@ namespace OfficeOpenXml.Office2010.CustomUI
         /// <summary>
         /// Initializes a new instance of the VisibleButton class.
         /// </summary>
-        public VisibleButton() : base()
+        public VisibleButton()
         {
         }
 
@@ -16115,7 +16115,7 @@ namespace OfficeOpenXml.Office2010.CustomUI
         /// <summary>
         /// Initializes a new instance of the VisibleToggleButton class.
         /// </summary>
-        public VisibleToggleButton() : base()
+        public VisibleToggleButton()
         {
         }
 
@@ -16542,7 +16542,7 @@ namespace OfficeOpenXml.Office2010.CustomUI
         /// <summary>
         /// Initializes a new instance of the Separator class.
         /// </summary>
-        public Separator() : base()
+        public Separator()
         {
         }
 
@@ -16701,7 +16701,7 @@ namespace OfficeOpenXml.Office2010.CustomUI
         /// <summary>
         /// Initializes a new instance of the DialogBoxLauncher class.
         /// </summary>
-        public DialogBoxLauncher() : base()
+        public DialogBoxLauncher()
         {
         }
 
@@ -16793,7 +16793,7 @@ namespace OfficeOpenXml.Office2010.CustomUI
         /// <summary>
         /// Initializes a new instance of the Group class.
         /// </summary>
-        public Group() : base()
+        public Group()
         {
         }
 
@@ -17207,7 +17207,7 @@ namespace OfficeOpenXml.Office2010.CustomUI
         /// <summary>
         /// Initializes a new instance of the ControlCloneQat class.
         /// </summary>
-        public ControlCloneQat() : base()
+        public ControlCloneQat()
         {
         }
 
@@ -17651,7 +17651,7 @@ namespace OfficeOpenXml.Office2010.CustomUI
         /// <summary>
         /// Initializes a new instance of the SharedControlsQatItems class.
         /// </summary>
-        public SharedControlsQatItems() : base()
+        public SharedControlsQatItems()
         {
         }
 
@@ -17721,7 +17721,7 @@ namespace OfficeOpenXml.Office2010.CustomUI
         /// <summary>
         /// Initializes a new instance of the DocumentControlsQatItems class.
         /// </summary>
-        public DocumentControlsQatItems() : base()
+        public DocumentControlsQatItems()
         {
         }
 
@@ -17791,7 +17791,7 @@ namespace OfficeOpenXml.Office2010.CustomUI
         /// <summary>
         /// Initializes a new instance of the QatItemsType class.
         /// </summary>
-        protected QatItemsType() : base()
+        protected QatItemsType()
         {
         }
 
@@ -17848,7 +17848,7 @@ namespace OfficeOpenXml.Office2010.CustomUI
         /// <summary>
         /// Initializes a new instance of the Tab class.
         /// </summary>
-        public Tab() : base()
+        public Tab()
         {
         }
 
@@ -18109,7 +18109,7 @@ namespace OfficeOpenXml.Office2010.CustomUI
         /// <summary>
         /// Initializes a new instance of the TabSet class.
         /// </summary>
-        public TabSet() : base()
+        public TabSet()
         {
         }
 
@@ -18208,7 +18208,7 @@ namespace OfficeOpenXml.Office2010.CustomUI
         /// <summary>
         /// Initializes a new instance of the Command class.
         /// </summary>
-        public Command() : base()
+        public Command()
         {
         }
 
@@ -18298,7 +18298,7 @@ namespace OfficeOpenXml.Office2010.CustomUI
         /// <summary>
         /// Initializes a new instance of the QuickAccessToolbar class.
         /// </summary>
-        public QuickAccessToolbar() : base()
+        public QuickAccessToolbar()
         {
         }
 
@@ -18390,7 +18390,7 @@ namespace OfficeOpenXml.Office2010.CustomUI
         /// <summary>
         /// Initializes a new instance of the Tabs class.
         /// </summary>
-        public Tabs() : base()
+        public Tabs()
         {
         }
 
@@ -18454,7 +18454,7 @@ namespace OfficeOpenXml.Office2010.CustomUI
         /// <summary>
         /// Initializes a new instance of the ContextualTabs class.
         /// </summary>
-        public ContextualTabs() : base()
+        public ContextualTabs()
         {
         }
 
@@ -18526,7 +18526,7 @@ namespace OfficeOpenXml.Office2010.CustomUI
         /// <summary>
         /// Initializes a new instance of the ContextMenu class.
         /// </summary>
-        public ContextMenu() : base()
+        public ContextMenu()
         {
         }
 
@@ -18624,7 +18624,7 @@ namespace OfficeOpenXml.Office2010.CustomUI
         /// <summary>
         /// Initializes a new instance of the ItemBackstageItem class.
         /// </summary>
-        public ItemBackstageItem() : base()
+        public ItemBackstageItem()
         {
         }
 
@@ -18653,7 +18653,7 @@ namespace OfficeOpenXml.Office2010.CustomUI
         /// <summary>
         /// Initializes a new instance of the RadioButtonBackstageItem class.
         /// </summary>
-        public RadioButtonBackstageItem() : base()
+        public RadioButtonBackstageItem()
         {
         }
 
@@ -18682,7 +18682,7 @@ namespace OfficeOpenXml.Office2010.CustomUI
         /// <summary>
         /// Initializes a new instance of the BackstageItemType class.
         /// </summary>
-        protected BackstageItemType() : base()
+        protected BackstageItemType()
         {
         }
 
@@ -18749,7 +18749,7 @@ namespace OfficeOpenXml.Office2010.CustomUI
         /// <summary>
         /// Initializes a new instance of the BackstageRegularButton class.
         /// </summary>
-        public BackstageRegularButton() : base()
+        public BackstageRegularButton()
         {
         }
 
@@ -19058,7 +19058,7 @@ namespace OfficeOpenXml.Office2010.CustomUI
         /// <summary>
         /// Initializes a new instance of the BackstagePrimaryMenu class.
         /// </summary>
-        public BackstagePrimaryMenu() : base()
+        public BackstagePrimaryMenu()
         {
         }
 
@@ -19378,7 +19378,7 @@ namespace OfficeOpenXml.Office2010.CustomUI
         /// <summary>
         /// Initializes a new instance of the BackstageMenuGroup class.
         /// </summary>
-        public BackstageMenuGroup() : base()
+        public BackstageMenuGroup()
         {
         }
 
@@ -19540,7 +19540,7 @@ namespace OfficeOpenXml.Office2010.CustomUI
         /// <summary>
         /// Initializes a new instance of the PrimaryItem class.
         /// </summary>
-        public PrimaryItem() : base()
+        public PrimaryItem()
         {
         }
 
@@ -19642,7 +19642,7 @@ namespace OfficeOpenXml.Office2010.CustomUI
         /// <summary>
         /// Initializes a new instance of the TopItemsGroupControls class.
         /// </summary>
-        public TopItemsGroupControls() : base()
+        public TopItemsGroupControls()
         {
         }
 
@@ -19731,7 +19731,7 @@ namespace OfficeOpenXml.Office2010.CustomUI
         /// <summary>
         /// Initializes a new instance of the BottomItemsGroupControls class.
         /// </summary>
-        public BottomItemsGroupControls() : base()
+        public BottomItemsGroupControls()
         {
         }
 
@@ -19820,7 +19820,7 @@ namespace OfficeOpenXml.Office2010.CustomUI
         /// <summary>
         /// Initializes a new instance of the GroupControlsType class.
         /// </summary>
-        protected GroupControlsType() : base()
+        protected GroupControlsType()
         {
         }
 
@@ -19885,7 +19885,7 @@ namespace OfficeOpenXml.Office2010.CustomUI
         /// <summary>
         /// Initializes a new instance of the TaskGroupCategory class.
         /// </summary>
-        public TaskGroupCategory() : base()
+        public TaskGroupCategory()
         {
         }
 
@@ -20109,7 +20109,7 @@ namespace OfficeOpenXml.Office2010.CustomUI
         /// <summary>
         /// Initializes a new instance of the TaskGroupTask class.
         /// </summary>
-        public TaskGroupTask() : base()
+        public TaskGroupTask()
         {
         }
 
@@ -20458,7 +20458,7 @@ namespace OfficeOpenXml.Office2010.CustomUI
         /// <summary>
         /// Initializes a new instance of the TaskFormGroupCategory class.
         /// </summary>
-        public TaskFormGroupCategory() : base()
+        public TaskFormGroupCategory()
         {
         }
 
@@ -20688,7 +20688,7 @@ namespace OfficeOpenXml.Office2010.CustomUI
         /// <summary>
         /// Initializes a new instance of the TaskFormGroupTask class.
         /// </summary>
-        public TaskFormGroupTask() : base()
+        public TaskFormGroupTask()
         {
         }
 
@@ -21041,7 +21041,7 @@ namespace OfficeOpenXml.Office2010.CustomUI
         /// <summary>
         /// Initializes a new instance of the TaskFormGroup class.
         /// </summary>
-        public TaskFormGroup() : base()
+        public TaskFormGroup()
         {
         }
 
@@ -21281,7 +21281,7 @@ namespace OfficeOpenXml.Office2010.CustomUI
         /// <summary>
         /// Initializes a new instance of the BackstageGroups class.
         /// </summary>
-        public BackstageGroups() : base()
+        public BackstageGroups()
         {
         }
 
@@ -21362,7 +21362,7 @@ namespace OfficeOpenXml.Office2010.CustomUI
         /// <summary>
         /// Initializes a new instance of the SimpleGroups class.
         /// </summary>
-        public SimpleGroups() : base()
+        public SimpleGroups()
         {
         }
 
@@ -21435,7 +21435,7 @@ namespace OfficeOpenXml.Office2010.CustomUI
         /// <summary>
         /// Initializes a new instance of the BackstageTab class.
         /// </summary>
-        public BackstageTab() : base()
+        public BackstageTab()
         {
         }
 
@@ -21838,7 +21838,7 @@ namespace OfficeOpenXml.Office2010.CustomUI
         /// <summary>
         /// Initializes a new instance of the BackstageFastCommandButton class.
         /// </summary>
-        public BackstageFastCommandButton() : base()
+        public BackstageFastCommandButton()
         {
         }
 
@@ -22161,7 +22161,7 @@ namespace OfficeOpenXml.Office2010.CustomUI
         /// <summary>
         /// Initializes a new instance of the Commands class.
         /// </summary>
-        public Commands() : base()
+        public Commands()
         {
         }
 
@@ -22227,7 +22227,7 @@ namespace OfficeOpenXml.Office2010.CustomUI
         /// <summary>
         /// Initializes a new instance of the Ribbon class.
         /// </summary>
-        public Ribbon() : base()
+        public Ribbon()
         {
         }
 
@@ -22347,7 +22347,7 @@ namespace OfficeOpenXml.Office2010.CustomUI
         /// <summary>
         /// Initializes a new instance of the Backstage class.
         /// </summary>
-        public Backstage() : base()
+        public Backstage()
         {
         }
 
@@ -22445,7 +22445,7 @@ namespace OfficeOpenXml.Office2010.CustomUI
         /// <summary>
         /// Initializes a new instance of the ContextMenus class.
         /// </summary>
-        public ContextMenus() : base()
+        public ContextMenus()
         {
         }
 

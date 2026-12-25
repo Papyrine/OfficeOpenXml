@@ -38,7 +38,7 @@ namespace OfficeOpenXml.Office2010.Drawing.Pictures
         /// <summary>
         /// Initializes a new instance of the ShapeStyle class.
         /// </summary>
-        public ShapeStyle() : base()
+        public ShapeStyle()
         {
         }
 
@@ -160,7 +160,7 @@ namespace OfficeOpenXml.Office2010.Drawing.Pictures
         /// <summary>
         /// Initializes a new instance of the OfficeArtExtensionList class.
         /// </summary>
-        public OfficeArtExtensionList() : base()
+        public OfficeArtExtensionList()
         {
         }
 

@@ -28,7 +28,7 @@ namespace OfficeOpenXml.Office2021.Word.ExtensionList
         /// <summary>
         /// Initializes a new instance of the Extension class.
         /// </summary>
-        public Extension() : base()
+        public Extension()
         {
         }
 

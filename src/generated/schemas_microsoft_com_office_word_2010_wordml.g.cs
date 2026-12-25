@@ -93,7 +93,7 @@ namespace OfficeOpenXml.Office2010.Word
         /// <summary>
         /// Initializes a new instance of the RunConflictInsertion class.
         /// </summary>
-        public RunConflictInsertion() : base()
+        public RunConflictInsertion()
         {
         }
 
@@ -347,7 +347,7 @@ namespace OfficeOpenXml.Office2010.Word
         /// <summary>
         /// Initializes a new instance of the RunConflictDeletion class.
         /// </summary>
-        public RunConflictDeletion() : base()
+        public RunConflictDeletion()
         {
         }
 
@@ -601,7 +601,7 @@ namespace OfficeOpenXml.Office2010.Word
         /// <summary>
         /// Initializes a new instance of the RunTrackChangeType class.
         /// </summary>
-        protected RunTrackChangeType() : base()
+        protected RunTrackChangeType()
         {
         }
 
@@ -777,7 +777,7 @@ namespace OfficeOpenXml.Office2010.Word
         /// <summary>
         /// Initializes a new instance of the ConflictInsertion class.
         /// </summary>
-        public ConflictInsertion() : base()
+        public ConflictInsertion()
         {
         }
 
@@ -806,7 +806,7 @@ namespace OfficeOpenXml.Office2010.Word
         /// <summary>
         /// Initializes a new instance of the ConflictDeletion class.
         /// </summary>
-        public ConflictDeletion() : base()
+        public ConflictDeletion()
         {
         }
 
@@ -835,7 +835,7 @@ namespace OfficeOpenXml.Office2010.Word
         /// <summary>
         /// Initializes a new instance of the CustomXmlConflictInsertionRangeStart class.
         /// </summary>
-        public CustomXmlConflictInsertionRangeStart() : base()
+        public CustomXmlConflictInsertionRangeStart()
         {
         }
 
@@ -864,7 +864,7 @@ namespace OfficeOpenXml.Office2010.Word
         /// <summary>
         /// Initializes a new instance of the CustomXmlConflictDeletionRangeStart class.
         /// </summary>
-        public CustomXmlConflictDeletionRangeStart() : base()
+        public CustomXmlConflictDeletionRangeStart()
         {
         }
 
@@ -893,7 +893,7 @@ namespace OfficeOpenXml.Office2010.Word
         /// <summary>
         /// Initializes a new instance of the TrackChangeType class.
         /// </summary>
-        protected TrackChangeType() : base()
+        protected TrackChangeType()
         {
         }
 
@@ -989,7 +989,7 @@ namespace OfficeOpenXml.Office2010.Word
         /// <summary>
         /// Initializes a new instance of the Tint class.
         /// </summary>
-        public Tint() : base()
+        public Tint()
         {
         }
 
@@ -1018,7 +1018,7 @@ namespace OfficeOpenXml.Office2010.Word
         /// <summary>
         /// Initializes a new instance of the Shade class.
         /// </summary>
-        public Shade() : base()
+        public Shade()
         {
         }
 
@@ -1047,7 +1047,7 @@ namespace OfficeOpenXml.Office2010.Word
         /// <summary>
         /// Initializes a new instance of the Alpha class.
         /// </summary>
-        public Alpha() : base()
+        public Alpha()
         {
         }
 
@@ -1076,7 +1076,7 @@ namespace OfficeOpenXml.Office2010.Word
         /// <summary>
         /// Initializes a new instance of the PositiveFixedPercentageType class.
         /// </summary>
-        protected PositiveFixedPercentageType() : base()
+        protected PositiveFixedPercentageType()
         {
         }
 
@@ -1120,7 +1120,7 @@ namespace OfficeOpenXml.Office2010.Word
         /// <summary>
         /// Initializes a new instance of the HueModulation class.
         /// </summary>
-        public HueModulation() : base()
+        public HueModulation()
         {
         }
 
@@ -1169,7 +1169,7 @@ namespace OfficeOpenXml.Office2010.Word
         /// <summary>
         /// Initializes a new instance of the Saturation class.
         /// </summary>
-        public Saturation() : base()
+        public Saturation()
         {
         }
 
@@ -1198,7 +1198,7 @@ namespace OfficeOpenXml.Office2010.Word
         /// <summary>
         /// Initializes a new instance of the SaturationOffset class.
         /// </summary>
-        public SaturationOffset() : base()
+        public SaturationOffset()
         {
         }
 
@@ -1227,7 +1227,7 @@ namespace OfficeOpenXml.Office2010.Word
         /// <summary>
         /// Initializes a new instance of the SaturationModulation class.
         /// </summary>
-        public SaturationModulation() : base()
+        public SaturationModulation()
         {
         }
 
@@ -1256,7 +1256,7 @@ namespace OfficeOpenXml.Office2010.Word
         /// <summary>
         /// Initializes a new instance of the Luminance class.
         /// </summary>
-        public Luminance() : base()
+        public Luminance()
         {
         }
 
@@ -1285,7 +1285,7 @@ namespace OfficeOpenXml.Office2010.Word
         /// <summary>
         /// Initializes a new instance of the LuminanceOffset class.
         /// </summary>
-        public LuminanceOffset() : base()
+        public LuminanceOffset()
         {
         }
 
@@ -1314,7 +1314,7 @@ namespace OfficeOpenXml.Office2010.Word
         /// <summary>
         /// Initializes a new instance of the LuminanceModulation class.
         /// </summary>
-        public LuminanceModulation() : base()
+        public LuminanceModulation()
         {
         }
 
@@ -1343,7 +1343,7 @@ namespace OfficeOpenXml.Office2010.Word
         /// <summary>
         /// Initializes a new instance of the PercentageType class.
         /// </summary>
-        protected PercentageType() : base()
+        protected PercentageType()
         {
         }
 
@@ -1401,7 +1401,7 @@ namespace OfficeOpenXml.Office2010.Word
         /// <summary>
         /// Initializes a new instance of the RgbColorModelHex class.
         /// </summary>
-        public RgbColorModelHex() : base()
+        public RgbColorModelHex()
         {
         }
 
@@ -1518,7 +1518,7 @@ namespace OfficeOpenXml.Office2010.Word
         /// <summary>
         /// Initializes a new instance of the SchemeColor class.
         /// </summary>
-        public SchemeColor() : base()
+        public SchemeColor()
         {
         }
 
@@ -1619,7 +1619,7 @@ namespace OfficeOpenXml.Office2010.Word
         /// <summary>
         /// Initializes a new instance of the LinearShadeProperties class.
         /// </summary>
-        public LinearShadeProperties() : base()
+        public LinearShadeProperties()
         {
         }
 
@@ -1690,7 +1690,7 @@ namespace OfficeOpenXml.Office2010.Word
         /// <summary>
         /// Initializes a new instance of the PathShadeProperties class.
         /// </summary>
-        public PathShadeProperties() : base()
+        public PathShadeProperties()
         {
         }
 
@@ -1779,7 +1779,7 @@ namespace OfficeOpenXml.Office2010.Word
         /// <summary>
         /// Initializes a new instance of the NoFillEmpty class.
         /// </summary>
-        public NoFillEmpty() : base()
+        public NoFillEmpty()
         {
         }
 
@@ -1808,7 +1808,7 @@ namespace OfficeOpenXml.Office2010.Word
         /// <summary>
         /// Initializes a new instance of the RoundEmpty class.
         /// </summary>
-        public RoundEmpty() : base()
+        public RoundEmpty()
         {
         }
 
@@ -1837,7 +1837,7 @@ namespace OfficeOpenXml.Office2010.Word
         /// <summary>
         /// Initializes a new instance of the BevelEmpty class.
         /// </summary>
-        public BevelEmpty() : base()
+        public BevelEmpty()
         {
         }
 
@@ -1866,7 +1866,7 @@ namespace OfficeOpenXml.Office2010.Word
         /// <summary>
         /// Initializes a new instance of the EntityPickerEmpty class.
         /// </summary>
-        public EntityPickerEmpty() : base()
+        public EntityPickerEmpty()
         {
         }
 
@@ -1895,7 +1895,7 @@ namespace OfficeOpenXml.Office2010.Word
         /// <summary>
         /// Initializes a new instance of the EmptyType class.
         /// </summary>
-        protected EmptyType() : base()
+        protected EmptyType()
         {
         }
 
@@ -1926,7 +1926,7 @@ namespace OfficeOpenXml.Office2010.Word
         /// <summary>
         /// Initializes a new instance of the SolidColorFillProperties class.
         /// </summary>
-        public SolidColorFillProperties() : base()
+        public SolidColorFillProperties()
         {
         }
 
@@ -2026,7 +2026,7 @@ namespace OfficeOpenXml.Office2010.Word
         /// <summary>
         /// Initializes a new instance of the GradientFillProperties class.
         /// </summary>
-        public GradientFillProperties() : base()
+        public GradientFillProperties()
         {
         }
 
@@ -2107,7 +2107,7 @@ namespace OfficeOpenXml.Office2010.Word
         /// <summary>
         /// Initializes a new instance of the PresetLineDashProperties class.
         /// </summary>
-        public PresetLineDashProperties() : base()
+        public PresetLineDashProperties()
         {
         }
 
@@ -2154,7 +2154,7 @@ namespace OfficeOpenXml.Office2010.Word
         /// <summary>
         /// Initializes a new instance of the LineJoinMiterProperties class.
         /// </summary>
-        public LineJoinMiterProperties() : base()
+        public LineJoinMiterProperties()
         {
         }
 
@@ -2209,7 +2209,7 @@ namespace OfficeOpenXml.Office2010.Word
         /// <summary>
         /// Initializes a new instance of the Glow class.
         /// </summary>
-        public Glow() : base()
+        public Glow()
         {
         }
 
@@ -2327,7 +2327,7 @@ namespace OfficeOpenXml.Office2010.Word
         /// <summary>
         /// Initializes a new instance of the Shadow class.
         /// </summary>
-        public Shadow() : base()
+        public Shadow()
         {
         }
 
@@ -2561,7 +2561,7 @@ namespace OfficeOpenXml.Office2010.Word
         /// <summary>
         /// Initializes a new instance of the Reflection class.
         /// </summary>
-        public Reflection() : base()
+        public Reflection()
         {
         }
 
@@ -2834,7 +2834,7 @@ namespace OfficeOpenXml.Office2010.Word
         /// <summary>
         /// Initializes a new instance of the TextOutlineEffect class.
         /// </summary>
-        public TextOutlineEffect() : base()
+        public TextOutlineEffect()
         {
         }
 
@@ -3000,7 +3000,7 @@ namespace OfficeOpenXml.Office2010.Word
         /// <summary>
         /// Initializes a new instance of the FillTextEffect class.
         /// </summary>
-        public FillTextEffect() : base()
+        public FillTextEffect()
         {
         }
 
@@ -3114,7 +3114,7 @@ namespace OfficeOpenXml.Office2010.Word
         /// <summary>
         /// Initializes a new instance of the Scene3D class.
         /// </summary>
-        public Scene3D() : base()
+        public Scene3D()
         {
         }
 
@@ -3209,7 +3209,7 @@ namespace OfficeOpenXml.Office2010.Word
         /// <summary>
         /// Initializes a new instance of the Properties3D class.
         /// </summary>
-        public Properties3D() : base()
+        public Properties3D()
         {
         }
 
@@ -3380,7 +3380,7 @@ namespace OfficeOpenXml.Office2010.Word
         /// <summary>
         /// Initializes a new instance of the Ligatures class.
         /// </summary>
-        public Ligatures() : base()
+        public Ligatures()
         {
         }
 
@@ -3428,7 +3428,7 @@ namespace OfficeOpenXml.Office2010.Word
         /// <summary>
         /// Initializes a new instance of the NumberingFormat class.
         /// </summary>
-        public NumberingFormat() : base()
+        public NumberingFormat()
         {
         }
 
@@ -3476,7 +3476,7 @@ namespace OfficeOpenXml.Office2010.Word
         /// <summary>
         /// Initializes a new instance of the NumberSpacing class.
         /// </summary>
-        public NumberSpacing() : base()
+        public NumberSpacing()
         {
         }
 
@@ -3530,7 +3530,7 @@ namespace OfficeOpenXml.Office2010.Word
         /// <summary>
         /// Initializes a new instance of the StylisticSets class.
         /// </summary>
-        public StylisticSets() : base()
+        public StylisticSets()
         {
         }
 
@@ -3588,7 +3588,7 @@ namespace OfficeOpenXml.Office2010.Word
         /// <summary>
         /// Initializes a new instance of the ContextualAlternatives class.
         /// </summary>
-        public ContextualAlternatives() : base()
+        public ContextualAlternatives()
         {
         }
 
@@ -3617,7 +3617,7 @@ namespace OfficeOpenXml.Office2010.Word
         /// <summary>
         /// Initializes a new instance of the ConflictMode class.
         /// </summary>
-        public ConflictMode() : base()
+        public ConflictMode()
         {
         }
 
@@ -3646,7 +3646,7 @@ namespace OfficeOpenXml.Office2010.Word
         /// <summary>
         /// Initializes a new instance of the DiscardImageEditingData class.
         /// </summary>
-        public DiscardImageEditingData() : base()
+        public DiscardImageEditingData()
         {
         }
 
@@ -3675,7 +3675,7 @@ namespace OfficeOpenXml.Office2010.Word
         /// <summary>
         /// Initializes a new instance of the Checked class.
         /// </summary>
-        public Checked() : base()
+        public Checked()
         {
         }
 
@@ -3704,7 +3704,7 @@ namespace OfficeOpenXml.Office2010.Word
         /// <summary>
         /// Initializes a new instance of the OnOffType class.
         /// </summary>
-        protected OnOffType() : base()
+        protected OnOffType()
         {
         }
 
@@ -3754,7 +3754,7 @@ namespace OfficeOpenXml.Office2010.Word
         /// <summary>
         /// Initializes a new instance of the ContentPart class.
         /// </summary>
-        public ContentPart() : base()
+        public ContentPart()
         {
         }
 
@@ -3891,7 +3891,7 @@ namespace OfficeOpenXml.Office2010.Word
         /// <summary>
         /// Initializes a new instance of the DocumentId class.
         /// </summary>
-        public DocumentId() : base()
+        public DocumentId()
         {
         }
 
@@ -3941,7 +3941,7 @@ namespace OfficeOpenXml.Office2010.Word
         /// <summary>
         /// Initializes a new instance of the CustomXmlConflictInsertionRangeEnd class.
         /// </summary>
-        public CustomXmlConflictInsertionRangeEnd() : base()
+        public CustomXmlConflictInsertionRangeEnd()
         {
         }
 
@@ -3970,7 +3970,7 @@ namespace OfficeOpenXml.Office2010.Word
         /// <summary>
         /// Initializes a new instance of the CustomXmlConflictDeletionRangeEnd class.
         /// </summary>
-        public CustomXmlConflictDeletionRangeEnd() : base()
+        public CustomXmlConflictDeletionRangeEnd()
         {
         }
 
@@ -3999,7 +3999,7 @@ namespace OfficeOpenXml.Office2010.Word
         /// <summary>
         /// Initializes a new instance of the MarkupType class.
         /// </summary>
-        protected MarkupType() : base()
+        protected MarkupType()
         {
         }
 
@@ -4046,7 +4046,7 @@ namespace OfficeOpenXml.Office2010.Word
         /// <summary>
         /// Initializes a new instance of the DefaultImageDpi class.
         /// </summary>
-        public DefaultImageDpi() : base()
+        public DefaultImageDpi()
         {
         }
 
@@ -4102,7 +4102,7 @@ namespace OfficeOpenXml.Office2010.Word
         /// <summary>
         /// Initializes a new instance of the SdtContentCheckBox class.
         /// </summary>
-        public SdtContentCheckBox() : base()
+        public SdtContentCheckBox()
         {
         }
 
@@ -4210,7 +4210,7 @@ namespace OfficeOpenXml.Office2010.Word
         /// <summary>
         /// Initializes a new instance of the GradientStop class.
         /// </summary>
-        public GradientStop() : base()
+        public GradientStop()
         {
         }
 
@@ -4322,7 +4322,7 @@ namespace OfficeOpenXml.Office2010.Word
         /// <summary>
         /// Initializes a new instance of the FillToRectangle class.
         /// </summary>
-        public FillToRectangle() : base()
+        public FillToRectangle()
         {
         }
 
@@ -4426,7 +4426,7 @@ namespace OfficeOpenXml.Office2010.Word
         /// <summary>
         /// Initializes a new instance of the GradientStopList class.
         /// </summary>
-        public GradientStopList() : base()
+        public GradientStopList()
         {
         }
 
@@ -4484,7 +4484,7 @@ namespace OfficeOpenXml.Office2010.Word
         /// <summary>
         /// Initializes a new instance of the SphereCoordinates class.
         /// </summary>
-        public SphereCoordinates() : base()
+        public SphereCoordinates()
         {
         }
 
@@ -4571,7 +4571,7 @@ namespace OfficeOpenXml.Office2010.Word
         /// <summary>
         /// Initializes a new instance of the Camera class.
         /// </summary>
-        public Camera() : base()
+        public Camera()
         {
         }
 
@@ -4626,7 +4626,7 @@ namespace OfficeOpenXml.Office2010.Word
         /// <summary>
         /// Initializes a new instance of the LightRig class.
         /// </summary>
-        public LightRig() : base()
+        public LightRig()
         {
         }
 
@@ -4736,7 +4736,7 @@ namespace OfficeOpenXml.Office2010.Word
         /// <summary>
         /// Initializes a new instance of the BevelTop class.
         /// </summary>
-        public BevelTop() : base()
+        public BevelTop()
         {
         }
 
@@ -4765,7 +4765,7 @@ namespace OfficeOpenXml.Office2010.Word
         /// <summary>
         /// Initializes a new instance of the BevelBottom class.
         /// </summary>
-        public BevelBottom() : base()
+        public BevelBottom()
         {
         }
 
@@ -4794,7 +4794,7 @@ namespace OfficeOpenXml.Office2010.Word
         /// <summary>
         /// Initializes a new instance of the BevelType class.
         /// </summary>
-        protected BevelType() : base()
+        protected BevelType()
         {
         }
 
@@ -4880,7 +4880,7 @@ namespace OfficeOpenXml.Office2010.Word
         /// <summary>
         /// Initializes a new instance of the ExtrusionColor class.
         /// </summary>
-        public ExtrusionColor() : base()
+        public ExtrusionColor()
         {
         }
 
@@ -4951,7 +4951,7 @@ namespace OfficeOpenXml.Office2010.Word
         /// <summary>
         /// Initializes a new instance of the ContourColor class.
         /// </summary>
-        public ContourColor() : base()
+        public ContourColor()
         {
         }
 
@@ -5022,7 +5022,7 @@ namespace OfficeOpenXml.Office2010.Word
         /// <summary>
         /// Initializes a new instance of the ColorType class.
         /// </summary>
-        protected ColorType() : base()
+        protected ColorType()
         {
         }
 
@@ -5098,7 +5098,7 @@ namespace OfficeOpenXml.Office2010.Word
         /// <summary>
         /// Initializes a new instance of the StyleSet class.
         /// </summary>
-        public StyleSet() : base()
+        public StyleSet()
         {
         }
 
@@ -5164,7 +5164,7 @@ namespace OfficeOpenXml.Office2010.Word
         /// <summary>
         /// Initializes a new instance of the CheckedState class.
         /// </summary>
-        public CheckedState() : base()
+        public CheckedState()
         {
         }
 
@@ -5193,7 +5193,7 @@ namespace OfficeOpenXml.Office2010.Word
         /// <summary>
         /// Initializes a new instance of the UncheckedState class.
         /// </summary>
-        public UncheckedState() : base()
+        public UncheckedState()
         {
         }
 
@@ -5222,7 +5222,7 @@ namespace OfficeOpenXml.Office2010.Word
         /// <summary>
         /// Initializes a new instance of the CheckBoxSymbolType class.
         /// </summary>
-        protected CheckBoxSymbolType() : base()
+        protected CheckBoxSymbolType()
         {
         }
 
@@ -5290,7 +5290,7 @@ namespace OfficeOpenXml.Office2010.Word
         /// <summary>
         /// Initializes a new instance of the NonVisualDrawingProperties class.
         /// </summary>
-        public NonVisualDrawingProperties() : base()
+        public NonVisualDrawingProperties()
         {
         }
 
@@ -5460,7 +5460,7 @@ namespace OfficeOpenXml.Office2010.Word
         /// <summary>
         /// Initializes a new instance of the NonVisualInkContentPartProperties class.
         /// </summary>
-        public NonVisualInkContentPartProperties() : base()
+        public NonVisualInkContentPartProperties()
         {
         }
 
@@ -5565,7 +5565,7 @@ namespace OfficeOpenXml.Office2010.Word
         /// <summary>
         /// Initializes a new instance of the WordNonVisualContentPartShapeProperties class.
         /// </summary>
-        public WordNonVisualContentPartShapeProperties() : base()
+        public WordNonVisualContentPartShapeProperties()
         {
         }
 
@@ -5658,7 +5658,7 @@ namespace OfficeOpenXml.Office2010.Word
         /// <summary>
         /// Initializes a new instance of the Transform2D class.
         /// </summary>
-        public Transform2D() : base()
+        public Transform2D()
         {
         }
 
@@ -5784,7 +5784,7 @@ namespace OfficeOpenXml.Office2010.Word
         /// <summary>
         /// Initializes a new instance of the OfficeArtExtensionList class.
         /// </summary>
-        public OfficeArtExtensionList() : base()
+        public OfficeArtExtensionList()
         {
         }
 

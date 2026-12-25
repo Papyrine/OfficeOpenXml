@@ -28,7 +28,7 @@ namespace OfficeOpenXml.Office2016.Presentation
         /// <summary>
         /// Initializes a new instance of the DesignElement class.
         /// </summary>
-        public DesignElement() : base()
+        public DesignElement()
         {
         }
 

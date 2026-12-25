@@ -34,7 +34,7 @@ namespace OfficeOpenXml.Bibliography
         /// <summary>
         /// Initializes a new instance of the Sources class.
         /// </summary>
-        public Sources() : base()
+        public Sources()
         {
         }
 
@@ -142,7 +142,7 @@ namespace OfficeOpenXml.Bibliography
         /// <summary>
         /// Initializes a new instance of the Person class.
         /// </summary>
-        public Person() : base()
+        public Person()
         {
         }
 
@@ -203,7 +203,7 @@ namespace OfficeOpenXml.Bibliography
         /// <summary>
         /// Initializes a new instance of the Last class.
         /// </summary>
-        public Last() : base()
+        public Last()
         {
         }
 
@@ -245,7 +245,7 @@ namespace OfficeOpenXml.Bibliography
         /// <summary>
         /// Initializes a new instance of the First class.
         /// </summary>
-        public First() : base()
+        public First()
         {
         }
 
@@ -287,7 +287,7 @@ namespace OfficeOpenXml.Bibliography
         /// <summary>
         /// Initializes a new instance of the Middle class.
         /// </summary>
-        public Middle() : base()
+        public Middle()
         {
         }
 
@@ -329,7 +329,7 @@ namespace OfficeOpenXml.Bibliography
         /// <summary>
         /// Initializes a new instance of the Corporate class.
         /// </summary>
-        public Corporate() : base()
+        public Corporate()
         {
         }
 
@@ -371,7 +371,7 @@ namespace OfficeOpenXml.Bibliography
         /// <summary>
         /// Initializes a new instance of the AbbreviatedCaseNumber class.
         /// </summary>
-        public AbbreviatedCaseNumber() : base()
+        public AbbreviatedCaseNumber()
         {
         }
 
@@ -413,7 +413,7 @@ namespace OfficeOpenXml.Bibliography
         /// <summary>
         /// Initializes a new instance of the AlbumTitle class.
         /// </summary>
-        public AlbumTitle() : base()
+        public AlbumTitle()
         {
         }
 
@@ -455,7 +455,7 @@ namespace OfficeOpenXml.Bibliography
         /// <summary>
         /// Initializes a new instance of the BookTitle class.
         /// </summary>
-        public BookTitle() : base()
+        public BookTitle()
         {
         }
 
@@ -497,7 +497,7 @@ namespace OfficeOpenXml.Bibliography
         /// <summary>
         /// Initializes a new instance of the Broadcaster class.
         /// </summary>
-        public Broadcaster() : base()
+        public Broadcaster()
         {
         }
 
@@ -539,7 +539,7 @@ namespace OfficeOpenXml.Bibliography
         /// <summary>
         /// Initializes a new instance of the BroadcastTitle class.
         /// </summary>
-        public BroadcastTitle() : base()
+        public BroadcastTitle()
         {
         }
 
@@ -581,7 +581,7 @@ namespace OfficeOpenXml.Bibliography
         /// <summary>
         /// Initializes a new instance of the CaseNumber class.
         /// </summary>
-        public CaseNumber() : base()
+        public CaseNumber()
         {
         }
 
@@ -623,7 +623,7 @@ namespace OfficeOpenXml.Bibliography
         /// <summary>
         /// Initializes a new instance of the ChapterNumber class.
         /// </summary>
-        public ChapterNumber() : base()
+        public ChapterNumber()
         {
         }
 
@@ -665,7 +665,7 @@ namespace OfficeOpenXml.Bibliography
         /// <summary>
         /// Initializes a new instance of the City class.
         /// </summary>
-        public City() : base()
+        public City()
         {
         }
 
@@ -707,7 +707,7 @@ namespace OfficeOpenXml.Bibliography
         /// <summary>
         /// Initializes a new instance of the Comments class.
         /// </summary>
-        public Comments() : base()
+        public Comments()
         {
         }
 
@@ -749,7 +749,7 @@ namespace OfficeOpenXml.Bibliography
         /// <summary>
         /// Initializes a new instance of the ConferenceName class.
         /// </summary>
-        public ConferenceName() : base()
+        public ConferenceName()
         {
         }
 
@@ -791,7 +791,7 @@ namespace OfficeOpenXml.Bibliography
         /// <summary>
         /// Initializes a new instance of the CountryRegion class.
         /// </summary>
-        public CountryRegion() : base()
+        public CountryRegion()
         {
         }
 
@@ -833,7 +833,7 @@ namespace OfficeOpenXml.Bibliography
         /// <summary>
         /// Initializes a new instance of the Court class.
         /// </summary>
-        public Court() : base()
+        public Court()
         {
         }
 
@@ -875,7 +875,7 @@ namespace OfficeOpenXml.Bibliography
         /// <summary>
         /// Initializes a new instance of the Day class.
         /// </summary>
-        public Day() : base()
+        public Day()
         {
         }
 
@@ -917,7 +917,7 @@ namespace OfficeOpenXml.Bibliography
         /// <summary>
         /// Initializes a new instance of the DayAccessed class.
         /// </summary>
-        public DayAccessed() : base()
+        public DayAccessed()
         {
         }
 
@@ -959,7 +959,7 @@ namespace OfficeOpenXml.Bibliography
         /// <summary>
         /// Initializes a new instance of the Department class.
         /// </summary>
-        public Department() : base()
+        public Department()
         {
         }
 
@@ -1001,7 +1001,7 @@ namespace OfficeOpenXml.Bibliography
         /// <summary>
         /// Initializes a new instance of the Distributor class.
         /// </summary>
-        public Distributor() : base()
+        public Distributor()
         {
         }
 
@@ -1043,7 +1043,7 @@ namespace OfficeOpenXml.Bibliography
         /// <summary>
         /// Initializes a new instance of the Edition class.
         /// </summary>
-        public Edition() : base()
+        public Edition()
         {
         }
 
@@ -1085,7 +1085,7 @@ namespace OfficeOpenXml.Bibliography
         /// <summary>
         /// Initializes a new instance of the GuidString class.
         /// </summary>
-        public GuidString() : base()
+        public GuidString()
         {
         }
 
@@ -1127,7 +1127,7 @@ namespace OfficeOpenXml.Bibliography
         /// <summary>
         /// Initializes a new instance of the Institution class.
         /// </summary>
-        public Institution() : base()
+        public Institution()
         {
         }
 
@@ -1169,7 +1169,7 @@ namespace OfficeOpenXml.Bibliography
         /// <summary>
         /// Initializes a new instance of the InternetSiteTitle class.
         /// </summary>
-        public InternetSiteTitle() : base()
+        public InternetSiteTitle()
         {
         }
 
@@ -1211,7 +1211,7 @@ namespace OfficeOpenXml.Bibliography
         /// <summary>
         /// Initializes a new instance of the Issue class.
         /// </summary>
-        public Issue() : base()
+        public Issue()
         {
         }
 
@@ -1253,7 +1253,7 @@ namespace OfficeOpenXml.Bibliography
         /// <summary>
         /// Initializes a new instance of the JournalName class.
         /// </summary>
-        public JournalName() : base()
+        public JournalName()
         {
         }
 
@@ -1295,7 +1295,7 @@ namespace OfficeOpenXml.Bibliography
         /// <summary>
         /// Initializes a new instance of the LcId class.
         /// </summary>
-        public LcId() : base()
+        public LcId()
         {
         }
 
@@ -1337,7 +1337,7 @@ namespace OfficeOpenXml.Bibliography
         /// <summary>
         /// Initializes a new instance of the Medium class.
         /// </summary>
-        public Medium() : base()
+        public Medium()
         {
         }
 
@@ -1379,7 +1379,7 @@ namespace OfficeOpenXml.Bibliography
         /// <summary>
         /// Initializes a new instance of the Month class.
         /// </summary>
-        public Month() : base()
+        public Month()
         {
         }
 
@@ -1421,7 +1421,7 @@ namespace OfficeOpenXml.Bibliography
         /// <summary>
         /// Initializes a new instance of the MonthAccessed class.
         /// </summary>
-        public MonthAccessed() : base()
+        public MonthAccessed()
         {
         }
 
@@ -1463,7 +1463,7 @@ namespace OfficeOpenXml.Bibliography
         /// <summary>
         /// Initializes a new instance of the NumberVolumes class.
         /// </summary>
-        public NumberVolumes() : base()
+        public NumberVolumes()
         {
         }
 
@@ -1505,7 +1505,7 @@ namespace OfficeOpenXml.Bibliography
         /// <summary>
         /// Initializes a new instance of the Pages class.
         /// </summary>
-        public Pages() : base()
+        public Pages()
         {
         }
 
@@ -1547,7 +1547,7 @@ namespace OfficeOpenXml.Bibliography
         /// <summary>
         /// Initializes a new instance of the PatentNumber class.
         /// </summary>
-        public PatentNumber() : base()
+        public PatentNumber()
         {
         }
 
@@ -1589,7 +1589,7 @@ namespace OfficeOpenXml.Bibliography
         /// <summary>
         /// Initializes a new instance of the PeriodicalTitle class.
         /// </summary>
-        public PeriodicalTitle() : base()
+        public PeriodicalTitle()
         {
         }
 
@@ -1631,7 +1631,7 @@ namespace OfficeOpenXml.Bibliography
         /// <summary>
         /// Initializes a new instance of the ProductionCompany class.
         /// </summary>
-        public ProductionCompany() : base()
+        public ProductionCompany()
         {
         }
 
@@ -1673,7 +1673,7 @@ namespace OfficeOpenXml.Bibliography
         /// <summary>
         /// Initializes a new instance of the PublicationTitle class.
         /// </summary>
-        public PublicationTitle() : base()
+        public PublicationTitle()
         {
         }
 
@@ -1715,7 +1715,7 @@ namespace OfficeOpenXml.Bibliography
         /// <summary>
         /// Initializes a new instance of the Publisher class.
         /// </summary>
-        public Publisher() : base()
+        public Publisher()
         {
         }
 
@@ -1757,7 +1757,7 @@ namespace OfficeOpenXml.Bibliography
         /// <summary>
         /// Initializes a new instance of the RecordingNumber class.
         /// </summary>
-        public RecordingNumber() : base()
+        public RecordingNumber()
         {
         }
 
@@ -1799,7 +1799,7 @@ namespace OfficeOpenXml.Bibliography
         /// <summary>
         /// Initializes a new instance of the ReferenceOrder class.
         /// </summary>
-        public ReferenceOrder() : base()
+        public ReferenceOrder()
         {
         }
 
@@ -1841,7 +1841,7 @@ namespace OfficeOpenXml.Bibliography
         /// <summary>
         /// Initializes a new instance of the Reporter class.
         /// </summary>
-        public Reporter() : base()
+        public Reporter()
         {
         }
 
@@ -1883,7 +1883,7 @@ namespace OfficeOpenXml.Bibliography
         /// <summary>
         /// Initializes a new instance of the ShortTitle class.
         /// </summary>
-        public ShortTitle() : base()
+        public ShortTitle()
         {
         }
 
@@ -1925,7 +1925,7 @@ namespace OfficeOpenXml.Bibliography
         /// <summary>
         /// Initializes a new instance of the StandardNumber class.
         /// </summary>
-        public StandardNumber() : base()
+        public StandardNumber()
         {
         }
 
@@ -1967,7 +1967,7 @@ namespace OfficeOpenXml.Bibliography
         /// <summary>
         /// Initializes a new instance of the StateProvince class.
         /// </summary>
-        public StateProvince() : base()
+        public StateProvince()
         {
         }
 
@@ -2009,7 +2009,7 @@ namespace OfficeOpenXml.Bibliography
         /// <summary>
         /// Initializes a new instance of the Station class.
         /// </summary>
-        public Station() : base()
+        public Station()
         {
         }
 
@@ -2051,7 +2051,7 @@ namespace OfficeOpenXml.Bibliography
         /// <summary>
         /// Initializes a new instance of the Tag class.
         /// </summary>
-        public Tag() : base()
+        public Tag()
         {
         }
 
@@ -2093,7 +2093,7 @@ namespace OfficeOpenXml.Bibliography
         /// <summary>
         /// Initializes a new instance of the Theater class.
         /// </summary>
-        public Theater() : base()
+        public Theater()
         {
         }
 
@@ -2135,7 +2135,7 @@ namespace OfficeOpenXml.Bibliography
         /// <summary>
         /// Initializes a new instance of the ThesisType class.
         /// </summary>
-        public ThesisType() : base()
+        public ThesisType()
         {
         }
 
@@ -2177,7 +2177,7 @@ namespace OfficeOpenXml.Bibliography
         /// <summary>
         /// Initializes a new instance of the Title class.
         /// </summary>
-        public Title() : base()
+        public Title()
         {
         }
 
@@ -2219,7 +2219,7 @@ namespace OfficeOpenXml.Bibliography
         /// <summary>
         /// Initializes a new instance of the PatentType class.
         /// </summary>
-        public PatentType() : base()
+        public PatentType()
         {
         }
 
@@ -2261,7 +2261,7 @@ namespace OfficeOpenXml.Bibliography
         /// <summary>
         /// Initializes a new instance of the UrlString class.
         /// </summary>
-        public UrlString() : base()
+        public UrlString()
         {
         }
 
@@ -2303,7 +2303,7 @@ namespace OfficeOpenXml.Bibliography
         /// <summary>
         /// Initializes a new instance of the Version class.
         /// </summary>
-        public Version() : base()
+        public Version()
         {
         }
 
@@ -2345,7 +2345,7 @@ namespace OfficeOpenXml.Bibliography
         /// <summary>
         /// Initializes a new instance of the Volume class.
         /// </summary>
-        public Volume() : base()
+        public Volume()
         {
         }
 
@@ -2387,7 +2387,7 @@ namespace OfficeOpenXml.Bibliography
         /// <summary>
         /// Initializes a new instance of the Year class.
         /// </summary>
-        public Year() : base()
+        public Year()
         {
         }
 
@@ -2429,7 +2429,7 @@ namespace OfficeOpenXml.Bibliography
         /// <summary>
         /// Initializes a new instance of the YearAccessed class.
         /// </summary>
-        public YearAccessed() : base()
+        public YearAccessed()
         {
         }
 
@@ -2477,7 +2477,7 @@ namespace OfficeOpenXml.Bibliography
         /// <summary>
         /// Initializes a new instance of the NameList class.
         /// </summary>
-        public NameList() : base()
+        public NameList()
         {
         }
 
@@ -2540,7 +2540,7 @@ namespace OfficeOpenXml.Bibliography
         /// <summary>
         /// Initializes a new instance of the Artist class.
         /// </summary>
-        public Artist() : base()
+        public Artist()
         {
         }
 
@@ -2602,7 +2602,7 @@ namespace OfficeOpenXml.Bibliography
         /// <summary>
         /// Initializes a new instance of the BookAuthor class.
         /// </summary>
-        public BookAuthor() : base()
+        public BookAuthor()
         {
         }
 
@@ -2664,7 +2664,7 @@ namespace OfficeOpenXml.Bibliography
         /// <summary>
         /// Initializes a new instance of the Compiler class.
         /// </summary>
-        public Compiler() : base()
+        public Compiler()
         {
         }
 
@@ -2726,7 +2726,7 @@ namespace OfficeOpenXml.Bibliography
         /// <summary>
         /// Initializes a new instance of the Composer class.
         /// </summary>
-        public Composer() : base()
+        public Composer()
         {
         }
 
@@ -2788,7 +2788,7 @@ namespace OfficeOpenXml.Bibliography
         /// <summary>
         /// Initializes a new instance of the Conductor class.
         /// </summary>
-        public Conductor() : base()
+        public Conductor()
         {
         }
 
@@ -2850,7 +2850,7 @@ namespace OfficeOpenXml.Bibliography
         /// <summary>
         /// Initializes a new instance of the Counsel class.
         /// </summary>
-        public Counsel() : base()
+        public Counsel()
         {
         }
 
@@ -2912,7 +2912,7 @@ namespace OfficeOpenXml.Bibliography
         /// <summary>
         /// Initializes a new instance of the Director class.
         /// </summary>
-        public Director() : base()
+        public Director()
         {
         }
 
@@ -2974,7 +2974,7 @@ namespace OfficeOpenXml.Bibliography
         /// <summary>
         /// Initializes a new instance of the Editor class.
         /// </summary>
-        public Editor() : base()
+        public Editor()
         {
         }
 
@@ -3036,7 +3036,7 @@ namespace OfficeOpenXml.Bibliography
         /// <summary>
         /// Initializes a new instance of the Interviewee class.
         /// </summary>
-        public Interviewee() : base()
+        public Interviewee()
         {
         }
 
@@ -3098,7 +3098,7 @@ namespace OfficeOpenXml.Bibliography
         /// <summary>
         /// Initializes a new instance of the Interviewer class.
         /// </summary>
-        public Interviewer() : base()
+        public Interviewer()
         {
         }
 
@@ -3160,7 +3160,7 @@ namespace OfficeOpenXml.Bibliography
         /// <summary>
         /// Initializes a new instance of the Inventor class.
         /// </summary>
-        public Inventor() : base()
+        public Inventor()
         {
         }
 
@@ -3222,7 +3222,7 @@ namespace OfficeOpenXml.Bibliography
         /// <summary>
         /// Initializes a new instance of the ProducerName class.
         /// </summary>
-        public ProducerName() : base()
+        public ProducerName()
         {
         }
 
@@ -3284,7 +3284,7 @@ namespace OfficeOpenXml.Bibliography
         /// <summary>
         /// Initializes a new instance of the Translator class.
         /// </summary>
-        public Translator() : base()
+        public Translator()
         {
         }
 
@@ -3346,7 +3346,7 @@ namespace OfficeOpenXml.Bibliography
         /// <summary>
         /// Initializes a new instance of the Writer class.
         /// </summary>
-        public Writer() : base()
+        public Writer()
         {
         }
 
@@ -3408,7 +3408,7 @@ namespace OfficeOpenXml.Bibliography
         /// <summary>
         /// Initializes a new instance of the NameType class.
         /// </summary>
-        protected NameType() : base()
+        protected NameType()
         {
         }
 
@@ -3477,7 +3477,7 @@ namespace OfficeOpenXml.Bibliography
         /// <summary>
         /// Initializes a new instance of the Author class.
         /// </summary>
-        public Author() : base()
+        public Author()
         {
         }
 
@@ -3544,7 +3544,7 @@ namespace OfficeOpenXml.Bibliography
         /// <summary>
         /// Initializes a new instance of the Performer class.
         /// </summary>
-        public Performer() : base()
+        public Performer()
         {
         }
 
@@ -3611,7 +3611,7 @@ namespace OfficeOpenXml.Bibliography
         /// <summary>
         /// Initializes a new instance of the NameOrCorporateType class.
         /// </summary>
-        protected NameOrCorporateType() : base()
+        protected NameOrCorporateType()
         {
         }
 
@@ -3708,7 +3708,7 @@ namespace OfficeOpenXml.Bibliography
         /// <summary>
         /// Initializes a new instance of the AuthorList class.
         /// </summary>
-        public AuthorList() : base()
+        public AuthorList()
         {
         }
 
@@ -4006,7 +4006,7 @@ namespace OfficeOpenXml.Bibliography
         /// <summary>
         /// Initializes a new instance of the SourceType class.
         /// </summary>
-        public SourceType() : base()
+        public SourceType()
         {
         }
 
@@ -4105,7 +4105,7 @@ namespace OfficeOpenXml.Bibliography
         /// <summary>
         /// Initializes a new instance of the Source class.
         /// </summary>
-        public Source() : base()
+        public Source()
         {
         }
 

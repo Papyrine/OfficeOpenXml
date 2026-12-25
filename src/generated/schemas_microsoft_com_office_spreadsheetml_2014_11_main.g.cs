@@ -34,7 +34,7 @@ namespace OfficeOpenXml.Office2016.ExcelAc
         /// <summary>
         /// Initializes a new instance of the ModelTimeGroupings class.
         /// </summary>
-        public ModelTimeGroupings() : base()
+        public ModelTimeGroupings()
         {
         }
 
@@ -98,7 +98,7 @@ namespace OfficeOpenXml.Office2016.ExcelAc
         /// <summary>
         /// Initializes a new instance of the ModelTimeGrouping class.
         /// </summary>
-        public ModelTimeGrouping() : base()
+        public ModelTimeGrouping()
         {
         }
 
@@ -199,7 +199,7 @@ namespace OfficeOpenXml.Office2016.ExcelAc
         /// <summary>
         /// Initializes a new instance of the CalculatedTimeColumn class.
         /// </summary>
-        public CalculatedTimeColumn() : base()
+        public CalculatedTimeColumn()
         {
         }
 

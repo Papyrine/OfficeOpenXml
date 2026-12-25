@@ -49,7 +49,7 @@ namespace OfficeOpenXml.Office2019.Drawing.Model3D
         /// <summary>
         /// Initializes a new instance of the Model3D class.
         /// </summary>
-        public Model3D() : base()
+        public Model3D()
         {
         }
 
@@ -244,7 +244,7 @@ namespace OfficeOpenXml.Office2019.Drawing.Model3D
         /// <summary>
         /// Initializes a new instance of the SxRatio class.
         /// </summary>
-        public SxRatio() : base()
+        public SxRatio()
         {
         }
 
@@ -273,7 +273,7 @@ namespace OfficeOpenXml.Office2019.Drawing.Model3D
         /// <summary>
         /// Initializes a new instance of the SyRatio class.
         /// </summary>
-        public SyRatio() : base()
+        public SyRatio()
         {
         }
 
@@ -302,7 +302,7 @@ namespace OfficeOpenXml.Office2019.Drawing.Model3D
         /// <summary>
         /// Initializes a new instance of the SzRatio class.
         /// </summary>
-        public SzRatio() : base()
+        public SzRatio()
         {
         }
 
@@ -331,7 +331,7 @@ namespace OfficeOpenXml.Office2019.Drawing.Model3D
         /// <summary>
         /// Initializes a new instance of the RatioType class.
         /// </summary>
-        protected RatioType() : base()
+        protected RatioType()
         {
         }
 
@@ -384,7 +384,7 @@ namespace OfficeOpenXml.Office2019.Drawing.Model3D
         /// <summary>
         /// Initializes a new instance of the MeterPerModelUnitPositiveRatio class.
         /// </summary>
-        public MeterPerModelUnitPositiveRatio() : base()
+        public MeterPerModelUnitPositiveRatio()
         {
         }
 
@@ -413,7 +413,7 @@ namespace OfficeOpenXml.Office2019.Drawing.Model3D
         /// <summary>
         /// Initializes a new instance of the SzPositiveRatio class.
         /// </summary>
-        public SzPositiveRatio() : base()
+        public SzPositiveRatio()
         {
         }
 
@@ -442,7 +442,7 @@ namespace OfficeOpenXml.Office2019.Drawing.Model3D
         /// <summary>
         /// Initializes a new instance of the IlluminancePositiveRatio class.
         /// </summary>
-        public IlluminancePositiveRatio() : base()
+        public IlluminancePositiveRatio()
         {
         }
 
@@ -471,7 +471,7 @@ namespace OfficeOpenXml.Office2019.Drawing.Model3D
         /// <summary>
         /// Initializes a new instance of the IntensityPositiveRatio class.
         /// </summary>
-        public IntensityPositiveRatio() : base()
+        public IntensityPositiveRatio()
         {
         }
 
@@ -500,7 +500,7 @@ namespace OfficeOpenXml.Office2019.Drawing.Model3D
         /// <summary>
         /// Initializes a new instance of the OpenXmlPositiveRatioElement class.
         /// </summary>
-        protected OpenXmlPositiveRatioElement() : base()
+        protected OpenXmlPositiveRatioElement()
         {
         }
 
@@ -553,7 +553,7 @@ namespace OfficeOpenXml.Office2019.Drawing.Model3D
         /// <summary>
         /// Initializes a new instance of the PreTransVector3D class.
         /// </summary>
-        public PreTransVector3D() : base()
+        public PreTransVector3D()
         {
         }
 
@@ -582,7 +582,7 @@ namespace OfficeOpenXml.Office2019.Drawing.Model3D
         /// <summary>
         /// Initializes a new instance of the PostTransVector3D class.
         /// </summary>
-        public PostTransVector3D() : base()
+        public PostTransVector3D()
         {
         }
 
@@ -611,7 +611,7 @@ namespace OfficeOpenXml.Office2019.Drawing.Model3D
         /// <summary>
         /// Initializes a new instance of the UpVector3D class.
         /// </summary>
-        public UpVector3D() : base()
+        public UpVector3D()
         {
         }
 
@@ -640,7 +640,7 @@ namespace OfficeOpenXml.Office2019.Drawing.Model3D
         /// <summary>
         /// Initializes a new instance of the Vector3DType class.
         /// </summary>
-        protected Vector3DType() : base()
+        protected Vector3DType()
         {
         }
 
@@ -718,7 +718,7 @@ namespace OfficeOpenXml.Office2019.Drawing.Model3D
         /// <summary>
         /// Initializes a new instance of the Scale3D class.
         /// </summary>
-        public Scale3D() : base()
+        public Scale3D()
         {
         }
 
@@ -819,7 +819,7 @@ namespace OfficeOpenXml.Office2019.Drawing.Model3D
         /// <summary>
         /// Initializes a new instance of the Rotate3D class.
         /// </summary>
-        public Rotate3D() : base()
+        public Rotate3D()
         {
         }
 
@@ -888,7 +888,7 @@ namespace OfficeOpenXml.Office2019.Drawing.Model3D
         /// <summary>
         /// Initializes a new instance of the OfficeArtExtensionList class.
         /// </summary>
-        public OfficeArtExtensionList() : base()
+        public OfficeArtExtensionList()
         {
         }
 
@@ -952,7 +952,7 @@ namespace OfficeOpenXml.Office2019.Drawing.Model3D
         /// <summary>
         /// Initializes a new instance of the PosPoint3D class.
         /// </summary>
-        public PosPoint3D() : base()
+        public PosPoint3D()
         {
         }
 
@@ -981,7 +981,7 @@ namespace OfficeOpenXml.Office2019.Drawing.Model3D
         /// <summary>
         /// Initializes a new instance of the LookAtPoint3D class.
         /// </summary>
-        public LookAtPoint3D() : base()
+        public LookAtPoint3D()
         {
         }
 
@@ -1010,7 +1010,7 @@ namespace OfficeOpenXml.Office2019.Drawing.Model3D
         /// <summary>
         /// Initializes a new instance of the OpenXmlPoint3DElement class.
         /// </summary>
-        protected OpenXmlPoint3DElement() : base()
+        protected OpenXmlPoint3DElement()
         {
         }
 
@@ -1087,7 +1087,7 @@ namespace OfficeOpenXml.Office2019.Drawing.Model3D
         /// <summary>
         /// Initializes a new instance of the OrthographicProjection class.
         /// </summary>
-        public OrthographicProjection() : base()
+        public OrthographicProjection()
         {
         }
 
@@ -1179,7 +1179,7 @@ namespace OfficeOpenXml.Office2019.Drawing.Model3D
         /// <summary>
         /// Initializes a new instance of the PerspectiveProjection class.
         /// </summary>
-        public PerspectiveProjection() : base()
+        public PerspectiveProjection()
         {
         }
 
@@ -1289,7 +1289,7 @@ namespace OfficeOpenXml.Office2019.Drawing.Model3D
         /// <summary>
         /// Initializes a new instance of the Blip class.
         /// </summary>
-        public Blip() : base()
+        public Blip()
         {
         }
 
@@ -1438,7 +1438,7 @@ namespace OfficeOpenXml.Office2019.Drawing.Model3D
         /// <summary>
         /// Initializes a new instance of the ColorType class.
         /// </summary>
-        public ColorType() : base()
+        public ColorType()
         {
         }
 
@@ -1597,7 +1597,7 @@ namespace OfficeOpenXml.Office2019.Drawing.Model3D
         /// <summary>
         /// Initializes a new instance of the Model3DExtension class.
         /// </summary>
-        public Model3DExtension() : base()
+        public Model3DExtension()
         {
         }
 
@@ -1694,7 +1694,7 @@ namespace OfficeOpenXml.Office2019.Drawing.Model3D
         /// <summary>
         /// Initializes a new instance of the ShapeProperties class.
         /// </summary>
-        public ShapeProperties() : base()
+        public ShapeProperties()
         {
         }
 
@@ -1837,7 +1837,7 @@ namespace OfficeOpenXml.Office2019.Drawing.Model3D
         /// <summary>
         /// Initializes a new instance of the Model3DCamera class.
         /// </summary>
-        public Model3DCamera() : base()
+        public Model3DCamera()
         {
         }
 
@@ -1958,7 +1958,7 @@ namespace OfficeOpenXml.Office2019.Drawing.Model3D
         /// <summary>
         /// Initializes a new instance of the Model3DTransform class.
         /// </summary>
-        public Model3DTransform() : base()
+        public Model3DTransform()
         {
         }
 
@@ -2104,7 +2104,7 @@ namespace OfficeOpenXml.Office2019.Drawing.Model3D
         /// <summary>
         /// Initializes a new instance of the PictureAttributionSourceURL class.
         /// </summary>
-        public PictureAttributionSourceURL() : base()
+        public PictureAttributionSourceURL()
         {
         }
 
@@ -2157,7 +2157,7 @@ namespace OfficeOpenXml.Office2019.Drawing.Model3D
         /// <summary>
         /// Initializes a new instance of the Model3DRaster class.
         /// </summary>
-        public Model3DRaster() : base()
+        public Model3DRaster()
         {
         }
 
@@ -2263,7 +2263,7 @@ namespace OfficeOpenXml.Office2019.Drawing.Model3D
         /// <summary>
         /// Initializes a new instance of the Model3DExtensionList class.
         /// </summary>
-        public Model3DExtensionList() : base()
+        public Model3DExtensionList()
         {
         }
 
@@ -2327,7 +2327,7 @@ namespace OfficeOpenXml.Office2019.Drawing.Model3D
         /// <summary>
         /// Initializes a new instance of the ObjectViewport class.
         /// </summary>
-        public ObjectViewport() : base()
+        public ObjectViewport()
         {
         }
 
@@ -2420,7 +2420,7 @@ namespace OfficeOpenXml.Office2019.Drawing.Model3D
         /// <summary>
         /// Initializes a new instance of the WindowViewport class.
         /// </summary>
-        public WindowViewport() : base()
+        public WindowViewport()
         {
         }
 
@@ -2499,7 +2499,7 @@ namespace OfficeOpenXml.Office2019.Drawing.Model3D
         /// <summary>
         /// Initializes a new instance of the AmbientLight class.
         /// </summary>
-        public AmbientLight() : base()
+        public AmbientLight()
         {
         }
 
@@ -2621,7 +2621,7 @@ namespace OfficeOpenXml.Office2019.Drawing.Model3D
         /// <summary>
         /// Initializes a new instance of the PointLight class.
         /// </summary>
-        public PointLight() : base()
+        public PointLight()
         {
         }
 
@@ -2774,7 +2774,7 @@ namespace OfficeOpenXml.Office2019.Drawing.Model3D
         /// <summary>
         /// Initializes a new instance of the SpotLight class.
         /// </summary>
-        public SpotLight() : base()
+        public SpotLight()
         {
         }
 
@@ -2957,7 +2957,7 @@ namespace OfficeOpenXml.Office2019.Drawing.Model3D
         /// <summary>
         /// Initializes a new instance of the DirectionalLight class.
         /// </summary>
-        public DirectionalLight() : base()
+        public DirectionalLight()
         {
         }
 
@@ -3115,7 +3115,7 @@ namespace OfficeOpenXml.Office2019.Drawing.Model3D
         /// <summary>
         /// Initializes a new instance of the UnknownLight class.
         /// </summary>
-        public UnknownLight() : base()
+        public UnknownLight()
         {
         }
 

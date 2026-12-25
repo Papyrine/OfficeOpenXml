@@ -36,7 +36,7 @@ namespace OfficeOpenXml.Office2019.Excel.ThreadedComments
         /// <summary>
         /// Initializes a new instance of the PersonList class.
         /// </summary>
-        public PersonList() : base()
+        public PersonList()
         {
         }
 
@@ -134,7 +134,7 @@ namespace OfficeOpenXml.Office2019.Excel.ThreadedComments
         /// <summary>
         /// Initializes a new instance of the ThreadedComments class.
         /// </summary>
-        public ThreadedComments() : base()
+        public ThreadedComments()
         {
         }
 
@@ -231,7 +231,7 @@ namespace OfficeOpenXml.Office2019.Excel.ThreadedComments
         /// <summary>
         /// Initializes a new instance of the Person class.
         /// </summary>
-        public Person() : base()
+        public Person()
         {
         }
 
@@ -360,7 +360,7 @@ namespace OfficeOpenXml.Office2019.Excel.ThreadedComments
         /// <summary>
         /// Initializes a new instance of the ExtensionList class.
         /// </summary>
-        public ExtensionList() : base()
+        public ExtensionList()
         {
         }
 
@@ -432,7 +432,7 @@ namespace OfficeOpenXml.Office2019.Excel.ThreadedComments
         /// <summary>
         /// Initializes a new instance of the ThreadedComment class.
         /// </summary>
-        public ThreadedComment() : base()
+        public ThreadedComment()
         {
         }
 
@@ -611,7 +611,7 @@ namespace OfficeOpenXml.Office2019.Excel.ThreadedComments
         /// <summary>
         /// Initializes a new instance of the ThreadedCommentText class.
         /// </summary>
-        public ThreadedCommentText() : base()
+        public ThreadedCommentText()
         {
         }
 
@@ -659,7 +659,7 @@ namespace OfficeOpenXml.Office2019.Excel.ThreadedComments
         /// <summary>
         /// Initializes a new instance of the ThreadedCommentMentions class.
         /// </summary>
-        public ThreadedCommentMentions() : base()
+        public ThreadedCommentMentions()
         {
         }
 
@@ -717,7 +717,7 @@ namespace OfficeOpenXml.Office2019.Excel.ThreadedComments
         /// <summary>
         /// Initializes a new instance of the Mention class.
         /// </summary>
-        public Mention() : base()
+        public Mention()
         {
         }
 

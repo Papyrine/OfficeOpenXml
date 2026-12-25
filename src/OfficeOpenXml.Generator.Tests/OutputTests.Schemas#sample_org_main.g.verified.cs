@@ -37,7 +37,7 @@ namespace Sample.Main
         /// <summary>
         /// Initializes a new instance of the Document class.
         /// </summary>
-        public Document() : base()
+        public Document()
         {
         }
 
@@ -198,7 +198,7 @@ namespace Sample.Main
         /// <summary>
         /// Initializes a new instance of the Slide class.
         /// </summary>
-        public Slide() : base()
+        public Slide()
         {
         }
 
@@ -257,7 +257,7 @@ namespace Sample.Main
         /// <summary>
         /// Initializes a new instance of the Settings class.
         /// </summary>
-        public Settings() : base()
+        public Settings()
         {
         }
 
@@ -285,7 +285,7 @@ namespace Sample.Main
         /// <summary>
         /// Initializes a new instance of the ShapeType class.
         /// </summary>
-        protected ShapeType() : base()
+        protected ShapeType()
         {
         }
 
@@ -309,7 +309,7 @@ namespace Sample.Main
         /// <summary>
         /// Initializes a new instance of the Text class.
         /// </summary>
-        public Text() : base()
+        public Text()
         {
         }
 

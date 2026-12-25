@@ -34,7 +34,7 @@ namespace OfficeOpenXml.CustomXmlSchemaReferences
         /// <summary>
         /// Initializes a new instance of the SchemaLibrary class.
         /// </summary>
-        public SchemaLibrary() : base()
+        public SchemaLibrary()
         {
         }
 
@@ -91,7 +91,7 @@ namespace OfficeOpenXml.CustomXmlSchemaReferences
         /// <summary>
         /// Initializes a new instance of the Schema class.
         /// </summary>
-        public Schema() : base()
+        public Schema()
         {
         }
 

@@ -68,7 +68,7 @@ namespace OfficeOpenXml.VariantTypes
         /// <summary>
         /// Initializes a new instance of the Variant class.
         /// </summary>
-        public Variant() : base()
+        public Variant()
         {
         }
 
@@ -674,7 +674,7 @@ namespace OfficeOpenXml.VariantTypes
         /// <summary>
         /// Initializes a new instance of the VTVector class.
         /// </summary>
-        public VTVector() : base()
+        public VTVector()
         {
         }
 
@@ -822,7 +822,7 @@ namespace OfficeOpenXml.VariantTypes
         /// <summary>
         /// Initializes a new instance of the VTArray class.
         /// </summary>
-        public VTArray() : base()
+        public VTArray()
         {
         }
 
@@ -954,7 +954,7 @@ namespace OfficeOpenXml.VariantTypes
         /// <summary>
         /// Initializes a new instance of the VTBlob class.
         /// </summary>
-        public VTBlob() : base()
+        public VTBlob()
         {
         }
 
@@ -996,7 +996,7 @@ namespace OfficeOpenXml.VariantTypes
         /// <summary>
         /// Initializes a new instance of the VTOBlob class.
         /// </summary>
-        public VTOBlob() : base()
+        public VTOBlob()
         {
         }
 
@@ -1038,7 +1038,7 @@ namespace OfficeOpenXml.VariantTypes
         /// <summary>
         /// Initializes a new instance of the VTStreamData class.
         /// </summary>
-        public VTStreamData() : base()
+        public VTStreamData()
         {
         }
 
@@ -1080,7 +1080,7 @@ namespace OfficeOpenXml.VariantTypes
         /// <summary>
         /// Initializes a new instance of the VTOStreamData class.
         /// </summary>
-        public VTOStreamData() : base()
+        public VTOStreamData()
         {
         }
 
@@ -1122,7 +1122,7 @@ namespace OfficeOpenXml.VariantTypes
         /// <summary>
         /// Initializes a new instance of the VTStorage class.
         /// </summary>
-        public VTStorage() : base()
+        public VTStorage()
         {
         }
 
@@ -1164,7 +1164,7 @@ namespace OfficeOpenXml.VariantTypes
         /// <summary>
         /// Initializes a new instance of the VTOStorage class.
         /// </summary>
-        public VTOStorage() : base()
+        public VTOStorage()
         {
         }
 
@@ -1206,7 +1206,7 @@ namespace OfficeOpenXml.VariantTypes
         /// <summary>
         /// Initializes a new instance of the VTEmpty class.
         /// </summary>
-        public VTEmpty() : base()
+        public VTEmpty()
         {
         }
 
@@ -1234,7 +1234,7 @@ namespace OfficeOpenXml.VariantTypes
         /// <summary>
         /// Initializes a new instance of the VTNull class.
         /// </summary>
-        public VTNull() : base()
+        public VTNull()
         {
         }
 
@@ -1262,7 +1262,7 @@ namespace OfficeOpenXml.VariantTypes
         /// <summary>
         /// Initializes a new instance of the VTByte class.
         /// </summary>
-        public VTByte() : base()
+        public VTByte()
         {
         }
 
@@ -1304,7 +1304,7 @@ namespace OfficeOpenXml.VariantTypes
         /// <summary>
         /// Initializes a new instance of the VTShort class.
         /// </summary>
-        public VTShort() : base()
+        public VTShort()
         {
         }
 
@@ -1346,7 +1346,7 @@ namespace OfficeOpenXml.VariantTypes
         /// <summary>
         /// Initializes a new instance of the VTInt32 class.
         /// </summary>
-        public VTInt32() : base()
+        public VTInt32()
         {
         }
 
@@ -1388,7 +1388,7 @@ namespace OfficeOpenXml.VariantTypes
         /// <summary>
         /// Initializes a new instance of the VTInteger class.
         /// </summary>
-        public VTInteger() : base()
+        public VTInteger()
         {
         }
 
@@ -1430,7 +1430,7 @@ namespace OfficeOpenXml.VariantTypes
         /// <summary>
         /// Initializes a new instance of the VTInt64 class.
         /// </summary>
-        public VTInt64() : base()
+        public VTInt64()
         {
         }
 
@@ -1472,7 +1472,7 @@ namespace OfficeOpenXml.VariantTypes
         /// <summary>
         /// Initializes a new instance of the VTUnsignedByte class.
         /// </summary>
-        public VTUnsignedByte() : base()
+        public VTUnsignedByte()
         {
         }
 
@@ -1514,7 +1514,7 @@ namespace OfficeOpenXml.VariantTypes
         /// <summary>
         /// Initializes a new instance of the VTUnsignedShort class.
         /// </summary>
-        public VTUnsignedShort() : base()
+        public VTUnsignedShort()
         {
         }
 
@@ -1556,7 +1556,7 @@ namespace OfficeOpenXml.VariantTypes
         /// <summary>
         /// Initializes a new instance of the VTUnsignedInt32 class.
         /// </summary>
-        public VTUnsignedInt32() : base()
+        public VTUnsignedInt32()
         {
         }
 
@@ -1598,7 +1598,7 @@ namespace OfficeOpenXml.VariantTypes
         /// <summary>
         /// Initializes a new instance of the VTUnsignedInteger class.
         /// </summary>
-        public VTUnsignedInteger() : base()
+        public VTUnsignedInteger()
         {
         }
 
@@ -1640,7 +1640,7 @@ namespace OfficeOpenXml.VariantTypes
         /// <summary>
         /// Initializes a new instance of the VTUnsignedInt64 class.
         /// </summary>
-        public VTUnsignedInt64() : base()
+        public VTUnsignedInt64()
         {
         }
 
@@ -1682,7 +1682,7 @@ namespace OfficeOpenXml.VariantTypes
         /// <summary>
         /// Initializes a new instance of the VTFloat class.
         /// </summary>
-        public VTFloat() : base()
+        public VTFloat()
         {
         }
 
@@ -1724,7 +1724,7 @@ namespace OfficeOpenXml.VariantTypes
         /// <summary>
         /// Initializes a new instance of the VTDouble class.
         /// </summary>
-        public VTDouble() : base()
+        public VTDouble()
         {
         }
 
@@ -1766,7 +1766,7 @@ namespace OfficeOpenXml.VariantTypes
         /// <summary>
         /// Initializes a new instance of the VTDecimal class.
         /// </summary>
-        public VTDecimal() : base()
+        public VTDecimal()
         {
         }
 
@@ -1808,7 +1808,7 @@ namespace OfficeOpenXml.VariantTypes
         /// <summary>
         /// Initializes a new instance of the VTLPSTR class.
         /// </summary>
-        public VTLPSTR() : base()
+        public VTLPSTR()
         {
         }
 
@@ -1849,7 +1849,7 @@ namespace OfficeOpenXml.VariantTypes
         /// <summary>
         /// Initializes a new instance of the VTLPWSTR class.
         /// </summary>
-        public VTLPWSTR() : base()
+        public VTLPWSTR()
         {
         }
 
@@ -1890,7 +1890,7 @@ namespace OfficeOpenXml.VariantTypes
         /// <summary>
         /// Initializes a new instance of the VTBString class.
         /// </summary>
-        public VTBString() : base()
+        public VTBString()
         {
         }
 
@@ -1931,7 +1931,7 @@ namespace OfficeOpenXml.VariantTypes
         /// <summary>
         /// Initializes a new instance of the VTDate class.
         /// </summary>
-        public VTDate() : base()
+        public VTDate()
         {
         }
 
@@ -1973,7 +1973,7 @@ namespace OfficeOpenXml.VariantTypes
         /// <summary>
         /// Initializes a new instance of the VTFileTime class.
         /// </summary>
-        public VTFileTime() : base()
+        public VTFileTime()
         {
         }
 
@@ -2015,7 +2015,7 @@ namespace OfficeOpenXml.VariantTypes
         /// <summary>
         /// Initializes a new instance of the VTBool class.
         /// </summary>
-        public VTBool() : base()
+        public VTBool()
         {
         }
 
@@ -2057,7 +2057,7 @@ namespace OfficeOpenXml.VariantTypes
         /// <summary>
         /// Initializes a new instance of the VTCurrency class.
         /// </summary>
-        public VTCurrency() : base()
+        public VTCurrency()
         {
         }
 
@@ -2099,7 +2099,7 @@ namespace OfficeOpenXml.VariantTypes
         /// <summary>
         /// Initializes a new instance of the VTError class.
         /// </summary>
-        public VTError() : base()
+        public VTError()
         {
         }
 
@@ -2141,7 +2141,7 @@ namespace OfficeOpenXml.VariantTypes
         /// <summary>
         /// Initializes a new instance of the VTVStreamData class.
         /// </summary>
-        public VTVStreamData() : base()
+        public VTVStreamData()
         {
         }
 
@@ -2199,7 +2199,7 @@ namespace OfficeOpenXml.VariantTypes
         /// <summary>
         /// Initializes a new instance of the VTClassId class.
         /// </summary>
-        public VTClassId() : base()
+        public VTClassId()
         {
         }
 
@@ -2241,7 +2241,7 @@ namespace OfficeOpenXml.VariantTypes
         /// <summary>
         /// Initializes a new instance of the VTClipboardData class.
         /// </summary>
-        public VTClipboardData() : base()
+        public VTClipboardData()
         {
         }
 

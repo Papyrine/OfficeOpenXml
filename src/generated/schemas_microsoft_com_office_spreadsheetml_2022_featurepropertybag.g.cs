@@ -37,7 +37,7 @@ namespace OfficeOpenXml.Office.Y2022.FeaturePropertyBag
         /// <summary>
         /// Initializes a new instance of the FeaturePropertyBags class.
         /// </summary>
-        public FeaturePropertyBags() : base()
+        public FeaturePropertyBags()
         {
         }
 
@@ -150,7 +150,7 @@ namespace OfficeOpenXml.Office.Y2022.FeaturePropertyBag
         /// <summary>
         /// Initializes a new instance of the FpbsFeaturePropertyBags class.
         /// </summary>
-        public FpbsFeaturePropertyBags() : base()
+        public FpbsFeaturePropertyBags()
         {
         }
 
@@ -217,7 +217,7 @@ namespace OfficeOpenXml.Office.Y2022.FeaturePropertyBag
         /// <summary>
         /// Initializes a new instance of the OpenXmlFeaturePropertyBagsElement class.
         /// </summary>
-        protected OpenXmlFeaturePropertyBagsElement() : base()
+        protected OpenXmlFeaturePropertyBagsElement()
         {
         }
 
@@ -280,7 +280,7 @@ namespace OfficeOpenXml.Office.Y2022.FeaturePropertyBag
         /// <summary>
         /// Initializes a new instance of the XfComplement class.
         /// </summary>
-        public XfComplement() : base()
+        public XfComplement()
         {
         }
 
@@ -324,7 +324,7 @@ namespace OfficeOpenXml.Office.Y2022.FeaturePropertyBag
         /// <summary>
         /// Initializes a new instance of the DXFComplement class.
         /// </summary>
-        public DXFComplement() : base()
+        public DXFComplement()
         {
         }
 
@@ -375,7 +375,7 @@ namespace OfficeOpenXml.Office.Y2022.FeaturePropertyBag
         /// <summary>
         /// Initializes a new instance of the RevDxf class.
         /// </summary>
-        public RevDxf() : base()
+        public RevDxf()
         {
         }
 
@@ -468,7 +468,7 @@ namespace OfficeOpenXml.Office.Y2022.FeaturePropertyBag
         /// <summary>
         /// Initializes a new instance of the HeaderRowRevDxfTableRevDxf class.
         /// </summary>
-        public HeaderRowRevDxfTableRevDxf() : base()
+        public HeaderRowRevDxfTableRevDxf()
         {
         }
 
@@ -533,7 +533,7 @@ namespace OfficeOpenXml.Office.Y2022.FeaturePropertyBag
         /// <summary>
         /// Initializes a new instance of the DataRevDxfTableRevDxf class.
         /// </summary>
-        public DataRevDxfTableRevDxf() : base()
+        public DataRevDxfTableRevDxf()
         {
         }
 
@@ -598,7 +598,7 @@ namespace OfficeOpenXml.Office.Y2022.FeaturePropertyBag
         /// <summary>
         /// Initializes a new instance of the TotalsRowRevDxfTableRevDxf class.
         /// </summary>
-        public TotalsRowRevDxfTableRevDxf() : base()
+        public TotalsRowRevDxfTableRevDxf()
         {
         }
 
@@ -663,7 +663,7 @@ namespace OfficeOpenXml.Office.Y2022.FeaturePropertyBag
         /// <summary>
         /// Initializes a new instance of the HeaderRowBorderRevDxfTableRevDxf class.
         /// </summary>
-        public HeaderRowBorderRevDxfTableRevDxf() : base()
+        public HeaderRowBorderRevDxfTableRevDxf()
         {
         }
 
@@ -728,7 +728,7 @@ namespace OfficeOpenXml.Office.Y2022.FeaturePropertyBag
         /// <summary>
         /// Initializes a new instance of the TableBorderRevDxfTableRevDxf class.
         /// </summary>
-        public TableBorderRevDxfTableRevDxf() : base()
+        public TableBorderRevDxfTableRevDxf()
         {
         }
 
@@ -793,7 +793,7 @@ namespace OfficeOpenXml.Office.Y2022.FeaturePropertyBag
         /// <summary>
         /// Initializes a new instance of the TotalsRowBorderRevDxfTableRevDxf class.
         /// </summary>
-        public TotalsRowBorderRevDxfTableRevDxf() : base()
+        public TotalsRowBorderRevDxfTableRevDxf()
         {
         }
 
@@ -858,7 +858,7 @@ namespace OfficeOpenXml.Office.Y2022.FeaturePropertyBag
         /// <summary>
         /// Initializes a new instance of the ColumnHeaderRevDxfTableRevDxf class.
         /// </summary>
-        public ColumnHeaderRevDxfTableRevDxf() : base()
+        public ColumnHeaderRevDxfTableRevDxf()
         {
         }
 
@@ -923,7 +923,7 @@ namespace OfficeOpenXml.Office.Y2022.FeaturePropertyBag
         /// <summary>
         /// Initializes a new instance of the ColumnBodyRevDxfTableRevDxf class.
         /// </summary>
-        public ColumnBodyRevDxfTableRevDxf() : base()
+        public ColumnBodyRevDxfTableRevDxf()
         {
         }
 
@@ -988,7 +988,7 @@ namespace OfficeOpenXml.Office.Y2022.FeaturePropertyBag
         /// <summary>
         /// Initializes a new instance of the ColumnTotalsRevDxfTableRevDxf class.
         /// </summary>
-        public ColumnTotalsRevDxfTableRevDxf() : base()
+        public ColumnTotalsRevDxfTableRevDxf()
         {
         }
 
@@ -1053,7 +1053,7 @@ namespace OfficeOpenXml.Office.Y2022.FeaturePropertyBag
         /// <summary>
         /// Initializes a new instance of the OpenXmlTableRevDxfElement class.
         /// </summary>
-        protected OpenXmlTableRevDxfElement() : base()
+        protected OpenXmlTableRevDxfElement()
         {
         }
 
@@ -1135,7 +1135,7 @@ namespace OfficeOpenXml.Office.Y2022.FeaturePropertyBag
         /// <summary>
         /// Initializes a new instance of the BagExtensions class.
         /// </summary>
-        public BagExtensions() : base()
+        public BagExtensions()
         {
         }
 
@@ -1218,7 +1218,7 @@ namespace OfficeOpenXml.Office.Y2022.FeaturePropertyBag
         /// <summary>
         /// Initializes a new instance of the FeaturePropertyBag class.
         /// </summary>
-        public FeaturePropertyBag() : base()
+        public FeaturePropertyBag()
         {
         }
 
@@ -1342,7 +1342,7 @@ namespace OfficeOpenXml.Office.Y2022.FeaturePropertyBag
         /// <summary>
         /// Initializes a new instance of the ExtensionList class.
         /// </summary>
-        public ExtensionList() : base()
+        public ExtensionList()
         {
         }
 
@@ -1417,7 +1417,7 @@ namespace OfficeOpenXml.Office.Y2022.FeaturePropertyBag
         /// <summary>
         /// Initializes a new instance of the ArrayFeatureProperty class.
         /// </summary>
-        public ArrayFeatureProperty() : base()
+        public ArrayFeatureProperty()
         {
         }
 
@@ -1500,7 +1500,7 @@ namespace OfficeOpenXml.Office.Y2022.FeaturePropertyBag
         /// <summary>
         /// Initializes a new instance of the BagFeatureProperty class.
         /// </summary>
-        public BagFeatureProperty() : base()
+        public BagFeatureProperty()
         {
         }
 
@@ -1557,7 +1557,7 @@ namespace OfficeOpenXml.Office.Y2022.FeaturePropertyBag
         /// <summary>
         /// Initializes a new instance of the IntFeatureProperty class.
         /// </summary>
-        public IntFeatureProperty() : base()
+        public IntFeatureProperty()
         {
         }
 
@@ -1614,7 +1614,7 @@ namespace OfficeOpenXml.Office.Y2022.FeaturePropertyBag
         /// <summary>
         /// Initializes a new instance of the StringFeatureProperty class.
         /// </summary>
-        public StringFeatureProperty() : base()
+        public StringFeatureProperty()
         {
         }
 
@@ -1671,7 +1671,7 @@ namespace OfficeOpenXml.Office.Y2022.FeaturePropertyBag
         /// <summary>
         /// Initializes a new instance of the BoolFeatureProperty class.
         /// </summary>
-        public BoolFeatureProperty() : base()
+        public BoolFeatureProperty()
         {
         }
 
@@ -1728,7 +1728,7 @@ namespace OfficeOpenXml.Office.Y2022.FeaturePropertyBag
         /// <summary>
         /// Initializes a new instance of the DecimalFeatureProperty class.
         /// </summary>
-        public DecimalFeatureProperty() : base()
+        public DecimalFeatureProperty()
         {
         }
 
@@ -1785,7 +1785,7 @@ namespace OfficeOpenXml.Office.Y2022.FeaturePropertyBag
         /// <summary>
         /// Initializes a new instance of the RelFeatureProperty class.
         /// </summary>
-        public RelFeatureProperty() : base()
+        public RelFeatureProperty()
         {
         }
 
@@ -1854,7 +1854,7 @@ namespace OfficeOpenXml.Office.Y2022.FeaturePropertyBag
         /// <summary>
         /// Initializes a new instance of the DifferentialFormatType class.
         /// </summary>
-        public DifferentialFormatType() : base()
+        public DifferentialFormatType()
         {
         }
 
@@ -2015,7 +2015,7 @@ namespace OfficeOpenXml.Office.Y2022.FeaturePropertyBag
         /// <summary>
         /// Initializes a new instance of the XsdunsignedInt class.
         /// </summary>
-        public XsdunsignedInt() : base()
+        public XsdunsignedInt()
         {
         }
 
@@ -2058,7 +2058,7 @@ namespace OfficeOpenXml.Office.Y2022.FeaturePropertyBag
         /// <summary>
         /// Initializes a new instance of the Xsdinteger class.
         /// </summary>
-        public Xsdinteger() : base()
+        public Xsdinteger()
         {
         }
 
@@ -2101,7 +2101,7 @@ namespace OfficeOpenXml.Office.Y2022.FeaturePropertyBag
         /// <summary>
         /// Initializes a new instance of the SXsdstring class.
         /// </summary>
-        public SXsdstring() : base()
+        public SXsdstring()
         {
         }
 
@@ -2143,7 +2143,7 @@ namespace OfficeOpenXml.Office.Y2022.FeaturePropertyBag
         /// <summary>
         /// Initializes a new instance of the RelXsdstring class.
         /// </summary>
-        public RelXsdstring() : base()
+        public RelXsdstring()
         {
         }
 
@@ -2185,7 +2185,7 @@ namespace OfficeOpenXml.Office.Y2022.FeaturePropertyBag
         /// <summary>
         /// Initializes a new instance of the Xsdboolean class.
         /// </summary>
-        public Xsdboolean() : base()
+        public Xsdboolean()
         {
         }
 
@@ -2228,7 +2228,7 @@ namespace OfficeOpenXml.Office.Y2022.FeaturePropertyBag
         /// <summary>
         /// Initializes a new instance of the Xsddouble class.
         /// </summary>
-        public Xsddouble() : base()
+        public Xsddouble()
         {
         }
 

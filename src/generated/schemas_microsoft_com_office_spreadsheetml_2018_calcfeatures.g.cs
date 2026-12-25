@@ -34,7 +34,7 @@ namespace OfficeOpenXml.Office2019.Excel.CalcFeatures
         /// <summary>
         /// Initializes a new instance of the CalcFeatures class.
         /// </summary>
-        public CalcFeatures() : base()
+        public CalcFeatures()
         {
         }
 
@@ -92,7 +92,7 @@ namespace OfficeOpenXml.Office2019.Excel.CalcFeatures
         /// <summary>
         /// Initializes a new instance of the CalcFeature class.
         /// </summary>
-        public CalcFeature() : base()
+        public CalcFeature()
         {
         }
 

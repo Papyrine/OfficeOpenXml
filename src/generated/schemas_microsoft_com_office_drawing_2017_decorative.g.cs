@@ -28,7 +28,7 @@ namespace OfficeOpenXml.Office2019.Drawing
         /// <summary>
         /// Initializes a new instance of the Decorative class.
         /// </summary>
-        public Decorative() : base()
+        public Decorative()
         {
         }
 

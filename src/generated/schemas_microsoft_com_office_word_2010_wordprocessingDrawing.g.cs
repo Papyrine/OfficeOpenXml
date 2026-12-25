@@ -29,7 +29,7 @@ namespace OfficeOpenXml.Office2010.Word.Drawing
         /// <summary>
         /// Initializes a new instance of the PercentagePositionHeightOffset class.
         /// </summary>
-        public PercentagePositionHeightOffset() : base()
+        public PercentagePositionHeightOffset()
         {
         }
 
@@ -72,7 +72,7 @@ namespace OfficeOpenXml.Office2010.Word.Drawing
         /// <summary>
         /// Initializes a new instance of the PercentagePositionVerticalOffset class.
         /// </summary>
-        public PercentagePositionVerticalOffset() : base()
+        public PercentagePositionVerticalOffset()
         {
         }
 
@@ -121,7 +121,7 @@ namespace OfficeOpenXml.Office2010.Word.Drawing
         /// <summary>
         /// Initializes a new instance of the RelativeWidth class.
         /// </summary>
-        public RelativeWidth() : base()
+        public RelativeWidth()
         {
         }
 
@@ -214,7 +214,7 @@ namespace OfficeOpenXml.Office2010.Word.Drawing
         /// <summary>
         /// Initializes a new instance of the RelativeHeight class.
         /// </summary>
-        public RelativeHeight() : base()
+        public RelativeHeight()
         {
         }
 
@@ -301,7 +301,7 @@ namespace OfficeOpenXml.Office2010.Word.Drawing
         /// <summary>
         /// Initializes a new instance of the PercentageWidth class.
         /// </summary>
-        public PercentageWidth() : base()
+        public PercentageWidth()
         {
         }
 
@@ -344,7 +344,7 @@ namespace OfficeOpenXml.Office2010.Word.Drawing
         /// <summary>
         /// Initializes a new instance of the PercentageHeight class.
         /// </summary>
-        public PercentageHeight() : base()
+        public PercentageHeight()
         {
         }
 

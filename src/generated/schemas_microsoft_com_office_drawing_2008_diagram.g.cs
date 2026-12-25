@@ -35,7 +35,7 @@ namespace OfficeOpenXml.Office.Drawing
         /// <summary>
         /// Initializes a new instance of the Drawing class.
         /// </summary>
-        public Drawing() : base()
+        public Drawing()
         {
         }
 
@@ -137,7 +137,7 @@ namespace OfficeOpenXml.Office.Drawing
         /// <summary>
         /// Initializes a new instance of the DataModelExtensionBlock class.
         /// </summary>
-        public DataModelExtensionBlock() : base()
+        public DataModelExtensionBlock()
         {
         }
 
@@ -200,7 +200,7 @@ namespace OfficeOpenXml.Office.Drawing
         /// <summary>
         /// Initializes a new instance of the NonVisualDrawingProperties class.
         /// </summary>
-        public NonVisualDrawingProperties() : base()
+        public NonVisualDrawingProperties()
         {
         }
 
@@ -370,7 +370,7 @@ namespace OfficeOpenXml.Office.Drawing
         /// <summary>
         /// Initializes a new instance of the NonVisualDrawingShapeProperties class.
         /// </summary>
-        public NonVisualDrawingShapeProperties() : base()
+        public NonVisualDrawingShapeProperties()
         {
         }
 
@@ -475,7 +475,7 @@ namespace OfficeOpenXml.Office.Drawing
         /// <summary>
         /// Initializes a new instance of the ShapeNonVisualProperties class.
         /// </summary>
-        public ShapeNonVisualProperties() : base()
+        public ShapeNonVisualProperties()
         {
         }
 
@@ -581,7 +581,7 @@ namespace OfficeOpenXml.Office.Drawing
         /// <summary>
         /// Initializes a new instance of the ShapeProperties class.
         /// </summary>
-        public ShapeProperties() : base()
+        public ShapeProperties()
         {
         }
 
@@ -722,7 +722,7 @@ namespace OfficeOpenXml.Office.Drawing
         /// <summary>
         /// Initializes a new instance of the ShapeStyle class.
         /// </summary>
-        public ShapeStyle() : base()
+        public ShapeStyle()
         {
         }
 
@@ -846,7 +846,7 @@ namespace OfficeOpenXml.Office.Drawing
         /// <summary>
         /// Initializes a new instance of the TextBody class.
         /// </summary>
-        public TextBody() : base()
+        public TextBody()
         {
         }
 
@@ -941,7 +941,7 @@ namespace OfficeOpenXml.Office.Drawing
         /// <summary>
         /// Initializes a new instance of the Transform2D class.
         /// </summary>
-        public Transform2D() : base()
+        public Transform2D()
         {
         }
 
@@ -1067,7 +1067,7 @@ namespace OfficeOpenXml.Office.Drawing
         /// <summary>
         /// Initializes a new instance of the OfficeArtExtensionList class.
         /// </summary>
-        public OfficeArtExtensionList() : base()
+        public OfficeArtExtensionList()
         {
         }
 
@@ -1138,7 +1138,7 @@ namespace OfficeOpenXml.Office.Drawing
         /// <summary>
         /// Initializes a new instance of the NonVisualGroupDrawingShapeProperties class.
         /// </summary>
-        public NonVisualGroupDrawingShapeProperties() : base()
+        public NonVisualGroupDrawingShapeProperties()
         {
         }
 
@@ -1231,7 +1231,7 @@ namespace OfficeOpenXml.Office.Drawing
         /// <summary>
         /// Initializes a new instance of the GroupShapeNonVisualProperties class.
         /// </summary>
-        public GroupShapeNonVisualProperties() : base()
+        public GroupShapeNonVisualProperties()
         {
         }
 
@@ -1333,7 +1333,7 @@ namespace OfficeOpenXml.Office.Drawing
         /// <summary>
         /// Initializes a new instance of the GroupShapeProperties class.
         /// </summary>
-        public GroupShapeProperties() : base()
+        public GroupShapeProperties()
         {
         }
 
@@ -1462,7 +1462,7 @@ namespace OfficeOpenXml.Office.Drawing
         /// <summary>
         /// Initializes a new instance of the Shape class.
         /// </summary>
-        public Shape() : base()
+        public Shape()
         {
         }
 
@@ -1638,7 +1638,7 @@ namespace OfficeOpenXml.Office.Drawing
         /// <summary>
         /// Initializes a new instance of the GroupShape class.
         /// </summary>
-        public GroupShape() : base()
+        public GroupShape()
         {
         }
 
@@ -1712,7 +1712,7 @@ namespace OfficeOpenXml.Office.Drawing
         /// <summary>
         /// Initializes a new instance of the ShapeTree class.
         /// </summary>
-        public ShapeTree() : base()
+        public ShapeTree()
         {
         }
 
@@ -1786,7 +1786,7 @@ namespace OfficeOpenXml.Office.Drawing
         /// <summary>
         /// Initializes a new instance of the GroupShapeType class.
         /// </summary>
-        protected GroupShapeType() : base()
+        protected GroupShapeType()
         {
         }
 

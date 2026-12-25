@@ -46,7 +46,7 @@ namespace OfficeOpenXml.Office2010.Word.DrawingCanvas
         /// <summary>
         /// Initializes a new instance of the WordprocessingCanvas class.
         /// </summary>
-        public WordprocessingCanvas() : base()
+        public WordprocessingCanvas()
         {
         }
 
@@ -160,7 +160,7 @@ namespace OfficeOpenXml.Office2010.Word.DrawingCanvas
         /// <summary>
         /// Initializes a new instance of the BackgroundFormatting class.
         /// </summary>
-        public BackgroundFormatting() : base()
+        public BackgroundFormatting()
         {
         }
 
@@ -252,7 +252,7 @@ namespace OfficeOpenXml.Office2010.Word.DrawingCanvas
         /// <summary>
         /// Initializes a new instance of the WholeFormatting class.
         /// </summary>
-        public WholeFormatting() : base()
+        public WholeFormatting()
         {
         }
 
@@ -343,7 +343,7 @@ namespace OfficeOpenXml.Office2010.Word.DrawingCanvas
         /// <summary>
         /// Initializes a new instance of the GraphicFrameType class.
         /// </summary>
-        public GraphicFrameType() : base()
+        public GraphicFrameType()
         {
         }
 
@@ -480,7 +480,7 @@ namespace OfficeOpenXml.Office2010.Word.DrawingCanvas
         /// <summary>
         /// Initializes a new instance of the OfficeArtExtensionList class.
         /// </summary>
-        public OfficeArtExtensionList() : base()
+        public OfficeArtExtensionList()
         {
         }
 

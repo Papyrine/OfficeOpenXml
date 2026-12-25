@@ -35,7 +35,7 @@ namespace OfficeOpenXml.Office2013.Drawing.TimeSlicer
         /// <summary>
         /// Initializes a new instance of the TimeSlicer class.
         /// </summary>
-        public TimeSlicer() : base()
+        public TimeSlicer()
         {
         }
 
@@ -127,7 +127,7 @@ namespace OfficeOpenXml.Office2013.Drawing.TimeSlicer
         /// <summary>
         /// Initializes a new instance of the OfficeArtExtensionList class.
         /// </summary>
-        public OfficeArtExtensionList() : base()
+        public OfficeArtExtensionList()
         {
         }
 

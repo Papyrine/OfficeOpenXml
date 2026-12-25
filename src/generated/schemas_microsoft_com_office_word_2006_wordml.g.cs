@@ -37,7 +37,7 @@ namespace OfficeOpenXml.Office.Word
         /// <summary>
         /// Initializes a new instance of the TemplateCommandGroup class.
         /// </summary>
-        public TemplateCommandGroup() : base()
+        public TemplateCommandGroup()
         {
         }
 
@@ -137,7 +137,7 @@ namespace OfficeOpenXml.Office.Word
         /// <summary>
         /// Initializes a new instance of the Mcds class.
         /// </summary>
-        public Mcds() : base()
+        public Mcds()
         {
         }
 
@@ -201,7 +201,7 @@ namespace OfficeOpenXml.Office.Word
         /// <summary>
         /// Initializes a new instance of the VbaSuppData class.
         /// </summary>
-        public VbaSuppData() : base()
+        public VbaSuppData()
         {
         }
 
@@ -323,7 +323,7 @@ namespace OfficeOpenXml.Office.Word
         /// <summary>
         /// Initializes a new instance of the MailMergeRecipients class.
         /// </summary>
-        public MailMergeRecipients() : base()
+        public MailMergeRecipients()
         {
         }
 
@@ -380,7 +380,7 @@ namespace OfficeOpenXml.Office.Word
         /// <summary>
         /// Initializes a new instance of the FixedCommandKeyboardCustomization class.
         /// </summary>
-        public FixedCommandKeyboardCustomization() : base()
+        public FixedCommandKeyboardCustomization()
         {
         }
 
@@ -457,7 +457,7 @@ namespace OfficeOpenXml.Office.Word
         /// <summary>
         /// Initializes a new instance of the MacroKeyboardCustomization class.
         /// </summary>
-        public MacroKeyboardCustomization() : base()
+        public MacroKeyboardCustomization()
         {
         }
 
@@ -485,7 +485,7 @@ namespace OfficeOpenXml.Office.Word
         /// <summary>
         /// Initializes a new instance of the WllMacroKeyboardCustomization class.
         /// </summary>
-        public WllMacroKeyboardCustomization() : base()
+        public WllMacroKeyboardCustomization()
         {
         }
 
@@ -513,7 +513,7 @@ namespace OfficeOpenXml.Office.Word
         /// <summary>
         /// Initializes a new instance of the MacroWllType class.
         /// </summary>
-        protected MacroWllType() : base()
+        protected MacroWllType()
         {
         }
 
@@ -552,7 +552,7 @@ namespace OfficeOpenXml.Office.Word
         /// <summary>
         /// Initializes a new instance of the AllocatedCommandKeyboardCustomization class.
         /// </summary>
-        public AllocatedCommandKeyboardCustomization() : base()
+        public AllocatedCommandKeyboardCustomization()
         {
         }
 
@@ -580,7 +580,7 @@ namespace OfficeOpenXml.Office.Word
         /// <summary>
         /// Initializes a new instance of the AllocatedCommandManifestEntry class.
         /// </summary>
-        public AllocatedCommandManifestEntry() : base()
+        public AllocatedCommandManifestEntry()
         {
         }
 
@@ -608,7 +608,7 @@ namespace OfficeOpenXml.Office.Word
         /// <summary>
         /// Initializes a new instance of the AcceleratorKeymapType class.
         /// </summary>
-        protected AcceleratorKeymapType() : base()
+        protected AcceleratorKeymapType()
         {
         }
 
@@ -647,7 +647,7 @@ namespace OfficeOpenXml.Office.Word
         /// <summary>
         /// Initializes a new instance of the CharacterInsertion class.
         /// </summary>
-        public CharacterInsertion() : base()
+        public CharacterInsertion()
         {
         }
 
@@ -704,7 +704,7 @@ namespace OfficeOpenXml.Office.Word
         /// <summary>
         /// Initializes a new instance of the KeyMapEntry class.
         /// </summary>
-        public KeyMapEntry() : base()
+        public KeyMapEntry()
         {
         }
 
@@ -917,7 +917,7 @@ namespace OfficeOpenXml.Office.Word
         /// <summary>
         /// Initializes a new instance of the AllocatedCommand class.
         /// </summary>
-        public AllocatedCommand() : base()
+        public AllocatedCommand()
         {
         }
 
@@ -1005,7 +1005,7 @@ namespace OfficeOpenXml.Office.Word
         /// <summary>
         /// Initializes a new instance of the Mcd class.
         /// </summary>
-        public Mcd() : base()
+        public Mcd()
         {
         }
 
@@ -1113,7 +1113,7 @@ namespace OfficeOpenXml.Office.Word
         /// <summary>
         /// Initializes a new instance of the EventDocNewXsdString class.
         /// </summary>
-        public EventDocNewXsdString() : base()
+        public EventDocNewXsdString()
         {
         }
 
@@ -1154,7 +1154,7 @@ namespace OfficeOpenXml.Office.Word
         /// <summary>
         /// Initializes a new instance of the EventDocOpenXsdString class.
         /// </summary>
-        public EventDocOpenXsdString() : base()
+        public EventDocOpenXsdString()
         {
         }
 
@@ -1195,7 +1195,7 @@ namespace OfficeOpenXml.Office.Word
         /// <summary>
         /// Initializes a new instance of the EventDocCloseXsdString class.
         /// </summary>
-        public EventDocCloseXsdString() : base()
+        public EventDocCloseXsdString()
         {
         }
 
@@ -1236,7 +1236,7 @@ namespace OfficeOpenXml.Office.Word
         /// <summary>
         /// Initializes a new instance of the EventDocSyncXsdString class.
         /// </summary>
-        public EventDocSyncXsdString() : base()
+        public EventDocSyncXsdString()
         {
         }
 
@@ -1277,7 +1277,7 @@ namespace OfficeOpenXml.Office.Word
         /// <summary>
         /// Initializes a new instance of the EventDocXmlAfterInsertXsdString class.
         /// </summary>
-        public EventDocXmlAfterInsertXsdString() : base()
+        public EventDocXmlAfterInsertXsdString()
         {
         }
 
@@ -1318,7 +1318,7 @@ namespace OfficeOpenXml.Office.Word
         /// <summary>
         /// Initializes a new instance of the EventDocXmlBeforeDeleteXsdString class.
         /// </summary>
-        public EventDocXmlBeforeDeleteXsdString() : base()
+        public EventDocXmlBeforeDeleteXsdString()
         {
         }
 
@@ -1359,7 +1359,7 @@ namespace OfficeOpenXml.Office.Word
         /// <summary>
         /// Initializes a new instance of the EventDocContentControlAfterInsertXsdString class.
         /// </summary>
-        public EventDocContentControlAfterInsertXsdString() : base()
+        public EventDocContentControlAfterInsertXsdString()
         {
         }
 
@@ -1400,7 +1400,7 @@ namespace OfficeOpenXml.Office.Word
         /// <summary>
         /// Initializes a new instance of the EventDocContentControlBeforeDeleteXsdString class.
         /// </summary>
-        public EventDocContentControlBeforeDeleteXsdString() : base()
+        public EventDocContentControlBeforeDeleteXsdString()
         {
         }
 
@@ -1441,7 +1441,7 @@ namespace OfficeOpenXml.Office.Word
         /// <summary>
         /// Initializes a new instance of the EventDocContentControlOnExistXsdString class.
         /// </summary>
-        public EventDocContentControlOnExistXsdString() : base()
+        public EventDocContentControlOnExistXsdString()
         {
         }
 
@@ -1482,7 +1482,7 @@ namespace OfficeOpenXml.Office.Word
         /// <summary>
         /// Initializes a new instance of the EventDocContentControlOnEnterXsdString class.
         /// </summary>
-        public EventDocContentControlOnEnterXsdString() : base()
+        public EventDocContentControlOnEnterXsdString()
         {
         }
 
@@ -1523,7 +1523,7 @@ namespace OfficeOpenXml.Office.Word
         /// <summary>
         /// Initializes a new instance of the EventDocStoreUpdateXsdString class.
         /// </summary>
-        public EventDocStoreUpdateXsdString() : base()
+        public EventDocStoreUpdateXsdString()
         {
         }
 
@@ -1564,7 +1564,7 @@ namespace OfficeOpenXml.Office.Word
         /// <summary>
         /// Initializes a new instance of the EventDocContentControlUpdateXsdString class.
         /// </summary>
-        public EventDocContentControlUpdateXsdString() : base()
+        public EventDocContentControlUpdateXsdString()
         {
         }
 
@@ -1605,7 +1605,7 @@ namespace OfficeOpenXml.Office.Word
         /// <summary>
         /// Initializes a new instance of the EventDocBuildingBlockAfterInsertXsdString class.
         /// </summary>
-        public EventDocBuildingBlockAfterInsertXsdString() : base()
+        public EventDocBuildingBlockAfterInsertXsdString()
         {
         }
 
@@ -1664,7 +1664,7 @@ namespace OfficeOpenXml.Office.Word
         /// <summary>
         /// Initializes a new instance of the DocEvents class.
         /// </summary>
-        public DocEvents() : base()
+        public DocEvents()
         {
         }
 
@@ -1920,7 +1920,7 @@ namespace OfficeOpenXml.Office.Word
         /// <summary>
         /// Initializes a new instance of the AllocatedCommandManifest class.
         /// </summary>
-        public AllocatedCommandManifest() : base()
+        public AllocatedCommandManifest()
         {
         }
 
@@ -1977,7 +1977,7 @@ namespace OfficeOpenXml.Office.Word
         /// <summary>
         /// Initializes a new instance of the ToolbarData class.
         /// </summary>
-        public ToolbarData() : base()
+        public ToolbarData()
         {
         }
 
@@ -2029,7 +2029,7 @@ namespace OfficeOpenXml.Office.Word
         /// <summary>
         /// Initializes a new instance of the KeyMapCustomizations class.
         /// </summary>
-        public KeyMapCustomizations() : base()
+        public KeyMapCustomizations()
         {
         }
 
@@ -2091,7 +2091,7 @@ namespace OfficeOpenXml.Office.Word
         /// <summary>
         /// Initializes a new instance of the MismatchedKeyMapCustomization class.
         /// </summary>
-        public MismatchedKeyMapCustomization() : base()
+        public MismatchedKeyMapCustomization()
         {
         }
 
@@ -2153,7 +2153,7 @@ namespace OfficeOpenXml.Office.Word
         /// <summary>
         /// Initializes a new instance of the KeymapsType class.
         /// </summary>
-        protected KeymapsType() : base()
+        protected KeymapsType()
         {
         }
 
@@ -2209,7 +2209,7 @@ namespace OfficeOpenXml.Office.Word
         /// <summary>
         /// Initializes a new instance of the Toolbars class.
         /// </summary>
-        public Toolbars() : base()
+        public Toolbars()
         {
         }
 
@@ -2274,7 +2274,7 @@ namespace OfficeOpenXml.Office.Word
         /// <summary>
         /// Initializes a new instance of the AllocatedCommands class.
         /// </summary>
-        public AllocatedCommands() : base()
+        public AllocatedCommands()
         {
         }
 
@@ -2331,7 +2331,7 @@ namespace OfficeOpenXml.Office.Word
         /// <summary>
         /// Initializes a new instance of the RecordIncluded class.
         /// </summary>
-        public RecordIncluded() : base()
+        public RecordIncluded()
         {
         }
 
@@ -2374,7 +2374,7 @@ namespace OfficeOpenXml.Office.Word
         /// <summary>
         /// Initializes a new instance of the RecordHashCode class.
         /// </summary>
-        public RecordHashCode() : base()
+        public RecordHashCode()
         {
         }
 
@@ -2427,7 +2427,7 @@ namespace OfficeOpenXml.Office.Word
         /// <summary>
         /// Initializes a new instance of the SingleDataSourceRecord class.
         /// </summary>
-        public SingleDataSourceRecord() : base()
+        public SingleDataSourceRecord()
         {
         }
 

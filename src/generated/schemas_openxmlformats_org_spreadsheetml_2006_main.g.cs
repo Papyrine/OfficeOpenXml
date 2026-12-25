@@ -41,7 +41,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the Extension class.
         /// </summary>
-        public Extension() : base()
+        public Extension()
         {
         }
 
@@ -120,7 +120,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the CalculationChain class.
         /// </summary>
-        public CalculationChain() : base()
+        public CalculationChain()
         {
         }
 
@@ -218,7 +218,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the Comments class.
         /// </summary>
-        public Comments() : base()
+        public Comments()
         {
         }
 
@@ -356,7 +356,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the MapInfo class.
         /// </summary>
-        public MapInfo() : base()
+        public MapInfo()
         {
         }
 
@@ -467,7 +467,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the Connections class.
         /// </summary>
-        public Connections() : base()
+        public Connections()
         {
         }
 
@@ -571,7 +571,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the PivotCacheDefinition class.
         /// </summary>
-        public PivotCacheDefinition() : base()
+        public PivotCacheDefinition()
         {
         }
 
@@ -1043,7 +1043,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the PivotCacheRecords class.
         /// </summary>
-        public PivotCacheRecords() : base()
+        public PivotCacheRecords()
         {
         }
 
@@ -1167,7 +1167,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the PivotTableDefinition class.
         /// </summary>
-        public PivotTableDefinition() : base()
+        public PivotTableDefinition()
         {
         }
 
@@ -2286,7 +2286,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the QueryTable class.
         /// </summary>
-        public QueryTable() : base()
+        public QueryTable()
         {
         }
 
@@ -2662,7 +2662,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the SharedStringTable class.
         /// </summary>
-        public SharedStringTable() : base()
+        public SharedStringTable()
         {
         }
 
@@ -2783,7 +2783,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the Headers class.
         /// </summary>
-        public Headers() : base()
+        public Headers()
         {
         }
 
@@ -3032,7 +3032,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the Revisions class.
         /// </summary>
-        public Revisions() : base()
+        public Revisions()
         {
         }
 
@@ -3148,7 +3148,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the Users class.
         /// </summary>
-        public Users() : base()
+        public Users()
         {
         }
 
@@ -3292,7 +3292,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the Worksheet class.
         /// </summary>
-        public Worksheet() : base()
+        public Worksheet()
         {
         }
 
@@ -3525,7 +3525,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the Chartsheet class.
         /// </summary>
-        public Chartsheet() : base()
+        public Chartsheet()
         {
         }
 
@@ -3842,7 +3842,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the DialogSheet class.
         /// </summary>
-        public DialogSheet() : base()
+        public DialogSheet()
         {
         }
 
@@ -4180,7 +4180,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the Metadata class.
         /// </summary>
-        public Metadata() : base()
+        public Metadata()
         {
         }
 
@@ -4325,7 +4325,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the SingleXmlCells class.
         /// </summary>
-        public SingleXmlCells() : base()
+        public SingleXmlCells()
         {
         }
 
@@ -4429,7 +4429,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the Stylesheet class.
         /// </summary>
-        public Stylesheet() : base()
+        public Stylesheet()
         {
         }
 
@@ -4689,7 +4689,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the ExternalLink class.
         /// </summary>
-        public ExternalLink() : base()
+        public ExternalLink()
         {
         }
 
@@ -4796,7 +4796,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the Table class.
         /// </summary>
-        public Table() : base()
+        public Table()
         {
         }
 
@@ -5231,7 +5231,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the VolatileTypes class.
         /// </summary>
-        public VolatileTypes() : base()
+        public VolatileTypes()
         {
         }
 
@@ -5344,7 +5344,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the Workbook class.
         /// </summary>
-        public Workbook() : base()
+        public Workbook()
         {
         }
 
@@ -5687,7 +5687,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the FilterColumn class.
         /// </summary>
-        public FilterColumn() : base()
+        public FilterColumn()
         {
         }
 
@@ -5922,7 +5922,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the SortState class.
         /// </summary>
-        public SortState() : base()
+        public SortState()
         {
         }
 
@@ -6040,7 +6040,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the ExtensionList class.
         /// </summary>
-        public ExtensionList() : base()
+        public ExtensionList()
         {
         }
 
@@ -6103,7 +6103,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the CustomFilter class.
         /// </summary>
-        public CustomFilter() : base()
+        public CustomFilter()
         {
         }
 
@@ -6154,7 +6154,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the CalculationCell class.
         /// </summary>
-        public CalculationCell() : base()
+        public CalculationCell()
         {
         }
 
@@ -6267,7 +6267,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the Authors class.
         /// </summary>
-        public Authors() : base()
+        public Authors()
         {
         }
 
@@ -6330,7 +6330,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the CommentList class.
         /// </summary>
-        public CommentList() : base()
+        public CommentList()
         {
         }
 
@@ -6394,7 +6394,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the Comment class.
         /// </summary>
-        public Comment() : base()
+        public Comment()
         {
         }
 
@@ -6538,7 +6538,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the Author class.
         /// </summary>
-        public Author() : base()
+        public Author()
         {
         }
 
@@ -6579,7 +6579,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the Text class.
         /// </summary>
-        public Text() : base()
+        public Text()
         {
         }
 
@@ -6624,7 +6624,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the CellValue class.
         /// </summary>
-        public CellValue() : base()
+        public CellValue()
         {
         }
 
@@ -6665,7 +6665,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the Formula class.
         /// </summary>
-        public Formula() : base()
+        public Formula()
         {
         }
 
@@ -6706,7 +6706,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the OldFormula class.
         /// </summary>
-        public OldFormula() : base()
+        public OldFormula()
         {
         }
 
@@ -6747,7 +6747,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the OddHeader class.
         /// </summary>
-        public OddHeader() : base()
+        public OddHeader()
         {
         }
 
@@ -6788,7 +6788,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the OddFooter class.
         /// </summary>
-        public OddFooter() : base()
+        public OddFooter()
         {
         }
 
@@ -6829,7 +6829,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the EvenHeader class.
         /// </summary>
-        public EvenHeader() : base()
+        public EvenHeader()
         {
         }
 
@@ -6870,7 +6870,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the EvenFooter class.
         /// </summary>
-        public EvenFooter() : base()
+        public EvenFooter()
         {
         }
 
@@ -6911,7 +6911,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the FirstHeader class.
         /// </summary>
-        public FirstHeader() : base()
+        public FirstHeader()
         {
         }
 
@@ -6952,7 +6952,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the FirstFooter class.
         /// </summary>
-        public FirstFooter() : base()
+        public FirstFooter()
         {
         }
 
@@ -6993,7 +6993,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the DdeLinkValue class.
         /// </summary>
-        public DdeLinkValue() : base()
+        public DdeLinkValue()
         {
         }
 
@@ -7034,7 +7034,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the Subtopic class.
         /// </summary>
-        public Subtopic() : base()
+        public Subtopic()
         {
         }
 
@@ -7075,7 +7075,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the Formula1 class.
         /// </summary>
-        public Formula1() : base()
+        public Formula1()
         {
         }
 
@@ -7116,7 +7116,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the Formula2 class.
         /// </summary>
-        public Formula2() : base()
+        public Formula2()
         {
         }
 
@@ -7157,7 +7157,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the XstringType class.
         /// </summary>
-        protected XstringType() : base()
+        protected XstringType()
         {
         }
 
@@ -7209,7 +7209,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the Schema class.
         /// </summary>
-        public Schema() : base()
+        public Schema()
         {
         }
 
@@ -7312,7 +7312,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the Map class.
         /// </summary>
-        public Map() : base()
+        public Map()
         {
         }
 
@@ -7513,7 +7513,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the DataBinding class.
         /// </summary>
-        public DataBinding() : base()
+        public DataBinding()
         {
         }
 
@@ -7648,7 +7648,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the Connection class.
         /// </summary>
-        public Connection() : base()
+        public Connection()
         {
         }
 
@@ -8037,7 +8037,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the Tables class.
         /// </summary>
-        public Tables() : base()
+        public Tables()
         {
         }
 
@@ -8110,7 +8110,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the Parameter class.
         /// </summary>
-        public Parameter() : base()
+        public Parameter()
         {
         }
 
@@ -8254,7 +8254,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the MissingTable class.
         /// </summary>
-        public MissingTable() : base()
+        public MissingTable()
         {
         }
 
@@ -8284,7 +8284,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the CharacterValue class.
         /// </summary>
-        public CharacterValue() : base()
+        public CharacterValue()
         {
         }
 
@@ -8329,7 +8329,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the FieldItem class.
         /// </summary>
-        public FieldItem() : base()
+        public FieldItem()
         {
         }
 
@@ -8372,7 +8372,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the TextField class.
         /// </summary>
-        public TextField() : base()
+        public TextField()
         {
         }
 
@@ -8433,7 +8433,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the CacheField class.
         /// </summary>
-        public CacheField() : base()
+        public CacheField()
         {
         }
 
@@ -8676,7 +8676,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the Pages class.
         /// </summary>
-        public Pages() : base()
+        public Pages()
         {
         }
 
@@ -8751,7 +8751,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the RangeSets class.
         /// </summary>
-        public RangeSets() : base()
+        public RangeSets()
         {
         }
 
@@ -8826,7 +8826,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the Page class.
         /// </summary>
-        public Page() : base()
+        public Page()
         {
         }
 
@@ -8895,7 +8895,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the PageItem class.
         /// </summary>
-        public PageItem() : base()
+        public PageItem()
         {
         }
 
@@ -8938,7 +8938,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the RangeSet class.
         /// </summary>
-        public RangeSet() : base()
+        public RangeSet()
         {
         }
 
@@ -9067,7 +9067,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the MissingItem class.
         /// </summary>
-        public MissingItem() : base()
+        public MissingItem()
         {
         }
 
@@ -9263,7 +9263,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the NumberItem class.
         /// </summary>
-        public NumberItem() : base()
+        public NumberItem()
         {
         }
 
@@ -9475,7 +9475,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the BooleanItem class.
         /// </summary>
-        public BooleanItem() : base()
+        public BooleanItem()
         {
         }
 
@@ -9599,7 +9599,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the ErrorItem class.
         /// </summary>
-        public ErrorItem() : base()
+        public ErrorItem()
         {
         }
 
@@ -9822,7 +9822,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the StringItem class.
         /// </summary>
-        public StringItem() : base()
+        public StringItem()
         {
         }
 
@@ -10031,7 +10031,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the DateTimeItem class.
         /// </summary>
-        public DateTimeItem() : base()
+        public DateTimeItem()
         {
         }
 
@@ -10154,7 +10154,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the Tuples class.
         /// </summary>
-        public Tuples() : base()
+        public Tuples()
         {
         }
 
@@ -10216,7 +10216,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the SortByTuple class.
         /// </summary>
-        public SortByTuple() : base()
+        public SortByTuple()
         {
         }
 
@@ -10278,7 +10278,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the TuplesType class.
         /// </summary>
-        protected TuplesType() : base()
+        protected TuplesType()
         {
         }
 
@@ -10339,7 +10339,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the MemberPropertyIndex class.
         /// </summary>
-        public MemberPropertyIndex() : base()
+        public MemberPropertyIndex()
         {
         }
 
@@ -10367,7 +10367,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the MemberPropertiesMap class.
         /// </summary>
-        public MemberPropertiesMap() : base()
+        public MemberPropertiesMap()
         {
         }
 
@@ -10396,7 +10396,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the XType class.
         /// </summary>
-        protected XType() : base()
+        protected XType()
         {
         }
 
@@ -10444,7 +10444,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the PivotCacheRecord class.
         /// </summary>
-        public PivotCacheRecord() : base()
+        public PivotCacheRecord()
         {
         }
 
@@ -10513,7 +10513,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the Kpi class.
         /// </summary>
-        public Kpi() : base()
+        public Kpi()
         {
         }
 
@@ -10671,7 +10671,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the FieldUsage class.
         /// </summary>
-        public FieldUsage() : base()
+        public FieldUsage()
         {
         }
 
@@ -10723,7 +10723,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the GroupLevel class.
         /// </summary>
-        public GroupLevel() : base()
+        public GroupLevel()
         {
         }
 
@@ -10866,7 +10866,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the Groups class.
         /// </summary>
-        public Groups() : base()
+        public Groups()
         {
         }
 
@@ -10941,7 +10941,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the Group class.
         /// </summary>
-        public Group() : base()
+        public Group()
         {
         }
 
@@ -11086,7 +11086,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the GroupMembers class.
         /// </summary>
-        public GroupMembers() : base()
+        public GroupMembers()
         {
         }
 
@@ -11155,7 +11155,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the GroupMember class.
         /// </summary>
-        public GroupMember() : base()
+        public GroupMember()
         {
         }
 
@@ -11220,7 +11220,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the Entries class.
         /// </summary>
-        public Entries() : base()
+        public Entries()
         {
         }
 
@@ -11301,7 +11301,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the Sets class.
         /// </summary>
-        public Sets() : base()
+        public Sets()
         {
         }
 
@@ -11376,7 +11376,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the QueryCache class.
         /// </summary>
-        public QueryCache() : base()
+        public QueryCache()
         {
         }
 
@@ -11451,7 +11451,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the ServerFormats class.
         /// </summary>
-        public ServerFormats() : base()
+        public ServerFormats()
         {
         }
 
@@ -11520,7 +11520,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the ServerFormat class.
         /// </summary>
-        public ServerFormat() : base()
+        public ServerFormat()
         {
         }
 
@@ -11574,7 +11574,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the Tuple class.
         /// </summary>
-        public Tuple() : base()
+        public Tuple()
         {
         }
 
@@ -11649,7 +11649,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the TupleSet class.
         /// </summary>
-        public TupleSet() : base()
+        public TupleSet()
         {
         }
 
@@ -11778,7 +11778,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the Query class.
         /// </summary>
-        public Query() : base()
+        public Query()
         {
         }
 
@@ -11871,7 +11871,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the CalculatedItem class.
         /// </summary>
-        public CalculatedItem() : base()
+        public CalculatedItem()
         {
         }
 
@@ -11986,7 +11986,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the PivotArea class.
         /// </summary>
-        public PivotArea() : base()
+        public PivotArea()
         {
         }
 
@@ -12211,7 +12211,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the CalculatedMember class.
         /// </summary>
-        public CalculatedMember() : base()
+        public CalculatedMember()
         {
         }
 
@@ -12382,7 +12382,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the PivotField class.
         /// </summary>
-        public PivotField() : base()
+        public PivotField()
         {
         }
 
@@ -13012,7 +13012,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the Item class.
         /// </summary>
-        public Item() : base()
+        public Item()
         {
         }
 
@@ -13171,7 +13171,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the DataField class.
         /// </summary>
-        public DataField() : base()
+        public DataField()
         {
         }
 
@@ -13329,7 +13329,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the RowItem class.
         /// </summary>
-        public RowItem() : base()
+        public RowItem()
         {
         }
 
@@ -13421,7 +13421,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the Field class.
         /// </summary>
-        public Field() : base()
+        public Field()
         {
         }
 
@@ -13472,7 +13472,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the Format class.
         /// </summary>
-        public Format() : base()
+        public Format()
         {
         }
 
@@ -13588,7 +13588,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the ConditionalFormat class.
         /// </summary>
-        public ConditionalFormat() : base()
+        public ConditionalFormat()
         {
         }
 
@@ -13717,7 +13717,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the PivotAreas class.
         /// </summary>
-        public PivotAreas() : base()
+        public PivotAreas()
         {
         }
 
@@ -13792,7 +13792,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the ChartFormat class.
         /// </summary>
-        public ChartFormat() : base()
+        public ChartFormat()
         {
         }
 
@@ -13910,7 +13910,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the PivotHierarchy class.
         /// </summary>
-        public PivotHierarchy() : base()
+        public PivotHierarchy()
         {
         }
 
@@ -14107,7 +14107,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the RowHierarchyUsage class.
         /// </summary>
-        public RowHierarchyUsage() : base()
+        public RowHierarchyUsage()
         {
         }
 
@@ -14135,7 +14135,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the ColumnHierarchyUsage class.
         /// </summary>
-        public ColumnHierarchyUsage() : base()
+        public ColumnHierarchyUsage()
         {
         }
 
@@ -14163,7 +14163,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the HierarchyUsageType class.
         /// </summary>
-        protected HierarchyUsageType() : base()
+        protected HierarchyUsageType()
         {
         }
 
@@ -14202,7 +14202,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the MemberProperty class.
         /// </summary>
-        public MemberProperty() : base()
+        public MemberProperty()
         {
         }
 
@@ -14334,7 +14334,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the Member class.
         /// </summary>
-        public Member() : base()
+        public Member()
         {
         }
 
@@ -14377,7 +14377,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the Dimension class.
         /// </summary>
-        public Dimension() : base()
+        public Dimension()
         {
         }
 
@@ -14463,7 +14463,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the MeasureGroup class.
         /// </summary>
-        public MeasureGroup() : base()
+        public MeasureGroup()
         {
         }
 
@@ -14522,7 +14522,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the MeasureDimensionMap class.
         /// </summary>
-        public MeasureDimensionMap() : base()
+        public MeasureDimensionMap()
         {
         }
 
@@ -14586,7 +14586,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the PivotFilter class.
         /// </summary>
-        public PivotFilter() : base()
+        public PivotFilter()
         {
         }
 
@@ -14814,7 +14814,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the CacheHierarchy class.
         /// </summary>
-        public CacheHierarchy() : base()
+        public CacheHierarchy()
         {
         }
 
@@ -15169,7 +15169,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the RangeProperties class.
         /// </summary>
-        public RangeProperties() : base()
+        public RangeProperties()
         {
         }
 
@@ -15293,7 +15293,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the DiscreteProperties class.
         /// </summary>
-        public DiscreteProperties() : base()
+        public DiscreteProperties()
         {
         }
 
@@ -15373,7 +15373,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the GroupItems class.
         /// </summary>
-        public GroupItems() : base()
+        public GroupItems()
         {
         }
 
@@ -15458,7 +15458,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the PageField class.
         /// </summary>
-        public PageField() : base()
+        public PageField()
         {
         }
 
@@ -15595,7 +15595,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the PivotAreaReferences class.
         /// </summary>
-        public PivotAreaReferences() : base()
+        public PivotAreaReferences()
         {
         }
 
@@ -15671,7 +15671,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the PivotAreaReference class.
         /// </summary>
-        public PivotAreaReference() : base()
+        public PivotAreaReference()
         {
         }
 
@@ -15924,7 +15924,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the QueryTableFields class.
         /// </summary>
-        public QueryTableFields() : base()
+        public QueryTableFields()
         {
         }
 
@@ -15999,7 +15999,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the QueryTableDeletedFields class.
         /// </summary>
-        public QueryTableDeletedFields() : base()
+        public QueryTableDeletedFields()
         {
         }
 
@@ -16068,7 +16068,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the DeletedField class.
         /// </summary>
-        public DeletedField() : base()
+        public DeletedField()
         {
         }
 
@@ -16118,7 +16118,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the QueryTableField class.
         /// </summary>
-        public QueryTableField() : base()
+        public QueryTableField()
         {
         }
 
@@ -16284,7 +16284,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the SharedStringItem class.
         /// </summary>
-        public SharedStringItem() : base()
+        public SharedStringItem()
         {
         }
 
@@ -16352,7 +16352,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the InlineString class.
         /// </summary>
-        public InlineString() : base()
+        public InlineString()
         {
         }
 
@@ -16420,7 +16420,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the CommentText class.
         /// </summary>
-        public CommentText() : base()
+        public CommentText()
         {
         }
 
@@ -16488,7 +16488,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the RstType class.
         /// </summary>
-        protected RstType() : base()
+        protected RstType()
         {
         }
 
@@ -16553,7 +16553,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the Bold class.
         /// </summary>
-        public Bold() : base()
+        public Bold()
         {
         }
 
@@ -16582,7 +16582,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the Italic class.
         /// </summary>
-        public Italic() : base()
+        public Italic()
         {
         }
 
@@ -16611,7 +16611,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the Strike class.
         /// </summary>
-        public Strike() : base()
+        public Strike()
         {
         }
 
@@ -16639,7 +16639,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the Condense class.
         /// </summary>
-        public Condense() : base()
+        public Condense()
         {
         }
 
@@ -16667,7 +16667,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the Extend class.
         /// </summary>
-        public Extend() : base()
+        public Extend()
         {
         }
 
@@ -16695,7 +16695,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the Outline class.
         /// </summary>
-        public Outline() : base()
+        public Outline()
         {
         }
 
@@ -16723,7 +16723,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the Shadow class.
         /// </summary>
-        public Shadow() : base()
+        public Shadow()
         {
         }
 
@@ -16751,7 +16751,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the BooleanPropertyType class.
         /// </summary>
-        protected BooleanPropertyType() : base()
+        protected BooleanPropertyType()
         {
         }
 
@@ -16787,7 +16787,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the Underline class.
         /// </summary>
-        public Underline() : base()
+        public Underline()
         {
         }
 
@@ -16827,7 +16827,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the VerticalTextAlignment class.
         /// </summary>
-        public VerticalTextAlignment() : base()
+        public VerticalTextAlignment()
         {
         }
 
@@ -16870,7 +16870,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the FontSize class.
         /// </summary>
-        public FontSize() : base()
+        public FontSize()
         {
         }
 
@@ -16914,7 +16914,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the Color class.
         /// </summary>
-        public Color() : base()
+        public Color()
         {
         }
 
@@ -16945,7 +16945,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the TabColor class.
         /// </summary>
-        public TabColor() : base()
+        public TabColor()
         {
         }
 
@@ -16975,7 +16975,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the ForegroundColor class.
         /// </summary>
-        public ForegroundColor() : base()
+        public ForegroundColor()
         {
         }
 
@@ -17004,7 +17004,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the BackgroundColor class.
         /// </summary>
-        public BackgroundColor() : base()
+        public BackgroundColor()
         {
         }
 
@@ -17033,7 +17033,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the ColorType class.
         /// </summary>
-        protected ColorType() : base()
+        protected ColorType()
         {
         }
 
@@ -17116,7 +17116,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the RunFont class.
         /// </summary>
-        public RunFont() : base()
+        public RunFont()
         {
         }
 
@@ -17160,7 +17160,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the FontFamily class.
         /// </summary>
-        public FontFamily() : base()
+        public FontFamily()
         {
         }
 
@@ -17189,7 +17189,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the RunPropertyCharSet class.
         /// </summary>
-        public RunPropertyCharSet() : base()
+        public RunPropertyCharSet()
         {
         }
 
@@ -17218,7 +17218,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the InternationalPropertyType class.
         /// </summary>
-        protected InternationalPropertyType() : base()
+        protected InternationalPropertyType()
         {
         }
 
@@ -17257,7 +17257,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the FontScheme class.
         /// </summary>
-        public FontScheme() : base()
+        public FontScheme()
         {
         }
 
@@ -17320,7 +17320,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the RunProperties class.
         /// </summary>
-        public RunProperties() : base()
+        public RunProperties()
         {
         }
 
@@ -17412,7 +17412,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the Run class.
         /// </summary>
-        public Run() : base()
+        public Run()
         {
         }
 
@@ -17503,7 +17503,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the PhoneticRun class.
         /// </summary>
-        public PhoneticRun() : base()
+        public PhoneticRun()
         {
         }
 
@@ -17603,7 +17603,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the PhoneticProperties class.
         /// </summary>
-        public PhoneticProperties() : base()
+        public PhoneticProperties()
         {
         }
 
@@ -17677,7 +17677,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the Header class.
         /// </summary>
-        public Header() : base()
+        public Header()
         {
         }
 
@@ -17885,7 +17885,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the RevisionRowColumn class.
         /// </summary>
-        public RevisionRowColumn() : base()
+        public RevisionRowColumn()
         {
         }
 
@@ -18056,7 +18056,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the RevisionMove class.
         /// </summary>
-        public RevisionMove() : base()
+        public RevisionMove()
         {
         }
 
@@ -18209,7 +18209,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the RevisionCustomView class.
         /// </summary>
-        public RevisionCustomView() : base()
+        public RevisionCustomView()
         {
         }
 
@@ -18273,7 +18273,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the RevisionSheetName class.
         /// </summary>
-        public RevisionSheetName() : base()
+        public RevisionSheetName()
         {
         }
 
@@ -18423,7 +18423,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the RevisionInsertSheet class.
         /// </summary>
-        public RevisionInsertSheet() : base()
+        public RevisionInsertSheet()
         {
         }
 
@@ -18542,7 +18542,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the RevisionCellChange class.
         /// </summary>
-        public RevisionCellChange() : base()
+        public RevisionCellChange()
         {
         }
 
@@ -18841,7 +18841,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the RevisionFormat class.
         /// </summary>
-        public RevisionFormat() : base()
+        public RevisionFormat()
         {
         }
 
@@ -19000,7 +19000,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the RevisionAutoFormat class.
         /// </summary>
-        public RevisionAutoFormat() : base()
+        public RevisionAutoFormat()
         {
         }
 
@@ -19144,7 +19144,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the RevisionDefinedName class.
         /// </summary>
-        public RevisionDefinedName() : base()
+        public RevisionDefinedName()
         {
         }
 
@@ -19530,7 +19530,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the RevisionComment class.
         /// </summary>
-        public RevisionComment() : base()
+        public RevisionComment()
         {
         }
 
@@ -19694,7 +19694,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the RevisionQueryTable class.
         /// </summary>
-        public RevisionQueryTable() : base()
+        public RevisionQueryTable()
         {
         }
 
@@ -19765,7 +19765,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the RevisionConflict class.
         /// </summary>
-        public RevisionConflict() : base()
+        public RevisionConflict()
         {
         }
 
@@ -19848,7 +19848,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the SheetIdMap class.
         /// </summary>
-        public SheetIdMap() : base()
+        public SheetIdMap()
         {
         }
 
@@ -19923,7 +19923,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the ReviewedList class.
         /// </summary>
-        public ReviewedList() : base()
+        public ReviewedList()
         {
         }
 
@@ -19992,7 +19992,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the Reviewed class.
         /// </summary>
-        public Reviewed() : base()
+        public Reviewed()
         {
         }
 
@@ -20036,7 +20036,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the Undo class.
         /// </summary>
-        public Undo() : base()
+        public Undo()
         {
         }
 
@@ -20208,7 +20208,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the OldCell class.
         /// </summary>
-        public OldCell() : base()
+        public OldCell()
         {
         }
 
@@ -20279,7 +20279,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the Cell class.
         /// </summary>
-        public Cell() : base()
+        public Cell()
         {
         }
 
@@ -20356,7 +20356,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the CellType class.
         /// </summary>
-        protected CellType() : base()
+        protected CellType()
         {
         }
 
@@ -20536,7 +20536,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the NewCell class.
         /// </summary>
-        public NewCell() : base()
+        public NewCell()
         {
         }
 
@@ -20736,7 +20736,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the OldDifferentialFormat class.
         /// </summary>
-        public OldDifferentialFormat() : base()
+        public OldDifferentialFormat()
         {
         }
 
@@ -20810,7 +20810,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the NewDifferentialFormat class.
         /// </summary>
-        public NewDifferentialFormat() : base()
+        public NewDifferentialFormat()
         {
         }
 
@@ -20884,7 +20884,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the DifferentialFormat class.
         /// </summary>
-        public DifferentialFormat() : base()
+        public DifferentialFormat()
         {
         }
 
@@ -20958,7 +20958,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the DifferentialFormatType class.
         /// </summary>
-        protected DifferentialFormatType() : base()
+        protected DifferentialFormatType()
         {
         }
 
@@ -21104,7 +21104,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the SheetId class.
         /// </summary>
-        public SheetId() : base()
+        public SheetId()
         {
         }
 
@@ -21148,7 +21148,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the CellFormula class.
         /// </summary>
-        public CellFormula() : base()
+        public CellFormula()
         {
         }
 
@@ -21344,7 +21344,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the UserInfo class.
         /// </summary>
-        public UserInfo() : base()
+        public UserInfo()
         {
         }
 
@@ -21479,7 +21479,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the Row class.
         /// </summary>
-        public Row() : base()
+        public Row()
         {
         }
 
@@ -21692,7 +21692,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the Column class.
         /// </summary>
-        public Column() : base()
+        public Column()
         {
         }
 
@@ -21844,7 +21844,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the OutlineProperties class.
         /// </summary>
-        public OutlineProperties() : base()
+        public OutlineProperties()
         {
         }
 
@@ -21917,7 +21917,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the PageSetupProperties class.
         /// </summary>
-        public PageSetupProperties() : base()
+        public PageSetupProperties()
         {
         }
 
@@ -21968,7 +21968,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the Pane class.
         /// </summary>
-        public Pane() : base()
+        public Pane()
         {
         }
 
@@ -22052,7 +22052,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the Selection class.
         /// </summary>
-        public Selection() : base()
+        public Selection()
         {
         }
 
@@ -22132,7 +22132,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the PivotSelection class.
         /// </summary>
-        public PivotSelection() : base()
+        public PivotSelection()
         {
         }
 
@@ -22399,7 +22399,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the Break class.
         /// </summary>
-        public Break() : base()
+        public Break()
         {
         }
 
@@ -22486,7 +22486,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the DataReference class.
         /// </summary>
-        public DataReference() : base()
+        public DataReference()
         {
         }
 
@@ -22568,7 +22568,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the RowBreaks class.
         /// </summary>
-        public RowBreaks() : base()
+        public RowBreaks()
         {
         }
 
@@ -22632,7 +22632,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the ColumnBreaks class.
         /// </summary>
-        public ColumnBreaks() : base()
+        public ColumnBreaks()
         {
         }
 
@@ -22696,7 +22696,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the PageBreakType class.
         /// </summary>
-        protected PageBreakType() : base()
+        protected PageBreakType()
         {
         }
 
@@ -22768,7 +22768,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the PageMargins class.
         /// </summary>
-        public PageMargins() : base()
+        public PageMargins()
         {
         }
 
@@ -22887,7 +22887,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the PrintOptions class.
         /// </summary>
-        public PrintOptions() : base()
+        public PrintOptions()
         {
         }
 
@@ -22971,7 +22971,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the PageSetup class.
         /// </summary>
-        public PageSetup() : base()
+        public PageSetup()
         {
         }
 
@@ -23206,7 +23206,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the HeaderFooter class.
         /// </summary>
-        public HeaderFooter() : base()
+        public HeaderFooter()
         {
         }
 
@@ -23404,7 +23404,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the AutoFilter class.
         /// </summary>
-        public AutoFilter() : base()
+        public AutoFilter()
         {
         }
 
@@ -23487,7 +23487,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the ConditionalFormattingRule class.
         /// </summary>
-        public ConditionalFormattingRule() : base()
+        public ConditionalFormattingRule()
         {
         }
 
@@ -23705,7 +23705,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the Hyperlink class.
         /// </summary>
-        public Hyperlink() : base()
+        public Hyperlink()
         {
         }
 
@@ -23805,7 +23805,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the ConditionalFormatValueObject class.
         /// </summary>
-        public ConditionalFormatValueObject() : base()
+        public ConditionalFormatValueObject()
         {
         }
 
@@ -23918,7 +23918,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the Scenario class.
         /// </summary>
-        public Scenario() : base()
+        public Scenario()
         {
         }
 
@@ -24050,7 +24050,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the ProtectedRange class.
         /// </summary>
-        public ProtectedRange() : base()
+        public ProtectedRange()
         {
         }
 
@@ -24179,7 +24179,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the CellWatch class.
         /// </summary>
-        public CellWatch() : base()
+        public CellWatch()
         {
         }
 
@@ -24223,7 +24223,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the ChartSheetPageSetup class.
         /// </summary>
-        public ChartSheetPageSetup() : base()
+        public ChartSheetPageSetup()
         {
         }
 
@@ -24381,7 +24381,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the CustomProperty class.
         /// </summary>
-        public CustomProperty() : base()
+        public CustomProperty()
         {
         }
 
@@ -24442,7 +24442,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the WebPublishItem class.
         /// </summary>
-        public WebPublishItem() : base()
+        public WebPublishItem()
         {
         }
 
@@ -24578,7 +24578,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the TablePart class.
         /// </summary>
-        public TablePart() : base()
+        public TablePart()
         {
         }
 
@@ -24630,7 +24630,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the ChartSheetView class.
         /// </summary>
-        public ChartSheetView() : base()
+        public ChartSheetView()
         {
         }
 
@@ -24762,7 +24762,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the CustomChartsheetView class.
         /// </summary>
-        public CustomChartsheetView() : base()
+        public CustomChartsheetView()
         {
         }
 
@@ -24914,7 +24914,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the InputCells class.
         /// </summary>
-        public InputCells() : base()
+        public InputCells()
         {
         }
 
@@ -25011,7 +25011,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the Control class.
         /// </summary>
-        public Control() : base()
+        public Control()
         {
         }
 
@@ -25127,7 +25127,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the IgnoredError class.
         /// </summary>
-        public IgnoredError() : base()
+        public IgnoredError()
         {
         }
 
@@ -25270,7 +25270,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the MergeCell class.
         /// </summary>
-        public MergeCell() : base()
+        public MergeCell()
         {
         }
 
@@ -25321,7 +25321,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the DataValidation class.
         /// </summary>
-        public DataValidation() : base()
+        public DataValidation()
         {
         }
 
@@ -25580,7 +25580,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the SheetView class.
         /// </summary>
-        public SheetView() : base()
+        public SheetView()
         {
         }
 
@@ -25890,7 +25890,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the CustomSheetView class.
         /// </summary>
-        public CustomSheetView() : base()
+        public CustomSheetView()
         {
         }
 
@@ -26329,7 +26329,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the OleObject class.
         /// </summary>
-        public OleObject() : base()
+        public OleObject()
         {
         }
 
@@ -26492,7 +26492,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the MetadataTypes class.
         /// </summary>
-        public MetadataTypes() : base()
+        public MetadataTypes()
         {
         }
 
@@ -26568,7 +26568,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the MetadataStrings class.
         /// </summary>
-        public MetadataStrings() : base()
+        public MetadataStrings()
         {
         }
 
@@ -26644,7 +26644,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the MdxMetadata class.
         /// </summary>
-        public MdxMetadata() : base()
+        public MdxMetadata()
         {
         }
 
@@ -26721,7 +26721,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the FutureMetadata class.
         /// </summary>
-        public FutureMetadata() : base()
+        public FutureMetadata()
         {
         }
 
@@ -26816,7 +26816,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the CellMetadata class.
         /// </summary>
-        public CellMetadata() : base()
+        public CellMetadata()
         {
         }
 
@@ -26879,7 +26879,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the ValueMetadata class.
         /// </summary>
-        public ValueMetadata() : base()
+        public ValueMetadata()
         {
         }
 
@@ -26942,7 +26942,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the MetadataBlocksType class.
         /// </summary>
-        protected MetadataBlocksType() : base()
+        protected MetadataBlocksType()
         {
         }
 
@@ -27003,7 +27003,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the MetadataType class.
         /// </summary>
-        public MetadataType() : base()
+        public MetadataType()
         {
         }
 
@@ -27354,7 +27354,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the MetadataBlock class.
         /// </summary>
-        public MetadataBlock() : base()
+        public MetadataBlock()
         {
         }
 
@@ -27411,7 +27411,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the MetadataRecord class.
         /// </summary>
-        public MetadataRecord() : base()
+        public MetadataRecord()
         {
         }
 
@@ -27476,7 +27476,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the FutureMetadataBlock class.
         /// </summary>
-        public FutureMetadataBlock() : base()
+        public FutureMetadataBlock()
         {
         }
 
@@ -27555,7 +27555,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the Mdx class.
         /// </summary>
-        public Mdx() : base()
+        public Mdx()
         {
         }
 
@@ -27707,7 +27707,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the MdxTuple class.
         /// </summary>
-        public MdxTuple() : base()
+        public MdxTuple()
         {
         }
 
@@ -27891,7 +27891,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the MdxSet class.
         /// </summary>
-        public MdxSet() : base()
+        public MdxSet()
         {
         }
 
@@ -27988,7 +27988,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the MdxMemberProp class.
         /// </summary>
-        public MdxMemberProp() : base()
+        public MdxMemberProp()
         {
         }
 
@@ -28049,7 +28049,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the MdxKpi class.
         /// </summary>
-        public MdxKpi() : base()
+        public MdxKpi()
         {
         }
 
@@ -28124,7 +28124,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the NameIndex class.
         /// </summary>
-        public NameIndex() : base()
+        public NameIndex()
         {
         }
 
@@ -28190,7 +28190,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the SingleXmlCell class.
         /// </summary>
-        public SingleXmlCell() : base()
+        public SingleXmlCell()
         {
         }
 
@@ -28328,7 +28328,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the XmlCellProperties class.
         /// </summary>
-        public XmlCellProperties() : base()
+        public XmlCellProperties()
         {
         }
 
@@ -28451,7 +28451,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the XmlProperties class.
         /// </summary>
-        public XmlProperties() : base()
+        public XmlProperties()
         {
         }
 
@@ -28573,7 +28573,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the PatternFill class.
         /// </summary>
-        public PatternFill() : base()
+        public PatternFill()
         {
         }
 
@@ -28676,7 +28676,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the GradientFill class.
         /// </summary>
-        public GradientFill() : base()
+        public GradientFill()
         {
         }
 
@@ -28811,7 +28811,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the GradientStop class.
         /// </summary>
-        public GradientStop() : base()
+        public GradientStop()
         {
         }
 
@@ -28897,7 +28897,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the NumberingFormat class.
         /// </summary>
-        public NumberingFormat() : base()
+        public NumberingFormat()
         {
         }
 
@@ -28955,7 +28955,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the Alignment class.
         /// </summary>
-        public Alignment() : base()
+        public Alignment()
         {
         }
 
@@ -29097,7 +29097,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the Protection class.
         /// </summary>
-        public Protection() : base()
+        public Protection()
         {
         }
 
@@ -29168,7 +29168,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the Font class.
         /// </summary>
-        public Font() : base()
+        public Font()
         {
         }
 
@@ -29455,7 +29455,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the Fill class.
         /// </summary>
-        public Fill() : base()
+        public Fill()
         {
         }
 
@@ -29554,7 +29554,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the Border class.
         /// </summary>
-        public Border() : base()
+        public Border()
         {
         }
 
@@ -29784,7 +29784,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the IndexedColors class.
         /// </summary>
-        public IndexedColors() : base()
+        public IndexedColors()
         {
         }
 
@@ -29847,7 +29847,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the MruColors class.
         /// </summary>
-        public MruColors() : base()
+        public MruColors()
         {
         }
 
@@ -29910,7 +29910,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the TableStyle class.
         /// </summary>
-        public TableStyle() : base()
+        public TableStyle()
         {
         }
 
@@ -30016,7 +30016,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the RgbColor class.
         /// </summary>
-        public RgbColor() : base()
+        public RgbColor()
         {
         }
 
@@ -30065,7 +30065,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the CellStyle class.
         /// </summary>
-        public CellStyle() : base()
+        public CellStyle()
         {
         }
 
@@ -30218,7 +30218,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the CellFormat class.
         /// </summary>
-        public CellFormat() : base()
+        public CellFormat()
         {
         }
 
@@ -30467,7 +30467,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the FontName class.
         /// </summary>
-        public FontName() : base()
+        public FontName()
         {
         }
 
@@ -30512,7 +30512,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the FontFamilyNumbering class.
         /// </summary>
-        public FontFamilyNumbering() : base()
+        public FontFamilyNumbering()
         {
         }
 
@@ -30557,7 +30557,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the FontCharSet class.
         /// </summary>
-        public FontCharSet() : base()
+        public FontCharSet()
         {
         }
 
@@ -30602,7 +30602,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the TableStyleElement class.
         /// </summary>
-        public TableStyleElement() : base()
+        public TableStyleElement()
         {
         }
 
@@ -30669,7 +30669,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the ExternalDefinedName class.
         /// </summary>
-        public ExternalDefinedName() : base()
+        public ExternalDefinedName()
         {
         }
 
@@ -30744,7 +30744,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the ExternalSheetData class.
         /// </summary>
-        public ExternalSheetData() : base()
+        public ExternalSheetData()
         {
         }
 
@@ -30834,7 +30834,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the ExternalRow class.
         /// </summary>
-        public ExternalRow() : base()
+        public ExternalRow()
         {
         }
 
@@ -30916,7 +30916,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the ExternalCell class.
         /// </summary>
-        public ExternalCell() : base()
+        public ExternalCell()
         {
         }
 
@@ -31031,7 +31031,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the DdeItems class.
         /// </summary>
-        public DdeItems() : base()
+        public DdeItems()
         {
         }
 
@@ -31094,7 +31094,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the DdeItem class.
         /// </summary>
-        public DdeItem() : base()
+        public DdeItem()
         {
         }
 
@@ -31217,7 +31217,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the Values class.
         /// </summary>
-        public Values() : base()
+        public Values()
         {
         }
 
@@ -31305,7 +31305,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the Value class.
         /// </summary>
-        public Value() : base()
+        public Value()
         {
         }
 
@@ -31394,7 +31394,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the OleItems class.
         /// </summary>
-        public OleItems() : base()
+        public OleItems()
         {
         }
 
@@ -31462,7 +31462,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the ExternalBook class.
         /// </summary>
-        public ExternalBook() : base()
+        public ExternalBook()
         {
         }
 
@@ -31601,7 +31601,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the DdeLink class.
         /// </summary>
-        public DdeLink() : base()
+        public DdeLink()
         {
         }
 
@@ -31708,7 +31708,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the OleLink class.
         /// </summary>
-        public OleLink() : base()
+        public OleLink()
         {
         }
 
@@ -31811,7 +31811,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the SheetName class.
         /// </summary>
-        public SheetName() : base()
+        public SheetName()
         {
         }
 
@@ -31852,7 +31852,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the Xstring class.
         /// </summary>
-        public Xstring() : base()
+        public Xstring()
         {
         }
 
@@ -31902,7 +31902,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the TableColumn class.
         /// </summary>
-        public TableColumn() : base()
+        public TableColumn()
         {
         }
 
@@ -32170,7 +32170,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the CalculatedColumnFormula class.
         /// </summary>
-        public CalculatedColumnFormula() : base()
+        public CalculatedColumnFormula()
         {
         }
 
@@ -32211,7 +32211,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the TotalsRowFormula class.
         /// </summary>
-        public TotalsRowFormula() : base()
+        public TotalsRowFormula()
         {
         }
 
@@ -32252,7 +32252,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the TableFormulaType class.
         /// </summary>
-        protected TableFormulaType() : base()
+        protected TableFormulaType()
         {
         }
 
@@ -32321,7 +32321,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the XmlColumnProperties class.
         /// </summary>
-        public XmlColumnProperties() : base()
+        public XmlColumnProperties()
         {
         }
 
@@ -32454,7 +32454,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the VolatileType class.
         /// </summary>
-        public VolatileType() : base()
+        public VolatileType()
         {
         }
 
@@ -32532,7 +32532,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the Main class.
         /// </summary>
-        public Main() : base()
+        public Main()
         {
         }
 
@@ -32613,7 +32613,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the Topic class.
         /// </summary>
-        public Topic() : base()
+        public Topic()
         {
         }
 
@@ -32699,7 +32699,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the TopicReferences class.
         /// </summary>
-        public TopicReferences() : base()
+        public TopicReferences()
         {
         }
 
@@ -32757,7 +32757,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the PivotCache class.
         /// </summary>
-        public PivotCache() : base()
+        public PivotCache()
         {
         }
 
@@ -32819,7 +32819,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the WebPublishObject class.
         /// </summary>
-        public WebPublishObject() : base()
+        public WebPublishObject()
         {
         }
 
@@ -32928,7 +32928,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the ExternalReference class.
         /// </summary>
-        public ExternalReference() : base()
+        public ExternalReference()
         {
         }
 
@@ -32980,7 +32980,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the CustomWorkbookView class.
         /// </summary>
-        public CustomWorkbookView() : base()
+        public CustomWorkbookView()
         {
         }
 
@@ -33330,7 +33330,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the Sheet class.
         /// </summary>
-        public Sheet() : base()
+        public Sheet()
         {
         }
 
@@ -33428,7 +33428,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the WorkbookView class.
         /// </summary>
-        public WorkbookView() : base()
+        public WorkbookView()
         {
         }
 
@@ -33646,7 +33646,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the DefinedName class.
         /// </summary>
-        public DefinedName() : base()
+        public DefinedName()
         {
         }
 
@@ -33860,7 +33860,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the FunctionGroup class.
         /// </summary>
-        public FunctionGroup() : base()
+        public FunctionGroup()
         {
         }
 
@@ -33911,7 +33911,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the ObjectAnchor class.
         /// </summary>
-        public ObjectAnchor() : base()
+        public ObjectAnchor()
         {
         }
 
@@ -34040,7 +34040,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the FromMarker class.
         /// </summary>
-        public FromMarker() : base()
+        public FromMarker()
         {
         }
 
@@ -34109,7 +34109,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the ToMarker class.
         /// </summary>
-        public ToMarker() : base()
+        public ToMarker()
         {
         }
 
@@ -34178,7 +34178,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the MarkerType class.
         /// </summary>
-        protected MarkerType() : base()
+        protected MarkerType()
         {
         }
 
@@ -34288,7 +34288,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the ConditionalFormattingRuleExtension class.
         /// </summary>
-        public ConditionalFormattingRuleExtension() : base()
+        public ConditionalFormattingRuleExtension()
         {
         }
 
@@ -34368,7 +34368,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the PivotHierarchyExtension class.
         /// </summary>
-        public PivotHierarchyExtension() : base()
+        public PivotHierarchyExtension()
         {
         }
 
@@ -34448,7 +34448,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the PivotFieldExtension class.
         /// </summary>
-        public PivotFieldExtension() : base()
+        public PivotFieldExtension()
         {
         }
 
@@ -34528,7 +34528,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the CacheSourceExtension class.
         /// </summary>
-        public CacheSourceExtension() : base()
+        public CacheSourceExtension()
         {
         }
 
@@ -34602,7 +34602,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the OleItem class.
         /// </summary>
-        public OleItem() : base()
+        public OleItem()
         {
         }
 
@@ -34686,7 +34686,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the StartBorder class.
         /// </summary>
-        public StartBorder() : base()
+        public StartBorder()
         {
         }
 
@@ -34749,7 +34749,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the EndBorder class.
         /// </summary>
-        public EndBorder() : base()
+        public EndBorder()
         {
         }
 
@@ -34812,7 +34812,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the LeftBorder class.
         /// </summary>
-        public LeftBorder() : base()
+        public LeftBorder()
         {
         }
 
@@ -34874,7 +34874,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the RightBorder class.
         /// </summary>
-        public RightBorder() : base()
+        public RightBorder()
         {
         }
 
@@ -34936,7 +34936,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the TopBorder class.
         /// </summary>
-        public TopBorder() : base()
+        public TopBorder()
         {
         }
 
@@ -34998,7 +34998,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the BottomBorder class.
         /// </summary>
-        public BottomBorder() : base()
+        public BottomBorder()
         {
         }
 
@@ -35060,7 +35060,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the DiagonalBorder class.
         /// </summary>
-        public DiagonalBorder() : base()
+        public DiagonalBorder()
         {
         }
 
@@ -35122,7 +35122,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the VerticalBorder class.
         /// </summary>
-        public VerticalBorder() : base()
+        public VerticalBorder()
         {
         }
 
@@ -35184,7 +35184,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the HorizontalBorder class.
         /// </summary>
-        public HorizontalBorder() : base()
+        public HorizontalBorder()
         {
         }
 
@@ -35246,7 +35246,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the BorderPropertiesType class.
         /// </summary>
-        protected BorderPropertiesType() : base()
+        protected BorderPropertiesType()
         {
         }
 
@@ -35326,7 +35326,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the ControlProperties class.
         /// </summary>
-        public ControlProperties() : base()
+        public ControlProperties()
         {
         }
 
@@ -35572,7 +35572,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the EmbeddedObjectProperties class.
         /// </summary>
-        public EmbeddedObjectProperties() : base()
+        public EmbeddedObjectProperties()
         {
         }
 
@@ -35785,7 +35785,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the ChartSheetProperties class.
         /// </summary>
-        public ChartSheetProperties() : base()
+        public ChartSheetProperties()
         {
         }
 
@@ -35887,7 +35887,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the ChartSheetViews class.
         /// </summary>
-        public ChartSheetViews() : base()
+        public ChartSheetViews()
         {
         }
 
@@ -35946,7 +35946,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the ChartSheetProtection class.
         /// </summary>
-        public ChartSheetProtection() : base()
+        public ChartSheetProtection()
         {
         }
 
@@ -36061,7 +36061,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the CustomChartsheetViews class.
         /// </summary>
-        public CustomChartsheetViews() : base()
+        public CustomChartsheetViews()
         {
         }
 
@@ -36118,7 +36118,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the Drawing class.
         /// </summary>
-        public Drawing() : base()
+        public Drawing()
         {
         }
 
@@ -36165,7 +36165,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the LegacyDrawing class.
         /// </summary>
-        public LegacyDrawing() : base()
+        public LegacyDrawing()
         {
         }
 
@@ -36194,7 +36194,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the LegacyDrawingHeaderFooter class.
         /// </summary>
-        public LegacyDrawingHeaderFooter() : base()
+        public LegacyDrawingHeaderFooter()
         {
         }
 
@@ -36222,7 +36222,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the LegacyDrawingType class.
         /// </summary>
-        protected LegacyDrawingType() : base()
+        protected LegacyDrawingType()
         {
         }
 
@@ -36264,7 +36264,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the DrawingHeaderFooter class.
         /// </summary>
-        public DrawingHeaderFooter() : base()
+        public DrawingHeaderFooter()
         {
         }
 
@@ -36508,7 +36508,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the Picture class.
         /// </summary>
-        public Picture() : base()
+        public Picture()
         {
         }
 
@@ -36560,7 +36560,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the WebPublishItems class.
         /// </summary>
-        public WebPublishItems() : base()
+        public WebPublishItems()
         {
         }
 
@@ -36636,7 +36636,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the ColorScale class.
         /// </summary>
-        public ColorScale() : base()
+        public ColorScale()
         {
         }
 
@@ -36702,7 +36702,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the DataBar class.
         /// </summary>
-        public DataBar() : base()
+        public DataBar()
         {
         }
 
@@ -36803,7 +36803,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the IconSet class.
         /// </summary>
-        public IconSet() : base()
+        public IconSet()
         {
         }
 
@@ -36911,7 +36911,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the ConditionalFormattingRuleExtensionList class.
         /// </summary>
-        public ConditionalFormattingRuleExtensionList() : base()
+        public ConditionalFormattingRuleExtensionList()
         {
         }
 
@@ -36974,7 +36974,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the DataReferences class.
         /// </summary>
-        public DataReferences() : base()
+        public DataReferences()
         {
         }
 
@@ -37051,7 +37051,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the SheetProperties class.
         /// </summary>
-        public SheetProperties() : base()
+        public SheetProperties()
         {
         }
 
@@ -37260,7 +37260,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the SheetViews class.
         /// </summary>
-        public SheetViews() : base()
+        public SheetViews()
         {
         }
 
@@ -37319,7 +37319,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the SheetFormatProperties class.
         /// </summary>
-        public SheetFormatProperties() : base()
+        public SheetFormatProperties()
         {
         }
 
@@ -37471,7 +37471,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the SheetProtection class.
         /// </summary>
-        public SheetProtection() : base()
+        public SheetProtection()
         {
         }
 
@@ -37740,7 +37740,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the CustomSheetViews class.
         /// </summary>
-        public CustomSheetViews() : base()
+        public CustomSheetViews()
         {
         }
 
@@ -37803,7 +37803,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the OleObjects class.
         /// </summary>
-        public OleObjects() : base()
+        public OleObjects()
         {
         }
 
@@ -37866,7 +37866,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the Controls class.
         /// </summary>
-        public Controls() : base()
+        public Controls()
         {
         }
 
@@ -37923,7 +37923,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the SheetDimension class.
         /// </summary>
-        public SheetDimension() : base()
+        public SheetDimension()
         {
         }
 
@@ -37976,7 +37976,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the Columns class.
         /// </summary>
-        public Columns() : base()
+        public Columns()
         {
         }
 
@@ -38039,7 +38039,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the SheetData class.
         /// </summary>
-        public SheetData() : base()
+        public SheetData()
         {
         }
 
@@ -38103,7 +38103,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the DataConsolidate class.
         /// </summary>
-        public DataConsolidate() : base()
+        public DataConsolidate()
         {
         }
 
@@ -38239,7 +38239,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the ConditionalFormatting class.
         /// </summary>
-        public ConditionalFormatting() : base()
+        public ConditionalFormatting()
         {
         }
 
@@ -38328,7 +38328,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the CustomProperties class.
         /// </summary>
-        public CustomProperties() : base()
+        public CustomProperties()
         {
         }
 
@@ -38391,7 +38391,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the MemberProperties class.
         /// </summary>
-        public MemberProperties() : base()
+        public MemberProperties()
         {
         }
 
@@ -38466,7 +38466,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the Members class.
         /// </summary>
-        public Members() : base()
+        public Members()
         {
         }
 
@@ -38552,7 +38552,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the PivotHierarchyExtensionList class.
         /// </summary>
-        public PivotHierarchyExtensionList() : base()
+        public PivotHierarchyExtensionList()
         {
         }
 
@@ -38615,7 +38615,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the Items class.
         /// </summary>
-        public Items() : base()
+        public Items()
         {
         }
 
@@ -38690,7 +38690,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the AutoSortScope class.
         /// </summary>
-        public AutoSortScope() : base()
+        public AutoSortScope()
         {
         }
 
@@ -38766,7 +38766,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the PivotFieldExtensionList class.
         /// </summary>
-        public PivotFieldExtensionList() : base()
+        public PivotFieldExtensionList()
         {
         }
 
@@ -38823,7 +38823,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the WorksheetSource class.
         /// </summary>
-        public WorksheetSource() : base()
+        public WorksheetSource()
         {
         }
 
@@ -38909,7 +38909,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the Consolidation class.
         /// </summary>
-        public Consolidation() : base()
+        public Consolidation()
         {
         }
 
@@ -39012,7 +39012,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the CacheSourceExtensionList class.
         /// </summary>
-        public CacheSourceExtensionList() : base()
+        public CacheSourceExtensionList()
         {
         }
 
@@ -39075,7 +39075,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the CommentProperties class.
         /// </summary>
-        public CommentProperties() : base()
+        public CommentProperties()
         {
         }
 
@@ -39312,7 +39312,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the SortCondition class.
         /// </summary>
-        public SortCondition() : base()
+        public SortCondition()
         {
         }
 
@@ -39421,7 +39421,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the Filter class.
         /// </summary>
-        public Filter() : base()
+        public Filter()
         {
         }
 
@@ -39468,7 +39468,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the DateGroupItem class.
         /// </summary>
-        public DateGroupItem() : base()
+        public DateGroupItem()
         {
         }
 
@@ -39594,7 +39594,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the Filters class.
         /// </summary>
-        public Filters() : base()
+        public Filters()
         {
         }
 
@@ -39681,7 +39681,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the Top10 class.
         /// </summary>
-        public Top10() : base()
+        public Top10()
         {
         }
 
@@ -39763,7 +39763,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the CustomFilters class.
         /// </summary>
-        public CustomFilters() : base()
+        public CustomFilters()
         {
         }
 
@@ -39832,7 +39832,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the DynamicFilter class.
         /// </summary>
-        public DynamicFilter() : base()
+        public DynamicFilter()
         {
         }
 
@@ -39925,7 +39925,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the ColorFilter class.
         /// </summary>
-        public ColorFilter() : base()
+        public ColorFilter()
         {
         }
 
@@ -39980,7 +39980,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the IconFilter class.
         /// </summary>
-        public IconFilter() : base()
+        public IconFilter()
         {
         }
 
@@ -40042,7 +40042,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the SlicerCacheDefinitionExtension class.
         /// </summary>
-        public SlicerCacheDefinitionExtension() : base()
+        public SlicerCacheDefinitionExtension()
         {
         }
 
@@ -40127,7 +40127,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the PivotFilterExtension class.
         /// </summary>
-        public PivotFilterExtension() : base()
+        public PivotFilterExtension()
         {
         }
 
@@ -40209,7 +40209,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the QueryTableExtension class.
         /// </summary>
-        public QueryTableExtension() : base()
+        public QueryTableExtension()
         {
         }
 
@@ -40283,7 +40283,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the DatabaseProperties class.
         /// </summary>
-        public DatabaseProperties() : base()
+        public DatabaseProperties()
         {
         }
 
@@ -40361,7 +40361,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the OlapProperties class.
         /// </summary>
-        public OlapProperties() : base()
+        public OlapProperties()
         {
         }
 
@@ -40496,7 +40496,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the WebQueryProperties class.
         /// </summary>
-        public WebQueryProperties() : base()
+        public WebQueryProperties()
         {
         }
 
@@ -40717,7 +40717,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the TextProperties class.
         /// </summary>
-        public TextProperties() : base()
+        public TextProperties()
         {
         }
 
@@ -40975,7 +40975,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the Parameters class.
         /// </summary>
-        public Parameters() : base()
+        public Parameters()
         {
         }
 
@@ -41050,7 +41050,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the ConnectionExtensionList class.
         /// </summary>
-        public ConnectionExtensionList() : base()
+        public ConnectionExtensionList()
         {
         }
 
@@ -41114,7 +41114,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the ConnectionExtension class.
         /// </summary>
-        public ConnectionExtension() : base()
+        public ConnectionExtension()
         {
         }
 
@@ -41196,7 +41196,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the TextFields class.
         /// </summary>
-        public TextFields() : base()
+        public TextFields()
         {
         }
 
@@ -41276,7 +41276,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the SharedItems class.
         /// </summary>
-        public SharedItems() : base()
+        public SharedItems()
         {
         }
 
@@ -41509,7 +41509,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the FieldGroup class.
         /// </summary>
-        public FieldGroup() : base()
+        public FieldGroup()
         {
         }
 
@@ -41602,7 +41602,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the CacheFieldExtensionList class.
         /// </summary>
-        public CacheFieldExtensionList() : base()
+        public CacheFieldExtensionList()
         {
         }
 
@@ -41666,7 +41666,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the CacheFieldExtension class.
         /// </summary>
-        public CacheFieldExtension() : base()
+        public CacheFieldExtension()
         {
         }
 
@@ -41748,7 +41748,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the FieldsUsage class.
         /// </summary>
-        public FieldsUsage() : base()
+        public FieldsUsage()
         {
         }
 
@@ -41823,7 +41823,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the GroupLevels class.
         /// </summary>
-        public GroupLevels() : base()
+        public GroupLevels()
         {
         }
 
@@ -41898,7 +41898,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the CacheHierarchyExtensionList class.
         /// </summary>
-        public CacheHierarchyExtensionList() : base()
+        public CacheHierarchyExtensionList()
         {
         }
 
@@ -41962,7 +41962,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the CacheHierarchyExtension class.
         /// </summary>
-        public CacheHierarchyExtension() : base()
+        public CacheHierarchyExtension()
         {
         }
 
@@ -42044,7 +42044,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the CalculatedMemberExtensionList class.
         /// </summary>
-        public CalculatedMemberExtensionList() : base()
+        public CalculatedMemberExtensionList()
         {
         }
 
@@ -42108,7 +42108,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the CalculatedMemberExtension class.
         /// </summary>
-        public CalculatedMemberExtension() : base()
+        public CalculatedMemberExtension()
         {
         }
 
@@ -42190,7 +42190,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the DataFieldExtensionList class.
         /// </summary>
-        public DataFieldExtensionList() : base()
+        public DataFieldExtensionList()
         {
         }
 
@@ -42254,7 +42254,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the DataFieldExtension class.
         /// </summary>
-        public DataFieldExtension() : base()
+        public DataFieldExtension()
         {
         }
 
@@ -42336,7 +42336,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the PivotFilterExtensionList class.
         /// </summary>
-        public PivotFilterExtensionList() : base()
+        public PivotFilterExtensionList()
         {
         }
 
@@ -42402,7 +42402,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the QueryTableRefresh class.
         /// </summary>
-        public QueryTableRefresh() : base()
+        public QueryTableRefresh()
         {
         }
 
@@ -42605,7 +42605,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the QueryTableExtensionList class.
         /// </summary>
-        public QueryTableExtensionList() : base()
+        public QueryTableExtensionList()
         {
         }
 
@@ -42662,7 +42662,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the SheetCalculationProperties class.
         /// </summary>
-        public SheetCalculationProperties() : base()
+        public SheetCalculationProperties()
         {
         }
 
@@ -42708,7 +42708,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the ProtectedRanges class.
         /// </summary>
-        public ProtectedRanges() : base()
+        public ProtectedRanges()
         {
         }
 
@@ -42771,7 +42771,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the Scenarios class.
         /// </summary>
-        public Scenarios() : base()
+        public Scenarios()
         {
         }
 
@@ -42868,7 +42868,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the MergeCells class.
         /// </summary>
-        public MergeCells() : base()
+        public MergeCells()
         {
         }
 
@@ -42943,7 +42943,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the DataValidations class.
         /// </summary>
-        public DataValidations() : base()
+        public DataValidations()
         {
         }
 
@@ -43054,7 +43054,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the Hyperlinks class.
         /// </summary>
-        public Hyperlinks() : base()
+        public Hyperlinks()
         {
         }
 
@@ -43117,7 +43117,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the CellWatches class.
         /// </summary>
-        public CellWatches() : base()
+        public CellWatches()
         {
         }
 
@@ -43181,7 +43181,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the IgnoredErrors class.
         /// </summary>
-        public IgnoredErrors() : base()
+        public IgnoredErrors()
         {
         }
 
@@ -43246,7 +43246,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the TableParts class.
         /// </summary>
-        public TableParts() : base()
+        public TableParts()
         {
         }
 
@@ -43321,7 +43321,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the WorksheetExtensionList class.
         /// </summary>
-        public WorksheetExtensionList() : base()
+        public WorksheetExtensionList()
         {
         }
 
@@ -43391,7 +43391,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the WorksheetExtension class.
         /// </summary>
-        public WorksheetExtension() : base()
+        public WorksheetExtension()
         {
         }
 
@@ -43485,7 +43485,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the NumberingFormats class.
         /// </summary>
-        public NumberingFormats() : base()
+        public NumberingFormats()
         {
         }
 
@@ -43560,7 +43560,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the Fonts class.
         /// </summary>
-        public Fonts() : base()
+        public Fonts()
         {
         }
 
@@ -43652,7 +43652,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the Fills class.
         /// </summary>
-        public Fills() : base()
+        public Fills()
         {
         }
 
@@ -43727,7 +43727,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the Borders class.
         /// </summary>
-        public Borders() : base()
+        public Borders()
         {
         }
 
@@ -43802,7 +43802,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the CellStyleFormats class.
         /// </summary>
-        public CellStyleFormats() : base()
+        public CellStyleFormats()
         {
         }
 
@@ -43877,7 +43877,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the CellFormats class.
         /// </summary>
-        public CellFormats() : base()
+        public CellFormats()
         {
         }
 
@@ -43952,7 +43952,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the CellStyles class.
         /// </summary>
-        public CellStyles() : base()
+        public CellStyles()
         {
         }
 
@@ -44027,7 +44027,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the DifferentialFormats class.
         /// </summary>
-        public DifferentialFormats() : base()
+        public DifferentialFormats()
         {
         }
 
@@ -44102,7 +44102,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the TableStyles class.
         /// </summary>
-        public TableStyles() : base()
+        public TableStyles()
         {
         }
 
@@ -44201,7 +44201,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the Colors class.
         /// </summary>
-        public Colors() : base()
+        public Colors()
         {
         }
 
@@ -44292,7 +44292,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the StylesheetExtensionList class.
         /// </summary>
-        public StylesheetExtensionList() : base()
+        public StylesheetExtensionList()
         {
         }
 
@@ -44358,7 +44358,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the StylesheetExtension class.
         /// </summary>
-        public StylesheetExtension() : base()
+        public StylesheetExtension()
         {
         }
 
@@ -44438,7 +44438,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the Location class.
         /// </summary>
-        public Location() : base()
+        public Location()
         {
         }
 
@@ -44551,7 +44551,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the PivotFields class.
         /// </summary>
-        public PivotFields() : base()
+        public PivotFields()
         {
         }
 
@@ -44626,7 +44626,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the RowFields class.
         /// </summary>
-        public RowFields() : base()
+        public RowFields()
         {
         }
 
@@ -44701,7 +44701,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the RowItems class.
         /// </summary>
-        public RowItems() : base()
+        public RowItems()
         {
         }
 
@@ -44776,7 +44776,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the ColumnFields class.
         /// </summary>
-        public ColumnFields() : base()
+        public ColumnFields()
         {
         }
 
@@ -44851,7 +44851,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the ColumnItems class.
         /// </summary>
-        public ColumnItems() : base()
+        public ColumnItems()
         {
         }
 
@@ -44926,7 +44926,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the PageFields class.
         /// </summary>
-        public PageFields() : base()
+        public PageFields()
         {
         }
 
@@ -45001,7 +45001,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the DataFields class.
         /// </summary>
-        public DataFields() : base()
+        public DataFields()
         {
         }
 
@@ -45076,7 +45076,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the Formats class.
         /// </summary>
-        public Formats() : base()
+        public Formats()
         {
         }
 
@@ -45151,7 +45151,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the ConditionalFormats class.
         /// </summary>
-        public ConditionalFormats() : base()
+        public ConditionalFormats()
         {
         }
 
@@ -45226,7 +45226,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the ChartFormats class.
         /// </summary>
-        public ChartFormats() : base()
+        public ChartFormats()
         {
         }
 
@@ -45301,7 +45301,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the PivotHierarchies class.
         /// </summary>
-        public PivotHierarchies() : base()
+        public PivotHierarchies()
         {
         }
 
@@ -45370,7 +45370,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the PivotTableStyle class.
         /// </summary>
-        public PivotTableStyle() : base()
+        public PivotTableStyle()
         {
         }
 
@@ -45472,7 +45472,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the PivotFilters class.
         /// </summary>
-        public PivotFilters() : base()
+        public PivotFilters()
         {
         }
 
@@ -45547,7 +45547,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the RowHierarchiesUsage class.
         /// </summary>
-        public RowHierarchiesUsage() : base()
+        public RowHierarchiesUsage()
         {
         }
 
@@ -45622,7 +45622,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the ColumnHierarchiesUsage class.
         /// </summary>
-        public ColumnHierarchiesUsage() : base()
+        public ColumnHierarchiesUsage()
         {
         }
 
@@ -45697,7 +45697,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the PivotTableDefinitionExtensionList class.
         /// </summary>
-        public PivotTableDefinitionExtensionList() : base()
+        public PivotTableDefinitionExtensionList()
         {
         }
 
@@ -45763,7 +45763,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the PivotTableDefinitionExtension class.
         /// </summary>
-        public PivotTableDefinitionExtension() : base()
+        public PivotTableDefinitionExtension()
         {
         }
 
@@ -45851,7 +45851,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the CacheSource class.
         /// </summary>
-        public CacheSource() : base()
+        public CacheSource()
         {
         }
 
@@ -45985,7 +45985,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the CacheFields class.
         /// </summary>
-        public CacheFields() : base()
+        public CacheFields()
         {
         }
 
@@ -46060,7 +46060,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the CacheHierarchies class.
         /// </summary>
-        public CacheHierarchies() : base()
+        public CacheHierarchies()
         {
         }
 
@@ -46135,7 +46135,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the Kpis class.
         /// </summary>
-        public Kpis() : base()
+        public Kpis()
         {
         }
 
@@ -46214,7 +46214,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the TupleCache class.
         /// </summary>
-        public TupleCache() : base()
+        public TupleCache()
         {
         }
 
@@ -46350,7 +46350,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the CalculatedItems class.
         /// </summary>
-        public CalculatedItems() : base()
+        public CalculatedItems()
         {
         }
 
@@ -46425,7 +46425,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the CalculatedMembers class.
         /// </summary>
-        public CalculatedMembers() : base()
+        public CalculatedMembers()
         {
         }
 
@@ -46500,7 +46500,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the Dimensions class.
         /// </summary>
-        public Dimensions() : base()
+        public Dimensions()
         {
         }
 
@@ -46575,7 +46575,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the MeasureGroups class.
         /// </summary>
-        public MeasureGroups() : base()
+        public MeasureGroups()
         {
         }
 
@@ -46650,7 +46650,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the Maps class.
         /// </summary>
-        public Maps() : base()
+        public Maps()
         {
         }
 
@@ -46725,7 +46725,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the PivotCacheDefinitionExtensionList class.
         /// </summary>
-        public PivotCacheDefinitionExtensionList() : base()
+        public PivotCacheDefinitionExtensionList()
         {
         }
 
@@ -46796,7 +46796,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the PivotCacheDefinitionExtension class.
         /// </summary>
-        public PivotCacheDefinitionExtension() : base()
+        public PivotCacheDefinitionExtension()
         {
         }
 
@@ -46892,7 +46892,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the SheetNames class.
         /// </summary>
-        public SheetNames() : base()
+        public SheetNames()
         {
         }
 
@@ -46955,7 +46955,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the ExternalDefinedNames class.
         /// </summary>
-        public ExternalDefinedNames() : base()
+        public ExternalDefinedNames()
         {
         }
 
@@ -47018,7 +47018,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the SheetDataSet class.
         /// </summary>
-        public SheetDataSet() : base()
+        public SheetDataSet()
         {
         }
 
@@ -47081,7 +47081,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the TableColumns class.
         /// </summary>
-        public TableColumns() : base()
+        public TableColumns()
         {
         }
 
@@ -47150,7 +47150,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the TableStyleInfo class.
         /// </summary>
-        public TableStyleInfo() : base()
+        public TableStyleInfo()
         {
         }
 
@@ -47241,7 +47241,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the TableExtensionList class.
         /// </summary>
-        public TableExtensionList() : base()
+        public TableExtensionList()
         {
         }
 
@@ -47305,7 +47305,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the TableExtension class.
         /// </summary>
-        public TableExtension() : base()
+        public TableExtension()
         {
         }
 
@@ -47381,7 +47381,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the FileVersion class.
         /// </summary>
-        public FileVersion() : base()
+        public FileVersion()
         {
         }
 
@@ -47472,7 +47472,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the FileSharing class.
         /// </summary>
-        public FileSharing() : base()
+        public FileSharing()
         {
         }
 
@@ -47582,7 +47582,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the WorkbookProperties class.
         /// </summary>
-        public WorkbookProperties() : base()
+        public WorkbookProperties()
         {
         }
 
@@ -47823,7 +47823,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the WorkbookProtection class.
         /// </summary>
-        public WorkbookProtection() : base()
+        public WorkbookProtection()
         {
         }
 
@@ -48007,7 +48007,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the BookViews class.
         /// </summary>
-        public BookViews() : base()
+        public BookViews()
         {
         }
 
@@ -48070,7 +48070,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the Sheets class.
         /// </summary>
-        public Sheets() : base()
+        public Sheets()
         {
         }
 
@@ -48133,7 +48133,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the FunctionGroups class.
         /// </summary>
-        public FunctionGroups() : base()
+        public FunctionGroups()
         {
         }
 
@@ -48209,7 +48209,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the ExternalReferences class.
         /// </summary>
-        public ExternalReferences() : base()
+        public ExternalReferences()
         {
         }
 
@@ -48272,7 +48272,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the DefinedNames class.
         /// </summary>
-        public DefinedNames() : base()
+        public DefinedNames()
         {
         }
 
@@ -48329,7 +48329,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the CalculationProperties class.
         /// </summary>
-        public CalculationProperties() : base()
+        public CalculationProperties()
         {
         }
 
@@ -48501,7 +48501,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the OleSize class.
         /// </summary>
-        public OleSize() : base()
+        public OleSize()
         {
         }
 
@@ -48550,7 +48550,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the CustomWorkbookViews class.
         /// </summary>
-        public CustomWorkbookViews() : base()
+        public CustomWorkbookViews()
         {
         }
 
@@ -48613,7 +48613,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the PivotCaches class.
         /// </summary>
-        public PivotCaches() : base()
+        public PivotCaches()
         {
         }
 
@@ -48670,7 +48670,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the WebPublishing class.
         /// </summary>
-        public WebPublishing() : base()
+        public WebPublishing()
         {
         }
 
@@ -48798,7 +48798,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the FileRecoveryProperties class.
         /// </summary>
-        public FileRecoveryProperties() : base()
+        public FileRecoveryProperties()
         {
         }
 
@@ -48877,7 +48877,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the WebPublishObjects class.
         /// </summary>
-        public WebPublishObjects() : base()
+        public WebPublishObjects()
         {
         }
 
@@ -48952,7 +48952,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the WorkbookExtensionList class.
         /// </summary>
-        public WorkbookExtensionList() : base()
+        public WorkbookExtensionList()
         {
         }
 
@@ -49028,7 +49028,7 @@ namespace OfficeOpenXml.Spreadsheet
         /// <summary>
         /// Initializes a new instance of the WorkbookExtension class.
         /// </summary>
-        public WorkbookExtension() : base()
+        public WorkbookExtension()
         {
         }
 

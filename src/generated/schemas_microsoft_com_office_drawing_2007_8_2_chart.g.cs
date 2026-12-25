@@ -39,7 +39,7 @@ namespace OfficeOpenXml.Office2010.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the PivotOptions class.
         /// </summary>
-        public PivotOptions() : base()
+        public PivotOptions()
         {
         }
 
@@ -177,7 +177,7 @@ namespace OfficeOpenXml.Office2010.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the SketchOptions class.
         /// </summary>
-        public SketchOptions() : base()
+        public SketchOptions()
         {
         }
 
@@ -269,7 +269,7 @@ namespace OfficeOpenXml.Office2010.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the InvertSolidFillFormat class.
         /// </summary>
-        public InvertSolidFillFormat() : base()
+        public InvertSolidFillFormat()
         {
         }
 
@@ -340,7 +340,7 @@ namespace OfficeOpenXml.Office2010.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the Style class.
         /// </summary>
-        public Style() : base()
+        public Style()
         {
         }
 
@@ -405,7 +405,7 @@ namespace OfficeOpenXml.Office2010.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the ShapeProperties class.
         /// </summary>
-        public ShapeProperties() : base()
+        public ShapeProperties()
         {
         }
 
@@ -537,7 +537,7 @@ namespace OfficeOpenXml.Office2010.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the DropZoneFilter class.
         /// </summary>
-        public DropZoneFilter() : base()
+        public DropZoneFilter()
         {
         }
 
@@ -566,7 +566,7 @@ namespace OfficeOpenXml.Office2010.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the DropZoneCategories class.
         /// </summary>
-        public DropZoneCategories() : base()
+        public DropZoneCategories()
         {
         }
 
@@ -595,7 +595,7 @@ namespace OfficeOpenXml.Office2010.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the DropZoneData class.
         /// </summary>
-        public DropZoneData() : base()
+        public DropZoneData()
         {
         }
 
@@ -624,7 +624,7 @@ namespace OfficeOpenXml.Office2010.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the DropZoneSeries class.
         /// </summary>
-        public DropZoneSeries() : base()
+        public DropZoneSeries()
         {
         }
 
@@ -653,7 +653,7 @@ namespace OfficeOpenXml.Office2010.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the DropZonesVisible class.
         /// </summary>
-        public DropZonesVisible() : base()
+        public DropZonesVisible()
         {
         }
 
@@ -682,7 +682,7 @@ namespace OfficeOpenXml.Office2010.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the InSketchMode class.
         /// </summary>
-        public InSketchMode() : base()
+        public InSketchMode()
         {
         }
 
@@ -711,7 +711,7 @@ namespace OfficeOpenXml.Office2010.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the BooleanFalseType class.
         /// </summary>
-        protected BooleanFalseType() : base()
+        protected BooleanFalseType()
         {
         }
 
@@ -747,7 +747,7 @@ namespace OfficeOpenXml.Office2010.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the ShowSketchButton class.
         /// </summary>
-        public ShowSketchButton() : base()
+        public ShowSketchButton()
         {
         }
 

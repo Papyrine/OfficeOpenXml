@@ -28,7 +28,7 @@ namespace OfficeOpenXml.Vml.Presentation
         /// <summary>
         /// Initializes a new instance of the InkAnnotationFlag class.
         /// </summary>
-        public InkAnnotationFlag() : base()
+        public InkAnnotationFlag()
         {
         }
 
@@ -56,7 +56,7 @@ namespace OfficeOpenXml.Vml.Presentation
         /// <summary>
         /// Initializes a new instance of the TextData class.
         /// </summary>
-        public TextData() : base()
+        public TextData()
         {
         }
 

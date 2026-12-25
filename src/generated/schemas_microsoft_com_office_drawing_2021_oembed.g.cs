@@ -35,7 +35,7 @@ namespace OfficeOpenXml.Office.Drawing.Y2021.OEmbed
         /// <summary>
         /// Initializes a new instance of the OEmbedShared class.
         /// </summary>
-        public OEmbedShared() : base()
+        public OEmbedShared()
         {
         }
 
@@ -141,7 +141,7 @@ namespace OfficeOpenXml.Office.Drawing.Y2021.OEmbed
         /// <summary>
         /// Initializes a new instance of the OfficeArtExtensionList class.
         /// </summary>
-        public OfficeArtExtensionList() : base()
+        public OfficeArtExtensionList()
         {
         }
 

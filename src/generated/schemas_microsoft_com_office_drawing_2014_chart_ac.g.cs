@@ -37,7 +37,7 @@ namespace OfficeOpenXml.Office2016.Drawing.ChartsAc
         /// <summary>
         /// Initializes a new instance of the MultiLvlStrData class.
         /// </summary>
-        public MultiLvlStrData() : base()
+        public MultiLvlStrData()
         {
         }
 

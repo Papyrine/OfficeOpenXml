@@ -36,7 +36,7 @@ namespace OfficeOpenXml.Office2013.Excel
         /// <summary>
         /// Initializes a new instance of the PivotCaches class.
         /// </summary>
-        public PivotCaches() : base()
+        public PivotCaches()
         {
         }
 
@@ -99,7 +99,7 @@ namespace OfficeOpenXml.Office2013.Excel
         /// <summary>
         /// Initializes a new instance of the TimelineCachePivotCaches class.
         /// </summary>
-        public TimelineCachePivotCaches() : base()
+        public TimelineCachePivotCaches()
         {
         }
 
@@ -162,7 +162,7 @@ namespace OfficeOpenXml.Office2013.Excel
         /// <summary>
         /// Initializes a new instance of the OpenXmlPivotCachesElement class.
         /// </summary>
-        protected OpenXmlPivotCachesElement() : base()
+        protected OpenXmlPivotCachesElement()
         {
         }
 
@@ -217,7 +217,7 @@ namespace OfficeOpenXml.Office2013.Excel
         /// <summary>
         /// Initializes a new instance of the PivotTableReferences class.
         /// </summary>
-        public PivotTableReferences() : base()
+        public PivotTableReferences()
         {
         }
 
@@ -275,7 +275,7 @@ namespace OfficeOpenXml.Office2013.Excel
         /// <summary>
         /// Initializes a new instance of the QueryTable class.
         /// </summary>
-        public QueryTable() : base()
+        public QueryTable()
         {
         }
 
@@ -344,7 +344,7 @@ namespace OfficeOpenXml.Office2013.Excel
         /// <summary>
         /// Initializes a new instance of the WebExtensions class.
         /// </summary>
-        public WebExtensions() : base()
+        public WebExtensions()
         {
         }
 
@@ -408,7 +408,7 @@ namespace OfficeOpenXml.Office2013.Excel
         /// <summary>
         /// Initializes a new instance of the TimelineCacheReferences class.
         /// </summary>
-        public TimelineCacheReferences() : base()
+        public TimelineCacheReferences()
         {
         }
 
@@ -472,7 +472,7 @@ namespace OfficeOpenXml.Office2013.Excel
         /// <summary>
         /// Initializes a new instance of the TimelineReferences class.
         /// </summary>
-        public TimelineReferences() : base()
+        public TimelineReferences()
         {
         }
 
@@ -530,7 +530,7 @@ namespace OfficeOpenXml.Office2013.Excel
         /// <summary>
         /// Initializes a new instance of the WorkbookProperties class.
         /// </summary>
-        public WorkbookProperties() : base()
+        public WorkbookProperties()
         {
         }
 
@@ -577,7 +577,7 @@ namespace OfficeOpenXml.Office2013.Excel
         /// <summary>
         /// Initializes a new instance of the TimelineStyles class.
         /// </summary>
-        public TimelineStyles() : base()
+        public TimelineStyles()
         {
         }
 
@@ -656,7 +656,7 @@ namespace OfficeOpenXml.Office2013.Excel
         /// <summary>
         /// Initializes a new instance of the DifferentialFormats class.
         /// </summary>
-        public DifferentialFormats() : base()
+        public DifferentialFormats()
         {
         }
 
@@ -736,7 +736,7 @@ namespace OfficeOpenXml.Office2013.Excel
         /// <summary>
         /// Initializes a new instance of the Connection class.
         /// </summary>
-        public Connection() : base()
+        public Connection()
         {
         }
 
@@ -926,7 +926,7 @@ namespace OfficeOpenXml.Office2013.Excel
         /// <summary>
         /// Initializes a new instance of the CalculatedMember class.
         /// </summary>
-        public CalculatedMember() : base()
+        public CalculatedMember()
         {
         }
 
@@ -996,7 +996,7 @@ namespace OfficeOpenXml.Office2013.Excel
         /// <summary>
         /// Initializes a new instance of the PivotTableUISettings class.
         /// </summary>
-        public PivotTableUISettings() : base()
+        public PivotTableUISettings()
         {
         }
 
@@ -1079,7 +1079,7 @@ namespace OfficeOpenXml.Office2013.Excel
         /// <summary>
         /// Initializes a new instance of the PivotFilter class.
         /// </summary>
-        public PivotFilter() : base()
+        public PivotFilter()
         {
         }
 
@@ -1129,7 +1129,7 @@ namespace OfficeOpenXml.Office2013.Excel
         /// <summary>
         /// Initializes a new instance of the CachedUniqueNames class.
         /// </summary>
-        public CachedUniqueNames() : base()
+        public CachedUniqueNames()
         {
         }
 
@@ -1187,7 +1187,7 @@ namespace OfficeOpenXml.Office2013.Excel
         /// <summary>
         /// Initializes a new instance of the CacheHierarchy class.
         /// </summary>
-        public CacheHierarchy() : base()
+        public CacheHierarchy()
         {
         }
 
@@ -1231,7 +1231,7 @@ namespace OfficeOpenXml.Office2013.Excel
         /// <summary>
         /// Initializes a new instance of the TimelinePivotCacheDefinition class.
         /// </summary>
-        public TimelinePivotCacheDefinition() : base()
+        public TimelinePivotCacheDefinition()
         {
         }
 
@@ -1272,7 +1272,7 @@ namespace OfficeOpenXml.Office2013.Excel
         /// <summary>
         /// Initializes a new instance of the PivotCacheIdVersion class.
         /// </summary>
-        public PivotCacheIdVersion() : base()
+        public PivotCacheIdVersion()
         {
         }
 
@@ -1338,7 +1338,7 @@ namespace OfficeOpenXml.Office2013.Excel
         /// <summary>
         /// Initializes a new instance of the DataModel class.
         /// </summary>
-        public DataModel() : base()
+        public DataModel()
         {
         }
 
@@ -1457,7 +1457,7 @@ namespace OfficeOpenXml.Office2013.Excel
         /// <summary>
         /// Initializes a new instance of the PivotTableData class.
         /// </summary>
-        public PivotTableData() : base()
+        public PivotTableData()
         {
         }
 
@@ -1555,7 +1555,7 @@ namespace OfficeOpenXml.Office2013.Excel
         /// <summary>
         /// Initializes a new instance of the PivotCacheDecoupled class.
         /// </summary>
-        public PivotCacheDecoupled() : base()
+        public PivotCacheDecoupled()
         {
         }
 
@@ -1596,7 +1596,7 @@ namespace OfficeOpenXml.Office2013.Excel
         /// <summary>
         /// Initializes a new instance of the DataField class.
         /// </summary>
-        public DataField() : base()
+        public DataField()
         {
         }
 
@@ -1637,7 +1637,7 @@ namespace OfficeOpenXml.Office2013.Excel
         /// <summary>
         /// Initializes a new instance of the MovingPeriodState class.
         /// </summary>
-        public MovingPeriodState() : base()
+        public MovingPeriodState()
         {
         }
 
@@ -1743,7 +1743,7 @@ namespace OfficeOpenXml.Office2013.Excel
         /// <summary>
         /// Initializes a new instance of the SlicerCaches class.
         /// </summary>
-        public SlicerCaches() : base()
+        public SlicerCaches()
         {
         }
 
@@ -1807,7 +1807,7 @@ namespace OfficeOpenXml.Office2013.Excel
         /// <summary>
         /// Initializes a new instance of the TableSlicerCache class.
         /// </summary>
-        public TableSlicerCache() : base()
+        public TableSlicerCache()
         {
         }
 
@@ -1946,7 +1946,7 @@ namespace OfficeOpenXml.Office2013.Excel
         /// <summary>
         /// Initializes a new instance of the SlicerCacheHideItemsWithNoData class.
         /// </summary>
-        public SlicerCacheHideItemsWithNoData() : base()
+        public SlicerCacheHideItemsWithNoData()
         {
         }
 
@@ -2022,7 +2022,7 @@ namespace OfficeOpenXml.Office2013.Excel
         /// <summary>
         /// Initializes a new instance of the SlicerCachePivotTables class.
         /// </summary>
-        public SlicerCachePivotTables() : base()
+        public SlicerCachePivotTables()
         {
         }
 
@@ -2090,7 +2090,7 @@ namespace OfficeOpenXml.Office2013.Excel
         /// <summary>
         /// Initializes a new instance of the Survey class.
         /// </summary>
-        public Survey() : base()
+        public Survey()
         {
         }
 
@@ -2279,7 +2279,7 @@ namespace OfficeOpenXml.Office2013.Excel
         /// <summary>
         /// Initializes a new instance of the Timelines class.
         /// </summary>
-        public Timelines() : base()
+        public Timelines()
         {
         }
 
@@ -2376,7 +2376,7 @@ namespace OfficeOpenXml.Office2013.Excel
         /// <summary>
         /// Initializes a new instance of the TimelineCacheDefinition class.
         /// </summary>
-        public TimelineCacheDefinition() : base()
+        public TimelineCacheDefinition()
         {
         }
 
@@ -2537,7 +2537,7 @@ namespace OfficeOpenXml.Office2013.Excel
         /// <summary>
         /// Initializes a new instance of the PivotTableReference class.
         /// </summary>
-        public PivotTableReference() : base()
+        public PivotTableReference()
         {
         }
 
@@ -2590,7 +2590,7 @@ namespace OfficeOpenXml.Office2013.Excel
         /// <summary>
         /// Initializes a new instance of the WebExtension class.
         /// </summary>
-        public WebExtension() : base()
+        public WebExtension()
         {
         }
 
@@ -2676,7 +2676,7 @@ namespace OfficeOpenXml.Office2013.Excel
         /// <summary>
         /// Initializes a new instance of the TimelineCacheReference class.
         /// </summary>
-        public TimelineCacheReference() : base()
+        public TimelineCacheReference()
         {
         }
 
@@ -2723,7 +2723,7 @@ namespace OfficeOpenXml.Office2013.Excel
         /// <summary>
         /// Initializes a new instance of the TimelineReference class.
         /// </summary>
-        public TimelineReference() : base()
+        public TimelineReference()
         {
         }
 
@@ -2776,7 +2776,7 @@ namespace OfficeOpenXml.Office2013.Excel
         /// <summary>
         /// Initializes a new instance of the TimelineStyle class.
         /// </summary>
-        public TimelineStyle() : base()
+        public TimelineStyle()
         {
         }
 
@@ -2862,7 +2862,7 @@ namespace OfficeOpenXml.Office2013.Excel
         /// <summary>
         /// Initializes a new instance of the TimelineStyleElement class.
         /// </summary>
-        public TimelineStyleElement() : base()
+        public TimelineStyleElement()
         {
         }
 
@@ -2923,7 +2923,7 @@ namespace OfficeOpenXml.Office2013.Excel
         /// <summary>
         /// Initializes a new instance of the TimelineStyleElements class.
         /// </summary>
-        public TimelineStyleElements() : base()
+        public TimelineStyleElements()
         {
         }
 
@@ -2981,7 +2981,7 @@ namespace OfficeOpenXml.Office2013.Excel
         /// <summary>
         /// Initializes a new instance of the DbTable class.
         /// </summary>
-        public DbTable() : base()
+        public DbTable()
         {
         }
 
@@ -3031,7 +3031,7 @@ namespace OfficeOpenXml.Office2013.Excel
         /// <summary>
         /// Initializes a new instance of the DbTables class.
         /// </summary>
-        public DbTables() : base()
+        public DbTables()
         {
         }
 
@@ -3089,7 +3089,7 @@ namespace OfficeOpenXml.Office2013.Excel
         /// <summary>
         /// Initializes a new instance of the DbCommand class.
         /// </summary>
-        public DbCommand() : base()
+        public DbCommand()
         {
         }
 
@@ -3139,7 +3139,7 @@ namespace OfficeOpenXml.Office2013.Excel
         /// <summary>
         /// Initializes a new instance of the TextProperties class.
         /// </summary>
-        public TextProperties() : base()
+        public TextProperties()
         {
         }
 
@@ -3387,7 +3387,7 @@ namespace OfficeOpenXml.Office2013.Excel
         /// <summary>
         /// Initializes a new instance of the ModelTextProperties class.
         /// </summary>
-        public ModelTextProperties() : base()
+        public ModelTextProperties()
         {
         }
 
@@ -3428,7 +3428,7 @@ namespace OfficeOpenXml.Office2013.Excel
         /// <summary>
         /// Initializes a new instance of the RangeProperties class.
         /// </summary>
-        public RangeProperties() : base()
+        public RangeProperties()
         {
         }
 
@@ -3479,7 +3479,7 @@ namespace OfficeOpenXml.Office2013.Excel
         /// <summary>
         /// Initializes a new instance of the OleDbPrpoperties class.
         /// </summary>
-        public OleDbPrpoperties() : base()
+        public OleDbPrpoperties()
         {
         }
 
@@ -3583,7 +3583,7 @@ namespace OfficeOpenXml.Office2013.Excel
         /// <summary>
         /// Initializes a new instance of the DataFeedProperties class.
         /// </summary>
-        public DataFeedProperties() : base()
+        public DataFeedProperties()
         {
         }
 
@@ -3669,7 +3669,7 @@ namespace OfficeOpenXml.Office2013.Excel
         /// <summary>
         /// Initializes a new instance of the FieldListActiveTabTopLevelEntity class.
         /// </summary>
-        public FieldListActiveTabTopLevelEntity() : base()
+        public FieldListActiveTabTopLevelEntity()
         {
         }
 
@@ -3730,7 +3730,7 @@ namespace OfficeOpenXml.Office2013.Excel
         /// <summary>
         /// Initializes a new instance of the ExtensionList class.
         /// </summary>
-        public ExtensionList() : base()
+        public ExtensionList()
         {
         }
 
@@ -3794,7 +3794,7 @@ namespace OfficeOpenXml.Office2013.Excel
         /// <summary>
         /// Initializes a new instance of the CachedUniqueName class.
         /// </summary>
-        public CachedUniqueName() : base()
+        public CachedUniqueName()
         {
         }
 
@@ -3852,7 +3852,7 @@ namespace OfficeOpenXml.Office2013.Excel
         /// <summary>
         /// Initializes a new instance of the ModelTable class.
         /// </summary>
-        public ModelTable() : base()
+        public ModelTable()
         {
         }
 
@@ -3924,7 +3924,7 @@ namespace OfficeOpenXml.Office2013.Excel
         /// <summary>
         /// Initializes a new instance of the ModelRelationship class.
         /// </summary>
-        public ModelRelationship() : base()
+        public ModelRelationship()
         {
         }
 
@@ -4016,7 +4016,7 @@ namespace OfficeOpenXml.Office2013.Excel
         /// <summary>
         /// Initializes a new instance of the ModelTables class.
         /// </summary>
-        public ModelTables() : base()
+        public ModelTables()
         {
         }
 
@@ -4080,7 +4080,7 @@ namespace OfficeOpenXml.Office2013.Excel
         /// <summary>
         /// Initializes a new instance of the ModelRelationships class.
         /// </summary>
-        public ModelRelationships() : base()
+        public ModelRelationships()
         {
         }
 
@@ -4145,7 +4145,7 @@ namespace OfficeOpenXml.Office2013.Excel
         /// <summary>
         /// Initializes a new instance of the PivotValueCell class.
         /// </summary>
-        public PivotValueCell() : base()
+        public PivotValueCell()
         {
         }
 
@@ -4254,7 +4254,7 @@ namespace OfficeOpenXml.Office2013.Excel
         /// <summary>
         /// Initializes a new instance of the Xstring class.
         /// </summary>
-        public Xstring() : base()
+        public Xstring()
         {
         }
 
@@ -4296,7 +4296,7 @@ namespace OfficeOpenXml.Office2013.Excel
         /// <summary>
         /// Initializes a new instance of the PivotValueCellExtra class.
         /// </summary>
-        public PivotValueCellExtra() : base()
+        public PivotValueCellExtra()
         {
         }
 
@@ -4415,7 +4415,7 @@ namespace OfficeOpenXml.Office2013.Excel
         /// <summary>
         /// Initializes a new instance of the PivotTableServerFormats class.
         /// </summary>
-        public PivotTableServerFormats() : base()
+        public PivotTableServerFormats()
         {
         }
 
@@ -4488,7 +4488,7 @@ namespace OfficeOpenXml.Office2013.Excel
         /// <summary>
         /// Initializes a new instance of the ServerFormat class.
         /// </summary>
-        public ServerFormat() : base()
+        public ServerFormat()
         {
         }
 
@@ -4540,7 +4540,7 @@ namespace OfficeOpenXml.Office2013.Excel
         /// <summary>
         /// Initializes a new instance of the SlicerCacheOlapLevelName class.
         /// </summary>
-        public SlicerCacheOlapLevelName() : base()
+        public SlicerCacheOlapLevelName()
         {
         }
 
@@ -4604,7 +4604,7 @@ namespace OfficeOpenXml.Office2013.Excel
         /// <summary>
         /// Initializes a new instance of the SurveyPrSurveyElementPr class.
         /// </summary>
-        public SurveyPrSurveyElementPr() : base()
+        public SurveyPrSurveyElementPr()
         {
         }
 
@@ -4667,7 +4667,7 @@ namespace OfficeOpenXml.Office2013.Excel
         /// <summary>
         /// Initializes a new instance of the TitlePrSurveyElementPr class.
         /// </summary>
-        public TitlePrSurveyElementPr() : base()
+        public TitlePrSurveyElementPr()
         {
         }
 
@@ -4730,7 +4730,7 @@ namespace OfficeOpenXml.Office2013.Excel
         /// <summary>
         /// Initializes a new instance of the DescriptionPrSurveyElementPr class.
         /// </summary>
-        public DescriptionPrSurveyElementPr() : base()
+        public DescriptionPrSurveyElementPr()
         {
         }
 
@@ -4793,7 +4793,7 @@ namespace OfficeOpenXml.Office2013.Excel
         /// <summary>
         /// Initializes a new instance of the QuestionsPrSurveyElementPr class.
         /// </summary>
-        public QuestionsPrSurveyElementPr() : base()
+        public QuestionsPrSurveyElementPr()
         {
         }
 
@@ -4856,7 +4856,7 @@ namespace OfficeOpenXml.Office2013.Excel
         /// <summary>
         /// Initializes a new instance of the QuestionPrSurveyElementPr class.
         /// </summary>
-        public QuestionPrSurveyElementPr() : base()
+        public QuestionPrSurveyElementPr()
         {
         }
 
@@ -4919,7 +4919,7 @@ namespace OfficeOpenXml.Office2013.Excel
         /// <summary>
         /// Initializes a new instance of the OpenXmlSurveyElementPrElement class.
         /// </summary>
-        protected OpenXmlSurveyElementPrElement() : base()
+        protected OpenXmlSurveyElementPrElement()
         {
         }
 
@@ -5077,7 +5077,7 @@ namespace OfficeOpenXml.Office2013.Excel
         /// <summary>
         /// Initializes a new instance of the SurveyQuestions class.
         /// </summary>
-        public SurveyQuestions() : base()
+        public SurveyQuestions()
         {
         }
 
@@ -5157,7 +5157,7 @@ namespace OfficeOpenXml.Office2013.Excel
         /// <summary>
         /// Initializes a new instance of the SurveyQuestion class.
         /// </summary>
-        public SurveyQuestion() : base()
+        public SurveyQuestion()
         {
         }
 
@@ -5352,7 +5352,7 @@ namespace OfficeOpenXml.Office2013.Excel
         /// <summary>
         /// Initializes a new instance of the Timeline class.
         /// </summary>
-        public Timeline() : base()
+        public Timeline()
         {
         }
 
@@ -5558,7 +5558,7 @@ namespace OfficeOpenXml.Office2013.Excel
         /// <summary>
         /// Initializes a new instance of the TimelineCachePivotTable class.
         /// </summary>
-        public TimelineCachePivotTable() : base()
+        public TimelineCachePivotTable()
         {
         }
 
@@ -5616,7 +5616,7 @@ namespace OfficeOpenXml.Office2013.Excel
         /// <summary>
         /// Initializes a new instance of the SelectionTimelineRange class.
         /// </summary>
-        public SelectionTimelineRange() : base()
+        public SelectionTimelineRange()
         {
         }
 
@@ -5645,7 +5645,7 @@ namespace OfficeOpenXml.Office2013.Excel
         /// <summary>
         /// Initializes a new instance of the BoundsTimelineRange class.
         /// </summary>
-        public BoundsTimelineRange() : base()
+        public BoundsTimelineRange()
         {
         }
 
@@ -5674,7 +5674,7 @@ namespace OfficeOpenXml.Office2013.Excel
         /// <summary>
         /// Initializes a new instance of the TimelineRange class.
         /// </summary>
-        protected TimelineRange() : base()
+        protected TimelineRange()
         {
         }
 
@@ -5735,7 +5735,7 @@ namespace OfficeOpenXml.Office2013.Excel
         /// <summary>
         /// Initializes a new instance of the AutoFilter class.
         /// </summary>
-        public AutoFilter() : base()
+        public AutoFilter()
         {
         }
 
@@ -5815,7 +5815,7 @@ namespace OfficeOpenXml.Office2013.Excel
         /// <summary>
         /// Initializes a new instance of the TimelineCachePivotTables class.
         /// </summary>
-        public TimelineCachePivotTables() : base()
+        public TimelineCachePivotTables()
         {
         }
 
@@ -5882,7 +5882,7 @@ namespace OfficeOpenXml.Office2013.Excel
         /// <summary>
         /// Initializes a new instance of the TimelineState class.
         /// </summary>
-        public TimelineState() : base()
+        public TimelineState()
         {
         }
 
@@ -6105,7 +6105,7 @@ namespace OfficeOpenXml.Office2013.Excel
         /// <summary>
         /// Initializes a new instance of the PivotRow class.
         /// </summary>
-        public PivotRow() : base()
+        public PivotRow()
         {
         }
 

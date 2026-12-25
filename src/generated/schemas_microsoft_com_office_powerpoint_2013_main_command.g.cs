@@ -28,7 +28,7 @@ namespace OfficeOpenXml.Office2016.Presentation.Command
         /// <summary>
         /// Initializes a new instance of the CommentAuthorMonikerList class.
         /// </summary>
-        public CommentAuthorMonikerList() : base()
+        public CommentAuthorMonikerList()
         {
         }
 
@@ -85,7 +85,7 @@ namespace OfficeOpenXml.Office2016.Presentation.Command
         /// <summary>
         /// Initializes a new instance of the CommentMonikerList class.
         /// </summary>
-        public CommentMonikerList() : base()
+        public CommentMonikerList()
         {
         }
 
@@ -142,7 +142,7 @@ namespace OfficeOpenXml.Office2016.Presentation.Command
         /// <summary>
         /// Initializes a new instance of the StringTagMonikerList class.
         /// </summary>
-        public StringTagMonikerList() : base()
+        public StringTagMonikerList()
         {
         }
 
@@ -199,7 +199,7 @@ namespace OfficeOpenXml.Office2016.Presentation.Command
         /// <summary>
         /// Initializes a new instance of the CustomShowMonikerList class.
         /// </summary>
-        public CustomShowMonikerList() : base()
+        public CustomShowMonikerList()
         {
         }
 
@@ -256,7 +256,7 @@ namespace OfficeOpenXml.Office2016.Presentation.Command
         /// <summary>
         /// Initializes a new instance of the DocumentMonikerList class.
         /// </summary>
-        public DocumentMonikerList() : base()
+        public DocumentMonikerList()
         {
         }
 
@@ -313,7 +313,7 @@ namespace OfficeOpenXml.Office2016.Presentation.Command
         /// <summary>
         /// Initializes a new instance of the SectionMonikerList class.
         /// </summary>
-        public SectionMonikerList() : base()
+        public SectionMonikerList()
         {
         }
 
@@ -370,7 +370,7 @@ namespace OfficeOpenXml.Office2016.Presentation.Command
         /// <summary>
         /// Initializes a new instance of the SlideBaseMonikerList class.
         /// </summary>
-        public SlideBaseMonikerList() : base()
+        public SlideBaseMonikerList()
         {
         }
 
@@ -427,7 +427,7 @@ namespace OfficeOpenXml.Office2016.Presentation.Command
         /// <summary>
         /// Initializes a new instance of the SlideLayoutMonikerList class.
         /// </summary>
-        public SlideLayoutMonikerList() : base()
+        public SlideLayoutMonikerList()
         {
         }
 
@@ -484,7 +484,7 @@ namespace OfficeOpenXml.Office2016.Presentation.Command
         /// <summary>
         /// Initializes a new instance of the MainMasterMonikerList class.
         /// </summary>
-        public MainMasterMonikerList() : base()
+        public MainMasterMonikerList()
         {
         }
 
@@ -548,7 +548,7 @@ namespace OfficeOpenXml.Office2016.Presentation.Command
         /// <summary>
         /// Initializes a new instance of the SlideMonikerList class.
         /// </summary>
-        public SlideMonikerList() : base()
+        public SlideMonikerList()
         {
         }
 
@@ -635,7 +635,7 @@ namespace OfficeOpenXml.Office2016.Presentation.Command
         /// <summary>
         /// Initializes a new instance of the SlidePosMonikerList class.
         /// </summary>
-        public SlidePosMonikerList() : base()
+        public SlidePosMonikerList()
         {
         }
 
@@ -692,7 +692,7 @@ namespace OfficeOpenXml.Office2016.Presentation.Command
         /// <summary>
         /// Initializes a new instance of the NotesMonikerList class.
         /// </summary>
-        public NotesMonikerList() : base()
+        public NotesMonikerList()
         {
         }
 
@@ -749,7 +749,7 @@ namespace OfficeOpenXml.Office2016.Presentation.Command
         /// <summary>
         /// Initializes a new instance of the NotesTextMonikerList class.
         /// </summary>
-        public NotesTextMonikerList() : base()
+        public NotesTextMonikerList()
         {
         }
 
@@ -806,7 +806,7 @@ namespace OfficeOpenXml.Office2016.Presentation.Command
         /// <summary>
         /// Initializes a new instance of the NotesMasterMonikerList class.
         /// </summary>
-        public NotesMasterMonikerList() : base()
+        public NotesMasterMonikerList()
         {
         }
 
@@ -863,7 +863,7 @@ namespace OfficeOpenXml.Office2016.Presentation.Command
         /// <summary>
         /// Initializes a new instance of the HandoutMonikerList class.
         /// </summary>
-        public HandoutMonikerList() : base()
+        public HandoutMonikerList()
         {
         }
 
@@ -920,7 +920,7 @@ namespace OfficeOpenXml.Office2016.Presentation.Command
         /// <summary>
         /// Initializes a new instance of the AnimEffectMkLstAnimationEffectMonikerList class.
         /// </summary>
-        public AnimEffectMkLstAnimationEffectMonikerList() : base()
+        public AnimEffectMkLstAnimationEffectMonikerList()
         {
         }
 
@@ -977,7 +977,7 @@ namespace OfficeOpenXml.Office2016.Presentation.Command
         /// <summary>
         /// Initializes a new instance of the AnimEffectParentMkLstAnimationEffectMonikerList class.
         /// </summary>
-        public AnimEffectParentMkLstAnimationEffectMonikerList() : base()
+        public AnimEffectParentMkLstAnimationEffectMonikerList()
         {
         }
 
@@ -1034,7 +1034,7 @@ namespace OfficeOpenXml.Office2016.Presentation.Command
         /// <summary>
         /// Initializes a new instance of the OpenXmlAnimationEffectMonikerListElement class.
         /// </summary>
-        protected OpenXmlAnimationEffectMonikerListElement() : base()
+        protected OpenXmlAnimationEffectMonikerListElement()
         {
         }
 
@@ -1082,7 +1082,7 @@ namespace OfficeOpenXml.Office2016.Presentation.Command
         /// <summary>
         /// Initializes a new instance of the OsfTaskPaneAppMonikerList class.
         /// </summary>
-        public OsfTaskPaneAppMonikerList() : base()
+        public OsfTaskPaneAppMonikerList()
         {
         }
 
@@ -1139,7 +1139,7 @@ namespace OfficeOpenXml.Office2016.Presentation.Command
         /// <summary>
         /// Initializes a new instance of the SummaryZoomMonikerList class.
         /// </summary>
-        public SummaryZoomMonikerList() : base()
+        public SummaryZoomMonikerList()
         {
         }
 
@@ -1196,7 +1196,7 @@ namespace OfficeOpenXml.Office2016.Presentation.Command
         /// <summary>
         /// Initializes a new instance of the SectionLinkObjMonikerList class.
         /// </summary>
-        public SectionLinkObjMonikerList() : base()
+        public SectionLinkObjMonikerList()
         {
         }
 
@@ -1253,7 +1253,7 @@ namespace OfficeOpenXml.Office2016.Presentation.Command
         /// <summary>
         /// Initializes a new instance of the DesignerTagMonikerList class.
         /// </summary>
-        public DesignerTagMonikerList() : base()
+        public DesignerTagMonikerList()
         {
         }
 
@@ -1310,7 +1310,7 @@ namespace OfficeOpenXml.Office2016.Presentation.Command
         /// <summary>
         /// Initializes a new instance of the CustomXmlPartMonikerList class.
         /// </summary>
-        public CustomXmlPartMonikerList() : base()
+        public CustomXmlPartMonikerList()
         {
         }
 
@@ -1367,7 +1367,7 @@ namespace OfficeOpenXml.Office2016.Presentation.Command
         /// <summary>
         /// Initializes a new instance of the DocumentMoniker class.
         /// </summary>
-        public DocumentMoniker() : base()
+        public DocumentMoniker()
         {
         }
 
@@ -1396,7 +1396,7 @@ namespace OfficeOpenXml.Office2016.Presentation.Command
         /// <summary>
         /// Initializes a new instance of the SlideMoniker class.
         /// </summary>
-        public SlideMoniker() : base()
+        public SlideMoniker()
         {
         }
 

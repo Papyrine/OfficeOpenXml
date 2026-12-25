@@ -34,7 +34,7 @@ namespace OfficeOpenXml.CustomXmlDataProperties
         /// <summary>
         /// Initializes a new instance of the DataStoreItem class.
         /// </summary>
-        public DataStoreItem() : base()
+        public DataStoreItem()
         {
         }
 
@@ -154,7 +154,7 @@ namespace OfficeOpenXml.CustomXmlDataProperties
         /// <summary>
         /// Initializes a new instance of the SchemaReference class.
         /// </summary>
-        public SchemaReference() : base()
+        public SchemaReference()
         {
         }
 
@@ -206,7 +206,7 @@ namespace OfficeOpenXml.CustomXmlDataProperties
         /// <summary>
         /// Initializes a new instance of the SchemaReferences class.
         /// </summary>
-        public SchemaReferences() : base()
+        public SchemaReferences()
         {
         }
 

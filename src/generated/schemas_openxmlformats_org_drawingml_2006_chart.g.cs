@@ -34,7 +34,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the NumberingFormat class.
         /// </summary>
-        public NumberingFormat() : base()
+        public NumberingFormat()
         {
         }
 
@@ -107,7 +107,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the ChartShapeProperties class.
         /// </summary>
-        public ChartShapeProperties() : base()
+        public ChartShapeProperties()
         {
         }
 
@@ -241,7 +241,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the TextProperties class.
         /// </summary>
-        public TextProperties() : base()
+        public TextProperties()
         {
         }
 
@@ -307,7 +307,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the RichText class.
         /// </summary>
-        public RichText() : base()
+        public RichText()
         {
         }
 
@@ -373,7 +373,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the TextBodyType class.
         /// </summary>
-        protected TextBodyType() : base()
+        protected TextBodyType()
         {
         }
 
@@ -450,7 +450,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the DataLabelPosition class.
         /// </summary>
-        public DataLabelPosition() : base()
+        public DataLabelPosition()
         {
         }
 
@@ -493,7 +493,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the ShowLegendKey class.
         /// </summary>
-        public ShowLegendKey() : base()
+        public ShowLegendKey()
         {
         }
 
@@ -521,7 +521,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the ShowValue class.
         /// </summary>
-        public ShowValue() : base()
+        public ShowValue()
         {
         }
 
@@ -549,7 +549,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the ShowCategoryName class.
         /// </summary>
-        public ShowCategoryName() : base()
+        public ShowCategoryName()
         {
         }
 
@@ -577,7 +577,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the ShowSeriesName class.
         /// </summary>
-        public ShowSeriesName() : base()
+        public ShowSeriesName()
         {
         }
 
@@ -605,7 +605,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the ShowPercent class.
         /// </summary>
-        public ShowPercent() : base()
+        public ShowPercent()
         {
         }
 
@@ -633,7 +633,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the ShowBubbleSize class.
         /// </summary>
-        public ShowBubbleSize() : base()
+        public ShowBubbleSize()
         {
         }
 
@@ -661,7 +661,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the ShowLeaderLines class.
         /// </summary>
-        public ShowLeaderLines() : base()
+        public ShowLeaderLines()
         {
         }
 
@@ -689,7 +689,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the VaryColors class.
         /// </summary>
-        public VaryColors() : base()
+        public VaryColors()
         {
         }
 
@@ -717,7 +717,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the Wireframe class.
         /// </summary>
-        public Wireframe() : base()
+        public Wireframe()
         {
         }
 
@@ -745,7 +745,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the Delete class.
         /// </summary>
-        public Delete() : base()
+        public Delete()
         {
         }
 
@@ -773,7 +773,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the Overlay class.
         /// </summary>
-        public Overlay() : base()
+        public Overlay()
         {
         }
 
@@ -801,7 +801,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the RightAngleAxes class.
         /// </summary>
-        public RightAngleAxes() : base()
+        public RightAngleAxes()
         {
         }
 
@@ -829,7 +829,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the ShowHorizontalBorder class.
         /// </summary>
-        public ShowHorizontalBorder() : base()
+        public ShowHorizontalBorder()
         {
         }
 
@@ -857,7 +857,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the ShowVerticalBorder class.
         /// </summary>
-        public ShowVerticalBorder() : base()
+        public ShowVerticalBorder()
         {
         }
 
@@ -885,7 +885,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the ShowOutlineBorder class.
         /// </summary>
-        public ShowOutlineBorder() : base()
+        public ShowOutlineBorder()
         {
         }
 
@@ -913,7 +913,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the ShowKeys class.
         /// </summary>
-        public ShowKeys() : base()
+        public ShowKeys()
         {
         }
 
@@ -941,7 +941,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the InvertIfNegative class.
         /// </summary>
-        public InvertIfNegative() : base()
+        public InvertIfNegative()
         {
         }
 
@@ -969,7 +969,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the Bubble3D class.
         /// </summary>
-        public Bubble3D() : base()
+        public Bubble3D()
         {
         }
 
@@ -997,7 +997,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the DisplayRSquaredValue class.
         /// </summary>
-        public DisplayRSquaredValue() : base()
+        public DisplayRSquaredValue()
         {
         }
 
@@ -1025,7 +1025,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the DisplayEquation class.
         /// </summary>
-        public DisplayEquation() : base()
+        public DisplayEquation()
         {
         }
 
@@ -1053,7 +1053,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the NoEndCap class.
         /// </summary>
-        public NoEndCap() : base()
+        public NoEndCap()
         {
         }
 
@@ -1081,7 +1081,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the ApplyToFront class.
         /// </summary>
-        public ApplyToFront() : base()
+        public ApplyToFront()
         {
         }
 
@@ -1109,7 +1109,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the ApplyToSides class.
         /// </summary>
-        public ApplyToSides() : base()
+        public ApplyToSides()
         {
         }
 
@@ -1137,7 +1137,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the ApplyToEnd class.
         /// </summary>
-        public ApplyToEnd() : base()
+        public ApplyToEnd()
         {
         }
 
@@ -1165,7 +1165,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the ChartObject class.
         /// </summary>
-        public ChartObject() : base()
+        public ChartObject()
         {
         }
 
@@ -1193,7 +1193,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the Data class.
         /// </summary>
-        public Data() : base()
+        public Data()
         {
         }
 
@@ -1221,7 +1221,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the Formatting class.
         /// </summary>
-        public Formatting() : base()
+        public Formatting()
         {
         }
 
@@ -1249,7 +1249,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the Selection class.
         /// </summary>
-        public Selection() : base()
+        public Selection()
         {
         }
 
@@ -1277,7 +1277,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the UserInterface class.
         /// </summary>
-        public UserInterface() : base()
+        public UserInterface()
         {
         }
 
@@ -1305,7 +1305,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the AutoUpdate class.
         /// </summary>
-        public AutoUpdate() : base()
+        public AutoUpdate()
         {
         }
 
@@ -1333,7 +1333,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the ShowMarker class.
         /// </summary>
-        public ShowMarker() : base()
+        public ShowMarker()
         {
         }
 
@@ -1361,7 +1361,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the Smooth class.
         /// </summary>
-        public Smooth() : base()
+        public Smooth()
         {
         }
 
@@ -1389,7 +1389,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the ShowNegativeBubbles class.
         /// </summary>
-        public ShowNegativeBubbles() : base()
+        public ShowNegativeBubbles()
         {
         }
 
@@ -1417,7 +1417,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the AutoLabeled class.
         /// </summary>
-        public AutoLabeled() : base()
+        public AutoLabeled()
         {
         }
 
@@ -1445,7 +1445,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the NoMultiLevelLabels class.
         /// </summary>
-        public NoMultiLevelLabels() : base()
+        public NoMultiLevelLabels()
         {
         }
 
@@ -1473,7 +1473,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the AutoTitleDeleted class.
         /// </summary>
-        public AutoTitleDeleted() : base()
+        public AutoTitleDeleted()
         {
         }
 
@@ -1501,7 +1501,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the PlotVisibleOnly class.
         /// </summary>
-        public PlotVisibleOnly() : base()
+        public PlotVisibleOnly()
         {
         }
 
@@ -1529,7 +1529,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the ShowDataLabelsOverMaximum class.
         /// </summary>
-        public ShowDataLabelsOverMaximum() : base()
+        public ShowDataLabelsOverMaximum()
         {
         }
 
@@ -1557,7 +1557,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the Date1904 class.
         /// </summary>
-        public Date1904() : base()
+        public Date1904()
         {
         }
 
@@ -1585,7 +1585,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the RoundedCorners class.
         /// </summary>
-        public RoundedCorners() : base()
+        public RoundedCorners()
         {
         }
 
@@ -1613,7 +1613,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the BooleanType class.
         /// </summary>
-        protected BooleanType() : base()
+        protected BooleanType()
         {
         }
 
@@ -1649,7 +1649,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the Separator class.
         /// </summary>
-        public Separator() : base()
+        public Separator()
         {
         }
 
@@ -1690,7 +1690,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the TrendlineName class.
         /// </summary>
-        public TrendlineName() : base()
+        public TrendlineName()
         {
         }
 
@@ -1731,7 +1731,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the Formula class.
         /// </summary>
-        public Formula() : base()
+        public Formula()
         {
         }
 
@@ -1779,7 +1779,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the Layout class.
         /// </summary>
-        public Layout() : base()
+        public Layout()
         {
         }
 
@@ -1872,7 +1872,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the ChartText class.
         /// </summary>
-        public ChartText() : base()
+        public ChartText()
         {
         }
 
@@ -1981,7 +1981,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the LeaderLines class.
         /// </summary>
-        public LeaderLines() : base()
+        public LeaderLines()
         {
         }
 
@@ -2043,7 +2043,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the DropLines class.
         /// </summary>
-        public DropLines() : base()
+        public DropLines()
         {
         }
 
@@ -2105,7 +2105,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the MajorGridlines class.
         /// </summary>
-        public MajorGridlines() : base()
+        public MajorGridlines()
         {
         }
 
@@ -2167,7 +2167,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the MinorGridlines class.
         /// </summary>
-        public MinorGridlines() : base()
+        public MinorGridlines()
         {
         }
 
@@ -2229,7 +2229,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the SeriesLines class.
         /// </summary>
-        public SeriesLines() : base()
+        public SeriesLines()
         {
         }
 
@@ -2291,7 +2291,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the HighLowLines class.
         /// </summary>
-        public HighLowLines() : base()
+        public HighLowLines()
         {
         }
 
@@ -2353,7 +2353,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the ChartLinesType class.
         /// </summary>
-        protected ChartLinesType() : base()
+        protected ChartLinesType()
         {
         }
 
@@ -2415,7 +2415,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the Index class.
         /// </summary>
-        public Index() : base()
+        public Index()
         {
         }
 
@@ -2444,7 +2444,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the Order class.
         /// </summary>
-        public Order() : base()
+        public Order()
         {
         }
 
@@ -2473,7 +2473,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the AxisId class.
         /// </summary>
-        public AxisId() : base()
+        public AxisId()
         {
         }
 
@@ -2502,7 +2502,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the CrossingAxis class.
         /// </summary>
-        public CrossingAxis() : base()
+        public CrossingAxis()
         {
         }
 
@@ -2531,7 +2531,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the PointCount class.
         /// </summary>
-        public PointCount() : base()
+        public PointCount()
         {
         }
 
@@ -2560,7 +2560,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the SecondPiePoint class.
         /// </summary>
-        public SecondPiePoint() : base()
+        public SecondPiePoint()
         {
         }
 
@@ -2589,7 +2589,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the Explosion class.
         /// </summary>
-        public Explosion() : base()
+        public Explosion()
         {
         }
 
@@ -2618,7 +2618,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the FormatId class.
         /// </summary>
-        public FormatId() : base()
+        public FormatId()
         {
         }
 
@@ -2647,7 +2647,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the UnsignedIntegerType class.
         /// </summary>
-        protected UnsignedIntegerType() : base()
+        protected UnsignedIntegerType()
         {
         }
 
@@ -2693,7 +2693,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the SeriesText class.
         /// </summary>
-        public SeriesText() : base()
+        public SeriesText()
         {
         }
 
@@ -2781,7 +2781,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the Grouping class.
         /// </summary>
-        public Grouping() : base()
+        public Grouping()
         {
         }
 
@@ -2840,7 +2840,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the LineChartSeries class.
         /// </summary>
-        public LineChartSeries() : base()
+        public LineChartSeries()
         {
         }
 
@@ -3028,7 +3028,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the DataLabels class.
         /// </summary>
-        public DataLabels() : base()
+        public DataLabels()
         {
         }
 
@@ -3130,7 +3130,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the BarDirection class.
         /// </summary>
-        public BarDirection() : base()
+        public BarDirection()
         {
         }
 
@@ -3173,7 +3173,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the BarGrouping class.
         /// </summary>
-        public BarGrouping() : base()
+        public BarGrouping()
         {
         }
 
@@ -3232,7 +3232,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the BarChartSeries class.
         /// </summary>
-        public BarChartSeries() : base()
+        public BarChartSeries()
         {
         }
 
@@ -3416,7 +3416,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the AreaChartSeries class.
         /// </summary>
-        public AreaChartSeries() : base()
+        public AreaChartSeries()
         {
         }
 
@@ -3582,7 +3582,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the PieChartSeries class.
         /// </summary>
-        public PieChartSeries() : base()
+        public PieChartSeries()
         {
         }
 
@@ -3757,7 +3757,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the SurfaceChartSeries class.
         /// </summary>
-        public SurfaceChartSeries() : base()
+        public SurfaceChartSeries()
         {
         }
 
@@ -3959,7 +3959,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the BandFormats class.
         /// </summary>
-        public BandFormats() : base()
+        public BandFormats()
         {
         }
 
@@ -4026,7 +4026,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the Scaling class.
         /// </summary>
-        public Scaling() : base()
+        public Scaling()
         {
         }
 
@@ -4156,7 +4156,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the AxisPosition class.
         /// </summary>
-        public AxisPosition() : base()
+        public AxisPosition()
         {
         }
 
@@ -4210,7 +4210,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the Title class.
         /// </summary>
-        public Title() : base()
+        public Title()
         {
         }
 
@@ -4355,7 +4355,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the MajorTickMark class.
         /// </summary>
-        public MajorTickMark() : base()
+        public MajorTickMark()
         {
         }
 
@@ -4383,7 +4383,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the MinorTickMark class.
         /// </summary>
-        public MinorTickMark() : base()
+        public MinorTickMark()
         {
         }
 
@@ -4411,7 +4411,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the TickMarkType class.
         /// </summary>
-        protected TickMarkType() : base()
+        protected TickMarkType()
         {
         }
 
@@ -4447,7 +4447,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the TickLabelPosition class.
         /// </summary>
-        public TickLabelPosition() : base()
+        public TickLabelPosition()
         {
         }
 
@@ -4487,7 +4487,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the Crosses class.
         /// </summary>
-        public Crosses() : base()
+        public Crosses()
         {
         }
 
@@ -4530,7 +4530,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the CrossesAt class.
         /// </summary>
-        public CrossesAt() : base()
+        public CrossesAt()
         {
         }
 
@@ -4559,7 +4559,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the Left class.
         /// </summary>
-        public Left() : base()
+        public Left()
         {
         }
 
@@ -4587,7 +4587,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the Top class.
         /// </summary>
-        public Top() : base()
+        public Top()
         {
         }
 
@@ -4615,7 +4615,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the Width class.
         /// </summary>
-        public Width() : base()
+        public Width()
         {
         }
 
@@ -4643,7 +4643,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the Height class.
         /// </summary>
-        public Height() : base()
+        public Height()
         {
         }
 
@@ -4671,7 +4671,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the Forward class.
         /// </summary>
-        public Forward() : base()
+        public Forward()
         {
         }
 
@@ -4701,7 +4701,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the Backward class.
         /// </summary>
-        public Backward() : base()
+        public Backward()
         {
         }
 
@@ -4730,7 +4730,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the Intercept class.
         /// </summary>
-        public Intercept() : base()
+        public Intercept()
         {
         }
 
@@ -4758,7 +4758,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the ErrorBarValue class.
         /// </summary>
-        public ErrorBarValue() : base()
+        public ErrorBarValue()
         {
         }
 
@@ -4786,7 +4786,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the SplitPosition class.
         /// </summary>
-        public SplitPosition() : base()
+        public SplitPosition()
         {
         }
 
@@ -4815,7 +4815,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the CustomDisplayUnit class.
         /// </summary>
-        public CustomDisplayUnit() : base()
+        public CustomDisplayUnit()
         {
         }
 
@@ -4844,7 +4844,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the MaxAxisValue class.
         /// </summary>
-        public MaxAxisValue() : base()
+        public MaxAxisValue()
         {
         }
 
@@ -4872,7 +4872,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the MinAxisValue class.
         /// </summary>
-        public MinAxisValue() : base()
+        public MinAxisValue()
         {
         }
 
@@ -4900,7 +4900,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the DoubleType class.
         /// </summary>
-        protected DoubleType() : base()
+        protected DoubleType()
         {
         }
 
@@ -4959,7 +4959,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the ChartSpace class.
         /// </summary>
-        public ChartSpace() : base()
+        public ChartSpace()
         {
         }
 
@@ -5158,7 +5158,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the UserShapes class.
         /// </summary>
-        public UserShapes() : base()
+        public UserShapes()
         {
         }
 
@@ -5254,7 +5254,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the ChartReference class.
         /// </summary>
-        public ChartReference() : base()
+        public ChartReference()
         {
         }
 
@@ -5283,7 +5283,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the LegacyDrawingHeaderFooter class.
         /// </summary>
-        public LegacyDrawingHeaderFooter() : base()
+        public LegacyDrawingHeaderFooter()
         {
         }
 
@@ -5311,7 +5311,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the UserShapesReference class.
         /// </summary>
-        public UserShapesReference() : base()
+        public UserShapesReference()
         {
         }
 
@@ -5339,7 +5339,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the RelationshipIdType class.
         /// </summary>
-        protected RelationshipIdType() : base()
+        protected RelationshipIdType()
         {
         }
 
@@ -5381,7 +5381,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the Extension class.
         /// </summary>
-        public Extension() : base()
+        public Extension()
         {
         }
 
@@ -5452,7 +5452,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the NumericValue class.
         /// </summary>
-        public NumericValue() : base()
+        public NumericValue()
         {
         }
 
@@ -5493,7 +5493,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the FormatCode class.
         /// </summary>
-        public FormatCode() : base()
+        public FormatCode()
         {
         }
 
@@ -5534,7 +5534,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the OddHeader class.
         /// </summary>
-        public OddHeader() : base()
+        public OddHeader()
         {
         }
 
@@ -5575,7 +5575,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the OddFooter class.
         /// </summary>
-        public OddFooter() : base()
+        public OddFooter()
         {
         }
 
@@ -5616,7 +5616,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the EvenHeader class.
         /// </summary>
-        public EvenHeader() : base()
+        public EvenHeader()
         {
         }
 
@@ -5657,7 +5657,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the EvenFooter class.
         /// </summary>
-        public EvenFooter() : base()
+        public EvenFooter()
         {
         }
 
@@ -5698,7 +5698,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the FirstHeader class.
         /// </summary>
-        public FirstHeader() : base()
+        public FirstHeader()
         {
         }
 
@@ -5739,7 +5739,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the FirstFooter class.
         /// </summary>
-        public FirstFooter() : base()
+        public FirstFooter()
         {
         }
 
@@ -5780,7 +5780,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the PivotTableName class.
         /// </summary>
-        public PivotTableName() : base()
+        public PivotTableName()
         {
         }
 
@@ -5827,7 +5827,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the NumericPoint class.
         /// </summary>
-        public NumericPoint() : base()
+        public NumericPoint()
         {
         }
 
@@ -5931,7 +5931,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the ExtensionList class.
         /// </summary>
-        public ExtensionList() : base()
+        public ExtensionList()
         {
         }
 
@@ -5996,7 +5996,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the NumberReference class.
         /// </summary>
-        public NumberReference() : base()
+        public NumberReference()
         {
         }
 
@@ -6105,7 +6105,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the NumberLiteral class.
         /// </summary>
-        public NumberLiteral() : base()
+        public NumberLiteral()
         {
         }
 
@@ -6173,7 +6173,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the NumberingCache class.
         /// </summary>
-        public NumberingCache() : base()
+        public NumberingCache()
         {
         }
 
@@ -6241,7 +6241,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the NumberDataType class.
         /// </summary>
-        protected NumberDataType() : base()
+        protected NumberDataType()
         {
         }
 
@@ -6325,7 +6325,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the Level class.
         /// </summary>
-        public Level() : base()
+        public Level()
         {
         }
 
@@ -6390,7 +6390,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the MultiLevelStringReference class.
         /// </summary>
-        public MultiLevelStringReference() : base()
+        public MultiLevelStringReference()
         {
         }
 
@@ -6498,7 +6498,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the StringReference class.
         /// </summary>
-        public StringReference() : base()
+        public StringReference()
         {
         }
 
@@ -6606,7 +6606,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the StringLiteral class.
         /// </summary>
-        public StringLiteral() : base()
+        public StringLiteral()
         {
         }
 
@@ -6672,7 +6672,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the StringCache class.
         /// </summary>
-        public StringCache() : base()
+        public StringCache()
         {
         }
 
@@ -6738,7 +6738,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the StringDataType class.
         /// </summary>
-        protected StringDataType() : base()
+        protected StringDataType()
         {
         }
 
@@ -6802,7 +6802,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the LayoutTarget class.
         /// </summary>
-        public LayoutTarget() : base()
+        public LayoutTarget()
         {
         }
 
@@ -6842,7 +6842,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the LeftMode class.
         /// </summary>
-        public LeftMode() : base()
+        public LeftMode()
         {
         }
 
@@ -6870,7 +6870,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the TopMode class.
         /// </summary>
-        public TopMode() : base()
+        public TopMode()
         {
         }
 
@@ -6898,7 +6898,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the WidthMode class.
         /// </summary>
-        public WidthMode() : base()
+        public WidthMode()
         {
         }
 
@@ -6926,7 +6926,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the HeightMode class.
         /// </summary>
-        public HeightMode() : base()
+        public HeightMode()
         {
         }
 
@@ -6954,7 +6954,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the LayoutModeType class.
         /// </summary>
-        protected LayoutModeType() : base()
+        protected LayoutModeType()
         {
         }
 
@@ -7005,7 +7005,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the ManualLayout class.
         /// </summary>
-        public ManualLayout() : base()
+        public ManualLayout()
         {
         }
 
@@ -7210,7 +7210,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the RotateX class.
         /// </summary>
-        public RotateX() : base()
+        public RotateX()
         {
         }
 
@@ -7253,7 +7253,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the HeightPercent class.
         /// </summary>
-        public HeightPercent() : base()
+        public HeightPercent()
         {
         }
 
@@ -7296,7 +7296,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the RotateY class.
         /// </summary>
-        public RotateY() : base()
+        public RotateY()
         {
         }
 
@@ -7339,7 +7339,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the DepthPercent class.
         /// </summary>
-        public DepthPercent() : base()
+        public DepthPercent()
         {
         }
 
@@ -7382,7 +7382,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the Perspective class.
         /// </summary>
-        public Perspective() : base()
+        public Perspective()
         {
         }
 
@@ -7425,7 +7425,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the Symbol class.
         /// </summary>
-        public Symbol() : base()
+        public Symbol()
         {
         }
 
@@ -7468,7 +7468,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the Size class.
         /// </summary>
-        public Size() : base()
+        public Size()
         {
         }
 
@@ -7520,7 +7520,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the Marker class.
         /// </summary>
-        public Marker() : base()
+        public Marker()
         {
         }
 
@@ -7645,7 +7645,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the PictureOptions class.
         /// </summary>
-        public PictureOptions() : base()
+        public PictureOptions()
         {
         }
 
@@ -7775,7 +7775,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the TrendlineType class.
         /// </summary>
-        public TrendlineType() : base()
+        public TrendlineType()
         {
         }
 
@@ -7815,7 +7815,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the PolynomialOrder class.
         /// </summary>
-        public PolynomialOrder() : base()
+        public PolynomialOrder()
         {
         }
 
@@ -7860,7 +7860,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the Period class.
         /// </summary>
-        public Period() : base()
+        public Period()
         {
         }
 
@@ -7915,7 +7915,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the TrendlineLabel class.
         /// </summary>
-        public TrendlineLabel() : base()
+        public TrendlineLabel()
         {
         }
 
@@ -8060,7 +8060,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the ErrorDirection class.
         /// </summary>
-        public ErrorDirection() : base()
+        public ErrorDirection()
         {
         }
 
@@ -8103,7 +8103,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the ErrorBarType class.
         /// </summary>
-        public ErrorBarType() : base()
+        public ErrorBarType()
         {
         }
 
@@ -8146,7 +8146,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the ErrorBarValueType class.
         /// </summary>
-        public ErrorBarValueType() : base()
+        public ErrorBarValueType()
         {
         }
 
@@ -8196,7 +8196,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the Plus class.
         /// </summary>
-        public Plus() : base()
+        public Plus()
         {
         }
 
@@ -8263,7 +8263,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the Minus class.
         /// </summary>
-        public Minus() : base()
+        public Minus()
         {
         }
 
@@ -8330,7 +8330,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the Values class.
         /// </summary>
-        public Values() : base()
+        public Values()
         {
         }
 
@@ -8397,7 +8397,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the YValues class.
         /// </summary>
-        public YValues() : base()
+        public YValues()
         {
         }
 
@@ -8464,7 +8464,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the BubbleSize class.
         /// </summary>
-        public BubbleSize() : base()
+        public BubbleSize()
         {
         }
 
@@ -8531,7 +8531,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the NumberDataSourceType class.
         /// </summary>
-        protected NumberDataSourceType() : base()
+        protected NumberDataSourceType()
         {
         }
 
@@ -8607,7 +8607,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the GapWidth class.
         /// </summary>
-        public GapWidth() : base()
+        public GapWidth()
         {
         }
 
@@ -8635,7 +8635,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the GapDepth class.
         /// </summary>
-        public GapDepth() : base()
+        public GapDepth()
         {
         }
 
@@ -8663,7 +8663,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the GapAmountType class.
         /// </summary>
-        protected GapAmountType() : base()
+        protected GapAmountType()
         {
         }
 
@@ -8708,7 +8708,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the UpBars class.
         /// </summary>
-        public UpBars() : base()
+        public UpBars()
         {
         }
 
@@ -8770,7 +8770,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the DownBars class.
         /// </summary>
-        public DownBars() : base()
+        public DownBars()
         {
         }
 
@@ -8832,7 +8832,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the UpDownBarType class.
         /// </summary>
-        protected UpDownBarType() : base()
+        protected UpDownBarType()
         {
         }
 
@@ -8894,7 +8894,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the OfPieType class.
         /// </summary>
-        public OfPieType() : base()
+        public OfPieType()
         {
         }
 
@@ -8937,7 +8937,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the SplitType class.
         /// </summary>
-        public SplitType() : base()
+        public SplitType()
         {
         }
 
@@ -8986,7 +8986,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the CustomSplit class.
         /// </summary>
-        public CustomSplit() : base()
+        public CustomSplit()
         {
         }
 
@@ -9043,7 +9043,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the SecondPieSize class.
         /// </summary>
-        public SecondPieSize() : base()
+        public SecondPieSize()
         {
         }
 
@@ -9093,7 +9093,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the BandFormat class.
         /// </summary>
-        public BandFormat() : base()
+        public BandFormat()
         {
         }
 
@@ -9178,7 +9178,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the PictureFormat class.
         /// </summary>
-        public PictureFormat() : base()
+        public PictureFormat()
         {
         }
 
@@ -9221,7 +9221,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the PictureStackUnit class.
         /// </summary>
-        public PictureStackUnit() : base()
+        public PictureStackUnit()
         {
         }
 
@@ -9265,7 +9265,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the BuiltInUnit class.
         /// </summary>
-        public BuiltInUnit() : base()
+        public BuiltInUnit()
         {
         }
 
@@ -9314,7 +9314,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the DisplayUnitsLabel class.
         /// </summary>
-        public DisplayUnitsLabel() : base()
+        public DisplayUnitsLabel()
         {
         }
 
@@ -9429,7 +9429,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the LogBase class.
         /// </summary>
-        public LogBase() : base()
+        public LogBase()
         {
         }
 
@@ -9473,7 +9473,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the Orientation class.
         /// </summary>
-        public Orientation() : base()
+        public Orientation()
         {
         }
 
@@ -9523,7 +9523,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the PivotFormat class.
         /// </summary>
-        public PivotFormat() : base()
+        public PivotFormat()
         {
         }
 
@@ -9653,7 +9653,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the LegendPosition class.
         /// </summary>
-        public LegendPosition() : base()
+        public LegendPosition()
         {
         }
 
@@ -9702,7 +9702,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the LegendEntry class.
         /// </summary>
-        public LegendEntry() : base()
+        public LegendEntry()
         {
         }
 
@@ -9798,7 +9798,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the HeaderFooter class.
         /// </summary>
-        public HeaderFooter() : base()
+        public HeaderFooter()
         {
         }
 
@@ -9977,7 +9977,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the PageMargins class.
         /// </summary>
-        public PageMargins() : base()
+        public PageMargins()
         {
         }
 
@@ -10096,7 +10096,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the PageSetup class.
         /// </summary>
-        public PageSetup() : base()
+        public PageSetup()
         {
         }
 
@@ -10246,7 +10246,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the ShapeProperties class.
         /// </summary>
-        public ShapeProperties() : base()
+        public ShapeProperties()
         {
         }
 
@@ -10398,7 +10398,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the DataLabel class.
         /// </summary>
-        public DataLabel() : base()
+        public DataLabel()
         {
         }
 
@@ -10525,7 +10525,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the AreaChart class.
         /// </summary>
-        public AreaChart() : base()
+        public AreaChart()
         {
         }
 
@@ -10639,7 +10639,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the Area3DChart class.
         /// </summary>
-        public Area3DChart() : base()
+        public Area3DChart()
         {
         }
 
@@ -10758,7 +10758,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the LineChart class.
         /// </summary>
-        public LineChart() : base()
+        public LineChart()
         {
         }
 
@@ -10880,7 +10880,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the Line3DChart class.
         /// </summary>
-        public Line3DChart() : base()
+        public Line3DChart()
         {
         }
 
@@ -10995,7 +10995,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the StockChart class.
         /// </summary>
-        public StockChart() : base()
+        public StockChart()
         {
         }
 
@@ -11075,7 +11075,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the RadarChart class.
         /// </summary>
-        public RadarChart() : base()
+        public RadarChart()
         {
         }
 
@@ -11179,7 +11179,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the ScatterChart class.
         /// </summary>
-        public ScatterChart() : base()
+        public ScatterChart()
         {
         }
 
@@ -11282,7 +11282,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the PieChart class.
         /// </summary>
-        public PieChart() : base()
+        public PieChart()
         {
         }
 
@@ -11375,7 +11375,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the Pie3DChart class.
         /// </summary>
-        public Pie3DChart() : base()
+        public Pie3DChart()
         {
         }
 
@@ -11468,7 +11468,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the DoughnutChart class.
         /// </summary>
-        public DoughnutChart() : base()
+        public DoughnutChart()
         {
         }
 
@@ -11569,7 +11569,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the BarChart class.
         /// </summary>
-        public BarChart() : base()
+        public BarChart()
         {
         }
 
@@ -11704,7 +11704,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the Bar3DChart class.
         /// </summary>
-        public Bar3DChart() : base()
+        public Bar3DChart()
         {
         }
 
@@ -11840,7 +11840,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the OfPieChart class.
         /// </summary>
-        public OfPieChart() : base()
+        public OfPieChart()
         {
         }
 
@@ -11959,7 +11959,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the SurfaceChart class.
         /// </summary>
-        public SurfaceChart() : base()
+        public SurfaceChart()
         {
         }
 
@@ -12054,7 +12054,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the Surface3DChart class.
         /// </summary>
-        public Surface3DChart() : base()
+        public Surface3DChart()
         {
         }
 
@@ -12161,7 +12161,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the BubbleChart class.
         /// </summary>
-        public BubbleChart() : base()
+        public BubbleChart()
         {
         }
 
@@ -12273,7 +12273,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the ValueAxis class.
         /// </summary>
-        public ValueAxis() : base()
+        public ValueAxis()
         {
         }
 
@@ -12589,7 +12589,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the CategoryAxis class.
         /// </summary>
-        public CategoryAxis() : base()
+        public CategoryAxis()
         {
         }
 
@@ -12910,7 +12910,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the DateAxis class.
         /// </summary>
-        public DateAxis() : base()
+        public DateAxis()
         {
         }
 
@@ -13228,7 +13228,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the SeriesAxis class.
         /// </summary>
-        public SeriesAxis() : base()
+        public SeriesAxis()
         {
         }
 
@@ -13524,7 +13524,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the DataTable class.
         /// </summary>
-        public DataTable() : base()
+        public DataTable()
         {
         }
 
@@ -13684,7 +13684,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the FirstSliceAngle class.
         /// </summary>
-        public FirstSliceAngle() : base()
+        public FirstSliceAngle()
         {
         }
 
@@ -13727,7 +13727,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the HoleSize class.
         /// </summary>
-        public HoleSize() : base()
+        public HoleSize()
         {
         }
 
@@ -13777,7 +13777,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the StringPoint class.
         /// </summary>
-        public StringPoint() : base()
+        public StringPoint()
         {
         }
 
@@ -13864,7 +13864,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the Thickness class.
         /// </summary>
-        public Thickness() : base()
+        public Thickness()
         {
         }
 
@@ -13913,7 +13913,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the StockChartExtension class.
         /// </summary>
-        public StockChartExtension() : base()
+        public StockChartExtension()
         {
         }
 
@@ -13993,7 +13993,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the PieChartExtension class.
         /// </summary>
-        public PieChartExtension() : base()
+        public PieChartExtension()
         {
         }
 
@@ -14073,7 +14073,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the Pie3DChartExtension class.
         /// </summary>
-        public Pie3DChartExtension() : base()
+        public Pie3DChartExtension()
         {
         }
 
@@ -14155,7 +14155,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the NumRefExtension class.
         /// </summary>
-        public NumRefExtension() : base()
+        public NumRefExtension()
         {
         }
 
@@ -14239,7 +14239,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the StrDataExtension class.
         /// </summary>
-        public StrDataExtension() : base()
+        public StrDataExtension()
         {
         }
 
@@ -14321,7 +14321,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the StrRefExtension class.
         /// </summary>
-        public StrRefExtension() : base()
+        public StrRefExtension()
         {
         }
 
@@ -14407,7 +14407,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the MultiLvlStrRefExtension class.
         /// </summary>
-        public MultiLvlStrRefExtension() : base()
+        public MultiLvlStrRefExtension()
         {
         }
 
@@ -14497,7 +14497,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the DLblsExtension class.
         /// </summary>
-        public DLblsExtension() : base()
+        public DLblsExtension()
         {
         }
 
@@ -14589,7 +14589,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the LineChartExtension class.
         /// </summary>
-        public LineChartExtension() : base()
+        public LineChartExtension()
         {
         }
 
@@ -14669,7 +14669,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the Line3DChartExtension class.
         /// </summary>
-        public Line3DChartExtension() : base()
+        public Line3DChartExtension()
         {
         }
 
@@ -14749,7 +14749,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the ScatterChartExtension class.
         /// </summary>
-        public ScatterChartExtension() : base()
+        public ScatterChartExtension()
         {
         }
 
@@ -14829,7 +14829,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the RadarChartExtension class.
         /// </summary>
-        public RadarChartExtension() : base()
+        public RadarChartExtension()
         {
         }
 
@@ -14909,7 +14909,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the BarChartExtension class.
         /// </summary>
-        public BarChartExtension() : base()
+        public BarChartExtension()
         {
         }
 
@@ -14989,7 +14989,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the Bar3DChartExtension class.
         /// </summary>
-        public Bar3DChartExtension() : base()
+        public Bar3DChartExtension()
         {
         }
 
@@ -15069,7 +15069,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the AreaChartExtension class.
         /// </summary>
-        public AreaChartExtension() : base()
+        public AreaChartExtension()
         {
         }
 
@@ -15149,7 +15149,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the Area3DChartExtension class.
         /// </summary>
-        public Area3DChartExtension() : base()
+        public Area3DChartExtension()
         {
         }
 
@@ -15229,7 +15229,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the BubbleChartExtension class.
         /// </summary>
-        public BubbleChartExtension() : base()
+        public BubbleChartExtension()
         {
         }
 
@@ -15309,7 +15309,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the SurfaceChartExtension class.
         /// </summary>
-        public SurfaceChartExtension() : base()
+        public SurfaceChartExtension()
         {
         }
 
@@ -15389,7 +15389,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the Surface3DChartExtension class.
         /// </summary>
-        public Surface3DChartExtension() : base()
+        public Surface3DChartExtension()
         {
         }
 
@@ -15469,7 +15469,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the CatAxExtension class.
         /// </summary>
-        public CatAxExtension() : base()
+        public CatAxExtension()
         {
         }
 
@@ -15549,7 +15549,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the DateAxExtension class.
         /// </summary>
-        public DateAxExtension() : base()
+        public DateAxExtension()
         {
         }
 
@@ -15629,7 +15629,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the SerAxExtension class.
         /// </summary>
-        public SerAxExtension() : base()
+        public SerAxExtension()
         {
         }
 
@@ -15709,7 +15709,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the ValAxExtension class.
         /// </summary>
-        public ValAxExtension() : base()
+        public ValAxExtension()
         {
         }
 
@@ -15792,7 +15792,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the UpDownBars class.
         /// </summary>
-        public UpDownBars() : base()
+        public UpDownBars()
         {
         }
 
@@ -15913,7 +15913,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the StockChartExtensionList class.
         /// </summary>
-        public StockChartExtensionList() : base()
+        public StockChartExtensionList()
         {
         }
 
@@ -15976,7 +15976,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the PieChartExtensionList class.
         /// </summary>
-        public PieChartExtensionList() : base()
+        public PieChartExtensionList()
         {
         }
 
@@ -16039,7 +16039,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the Pie3DChartExtensionList class.
         /// </summary>
-        public Pie3DChartExtensionList() : base()
+        public Pie3DChartExtensionList()
         {
         }
 
@@ -16102,7 +16102,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the NumRefExtensionList class.
         /// </summary>
-        public NumRefExtensionList() : base()
+        public NumRefExtensionList()
         {
         }
 
@@ -16165,7 +16165,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the StrDataExtensionList class.
         /// </summary>
-        public StrDataExtensionList() : base()
+        public StrDataExtensionList()
         {
         }
 
@@ -16228,7 +16228,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the StrRefExtensionList class.
         /// </summary>
-        public StrRefExtensionList() : base()
+        public StrRefExtensionList()
         {
         }
 
@@ -16293,7 +16293,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the MultiLevelStringCache class.
         /// </summary>
-        public MultiLevelStringCache() : base()
+        public MultiLevelStringCache()
         {
         }
 
@@ -16373,7 +16373,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the MultiLvlStrRefExtensionList class.
         /// </summary>
-        public MultiLvlStrRefExtensionList() : base()
+        public MultiLvlStrRefExtensionList()
         {
         }
 
@@ -16436,7 +16436,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the DLblsExtensionList class.
         /// </summary>
-        public DLblsExtensionList() : base()
+        public DLblsExtensionList()
         {
         }
 
@@ -16499,7 +16499,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the LineChartExtensionList class.
         /// </summary>
-        public LineChartExtensionList() : base()
+        public LineChartExtensionList()
         {
         }
 
@@ -16562,7 +16562,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the Line3DChartExtensionList class.
         /// </summary>
-        public Line3DChartExtensionList() : base()
+        public Line3DChartExtensionList()
         {
         }
 
@@ -16619,7 +16619,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the ScatterStyle class.
         /// </summary>
-        public ScatterStyle() : base()
+        public ScatterStyle()
         {
         }
 
@@ -16677,7 +16677,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the ScatterChartSeries class.
         /// </summary>
-        public ScatterChartSeries() : base()
+        public ScatterChartSeries()
         {
         }
 
@@ -16835,7 +16835,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the ScatterChartExtensionList class.
         /// </summary>
-        public ScatterChartExtensionList() : base()
+        public ScatterChartExtensionList()
         {
         }
 
@@ -16892,7 +16892,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the RadarStyle class.
         /// </summary>
-        public RadarStyle() : base()
+        public RadarStyle()
         {
         }
 
@@ -16951,7 +16951,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the RadarChartSeries class.
         /// </summary>
-        public RadarChartSeries() : base()
+        public RadarChartSeries()
         {
         }
 
@@ -17118,7 +17118,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the RadarChartExtensionList class.
         /// </summary>
-        public RadarChartExtensionList() : base()
+        public RadarChartExtensionList()
         {
         }
 
@@ -17175,7 +17175,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the Overlap class.
         /// </summary>
-        public Overlap() : base()
+        public Overlap()
         {
         }
 
@@ -17224,7 +17224,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the BarChartExtensionList class.
         /// </summary>
-        public BarChartExtensionList() : base()
+        public BarChartExtensionList()
         {
         }
 
@@ -17281,7 +17281,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the Shape class.
         /// </summary>
-        public Shape() : base()
+        public Shape()
         {
         }
 
@@ -17327,7 +17327,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the Bar3DChartExtensionList class.
         /// </summary>
-        public Bar3DChartExtensionList() : base()
+        public Bar3DChartExtensionList()
         {
         }
 
@@ -17390,7 +17390,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the AreaChartExtensionList class.
         /// </summary>
-        public AreaChartExtensionList() : base()
+        public AreaChartExtensionList()
         {
         }
 
@@ -17453,7 +17453,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the Area3DChartExtensionList class.
         /// </summary>
-        public Area3DChartExtensionList() : base()
+        public Area3DChartExtensionList()
         {
         }
 
@@ -17530,7 +17530,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the BubbleChartSeries class.
         /// </summary>
-        public BubbleChartSeries() : base()
+        public BubbleChartSeries()
         {
         }
 
@@ -17699,7 +17699,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the BubbleScale class.
         /// </summary>
-        public BubbleScale() : base()
+        public BubbleScale()
         {
         }
 
@@ -17742,7 +17742,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the SizeRepresents class.
         /// </summary>
-        public SizeRepresents() : base()
+        public SizeRepresents()
         {
         }
 
@@ -17788,7 +17788,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the BubbleChartExtensionList class.
         /// </summary>
-        public BubbleChartExtensionList() : base()
+        public BubbleChartExtensionList()
         {
         }
 
@@ -17851,7 +17851,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the SurfaceChartExtensionList class.
         /// </summary>
-        public SurfaceChartExtensionList() : base()
+        public SurfaceChartExtensionList()
         {
         }
 
@@ -17914,7 +17914,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the Surface3DChartExtensionList class.
         /// </summary>
-        public Surface3DChartExtensionList() : base()
+        public Surface3DChartExtensionList()
         {
         }
 
@@ -17971,7 +17971,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the LabelAlignment class.
         /// </summary>
-        public LabelAlignment() : base()
+        public LabelAlignment()
         {
         }
 
@@ -18014,7 +18014,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the LabelOffset class.
         /// </summary>
-        public LabelOffset() : base()
+        public LabelOffset()
         {
         }
 
@@ -18057,7 +18057,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the TickLabelSkip class.
         /// </summary>
-        public TickLabelSkip() : base()
+        public TickLabelSkip()
         {
         }
 
@@ -18085,7 +18085,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the TickMarkSkip class.
         /// </summary>
-        public TickMarkSkip() : base()
+        public TickMarkSkip()
         {
         }
 
@@ -18113,7 +18113,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the SkipType class.
         /// </summary>
-        protected SkipType() : base()
+        protected SkipType()
         {
         }
 
@@ -18159,7 +18159,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the CatAxExtensionList class.
         /// </summary>
-        public CatAxExtensionList() : base()
+        public CatAxExtensionList()
         {
         }
 
@@ -18216,7 +18216,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the BaseTimeUnit class.
         /// </summary>
-        public BaseTimeUnit() : base()
+        public BaseTimeUnit()
         {
         }
 
@@ -18244,7 +18244,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the MajorTimeUnit class.
         /// </summary>
-        public MajorTimeUnit() : base()
+        public MajorTimeUnit()
         {
         }
 
@@ -18272,7 +18272,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the MinorTimeUnit class.
         /// </summary>
-        public MinorTimeUnit() : base()
+        public MinorTimeUnit()
         {
         }
 
@@ -18300,7 +18300,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the TimeUnitType class.
         /// </summary>
-        protected TimeUnitType() : base()
+        protected TimeUnitType()
         {
         }
 
@@ -18336,7 +18336,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the MajorUnit class.
         /// </summary>
-        public MajorUnit() : base()
+        public MajorUnit()
         {
         }
 
@@ -18364,7 +18364,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the MinorUnit class.
         /// </summary>
-        public MinorUnit() : base()
+        public MinorUnit()
         {
         }
 
@@ -18392,7 +18392,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the AxisUnitType class.
         /// </summary>
-        protected AxisUnitType() : base()
+        protected AxisUnitType()
         {
         }
 
@@ -18438,7 +18438,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the DateAxExtensionList class.
         /// </summary>
-        public DateAxExtensionList() : base()
+        public DateAxExtensionList()
         {
         }
 
@@ -18501,7 +18501,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the SerAxExtensionList class.
         /// </summary>
-        public SerAxExtensionList() : base()
+        public SerAxExtensionList()
         {
         }
 
@@ -18558,7 +18558,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the CrossBetween class.
         /// </summary>
-        public CrossBetween() : base()
+        public CrossBetween()
         {
         }
 
@@ -18610,7 +18610,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the DisplayUnits class.
         /// </summary>
-        public DisplayUnits() : base()
+        public DisplayUnits()
         {
         }
 
@@ -18682,7 +18682,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the ValAxExtensionList class.
         /// </summary>
-        public ValAxExtensionList() : base()
+        public ValAxExtensionList()
         {
         }
 
@@ -18745,7 +18745,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the DLblExtensionList class.
         /// </summary>
-        public DLblExtensionList() : base()
+        public DLblExtensionList()
         {
         }
 
@@ -18813,7 +18813,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the DLblExtension class.
         /// </summary>
-        public DLblExtension() : base()
+        public DLblExtension()
         {
         }
 
@@ -18910,7 +18910,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the DataPoint class.
         /// </summary>
-        public DataPoint() : base()
+        public DataPoint()
         {
         }
 
@@ -19102,7 +19102,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the Trendline class.
         /// </summary>
-        public Trendline() : base()
+        public Trendline()
         {
         }
 
@@ -19351,7 +19351,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the ErrorBars class.
         /// </summary>
-        public ErrorBars() : base()
+        public ErrorBars()
         {
         }
 
@@ -19551,7 +19551,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the CategoryAxisData class.
         /// </summary>
-        public CategoryAxisData() : base()
+        public CategoryAxisData()
         {
         }
 
@@ -19624,7 +19624,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the XValues class.
         /// </summary>
-        public XValues() : base()
+        public XValues()
         {
         }
 
@@ -19697,7 +19697,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the AxisDataSourceType class.
         /// </summary>
-        protected AxisDataSourceType() : base()
+        protected AxisDataSourceType()
         {
         }
 
@@ -19821,7 +19821,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the LineSerExtensionList class.
         /// </summary>
-        public LineSerExtensionList() : base()
+        public LineSerExtensionList()
         {
         }
 
@@ -19890,7 +19890,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the LineSerExtension class.
         /// </summary>
-        public LineSerExtension() : base()
+        public LineSerExtension()
         {
         }
 
@@ -19982,7 +19982,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the ScatterSerExtensionList class.
         /// </summary>
-        public ScatterSerExtensionList() : base()
+        public ScatterSerExtensionList()
         {
         }
 
@@ -20051,7 +20051,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the ScatterSerExtension class.
         /// </summary>
-        public ScatterSerExtension() : base()
+        public ScatterSerExtension()
         {
         }
 
@@ -20143,7 +20143,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the RadarSerExtensionList class.
         /// </summary>
-        public RadarSerExtensionList() : base()
+        public RadarSerExtensionList()
         {
         }
 
@@ -20212,7 +20212,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the RadarSerExtension class.
         /// </summary>
-        public RadarSerExtension() : base()
+        public RadarSerExtension()
         {
         }
 
@@ -20304,7 +20304,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the BarSerExtensionList class.
         /// </summary>
-        public BarSerExtensionList() : base()
+        public BarSerExtensionList()
         {
         }
 
@@ -20374,7 +20374,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the BarSerExtension class.
         /// </summary>
-        public BarSerExtension() : base()
+        public BarSerExtension()
         {
         }
 
@@ -20468,7 +20468,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the AreaSerExtensionList class.
         /// </summary>
-        public AreaSerExtensionList() : base()
+        public AreaSerExtensionList()
         {
         }
 
@@ -20537,7 +20537,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the AreaSerExtension class.
         /// </summary>
-        public AreaSerExtension() : base()
+        public AreaSerExtension()
         {
         }
 
@@ -20629,7 +20629,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the PieSerExtensionList class.
         /// </summary>
-        public PieSerExtensionList() : base()
+        public PieSerExtensionList()
         {
         }
 
@@ -20698,7 +20698,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the PieSerExtension class.
         /// </summary>
-        public PieSerExtension() : base()
+        public PieSerExtension()
         {
         }
 
@@ -20790,7 +20790,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the BubbleSerExtensionList class.
         /// </summary>
-        public BubbleSerExtensionList() : base()
+        public BubbleSerExtensionList()
         {
         }
 
@@ -20859,7 +20859,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the BubbleSerExtension class.
         /// </summary>
-        public BubbleSerExtension() : base()
+        public BubbleSerExtension()
         {
         }
 
@@ -20951,7 +20951,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the SurfaceSerExtensionList class.
         /// </summary>
-        public SurfaceSerExtensionList() : base()
+        public SurfaceSerExtensionList()
         {
         }
 
@@ -21019,7 +21019,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the SurfaceSerExtension class.
         /// </summary>
-        public SurfaceSerExtension() : base()
+        public SurfaceSerExtension()
         {
         }
 
@@ -21109,7 +21109,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the DataDisplayOptions16 class.
         /// </summary>
-        public DataDisplayOptions16() : base()
+        public DataDisplayOptions16()
         {
         }
 
@@ -21186,7 +21186,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the PivotFormats class.
         /// </summary>
-        public PivotFormats() : base()
+        public PivotFormats()
         {
         }
 
@@ -21255,7 +21255,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the View3D class.
         /// </summary>
-        public View3D() : base()
+        public View3D()
         {
         }
 
@@ -21424,7 +21424,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the Floor class.
         /// </summary>
-        public Floor() : base()
+        public Floor()
         {
         }
 
@@ -21492,7 +21492,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the SideWall class.
         /// </summary>
-        public SideWall() : base()
+        public SideWall()
         {
         }
 
@@ -21560,7 +21560,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the BackWall class.
         /// </summary>
-        public BackWall() : base()
+        public BackWall()
         {
         }
 
@@ -21628,7 +21628,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the SurfaceType class.
         /// </summary>
-        protected SurfaceType() : base()
+        protected SurfaceType()
         {
         }
 
@@ -21761,7 +21761,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the PlotArea class.
         /// </summary>
-        public PlotArea() : base()
+        public PlotArea()
         {
         }
 
@@ -21895,7 +21895,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the Legend class.
         /// </summary>
-        public Legend() : base()
+        public Legend()
         {
         }
 
@@ -21977,7 +21977,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the DisplayBlanksAs class.
         /// </summary>
-        public DisplayBlanksAs() : base()
+        public DisplayBlanksAs()
         {
         }
 
@@ -22023,7 +22023,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the ChartExtensionList class.
         /// </summary>
-        public ChartExtensionList() : base()
+        public ChartExtensionList()
         {
         }
 
@@ -22080,7 +22080,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the EditingLanguage class.
         /// </summary>
-        public EditingLanguage() : base()
+        public EditingLanguage()
         {
         }
 
@@ -22123,7 +22123,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the Style class.
         /// </summary>
-        public Style() : base()
+        public Style()
         {
         }
 
@@ -22172,7 +22172,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the ColorMapOverride class.
         /// </summary>
-        public ColorMapOverride() : base()
+        public ColorMapOverride()
         {
         }
 
@@ -22431,7 +22431,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the PivotSource class.
         /// </summary>
-        public PivotSource() : base()
+        public PivotSource()
         {
         }
 
@@ -22541,7 +22541,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the Protection class.
         /// </summary>
-        public Protection() : base()
+        public Protection()
         {
         }
 
@@ -22689,7 +22689,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the Chart class.
         /// </summary>
-        public Chart() : base()
+        public Chart()
         {
         }
 
@@ -22946,7 +22946,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the ExternalData class.
         /// </summary>
-        public ExternalData() : base()
+        public ExternalData()
         {
         }
 
@@ -23044,7 +23044,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the PrintSettings class.
         /// </summary>
-        public PrintSettings() : base()
+        public PrintSettings()
         {
         }
 
@@ -23165,7 +23165,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the ChartSpaceExtensionList class.
         /// </summary>
-        public ChartSpaceExtensionList() : base()
+        public ChartSpaceExtensionList()
         {
         }
 
@@ -23230,7 +23230,7 @@ namespace OfficeOpenXml.Drawing.Charts
         /// <summary>
         /// Initializes a new instance of the ChartSpaceExtension class.
         /// </summary>
-        public ChartSpaceExtension() : base()
+        public ChartSpaceExtension()
         {
         }
 

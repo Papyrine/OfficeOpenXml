@@ -29,7 +29,7 @@ namespace OfficeOpenXml.Math
         /// <summary>
         /// Initializes a new instance of the Script class.
         /// </summary>
-        public Script() : base()
+        public Script()
         {
         }
 
@@ -75,7 +75,7 @@ namespace OfficeOpenXml.Math
         /// <summary>
         /// Initializes a new instance of the Style class.
         /// </summary>
-        public Style() : base()
+        public Style()
         {
         }
 
@@ -161,7 +161,7 @@ namespace OfficeOpenXml.Math
         /// <summary>
         /// Initializes a new instance of the Run class.
         /// </summary>
-        public Run() : base()
+        public Run()
         {
         }
 
@@ -334,7 +334,7 @@ namespace OfficeOpenXml.Math
         /// <summary>
         /// Initializes a new instance of the Accent class.
         /// </summary>
-        public Accent() : base()
+        public Accent()
         {
         }
 
@@ -426,7 +426,7 @@ namespace OfficeOpenXml.Math
         /// <summary>
         /// Initializes a new instance of the Bar class.
         /// </summary>
-        public Bar() : base()
+        public Bar()
         {
         }
 
@@ -518,7 +518,7 @@ namespace OfficeOpenXml.Math
         /// <summary>
         /// Initializes a new instance of the Box class.
         /// </summary>
-        public Box() : base()
+        public Box()
         {
         }
 
@@ -610,7 +610,7 @@ namespace OfficeOpenXml.Math
         /// <summary>
         /// Initializes a new instance of the BorderBox class.
         /// </summary>
-        public BorderBox() : base()
+        public BorderBox()
         {
         }
 
@@ -702,7 +702,7 @@ namespace OfficeOpenXml.Math
         /// <summary>
         /// Initializes a new instance of the Delimiter class.
         /// </summary>
-        public Delimiter() : base()
+        public Delimiter()
         {
         }
 
@@ -781,7 +781,7 @@ namespace OfficeOpenXml.Math
         /// <summary>
         /// Initializes a new instance of the EquationArray class.
         /// </summary>
-        public EquationArray() : base()
+        public EquationArray()
         {
         }
 
@@ -861,7 +861,7 @@ namespace OfficeOpenXml.Math
         /// <summary>
         /// Initializes a new instance of the Fraction class.
         /// </summary>
-        public Fraction() : base()
+        public Fraction()
         {
         }
 
@@ -969,7 +969,7 @@ namespace OfficeOpenXml.Math
         /// <summary>
         /// Initializes a new instance of the MathFunction class.
         /// </summary>
-        public MathFunction() : base()
+        public MathFunction()
         {
         }
 
@@ -1076,7 +1076,7 @@ namespace OfficeOpenXml.Math
         /// <summary>
         /// Initializes a new instance of the GroupChar class.
         /// </summary>
-        public GroupChar() : base()
+        public GroupChar()
         {
         }
 
@@ -1169,7 +1169,7 @@ namespace OfficeOpenXml.Math
         /// <summary>
         /// Initializes a new instance of the LimitLower class.
         /// </summary>
-        public LimitLower() : base()
+        public LimitLower()
         {
         }
 
@@ -1277,7 +1277,7 @@ namespace OfficeOpenXml.Math
         /// <summary>
         /// Initializes a new instance of the LimitUpper class.
         /// </summary>
-        public LimitUpper() : base()
+        public LimitUpper()
         {
         }
 
@@ -1384,7 +1384,7 @@ namespace OfficeOpenXml.Math
         /// <summary>
         /// Initializes a new instance of the Matrix class.
         /// </summary>
-        public Matrix() : base()
+        public Matrix()
         {
         }
 
@@ -1465,7 +1465,7 @@ namespace OfficeOpenXml.Math
         /// <summary>
         /// Initializes a new instance of the Nary class.
         /// </summary>
-        public Nary() : base()
+        public Nary()
         {
         }
 
@@ -1587,7 +1587,7 @@ namespace OfficeOpenXml.Math
         /// <summary>
         /// Initializes a new instance of the Phantom class.
         /// </summary>
-        public Phantom() : base()
+        public Phantom()
         {
         }
 
@@ -1680,7 +1680,7 @@ namespace OfficeOpenXml.Math
         /// <summary>
         /// Initializes a new instance of the Radical class.
         /// </summary>
-        public Radical() : base()
+        public Radical()
         {
         }
 
@@ -1789,7 +1789,7 @@ namespace OfficeOpenXml.Math
         /// <summary>
         /// Initializes a new instance of the PreSubSuper class.
         /// </summary>
-        public PreSubSuper() : base()
+        public PreSubSuper()
         {
         }
 
@@ -1912,7 +1912,7 @@ namespace OfficeOpenXml.Math
         /// <summary>
         /// Initializes a new instance of the Subscript class.
         /// </summary>
-        public Subscript() : base()
+        public Subscript()
         {
         }
 
@@ -2021,7 +2021,7 @@ namespace OfficeOpenXml.Math
         /// <summary>
         /// Initializes a new instance of the SubSuperscript class.
         /// </summary>
-        public SubSuperscript() : base()
+        public SubSuperscript()
         {
         }
 
@@ -2144,7 +2144,7 @@ namespace OfficeOpenXml.Math
         /// <summary>
         /// Initializes a new instance of the Superscript class.
         /// </summary>
-        public Superscript() : base()
+        public Superscript()
         {
         }
 
@@ -2283,7 +2283,7 @@ namespace OfficeOpenXml.Math
         /// <summary>
         /// Initializes a new instance of the Paragraph class.
         /// </summary>
-        public Paragraph() : base()
+        public Paragraph()
         {
         }
 
@@ -2537,7 +2537,7 @@ namespace OfficeOpenXml.Math
         /// <summary>
         /// Initializes a new instance of the OfficeMath class.
         /// </summary>
-        public OfficeMath() : base()
+        public OfficeMath()
         {
         }
 
@@ -2841,7 +2841,7 @@ namespace OfficeOpenXml.Math
         /// <summary>
         /// Initializes a new instance of the MathProperties class.
         /// </summary>
-        public MathProperties() : base()
+        public MathProperties()
         {
         }
 
@@ -3087,7 +3087,7 @@ namespace OfficeOpenXml.Math
         /// <summary>
         /// Initializes a new instance of the Literal class.
         /// </summary>
-        public Literal() : base()
+        public Literal()
         {
         }
 
@@ -3115,7 +3115,7 @@ namespace OfficeOpenXml.Math
         /// <summary>
         /// Initializes a new instance of the NormalText class.
         /// </summary>
-        public NormalText() : base()
+        public NormalText()
         {
         }
 
@@ -3143,7 +3143,7 @@ namespace OfficeOpenXml.Math
         /// <summary>
         /// Initializes a new instance of the Alignment class.
         /// </summary>
-        public Alignment() : base()
+        public Alignment()
         {
         }
 
@@ -3171,7 +3171,7 @@ namespace OfficeOpenXml.Math
         /// <summary>
         /// Initializes a new instance of the OperatorEmulator class.
         /// </summary>
-        public OperatorEmulator() : base()
+        public OperatorEmulator()
         {
         }
 
@@ -3199,7 +3199,7 @@ namespace OfficeOpenXml.Math
         /// <summary>
         /// Initializes a new instance of the NoBreak class.
         /// </summary>
-        public NoBreak() : base()
+        public NoBreak()
         {
         }
 
@@ -3227,7 +3227,7 @@ namespace OfficeOpenXml.Math
         /// <summary>
         /// Initializes a new instance of the Differential class.
         /// </summary>
-        public Differential() : base()
+        public Differential()
         {
         }
 
@@ -3255,7 +3255,7 @@ namespace OfficeOpenXml.Math
         /// <summary>
         /// Initializes a new instance of the HideTop class.
         /// </summary>
-        public HideTop() : base()
+        public HideTop()
         {
         }
 
@@ -3283,7 +3283,7 @@ namespace OfficeOpenXml.Math
         /// <summary>
         /// Initializes a new instance of the HideBottom class.
         /// </summary>
-        public HideBottom() : base()
+        public HideBottom()
         {
         }
 
@@ -3311,7 +3311,7 @@ namespace OfficeOpenXml.Math
         /// <summary>
         /// Initializes a new instance of the HideLeft class.
         /// </summary>
-        public HideLeft() : base()
+        public HideLeft()
         {
         }
 
@@ -3339,7 +3339,7 @@ namespace OfficeOpenXml.Math
         /// <summary>
         /// Initializes a new instance of the HideRight class.
         /// </summary>
-        public HideRight() : base()
+        public HideRight()
         {
         }
 
@@ -3367,7 +3367,7 @@ namespace OfficeOpenXml.Math
         /// <summary>
         /// Initializes a new instance of the StrikeHorizontal class.
         /// </summary>
-        public StrikeHorizontal() : base()
+        public StrikeHorizontal()
         {
         }
 
@@ -3395,7 +3395,7 @@ namespace OfficeOpenXml.Math
         /// <summary>
         /// Initializes a new instance of the StrikeVertical class.
         /// </summary>
-        public StrikeVertical() : base()
+        public StrikeVertical()
         {
         }
 
@@ -3423,7 +3423,7 @@ namespace OfficeOpenXml.Math
         /// <summary>
         /// Initializes a new instance of the StrikeBottomLeftToTopRight class.
         /// </summary>
-        public StrikeBottomLeftToTopRight() : base()
+        public StrikeBottomLeftToTopRight()
         {
         }
 
@@ -3451,7 +3451,7 @@ namespace OfficeOpenXml.Math
         /// <summary>
         /// Initializes a new instance of the StrikeTopLeftToBottomRight class.
         /// </summary>
-        public StrikeTopLeftToBottomRight() : base()
+        public StrikeTopLeftToBottomRight()
         {
         }
 
@@ -3479,7 +3479,7 @@ namespace OfficeOpenXml.Math
         /// <summary>
         /// Initializes a new instance of the GrowOperators class.
         /// </summary>
-        public GrowOperators() : base()
+        public GrowOperators()
         {
         }
 
@@ -3507,7 +3507,7 @@ namespace OfficeOpenXml.Math
         /// <summary>
         /// Initializes a new instance of the MaxDistribution class.
         /// </summary>
-        public MaxDistribution() : base()
+        public MaxDistribution()
         {
         }
 
@@ -3535,7 +3535,7 @@ namespace OfficeOpenXml.Math
         /// <summary>
         /// Initializes a new instance of the ObjectDistribution class.
         /// </summary>
-        public ObjectDistribution() : base()
+        public ObjectDistribution()
         {
         }
 
@@ -3563,7 +3563,7 @@ namespace OfficeOpenXml.Math
         /// <summary>
         /// Initializes a new instance of the HidePlaceholder class.
         /// </summary>
-        public HidePlaceholder() : base()
+        public HidePlaceholder()
         {
         }
 
@@ -3591,7 +3591,7 @@ namespace OfficeOpenXml.Math
         /// <summary>
         /// Initializes a new instance of the HideSubArgument class.
         /// </summary>
-        public HideSubArgument() : base()
+        public HideSubArgument()
         {
         }
 
@@ -3619,7 +3619,7 @@ namespace OfficeOpenXml.Math
         /// <summary>
         /// Initializes a new instance of the HideSuperArgument class.
         /// </summary>
-        public HideSuperArgument() : base()
+        public HideSuperArgument()
         {
         }
 
@@ -3647,7 +3647,7 @@ namespace OfficeOpenXml.Math
         /// <summary>
         /// Initializes a new instance of the ShowPhantom class.
         /// </summary>
-        public ShowPhantom() : base()
+        public ShowPhantom()
         {
         }
 
@@ -3675,7 +3675,7 @@ namespace OfficeOpenXml.Math
         /// <summary>
         /// Initializes a new instance of the ZeroWidth class.
         /// </summary>
-        public ZeroWidth() : base()
+        public ZeroWidth()
         {
         }
 
@@ -3703,7 +3703,7 @@ namespace OfficeOpenXml.Math
         /// <summary>
         /// Initializes a new instance of the ZeroAscent class.
         /// </summary>
-        public ZeroAscent() : base()
+        public ZeroAscent()
         {
         }
 
@@ -3731,7 +3731,7 @@ namespace OfficeOpenXml.Math
         /// <summary>
         /// Initializes a new instance of the ZeroDescent class.
         /// </summary>
-        public ZeroDescent() : base()
+        public ZeroDescent()
         {
         }
 
@@ -3759,7 +3759,7 @@ namespace OfficeOpenXml.Math
         /// <summary>
         /// Initializes a new instance of the Transparent class.
         /// </summary>
-        public Transparent() : base()
+        public Transparent()
         {
         }
 
@@ -3787,7 +3787,7 @@ namespace OfficeOpenXml.Math
         /// <summary>
         /// Initializes a new instance of the HideDegree class.
         /// </summary>
-        public HideDegree() : base()
+        public HideDegree()
         {
         }
 
@@ -3815,7 +3815,7 @@ namespace OfficeOpenXml.Math
         /// <summary>
         /// Initializes a new instance of the AlignScripts class.
         /// </summary>
-        public AlignScripts() : base()
+        public AlignScripts()
         {
         }
 
@@ -3843,7 +3843,7 @@ namespace OfficeOpenXml.Math
         /// <summary>
         /// Initializes a new instance of the SmallFraction class.
         /// </summary>
-        public SmallFraction() : base()
+        public SmallFraction()
         {
         }
 
@@ -3871,7 +3871,7 @@ namespace OfficeOpenXml.Math
         /// <summary>
         /// Initializes a new instance of the DisplayDefaults class.
         /// </summary>
-        public DisplayDefaults() : base()
+        public DisplayDefaults()
         {
         }
 
@@ -3899,7 +3899,7 @@ namespace OfficeOpenXml.Math
         /// <summary>
         /// Initializes a new instance of the WrapRight class.
         /// </summary>
-        public WrapRight() : base()
+        public WrapRight()
         {
         }
 
@@ -3927,7 +3927,7 @@ namespace OfficeOpenXml.Math
         /// <summary>
         /// Initializes a new instance of the OnOffType class.
         /// </summary>
-        protected OnOffType() : base()
+        protected OnOffType()
         {
         }
 
@@ -3966,7 +3966,7 @@ namespace OfficeOpenXml.Math
         /// <summary>
         /// Initializes a new instance of the Break class.
         /// </summary>
-        public Break() : base()
+        public Break()
         {
         }
 
@@ -4040,7 +4040,7 @@ namespace OfficeOpenXml.Math
         /// <summary>
         /// Initializes a new instance of the RunProperties class.
         /// </summary>
-        public RunProperties() : base()
+        public RunProperties()
         {
         }
 
@@ -4132,7 +4132,7 @@ namespace OfficeOpenXml.Math
         /// <summary>
         /// Initializes a new instance of the Text class.
         /// </summary>
-        public Text() : base()
+        public Text()
         {
         }
 
@@ -4188,7 +4188,7 @@ namespace OfficeOpenXml.Math
         /// <summary>
         /// Initializes a new instance of the AccentChar class.
         /// </summary>
-        public AccentChar() : base()
+        public AccentChar()
         {
         }
 
@@ -4216,7 +4216,7 @@ namespace OfficeOpenXml.Math
         /// <summary>
         /// Initializes a new instance of the BeginChar class.
         /// </summary>
-        public BeginChar() : base()
+        public BeginChar()
         {
         }
 
@@ -4244,7 +4244,7 @@ namespace OfficeOpenXml.Math
         /// <summary>
         /// Initializes a new instance of the SeparatorChar class.
         /// </summary>
-        public SeparatorChar() : base()
+        public SeparatorChar()
         {
         }
 
@@ -4272,7 +4272,7 @@ namespace OfficeOpenXml.Math
         /// <summary>
         /// Initializes a new instance of the EndChar class.
         /// </summary>
-        public EndChar() : base()
+        public EndChar()
         {
         }
 
@@ -4300,7 +4300,7 @@ namespace OfficeOpenXml.Math
         /// <summary>
         /// Initializes a new instance of the CharType class.
         /// </summary>
-        protected CharType() : base()
+        protected CharType()
         {
         }
 
@@ -4353,7 +4353,7 @@ namespace OfficeOpenXml.Math
         /// <summary>
         /// Initializes a new instance of the ControlProperties class.
         /// </summary>
-        public ControlProperties() : base()
+        public ControlProperties()
         {
         }
 
@@ -4449,7 +4449,7 @@ namespace OfficeOpenXml.Math
         /// <summary>
         /// Initializes a new instance of the AccentProperties class.
         /// </summary>
-        public AccentProperties() : base()
+        public AccentProperties()
         {
         }
 
@@ -4597,7 +4597,7 @@ namespace OfficeOpenXml.Math
         /// <summary>
         /// Initializes a new instance of the Base class.
         /// </summary>
-        public Base() : base()
+        public Base()
         {
         }
 
@@ -4889,7 +4889,7 @@ namespace OfficeOpenXml.Math
         /// <summary>
         /// Initializes a new instance of the Numerator class.
         /// </summary>
-        public Numerator() : base()
+        public Numerator()
         {
         }
 
@@ -5181,7 +5181,7 @@ namespace OfficeOpenXml.Math
         /// <summary>
         /// Initializes a new instance of the Denominator class.
         /// </summary>
-        public Denominator() : base()
+        public Denominator()
         {
         }
 
@@ -5473,7 +5473,7 @@ namespace OfficeOpenXml.Math
         /// <summary>
         /// Initializes a new instance of the FunctionName class.
         /// </summary>
-        public FunctionName() : base()
+        public FunctionName()
         {
         }
 
@@ -5765,7 +5765,7 @@ namespace OfficeOpenXml.Math
         /// <summary>
         /// Initializes a new instance of the Limit class.
         /// </summary>
-        public Limit() : base()
+        public Limit()
         {
         }
 
@@ -6057,7 +6057,7 @@ namespace OfficeOpenXml.Math
         /// <summary>
         /// Initializes a new instance of the SubArgument class.
         /// </summary>
-        public SubArgument() : base()
+        public SubArgument()
         {
         }
 
@@ -6349,7 +6349,7 @@ namespace OfficeOpenXml.Math
         /// <summary>
         /// Initializes a new instance of the SuperArgument class.
         /// </summary>
-        public SuperArgument() : base()
+        public SuperArgument()
         {
         }
 
@@ -6641,7 +6641,7 @@ namespace OfficeOpenXml.Math
         /// <summary>
         /// Initializes a new instance of the Degree class.
         /// </summary>
-        public Degree() : base()
+        public Degree()
         {
         }
 
@@ -6933,7 +6933,7 @@ namespace OfficeOpenXml.Math
         /// <summary>
         /// Initializes a new instance of the OfficeMathArgumentType class.
         /// </summary>
-        protected OfficeMathArgumentType() : base()
+        protected OfficeMathArgumentType()
         {
         }
 
@@ -7052,7 +7052,7 @@ namespace OfficeOpenXml.Math
         /// <summary>
         /// Initializes a new instance of the Position class.
         /// </summary>
-        public Position() : base()
+        public Position()
         {
         }
 
@@ -7080,7 +7080,7 @@ namespace OfficeOpenXml.Math
         /// <summary>
         /// Initializes a new instance of the VerticalJustification class.
         /// </summary>
-        public VerticalJustification() : base()
+        public VerticalJustification()
         {
         }
 
@@ -7108,7 +7108,7 @@ namespace OfficeOpenXml.Math
         /// <summary>
         /// Initializes a new instance of the TopBottomType class.
         /// </summary>
-        protected TopBottomType() : base()
+        protected TopBottomType()
         {
         }
 
@@ -7157,7 +7157,7 @@ namespace OfficeOpenXml.Math
         /// <summary>
         /// Initializes a new instance of the BarProperties class.
         /// </summary>
-        public BarProperties() : base()
+        public BarProperties()
         {
         }
 
@@ -7253,7 +7253,7 @@ namespace OfficeOpenXml.Math
         /// <summary>
         /// Initializes a new instance of the BoxProperties class.
         /// </summary>
-        public BoxProperties() : base()
+        public BoxProperties()
         {
         }
 
@@ -7412,7 +7412,7 @@ namespace OfficeOpenXml.Math
         /// <summary>
         /// Initializes a new instance of the BorderBoxProperties class.
         /// </summary>
-        public BorderBoxProperties() : base()
+        public BorderBoxProperties()
         {
         }
 
@@ -7602,7 +7602,7 @@ namespace OfficeOpenXml.Math
         /// <summary>
         /// Initializes a new instance of the Shape class.
         /// </summary>
-        public Shape() : base()
+        public Shape()
         {
         }
 
@@ -7659,7 +7659,7 @@ namespace OfficeOpenXml.Math
         /// <summary>
         /// Initializes a new instance of the DelimiterProperties class.
         /// </summary>
-        public DelimiterProperties() : base()
+        public DelimiterProperties()
         {
         }
 
@@ -7804,7 +7804,7 @@ namespace OfficeOpenXml.Math
         /// <summary>
         /// Initializes a new instance of the BaseJustification class.
         /// </summary>
-        public BaseJustification() : base()
+        public BaseJustification()
         {
         }
 
@@ -7850,7 +7850,7 @@ namespace OfficeOpenXml.Math
         /// <summary>
         /// Initializes a new instance of the RowSpacingRule class.
         /// </summary>
-        public RowSpacingRule() : base()
+        public RowSpacingRule()
         {
         }
 
@@ -7878,7 +7878,7 @@ namespace OfficeOpenXml.Math
         /// <summary>
         /// Initializes a new instance of the ColumnGapRule class.
         /// </summary>
-        public ColumnGapRule() : base()
+        public ColumnGapRule()
         {
         }
 
@@ -7906,7 +7906,7 @@ namespace OfficeOpenXml.Math
         /// <summary>
         /// Initializes a new instance of the SpacingRuleType class.
         /// </summary>
-        protected SpacingRuleType() : base()
+        protected SpacingRuleType()
         {
         }
 
@@ -7949,7 +7949,7 @@ namespace OfficeOpenXml.Math
         /// <summary>
         /// Initializes a new instance of the RowSpacing class.
         /// </summary>
-        public RowSpacing() : base()
+        public RowSpacing()
         {
         }
 
@@ -7977,7 +7977,7 @@ namespace OfficeOpenXml.Math
         /// <summary>
         /// Initializes a new instance of the ColumnGap class.
         /// </summary>
-        public ColumnGap() : base()
+        public ColumnGap()
         {
         }
 
@@ -8005,7 +8005,7 @@ namespace OfficeOpenXml.Math
         /// <summary>
         /// Initializes a new instance of the UnsignedShortType class.
         /// </summary>
-        protected UnsignedShortType() : base()
+        protected UnsignedShortType()
         {
         }
 
@@ -8058,7 +8058,7 @@ namespace OfficeOpenXml.Math
         /// <summary>
         /// Initializes a new instance of the EquationArrayProperties class.
         /// </summary>
-        public EquationArrayProperties() : base()
+        public EquationArrayProperties()
         {
         }
 
@@ -8203,7 +8203,7 @@ namespace OfficeOpenXml.Math
         /// <summary>
         /// Initializes a new instance of the FractionType class.
         /// </summary>
-        public FractionType() : base()
+        public FractionType()
         {
         }
 
@@ -8256,7 +8256,7 @@ namespace OfficeOpenXml.Math
         /// <summary>
         /// Initializes a new instance of the FractionProperties class.
         /// </summary>
-        public FractionProperties() : base()
+        public FractionProperties()
         {
         }
 
@@ -8347,7 +8347,7 @@ namespace OfficeOpenXml.Math
         /// <summary>
         /// Initializes a new instance of the FunctionProperties class.
         /// </summary>
-        public FunctionProperties() : base()
+        public FunctionProperties()
         {
         }
 
@@ -8426,7 +8426,7 @@ namespace OfficeOpenXml.Math
         /// <summary>
         /// Initializes a new instance of the GroupCharProperties class.
         /// </summary>
-        public GroupCharProperties() : base()
+        public GroupCharProperties()
         {
         }
 
@@ -8547,7 +8547,7 @@ namespace OfficeOpenXml.Math
         /// <summary>
         /// Initializes a new instance of the LimitLowerProperties class.
         /// </summary>
-        public LimitLowerProperties() : base()
+        public LimitLowerProperties()
         {
         }
 
@@ -8623,7 +8623,7 @@ namespace OfficeOpenXml.Math
         /// <summary>
         /// Initializes a new instance of the LimitUpperProperties class.
         /// </summary>
-        public LimitUpperProperties() : base()
+        public LimitUpperProperties()
         {
         }
 
@@ -8693,7 +8693,7 @@ namespace OfficeOpenXml.Math
         /// <summary>
         /// Initializes a new instance of the MatrixColumnCount class.
         /// </summary>
-        public MatrixColumnCount() : base()
+        public MatrixColumnCount()
         {
         }
 
@@ -8740,7 +8740,7 @@ namespace OfficeOpenXml.Math
         /// <summary>
         /// Initializes a new instance of the MatrixColumnJustification class.
         /// </summary>
-        public MatrixColumnJustification() : base()
+        public MatrixColumnJustification()
         {
         }
 
@@ -8793,7 +8793,7 @@ namespace OfficeOpenXml.Math
         /// <summary>
         /// Initializes a new instance of the MatrixColumnProperties class.
         /// </summary>
-        public MatrixColumnProperties() : base()
+        public MatrixColumnProperties()
         {
         }
 
@@ -8884,7 +8884,7 @@ namespace OfficeOpenXml.Math
         /// <summary>
         /// Initializes a new instance of the MatrixColumn class.
         /// </summary>
-        public MatrixColumn() : base()
+        public MatrixColumn()
         {
         }
 
@@ -8954,7 +8954,7 @@ namespace OfficeOpenXml.Math
         /// <summary>
         /// Initializes a new instance of the ColumnSpacing class.
         /// </summary>
-        public ColumnSpacing() : base()
+        public ColumnSpacing()
         {
         }
 
@@ -8982,7 +8982,7 @@ namespace OfficeOpenXml.Math
         /// <summary>
         /// Initializes a new instance of the LeftMargin class.
         /// </summary>
-        public LeftMargin() : base()
+        public LeftMargin()
         {
         }
 
@@ -9010,7 +9010,7 @@ namespace OfficeOpenXml.Math
         /// <summary>
         /// Initializes a new instance of the RightMargin class.
         /// </summary>
-        public RightMargin() : base()
+        public RightMargin()
         {
         }
 
@@ -9038,7 +9038,7 @@ namespace OfficeOpenXml.Math
         /// <summary>
         /// Initializes a new instance of the PreSpacing class.
         /// </summary>
-        public PreSpacing() : base()
+        public PreSpacing()
         {
         }
 
@@ -9066,7 +9066,7 @@ namespace OfficeOpenXml.Math
         /// <summary>
         /// Initializes a new instance of the PostSpacing class.
         /// </summary>
-        public PostSpacing() : base()
+        public PostSpacing()
         {
         }
 
@@ -9094,7 +9094,7 @@ namespace OfficeOpenXml.Math
         /// <summary>
         /// Initializes a new instance of the InterSpacing class.
         /// </summary>
-        public InterSpacing() : base()
+        public InterSpacing()
         {
         }
 
@@ -9122,7 +9122,7 @@ namespace OfficeOpenXml.Math
         /// <summary>
         /// Initializes a new instance of the IntraSpacing class.
         /// </summary>
-        public IntraSpacing() : base()
+        public IntraSpacing()
         {
         }
 
@@ -9150,7 +9150,7 @@ namespace OfficeOpenXml.Math
         /// <summary>
         /// Initializes a new instance of the WrapIndent class.
         /// </summary>
-        public WrapIndent() : base()
+        public WrapIndent()
         {
         }
 
@@ -9178,7 +9178,7 @@ namespace OfficeOpenXml.Math
         /// <summary>
         /// Initializes a new instance of the TwipsMeasureType class.
         /// </summary>
-        protected TwipsMeasureType() : base()
+        protected TwipsMeasureType()
         {
         }
 
@@ -9227,7 +9227,7 @@ namespace OfficeOpenXml.Math
         /// <summary>
         /// Initializes a new instance of the MatrixColumns class.
         /// </summary>
-        public MatrixColumns() : base()
+        public MatrixColumns()
         {
         }
 
@@ -9298,7 +9298,7 @@ namespace OfficeOpenXml.Math
         /// <summary>
         /// Initializes a new instance of the MatrixProperties class.
         /// </summary>
-        public MatrixProperties() : base()
+        public MatrixProperties()
         {
         }
 
@@ -9494,7 +9494,7 @@ namespace OfficeOpenXml.Math
         /// <summary>
         /// Initializes a new instance of the MatrixRow class.
         /// </summary>
-        public MatrixRow() : base()
+        public MatrixRow()
         {
         }
 
@@ -9551,7 +9551,7 @@ namespace OfficeOpenXml.Math
         /// <summary>
         /// Initializes a new instance of the LimitLocation class.
         /// </summary>
-        public LimitLocation() : base()
+        public LimitLocation()
         {
         }
 
@@ -9579,7 +9579,7 @@ namespace OfficeOpenXml.Math
         /// <summary>
         /// Initializes a new instance of the IntegralLimitLocation class.
         /// </summary>
-        public IntegralLimitLocation() : base()
+        public IntegralLimitLocation()
         {
         }
 
@@ -9607,7 +9607,7 @@ namespace OfficeOpenXml.Math
         /// <summary>
         /// Initializes a new instance of the NaryLimitLocation class.
         /// </summary>
-        public NaryLimitLocation() : base()
+        public NaryLimitLocation()
         {
         }
 
@@ -9635,7 +9635,7 @@ namespace OfficeOpenXml.Math
         /// <summary>
         /// Initializes a new instance of the LimitLocationType class.
         /// </summary>
-        protected LimitLocationType() : base()
+        protected LimitLocationType()
         {
         }
 
@@ -9688,7 +9688,7 @@ namespace OfficeOpenXml.Math
         /// <summary>
         /// Initializes a new instance of the NaryProperties class.
         /// </summary>
-        public NaryProperties() : base()
+        public NaryProperties()
         {
         }
 
@@ -9844,7 +9844,7 @@ namespace OfficeOpenXml.Math
         /// <summary>
         /// Initializes a new instance of the PhantomProperties class.
         /// </summary>
-        public PhantomProperties() : base()
+        public PhantomProperties()
         {
         }
 
@@ -9996,7 +9996,7 @@ namespace OfficeOpenXml.Math
         /// <summary>
         /// Initializes a new instance of the RadicalProperties class.
         /// </summary>
-        public RadicalProperties() : base()
+        public RadicalProperties()
         {
         }
 
@@ -10087,7 +10087,7 @@ namespace OfficeOpenXml.Math
         /// <summary>
         /// Initializes a new instance of the PreSubSuperProperties class.
         /// </summary>
-        public PreSubSuperProperties() : base()
+        public PreSubSuperProperties()
         {
         }
 
@@ -10163,7 +10163,7 @@ namespace OfficeOpenXml.Math
         /// <summary>
         /// Initializes a new instance of the SubscriptProperties class.
         /// </summary>
-        public SubscriptProperties() : base()
+        public SubscriptProperties()
         {
         }
 
@@ -10240,7 +10240,7 @@ namespace OfficeOpenXml.Math
         /// <summary>
         /// Initializes a new instance of the SubSuperscriptProperties class.
         /// </summary>
-        public SubSuperscriptProperties() : base()
+        public SubSuperscriptProperties()
         {
         }
 
@@ -10331,7 +10331,7 @@ namespace OfficeOpenXml.Math
         /// <summary>
         /// Initializes a new instance of the SuperscriptProperties class.
         /// </summary>
-        public SuperscriptProperties() : base()
+        public SuperscriptProperties()
         {
         }
 
@@ -10401,7 +10401,7 @@ namespace OfficeOpenXml.Math
         /// <summary>
         /// Initializes a new instance of the ArgumentSize class.
         /// </summary>
-        public ArgumentSize() : base()
+        public ArgumentSize()
         {
         }
 
@@ -10454,7 +10454,7 @@ namespace OfficeOpenXml.Math
         /// <summary>
         /// Initializes a new instance of the ArgumentProperties class.
         /// </summary>
-        public ArgumentProperties() : base()
+        public ArgumentProperties()
         {
         }
 
@@ -10524,7 +10524,7 @@ namespace OfficeOpenXml.Math
         /// <summary>
         /// Initializes a new instance of the Justification class.
         /// </summary>
-        public Justification() : base()
+        public Justification()
         {
         }
 
@@ -10552,7 +10552,7 @@ namespace OfficeOpenXml.Math
         /// <summary>
         /// Initializes a new instance of the DefaultJustification class.
         /// </summary>
-        public DefaultJustification() : base()
+        public DefaultJustification()
         {
         }
 
@@ -10580,7 +10580,7 @@ namespace OfficeOpenXml.Math
         /// <summary>
         /// Initializes a new instance of the OfficeMathJustificationType class.
         /// </summary>
-        protected OfficeMathJustificationType() : base()
+        protected OfficeMathJustificationType()
         {
         }
 
@@ -10622,7 +10622,7 @@ namespace OfficeOpenXml.Math
         /// <summary>
         /// Initializes a new instance of the MathFont class.
         /// </summary>
-        public MathFont() : base()
+        public MathFont()
         {
         }
 
@@ -10669,7 +10669,7 @@ namespace OfficeOpenXml.Math
         /// <summary>
         /// Initializes a new instance of the BreakBinary class.
         /// </summary>
-        public BreakBinary() : base()
+        public BreakBinary()
         {
         }
 
@@ -10712,7 +10712,7 @@ namespace OfficeOpenXml.Math
         /// <summary>
         /// Initializes a new instance of the BreakBinarySubtraction class.
         /// </summary>
-        public BreakBinarySubtraction() : base()
+        public BreakBinarySubtraction()
         {
         }
 
@@ -10765,7 +10765,7 @@ namespace OfficeOpenXml.Math
         /// <summary>
         /// Initializes a new instance of the ParagraphProperties class.
         /// </summary>
-        public ParagraphProperties() : base()
+        public ParagraphProperties()
         {
         }
 

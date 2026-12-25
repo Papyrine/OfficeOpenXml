@@ -36,7 +36,7 @@ namespace OfficeOpenXml.Office2021.Excel.RichDataWebImage
         /// <summary>
         /// Initializes a new instance of the WebImagesSupportingRichData class.
         /// </summary>
-        public WebImagesSupportingRichData() : base()
+        public WebImagesSupportingRichData()
         {
         }
 
@@ -135,7 +135,7 @@ namespace OfficeOpenXml.Office2021.Excel.RichDataWebImage
         /// <summary>
         /// Initializes a new instance of the WebImageSupportingRichData class.
         /// </summary>
-        public WebImageSupportingRichData() : base()
+        public WebImageSupportingRichData()
         {
         }
 
@@ -242,7 +242,7 @@ namespace OfficeOpenXml.Office2021.Excel.RichDataWebImage
         /// <summary>
         /// Initializes a new instance of the ExtensionList class.
         /// </summary>
-        public ExtensionList() : base()
+        public ExtensionList()
         {
         }
 
@@ -306,7 +306,7 @@ namespace OfficeOpenXml.Office2021.Excel.RichDataWebImage
         /// <summary>
         /// Initializes a new instance of the AddressWebImageSupportingRichDataRelationship class.
         /// </summary>
-        public AddressWebImageSupportingRichDataRelationship() : base()
+        public AddressWebImageSupportingRichDataRelationship()
         {
         }
 
@@ -335,7 +335,7 @@ namespace OfficeOpenXml.Office2021.Excel.RichDataWebImage
         /// <summary>
         /// Initializes a new instance of the MoreImagesAddressWebImageSupportingRichDataRelationship class.
         /// </summary>
-        public MoreImagesAddressWebImageSupportingRichDataRelationship() : base()
+        public MoreImagesAddressWebImageSupportingRichDataRelationship()
         {
         }
 
@@ -364,7 +364,7 @@ namespace OfficeOpenXml.Office2021.Excel.RichDataWebImage
         /// <summary>
         /// Initializes a new instance of the BlipWebImageSupportingRichDataRelationship class.
         /// </summary>
-        public BlipWebImageSupportingRichDataRelationship() : base()
+        public BlipWebImageSupportingRichDataRelationship()
         {
         }
 
@@ -393,7 +393,7 @@ namespace OfficeOpenXml.Office2021.Excel.RichDataWebImage
         /// <summary>
         /// Initializes a new instance of the OpenXmlWebImageSupportingRichDataRelationshipElement class.
         /// </summary>
-        protected OpenXmlWebImageSupportingRichDataRelationshipElement() : base()
+        protected OpenXmlWebImageSupportingRichDataRelationshipElement()
         {
         }
 

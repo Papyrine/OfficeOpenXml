@@ -28,7 +28,7 @@ namespace OfficeOpenXml.Vml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the TopBorder class.
         /// </summary>
-        public TopBorder() : base()
+        public TopBorder()
         {
         }
 
@@ -56,7 +56,7 @@ namespace OfficeOpenXml.Vml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the LeftBorder class.
         /// </summary>
-        public LeftBorder() : base()
+        public LeftBorder()
         {
         }
 
@@ -84,7 +84,7 @@ namespace OfficeOpenXml.Vml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the RightBorder class.
         /// </summary>
-        public RightBorder() : base()
+        public RightBorder()
         {
         }
 
@@ -112,7 +112,7 @@ namespace OfficeOpenXml.Vml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the BottomBorder class.
         /// </summary>
-        public BottomBorder() : base()
+        public BottomBorder()
         {
         }
 
@@ -140,7 +140,7 @@ namespace OfficeOpenXml.Vml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the BorderType class.
         /// </summary>
-        protected BorderType() : base()
+        protected BorderType()
         {
         }
 
@@ -201,7 +201,7 @@ namespace OfficeOpenXml.Vml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the TextWrap class.
         /// </summary>
-        public TextWrap() : base()
+        public TextWrap()
         {
         }
 
@@ -274,7 +274,7 @@ namespace OfficeOpenXml.Vml.Wordprocessing
         /// <summary>
         /// Initializes a new instance of the AnchorLock class.
         /// </summary>
-        public AnchorLock() : base()
+        public AnchorLock()
         {
         }
 

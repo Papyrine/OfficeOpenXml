@@ -41,7 +41,7 @@ namespace OfficeOpenXml.InkML
         /// <summary>
         /// Initializes a new instance of the Ink class.
         /// </summary>
-        public Ink() : base()
+        public Ink()
         {
         }
 
@@ -125,7 +125,7 @@ namespace OfficeOpenXml.InkML
         /// <summary>
         /// Initializes a new instance of the Bind class.
         /// </summary>
-        public Bind() : base()
+        public Bind()
         {
         }
 
@@ -198,7 +198,7 @@ namespace OfficeOpenXml.InkML
         /// <summary>
         /// Initializes a new instance of the Table class.
         /// </summary>
-        public Table() : base()
+        public Table()
         {
         }
 
@@ -276,7 +276,7 @@ namespace OfficeOpenXml.InkML
         /// <summary>
         /// Initializes a new instance of the Matrix class.
         /// </summary>
-        public Matrix() : base()
+        public Matrix()
         {
         }
 
@@ -341,7 +341,7 @@ namespace OfficeOpenXml.InkML
         /// <summary>
         /// Initializes a new instance of the Mapping class.
         /// </summary>
-        public Mapping() : base()
+        public Mapping()
         {
         }
 
@@ -459,7 +459,7 @@ namespace OfficeOpenXml.InkML
         /// <summary>
         /// Initializes a new instance of the Channel class.
         /// </summary>
-        public Channel() : base()
+        public Channel()
         {
         }
 
@@ -660,7 +660,7 @@ namespace OfficeOpenXml.InkML
         /// <summary>
         /// Initializes a new instance of the IntermittentChannels class.
         /// </summary>
-        public IntermittentChannels() : base()
+        public IntermittentChannels()
         {
         }
 
@@ -717,7 +717,7 @@ namespace OfficeOpenXml.InkML
         /// <summary>
         /// Initializes a new instance of the ChannelProperty class.
         /// </summary>
-        public ChannelProperty() : base()
+        public ChannelProperty()
         {
         }
 
@@ -833,7 +833,7 @@ namespace OfficeOpenXml.InkML
         /// <summary>
         /// Initializes a new instance of the TraceFormat class.
         /// </summary>
-        public TraceFormat() : base()
+        public TraceFormat()
         {
         }
 
@@ -907,7 +907,7 @@ namespace OfficeOpenXml.InkML
         /// <summary>
         /// Initializes a new instance of the SampleRate class.
         /// </summary>
-        public SampleRate() : base()
+        public SampleRate()
         {
         }
 
@@ -961,7 +961,7 @@ namespace OfficeOpenXml.InkML
         /// <summary>
         /// Initializes a new instance of the Latency class.
         /// </summary>
-        public Latency() : base()
+        public Latency()
         {
         }
 
@@ -1004,7 +1004,7 @@ namespace OfficeOpenXml.InkML
         /// <summary>
         /// Initializes a new instance of the ActiveArea class.
         /// </summary>
-        public ActiveArea() : base()
+        public ActiveArea()
         {
         }
 
@@ -1094,7 +1094,7 @@ namespace OfficeOpenXml.InkML
         /// <summary>
         /// Initializes a new instance of the SourceProperty class.
         /// </summary>
-        public SourceProperty() : base()
+        public SourceProperty()
         {
         }
 
@@ -1185,7 +1185,7 @@ namespace OfficeOpenXml.InkML
         /// <summary>
         /// Initializes a new instance of the ChannelProperties class.
         /// </summary>
-        public ChannelProperties() : base()
+        public ChannelProperties()
         {
         }
 
@@ -1242,7 +1242,7 @@ namespace OfficeOpenXml.InkML
         /// <summary>
         /// Initializes a new instance of the Annotation class.
         /// </summary>
-        public Annotation() : base()
+        public Annotation()
         {
         }
 
@@ -1312,7 +1312,7 @@ namespace OfficeOpenXml.InkML
         /// <summary>
         /// Initializes a new instance of the AnnotationXml class.
         /// </summary>
-        public AnnotationXml() : base()
+        public AnnotationXml()
         {
         }
 
@@ -1426,7 +1426,7 @@ namespace OfficeOpenXml.InkML
         /// <summary>
         /// Initializes a new instance of the BrushProperty class.
         /// </summary>
-        public BrushProperty() : base()
+        public BrushProperty()
         {
         }
 
@@ -1561,7 +1561,7 @@ namespace OfficeOpenXml.InkML
         /// <summary>
         /// Initializes a new instance of the Canvas class.
         /// </summary>
-        public Canvas() : base()
+        public Canvas()
         {
         }
 
@@ -1666,7 +1666,7 @@ namespace OfficeOpenXml.InkML
         /// <summary>
         /// Initializes a new instance of the CanvasTransform class.
         /// </summary>
-        public CanvasTransform() : base()
+        public CanvasTransform()
         {
         }
 
@@ -1760,7 +1760,7 @@ namespace OfficeOpenXml.InkML
         /// <summary>
         /// Initializes a new instance of the InkSource class.
         /// </summary>
-        public InkSource() : base()
+        public InkSource()
         {
         }
 
@@ -1963,7 +1963,7 @@ namespace OfficeOpenXml.InkML
         /// <summary>
         /// Initializes a new instance of the Brush class.
         /// </summary>
-        public Brush() : base()
+        public Brush()
         {
         }
 
@@ -2053,7 +2053,7 @@ namespace OfficeOpenXml.InkML
         /// <summary>
         /// Initializes a new instance of the Timestamp class.
         /// </summary>
-        public Timestamp() : base()
+        public Timestamp()
         {
         }
 
@@ -2146,7 +2146,7 @@ namespace OfficeOpenXml.InkML
         /// <summary>
         /// Initializes a new instance of the Trace class.
         /// </summary>
-        public Trace() : base()
+        public Trace()
         {
         }
 
@@ -2297,7 +2297,7 @@ namespace OfficeOpenXml.InkML
         /// <summary>
         /// Initializes a new instance of the TraceGroup class.
         /// </summary>
-        public TraceGroup() : base()
+        public TraceGroup()
         {
         }
 
@@ -2411,7 +2411,7 @@ namespace OfficeOpenXml.InkML
         /// <summary>
         /// Initializes a new instance of the TraceView class.
         /// </summary>
-        public TraceView() : base()
+        public TraceView()
         {
         }
 
@@ -2548,7 +2548,7 @@ namespace OfficeOpenXml.InkML
         /// <summary>
         /// Initializes a new instance of the Context class.
         /// </summary>
-        public Context() : base()
+        public Context()
         {
         }
 
@@ -2822,7 +2822,7 @@ namespace OfficeOpenXml.InkML
         /// <summary>
         /// Initializes a new instance of the Definitions class.
         /// </summary>
-        public Definitions() : base()
+        public Definitions()
         {
         }
 

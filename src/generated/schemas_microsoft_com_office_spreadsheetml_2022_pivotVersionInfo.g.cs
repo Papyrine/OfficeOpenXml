@@ -35,7 +35,7 @@ namespace OfficeOpenXml.Office.SpreadSheetML.Y2022.PivotVersionInfo
         /// <summary>
         /// Initializes a new instance of the CacheVersionInfo class.
         /// </summary>
-        public CacheVersionInfo() : base()
+        public CacheVersionInfo()
         {
         }
 
@@ -102,7 +102,7 @@ namespace OfficeOpenXml.Office.SpreadSheetML.Y2022.PivotVersionInfo
         /// <summary>
         /// Initializes a new instance of the PivotVersionInfo class.
         /// </summary>
-        public PivotVersionInfo() : base()
+        public PivotVersionInfo()
         {
         }
 
@@ -162,7 +162,7 @@ namespace OfficeOpenXml.Office.SpreadSheetML.Y2022.PivotVersionInfo
         /// <summary>
         /// Initializes a new instance of the RequiredFeatureXsdstring class.
         /// </summary>
-        public RequiredFeatureXsdstring() : base()
+        public RequiredFeatureXsdstring()
         {
         }
 
@@ -204,7 +204,7 @@ namespace OfficeOpenXml.Office.SpreadSheetML.Y2022.PivotVersionInfo
         /// <summary>
         /// Initializes a new instance of the LastRefreshFeatureXsdstring class.
         /// </summary>
-        public LastRefreshFeatureXsdstring() : base()
+        public LastRefreshFeatureXsdstring()
         {
         }
 
@@ -246,7 +246,7 @@ namespace OfficeOpenXml.Office.SpreadSheetML.Y2022.PivotVersionInfo
         /// <summary>
         /// Initializes a new instance of the LastUpdateFeatureXsdstring class.
         /// </summary>
-        public LastUpdateFeatureXsdstring() : base()
+        public LastUpdateFeatureXsdstring()
         {
         }
 

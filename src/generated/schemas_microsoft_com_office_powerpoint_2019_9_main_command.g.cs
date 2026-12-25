@@ -36,7 +36,7 @@ namespace OfficeOpenXml.Office.PowerPoint.Y2019.Main.Command
         /// <summary>
         /// Initializes a new instance of the CommentV2MonikerList class.
         /// </summary>
-        public CommentV2MonikerList() : base()
+        public CommentV2MonikerList()
         {
         }
 
@@ -129,7 +129,7 @@ namespace OfficeOpenXml.Office.PowerPoint.Y2019.Main.Command
         /// <summary>
         /// Initializes a new instance of the CommentReplyV2MonikerList class.
         /// </summary>
-        public CommentReplyV2MonikerList() : base()
+        public CommentReplyV2MonikerList()
         {
         }
 
@@ -215,7 +215,7 @@ namespace OfficeOpenXml.Office.PowerPoint.Y2019.Main.Command
         /// <summary>
         /// Initializes a new instance of the CommentV2Moniker class.
         /// </summary>
-        public CommentV2Moniker() : base()
+        public CommentV2Moniker()
         {
         }
 
@@ -260,7 +260,7 @@ namespace OfficeOpenXml.Office.PowerPoint.Y2019.Main.Command
         /// <summary>
         /// Initializes a new instance of the CommentReplyV2Moniker class.
         /// </summary>
-        public CommentReplyV2Moniker() : base()
+        public CommentReplyV2Moniker()
         {
         }
 

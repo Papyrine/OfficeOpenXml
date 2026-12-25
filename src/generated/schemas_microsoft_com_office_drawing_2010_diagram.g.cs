@@ -37,7 +37,7 @@ namespace OfficeOpenXml.Office2010.Drawing.Diagram
         /// <summary>
         /// Initializes a new instance of the NonVisualDrawingProperties class.
         /// </summary>
-        public NonVisualDrawingProperties() : base()
+        public NonVisualDrawingProperties()
         {
         }
 
@@ -200,7 +200,7 @@ namespace OfficeOpenXml.Office2010.Drawing.Diagram
         /// <summary>
         /// Initializes a new instance of the RecolorImages class.
         /// </summary>
-        public RecolorImages() : base()
+        public RecolorImages()
         {
         }
 

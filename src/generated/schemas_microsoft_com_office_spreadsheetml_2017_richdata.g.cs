@@ -29,7 +29,7 @@ namespace OfficeOpenXml.Office2019.Excel.RichData
         /// <summary>
         /// Initializes a new instance of the RichValueBlock class.
         /// </summary>
-        public RichValueBlock() : base()
+        public RichValueBlock()
         {
         }
 
@@ -80,7 +80,7 @@ namespace OfficeOpenXml.Office2019.Excel.RichData
         /// <summary>
         /// Initializes a new instance of the RichValueData class.
         /// </summary>
-        public RichValueData() : base()
+        public RichValueData()
         {
         }
 
@@ -193,7 +193,7 @@ namespace OfficeOpenXml.Office2019.Excel.RichData
         /// <summary>
         /// Initializes a new instance of the RichValueStructures class.
         /// </summary>
-        public RichValueStructures() : base()
+        public RichValueStructures()
         {
         }
 
@@ -306,7 +306,7 @@ namespace OfficeOpenXml.Office2019.Excel.RichData
         /// <summary>
         /// Initializes a new instance of the RichValue class.
         /// </summary>
-        public RichValue() : base()
+        public RichValue()
         {
         }
 
@@ -400,7 +400,7 @@ namespace OfficeOpenXml.Office2019.Excel.RichData
         /// <summary>
         /// Initializes a new instance of the ExtensionList class.
         /// </summary>
-        public ExtensionList() : base()
+        public ExtensionList()
         {
         }
 
@@ -464,7 +464,7 @@ namespace OfficeOpenXml.Office2019.Excel.RichData
         /// <summary>
         /// Initializes a new instance of the RichValueFallback class.
         /// </summary>
-        public RichValueFallback() : base()
+        public RichValueFallback()
         {
         }
 
@@ -518,7 +518,7 @@ namespace OfficeOpenXml.Office2019.Excel.RichData
         /// <summary>
         /// Initializes a new instance of the Value class.
         /// </summary>
-        public Value() : base()
+        public Value()
         {
         }
 
@@ -566,7 +566,7 @@ namespace OfficeOpenXml.Office2019.Excel.RichData
         /// <summary>
         /// Initializes a new instance of the RichValueStructure class.
         /// </summary>
-        public RichValueStructure() : base()
+        public RichValueStructure()
         {
         }
 
@@ -639,7 +639,7 @@ namespace OfficeOpenXml.Office2019.Excel.RichData
         /// <summary>
         /// Initializes a new instance of the Key class.
         /// </summary>
-        public Key() : base()
+        public Key()
         {
         }
 

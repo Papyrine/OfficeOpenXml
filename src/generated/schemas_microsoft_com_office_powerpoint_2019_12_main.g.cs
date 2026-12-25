@@ -36,7 +36,7 @@ namespace OfficeOpenXml.Office2021.PowerPoint.Tasks
         /// <summary>
         /// Initializes a new instance of the TaskHistoryDetails class.
         /// </summary>
-        public TaskHistoryDetails() : base()
+        public TaskHistoryDetails()
         {
         }
 
@@ -138,7 +138,7 @@ namespace OfficeOpenXml.Office2021.PowerPoint.Tasks
         /// <summary>
         /// Initializes a new instance of the CommentAnchor class.
         /// </summary>
-        public CommentAnchor() : base()
+        public CommentAnchor()
         {
         }
 
@@ -189,7 +189,7 @@ namespace OfficeOpenXml.Office2021.PowerPoint.Tasks
         /// <summary>
         /// Initializes a new instance of the ExtensionList class.
         /// </summary>
-        public ExtensionList() : base()
+        public ExtensionList()
         {
         }
 
@@ -253,7 +253,7 @@ namespace OfficeOpenXml.Office2021.PowerPoint.Tasks
         /// <summary>
         /// Initializes a new instance of the AtrbtnTaskAssignUnassignUser class.
         /// </summary>
-        public AtrbtnTaskAssignUnassignUser() : base()
+        public AtrbtnTaskAssignUnassignUser()
         {
         }
 
@@ -282,7 +282,7 @@ namespace OfficeOpenXml.Office2021.PowerPoint.Tasks
         /// <summary>
         /// Initializes a new instance of the AsgnTaskAssignUnassignUser class.
         /// </summary>
-        public AsgnTaskAssignUnassignUser() : base()
+        public AsgnTaskAssignUnassignUser()
         {
         }
 
@@ -311,7 +311,7 @@ namespace OfficeOpenXml.Office2021.PowerPoint.Tasks
         /// <summary>
         /// Initializes a new instance of the UnAsgnTaskAssignUnassignUser class.
         /// </summary>
-        public UnAsgnTaskAssignUnassignUser() : base()
+        public UnAsgnTaskAssignUnassignUser()
         {
         }
 
@@ -340,7 +340,7 @@ namespace OfficeOpenXml.Office2021.PowerPoint.Tasks
         /// <summary>
         /// Initializes a new instance of the OpenXmlTaskAssignUnassignUserElement class.
         /// </summary>
-        protected OpenXmlTaskAssignUnassignUserElement() : base()
+        protected OpenXmlTaskAssignUnassignUserElement()
         {
         }
 
@@ -387,7 +387,7 @@ namespace OfficeOpenXml.Office2021.PowerPoint.Tasks
         /// <summary>
         /// Initializes a new instance of the TaskAnchor class.
         /// </summary>
-        public TaskAnchor() : base()
+        public TaskAnchor()
         {
         }
 
@@ -473,7 +473,7 @@ namespace OfficeOpenXml.Office2021.PowerPoint.Tasks
         /// <summary>
         /// Initializes a new instance of the AddEmpty class.
         /// </summary>
-        public AddEmpty() : base()
+        public AddEmpty()
         {
         }
 
@@ -502,7 +502,7 @@ namespace OfficeOpenXml.Office2021.PowerPoint.Tasks
         /// <summary>
         /// Initializes a new instance of the UnasgnAllEmpty class.
         /// </summary>
-        public UnasgnAllEmpty() : base()
+        public UnasgnAllEmpty()
         {
         }
 
@@ -531,7 +531,7 @@ namespace OfficeOpenXml.Office2021.PowerPoint.Tasks
         /// <summary>
         /// Initializes a new instance of the EmptyType class.
         /// </summary>
-        protected EmptyType() : base()
+        protected EmptyType()
         {
         }
 
@@ -555,7 +555,7 @@ namespace OfficeOpenXml.Office2021.PowerPoint.Tasks
         /// <summary>
         /// Initializes a new instance of the TaskTitleEventInfo class.
         /// </summary>
-        public TaskTitleEventInfo() : base()
+        public TaskTitleEventInfo()
         {
         }
 
@@ -599,7 +599,7 @@ namespace OfficeOpenXml.Office2021.PowerPoint.Tasks
         /// <summary>
         /// Initializes a new instance of the TaskScheduleEventInfo class.
         /// </summary>
-        public TaskScheduleEventInfo() : base()
+        public TaskScheduleEventInfo()
         {
         }
 
@@ -651,7 +651,7 @@ namespace OfficeOpenXml.Office2021.PowerPoint.Tasks
         /// <summary>
         /// Initializes a new instance of the TaskProgressEventInfo class.
         /// </summary>
-        public TaskProgressEventInfo() : base()
+        public TaskProgressEventInfo()
         {
         }
 
@@ -696,7 +696,7 @@ namespace OfficeOpenXml.Office2021.PowerPoint.Tasks
         /// <summary>
         /// Initializes a new instance of the TaskPriorityRecord class.
         /// </summary>
-        public TaskPriorityRecord() : base()
+        public TaskPriorityRecord()
         {
         }
 
@@ -741,7 +741,7 @@ namespace OfficeOpenXml.Office2021.PowerPoint.Tasks
         /// <summary>
         /// Initializes a new instance of the TaskUndo class.
         /// </summary>
-        public TaskUndo() : base()
+        public TaskUndo()
         {
         }
 
@@ -786,7 +786,7 @@ namespace OfficeOpenXml.Office2021.PowerPoint.Tasks
         /// <summary>
         /// Initializes a new instance of the TaskUnknownRecord class.
         /// </summary>
-        public TaskUnknownRecord() : base()
+        public TaskUnknownRecord()
         {
         }
 
@@ -833,7 +833,7 @@ namespace OfficeOpenXml.Office2021.PowerPoint.Tasks
         /// <summary>
         /// Initializes a new instance of the TaskHistoryEvent class.
         /// </summary>
-        public TaskHistoryEvent() : base()
+        public TaskHistoryEvent()
         {
         }
 
@@ -980,7 +980,7 @@ namespace OfficeOpenXml.Office2021.PowerPoint.Tasks
         /// <summary>
         /// Initializes a new instance of the TaskHistory class.
         /// </summary>
-        public TaskHistory() : base()
+        public TaskHistory()
         {
         }
 

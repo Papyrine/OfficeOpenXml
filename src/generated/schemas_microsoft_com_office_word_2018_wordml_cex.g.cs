@@ -36,7 +36,7 @@ namespace OfficeOpenXml.Office2021.Word.CommentsExt
         /// <summary>
         /// Initializes a new instance of the CommentsExtensible class.
         /// </summary>
-        public CommentsExtensible() : base()
+        public CommentsExtensible()
         {
         }
 
@@ -133,7 +133,7 @@ namespace OfficeOpenXml.Office2021.Word.CommentsExt
         /// <summary>
         /// Initializes a new instance of the CommentExtensible class.
         /// </summary>
-        public CommentExtensible() : base()
+        public CommentExtensible()
         {
         }
 
@@ -264,7 +264,7 @@ namespace OfficeOpenXml.Office2021.Word.CommentsExt
         /// <summary>
         /// Initializes a new instance of the ExtensionList class.
         /// </summary>
-        public ExtensionList() : base()
+        public ExtensionList()
         {
         }
 

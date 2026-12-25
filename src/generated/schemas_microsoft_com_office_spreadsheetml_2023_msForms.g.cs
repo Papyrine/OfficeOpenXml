@@ -35,7 +35,7 @@ namespace OfficeOpenXml.Office.SpreadSheetML.Y2023.MsForms
         /// <summary>
         /// Initializes a new instance of the Question class.
         /// </summary>
-        public Question() : base()
+        public Question()
         {
         }
 
@@ -128,7 +128,7 @@ namespace OfficeOpenXml.Office.SpreadSheetML.Y2023.MsForms
         /// <summary>
         /// Initializes a new instance of the MsForm class.
         /// </summary>
-        public MsForm() : base()
+        public MsForm()
         {
         }
 
@@ -236,7 +236,7 @@ namespace OfficeOpenXml.Office.SpreadSheetML.Y2023.MsForms
         /// <summary>
         /// Initializes a new instance of the SyncedQuestionId class.
         /// </summary>
-        public SyncedQuestionId() : base()
+        public SyncedQuestionId()
         {
         }
 
@@ -284,7 +284,7 @@ namespace OfficeOpenXml.Office.SpreadSheetML.Y2023.MsForms
         /// <summary>
         /// Initializes a new instance of the ExtensionList class.
         /// </summary>
-        public ExtensionList() : base()
+        public ExtensionList()
         {
         }
 

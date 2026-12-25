@@ -61,7 +61,7 @@ namespace OfficeOpenXml.Office.Excel
         /// <summary>
         /// Initializes a new instance of the Macrosheet class.
         /// </summary>
-        public Macrosheet() : base()
+        public Macrosheet()
         {
         }
 
@@ -260,7 +260,7 @@ namespace OfficeOpenXml.Office.Excel
         /// <summary>
         /// Initializes a new instance of the WorksheetSortMap class.
         /// </summary>
-        public WorksheetSortMap() : base()
+        public WorksheetSortMap()
         {
         }
 
@@ -376,7 +376,7 @@ namespace OfficeOpenXml.Office.Excel
         /// <summary>
         /// Initializes a new instance of the ReferenceSequence class.
         /// </summary>
-        public ReferenceSequence() : base()
+        public ReferenceSequence()
         {
         }
 
@@ -419,7 +419,7 @@ namespace OfficeOpenXml.Office.Excel
         /// <summary>
         /// Initializes a new instance of the Formula class.
         /// </summary>
-        public Formula() : base()
+        public Formula()
         {
         }
 
@@ -467,7 +467,7 @@ namespace OfficeOpenXml.Office.Excel
         /// <summary>
         /// Initializes a new instance of the RowSortMap class.
         /// </summary>
-        public RowSortMap() : base()
+        public RowSortMap()
         {
         }
 
@@ -559,7 +559,7 @@ namespace OfficeOpenXml.Office.Excel
         /// <summary>
         /// Initializes a new instance of the ColumnSortMap class.
         /// </summary>
-        public ColumnSortMap() : base()
+        public ColumnSortMap()
         {
         }
 
@@ -645,7 +645,7 @@ namespace OfficeOpenXml.Office.Excel
         /// <summary>
         /// Initializes a new instance of the RowSortMapItem class.
         /// </summary>
-        public RowSortMapItem() : base()
+        public RowSortMapItem()
         {
         }
 
@@ -673,7 +673,7 @@ namespace OfficeOpenXml.Office.Excel
         /// <summary>
         /// Initializes a new instance of the ColumnSortMapItem class.
         /// </summary>
-        public ColumnSortMapItem() : base()
+        public ColumnSortMapItem()
         {
         }
 
@@ -701,7 +701,7 @@ namespace OfficeOpenXml.Office.Excel
         /// <summary>
         /// Initializes a new instance of the SortMapItemType class.
         /// </summary>
-        protected SortMapItemType() : base()
+        protected SortMapItemType()
         {
         }
 

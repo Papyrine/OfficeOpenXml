@@ -36,7 +36,7 @@ namespace OfficeOpenXml.Office2010.Excel
         /// <summary>
         /// Initializes a new instance of the ConditionalFormattings class.
         /// </summary>
-        public ConditionalFormattings() : base()
+        public ConditionalFormattings()
         {
         }
 
@@ -100,7 +100,7 @@ namespace OfficeOpenXml.Office2010.Excel
         /// <summary>
         /// Initializes a new instance of the DataValidations class.
         /// </summary>
-        public DataValidations() : base()
+        public DataValidations()
         {
         }
 
@@ -211,7 +211,7 @@ namespace OfficeOpenXml.Office2010.Excel
         /// <summary>
         /// Initializes a new instance of the SparklineGroups class.
         /// </summary>
-        public SparklineGroups() : base()
+        public SparklineGroups()
         {
         }
 
@@ -275,7 +275,7 @@ namespace OfficeOpenXml.Office2010.Excel
         /// <summary>
         /// Initializes a new instance of the SlicerList class.
         /// </summary>
-        public SlicerList() : base()
+        public SlicerList()
         {
         }
 
@@ -339,7 +339,7 @@ namespace OfficeOpenXml.Office2010.Excel
         /// <summary>
         /// Initializes a new instance of the ProtectedRanges class.
         /// </summary>
-        public ProtectedRanges() : base()
+        public ProtectedRanges()
         {
         }
 
@@ -404,7 +404,7 @@ namespace OfficeOpenXml.Office2010.Excel
         /// <summary>
         /// Initializes a new instance of the IgnoredErrors class.
         /// </summary>
-        public IgnoredErrors() : base()
+        public IgnoredErrors()
         {
         }
 
@@ -470,7 +470,7 @@ namespace OfficeOpenXml.Office2010.Excel
         /// <summary>
         /// Initializes a new instance of the DefinedNames class.
         /// </summary>
-        public DefinedNames() : base()
+        public DefinedNames()
         {
         }
 
@@ -534,7 +534,7 @@ namespace OfficeOpenXml.Office2010.Excel
         /// <summary>
         /// Initializes a new instance of the PivotCaches class.
         /// </summary>
-        public PivotCaches() : base()
+        public PivotCaches()
         {
         }
 
@@ -598,7 +598,7 @@ namespace OfficeOpenXml.Office2010.Excel
         /// <summary>
         /// Initializes a new instance of the SlicerCaches class.
         /// </summary>
-        public SlicerCaches() : base()
+        public SlicerCaches()
         {
         }
 
@@ -656,7 +656,7 @@ namespace OfficeOpenXml.Office2010.Excel
         /// <summary>
         /// Initializes a new instance of the WorkbookProperties class.
         /// </summary>
-        public WorkbookProperties() : base()
+        public WorkbookProperties()
         {
         }
 
@@ -726,7 +726,7 @@ namespace OfficeOpenXml.Office2010.Excel
         /// <summary>
         /// Initializes a new instance of the CalculatedMember class.
         /// </summary>
-        public CalculatedMember() : base()
+        public CalculatedMember()
         {
         }
 
@@ -861,7 +861,7 @@ namespace OfficeOpenXml.Office2010.Excel
         /// <summary>
         /// Initializes a new instance of the CacheHierarchy class.
         /// </summary>
-        public CacheHierarchy() : base()
+        public CacheHierarchy()
         {
         }
 
@@ -980,7 +980,7 @@ namespace OfficeOpenXml.Office2010.Excel
         /// <summary>
         /// Initializes a new instance of the DataField class.
         /// </summary>
-        public DataField() : base()
+        public DataField()
         {
         }
 
@@ -1045,7 +1045,7 @@ namespace OfficeOpenXml.Office2010.Excel
         /// <summary>
         /// Initializes a new instance of the PivotField class.
         /// </summary>
-        public PivotField() : base()
+        public PivotField()
         {
         }
 
@@ -1105,7 +1105,7 @@ namespace OfficeOpenXml.Office2010.Excel
         /// <summary>
         /// Initializes a new instance of the PivotTableDefinition class.
         /// </summary>
-        public PivotTableDefinition() : base()
+        public PivotTableDefinition()
         {
         }
 
@@ -1320,7 +1320,7 @@ namespace OfficeOpenXml.Office2010.Excel
         /// <summary>
         /// Initializes a new instance of the PivotCacheDefinition class.
         /// </summary>
-        public PivotCacheDefinition() : base()
+        public PivotCacheDefinition()
         {
         }
 
@@ -1411,7 +1411,7 @@ namespace OfficeOpenXml.Office2010.Excel
         /// <summary>
         /// Initializes a new instance of the Connection class.
         /// </summary>
-        public Connection() : base()
+        public Connection()
         {
         }
 
@@ -1507,7 +1507,7 @@ namespace OfficeOpenXml.Office2010.Excel
         /// <summary>
         /// Initializes a new instance of the Table class.
         /// </summary>
-        public Table() : base()
+        public Table()
         {
         }
 
@@ -1567,7 +1567,7 @@ namespace OfficeOpenXml.Office2010.Excel
         /// <summary>
         /// Initializes a new instance of the SlicerStyles class.
         /// </summary>
-        public SlicerStyles() : base()
+        public SlicerStyles()
         {
         }
 
@@ -1647,7 +1647,7 @@ namespace OfficeOpenXml.Office2010.Excel
         /// <summary>
         /// Initializes a new instance of the DifferentialFormats class.
         /// </summary>
-        public DifferentialFormats() : base()
+        public DifferentialFormats()
         {
         }
 
@@ -1723,7 +1723,7 @@ namespace OfficeOpenXml.Office2010.Excel
         /// <summary>
         /// Initializes a new instance of the OleItem class.
         /// </summary>
-        public OleItem() : base()
+        public OleItem()
         {
         }
 
@@ -1842,7 +1842,7 @@ namespace OfficeOpenXml.Office2010.Excel
         /// <summary>
         /// Initializes a new instance of the PivotHierarchy class.
         /// </summary>
-        public PivotHierarchy() : base()
+        public PivotHierarchy()
         {
         }
 
@@ -1883,7 +1883,7 @@ namespace OfficeOpenXml.Office2010.Excel
         /// <summary>
         /// Initializes a new instance of the CacheField class.
         /// </summary>
-        public CacheField() : base()
+        public CacheField()
         {
         }
 
@@ -1924,7 +1924,7 @@ namespace OfficeOpenXml.Office2010.Excel
         /// <summary>
         /// Initializes a new instance of the Id class.
         /// </summary>
-        public Id() : base()
+        public Id()
         {
         }
 
@@ -1967,7 +1967,7 @@ namespace OfficeOpenXml.Office2010.Excel
         /// <summary>
         /// Initializes a new instance of the IconFilter class.
         /// </summary>
-        public IconFilter() : base()
+        public IconFilter()
         {
         }
 
@@ -2025,7 +2025,7 @@ namespace OfficeOpenXml.Office2010.Excel
         /// <summary>
         /// Initializes a new instance of the Filter class.
         /// </summary>
-        public Filter() : base()
+        public Filter()
         {
         }
 
@@ -2072,7 +2072,7 @@ namespace OfficeOpenXml.Office2010.Excel
         /// <summary>
         /// Initializes a new instance of the CustomFilters class.
         /// </summary>
-        public CustomFilters() : base()
+        public CustomFilters()
         {
         }
 
@@ -2142,7 +2142,7 @@ namespace OfficeOpenXml.Office2010.Excel
         /// <summary>
         /// Initializes a new instance of the SortCondition class.
         /// </summary>
-        public SortCondition() : base()
+        public SortCondition()
         {
         }
 
@@ -2255,7 +2255,7 @@ namespace OfficeOpenXml.Office2010.Excel
         /// <summary>
         /// Initializes a new instance of the SourceConnection class.
         /// </summary>
-        public SourceConnection() : base()
+        public SourceConnection()
         {
         }
 
@@ -2305,7 +2305,7 @@ namespace OfficeOpenXml.Office2010.Excel
         /// <summary>
         /// Initializes a new instance of the DatastoreItem class.
         /// </summary>
-        public DatastoreItem() : base()
+        public DatastoreItem()
         {
         }
 
@@ -2430,7 +2430,7 @@ namespace OfficeOpenXml.Office2010.Excel
         /// <summary>
         /// Initializes a new instance of the FormControlProperties class.
         /// </summary>
-        public FormControlProperties() : base()
+        public FormControlProperties()
         {
         }
 
@@ -2915,7 +2915,7 @@ namespace OfficeOpenXml.Office2010.Excel
         /// <summary>
         /// Initializes a new instance of the Slicers class.
         /// </summary>
-        public Slicers() : base()
+        public Slicers()
         {
         }
 
@@ -3012,7 +3012,7 @@ namespace OfficeOpenXml.Office2010.Excel
         /// <summary>
         /// Initializes a new instance of the SlicerCacheDefinition class.
         /// </summary>
-        public SlicerCacheDefinition() : base()
+        public SlicerCacheDefinition()
         {
         }
 
@@ -3181,7 +3181,7 @@ namespace OfficeOpenXml.Office2010.Excel
         /// <summary>
         /// Initializes a new instance of the ConditionalFormatting class.
         /// </summary>
-        public ConditionalFormatting() : base()
+        public ConditionalFormatting()
         {
         }
 
@@ -3266,7 +3266,7 @@ namespace OfficeOpenXml.Office2010.Excel
         /// <summary>
         /// Initializes a new instance of the ConditionalFormattingRule class.
         /// </summary>
-        public ConditionalFormattingRule() : base()
+        public ConditionalFormattingRule()
         {
         }
 
@@ -3507,7 +3507,7 @@ namespace OfficeOpenXml.Office2010.Excel
         /// <summary>
         /// Initializes a new instance of the ExtensionList class.
         /// </summary>
-        public ExtensionList() : base()
+        public ExtensionList()
         {
         }
 
@@ -3579,7 +3579,7 @@ namespace OfficeOpenXml.Office2010.Excel
         /// <summary>
         /// Initializes a new instance of the DataValidation class.
         /// </summary>
-        public DataValidation() : base()
+        public DataValidation()
         {
         }
 
@@ -3822,7 +3822,7 @@ namespace OfficeOpenXml.Office2010.Excel
         /// <summary>
         /// Initializes a new instance of the DataValidationForumla1 class.
         /// </summary>
-        public DataValidationForumla1() : base()
+        public DataValidationForumla1()
         {
         }
 
@@ -3885,7 +3885,7 @@ namespace OfficeOpenXml.Office2010.Excel
         /// <summary>
         /// Initializes a new instance of the DataValidationForumla2 class.
         /// </summary>
-        public DataValidationForumla2() : base()
+        public DataValidationForumla2()
         {
         }
 
@@ -3948,7 +3948,7 @@ namespace OfficeOpenXml.Office2010.Excel
         /// <summary>
         /// Initializes a new instance of the DataValidationFormulaType class.
         /// </summary>
-        protected DataValidationFormulaType() : base()
+        protected DataValidationFormulaType()
         {
         }
 
@@ -4025,7 +4025,7 @@ namespace OfficeOpenXml.Office2010.Excel
         /// <summary>
         /// Initializes a new instance of the SparklineGroup class.
         /// </summary>
-        public SparklineGroup() : base()
+        public SparklineGroup()
         {
         }
 
@@ -4421,7 +4421,7 @@ namespace OfficeOpenXml.Office2010.Excel
         /// <summary>
         /// Initializes a new instance of the SeriesColor class.
         /// </summary>
-        public SeriesColor() : base()
+        public SeriesColor()
         {
         }
 
@@ -4451,7 +4451,7 @@ namespace OfficeOpenXml.Office2010.Excel
         /// <summary>
         /// Initializes a new instance of the NegativeColor class.
         /// </summary>
-        public NegativeColor() : base()
+        public NegativeColor()
         {
         }
 
@@ -4481,7 +4481,7 @@ namespace OfficeOpenXml.Office2010.Excel
         /// <summary>
         /// Initializes a new instance of the AxisColor class.
         /// </summary>
-        public AxisColor() : base()
+        public AxisColor()
         {
         }
 
@@ -4511,7 +4511,7 @@ namespace OfficeOpenXml.Office2010.Excel
         /// <summary>
         /// Initializes a new instance of the MarkersColor class.
         /// </summary>
-        public MarkersColor() : base()
+        public MarkersColor()
         {
         }
 
@@ -4541,7 +4541,7 @@ namespace OfficeOpenXml.Office2010.Excel
         /// <summary>
         /// Initializes a new instance of the FirstMarkerColor class.
         /// </summary>
-        public FirstMarkerColor() : base()
+        public FirstMarkerColor()
         {
         }
 
@@ -4571,7 +4571,7 @@ namespace OfficeOpenXml.Office2010.Excel
         /// <summary>
         /// Initializes a new instance of the LastMarkerColor class.
         /// </summary>
-        public LastMarkerColor() : base()
+        public LastMarkerColor()
         {
         }
 
@@ -4601,7 +4601,7 @@ namespace OfficeOpenXml.Office2010.Excel
         /// <summary>
         /// Initializes a new instance of the HighMarkerColor class.
         /// </summary>
-        public HighMarkerColor() : base()
+        public HighMarkerColor()
         {
         }
 
@@ -4631,7 +4631,7 @@ namespace OfficeOpenXml.Office2010.Excel
         /// <summary>
         /// Initializes a new instance of the LowMarkerColor class.
         /// </summary>
-        public LowMarkerColor() : base()
+        public LowMarkerColor()
         {
         }
 
@@ -4660,7 +4660,7 @@ namespace OfficeOpenXml.Office2010.Excel
         /// <summary>
         /// Initializes a new instance of the Color class.
         /// </summary>
-        public Color() : base()
+        public Color()
         {
         }
 
@@ -4689,7 +4689,7 @@ namespace OfficeOpenXml.Office2010.Excel
         /// <summary>
         /// Initializes a new instance of the FillColor class.
         /// </summary>
-        public FillColor() : base()
+        public FillColor()
         {
         }
 
@@ -4718,7 +4718,7 @@ namespace OfficeOpenXml.Office2010.Excel
         /// <summary>
         /// Initializes a new instance of the BorderColor class.
         /// </summary>
-        public BorderColor() : base()
+        public BorderColor()
         {
         }
 
@@ -4747,7 +4747,7 @@ namespace OfficeOpenXml.Office2010.Excel
         /// <summary>
         /// Initializes a new instance of the NegativeFillColor class.
         /// </summary>
-        public NegativeFillColor() : base()
+        public NegativeFillColor()
         {
         }
 
@@ -4776,7 +4776,7 @@ namespace OfficeOpenXml.Office2010.Excel
         /// <summary>
         /// Initializes a new instance of the NegativeBorderColor class.
         /// </summary>
-        public NegativeBorderColor() : base()
+        public NegativeBorderColor()
         {
         }
 
@@ -4805,7 +4805,7 @@ namespace OfficeOpenXml.Office2010.Excel
         /// <summary>
         /// Initializes a new instance of the BarAxisColor class.
         /// </summary>
-        public BarAxisColor() : base()
+        public BarAxisColor()
         {
         }
 
@@ -4834,7 +4834,7 @@ namespace OfficeOpenXml.Office2010.Excel
         /// <summary>
         /// Initializes a new instance of the ColorType class.
         /// </summary>
-        protected ColorType() : base()
+        protected ColorType()
         {
         }
 
@@ -4923,7 +4923,7 @@ namespace OfficeOpenXml.Office2010.Excel
         /// <summary>
         /// Initializes a new instance of the Sparklines class.
         /// </summary>
-        public Sparklines() : base()
+        public Sparklines()
         {
         }
 
@@ -4988,7 +4988,7 @@ namespace OfficeOpenXml.Office2010.Excel
         /// <summary>
         /// Initializes a new instance of the Sparkline class.
         /// </summary>
-        public Sparkline() : base()
+        public Sparkline()
         {
         }
 
@@ -5074,7 +5074,7 @@ namespace OfficeOpenXml.Office2010.Excel
         /// <summary>
         /// Initializes a new instance of the SlicerRef class.
         /// </summary>
-        public SlicerRef() : base()
+        public SlicerRef()
         {
         }
 
@@ -5126,7 +5126,7 @@ namespace OfficeOpenXml.Office2010.Excel
         /// <summary>
         /// Initializes a new instance of the SlicerCache class.
         /// </summary>
-        public SlicerCache() : base()
+        public SlicerCache()
         {
         }
 
@@ -5180,7 +5180,7 @@ namespace OfficeOpenXml.Office2010.Excel
         /// <summary>
         /// Initializes a new instance of the DefinedName class.
         /// </summary>
-        public DefinedName() : base()
+        public DefinedName()
         {
         }
 
@@ -5273,7 +5273,7 @@ namespace OfficeOpenXml.Office2010.Excel
         /// <summary>
         /// Initializes a new instance of the ArgumentDescriptions class.
         /// </summary>
-        public ArgumentDescriptions() : base()
+        public ArgumentDescriptions()
         {
         }
 
@@ -5343,7 +5343,7 @@ namespace OfficeOpenXml.Office2010.Excel
         /// <summary>
         /// Initializes a new instance of the ArgumentDescription class.
         /// </summary>
-        public ArgumentDescription() : base()
+        public ArgumentDescription()
         {
         }
 
@@ -5408,7 +5408,7 @@ namespace OfficeOpenXml.Office2010.Excel
         /// <summary>
         /// Initializes a new instance of the TupleSet class.
         /// </summary>
-        public TupleSet() : base()
+        public TupleSet()
         {
         }
 
@@ -5523,7 +5523,7 @@ namespace OfficeOpenXml.Office2010.Excel
         /// <summary>
         /// Initializes a new instance of the TupleSetHeaders class.
         /// </summary>
-        public TupleSetHeaders() : base()
+        public TupleSetHeaders()
         {
         }
 
@@ -5587,7 +5587,7 @@ namespace OfficeOpenXml.Office2010.Excel
         /// <summary>
         /// Initializes a new instance of the TupleSetRows class.
         /// </summary>
-        public TupleSetRows() : base()
+        public TupleSetRows()
         {
         }
 
@@ -5645,7 +5645,7 @@ namespace OfficeOpenXml.Office2010.Excel
         /// <summary>
         /// Initializes a new instance of the TupleSetHeader class.
         /// </summary>
-        public TupleSetHeader() : base()
+        public TupleSetHeader()
         {
         }
 
@@ -5705,7 +5705,7 @@ namespace OfficeOpenXml.Office2010.Excel
         /// <summary>
         /// Initializes a new instance of the TupleSetRow class.
         /// </summary>
-        public TupleSetRow() : base()
+        public TupleSetRow()
         {
         }
 
@@ -5763,7 +5763,7 @@ namespace OfficeOpenXml.Office2010.Excel
         /// <summary>
         /// Initializes a new instance of the TupleSetRowItem class.
         /// </summary>
-        public TupleSetRowItem() : base()
+        public TupleSetRowItem()
         {
         }
 
@@ -5817,7 +5817,7 @@ namespace OfficeOpenXml.Office2010.Excel
         /// <summary>
         /// Initializes a new instance of the SetLevel class.
         /// </summary>
-        public SetLevel() : base()
+        public SetLevel()
         {
         }
 
@@ -5868,7 +5868,7 @@ namespace OfficeOpenXml.Office2010.Excel
         /// <summary>
         /// Initializes a new instance of the SetLevels class.
         /// </summary>
-        public SetLevels() : base()
+        public SetLevels()
         {
         }
 
@@ -5945,7 +5945,7 @@ namespace OfficeOpenXml.Office2010.Excel
         /// <summary>
         /// Initializes a new instance of the ColorScale class.
         /// </summary>
-        public ColorScale() : base()
+        public ColorScale()
         {
         }
 
@@ -6016,7 +6016,7 @@ namespace OfficeOpenXml.Office2010.Excel
         /// <summary>
         /// Initializes a new instance of the DataBar class.
         /// </summary>
-        public DataBar() : base()
+        public DataBar()
         {
         }
 
@@ -6193,7 +6193,7 @@ namespace OfficeOpenXml.Office2010.Excel
         /// <summary>
         /// Initializes a new instance of the IconSet class.
         /// </summary>
-        public IconSet() : base()
+        public IconSet()
         {
         }
 
@@ -6321,7 +6321,7 @@ namespace OfficeOpenXml.Office2010.Excel
         /// <summary>
         /// Initializes a new instance of the DifferentialType class.
         /// </summary>
-        public DifferentialType() : base()
+        public DifferentialType()
         {
         }
 
@@ -6489,7 +6489,7 @@ namespace OfficeOpenXml.Office2010.Excel
         /// <summary>
         /// Initializes a new instance of the ConditionalFormattingValueObject class.
         /// </summary>
-        public ConditionalFormattingValueObject() : base()
+        public ConditionalFormattingValueObject()
         {
         }
 
@@ -6601,7 +6601,7 @@ namespace OfficeOpenXml.Office2010.Excel
         /// <summary>
         /// Initializes a new instance of the ConditionalFormattingIcon class.
         /// </summary>
-        public ConditionalFormattingIcon() : base()
+        public ConditionalFormattingIcon()
         {
         }
 
@@ -6665,7 +6665,7 @@ namespace OfficeOpenXml.Office2010.Excel
         /// <summary>
         /// Initializes a new instance of the PivotEdits class.
         /// </summary>
-        public PivotEdits() : base()
+        public PivotEdits()
         {
         }
 
@@ -6729,7 +6729,7 @@ namespace OfficeOpenXml.Office2010.Excel
         /// <summary>
         /// Initializes a new instance of the PivotChanges class.
         /// </summary>
-        public PivotChanges() : base()
+        public PivotChanges()
         {
         }
 
@@ -6793,7 +6793,7 @@ namespace OfficeOpenXml.Office2010.Excel
         /// <summary>
         /// Initializes a new instance of the ConditionalFormats class.
         /// </summary>
-        public ConditionalFormats() : base()
+        public ConditionalFormats()
         {
         }
 
@@ -6869,7 +6869,7 @@ namespace OfficeOpenXml.Office2010.Excel
         /// <summary>
         /// Initializes a new instance of the CalculatedMembers class.
         /// </summary>
-        public CalculatedMembers() : base()
+        public CalculatedMembers()
         {
         }
 
@@ -6948,7 +6948,7 @@ namespace OfficeOpenXml.Office2010.Excel
         /// <summary>
         /// Initializes a new instance of the PivotEdit class.
         /// </summary>
-        public PivotEdit() : base()
+        public PivotEdit()
         {
         }
 
@@ -7071,7 +7071,7 @@ namespace OfficeOpenXml.Office2010.Excel
         /// <summary>
         /// Initializes a new instance of the PivotUserEdit class.
         /// </summary>
-        public PivotUserEdit() : base()
+        public PivotUserEdit()
         {
         }
 
@@ -7163,7 +7163,7 @@ namespace OfficeOpenXml.Office2010.Excel
         /// <summary>
         /// Initializes a new instance of the TupleItems class.
         /// </summary>
-        public TupleItems() : base()
+        public TupleItems()
         {
         }
 
@@ -7228,7 +7228,7 @@ namespace OfficeOpenXml.Office2010.Excel
         /// <summary>
         /// Initializes a new instance of the PivotArea class.
         /// </summary>
-        public PivotArea() : base()
+        public PivotArea()
         {
         }
 
@@ -7455,7 +7455,7 @@ namespace OfficeOpenXml.Office2010.Excel
         /// <summary>
         /// Initializes a new instance of the PivotChange class.
         /// </summary>
-        public PivotChange() : base()
+        public PivotChange()
         {
         }
 
@@ -7580,7 +7580,7 @@ namespace OfficeOpenXml.Office2010.Excel
         /// <summary>
         /// Initializes a new instance of the PivotEditValue class.
         /// </summary>
-        public PivotEditValue() : base()
+        public PivotEditValue()
         {
         }
 
@@ -7638,7 +7638,7 @@ namespace OfficeOpenXml.Office2010.Excel
         /// <summary>
         /// Initializes a new instance of the Xstring class.
         /// </summary>
-        public Xstring() : base()
+        public Xstring()
         {
         }
 
@@ -7686,7 +7686,7 @@ namespace OfficeOpenXml.Office2010.Excel
         /// <summary>
         /// Initializes a new instance of the SlicerStyleElements class.
         /// </summary>
-        public SlicerStyleElements() : base()
+        public SlicerStyleElements()
         {
         }
 
@@ -7750,7 +7750,7 @@ namespace OfficeOpenXml.Office2010.Excel
         /// <summary>
         /// Initializes a new instance of the DdeValues class.
         /// </summary>
-        public DdeValues() : base()
+        public DdeValues()
         {
         }
 
@@ -7838,7 +7838,7 @@ namespace OfficeOpenXml.Office2010.Excel
         /// <summary>
         /// Initializes a new instance of the ConditionalFormat class.
         /// </summary>
-        public ConditionalFormat() : base()
+        public ConditionalFormat()
         {
         }
 
@@ -7982,7 +7982,7 @@ namespace OfficeOpenXml.Office2010.Excel
         /// <summary>
         /// Initializes a new instance of the PivotAreas class.
         /// </summary>
-        public PivotAreas() : base()
+        public PivotAreas()
         {
         }
 
@@ -8058,7 +8058,7 @@ namespace OfficeOpenXml.Office2010.Excel
         /// <summary>
         /// Initializes a new instance of the SlicerStyle class.
         /// </summary>
-        public SlicerStyle() : base()
+        public SlicerStyle()
         {
         }
 
@@ -8147,7 +8147,7 @@ namespace OfficeOpenXml.Office2010.Excel
         /// <summary>
         /// Initializes a new instance of the SlicerStyleElement class.
         /// </summary>
-        public SlicerStyleElement() : base()
+        public SlicerStyleElement()
         {
         }
 
@@ -8210,7 +8210,7 @@ namespace OfficeOpenXml.Office2010.Excel
         /// <summary>
         /// Initializes a new instance of the IgnoredError class.
         /// </summary>
-        public IgnoredError() : base()
+        public IgnoredError()
         {
         }
 
@@ -8387,7 +8387,7 @@ namespace OfficeOpenXml.Office2010.Excel
         /// <summary>
         /// Initializes a new instance of the ProtectedRange class.
         /// </summary>
-        public ProtectedRange() : base()
+        public ProtectedRange()
         {
         }
 
@@ -8545,7 +8545,7 @@ namespace OfficeOpenXml.Office2010.Excel
         /// <summary>
         /// Initializes a new instance of the CustomFilter class.
         /// </summary>
-        public CustomFilter() : base()
+        public CustomFilter()
         {
         }
 
@@ -8597,7 +8597,7 @@ namespace OfficeOpenXml.Office2010.Excel
         /// <summary>
         /// Initializes a new instance of the ListItem class.
         /// </summary>
-        public ListItem() : base()
+        public ListItem()
         {
         }
 
@@ -8648,7 +8648,7 @@ namespace OfficeOpenXml.Office2010.Excel
         /// <summary>
         /// Initializes a new instance of the ListItems class.
         /// </summary>
-        public ListItems() : base()
+        public ListItems()
         {
         }
 
@@ -8714,7 +8714,7 @@ namespace OfficeOpenXml.Office2010.Excel
         /// <summary>
         /// Initializes a new instance of the Slicer class.
         /// </summary>
-        public Slicer() : base()
+        public Slicer()
         {
         }
 
@@ -8918,7 +8918,7 @@ namespace OfficeOpenXml.Office2010.Excel
         /// <summary>
         /// Initializes a new instance of the OlapSlicerCache class.
         /// </summary>
-        public OlapSlicerCache() : base()
+        public OlapSlicerCache()
         {
         }
 
@@ -9041,7 +9041,7 @@ namespace OfficeOpenXml.Office2010.Excel
         /// <summary>
         /// Initializes a new instance of the TabularSlicerCache class.
         /// </summary>
-        public TabularSlicerCache() : base()
+        public TabularSlicerCache()
         {
         }
 
@@ -9186,7 +9186,7 @@ namespace OfficeOpenXml.Office2010.Excel
         /// <summary>
         /// Initializes a new instance of the SlicerCachePivotTable class.
         /// </summary>
-        public SlicerCachePivotTable() : base()
+        public SlicerCachePivotTable()
         {
         }
 
@@ -9245,7 +9245,7 @@ namespace OfficeOpenXml.Office2010.Excel
         /// <summary>
         /// Initializes a new instance of the OlapSlicerCacheItemParent class.
         /// </summary>
-        public OlapSlicerCacheItemParent() : base()
+        public OlapSlicerCacheItemParent()
         {
         }
 
@@ -9295,7 +9295,7 @@ namespace OfficeOpenXml.Office2010.Excel
         /// <summary>
         /// Initializes a new instance of the OlapSlicerCacheItem class.
         /// </summary>
-        public OlapSlicerCacheItem() : base()
+        public OlapSlicerCacheItem()
         {
         }
 
@@ -9397,7 +9397,7 @@ namespace OfficeOpenXml.Office2010.Excel
         /// <summary>
         /// Initializes a new instance of the OlapSlicerCacheRange class.
         /// </summary>
-        public OlapSlicerCacheRange() : base()
+        public OlapSlicerCacheRange()
         {
         }
 
@@ -9477,7 +9477,7 @@ namespace OfficeOpenXml.Office2010.Excel
         /// <summary>
         /// Initializes a new instance of the OlapSlicerCacheRanges class.
         /// </summary>
-        public OlapSlicerCacheRanges() : base()
+        public OlapSlicerCacheRanges()
         {
         }
 
@@ -9541,7 +9541,7 @@ namespace OfficeOpenXml.Office2010.Excel
         /// <summary>
         /// Initializes a new instance of the OlapSlicerCacheLevelData class.
         /// </summary>
-        public OlapSlicerCacheLevelData() : base()
+        public OlapSlicerCacheLevelData()
         {
         }
 
@@ -9681,7 +9681,7 @@ namespace OfficeOpenXml.Office2010.Excel
         /// <summary>
         /// Initializes a new instance of the OlapSlicerCacheLevelsData class.
         /// </summary>
-        public OlapSlicerCacheLevelsData() : base()
+        public OlapSlicerCacheLevelsData()
         {
         }
 
@@ -9757,7 +9757,7 @@ namespace OfficeOpenXml.Office2010.Excel
         /// <summary>
         /// Initializes a new instance of the OlapSlicerCacheSelections class.
         /// </summary>
-        public OlapSlicerCacheSelections() : base()
+        public OlapSlicerCacheSelections()
         {
         }
 
@@ -9833,7 +9833,7 @@ namespace OfficeOpenXml.Office2010.Excel
         /// <summary>
         /// Initializes a new instance of the OlapSlicerCacheSelection class.
         /// </summary>
-        public OlapSlicerCacheSelection() : base()
+        public OlapSlicerCacheSelection()
         {
         }
 
@@ -9912,7 +9912,7 @@ namespace OfficeOpenXml.Office2010.Excel
         /// <summary>
         /// Initializes a new instance of the TabularSlicerCacheItems class.
         /// </summary>
-        public TabularSlicerCacheItems() : base()
+        public TabularSlicerCacheItems()
         {
         }
 
@@ -9982,7 +9982,7 @@ namespace OfficeOpenXml.Office2010.Excel
         /// <summary>
         /// Initializes a new instance of the TabularSlicerCacheItem class.
         /// </summary>
-        public TabularSlicerCacheItem() : base()
+        public TabularSlicerCacheItem()
         {
         }
 
@@ -10055,7 +10055,7 @@ namespace OfficeOpenXml.Office2010.Excel
         /// <summary>
         /// Initializes a new instance of the SlicerCachePivotTables class.
         /// </summary>
-        public SlicerCachePivotTables() : base()
+        public SlicerCachePivotTables()
         {
         }
 
@@ -10120,7 +10120,7 @@ namespace OfficeOpenXml.Office2010.Excel
         /// <summary>
         /// Initializes a new instance of the SlicerCacheData class.
         /// </summary>
-        public SlicerCacheData() : base()
+        public SlicerCacheData()
         {
         }
 
@@ -10212,7 +10212,7 @@ namespace OfficeOpenXml.Office2010.Excel
         /// <summary>
         /// Initializes a new instance of the SlicerCacheDefinitionExtensionList class.
         /// </summary>
-        public SlicerCacheDefinitionExtensionList() : base()
+        public SlicerCacheDefinitionExtensionList()
         {
         }
 

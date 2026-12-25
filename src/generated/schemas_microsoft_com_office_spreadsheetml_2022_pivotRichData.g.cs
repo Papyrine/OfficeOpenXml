@@ -30,7 +30,7 @@ namespace OfficeOpenXml.Office.SpreadSheetML.Y2022.PivotRichData
         /// <summary>
         /// Initializes a new instance of the PivotCacheRichInfo class.
         /// </summary>
-        public PivotCacheRichInfo() : base()
+        public PivotCacheRichInfo()
         {
         }
 

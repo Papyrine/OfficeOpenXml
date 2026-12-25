@@ -37,7 +37,7 @@ namespace OfficeOpenXml.Office.CustomXsn
         /// <summary>
         /// Initializes a new instance of the CustomXsn class.
         /// </summary>
-        public CustomXsn() : base()
+        public CustomXsn()
         {
         }
 
@@ -152,7 +152,7 @@ namespace OfficeOpenXml.Office.CustomXsn
         /// <summary>
         /// Initializes a new instance of the XsnLocation class.
         /// </summary>
-        public XsnLocation() : base()
+        public XsnLocation()
         {
         }
 
@@ -193,7 +193,7 @@ namespace OfficeOpenXml.Office.CustomXsn
         /// <summary>
         /// Initializes a new instance of the CachedView class.
         /// </summary>
-        public CachedView() : base()
+        public CachedView()
         {
         }
 
@@ -234,7 +234,7 @@ namespace OfficeOpenXml.Office.CustomXsn
         /// <summary>
         /// Initializes a new instance of the OpenByDefault class.
         /// </summary>
-        public OpenByDefault() : base()
+        public OpenByDefault()
         {
         }
 
@@ -275,7 +275,7 @@ namespace OfficeOpenXml.Office.CustomXsn
         /// <summary>
         /// Initializes a new instance of the Scope class.
         /// </summary>
-        public Scope() : base()
+        public Scope()
         {
         }
 

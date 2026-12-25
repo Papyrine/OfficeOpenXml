@@ -28,7 +28,7 @@ namespace OfficeOpenXml.Office.CustomUI
         /// <summary>
         /// Initializes a new instance of the UnsizedControlClone class.
         /// </summary>
-        public UnsizedControlClone() : base()
+        public UnsizedControlClone()
         {
         }
 
@@ -409,7 +409,7 @@ namespace OfficeOpenXml.Office.CustomUI
         /// <summary>
         /// Initializes a new instance of the UnsizedButton class.
         /// </summary>
-        public UnsizedButton() : base()
+        public UnsizedButton()
         {
         }
 
@@ -846,7 +846,7 @@ namespace OfficeOpenXml.Office.CustomUI
         /// <summary>
         /// Initializes a new instance of the CheckBox class.
         /// </summary>
-        public CheckBox() : base()
+        public CheckBox()
         {
         }
 
@@ -1212,7 +1212,7 @@ namespace OfficeOpenXml.Office.CustomUI
         /// <summary>
         /// Initializes a new instance of the UnsizedGallery class.
         /// </summary>
-        public UnsizedGallery() : base()
+        public UnsizedGallery()
         {
         }
 
@@ -1929,7 +1929,7 @@ namespace OfficeOpenXml.Office.CustomUI
         /// <summary>
         /// Initializes a new instance of the UnsizedToggleButton class.
         /// </summary>
-        public UnsizedToggleButton() : base()
+        public UnsizedToggleButton()
         {
         }
 
@@ -2380,7 +2380,7 @@ namespace OfficeOpenXml.Office.CustomUI
         /// <summary>
         /// Initializes a new instance of the MenuSeparator class.
         /// </summary>
-        public MenuSeparator() : base()
+        public MenuSeparator()
         {
         }
 
@@ -2529,7 +2529,7 @@ namespace OfficeOpenXml.Office.CustomUI
         /// <summary>
         /// Initializes a new instance of the UnsizedSplitButton class.
         /// </summary>
-        public UnsizedSplitButton() : base()
+        public UnsizedSplitButton()
         {
         }
 
@@ -2826,7 +2826,7 @@ namespace OfficeOpenXml.Office.CustomUI
         /// <summary>
         /// Initializes a new instance of the UnsizedMenu class.
         /// </summary>
-        public UnsizedMenu() : base()
+        public UnsizedMenu()
         {
         }
 
@@ -3323,7 +3323,7 @@ namespace OfficeOpenXml.Office.CustomUI
         /// <summary>
         /// Initializes a new instance of the UnsizedDynamicMenu class.
         /// </summary>
-        public UnsizedDynamicMenu() : base()
+        public UnsizedDynamicMenu()
         {
         }
 
@@ -3780,7 +3780,7 @@ namespace OfficeOpenXml.Office.CustomUI
         /// <summary>
         /// Initializes a new instance of the SplitButtonWithTitle class.
         /// </summary>
-        public SplitButtonWithTitle() : base()
+        public SplitButtonWithTitle()
         {
         }
 
@@ -4077,7 +4077,7 @@ namespace OfficeOpenXml.Office.CustomUI
         /// <summary>
         /// Initializes a new instance of the MenuWithTitle class.
         /// </summary>
-        public MenuWithTitle() : base()
+        public MenuWithTitle()
         {
         }
 
@@ -4574,7 +4574,7 @@ namespace OfficeOpenXml.Office.CustomUI
         /// <summary>
         /// Initializes a new instance of the ControlClone class.
         /// </summary>
-        public ControlClone() : base()
+        public ControlClone()
         {
         }
 
@@ -5008,7 +5008,7 @@ namespace OfficeOpenXml.Office.CustomUI
         /// <summary>
         /// Initializes a new instance of the TextLabel class.
         /// </summary>
-        public TextLabel() : base()
+        public TextLabel()
         {
         }
 
@@ -5308,7 +5308,7 @@ namespace OfficeOpenXml.Office.CustomUI
         /// <summary>
         /// Initializes a new instance of the Button class.
         /// </summary>
-        public Button() : base()
+        public Button()
         {
         }
 
@@ -5770,7 +5770,7 @@ namespace OfficeOpenXml.Office.CustomUI
         /// <summary>
         /// Initializes a new instance of the ToggleButton class.
         /// </summary>
-        public ToggleButton() : base()
+        public ToggleButton()
         {
         }
 
@@ -6246,7 +6246,7 @@ namespace OfficeOpenXml.Office.CustomUI
         /// <summary>
         /// Initializes a new instance of the EditBox class.
         /// </summary>
-        public EditBox() : base()
+        public EditBox()
         {
         }
 
@@ -6703,7 +6703,7 @@ namespace OfficeOpenXml.Office.CustomUI
         /// <summary>
         /// Initializes a new instance of the ComboBox class.
         /// </summary>
-        public ComboBox() : base()
+        public ComboBox()
         {
         }
 
@@ -7299,7 +7299,7 @@ namespace OfficeOpenXml.Office.CustomUI
         /// <summary>
         /// Initializes a new instance of the DropDown class.
         /// </summary>
-        public DropDown() : base()
+        public DropDown()
         {
         }
 
@@ -7897,7 +7897,7 @@ namespace OfficeOpenXml.Office.CustomUI
         /// <summary>
         /// Initializes a new instance of the Gallery class.
         /// </summary>
-        public Gallery() : base()
+        public Gallery()
         {
         }
 
@@ -8656,7 +8656,7 @@ namespace OfficeOpenXml.Office.CustomUI
         /// <summary>
         /// Initializes a new instance of the Menu class.
         /// </summary>
-        public Menu() : base()
+        public Menu()
         {
         }
 
@@ -9181,7 +9181,7 @@ namespace OfficeOpenXml.Office.CustomUI
         /// <summary>
         /// Initializes a new instance of the DynamicMenu class.
         /// </summary>
-        public DynamicMenu() : base()
+        public DynamicMenu()
         {
         }
 
@@ -9663,7 +9663,7 @@ namespace OfficeOpenXml.Office.CustomUI
         /// <summary>
         /// Initializes a new instance of the SplitButton class.
         /// </summary>
-        public SplitButton() : base()
+        public SplitButton()
         {
         }
 
@@ -9993,7 +9993,7 @@ namespace OfficeOpenXml.Office.CustomUI
         /// <summary>
         /// Initializes a new instance of the Box class.
         /// </summary>
-        public Box() : base()
+        public Box()
         {
         }
 
@@ -10212,7 +10212,7 @@ namespace OfficeOpenXml.Office.CustomUI
         /// <summary>
         /// Initializes a new instance of the ButtonGroup class.
         /// </summary>
-        public ButtonGroup() : base()
+        public ButtonGroup()
         {
         }
 
@@ -10408,7 +10408,7 @@ namespace OfficeOpenXml.Office.CustomUI
         /// <summary>
         /// Initializes a new instance of the MenuRoot class.
         /// </summary>
-        public MenuRoot() : base()
+        public MenuRoot()
         {
         }
 
@@ -10543,7 +10543,7 @@ namespace OfficeOpenXml.Office.CustomUI
         /// <summary>
         /// Initializes a new instance of the CustomUI class.
         /// </summary>
-        public CustomUI() : base()
+        public CustomUI()
         {
         }
 
@@ -10657,7 +10657,7 @@ namespace OfficeOpenXml.Office.CustomUI
         /// <summary>
         /// Initializes a new instance of the Item class.
         /// </summary>
-        public Item() : base()
+        public Item()
         {
         }
 
@@ -10770,7 +10770,7 @@ namespace OfficeOpenXml.Office.CustomUI
         /// <summary>
         /// Initializes a new instance of the VisibleButton class.
         /// </summary>
-        public VisibleButton() : base()
+        public VisibleButton()
         {
         }
 
@@ -11182,7 +11182,7 @@ namespace OfficeOpenXml.Office.CustomUI
         /// <summary>
         /// Initializes a new instance of the VisibleToggleButton class.
         /// </summary>
-        public VisibleToggleButton() : base()
+        public VisibleToggleButton()
         {
         }
 
@@ -11608,7 +11608,7 @@ namespace OfficeOpenXml.Office.CustomUI
         /// <summary>
         /// Initializes a new instance of the VerticalSeparator class.
         /// </summary>
-        public VerticalSeparator() : base()
+        public VerticalSeparator()
         {
         }
 
@@ -11752,7 +11752,7 @@ namespace OfficeOpenXml.Office.CustomUI
         /// <summary>
         /// Initializes a new instance of the DialogBoxLauncher class.
         /// </summary>
-        public DialogBoxLauncher() : base()
+        public DialogBoxLauncher()
         {
         }
 
@@ -11843,7 +11843,7 @@ namespace OfficeOpenXml.Office.CustomUI
         /// <summary>
         /// Initializes a new instance of the Group class.
         /// </summary>
-        public Group() : base()
+        public Group()
         {
         }
 
@@ -12234,7 +12234,7 @@ namespace OfficeOpenXml.Office.CustomUI
         /// <summary>
         /// Initializes a new instance of the QuickAccessToolbarControlClone class.
         /// </summary>
-        public QuickAccessToolbarControlClone() : base()
+        public QuickAccessToolbarControlClone()
         {
         }
 
@@ -12676,7 +12676,7 @@ namespace OfficeOpenXml.Office.CustomUI
         /// <summary>
         /// Initializes a new instance of the SharedQatControls class.
         /// </summary>
-        public SharedQatControls() : base()
+        public SharedQatControls()
         {
         }
 
@@ -12745,7 +12745,7 @@ namespace OfficeOpenXml.Office.CustomUI
         /// <summary>
         /// Initializes a new instance of the DocumentSpecificQuickAccessToolbarControls class.
         /// </summary>
-        public DocumentSpecificQuickAccessToolbarControls() : base()
+        public DocumentSpecificQuickAccessToolbarControls()
         {
         }
 
@@ -12814,7 +12814,7 @@ namespace OfficeOpenXml.Office.CustomUI
         /// <summary>
         /// Initializes a new instance of the QatItemsType class.
         /// </summary>
-        protected QatItemsType() : base()
+        protected QatItemsType()
         {
         }
 
@@ -12871,7 +12871,7 @@ namespace OfficeOpenXml.Office.CustomUI
         /// <summary>
         /// Initializes a new instance of the Tab class.
         /// </summary>
-        public Tab() : base()
+        public Tab()
         {
         }
 
@@ -13131,7 +13131,7 @@ namespace OfficeOpenXml.Office.CustomUI
         /// <summary>
         /// Initializes a new instance of the ContextualTabSet class.
         /// </summary>
-        public ContextualTabSet() : base()
+        public ContextualTabSet()
         {
         }
 
@@ -13229,7 +13229,7 @@ namespace OfficeOpenXml.Office.CustomUI
         /// <summary>
         /// Initializes a new instance of the RepurposedCommand class.
         /// </summary>
-        public RepurposedCommand() : base()
+        public RepurposedCommand()
         {
         }
 
@@ -13325,7 +13325,7 @@ namespace OfficeOpenXml.Office.CustomUI
         /// <summary>
         /// Initializes a new instance of the OfficeMenu class.
         /// </summary>
-        public OfficeMenu() : base()
+        public OfficeMenu()
         {
         }
 
@@ -13420,7 +13420,7 @@ namespace OfficeOpenXml.Office.CustomUI
         /// <summary>
         /// Initializes a new instance of the QuickAccessToolbar class.
         /// </summary>
-        public QuickAccessToolbar() : base()
+        public QuickAccessToolbar()
         {
         }
 
@@ -13511,7 +13511,7 @@ namespace OfficeOpenXml.Office.CustomUI
         /// <summary>
         /// Initializes a new instance of the Tabs class.
         /// </summary>
-        public Tabs() : base()
+        public Tabs()
         {
         }
 
@@ -13574,7 +13574,7 @@ namespace OfficeOpenXml.Office.CustomUI
         /// <summary>
         /// Initializes a new instance of the ContextualTabSets class.
         /// </summary>
-        public ContextualTabSets() : base()
+        public ContextualTabSets()
         {
         }
 
@@ -13637,7 +13637,7 @@ namespace OfficeOpenXml.Office.CustomUI
         /// <summary>
         /// Initializes a new instance of the RepurposedCommands class.
         /// </summary>
-        public RepurposedCommands() : base()
+        public RepurposedCommands()
         {
         }
 
@@ -13703,7 +13703,7 @@ namespace OfficeOpenXml.Office.CustomUI
         /// <summary>
         /// Initializes a new instance of the Ribbon class.
         /// </summary>
-        public Ribbon() : base()
+        public Ribbon()
         {
         }
 

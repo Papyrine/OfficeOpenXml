@@ -28,7 +28,7 @@ namespace OfficeOpenXml.Office.SpreadSheetML.Y2023.Pivot2023Calculation
         /// <summary>
         /// Initializes a new instance of the AggregationInfo class.
         /// </summary>
-        public AggregationInfo() : base()
+        public AggregationInfo()
         {
         }
 
@@ -86,7 +86,7 @@ namespace OfficeOpenXml.Office.SpreadSheetML.Y2023.Pivot2023Calculation
         /// <summary>
         /// Initializes a new instance of the FeatureSupport class.
         /// </summary>
-        public FeatureSupport() : base()
+        public FeatureSupport()
         {
         }
 
@@ -136,7 +136,7 @@ namespace OfficeOpenXml.Office.SpreadSheetML.Y2023.Pivot2023Calculation
         /// <summary>
         /// Initializes a new instance of the PivotFieldSubtotals class.
         /// </summary>
-        public PivotFieldSubtotals() : base()
+        public PivotFieldSubtotals()
         {
         }
 
@@ -200,7 +200,7 @@ namespace OfficeOpenXml.Office.SpreadSheetML.Y2023.Pivot2023Calculation
         /// <summary>
         /// Initializes a new instance of the PivotAreaReferenceSubtotals class.
         /// </summary>
-        public PivotAreaReferenceSubtotals() : base()
+        public PivotAreaReferenceSubtotals()
         {
         }
 
@@ -264,7 +264,7 @@ namespace OfficeOpenXml.Office.SpreadSheetML.Y2023.Pivot2023Calculation
         /// <summary>
         /// Initializes a new instance of the PivotTableSubtotalLineItems class.
         /// </summary>
-        public PivotTableSubtotalLineItems() : base()
+        public PivotTableSubtotalLineItems()
         {
         }
 
@@ -322,7 +322,7 @@ namespace OfficeOpenXml.Office.SpreadSheetML.Y2023.Pivot2023Calculation
         /// <summary>
         /// Initializes a new instance of the SubtotalPivotItemSubtotal class.
         /// </summary>
-        public SubtotalPivotItemSubtotal() : base()
+        public SubtotalPivotItemSubtotal()
         {
         }
 
@@ -351,7 +351,7 @@ namespace OfficeOpenXml.Office.SpreadSheetML.Y2023.Pivot2023Calculation
         /// <summary>
         /// Initializes a new instance of the SubtotalLineItemPivotItemSubtotal class.
         /// </summary>
-        public SubtotalLineItemPivotItemSubtotal() : base()
+        public SubtotalLineItemPivotItemSubtotal()
         {
         }
 
@@ -380,7 +380,7 @@ namespace OfficeOpenXml.Office.SpreadSheetML.Y2023.Pivot2023Calculation
         /// <summary>
         /// Initializes a new instance of the OpenXmlPivotItemSubtotalElement class.
         /// </summary>
-        protected OpenXmlPivotItemSubtotalElement() : base()
+        protected OpenXmlPivotItemSubtotalElement()
         {
         }
 
@@ -433,7 +433,7 @@ namespace OfficeOpenXml.Office.SpreadSheetML.Y2023.Pivot2023Calculation
         /// <summary>
         /// Initializes a new instance of the PivotSubtotalType class.
         /// </summary>
-        public PivotSubtotalType() : base()
+        public PivotSubtotalType()
         {
         }
 

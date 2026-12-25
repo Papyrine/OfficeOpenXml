@@ -32,7 +32,7 @@ namespace OfficeOpenXml.Office2021.PowerPoint.Comment
         /// <summary>
         /// Initializes a new instance of the CommentUnknownAnchor class.
         /// </summary>
-        public CommentUnknownAnchor() : base()
+        public CommentUnknownAnchor()
         {
         }
 
@@ -69,7 +69,7 @@ namespace OfficeOpenXml.Office2021.PowerPoint.Comment
         /// <summary>
         /// Initializes a new instance of the TextBodyType class.
         /// </summary>
-        public TextBodyType() : base()
+        public TextBodyType()
         {
         }
 
@@ -163,7 +163,7 @@ namespace OfficeOpenXml.Office2021.PowerPoint.Comment
         /// <summary>
         /// Initializes a new instance of the CommentPropertiesExtensionList class.
         /// </summary>
-        public CommentPropertiesExtensionList() : base()
+        public CommentPropertiesExtensionList()
         {
         }
 
@@ -233,7 +233,7 @@ namespace OfficeOpenXml.Office2021.PowerPoint.Comment
         /// <summary>
         /// Initializes a new instance of the AuthorList class.
         /// </summary>
-        public AuthorList() : base()
+        public AuthorList()
         {
         }
 
@@ -328,7 +328,7 @@ namespace OfficeOpenXml.Office2021.PowerPoint.Comment
         /// <summary>
         /// Initializes a new instance of the CommentList class.
         /// </summary>
-        public CommentList() : base()
+        public CommentList()
         {
         }
 
@@ -417,7 +417,7 @@ namespace OfficeOpenXml.Office2021.PowerPoint.Comment
         /// <summary>
         /// Initializes a new instance of the CommentRelationship class.
         /// </summary>
-        public CommentRelationship() : base()
+        public CommentRelationship()
         {
         }
 
@@ -470,7 +470,7 @@ namespace OfficeOpenXml.Office2021.PowerPoint.Comment
         /// <summary>
         /// Initializes a new instance of the ExtensionList class.
         /// </summary>
-        public ExtensionList() : base()
+        public ExtensionList()
         {
         }
 
@@ -540,7 +540,7 @@ namespace OfficeOpenXml.Office2021.PowerPoint.Comment
         /// <summary>
         /// Initializes a new instance of the Author class.
         /// </summary>
-        public Author() : base()
+        public Author()
         {
         }
 
@@ -687,7 +687,7 @@ namespace OfficeOpenXml.Office2021.PowerPoint.Comment
         /// <summary>
         /// Initializes a new instance of the CommentReply class.
         /// </summary>
-        public CommentReply() : base()
+        public CommentReply()
         {
         }
 
@@ -860,7 +860,7 @@ namespace OfficeOpenXml.Office2021.PowerPoint.Comment
         /// <summary>
         /// Initializes a new instance of the Point2DType class.
         /// </summary>
-        public Point2DType() : base()
+        public Point2DType()
         {
         }
 
@@ -926,7 +926,7 @@ namespace OfficeOpenXml.Office2021.PowerPoint.Comment
         /// <summary>
         /// Initializes a new instance of the CommentReplyList class.
         /// </summary>
-        public CommentReplyList() : base()
+        public CommentReplyList()
         {
         }
 
@@ -1003,7 +1003,7 @@ namespace OfficeOpenXml.Office2021.PowerPoint.Comment
         /// <summary>
         /// Initializes a new instance of the Comment class.
         /// </summary>
-        public Comment() : base()
+        public Comment()
         {
         }
 

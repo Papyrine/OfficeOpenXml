@@ -28,7 +28,7 @@ namespace OfficeOpenXml.Office.SpreadSheetML.Y2023.ExternalCodeService
         /// <summary>
         /// Initializes a new instance of the ExternalCodeService class.
         /// </summary>
-        public ExternalCodeService() : base()
+        public ExternalCodeService()
         {
         }
 

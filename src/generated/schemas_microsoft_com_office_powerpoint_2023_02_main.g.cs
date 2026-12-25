@@ -35,7 +35,7 @@ namespace OfficeOpenXml.Office.PowerPoint.Y2023.M02.Main
         /// <summary>
         /// Initializes a new instance of the PlaceholderTypeExtension class.
         /// </summary>
-        public PlaceholderTypeExtension() : base()
+        public PlaceholderTypeExtension()
         {
         }
 
@@ -106,7 +106,7 @@ namespace OfficeOpenXml.Office.PowerPoint.Y2023.M02.Main
         /// <summary>
         /// Initializes a new instance of the CameoEmpty class.
         /// </summary>
-        public CameoEmpty() : base()
+        public CameoEmpty()
         {
         }
 
@@ -135,7 +135,7 @@ namespace OfficeOpenXml.Office.PowerPoint.Y2023.M02.Main
         /// <summary>
         /// Initializes a new instance of the UnknownEmpty class.
         /// </summary>
-        public UnknownEmpty() : base()
+        public UnknownEmpty()
         {
         }
 
@@ -164,7 +164,7 @@ namespace OfficeOpenXml.Office.PowerPoint.Y2023.M02.Main
         /// <summary>
         /// Initializes a new instance of the EmptyType class.
         /// </summary>
-        protected EmptyType() : base()
+        protected EmptyType()
         {
         }
 
@@ -195,7 +195,7 @@ namespace OfficeOpenXml.Office.PowerPoint.Y2023.M02.Main
         /// <summary>
         /// Initializes a new instance of the PlaceholderTypeACB class.
         /// </summary>
-        public PlaceholderTypeACB() : base()
+        public PlaceholderTypeACB()
         {
         }
 
