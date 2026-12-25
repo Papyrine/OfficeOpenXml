@@ -1,0 +1,266 @@
+﻿888 documents, of which 884 open
+
+# Documents and parts that throw: 7
+
+TestDataStorage.v2FxTestFiles.spreadsheet.O12_templates.ProjectStatusReport_TP10094814.xltx: XmlException
+TestDataStorage.v2FxTestFiles.wordprocessing.protected.document with password.docx: OpenXmlPackageException
+TestDataStorage.v2FxTestFiles.wordprocessing.unable_to_normalized.document with password.docx: OpenXmlPackageException
+TestFiles.InvalidDocProps.docx: InvalidOperationException
+TestFiles.InvalidDocPropsct.docx: OpenXmlPackageException
+TestFiles.encrypted_pptx.pptx: OpenXmlPackageException
+TestFiles.missingcalcchainpart.xlsx /docMetadata/LabelInfo.xml: InvalidOperationException
+
+# Attributes with text that isn't a value: 14
+
+OfficeOpenXml.Drawing.BodyProperties.Anchor (EnumValue<TextAnchoringTypeValues>)
+  text: dist
+  1 in 1 document:
+    TestDataStorage.O14ISOStrict.PowerPoint.main_bodyPr_anchor_dist.pptx
+
+OfficeOpenXml.Wordprocessing.DefaultTabStop.Val (Int16Value)
+  text: 36pt
+  1 in 1 document:
+    TestFiles.Strict01.docx
+
+OfficeOpenXml.Wordprocessing.LevelJustification.Val (EnumValue<LevelJustificationValues>)
+  text: end | start
+  36 in 1 document:
+    TestFiles.Strict01.docx
+
+OfficeOpenXml.Wordprocessing.PageMargin.Bottom (Int32Value)
+  text: 72pt
+  4 in 1 document:
+    TestFiles.Strict01.docx
+
+OfficeOpenXml.Wordprocessing.PageMargin.Footer (UInt32Value)
+  text: 36pt
+  4 in 1 document:
+    TestFiles.Strict01.docx
+
+OfficeOpenXml.Wordprocessing.PageMargin.Gutter (UInt32Value)
+  text: 0pt
+  4 in 1 document:
+    TestFiles.Strict01.docx
+
+OfficeOpenXml.Wordprocessing.PageMargin.Header (UInt32Value)
+  text: 36pt
+  4 in 1 document:
+    TestFiles.Strict01.docx
+
+OfficeOpenXml.Wordprocessing.PageMargin.Left (UInt32Value)
+  text: 72pt
+  4 in 1 document:
+    TestFiles.Strict01.docx
+
+OfficeOpenXml.Wordprocessing.PageMargin.Right (UInt32Value)
+  text: 72pt
+  4 in 1 document:
+    TestFiles.Strict01.docx
+
+OfficeOpenXml.Wordprocessing.PageMargin.Top (Int32Value)
+  text: 72pt
+  4 in 1 document:
+    TestFiles.Strict01.docx
+
+OfficeOpenXml.Wordprocessing.PageSize.Height (UInt32Value)
+  text: 612pt | 792pt
+  4 in 1 document:
+    TestFiles.Strict01.docx
+
+OfficeOpenXml.Wordprocessing.PageSize.Width (UInt32Value)
+  text: 612pt | 792pt
+  4 in 1 document:
+    TestFiles.Strict01.docx
+
+OfficeOpenXml.Wordprocessing.TabStop.Position (Int32Value)
+  text: 234pt | 467.50pt | 468pt
+  8 in 1 document:
+    TestFiles.Strict01.docx
+
+OfficeOpenXml.Wordprocessing.TableIndentation.Width (Int32Value)
+  text: 0pt
+  1 in 1 document:
+    TestFiles.Strict01.docx
+
+# Elements without a class: 37
+
+<:worksheetEx14> of http://schemas.openxmlformats.org/spreadsheetml/2006/main in <x:ext> OfficeOpenXml.Spreadsheet.WorksheetExtension
+  3 in 1 document:
+    TestDataStorage.Robustness.OFCAT.00cb49ed-f996-4a3b-9bad-8676e765c4b2.xlsx
+
+<a14:useLocalDpi> of http://schemas.microsoft.com/office/drawing/2007/7/7/main in <a:ext> OfficeOpenXml.Drawing.BlipExtension
+  1 in 1 document:
+    TestFiles.animation.pptx
+
+<a:tblStyle> of http://schemas.openxmlformats.org/drawingml/2006/main in <mc:Choice> OfficeOpenXml.AlternateContentChoice
+  1 in 1 document:
+    TestFiles.mcppt.pptx
+
+<a:tblStyle> of http://schemas.openxmlformats.org/drawingml/2006/main in <mc:Fallback> OfficeOpenXml.AlternateContentFallback
+  1 in 1 document:
+    TestFiles.mcppt.pptx
+
+<am3d:model3d> of http://schemas.microsoft.com/office/drawing/2017/model3d in <a:graphicData> OfficeOpenXml.Drawing.GraphicData
+  2 in 2 documents:
+    TestFiles.3dtestdash.pptx
+    TestFiles.3dtestdot.pptx
+
+<cx:chart> of http://schemas.microsoft.com/office/drawing/2014/chartex in <a:graphicData> OfficeOpenXml.Drawing.GraphicData
+  11 in 11 documents:
+    TestFiles.Of16-01.docx
+    TestFiles.Of16-01.pptx
+    TestFiles.Of16-02.docx
+    TestFiles.Of16-02.pptx
+    and 7 more
+
+<cx:chartDataIntentionallyChanged> of http://schemas.microsoft.com/office/drawing/2014/chartex in <cx:chartSpace> OfficeOpenXml.Office2016.Drawing.ChartDrawing.ChartSpace
+  1 in 1 document:
+    TestFiles.Of16-09-UnknownElement.docx
+
+<dsp:dataModelExt> of http://schemas.openxmlformats.org/drawingml/10/2007/diagram in <a:ext> OfficeOpenXml.Drawing.DataModelExtension
+  3 in 1 document:
+    TestDataStorage.v2FxTestFiles.ForTestCase.Bug571679_Brownbag.pptx
+
+<foo:foo> of foo in <a:ext> OfficeOpenXml.Drawing.Extension
+  2 in 2 documents:
+    TestDataStorage.O14ISOStrict.Graphics.anchorModified.pptx
+    TestDataStorage.O14ISOStrict.Graphics.audioCdModifiedAndReSaved.pptx
+
+<mx:ArchID> of http://schemas.microsoft.com/office/mac/excel/2008/main in <x:ext> OfficeOpenXml.Spreadsheet.WorkbookExtension
+  2 in 2 documents:
+    TestDataStorage.Robustness.OFCAT.00a5888d-6d63-4643-acbb-35c6f317cd75.xlsx
+    TestDataStorage.Robustness.OFCAT.00df219f-f99a-4e93-b049-a666df53894c.xlsx
+
+<mx:PLV> of http://schemas.microsoft.com/office/mac/excel/2008/main in <x:ext> OfficeOpenXml.Spreadsheet.WorksheetExtension
+  8 in 2 documents:
+    TestDataStorage.Robustness.OFCAT.00a5888d-6d63-4643-acbb-35c6f317cd75.xlsx
+    TestDataStorage.Robustness.OFCAT.00df219f-f99a-4e93-b049-a666df53894c.xlsx
+
+<p14:creationId> of http://schemas.microsoft.com/office/powerpoint/2007/7/12/main in <p:ext> OfficeOpenXml.Presentation.CommonSlideDataExtension
+  2 in 1 document:
+    TestFiles.animation.pptx
+
+<p14:creationTime> of http://schemas.microsoft.com/office/powerpoint/2007/7/12/main in <p:ext> OfficeOpenXml.Presentation.CommonSlideDataExtension
+  1 in 1 document:
+    TestDataStorage.v2FxTestFiles.ForTestCase.Bug571679_Brownbag.pptx
+
+<p14:defaultImageDpi> of http://schemas.microsoft.com/office/powerpoint/2007/7/12/main in <p:ext> OfficeOpenXml.Presentation.PresentationPropertiesExtension
+  2 in 2 documents:
+    TestDataStorage.v2FxTestFiles.ForTestCase.Bug571679_Brownbag.pptx
+    TestFiles.animation.pptx
+
+<p14:discardImageEditData> of http://schemas.microsoft.com/office/powerpoint/2007/7/12/main in <p:ext> OfficeOpenXml.Presentation.PresentationPropertiesExtension
+  2 in 2 documents:
+    TestDataStorage.v2FxTestFiles.ForTestCase.Bug571679_Brownbag.pptx
+    TestFiles.animation.pptx
+
+<w14:a> of http://schemas.microsoft.com/office/word/2008/9/16/wordprocessingDrawing in <mc:Choice> OfficeOpenXml.AlternateContentChoice
+  2 in 1 document:
+    TestFiles.mcppt.pptx
+
+<w14:docId> of http://schemas.microsoft.com/office/word/2007/5/30/wordml in <w:settings> OfficeOpenXml.Wordprocessing.Settings
+  11 in 8 documents:
+    TestDataStorage.v2FxTestFiles.ForTestCase.Bug242602_SDT - unknown.docx
+    TestDataStorage.v2FxTestFiles.wordprocessing.content_control.SDT - Copy.docx
+    TestDataStorage.v2FxTestFiles.wordprocessing.content_control.SDT.docx
+    TestDataStorage.v2FxTestFiles.wordprocessing.field.simple-field.docx
+    and 4 more
+
+<w14:docId> of http://schemas.microsoft.com/office/word/2008/9/12/wordml in <w:settings> OfficeOpenXml.Wordprocessing.Settings
+  1 in 1 document:
+    TestFiles.mcdoc.docx
+
+<w14:ele> of http://schemas.microsoft.com/office/word/2008/9/16/wordprocessingDrawing in <mc:Choice> OfficeOpenXml.AlternateContentChoice
+  2 in 1 document:
+    TestFiles.mcppt.pptx
+
+<w14:enableOpenTypeKerning> of http://schemas.microsoft.com/office/word/2007/5/30/wordml in <w:compat> OfficeOpenXml.Wordprocessing.Compatibility
+  4 in 4 documents:
+    TestDataStorage.v2FxTestFiles.wordprocessing.field.simple-field.docx
+    TestDataStorage.v2FxTestFiles.wordprocessing.paragraph.empty.docx
+    TestDataStorage.v2FxTestFiles.wordprocessing.protected.partial protected.docx
+    TestDataStorage.v2FxTestFiles.wordprocessing.protected.write protected.docx
+
+<w14:ligatures> of http://schemas.microsoft.com/office/word/2010/wordml in <w:rPr> OfficeOpenXml.Wordprocessing.RunPropertiesBaseStyle
+  1 in 1 document:
+    TestFiles.HelloWorld.docx
+
+<w14:no> of http://schemas.microsoft.com/office/word/2008/9/16/wordprocessingDrawing in <x:si> OfficeOpenXml.Spreadsheet.SharedStringItem
+  1 in 1 document:
+    TestFiles.MCExecl.xlsx
+
+<w14:placeholder> of http://schemas.microsoft.com/office/word/2008/9/16/wordprocessingDrawing in <x:si> OfficeOpenXml.Spreadsheet.SharedStringItem
+  1 in 1 document:
+    TestFiles.MCExecl.xlsx
+
+<w15:commentExNG> of http://schemas.microsoft.com/office/word/2012/wordml in <w15:commentsEx> OfficeOpenXml.Office2013.Word.CommentsEx
+  1 in 1 document:
+    TestDataStorage.O15Conformance.WD.CommentExTest.Invalid_Word15Comments.docx
+
+<w16se:sym> of http://schemas.microsoft.com/office/word/2015/wordml/symex in <w:r> OfficeOpenXml.Wordprocessing.Run
+  1 in 1 document:
+    TestFiles.Of16-10-SymEx.docx
+
+<w:compatSetting> of http://schemas.openxmlformats.org/wordprocessingml/2006/main in <w:settings> OfficeOpenXml.Wordprocessing.Settings
+  1 in 1 document:
+    TestFiles.mcdoc.docx
+
+<w:doNotEmbedSmartTags> of http://schemas.openxmlformats.org/wordprocessingml/2006/main in <w:settings> OfficeOpenXml.Wordprocessing.Settings
+  68 in 68 documents:
+    TestDataStorage.v2FxTestFiles.wordprocessing.Normalize.complex0.docx
+    TestDataStorage.v2FxTestFiles.wordprocessing.O12_templates.2007BusinessCalendar_SatSun_TP10169556.dotx
+    TestDataStorage.v2FxTestFiles.wordprocessing.O12_templates.2007_calendar2_TP10072666.dotx
+    TestDataStorage.v2FxTestFiles.wordprocessing.O12_templates.Agenda_TP10169557.dotx
+    and 64 more
+
+<w:p2> of http://schemas.openxmlformats.org/wordprocessingml/2006/main in <w:body> OfficeOpenXml.Wordprocessing.Body
+  1 in 1 document:
+    TestFiles.UnknownElement.docx
+
+<w:pPr> of http://schemas.openxmlformats.org/wordprocessingml/2006/main in <w:pPr> OfficeOpenXml.Wordprocessing.ParagraphProperties
+  1 in 1 document:
+    TestFiles.5Errors.docx
+
+<w:smartTag> of http://schemas.openxmlformats.org/wordprocessingml/2006/main in <w:p> OfficeOpenXml.Wordprocessing.Paragraph
+  272 in 22 documents:
+    TestDataStorage.v2FxTestFiles.ForTestCase.comment.docx
+    TestDataStorage.v2FxTestFiles.ForTestCase.endnote.docx
+    TestDataStorage.v2FxTestFiles.ForTestCase.footnote.docx
+    TestDataStorage.v2FxTestFiles.bvt.complex2005_12rtm.docx
+    and 18 more
+
+<w:smartTagType> of http://schemas.openxmlformats.org/wordprocessingml/2006/main in <w:settings> OfficeOpenXml.Wordprocessing.Settings
+  75 in 22 documents:
+    TestDataStorage.v2FxTestFiles.ForTestCase.comment.docx
+    TestDataStorage.v2FxTestFiles.ForTestCase.endnote.docx
+    TestDataStorage.v2FxTestFiles.ForTestCase.footnote.docx
+    TestDataStorage.v2FxTestFiles.bvt.complex2005_12rtm.docx
+    and 18 more
+
+<wp:wsp> of http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing in <a:graphicData> OfficeOpenXml.Drawing.GraphicData
+  13 in 1 document:
+    TestFiles.Strict01.docx
+
+<wps:wsp> of http://schemas.microsoft.com/office/word/2008/6/28/wordprocessingShape in <a:graphicData> OfficeOpenXml.Drawing.GraphicData
+  1 in 1 document:
+    TestFiles.mcdoc.docx
+
+<x15:absPath> of http://schemas.microsoft.com/office/spreadsheetml/2010/11/main in <mc:Choice> OfficeOpenXml.AlternateContentChoice
+  1 in 1 document:
+    TestFiles.Youtube.xlsx
+
+<xcalcf:calcFeatures> of http://schemas.microsoft.com/office/spreadsheetml/2018/calcfeatures in <x:ext> OfficeOpenXml.Spreadsheet.WorkbookExtension
+  1 in 1 document:
+    TestFiles.missingcalcchainpart.xlsx
+
+<xr:revisionPtr> of http://schemas.microsoft.com/office/spreadsheetml/2014/revision in <x:workbook> OfficeOpenXml.Spreadsheet.Workbook
+  3 in 3 documents:
+    TestFiles.MixedFilters.xlsx
+    TestFiles.malformed_uri_long.xlsx
+    TestFiles.missingcalcchainpart.xlsx
+
+<xsd:schema> of http://www.w3.org/2001/XMLSchema in <x:Schema> OfficeOpenXml.Spreadsheet.Schema
+  2 in 1 document:
+    TestDataStorage.v2FxTestFiles.spreadsheet.XMLMap.xlsx
+
+# Elements with children that their class doesn't have: 0

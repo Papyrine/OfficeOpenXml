@@ -5,6 +5,20 @@ namespace OfficeOpenXml.Tests;
 
 public static partial class TestAssets
 {
+    const string prefix = "OfficeOpenXml.Tests.Assets.assets.";
+
+    /// <summary>
+    /// Gets the names of all test files, as <see cref="GetStream(string)"/> takes them
+    /// </summary>
+    public static IReadOnlyList<string> GetNames() =>
+    [
+        .. typeof(TestFiles).GetTypeInfo().Assembly
+            .GetManifestResourceNames()
+            .Where(_ => _.StartsWith(prefix, StringComparison.Ordinal))
+            .Select(_ => _.Substring(prefix.Length))
+            .OrderBy(_ => _, StringComparer.Ordinal)
+    ];
+
     /// <summary>
     /// Open a file in memory for a test stream
     /// </summary>
@@ -39,7 +53,7 @@ public static partial class TestAssets
     public static Stream GetStream(string name)
     {
         var assembly = typeof(TestFiles).GetTypeInfo().Assembly;
-        var stream = assembly.GetManifestResourceStream($"OfficeOpenXml.Tests.Assets.assets.{name}");
+        var stream = assembly.GetManifestResourceStream($"{prefix}{name}");
         var names = assembly.GetManifestResourceNames().OrderBy(t => t).ToList();
 
         if (stream is null)
