@@ -31,10 +31,6 @@ Paths to code are relative to `src/OfficeOpenXml`, unless they start with `src/`
 
 ## 2. Bug fixes
 
-- [ ] **Comparing elements ([#2179]).** In `Equality/OpenXmlElementEqualityComparer.cs`. Keep the fix for comments and text nodes from `780e4400`.
-  - A malformed attribute value throws a `FormatException`.
-  - Unknown elements with different names or text are equal.
-  - Identical list values, such as `sqref`, are never equal.
 - [ ] **Percentages such as `"50%"` ([#2065]), together with [#2175].** `Value` throws and `HasValue` is false. In `SimpleTypes/Int32Value.cs`, and `TryParse` is in `SimpleTypes/OpenXmlSimpleValue.cs`. In the theme of `Strict01.docx`, none of the 7 `a:tint` values can be read (only checked on net10.0).
   - `Int32Value.TryParse` from [#2175] has to accept `%` as well.
   - Use `int.TryParse` instead of the pull request's try/catch in `IsValidText`.
@@ -55,7 +51,7 @@ Paths to code are relative to `src/OfficeOpenXml`, unless they start with `src/`
   - The same accident makes reading `Items` or using `foreach` count as a change, so the whole part is written again. Fix both together. If only the order in `Parse` is changed, every edit is lost.
   - Possible fix: mark the items as loaded when they are parsed, and have the list look at their `IsAsLoaded` before it returns its cached text or says that it is unchanged.
   - `UnchangedPartTests.ValuesNoticeTheirChanges` skips one check for `ListValue`. Remove that exception, and add tests for editing an item after each way of reading.
-  - The part of [#2179] about list values changes how the same class is compared.
+  - `Equality/OpenXmlElementEqualityComparer.cs` compares list values by their `InnerText`, so it sees the old text as well.
 - [ ] **Test large binary values.** `HexBinaryValue.Create` crashes upstream for arrays of about 260 KB, and was fixed here in `bbbcf72e`, but no test uses a large array. Add one with 400,000 bytes to `src/OfficeOpenXml.Tests/SimpleTypes/HexBinaryValueTests.cs`. If the bug comes back, the test run ends with a stack overflow instead of a failed test.
 
 ## 3. Schema fixes
@@ -245,35 +241,6 @@ using P = OfficeOpenXml.Presentation;
 using S = OfficeOpenXml.Spreadsheet;
 
 const string assets = "C:/Code/OfficeOpenXml/src/OfficeOpenXml.Tests.Assets/assets";
-```
-
-### Comparing elements
-
-```cs
-const string w = "http://schemas.openxmlformats.org/wordprocessingml/2006/main";
-const string x = "http://schemas.openxmlformats.org/spreadsheetml/2006/main";
-var comparer = OpenXmlElementComparers.Default;
-
-OpenXmlElement Unknown(string name, string text) =>
-    new Body($"<w:body xmlns:w='{w}'><x:{name} xmlns:x='urn:x'>{text}</x:{name}></w:body>").FirstChild;
-Console.WriteLine(comparer.Equals(Unknown("a", "1"), Unknown("b", "1")));
-Console.WriteLine(comparer.Equals(Unknown("a", "1"), Unknown("a", "2")));
-
-OpenXmlElement Selection() =>
-    new S.SheetView($"<x:sheetView xmlns:x='{x}'><x:selection sqref='A1 B2'/></x:sheetView>").FirstChild;
-Console.WriteLine(comparer.Equals(Selection(), Selection()));
-
-OpenXmlElement Tab() =>
-    new Tabs($"<w:tabs xmlns:w='{w}'><w:tab w:pos='bad'/></w:tabs>").FirstChild;
-Console.WriteLine(comparer.Equals(Tab(), Tab()));
-// Now: True
-// Now: True
-// Now: False
-// Now: throws FormatException
-// Should be: False
-// Should be: False
-// Should be: True
-// Should be: True
 ```
 
 ### Percentages
@@ -621,7 +588,6 @@ The last commit of each pull request with something left to do. If one has newer
 | [#2173] | `056d309f` |
 | [#2174] | `60855427` |
 | [#2175] | `8607be11` |
-| [#2179] | `ea747cb2` |
 | [#2180] | `bb81df48` |
 
 [#1844]: https://github.com/dotnet/Open-XML-SDK/pull/1844
@@ -672,5 +638,4 @@ The last commit of each pull request with something left to do. If one has newer
 [#2176]: https://github.com/dotnet/Open-XML-SDK/pull/2176
 [#2177]: https://github.com/dotnet/Open-XML-SDK/pull/2177
 [#2178]: https://github.com/dotnet/Open-XML-SDK/pull/2178
-[#2179]: https://github.com/dotnet/Open-XML-SDK/pull/2179
 [#2180]: https://github.com/dotnet/Open-XML-SDK/pull/2180

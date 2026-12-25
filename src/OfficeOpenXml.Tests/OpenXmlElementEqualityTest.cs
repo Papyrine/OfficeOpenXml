@@ -299,4 +299,99 @@ public class OpenXmlElementEqualityTest
 
         await Assert.That(hs).Contains(para2);
     }
+
+    const string wordNamespace = "xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"";
+
+    const string sheetViewXml = "<x:sheetView workbookViewId=\"0\" xmlns:x=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\"><x:selection sqref=\"A1 B2:C3\"/></x:sheetView>";
+
+    static readonly IEqualityComparer<OpenXmlElement> parsedComparer = OpenXmlElementComparers.Create(new()
+    {
+        RequireParsed = true
+    });
+
+    [Test]
+    [Arguments("w:val=\"left\" w:pos=\"garbage\"", "w:val=\"left\" w:pos=\"garbage\"", true)]
+    [Arguments("w:val=\"left\" w:pos=\"garbage\"", "w:val=\"left\" w:pos=\"other\"", false)]
+    [Arguments("w:val=\"left\" w:pos=\"garbage\"", "w:val=\"left\" w:pos=\"100\"", false)]
+    [Arguments("w:val=\"left\" w:pos=\"100\"", "w:val=\"left\" w:pos=\" 100 \"", true)]
+    [Arguments("w:val=\"left\" w:pos=\"100\"", "w:val=\"left\" w:pos=\"101\"", false)]
+    [Arguments("w:val=\"garbage\" w:pos=\"100\"", "w:val=\"garbage\" w:pos=\"100\"", true)]
+    [Arguments("w:val=\"garbage\" w:pos=\"100\"", "w:val=\"other\" w:pos=\"100\"", false)]
+    [Arguments("w:val=\"left\" w:pos=\"\"", "w:val=\"left\" w:pos=\"\"", true)]
+    [Arguments("w:val=\"left\" w:pos=\"\"", "w:val=\"left\" w:pos=\"100\"", false)]
+    public async Task MalformedAttributeValuesDoNotThrow(string firstAttributes, string secondAttributes, bool expected)
+    {
+        var first = new Tabs($"<w:tabs {wordNamespace}><w:tab {firstAttributes}/></w:tabs>");
+        var second = new Tabs($"<w:tabs {wordNamespace}><w:tab {secondAttributes}/></w:tabs>");
+
+        await Assert.That(parsedComparer.Equals(first, second)).IsEqualTo(expected);
+        await Assert.That(OpenXmlElementComparers.Default.Equals(first.FirstChild, second.FirstChild)).IsEqualTo(expected);
+
+        var firstHash = parsedComparer.GetHashCode(first);
+        var secondHash = parsedComparer.GetHashCode(second);
+
+        if (expected)
+        {
+            await Assert.That(secondHash).IsEqualTo(firstHash);
+        }
+    }
+
+    [Test]
+    public async Task ListValueAttributesWithSameTextAreEqual()
+    {
+        var first = new Spreadsheet.SheetView(sheetViewXml).GetFirstChild<Spreadsheet.Selection>();
+        var second = new Spreadsheet.SheetView(sheetViewXml).GetFirstChild<Spreadsheet.Selection>();
+
+        await Assert.That(parsedComparer.Equals(first, second)).IsTrue();
+        await Assert.That(OpenXmlElementComparers.Default.Equals(first, second)).IsTrue();
+        await Assert.That(parsedComparer.GetHashCode(second)).IsEqualTo(parsedComparer.GetHashCode(first));
+
+        second.SequenceOfReferences = new()
+        {
+            InnerText = "A1 B3"
+        };
+
+        await Assert.That(parsedComparer.Equals(first, second)).IsFalse();
+    }
+
+    [Test]
+    public async Task ElementsWithEqualListValuesAreFoundInHashSet()
+    {
+        var first = new Spreadsheet.SheetView(sheetViewXml);
+        var second = new Spreadsheet.SheetView(sheetViewXml);
+        var set = new HashSet<OpenXmlElement>(parsedComparer)
+        {
+            first
+        };
+
+        await Assert.That(set.Contains(second)).IsTrue();
+    }
+
+    [Test]
+    [Arguments("<u:foo xmlns:u=\"urn:a\"/>", "<u:bar xmlns:u=\"urn:a\"/>")]
+    [Arguments("<u:foo xmlns:u=\"urn:a\"/>", "<u:foo xmlns:u=\"urn:b\"/>")]
+    [Arguments("<u:foo xmlns:u=\"urn:a\">one</u:foo>", "<u:foo xmlns:u=\"urn:a\">two</u:foo>")]
+    public async Task UnknownElementsWithDifferentNameOrTextAreNotEqual(string first, string second)
+    {
+        var firstParagraph = new Paragraph($"<w:p {wordNamespace}>{first}</w:p>");
+        var secondParagraph = new Paragraph($"<w:p {wordNamespace}>{second}</w:p>");
+
+        await Assert.That(firstParagraph.FirstChild).IsTypeOf<OpenXmlUnknownElement>();
+        await Assert.That(parsedComparer.Equals(firstParagraph, secondParagraph)).IsFalse();
+        await Assert.That(parsedComparer.Equals(firstParagraph.FirstChild, secondParagraph.FirstChild)).IsFalse();
+        await Assert.That(OpenXmlElementComparers.Default.Equals(firstParagraph.FirstChild, secondParagraph.FirstChild)).IsFalse();
+        await Assert.That(parsedComparer.GetHashCode(secondParagraph.FirstChild)).IsNotEqualTo(parsedComparer.GetHashCode(firstParagraph.FirstChild));
+    }
+
+    [Test]
+    public async Task IdenticalUnknownElementsAreEqual()
+    {
+        const string xml = $"<w:p {wordNamespace}><u:foo u:a=\"1\" xmlns:u=\"urn:a\">one</u:foo></w:p>";
+        var first = new Paragraph(xml);
+        var second = new Paragraph(xml);
+
+        await Assert.That(parsedComparer.Equals(first, second)).IsTrue();
+        await Assert.That(OpenXmlElementComparers.Default.Equals(first.FirstChild, second.FirstChild)).IsTrue();
+        await Assert.That(parsedComparer.GetHashCode(second)).IsEqualTo(parsedComparer.GetHashCode(first));
+    }
 }

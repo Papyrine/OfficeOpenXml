@@ -67,6 +67,14 @@ sealed class OpenXmlElementEqualityComparer : IEqualityComparer<OpenXmlElement>
             }
         }
 
+        if (x is OpenXmlUnknownElement unknown)
+        {
+            if (!string.Equals(unknown.Text, ((OpenXmlUnknownElement) y).Text, StringComparison.Ordinal))
+            {
+                return false;
+            }
+        }
+
         if (x.HasChildren)
         {
             // DEVNOTE: Do not refactor this to use "simpler" for construct.
@@ -93,20 +101,20 @@ sealed class OpenXmlElementEqualityComparer : IEqualityComparer<OpenXmlElement>
 
         for (var i = 0; i < x.ParsedState.Attributes.Length; i++)
         {
-            var tAttr = x.ParsedState.Attributes[i];
-            var oAttr = y.ParsedState.Attributes[i];
+            var first = x.ParsedState.Attributes[i].Value;
+            var second = y.ParsedState.Attributes[i].Value;
 
-            if ((tAttr.Value == null && oAttr.Value != null) || (tAttr.Value != null && oAttr.Value == null))
+            if (first is null || second is null)
             {
-                return false;
-            }
+                if (!ReferenceEquals(first, second))
+                {
+                    return false;
+                }
 
-            if (tAttr.Value == null)
-            {
                 continue;
             }
 
-            if (!tAttr.Value.Equals(oAttr.Value))
+            if (!AttributeValueEquals(first, second))
             {
                 return false;
             }
@@ -114,6 +122,32 @@ sealed class OpenXmlElementEqualityComparer : IEqualityComparer<OpenXmlElement>
 
         return true;
     }
+
+    // Values with the same text are equal. So are values that can both be read and are equal, such as "1" and " 1 ".
+    // Reading a value that its type can't parse throws, so those are only compared by their text.
+    static bool AttributeValueEquals(OpenXmlSimpleType first, OpenXmlSimpleType second)
+    {
+        if (string.Equals(first.InnerText, second.InnerText, StringComparison.Ordinal))
+        {
+            return true;
+        }
+
+        return HasValueEquality(first) && first.HasValue && second.HasValue && first.Equals(second);
+    }
+
+    // Has to give the same hash code for values that AttributeValueEquals calls equal
+    static int AttributeValueHashCode(OpenXmlSimpleType value)
+    {
+        if (HasValueEquality(value) && value.HasValue)
+        {
+            return value.GetHashCode();
+        }
+
+        return StringComparer.Ordinal.GetHashCode(value.InnerText ?? string.Empty);
+    }
+
+    // A list value doesn't override Equals, so two lists with the same items aren't equal
+    static bool HasValueEquality(OpenXmlSimpleType value) => value is not System.Collections.IEnumerable;
 
     /// <summary>
     /// Handles checking of all options that changes the behavior of equality based on options in <see cref="OpenXmlElementEqualityOptions"/>.
@@ -198,10 +232,17 @@ sealed class OpenXmlElementEqualityComparer : IEqualityComparer<OpenXmlElement>
 
         for (var i = 0; i < obj.ParsedState.Attributes.Length; i++)
         {
-            if (obj.ParsedState.Attributes[i].Value != null)
+            if (obj.ParsedState.Attributes[i].Value is { } value)
             {
-                hc.Add(obj.ParsedState.Attributes[i].Value);
+                hc.Add(AttributeValueHashCode(value));
             }
+        }
+
+        if (obj is OpenXmlUnknownElement unknown)
+        {
+            hc.Add(unknown.NamespaceUri, StringComparer.Ordinal);
+            hc.Add(unknown.LocalName, StringComparer.Ordinal);
+            hc.Add(unknown.Text, StringComparer.Ordinal);
         }
 
         if (Options.IncludeExtendedAttributes)
@@ -225,12 +266,29 @@ sealed class OpenXmlElementEqualityComparer : IEqualityComparer<OpenXmlElement>
 
     static bool PrefixAndQNameEqual(OpenXmlElement x, OpenXmlElement y, OpenXmlElementEqualityOptions options)
     {
-        var tQName = x.ParsedState.Metadata.Type.Name;
-        var oQName = y.ParsedState.Metadata.Type.Name;
+        string uri;
 
-        if (!tQName.Equals(oQName))
+        if (x is OpenXmlUnknownElement)
         {
-            return false;
+            // Unknown elements all share one metadata, which doesn't have their names
+            uri = x.NamespaceUri;
+
+            if (!string.Equals(uri, y.NamespaceUri, StringComparison.Ordinal) ||
+                !string.Equals(x.LocalName, y.LocalName, StringComparison.Ordinal))
+            {
+                return false;
+            }
+        }
+        else
+        {
+            var name = x.ParsedState.Metadata.Type.Name;
+
+            if (!name.Equals(y.ParsedState.Metadata.Type.Name))
+            {
+                return false;
+            }
+
+            uri = name.Namespace.Uri;
         }
 
         if (options.SkipPrefixComparison)
@@ -238,23 +296,20 @@ sealed class OpenXmlElementEqualityComparer : IEqualityComparer<OpenXmlElement>
             return true;
         }
 
-        var turi = tQName.Namespace.Uri;
-        var ouri = oQName.Namespace.Uri;
+        var firstPrefix = x.LookupPrefixLocal(uri);
+        var secondPrefix = y.LookupPrefixLocal(uri);
 
-        var tPrefix = x.LookupPrefixLocal(ouri);
-        var oPrefix = y.LookupPrefixLocal(ouri);
-
-        if (string.IsNullOrEmpty(tPrefix))
+        if (string.IsNullOrEmpty(firstPrefix))
         {
-           tPrefix = x.Features.GetNamespaceResolver().LookupPrefix(turi);
+            firstPrefix = x.Features.GetNamespaceResolver().LookupPrefix(uri);
         }
 
-        if (string.IsNullOrEmpty(oPrefix))
+        if (string.IsNullOrEmpty(secondPrefix))
         {
-            oPrefix = y.Features.GetNamespaceResolver().LookupPrefix(ouri);
+            secondPrefix = y.Features.GetNamespaceResolver().LookupPrefix(uri);
         }
 
-        return string.Equals(tPrefix, oPrefix, StringComparison.Ordinal);
+        return string.Equals(firstPrefix, secondPrefix, StringComparison.Ordinal);
     }
 
     static bool MoveNextAndTrackCount(ref OpenXmlElementList.Enumerator e1, ref OpenXmlElementList.Enumerator e2, ref int e1ctr, ref int e2ctr)
