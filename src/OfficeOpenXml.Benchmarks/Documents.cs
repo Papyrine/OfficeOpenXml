@@ -39,7 +39,7 @@ public class Documents
     public void ReadFile()
     {
         using var stream = new MemoryStream(file);
-        using (var doc = WordprocessingDocument.Open(stream, false))
+        using (WordprocessingDocument.Open(stream, false))
         {
         }
     }
