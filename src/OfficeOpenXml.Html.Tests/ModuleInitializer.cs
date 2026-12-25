@@ -10,7 +10,6 @@ public static class ModuleInitializer
         VerifyOpenXml.UseLetterPageSize = false;
         VerifierSettings.Inline(maxLines: 15, applyMaxLinesToExisting: true);
         VerifierSettings.InitializePlugins();
-        VerifierSettings.UniqueForRuntime();
         VerifyOpenXmlConverter.Initialize();
     }
 }

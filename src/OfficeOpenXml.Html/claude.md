@@ -21,8 +21,8 @@ dotnet test --project src/OfficeOpenXml.Html.Tests -c Release --treenode-filter 
 
 Tests use [Verify](https://github.com/VerifyTests/Verify) with TUnit.
 
-- **Accept with `dotnet verify accept -y` from the repository root.** Received and verified files do not share a stem: `Foo.DotNet10_0.received.xml` becomes `Foo.DotNet.verified.xml`. Copying the stem verbatim writes a second snapshot corpus no test reads. By hand, take the destination from the `Verified:` line of the failure.
-- The `.Net.verified.*` files are from when the tests also ran on net48. No test compares with them, but `SchemaValidationTests` still validates them.
+- **Accept with `dotnet verify accept -y` from the repository root.** By hand, rename `Foo.received.xml` to `Foo.verified.xml`.
+- `SchemaValidationTests` validates every docx and xlsx snapshot, including any that no test compares with.
 - Output of ten lines or fewer is pinned inline with `.Snapshot("""...""")` rather than in a file. When output shrinks under that, Verify asks for the files to be deleted and the snapshot moved into the test.
 - Tests producing docx binaries or floating-point output use `.UniqueForTargetFrameworkAndVersion()`.
 - `VerifyOpenXmlConverter.cs` serialises OpenXml objects to `.OuterXml`.
