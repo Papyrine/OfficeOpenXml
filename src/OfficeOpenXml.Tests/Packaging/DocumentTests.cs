@@ -1,6 +1,8 @@
 #nullable enable
 
+using System.IO.Compression;
 using System.IO.Packaging;
+using System.Xml.Linq;
 using OfficeOpenXml.Presentation;
 using OfficeOpenXml.Spreadsheet;
 using OfficeOpenXml.Wordprocessing;
@@ -129,6 +131,155 @@ public class DocumentTests
         {
             await Assert.That(document.DocumentType).IsEqualTo(WordprocessingDocumentType.Template);
         }
+    }
+
+    [Test]
+    [MethodDataSource(nameof(WordTypes))]
+    public async Task WordOnlyKeepsMacrosInTypesWithMacros(WordprocessingDocumentType type)
+    {
+        using var stream = new MemoryStream();
+        using (var document = WordprocessingDocument.Create(stream, WordprocessingDocumentType.MacroEnabledDocument))
+        {
+            var main = document.AddMainDocumentPart();
+            main.Document = new(new Body());
+            AddMacros(main).AddNewPart<VbaDataPart>().FeedData(new MemoryStream([1, 2, 3]));
+
+            // The building blocks have macros of their own
+            var glossary = main.AddNewPart<GlossaryDocumentPart>();
+            glossary.GlossaryDocument = new();
+            AddMacros(glossary);
+        }
+
+        var kept = type is WordprocessingDocumentType.MacroEnabledDocument or WordprocessingDocumentType.MacroEnabledTemplate;
+
+        using (var document = WordprocessingDocument.Open(stream, true))
+        {
+            document.ChangeDocumentType(type);
+
+            var main = document.MainDocumentPart!;
+            await Assert.That(main.VbaProjectPart is not null).IsEqualTo(kept);
+            await Assert.That(main.GlossaryDocumentPart!.VbaProjectPart is not null).IsEqualTo(kept);
+            await Assert.That(main.Document!.Body).IsNotNull();
+        }
+
+        using (var document = WordprocessingDocument.Open(stream, false))
+        {
+            await Assert.That(document.DocumentType).IsEqualTo(type);
+            await Assert.That(document.MainDocumentPart!.GlossaryDocumentPart!.GlossaryDocument).IsNotNull();
+        }
+
+        await Assert.That(MacroPartCount(stream)).IsEqualTo(kept ? 3 : 0);
+    }
+
+    [Test]
+    [MethodDataSource(nameof(ExcelTypes))]
+    public async Task ExcelOnlyKeepsMacrosInTypesWithMacros(SpreadsheetDocumentType type)
+    {
+        using var stream = new MemoryStream();
+        using (var document = SpreadsheetDocument.Create(stream, SpreadsheetDocumentType.MacroEnabledWorkbook))
+        {
+            var workbook = document.AddWorkbookPart();
+            workbook.Workbook = new(new Sheets());
+            AddMacros(workbook);
+        }
+
+        var kept = type is SpreadsheetDocumentType.MacroEnabledWorkbook or SpreadsheetDocumentType.MacroEnabledTemplate or SpreadsheetDocumentType.AddIn;
+
+        using (var document = SpreadsheetDocument.Open(stream, true))
+        {
+            document.ChangeDocumentType(type);
+
+            await Assert.That(document.WorkbookPart!.VbaProjectPart is not null).IsEqualTo(kept);
+            await Assert.That(document.WorkbookPart.Workbook!.Sheets).IsNotNull();
+        }
+
+        using (var document = SpreadsheetDocument.Open(stream, false))
+        {
+            await Assert.That(document.DocumentType).IsEqualTo(type);
+        }
+
+        await Assert.That(MacroPartCount(stream)).IsEqualTo(kept ? 1 : 0);
+    }
+
+    [Test]
+    [MethodDataSource(nameof(PowerPointTypes))]
+    public async Task PowerPointOnlyKeepsMacrosInTypesWithMacros(PresentationDocumentType type)
+    {
+        using var stream = new MemoryStream();
+        using (var document = PresentationDocument.Create(stream, PresentationDocumentType.MacroEnabledPresentation))
+        {
+            var presentation = document.AddPresentationPart();
+            presentation.Presentation = new(new SlideIdList());
+            AddMacros(presentation);
+        }
+
+        var kept = type is PresentationDocumentType.MacroEnabledPresentation
+            or PresentationDocumentType.MacroEnabledTemplate
+            or PresentationDocumentType.MacroEnabledSlideshow
+            or PresentationDocumentType.AddIn;
+
+        using (var document = PresentationDocument.Open(stream, true))
+        {
+            document.ChangeDocumentType(type);
+
+            await Assert.That(document.PresentationPart!.VbaProjectPart is not null).IsEqualTo(kept);
+            await Assert.That(document.PresentationPart.Presentation!.SlideIdList).IsNotNull();
+        }
+
+        using (var document = PresentationDocument.Open(stream, false))
+        {
+            await Assert.That(document.DocumentType).IsEqualTo(type);
+        }
+
+        await Assert.That(MacroPartCount(stream)).IsEqualTo(kept ? 1 : 0);
+    }
+
+    /// <summary>
+    /// The macros are deleted, but [Content_Types].xml still names their content type and the old type of the main part.
+    /// Those are the defaults for the extensions "bin" and "xml", and System.IO.Packaging has no way to remove a default.
+    /// </summary>
+    [Test]
+    public async Task ContentTypesOfMacrosStayDeclared()
+    {
+        using var stream = new MemoryStream();
+        using (var document = WordprocessingDocument.Create(stream, WordprocessingDocumentType.MacroEnabledDocument))
+        {
+            var main = document.AddMainDocumentPart();
+            main.Document = new(new Body());
+            AddMacros(main);
+            document.ChangeDocumentType(WordprocessingDocumentType.Document);
+        }
+
+        using var zip = new ZipArchive(stream, ZipArchiveMode.Read);
+        using var entry = zip.GetEntry("[Content_Types].xml")!.Open();
+        var declared = XDocument.Load(entry).Root!
+            .Elements()
+            .Select(_ => $"{_.Name.LocalName} {(string?) _.Attribute("Extension") ?? (string?) _.Attribute("PartName")}: {(string?) _.Attribute("ContentType")}")
+            .OrderBy(_ => _, StringComparer.Ordinal)
+            .ToList();
+
+        await Assert.That(declared).IsEquivalentTo(
+            [
+                "Default bin: application/vnd.ms-office.vbaProject",
+                "Default rels: application/vnd.openxmlformats-package.relationships+xml",
+                "Default xml: application/vnd.ms-word.document.macroEnabled.main+xml",
+                "Override /word/document2.xml: application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"
+            ],
+            CollectionOrdering.Matching);
+    }
+
+    static VbaProjectPart AddMacros(OpenXmlPartContainer container)
+    {
+        var project = container.AddNewPart<VbaProjectPart>();
+        project.FeedData(new MemoryStream([1, 2, 3]));
+        return project;
+    }
+
+    // What the package itself says, which is what Office goes by
+    static int MacroPartCount(Stream stream)
+    {
+        using var package = Package.Open(stream, FileMode.Open, FileAccess.Read);
+        return package.GetParts().Count(_ => _.ContentType.Contains("vba"));
     }
 
     [Test]

@@ -31,10 +31,6 @@ Paths to code are relative to `src/OfficeOpenXml`, unless they start with `src/`
 
 ## 2. Bug fixes
 
-- [ ] **Macros kept by `ChangeDocumentType` ([#2039]).** Changing docm to docx keeps the `VbaProjectPart`. The pull request only fixes Word, but xlsm to xlsx and pptm to pptx have the same bug.
-  - `ChangeDocumentType` is in `Packaging/TypedPackageFeatureCollection.cs`.
-  - Use the recursive delete, `DeletePartsRecursivelyOfTypeBase` in `Packaging/OpenXmlPartContainer.cs`, because the glossary document can have these parts too.
-  - Assert on `[Content_Types].xml` as well. See the investigation in section 5.
 - [ ] **Missing `rels` content type ([#2090]).** `MainDocumentPart` is null and nothing is thrown. Throw an `OpenXmlPackageException` instead, as upstream's reviewers asked.
   - The package is opened in `InitializePackage`, in `Features/StreamPackageFeature.cs`.
   - Look for the content type `application/vnd.openxmlformats-package.relationships+xml`, not for the extension `rels`, which can be different.
@@ -129,8 +125,8 @@ Do these in order.
 - [ ] **What `a14:m` can contain.** The definition of `CT_TextMath` wasn't found on the web pages of [MS-ODRAWXML](https://learn.microsoft.com/en-us/openspecs/office_standards/ms-odrawxml/). Look in the PDF that they link to, and check a file saved by PowerPoint with an inline equation and one on its own line.
 - [ ] **Other elements that are missing children.** Upstream [suspected](https://github.com/dotnet/Open-XML-SDK/issues/1033) that `a14:m` isn't the only one. Validate all the test documents, and list every element that reports `Sch_InvalidChildinLeafElement`.
 - [ ] **Other values that can't be read.** Load all the test documents, and list every attribute that has text but where `HasValue` is false. So far only `%` was searched for. `Strict01.docx` is the only one that has it in DrawingML numbers, in 15 different attributes. Strict files can also have units, such as `1pt`.
-- [ ] **Leftover `vbaProject` content type.** It stays in `[Content_Types].xml` even after the `VbaProjectPart` is deleted. Find out whether Office or virus scanners object to a docx that has it. If they do, find a way to remove it, because `System.IO.Packaging` has no API for that.
-- [ ] **What else to delete with the macros.** Check whether `VbaDataPart`, `CustomizationPart`, the attached toolbars and Excel's macro sheets are allowed in documents without macros.
+- [ ] **Leftover content types of macros.** After `ChangeDocumentType` from docm to docx, `[Content_Types].xml` still has `vbaProject` as the default for `bin`, and the macro-enabled type of the main part as the default for `xml`. No part has those types any more. Find out whether Office or virus scanners object to a docx that has them. If they do, find a way to remove them, because `System.IO.Packaging` has no API for that. `DocumentTests.ContentTypesOfMacrosStayDeclared` in `src/OfficeOpenXml.Tests/Packaging` checks what happens now.
+- [ ] **What else to delete with the macros.** `ChangeDocumentType` to a type without macros only deletes the `VbaProjectPart`, and its `VbaDataPart` with it. Check whether `CustomizationPart`, the attached toolbars and Excel's macro sheets are allowed in documents without macros. Upstream's [#2039] also deletes the `CustomizationPart`.
 - [ ] **Child properties are still slow with many children.** They no longer allocate for each child, but version 2.10.1 was still much faster. Measured once with `ParagraphProperties` of a paragraph with 256 runs, on .NET 10:
 
   | | 2.10.1 | 3.5.1 | This fork |
@@ -240,7 +236,7 @@ using S = OfficeOpenXml.Spreadsheet;
 const string assets = "C:/Code/OfficeOpenXml/src/OfficeOpenXml.Tests.Assets/assets";
 ```
 
-### Macros kept by ChangeDocumentType
+### Leftover content types of macros
 
 ```cs
 var stream = new MemoryStream();
@@ -254,41 +250,19 @@ using (var word = WordprocessingDocument.Create(stream, WordprocessingDocumentTy
 using (var word = WordprocessingDocument.Open(stream, true))
 {
     word.ChangeDocumentType(WordprocessingDocumentType.Document);
-    Console.WriteLine(word.MainDocumentPart.VbaProjectPart != null);
-    word.DeletePartsRecursivelyOfType<VbaProjectPart>();
 }
 
-// The part is gone here, but its content type isn't
+// The macros are gone here, but their content types aren't
 using (var zip = new ZipArchive(stream, ZipArchiveMode.Read, true))
 using (var reader = new StreamReader(zip.GetEntry("[Content_Types].xml").Open()))
 {
-    Console.WriteLine(reader.ReadToEnd().Contains("vbaProject"));
-}
-
-stream = new();
-using (var excel = SpreadsheetDocument.Create(stream, SpreadsheetDocumentType.MacroEnabledWorkbook))
-{
-    var workbook = excel.AddWorkbookPart();
-    workbook.Workbook = new(new S.Sheets());
-    workbook.AddNewPart<VbaProjectPart>().FeedData(new MemoryStream([1, 2, 3]));
-    excel.ChangeDocumentType(SpreadsheetDocumentType.Workbook);
-    Console.WriteLine(excel.WorkbookPart.VbaProjectPart != null);
-}
-
-stream = new();
-using (var powerPoint = PresentationDocument.Create(stream, PresentationDocumentType.MacroEnabledPresentation))
-{
-    var presentation = powerPoint.AddPresentationPart();
-    presentation.Presentation = new();
-    presentation.AddNewPart<VbaProjectPart>().FeedData(new MemoryStream([1, 2, 3]));
-    powerPoint.ChangeDocumentType(PresentationDocumentType.Presentation);
-    Console.WriteLine(powerPoint.PresentationPart.VbaProjectPart != null);
+    var contentTypes = reader.ReadToEnd();
+    Console.WriteLine(contentTypes.Contains("vbaProject"));
+    Console.WriteLine(contentTypes.Contains("macroEnabled"));
 }
 // Now: True
 // Now: True
-// Now: True
-// Now: True
-// Should be: False, four times. The second depends on the investigation of the content type.
+// Should be: False, twice, if the investigation finds that they do harm.
 ```
 
 ### Missing rels content type

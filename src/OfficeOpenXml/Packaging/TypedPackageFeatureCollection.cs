@@ -104,7 +104,15 @@ abstract partial class TypedPackageFeatureCollection<TDocumentType, TMainPart> :
 
             throw;
         }
+
+        // The types without macros can't have a VBA project. In Word, the glossary document can have one as well.
+        if (!AllowsMacros(newType))
+        {
+            MainPart?.DeletePartsRecursivelyOfTypeBase<VbaProjectPart>();
+        }
     }
+
+    protected abstract bool AllowsMacros(TDocumentType type);
 
     protected abstract string RelationshipType { get; }
 

@@ -407,7 +407,7 @@ public partial class SpreadsheetDocument : OpenXmlPackage
     /// <summary>
     /// Gets the WorkbookPart of the SpreadsheetDocument.
     /// </summary>
-    public WorkbookPart? WorkbookPart => (WorkbookPart?)RootPart;
+    public WorkbookPart? WorkbookPart => (WorkbookPart?) RootPart;
 
     /// <summary>
     /// Gets the CoreFilePropertiesPart of the SpreadsheetDocument.
@@ -477,6 +477,9 @@ public partial class SpreadsheetDocument : OpenXmlPackage
         protected override WorkbookPart CreateMainPart() => new();
 
         protected override string RelationshipType => WorkbookPart.RelationshipTypeConstant;
+
+        protected override bool AllowsMacros(SpreadsheetDocumentType type) =>
+            type is SpreadsheetDocumentType.MacroEnabledWorkbook or SpreadsheetDocumentType.MacroEnabledTemplate or SpreadsheetDocumentType.AddIn;
 
         public override string? GetContentType(SpreadsheetDocumentType type) => type switch
         {

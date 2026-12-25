@@ -407,7 +407,7 @@ public partial class PresentationDocument : OpenXmlPackage
     /// <summary>
     /// Gets the PresentationPart of the PresentationDocument.
     /// </summary>
-    public PresentationPart? PresentationPart => (PresentationPart?)RootPart;
+    public PresentationPart? PresentationPart => (PresentationPart?) RootPart;
 
     /// <summary>
     /// Gets the CoreFilePropertiesPart of the PresentationDocument.
@@ -480,6 +480,12 @@ public partial class PresentationDocument : OpenXmlPackage
         string IProgrammaticIdentifierFeature.ProgramId => "PowerPoint.Show";
 
         protected override PresentationPart CreateMainPart() => new();
+
+        protected override bool AllowsMacros(PresentationDocumentType type) =>
+            type is PresentationDocumentType.MacroEnabledPresentation
+                or PresentationDocumentType.MacroEnabledTemplate
+                or PresentationDocumentType.MacroEnabledSlideshow
+                or PresentationDocumentType.AddIn;
 
         public override string? GetContentType(PresentationDocumentType type) => type switch
         {

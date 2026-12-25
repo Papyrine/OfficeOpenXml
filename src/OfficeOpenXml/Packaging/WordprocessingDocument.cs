@@ -454,7 +454,7 @@ public partial class WordprocessingDocument : OpenXmlPackage
     /// <summary>
     /// Gets the MainDocumentPart of the WordprocessingDocument.
     /// </summary>
-    public MainDocumentPart? MainDocumentPart => (MainDocumentPart?)RootPart;
+    public MainDocumentPart? MainDocumentPart => (MainDocumentPart?) RootPart;
 
     /// <summary>
     /// Gets the CoreFilePropertiesPart of the WordprocessingDocument.
@@ -527,6 +527,9 @@ public partial class WordprocessingDocument : OpenXmlPackage
         protected override string RelationshipType => MainDocumentPart.RelationshipTypeConstant;
 
         string IProgrammaticIdentifierFeature.ProgramId => "Word.Document";
+
+        protected override bool AllowsMacros(WordprocessingDocumentType type) =>
+            type is WordprocessingDocumentType.MacroEnabledDocument or WordprocessingDocumentType.MacroEnabledTemplate;
 
         public override string? GetContentType(WordprocessingDocumentType type) => type switch
         {
