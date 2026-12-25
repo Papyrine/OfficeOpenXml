@@ -13,38 +13,32 @@ public class Documents
     [GlobalSetup]
     public void SetupFile()
     {
-        using (var stream = TestAssets.GetStream(TestAssets.TestFiles.Complex0docx))
-        using (var ms = new MemoryStream())
-        {
-            stream.CopyTo(ms);
-            file = ms.ToArray();
-        }
+        using var stream = TestAssets.GetStream(TestAssets.TestFiles.Complex0docx);
+        using var ms = new MemoryStream();
+        stream.CopyTo(ms);
+        file = ms.ToArray();
     }
 
     [Benchmark]
     public void Create()
     {
-        using (var stream = new NonwritingStream())
-        using (var doc = WordprocessingDocument.Create(stream, WordprocessingDocumentType.Document))
-        {
-            doc.AddMainDocumentPart().Document = new();
-        }
+        using var stream = new NonwritingStream();
+        using var doc = WordprocessingDocument.Create(stream, WordprocessingDocumentType.Document);
+        doc.AddMainDocumentPart().Document = new();
     }
 
     [Benchmark]
     public void CreateNoSave()
     {
-        using (var stream = new NonwritingStream())
-        using (var doc = WordprocessingDocument.Create(stream, WordprocessingDocumentType.Document))
-        {
-            doc.AddMainDocumentPart().Document = new();
-        }
+        using var stream = new NonwritingStream();
+        using var doc = WordprocessingDocument.Create(stream, WordprocessingDocumentType.Document);
+        doc.AddMainDocumentPart().Document = new();
     }
 
     [Benchmark]
     public void ReadFile()
     {
-        using (var stream = new MemoryStream(file))
+        using var stream = new MemoryStream(file);
         using (var doc = WordprocessingDocument.Open(stream, false))
         {
         }

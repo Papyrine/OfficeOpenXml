@@ -33,39 +33,48 @@ class SchematronVisitor<T>
         {
             return Visit(a1_10);
         }
-        else if (schematron is Schematron1_12 a1_12)
+
+        if (schematron is Schematron1_12 a1_12)
         {
             return Visit(a1_12);
         }
-        else if (schematron is Schematron1_14 a1_14)
+
+        if (schematron is Schematron1_14 a1_14)
         {
             return Visit(a1_14);
         }
-        else if (schematron is Schematron1_15 a1_15)
+
+        if (schematron is Schematron1_15 a1_15)
         {
             return Visit(a1_15);
         }
-        else if (schematron is Schematron1_16 a1_16)
+
+        if (schematron is Schematron1_16 a1_16)
         {
             return Visit(a1_16);
         }
-        else if (schematron is Schematron1_17 a1_17)
+
+        if (schematron is Schematron1_17 a1_17)
         {
             return Visit(a1_17);
         }
-        else if (schematron is Schematron1_18 a1_18)
+
+        if (schematron is Schematron1_18 a1_18)
         {
             return Visit(a1_18);
         }
-        else if (schematron is Schematron1_19 a1_19)
+
+        if (schematron is Schematron1_19 a1_19)
         {
             return Visit(a1_19);
         }
-        else if (schematron is Schematron2_1 a2_1)
+
+        if (schematron is Schematron2_1 a2_1)
         {
             return Visit(a2_1);
         }
-        else if (schematron is Schematron2_2 a2_2)
+
+        if (schematron is Schematron2_2 a2_2)
         {
             return Visit(a2_2);
         }

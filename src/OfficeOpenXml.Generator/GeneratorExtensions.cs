@@ -132,27 +132,24 @@ public static class GeneratorExtensions
     {
         {
             "PresentationDocument",
-            new()
-            {
+            [
                 "WorksheetCommentsPart",
                 "SpreadsheetPrinterSettingsPart"
-            }
+            ]
         },
         {
             "SpreadsheetDocument",
-            new()
-            {
+            [
                 "SlideCommentsPart"
-            }
+            ]
         },
         {
             "WordprocessingDocument",
-            new()
-            {
+            [
                 "WorksheetCommentsPart",
                 "SlideCommentsPart",
                 "SpreadsheetPrinterSettingsPart"
-            }
+            ]
         },
     };
 

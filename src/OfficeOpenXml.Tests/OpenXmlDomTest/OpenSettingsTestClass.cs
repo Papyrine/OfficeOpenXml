@@ -26,20 +26,16 @@ public class OpenSettingsTestClass : OpenXmlDomTestBase
     [Arguments(MarkupCompatibilityProcessMode.ProcessLoadedPartsOnly, int.MaxValue)]
     public void OpenWithInvalidFileFormatTest(MarkupCompatibilityProcessMode mode, int format)
     {
-        using (var file = OpenFile(TestDataStorage.V2FxTestFiles.Bvt.Complex2005_12rtm, false))
+        using var file = OpenFile(TestDataStorage.V2FxTestFiles.Bvt.Complex2005_12rtm, false);
+        var invalidSettings = new OpenSettings
         {
-            var invalidSettings = new OpenSettings
-            {
-                MarkupCompatibilityProcessSettings = new(mode, (FileFormatVersions)format),
-            };
+            MarkupCompatibilityProcessSettings = new(mode, (FileFormatVersions)format),
+        };
 
-            Assert.ThrowsExactly<ArgumentException>(() =>
-            {
-                using (var package = file.Open(false, invalidSettings))
-                {
-                }
-            });
-        }
+        Assert.ThrowsExactly<ArgumentException>(() =>
+        {
+            using var package = file.Open(false, invalidSettings);
+        });
     }
 
     [Test]
@@ -53,17 +49,13 @@ public class OpenSettingsTestClass : OpenXmlDomTestBase
     [Arguments(MarkupCompatibilityProcessMode.NoProcess, int.MaxValue)]
     public async Task OpenWithFileFormatVersionsDefaultValue(MarkupCompatibilityProcessMode mode, int format)
     {
-        using (var file = OpenFile(TestDataStorage.V2FxTestFiles.Bvt.Complex2005_12rtm, false))
+        using var file = OpenFile(TestDataStorage.V2FxTestFiles.Bvt.Complex2005_12rtm, false);
+        var invalidSettings = new OpenSettings
         {
-            var invalidSettings = new OpenSettings
-            {
-                MarkupCompatibilityProcessSettings = new(mode, (FileFormatVersions)format),
-            };
+            MarkupCompatibilityProcessSettings = new(mode, (FileFormatVersions)format),
+        };
 
-            using (var package = file.Open(false, invalidSettings))
-            {
-                await Assert.That(package).IsNotNull();
-            }
-        }
+        using var package = file.Open(false, invalidSettings);
+        await Assert.That(package).IsNotNull();
     }
 }

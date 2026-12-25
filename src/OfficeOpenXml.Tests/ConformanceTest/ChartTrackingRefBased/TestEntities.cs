@@ -19,17 +19,15 @@ public class TestEntities
     /// </summary>
     public TestEntities(Stream stream)
     {
-        using (var package = PresentationDocument.Open(stream, false))
-        {
-            // Get Extension Uri value
-            var chartTrackingReferenceBased = package.PresentationPart.PresentationPropertiesPart.PresentationProperties.PresentationPropertiesExtensionList.Descendants<P15.ChartTrackingReferenceBased>().Single();
-            var presentationPropertiesExtension = (PresentationPropertiesExtension)chartTrackingReferenceBased.Parent;
-            ChartTrackingReferenceBasedExtUri = presentationPropertiesExtension.Uri;
+        using var package = PresentationDocument.Open(stream, false);
+        // Get Extension Uri value
+        var chartTrackingReferenceBased = package.PresentationPart.PresentationPropertiesPart.PresentationProperties.PresentationPropertiesExtensionList.Descendants<P15.ChartTrackingReferenceBased>().Single();
+        var presentationPropertiesExtension = (PresentationPropertiesExtension)chartTrackingReferenceBased.Parent;
+        ChartTrackingReferenceBasedExtUri = presentationPropertiesExtension.Uri;
 
-            if (string.IsNullOrEmpty(ChartTrackingReferenceBasedExtUri))
-            {
-                throw new("Uri attribute value in Extension element is not set.");
-            }
+        if (string.IsNullOrEmpty(ChartTrackingReferenceBasedExtUri))
+        {
+            throw new("Uri attribute value in Extension element is not set.");
         }
     }
 
@@ -38,13 +36,11 @@ public class TestEntities
     /// </summary>
     internal void EditElements(Stream stream)
     {
-        using (var package = PresentationDocument.Open(stream, true))
-        {
-            var chartTrackingReferenceBased = package.PresentationPart.PresentationPropertiesPart.PresentationProperties.PresentationPropertiesExtensionList.Descendants<P15.ChartTrackingReferenceBased>().Single();
-            chartTrackingReferenceBased.Val.Value = true;
+        using var package = PresentationDocument.Open(stream, true);
+        var chartTrackingReferenceBased = package.PresentationPart.PresentationPropertiesPart.PresentationProperties.PresentationPropertiesExtensionList.Descendants<P15.ChartTrackingReferenceBased>().Single();
+        chartTrackingReferenceBased.Val.Value = true;
 
-            Console.WriteLine("Edited ChartTrackingReferenceBase value.");
-        }
+        Console.WriteLine("Edited ChartTrackingReferenceBase value.");
     }
 
     /// <summary>
@@ -52,12 +48,10 @@ public class TestEntities
     /// </summary>
     internal async Task VerifyElements(Stream stream)
     {
-        using (var package = PresentationDocument.Open(stream, false))
-        {
-            var chartTrackingReferenceBased = package.PresentationPart.PresentationPropertiesPart.PresentationProperties.PresentationPropertiesExtensionList.Descendants<P15.ChartTrackingReferenceBased>().Single();
+        using var package = PresentationDocument.Open(stream, false);
+        var chartTrackingReferenceBased = package.PresentationPart.PresentationPropertiesPart.PresentationProperties.PresentationPropertiesExtensionList.Descendants<P15.ChartTrackingReferenceBased>().Single();
 
-            await Assert.That(chartTrackingReferenceBased.Val.Value).IsTrue().Because("UnChanged in the ChartTrackingReferenceBase element.");
-        }
+        await Assert.That(chartTrackingReferenceBased.Val.Value).IsTrue().Because("UnChanged in the ChartTrackingReferenceBase element.");
     }
 
     /// <summary>
@@ -65,16 +59,14 @@ public class TestEntities
     /// </summary>
     internal void DeleteElements(Stream stream)
     {
-        using (var package = PresentationDocument.Open(stream, true))
-        {
-            var presentationPropertiesExtension = package.PresentationPart.PresentationPropertiesPart.PresentationProperties.PresentationPropertiesExtensionList.Descendants<PresentationPropertiesExtension>().Where(e => e.Uri == ChartTrackingReferenceBasedExtUri).Single();
-            var chartTrackingReferenceBased = presentationPropertiesExtension.Descendants<P15.ChartTrackingReferenceBased>().Single();
+        using var package = PresentationDocument.Open(stream, true);
+        var presentationPropertiesExtension = package.PresentationPart.PresentationPropertiesPart.PresentationProperties.PresentationPropertiesExtensionList.Descendants<PresentationPropertiesExtension>().Where(e => e.Uri == ChartTrackingReferenceBasedExtUri).Single();
+        var chartTrackingReferenceBased = presentationPropertiesExtension.Descendants<P15.ChartTrackingReferenceBased>().Single();
 
-            chartTrackingReferenceBased.Remove();
-            presentationPropertiesExtension.Remove();
+        chartTrackingReferenceBased.Remove();
+        presentationPropertiesExtension.Remove();
 
-            Console.WriteLine("Deleted chartTrackingReferenceBased element.");
-        }
+        Console.WriteLine("Deleted chartTrackingReferenceBased element.");
     }
 
     /// <summary>
@@ -82,14 +74,12 @@ public class TestEntities
     /// </summary>
     internal async Task VerifyDeleteElements(Stream stream)
     {
-        using (var package = PresentationDocument.Open(stream, false))
-        {
-            var chartTrackingReferenceBasedExtCount = package.PresentationPart.PresentationPropertiesPart.PresentationProperties.PresentationPropertiesExtensionList.Descendants<PresentationPropertiesExtension>().Where(e => e.Uri == ChartTrackingReferenceBasedExtUri).Count();
-            await Assert.That(chartTrackingReferenceBasedExtCount).IsEqualTo(0);
+        using var package = PresentationDocument.Open(stream, false);
+        var chartTrackingReferenceBasedExtCount = package.PresentationPart.PresentationPropertiesPart.PresentationProperties.PresentationPropertiesExtensionList.Descendants<PresentationPropertiesExtension>().Where(e => e.Uri == ChartTrackingReferenceBasedExtUri).Count();
+        await Assert.That(chartTrackingReferenceBasedExtCount).IsEqualTo(0);
 
-            var chartTrackingReferenceBasedCount = package.PresentationPart.PresentationPropertiesPart.PresentationProperties.PresentationPropertiesExtensionList.Descendants<P15.ChartTrackingReferenceBased>().Count();
-            await Assert.That(chartTrackingReferenceBasedCount).IsEqualTo(0);
-        }
+        var chartTrackingReferenceBasedCount = package.PresentationPart.PresentationPropertiesPart.PresentationProperties.PresentationPropertiesExtensionList.Descendants<P15.ChartTrackingReferenceBased>().Count();
+        await Assert.That(chartTrackingReferenceBasedCount).IsEqualTo(0);
     }
 
     /// <summary>
@@ -97,22 +87,20 @@ public class TestEntities
     /// </summary>
     internal void AddElements(Stream stream)
     {
-        using (var package = PresentationDocument.Open(stream, true))
+        using var package = PresentationDocument.Open(stream, true);
+        var presentationPropertiesExtension = new PresentationPropertiesExtension
         {
-            var presentationPropertiesExtension = new PresentationPropertiesExtension
-            {
-                Uri = ChartTrackingReferenceBasedExtUri
-            };
-            var chartTrackingReferenceBased = new P15.ChartTrackingReferenceBased
-            {
-                Val = true
-            };
+            Uri = ChartTrackingReferenceBasedExtUri
+        };
+        var chartTrackingReferenceBased = new P15.ChartTrackingReferenceBased
+        {
+            Val = true
+        };
 
-            presentationPropertiesExtension.AppendChild(chartTrackingReferenceBased);
-            package.PresentationPart.PresentationPropertiesPart.PresentationProperties.PresentationPropertiesExtensionList.AppendChild(presentationPropertiesExtension);
+        presentationPropertiesExtension.AppendChild(chartTrackingReferenceBased);
+        package.PresentationPart.PresentationPropertiesPart.PresentationProperties.PresentationPropertiesExtensionList.AppendChild(presentationPropertiesExtension);
 
-            Console.WriteLine("Added ChartTrackingReferenceBased element.");
-        }
+        Console.WriteLine("Added ChartTrackingReferenceBased element.");
     }
 
     /// <summary>
@@ -120,14 +108,12 @@ public class TestEntities
     /// </summary>
     internal async Task VerifyAddElements(Stream stream)
     {
-        using (var package = PresentationDocument.Open(stream, false))
-        {
-            var chartTrackingReferenceBasedExtCount = package.PresentationPart.PresentationPropertiesPart.PresentationProperties.PresentationPropertiesExtensionList.Descendants<PresentationPropertiesExtension>().Where(e => e.Uri == ChartTrackingReferenceBasedExtUri).Count();
+        using var package = PresentationDocument.Open(stream, false);
+        var chartTrackingReferenceBasedExtCount = package.PresentationPart.PresentationPropertiesPart.PresentationProperties.PresentationPropertiesExtensionList.Descendants<PresentationPropertiesExtension>().Where(e => e.Uri == ChartTrackingReferenceBasedExtUri).Count();
 
-            await Assert.That(chartTrackingReferenceBasedExtCount).IsEqualTo(1);
+        await Assert.That(chartTrackingReferenceBasedExtCount).IsEqualTo(1);
 
-            var chartTrackingReferenceBasedCount = package.PresentationPart.PresentationPropertiesPart.PresentationProperties.PresentationPropertiesExtensionList.Descendants<P15.ChartTrackingReferenceBased>().Count();
-            await Assert.That(chartTrackingReferenceBasedCount).IsEqualTo(1);
-        }
+        var chartTrackingReferenceBasedCount = package.PresentationPart.PresentationPropertiesPart.PresentationProperties.PresentationPropertiesExtensionList.Descendants<P15.ChartTrackingReferenceBased>().Count();
+        await Assert.That(chartTrackingReferenceBasedCount).IsEqualTo(1);
     }
 }

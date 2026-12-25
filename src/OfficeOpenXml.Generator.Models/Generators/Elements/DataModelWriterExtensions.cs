@@ -283,7 +283,7 @@ public static class DataModelWriterExtensions
                 delimiter.AddDelimiter();
 
                 if (attributeData.TryGetValue(element.Name, out var attrAttributeData) &&
-                    attrAttributeData.TryGetValue($":{attribute.Type}/{attribute.QName}", out List<string> attrAttributeStrings))
+                    attrAttributeData.TryGetValue($":{attribute.Type}/{attribute.QName}", out var attrAttributeStrings))
                 {
                     writer.WriteAttributeProperty(services, attribute, attrAttributeStrings);
                 }
@@ -977,8 +977,6 @@ public static class DataModelWriterExtensions
         yield return "OfficeOpenXml.Packaging";
 
         yield return "OfficeOpenXml";
-
-        var set = new HashSet<string>();
 
         var prefix = services.GetNamespaceInfoByUri(model.TargetNamespace).Prefix;
         var namespaces = model.Types

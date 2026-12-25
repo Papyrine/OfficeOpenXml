@@ -207,7 +207,8 @@ public static class SyntaxAnalysor
                 currentNode.Text += text[i].ToString();
                 continue;
             }
-            else if (text[i] == '[')
+
+            if (text[i] == '[')
             {
                 currentNode.Text = currentNode.Text.Trim();
 

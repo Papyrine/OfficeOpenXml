@@ -14,22 +14,18 @@ public class ValidationTests
     [GlobalSetup]
     public void SetupFile()
     {
-        using (var stream = TestAssets.GetStream(TestAssets.TestFiles.Complex0docx))
-        using (var ms = new MemoryStream())
-        {
-            stream.CopyTo(ms);
-            file = ms.ToArray();
-        }
+        using var stream = TestAssets.GetStream(TestAssets.TestFiles.Complex0docx);
+        using var ms = new MemoryStream();
+        stream.CopyTo(ms);
+        file = ms.ToArray();
     }
 
     [Benchmark]
     public void Validation()
     {
-        using (var stream = new MemoryStream(file))
-        using (var doc = WordprocessingDocument.Open(stream, false))
-        {
-            var validator = new OpenXmlValidator();
-            validator.Validate(doc);
-        }
+        using var stream = new MemoryStream(file);
+        using var doc = WordprocessingDocument.Open(stream, false);
+        var validator = new OpenXmlValidator();
+        validator.Validate(doc);
     }
 }

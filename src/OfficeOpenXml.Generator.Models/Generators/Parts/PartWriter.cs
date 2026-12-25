@@ -43,8 +43,6 @@ public static class PartWriter
 
     public static void WritePart(this IndentedTextWriter writer, OpenXmlGeneratorServices services, Part type)
     {
-        var items = new List<Item>();
-
         foreach (var @using in usings)
         {
             writer.Write("using ");

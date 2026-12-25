@@ -13,19 +13,17 @@ public class GenerateList4LowLevelTest : OpenXmlDomTestBase
     [Test]
     public async Task TestAutosaveAfterSettingNullRootElement()
     {
-        using (var stream = GetStream(TestDataStorage.V2FxTestFiles.Bvt.Complex2005_12rtm, true))
+        using var stream = GetStream(TestDataStorage.V2FxTestFiles.Bvt.Complex2005_12rtm, true);
+        using (var doc = WordprocessingDocument.Open(stream, true))
         {
-            using (var doc = WordprocessingDocument.Open(stream, true))
-            {
-                await Assert.That(doc.MainDocumentPart).IsNotNull();
-                await Assert.That(doc.MainDocumentPart.Document).IsNotNull();
-                Assert.ThrowsExactly<ArgumentNullException>(() => doc.MainDocumentPart.Document = null);
-            }
+            await Assert.That(doc.MainDocumentPart).IsNotNull();
+            await Assert.That(doc.MainDocumentPart.Document).IsNotNull();
+            Assert.ThrowsExactly<ArgumentNullException>(() => doc.MainDocumentPart.Document = null);
+        }
 
-            using (var doc = WordprocessingDocument.Open(stream, true))
-            {
-                await Assert.That(doc.MainDocumentPart.Document).IsNotNull();
-            }
+        using (var doc = WordprocessingDocument.Open(stream, true))
+        {
+            await Assert.That(doc.MainDocumentPart.Document).IsNotNull();
         }
     }
 
@@ -34,20 +32,16 @@ public class GenerateList4LowLevelTest : OpenXmlDomTestBase
     // [Description("O14:537826")]
     public async Task TestRootElementOfVmlDrawingPartIsLoadedAsUnknown()
     {
-        using (var stream = GetStream(TestDataStorage.V2FxTestFiles.BugRegression._537826vmlpart))
-        using (var vmldoc = SpreadsheetDocument.Open(stream, false))
-        {
-            var vmlDrawingPart = vmldoc.WorkbookPart.GetPartById("rId1").GetPartById("rId1");
-            var vmlPart = await Assert.That(vmlDrawingPart).IsTypeOf<VmlDrawingPart>();
+        using var stream = GetStream(TestDataStorage.V2FxTestFiles.BugRegression._537826vmlpart);
+        using var vmldoc = SpreadsheetDocument.Open(stream, false);
+        var vmlDrawingPart = vmldoc.WorkbookPart.GetPartById("rId1").GetPartById("rId1");
+        var vmlPart = await Assert.That(vmlDrawingPart).IsTypeOf<VmlDrawingPart>();
 
-            await Assert.That(vmlPart.RootElement).IsNull();
+        await Assert.That(vmlPart.RootElement).IsNull();
 
-            using (var reader = OpenXmlReader.Create(vmlDrawingPart))
-            {
-                await Assert.That(reader.Read()).IsTrue();
-                await Assert.That(reader.LoadCurrentElement()).IsTypeOf<OpenXmlUnknownElement>();
-            }
-        }
+        using var reader = OpenXmlReader.Create(vmlDrawingPart);
+        await Assert.That(reader.Read()).IsTrue();
+        await Assert.That(reader.LoadCurrentElement()).IsTypeOf<OpenXmlUnknownElement>();
     }
 
     [Test]
@@ -55,8 +49,10 @@ public class GenerateList4LowLevelTest : OpenXmlDomTestBase
     {
         // same issue for SByteValue, Int16Value, IntegerValue, DecimalValue, SingleValue, DoubleValue
         {
-            var v = new SByteValue();
-            v.InnerText = "+100";
+            var v = new SByteValue
+            {
+                InnerText = "+100"
+            };
             var v2 = v.Value;
             var t = v.InnerText;
 
@@ -66,8 +62,10 @@ public class GenerateList4LowLevelTest : OpenXmlDomTestBase
         }
 
         {
-            var v = new Int16Value();
-            v.InnerText = "+100";
+            var v = new Int16Value
+            {
+                InnerText = "+100"
+            };
             var v2 = v.Value;
             var t = v.InnerText;
 
@@ -77,8 +75,10 @@ public class GenerateList4LowLevelTest : OpenXmlDomTestBase
         }
 
         {
-            var v = new Int32Value();
-            v.InnerText = "+100";
+            var v = new Int32Value
+            {
+                InnerText = "+100"
+            };
             var v2 = v.Value;
             var t = v.InnerText;
 
@@ -88,8 +88,10 @@ public class GenerateList4LowLevelTest : OpenXmlDomTestBase
         }
 
         {
-            var v = new IntegerValue();
-            v.InnerText = "+100";
+            var v = new IntegerValue
+            {
+                InnerText = "+100"
+            };
             var v2 = v.Value;
             var t = v.InnerText;
 
@@ -99,8 +101,10 @@ public class GenerateList4LowLevelTest : OpenXmlDomTestBase
         }
 
         {
-            var v = new DecimalValue();
-            v.InnerText = "+100";
+            var v = new DecimalValue
+            {
+                InnerText = "+100"
+            };
             var v2 = v.Value;
             var t = v.InnerText;
 
@@ -110,8 +114,10 @@ public class GenerateList4LowLevelTest : OpenXmlDomTestBase
         }
 
         {
-            var v = new SingleValue();
-            v.InnerText = "+100";
+            var v = new SingleValue
+            {
+                InnerText = "+100"
+            };
             var v2 = v.Value;
             var t = v.InnerText;
 
@@ -121,8 +127,10 @@ public class GenerateList4LowLevelTest : OpenXmlDomTestBase
         }
 
         {
-            var v = new DoubleValue();
-            v.InnerText = "+100";
+            var v = new DoubleValue
+            {
+                InnerText = "+100"
+            };
             var v2 = v.Value;
             var t = v.InnerText;
 
@@ -135,8 +143,10 @@ public class GenerateList4LowLevelTest : OpenXmlDomTestBase
     [Test]
     public async Task TestAssertInInnerTextOfDoubleValue()
     {
-        var v = new DoubleValue();
-        v.InnerText = "0.51200000000000001";
+        var v = new DoubleValue
+        {
+            InnerText = "0.51200000000000001"
+        };
         var v2 = v.Value;
         var t = v.InnerText;
 
@@ -148,16 +158,14 @@ public class GenerateList4LowLevelTest : OpenXmlDomTestBase
     [Test]
     public async Task ExceptionForDuplicatedNsDeclarionWhenClosePackage()
     {
-        using (var stream = GetStream(TestDataStorage.V2FxTestFiles.ForTestCase.Bug571679_Brownbag, true))
-        using (var package = PresentationDocument.Open(stream, true))
-        {
-            Console.WriteLine("Opening file that contains duplicated namespace declarations...");
-            Console.WriteLine("Part that contains duplicated namespace declarations /ppt/diagrams/data3.xml.");
+        using var stream = GetStream(TestDataStorage.V2FxTestFiles.ForTestCase.Bug571679_Brownbag, true);
+        using var package = PresentationDocument.Open(stream, true);
+        Console.WriteLine("Opening file that contains duplicated namespace declarations...");
+        Console.WriteLine("Part that contains duplicated namespace declarations /ppt/diagrams/data3.xml.");
 
-            foreach (var part in package.DescendantParts().Where(p => p.IsReflectable()))
-            {
-                await Assert.That(part.RootElement).IsNotNull();
-            }
+        foreach (var part in package.DescendantParts().Where(p => p.IsReflectable()))
+        {
+            await Assert.That(part.RootElement).IsNotNull();
         }
     }
 
@@ -169,7 +177,7 @@ public class GenerateList4LowLevelTest : OpenXmlDomTestBase
     [Arguments(1000, 3)]
     public async Task MaxNumberOfErrorsTest(int maxErrorCount, int expectedErrorCount)
     {
-        using (var stream = GetStream(TestDataStorage.V2FxTestFiles.ForTestCase.Bug539654_529755))
+        using var stream = GetStream(TestDataStorage.V2FxTestFiles.ForTestCase.Bug539654_529755);
         using (var package = SpreadsheetDocument.Open(stream, false))
         {
             var validator = new OpenXmlValidator(FileFormatVersions.Office2007)
@@ -186,7 +194,7 @@ public class GenerateList4LowLevelTest : OpenXmlDomTestBase
     [Test]
     public async Task ChangeRelationshipId()
     {
-        using (var stream = GetStream(TestDataStorage.V2FxTestFiles.Bvt.Complex2005_12rtm, true))
+        using var stream = GetStream(TestDataStorage.V2FxTestFiles.Bvt.Complex2005_12rtm, true);
         using (var package = WordprocessingDocument.Open(stream, true))
         {
             var container = package.DescendantParts().PickFirst(pc => pc.Parts.Count() > 1);
@@ -222,7 +230,7 @@ public class GenerateList4LowLevelTest : OpenXmlDomTestBase
     [Test]
     public async Task LoadCurrentElementTest()
     {
-        using (var stream = GetStream(TestDataStorage.V2FxTestFiles.Bvt.Complex2005_12rtm, true))
+        using var stream = GetStream(TestDataStorage.V2FxTestFiles.Bvt.Complex2005_12rtm, true);
         using (var package = WordprocessingDocument.Open(stream, true))
         {
             var part = package.DescendantParts().PickFirst(p => p.IsReflectable());
@@ -275,41 +283,39 @@ public class GenerateList4LowLevelTest : OpenXmlDomTestBase
         var localname = "unknownEle";
         var namespaceUri = @"http://test.openxmlsdk.microsoft.com/unknownns1";
 
-        using (var testfile = OpenFile(path, true))
+        using var testfile = OpenFile(path, true);
+        using (var package = testfile.Open(true))
         {
-            using (var package = testfile.Open(true))
+            var part = package.DescendantParts().Where(p => p.IsReflectable()).FirstOrDefault();
+            partUri = part.Uri;
+            var dom = part.RootElement;
+            var host = dom.Descendants<OpenXmlCompositeElement>().PickSecond();
+            hostPath = host.Path();
+
+            var unknown = new OpenXmlUnknownElement(prefix, localname, namespaceUri);
+            unknown = host.AppendChild(unknown);
+            var ns = unknown.NamespaceDeclarations.Where(kvp => kvp.Key == prefix && kvp.Value == namespaceUri).FirstOrDefault();
+
+            if (ns.Key is null)
             {
-                var part = package.DescendantParts().Where(p => p.IsReflectable()).FirstOrDefault();
-                partUri = part.Uri;
-                var dom = part.RootElement;
-                var host = dom.Descendants<OpenXmlCompositeElement>().PickSecond();
-                hostPath = host.Path();
-
-                var unknown = new OpenXmlUnknownElement(prefix, localname, namespaceUri);
-                unknown = host.AppendChild(unknown);
-                var ns = unknown.NamespaceDeclarations.Where(kvp => kvp.Key == prefix && kvp.Value == namespaceUri).FirstOrDefault();
-
-                if (ns.Key is null)
-                {
-                    ns = new(unknown.Prefix, unknown.NamespaceUri);
-                }
-
-                await Assert.That(ns.Key).IsEqualTo(prefix);
-                await Assert.That(ns.Value).IsEqualTo(namespaceUri);
+                ns = new(unknown.Prefix, unknown.NamespaceUri);
             }
 
-            using (var package = testfile.Open(false))
-            {
-                var part = package.DescendantParts().Where(p => p.IsReflectable() && p.Uri == partUri).FirstOrDefault();
-                var dom = part.RootElement;
-                var host = dom.Descendants<OpenXmlCompositeElement>().Where(d => d.Path() == hostPath).FirstOrDefault();
+            await Assert.That(ns.Key).IsEqualTo(prefix);
+            await Assert.That(ns.Value).IsEqualTo(namespaceUri);
+        }
 
-                var unknown = host.LastChild;
-                var ns = unknown.NamespaceDeclarations.Where(kvp => kvp.Key == prefix && kvp.Value == namespaceUri);
+        using (var package = testfile.Open(false))
+        {
+            var part = package.DescendantParts().Where(p => p.IsReflectable() && p.Uri == partUri).FirstOrDefault();
+            var dom = part.RootElement;
+            var host = dom.Descendants<OpenXmlCompositeElement>().Where(d => d.Path() == hostPath).FirstOrDefault();
 
-                await Assert.That(ns.FirstOrDefault().Key).IsEqualTo(prefix);
-                await Assert.That(ns.FirstOrDefault().Value).IsEqualTo(namespaceUri);
-            }
+            var unknown = host.LastChild;
+            var ns = unknown.NamespaceDeclarations.Where(kvp => kvp.Key == prefix && kvp.Value == namespaceUri);
+
+            await Assert.That(ns.FirstOrDefault().Key).IsEqualTo(prefix);
+            await Assert.That(ns.FirstOrDefault().Value).IsEqualTo(namespaceUri);
         }
     }
 }

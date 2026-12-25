@@ -16,14 +16,12 @@ public class CommentExPeopleTest
     [Test]
     public async Task CommentExPeople01ReadElement()
     {
-        using (var stream = new MemoryStream())
-        {
-            var generatedDocument = new GeneratedDocument();
-            generatedDocument.CreatePackage(stream);
+        using var stream = new MemoryStream();
+        var generatedDocument = new GeneratedDocument();
+        generatedDocument.CreatePackage(stream);
 
-            var testEntities = new TestEntities();
-            await testEntities.ReadElements(stream);
-        }
+        var testEntities = new TestEntities();
+        await testEntities.ReadElements(stream);
     }
 
     /// <summary>
@@ -32,14 +30,12 @@ public class CommentExPeopleTest
     [Test]
     public async Task CommentExPeople02EditElement()
     {
-        using (var stream = new MemoryStream())
-        {
-            var generatedDocument = new GeneratedDocument();
-            generatedDocument.CreatePackage(stream);
+        using var stream = new MemoryStream();
+        var generatedDocument = new GeneratedDocument();
+        generatedDocument.CreatePackage(stream);
 
-            var testEntities = new TestEntities();
-            testEntities.EditElements(stream);
-            await testEntities.VerifyElements(stream);
-        }
+        var testEntities = new TestEntities();
+        testEntities.EditElements(stream);
+        await testEntities.VerifyElements(stream);
     }
 }

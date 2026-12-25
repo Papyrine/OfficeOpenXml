@@ -92,7 +92,7 @@ public class OpenXmlDomTestBase
             throw new ArgumentNullException(nameof(path));
         }
 
-        XElement element = null;
+        XElement element;
         using (var stream = part.GetStream())
         using (var reader = XmlReader.Create(stream))
         {
@@ -111,7 +111,7 @@ public class OpenXmlDomTestBase
         foreach (var level in path.Split(separator, StringSplitOptions.RemoveEmptyEntries))
         {
             var ele = level.Split('@');
-            if (ele.Length <= 0 || ele.Length > 2)
+            if (ele.Length is <= 0 or > 2)
             {
                 throw new ArgumentException("The path is invalid!!");
             }
@@ -372,19 +372,17 @@ public class OpenXmlDomTestBase
     internal async Task AppendCollectionOnFile(IFile testfile, GetTargetPart getHostPart, GetTargetElement getHostElement,
         IFile sourceFile, GetTargetPart getSrcPart, GetTargetElement getImportee, AppendCollectionType operationType)
     {
-        using (var target = testfile.Open(true))
-        using (var source = sourceFile.Open(false))
+        using var target = testfile.Open(true);
+        using var source = sourceFile.Open(false);
+        var hostPart = getHostPart(target);
+        var srcHostPart = getSrcPart(source);
+
+        if (!hostPart.IsReflectable() || !srcHostPart.IsReflectable())
         {
-            var hostPart = getHostPart(target);
-            var srcHostPart = getSrcPart(source);
-
-            if (!hostPart.IsReflectable() || !srcHostPart.IsReflectable())
-            {
-                Console.WriteLine("Warning: Either hostPart or srcHostPart is NOT reflectable.");
-            }
-
-            await AppendCollection(hostPart, getHostElement, srcHostPart, getImportee, operationType);
+            Console.WriteLine("Warning: Either hostPart or srcHostPart is NOT reflectable.");
         }
+
+        await AppendCollection(hostPart, getHostElement, srcHostPart, getImportee, operationType);
     }
 
     async Task AppendCollection(OpenXmlPart hostPart, GetTargetElement getHost,
@@ -465,19 +463,17 @@ public class OpenXmlDomTestBase
     private protected async Task PendTestOnFile(IFile testFile, GetTargetPart getHostPart, GetTargetElement getHostElement,
         IFile sourceFile, GetTargetPart getSourcePart, GetTargetElement getSourceHost, PendType pendType)
     {
-        using (var target = testFile.Open(true))
-        using (var source = sourceFile.Open(false))
+        using var target = testFile.Open(true);
+        using var source = sourceFile.Open(false);
+        var hostPart = getHostPart(target);
+        var srcHostPart = getSourcePart(source);
+
+        if (!hostPart.IsReflectable() || !srcHostPart.IsReflectable())
         {
-            var hostPart = getHostPart(target);
-            var srcHostPart = getSourcePart(source);
-
-            if (!hostPart.IsReflectable() || !srcHostPart.IsReflectable())
-            {
-                Assert.Fail("Either hostPart or srcHostPart is NOT reflectable.");
-            }
-
-            await PendTestBody(hostPart, getHostElement, srcHostPart, getSourceHost, pendType);
+            Assert.Fail("Either hostPart or srcHostPart is NOT reflectable.");
         }
+
+        await PendTestBody(hostPart, getHostElement, srcHostPart, getSourceHost, pendType);
     }
 
     /// <summary>
@@ -581,19 +577,17 @@ public class OpenXmlDomTestBase
     private protected async Task InsertTestOnFile(IFile testfile, GetTargetPart getHostPart, GetTargetElement getHostElement,
             IFile sourceFile, GetTargetPart getSourcePart, GetTargetElement getSourceHost, GetTargetElement getRef, InsertType insertType)
     {
-        using (var target = testfile.Open(true))
-        using (var source = sourceFile.Open(false))
+        using var target = testfile.Open(true);
+        using var source = sourceFile.Open(false);
+        var hostPart = getHostPart(target);
+        var srcHostPart = getSourcePart(source);
+
+        if (!hostPart.IsReflectable() || !srcHostPart.IsReflectable())
         {
-            var hostPart = getHostPart(target);
-            var srcHostPart = getSourcePart(source);
-
-            if (!hostPart.IsReflectable() || !srcHostPart.IsReflectable())
-            {
-                Console.WriteLine("Warning: Either hostPart or srcHostPart is NOT reflectable.");
-            }
-
-            await InsertTest(hostPart, getHostElement, srcHostPart, getSourceHost, getRef, InsertType.Before);
+            Console.WriteLine("Warning: Either hostPart or srcHostPart is NOT reflectable.");
         }
+
+        await InsertTest(hostPart, getHostElement, srcHostPart, getSourceHost, getRef, InsertType.Before);
     }
 
     /// <summary>
@@ -718,19 +712,17 @@ public class OpenXmlDomTestBase
     private protected async Task InsertAtOnFile(IFile testfile, GetTargetPart getHostPart, GetTargetElement getHost,
              IFile sourceFile, GetTargetPart getSrcPart, GetTargetElement getImportee, InsertAtPosition posType)
     {
-        using (var target = testfile.Open(true))
-        using (var source = sourceFile.Open(false))
+        using var target = testfile.Open(true);
+        using var source = sourceFile.Open(false);
+        var hostPart = getHostPart(target);
+        var srcHostPart = getSrcPart(source);
+
+        if (!hostPart.IsReflectable() || !srcHostPart.IsReflectable())
         {
-            var hostPart = getHostPart(target);
-            var srcHostPart = getSrcPart(source);
-
-            if (!hostPart.IsReflectable() || !srcHostPart.IsReflectable())
-            {
-                Console.WriteLine("Warning: Either hostPart or srcHostPart is NOT reflectable.");
-            }
-
-            await InsertAt(hostPart, getHost, srcHostPart, getImportee, posType);
+            Console.WriteLine("Warning: Either hostPart or srcHostPart is NOT reflectable.");
         }
+
+        await InsertAt(hostPart, getHost, srcHostPart, getImportee, posType);
     }
 
     async Task InsertAt(OpenXmlPart hostPart, GetTargetElement getHost,
@@ -756,7 +748,6 @@ public class OpenXmlDomTestBase
                 var xbefore = ConvertToXElement(hostPart, hostElement);
 
                 int expectPos;
-                OpenXmlElement result = null;
                 var insertElement = importElement.OuterXml;
 
                 switch (posType)
@@ -781,7 +772,7 @@ public class OpenXmlDomTestBase
                         throw new InvalidOperationException("Operation specified is invalid!!");
                 }
 
-                result = hostElement.InsertAt(importElement.Clone() as OpenXmlElement, expectPos);
+                hostElement.InsertAt(importElement.Clone() as OpenXmlElement, expectPos);
 
                 Console.WriteLine("Saving changes...");
                 main.Save();
@@ -818,19 +809,17 @@ public class OpenXmlDomTestBase
     private protected async Task InsertRelativeOnFile(IFile testfile, GetTargetPart getHostPart, GetTargetElement getHost,
         IFile sourceFile, GetTargetPart getSrcPart, GetTargetElement getImportee, InsertRel posType)
     {
-        using (var target = testfile.Open(true))
-        using (var source = sourceFile.Open(false))
+        using var target = testfile.Open(true);
+        using var source = sourceFile.Open(false);
+        var hostPart = getHostPart(target);
+        var srcHostPart = getSrcPart(source);
+
+        if (!hostPart.IsReflectable() || !srcHostPart.IsReflectable())
         {
-            var hostPart = getHostPart(target);
-            var srcHostPart = getSrcPart(source);
-
-            if (!hostPart.IsReflectable() || !srcHostPart.IsReflectable())
-            {
-                Console.WriteLine("Warning: Either hostPart or srcHostPart is NOT reflectable.");
-            }
-
-            await InsertRelative(hostPart, getHost, srcHostPart, getImportee, posType);
+            Console.WriteLine("Warning: Either hostPart or srcHostPart is NOT reflectable.");
         }
+
+        await InsertRelative(hostPart, getHost, srcHostPart, getImportee, posType);
     }
 
     async Task InsertRelative(OpenXmlPart hostPart, GetTargetElement getHost,
@@ -856,18 +845,17 @@ public class OpenXmlDomTestBase
                 var xBefore = ConvertToXElement(hostPart, hostElement.Parent);
 
                 int expectPos;
-                OpenXmlElement result = null;
                 var insertElement = importElement.OuterXml;
 
                 switch (posType)
                 {
                     case InsertRel.AfterSelf:
                         expectPos = hostElement.Index() + 1;
-                        result = hostElement.InsertAfterSelf(importElement.Clone() as OpenXmlElement);
+                        hostElement.InsertAfterSelf(importElement.Clone() as OpenXmlElement);
                         break;
                     case InsertRel.BeforeSelf:
                         expectPos = hostElement.Index();
-                        result = hostElement.InsertBeforeSelf(importElement.Clone() as OpenXmlElement);
+                        hostElement.InsertBeforeSelf(importElement.Clone() as OpenXmlElement);
                         break;
                     default:
                         throw new InvalidOperationException("Invalid Operation Specified!");
@@ -901,14 +889,12 @@ public class OpenXmlDomTestBase
 
     private protected async Task RemoveAllChildrenOnFile(IFile testfile, GetTargetPart getHostPart, GetTargetElement getHost)
     {
-        using (var target = testfile.Open(true))
-        {
-            var hostPart = getHostPart(target);
-            await RemoveAllChildren(hostPart, getHost);
-        }
+        using var target = testfile.Open(true);
+        var hostPart = getHostPart(target);
+        await RemoveAllChildren(hostPart, getHost);
     }
 
-    async Task RemoveAllChildren(OpenXmlPart hostPart, GetTargetElement getHost)
+    Task RemoveAllChildren(OpenXmlPart hostPart, GetTargetElement getHost)
     {
         Console.WriteLine("Loading root element in {0}...", hostPart.GetType().Name);
         var main = hostPart.RootElement();
@@ -934,22 +920,22 @@ public class OpenXmlDomTestBase
 
             Console.WriteLine("Verifying host element has no children any more...");
             var xbefore = ConvertToXElement(hostPart, hostElement);
-            await VerifyNoChildren(xbefore);
+            return VerifyNoChildren(xbefore);
         }
         else
         {
             Console.WriteLine("Warning: Host element NOT found.");
         }
+
+        return Task.CompletedTask;
     }
 
     private protected async Task RemoveAllTypedChildrenOnFile(IFile testfile, GetTargetPart getHostPart, GetTargetElement getHost, Type deleteType)
     {
-        using (var target = testfile.Open(true))
-        {
-            var hostPart = getHostPart(target);
+        using var target = testfile.Open(true);
+        var hostPart = getHostPart(target);
 
-            await RemoveAllTypedChildren(hostPart, getHost, deleteType);
-        }
+        await RemoveAllTypedChildren(hostPart, getHost, deleteType);
     }
 
     async Task RemoveAllTypedChildren(OpenXmlPart hostPart, GetTargetElement getHost, Type deleteType)
@@ -1013,11 +999,9 @@ public class OpenXmlDomTestBase
 
     private protected async Task RemoveChildOnFile(IFile testfile, GetTargetPart getHostPart, GetTargetElement getHost, GetTargetElement getDelete)
     {
-        using (var target = testfile.Open(true))
-        {
-            var hostPart = getHostPart(target);
-            await RemoveChild(hostPart, getHost, getDelete);
-        }
+        using var target = testfile.Open(true);
+        var hostPart = getHostPart(target);
+        await RemoveChild(hostPart, getHost, getDelete);
     }
 
     /// <summary>
@@ -1026,7 +1010,7 @@ public class OpenXmlDomTestBase
     /// <param name="doc">host part of an existing package</param>
     /// <param name="getTarget">delegate to return target element, which will perform the remove operation</param>
     /// <param name="getDelete">delegate to return the element to be removed</param>
-    async Task RemoveChild(OpenXmlPart hostPart, GetTargetElement getHost, GetTargetElement getDelete)
+    Task RemoveChild(OpenXmlPart hostPart, GetTargetElement getHost, GetTargetElement getDelete)
     {
         Console.WriteLine("Loading root element of {0}...", hostPart.GetType().Name);
         var main = hostPart.RootElement();
@@ -1052,7 +1036,7 @@ public class OpenXmlDomTestBase
 
                 Console.WriteLine("Verifying child removed as expected...");
                 var xAfter = ConvertToXElement(hostPart, hostElement);
-                await VerifyRemove(xAfter, xBefore, childPosition);
+                return VerifyRemove(xAfter, xBefore, childPosition);
             }
             else
             {
@@ -1063,6 +1047,8 @@ public class OpenXmlDomTestBase
         {
             Console.WriteLine("Warning: Host element NOT found.");
         }
+
+        return Task.CompletedTask;
     }
 
     #endregion RemoveChild
@@ -1071,12 +1057,10 @@ public class OpenXmlDomTestBase
 
     private protected async Task RemoveOnFile(IFile testfile, GetTargetPart getHostPart, GetTargetElement getTarget)
     {
-        using (var target = testfile.Open(true))
-        {
-            var hostPart = getHostPart(target);
+        using var target = testfile.Open(true);
+        var hostPart = getHostPart(target);
 
-            await Remove(hostPart, getTarget);
-        }
+        await Remove(hostPart, getTarget);
     }
 
     /// <summary>
@@ -1084,7 +1068,7 @@ public class OpenXmlDomTestBase
     /// </summary>
     /// <param name="hostPart">host part of an existing package</param>
     /// <param name="getTarget">delegate to return target element, which will perform the remove operation</param>
-    async Task Remove(OpenXmlPart hostPart, GetTargetElement getTarget)
+    Task Remove(OpenXmlPart hostPart, GetTargetElement getTarget)
     {
         Console.WriteLine("Loading root element of {0}...", hostPart.GetType().Name);
         var main = hostPart.RootElement();
@@ -1110,7 +1094,7 @@ public class OpenXmlDomTestBase
 
                 Console.WriteLine("Verifying target removed as expected...");
                 var xAfter = ConvertToXElement(hostPart, parent);
-                await VerifyRemove(xAfter, xBefore, targetPosition);
+                return VerifyRemove(xAfter, xBefore, targetPosition);
             }
             else
             {
@@ -1121,6 +1105,8 @@ public class OpenXmlDomTestBase
         {
             Console.WriteLine("Warning: Target element NOT found.");
         }
+
+        return Task.CompletedTask;
     }
 
     #endregion Remove
@@ -1130,19 +1116,17 @@ public class OpenXmlDomTestBase
     private protected async Task ReplaceChildOnFile(IFile testfile, GetTargetPart getHostPart, GetTargetElement getHost, GetTargetElement getTarget,
         IFile sourceFile, GetTargetPart getSrcPart, GetTargetElement getReplace, Type replaceType)
     {
-        using (var target = testfile.Open(true))
-        using (var source = sourceFile.Open(false))
+        using var target = testfile.Open(true);
+        using var source = sourceFile.Open(false);
+        var hostPart = getHostPart(target);
+        var srcHostPart = getSrcPart(source);
+
+        if (!hostPart.IsReflectable() || !srcHostPart.IsReflectable())
         {
-            var hostPart = getHostPart(target);
-            var srcHostPart = getSrcPart(source);
-
-            if (!hostPart.IsReflectable() || !srcHostPart.IsReflectable())
-            {
-                Console.WriteLine("Warning: Either hostPart or srcHostPart is NOT reflectable.");
-            }
-
-            await ReplaceChild(hostPart, getHost, getTarget, srcHostPart, getReplace, replaceType);
+            Console.WriteLine("Warning: Either hostPart or srcHostPart is NOT reflectable.");
         }
+
+        await ReplaceChild(hostPart, getHost, getTarget, srcHostPart, getReplace, replaceType);
     }
 
     async Task ReplaceChild(OpenXmlPart hostPart, GetTargetElement getHost, GetTargetElement getTarget,
@@ -1283,17 +1267,15 @@ public class OpenXmlDomTestBase
 
     private protected async Task GetAttributeOnFile(IFile testfile, GetTargetPart getHostPart, GetTargetElement getHost)
     {
-        using (var target = testfile.Open(true))
+        using var target = testfile.Open(true);
+        var hostPart = getHostPart(target);
+
+        if (!hostPart.IsReflectable())
         {
-            var hostPart = getHostPart(target);
-
-            if (!hostPart.IsReflectable())
-            {
-                Console.WriteLine("Warning: Either hostPart is NOT reflectable.");
-            }
-
-            await GetAttribute(hostPart, getHost);
+            Console.WriteLine("Warning: Either hostPart is NOT reflectable.");
         }
+
+        await GetAttribute(hostPart, getHost);
     }
 
     async Task GetAttribute(OpenXmlPart hostPart, GetTargetElement getHost)
@@ -1327,17 +1309,15 @@ public class OpenXmlDomTestBase
 
     private protected async Task GetAttributesOnFile(IFile testfile, GetTargetPart getHostPart, GetTargetElement getHost)
     {
-        using (var target = testfile.Open(true))
+        using var target = testfile.Open(true);
+        var hostPart = getHostPart(target);
+
+        if (!hostPart.IsReflectable())
         {
-            var hostPart = getHostPart(target);
-
-            if (!hostPart.IsReflectable())
-            {
-                Console.WriteLine("Warning: Either hostPart is NOT reflectable.");
-            }
-
-            await GetAttributes(hostPart, getHost);
+            Console.WriteLine("Warning: Either hostPart is NOT reflectable.");
         }
+
+        await GetAttributes(hostPart, getHost);
     }
 
     async Task GetAttributes(OpenXmlPart hostPart, GetTargetElement getHost)
@@ -1384,22 +1364,20 @@ public class OpenXmlDomTestBase
     private protected async Task SetAttributeOnFile(IFile testfile, GetTargetPart getHostPart, GetTargetElement getHost,
         IFile sourceFile, GetTargetPart getSrcPart, GetTargetElement getImportee, GetTargetAttribute getAttribute)
     {
-        using (var target = testfile.Open(true))
-        using (var source = sourceFile.Open(false))
+        using var target = testfile.Open(true);
+        using var source = sourceFile.Open(false);
+        var hostPart = getHostPart(target);
+        var srcHostPart = getSrcPart(source);
+
+        if (!hostPart.IsReflectable() || !srcHostPart.IsReflectable())
         {
-            var hostPart = getHostPart(target);
-            var srcHostPart = getSrcPart(source);
-
-            if (!hostPart.IsReflectable() || !srcHostPart.IsReflectable())
-            {
-                Console.WriteLine("Warning: Either hostPart or srcHostPart is NOT reflectable.");
-            }
-
-            await SetAttribute(hostPart, getHost, srcHostPart, getImportee, getAttribute);
+            Console.WriteLine("Warning: Either hostPart or srcHostPart is NOT reflectable.");
         }
+
+        await SetAttribute(hostPart, getHost, srcHostPart, getImportee, getAttribute);
     }
 
-    async Task SetAttribute(OpenXmlPart hostPart, GetTargetElement getHost,
+    static async Task SetAttribute(OpenXmlPart hostPart, GetTargetElement getHost,
         OpenXmlPart srcPart, GetTargetElement getImportee, GetTargetAttribute getAttribute)
     {
         Console.WriteLine("Loading root element from hosting part...");
@@ -1454,22 +1432,20 @@ public class OpenXmlDomTestBase
     private protected async Task SetAttributesOnFile(IFile testfile, GetTargetPart getHostPart, GetTargetElement getHost,
         IFile sourceFile, GetTargetPart getSrcPart, GetTargetElement getImportee)
     {
-        using (var target = testfile.Open(true))
-        using (var source = sourceFile.Open(false))
+        using var target = testfile.Open(true);
+        using var source = sourceFile.Open(false);
+        var hostPart = getHostPart(target);
+        var srcHostPart = getSrcPart(source);
+
+        if (!hostPart.IsReflectable() || !srcHostPart.IsReflectable())
         {
-            var hostPart = getHostPart(target);
-            var srcHostPart = getSrcPart(source);
-
-            if (!hostPart.IsReflectable() || !srcHostPart.IsReflectable())
-            {
-                Console.WriteLine("Warning: Either hostPart or srcHostPart is NOT reflectable.");
-            }
-
-            await SetAttributes(hostPart, getHost, srcHostPart, getImportee);
+            Console.WriteLine("Warning: Either hostPart or srcHostPart is NOT reflectable.");
         }
+
+        await SetAttributes(hostPart, getHost, srcHostPart, getImportee);
     }
 
-    async Task SetAttributes(OpenXmlPart hostPart, GetTargetElement getHost,
+    static async Task SetAttributes(OpenXmlPart hostPart, GetTargetElement getHost,
         OpenXmlPart srcPart, GetTargetElement getImportee)
     {
         Console.WriteLine("Loading root element from hosting part...");
@@ -1530,17 +1506,15 @@ public class OpenXmlDomTestBase
 
     private protected async Task RemoveAttributeOnFile(IFile testfile, GetTargetPart getHostPart, GetTargetElement getHost, GetTargetAttribute getRemoveAttribute)
     {
-        using (var target = testfile.Open(true))
+        using var target = testfile.Open(true);
+        var hostPart = getHostPart(target);
+
+        if (!hostPart.IsReflectable())
         {
-            var hostPart = getHostPart(target);
-
-            if (!hostPart.IsReflectable())
-            {
-                Console.WriteLine("Warning: Either hostPart is NOT reflectable.");
-            }
-
-            await RemoveAttribute(hostPart, getHost, getRemoveAttribute);
+            Console.WriteLine("Warning: Either hostPart is NOT reflectable.");
         }
+
+        await RemoveAttribute(hostPart, getHost, getRemoveAttribute);
     }
 
     async Task RemoveAttribute(OpenXmlPart hostPart, GetTargetElement getHost, GetTargetAttribute getRemoveAttribute)
@@ -1597,17 +1571,15 @@ public class OpenXmlDomTestBase
 
     private protected async Task ClearAllAttributesOnFile(IFile testfile, GetTargetPart getHostPart, GetTargetElement getHost)
     {
-        using (var target = testfile.Open(true))
+        using var target = testfile.Open(true);
+        var hostPart = getHostPart(target);
+
+        if (!hostPart.IsReflectable())
         {
-            var hostPart = getHostPart(target);
-
-            if (!hostPart.IsReflectable())
-            {
-                Console.WriteLine("Warning: Either hostPart is NOT reflectable.");
-            }
-
-            await ClearAllAttributes(hostPart, getHost);
+            Console.WriteLine("Warning: Either hostPart is NOT reflectable.");
         }
+
+        await ClearAllAttributes(hostPart, getHost);
     }
 
     async Task ClearAllAttributes(OpenXmlPart hostPart, GetTargetElement getHost)
@@ -1653,19 +1625,17 @@ public class OpenXmlDomTestBase
     private protected async Task AddNamespaceDeclarationOnFile(IFile testfile, GetTargetPart getHostPart, GetTargetElement getHost,
         IFile sourceFile, GetTargetPart getSrcPart, GetTargetElement getImportee, GetTargetNamespaceDeclaration getNamespaceDeclaration)
     {
-        using (var target = testfile.Open(true))
-        using (var source = sourceFile.Open(false))
+        using var target = testfile.Open(true);
+        using var source = sourceFile.Open(false);
+        var hostPart = getHostPart(target);
+        var srcHostPart = getSrcPart(source);
+
+        if (!hostPart.IsReflectable() || !srcHostPart.IsReflectable())
         {
-            var hostPart = getHostPart(target);
-            var srcHostPart = getSrcPart(source);
-
-            if (!hostPart.IsReflectable() || !srcHostPart.IsReflectable())
-            {
-                Console.WriteLine("Warning: Either hostPart or srcHostPart is NOT reflectable.");
-            }
-
-            await AddNamespaceDeclaration(hostPart, getHost, srcHostPart, getImportee, getNamespaceDeclaration);
+            Console.WriteLine("Warning: Either hostPart or srcHostPart is NOT reflectable.");
         }
+
+        await AddNamespaceDeclaration(hostPart, getHost, srcHostPart, getImportee, getNamespaceDeclaration);
     }
 
     async Task AddNamespaceDeclaration(OpenXmlPart hostPart, GetTargetElement getHost,
@@ -1744,17 +1714,15 @@ public class OpenXmlDomTestBase
 
     private protected async Task RemoveNamespaceDeclarationOnFile(IFile testfile, GetTargetPart getHostPart, GetTargetElement getHost, GetTargetNamespaceDeclaration getRemoveNS)
     {
-        using (var target = testfile.Open(true))
+        using var target = testfile.Open(true);
+        var hostPart = getHostPart(target);
+
+        if (!hostPart.IsReflectable())
         {
-            var hostPart = getHostPart(target);
-
-            if (!hostPart.IsReflectable())
-            {
-                Console.WriteLine("Warning: Either hostPart is NOT reflectable.");
-            }
-
-            await RemoveNamespaceDeclaration(hostPart, getHost, getRemoveNS);
+            Console.WriteLine("Warning: Either hostPart is NOT reflectable.");
         }
+
+        await RemoveNamespaceDeclaration(hostPart, getHost, getRemoveNS);
     }
 
     async Task RemoveNamespaceDeclaration(OpenXmlPart hostPart, GetTargetElement getHost, GetTargetNamespaceDeclaration getRemoveNS)
@@ -1821,17 +1789,15 @@ public class OpenXmlDomTestBase
 
     private protected async Task NamespaceDeclarationsOnFile(IFile testfile, GetTargetPart getHostPart, GetTargetElement getHost)
     {
-        using (var target = testfile.Open(true))
+        using var target = testfile.Open(true);
+        var hostPart = getHostPart(target);
+
+        if (!hostPart.IsReflectable())
         {
-            var hostPart = getHostPart(target);
-
-            if (!hostPart.IsReflectable())
-            {
-                Console.WriteLine("Warning: Either hostPart is NOT reflectable.");
-            }
-
-            await NamespaceDeclarations(hostPart, getHost);
+            Console.WriteLine("Warning: Either hostPart is NOT reflectable.");
         }
+
+        await NamespaceDeclarations(hostPart, getHost);
     }
 
     async Task NamespaceDeclarations(OpenXmlPart hostPart, GetTargetElement getHost)
@@ -1887,17 +1853,15 @@ public class OpenXmlDomTestBase
 
     private protected async Task GetOuterXmlOnFile(IFile testfile, GetTargetPart getHostPart, GetTargetElement getHost)
     {
-        using (var target = testfile.Open(true))
+        using var target = testfile.Open(true);
+        var hostPart = getHostPart(target);
+
+        if (!hostPart.IsReflectable())
         {
-            var hostPart = getHostPart(target);
-
-            if (!hostPart.IsReflectable())
-            {
-                Console.WriteLine("Warning: Current HostPart is NOT reflectable.");
-            }
-
-            await GetOuterXml(hostPart, getHost);
+            Console.WriteLine("Warning: Current HostPart is NOT reflectable.");
         }
+
+        await GetOuterXml(hostPart, getHost);
     }
 
     async Task GetOuterXml(OpenXmlPart hostPart, GetTargetElement getHost)
@@ -1932,17 +1896,15 @@ public class OpenXmlDomTestBase
 
     private protected async Task CloneOnFile(IFile testfile, GetTargetPart getHostPart, GetTargetElement getHost)
     {
-        using (var target = testfile.Open(true))
+        using var target = testfile.Open(true);
+        var hostPart = getHostPart(target);
+
+        if (!hostPart.IsReflectable())
         {
-            var hostPart = getHostPart(target);
-
-            if (!hostPart.IsReflectable())
-            {
-                Console.WriteLine("Warning: Current hostPart is NOT reflectable.");
-            }
-
-            await Clone(hostPart, getHost);
+            Console.WriteLine("Warning: Current hostPart is NOT reflectable.");
         }
+
+        await Clone(hostPart, getHost);
     }
 
     async Task Clone(OpenXmlPart hostPart, GetTargetElement getHost)
@@ -1978,17 +1940,15 @@ public class OpenXmlDomTestBase
 
     private protected async Task CloneNodeFalseOnFile(IFile testfile, GetTargetPart getHostPart, GetTargetElement getHost)
     {
-        using (var target = testfile.Open(true))
+        using var target = testfile.Open(true);
+        var hostPart = getHostPart(target);
+
+        if (!hostPart.IsReflectable())
         {
-            var hostPart = getHostPart(target);
-
-            if (!hostPart.IsReflectable())
-            {
-                Console.WriteLine("Warning: Current hostPart is NOT reflectable.");
-            }
-
-            await CloneNodeFalse(hostPart, getHost);
+            Console.WriteLine("Warning: Current hostPart is NOT reflectable.");
         }
+
+        await CloneNodeFalse(hostPart, getHost);
     }
 
     async Task CloneNodeFalse(OpenXmlPart hostPart, GetTargetElement getHost)
@@ -2037,17 +1997,15 @@ public class OpenXmlDomTestBase
 
     private protected async Task GetInnerXmlOnFile(IFile testfile, GetTargetPart getHostPart, GetTargetElement getHost)
     {
-        using (var target = testfile.Open(true))
+        using var target = testfile.Open(true);
+        var hostPart = getHostPart(target);
+
+        if (!hostPart.IsReflectable())
         {
-            var hostPart = getHostPart(target);
-
-            if (!hostPart.IsReflectable())
-            {
-                Console.WriteLine("Warning: Current hostPart is NOT reflectable.");
-            }
-
-            await GetInnerXml(hostPart, getHost);
+            Console.WriteLine("Warning: Current hostPart is NOT reflectable.");
         }
+
+        await GetInnerXml(hostPart, getHost);
     }
 
     async Task GetInnerXml(OpenXmlPart hostPart, GetTargetElement getHost)
@@ -2085,19 +2043,17 @@ public class OpenXmlDomTestBase
     private protected async Task SetInnerXmlOnFile(IFile testfile, GetTargetPart getHostPart, GetTargetElement getHost,
         IFile sourceFile, GetTargetPart getSrcPart, GetTargetElement getImportee)
     {
-        using (var target = testfile.Open(true))
-        using (var source = sourceFile.Open(false))
+        using var target = testfile.Open(true);
+        using var source = sourceFile.Open(false);
+        var hostPart = getHostPart(target);
+        var srcHostPart = getSrcPart(source);
+
+        if (!hostPart.IsReflectable() || !srcHostPart.IsReflectable())
         {
-            var hostPart = getHostPart(target);
-            var srcHostPart = getSrcPart(source);
-
-            if (!hostPart.IsReflectable() || !srcHostPart.IsReflectable())
-            {
-                Console.WriteLine("Warning: Either hostPart or srcHostPart is NOT reflectable.");
-            }
-
-            await SetInnerXml(hostPart, getHost, srcHostPart, getImportee);
+            Console.WriteLine("Warning: Either hostPart or srcHostPart is NOT reflectable.");
         }
+
+        await SetInnerXml(hostPart, getHost, srcHostPart, getImportee);
     }
 
     async Task SetInnerXml(OpenXmlPart hostPart, GetTargetElement getHost,
@@ -2176,17 +2132,15 @@ public class OpenXmlDomTestBase
 
     private protected async Task WriteToOnFile(IFile testfile, GetTargetPart getHostPart, GetTargetElement getHost)
     {
-        using (var target = testfile.Open(true))
+        using var target = testfile.Open(true);
+        var hostPart = getHostPart(target);
+
+        if (!hostPart.IsReflectable())
         {
-            var hostPart = getHostPart(target);
-
-            if (!hostPart.IsReflectable())
-            {
-                Console.WriteLine("Warning: Either hostPart is NOT reflectable.");
-            }
-
-            await WriteTo(hostPart, getHost);
+            Console.WriteLine("Warning: Either hostPart is NOT reflectable.");
         }
+
+        await WriteTo(hostPart, getHost);
     }
 
     async Task WriteTo(OpenXmlPart hostPart, GetTargetElement getHost)
@@ -2266,7 +2220,7 @@ public class OpenXmlDomTestBase
     }
 
     // The events are raised synchronously, so their handlers can't use awaited assertions.
-    void ExpectedElementInserting(object sender, ElementEventArgs args)
+    static void ExpectedElementInserting(object sender, ElementEventArgs args)
     {
         Console.WriteLine("ElementInserting event caught.");
         Console.WriteLine("[ElementInserting] Inserting {0} to {1}...", args.Element.GetFullName(), args.ParentElement.GetFullName());
@@ -2278,10 +2232,10 @@ public class OpenXmlDomTestBase
         SyncAssert.True(!ReferenceEquals(sender, args.Element.OpenXmlElementContext), "The element has the same context");
     }
 
-    void SurprisingElementInserting(object sender, ElementEventArgs args) =>
+    static void SurprisingElementInserting(object sender, ElementEventArgs args) =>
         Assert.Fail("ElementInserting event caught.");
 
-    void ExpectedElementInserted(object sender, ElementEventArgs args)
+    static void ExpectedElementInserted(object sender, ElementEventArgs args)
     {
         Console.WriteLine("ElementInserted event caught.");
         Console.WriteLine("[ElementInserted] Inserted {0} to {1}...", args.Element.GetFullName(), args.ParentElement.GetFullName());
@@ -2293,10 +2247,10 @@ public class OpenXmlDomTestBase
         SyncAssert.True(ReferenceEquals(sender, args.Element.OpenXmlElementContext), "The element has a different context");
     }
 
-    void SurprisingElementInserted(object sender, ElementEventArgs args) =>
+    static void SurprisingElementInserted(object sender, ElementEventArgs args) =>
         Assert.Fail("ElementInserted event caught.");
 
-    void ExpectedElementRemoving(object sender, ElementEventArgs args)
+    static void ExpectedElementRemoving(object sender, ElementEventArgs args)
     {
         Console.WriteLine("ElementRemoving event caught.");
         Console.WriteLine("[ElementRemoving] Removing {0} from {1}...", args.Element.GetFullName(), args.ParentElement.GetFullName());
@@ -2309,10 +2263,10 @@ public class OpenXmlDomTestBase
         SyncAssert.True(ReferenceEquals(sender, args.Element.OpenXmlElementContext), "The element has a different context");
     }
 
-    void SurprisingElementRemoving(object sender, ElementEventArgs args) =>
+    static void SurprisingElementRemoving(object sender, ElementEventArgs args) =>
         Assert.Fail("ElementRemoving event caught.");
 
-    void ExpectedElementRemoved(object sender, ElementEventArgs args)
+    static void ExpectedElementRemoved(object sender, ElementEventArgs args)
     {
         Console.WriteLine("ElementRemoved event caught.");
         Console.WriteLine("[ElementRemoved] Removed {0} from {1}...", args.Element.GetFullName(), args.ParentElement.GetFullName());
@@ -2324,7 +2278,7 @@ public class OpenXmlDomTestBase
         SyncAssert.True(!ReferenceEquals(sender, args.Element.OpenXmlElementContext), "The element has the same context");
     }
 
-    void SurprisingElementRemoved(object sender, ElementEventArgs args) =>
+    static void SurprisingElementRemoved(object sender, ElementEventArgs args) =>
         Assert.Fail("ElementRemoved event caught.");
 
     #endregion EventHandlers
@@ -2604,7 +2558,7 @@ public class OpenXmlDomTestBase
         await Assert.That(targetElement.Compare(originalElement)).IsTrue().Because("Two elements are not same");
     }
 
-    internal async Task VerifyEqual(XElement xelement, OpenXmlElement oelement, OpenXmlPart part) => await VerifyEqual(xelement, ConvertToXElement(part, oelement), null);
+    internal Task VerifyEqual(XElement xelement, OpenXmlElement oelement, OpenXmlPart part) => VerifyEqual(xelement, ConvertToXElement(part, oelement), null);
 
     internal void VerifyEqual<T>(IEnumerable<XElement> xElement, IEnumerable<T> oElement, OpenXmlPart part)
         where T : OpenXmlElement

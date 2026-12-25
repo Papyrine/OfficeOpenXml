@@ -134,7 +134,10 @@ public static class CategoryIdentifier
 
         for (var i = 0; i < keywords.Length; i++)
         {
-            var nodes = cur.Children.Where(c => c.Text == keywords[i]);
+            var nodes = cur
+                .Children
+                .Where(c => c.Text == keywords[i])
+                .ToList();
 
             Debug.Assert(!nodes.Any() || nodes.Count() == 1);
 
