@@ -1,7 +1,8 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-sealed class FilePackageFeature : StreamPackageFeature, IPackageStreamFeature
+sealed class FilePackageFeature : StreamPackageFeature,
+    IPackageStreamFeature
 {
     readonly string path;
 
@@ -31,6 +32,13 @@ sealed class FilePackageFeature : StreamPackageFeature, IPackageStreamFeature
         }
 
         if (Mode == mode && Access == access)
+        {
+            return Stream;
+        }
+
+        // A file that was opened for reading is never opened for writing. What has to be written, such as
+        // the rewritten target of a malformed link, goes to the copy that EnableWriteableStream made of it.
+        if (Access == FileAccess.Read && access != FileAccess.Read)
         {
             return Stream;
         }
