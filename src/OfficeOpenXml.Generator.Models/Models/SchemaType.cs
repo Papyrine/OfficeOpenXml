@@ -41,8 +41,8 @@ public class SchemaType
             .Select(e => e.Name)
             .Concat(AdditionalElements)
             .Distinct()
-            .OrderBy(e => e.Type.Prefix)
-            .ThenBy(e => e.Type.Name)
+            .OrderBy(e => e.Type.Prefix, StringComparer.Ordinal)
+            .ThenBy(e => e.Type.Name, StringComparer.Ordinal)
     ];
 
     public IEnumerable<Particle> Elements

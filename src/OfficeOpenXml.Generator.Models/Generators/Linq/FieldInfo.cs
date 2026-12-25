@@ -7,7 +7,8 @@ using OfficeOpenXml.Generator.Models;
 /// <summary>
 /// Represents an XName field.
 /// </summary>
-class FieldInfo : IComparable<FieldInfo>, IEquatable<FieldInfo>
+class FieldInfo : IComparable<FieldInfo>,
+    IEquatable<FieldInfo>
 {
     const string emptyNamespace = "NoNamespace";
 
@@ -20,7 +21,7 @@ class FieldInfo : IComparable<FieldInfo>, IEquatable<FieldInfo>
     readonly HashSet<SchemaType> attributeContainerMetadata = [];
     readonly HashSet<SchemaAttribute> attributeMetadata = [];
 
-    readonly SortedSet<string> attributePropertyNames = [];
+    readonly SortedSet<string> attributePropertyNames = new(StringComparer.Ordinal);
 
     /// <summary>
     /// Initializes a new instance with the given <see cref="QName" />.
@@ -71,51 +72,40 @@ class FieldInfo : IComparable<FieldInfo>, IEquatable<FieldInfo>
     /// </summary>
     public string QualifiedName => string.IsNullOrEmpty(Prefix) ? LocalName : Prefix + ":" + LocalName;
 
+    // These sort by prefix and then by name, which is the order of QName. Sorting the text "prefix:name" by
+    // ordinal would put "s14:effect" before "s:text", because a digit comes before a colon.
     public IEnumerable<QName> ParentQualifiedNames =>
         parentMetadata
-            .OrderBy(GetQualifiedName)
-            .Select(em => em.Name.QName)
-            .Distinct();
-
-    public IEnumerable<QName> ChildQualifiedNames =>
-        childMetadata
-            .OrderBy(GetQualifiedName)
-            .Select(em => em.Name.QName)
-            .Distinct();
-
-    public IEnumerable<QName> AttributeContainerQualifiedNames =>
-        attributeContainerMetadata
-            .OrderBy(GetQualifiedName)
-            .Select(em => em.Name.QName)
-            .Distinct();
-
-    public IEnumerable<QName> ElementAttributeQualifiedNames =>
-        elementMetadata
-            .SelectMany(em => em.Attributes)
-            .OrderBy(GetQualifiedName)
-            .Select(am => am.QName)
-            .Distinct();
-
-    public IEnumerable<string> ElementClassNames =>
-       elementMetadata
-            .Select(e => services.FindClassName(e.Name, fullyQualified: false))
+            .Select(_ => _.Name.QName)
             .Distinct()
             .Order();
 
+    public IEnumerable<QName> ChildQualifiedNames =>
+        childMetadata
+            .Select(_ => _.Name.QName)
+            .Distinct()
+            .Order();
+
+    public IEnumerable<QName> AttributeContainerQualifiedNames =>
+        attributeContainerMetadata
+            .Select(_ => _.Name.QName)
+            .Distinct()
+            .Order();
+
+    public IEnumerable<QName> ElementAttributeQualifiedNames =>
+        elementMetadata
+            .SelectMany(_ => _.Attributes)
+            .Select(_ => _.QName)
+            .Distinct()
+            .Order();
+
+    public IEnumerable<string> ElementClassNames =>
+        elementMetadata
+            .Select(e => services.FindClassName(e.Name, fullyQualified: false))
+            .Distinct()
+            .Order(StringComparer.Ordinal);
+
     public IEnumerable<string> AttributePropertyNames => attributePropertyNames;
-
-    static string GetQualifiedName(SchemaType metadata)
-    {
-        return GetQualifiedName(metadata.Name.QName);
-    }
-
-    static string GetQualifiedName(SchemaAttribute metadata)
-    {
-        return GetQualifiedName(metadata.QName);
-    }
-
-    static string GetQualifiedName(QName qName)
-        => qName.ToString();
 
     public void AddElementMetadata(SchemaType element)
     {
@@ -167,7 +157,7 @@ class FieldInfo : IComparable<FieldInfo>, IEquatable<FieldInfo>
             return true;
         }
 
-        return obj.GetType() == GetType() && Equals((FieldInfo)obj);
+        return obj.GetType() == GetType() && Equals((FieldInfo) obj);
     }
 
     /// <inheritdoc />

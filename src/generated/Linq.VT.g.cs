@@ -421,7 +421,7 @@ namespace OfficeOpenXml.Linq
         /// <remarks>
         /// <para>As an XML element, it:</para>
         /// <list type="bullet">
-        /// <item><description>has the following parent XML elements: <see cref="AP.HeadingPairs" />, <see cref="AP.HLinks" />, <see cref="AP.TitlesOfParts" />, <see cref="OP.property" />, <see cref="variant" />.</description></item>
+        /// <item><description>has the following parent XML elements: <see cref="AP.HLinks" />, <see cref="AP.HeadingPairs" />, <see cref="AP.TitlesOfParts" />, <see cref="OP.property" />, <see cref="variant" />.</description></item>
         /// <item><description>has the following child XML elements: <see cref="@bool" />, <see cref="bstr" />, <see cref="cf" />, <see cref="clsid" />, <see cref="cy" />, <see cref="date" />, <see cref="error" />, <see cref="filetime" />, <see cref="i1" />, <see cref="i2" />, <see cref="i4" />, <see cref="i8" />, <see cref="lpstr" />, <see cref="lpwstr" />, <see cref="r4" />, <see cref="r8" />, <see cref="ui1" />, <see cref="ui2" />, <see cref="ui4" />, <see cref="ui8" />, <see cref="variant" />.</description></item>
         /// <item><description>has the following XML attributes: <see cref="NoNamespace.baseType" />, <see cref="NoNamespace.size" />.</description></item>
         /// <item><description>corresponds to the following strongly-typed classes: VTVector.</description></item>

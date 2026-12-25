@@ -1897,8 +1897,8 @@ namespace OfficeOpenXml.Vml
     ///   <item><description><see cref="OfficeOpenXml.Vml.Path" /> <c>&lt;v:path></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Vml.Shadow" /> <c>&lt;v:shadow></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Vml.Stroke" /> <c>&lt;v:stroke></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Vml.TextBox" /> <c>&lt;v:textbox></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Vml.TextPath" /> <c>&lt;v:textpath></c></description></item>
+    ///   <item><description><see cref="OfficeOpenXml.Vml.TextBox" /> <c>&lt;v:textbox></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Vml.Wordprocessing.AnchorLock" /> <c>&lt;w10:anchorlock></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Vml.Wordprocessing.TopBorder" /> <c>&lt;w10:bordertop></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Vml.Wordprocessing.BottomBorder" /> <c>&lt;w10:borderbottom></c></description></item>
@@ -2632,8 +2632,8 @@ namespace OfficeOpenXml.Vml
             builder.AddChild(OfficeOpenXml.Vml.Path.ElementType, static () => new OfficeOpenXml.Vml.Path());
             builder.AddChild(OfficeOpenXml.Vml.Shadow.ElementType, static () => new OfficeOpenXml.Vml.Shadow());
             builder.AddChild(OfficeOpenXml.Vml.Stroke.ElementType, static () => new OfficeOpenXml.Vml.Stroke());
-            builder.AddChild(OfficeOpenXml.Vml.TextBox.ElementType, static () => new OfficeOpenXml.Vml.TextBox());
             builder.AddChild(OfficeOpenXml.Vml.TextPath.ElementType, static () => new OfficeOpenXml.Vml.TextPath());
+            builder.AddChild(OfficeOpenXml.Vml.TextBox.ElementType, static () => new OfficeOpenXml.Vml.TextBox());
             builder.AddChild(OfficeOpenXml.Vml.Wordprocessing.AnchorLock.ElementType, static () => new OfficeOpenXml.Vml.Wordprocessing.AnchorLock());
             builder.AddChild(OfficeOpenXml.Vml.Wordprocessing.TopBorder.ElementType, static () => new OfficeOpenXml.Vml.Wordprocessing.TopBorder());
             builder.AddChild(OfficeOpenXml.Vml.Wordprocessing.BottomBorder.ElementType, static () => new OfficeOpenXml.Vml.Wordprocessing.BottomBorder());
@@ -2767,8 +2767,8 @@ namespace OfficeOpenXml.Vml
     ///   <item><description><see cref="OfficeOpenXml.Vml.Path" /> <c>&lt;v:path></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Vml.Shadow" /> <c>&lt;v:shadow></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Vml.Stroke" /> <c>&lt;v:stroke></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Vml.TextBox" /> <c>&lt;v:textbox></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Vml.TextPath" /> <c>&lt;v:textpath></c></description></item>
+    ///   <item><description><see cref="OfficeOpenXml.Vml.TextBox" /> <c>&lt;v:textbox></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Vml.Wordprocessing.AnchorLock" /> <c>&lt;w10:anchorlock></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Vml.Wordprocessing.TopBorder" /> <c>&lt;w10:bordertop></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Vml.Wordprocessing.BottomBorder" /> <c>&lt;w10:borderbottom></c></description></item>
@@ -3481,8 +3481,8 @@ namespace OfficeOpenXml.Vml
             builder.AddChild(OfficeOpenXml.Vml.Path.ElementType, static () => new OfficeOpenXml.Vml.Path());
             builder.AddChild(OfficeOpenXml.Vml.Shadow.ElementType, static () => new OfficeOpenXml.Vml.Shadow());
             builder.AddChild(OfficeOpenXml.Vml.Stroke.ElementType, static () => new OfficeOpenXml.Vml.Stroke());
-            builder.AddChild(OfficeOpenXml.Vml.TextBox.ElementType, static () => new OfficeOpenXml.Vml.TextBox());
             builder.AddChild(OfficeOpenXml.Vml.TextPath.ElementType, static () => new OfficeOpenXml.Vml.TextPath());
+            builder.AddChild(OfficeOpenXml.Vml.TextBox.ElementType, static () => new OfficeOpenXml.Vml.TextBox());
             builder.AddChild(OfficeOpenXml.Vml.Wordprocessing.AnchorLock.ElementType, static () => new OfficeOpenXml.Vml.Wordprocessing.AnchorLock());
             builder.AddChild(OfficeOpenXml.Vml.Wordprocessing.TopBorder.ElementType, static () => new OfficeOpenXml.Vml.Wordprocessing.TopBorder());
             builder.AddChild(OfficeOpenXml.Vml.Wordprocessing.BottomBorder.ElementType, static () => new OfficeOpenXml.Vml.Wordprocessing.BottomBorder());
@@ -4342,8 +4342,8 @@ namespace OfficeOpenXml.Vml
     ///   <item><description><see cref="OfficeOpenXml.Vml.Path" /> <c>&lt;v:path></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Vml.Shadow" /> <c>&lt;v:shadow></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Vml.Stroke" /> <c>&lt;v:stroke></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Vml.TextBox" /> <c>&lt;v:textbox></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Vml.TextPath" /> <c>&lt;v:textpath></c></description></item>
+    ///   <item><description><see cref="OfficeOpenXml.Vml.TextBox" /> <c>&lt;v:textbox></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Vml.Wordprocessing.AnchorLock" /> <c>&lt;w10:anchorlock></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Vml.Wordprocessing.TopBorder" /> <c>&lt;w10:bordertop></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Vml.Wordprocessing.BottomBorder" /> <c>&lt;w10:borderbottom></c></description></item>
@@ -5045,8 +5045,8 @@ namespace OfficeOpenXml.Vml
             builder.AddChild(OfficeOpenXml.Vml.Path.ElementType, static () => new OfficeOpenXml.Vml.Path());
             builder.AddChild(OfficeOpenXml.Vml.Shadow.ElementType, static () => new OfficeOpenXml.Vml.Shadow());
             builder.AddChild(OfficeOpenXml.Vml.Stroke.ElementType, static () => new OfficeOpenXml.Vml.Stroke());
-            builder.AddChild(OfficeOpenXml.Vml.TextBox.ElementType, static () => new OfficeOpenXml.Vml.TextBox());
             builder.AddChild(OfficeOpenXml.Vml.TextPath.ElementType, static () => new OfficeOpenXml.Vml.TextPath());
+            builder.AddChild(OfficeOpenXml.Vml.TextBox.ElementType, static () => new OfficeOpenXml.Vml.TextBox());
             builder.AddChild(OfficeOpenXml.Vml.Wordprocessing.AnchorLock.ElementType, static () => new OfficeOpenXml.Vml.Wordprocessing.AnchorLock());
             builder.AddChild(OfficeOpenXml.Vml.Wordprocessing.TopBorder.ElementType, static () => new OfficeOpenXml.Vml.Wordprocessing.TopBorder());
             builder.AddChild(OfficeOpenXml.Vml.Wordprocessing.BottomBorder.ElementType, static () => new OfficeOpenXml.Vml.Wordprocessing.BottomBorder());
@@ -5180,8 +5180,8 @@ namespace OfficeOpenXml.Vml
     ///   <item><description><see cref="OfficeOpenXml.Vml.Path" /> <c>&lt;v:path></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Vml.Shadow" /> <c>&lt;v:shadow></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Vml.Stroke" /> <c>&lt;v:stroke></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Vml.TextBox" /> <c>&lt;v:textbox></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Vml.TextPath" /> <c>&lt;v:textpath></c></description></item>
+    ///   <item><description><see cref="OfficeOpenXml.Vml.TextBox" /> <c>&lt;v:textbox></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Vml.Wordprocessing.AnchorLock" /> <c>&lt;w10:anchorlock></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Vml.Wordprocessing.TopBorder" /> <c>&lt;w10:bordertop></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Vml.Wordprocessing.BottomBorder" /> <c>&lt;w10:borderbottom></c></description></item>
@@ -5913,8 +5913,8 @@ namespace OfficeOpenXml.Vml
             builder.AddChild(OfficeOpenXml.Vml.Path.ElementType, static () => new OfficeOpenXml.Vml.Path());
             builder.AddChild(OfficeOpenXml.Vml.Shadow.ElementType, static () => new OfficeOpenXml.Vml.Shadow());
             builder.AddChild(OfficeOpenXml.Vml.Stroke.ElementType, static () => new OfficeOpenXml.Vml.Stroke());
-            builder.AddChild(OfficeOpenXml.Vml.TextBox.ElementType, static () => new OfficeOpenXml.Vml.TextBox());
             builder.AddChild(OfficeOpenXml.Vml.TextPath.ElementType, static () => new OfficeOpenXml.Vml.TextPath());
+            builder.AddChild(OfficeOpenXml.Vml.TextBox.ElementType, static () => new OfficeOpenXml.Vml.TextBox());
             builder.AddChild(OfficeOpenXml.Vml.Wordprocessing.AnchorLock.ElementType, static () => new OfficeOpenXml.Vml.Wordprocessing.AnchorLock());
             builder.AddChild(OfficeOpenXml.Vml.Wordprocessing.TopBorder.ElementType, static () => new OfficeOpenXml.Vml.Wordprocessing.TopBorder());
             builder.AddChild(OfficeOpenXml.Vml.Wordprocessing.BottomBorder.ElementType, static () => new OfficeOpenXml.Vml.Wordprocessing.BottomBorder());
@@ -6046,8 +6046,8 @@ namespace OfficeOpenXml.Vml
     ///   <item><description><see cref="OfficeOpenXml.Vml.Path" /> <c>&lt;v:path></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Vml.Shadow" /> <c>&lt;v:shadow></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Vml.Stroke" /> <c>&lt;v:stroke></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Vml.TextBox" /> <c>&lt;v:textbox></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Vml.TextPath" /> <c>&lt;v:textpath></c></description></item>
+    ///   <item><description><see cref="OfficeOpenXml.Vml.TextBox" /> <c>&lt;v:textbox></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Vml.Wordprocessing.AnchorLock" /> <c>&lt;w10:anchorlock></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Vml.Wordprocessing.TopBorder" /> <c>&lt;w10:bordertop></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Vml.Wordprocessing.BottomBorder" /> <c>&lt;w10:borderbottom></c></description></item>
@@ -6829,8 +6829,8 @@ namespace OfficeOpenXml.Vml
             builder.AddChild(OfficeOpenXml.Vml.Path.ElementType, static () => new OfficeOpenXml.Vml.Path());
             builder.AddChild(OfficeOpenXml.Vml.Shadow.ElementType, static () => new OfficeOpenXml.Vml.Shadow());
             builder.AddChild(OfficeOpenXml.Vml.Stroke.ElementType, static () => new OfficeOpenXml.Vml.Stroke());
-            builder.AddChild(OfficeOpenXml.Vml.TextBox.ElementType, static () => new OfficeOpenXml.Vml.TextBox());
             builder.AddChild(OfficeOpenXml.Vml.TextPath.ElementType, static () => new OfficeOpenXml.Vml.TextPath());
+            builder.AddChild(OfficeOpenXml.Vml.TextBox.ElementType, static () => new OfficeOpenXml.Vml.TextBox());
             builder.AddChild(OfficeOpenXml.Vml.Wordprocessing.AnchorLock.ElementType, static () => new OfficeOpenXml.Vml.Wordprocessing.AnchorLock());
             builder.AddChild(OfficeOpenXml.Vml.Wordprocessing.TopBorder.ElementType, static () => new OfficeOpenXml.Vml.Wordprocessing.TopBorder());
             builder.AddChild(OfficeOpenXml.Vml.Wordprocessing.BottomBorder.ElementType, static () => new OfficeOpenXml.Vml.Wordprocessing.BottomBorder());
@@ -6967,8 +6967,8 @@ namespace OfficeOpenXml.Vml
     ///   <item><description><see cref="OfficeOpenXml.Vml.Path" /> <c>&lt;v:path></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Vml.Shadow" /> <c>&lt;v:shadow></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Vml.Stroke" /> <c>&lt;v:stroke></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Vml.TextBox" /> <c>&lt;v:textbox></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Vml.TextPath" /> <c>&lt;v:textpath></c></description></item>
+    ///   <item><description><see cref="OfficeOpenXml.Vml.TextBox" /> <c>&lt;v:textbox></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Vml.Wordprocessing.AnchorLock" /> <c>&lt;w10:anchorlock></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Vml.Wordprocessing.TopBorder" /> <c>&lt;w10:bordertop></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Vml.Wordprocessing.BottomBorder" /> <c>&lt;w10:borderbottom></c></description></item>
@@ -7680,8 +7680,8 @@ namespace OfficeOpenXml.Vml
             builder.AddChild(OfficeOpenXml.Vml.Path.ElementType, static () => new OfficeOpenXml.Vml.Path());
             builder.AddChild(OfficeOpenXml.Vml.Shadow.ElementType, static () => new OfficeOpenXml.Vml.Shadow());
             builder.AddChild(OfficeOpenXml.Vml.Stroke.ElementType, static () => new OfficeOpenXml.Vml.Stroke());
-            builder.AddChild(OfficeOpenXml.Vml.TextBox.ElementType, static () => new OfficeOpenXml.Vml.TextBox());
             builder.AddChild(OfficeOpenXml.Vml.TextPath.ElementType, static () => new OfficeOpenXml.Vml.TextPath());
+            builder.AddChild(OfficeOpenXml.Vml.TextBox.ElementType, static () => new OfficeOpenXml.Vml.TextBox());
             builder.AddChild(OfficeOpenXml.Vml.Wordprocessing.AnchorLock.ElementType, static () => new OfficeOpenXml.Vml.Wordprocessing.AnchorLock());
             builder.AddChild(OfficeOpenXml.Vml.Wordprocessing.TopBorder.ElementType, static () => new OfficeOpenXml.Vml.Wordprocessing.TopBorder());
             builder.AddChild(OfficeOpenXml.Vml.Wordprocessing.BottomBorder.ElementType, static () => new OfficeOpenXml.Vml.Wordprocessing.BottomBorder());
@@ -7809,8 +7809,8 @@ namespace OfficeOpenXml.Vml
     ///   <item><description><see cref="OfficeOpenXml.Vml.Path" /> <c>&lt;v:path></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Vml.Shadow" /> <c>&lt;v:shadow></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Vml.Stroke" /> <c>&lt;v:stroke></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Vml.TextBox" /> <c>&lt;v:textbox></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Vml.TextPath" /> <c>&lt;v:textpath></c></description></item>
+    ///   <item><description><see cref="OfficeOpenXml.Vml.TextBox" /> <c>&lt;v:textbox></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Vml.Wordprocessing.AnchorLock" /> <c>&lt;w10:anchorlock></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Vml.Wordprocessing.TopBorder" /> <c>&lt;w10:bordertop></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Vml.Wordprocessing.BottomBorder" /> <c>&lt;w10:borderbottom></c></description></item>
@@ -8502,8 +8502,8 @@ namespace OfficeOpenXml.Vml
             builder.AddChild(OfficeOpenXml.Vml.Path.ElementType, static () => new OfficeOpenXml.Vml.Path());
             builder.AddChild(OfficeOpenXml.Vml.Shadow.ElementType, static () => new OfficeOpenXml.Vml.Shadow());
             builder.AddChild(OfficeOpenXml.Vml.Stroke.ElementType, static () => new OfficeOpenXml.Vml.Stroke());
-            builder.AddChild(OfficeOpenXml.Vml.TextBox.ElementType, static () => new OfficeOpenXml.Vml.TextBox());
             builder.AddChild(OfficeOpenXml.Vml.TextPath.ElementType, static () => new OfficeOpenXml.Vml.TextPath());
+            builder.AddChild(OfficeOpenXml.Vml.TextBox.ElementType, static () => new OfficeOpenXml.Vml.TextBox());
             builder.AddChild(OfficeOpenXml.Vml.Wordprocessing.AnchorLock.ElementType, static () => new OfficeOpenXml.Vml.Wordprocessing.AnchorLock());
             builder.AddChild(OfficeOpenXml.Vml.Wordprocessing.TopBorder.ElementType, static () => new OfficeOpenXml.Vml.Wordprocessing.TopBorder());
             builder.AddChild(OfficeOpenXml.Vml.Wordprocessing.BottomBorder.ElementType, static () => new OfficeOpenXml.Vml.Wordprocessing.BottomBorder());
@@ -8632,8 +8632,8 @@ namespace OfficeOpenXml.Vml
     ///   <item><description><see cref="OfficeOpenXml.Vml.Path" /> <c>&lt;v:path></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Vml.Shadow" /> <c>&lt;v:shadow></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Vml.Stroke" /> <c>&lt;v:stroke></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Vml.TextBox" /> <c>&lt;v:textbox></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Vml.TextPath" /> <c>&lt;v:textpath></c></description></item>
+    ///   <item><description><see cref="OfficeOpenXml.Vml.TextBox" /> <c>&lt;v:textbox></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Vml.Wordprocessing.AnchorLock" /> <c>&lt;w10:anchorlock></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Vml.Wordprocessing.TopBorder" /> <c>&lt;w10:bordertop></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Vml.Wordprocessing.BottomBorder" /> <c>&lt;w10:borderbottom></c></description></item>
@@ -9336,8 +9336,8 @@ namespace OfficeOpenXml.Vml
             builder.AddChild(OfficeOpenXml.Vml.Path.ElementType, static () => new OfficeOpenXml.Vml.Path());
             builder.AddChild(OfficeOpenXml.Vml.Shadow.ElementType, static () => new OfficeOpenXml.Vml.Shadow());
             builder.AddChild(OfficeOpenXml.Vml.Stroke.ElementType, static () => new OfficeOpenXml.Vml.Stroke());
-            builder.AddChild(OfficeOpenXml.Vml.TextBox.ElementType, static () => new OfficeOpenXml.Vml.TextBox());
             builder.AddChild(OfficeOpenXml.Vml.TextPath.ElementType, static () => new OfficeOpenXml.Vml.TextPath());
+            builder.AddChild(OfficeOpenXml.Vml.TextBox.ElementType, static () => new OfficeOpenXml.Vml.TextBox());
             builder.AddChild(OfficeOpenXml.Vml.Wordprocessing.AnchorLock.ElementType, static () => new OfficeOpenXml.Vml.Wordprocessing.AnchorLock());
             builder.AddChild(OfficeOpenXml.Vml.Wordprocessing.TopBorder.ElementType, static () => new OfficeOpenXml.Vml.Wordprocessing.TopBorder());
             builder.AddChild(OfficeOpenXml.Vml.Wordprocessing.BottomBorder.ElementType, static () => new OfficeOpenXml.Vml.Wordprocessing.BottomBorder());
@@ -9466,8 +9466,8 @@ namespace OfficeOpenXml.Vml
     ///   <item><description><see cref="OfficeOpenXml.Vml.Path" /> <c>&lt;v:path></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Vml.Shadow" /> <c>&lt;v:shadow></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Vml.Stroke" /> <c>&lt;v:stroke></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Vml.TextBox" /> <c>&lt;v:textbox></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Vml.TextPath" /> <c>&lt;v:textpath></c></description></item>
+    ///   <item><description><see cref="OfficeOpenXml.Vml.TextBox" /> <c>&lt;v:textbox></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Vml.Wordprocessing.AnchorLock" /> <c>&lt;w10:anchorlock></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Vml.Wordprocessing.TopBorder" /> <c>&lt;w10:bordertop></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Vml.Wordprocessing.BottomBorder" /> <c>&lt;w10:borderbottom></c></description></item>
@@ -10159,8 +10159,8 @@ namespace OfficeOpenXml.Vml
             builder.AddChild(OfficeOpenXml.Vml.Path.ElementType, static () => new OfficeOpenXml.Vml.Path());
             builder.AddChild(OfficeOpenXml.Vml.Shadow.ElementType, static () => new OfficeOpenXml.Vml.Shadow());
             builder.AddChild(OfficeOpenXml.Vml.Stroke.ElementType, static () => new OfficeOpenXml.Vml.Stroke());
-            builder.AddChild(OfficeOpenXml.Vml.TextBox.ElementType, static () => new OfficeOpenXml.Vml.TextBox());
             builder.AddChild(OfficeOpenXml.Vml.TextPath.ElementType, static () => new OfficeOpenXml.Vml.TextPath());
+            builder.AddChild(OfficeOpenXml.Vml.TextBox.ElementType, static () => new OfficeOpenXml.Vml.TextBox());
             builder.AddChild(OfficeOpenXml.Vml.Wordprocessing.AnchorLock.ElementType, static () => new OfficeOpenXml.Vml.Wordprocessing.AnchorLock());
             builder.AddChild(OfficeOpenXml.Vml.Wordprocessing.TopBorder.ElementType, static () => new OfficeOpenXml.Vml.Wordprocessing.TopBorder());
             builder.AddChild(OfficeOpenXml.Vml.Wordprocessing.BottomBorder.ElementType, static () => new OfficeOpenXml.Vml.Wordprocessing.BottomBorder());
@@ -10288,8 +10288,8 @@ namespace OfficeOpenXml.Vml
     ///   <item><description><see cref="OfficeOpenXml.Vml.Path" /> <c>&lt;v:path></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Vml.Shadow" /> <c>&lt;v:shadow></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Vml.Stroke" /> <c>&lt;v:stroke></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Vml.TextBox" /> <c>&lt;v:textbox></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Vml.TextPath" /> <c>&lt;v:textpath></c></description></item>
+    ///   <item><description><see cref="OfficeOpenXml.Vml.TextBox" /> <c>&lt;v:textbox></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Vml.Wordprocessing.AnchorLock" /> <c>&lt;w10:anchorlock></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Vml.Wordprocessing.TopBorder" /> <c>&lt;w10:bordertop></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Vml.Wordprocessing.BottomBorder" /> <c>&lt;w10:borderbottom></c></description></item>
@@ -10981,8 +10981,8 @@ namespace OfficeOpenXml.Vml
             builder.AddChild(OfficeOpenXml.Vml.Path.ElementType, static () => new OfficeOpenXml.Vml.Path());
             builder.AddChild(OfficeOpenXml.Vml.Shadow.ElementType, static () => new OfficeOpenXml.Vml.Shadow());
             builder.AddChild(OfficeOpenXml.Vml.Stroke.ElementType, static () => new OfficeOpenXml.Vml.Stroke());
-            builder.AddChild(OfficeOpenXml.Vml.TextBox.ElementType, static () => new OfficeOpenXml.Vml.TextBox());
             builder.AddChild(OfficeOpenXml.Vml.TextPath.ElementType, static () => new OfficeOpenXml.Vml.TextPath());
+            builder.AddChild(OfficeOpenXml.Vml.TextBox.ElementType, static () => new OfficeOpenXml.Vml.TextBox());
             builder.AddChild(OfficeOpenXml.Vml.Wordprocessing.AnchorLock.ElementType, static () => new OfficeOpenXml.Vml.Wordprocessing.AnchorLock());
             builder.AddChild(OfficeOpenXml.Vml.Wordprocessing.TopBorder.ElementType, static () => new OfficeOpenXml.Vml.Wordprocessing.TopBorder());
             builder.AddChild(OfficeOpenXml.Vml.Wordprocessing.BottomBorder.ElementType, static () => new OfficeOpenXml.Vml.Wordprocessing.BottomBorder());

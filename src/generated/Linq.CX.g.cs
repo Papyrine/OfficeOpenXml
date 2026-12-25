@@ -161,7 +161,7 @@ namespace OfficeOpenXml.Linq
         /// <para>As an XML element, it:</para>
         /// <list type="bullet">
         /// <item><description>has the following parent XML elements: <see cref="chartSpace" />.</description></item>
-        /// <item><description>has the following child XML elements: <see cref="data" />, <see cref="externalData" />, <see cref="extLst" />.</description></item>
+        /// <item><description>has the following child XML elements: <see cref="data" />, <see cref="extLst" />, <see cref="externalData" />.</description></item>
         /// <item><description>corresponds to the following strongly-typed classes: ChartData.</description></item>
         /// </list>
         /// </remarks>

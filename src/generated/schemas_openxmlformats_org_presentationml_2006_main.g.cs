@@ -1264,9 +1264,9 @@ namespace OfficeOpenXml.Presentation
     /// <list type="bullet">
     ///   <item><description><see cref="OfficeOpenXml.Drawing.HslColor" /> <c>&lt;a:hslClr></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Drawing.PresetColor" /> <c>&lt;a:prstClr></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Drawing.SchemeColor" /> <c>&lt;a:schemeClr></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Drawing.RgbColorModelPercentage" /> <c>&lt;a:scrgbClr></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Drawing.RgbColorModelHex" /> <c>&lt;a:srgbClr></c></description></item>
+    ///   <item><description><see cref="OfficeOpenXml.Drawing.RgbColorModelPercentage" /> <c>&lt;a:scrgbClr></c></description></item>
+    ///   <item><description><see cref="OfficeOpenXml.Drawing.SchemeColor" /> <c>&lt;a:schemeClr></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Drawing.SystemColor" /> <c>&lt;a:sysClr></c></description></item>
     /// </list>
     /// </remarks>
@@ -1325,9 +1325,9 @@ namespace OfficeOpenXml.Presentation
             builder.SetSchema(ElementType);
             builder.AddChild(OfficeOpenXml.Drawing.HslColor.ElementType, static () => new OfficeOpenXml.Drawing.HslColor());
             builder.AddChild(OfficeOpenXml.Drawing.PresetColor.ElementType, static () => new OfficeOpenXml.Drawing.PresetColor());
-            builder.AddChild(OfficeOpenXml.Drawing.SchemeColor.ElementType, static () => new OfficeOpenXml.Drawing.SchemeColor());
-            builder.AddChild(OfficeOpenXml.Drawing.RgbColorModelPercentage.ElementType, static () => new OfficeOpenXml.Drawing.RgbColorModelPercentage());
             builder.AddChild(OfficeOpenXml.Drawing.RgbColorModelHex.ElementType, static () => new OfficeOpenXml.Drawing.RgbColorModelHex());
+            builder.AddChild(OfficeOpenXml.Drawing.RgbColorModelPercentage.ElementType, static () => new OfficeOpenXml.Drawing.RgbColorModelPercentage());
+            builder.AddChild(OfficeOpenXml.Drawing.SchemeColor.ElementType, static () => new OfficeOpenXml.Drawing.SchemeColor());
             builder.AddChild(OfficeOpenXml.Drawing.SystemColor.ElementType, static () => new OfficeOpenXml.Drawing.SystemColor());
             builder.AddElement<BackgroundStyleReference>()
                 .AddAttribute("idx", a => a.Index, aBuilder =>
@@ -1895,8 +1895,8 @@ namespace OfficeOpenXml.Presentation
     /// <list type="bullet">
     ///   <item><description><see cref="OfficeOpenXml.Presentation.NotesSize" /> <c>&lt;p:notesSz></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Presentation.DefaultTextStyle" /> <c>&lt;p:defaultTextStyle></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Presentation.CustomerDataList" /> <c>&lt;p:custDataLst></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Presentation.CustomShowList" /> <c>&lt;p:custShowLst></c></description></item>
+    ///   <item><description><see cref="OfficeOpenXml.Presentation.CustomerDataList" /> <c>&lt;p:custDataLst></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Presentation.EmbeddedFontList" /> <c>&lt;p:embeddedFontLst></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Presentation.HandoutMasterIdList" /> <c>&lt;p:handoutMasterIdLst></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Presentation.Kinsoku" /> <c>&lt;p:kinsoku></c></description></item>
@@ -2074,8 +2074,8 @@ namespace OfficeOpenXml.Presentation
             builder.SetSchema(ElementType);
             builder.AddChild(OfficeOpenXml.Presentation.NotesSize.ElementType, static () => new OfficeOpenXml.Presentation.NotesSize());
             builder.AddChild(OfficeOpenXml.Presentation.DefaultTextStyle.ElementType, static () => new OfficeOpenXml.Presentation.DefaultTextStyle());
-            builder.AddChild(OfficeOpenXml.Presentation.CustomerDataList.ElementType, static () => new OfficeOpenXml.Presentation.CustomerDataList());
             builder.AddChild(OfficeOpenXml.Presentation.CustomShowList.ElementType, static () => new OfficeOpenXml.Presentation.CustomShowList());
+            builder.AddChild(OfficeOpenXml.Presentation.CustomerDataList.ElementType, static () => new OfficeOpenXml.Presentation.CustomerDataList());
             builder.AddChild(OfficeOpenXml.Presentation.EmbeddedFontList.ElementType, static () => new OfficeOpenXml.Presentation.EmbeddedFontList());
             builder.AddChild(OfficeOpenXml.Presentation.HandoutMasterIdList.ElementType, static () => new OfficeOpenXml.Presentation.HandoutMasterIdList());
             builder.AddChild(OfficeOpenXml.Presentation.Kinsoku.ElementType, static () => new OfficeOpenXml.Presentation.Kinsoku());
@@ -6889,12 +6889,12 @@ namespace OfficeOpenXml.Presentation
     /// <remarks>
     /// <para>The following table lists the possible child types:</para>
     /// <list type="bullet">
-    ///   <item><description><see cref="OfficeOpenXml.Presentation.ChildTimeNodeList" /> <c>&lt;p:childTnLst></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Presentation.SubTimeNodeList" /> <c>&lt;p:subTnLst></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Presentation.Iterate" /> <c>&lt;p:iterate></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Presentation.EndSync" /> <c>&lt;p:endSync></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Presentation.StartConditionList" /> <c>&lt;p:stCondLst></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Presentation.EndConditionList" /> <c>&lt;p:endCondLst></c></description></item>
+    ///   <item><description><see cref="OfficeOpenXml.Presentation.ChildTimeNodeList" /> <c>&lt;p:childTnLst></c></description></item>
+    ///   <item><description><see cref="OfficeOpenXml.Presentation.SubTimeNodeList" /> <c>&lt;p:subTnLst></c></description></item>
     /// </list>
     /// </remarks>
     public partial class CommonTimeNode : OpenXmlCompositeElement
@@ -7183,12 +7183,12 @@ namespace OfficeOpenXml.Presentation
         {
             base.ConfigureMetadata(builder);
             builder.SetSchema(ElementType);
-            builder.AddChild(OfficeOpenXml.Presentation.ChildTimeNodeList.ElementType, static () => new OfficeOpenXml.Presentation.ChildTimeNodeList());
-            builder.AddChild(OfficeOpenXml.Presentation.SubTimeNodeList.ElementType, static () => new OfficeOpenXml.Presentation.SubTimeNodeList());
             builder.AddChild(OfficeOpenXml.Presentation.Iterate.ElementType, static () => new OfficeOpenXml.Presentation.Iterate());
             builder.AddChild(OfficeOpenXml.Presentation.EndSync.ElementType, static () => new OfficeOpenXml.Presentation.EndSync());
             builder.AddChild(OfficeOpenXml.Presentation.StartConditionList.ElementType, static () => new OfficeOpenXml.Presentation.StartConditionList());
             builder.AddChild(OfficeOpenXml.Presentation.EndConditionList.ElementType, static () => new OfficeOpenXml.Presentation.EndConditionList());
+            builder.AddChild(OfficeOpenXml.Presentation.ChildTimeNodeList.ElementType, static () => new OfficeOpenXml.Presentation.ChildTimeNodeList());
+            builder.AddChild(OfficeOpenXml.Presentation.SubTimeNodeList.ElementType, static () => new OfficeOpenXml.Presentation.SubTimeNodeList());
             builder.AddElement<CommonTimeNode>()
                 .AddAttribute("id", a => a.Id)
                 .AddAttribute("presetID", a => a.PresetId)
@@ -7990,9 +7990,9 @@ namespace OfficeOpenXml.Presentation
     /// <list type="bullet">
     ///   <item><description><see cref="OfficeOpenXml.Drawing.HslColor" /> <c>&lt;a:hslClr></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Drawing.PresetColor" /> <c>&lt;a:prstClr></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Drawing.SchemeColor" /> <c>&lt;a:schemeClr></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Drawing.RgbColorModelPercentage" /> <c>&lt;a:scrgbClr></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Drawing.RgbColorModelHex" /> <c>&lt;a:srgbClr></c></description></item>
+    ///   <item><description><see cref="OfficeOpenXml.Drawing.RgbColorModelPercentage" /> <c>&lt;a:scrgbClr></c></description></item>
+    ///   <item><description><see cref="OfficeOpenXml.Drawing.SchemeColor" /> <c>&lt;a:schemeClr></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Drawing.SystemColor" /> <c>&lt;a:sysClr></c></description></item>
     /// </list>
     /// </remarks>
@@ -8070,9 +8070,9 @@ namespace OfficeOpenXml.Presentation
     /// <list type="bullet">
     ///   <item><description><see cref="OfficeOpenXml.Drawing.HslColor" /> <c>&lt;a:hslClr></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Drawing.PresetColor" /> <c>&lt;a:prstClr></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Drawing.SchemeColor" /> <c>&lt;a:schemeClr></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Drawing.RgbColorModelPercentage" /> <c>&lt;a:scrgbClr></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Drawing.RgbColorModelHex" /> <c>&lt;a:srgbClr></c></description></item>
+    ///   <item><description><see cref="OfficeOpenXml.Drawing.RgbColorModelPercentage" /> <c>&lt;a:scrgbClr></c></description></item>
+    ///   <item><description><see cref="OfficeOpenXml.Drawing.SchemeColor" /> <c>&lt;a:schemeClr></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Drawing.SystemColor" /> <c>&lt;a:sysClr></c></description></item>
     /// </list>
     /// </remarks>
@@ -8150,9 +8150,9 @@ namespace OfficeOpenXml.Presentation
     /// <list type="bullet">
     ///   <item><description><see cref="OfficeOpenXml.Drawing.HslColor" /> <c>&lt;a:hslClr></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Drawing.PresetColor" /> <c>&lt;a:prstClr></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Drawing.SchemeColor" /> <c>&lt;a:schemeClr></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Drawing.RgbColorModelPercentage" /> <c>&lt;a:scrgbClr></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Drawing.RgbColorModelHex" /> <c>&lt;a:srgbClr></c></description></item>
+    ///   <item><description><see cref="OfficeOpenXml.Drawing.RgbColorModelPercentage" /> <c>&lt;a:scrgbClr></c></description></item>
+    ///   <item><description><see cref="OfficeOpenXml.Drawing.SchemeColor" /> <c>&lt;a:schemeClr></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Drawing.SystemColor" /> <c>&lt;a:sysClr></c></description></item>
     /// </list>
     /// </remarks>
@@ -8200,9 +8200,9 @@ namespace OfficeOpenXml.Presentation
             base.ConfigureMetadata(builder);
             builder.AddChild(OfficeOpenXml.Drawing.HslColor.ElementType, static () => new OfficeOpenXml.Drawing.HslColor());
             builder.AddChild(OfficeOpenXml.Drawing.PresetColor.ElementType, static () => new OfficeOpenXml.Drawing.PresetColor());
-            builder.AddChild(OfficeOpenXml.Drawing.SchemeColor.ElementType, static () => new OfficeOpenXml.Drawing.SchemeColor());
-            builder.AddChild(OfficeOpenXml.Drawing.RgbColorModelPercentage.ElementType, static () => new OfficeOpenXml.Drawing.RgbColorModelPercentage());
             builder.AddChild(OfficeOpenXml.Drawing.RgbColorModelHex.ElementType, static () => new OfficeOpenXml.Drawing.RgbColorModelHex());
+            builder.AddChild(OfficeOpenXml.Drawing.RgbColorModelPercentage.ElementType, static () => new OfficeOpenXml.Drawing.RgbColorModelPercentage());
+            builder.AddChild(OfficeOpenXml.Drawing.SchemeColor.ElementType, static () => new OfficeOpenXml.Drawing.SchemeColor());
             builder.AddChild(OfficeOpenXml.Drawing.SystemColor.ElementType, static () => new OfficeOpenXml.Drawing.SystemColor());
         }
 
@@ -10370,9 +10370,9 @@ namespace OfficeOpenXml.Presentation
     /// <list type="bullet">
     ///   <item><description><see cref="OfficeOpenXml.Drawing.HslColor" /> <c>&lt;a:hslClr></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Drawing.PresetColor" /> <c>&lt;a:prstClr></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Drawing.SchemeColor" /> <c>&lt;a:schemeClr></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Drawing.RgbColorModelPercentage" /> <c>&lt;a:scrgbClr></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Drawing.RgbColorModelHex" /> <c>&lt;a:srgbClr></c></description></item>
+    ///   <item><description><see cref="OfficeOpenXml.Drawing.RgbColorModelPercentage" /> <c>&lt;a:scrgbClr></c></description></item>
+    ///   <item><description><see cref="OfficeOpenXml.Drawing.SchemeColor" /> <c>&lt;a:schemeClr></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Drawing.SystemColor" /> <c>&lt;a:sysClr></c></description></item>
     /// </list>
     /// </remarks>
@@ -10444,9 +10444,9 @@ namespace OfficeOpenXml.Presentation
     /// <list type="bullet">
     ///   <item><description><see cref="OfficeOpenXml.Drawing.HslColor" /> <c>&lt;a:hslClr></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Drawing.PresetColor" /> <c>&lt;a:prstClr></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Drawing.SchemeColor" /> <c>&lt;a:schemeClr></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Drawing.RgbColorModelPercentage" /> <c>&lt;a:scrgbClr></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Drawing.RgbColorModelHex" /> <c>&lt;a:srgbClr></c></description></item>
+    ///   <item><description><see cref="OfficeOpenXml.Drawing.RgbColorModelPercentage" /> <c>&lt;a:scrgbClr></c></description></item>
+    ///   <item><description><see cref="OfficeOpenXml.Drawing.SchemeColor" /> <c>&lt;a:schemeClr></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Drawing.SystemColor" /> <c>&lt;a:sysClr></c></description></item>
     /// </list>
     /// </remarks>
@@ -10518,9 +10518,9 @@ namespace OfficeOpenXml.Presentation
     /// <list type="bullet">
     ///   <item><description><see cref="OfficeOpenXml.Drawing.HslColor" /> <c>&lt;a:hslClr></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Drawing.PresetColor" /> <c>&lt;a:prstClr></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Drawing.SchemeColor" /> <c>&lt;a:schemeClr></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Drawing.RgbColorModelPercentage" /> <c>&lt;a:scrgbClr></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Drawing.RgbColorModelHex" /> <c>&lt;a:srgbClr></c></description></item>
+    ///   <item><description><see cref="OfficeOpenXml.Drawing.RgbColorModelPercentage" /> <c>&lt;a:scrgbClr></c></description></item>
+    ///   <item><description><see cref="OfficeOpenXml.Drawing.SchemeColor" /> <c>&lt;a:schemeClr></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Drawing.SystemColor" /> <c>&lt;a:sysClr></c></description></item>
     /// </list>
     /// </remarks>
@@ -10568,9 +10568,9 @@ namespace OfficeOpenXml.Presentation
             base.ConfigureMetadata(builder);
             builder.AddChild(OfficeOpenXml.Drawing.HslColor.ElementType, static () => new OfficeOpenXml.Drawing.HslColor());
             builder.AddChild(OfficeOpenXml.Drawing.PresetColor.ElementType, static () => new OfficeOpenXml.Drawing.PresetColor());
-            builder.AddChild(OfficeOpenXml.Drawing.SchemeColor.ElementType, static () => new OfficeOpenXml.Drawing.SchemeColor());
-            builder.AddChild(OfficeOpenXml.Drawing.RgbColorModelPercentage.ElementType, static () => new OfficeOpenXml.Drawing.RgbColorModelPercentage());
             builder.AddChild(OfficeOpenXml.Drawing.RgbColorModelHex.ElementType, static () => new OfficeOpenXml.Drawing.RgbColorModelHex());
+            builder.AddChild(OfficeOpenXml.Drawing.RgbColorModelPercentage.ElementType, static () => new OfficeOpenXml.Drawing.RgbColorModelPercentage());
+            builder.AddChild(OfficeOpenXml.Drawing.SchemeColor.ElementType, static () => new OfficeOpenXml.Drawing.SchemeColor());
             builder.AddChild(OfficeOpenXml.Drawing.SystemColor.ElementType, static () => new OfficeOpenXml.Drawing.SystemColor());
         }
 
@@ -22589,9 +22589,9 @@ namespace OfficeOpenXml.Presentation
     /// <list type="bullet">
     ///   <item><description><see cref="OfficeOpenXml.Drawing.HslColor" /> <c>&lt;a:hslClr></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Drawing.PresetColor" /> <c>&lt;a:prstClr></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Drawing.SchemeColor" /> <c>&lt;a:schemeClr></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Drawing.RgbColorModelPercentage" /> <c>&lt;a:scrgbClr></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Drawing.RgbColorModelHex" /> <c>&lt;a:srgbClr></c></description></item>
+    ///   <item><description><see cref="OfficeOpenXml.Drawing.RgbColorModelPercentage" /> <c>&lt;a:scrgbClr></c></description></item>
+    ///   <item><description><see cref="OfficeOpenXml.Drawing.SchemeColor" /> <c>&lt;a:schemeClr></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Drawing.SystemColor" /> <c>&lt;a:sysClr></c></description></item>
     /// </list>
     /// </remarks>
@@ -22640,9 +22640,9 @@ namespace OfficeOpenXml.Presentation
             builder.SetSchema(ElementType);
             builder.AddChild(OfficeOpenXml.Drawing.HslColor.ElementType, static () => new OfficeOpenXml.Drawing.HslColor());
             builder.AddChild(OfficeOpenXml.Drawing.PresetColor.ElementType, static () => new OfficeOpenXml.Drawing.PresetColor());
-            builder.AddChild(OfficeOpenXml.Drawing.SchemeColor.ElementType, static () => new OfficeOpenXml.Drawing.SchemeColor());
-            builder.AddChild(OfficeOpenXml.Drawing.RgbColorModelPercentage.ElementType, static () => new OfficeOpenXml.Drawing.RgbColorModelPercentage());
             builder.AddChild(OfficeOpenXml.Drawing.RgbColorModelHex.ElementType, static () => new OfficeOpenXml.Drawing.RgbColorModelHex());
+            builder.AddChild(OfficeOpenXml.Drawing.RgbColorModelPercentage.ElementType, static () => new OfficeOpenXml.Drawing.RgbColorModelPercentage());
+            builder.AddChild(OfficeOpenXml.Drawing.SchemeColor.ElementType, static () => new OfficeOpenXml.Drawing.SchemeColor());
             builder.AddChild(OfficeOpenXml.Drawing.SystemColor.ElementType, static () => new OfficeOpenXml.Drawing.SystemColor());
             builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1, requireFilter: true)
             {

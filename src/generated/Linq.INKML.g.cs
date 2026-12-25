@@ -318,7 +318,7 @@ namespace OfficeOpenXml.Linq
         /// <para>As an XML element, it:</para>
         /// <list type="bullet">
         /// <item><description>has the following parent XML elements: <see cref="context" />, <see cref="definitions" />.</description></item>
-        /// <item><description>has the following XML attributes: <see cref="NoNamespace.time" />, <see cref="NoNamespace.timeOffset" />, <see cref="NoNamespace.timestampRef" />, <see cref="NoNamespace.timeString" />, <see cref="XML.id" />.</description></item>
+        /// <item><description>has the following XML attributes: <see cref="NoNamespace.time" />, <see cref="NoNamespace.timeOffset" />, <see cref="NoNamespace.timeString" />, <see cref="NoNamespace.timestampRef" />, <see cref="XML.id" />.</description></item>
         /// <item><description>corresponds to the following strongly-typed classes: Timestamp.</description></item>
         /// </list>
         /// </remarks>

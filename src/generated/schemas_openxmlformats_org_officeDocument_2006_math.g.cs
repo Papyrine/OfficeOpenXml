@@ -145,8 +145,8 @@ namespace OfficeOpenXml.Math
     ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.EndnoteReference" /> <c>&lt;w:endnoteReference></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.CommentReference" /> <c>&lt;w:commentReference></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.EmbeddedObject" /> <c>&lt;w:object></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.Picture" /> <c>&lt;w:pict></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.PositionalTab" /> <c>&lt;w:ptab></c></description></item>
+    ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.Picture" /> <c>&lt;w:pict></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.RunProperties" /> <c>&lt;w:rPr></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.Ruby" /> <c>&lt;w:ruby></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.SymbolChar" /> <c>&lt;w:sym></c></description></item>
@@ -225,8 +225,8 @@ namespace OfficeOpenXml.Math
             builder.AddChild(OfficeOpenXml.Wordprocessing.EndnoteReference.ElementType, static () => new OfficeOpenXml.Wordprocessing.EndnoteReference());
             builder.AddChild(OfficeOpenXml.Wordprocessing.CommentReference.ElementType, static () => new OfficeOpenXml.Wordprocessing.CommentReference());
             builder.AddChild(OfficeOpenXml.Wordprocessing.EmbeddedObject.ElementType, static () => new OfficeOpenXml.Wordprocessing.EmbeddedObject());
-            builder.AddChild(OfficeOpenXml.Wordprocessing.Picture.ElementType, static () => new OfficeOpenXml.Wordprocessing.Picture());
             builder.AddChild(OfficeOpenXml.Wordprocessing.PositionalTab.ElementType, static () => new OfficeOpenXml.Wordprocessing.PositionalTab());
+            builder.AddChild(OfficeOpenXml.Wordprocessing.Picture.ElementType, static () => new OfficeOpenXml.Wordprocessing.Picture());
             builder.AddChild(OfficeOpenXml.Wordprocessing.RunProperties.ElementType, static () => new OfficeOpenXml.Wordprocessing.RunProperties());
             builder.AddChild(OfficeOpenXml.Wordprocessing.Ruby.ElementType, static () => new OfficeOpenXml.Wordprocessing.Ruby());
             builder.AddChild(OfficeOpenXml.Wordprocessing.SymbolChar.ElementType, static () => new OfficeOpenXml.Wordprocessing.SymbolChar());

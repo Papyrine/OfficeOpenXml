@@ -96,7 +96,7 @@ namespace OfficeOpenXml.Linq
         /// <para>As an XML element, it:</para>
         /// <list type="bullet">
         /// <item><description>has the following parent XML elements: <see cref="History" />.</description></item>
-        /// <item><description>has the following child XML elements: <see cref="Anchor" />, <see cref="Assign" />, <see cref="Attribution" />, <see cref="Create" />, <see cref="Delete" />, <see cref="extLst" />, <see cref="Priority" />, <see cref="Progress" />, <see cref="Schedule" />, <see cref="SetTitle" />, <see cref="Unassign" />, <see cref="UnassignAll" />, <see cref="Undelete" />, <see cref="Undo" />.</description></item>
+        /// <item><description>has the following child XML elements: <see cref="Anchor" />, <see cref="Assign" />, <see cref="Attribution" />, <see cref="Create" />, <see cref="Delete" />, <see cref="Priority" />, <see cref="Progress" />, <see cref="Schedule" />, <see cref="SetTitle" />, <see cref="Unassign" />, <see cref="UnassignAll" />, <see cref="Undelete" />, <see cref="Undo" />, <see cref="extLst" />.</description></item>
         /// <item><description>has the following XML attributes: <see cref="NoNamespace.id" />, <see cref="NoNamespace.time" />.</description></item>
         /// <item><description>corresponds to the following strongly-typed classes: TaskHistoryEvent.</description></item>
         /// </list>
@@ -188,7 +188,7 @@ namespace OfficeOpenXml.Linq
         /// <para>As an XML element, it:</para>
         /// <list type="bullet">
         /// <item><description>has the following parent XML elements: <see cref="Tasks" />.</description></item>
-        /// <item><description>has the following child XML elements: <see cref="Anchor" />, <see cref="extLst" />, <see cref="History" />.</description></item>
+        /// <item><description>has the following child XML elements: <see cref="Anchor" />, <see cref="History" />, <see cref="extLst" />.</description></item>
         /// <item><description>has the following XML attributes: <see cref="NoNamespace.id" />.</description></item>
         /// <item><description>corresponds to the following strongly-typed classes: Task.</description></item>
         /// </list>
@@ -201,7 +201,7 @@ namespace OfficeOpenXml.Linq
         /// <remarks>
         /// <para>As an XML element, it:</para>
         /// <list type="bullet">
-        /// <item><description>has the following child XML elements: <see cref="extLst" />, <see cref="Task" />.</description></item>
+        /// <item><description>has the following child XML elements: <see cref="Task" />, <see cref="extLst" />.</description></item>
         /// <item><description>corresponds to the following strongly-typed classes: Tasks.</description></item>
         /// </list>
         /// </remarks>

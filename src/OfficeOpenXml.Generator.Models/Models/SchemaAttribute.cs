@@ -15,7 +15,7 @@ public class SchemaAttribute
         {
             if (propertyName is null && QName.Name is not null)
             {
-                propertyName = QName.Name[..1].ToUpper() + QName.Name[1..];
+                propertyName = QName.Name[..1].ToUpperInvariant() + QName.Name[1..];
             }
 
             return propertyName ?? string.Empty;

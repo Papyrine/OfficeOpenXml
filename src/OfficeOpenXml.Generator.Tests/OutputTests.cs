@@ -1,3 +1,4 @@
+using System.Globalization;
 using Microsoft.CodeAnalysis;
 
 namespace OfficeOpenXml.Generator.Tests;
@@ -45,6 +46,69 @@ public class OutputTests
                 .GetResult().GeneratedSources
                 .ToDictionary(_ => _.HintName, _ => _.SourceText.ToString());
         }
+    }
+
+    /// <summary>
+    /// CI builds src/generated again and fails when it differs, so the output can't depend on the computer.
+    /// In Danish, "aa" is a letter of its own that comes after "z". So the sample gets an attribute and a part
+    /// that start with it, which Danish sorts after the others, and other cultures before them.
+    /// </summary>
+    [Test]
+    public async Task OutputDoesNotDependOnTheCulture()
+    {
+        var files = SampleData.All
+            .Select(_ => new DataFile(
+                _.Type,
+                _.GetText().ToString()
+                    .Replace(":align", ":aalign")
+                    .Replace("ImagePart", "AaImagePart")))
+            .ToList();
+
+        var invariant = Generate(CultureInfo.InvariantCulture);
+        var danish = Generate(new("da-DK"));
+
+        await Assert.That(invariant["Linq.NoNamespace.g.cs"]).Contains("XName aalign");
+        await Assert.That(invariant.Keys).Contains("Part_AaImagePart.g.cs");
+
+        foreach (var name in invariant.Keys)
+        {
+            await Assert.That(danish[name]).IsEqualTo(invariant[name]);
+        }
+
+        await Assert.That(danish.Count).IsEqualTo(invariant.Count);
+
+        Dictionary<string, string> Generate(CultureInfo culture)
+        {
+            var previous = CultureInfo.CurrentCulture;
+            CultureInfo.CurrentCulture = culture;
+
+            try
+            {
+                return GeneratorRunner.Run(files, GeneratorRunner.AllSwitches)
+                    .GetResult().GeneratedSources
+                    .ToDictionary(_ => _.HintName, _ => _.SourceText.ToString());
+            }
+            finally
+            {
+                CultureInfo.CurrentCulture = previous;
+            }
+        }
+    }
+
+    /// <summary>
+    /// The fields of a class can't differ by case alone, so one of them gets an underscore. Which one is part of
+    /// the public API.
+    /// </summary>
+    [Test]
+    public async Task LinqNamesThatOnlyDifferByCaseKeepTheLowerCaseOne()
+    {
+        var files = SampleData.All
+            .Select(_ => new DataFile(_.Type, _.GetText().ToString().Replace("s:version", "s:Text")));
+
+        var linq = GeneratorRunner.Run(files, ["Linq"]).GetFile("Linq.S.g.cs");
+
+        await Assert.That(linq).Contains("public static readonly XName text = ");
+        await Assert.That(linq).Contains("public static readonly XName Text_ = ");
     }
 
     [Test]

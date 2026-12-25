@@ -69,7 +69,7 @@ public static class PartWriter
 
             writer.Indent++;
 
-            foreach (var i in GetInterfaces(type).Order())
+            foreach (var i in GetInterfaces(type).Order(StringComparer.Ordinal))
             {
                 writer.WriteLine(",");
                 writer.Write(i);
@@ -234,11 +234,11 @@ public static class PartWriter
     }
 
     static IEnumerable<Item> GetMembers(OpenXmlGeneratorServices services, Part type)
-     => BuildMembers(services, type)
-         .SelectMany(i => i)
-         .Where(i => i != null)
-         .OrderBy(i => i!.Type)
-         .ThenBy(i => i!.Name)!;
+        => BuildMembers(services, type)
+            .SelectMany(i => i)
+            .Where(i => i != null)
+            .OrderBy(i => i!.Type)
+            .ThenBy(i => i!.Name, StringComparer.Ordinal)!;
 
     static IEnumerable<IEnumerable<Item?>> BuildMembers(OpenXmlGeneratorServices services, Part type)
     {

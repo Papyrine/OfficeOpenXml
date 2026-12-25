@@ -569,7 +569,7 @@ namespace OfficeOpenXml.Linq
         /// <remarks>
         /// <para>As an XML element, it:</para>
         /// <list type="bullet">
-        /// <item><description>has the following parent XML elements: <see cref="backstage" />, <see cref="tabs" />, <see cref="tabSet" />.</description></item>
+        /// <item><description>has the following parent XML elements: <see cref="backstage" />, <see cref="tabSet" />, <see cref="tabs" />.</description></item>
         /// <item><description>has the following child XML elements: <see cref="firstColumn" />, <see cref="group" />, <see cref="secondColumn" />.</description></item>
         /// <item><description>has the following XML attributes: <see cref="NoNamespace.columnWidthPercent" />, <see cref="NoNamespace.enabled" />, <see cref="NoNamespace.firstColumnMaxWidth" />, <see cref="NoNamespace.firstColumnMinWidth" />, <see cref="NoNamespace.getEnabled" />, <see cref="NoNamespace.getKeytip" />, <see cref="NoNamespace.getLabel" />, <see cref="NoNamespace.getTitle" />, <see cref="NoNamespace.getVisible" />, <see cref="NoNamespace.id" />, <see cref="NoNamespace.idMso" />, <see cref="NoNamespace.idQ" />, <see cref="NoNamespace.insertAfterMso" />, <see cref="NoNamespace.insertAfterQ" />, <see cref="NoNamespace.insertBeforeMso" />, <see cref="NoNamespace.insertBeforeQ" />, <see cref="NoNamespace.keytip" />, <see cref="NoNamespace.label" />, <see cref="NoNamespace.secondColumnMaxWidth" />, <see cref="NoNamespace.secondColumnMinWidth" />, <see cref="NoNamespace.tag" />, <see cref="NoNamespace.title" />, <see cref="NoNamespace.visible" />.</description></item>
         /// <item><description>corresponds to the following strongly-typed classes: BackstageTab, Tab.</description></item>

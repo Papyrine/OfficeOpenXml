@@ -16924,8 +16924,8 @@ namespace OfficeOpenXml.Wordprocessing
     ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.EndnoteReference" /> <c>&lt;w:endnoteReference></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.CommentReference" /> <c>&lt;w:commentReference></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.EmbeddedObject" /> <c>&lt;w:object></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.Picture" /> <c>&lt;w:pict></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.PositionalTab" /> <c>&lt;w:ptab></c></description></item>
+    ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.Picture" /> <c>&lt;w:pict></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.RunProperties" /> <c>&lt;w:rPr></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.Ruby" /> <c>&lt;w:ruby></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.SymbolChar" /> <c>&lt;w:sym></c></description></item>
@@ -17041,8 +17041,8 @@ namespace OfficeOpenXml.Wordprocessing
             builder.AddChild(OfficeOpenXml.Wordprocessing.EndnoteReference.ElementType, static () => new OfficeOpenXml.Wordprocessing.EndnoteReference());
             builder.AddChild(OfficeOpenXml.Wordprocessing.CommentReference.ElementType, static () => new OfficeOpenXml.Wordprocessing.CommentReference());
             builder.AddChild(OfficeOpenXml.Wordprocessing.EmbeddedObject.ElementType, static () => new OfficeOpenXml.Wordprocessing.EmbeddedObject());
-            builder.AddChild(OfficeOpenXml.Wordprocessing.Picture.ElementType, static () => new OfficeOpenXml.Wordprocessing.Picture());
             builder.AddChild(OfficeOpenXml.Wordprocessing.PositionalTab.ElementType, static () => new OfficeOpenXml.Wordprocessing.PositionalTab());
+            builder.AddChild(OfficeOpenXml.Wordprocessing.Picture.ElementType, static () => new OfficeOpenXml.Wordprocessing.Picture());
             builder.AddChild(OfficeOpenXml.Wordprocessing.RunProperties.ElementType, static () => new OfficeOpenXml.Wordprocessing.RunProperties());
             builder.AddChild(OfficeOpenXml.Wordprocessing.Ruby.ElementType, static () => new OfficeOpenXml.Wordprocessing.Ruby());
             builder.AddChild(OfficeOpenXml.Wordprocessing.SymbolChar.ElementType, static () => new OfficeOpenXml.Wordprocessing.SymbolChar());
@@ -19428,9 +19428,9 @@ namespace OfficeOpenXml.Wordprocessing
     ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.MoveToRangeEnd" /> <c>&lt;w:moveToRangeEnd></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.MoveFromRangeStart" /> <c>&lt;w:moveFromRangeStart></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.MoveToRangeStart" /> <c>&lt;w:moveToRangeStart></c></description></item>
+    ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.ParagraphProperties" /> <c>&lt;w:pPr></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.PermEnd" /> <c>&lt;w:permEnd></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.PermStart" /> <c>&lt;w:permStart></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.ParagraphProperties" /> <c>&lt;w:pPr></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.ProofError" /> <c>&lt;w:proofErr></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.Run" /> <c>&lt;w:r></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.SubDocumentReference" /> <c>&lt;w:subDoc></c></description></item>
@@ -19638,9 +19638,9 @@ namespace OfficeOpenXml.Wordprocessing
             builder.AddChild(OfficeOpenXml.Wordprocessing.MoveToRangeEnd.ElementType, static () => new OfficeOpenXml.Wordprocessing.MoveToRangeEnd());
             builder.AddChild(OfficeOpenXml.Wordprocessing.MoveFromRangeStart.ElementType, static () => new OfficeOpenXml.Wordprocessing.MoveFromRangeStart());
             builder.AddChild(OfficeOpenXml.Wordprocessing.MoveToRangeStart.ElementType, static () => new OfficeOpenXml.Wordprocessing.MoveToRangeStart());
+            builder.AddChild(OfficeOpenXml.Wordprocessing.ParagraphProperties.ElementType, static () => new OfficeOpenXml.Wordprocessing.ParagraphProperties());
             builder.AddChild(OfficeOpenXml.Wordprocessing.PermEnd.ElementType, static () => new OfficeOpenXml.Wordprocessing.PermEnd());
             builder.AddChild(OfficeOpenXml.Wordprocessing.PermStart.ElementType, static () => new OfficeOpenXml.Wordprocessing.PermStart());
-            builder.AddChild(OfficeOpenXml.Wordprocessing.ParagraphProperties.ElementType, static () => new OfficeOpenXml.Wordprocessing.ParagraphProperties());
             builder.AddChild(OfficeOpenXml.Wordprocessing.ProofError.ElementType, static () => new OfficeOpenXml.Wordprocessing.ProofError());
             builder.AddChild(OfficeOpenXml.Wordprocessing.Run.ElementType, static () => new OfficeOpenXml.Wordprocessing.Run());
             builder.AddChild(OfficeOpenXml.Wordprocessing.SubDocumentReference.ElementType, static () => new OfficeOpenXml.Wordprocessing.SubDocumentReference());
@@ -20151,13 +20151,13 @@ namespace OfficeOpenXml.Wordprocessing
     ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.SdtCell" /> <c>&lt;w:sdt></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.TablePropertyExceptions" /> <c>&lt;w:tblPrEx></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.TableCell" /> <c>&lt;w:tc></c></description></item>
+    ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.TableRowProperties" /> <c>&lt;w:trPr></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.CustomXmlInsRangeStart" /> <c>&lt;w:customXmlInsRangeStart></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.CustomXmlDelRangeStart" /> <c>&lt;w:customXmlDelRangeStart></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.CustomXmlMoveFromRangeStart" /> <c>&lt;w:customXmlMoveFromRangeStart></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.CustomXmlMoveToRangeStart" /> <c>&lt;w:customXmlMoveToRangeStart></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Office2010.Word.CustomXmlConflictInsertionRangeStart" /> <c>&lt;w14:customXmlConflictInsRangeStart></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Office2010.Word.CustomXmlConflictDeletionRangeStart" /> <c>&lt;w14:customXmlConflictDelRangeStart></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.TableRowProperties" /> <c>&lt;w:trPr></c></description></item>
     /// </list>
     /// </remarks>
     public partial class TableRow : OpenXmlCompositeElement
@@ -20309,13 +20309,13 @@ namespace OfficeOpenXml.Wordprocessing
             builder.AddChild(OfficeOpenXml.Wordprocessing.SdtCell.ElementType, static () => new OfficeOpenXml.Wordprocessing.SdtCell());
             builder.AddChild(OfficeOpenXml.Wordprocessing.TablePropertyExceptions.ElementType, static () => new OfficeOpenXml.Wordprocessing.TablePropertyExceptions());
             builder.AddChild(OfficeOpenXml.Wordprocessing.TableCell.ElementType, static () => new OfficeOpenXml.Wordprocessing.TableCell());
+            builder.AddChild(OfficeOpenXml.Wordprocessing.TableRowProperties.ElementType, static () => new OfficeOpenXml.Wordprocessing.TableRowProperties());
             builder.AddChild(OfficeOpenXml.Wordprocessing.CustomXmlInsRangeStart.ElementType, static () => new OfficeOpenXml.Wordprocessing.CustomXmlInsRangeStart());
             builder.AddChild(OfficeOpenXml.Wordprocessing.CustomXmlDelRangeStart.ElementType, static () => new OfficeOpenXml.Wordprocessing.CustomXmlDelRangeStart());
             builder.AddChild(OfficeOpenXml.Wordprocessing.CustomXmlMoveFromRangeStart.ElementType, static () => new OfficeOpenXml.Wordprocessing.CustomXmlMoveFromRangeStart());
             builder.AddChild(OfficeOpenXml.Wordprocessing.CustomXmlMoveToRangeStart.ElementType, static () => new OfficeOpenXml.Wordprocessing.CustomXmlMoveToRangeStart());
             builder.AddChild(OfficeOpenXml.Office2010.Word.CustomXmlConflictInsertionRangeStart.ElementType, static () => new OfficeOpenXml.Office2010.Word.CustomXmlConflictInsertionRangeStart());
             builder.AddChild(OfficeOpenXml.Office2010.Word.CustomXmlConflictDeletionRangeStart.ElementType, static () => new OfficeOpenXml.Office2010.Word.CustomXmlConflictDeletionRangeStart());
-            builder.AddChild(OfficeOpenXml.Wordprocessing.TableRowProperties.ElementType, static () => new OfficeOpenXml.Wordprocessing.TableRowProperties());
             builder.AddElement<TableRow>()
                 .AddAttribute("w:rsidRPr", a => a.RsidTableRowMarkRevision, aBuilder =>
                 {
@@ -30916,8 +30916,8 @@ namespace OfficeOpenXml.Wordprocessing
     ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.TextDirection" /> <c>&lt;w:textDirection></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.CellInsertion" /> <c>&lt;w:cellIns></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.CellDeletion" /> <c>&lt;w:cellDel></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.TableCellVerticalAlignment" /> <c>&lt;w:vAlign></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.VerticalMerge" /> <c>&lt;w:vMerge></c></description></item>
+    ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.TableCellVerticalAlignment" /> <c>&lt;w:vAlign></c></description></item>
     /// </list>
     /// </remarks>
     public partial class PreviousTableCellProperties : OpenXmlCompositeElement
@@ -30977,8 +30977,8 @@ namespace OfficeOpenXml.Wordprocessing
             builder.AddChild(OfficeOpenXml.Wordprocessing.TextDirection.ElementType, static () => new OfficeOpenXml.Wordprocessing.TextDirection());
             builder.AddChild(OfficeOpenXml.Wordprocessing.CellInsertion.ElementType, static () => new OfficeOpenXml.Wordprocessing.CellInsertion());
             builder.AddChild(OfficeOpenXml.Wordprocessing.CellDeletion.ElementType, static () => new OfficeOpenXml.Wordprocessing.CellDeletion());
-            builder.AddChild(OfficeOpenXml.Wordprocessing.TableCellVerticalAlignment.ElementType, static () => new OfficeOpenXml.Wordprocessing.TableCellVerticalAlignment());
             builder.AddChild(OfficeOpenXml.Wordprocessing.VerticalMerge.ElementType, static () => new OfficeOpenXml.Wordprocessing.VerticalMerge());
+            builder.AddChild(OfficeOpenXml.Wordprocessing.TableCellVerticalAlignment.ElementType, static () => new OfficeOpenXml.Wordprocessing.TableCellVerticalAlignment());
             builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
             {
                 new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
@@ -32165,8 +32165,8 @@ namespace OfficeOpenXml.Wordprocessing
     ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.ParagraphStyleId" /> <c>&lt;w:pStyle></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.Tabs" /> <c>&lt;w:tabs></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.TextAlignment" /> <c>&lt;w:textAlignment></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.TextBoxTightWrap" /> <c>&lt;w:textboxTightWrap></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.TextDirection" /> <c>&lt;w:textDirection></c></description></item>
+    ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.TextBoxTightWrap" /> <c>&lt;w:textboxTightWrap></c></description></item>
     /// </list>
     /// </remarks>
     public partial class ParagraphPropertiesExtended : OpenXmlCompositeElement
@@ -32243,8 +32243,8 @@ namespace OfficeOpenXml.Wordprocessing
             builder.AddChild(OfficeOpenXml.Wordprocessing.ParagraphStyleId.ElementType, static () => new OfficeOpenXml.Wordprocessing.ParagraphStyleId());
             builder.AddChild(OfficeOpenXml.Wordprocessing.Tabs.ElementType, static () => new OfficeOpenXml.Wordprocessing.Tabs());
             builder.AddChild(OfficeOpenXml.Wordprocessing.TextAlignment.ElementType, static () => new OfficeOpenXml.Wordprocessing.TextAlignment());
-            builder.AddChild(OfficeOpenXml.Wordprocessing.TextBoxTightWrap.ElementType, static () => new OfficeOpenXml.Wordprocessing.TextBoxTightWrap());
             builder.AddChild(OfficeOpenXml.Wordprocessing.TextDirection.ElementType, static () => new OfficeOpenXml.Wordprocessing.TextDirection());
+            builder.AddChild(OfficeOpenXml.Wordprocessing.TextBoxTightWrap.ElementType, static () => new OfficeOpenXml.Wordprocessing.TextBoxTightWrap());
             builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
             {
                 new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
@@ -38883,8 +38883,8 @@ namespace OfficeOpenXml.Wordprocessing
     ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.TextDirection" /> <c>&lt;w:textDirection></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.CellInsertion" /> <c>&lt;w:cellIns></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.CellDeletion" /> <c>&lt;w:cellDel></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.TableCellVerticalAlignment" /> <c>&lt;w:vAlign></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.VerticalMerge" /> <c>&lt;w:vMerge></c></description></item>
+    ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.TableCellVerticalAlignment" /> <c>&lt;w:vAlign></c></description></item>
     /// </list>
     /// </remarks>
     public partial class TableCellProperties : OpenXmlCompositeElement
@@ -38945,8 +38945,8 @@ namespace OfficeOpenXml.Wordprocessing
             builder.AddChild(OfficeOpenXml.Wordprocessing.TextDirection.ElementType, static () => new OfficeOpenXml.Wordprocessing.TextDirection());
             builder.AddChild(OfficeOpenXml.Wordprocessing.CellInsertion.ElementType, static () => new OfficeOpenXml.Wordprocessing.CellInsertion());
             builder.AddChild(OfficeOpenXml.Wordprocessing.CellDeletion.ElementType, static () => new OfficeOpenXml.Wordprocessing.CellDeletion());
-            builder.AddChild(OfficeOpenXml.Wordprocessing.TableCellVerticalAlignment.ElementType, static () => new OfficeOpenXml.Wordprocessing.TableCellVerticalAlignment());
             builder.AddChild(OfficeOpenXml.Wordprocessing.VerticalMerge.ElementType, static () => new OfficeOpenXml.Wordprocessing.VerticalMerge());
+            builder.AddChild(OfficeOpenXml.Wordprocessing.TableCellVerticalAlignment.ElementType, static () => new OfficeOpenXml.Wordprocessing.TableCellVerticalAlignment());
             builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
             {
                 new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
@@ -41931,8 +41931,8 @@ namespace OfficeOpenXml.Wordprocessing
     ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.SpacingBetweenLines" /> <c>&lt;w:spacing></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.Tabs" /> <c>&lt;w:tabs></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.TextAlignment" /> <c>&lt;w:textAlignment></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.TextBoxTightWrap" /> <c>&lt;w:textboxTightWrap></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.TextDirection" /> <c>&lt;w:textDirection></c></description></item>
+    ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.TextBoxTightWrap" /> <c>&lt;w:textboxTightWrap></c></description></item>
     /// </list>
     /// </remarks>
     public partial class ParagraphPropertiesBaseStyle : OpenXmlCompositeElement
@@ -42006,8 +42006,8 @@ namespace OfficeOpenXml.Wordprocessing
             builder.AddChild(OfficeOpenXml.Wordprocessing.SpacingBetweenLines.ElementType, static () => new OfficeOpenXml.Wordprocessing.SpacingBetweenLines());
             builder.AddChild(OfficeOpenXml.Wordprocessing.Tabs.ElementType, static () => new OfficeOpenXml.Wordprocessing.Tabs());
             builder.AddChild(OfficeOpenXml.Wordprocessing.TextAlignment.ElementType, static () => new OfficeOpenXml.Wordprocessing.TextAlignment());
-            builder.AddChild(OfficeOpenXml.Wordprocessing.TextBoxTightWrap.ElementType, static () => new OfficeOpenXml.Wordprocessing.TextBoxTightWrap());
             builder.AddChild(OfficeOpenXml.Wordprocessing.TextDirection.ElementType, static () => new OfficeOpenXml.Wordprocessing.TextDirection());
+            builder.AddChild(OfficeOpenXml.Wordprocessing.TextBoxTightWrap.ElementType, static () => new OfficeOpenXml.Wordprocessing.TextBoxTightWrap());
             builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
             {
                 new CompositeParticle.Builder(ParticleType.Group, 0, 1)
@@ -43748,8 +43748,8 @@ namespace OfficeOpenXml.Wordprocessing
     ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.ParagraphStyleId" /> <c>&lt;w:pStyle></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.Tabs" /> <c>&lt;w:tabs></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.TextAlignment" /> <c>&lt;w:textAlignment></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.TextBoxTightWrap" /> <c>&lt;w:textboxTightWrap></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.TextDirection" /> <c>&lt;w:textDirection></c></description></item>
+    ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.TextBoxTightWrap" /> <c>&lt;w:textboxTightWrap></c></description></item>
     /// </list>
     /// </remarks>
     public partial class PreviousParagraphProperties : OpenXmlCompositeElement
@@ -43824,8 +43824,8 @@ namespace OfficeOpenXml.Wordprocessing
             builder.AddChild(OfficeOpenXml.Wordprocessing.ParagraphStyleId.ElementType, static () => new OfficeOpenXml.Wordprocessing.ParagraphStyleId());
             builder.AddChild(OfficeOpenXml.Wordprocessing.Tabs.ElementType, static () => new OfficeOpenXml.Wordprocessing.Tabs());
             builder.AddChild(OfficeOpenXml.Wordprocessing.TextAlignment.ElementType, static () => new OfficeOpenXml.Wordprocessing.TextAlignment());
-            builder.AddChild(OfficeOpenXml.Wordprocessing.TextBoxTightWrap.ElementType, static () => new OfficeOpenXml.Wordprocessing.TextBoxTightWrap());
             builder.AddChild(OfficeOpenXml.Wordprocessing.TextDirection.ElementType, static () => new OfficeOpenXml.Wordprocessing.TextDirection());
+            builder.AddChild(OfficeOpenXml.Wordprocessing.TextBoxTightWrap.ElementType, static () => new OfficeOpenXml.Wordprocessing.TextBoxTightWrap());
             builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
             {
                 new CompositeParticle.Builder(ParticleType.Group, 0, 1)
@@ -45742,8 +45742,8 @@ namespace OfficeOpenXml.Wordprocessing
     ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.SpacingBetweenLines" /> <c>&lt;w:spacing></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.Tabs" /> <c>&lt;w:tabs></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.TextAlignment" /> <c>&lt;w:textAlignment></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.TextBoxTightWrap" /> <c>&lt;w:textboxTightWrap></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.TextDirection" /> <c>&lt;w:textDirection></c></description></item>
+    ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.TextBoxTightWrap" /> <c>&lt;w:textboxTightWrap></c></description></item>
     /// </list>
     /// </remarks>
     public partial class StyleParagraphProperties : OpenXmlCompositeElement
@@ -45818,8 +45818,8 @@ namespace OfficeOpenXml.Wordprocessing
             builder.AddChild(OfficeOpenXml.Wordprocessing.SpacingBetweenLines.ElementType, static () => new OfficeOpenXml.Wordprocessing.SpacingBetweenLines());
             builder.AddChild(OfficeOpenXml.Wordprocessing.Tabs.ElementType, static () => new OfficeOpenXml.Wordprocessing.Tabs());
             builder.AddChild(OfficeOpenXml.Wordprocessing.TextAlignment.ElementType, static () => new OfficeOpenXml.Wordprocessing.TextAlignment());
-            builder.AddChild(OfficeOpenXml.Wordprocessing.TextBoxTightWrap.ElementType, static () => new OfficeOpenXml.Wordprocessing.TextBoxTightWrap());
             builder.AddChild(OfficeOpenXml.Wordprocessing.TextDirection.ElementType, static () => new OfficeOpenXml.Wordprocessing.TextDirection());
+            builder.AddChild(OfficeOpenXml.Wordprocessing.TextBoxTightWrap.ElementType, static () => new OfficeOpenXml.Wordprocessing.TextBoxTightWrap());
             builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
             {
                 new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
@@ -52745,11 +52745,11 @@ namespace OfficeOpenXml.Wordprocessing
     ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.WidthBeforeTableRow" /> <c>&lt;w:wBefore></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.WidthAfterTableRow" /> <c>&lt;w:wAfter></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.TableCellSpacing" /> <c>&lt;w:tblCellSpacing></c></description></item>
+    ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.TableRowPropertiesChange" /> <c>&lt;w:trPrChange></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.Inserted" /> <c>&lt;w:ins></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.Deleted" /> <c>&lt;w:del></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Office2010.Word.ConflictInsertion" /> <c>&lt;w14:conflictIns></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Office2010.Word.ConflictDeletion" /> <c>&lt;w14:conflictDel></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.TableRowPropertiesChange" /> <c>&lt;w:trPrChange></c></description></item>
     /// </list>
     /// </remarks>
     public partial class TableRowProperties : OpenXmlCompositeElement
@@ -52807,11 +52807,11 @@ namespace OfficeOpenXml.Wordprocessing
             builder.AddChild(OfficeOpenXml.Wordprocessing.WidthBeforeTableRow.ElementType, static () => new OfficeOpenXml.Wordprocessing.WidthBeforeTableRow());
             builder.AddChild(OfficeOpenXml.Wordprocessing.WidthAfterTableRow.ElementType, static () => new OfficeOpenXml.Wordprocessing.WidthAfterTableRow());
             builder.AddChild(OfficeOpenXml.Wordprocessing.TableCellSpacing.ElementType, static () => new OfficeOpenXml.Wordprocessing.TableCellSpacing());
+            builder.AddChild(OfficeOpenXml.Wordprocessing.TableRowPropertiesChange.ElementType, static () => new OfficeOpenXml.Wordprocessing.TableRowPropertiesChange());
             builder.AddChild(OfficeOpenXml.Wordprocessing.Inserted.ElementType, static () => new OfficeOpenXml.Wordprocessing.Inserted());
             builder.AddChild(OfficeOpenXml.Wordprocessing.Deleted.ElementType, static () => new OfficeOpenXml.Wordprocessing.Deleted());
             builder.AddChild(OfficeOpenXml.Office2010.Word.ConflictInsertion.ElementType, static () => new OfficeOpenXml.Office2010.Word.ConflictInsertion());
             builder.AddChild(OfficeOpenXml.Office2010.Word.ConflictDeletion.ElementType, static () => new OfficeOpenXml.Office2010.Word.ConflictDeletion());
-            builder.AddChild(OfficeOpenXml.Wordprocessing.TableRowPropertiesChange.ElementType, static () => new OfficeOpenXml.Wordprocessing.TableRowPropertiesChange());
             builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
             {
                 new CompositeParticle.Builder(ParticleType.Choice, 1, 0)
@@ -53049,17 +53049,17 @@ namespace OfficeOpenXml.Wordprocessing
     ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.ContextualSpacing" /> <c>&lt;w:contextualSpacing></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.MirrorIndents" /> <c>&lt;w:mirrorIndents></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.SuppressOverlap" /> <c>&lt;w:suppressOverlap></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.ParagraphMarkRunProperties" /> <c>&lt;w:rPr></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.ParagraphBorders" /> <c>&lt;w:pBdr></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.ParagraphPropertiesChange" /> <c>&lt;w:pPrChange></c></description></item>
+    ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.ParagraphMarkRunProperties" /> <c>&lt;w:rPr></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.SectionProperties" /> <c>&lt;w:sectPr></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.Shading" /> <c>&lt;w:shd></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.SpacingBetweenLines" /> <c>&lt;w:spacing></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.ParagraphStyleId" /> <c>&lt;w:pStyle></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.Tabs" /> <c>&lt;w:tabs></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.TextAlignment" /> <c>&lt;w:textAlignment></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.TextBoxTightWrap" /> <c>&lt;w:textboxTightWrap></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.TextDirection" /> <c>&lt;w:textDirection></c></description></item>
+    ///   <item><description><see cref="OfficeOpenXml.Wordprocessing.TextBoxTightWrap" /> <c>&lt;w:textboxTightWrap></c></description></item>
     /// </list>
     /// </remarks>
     public partial class ParagraphProperties : OpenXmlCompositeElement
@@ -53130,17 +53130,17 @@ namespace OfficeOpenXml.Wordprocessing
             builder.AddChild(OfficeOpenXml.Wordprocessing.ContextualSpacing.ElementType, static () => new OfficeOpenXml.Wordprocessing.ContextualSpacing());
             builder.AddChild(OfficeOpenXml.Wordprocessing.MirrorIndents.ElementType, static () => new OfficeOpenXml.Wordprocessing.MirrorIndents());
             builder.AddChild(OfficeOpenXml.Wordprocessing.SuppressOverlap.ElementType, static () => new OfficeOpenXml.Wordprocessing.SuppressOverlap());
-            builder.AddChild(OfficeOpenXml.Wordprocessing.ParagraphMarkRunProperties.ElementType, static () => new OfficeOpenXml.Wordprocessing.ParagraphMarkRunProperties());
             builder.AddChild(OfficeOpenXml.Wordprocessing.ParagraphBorders.ElementType, static () => new OfficeOpenXml.Wordprocessing.ParagraphBorders());
             builder.AddChild(OfficeOpenXml.Wordprocessing.ParagraphPropertiesChange.ElementType, static () => new OfficeOpenXml.Wordprocessing.ParagraphPropertiesChange());
+            builder.AddChild(OfficeOpenXml.Wordprocessing.ParagraphMarkRunProperties.ElementType, static () => new OfficeOpenXml.Wordprocessing.ParagraphMarkRunProperties());
             builder.AddChild(OfficeOpenXml.Wordprocessing.SectionProperties.ElementType, static () => new OfficeOpenXml.Wordprocessing.SectionProperties());
             builder.AddChild(OfficeOpenXml.Wordprocessing.Shading.ElementType, static () => new OfficeOpenXml.Wordprocessing.Shading());
             builder.AddChild(OfficeOpenXml.Wordprocessing.SpacingBetweenLines.ElementType, static () => new OfficeOpenXml.Wordprocessing.SpacingBetweenLines());
             builder.AddChild(OfficeOpenXml.Wordprocessing.ParagraphStyleId.ElementType, static () => new OfficeOpenXml.Wordprocessing.ParagraphStyleId());
             builder.AddChild(OfficeOpenXml.Wordprocessing.Tabs.ElementType, static () => new OfficeOpenXml.Wordprocessing.Tabs());
             builder.AddChild(OfficeOpenXml.Wordprocessing.TextAlignment.ElementType, static () => new OfficeOpenXml.Wordprocessing.TextAlignment());
-            builder.AddChild(OfficeOpenXml.Wordprocessing.TextBoxTightWrap.ElementType, static () => new OfficeOpenXml.Wordprocessing.TextBoxTightWrap());
             builder.AddChild(OfficeOpenXml.Wordprocessing.TextDirection.ElementType, static () => new OfficeOpenXml.Wordprocessing.TextDirection());
+            builder.AddChild(OfficeOpenXml.Wordprocessing.TextBoxTightWrap.ElementType, static () => new OfficeOpenXml.Wordprocessing.TextBoxTightWrap());
             builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
             {
                 new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)

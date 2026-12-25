@@ -73,86 +73,69 @@ public static class DataModelWriterExtensions
             //  }
             // },
             {
-              "c:CT_BubbleSer/c15:ser",
-              new()
-              {
-                    {
-                          "c:CT_PictureOptions/c:pictureOptions",
-                          obsoletePropertyWarnList
-                    },
-              }
-            },
-            {
-              "c:CT_LineSer/c15:ser",
-              new()
-              {
-                    {
-                        "c:CT_PictureOptions/c:pictureOptions",
-                        obsoletePropertyWarnList
-                    },
-              }
-            },
-            {
-                "c:CT_PieSer/c15:ser",
-                new()
+                "c:CT_BubbleSer/c15:ser", new()
                 {
                     {
-                      "c:CT_PictureOptions/c:pictureOptions",
-                      obsoletePropertyWarnList
+                        "c:CT_PictureOptions/c:pictureOptions", obsoletePropertyWarnList
                     },
                 }
             },
             {
-                "c:CT_RadarSer/c15:ser",
-                new()
+                "c:CT_LineSer/c15:ser", new()
                 {
                     {
-                      "c:CT_PictureOptions/c:pictureOptions",
-                      obsoletePropertyWarnList
+                        "c:CT_PictureOptions/c:pictureOptions", obsoletePropertyWarnList
                     },
                 }
             },
             {
-                "c:CT_SurfaceSer/c15:ser",
-                new()
+                "c:CT_PieSer/c15:ser", new()
                 {
                     {
-                      "c:CT_PictureOptions/c:pictureOptions",
-                      obsoletePropertyWarnList
-                    },
-                    {
-                      "c:CT_Boolean/c:bubble3D",
-                      obsoletePropertyWarnList
+                        "c:CT_PictureOptions/c:pictureOptions", obsoletePropertyWarnList
                     },
                 }
             },
             {
-                "xlpda:CT_PivotCacheDynamicArray/xlpda:pivotCacheDynamicArray",
-                new()
+                "c:CT_RadarSer/c15:ser", new()
                 {
                     {
-                      "xlpda:CT_PivotCacheDynamicArray/xlpda:pivotCacheDynamicArray",
-                      obsoleteClassErrorList
+                        "c:CT_PictureOptions/c:pictureOptions", obsoletePropertyWarnList
                     },
                 }
             },
             {
-                "xprd:CT_PivotCacheRichInfo/xprd:richInfo",
-                new()
+                "c:CT_SurfaceSer/c15:ser", new()
                 {
                     {
-                      "xprd:CT_PivotCacheRichInfo/xprd:richInfo",
-                      obsoleteClassErrorList
+                        "c:CT_PictureOptions/c:pictureOptions", obsoletePropertyWarnList
+                    },
+                    {
+                        "c:CT_Boolean/c:bubble3D", obsoletePropertyWarnList
                     },
                 }
             },
             {
-                "x:CT_PivotCacheDefinitionExtension/x:ext",
-                new()
+                "xlpda:CT_PivotCacheDynamicArray/xlpda:pivotCacheDynamicArray", new()
                 {
                     {
-                        "xprd:CT_PivotCacheRichInfo/xprd:richInfo",
-                        obsoleteChildWarnList
+                        "xlpda:CT_PivotCacheDynamicArray/xlpda:pivotCacheDynamicArray", obsoleteClassErrorList
+                    },
+                }
+            },
+            {
+                "xprd:CT_PivotCacheRichInfo/xprd:richInfo", new()
+                {
+                    {
+                        "xprd:CT_PivotCacheRichInfo/xprd:richInfo", obsoleteClassErrorList
+                    },
+                }
+            },
+            {
+                "x:CT_PivotCacheDefinitionExtension/x:ext", new()
+                {
+                    {
+                        "xprd:CT_PivotCacheRichInfo/xprd:richInfo", obsoleteChildWarnList
                     },
                 }
             },
@@ -160,7 +143,7 @@ public static class DataModelWriterExtensions
 
     public static bool GetDataModelSyntax(this IndentedTextWriter writer, OpenXmlGeneratorServices services, SchemaNamespace model)
     {
-        foreach (var ns in GetNamespaces(model, services).Distinct().Order())
+        foreach (var ns in GetNamespaces(model, services).Distinct().Order(StringComparer.Ordinal))
         {
             writer.Write("using ");
             writer.Write(ns);
@@ -348,11 +331,13 @@ public static class DataModelWriterExtensions
                 list.Add($"<description><see cref=\"{name}\" /> <c>&lt;{child.QName}></c></description>");
             }
 
-            var paragraphs = list.Count == 0 ? null : new Paragraphs
-            {
-                "The following table lists the possible child types:",
-                list,
-            };
+            var paragraphs = list.Count == 0
+                ? null
+                : new Paragraphs
+                {
+                    "The following table lists the possible child types:",
+                    list,
+                };
 
             return new()
             {
@@ -536,10 +521,10 @@ public static class DataModelWriterExtensions
         writer.WriteDocumentationComment(new DocumentCommentOptions
         {
             Summary =
-                [
-                        $"{element.PropertyComments}{availabilityComments}.",
-                        $"Represents the following element tag in the schema: {element.Name.QName.Prefix}:{element.Name.QName.Name}.",
-                ],
+            [
+                $"{element.PropertyComments}{availabilityComments}.",
+                $"Represents the following element tag in the schema: {element.Name.QName.Prefix}:{element.Name.QName.Name}.",
+            ],
             Remarks = $"xmlns:{element.Name.QName.Prefix} = {services.GetNamespaceInfo(element.Name.QName.Prefix).Uri}",
         });
 
@@ -804,7 +789,9 @@ public static class DataModelWriterExtensions
             Summary = $"Loads the DOM from the {type.Part}",
             Parameters = new()
             {
-                { "openXmlPart", "Specifies the part to be loaded." },
+                {
+                    "openXmlPart", "Specifies the part to be loaded."
+                },
             },
         });
         writer.Write("public void Load(");
@@ -825,7 +812,9 @@ public static class DataModelWriterExtensions
             Summary = $"Saves the DOM into the {type.Part}.",
             Parameters = new()
             {
-                { "openXmlPart", "Specifies the part to save to." },
+                {
+                    "openXmlPart", "Specifies the part to save to."
+                },
             },
         });
         writer.Write("public void Save(");
@@ -871,7 +860,9 @@ public static class DataModelWriterExtensions
                 Summary = $"Initializes a new instance of the {className} class with the specified text content.",
                 Parameters = new()
                 {
-                    { "text", "Specifies the text content of the element." },
+                    {
+                        "text", "Specifies the text content of the element."
+                    },
                 },
             });
             writer.Write(element.GetAccessibility());
@@ -906,7 +897,9 @@ public static class DataModelWriterExtensions
                 Summary = $"Initializes a new instance of the {className} class with the specified child elements.",
                 Parameters = new()
                 {
-                    { "childElements", "Specifies the child elements." },
+                    {
+                        "childElements", "Specifies the child elements."
+                    },
                 },
             };
 
@@ -944,7 +937,9 @@ public static class DataModelWriterExtensions
                 Summary = $"Initializes a new instance of the {className} class from outer XML.",
                 Parameters = new()
                 {
-                    { "outerXml", "Specifies the outer XML of the element." },
+                    {
+                        "outerXml", "Specifies the outer XML of the element."
+                    },
                 },
             });
             writer.Write(element.GetAccessibility());

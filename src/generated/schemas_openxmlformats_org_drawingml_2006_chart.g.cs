@@ -12641,9 +12641,9 @@ namespace OfficeOpenXml.Drawing.Charts
     /// <list type="bullet">
     ///   <item><description><see cref="OfficeOpenXml.Drawing.Charts.ChartShapeProperties" /> <c>&lt;c:spPr></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Drawing.Charts.TextProperties" /> <c>&lt;c:txPr></c></description></item>
+    ///   <item><description><see cref="OfficeOpenXml.Drawing.Charts.AxisPosition" /> <c>&lt;c:axPos></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Drawing.Charts.MajorUnit" /> <c>&lt;c:majorUnit></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Drawing.Charts.MinorUnit" /> <c>&lt;c:minorUnit></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Drawing.Charts.AxisPosition" /> <c>&lt;c:axPos></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Drawing.Charts.Delete" /> <c>&lt;c:delete></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Drawing.Charts.MajorGridlines" /> <c>&lt;c:majorGridlines></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Drawing.Charts.MinorGridlines" /> <c>&lt;c:minorGridlines></c></description></item>
@@ -12707,9 +12707,9 @@ namespace OfficeOpenXml.Drawing.Charts
             builder.SetSchema(ElementType);
             builder.AddChild(OfficeOpenXml.Drawing.Charts.ChartShapeProperties.ElementType, static () => new OfficeOpenXml.Drawing.Charts.ChartShapeProperties());
             builder.AddChild(OfficeOpenXml.Drawing.Charts.TextProperties.ElementType, static () => new OfficeOpenXml.Drawing.Charts.TextProperties());
+            builder.AddChild(OfficeOpenXml.Drawing.Charts.AxisPosition.ElementType, static () => new OfficeOpenXml.Drawing.Charts.AxisPosition());
             builder.AddChild(OfficeOpenXml.Drawing.Charts.MajorUnit.ElementType, static () => new OfficeOpenXml.Drawing.Charts.MajorUnit());
             builder.AddChild(OfficeOpenXml.Drawing.Charts.MinorUnit.ElementType, static () => new OfficeOpenXml.Drawing.Charts.MinorUnit());
-            builder.AddChild(OfficeOpenXml.Drawing.Charts.AxisPosition.ElementType, static () => new OfficeOpenXml.Drawing.Charts.AxisPosition());
             builder.AddChild(OfficeOpenXml.Drawing.Charts.Delete.ElementType, static () => new OfficeOpenXml.Drawing.Charts.Delete());
             builder.AddChild(OfficeOpenXml.Drawing.Charts.MajorGridlines.ElementType, static () => new OfficeOpenXml.Drawing.Charts.MajorGridlines());
             builder.AddChild(OfficeOpenXml.Drawing.Charts.MinorGridlines.ElementType, static () => new OfficeOpenXml.Drawing.Charts.MinorGridlines());
@@ -13279,9 +13279,9 @@ namespace OfficeOpenXml.Drawing.Charts
     /// <list type="bullet">
     ///   <item><description><see cref="OfficeOpenXml.Drawing.Charts.ChartShapeProperties" /> <c>&lt;c:spPr></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Drawing.Charts.TextProperties" /> <c>&lt;c:txPr></c></description></item>
+    ///   <item><description><see cref="OfficeOpenXml.Drawing.Charts.AxisPosition" /> <c>&lt;c:axPos></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Drawing.Charts.MajorUnit" /> <c>&lt;c:majorUnit></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Drawing.Charts.MinorUnit" /> <c>&lt;c:minorUnit></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Drawing.Charts.AxisPosition" /> <c>&lt;c:axPos></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Drawing.Charts.Delete" /> <c>&lt;c:delete></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Drawing.Charts.AutoLabeled" /> <c>&lt;c:auto></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Drawing.Charts.MajorGridlines" /> <c>&lt;c:majorGridlines></c></description></item>
@@ -13348,9 +13348,9 @@ namespace OfficeOpenXml.Drawing.Charts
             builder.SetSchema(ElementType);
             builder.AddChild(OfficeOpenXml.Drawing.Charts.ChartShapeProperties.ElementType, static () => new OfficeOpenXml.Drawing.Charts.ChartShapeProperties());
             builder.AddChild(OfficeOpenXml.Drawing.Charts.TextProperties.ElementType, static () => new OfficeOpenXml.Drawing.Charts.TextProperties());
+            builder.AddChild(OfficeOpenXml.Drawing.Charts.AxisPosition.ElementType, static () => new OfficeOpenXml.Drawing.Charts.AxisPosition());
             builder.AddChild(OfficeOpenXml.Drawing.Charts.MajorUnit.ElementType, static () => new OfficeOpenXml.Drawing.Charts.MajorUnit());
             builder.AddChild(OfficeOpenXml.Drawing.Charts.MinorUnit.ElementType, static () => new OfficeOpenXml.Drawing.Charts.MinorUnit());
-            builder.AddChild(OfficeOpenXml.Drawing.Charts.AxisPosition.ElementType, static () => new OfficeOpenXml.Drawing.Charts.AxisPosition());
             builder.AddChild(OfficeOpenXml.Drawing.Charts.Delete.ElementType, static () => new OfficeOpenXml.Drawing.Charts.Delete());
             builder.AddChild(OfficeOpenXml.Drawing.Charts.AutoLabeled.ElementType, static () => new OfficeOpenXml.Drawing.Charts.AutoLabeled());
             builder.AddChild(OfficeOpenXml.Drawing.Charts.MajorGridlines.ElementType, static () => new OfficeOpenXml.Drawing.Charts.MajorGridlines());
@@ -22353,9 +22353,9 @@ namespace OfficeOpenXml.Drawing.Charts
     ///   <item><description><see cref="OfficeOpenXml.Drawing.Charts.BarChart" /> <c>&lt;c:barChart></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Drawing.Charts.BubbleChart" /> <c>&lt;c:bubbleChart></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Drawing.Charts.CategoryAxis" /> <c>&lt;c:catAx></c></description></item>
+    ///   <item><description><see cref="OfficeOpenXml.Drawing.Charts.DataTable" /> <c>&lt;c:dTable></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Drawing.Charts.DateAxis" /> <c>&lt;c:dateAx></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Drawing.Charts.DoughnutChart" /> <c>&lt;c:doughnutChart></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Drawing.Charts.DataTable" /> <c>&lt;c:dTable></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Drawing.Charts.ExtensionList" /> <c>&lt;c:extLst></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Drawing.Charts.Layout" /> <c>&lt;c:layout></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Drawing.Charts.Line3DChart" /> <c>&lt;c:line3DChart></c></description></item>
@@ -22422,9 +22422,9 @@ namespace OfficeOpenXml.Drawing.Charts
             builder.AddChild(OfficeOpenXml.Drawing.Charts.BarChart.ElementType, static () => new OfficeOpenXml.Drawing.Charts.BarChart());
             builder.AddChild(OfficeOpenXml.Drawing.Charts.BubbleChart.ElementType, static () => new OfficeOpenXml.Drawing.Charts.BubbleChart());
             builder.AddChild(OfficeOpenXml.Drawing.Charts.CategoryAxis.ElementType, static () => new OfficeOpenXml.Drawing.Charts.CategoryAxis());
+            builder.AddChild(OfficeOpenXml.Drawing.Charts.DataTable.ElementType, static () => new OfficeOpenXml.Drawing.Charts.DataTable());
             builder.AddChild(OfficeOpenXml.Drawing.Charts.DateAxis.ElementType, static () => new OfficeOpenXml.Drawing.Charts.DateAxis());
             builder.AddChild(OfficeOpenXml.Drawing.Charts.DoughnutChart.ElementType, static () => new OfficeOpenXml.Drawing.Charts.DoughnutChart());
-            builder.AddChild(OfficeOpenXml.Drawing.Charts.DataTable.ElementType, static () => new OfficeOpenXml.Drawing.Charts.DataTable());
             builder.AddChild(OfficeOpenXml.Drawing.Charts.ExtensionList.ElementType, static () => new OfficeOpenXml.Drawing.Charts.ExtensionList());
             builder.AddChild(OfficeOpenXml.Drawing.Charts.Layout.ElementType, static () => new OfficeOpenXml.Drawing.Charts.Layout());
             builder.AddChild(OfficeOpenXml.Drawing.Charts.Line3DChart.ElementType, static () => new OfficeOpenXml.Drawing.Charts.Line3DChart());

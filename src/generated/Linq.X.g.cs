@@ -653,7 +653,7 @@ namespace OfficeOpenXml.Linq
         /// <remarks>
         /// <para>As an XML element, it:</para>
         /// <list type="bullet">
-        /// <item><description>has the following parent XML elements: <see cref="bottom" />, <see cref="colorScale" />, <see cref="dataBar" />, <see cref="diagonal" />, <see cref="end" />, <see cref="font" />, <see cref="horizontal" />, <see cref="left" />, <see cref="mruColors" />, <see cref="right" />, <see cref="rPr" />, <see cref="start" />, <see cref="stop" />, <see cref="top" />, <see cref="vertical" />.</description></item>
+        /// <item><description>has the following parent XML elements: <see cref="bottom" />, <see cref="colorScale" />, <see cref="dataBar" />, <see cref="diagonal" />, <see cref="end" />, <see cref="font" />, <see cref="horizontal" />, <see cref="left" />, <see cref="mruColors" />, <see cref="rPr" />, <see cref="right" />, <see cref="start" />, <see cref="stop" />, <see cref="top" />, <see cref="vertical" />.</description></item>
         /// <item><description>corresponds to the following strongly-typed classes: Color.</description></item>
         /// </list>
         /// </remarks>
@@ -746,7 +746,7 @@ namespace OfficeOpenXml.Linq
         /// <list type="bullet">
         /// <item><description>has the following parent XML elements: <see cref="comment" />.</description></item>
         /// <item><description>has the following child XML elements: <see cref="anchor" />.</description></item>
-        /// <item><description>has the following XML attributes: <see cref="NoNamespace.altText" />, <see cref="NoNamespace.autoFill" />, <see cref="NoNamespace.autoLine" />, <see cref="NoNamespace.autoScale" />, <see cref="NoNamespace.colHidden" />, <see cref="NoNamespace.defaultSize" />, <see cref="NoNamespace.disabled" />, <see cref="NoNamespace.justLastX" />, <see cref="NoNamespace.locked" />, <see cref="NoNamespace.lockText" />, <see cref="NoNamespace.print" />, <see cref="NoNamespace.rowHidden" />, <see cref="NoNamespace.textHAlign" />, <see cref="NoNamespace.textVAlign" />, <see cref="NoNamespace.uiObject" />.</description></item>
+        /// <item><description>has the following XML attributes: <see cref="NoNamespace.altText" />, <see cref="NoNamespace.autoFill" />, <see cref="NoNamespace.autoLine" />, <see cref="NoNamespace.autoScale" />, <see cref="NoNamespace.colHidden" />, <see cref="NoNamespace.defaultSize" />, <see cref="NoNamespace.disabled" />, <see cref="NoNamespace.justLastX" />, <see cref="NoNamespace.lockText" />, <see cref="NoNamespace.locked" />, <see cref="NoNamespace.print" />, <see cref="NoNamespace.rowHidden" />, <see cref="NoNamespace.textHAlign" />, <see cref="NoNamespace.textVAlign" />, <see cref="NoNamespace.uiObject" />.</description></item>
         /// <item><description>corresponds to the following strongly-typed classes: CommentProperties.</description></item>
         /// </list>
         /// </remarks>
@@ -826,7 +826,7 @@ namespace OfficeOpenXml.Linq
         /// <list type="bullet">
         /// <item><description>has the following parent XML elements: <see cref="connections" />.</description></item>
         /// <item><description>has the following child XML elements: <see cref="dbPr" />, <see cref="extLst" />, <see cref="olapPr" />, <see cref="parameters" />, <see cref="textPr" />, <see cref="webPr" />.</description></item>
-        /// <item><description>has the following XML attributes: <see cref="NoNamespace.background" />, <see cref="NoNamespace.credentials" />, <see cref="NoNamespace.deleted" />, <see cref="NoNamespace.description" />, <see cref="NoNamespace.id" />, <see cref="NoNamespace.interval" />, <see cref="NoNamespace.keepAlive" />, <see cref="NoNamespace.minRefreshableVersion" />, <see cref="NoNamespace.name" />, <see cref="NoNamespace.@new" />, <see cref="NoNamespace.odcFile" />, <see cref="NoNamespace.onlyUseConnectionFile" />, <see cref="NoNamespace.reconnectionMethod" />, <see cref="NoNamespace.refreshedVersion" />, <see cref="NoNamespace.refreshOnLoad" />, <see cref="NoNamespace.saveData" />, <see cref="NoNamespace.savePassword" />, <see cref="NoNamespace.singleSignOnId" />, <see cref="NoNamespace.sourceFile" />, <see cref="NoNamespace.type" />.</description></item>
+        /// <item><description>has the following XML attributes: <see cref="NoNamespace.background" />, <see cref="NoNamespace.credentials" />, <see cref="NoNamespace.deleted" />, <see cref="NoNamespace.description" />, <see cref="NoNamespace.id" />, <see cref="NoNamespace.interval" />, <see cref="NoNamespace.keepAlive" />, <see cref="NoNamespace.minRefreshableVersion" />, <see cref="NoNamespace.name" />, <see cref="NoNamespace.@new" />, <see cref="NoNamespace.odcFile" />, <see cref="NoNamespace.onlyUseConnectionFile" />, <see cref="NoNamespace.reconnectionMethod" />, <see cref="NoNamespace.refreshOnLoad" />, <see cref="NoNamespace.refreshedVersion" />, <see cref="NoNamespace.saveData" />, <see cref="NoNamespace.savePassword" />, <see cref="NoNamespace.singleSignOnId" />, <see cref="NoNamespace.sourceFile" />, <see cref="NoNamespace.type" />.</description></item>
         /// <item><description>corresponds to the following strongly-typed classes: Connection.</description></item>
         /// </list>
         /// </remarks>
@@ -866,7 +866,7 @@ namespace OfficeOpenXml.Linq
         /// <list type="bullet">
         /// <item><description>has the following parent XML elements: <see cref="controls" />.</description></item>
         /// <item><description>has the following child XML elements: <see cref="controlPr" />.</description></item>
-        /// <item><description>has the following XML attributes: <see cref="NoNamespace.name" />, <see cref="R.id" />, <see cref="NoNamespace.shapeId" />.</description></item>
+        /// <item><description>has the following XML attributes: <see cref="NoNamespace.name" />, <see cref="NoNamespace.shapeId" />, <see cref="R.id" />.</description></item>
         /// <item><description>corresponds to the following strongly-typed classes: Control.</description></item>
         /// </list>
         /// </remarks>
@@ -880,7 +880,7 @@ namespace OfficeOpenXml.Linq
         /// <list type="bullet">
         /// <item><description>has the following parent XML elements: <see cref="control" />.</description></item>
         /// <item><description>has the following child XML elements: <see cref="anchor" />.</description></item>
-        /// <item><description>has the following XML attributes: <see cref="NoNamespace.altText" />, <see cref="NoNamespace.autoFill" />, <see cref="NoNamespace.autoLine" />, <see cref="NoNamespace.autoPict" />, <see cref="NoNamespace.cf" />, <see cref="NoNamespace.defaultSize" />, <see cref="NoNamespace.disabled" />, <see cref="NoNamespace.linkedCell" />, <see cref="NoNamespace.listFillRange" />, <see cref="NoNamespace.locked" />, <see cref="NoNamespace.macro" />, <see cref="NoNamespace.print" />, <see cref="R.id" />, <see cref="NoNamespace.recalcAlways" />, <see cref="NoNamespace.uiObject" />.</description></item>
+        /// <item><description>has the following XML attributes: <see cref="NoNamespace.altText" />, <see cref="NoNamespace.autoFill" />, <see cref="NoNamespace.autoLine" />, <see cref="NoNamespace.autoPict" />, <see cref="NoNamespace.cf" />, <see cref="NoNamespace.defaultSize" />, <see cref="NoNamespace.disabled" />, <see cref="NoNamespace.linkedCell" />, <see cref="NoNamespace.listFillRange" />, <see cref="NoNamespace.locked" />, <see cref="NoNamespace.macro" />, <see cref="NoNamespace.print" />, <see cref="NoNamespace.recalcAlways" />, <see cref="NoNamespace.uiObject" />, <see cref="R.id" />.</description></item>
         /// <item><description>corresponds to the following strongly-typed classes: ControlProperties.</description></item>
         /// </list>
         /// </remarks>
@@ -1096,7 +1096,7 @@ namespace OfficeOpenXml.Linq
         /// <para>As an XML element, it:</para>
         /// <list type="bullet">
         /// <item><description>has the following parent XML elements: <see cref="dataRefs" />.</description></item>
-        /// <item><description>has the following XML attributes: <see cref="NoNamespace.name" />, <see cref="R.id" />, <see cref="NoNamespace.@ref" />, <see cref="NoNamespace.sheet" />.</description></item>
+        /// <item><description>has the following XML attributes: <see cref="NoNamespace.name" />, <see cref="NoNamespace.@ref" />, <see cref="NoNamespace.sheet" />, <see cref="R.id" />.</description></item>
         /// <item><description>corresponds to the following strongly-typed classes: DataReference.</description></item>
         /// </list>
         /// </remarks>
@@ -1336,7 +1336,7 @@ namespace OfficeOpenXml.Linq
         /// <para>As an XML element, it:</para>
         /// <list type="bullet">
         /// <item><description>has the following parent XML elements: <see cref="chartsheet" />, <see cref="dialogsheet" />, <see cref="worksheet" />, <see cref="XNE.macrosheet" />.</description></item>
-        /// <item><description>has the following XML attributes: <see cref="NoNamespace.cfe" />, <see cref="NoNamespace.cff" />, <see cref="NoNamespace.cfo" />, <see cref="NoNamespace.che" />, <see cref="NoNamespace.chf" />, <see cref="NoNamespace.cho" />, <see cref="NoNamespace.lfe" />, <see cref="NoNamespace.lff" />, <see cref="NoNamespace.lfo" />, <see cref="NoNamespace.lhe" />, <see cref="NoNamespace.lhf" />, <see cref="NoNamespace.lho" />, <see cref="R.id" />, <see cref="NoNamespace.rfe" />, <see cref="NoNamespace.rff" />, <see cref="NoNamespace.rfo" />, <see cref="NoNamespace.rhe" />, <see cref="NoNamespace.rhf" />, <see cref="NoNamespace.rho" />.</description></item>
+        /// <item><description>has the following XML attributes: <see cref="NoNamespace.cfe" />, <see cref="NoNamespace.cff" />, <see cref="NoNamespace.cfo" />, <see cref="NoNamespace.che" />, <see cref="NoNamespace.chf" />, <see cref="NoNamespace.cho" />, <see cref="NoNamespace.lfe" />, <see cref="NoNamespace.lff" />, <see cref="NoNamespace.lfo" />, <see cref="NoNamespace.lhe" />, <see cref="NoNamespace.lhf" />, <see cref="NoNamespace.lho" />, <see cref="NoNamespace.rfe" />, <see cref="NoNamespace.rff" />, <see cref="NoNamespace.rfo" />, <see cref="NoNamespace.rhe" />, <see cref="NoNamespace.rhf" />, <see cref="NoNamespace.rho" />, <see cref="R.id" />.</description></item>
         /// <item><description>corresponds to the following strongly-typed classes: DrawingHeaderFooter.</description></item>
         /// </list>
         /// </remarks>
@@ -1454,7 +1454,7 @@ namespace OfficeOpenXml.Linq
         /// <para>As an XML element, it:</para>
         /// <list type="bullet">
         /// <item><description>has the following parent XML elements: <see cref="extLst" />, <see cref="X14.extLst" />, <see cref="X15.extLst" />, <see cref="XFPB.extLst" />, <see cref="XLMSFORMS.extLst" />, <see cref="XLRD.extLst" />, <see cref="XLRD2.extLst" />, <see cref="XLRDWI.extLst" />, <see cref="XLTC.extLst" />, <see cref="XNSV.extLst" />.</description></item>
-        /// <item><description>has the following child XML elements: <see cref="X14.cacheField" />, <see cref="X14.cacheHierarchy" />, <see cref="X14.calculatedMember" />, <see cref="X14.conditionalFormattings" />, <see cref="X14.connection" />, <see cref="X14.dataField" />, <see cref="X14.dataValidations" />, <see cref="X14.definedNames" />, <see cref="X14.dxfs" />, <see cref="X14.id" />, <see cref="X14.ignoredErrors" />, <see cref="X14.pivotCacheDefinition" />, <see cref="X14.pivotCaches" />, <see cref="X14.pivotField" />, <see cref="X14.pivotHierarchy" />, <see cref="X14.pivotTableDefinition" />, <see cref="X14.protectedRanges" />, <see cref="X14.slicerCaches" />, <see cref="X14.slicerList" />, <see cref="X14.slicerStyles" />, <see cref="X14.sourceConnection" />, <see cref="X14.sparklineGroups" />, <see cref="X14.table" />, <see cref="X14.workbookPr" />, <see cref="X15.cachedUniqueNames" />, <see cref="X15.cacheHierarchy" />, <see cref="X15.calculatedMember" />, <see cref="X15.connection" />, <see cref="X15.dataField" />, <see cref="X15.dataModel" />, <see cref="X15.dxfs" />, <see cref="X15.movingPeriodState" />, <see cref="X15.pivotCacheDecoupled" />, <see cref="X15.pivotCacheIdVersion" />, <see cref="X15.pivotCaches" />, <see cref="X15.pivotFilter" />, <see cref="X15.pivotTableData" />, <see cref="X15.pivotTableReferences" />, <see cref="X15.pivotTableUISettings" />, <see cref="X15.queryTable" />, <see cref="X15.slicerCacheHideItemsWithNoData" />, <see cref="X15.slicerCachePivotTables" />, <see cref="X15.slicerCaches" />, <see cref="X15.tableSlicerCache" />, <see cref="X15.timelineCachePivotCaches" />, <see cref="X15.timelineCacheRefs" />, <see cref="X15.timelinePivotCacheDefinition" />, <see cref="X15.timelineRefs" />, <see cref="X15.timelineStyles" />, <see cref="X15.webExtensions" />, <see cref="X15.workbookPr" />, <see cref="XLECS.externalCodeService" />, <see cref="XLECS2.externalCodeServiceImageAsInput" />, <see cref="XLMSFORMS.msForm" />, <see cref="XLPAR.autoRefresh" />, <see cref="XLPDA.pivotCacheDynamicArray" />, <see cref="XLWCV.version" />, <see cref="XPRD.richInfo" />, <see cref="XXPIM.implicitMeasureSupport" />, <see cref="XXPVI.cacheVersionInfo" />, <see cref="XXPVI.pivotVersionInfo" />.</description></item>
+        /// <item><description>has the following child XML elements: <see cref="X14.cacheField" />, <see cref="X14.cacheHierarchy" />, <see cref="X14.calculatedMember" />, <see cref="X14.conditionalFormattings" />, <see cref="X14.connection" />, <see cref="X14.dataField" />, <see cref="X14.dataValidations" />, <see cref="X14.definedNames" />, <see cref="X14.dxfs" />, <see cref="X14.id" />, <see cref="X14.ignoredErrors" />, <see cref="X14.pivotCacheDefinition" />, <see cref="X14.pivotCaches" />, <see cref="X14.pivotField" />, <see cref="X14.pivotHierarchy" />, <see cref="X14.pivotTableDefinition" />, <see cref="X14.protectedRanges" />, <see cref="X14.slicerCaches" />, <see cref="X14.slicerList" />, <see cref="X14.slicerStyles" />, <see cref="X14.sourceConnection" />, <see cref="X14.sparklineGroups" />, <see cref="X14.table" />, <see cref="X14.workbookPr" />, <see cref="X15.cacheHierarchy" />, <see cref="X15.cachedUniqueNames" />, <see cref="X15.calculatedMember" />, <see cref="X15.connection" />, <see cref="X15.dataField" />, <see cref="X15.dataModel" />, <see cref="X15.dxfs" />, <see cref="X15.movingPeriodState" />, <see cref="X15.pivotCacheDecoupled" />, <see cref="X15.pivotCacheIdVersion" />, <see cref="X15.pivotCaches" />, <see cref="X15.pivotFilter" />, <see cref="X15.pivotTableData" />, <see cref="X15.pivotTableReferences" />, <see cref="X15.pivotTableUISettings" />, <see cref="X15.queryTable" />, <see cref="X15.slicerCacheHideItemsWithNoData" />, <see cref="X15.slicerCachePivotTables" />, <see cref="X15.slicerCaches" />, <see cref="X15.tableSlicerCache" />, <see cref="X15.timelineCachePivotCaches" />, <see cref="X15.timelineCacheRefs" />, <see cref="X15.timelinePivotCacheDefinition" />, <see cref="X15.timelineRefs" />, <see cref="X15.timelineStyles" />, <see cref="X15.webExtensions" />, <see cref="X15.workbookPr" />, <see cref="XLECS.externalCodeService" />, <see cref="XLECS2.externalCodeServiceImageAsInput" />, <see cref="XLMSFORMS.msForm" />, <see cref="XLPAR.autoRefresh" />, <see cref="XLPDA.pivotCacheDynamicArray" />, <see cref="XLWCV.version" />, <see cref="XPRD.richInfo" />, <see cref="XXPIM.implicitMeasureSupport" />, <see cref="XXPVI.cacheVersionInfo" />, <see cref="XXPVI.pivotVersionInfo" />.</description></item>
         /// <item><description>has the following XML attributes: <see cref="NoNamespace.uri" />.</description></item>
         /// <item><description>corresponds to the following strongly-typed classes: CacheFieldExtension, CacheHierarchyExtension, CacheSourceExtension, CalculatedMemberExtension, ConditionalFormattingRuleExtension, ConnectionExtension, DataFieldExtension, Extension, PivotCacheDefinitionExtension, PivotFieldExtension, PivotFilterExtension, PivotHierarchyExtension, PivotTableDefinitionExtension, QueryTableExtension, SlicerCacheDefinitionExtension, StylesheetExtension, TableExtension, WorkbookExtension, WorksheetExtension.</description></item>
         /// </list>
@@ -1493,7 +1493,7 @@ namespace OfficeOpenXml.Linq
         /// <remarks>
         /// <para>As an XML element, it:</para>
         /// <list type="bullet">
-        /// <item><description>has the following child XML elements: <see cref="ddeLink" />, <see cref="externalBook" />, <see cref="extLst" />, <see cref="oleLink" />.</description></item>
+        /// <item><description>has the following child XML elements: <see cref="ddeLink" />, <see cref="extLst" />, <see cref="externalBook" />, <see cref="oleLink" />.</description></item>
         /// <item><description>corresponds to the following strongly-typed classes: ExternalLink.</description></item>
         /// </list>
         /// </remarks>
@@ -1704,7 +1704,7 @@ namespace OfficeOpenXml.Linq
         /// <list type="bullet">
         /// <item><description>has the following parent XML elements: <see cref="filters" />.</description></item>
         /// <item><description>has the following child XML elements: <see cref="autoFilter" />, <see cref="extLst" />.</description></item>
-        /// <item><description>has the following XML attributes: <see cref="NoNamespace.description" />, <see cref="NoNamespace.evalOrder" />, <see cref="NoNamespace.fld" />, <see cref="NoNamespace.id" />, <see cref="NoNamespace.iMeasureFld" />, <see cref="NoNamespace.iMeasureHier" />, <see cref="NoNamespace.mpFld" />, <see cref="NoNamespace.name" />, <see cref="NoNamespace.stringValue1" />, <see cref="NoNamespace.stringValue2" />, <see cref="NoNamespace.type" />, <see cref="NoNamespace.val" />.</description></item>
+        /// <item><description>has the following XML attributes: <see cref="NoNamespace.description" />, <see cref="NoNamespace.evalOrder" />, <see cref="NoNamespace.fld" />, <see cref="NoNamespace.iMeasureFld" />, <see cref="NoNamespace.iMeasureHier" />, <see cref="NoNamespace.id" />, <see cref="NoNamespace.mpFld" />, <see cref="NoNamespace.name" />, <see cref="NoNamespace.stringValue1" />, <see cref="NoNamespace.stringValue2" />, <see cref="NoNamespace.type" />, <see cref="NoNamespace.val" />.</description></item>
         /// <item><description>corresponds to the following strongly-typed classes: Filter, PivotFilter.</description></item>
         /// </list>
         /// </remarks>
@@ -2026,7 +2026,7 @@ namespace OfficeOpenXml.Linq
         /// <list type="bullet">
         /// <item><description>has the following parent XML elements: <see cref="headers" />.</description></item>
         /// <item><description>has the following child XML elements: <see cref="extLst" />, <see cref="reviewedList" />, <see cref="sheetIdMap" />.</description></item>
-        /// <item><description>has the following XML attributes: <see cref="NoNamespace.dateTime" />, <see cref="NoNamespace.guid" />, <see cref="NoNamespace.maxRId" />, <see cref="NoNamespace.maxSheetId" />, <see cref="NoNamespace.minRId" />, <see cref="R.id" />, <see cref="NoNamespace.userName" />.</description></item>
+        /// <item><description>has the following XML attributes: <see cref="NoNamespace.dateTime" />, <see cref="NoNamespace.guid" />, <see cref="NoNamespace.maxRId" />, <see cref="NoNamespace.maxSheetId" />, <see cref="NoNamespace.minRId" />, <see cref="NoNamespace.userName" />, <see cref="R.id" />.</description></item>
         /// <item><description>corresponds to the following strongly-typed classes: Header.</description></item>
         /// </list>
         /// </remarks>
@@ -2079,7 +2079,7 @@ namespace OfficeOpenXml.Linq
         /// <para>As an XML element, it:</para>
         /// <list type="bullet">
         /// <item><description>has the following parent XML elements: <see cref="hyperlinks" />.</description></item>
-        /// <item><description>has the following XML attributes: <see cref="NoNamespace.display" />, <see cref="NoNamespace.location" />, <see cref="R.id" />, <see cref="NoNamespace.@ref" />, <see cref="NoNamespace.tooltip" />.</description></item>
+        /// <item><description>has the following XML attributes: <see cref="NoNamespace.display" />, <see cref="NoNamespace.location" />, <see cref="NoNamespace.@ref" />, <see cref="NoNamespace.tooltip" />, <see cref="R.id" />.</description></item>
         /// <item><description>corresponds to the following strongly-typed classes: Hyperlink.</description></item>
         /// </list>
         /// </remarks>
@@ -2104,7 +2104,7 @@ namespace OfficeOpenXml.Linq
         /// <remarks>
         /// <para>As an XML element, it:</para>
         /// <list type="bullet">
-        /// <item><description>has the following parent XML elements: <see cref="colItems" />, <see cref="font" />, <see cref="rowItems" />, <see cref="rPr" />.</description></item>
+        /// <item><description>has the following parent XML elements: <see cref="colItems" />, <see cref="font" />, <see cref="rPr" />, <see cref="rowItems" />.</description></item>
         /// <item><description>has the following child XML elements: <see cref="x_" />.</description></item>
         /// <item><description>has the following XML attributes: <see cref="NoNamespace.i" />, <see cref="NoNamespace.r" />, <see cref="NoNamespace.t" />.</description></item>
         /// <item><description>corresponds to the following strongly-typed classes: Italic, RowItem.</description></item>
@@ -2720,7 +2720,7 @@ namespace OfficeOpenXml.Linq
         /// <list type="bullet">
         /// <item><description>has the following parent XML elements: <see cref="oleObject" />.</description></item>
         /// <item><description>has the following child XML elements: <see cref="anchor" />.</description></item>
-        /// <item><description>has the following XML attributes: <see cref="NoNamespace.altText" />, <see cref="NoNamespace.autoFill" />, <see cref="NoNamespace.autoLine" />, <see cref="NoNamespace.autoPict" />, <see cref="NoNamespace.dde" />, <see cref="NoNamespace.defaultSize" />, <see cref="NoNamespace.disabled" />, <see cref="NoNamespace.locked" />, <see cref="NoNamespace.macro" />, <see cref="NoNamespace.print" />, <see cref="R.id" />, <see cref="NoNamespace.uiObject" />.</description></item>
+        /// <item><description>has the following XML attributes: <see cref="NoNamespace.altText" />, <see cref="NoNamespace.autoFill" />, <see cref="NoNamespace.autoLine" />, <see cref="NoNamespace.autoPict" />, <see cref="NoNamespace.dde" />, <see cref="NoNamespace.defaultSize" />, <see cref="NoNamespace.disabled" />, <see cref="NoNamespace.locked" />, <see cref="NoNamespace.macro" />, <see cref="NoNamespace.print" />, <see cref="NoNamespace.uiObject" />, <see cref="R.id" />.</description></item>
         /// <item><description>corresponds to the following strongly-typed classes: EmbeddedObjectProperties.</description></item>
         /// </list>
         /// </remarks>
@@ -2849,7 +2849,7 @@ namespace OfficeOpenXml.Linq
         /// <list type="bullet">
         /// <item><description>has the following parent XML elements: <see cref="oleObjects" />.</description></item>
         /// <item><description>has the following child XML elements: <see cref="objectPr" />.</description></item>
-        /// <item><description>has the following XML attributes: <see cref="NoNamespace.autoLoad" />, <see cref="NoNamespace.dvAspect" />, <see cref="NoNamespace.link" />, <see cref="NoNamespace.oleUpdate" />, <see cref="NoNamespace.progId" />, <see cref="R.id" />, <see cref="NoNamespace.shapeId" />.</description></item>
+        /// <item><description>has the following XML attributes: <see cref="NoNamespace.autoLoad" />, <see cref="NoNamespace.dvAspect" />, <see cref="NoNamespace.link" />, <see cref="NoNamespace.oleUpdate" />, <see cref="NoNamespace.progId" />, <see cref="NoNamespace.shapeId" />, <see cref="R.id" />.</description></item>
         /// <item><description>corresponds to the following strongly-typed classes: OleObject.</description></item>
         /// </list>
         /// </remarks>
@@ -3008,7 +3008,7 @@ namespace OfficeOpenXml.Linq
         /// <para>As an XML element, it:</para>
         /// <list type="bullet">
         /// <item><description>has the following parent XML elements: <see cref="chartsheet" />, <see cref="customSheetView" />, <see cref="dialogsheet" />, <see cref="worksheet" />, <see cref="XNE.macrosheet" />.</description></item>
-        /// <item><description>has the following XML attributes: <see cref="NoNamespace.blackAndWhite" />, <see cref="NoNamespace.cellComments" />, <see cref="NoNamespace.copies" />, <see cref="NoNamespace.draft" />, <see cref="NoNamespace.errors" />, <see cref="NoNamespace.firstPageNumber" />, <see cref="NoNamespace.fitToHeight" />, <see cref="NoNamespace.fitToWidth" />, <see cref="NoNamespace.horizontalDpi" />, <see cref="NoNamespace.orientation" />, <see cref="NoNamespace.pageOrder" />, <see cref="NoNamespace.paperSize" />, <see cref="R.id" />, <see cref="NoNamespace.scale" />, <see cref="NoNamespace.useFirstPageNumber" />, <see cref="NoNamespace.usePrinterDefaults" />, <see cref="NoNamespace.verticalDpi" />.</description></item>
+        /// <item><description>has the following XML attributes: <see cref="NoNamespace.blackAndWhite" />, <see cref="NoNamespace.cellComments" />, <see cref="NoNamespace.copies" />, <see cref="NoNamespace.draft" />, <see cref="NoNamespace.errors" />, <see cref="NoNamespace.firstPageNumber" />, <see cref="NoNamespace.fitToHeight" />, <see cref="NoNamespace.fitToWidth" />, <see cref="NoNamespace.horizontalDpi" />, <see cref="NoNamespace.orientation" />, <see cref="NoNamespace.pageOrder" />, <see cref="NoNamespace.paperSize" />, <see cref="NoNamespace.scale" />, <see cref="NoNamespace.useFirstPageNumber" />, <see cref="NoNamespace.usePrinterDefaults" />, <see cref="NoNamespace.verticalDpi" />, <see cref="R.id" />.</description></item>
         /// <item><description>corresponds to the following strongly-typed classes: ChartSheetPageSetup, PageSetup.</description></item>
         /// </list>
         /// </remarks>
@@ -3155,7 +3155,7 @@ namespace OfficeOpenXml.Linq
         /// <para>As an XML element, it:</para>
         /// <list type="bullet">
         /// <item><description>has the following child XML elements: <see cref="cacheFields" />, <see cref="cacheHierarchies" />, <see cref="cacheSource" />, <see cref="calculatedItems" />, <see cref="calculatedMembers" />, <see cref="dimensions" />, <see cref="extLst" />, <see cref="kpis" />, <see cref="maps" />, <see cref="measureGroups" />, <see cref="tupleCache" />.</description></item>
-        /// <item><description>has the following XML attributes: <see cref="NoNamespace.backgroundQuery" />, <see cref="NoNamespace.createdVersion" />, <see cref="NoNamespace.enableRefresh" />, <see cref="NoNamespace.invalid" />, <see cref="NoNamespace.minRefreshableVersion" />, <see cref="NoNamespace.missingItemsLimit" />, <see cref="NoNamespace.optimizeMemory" />, <see cref="R.id" />, <see cref="NoNamespace.recordCount" />, <see cref="NoNamespace.refreshedBy" />, <see cref="NoNamespace.refreshedDate" />, <see cref="NoNamespace.refreshedDateIso" />, <see cref="NoNamespace.refreshedVersion" />, <see cref="NoNamespace.refreshOnLoad" />, <see cref="NoNamespace.saveData" />, <see cref="NoNamespace.supportAdvancedDrill" />, <see cref="NoNamespace.supportSubquery" />, <see cref="NoNamespace.tupleCache" />, <see cref="NoNamespace.upgradeOnRefresh" />.</description></item>
+        /// <item><description>has the following XML attributes: <see cref="NoNamespace.backgroundQuery" />, <see cref="NoNamespace.createdVersion" />, <see cref="NoNamespace.enableRefresh" />, <see cref="NoNamespace.invalid" />, <see cref="NoNamespace.minRefreshableVersion" />, <see cref="NoNamespace.missingItemsLimit" />, <see cref="NoNamespace.optimizeMemory" />, <see cref="NoNamespace.recordCount" />, <see cref="NoNamespace.refreshOnLoad" />, <see cref="NoNamespace.refreshedBy" />, <see cref="NoNamespace.refreshedDate" />, <see cref="NoNamespace.refreshedDateIso" />, <see cref="NoNamespace.refreshedVersion" />, <see cref="NoNamespace.saveData" />, <see cref="NoNamespace.supportAdvancedDrill" />, <see cref="NoNamespace.supportSubquery" />, <see cref="NoNamespace.tupleCache" />, <see cref="NoNamespace.upgradeOnRefresh" />, <see cref="R.id" />.</description></item>
         /// <item><description>corresponds to the following strongly-typed classes: PivotCacheDefinition.</description></item>
         /// </list>
         /// </remarks>
@@ -3251,7 +3251,7 @@ namespace OfficeOpenXml.Linq
         /// <list type="bullet">
         /// <item><description>has the following parent XML elements: <see cref="sheetView" />.</description></item>
         /// <item><description>has the following child XML elements: <see cref="pivotArea" />.</description></item>
-        /// <item><description>has the following XML attributes: <see cref="NoNamespace.activeCol" />, <see cref="NoNamespace.activeRow" />, <see cref="NoNamespace.axis" />, <see cref="NoNamespace.click" />, <see cref="NoNamespace.count" />, <see cref="NoNamespace.data" />, <see cref="NoNamespace.dimension" />, <see cref="NoNamespace.extendable" />, <see cref="NoNamespace.label" />, <see cref="NoNamespace.max" />, <see cref="NoNamespace.min" />, <see cref="NoNamespace.pane" />, <see cref="NoNamespace.previousCol" />, <see cref="NoNamespace.previousRow" />, <see cref="R.id" />, <see cref="NoNamespace.showHeader" />, <see cref="NoNamespace.start" />.</description></item>
+        /// <item><description>has the following XML attributes: <see cref="NoNamespace.activeCol" />, <see cref="NoNamespace.activeRow" />, <see cref="NoNamespace.axis" />, <see cref="NoNamespace.click" />, <see cref="NoNamespace.count" />, <see cref="NoNamespace.data" />, <see cref="NoNamespace.dimension" />, <see cref="NoNamespace.extendable" />, <see cref="NoNamespace.label" />, <see cref="NoNamespace.max" />, <see cref="NoNamespace.min" />, <see cref="NoNamespace.pane" />, <see cref="NoNamespace.previousCol" />, <see cref="NoNamespace.previousRow" />, <see cref="NoNamespace.showHeader" />, <see cref="NoNamespace.start" />, <see cref="R.id" />.</description></item>
         /// <item><description>corresponds to the following strongly-typed classes: PivotSelection.</description></item>
         /// </list>
         /// </remarks>
@@ -3478,7 +3478,7 @@ namespace OfficeOpenXml.Linq
         /// <para>As an XML element, it:</para>
         /// <list type="bullet">
         /// <item><description>has the following parent XML elements: <see cref="rangeSets" />.</description></item>
-        /// <item><description>has the following XML attributes: <see cref="NoNamespace.i1" />, <see cref="NoNamespace.i2" />, <see cref="NoNamespace.i3" />, <see cref="NoNamespace.i4" />, <see cref="NoNamespace.name" />, <see cref="R.id" />, <see cref="NoNamespace.@ref" />, <see cref="NoNamespace.sheet" />.</description></item>
+        /// <item><description>has the following XML attributes: <see cref="NoNamespace.i1" />, <see cref="NoNamespace.i2" />, <see cref="NoNamespace.i3" />, <see cref="NoNamespace.i4" />, <see cref="NoNamespace.name" />, <see cref="NoNamespace.@ref" />, <see cref="NoNamespace.sheet" />, <see cref="R.id" />.</description></item>
         /// <item><description>corresponds to the following strongly-typed classes: RangeSet.</description></item>
         /// </list>
         /// </remarks>
@@ -3519,7 +3519,7 @@ namespace OfficeOpenXml.Linq
         /// <list type="bullet">
         /// <item><description>has the following parent XML elements: <see cref="revisions" />, <see cref="rm" />, <see cref="rrc" />.</description></item>
         /// <item><description>has the following child XML elements: <see cref="extLst" />, <see cref="nc" />, <see cref="ndxf" />, <see cref="oc" />, <see cref="odxf" />.</description></item>
-        /// <item><description>has the following XML attributes: <see cref="NoNamespace.dxf" />, <see cref="NoNamespace.endOfListFormulaUpdate" />, <see cref="NoNamespace.numFmtId" />, <see cref="NoNamespace.odxf" />, <see cref="NoNamespace.oldPh" />, <see cref="NoNamespace.oldQuotePrefix" />, <see cref="NoNamespace.ph" />, <see cref="NoNamespace.quotePrefix" />, <see cref="NoNamespace.ra" />, <see cref="NoNamespace.rId" />, <see cref="NoNamespace.s" />, <see cref="NoNamespace.sId" />, <see cref="NoNamespace.ua" />, <see cref="NoNamespace.xfDxf" />.</description></item>
+        /// <item><description>has the following XML attributes: <see cref="NoNamespace.dxf" />, <see cref="NoNamespace.endOfListFormulaUpdate" />, <see cref="NoNamespace.numFmtId" />, <see cref="NoNamespace.odxf" />, <see cref="NoNamespace.oldPh" />, <see cref="NoNamespace.oldQuotePrefix" />, <see cref="NoNamespace.ph" />, <see cref="NoNamespace.quotePrefix" />, <see cref="NoNamespace.rId" />, <see cref="NoNamespace.ra" />, <see cref="NoNamespace.s" />, <see cref="NoNamespace.sId" />, <see cref="NoNamespace.ua" />, <see cref="NoNamespace.xfDxf" />.</description></item>
         /// <item><description>corresponds to the following strongly-typed classes: RevisionCellChange.</description></item>
         /// </list>
         /// </remarks>
@@ -3532,7 +3532,7 @@ namespace OfficeOpenXml.Linq
         /// <para>As an XML element, it:</para>
         /// <list type="bullet">
         /// <item><description>has the following parent XML elements: <see cref="revisions" />.</description></item>
-        /// <item><description>has the following XML attributes: <see cref="NoNamespace.ra" />, <see cref="NoNamespace.rId" />, <see cref="NoNamespace.sheetId" />, <see cref="NoNamespace.ua" />.</description></item>
+        /// <item><description>has the following XML attributes: <see cref="NoNamespace.rId" />, <see cref="NoNamespace.ra" />, <see cref="NoNamespace.sheetId" />, <see cref="NoNamespace.ua" />.</description></item>
         /// <item><description>corresponds to the following strongly-typed classes: RevisionConflict.</description></item>
         /// </list>
         /// </remarks>
@@ -3572,7 +3572,7 @@ namespace OfficeOpenXml.Linq
         /// <list type="bullet">
         /// <item><description>has the following parent XML elements: <see cref="revisions" />.</description></item>
         /// <item><description>has the following child XML elements: <see cref="extLst" />, <see cref="formula" />, <see cref="oldFormula" />.</description></item>
-        /// <item><description>has the following XML attributes: <see cref="NoNamespace.comment" />, <see cref="NoNamespace.customMenu" />, <see cref="NoNamespace.customView" />, <see cref="NoNamespace.description" />, <see cref="NoNamespace.function" />, <see cref="NoNamespace.functionGroupId" />, <see cref="NoNamespace.help" />, <see cref="NoNamespace.hidden" />, <see cref="NoNamespace.localSheetId" />, <see cref="NoNamespace.name" />, <see cref="NoNamespace.oldComment" />, <see cref="NoNamespace.oldCustomMenu" />, <see cref="NoNamespace.oldDescription" />, <see cref="NoNamespace.oldFunction" />, <see cref="NoNamespace.oldFunctionGroupId" />, <see cref="NoNamespace.oldHelp" />, <see cref="NoNamespace.oldHidden" />, <see cref="NoNamespace.oldShortcutKey" />, <see cref="NoNamespace.oldStatusBar" />, <see cref="NoNamespace.ra" />, <see cref="NoNamespace.rId" />, <see cref="NoNamespace.shortcutKey" />, <see cref="NoNamespace.statusBar" />, <see cref="NoNamespace.ua" />.</description></item>
+        /// <item><description>has the following XML attributes: <see cref="NoNamespace.comment" />, <see cref="NoNamespace.customMenu" />, <see cref="NoNamespace.customView" />, <see cref="NoNamespace.description" />, <see cref="NoNamespace.function" />, <see cref="NoNamespace.functionGroupId" />, <see cref="NoNamespace.help" />, <see cref="NoNamespace.hidden" />, <see cref="NoNamespace.localSheetId" />, <see cref="NoNamespace.name" />, <see cref="NoNamespace.oldComment" />, <see cref="NoNamespace.oldCustomMenu" />, <see cref="NoNamespace.oldDescription" />, <see cref="NoNamespace.oldFunction" />, <see cref="NoNamespace.oldFunctionGroupId" />, <see cref="NoNamespace.oldHelp" />, <see cref="NoNamespace.oldHidden" />, <see cref="NoNamespace.oldShortcutKey" />, <see cref="NoNamespace.oldStatusBar" />, <see cref="NoNamespace.rId" />, <see cref="NoNamespace.ra" />, <see cref="NoNamespace.shortcutKey" />, <see cref="NoNamespace.statusBar" />, <see cref="NoNamespace.ua" />.</description></item>
         /// <item><description>corresponds to the following strongly-typed classes: RevisionDefinedName.</description></item>
         /// </list>
         /// </remarks>
@@ -3705,7 +3705,7 @@ namespace OfficeOpenXml.Linq
         /// <para>As an XML element, it:</para>
         /// <list type="bullet">
         /// <item><description>has the following parent XML elements: <see cref="revisions" />.</description></item>
-        /// <item><description>has the following XML attributes: <see cref="NoNamespace.name" />, <see cref="NoNamespace.ra" />, <see cref="NoNamespace.rId" />, <see cref="NoNamespace.sheetId" />, <see cref="NoNamespace.sheetPosition" />, <see cref="NoNamespace.ua" />.</description></item>
+        /// <item><description>has the following XML attributes: <see cref="NoNamespace.name" />, <see cref="NoNamespace.rId" />, <see cref="NoNamespace.ra" />, <see cref="NoNamespace.sheetId" />, <see cref="NoNamespace.sheetPosition" />, <see cref="NoNamespace.ua" />.</description></item>
         /// <item><description>corresponds to the following strongly-typed classes: RevisionInsertSheet.</description></item>
         /// </list>
         /// </remarks>
@@ -3719,7 +3719,7 @@ namespace OfficeOpenXml.Linq
         /// <list type="bullet">
         /// <item><description>has the following parent XML elements: <see cref="revisions" />.</description></item>
         /// <item><description>has the following child XML elements: <see cref="rcc" />, <see cref="rfmt" />, <see cref="undo" />.</description></item>
-        /// <item><description>has the following XML attributes: <see cref="NoNamespace.destination" />, <see cref="NoNamespace.ra" />, <see cref="NoNamespace.rId" />, <see cref="NoNamespace.sheetId" />, <see cref="NoNamespace.source" />, <see cref="NoNamespace.sourceSheetId" />, <see cref="NoNamespace.ua" />.</description></item>
+        /// <item><description>has the following XML attributes: <see cref="NoNamespace.destination" />, <see cref="NoNamespace.rId" />, <see cref="NoNamespace.ra" />, <see cref="NoNamespace.sheetId" />, <see cref="NoNamespace.source" />, <see cref="NoNamespace.sourceSheetId" />, <see cref="NoNamespace.ua" />.</description></item>
         /// <item><description>corresponds to the following strongly-typed classes: RevisionMove.</description></item>
         /// </list>
         /// </remarks>
@@ -3854,7 +3854,7 @@ namespace OfficeOpenXml.Linq
         /// <list type="bullet">
         /// <item><description>has the following parent XML elements: <see cref="revisions" />.</description></item>
         /// <item><description>has the following child XML elements: <see cref="rcc" />, <see cref="rfmt" />, <see cref="undo" />.</description></item>
-        /// <item><description>has the following XML attributes: <see cref="NoNamespace.action" />, <see cref="NoNamespace.edge" />, <see cref="NoNamespace.eol" />, <see cref="NoNamespace.ra" />, <see cref="NoNamespace.@ref" />, <see cref="NoNamespace.rId" />, <see cref="NoNamespace.sId" />, <see cref="NoNamespace.ua" />.</description></item>
+        /// <item><description>has the following XML attributes: <see cref="NoNamespace.action" />, <see cref="NoNamespace.edge" />, <see cref="NoNamespace.eol" />, <see cref="NoNamespace.rId" />, <see cref="NoNamespace.ra" />, <see cref="NoNamespace.@ref" />, <see cref="NoNamespace.sId" />, <see cref="NoNamespace.ua" />.</description></item>
         /// <item><description>corresponds to the following strongly-typed classes: RevisionRowColumn.</description></item>
         /// </list>
         /// </remarks>
@@ -3868,7 +3868,7 @@ namespace OfficeOpenXml.Linq
         /// <list type="bullet">
         /// <item><description>has the following parent XML elements: <see cref="revisions" />.</description></item>
         /// <item><description>has the following child XML elements: <see cref="extLst" />.</description></item>
-        /// <item><description>has the following XML attributes: <see cref="NoNamespace.newName" />, <see cref="NoNamespace.oldName" />, <see cref="NoNamespace.ra" />, <see cref="NoNamespace.rId" />, <see cref="NoNamespace.sheetId" />, <see cref="NoNamespace.ua" />.</description></item>
+        /// <item><description>has the following XML attributes: <see cref="NoNamespace.newName" />, <see cref="NoNamespace.oldName" />, <see cref="NoNamespace.rId" />, <see cref="NoNamespace.ra" />, <see cref="NoNamespace.sheetId" />, <see cref="NoNamespace.ua" />.</description></item>
         /// <item><description>corresponds to the following strongly-typed classes: RevisionSheetName.</description></item>
         /// </list>
         /// </remarks>
@@ -4043,7 +4043,7 @@ namespace OfficeOpenXml.Linq
         /// <para>As an XML element, it:</para>
         /// <list type="bullet">
         /// <item><description>has the following parent XML elements: <see cref="sheets" />.</description></item>
-        /// <item><description>has the following XML attributes: <see cref="NoNamespace.name" />, <see cref="R.id" />, <see cref="NoNamespace.sheetId" />, <see cref="NoNamespace.state" />.</description></item>
+        /// <item><description>has the following XML attributes: <see cref="NoNamespace.name" />, <see cref="NoNamespace.sheetId" />, <see cref="NoNamespace.state" />, <see cref="R.id" />.</description></item>
         /// <item><description>corresponds to the following strongly-typed classes: Sheet.</description></item>
         /// </list>
         /// </remarks>
@@ -4096,7 +4096,7 @@ namespace OfficeOpenXml.Linq
         /// <para>As an XML element, it:</para>
         /// <list type="bullet">
         /// <item><description>has the following parent XML elements: <see cref="dialogsheet" />, <see cref="worksheet" />, <see cref="XNE.macrosheet" />.</description></item>
-        /// <item><description>has the following XML attributes: <see cref="NoNamespace.baseColWidth" />, <see cref="NoNamespace.customHeight" />, <see cref="NoNamespace.defaultColWidth" />, <see cref="NoNamespace.defaultRowHeight" />, <see cref="NoNamespace.outlineLevelCol" />, <see cref="NoNamespace.outlineLevelRow" />, <see cref="NoNamespace.thickBottom" />, <see cref="NoNamespace.thickTop" />, <see cref="X14AC.dyDescent" />, <see cref="NoNamespace.zeroHeight" />.</description></item>
+        /// <item><description>has the following XML attributes: <see cref="NoNamespace.baseColWidth" />, <see cref="NoNamespace.customHeight" />, <see cref="NoNamespace.defaultColWidth" />, <see cref="NoNamespace.defaultRowHeight" />, <see cref="NoNamespace.outlineLevelCol" />, <see cref="NoNamespace.outlineLevelRow" />, <see cref="NoNamespace.thickBottom" />, <see cref="NoNamespace.thickTop" />, <see cref="NoNamespace.zeroHeight" />, <see cref="X14AC.dyDescent" />.</description></item>
         /// <item><description>corresponds to the following strongly-typed classes: SheetFormatProperties.</description></item>
         /// </list>
         /// </remarks>
@@ -4371,7 +4371,7 @@ namespace OfficeOpenXml.Linq
         /// <remarks>
         /// <para>As an XML element, it:</para>
         /// <list type="bullet">
-        /// <item><description>has the following child XML elements: <see cref="borders" />, <see cref="cellStyles" />, <see cref="cellStyleXfs" />, <see cref="cellXfs" />, <see cref="colors" />, <see cref="dxfs" />, <see cref="extLst" />, <see cref="fills" />, <see cref="fonts" />, <see cref="numFmts" />, <see cref="tableStyles" />.</description></item>
+        /// <item><description>has the following child XML elements: <see cref="borders" />, <see cref="cellStyleXfs" />, <see cref="cellStyles" />, <see cref="cellXfs" />, <see cref="colors" />, <see cref="dxfs" />, <see cref="extLst" />, <see cref="fills" />, <see cref="fonts" />, <see cref="numFmts" />, <see cref="tableStyles" />.</description></item>
         /// <item><description>corresponds to the following strongly-typed classes: Stylesheet.</description></item>
         /// </list>
         /// </remarks>
@@ -4980,7 +4980,7 @@ namespace OfficeOpenXml.Linq
         /// <remarks>
         /// <para>As an XML element, it:</para>
         /// <list type="bullet">
-        /// <item><description>has the following child XML elements: <see cref="bookViews" />, <see cref="calcPr" />, <see cref="customWorkbookViews" />, <see cref="definedNames" />, <see cref="externalReferences" />, <see cref="extLst" />, <see cref="fileRecoveryPr" />, <see cref="fileSharing" />, <see cref="fileVersion" />, <see cref="functionGroups" />, <see cref="oleSize" />, <see cref="pivotCaches" />, <see cref="sheets" />, <see cref="webPublishing" />, <see cref="webPublishObjects" />, <see cref="workbookPr" />, <see cref="workbookProtection" />, <see cref="X15AC.absPath" />.</description></item>
+        /// <item><description>has the following child XML elements: <see cref="bookViews" />, <see cref="calcPr" />, <see cref="customWorkbookViews" />, <see cref="definedNames" />, <see cref="extLst" />, <see cref="externalReferences" />, <see cref="fileRecoveryPr" />, <see cref="fileSharing" />, <see cref="fileVersion" />, <see cref="functionGroups" />, <see cref="oleSize" />, <see cref="pivotCaches" />, <see cref="sheets" />, <see cref="webPublishObjects" />, <see cref="webPublishing" />, <see cref="workbookPr" />, <see cref="workbookProtection" />, <see cref="X15AC.absPath" />.</description></item>
         /// <item><description>has the following XML attributes: <see cref="NoNamespace.conformance" />.</description></item>
         /// <item><description>corresponds to the following strongly-typed classes: Workbook.</description></item>
         /// </list>
@@ -5046,7 +5046,7 @@ namespace OfficeOpenXml.Linq
         /// <para>As an XML element, it:</para>
         /// <list type="bullet">
         /// <item><description>has the following parent XML elements: <see cref="cacheSource" />.</description></item>
-        /// <item><description>has the following XML attributes: <see cref="NoNamespace.name" />, <see cref="R.id" />, <see cref="NoNamespace.@ref" />, <see cref="NoNamespace.sheet" />.</description></item>
+        /// <item><description>has the following XML attributes: <see cref="NoNamespace.name" />, <see cref="NoNamespace.@ref" />, <see cref="NoNamespace.sheet" />, <see cref="R.id" />.</description></item>
         /// <item><description>corresponds to the following strongly-typed classes: WorksheetSource.</description></item>
         /// </list>
         /// </remarks>

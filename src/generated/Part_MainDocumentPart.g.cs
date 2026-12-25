@@ -46,14 +46,14 @@ namespace OfficeOpenXml.Packaging
         public IEnumerable<ChartPart> ChartParts => GetPartsOfType<ChartPart>();
 
         /// <summary>
-        /// Gets the CustomizationPart of the MainDocumentPart
-        /// </summary>
-        public CustomizationPart? CustomizationPart => GetSubPartOfType<CustomizationPart>();
-
-        /// <summary>
         /// Gets the CustomXmlParts of the MainDocumentPart
         /// </summary>
         public IEnumerable<CustomXmlPart> CustomXmlParts => GetPartsOfType<CustomXmlPart>();
+
+        /// <summary>
+        /// Gets the CustomizationPart of the MainDocumentPart
+        /// </summary>
+        public CustomizationPart? CustomizationPart => GetSubPartOfType<CustomizationPart>();
 
         /// <summary>
         /// Gets the DiagramColorsParts of the MainDocumentPart

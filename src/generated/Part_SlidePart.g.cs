@@ -41,11 +41,6 @@ namespace OfficeOpenXml.Packaging
         /// </summary>
         public IEnumerable<ChartPart> ChartParts => GetPartsOfType<ChartPart>();
 
-        /// <summary>
-        /// Gets the commentParts of the SlidePart
-        /// </summary>
-        public IEnumerable<PowerPointCommentPart> commentParts => GetPartsOfType<PowerPointCommentPart>();
-
         /// <inheritdoc/>
         public sealed override string ContentType => ContentTypeConstant;
 
@@ -198,6 +193,11 @@ namespace OfficeOpenXml.Packaging
         /// Gets the WebExtensionParts of the SlidePart
         /// </summary>
         public IEnumerable<WebExtensionPart> WebExtensionParts => GetPartsOfType<WebExtensionPart>();
+
+        /// <summary>
+        /// Gets the commentParts of the SlidePart
+        /// </summary>
+        public IEnumerable<PowerPointCommentPart> commentParts => GetPartsOfType<PowerPointCommentPart>();
 
         /// <summary>
         /// Adds a AudioReferenceRelationship to the SlidePart

@@ -60,11 +60,6 @@ partial class WordprocessingDocument
                 return (T)(object)new CustomFilePropertiesPart();
             }
             
-            if (typeof(T) == typeof(CustomizationPart))
-            {
-                return (T)(object)new CustomizationPart();
-            }
-            
             if (typeof(T) == typeof(CustomPropertyPart))
             {
                 return (T)(object)new CustomPropertyPart();
@@ -78,6 +73,11 @@ partial class WordprocessingDocument
             if (typeof(T) == typeof(CustomXmlPropertiesPart))
             {
                 return (T)(object)new CustomXmlPropertiesPart();
+            }
+            
+            if (typeof(T) == typeof(CustomizationPart))
+            {
+                return (T)(object)new CustomizationPart();
             }
             
             if (typeof(T) == typeof(DiagramColorsPart))

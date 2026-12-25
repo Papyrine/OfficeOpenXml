@@ -19,7 +19,7 @@ public static class LinqGeneratorExtensions
 
         IEnumerable<IGrouping<string, FieldInfo>> fieldInfoGroupings = fieldInfos.Values
             .GroupBy(fi => fi.Prefix)
-            .OrderBy(g => g.Key)
+            .OrderBy(g => g.Key, StringComparer.Ordinal)
             .ToList();
 
         foreach (var fieldInfoGrouping in fieldInfoGroupings)
@@ -27,7 +27,14 @@ public static class LinqGeneratorExtensions
             var prefix = fieldInfoGrouping.Key;
             var fieldNames = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 
-            foreach (var info in fieldInfoGrouping.OrderBy(fi => fi.LocalName))
+            // This order decides which of two names that only differ by case gets the underscore, so it is part
+            // of the public API. Lower case comes first. That used to depend on the culture of the computer: most
+            // put lower case first, but Danish and Turkish don't.
+            var byName = fieldInfoGrouping
+                .OrderBy(_ => _.LocalName, StringComparer.OrdinalIgnoreCase)
+                .ThenByDescending(_ => _.LocalName, StringComparer.Ordinal);
+
+            foreach (var info in byName)
             {
                 // Some names contain dashes, which we need to replace.
                 var fieldName = info.LocalName

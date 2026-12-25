@@ -677,7 +677,7 @@ namespace OfficeOpenXml.Linq
         /// <list type="bullet">
         /// <item><description>has the following parent XML elements: <see cref="@else" />, <see cref="forEach" />, <see cref="@if" />, <see cref="layoutNode" />.</description></item>
         /// <item><description>has the following child XML elements: <see cref="adjLst" />, <see cref="extLst" />.</description></item>
-        /// <item><description>has the following XML attributes: <see cref="NoNamespace.blipPhldr" />, <see cref="NoNamespace.hideGeom" />, <see cref="NoNamespace.lkTxEntry" />, <see cref="R.blip" />, <see cref="NoNamespace.rot" />, <see cref="NoNamespace.type" />, <see cref="NoNamespace.zOrderOff" />.</description></item>
+        /// <item><description>has the following XML attributes: <see cref="NoNamespace.blipPhldr" />, <see cref="NoNamespace.hideGeom" />, <see cref="NoNamespace.lkTxEntry" />, <see cref="NoNamespace.rot" />, <see cref="NoNamespace.type" />, <see cref="NoNamespace.zOrderOff" />, <see cref="R.blip" />.</description></item>
         /// <item><description>corresponds to the following strongly-typed classes: Shape.</description></item>
         /// </list>
         /// </remarks>

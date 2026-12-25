@@ -29,7 +29,7 @@ public class OpenXmlGenerator : IIncrementalGenerator
                            IncludeSemiColon = true
                        }))
                 {
-                    var parts = context.Services.GetParts(context.Properties["OpenXmlPackage"]).OrderBy(p => p.Name);
+                    var parts = context.Services.GetParts(context.Properties["OpenXmlPackage"]).OrderBy(p => p.Name, StringComparer.Ordinal);
 
                     foreach (var part in parts)
                     {
@@ -48,7 +48,7 @@ public class OpenXmlGenerator : IIncrementalGenerator
 
                 using (writer.AddBlock())
                 {
-                    var parts = context.Services.GetParts(context.Properties["OpenXmlPackage"]).OrderBy(p => p.Name);
+                    var parts = context.Services.GetParts(context.Properties["OpenXmlPackage"]).OrderBy(p => p.Name, StringComparer.Ordinal);
 
                     foreach (var part in parts)
                     {
@@ -96,7 +96,7 @@ public class OpenXmlGenerator : IIncrementalGenerator
                 {
                     var roots = GetRootElements();
 
-                    foreach (var type in roots.OrderBy(t => t.Part).ThenBy(t => t.Name))
+                    foreach (var type in roots.OrderBy(t => t.Part, StringComparer.Ordinal).ThenBy(t => t.Name))
                     {
                         // TODO: Do we want to include elements that don't have a registered type?
                         if (string.IsNullOrEmpty(type.Part) || parts.Contains(type.Part))
@@ -151,8 +151,8 @@ public class OpenXmlGenerator : IIncrementalGenerator
 
         context.RegisterSourceOutput(
             openXml.When(options, static options => options.GenerateSchema)
-                   .SelectMany((s, _) => s?.DataSource.Namespaces ?? [])
-                   .Combine(openXml),
+                .SelectMany((s, _) => s?.DataSource.Namespaces ?? [])
+                .Combine(openXml),
             (context, services) => SchemaGenerator.WriteSchemaFiles(context, services.Right, services.Left));
 
         context.RegisterSourceOutput(

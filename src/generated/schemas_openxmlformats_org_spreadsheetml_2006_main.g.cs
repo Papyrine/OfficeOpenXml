@@ -1156,7 +1156,6 @@ namespace OfficeOpenXml.Spreadsheet
     ///   <item><description><see cref="OfficeOpenXml.Spreadsheet.ChartFormats" /> <c>&lt;x:chartFormats></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Spreadsheet.ColumnFields" /> <c>&lt;x:colFields></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Spreadsheet.ColumnHierarchiesUsage" /> <c>&lt;x:colHierarchiesUsage></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Spreadsheet.ColumnItems" /> <c>&lt;x:colItems></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Spreadsheet.ConditionalFormats" /> <c>&lt;x:conditionalFormats></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Spreadsheet.DataFields" /> <c>&lt;x:dataFields></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Spreadsheet.Formats" /> <c>&lt;x:formats></c></description></item>
@@ -1165,10 +1164,11 @@ namespace OfficeOpenXml.Spreadsheet
     ///   <item><description><see cref="OfficeOpenXml.Spreadsheet.PivotFields" /> <c>&lt;x:pivotFields></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Spreadsheet.PivotFilters" /> <c>&lt;x:filters></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Spreadsheet.PivotHierarchies" /> <c>&lt;x:pivotHierarchies></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Spreadsheet.PivotTableDefinitionExtensionList" /> <c>&lt;x:extLst></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Spreadsheet.PivotTableStyle" /> <c>&lt;x:pivotTableStyleInfo></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Spreadsheet.RowFields" /> <c>&lt;x:rowFields></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Spreadsheet.RowHierarchiesUsage" /> <c>&lt;x:rowHierarchiesUsage></c></description></item>
+    ///   <item><description><see cref="OfficeOpenXml.Spreadsheet.ColumnItems" /> <c>&lt;x:colItems></c></description></item>
+    ///   <item><description><see cref="OfficeOpenXml.Spreadsheet.PivotTableDefinitionExtensionList" /> <c>&lt;x:extLst></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Spreadsheet.RowItems" /> <c>&lt;x:rowItems></c></description></item>
     /// </list>
     /// </remarks>
@@ -1898,7 +1898,6 @@ namespace OfficeOpenXml.Spreadsheet
             builder.AddChild(OfficeOpenXml.Spreadsheet.ChartFormats.ElementType, static () => new OfficeOpenXml.Spreadsheet.ChartFormats());
             builder.AddChild(OfficeOpenXml.Spreadsheet.ColumnFields.ElementType, static () => new OfficeOpenXml.Spreadsheet.ColumnFields());
             builder.AddChild(OfficeOpenXml.Spreadsheet.ColumnHierarchiesUsage.ElementType, static () => new OfficeOpenXml.Spreadsheet.ColumnHierarchiesUsage());
-            builder.AddChild(OfficeOpenXml.Spreadsheet.ColumnItems.ElementType, static () => new OfficeOpenXml.Spreadsheet.ColumnItems());
             builder.AddChild(OfficeOpenXml.Spreadsheet.ConditionalFormats.ElementType, static () => new OfficeOpenXml.Spreadsheet.ConditionalFormats());
             builder.AddChild(OfficeOpenXml.Spreadsheet.DataFields.ElementType, static () => new OfficeOpenXml.Spreadsheet.DataFields());
             builder.AddChild(OfficeOpenXml.Spreadsheet.Formats.ElementType, static () => new OfficeOpenXml.Spreadsheet.Formats());
@@ -1907,10 +1906,11 @@ namespace OfficeOpenXml.Spreadsheet
             builder.AddChild(OfficeOpenXml.Spreadsheet.PivotFields.ElementType, static () => new OfficeOpenXml.Spreadsheet.PivotFields());
             builder.AddChild(OfficeOpenXml.Spreadsheet.PivotFilters.ElementType, static () => new OfficeOpenXml.Spreadsheet.PivotFilters());
             builder.AddChild(OfficeOpenXml.Spreadsheet.PivotHierarchies.ElementType, static () => new OfficeOpenXml.Spreadsheet.PivotHierarchies());
-            builder.AddChild(OfficeOpenXml.Spreadsheet.PivotTableDefinitionExtensionList.ElementType, static () => new OfficeOpenXml.Spreadsheet.PivotTableDefinitionExtensionList());
             builder.AddChild(OfficeOpenXml.Spreadsheet.PivotTableStyle.ElementType, static () => new OfficeOpenXml.Spreadsheet.PivotTableStyle());
             builder.AddChild(OfficeOpenXml.Spreadsheet.RowFields.ElementType, static () => new OfficeOpenXml.Spreadsheet.RowFields());
             builder.AddChild(OfficeOpenXml.Spreadsheet.RowHierarchiesUsage.ElementType, static () => new OfficeOpenXml.Spreadsheet.RowHierarchiesUsage());
+            builder.AddChild(OfficeOpenXml.Spreadsheet.ColumnItems.ElementType, static () => new OfficeOpenXml.Spreadsheet.ColumnItems());
+            builder.AddChild(OfficeOpenXml.Spreadsheet.PivotTableDefinitionExtensionList.ElementType, static () => new OfficeOpenXml.Spreadsheet.PivotTableDefinitionExtensionList());
             builder.AddChild(OfficeOpenXml.Spreadsheet.RowItems.ElementType, static () => new OfficeOpenXml.Spreadsheet.RowItems());
             builder.AddElement<PivotTableDefinition>()
                 .AddAttribute("name", a => a.Name, aBuilder =>
@@ -4444,8 +4444,8 @@ namespace OfficeOpenXml.Spreadsheet
     /// <para>The following table lists the possible child types:</para>
     /// <list type="bullet">
     ///   <item><description><see cref="OfficeOpenXml.Spreadsheet.Borders" /> <c>&lt;x:borders></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Spreadsheet.CellStyles" /> <c>&lt;x:cellStyles></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Spreadsheet.CellStyleFormats" /> <c>&lt;x:cellStyleXfs></c></description></item>
+    ///   <item><description><see cref="OfficeOpenXml.Spreadsheet.CellStyles" /> <c>&lt;x:cellStyles></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Spreadsheet.CellFormats" /> <c>&lt;x:cellXfs></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Spreadsheet.Colors" /> <c>&lt;x:colors></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Spreadsheet.DifferentialFormats" /> <c>&lt;x:dxfs></c></description></item>
@@ -4500,8 +4500,8 @@ namespace OfficeOpenXml.Spreadsheet
             base.ConfigureMetadata(builder);
             builder.SetSchema(ElementType);
             builder.AddChild(OfficeOpenXml.Spreadsheet.Borders.ElementType, static () => new OfficeOpenXml.Spreadsheet.Borders());
-            builder.AddChild(OfficeOpenXml.Spreadsheet.CellStyles.ElementType, static () => new OfficeOpenXml.Spreadsheet.CellStyles());
             builder.AddChild(OfficeOpenXml.Spreadsheet.CellStyleFormats.ElementType, static () => new OfficeOpenXml.Spreadsheet.CellStyleFormats());
+            builder.AddChild(OfficeOpenXml.Spreadsheet.CellStyles.ElementType, static () => new OfficeOpenXml.Spreadsheet.CellStyles());
             builder.AddChild(OfficeOpenXml.Spreadsheet.CellFormats.ElementType, static () => new OfficeOpenXml.Spreadsheet.CellFormats());
             builder.AddChild(OfficeOpenXml.Spreadsheet.Colors.ElementType, static () => new OfficeOpenXml.Spreadsheet.Colors());
             builder.AddChild(OfficeOpenXml.Spreadsheet.DifferentialFormats.ElementType, static () => new OfficeOpenXml.Spreadsheet.DifferentialFormats());
@@ -5371,8 +5371,8 @@ namespace OfficeOpenXml.Spreadsheet
     ///   <item><description><see cref="OfficeOpenXml.Spreadsheet.OleSize" /> <c>&lt;x:oleSize></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Spreadsheet.PivotCaches" /> <c>&lt;x:pivotCaches></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Spreadsheet.Sheets" /> <c>&lt;x:sheets></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Spreadsheet.WebPublishing" /> <c>&lt;x:webPublishing></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Spreadsheet.WebPublishObjects" /> <c>&lt;x:webPublishObjects></c></description></item>
+    ///   <item><description><see cref="OfficeOpenXml.Spreadsheet.WebPublishing" /> <c>&lt;x:webPublishing></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Spreadsheet.WorkbookExtensionList" /> <c>&lt;x:extLst></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Spreadsheet.WorkbookProperties" /> <c>&lt;x:workbookPr></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Spreadsheet.WorkbookProtection" /> <c>&lt;x:workbookProtection></c></description></item>
@@ -5444,8 +5444,8 @@ namespace OfficeOpenXml.Spreadsheet
             builder.AddChild(OfficeOpenXml.Spreadsheet.OleSize.ElementType, static () => new OfficeOpenXml.Spreadsheet.OleSize());
             builder.AddChild(OfficeOpenXml.Spreadsheet.PivotCaches.ElementType, static () => new OfficeOpenXml.Spreadsheet.PivotCaches());
             builder.AddChild(OfficeOpenXml.Spreadsheet.Sheets.ElementType, static () => new OfficeOpenXml.Spreadsheet.Sheets());
-            builder.AddChild(OfficeOpenXml.Spreadsheet.WebPublishing.ElementType, static () => new OfficeOpenXml.Spreadsheet.WebPublishing());
             builder.AddChild(OfficeOpenXml.Spreadsheet.WebPublishObjects.ElementType, static () => new OfficeOpenXml.Spreadsheet.WebPublishObjects());
+            builder.AddChild(OfficeOpenXml.Spreadsheet.WebPublishing.ElementType, static () => new OfficeOpenXml.Spreadsheet.WebPublishing());
             builder.AddChild(OfficeOpenXml.Spreadsheet.WorkbookExtensionList.ElementType, static () => new OfficeOpenXml.Spreadsheet.WorkbookExtensionList());
             builder.AddChild(OfficeOpenXml.Spreadsheet.WorkbookProperties.ElementType, static () => new OfficeOpenXml.Spreadsheet.WorkbookProperties());
             builder.AddChild(OfficeOpenXml.Spreadsheet.WorkbookProtection.ElementType, static () => new OfficeOpenXml.Spreadsheet.WorkbookProtection());

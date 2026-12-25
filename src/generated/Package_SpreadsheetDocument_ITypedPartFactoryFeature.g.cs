@@ -45,14 +45,14 @@ partial class SpreadsheetDocument
                 return (T)(object)new ChartPart();
             }
             
-            if (typeof(T) == typeof(ChartsheetPart))
-            {
-                return (T)(object)new ChartsheetPart();
-            }
-            
             if (typeof(T) == typeof(ChartStylePart))
             {
                 return (T)(object)new ChartStylePart();
+            }
+            
+            if (typeof(T) == typeof(ChartsheetPart))
+            {
+                return (T)(object)new ChartsheetPart();
             }
             
             if (typeof(T) == typeof(ConnectionsPart))

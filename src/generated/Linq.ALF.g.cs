@@ -22,7 +22,7 @@ namespace OfficeOpenXml.Linq
         /// <para>As an XML element, it:</para>
         /// <list type="bullet">
         /// <item><description>has the following parent XML elements: <see cref="liveFeedProps" />.</description></item>
-        /// <item><description>has the following child XML elements: <see cref="Blur" />, <see cref="Custom" />, <see cref="extLst" />, <see cref="Normal" />, <see cref="Removed" />.</description></item>
+        /// <item><description>has the following child XML elements: <see cref="Blur" />, <see cref="Custom" />, <see cref="Normal" />, <see cref="Removed" />, <see cref="extLst" />.</description></item>
         /// <item><description>corresponds to the following strongly-typed classes: LiveFeedBackgroundProperties.</description></item>
         /// </list>
         /// </remarks>
@@ -60,7 +60,7 @@ namespace OfficeOpenXml.Linq
         /// <remarks>
         /// <para>As an XML element, it:</para>
         /// <list type="bullet">
-        /// <item><description>has the following parent XML elements: <see cref="backgroundProps" />, <see cref="Blur" />, <see cref="Custom" />, <see cref="liveFeedProps" />, <see cref="Normal" />, <see cref="Removed" />.</description></item>
+        /// <item><description>has the following parent XML elements: <see cref="Blur" />, <see cref="Custom" />, <see cref="Normal" />, <see cref="Removed" />, <see cref="backgroundProps" />, <see cref="liveFeedProps" />.</description></item>
         /// <item><description>has the following child XML elements: <see cref="A.ext" />.</description></item>
         /// <item><description>corresponds to the following strongly-typed classes: OfficeArtExtensionList.</description></item>
         /// </list>

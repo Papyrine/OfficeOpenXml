@@ -16,35 +16,35 @@ static class PackageGeneratorExtensions
         context.RegisterPostInitializationOutput(context =>
         {
             context.AddSource("Attributes.g.cs", """
-            using System;
+                                                 using System;
 
-            [AttributeUsage(AttributeTargets.Class)]
-            internal sealed class OpenXmlPackageAttribute : Attribute
-            {
-                public OpenXmlPackageAttribute(string packageType)
-                {
-                }
-            }
-            """);
+                                                 [AttributeUsage(AttributeTargets.Class)]
+                                                 internal sealed class OpenXmlPackageAttribute : Attribute
+                                                 {
+                                                     public OpenXmlPackageAttribute(string packageType)
+                                                     {
+                                                     }
+                                                 }
+                                                 """);
         });
 
         var package = context.SyntaxProvider
-          .ForAttributeWithMetadataName(
-              "OpenXmlPackageAttribute",
-              (node, token) => node.IsKind(SyntaxKind.ClassDeclaration),
-              (context, token) =>
-              {
-                  var classNode = (ClassDeclarationSyntax)context.TargetNode;
+            .ForAttributeWithMetadataName(
+                "OpenXmlPackageAttribute",
+                (node, token) => node.IsKind(SyntaxKind.ClassDeclaration),
+                (context, token) =>
+                {
+                    var classNode = (ClassDeclarationSyntax) context.TargetNode;
 
-                  if (context.Attributes[0].ConstructorArguments[0].Value is string packageName)
-                  {
-                      var symbol = context.SemanticModel.GetDeclaredSymbol(context.TargetNode);
+                    if (context.Attributes[0].ConstructorArguments[0].Value is string packageName)
+                    {
+                        var symbol = context.SemanticModel.GetDeclaredSymbol(context.TargetNode);
 
-                      return new DefinedPackage(packageName, symbol.GetContainingNamespace(), classNode.GetContainingTypes());
-                  }
+                        return new DefinedPackage(packageName, symbol.GetContainingNamespace(), classNode.GetContainingTypes());
+                    }
 
-                  return null;
-              });
+                    return null;
+                });
         var builder = new Builder();
 
         var namespaces = new[]
@@ -54,7 +54,7 @@ static class PackageGeneratorExtensions
             "System",
             "System.Collections.Generic",
             "System.Diagnostics.CodeAnalysis",
-        }.Order().ToArray();
+        }.Order(StringComparer.Ordinal).ToArray();
 
         context.RegisterSourceOutput(package.Combine(services), (context, data) =>
         {
@@ -65,7 +65,9 @@ static class PackageGeneratorExtensions
 
             var properties = new Dictionary<string, string>
             {
-                { "OpenXmlPackage", source.PackageName },
+                {
+                    "OpenXmlPackage", source.PackageName
+                },
             };
             var gContext = new OpenXmlGeneratorContext(data.Right, properties);
 

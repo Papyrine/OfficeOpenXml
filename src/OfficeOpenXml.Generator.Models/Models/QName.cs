@@ -43,16 +43,18 @@ public sealed record QName : IComparable<QName>
         return new(input[..idx], input[(idx + 1)..]);
     }
 
+    // By ordinal, as everything the generator sorts, so that the generated files don't depend on the culture
+    // of the computer. In Danish, "aa" comes after "z".
     public int CompareTo(QName other)
     {
-        var prefix = Prefix.CompareTo(other.Prefix);
+        var prefix = string.CompareOrdinal(Prefix, other.Prefix);
 
         if (prefix != 0)
         {
             return prefix;
         }
 
-        return Name.CompareTo(other.Name);
+        return string.CompareOrdinal(Name, other.Name);
     }
 
     public static implicit operator string(QName qname) => qname.ToString();

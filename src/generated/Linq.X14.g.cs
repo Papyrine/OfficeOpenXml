@@ -1172,7 +1172,7 @@ namespace OfficeOpenXml.Linq
         /// <list type="bullet">
         /// <item><description>has the following parent XML elements: <see cref="slicerList" />, <see cref="slicers" />.</description></item>
         /// <item><description>has the following child XML elements: <see cref="extLst" />.</description></item>
-        /// <item><description>has the following XML attributes: <see cref="NoNamespace.cache" />, <see cref="NoNamespace.caption" />, <see cref="NoNamespace.columnCount" />, <see cref="NoNamespace.level" />, <see cref="NoNamespace.lockedPosition" />, <see cref="NoNamespace.name" />, <see cref="R.id" />, <see cref="NoNamespace.rowHeight" />, <see cref="NoNamespace.showCaption" />, <see cref="NoNamespace.startItem" />, <see cref="NoNamespace.style" />.</description></item>
+        /// <item><description>has the following XML attributes: <see cref="NoNamespace.cache" />, <see cref="NoNamespace.caption" />, <see cref="NoNamespace.columnCount" />, <see cref="NoNamespace.level" />, <see cref="NoNamespace.lockedPosition" />, <see cref="NoNamespace.name" />, <see cref="NoNamespace.rowHeight" />, <see cref="NoNamespace.showCaption" />, <see cref="NoNamespace.startItem" />, <see cref="NoNamespace.style" />, <see cref="R.id" />.</description></item>
         /// <item><description>corresponds to the following strongly-typed classes: Slicer, SlicerRef.</description></item>
         /// </list>
         /// </remarks>

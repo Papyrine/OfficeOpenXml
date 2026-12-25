@@ -39,10 +39,10 @@ partial class WordprocessingDocument
             { new OpenXmlQualifiedName("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "formControlPr"), () => new OfficeOpenXml.Office2010.Excel.FormControlProperties() },
             // CustomFilePropertiesPart
             { new OpenXmlQualifiedName("http://schemas.openxmlformats.org/officeDocument/2006/custom-properties", "Properties"), () => new OfficeOpenXml.CustomProperties.Properties() },
-            // CustomizationPart
-            { new OpenXmlQualifiedName("http://schemas.microsoft.com/office/word/2006/wordml", "tcg"), () => new OfficeOpenXml.Office.Word.TemplateCommandGroup() },
             // CustomXmlPropertiesPart
             { new OpenXmlQualifiedName("http://schemas.openxmlformats.org/officeDocument/2006/customXml", "datastoreItem"), () => new OfficeOpenXml.CustomXmlDataProperties.DataStoreItem() },
+            // CustomizationPart
+            { new OpenXmlQualifiedName("http://schemas.microsoft.com/office/word/2006/wordml", "tcg"), () => new OfficeOpenXml.Office.Word.TemplateCommandGroup() },
             // DiagramColorsPart
             { new OpenXmlQualifiedName("http://schemas.openxmlformats.org/drawingml/2006/diagram", "colorsDef"), () => new OfficeOpenXml.Drawing.Diagrams.ColorsDefinition() },
             // DiagramDataPart

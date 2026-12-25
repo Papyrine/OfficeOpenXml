@@ -23,7 +23,7 @@ namespace OfficeOpenXml.Linq
         /// <list type="bullet">
         /// <item><description>has the following parent XML elements: <see cref="A.graphicData" />, <see cref="lattice" />.</description></item>
         /// <item><description>has the following child XML elements: <see cref="info" />.</description></item>
-        /// <item><description>has the following XML attributes: <see cref="confidence" />, <see cref="cost" />, <see cref="duration" />, <see cref="end" />, <see cref="lang" />, <see cref="medium" />, <see cref="mode" />, <see cref="offset_to_start" />, <see cref="source" />, <see cref="start" />, <see cref="NoNamespace.from" />, <see cref="NoNamespace.to" />.</description></item>
+        /// <item><description>has the following XML attributes: <see cref="NoNamespace.from" />, <see cref="NoNamespace.to" />, <see cref="confidence" />, <see cref="cost" />, <see cref="duration" />, <see cref="end" />, <see cref="lang" />, <see cref="medium" />, <see cref="mode" />, <see cref="offset_to_start" />, <see cref="source" />, <see cref="start" />.</description></item>
         /// <item><description>corresponds to the following strongly-typed classes: Arc.</description></item>
         /// </list>
         /// </remarks>
@@ -136,7 +136,7 @@ namespace OfficeOpenXml.Linq
         /// <para>As an XML element, it:</para>
         /// <list type="bullet">
         /// <item><description>has the following parent XML elements: <see cref="A.graphicData" />, <see cref="endpoint_info" />.</description></item>
-        /// <item><description>has the following XML attributes: <see cref="endpoint_address" />, <see cref="endpoint_pair_ref" />, <see cref="endpoint_role" />, <see cref="media_type" />, <see cref="medium" />, <see cref="message_id" />, <see cref="mode" />, <see cref="port_num" />, <see cref="port_type" />, <see cref="service_name" />, <see cref="NoNamespace.id" />.</description></item>
+        /// <item><description>has the following XML attributes: <see cref="NoNamespace.id" />, <see cref="endpoint_address" />, <see cref="endpoint_pair_ref" />, <see cref="endpoint_role" />, <see cref="media_type" />, <see cref="medium" />, <see cref="message_id" />, <see cref="mode" />, <see cref="port_num" />, <see cref="port_type" />, <see cref="service_name" />.</description></item>
         /// <item><description>corresponds to the following strongly-typed classes: EndPoint.</description></item>
         /// </list>
         /// </remarks>
@@ -249,7 +249,7 @@ namespace OfficeOpenXml.Linq
         /// <list type="bullet">
         /// <item><description>has the following parent XML elements: <see cref="A.graphicData" />, <see cref="derivation" />, <see cref="emma_" />, <see cref="group" />, <see cref="one_of" />, <see cref="sequence" />.</description></item>
         /// <item><description>has the following child XML elements: <see cref="derived_from" />, <see cref="group" />, <see cref="group_info" />, <see cref="info" />, <see cref="interpretation" />, <see cref="one_of" />, <see cref="sequence" />.</description></item>
-        /// <item><description>has the following XML attributes: <see cref="confidence" />, <see cref="cost" />, <see cref="dialog_turn" />, <see cref="duration" />, <see cref="end" />, <see cref="endpoint_info_ref" />, <see cref="function" />, <see cref="grammar_ref" />, <see cref="lang" />, <see cref="media_type" />, <see cref="medium" />, <see cref="mode" />, <see cref="model_ref" />, <see cref="offset_to_start" />, <see cref="process" />, <see cref="signal" />, <see cref="signal_size" />, <see cref="source" />, <see cref="start" />, <see cref="time_ref_anchor_point" />, <see cref="time_ref_uri" />, <see cref="tokens" />, <see cref="verbal" />, <see cref="NoNamespace.id" />.</description></item>
+        /// <item><description>has the following XML attributes: <see cref="NoNamespace.id" />, <see cref="confidence" />, <see cref="cost" />, <see cref="dialog_turn" />, <see cref="duration" />, <see cref="end" />, <see cref="endpoint_info_ref" />, <see cref="function" />, <see cref="grammar_ref" />, <see cref="lang" />, <see cref="media_type" />, <see cref="medium" />, <see cref="mode" />, <see cref="model_ref" />, <see cref="offset_to_start" />, <see cref="process" />, <see cref="signal" />, <see cref="signal_size" />, <see cref="source" />, <see cref="start" />, <see cref="time_ref_anchor_point" />, <see cref="time_ref_uri" />, <see cref="tokens" />, <see cref="verbal" />.</description></item>
         /// <item><description>corresponds to the following strongly-typed classes: Group.</description></item>
         /// </list>
         /// </remarks>
@@ -289,7 +289,7 @@ namespace OfficeOpenXml.Linq
         /// <list type="bullet">
         /// <item><description>has the following parent XML elements: <see cref="A.graphicData" />, <see cref="derivation" />, <see cref="emma_" />, <see cref="group" />, <see cref="one_of" />, <see cref="sequence" />.</description></item>
         /// <item><description>has the following child XML elements: <see cref="derived_from" />, <see cref="info" />, <see cref="lattice" />, <see cref="literal" />, <see cref="MSINK.context" />.</description></item>
-        /// <item><description>has the following XML attributes: <see cref="confidence" />, <see cref="cost" />, <see cref="dialog_turn" />, <see cref="duration" />, <see cref="end" />, <see cref="endpoint_info_ref" />, <see cref="function" />, <see cref="grammar_ref" />, <see cref="lang" />, <see cref="media_type" />, <see cref="medium" />, <see cref="mode" />, <see cref="model_ref" />, <see cref="no_input" />, <see cref="offset_to_start" />, <see cref="process" />, <see cref="signal" />, <see cref="signal_size" />, <see cref="source" />, <see cref="start" />, <see cref="time_ref_anchor_point" />, <see cref="time_ref_uri" />, <see cref="tokens" />, <see cref="uninterpreted" />, <see cref="verbal" />, <see cref="NoNamespace.id" />.</description></item>
+        /// <item><description>has the following XML attributes: <see cref="NoNamespace.id" />, <see cref="confidence" />, <see cref="cost" />, <see cref="dialog_turn" />, <see cref="duration" />, <see cref="end" />, <see cref="endpoint_info_ref" />, <see cref="function" />, <see cref="grammar_ref" />, <see cref="lang" />, <see cref="media_type" />, <see cref="medium" />, <see cref="mode" />, <see cref="model_ref" />, <see cref="no_input" />, <see cref="offset_to_start" />, <see cref="process" />, <see cref="signal" />, <see cref="signal_size" />, <see cref="source" />, <see cref="start" />, <see cref="time_ref_anchor_point" />, <see cref="time_ref_uri" />, <see cref="tokens" />, <see cref="uninterpreted" />, <see cref="verbal" />.</description></item>
         /// <item><description>corresponds to the following strongly-typed classes: Interpretation.</description></item>
         /// </list>
         /// </remarks>
@@ -315,7 +315,7 @@ namespace OfficeOpenXml.Linq
         /// <list type="bullet">
         /// <item><description>has the following parent XML elements: <see cref="A.graphicData" />, <see cref="interpretation" />.</description></item>
         /// <item><description>has the following child XML elements: <see cref="arc" />, <see cref="node" />.</description></item>
-        /// <item><description>has the following XML attributes: <see cref="time_ref_anchor_point" />, <see cref="time_ref_uri" />, <see cref="NoNamespace.final" />, <see cref="NoNamespace.initial" />.</description></item>
+        /// <item><description>has the following XML attributes: <see cref="NoNamespace.final" />, <see cref="NoNamespace.initial" />, <see cref="time_ref_anchor_point" />, <see cref="time_ref_uri" />.</description></item>
         /// <item><description>corresponds to the following strongly-typed classes: Lattice.</description></item>
         /// </list>
         /// </remarks>
@@ -426,7 +426,7 @@ namespace OfficeOpenXml.Linq
         /// <list type="bullet">
         /// <item><description>has the following parent XML elements: <see cref="A.graphicData" />, <see cref="lattice" />.</description></item>
         /// <item><description>has the following child XML elements: <see cref="info" />.</description></item>
-        /// <item><description>has the following XML attributes: <see cref="confidence" />, <see cref="cost" />, <see cref="NoNamespace.node_number" />.</description></item>
+        /// <item><description>has the following XML attributes: <see cref="NoNamespace.node_number" />, <see cref="confidence" />, <see cref="cost" />.</description></item>
         /// <item><description>corresponds to the following strongly-typed classes: Node.</description></item>
         /// </list>
         /// </remarks>
@@ -452,7 +452,7 @@ namespace OfficeOpenXml.Linq
         /// <list type="bullet">
         /// <item><description>has the following parent XML elements: <see cref="A.graphicData" />, <see cref="derivation" />, <see cref="emma_" />, <see cref="group" />, <see cref="one_of" />, <see cref="sequence" />.</description></item>
         /// <item><description>has the following child XML elements: <see cref="derived_from" />, <see cref="group" />, <see cref="info" />, <see cref="interpretation" />, <see cref="one_of" />, <see cref="sequence" />.</description></item>
-        /// <item><description>has the following XML attributes: <see cref="NoNamespace.disjunction_type" />, <see cref="confidence" />, <see cref="cost" />, <see cref="dialog_turn" />, <see cref="duration" />, <see cref="end" />, <see cref="endpoint_info_ref" />, <see cref="function" />, <see cref="grammar_ref" />, <see cref="lang" />, <see cref="media_type" />, <see cref="medium" />, <see cref="mode" />, <see cref="model_ref" />, <see cref="offset_to_start" />, <see cref="process" />, <see cref="signal" />, <see cref="signal_size" />, <see cref="source" />, <see cref="start" />, <see cref="time_ref_anchor_point" />, <see cref="time_ref_uri" />, <see cref="tokens" />, <see cref="verbal" />, <see cref="NoNamespace.id" />.</description></item>
+        /// <item><description>has the following XML attributes: <see cref="NoNamespace.disjunction_type" />, <see cref="NoNamespace.id" />, <see cref="confidence" />, <see cref="cost" />, <see cref="dialog_turn" />, <see cref="duration" />, <see cref="end" />, <see cref="endpoint_info_ref" />, <see cref="function" />, <see cref="grammar_ref" />, <see cref="lang" />, <see cref="media_type" />, <see cref="medium" />, <see cref="mode" />, <see cref="model_ref" />, <see cref="offset_to_start" />, <see cref="process" />, <see cref="signal" />, <see cref="signal_size" />, <see cref="source" />, <see cref="start" />, <see cref="time_ref_anchor_point" />, <see cref="time_ref_uri" />, <see cref="tokens" />, <see cref="verbal" />.</description></item>
         /// <item><description>corresponds to the following strongly-typed classes: OneOf.</description></item>
         /// </list>
         /// </remarks>
@@ -502,7 +502,7 @@ namespace OfficeOpenXml.Linq
         /// <list type="bullet">
         /// <item><description>has the following parent XML elements: <see cref="A.graphicData" />, <see cref="derivation" />, <see cref="emma_" />, <see cref="group" />, <see cref="one_of" />, <see cref="sequence" />.</description></item>
         /// <item><description>has the following child XML elements: <see cref="derived_from" />, <see cref="group" />, <see cref="info" />, <see cref="interpretation" />, <see cref="one_of" />, <see cref="sequence" />.</description></item>
-        /// <item><description>has the following XML attributes: <see cref="confidence" />, <see cref="cost" />, <see cref="dialog_turn" />, <see cref="duration" />, <see cref="end" />, <see cref="endpoint_info_ref" />, <see cref="function" />, <see cref="grammar_ref" />, <see cref="lang" />, <see cref="media_type" />, <see cref="medium" />, <see cref="mode" />, <see cref="model_ref" />, <see cref="offset_to_start" />, <see cref="process" />, <see cref="signal" />, <see cref="signal_size" />, <see cref="source" />, <see cref="start" />, <see cref="time_ref_anchor_point" />, <see cref="time_ref_uri" />, <see cref="tokens" />, <see cref="verbal" />, <see cref="NoNamespace.id" />.</description></item>
+        /// <item><description>has the following XML attributes: <see cref="NoNamespace.id" />, <see cref="confidence" />, <see cref="cost" />, <see cref="dialog_turn" />, <see cref="duration" />, <see cref="end" />, <see cref="endpoint_info_ref" />, <see cref="function" />, <see cref="grammar_ref" />, <see cref="lang" />, <see cref="media_type" />, <see cref="medium" />, <see cref="mode" />, <see cref="model_ref" />, <see cref="offset_to_start" />, <see cref="process" />, <see cref="signal" />, <see cref="signal_size" />, <see cref="source" />, <see cref="start" />, <see cref="time_ref_anchor_point" />, <see cref="time_ref_uri" />, <see cref="tokens" />, <see cref="verbal" />.</description></item>
         /// <item><description>corresponds to the following strongly-typed classes: Sequence.</description></item>
         /// </list>
         /// </remarks>

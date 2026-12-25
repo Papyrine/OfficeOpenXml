@@ -26,9 +26,9 @@ namespace OfficeOpenXml.Office2013.Drawing.ChartStyle
     ///   <item><description><see cref="OfficeOpenXml.Drawing.HslColor" /> <c>&lt;a:hslClr></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.OfficeArtExtensionList" /> <c>&lt;cs:extLst></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Drawing.PresetColor" /> <c>&lt;a:prstClr></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Drawing.SchemeColor" /> <c>&lt;a:schemeClr></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Drawing.RgbColorModelPercentage" /> <c>&lt;a:scrgbClr></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Drawing.RgbColorModelHex" /> <c>&lt;a:srgbClr></c></description></item>
+    ///   <item><description><see cref="OfficeOpenXml.Drawing.RgbColorModelPercentage" /> <c>&lt;a:scrgbClr></c></description></item>
+    ///   <item><description><see cref="OfficeOpenXml.Drawing.SchemeColor" /> <c>&lt;a:schemeClr></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Drawing.SystemColor" /> <c>&lt;a:sysClr></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.ColorStyleVariation" /> <c>&lt;cs:variation></c></description></item>
     /// </list>
@@ -100,9 +100,9 @@ namespace OfficeOpenXml.Office2013.Drawing.ChartStyle
             builder.AddChild(OfficeOpenXml.Drawing.HslColor.ElementType, static () => new OfficeOpenXml.Drawing.HslColor());
             builder.AddChild(OfficeOpenXml.Office2013.Drawing.ChartStyle.OfficeArtExtensionList.ElementType, static () => new OfficeOpenXml.Office2013.Drawing.ChartStyle.OfficeArtExtensionList());
             builder.AddChild(OfficeOpenXml.Drawing.PresetColor.ElementType, static () => new OfficeOpenXml.Drawing.PresetColor());
-            builder.AddChild(OfficeOpenXml.Drawing.SchemeColor.ElementType, static () => new OfficeOpenXml.Drawing.SchemeColor());
-            builder.AddChild(OfficeOpenXml.Drawing.RgbColorModelPercentage.ElementType, static () => new OfficeOpenXml.Drawing.RgbColorModelPercentage());
             builder.AddChild(OfficeOpenXml.Drawing.RgbColorModelHex.ElementType, static () => new OfficeOpenXml.Drawing.RgbColorModelHex());
+            builder.AddChild(OfficeOpenXml.Drawing.RgbColorModelPercentage.ElementType, static () => new OfficeOpenXml.Drawing.RgbColorModelPercentage());
+            builder.AddChild(OfficeOpenXml.Drawing.SchemeColor.ElementType, static () => new OfficeOpenXml.Drawing.SchemeColor());
             builder.AddChild(OfficeOpenXml.Drawing.SystemColor.ElementType, static () => new OfficeOpenXml.Drawing.SystemColor());
             builder.AddChild(OfficeOpenXml.Office2013.Drawing.ChartStyle.ColorStyleVariation.ElementType, static () => new OfficeOpenXml.Office2013.Drawing.ChartStyle.ColorStyleVariation());
             builder.AddElement<ColorStyle>()
@@ -1196,9 +1196,9 @@ namespace OfficeOpenXml.Office2013.Drawing.ChartStyle
     /// <list type="bullet">
     ///   <item><description><see cref="OfficeOpenXml.Drawing.HslColor" /> <c>&lt;a:hslClr></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Drawing.PresetColor" /> <c>&lt;a:prstClr></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Drawing.SchemeColor" /> <c>&lt;a:schemeClr></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Drawing.RgbColorModelPercentage" /> <c>&lt;a:scrgbClr></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Drawing.RgbColorModelHex" /> <c>&lt;a:srgbClr></c></description></item>
+    ///   <item><description><see cref="OfficeOpenXml.Drawing.RgbColorModelPercentage" /> <c>&lt;a:scrgbClr></c></description></item>
+    ///   <item><description><see cref="OfficeOpenXml.Drawing.SchemeColor" /> <c>&lt;a:schemeClr></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Drawing.SystemColor" /> <c>&lt;a:sysClr></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.StyleColor" /> <c>&lt;cs:styleClr></c></description></item>
     /// </list>
@@ -1279,9 +1279,9 @@ namespace OfficeOpenXml.Office2013.Drawing.ChartStyle
     /// <list type="bullet">
     ///   <item><description><see cref="OfficeOpenXml.Drawing.HslColor" /> <c>&lt;a:hslClr></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Drawing.PresetColor" /> <c>&lt;a:prstClr></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Drawing.SchemeColor" /> <c>&lt;a:schemeClr></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Drawing.RgbColorModelPercentage" /> <c>&lt;a:scrgbClr></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Drawing.RgbColorModelHex" /> <c>&lt;a:srgbClr></c></description></item>
+    ///   <item><description><see cref="OfficeOpenXml.Drawing.RgbColorModelPercentage" /> <c>&lt;a:scrgbClr></c></description></item>
+    ///   <item><description><see cref="OfficeOpenXml.Drawing.SchemeColor" /> <c>&lt;a:schemeClr></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Drawing.SystemColor" /> <c>&lt;a:sysClr></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.StyleColor" /> <c>&lt;cs:styleClr></c></description></item>
     /// </list>
@@ -1362,9 +1362,9 @@ namespace OfficeOpenXml.Office2013.Drawing.ChartStyle
     /// <list type="bullet">
     ///   <item><description><see cref="OfficeOpenXml.Drawing.HslColor" /> <c>&lt;a:hslClr></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Drawing.PresetColor" /> <c>&lt;a:prstClr></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Drawing.SchemeColor" /> <c>&lt;a:schemeClr></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Drawing.RgbColorModelPercentage" /> <c>&lt;a:scrgbClr></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Drawing.RgbColorModelHex" /> <c>&lt;a:srgbClr></c></description></item>
+    ///   <item><description><see cref="OfficeOpenXml.Drawing.RgbColorModelPercentage" /> <c>&lt;a:scrgbClr></c></description></item>
+    ///   <item><description><see cref="OfficeOpenXml.Drawing.SchemeColor" /> <c>&lt;a:schemeClr></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Drawing.SystemColor" /> <c>&lt;a:sysClr></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.StyleColor" /> <c>&lt;cs:styleClr></c></description></item>
     /// </list>
@@ -1445,9 +1445,9 @@ namespace OfficeOpenXml.Office2013.Drawing.ChartStyle
     /// <list type="bullet">
     ///   <item><description><see cref="OfficeOpenXml.Drawing.HslColor" /> <c>&lt;a:hslClr></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Drawing.PresetColor" /> <c>&lt;a:prstClr></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Drawing.SchemeColor" /> <c>&lt;a:schemeClr></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Drawing.RgbColorModelPercentage" /> <c>&lt;a:scrgbClr></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Drawing.RgbColorModelHex" /> <c>&lt;a:srgbClr></c></description></item>
+    ///   <item><description><see cref="OfficeOpenXml.Drawing.RgbColorModelPercentage" /> <c>&lt;a:scrgbClr></c></description></item>
+    ///   <item><description><see cref="OfficeOpenXml.Drawing.SchemeColor" /> <c>&lt;a:schemeClr></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Drawing.SystemColor" /> <c>&lt;a:sysClr></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.StyleColor" /> <c>&lt;cs:styleClr></c></description></item>
     /// </list>
@@ -1516,9 +1516,9 @@ namespace OfficeOpenXml.Office2013.Drawing.ChartStyle
             base.ConfigureMetadata(builder);
             builder.AddChild(OfficeOpenXml.Drawing.HslColor.ElementType, static () => new OfficeOpenXml.Drawing.HslColor());
             builder.AddChild(OfficeOpenXml.Drawing.PresetColor.ElementType, static () => new OfficeOpenXml.Drawing.PresetColor());
-            builder.AddChild(OfficeOpenXml.Drawing.SchemeColor.ElementType, static () => new OfficeOpenXml.Drawing.SchemeColor());
-            builder.AddChild(OfficeOpenXml.Drawing.RgbColorModelPercentage.ElementType, static () => new OfficeOpenXml.Drawing.RgbColorModelPercentage());
             builder.AddChild(OfficeOpenXml.Drawing.RgbColorModelHex.ElementType, static () => new OfficeOpenXml.Drawing.RgbColorModelHex());
+            builder.AddChild(OfficeOpenXml.Drawing.RgbColorModelPercentage.ElementType, static () => new OfficeOpenXml.Drawing.RgbColorModelPercentage());
+            builder.AddChild(OfficeOpenXml.Drawing.SchemeColor.ElementType, static () => new OfficeOpenXml.Drawing.SchemeColor());
             builder.AddChild(OfficeOpenXml.Drawing.SystemColor.ElementType, static () => new OfficeOpenXml.Drawing.SystemColor());
             builder.AddChild(OfficeOpenXml.Office2013.Drawing.ChartStyle.StyleColor.ElementType, static () => new OfficeOpenXml.Office2013.Drawing.ChartStyle.StyleColor());
             builder.AddElement<StyleReference>()
@@ -1585,9 +1585,9 @@ namespace OfficeOpenXml.Office2013.Drawing.ChartStyle
     /// <list type="bullet">
     ///   <item><description><see cref="OfficeOpenXml.Drawing.HslColor" /> <c>&lt;a:hslClr></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Drawing.PresetColor" /> <c>&lt;a:prstClr></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Drawing.SchemeColor" /> <c>&lt;a:schemeClr></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Drawing.RgbColorModelPercentage" /> <c>&lt;a:scrgbClr></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Drawing.RgbColorModelHex" /> <c>&lt;a:srgbClr></c></description></item>
+    ///   <item><description><see cref="OfficeOpenXml.Drawing.RgbColorModelPercentage" /> <c>&lt;a:scrgbClr></c></description></item>
+    ///   <item><description><see cref="OfficeOpenXml.Drawing.SchemeColor" /> <c>&lt;a:schemeClr></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Drawing.SystemColor" /> <c>&lt;a:sysClr></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.StyleColor" /> <c>&lt;cs:styleClr></c></description></item>
     /// </list>
@@ -1658,9 +1658,9 @@ namespace OfficeOpenXml.Office2013.Drawing.ChartStyle
             builder.Availability = FileFormatVersions.Office2013;
             builder.AddChild(OfficeOpenXml.Drawing.HslColor.ElementType, static () => new OfficeOpenXml.Drawing.HslColor());
             builder.AddChild(OfficeOpenXml.Drawing.PresetColor.ElementType, static () => new OfficeOpenXml.Drawing.PresetColor());
-            builder.AddChild(OfficeOpenXml.Drawing.SchemeColor.ElementType, static () => new OfficeOpenXml.Drawing.SchemeColor());
-            builder.AddChild(OfficeOpenXml.Drawing.RgbColorModelPercentage.ElementType, static () => new OfficeOpenXml.Drawing.RgbColorModelPercentage());
             builder.AddChild(OfficeOpenXml.Drawing.RgbColorModelHex.ElementType, static () => new OfficeOpenXml.Drawing.RgbColorModelHex());
+            builder.AddChild(OfficeOpenXml.Drawing.RgbColorModelPercentage.ElementType, static () => new OfficeOpenXml.Drawing.RgbColorModelPercentage());
+            builder.AddChild(OfficeOpenXml.Drawing.SchemeColor.ElementType, static () => new OfficeOpenXml.Drawing.SchemeColor());
             builder.AddChild(OfficeOpenXml.Drawing.SystemColor.ElementType, static () => new OfficeOpenXml.Drawing.SystemColor());
             builder.AddChild(OfficeOpenXml.Office2013.Drawing.ChartStyle.StyleColor.ElementType, static () => new OfficeOpenXml.Office2013.Drawing.ChartStyle.StyleColor());
             builder.AddElement<FontReference>()

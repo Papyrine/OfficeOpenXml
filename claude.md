@@ -80,7 +80,7 @@ The element and part classes come from a Roslyn source generator, not from files
 3. `OfficeOpenXml_Generator_*` properties in the csproj pick what to generate.
 4. `src/generated/` is a copy of the output, written when the net10.0 version of `src/OfficeOpenXml` compiles. It is not compiled, but it is committed so changes can be reviewed.
 
-Never edit `src/generated/`. After changing the generator or `data/`, build and commit the updated files: CI deletes them, rebuilds and fails if anything differs. To add members to a generated class, write a partial class under `src/OfficeOpenXml/Schema` or `Packaging` (`TableRow.cs` is a small example).
+Never edit `src/generated/`. After changing the generator or `data/`, build and commit the updated files: CI deletes them, rebuilds and fails if anything differs. So the generator sorts and compares text by ordinal, never by the culture of the computer. To add members to a generated class, write a partial class under `src/OfficeOpenXml/Schema` or `Packaging` (`TableRow.cs` is a small example).
 
 ### Where upstream's four projects went
 

@@ -312,7 +312,7 @@ namespace OfficeOpenXml.Linq
         /// <remarks>
         /// <para>As an XML element, it:</para>
         /// <list type="bullet">
-        /// <item><description>has the following parent XML elements: <see cref="accPr" />, <see cref="barPr" />, <see cref="borderBoxPr" />, <see cref="boxPr" />, <see cref="deg" />, <see cref="den" />, <see cref="dPr" />, <see cref="e" />, <see cref="eqArrPr" />, <see cref="fName" />, <see cref="fPr" />, <see cref="funcPr" />, <see cref="groupChrPr" />, <see cref="lim" />, <see cref="limLowPr" />, <see cref="limUppPr" />, <see cref="mPr" />, <see cref="naryPr" />, <see cref="num" />, <see cref="phantPr" />, <see cref="radPr" />, <see cref="sPrePr" />, <see cref="sSubPr" />, <see cref="sSubSupPr" />, <see cref="sSupPr" />, <see cref="sub" />, <see cref="sup" />.</description></item>
+        /// <item><description>has the following parent XML elements: <see cref="accPr" />, <see cref="barPr" />, <see cref="borderBoxPr" />, <see cref="boxPr" />, <see cref="dPr" />, <see cref="deg" />, <see cref="den" />, <see cref="e" />, <see cref="eqArrPr" />, <see cref="fName" />, <see cref="fPr" />, <see cref="funcPr" />, <see cref="groupChrPr" />, <see cref="lim" />, <see cref="limLowPr" />, <see cref="limUppPr" />, <see cref="mPr" />, <see cref="naryPr" />, <see cref="num" />, <see cref="phantPr" />, <see cref="radPr" />, <see cref="sPrePr" />, <see cref="sSubPr" />, <see cref="sSubSupPr" />, <see cref="sSupPr" />, <see cref="sub" />, <see cref="sup" />.</description></item>
         /// <item><description>has the following child XML elements: <see cref="W.del" />, <see cref="W.ins" />, <see cref="W.moveFrom" />, <see cref="W.moveTo" />, <see cref="W.rPr" />.</description></item>
         /// <item><description>corresponds to the following strongly-typed classes: ControlProperties.</description></item>
         /// </list>
@@ -803,7 +803,7 @@ namespace OfficeOpenXml.Linq
         /// <para>As an XML element, it:</para>
         /// <list type="bullet">
         /// <item><description>has the following parent XML elements: <see cref="A.graphicData" />, <see cref="W.settings" />.</description></item>
-        /// <item><description>has the following child XML elements: <see cref="brkBin" />, <see cref="brkBinSub" />, <see cref="defJc" />, <see cref="dispDef" />, <see cref="interSp" />, <see cref="intLim" />, <see cref="intraSp" />, <see cref="lMargin" />, <see cref="mathFont" />, <see cref="naryLim" />, <see cref="postSp" />, <see cref="preSp" />, <see cref="rMargin" />, <see cref="smallFrac" />, <see cref="wrapIndent" />, <see cref="wrapRight" />.</description></item>
+        /// <item><description>has the following child XML elements: <see cref="brkBin" />, <see cref="brkBinSub" />, <see cref="defJc" />, <see cref="dispDef" />, <see cref="intLim" />, <see cref="interSp" />, <see cref="intraSp" />, <see cref="lMargin" />, <see cref="mathFont" />, <see cref="naryLim" />, <see cref="postSp" />, <see cref="preSp" />, <see cref="rMargin" />, <see cref="smallFrac" />, <see cref="wrapIndent" />, <see cref="wrapRight" />.</description></item>
         /// <item><description>corresponds to the following strongly-typed classes: MathProperties.</description></item>
         /// </list>
         /// </remarks>

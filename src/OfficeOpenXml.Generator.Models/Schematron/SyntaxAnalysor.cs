@@ -279,8 +279,7 @@ public static class SyntaxAnalysor
                 do
                 {
                     currentNode = nodeStack.Pop();
-                }
-                while (!currentNode.Text.StartsWith("fn:"));
+                } while (!currentNode.Text.StartsWith("fn:", StringComparison.Ordinal));
 
                 nodeStack.Push(currentNode);
                 currentNode = currentNode.AppendChild(string.Empty);

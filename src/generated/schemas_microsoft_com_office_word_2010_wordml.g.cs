@@ -1971,8 +1971,8 @@ namespace OfficeOpenXml.Office2010.Word
     /// <remarks>
     /// <para>The following table lists the possible child types:</para>
     /// <list type="bullet">
-    ///   <item><description><see cref="OfficeOpenXml.Office2010.Word.SchemeColor" /> <c>&lt;w14:schemeClr></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Office2010.Word.RgbColorModelHex" /> <c>&lt;w14:srgbClr></c></description></item>
+    ///   <item><description><see cref="OfficeOpenXml.Office2010.Word.SchemeColor" /> <c>&lt;w14:schemeClr></c></description></item>
     /// </list>
     /// </remarks>
     public partial class SolidColorFillProperties : OpenXmlCompositeElement
@@ -2019,8 +2019,8 @@ namespace OfficeOpenXml.Office2010.Word
             base.ConfigureMetadata(builder);
             builder.SetSchema(ElementType);
             builder.Availability = FileFormatVersions.Office2010;
-            builder.AddChild(OfficeOpenXml.Office2010.Word.SchemeColor.ElementType, static () => new OfficeOpenXml.Office2010.Word.SchemeColor());
             builder.AddChild(OfficeOpenXml.Office2010.Word.RgbColorModelHex.ElementType, static () => new OfficeOpenXml.Office2010.Word.RgbColorModelHex());
+            builder.AddChild(OfficeOpenXml.Office2010.Word.SchemeColor.ElementType, static () => new OfficeOpenXml.Office2010.Word.SchemeColor());
             builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
             {
                 new CompositeParticle.Builder(ParticleType.Group, 0, 1, version: FileFormatVersions.Office2010)
@@ -2262,8 +2262,8 @@ namespace OfficeOpenXml.Office2010.Word
     /// <remarks>
     /// <para>The following table lists the possible child types:</para>
     /// <list type="bullet">
-    ///   <item><description><see cref="OfficeOpenXml.Office2010.Word.SchemeColor" /> <c>&lt;w14:schemeClr></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Office2010.Word.RgbColorModelHex" /> <c>&lt;w14:srgbClr></c></description></item>
+    ///   <item><description><see cref="OfficeOpenXml.Office2010.Word.SchemeColor" /> <c>&lt;w14:schemeClr></c></description></item>
     /// </list>
     /// </remarks>
     public partial class Glow : OpenXmlCompositeElement
@@ -2323,8 +2323,8 @@ namespace OfficeOpenXml.Office2010.Word
             base.ConfigureMetadata(builder);
             builder.SetSchema(ElementType);
             builder.Availability = FileFormatVersions.Office2010;
-            builder.AddChild(OfficeOpenXml.Office2010.Word.SchemeColor.ElementType, static () => new OfficeOpenXml.Office2010.Word.SchemeColor());
             builder.AddChild(OfficeOpenXml.Office2010.Word.RgbColorModelHex.ElementType, static () => new OfficeOpenXml.Office2010.Word.RgbColorModelHex());
+            builder.AddChild(OfficeOpenXml.Office2010.Word.SchemeColor.ElementType, static () => new OfficeOpenXml.Office2010.Word.SchemeColor());
             builder.AddElement<Glow>()
                 .AddAttribute("w14:rad", a => a.GlowRadius, aBuilder =>
                 {
@@ -2382,8 +2382,8 @@ namespace OfficeOpenXml.Office2010.Word
     /// <remarks>
     /// <para>The following table lists the possible child types:</para>
     /// <list type="bullet">
-    ///   <item><description><see cref="OfficeOpenXml.Office2010.Word.SchemeColor" /> <c>&lt;w14:schemeClr></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Office2010.Word.RgbColorModelHex" /> <c>&lt;w14:srgbClr></c></description></item>
+    ///   <item><description><see cref="OfficeOpenXml.Office2010.Word.SchemeColor" /> <c>&lt;w14:schemeClr></c></description></item>
     /// </list>
     /// </remarks>
     public partial class Shadow : OpenXmlCompositeElement
@@ -2534,8 +2534,8 @@ namespace OfficeOpenXml.Office2010.Word
             base.ConfigureMetadata(builder);
             builder.SetSchema(ElementType);
             builder.Availability = FileFormatVersions.Office2010;
-            builder.AddChild(OfficeOpenXml.Office2010.Word.SchemeColor.ElementType, static () => new OfficeOpenXml.Office2010.Word.SchemeColor());
             builder.AddChild(OfficeOpenXml.Office2010.Word.RgbColorModelHex.ElementType, static () => new OfficeOpenXml.Office2010.Word.RgbColorModelHex());
+            builder.AddChild(OfficeOpenXml.Office2010.Word.SchemeColor.ElementType, static () => new OfficeOpenXml.Office2010.Word.SchemeColor());
             builder.AddElement<Shadow>()
                 .AddAttribute("w14:blurRad", a => a.BlurRadius, aBuilder =>
                 {
@@ -4309,8 +4309,8 @@ namespace OfficeOpenXml.Office2010.Word
     /// <remarks>
     /// <para>The following table lists the possible child types:</para>
     /// <list type="bullet">
-    ///   <item><description><see cref="OfficeOpenXml.Office2010.Word.SchemeColor" /> <c>&lt;w14:schemeClr></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Office2010.Word.RgbColorModelHex" /> <c>&lt;w14:srgbClr></c></description></item>
+    ///   <item><description><see cref="OfficeOpenXml.Office2010.Word.SchemeColor" /> <c>&lt;w14:schemeClr></c></description></item>
     /// </list>
     /// </remarks>
     public partial class GradientStop : OpenXmlCompositeElement
@@ -4370,8 +4370,8 @@ namespace OfficeOpenXml.Office2010.Word
             base.ConfigureMetadata(builder);
             builder.SetSchema(ElementType);
             builder.Availability = FileFormatVersions.Office2010;
-            builder.AddChild(OfficeOpenXml.Office2010.Word.SchemeColor.ElementType, static () => new OfficeOpenXml.Office2010.Word.SchemeColor());
             builder.AddChild(OfficeOpenXml.Office2010.Word.RgbColorModelHex.ElementType, static () => new OfficeOpenXml.Office2010.Word.RgbColorModelHex());
+            builder.AddChild(OfficeOpenXml.Office2010.Word.SchemeColor.ElementType, static () => new OfficeOpenXml.Office2010.Word.SchemeColor());
             builder.AddElement<GradientStop>()
                 .AddAttribute("w14:pos", a => a.StopPosition, aBuilder =>
                 {
@@ -4997,8 +4997,8 @@ namespace OfficeOpenXml.Office2010.Word
     /// <remarks>
     /// <para>The following table lists the possible child types:</para>
     /// <list type="bullet">
-    ///   <item><description><see cref="OfficeOpenXml.Office2010.Word.SchemeColor" /> <c>&lt;w14:schemeClr></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Office2010.Word.RgbColorModelHex" /> <c>&lt;w14:srgbClr></c></description></item>
+    ///   <item><description><see cref="OfficeOpenXml.Office2010.Word.SchemeColor" /> <c>&lt;w14:schemeClr></c></description></item>
     /// </list>
     /// </remarks>
     public partial class ExtrusionColor : ColorType
@@ -5070,8 +5070,8 @@ namespace OfficeOpenXml.Office2010.Word
     /// <remarks>
     /// <para>The following table lists the possible child types:</para>
     /// <list type="bullet">
-    ///   <item><description><see cref="OfficeOpenXml.Office2010.Word.SchemeColor" /> <c>&lt;w14:schemeClr></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Office2010.Word.RgbColorModelHex" /> <c>&lt;w14:srgbClr></c></description></item>
+    ///   <item><description><see cref="OfficeOpenXml.Office2010.Word.SchemeColor" /> <c>&lt;w14:schemeClr></c></description></item>
     /// </list>
     /// </remarks>
     public partial class ContourColor : ColorType
@@ -5143,8 +5143,8 @@ namespace OfficeOpenXml.Office2010.Word
     /// <remarks>
     /// <para>The following table lists the possible child types:</para>
     /// <list type="bullet">
-    ///   <item><description><see cref="OfficeOpenXml.Office2010.Word.SchemeColor" /> <c>&lt;w14:schemeClr></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Office2010.Word.RgbColorModelHex" /> <c>&lt;w14:srgbClr></c></description></item>
+    ///   <item><description><see cref="OfficeOpenXml.Office2010.Word.SchemeColor" /> <c>&lt;w14:schemeClr></c></description></item>
     /// </list>
     /// </remarks>
     public abstract partial class ColorType : OpenXmlCompositeElement
@@ -5189,8 +5189,8 @@ namespace OfficeOpenXml.Office2010.Word
         internal override void ConfigureMetadata(ElementMetadata.Builder builder)
         {
             base.ConfigureMetadata(builder);
-            builder.AddChild(OfficeOpenXml.Office2010.Word.SchemeColor.ElementType, static () => new OfficeOpenXml.Office2010.Word.SchemeColor());
             builder.AddChild(OfficeOpenXml.Office2010.Word.RgbColorModelHex.ElementType, static () => new OfficeOpenXml.Office2010.Word.RgbColorModelHex());
+            builder.AddChild(OfficeOpenXml.Office2010.Word.SchemeColor.ElementType, static () => new OfficeOpenXml.Office2010.Word.SchemeColor());
         }
 
         /// <summary>

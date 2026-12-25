@@ -61,7 +61,7 @@ namespace OfficeOpenXml.Linq
         /// <para>As an XML element, it:</para>
         /// <list type="bullet">
         /// <item><description>has the following parent XML elements: <see cref="A.ext" />, <see cref="A.graphicData" />.</description></item>
-        /// <item><description>has the following XML attributes: <see cref="NoNamespace.addlXml_" />, <see cref="NoNamespace.allowComments_" />, <see cref="NoNamespace.id" />, <see cref="NoNamespace.isSignatureLine_" />, <see cref="NoNamespace.provId_" />, <see cref="NoNamespace.showSignDate_" />, <see cref="NoNamespace.signingInstructions_" />, <see cref="NoNamespace.signingInstructionsSet_" />, <see cref="NoNamespace.sigProvUrl_" />, <see cref="NoNamespace.suggestedSigner" />, <see cref="NoNamespace.suggestedSigner2" />, <see cref="NoNamespace.suggestedSignerEmail" />.</description></item>
+        /// <item><description>has the following XML attributes: <see cref="NoNamespace.addlXml_" />, <see cref="NoNamespace.allowComments_" />, <see cref="NoNamespace.id" />, <see cref="NoNamespace.isSignatureLine_" />, <see cref="NoNamespace.provId_" />, <see cref="NoNamespace.showSignDate_" />, <see cref="NoNamespace.sigProvUrl_" />, <see cref="NoNamespace.signingInstructions_" />, <see cref="NoNamespace.signingInstructionsSet_" />, <see cref="NoNamespace.suggestedSigner" />, <see cref="NoNamespace.suggestedSigner2" />, <see cref="NoNamespace.suggestedSignerEmail" />.</description></item>
         /// <item><description>corresponds to the following strongly-typed classes: SignatureLine.</description></item>
         /// </list>
         /// </remarks>

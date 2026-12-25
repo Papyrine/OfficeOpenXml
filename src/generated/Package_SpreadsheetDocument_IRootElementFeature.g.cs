@@ -37,10 +37,10 @@ partial class SpreadsheetDocument
             { new OpenXmlQualifiedName("http://schemas.openxmlformats.org/drawingml/2006/chart", "userShapes"), () => new OfficeOpenXml.Drawing.Charts.UserShapes() },
             // ChartPart
             { new OpenXmlQualifiedName("http://schemas.openxmlformats.org/drawingml/2006/chart", "chartSpace"), () => new OfficeOpenXml.Drawing.Charts.ChartSpace() },
-            // ChartsheetPart
-            { new OpenXmlQualifiedName("http://schemas.openxmlformats.org/spreadsheetml/2006/main", "chartsheet"), () => new OfficeOpenXml.Spreadsheet.Chartsheet() },
             // ChartStylePart
             { new OpenXmlQualifiedName("http://schemas.microsoft.com/office/drawing/2012/chartStyle", "chartStyle"), () => new OfficeOpenXml.Office2013.Drawing.ChartStyle.ChartStyle() },
+            // ChartsheetPart
+            { new OpenXmlQualifiedName("http://schemas.openxmlformats.org/spreadsheetml/2006/main", "chartsheet"), () => new OfficeOpenXml.Spreadsheet.Chartsheet() },
             // ConnectionsPart
             { new OpenXmlQualifiedName("http://schemas.openxmlformats.org/spreadsheetml/2006/main", "connections"), () => new OfficeOpenXml.Spreadsheet.Connections() },
             // ControlPropertiesPart

@@ -101,7 +101,7 @@ namespace OfficeOpenXml.Linq
         /// <remarks>
         /// <para>As an XML element, it:</para>
         /// <list type="bullet">
-        /// <item><description>has the following parent XML elements: <see cref="bagExt" />, <see cref="FeaturePropertyBags" />.</description></item>
+        /// <item><description>has the following parent XML elements: <see cref="FeaturePropertyBags" />, <see cref="bagExt" />.</description></item>
         /// <item><description>has the following child XML elements: <see cref="X.ext" />.</description></item>
         /// <item><description>corresponds to the following strongly-typed classes: ExtensionList.</description></item>
         /// </list>
@@ -155,7 +155,7 @@ namespace OfficeOpenXml.Linq
         /// <list type="bullet">
         /// <item><description>has the following parent XML elements: <see cref="a" />, <see cref="bag" />.</description></item>
         /// <item><description>has the following XML attributes: <see cref="NoNamespace.k" />.</description></item>
-        /// <item><description>corresponds to the following strongly-typed classes: StringFeatureProperty, SXsdstring.</description></item>
+        /// <item><description>corresponds to the following strongly-typed classes: SXsdstring, StringFeatureProperty.</description></item>
         /// </list>
         /// </remarks>
         public static readonly XName s = xfpb + "s";

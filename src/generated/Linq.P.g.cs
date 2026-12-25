@@ -23,7 +23,7 @@ namespace OfficeOpenXml.Linq
         /// <list type="bullet">
         /// <item><description>has the following parent XML elements: <see cref="childTnLst" />, <see cref="subTnLst" />.</description></item>
         /// <item><description>has the following child XML elements: <see cref="cBhvr" />, <see cref="tavLst" />.</description></item>
-        /// <item><description>has the following XML attributes: <see cref="NoNamespace.by" />, <see cref="NoNamespace.calcmode" />, <see cref="NoNamespace.from" />, <see cref="P14.bounceEnd" />, <see cref="NoNamespace.to" />, <see cref="NoNamespace.valueType" />.</description></item>
+        /// <item><description>has the following XML attributes: <see cref="NoNamespace.by" />, <see cref="NoNamespace.calcmode" />, <see cref="NoNamespace.from" />, <see cref="NoNamespace.to" />, <see cref="NoNamespace.valueType" />, <see cref="P14.bounceEnd" />.</description></item>
         /// <item><description>corresponds to the following strongly-typed classes: Animate.</description></item>
         /// </list>
         /// </remarks>
@@ -65,7 +65,7 @@ namespace OfficeOpenXml.Linq
         /// <list type="bullet">
         /// <item><description>has the following parent XML elements: <see cref="childTnLst" />, <see cref="subTnLst" />.</description></item>
         /// <item><description>has the following child XML elements: <see cref="by" />, <see cref="cBhvr" />, <see cref="from" />, <see cref="rCtr" />, <see cref="to" />.</description></item>
-        /// <item><description>has the following XML attributes: <see cref="NoNamespace.origin" />, <see cref="P14.bounceEnd" />, <see cref="NoNamespace.path" />, <see cref="NoNamespace.pathEditMode" />, <see cref="NoNamespace.ptsTypes" />, <see cref="NoNamespace.rAng" />.</description></item>
+        /// <item><description>has the following XML attributes: <see cref="NoNamespace.origin" />, <see cref="NoNamespace.path" />, <see cref="NoNamespace.pathEditMode" />, <see cref="NoNamespace.ptsTypes" />, <see cref="NoNamespace.rAng" />, <see cref="P14.bounceEnd" />.</description></item>
         /// <item><description>corresponds to the following strongly-typed classes: AnimateMotion.</description></item>
         /// </list>
         /// </remarks>
@@ -79,7 +79,7 @@ namespace OfficeOpenXml.Linq
         /// <list type="bullet">
         /// <item><description>has the following parent XML elements: <see cref="childTnLst" />, <see cref="subTnLst" />.</description></item>
         /// <item><description>has the following child XML elements: <see cref="cBhvr" />.</description></item>
-        /// <item><description>has the following XML attributes: <see cref="NoNamespace.by" />, <see cref="NoNamespace.from" />, <see cref="P14.bounceEnd" />, <see cref="NoNamespace.to" />.</description></item>
+        /// <item><description>has the following XML attributes: <see cref="NoNamespace.by" />, <see cref="NoNamespace.from" />, <see cref="NoNamespace.to" />, <see cref="P14.bounceEnd" />.</description></item>
         /// <item><description>corresponds to the following strongly-typed classes: AnimateRotation.</description></item>
         /// </list>
         /// </remarks>
@@ -93,7 +93,7 @@ namespace OfficeOpenXml.Linq
         /// <list type="bullet">
         /// <item><description>has the following parent XML elements: <see cref="childTnLst" />, <see cref="subTnLst" />.</description></item>
         /// <item><description>has the following child XML elements: <see cref="by" />, <see cref="cBhvr" />, <see cref="from" />, <see cref="to" />.</description></item>
-        /// <item><description>has the following XML attributes: <see cref="P14.bounceEnd" />, <see cref="NoNamespace.zoomContents" />.</description></item>
+        /// <item><description>has the following XML attributes: <see cref="NoNamespace.zoomContents" />, <see cref="P14.bounceEnd" />.</description></item>
         /// <item><description>corresponds to the following strongly-typed classes: AnimateScale.</description></item>
         /// </list>
         /// </remarks>
@@ -700,7 +700,7 @@ namespace OfficeOpenXml.Linq
         /// <list type="bullet">
         /// <item><description>has the following parent XML elements: <see cref="controls" />.</description></item>
         /// <item><description>has the following child XML elements: <see cref="extLst" />, <see cref="pic" />.</description></item>
-        /// <item><description>has the following XML attributes: <see cref="NoNamespace.imgH" />, <see cref="NoNamespace.imgW" />, <see cref="NoNamespace.name" />, <see cref="R.id" />, <see cref="NoNamespace.showAsIcon" />, <see cref="NoNamespace.spid" />.</description></item>
+        /// <item><description>has the following XML attributes: <see cref="NoNamespace.imgH" />, <see cref="NoNamespace.imgW" />, <see cref="NoNamespace.name" />, <see cref="NoNamespace.showAsIcon" />, <see cref="NoNamespace.spid" />, <see cref="R.id" />.</description></item>
         /// <item><description>corresponds to the following strongly-typed classes: Control.</description></item>
         /// </list>
         /// </remarks>
@@ -767,7 +767,7 @@ namespace OfficeOpenXml.Linq
         /// <list type="bullet">
         /// <item><description>has the following parent XML elements: <see cref="cBhvr" />, <see cref="cMediaNode" />, <see cref="excl" />, <see cref="par" />, <see cref="seq" />.</description></item>
         /// <item><description>has the following child XML elements: <see cref="childTnLst" />, <see cref="endCondLst" />, <see cref="endSync" />, <see cref="iterate" />, <see cref="stCondLst" />, <see cref="subTnLst" />.</description></item>
-        /// <item><description>has the following XML attributes: <see cref="NoNamespace.accel" />, <see cref="NoNamespace.afterEffect" />, <see cref="NoNamespace.autoRev" />, <see cref="NoNamespace.bldLvl" />, <see cref="NoNamespace.decel" />, <see cref="NoNamespace.display" />, <see cref="NoNamespace.dur" />, <see cref="NoNamespace.evtFilter" />, <see cref="NoNamespace.fill" />, <see cref="NoNamespace.grpId" />, <see cref="NoNamespace.id" />, <see cref="NoNamespace.masterRel" />, <see cref="NoNamespace.nodePh" />, <see cref="NoNamespace.nodeType" />, <see cref="P14.presetBounceEnd" />, <see cref="NoNamespace.presetClass" />, <see cref="NoNamespace.presetID" />, <see cref="NoNamespace.presetSubtype" />, <see cref="NoNamespace.repeatCount" />, <see cref="NoNamespace.repeatDur" />, <see cref="NoNamespace.restart" />, <see cref="NoNamespace.spd" />, <see cref="NoNamespace.syncBehavior" />, <see cref="NoNamespace.tmFilter" />.</description></item>
+        /// <item><description>has the following XML attributes: <see cref="NoNamespace.accel" />, <see cref="NoNamespace.afterEffect" />, <see cref="NoNamespace.autoRev" />, <see cref="NoNamespace.bldLvl" />, <see cref="NoNamespace.decel" />, <see cref="NoNamespace.display" />, <see cref="NoNamespace.dur" />, <see cref="NoNamespace.evtFilter" />, <see cref="NoNamespace.fill" />, <see cref="NoNamespace.grpId" />, <see cref="NoNamespace.id" />, <see cref="NoNamespace.masterRel" />, <see cref="NoNamespace.nodePh" />, <see cref="NoNamespace.nodeType" />, <see cref="NoNamespace.presetClass" />, <see cref="NoNamespace.presetID" />, <see cref="NoNamespace.presetSubtype" />, <see cref="NoNamespace.repeatCount" />, <see cref="NoNamespace.repeatDur" />, <see cref="NoNamespace.restart" />, <see cref="NoNamespace.spd" />, <see cref="NoNamespace.syncBehavior" />, <see cref="NoNamespace.tmFilter" />, <see cref="P14.presetBounceEnd" />.</description></item>
         /// <item><description>corresponds to the following strongly-typed classes: CommonTimeNode.</description></item>
         /// </list>
         /// </remarks>
@@ -1013,7 +1013,7 @@ namespace OfficeOpenXml.Linq
         /// <remarks>
         /// <para>As an XML element, it:</para>
         /// <list type="bullet">
-        /// <item><description>has the following parent XML elements: <see cref="bgPr" />, <see cref="cm" />, <see cref="cmAuthor" />, <see cref="control" />, <see cref="cSld" />, <see cref="custShow" />, <see cref="cxnSp" />, <see cref="embed" />, <see cref="graphicFrame" />, <see cref="grpSp" />, <see cref="handoutMaster" />, <see cref="handoutMasterId" />, <see cref="hf" />, <see cref="htmlPubPr" />, <see cref="link" />, <see cref="normalViewPr" />, <see cref="notes" />, <see cref="notesMaster" />, <see cref="notesMasterId" />, <see cref="notesTextViewPr" />, <see cref="notesViewPr" />, <see cref="nvPr" />, <see cref="outlineViewPr" />, <see cref="ph" />, <see cref="photoAlbum" />, <see cref="pic" />, <see cref="presentation" />, <see cref="presentationPr" />, <see cref="prnPr" />, <see cref="showPr" />, <see cref="sld" />, <see cref="sldId" />, <see cref="sldLayout" />, <see cref="sldLayoutId" />, <see cref="sldMaster" />, <see cref="sldMasterId" />, <see cref="sldSyncPr" />, <see cref="slideViewPr" />, <see cref="sorterViewPr" />, <see cref="sp" />, <see cref="spTree" />, <see cref="timing" />, <see cref="transition" />, <see cref="txStyles" />, <see cref="viewPr" />, <see cref="webPr" />, <see cref="P14.nvPr" />.</description></item>
+        /// <item><description>has the following parent XML elements: <see cref="bgPr" />, <see cref="cSld" />, <see cref="cm" />, <see cref="cmAuthor" />, <see cref="control" />, <see cref="custShow" />, <see cref="cxnSp" />, <see cref="embed" />, <see cref="graphicFrame" />, <see cref="grpSp" />, <see cref="handoutMaster" />, <see cref="handoutMasterId" />, <see cref="hf" />, <see cref="htmlPubPr" />, <see cref="link" />, <see cref="normalViewPr" />, <see cref="notes" />, <see cref="notesMaster" />, <see cref="notesMasterId" />, <see cref="notesTextViewPr" />, <see cref="notesViewPr" />, <see cref="nvPr" />, <see cref="outlineViewPr" />, <see cref="ph" />, <see cref="photoAlbum" />, <see cref="pic" />, <see cref="presentation" />, <see cref="presentationPr" />, <see cref="prnPr" />, <see cref="showPr" />, <see cref="sld" />, <see cref="sldId" />, <see cref="sldLayout" />, <see cref="sldLayoutId" />, <see cref="sldMaster" />, <see cref="sldMasterId" />, <see cref="sldSyncPr" />, <see cref="slideViewPr" />, <see cref="sorterViewPr" />, <see cref="sp" />, <see cref="spTree" />, <see cref="timing" />, <see cref="transition" />, <see cref="txStyles" />, <see cref="viewPr" />, <see cref="webPr" />, <see cref="P14.nvPr" />.</description></item>
         /// <item><description>has the following child XML elements: <see cref="ext" />.</description></item>
         /// <item><description>has the following XML attributes: <see cref="NoNamespace.mod" />.</description></item>
         /// <item><description>corresponds to the following strongly-typed classes: ApplicationNonVisualDrawingPropertiesExtensionList, CommentAuthorExtensionList, CommentExtensionList, CommonSlideDataExtensionList, ExtensionList, ExtensionListWithModification, HandoutMasterExtensionList, NotesMasterExtensionList, PresentationExtensionList, PresentationPropertiesExtensionList, ShowPropertiesExtensionList, SlideExtensionList, SlideLayoutExtensionList, SlideMasterExtensionList.</description></item>
@@ -1170,7 +1170,7 @@ namespace OfficeOpenXml.Linq
         /// <para>As an XML element, it:</para>
         /// <list type="bullet">
         /// <item><description>has the following parent XML elements: <see cref="A.graphicData" />.</description></item>
-        /// <item><description>has the following child XML elements: <see cref="clrMap" />, <see cref="cSld" />, <see cref="extLst" />, <see cref="hf" />.</description></item>
+        /// <item><description>has the following child XML elements: <see cref="cSld" />, <see cref="clrMap" />, <see cref="extLst" />, <see cref="hf" />.</description></item>
         /// <item><description>corresponds to the following strongly-typed classes: HandoutMaster.</description></item>
         /// </list>
         /// </remarks>
@@ -1238,7 +1238,7 @@ namespace OfficeOpenXml.Linq
         /// <list type="bullet">
         /// <item><description>has the following parent XML elements: <see cref="presentationPr" />.</description></item>
         /// <item><description>has the following child XML elements: <see cref="custShow" />, <see cref="extLst" />, <see cref="sldAll" />, <see cref="sldRg" />.</description></item>
-        /// <item><description>has the following XML attributes: <see cref="NoNamespace.pubBrowser" />, <see cref="R.id" />, <see cref="NoNamespace.showSpeakerNotes" />.</description></item>
+        /// <item><description>has the following XML attributes: <see cref="NoNamespace.pubBrowser" />, <see cref="NoNamespace.showSpeakerNotes" />, <see cref="R.id" />.</description></item>
         /// <item><description>corresponds to the following strongly-typed classes: HtmlPublishProperties.</description></item>
         /// </list>
         /// </remarks>
@@ -1394,7 +1394,7 @@ namespace OfficeOpenXml.Linq
         /// <para>As an XML element, it:</para>
         /// <list type="bullet">
         /// <item><description>has the following parent XML elements: <see cref="A.graphicData" />.</description></item>
-        /// <item><description>has the following child XML elements: <see cref="clrMapOvr" />, <see cref="cSld" />, <see cref="extLst" />.</description></item>
+        /// <item><description>has the following child XML elements: <see cref="cSld" />, <see cref="clrMapOvr" />, <see cref="extLst" />.</description></item>
         /// <item><description>has the following XML attributes: <see cref="NoNamespace.showMasterPhAnim" />, <see cref="NoNamespace.showMasterSp" />.</description></item>
         /// <item><description>corresponds to the following strongly-typed classes: NotesSlide.</description></item>
         /// </list>
@@ -1408,7 +1408,7 @@ namespace OfficeOpenXml.Linq
         /// <para>As an XML element, it:</para>
         /// <list type="bullet">
         /// <item><description>has the following parent XML elements: <see cref="A.graphicData" />.</description></item>
-        /// <item><description>has the following child XML elements: <see cref="clrMap" />, <see cref="cSld" />, <see cref="extLst" />, <see cref="hf" />, <see cref="notesStyle" />.</description></item>
+        /// <item><description>has the following child XML elements: <see cref="cSld" />, <see cref="clrMap" />, <see cref="extLst" />, <see cref="hf" />, <see cref="notesStyle" />.</description></item>
         /// <item><description>corresponds to the following strongly-typed classes: NotesMaster.</description></item>
         /// </list>
         /// </remarks>
@@ -1592,7 +1592,7 @@ namespace OfficeOpenXml.Linq
         /// <list type="bullet">
         /// <item><description>has the following parent XML elements: <see cref="A.graphicData" />.</description></item>
         /// <item><description>has the following child XML elements: <see cref="embed" />, <see cref="link" />, <see cref="pic" />.</description></item>
-        /// <item><description>has the following XML attributes: <see cref="NoNamespace.imgH" />, <see cref="NoNamespace.imgW" />, <see cref="NoNamespace.name" />, <see cref="NoNamespace.progId" />, <see cref="R.id" />, <see cref="NoNamespace.showAsIcon" />, <see cref="NoNamespace.spid" />.</description></item>
+        /// <item><description>has the following XML attributes: <see cref="NoNamespace.imgH" />, <see cref="NoNamespace.imgW" />, <see cref="NoNamespace.name" />, <see cref="NoNamespace.progId" />, <see cref="NoNamespace.showAsIcon" />, <see cref="NoNamespace.spid" />, <see cref="R.id" />.</description></item>
         /// <item><description>corresponds to the following strongly-typed classes: OleObject.</description></item>
         /// </list>
         /// </remarks>
@@ -2001,8 +2001,8 @@ namespace OfficeOpenXml.Linq
         /// <para>As an XML element, it:</para>
         /// <list type="bullet">
         /// <item><description>has the following parent XML elements: <see cref="A.graphicData" />, <see cref="sldLst" />.</description></item>
-        /// <item><description>has the following child XML elements: <see cref="clrMapOvr" />, <see cref="cSld" />, <see cref="extLst" />, <see cref="timing" />, <see cref="transition" />.</description></item>
-        /// <item><description>has the following XML attributes: <see cref="NoNamespace.collapse" />, <see cref="R.id" />, <see cref="NoNamespace.show" />, <see cref="NoNamespace.showMasterPhAnim" />, <see cref="NoNamespace.showMasterSp" />.</description></item>
+        /// <item><description>has the following child XML elements: <see cref="cSld" />, <see cref="clrMapOvr" />, <see cref="extLst" />, <see cref="timing" />, <see cref="transition" />.</description></item>
+        /// <item><description>has the following XML attributes: <see cref="NoNamespace.collapse" />, <see cref="NoNamespace.show" />, <see cref="NoNamespace.showMasterPhAnim" />, <see cref="NoNamespace.showMasterSp" />, <see cref="R.id" />.</description></item>
         /// <item><description>corresponds to the following strongly-typed classes: OutlineViewSlideListEntry, Slide, SlideListEntry.</description></item>
         /// </list>
         /// </remarks>
@@ -2054,7 +2054,7 @@ namespace OfficeOpenXml.Linq
         /// <para>As an XML element, it:</para>
         /// <list type="bullet">
         /// <item><description>has the following parent XML elements: <see cref="A.graphicData" />.</description></item>
-        /// <item><description>has the following child XML elements: <see cref="clrMapOvr" />, <see cref="cSld" />, <see cref="extLst" />, <see cref="hf" />, <see cref="timing" />, <see cref="transition" />.</description></item>
+        /// <item><description>has the following child XML elements: <see cref="cSld" />, <see cref="clrMapOvr" />, <see cref="extLst" />, <see cref="hf" />, <see cref="timing" />, <see cref="transition" />.</description></item>
         /// <item><description>has the following XML attributes: <see cref="NoNamespace.matchingName" />, <see cref="NoNamespace.preserve" />, <see cref="NoNamespace.showMasterPhAnim" />, <see cref="NoNamespace.showMasterSp" />, <see cref="NoNamespace.type" />, <see cref="NoNamespace.userDrawn" />.</description></item>
         /// <item><description>corresponds to the following strongly-typed classes: SlideLayout.</description></item>
         /// </list>
@@ -2108,7 +2108,7 @@ namespace OfficeOpenXml.Linq
         /// <para>As an XML element, it:</para>
         /// <list type="bullet">
         /// <item><description>has the following parent XML elements: <see cref="A.graphicData" />.</description></item>
-        /// <item><description>has the following child XML elements: <see cref="clrMap" />, <see cref="cSld" />, <see cref="extLst" />, <see cref="hf" />, <see cref="sldLayoutIdLst" />, <see cref="timing" />, <see cref="transition" />, <see cref="txStyles" />.</description></item>
+        /// <item><description>has the following child XML elements: <see cref="cSld" />, <see cref="clrMap" />, <see cref="extLst" />, <see cref="hf" />, <see cref="sldLayoutIdLst" />, <see cref="timing" />, <see cref="transition" />, <see cref="txStyles" />.</description></item>
         /// <item><description>has the following XML attributes: <see cref="NoNamespace.preserve" />.</description></item>
         /// <item><description>corresponds to the following strongly-typed classes: SlideMaster.</description></item>
         /// </list>
@@ -2633,7 +2633,7 @@ namespace OfficeOpenXml.Linq
         /// <list type="bullet">
         /// <item><description>has the following parent XML elements: <see cref="sld" />, <see cref="sldLayout" />, <see cref="sldMaster" />.</description></item>
         /// <item><description>has the following child XML elements: <see cref="blinds" />, <see cref="checker" />, <see cref="circle" />, <see cref="comb" />, <see cref="cover" />, <see cref="cut" />, <see cref="diamond" />, <see cref="dissolve" />, <see cref="extLst" />, <see cref="fade" />, <see cref="newsflash" />, <see cref="plus" />, <see cref="pull" />, <see cref="push" />, <see cref="random" />, <see cref="randomBar" />, <see cref="sndAc" />, <see cref="split" />, <see cref="strips" />, <see cref="wedge" />, <see cref="wheel" />, <see cref="wipe" />, <see cref="zoom" />, <see cref="P14.conveyor" />, <see cref="P14.doors" />, <see cref="P14.ferris" />, <see cref="P14.flash" />, <see cref="P14.flip" />, <see cref="P14.flythrough" />, <see cref="P14.gallery" />, <see cref="P14.glitter" />, <see cref="P14.honeycomb" />, <see cref="P14.pan" />, <see cref="P14.prism" />, <see cref="P14.reveal" />, <see cref="P14.ripple" />, <see cref="P14.shred" />, <see cref="P14.@switch" />, <see cref="P14.vortex" />, <see cref="P14.warp" />, <see cref="P14.wheelReverse" />, <see cref="P14.window" />, <see cref="P15.prstTrans" />.</description></item>
-        /// <item><description>has the following XML attributes: <see cref="NoNamespace.advClick" />, <see cref="NoNamespace.advTm" />, <see cref="P14.dur" />, <see cref="NoNamespace.spd" />.</description></item>
+        /// <item><description>has the following XML attributes: <see cref="NoNamespace.advClick" />, <see cref="NoNamespace.advTm" />, <see cref="NoNamespace.spd" />, <see cref="P14.dur" />.</description></item>
         /// <item><description>corresponds to the following strongly-typed classes: Transition.</description></item>
         /// </list>
         /// </remarks>

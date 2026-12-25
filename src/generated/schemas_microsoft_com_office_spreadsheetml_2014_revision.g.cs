@@ -159,8 +159,8 @@ namespace OfficeOpenXml.Office2016.Excel
     ///   <item><description><see cref="OfficeOpenXml.Office2016.Excel.RevExTrimmed" /> <c>&lt;xr:xrrTrim></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Office2016.Excel.RevExUnsupported" /> <c>&lt;xr:xrrUspt></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Office2016.Excel.RevGroup" /> <c>&lt;xr:xrrg></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Office2016.Excel.RevisionList" /> <c>&lt;xr:xrrList></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Office2016.Excel.RevListAutoExpandRw" /> <c>&lt;xr:xrrListExpR></c></description></item>
+    ///   <item><description><see cref="OfficeOpenXml.Office2016.Excel.RevisionList" /> <c>&lt;xr:xrrList></c></description></item>
     /// </list>
     /// </remarks>
     public partial class RevExStream : OpenXmlCompositeElement
@@ -219,8 +219,8 @@ namespace OfficeOpenXml.Office2016.Excel
             builder.AddChild(OfficeOpenXml.Office2016.Excel.RevExTrimmed.ElementType, static () => new OfficeOpenXml.Office2016.Excel.RevExTrimmed());
             builder.AddChild(OfficeOpenXml.Office2016.Excel.RevExUnsupported.ElementType, static () => new OfficeOpenXml.Office2016.Excel.RevExUnsupported());
             builder.AddChild(OfficeOpenXml.Office2016.Excel.RevGroup.ElementType, static () => new OfficeOpenXml.Office2016.Excel.RevGroup());
-            builder.AddChild(OfficeOpenXml.Office2016.Excel.RevisionList.ElementType, static () => new OfficeOpenXml.Office2016.Excel.RevisionList());
             builder.AddChild(OfficeOpenXml.Office2016.Excel.RevListAutoExpandRw.ElementType, static () => new OfficeOpenXml.Office2016.Excel.RevListAutoExpandRw());
+            builder.AddChild(OfficeOpenXml.Office2016.Excel.RevisionList.ElementType, static () => new OfficeOpenXml.Office2016.Excel.RevisionList());
             builder.Particle = new CompositeParticle.Builder(ParticleType.Choice, 1, 0)
             {
                 new ElementParticle(OfficeOpenXml.Office2016.Excel.RevExFuture.ElementType, 0, 0, version: FileFormatVersions.Office2016),
@@ -2968,8 +2968,8 @@ namespace OfficeOpenXml.Office2016.Excel
     ///   <item><description><see cref="OfficeOpenXml.Office2016.Excel.RevExSheetOp" /> <c>&lt;xr:xrrSheet></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Office2016.Excel.RevExTrimmed" /> <c>&lt;xr:xrrTrim></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Office2016.Excel.RevExUnsupported" /> <c>&lt;xr:xrrUspt></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Office2016.Excel.RevisionList" /> <c>&lt;xr:xrrList></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Office2016.Excel.RevListAutoExpandRw" /> <c>&lt;xr:xrrListExpR></c></description></item>
+    ///   <item><description><see cref="OfficeOpenXml.Office2016.Excel.RevisionList" /> <c>&lt;xr:xrrList></c></description></item>
     /// </list>
     /// </remarks>
     public partial class RevGroup : OpenXmlCompositeElement
@@ -3077,8 +3077,8 @@ namespace OfficeOpenXml.Office2016.Excel
             builder.AddChild(OfficeOpenXml.Office2016.Excel.RevExSheetOp.ElementType, static () => new OfficeOpenXml.Office2016.Excel.RevExSheetOp());
             builder.AddChild(OfficeOpenXml.Office2016.Excel.RevExTrimmed.ElementType, static () => new OfficeOpenXml.Office2016.Excel.RevExTrimmed());
             builder.AddChild(OfficeOpenXml.Office2016.Excel.RevExUnsupported.ElementType, static () => new OfficeOpenXml.Office2016.Excel.RevExUnsupported());
-            builder.AddChild(OfficeOpenXml.Office2016.Excel.RevisionList.ElementType, static () => new OfficeOpenXml.Office2016.Excel.RevisionList());
             builder.AddChild(OfficeOpenXml.Office2016.Excel.RevListAutoExpandRw.ElementType, static () => new OfficeOpenXml.Office2016.Excel.RevListAutoExpandRw());
+            builder.AddChild(OfficeOpenXml.Office2016.Excel.RevisionList.ElementType, static () => new OfficeOpenXml.Office2016.Excel.RevisionList());
             builder.AddElement<RevGroup>()
                 .AddAttribute("rev", a => a.Rev, aBuilder =>
                 {
@@ -6022,7 +6022,6 @@ namespace OfficeOpenXml.Office2016.Excel
     ///   <item><description><see cref="OfficeOpenXml.Spreadsheet.ChartFormats" /> <c>&lt;x:chartFormats></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Spreadsheet.ColumnFields" /> <c>&lt;x:colFields></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Spreadsheet.ColumnHierarchiesUsage" /> <c>&lt;x:colHierarchiesUsage></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Spreadsheet.ColumnItems" /> <c>&lt;x:colItems></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Spreadsheet.ConditionalFormats" /> <c>&lt;x:conditionalFormats></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Spreadsheet.DataFields" /> <c>&lt;x:dataFields></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Spreadsheet.Formats" /> <c>&lt;x:formats></c></description></item>
@@ -6031,10 +6030,11 @@ namespace OfficeOpenXml.Office2016.Excel
     ///   <item><description><see cref="OfficeOpenXml.Spreadsheet.PivotFields" /> <c>&lt;x:pivotFields></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Spreadsheet.PivotFilters" /> <c>&lt;x:filters></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Spreadsheet.PivotHierarchies" /> <c>&lt;x:pivotHierarchies></c></description></item>
-    ///   <item><description><see cref="OfficeOpenXml.Spreadsheet.PivotTableDefinitionExtensionList" /> <c>&lt;x:extLst></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Spreadsheet.PivotTableStyle" /> <c>&lt;x:pivotTableStyleInfo></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Spreadsheet.RowFields" /> <c>&lt;x:rowFields></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Spreadsheet.RowHierarchiesUsage" /> <c>&lt;x:rowHierarchiesUsage></c></description></item>
+    ///   <item><description><see cref="OfficeOpenXml.Spreadsheet.ColumnItems" /> <c>&lt;x:colItems></c></description></item>
+    ///   <item><description><see cref="OfficeOpenXml.Spreadsheet.PivotTableDefinitionExtensionList" /> <c>&lt;x:extLst></c></description></item>
     ///   <item><description><see cref="OfficeOpenXml.Spreadsheet.RowItems" /> <c>&lt;x:rowItems></c></description></item>
     /// </list>
     /// </remarks>
@@ -6765,7 +6765,6 @@ namespace OfficeOpenXml.Office2016.Excel
             builder.AddChild(OfficeOpenXml.Spreadsheet.ChartFormats.ElementType, static () => new OfficeOpenXml.Spreadsheet.ChartFormats());
             builder.AddChild(OfficeOpenXml.Spreadsheet.ColumnFields.ElementType, static () => new OfficeOpenXml.Spreadsheet.ColumnFields());
             builder.AddChild(OfficeOpenXml.Spreadsheet.ColumnHierarchiesUsage.ElementType, static () => new OfficeOpenXml.Spreadsheet.ColumnHierarchiesUsage());
-            builder.AddChild(OfficeOpenXml.Spreadsheet.ColumnItems.ElementType, static () => new OfficeOpenXml.Spreadsheet.ColumnItems());
             builder.AddChild(OfficeOpenXml.Spreadsheet.ConditionalFormats.ElementType, static () => new OfficeOpenXml.Spreadsheet.ConditionalFormats());
             builder.AddChild(OfficeOpenXml.Spreadsheet.DataFields.ElementType, static () => new OfficeOpenXml.Spreadsheet.DataFields());
             builder.AddChild(OfficeOpenXml.Spreadsheet.Formats.ElementType, static () => new OfficeOpenXml.Spreadsheet.Formats());
@@ -6774,10 +6773,11 @@ namespace OfficeOpenXml.Office2016.Excel
             builder.AddChild(OfficeOpenXml.Spreadsheet.PivotFields.ElementType, static () => new OfficeOpenXml.Spreadsheet.PivotFields());
             builder.AddChild(OfficeOpenXml.Spreadsheet.PivotFilters.ElementType, static () => new OfficeOpenXml.Spreadsheet.PivotFilters());
             builder.AddChild(OfficeOpenXml.Spreadsheet.PivotHierarchies.ElementType, static () => new OfficeOpenXml.Spreadsheet.PivotHierarchies());
-            builder.AddChild(OfficeOpenXml.Spreadsheet.PivotTableDefinitionExtensionList.ElementType, static () => new OfficeOpenXml.Spreadsheet.PivotTableDefinitionExtensionList());
             builder.AddChild(OfficeOpenXml.Spreadsheet.PivotTableStyle.ElementType, static () => new OfficeOpenXml.Spreadsheet.PivotTableStyle());
             builder.AddChild(OfficeOpenXml.Spreadsheet.RowFields.ElementType, static () => new OfficeOpenXml.Spreadsheet.RowFields());
             builder.AddChild(OfficeOpenXml.Spreadsheet.RowHierarchiesUsage.ElementType, static () => new OfficeOpenXml.Spreadsheet.RowHierarchiesUsage());
+            builder.AddChild(OfficeOpenXml.Spreadsheet.ColumnItems.ElementType, static () => new OfficeOpenXml.Spreadsheet.ColumnItems());
+            builder.AddChild(OfficeOpenXml.Spreadsheet.PivotTableDefinitionExtensionList.ElementType, static () => new OfficeOpenXml.Spreadsheet.PivotTableDefinitionExtensionList());
             builder.AddChild(OfficeOpenXml.Spreadsheet.RowItems.ElementType, static () => new OfficeOpenXml.Spreadsheet.RowItems());
             builder.AddElement<pivotTableDefinition>()
                 .AddAttribute("name", a => a.Name, aBuilder =>
