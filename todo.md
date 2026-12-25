@@ -5,7 +5,7 @@ What is left to do in this repository. It comes from four places:
 - Reviewing the open pull requests of [dotnet/Open-XML-SDK](https://github.com/dotnet/Open-XML-SDK/pulls) on 2026-12-24. All 49 were read and compared with this fork, which already has everything on upstream's `main` up to `431ab05c`.
 - The work on saving, allocations, streaming and [the guide for upgrading from OpenXmlKit](docs/UpgradeFromOpenXmlKit.md). Items without a pull request number are mostly from that.
 - Comparing the speed with upstream's package, and the earlier work on the generator, tests, CI and releases. These items were added later on 2026-12-25 and checked with commit `9e17832d`.
-- Opening every test document and reading all of it, on 2026-12-25 with commit `d5444535`. That gave the bug in section 2 and four of the items in section 5.
+- Opening every test document and reading all of it, on 2026-12-25 with commit `d5444535`. That gave four of the items in section 5. It also led to the bugs with link targets that aren't URIs, which are fixed except for the case in section 2.
 
 The bugs in section 3 were reproduced again on 2026-12-25 with commit `e55d85a5`, on net10.0 and net472 unless an item says otherwise. The upstream pull requests themselves were not run, so their speed and memory numbers are their authors' claims.
 
@@ -32,13 +32,12 @@ Paths to code are relative to `src/OfficeOpenXml`, unless they start with `src/`
 
 ## 2. Bug fixes
 
-[docs/Differences.md](docs/Differences.md) lists the fixes with their commits, and section 5 has what they left open. One bug is left. It was found on 2026-12-25, while fixing two others in the same code.
+[docs/Differences.md](docs/Differences.md) lists the fixes with their commits, and section 5 has what they left open. One case of a fixed bug is left, found on 2026-12-25.
 
-- [ ] **A saved document has made-up link targets until it is closed.** When a relationship has a target that .NET can't read as a URI, such as `mailto:one@`, the library replaces it with `rewritten://` and a GUID while the document is open. Closing the document puts the target back, but `Save` writes the made-up address. So the target is lost in a copy that is taken after `Save`, and in a file whose program ends before the document is closed. Only checked on net10.0.
-  - The code is in `Packaging/PackageUriHandlingExtensions.cs`. Saving is in `Packaging/Builder/SavePackageExtensions.cs`, and doesn't know about the replaced targets.
-  - Either put the targets back before each save and replace them again after it, or find a way to never write the made-up addresses.
-  - .NET Framework can read these targets, so nothing is replaced there (`GetSupportsMalformedUri` in `Features/PackageFeatureBase.cs`). That wasn't run.
-  - Upstream's [issue 2165](https://github.com/dotnet/Open-XML-SDK/issues/2165) is about the part that is fixed here: files that are only read.
+- [ ] **A clone with an older compatibility level gets made-up link targets.** Lowest priority. When a relationship has a target that can't be read as a URI, such as `mailto:one@`, the library replaces it with `rewritten://` and a GUID while the document is open, and puts it back before the document is written. `Clone` with `CompatibilityLevel.Version_2_20` in its `OpenSettings` writes the made-up address to the clone, where it stays. Only checked on net10.0, with commit `d5ca3f2c`.
+  - A package with that level doesn't replace such targets: `UseDefaultBehaviorAndLockBuilder` in `Builder/OpenXmlPackageBuilderExtensions.cs` only calls `EnableUriHandling` from 3.0. It can't open a document that has one either, which throws an `OpenXmlPackageException`. So the clone can't be given the target while it is open.
+  - Throwing when such a link is added to it may be the answer. `Created` in `Packaging/PackageUriHandlingExtensions.cs` is where a package that does replace them is told about a replaced target that it is given.
+  - The replacing happens on .NET Framework too: the tests in `src/OfficeOpenXml.Tests/MalformedUriTargetTests.cs` failed on net472 before the fix, as on net10.0.
 
 ## 3. Schema fixes
 
@@ -137,6 +136,7 @@ Do these in order.
 
   Not checked for any of them: what the schemas say, and whether upstream has an issue for it.
 - [ ] **A content types file without `Types`.** `ProjectStatusReport_TP10094814.xltx` in the test documents has one. Opening it throws an `XmlException` from `System.IO.Packaging`, not an `OpenXmlPackageException`. Decide whether to wrap it.
+- [ ] **A new document that can't be read after `Save` on .NET Framework.** On net472, after `SpreadsheetDocument.Create` on a `MemoryStream`, adding a workbook and a sheet and calling `Save`, the bytes of the stream aren't a package that can be read: `Package.Open` on a copy of them throws a `FileFormatException`, "Compressed part has inconsistent data length", when a relationships part is read. After closing the document they can be read. A document that was opened from a stream can be read after `Save`, and on net10.0 both can. Seen on 2026-12-25 while testing the link targets, with the library before and after that fix. Not checked: whether upstream's package does the same, which part of saving leaves the stream like that, and whether a file is affected too.
 - [ ] **A test that reads all the test documents.** The two scans above were done with a script that wasn't kept. It opens each document under `src/OfficeOpenXml.Tests.Assets/assets`, gets the root element of each part, and reads every public property whose type derives from `OpenXmlSimpleType`. As a snapshot test it would show when a change makes more or fewer of them readable. It took less than half a minute with 6 threads. It also has to check that no document was changed: that is how the bug with files that are only read was found.
 - [ ] **Leftover content types of macros.** After `ChangeDocumentType` from docm to docx, `[Content_Types].xml` still has `vbaProject` as the default for `bin`, and the macro-enabled type of the main part as the default for `xml`. No part has those types any more. Find out whether Office or virus scanners object to a docx that has them. If they do, find a way to remove them, because `System.IO.Packaging` has no API for that. `DocumentTests.ContentTypesOfMacrosStayDeclared` in `src/OfficeOpenXml.Tests/Packaging` checks what happens now.
 - [ ] **What else to delete with the macros.** `ChangeDocumentType` to a type without macros only deletes the `VbaProjectPart`, and its `VbaDataPart` with it. Check whether `CustomizationPart`, the attached toolbars and Excel's macro sheets are allowed in documents without macros. Upstream's [#2039] also deletes the `CustomizationPart`.
@@ -247,35 +247,26 @@ using S = OfficeOpenXml.Spreadsheet;
 const string assets = "C:/Code/OfficeOpenXml/src/OfficeOpenXml.Tests.Assets/assets";
 ```
 
-### A saved document has made-up link targets until it is closed
+### A clone with an older compatibility level gets made-up link targets
 
 ```cs
-var stream = new MemoryStream();
-stream.Write(File.ReadAllBytes($"{assets}/TestFiles/malformed_uri.xlsx"));
+var source = new MemoryStream();
+source.Write(File.ReadAllBytes($"{assets}/TestFiles/malformed_uri.xlsx"));
+var clone = new MemoryStream();
 
-// The target of the link, as it is in the saved bytes
-string Target()
+using (var document = SpreadsheetDocument.Open(source, true))
 {
-    using var zip = new ZipArchive(new MemoryStream(stream.ToArray()), ZipArchiveMode.Read);
-    using var reader = new StreamReader(zip.GetEntry("xl/worksheets/_rels/sheet1.xml.rels").Open());
-    var relationship = Regex.Match(reader.ReadToEnd(), "<Relationship [^>]*External[^>]*>").Value;
-    return Regex.Match(relationship, "Target=\"([^\"]*)\"").Groups[1].Value;
+    var settings = new OpenSettings { CompatibilityLevel = CompatibilityLevel.Version_2_20 };
+    document.Clone(clone, true, settings).Dispose();
 }
 
-using (var document = SpreadsheetDocument.Open(stream, true))
-{
-    // Reading the part replaces the target
-    var link = document.WorkbookPart.WorksheetParts.Single().HyperlinkRelationships.Single();
-    Console.WriteLine(link.Uri);
-    document.Save();
-    Console.WriteLine(Target());
-}
-
-Console.WriteLine(Target());
-// Now: mailto:one@
-// Now: rewritten://1ab66927-2262-44c2-8380-0638b668d64c, with another GUID each time
-// Now: mailto:one@
-// Should be: mailto:one@, three times
+// The target of the link, as it is in the clone
+using var zip = new ZipArchive(clone, ZipArchiveMode.Read);
+using var reader = new StreamReader(zip.GetEntry("xl/worksheets/_rels/sheet1.xml.rels").Open());
+var relationship = Regex.Match(reader.ReadToEnd(), "<Relationship [^>]*External[^>]*>").Value;
+Console.WriteLine(Regex.Match(relationship, "Target=\"([^\"]*)\"").Groups[1].Value);
+// Now: rewritten://1bf19152-91c6-4296-9663-1bd20118b7a6, with another GUID each time
+// Should be: mailto:one@, or an exception from Clone
 ```
 
 ### Leftover content types of macros
