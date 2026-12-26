@@ -86,7 +86,7 @@ If it needs many of them, turn on the [aliases](Word.md#name-collisions) instead
 
 Documents are written the same way as by OpenXmlKit 1.2.1. These are different:
 
-* Editing a document only writes the parts that were changed. Before, parts that were only read were written again too, which could change their formatting but not what they mean.
+* Editing a document only writes the parts that were changed. Before, parts that were only read were written again too, which could change their formatting but not what they mean. To write a part anyway, for example because the saved XML is compared or hashed, call `Save()` on its root element.
 * Passing null where it isn't allowed throws an `ArgumentNullException`. It was usually a `NullReferenceException`.
 * When upgrading from OpenXmlKit 1.2.0 or older, `OfficeOpenXml.Streaming` writes empty text as `<x:t />` rather than `<x:t></x:t>`. They mean the same, but tests that compare the XML will notice. OpenXmlKit 1.2.1 already made this change.
 * `OpenXmlValidator` can report errors that `DocumentFormat.OpenXml` missed. That and the other fixes are listed in [Differences from Open-XML-SDK](Differences.md#bug-fixes).

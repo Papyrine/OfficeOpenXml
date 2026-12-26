@@ -68,7 +68,7 @@ The same HTML is converted to the same elements as by OpenXmlHtml 2.0.0, with th
 
 What is different comes from the change of library:
 
-* Editing a document only writes the parts that were changed. Before, parts that were only read were written again too, which could change their formatting but not what they mean.
+* Editing a document only writes the parts that were changed. Before, parts that were only read were written again too, which could change their formatting but not what they mean. To write a part anyway, for example because the saved XML is compared or hashed, call `Save()` on its root element.
 * `OpenXmlValidator` can report errors that `DocumentFormat.OpenXml` missed. That and the other fixes are listed in [Differences from Open-XML-SDK](Differences.md#bug-fixes).
 
 When upgrading from a version before 2.0.0, the output can also differ because of changes that were made to OpenXmlHtml since. They are in [its releases](https://github.com/Papyrine/OpenXmlHtml/releases). Upgrading to OpenXmlHtml 2.0.0 first keeps those apart from this move.
