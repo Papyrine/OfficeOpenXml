@@ -1,5 +1,6 @@
 using OfficeOpenXml.Spreadsheet;
 using OfficeOpenXml.Streaming;
+// ReSharper disable MethodHasAsyncOverload
 
 public partial class StreamingSamples
 {

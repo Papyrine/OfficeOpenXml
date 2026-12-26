@@ -82,5 +82,5 @@ sealed class DataFile(string? type, string json) : AdditionalText
 
     public override string Path => $"{Type}.json";
 
-    public override SourceText GetText(CancellationToken cancellationToken = default) => SourceText.From(json);
+    public override SourceText GetText(Cancel cancel = default) => SourceText.From(json);
 }

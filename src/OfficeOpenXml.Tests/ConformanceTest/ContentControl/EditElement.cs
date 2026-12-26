@@ -34,8 +34,10 @@ public static class EditElement
                 case ConstStr.TestTagStrings.TagContent02:
                     sdtBlock = tag.Ancestors<SdtBlock>().First();
 
-                    var runStyle = new RunStyle();
-                    runStyle.Val = ConstStr.RunStyleValues.Placeholder;
+                    var runStyle = new RunStyle
+                    {
+                        Val = ConstStr.RunStyleValues.Placeholder
+                    };
                     sdtBlock.SdtContentBlock!.Descendants<Run>().First().RunProperties!.AppendChild(runStyle);
 
                     sdtBlock.SdtContentBlock.Descendants<Text>().First().Text = ConstStr.TestStrings.ContentControlString1;
@@ -49,8 +51,10 @@ public static class EditElement
 
                     if (!sdtBlock.SdtProperties!.Descendants<W15.Appearance>().Any())
                     {
-                        var appearance = new W15.Appearance();
-                        appearance.Val = W15.SdtAppearance.Tags;
+                        var appearance = new W15.Appearance
+                        {
+                            Val = W15.SdtAppearance.Tags
+                        };
 
                         sdtBlock.SdtProperties.AppendChild(appearance);
                     }
@@ -68,8 +72,10 @@ public static class EditElement
 
                     if (!sdtBlock.SdtProperties!.Descendants<W15.Appearance>().Any())
                     {
-                        var appearance = new W15.Appearance();
-                        appearance.Val = W15.SdtAppearance.Hidden;
+                        var appearance = new W15.Appearance
+                        {
+                            Val = W15.SdtAppearance.Hidden
+                        };
 
                         sdtBlock.SdtProperties.AppendChild(appearance);
                     }
@@ -87,8 +93,10 @@ public static class EditElement
 
                     if (!sdtBlock.SdtProperties!.Descendants<W15.Appearance>().Any())
                     {
-                        var appearance = new W15.Appearance();
-                        appearance.Val = W15.SdtAppearance.BoundingBox;
+                        var appearance = new W15.Appearance
+                        {
+                            Val = W15.SdtAppearance.BoundingBox
+                        };
 
                         sdtBlock.SdtProperties.AppendChild(appearance);
                     }
@@ -106,8 +114,10 @@ public static class EditElement
 
                     if (!sdtBlock.SdtProperties!.Descendants<W15.Color>().Any())
                     {
-                        var color = new W15.Color();
-                        color.Val = ConstStr.TestColorValues.TestColor;
+                        var color = new W15.Color
+                        {
+                            Val = ConstStr.TestColorValues.TestColor
+                        };
 
                         sdtBlock.SdtProperties.AppendChild(color);
                     }

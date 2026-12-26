@@ -1,5 +1,3 @@
-using OfficeOpenXml.Word;
-
 /// <summary>
 /// Generates the opt-in alias props file the package ships.
 /// </summary>
@@ -89,7 +87,7 @@ public static class AliasProps
     /// Only OfficeOpenXml.Word has names that collide.
     /// </remarks>
     public static IEnumerable<Type> PublicTypes() =>
-        typeof(Document).Assembly
+        typeof(WDocument).Assembly
             .GetExportedTypes()
             .Where(_ => _ is { IsNested: false, Namespace: "OfficeOpenXml.Word" })
             .OrderBy(_ => _.Name, StringComparer.Ordinal);

@@ -1,5 +1,3 @@
-using OfficeOpenXml.Word;
-
 public class AliasPropsTests
 {
 #if NET
@@ -59,9 +57,9 @@ public class AliasPropsTests
     {
         // IFontView aliased as WIFontView would read as a type called WIFont; the prefix belongs
         // after the I, where it leaves the interface convention intact.
-        await Assert.That(AliasProps.Alias("W", typeof(IFontView))).IsEqualTo("IWFontView");
-        await Assert.That(AliasProps.Alias("Word", typeof(IFontView))).IsEqualTo("IWordFontView");
-        await Assert.That(AliasProps.Alias("W", typeof(ParagraphView))).IsEqualTo("WParagraphView");
+        await Assert.That(AliasProps.Alias("W", typeof(IWFontView))).IsEqualTo("IWFontView");
+        await Assert.That(AliasProps.Alias("Word", typeof(IWFontView))).IsEqualTo("IWordFontView");
+        await Assert.That(AliasProps.Alias("W", typeof(WParagraphView))).IsEqualTo("WParagraphView");
     }
 
     static string Normalise(string value) =>

@@ -147,8 +147,8 @@ sealed class DocumentValidator
             return;
         }
 
-        // Can not just validate AlternateContent / Choice / Fallback
-        if (openxmlElement is AlternateContentChoice or AlternateContentFallback or AlternateContentChoice)
+        // A Choice or Fallback can't be validated without its AlternateContent
+        if (openxmlElement is AlternateContentChoice or AlternateContentFallback)
         {
             return;
         }

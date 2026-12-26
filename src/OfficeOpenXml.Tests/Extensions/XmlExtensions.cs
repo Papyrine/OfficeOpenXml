@@ -75,7 +75,8 @@ public static class XmlExtensions
         {
             return true;
         }
-        else if (double.TryParse(source.Value, out var src))
+
+        if (double.TryParse(source.Value, out var src))
         {
             var tgt = double.Parse(target.Value);
 
@@ -83,7 +84,8 @@ public static class XmlExtensions
             {
                 return true;
             }
-            else if (src != tgt)
+
+            if (src != tgt)
             {
                 return false;
             }

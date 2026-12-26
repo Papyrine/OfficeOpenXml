@@ -50,11 +50,13 @@ public abstract class ConformanceTestBase<TPackage, TElement>
         {
             return WordprocessingDocument.Open(stream, enableEdit, settings);
         }
-        else if (typeof(TPackage) == typeof(PresentationDocument))
+
+        if (typeof(TPackage) == typeof(PresentationDocument))
         {
             return PresentationDocument.Open(stream, enableEdit, settings);
         }
-        else if (typeof(TPackage) == typeof(SpreadsheetDocument))
+
+        if (typeof(TPackage) == typeof(SpreadsheetDocument))
         {
             return SpreadsheetDocument.Open(stream, enableEdit, settings);
         }
@@ -97,7 +99,7 @@ public abstract class ConformanceTestBase<TPackage, TElement>
 
         await Assert.That(elements.Count > 0).IsTrue().Because(string.Format(
                 "Elements [{0}] are detected in [{1}]",
-                typeof(TElement).ToString(),
+                typeof(TElement),
                 package.Package.PackageProperties.Title));
 
         return elements;

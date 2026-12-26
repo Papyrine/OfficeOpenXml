@@ -48,7 +48,7 @@ sealed class DataFile(string path, SourceText text) : AdditionalText
 
     public override string Path => path;
 
-    public override SourceText GetText(CancellationToken cancellationToken = default) => text;
+    public override SourceText GetText(Cancel cancel = default) => text;
 
     /// <remarks>
     /// The text comes from a stream, as it does in the compiler, because Roslyn then stores long files in pieces that the generator has to join.

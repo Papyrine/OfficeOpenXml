@@ -1,6 +1,7 @@
 using OfficeOpenXml.Presentation;
 using OfficeOpenXml.Streaming;
 using Drawing = OfficeOpenXml.Drawing;
+// ReSharper disable MethodHasAsyncOverload
 
 public partial class StreamingSamples
 {

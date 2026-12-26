@@ -34,9 +34,11 @@ public class SemanticValidationTest
         var o12Validator = new OpenXmlValidator(FileFormatVersions.Office2007);
         var o14Validator = new OpenXmlValidator(FileFormatVersions.Office2010);
 
-        var column = new TableColumn();
+        var column = new TableColumn
+        {
+            TotalsRowFunction = TotalsRowFunctionValues.Custom
+        };
 
-        column.TotalsRowFunction = TotalsRowFunctionValues.Custom;
         await Assert.That(ErrorShowsUp(o12Validator.Validate(column), "Attribute 'totalsRowLabel' should be absent when the value of attribute 'totalsRowFunction' is 'custom'.")).IsFalse();
         await Assert.That(ErrorShowsUp(o14Validator.Validate(column), "Attribute 'totalsRowLabel' should be absent when the value of attribute 'totalsRowFunction' is 'custom'.")).IsFalse();
 

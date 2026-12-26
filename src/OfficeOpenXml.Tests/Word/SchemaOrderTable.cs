@@ -19,13 +19,14 @@ public static class SchemaOrderTable
     // Bases that aren't generated, which contribute no children of their own. Anything
     // else means the type inherits children this data does not describe — SdtElement is not in the
     // schema at all — and a container it cannot fully state is one it should say nothing about.
-    static readonly HashSet<string> frameworkBases = new(StringComparer.Ordinal)
-    {
+    static readonly HashSet<string> frameworkBases =
+    [
+        with(StringComparer.Ordinal),
         "OpenXmlCompositeElement",
         "OpenXmlPartRootElement",
         "OpenXmlLeafElement",
         "OpenXmlLeafTextElement"
-    };
+    ];
 
     public static string Generate()
     {

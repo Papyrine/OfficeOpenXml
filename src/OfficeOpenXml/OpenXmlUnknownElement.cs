@@ -107,10 +107,8 @@ public class OpenXmlUnknownElement : OpenXmlCompositeElement
             {
                 return base.InnerText;
             }
-            else
-            {
-                return text;
-            }
+
+            return text;
         }
     }
 
@@ -155,9 +153,6 @@ public class OpenXmlUnknownElement : OpenXmlCompositeElement
         else if (Text is not null)
         {
             w.WriteString(Text);
-        }
-        else
-        {
         }
     }
 

@@ -1,8 +1,6 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System.Collections.ObjectModel;
-
 namespace OfficeOpenXml;
 
 /// <summary>
@@ -66,10 +64,8 @@ public class OpenXmlDomReader : OpenXmlReader
 
                 return new(element.GetAttributes());
             }
-            else
-            {
-                return NoAttributes;
-            }
+
+            return NoAttributes;
         }
     }
 
@@ -92,10 +88,8 @@ public class OpenXmlDomReader : OpenXmlReader
 
                 return element.NamespaceDeclarations;
             }
-            else
-            {
-                return [];
-            }
+
+            return [];
         }
     }
 
@@ -424,11 +418,9 @@ public class OpenXmlDomReader : OpenXmlReader
 
             return true;
         }
-        else
-        {
-            elementState = ElementState.End;
-            return false;
-        }
+
+        elementState = ElementState.End;
+        return false;
     }
 
     /// <summary>
@@ -476,20 +468,18 @@ public class OpenXmlDomReader : OpenXmlReader
 
             return true;
         }
+
+        if (elementStack.Count > 0)
+        {
+            elementState = ElementState.End;
+        }
         else
         {
-            if (elementStack.Count > 0)
-            {
-                elementState = ElementState.End;
-            }
-            else
-            {
-                // no more element, EOF
-                elementState = ElementState.EOF;
-            }
-
-            return false;
+            // no more element, EOF
+            elementState = ElementState.EOF;
         }
+
+        return false;
     }
 
     /// <summary>
@@ -540,7 +530,8 @@ public class OpenXmlDomReader : OpenXmlReader
 
             return element;
         }
-        else if (elementState == ElementState.MiscNode)
+
+        if (elementState == ElementState.MiscNode)
         {
             Debug.Assert(ReadMiscNodes);
 
@@ -550,10 +541,8 @@ public class OpenXmlDomReader : OpenXmlReader
 
             return element;
         }
-        else
-        {
-            throw new InvalidOperationException(ExceptionMessages.ReaderInEndState);
-        }
+
+        throw new InvalidOperationException(ExceptionMessages.ReaderInEndState);
     }
 
     /// <inheritdoc/>
