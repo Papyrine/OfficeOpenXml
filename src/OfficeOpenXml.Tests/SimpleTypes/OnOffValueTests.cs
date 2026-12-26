@@ -10,10 +10,10 @@ public class OnOffValueTests : OpenXmlComparableSimpleValueTests<bool>
 
     protected override bool[] Values => [true, false];
 
-    public OnOffValueTests()
+    public OnOffValueTests() : base(
+        new OnOffValue(false),
+        new OnOffValue(false),
+        new OnOffValue(true))
     {
-        SmallValue1 = new OnOffValue(false);
-        SmallValue2 = new OnOffValue(false);
-        LargeValue = new OnOffValue(true);
     }
 }

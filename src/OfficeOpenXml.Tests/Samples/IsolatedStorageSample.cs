@@ -76,8 +76,8 @@ public static class IsolatedStorageSample
 
         using (var document = SpreadsheetDocument.Open(stream, true))
         {
-            var worksheetPart = document.WorkbookPart.WorksheetParts.First();
-            var sheetData = worksheetPart.Worksheet.AppendChild(new SheetData());
+            var worksheetPart = document.WorkbookPart!.WorksheetParts.First();
+            var sheetData = worksheetPart.Worksheet!.AppendChild(new SheetData());
             var text = new string('h', 1_000_000);
             for (var i = 1; i < 10; i++)
             {

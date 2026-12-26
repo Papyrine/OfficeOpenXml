@@ -87,7 +87,7 @@ public class ReaderNavigationTests
                 // Loads everything below the body
                 if (reader.IsStartElement || reader.IsMiscNode)
                 {
-                    log($"Load {Clean(reader.LoadCurrentElement().OuterXml)}", null);
+                    log($"Load {Clean(reader.LoadCurrentElement()!.OuterXml)}", null);
                 }
             }
         });
@@ -96,7 +96,7 @@ public class ReaderNavigationTests
     public async Task ElementsCanOnlyBeLoadedAtTheirStart()
     {
         using var document = CreateDocument();
-        using var reader = OpenXmlReader.Create(document.MainDocumentPart);
+        using var reader = OpenXmlReader.Create(document.MainDocumentPart!);
 
         // Before the first element
         Assert.ThrowsExactly<InvalidOperationException>(() => reader.LoadCurrentElement());
@@ -119,7 +119,7 @@ public class ReaderNavigationTests
     public async Task PartWithoutElements()
     {
         using var document = CreateDocument();
-        using (var writer = new StreamWriter(document.MainDocumentPart.GetStream(FileMode.Create)))
+        using (var writer = new StreamWriter(document.MainDocumentPart!.GetStream(FileMode.Create)))
         {
             await writer.WriteAsync("<?xml version=\"1.0\"?><!--nothing else-->");
         }
@@ -133,8 +133,8 @@ public class ReaderNavigationTests
     {
         using var document = CreateDocument();
 
-        var part = Navigate(OpenXmlReader.Create(document.MainDocumentPart, readMiscNodes, ignoreWhitespace: true), navigate);
-        var elements = Navigate(OpenXmlReader.Create(document.MainDocumentPart.Document, readMiscNodes), navigate);
+        var part = Navigate(OpenXmlReader.Create(document.MainDocumentPart!, readMiscNodes, ignoreWhitespace: true), navigate);
+        var elements = Navigate(OpenXmlReader.Create(document.MainDocumentPart!.Document!, readMiscNodes), navigate);
 
         await Assert.That(elements).IsEqualTo(part);
         await Verify(part);

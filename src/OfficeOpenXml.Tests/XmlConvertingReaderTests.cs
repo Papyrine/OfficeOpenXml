@@ -16,8 +16,8 @@ public class XmlConvertingReaderTests
     [Test]
     public void ThrowsOnNullReader()
     {
-        Assert.ThrowsExactly<ArgumentNullException>("baseReader", () => new XmlConvertingReader(null, null, true));
-        Assert.ThrowsExactly<ArgumentNullException>("baseReader", () => new XmlConvertingReader(null, null, false));
+        Assert.ThrowsExactly<ArgumentNullException>("baseReader", () => new XmlConvertingReader(null!, null!, true));
+        Assert.ThrowsExactly<ArgumentNullException>("baseReader", () => new XmlConvertingReader(null!, null!, false));
     }
 
     [Test]

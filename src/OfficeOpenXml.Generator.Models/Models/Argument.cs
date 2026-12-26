@@ -7,7 +7,7 @@ public class Argument
 {
     public ArgumentType Type { get; set; }
 
-    public string Name { get; set; } = null!;
+    public string? Name { get; init; }
 
-    public string Value { get; set; } = null!;
+    public required string Value { get; init; }
 }

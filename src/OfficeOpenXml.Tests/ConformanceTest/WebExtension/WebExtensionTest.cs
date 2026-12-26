@@ -135,15 +135,15 @@ public class WebExtensionTest
     {
         foreach (Wetp.WebExtensionTaskpane tp in tps.ChildElements)
         {
-            tp.DockState = svCallback(tp.DockState);
-            tp.Locked = boolCallback(tp.Locked);
+            tp.DockState = svCallback(tp.DockState!);
+            tp.Locked = boolCallback(tp.Locked!);
 
             /// TODO: these are messy, let's do them later:
             /// OfficeArtExtensionList
             /// OsfWebExtensionPartRef
-            tp.Row = uint32Callback(tp.Row);
-            tp.Visibility = boolCallback(tp.Visibility);
-            tp.Width = dblCallback(tp.Width);
+            tp.Row = uint32Callback(tp.Row!);
+            tp.Visibility = boolCallback(tp.Visibility!);
+            tp.Width = dblCallback(tp.Width!);
         }
     }
 
@@ -162,7 +162,7 @@ public class WebExtensionTest
             // Actually they say (obj.GetType() == typeof(ClassA)) is faster, but we are not in hurry here anyways
             if (blipKid is A.AlphaBiLevel abl)
             {
-                abl.Threshold = int32Callback(abl.Threshold);
+                abl.Threshold = int32Callback(abl.Threshold!);
             }
             else if (blipKid is A.AlphaCeiling)
             {
@@ -174,7 +174,7 @@ public class WebExtensionTest
             {
                 foreach (A.BlipExtension be in bel)
                 {
-                    be.Uri = svCallback(be.Uri);
+                    be.Uri = svCallback(be.Uri!);
                 }
 
                 // it's possible to try and access the childs of be, but these are OpenXmlUnknownElement
@@ -182,37 +182,37 @@ public class WebExtensionTest
             }
         }
 
-        we.Id = svCallback(we.Id);
+        we.Id = svCallback(we.Id!);
 
         foreach (We.WebExtensionBinding binding in we.WebExtensionBindingList!)
         {
-            binding.AppReference = svCallback(binding.AppReference);
-            binding.Id = svCallback(binding.Id);
+            binding.AppReference = svCallback(binding.AppReference!);
+            binding.Id = svCallback(binding.Id!);
 
             // UF: how about the Type?
         }
 
         foreach (We.WebExtensionProperty prop in we.WebExtensionPropertyBag!)
         {
-            prop.Name = svCallback(prop.Name);
-            prop.Value = svCallback(prop.Value);
+            prop.Name = svCallback(prop.Name!);
+            prop.Value = svCallback(prop.Value!);
         }
 
         {
             var refr = we.WebExtensionStoreReference!;
 
-            refr.Id = svCallback(refr.Id);
-            refr.Store = svCallback(refr.Store);
-            refr.StoreType = svCallback(refr.StoreType);
-            refr.Version = svCallback(refr.Version);
+            refr.Id = svCallback(refr.Id!);
+            refr.Store = svCallback(refr.Store!);
+            refr.StoreType = svCallback(refr.StoreType!);
+            refr.Version = svCallback(refr.Version!);
         }
 
         foreach (We.WebExtensionStoreReference refr in we.WebExtensionReferenceList!)
         {
-            refr.Id = svCallback(refr.Id);
-            refr.Store = svCallback(refr.Store);
-            refr.StoreType = svCallback(refr.StoreType);
-            refr.Version = svCallback(refr.Version);
+            refr.Id = svCallback(refr.Id!);
+            refr.Store = svCallback(refr.Store!);
+            refr.StoreType = svCallback(refr.StoreType!);
+            refr.Version = svCallback(refr.Version!);
         }
     }
 
@@ -229,7 +229,7 @@ public class WebExtensionTest
             // Try to get WebExtensionPart
             foreach (var we in wsPart.DrawingsPart!.WebExtensionParts)
             {
-                await Assert.That(we.WebExtension!.WebExtensionStoreReference!.Version.Value).IsEqualTo("1.0");
+                await Assert.That(we.WebExtension!.WebExtensionStoreReference!.Version!.Value).IsEqualTo("1.0");
                 await Assert.That(we.WebExtension.LocalName).IsEqualTo("webextension");
             }
         }
@@ -284,7 +284,7 @@ public class WebExtensionTest
             {
                 foreach (var wep in wsPart.DrawingsPart!.WebExtensionParts)
                 {
-                    yield return wep as T;
+                    yield return (T) (object) wep;
                 }
             }
         }
@@ -292,7 +292,7 @@ public class WebExtensionTest
         if (typeof(T) == typeof(Wetp.Taskpanes))
         {
             // technically speaking there is only one Taskpanes section in a document.
-            yield return xl.WebExTaskpanesPart!.Taskpanes as T;
+            yield return (T) (object) xl.WebExTaskpanesPart!.Taskpanes!;
         }
     }
 }

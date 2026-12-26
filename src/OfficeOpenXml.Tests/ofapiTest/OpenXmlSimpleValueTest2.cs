@@ -163,27 +163,27 @@ public class OpenXmlSimpleValueTest2
     [Test]
     public async Task StringValueTest()
     {
-        StringValue target = null;
+        StringValue? target = null;
 
-        await Assert.That((string)target).IsNull();
+        await Assert.That((string?)target).IsNull();
 
         target = new();
         await Assert.That(target.HasValue).IsFalse();
-        await Assert.That((string)target).IsNull();
+        await Assert.That((string?)target).IsNull();
         await Assert.That(target.Value).IsNull();
         await Assert.That(target.InnerText).IsNull();
 
         target.InnerText = string.Empty;
         await Assert.That(target.HasValue).IsTrue();
         await Assert.That(target.Value).IsEqualTo(string.Empty);
-        await Assert.That((string)target).IsEqualTo(string.Empty);
+        await Assert.That((string?)target).IsEqualTo(string.Empty);
         await Assert.That(target.ToString()).IsEqualTo(string.Empty);
 
         target = "test";
         await Assert.That(target.HasValue).IsTrue();
         await Assert.That(target.Value).IsEqualTo("test");
         await Assert.That(target.InnerText).IsEqualTo("test");
-        await Assert.That((string)target).IsEqualTo("test");
+        await Assert.That((string?)target).IsEqualTo("test");
         await Assert.That(target.ToString()).IsEqualTo("test");
     }
 
@@ -431,7 +431,7 @@ public class OpenXmlSimpleValueTest2
         await Assert.That(target5.Value).IsFalse();
 
         var target6 = target5.Clone() as TrueFalseValue;
-        await Assert.That((bool)target6).IsFalse();
+        await Assert.That((bool)target6!).IsFalse();
     }
 
     /// <summary>
@@ -628,7 +628,7 @@ public class OpenXmlSimpleValueTest2
         // 1. Base64BinaryValue
         var base64 = new Base64BinaryValue();
         base64 = "AA3322";
-        await Assert.That((string)base64).IsEqualTo("AA3322");
+        await Assert.That((string?)base64).IsEqualTo("AA3322");
         await Assert.That(base64.Value).IsEqualTo("AA3322");
         base64 = Base64BinaryValue.FromString("1234");
         await Assert.That(base64.ToString()).IsEqualTo("1234");

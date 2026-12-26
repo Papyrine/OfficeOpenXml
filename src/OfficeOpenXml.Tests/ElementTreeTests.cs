@@ -290,7 +290,7 @@ public class ElementTreeTests
         await Assert.That(run.GetAttribute("other", "urn:x").Value).IsEqualTo("2");
 
         run.SetAttribute(new("x", "other", "urn:x", "3"));
-        await Assert.That(run.ExtendedAttributes.Select(_ => _.Value)).IsEquivalentTo(["3"]);
+        await Assert.That(run.ExtendedAttributes.Select(_ => _.Value!)).IsEquivalentTo(["3"]);
 
         // Names that aren't there are ignored
         run.RemoveAttribute("unknown", "urn:x");

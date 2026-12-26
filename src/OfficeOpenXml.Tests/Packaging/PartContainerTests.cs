@@ -1,5 +1,3 @@
-#nullable enable
-
 using OfficeOpenXml.Wordprocessing;
 
 namespace OfficeOpenXml.Packaging.Tests;

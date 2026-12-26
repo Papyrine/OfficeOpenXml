@@ -54,8 +54,8 @@ public class OpenXmlElementContextTests
 
         context.ElementInsertingEvent(element, parent);
 
-        object sender = null;
-        ElementEventArgs args = null;
+        object? sender = null;
+        ElementEventArgs? args = null;
 
         context.ElementInserting += (s, e) =>
         {
@@ -80,8 +80,8 @@ public class OpenXmlElementContextTests
 
         context.ElementInsertedEvent(element, parent);
 
-        object sender = null;
-        ElementEventArgs args = null;
+        object? sender = null;
+        ElementEventArgs? args = null;
 
         context.ElementInserted += (s, e) =>
         {
@@ -106,8 +106,8 @@ public class OpenXmlElementContextTests
 
         context.ElementRemovingEvent(element, parent);
 
-        object sender = null;
-        ElementEventArgs args = null;
+        object? sender = null;
+        ElementEventArgs? args = null;
 
         context.ElementRemoving += (s, e) =>
         {
@@ -132,8 +132,8 @@ public class OpenXmlElementContextTests
 
         context.ElementRemovedEvent(element, parent);
 
-        object sender = null;
-        ElementEventArgs args = null;
+        object? sender = null;
+        ElementEventArgs? args = null;
 
         context.ElementRemoved += (s, e) =>
         {

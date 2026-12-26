@@ -5,7 +5,7 @@ namespace OfficeOpenXml.Generator.Models;
 
 public class StronglyTypedNamespace
 {
-    public string Prefix { get; set; } = null!;
+    public required string Prefix { get; init; }
 
-    public string Namespace { get; set; } = null!;
+    public required string Namespace { get; init; }
 }

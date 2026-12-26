@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis;
 using BenchmarkDotNet.Attributes;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
@@ -40,11 +41,11 @@ public class GeneratorBenchmarks
 
     static readonly CSharpParseOptions parseOptions = new(LanguageVersion.Preview);
 
-    CSharpCompilation compilation;
-    CSharpCompilation changedCompilation;
-    GeneratorDriver driver;
-    DataFile dataFile;
-    DataFile changedDataFile;
+    CSharpCompilation compilation = null!;
+    CSharpCompilation changedCompilation = null!;
+    GeneratorDriver driver = null!;
+    DataFile dataFile = null!;
+    DataFile changedDataFile = null!;
 
     [GlobalSetup(Target = nameof(FirstRun))]
     public void SetupCompilation() =>
@@ -122,7 +123,7 @@ public class GeneratorBenchmarks
 
     sealed class Options(Dictionary<string, string> values) : AnalyzerConfigOptions
     {
-        public override bool TryGetValue(string key, out string value) =>
+        public override bool TryGetValue(string key, [NotNullWhen(true)] out string? value) =>
             values.TryGetValue(key, out value);
     }
 }

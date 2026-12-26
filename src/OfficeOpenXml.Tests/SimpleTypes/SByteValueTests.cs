@@ -10,10 +10,10 @@ public class SByteValueTests : OpenXmlComparableSimpleValueTests<sbyte>
 
     protected override sbyte[] Values => [sbyte.MinValue, sbyte.MinValue + 1, 0, sbyte.MaxValue - 1, sbyte.MaxValue];
 
-    public SByteValueTests()
+    public SByteValueTests() : base(
+        new SByteValue((sbyte)10),
+        new SByteValue((sbyte)10),
+        new SByteValue((sbyte)20))
     {
-        SmallValue1 = new SByteValue((sbyte)10);
-        SmallValue2 = new SByteValue((sbyte)10);
-        LargeValue = new SByteValue((sbyte)20);
     }
 }

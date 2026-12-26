@@ -1,8 +1,6 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-#nullable enable
-
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
@@ -166,7 +164,7 @@ public class ParticleTests
                 {
                     var element = (OpenXmlElement)Activator.CreateInstance(type)!;
 
-                    if (version.AtLeast(element!.InitialVersion))
+                    if (version.AtLeast(element.InitialVersion))
                     {
                         var constraint = element.Metadata.Particle?.Particle?.Build(version);
 

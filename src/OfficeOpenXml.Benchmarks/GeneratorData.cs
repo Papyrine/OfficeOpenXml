@@ -39,7 +39,7 @@ static class GeneratorData
     static IEnumerable<T> Read<T>(string type) =>
         Files
             .Where(_ => _.Type == type)
-            .Select(_ => _.GetText().Deserialize<T>());
+            .Select(_ => _.GetText().Deserialize<T>()!);
 }
 
 sealed class DataFile(string path, SourceText text) : AdditionalText
@@ -55,7 +55,7 @@ sealed class DataFile(string path, SourceText text) : AdditionalText
     /// </remarks>
     public static DataFile Load(string name)
     {
-        using var stream = typeof(DataFile).Assembly.GetManifestResourceStream(name);
+        using var stream = typeof(DataFile).Assembly.GetManifestResourceStream(name)!;
         return new(name, SourceText.From(stream));
     }
 }

@@ -22,14 +22,14 @@ public class FootnoteColumnsTest :
     public async Task FootnoteColumnsReadWriteTest() => await SimpleReadWriteTest(
             async (e) =>
             {
-                await Assert.That(e.Val.Value).IsEqualTo(originalValue);
+                await Assert.That(e.Val!.Value).IsEqualTo(originalValue);
             },
             (e) =>
             {
-                e.Val.Value = modifiedValue;
+                e.Val!.Value = modifiedValue;
             },
             async (e) =>
             {
-                await Assert.That(e.Val.Value).IsEqualTo(modifiedValue);
+                await Assert.That(e.Val!.Value).IsEqualTo(modifiedValue);
             });
 }

@@ -15,11 +15,11 @@ public class AllParticleValidatorTest
     {
         var log = new ValidationLog();
         var validationContext = new ValidationContext(new OpenXmlNamespaceResolver());
-        OpenXmlElement errorChild;
+        OpenXmlElement? errorChild;
 
         var properties = new Properties();
-        var particleConstraint = properties.Metadata.Particle.Particle.Build(version);
-        var target = particleConstraint.ParticleValidator as AllParticleValidator;
+        var particleConstraint = properties.Metadata.Particle!.Particle!.Build(version);
+        var target = (AllParticleValidator) particleConstraint!.ParticleValidator!;
         validationContext.Stack.Push(element: properties);
 
         // <xsd:complexType name="CT_Properties">
@@ -105,11 +105,11 @@ public class AllParticleValidatorTest
     {
         var log = new ValidationLog();
         var validationContext = new ValidationContext(new OpenXmlNamespaceResolver());
-        OpenXmlElement errorChild;
+        OpenXmlElement? errorChild;
 
         var shapeLayout = new ShapeLayout();
-        var particleConstraint = shapeLayout.Metadata.Particle.Particle.Build(version);
-        var target = particleConstraint.ParticleValidator as AllParticleValidator;
+        var particleConstraint = shapeLayout.Metadata.Particle!.Particle!.Build(version);
+        var target = (AllParticleValidator) particleConstraint!.ParticleValidator!;
         validationContext.Stack.Push(element: shapeLayout);
 
         // <xsd:complexType name="CT_ShapeLayout">

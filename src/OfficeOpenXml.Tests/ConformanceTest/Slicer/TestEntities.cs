@@ -24,22 +24,22 @@ public class TestEntities
         using (var package = SpreadsheetDocument.Open(stream, true))
         {
             // Getting of SlicerCacheParts.
-            var slicerCachePart1 = GetSlicerCachePart(package.WorkbookPart, slicer1);
-            var slicerCachePart2 = GetSlicerCachePart(package.WorkbookPart, slicer2);
-            var slicerCachePart3 = GetSlicerCachePart(package.WorkbookPart, slicer3);
+            var slicerCachePart1 = GetSlicerCachePart(package.WorkbookPart!, slicer1);
+            var slicerCachePart2 = GetSlicerCachePart(package.WorkbookPart!, slicer2);
+            var slicerCachePart3 = GetSlicerCachePart(package.WorkbookPart!, slicer3);
 
-            var tableSlicerCache1 = slicerCachePart1.RootElement.Descendants<X15.TableSlicerCache>().Single();
-            var tableSlicerCache2 = slicerCachePart2.RootElement.Descendants<X15.TableSlicerCache>().Single();
-            var tableSlicerCache3 = slicerCachePart3.RootElement.Descendants<X15.TableSlicerCache>().Single();
+            var tableSlicerCache1 = slicerCachePart1.RootElement!.Descendants<X15.TableSlicerCache>().Single();
+            var tableSlicerCache2 = slicerCachePart2.RootElement!.Descendants<X15.TableSlicerCache>().Single();
+            var tableSlicerCache3 = slicerCachePart3.RootElement!.Descendants<X15.TableSlicerCache>().Single();
 
             // Change TableId attribute value of TableSlicerCache.
-            tableSlicerCache1.TableId.Value = 2;
+            tableSlicerCache1.TableId!.Value = 2;
             Console.WriteLine("Edited TableSlicerCache attribute of TableId.");
 
             // Change Column attribute value.
 
             // Change Column attribute value of TableSlicerCache.
-            tableSlicerCache1.Column.Value = 2;
+            tableSlicerCache1.Column!.Value = 2;
             Console.WriteLine("Edited TableSlicerCache attribute of Column.");
 
             // Change SortOrder attribute value.
@@ -89,24 +89,24 @@ public class TestEntities
                 Uri = "{2F2917AC-EB37-4324-AD4E-5DD8C200BD13}"
             };
             extension1.AddNamespaceDeclaration("x15", "http://schemas.microsoft.com/office/spreadsheetml/2010/11/main");
-            extension1.Append(newTableSlicerCache1);
-            slicerCachePart1.SlicerCacheDefinition.SlicerCacheDefinitionExtensionList.AppendChild(extension1);
+            extension1.Append(newTableSlicerCache1!);
+            slicerCachePart1.SlicerCacheDefinition!.SlicerCacheDefinitionExtensionList!.AppendChild(extension1);
 
             var extension2 = new SlicerCacheDefinitionExtension
             {
                 Uri = "{2F2917AC-EB37-4324-AD4E-5DD8C200BD13}"
             };
             extension2.AddNamespaceDeclaration("x15", "http://schemas.microsoft.com/office/spreadsheetml/2010/11/main");
-            extension2.Append(newTableSlicerCache2);
-            slicerCachePart2.SlicerCacheDefinition.SlicerCacheDefinitionExtensionList.AppendChild(extension2);
+            extension2.Append(newTableSlicerCache2!);
+            slicerCachePart2.SlicerCacheDefinition!.SlicerCacheDefinitionExtensionList!.AppendChild(extension2);
 
             var extension3 = new SlicerCacheDefinitionExtension
             {
                 Uri = "{2F2917AC-EB37-4324-AD4E-5DD8C200BD13}"
             };
             extension3.AddNamespaceDeclaration("x15", "http://schemas.microsoft.com/office/spreadsheetml/2010/11/main");
-            extension3.Append(newTableSlicerCache3);
-            slicerCachePart3.SlicerCacheDefinition.SlicerCacheDefinitionExtensionList.AppendChild(extension3);
+            extension3.Append(newTableSlicerCache3!);
+            slicerCachePart3.SlicerCacheDefinition!.SlicerCacheDefinitionExtensionList!.AppendChild(extension3);
 
             // Append SlicerCacheHideItemsWithNoData element.
             var extension = new Extension
@@ -131,51 +131,51 @@ public class TestEntities
         using (var package = SpreadsheetDocument.Open(stream, false))
         {
             // Getting of SlicerCacheParts.
-            var slicerCachePart1 = GetSlicerCachePart(package.WorkbookPart, slicer1);
-            var slicerCachePart2 = GetSlicerCachePart(package.WorkbookPart, slicer2);
-            var slicerCachePart3 = GetSlicerCachePart(package.WorkbookPart, slicer3);
+            var slicerCachePart1 = GetSlicerCachePart(package.WorkbookPart!, slicer1);
+            var slicerCachePart2 = GetSlicerCachePart(package.WorkbookPart!, slicer2);
+            var slicerCachePart3 = GetSlicerCachePart(package.WorkbookPart!, slicer3);
 
-            var tableSlicerCache1 = slicerCachePart1.RootElement.Descendants<X15.TableSlicerCache>().Single();
-            var tableSlicerCache2 = slicerCachePart2.RootElement.Descendants<X15.TableSlicerCache>().Single();
-            var tableSlicerCache3 = slicerCachePart3.RootElement.Descendants<X15.TableSlicerCache>().Single();
+            var tableSlicerCache1 = slicerCachePart1.RootElement!.Descendants<X15.TableSlicerCache>().Single();
+            var tableSlicerCache2 = slicerCachePart2.RootElement!.Descendants<X15.TableSlicerCache>().Single();
+            var tableSlicerCache3 = slicerCachePart3.RootElement!.Descendants<X15.TableSlicerCache>().Single();
 
             // Verify TableId attribute value.
 
             // Verify TableId attribute value of TableSlicerCache.
-            await Assert.That(tableSlicerCache1.TableId.Value).IsEqualTo(2u);
+            await Assert.That(tableSlicerCache1.TableId!.Value).IsEqualTo(2u);
 
             // Verify Column attribute value.
 
             // Verify Column attribute value of TableSlicerCache.
-            await Assert.That(tableSlicerCache1.Column.Value).IsEqualTo(2u);
+            await Assert.That(tableSlicerCache1.Column!.Value).IsEqualTo(2u);
 
             // Verify SortOrder attribute value.
 
             // Verify SortOrder attribute value of TableSlicerCache. Value is Descending.
-            await Assert.That(tableSlicerCache1.SortOrder.Value).IsEqualTo(X14.TabularSlicerCacheSortOrderValues.Descending);
+            await Assert.That(tableSlicerCache1.SortOrder!.Value).IsEqualTo(X14.TabularSlicerCacheSortOrderValues.Descending);
 
             // Verify SortOrder attribute value of TableSlicerCache. Value is Ascending.
-            await Assert.That(tableSlicerCache2.SortOrder.Value).IsEqualTo(X14.TabularSlicerCacheSortOrderValues.Ascending);
+            await Assert.That(tableSlicerCache2.SortOrder!.Value).IsEqualTo(X14.TabularSlicerCacheSortOrderValues.Ascending);
 
             // Verify CustomListSort attribute value.
             // Verify CustomListSort attribute value of TableSlicerCache. Value is false.
-            await Assert.That(tableSlicerCache1.CustomListSort.Value).IsFalse().Because("Verify TableSlicerCache attribute of CustomListSort. Value is not false.");
+            await Assert.That(tableSlicerCache1.CustomListSort!.Value).IsFalse().Because("Verify TableSlicerCache attribute of CustomListSort. Value is not false.");
 
             // Verify CustomListSort attribute value of TableSlicerCache. Value is true.
-            await Assert.That(tableSlicerCache2.CustomListSort.Value).IsTrue().Because("Verify TableSlicerCache attribute of CustomListSort. Value is not true.");
+            await Assert.That(tableSlicerCache2.CustomListSort!.Value).IsTrue().Because("Verify TableSlicerCache attribute of CustomListSort. Value is not true.");
 
             // Verify CrossFilter attribute value.
             // Verify CrossFilter attribute value of TableSlicerCache. Value is None.
-            await Assert.That(tableSlicerCache1.CrossFilter.Value).IsEqualTo(X14.SlicerCacheCrossFilterValues.None);
+            await Assert.That(tableSlicerCache1.CrossFilter!.Value).IsEqualTo(X14.SlicerCacheCrossFilterValues.None);
 
             // Verify CrossFilter attribute value of TableSlicerCache. Value is ShowItemsWithDataAtTop.
-            await Assert.That(tableSlicerCache2.CrossFilter.Value).IsEqualTo(X14.SlicerCacheCrossFilterValues.ShowItemsWithDataAtTop);
+            await Assert.That(tableSlicerCache2.CrossFilter!.Value).IsEqualTo(X14.SlicerCacheCrossFilterValues.ShowItemsWithDataAtTop);
 
             // Verify CrossFilter attribute value of TableSlicerCache. Value is ShowItemsWithNoData.
-            await Assert.That(tableSlicerCache3.CrossFilter.Value).IsEqualTo(X14.SlicerCacheCrossFilterValues.ShowItemsWithNoData);
+            await Assert.That(tableSlicerCache3.CrossFilter!.Value).IsEqualTo(X14.SlicerCacheCrossFilterValues.ShowItemsWithNoData);
 
             // Verify SlicerCacheHideItemsWithNoData element exist.
-            await Assert.That(slicerCachePart2.SlicerCacheDefinition.SlicerCacheDefinitionExtensionList.Descendants<X15.SlicerCacheHideItemsWithNoData>()).HasSingleItem();
+            await Assert.That(slicerCachePart2.SlicerCacheDefinition!.SlicerCacheDefinitionExtensionList!.Descendants<X15.SlicerCacheHideItemsWithNoData>()).HasSingleItem();
         }
     }
 
@@ -187,19 +187,18 @@ public class TestEntities
     /// <returns>SlicerName match SlicerCachePart</returns>
     SlicerCachePart GetSlicerCachePart(WorkbookPart workbookPart, string slicerName)
     {
-        SlicerCachePart returnSlicerCachePart = null;
-        string slicerCacheName = null;
+        string? slicerCacheName = null;
 
         // Get SlicerCache Name
         foreach (var worksheetPart in workbookPart.WorksheetParts)
         {
             foreach (var slicersPart in worksheetPart.SlicersParts)
             {
-                foreach (X14.Slicer slicer in slicersPart.Slicers)
+                foreach (X14.Slicer slicer in slicersPart.Slicers!)
                 {
                     if (slicer.Name == slicerName)
                     {
-                        slicerCacheName = slicer.Cache.Value;
+                        slicerCacheName = slicer.Cache!.Value;
                         break;
                     }
                 }
@@ -221,14 +220,13 @@ public class TestEntities
         {
             foreach (var slicerCachePart in workbookPart.SlicerCacheParts)
             {
-                if (slicerCachePart.SlicerCacheDefinition.Name == slicerCacheName)
+                if (slicerCachePart.SlicerCacheDefinition!.Name == slicerCacheName)
                 {
-                    returnSlicerCachePart = slicerCachePart;
-                    break;
+                    return slicerCachePart;
                 }
             }
         }
 
-        return returnSlicerCachePart;
+        throw new ArgumentException($"There is no slicer named {slicerName} with a cache.");
     }
 }

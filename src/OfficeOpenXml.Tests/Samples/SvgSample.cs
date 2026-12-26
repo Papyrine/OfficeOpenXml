@@ -19,9 +19,9 @@ public static class SvgSample
     public static void AddSvg(string presentationPath, string svgPath)
     {
         using var document = PresentationDocument.Open(presentationPath, true);
-        var presentationPart = document.PresentationPart;
-        var slideId = presentationPart.Presentation.SlideIdList.Elements<P.SlideId>().First();
-        var slidePart = (SlidePart) presentationPart.GetPartById(slideId.RelationshipId);
+        var presentationPart = document.PresentationPart!;
+        var slideId = presentationPart.Presentation!.SlideIdList!.Elements<P.SlideId>().First();
+        var slidePart = (SlidePart) presentationPart.GetPartById(slideId.RelationshipId!);
 
         // PowerPoint shows the PNG where it can't show the SVG
         var pngPart = slidePart.AddImagePart(ImagePartType.Png);
@@ -39,8 +39,8 @@ public static class SvgSample
             svgPart.FeedData(svg);
         }
 
-        var shapes = slidePart.Slide.CommonSlideData.ShapeTree;
-        var nextId = shapes.Descendants<P.NonVisualDrawingProperties>().Max(_ => _.Id.Value) + 1;
+        var shapes = slidePart.Slide!.CommonSlideData!.ShapeTree!;
+        var nextId = shapes.Descendants<P.NonVisualDrawingProperties>().Max(_ => _.Id!.Value) + 1;
         shapes.AppendChild(
             new P.Picture(
                 new P.NonVisualPictureProperties(

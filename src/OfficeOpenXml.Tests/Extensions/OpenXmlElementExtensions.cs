@@ -9,11 +9,11 @@ public static class OpenXmlElementExtensions
     /// <param name="e">current element</param>
     /// <param name="handler">event handler to be hooked on</param>
     /// <returns>current element with event handlers hooked</returns>
-    public static OpenXmlElement SetEventHandler(this OpenXmlElement e, Func<OpenXmlElement, OpenXmlElement> attachHandlerTo)
+    public static OpenXmlElement? SetEventHandler(this OpenXmlElement? e, Func<OpenXmlElement, OpenXmlElement?> attachHandlerTo)
     {
         if (e is null)
         {
-            return e;
+            return null;
         }
 
         return attachHandlerTo(e);
@@ -24,13 +24,13 @@ public static class OpenXmlElementExtensions
     /// </summary>
     /// <param name="element">current element</param>
     /// <returns>Part root element of current element, null if root element is not of OpenXmlPartRootElement.</returns>
-    public static OpenXmlPartRootElement PartRootElement(this OpenXmlElement element)
+    public static OpenXmlPartRootElement? PartRootElement(this OpenXmlElement element)
     {
         ArgumentNullException.ThrowIfNull(element);
 
-        if (element is OpenXmlPartRootElement)
+        if (element is OpenXmlPartRootElement root)
         {
-            return element as OpenXmlPartRootElement;
+            return root;
         }
 
         return element.Ancestors<OpenXmlPartRootElement>().FirstOrDefault();

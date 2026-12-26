@@ -16,7 +16,7 @@ namespace OfficeOpenXml.Benchmarks;
 [Config(typeof(ComparisonConfig))]
 public class ElementScenarios
 {
-    RunProperties runProperties;
+    RunProperties runProperties = null!;
 
     [GlobalSetup]
     public void Setup() => runProperties = BuildRunProperties();
@@ -52,10 +52,10 @@ public class ElementScenarios
         };
 
     [Benchmark]
-    public FontSize GetChild() => runProperties.FontSize;
+    public FontSize? GetChild() => runProperties.FontSize;
 
     [Benchmark]
-    public Italic GetMissingChild() => runProperties.Italic;
+    public Italic? GetMissingChild() => runProperties.Italic;
 
     // The elements are new each time, because they keep what they allocate for their attributes
     [Benchmark]

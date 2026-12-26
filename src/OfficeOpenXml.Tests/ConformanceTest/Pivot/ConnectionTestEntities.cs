@@ -8,17 +8,17 @@ namespace OfficeOpenXml.Tests.Pivot;
 
 public class ConnectionTestEntities
 {
-    string ConnectionString { get; set; }
+    string? ConnectionString { get; set; }
 
-    string DBCommandText { get; set; }
+    string? DBCommandText { get; set; }
 
-    string ConnectionExtUri { get; set; }
+    string? ConnectionExtUri { get; set; }
 
     uint ConnectionId { get; set; }
 
-    string ConnectionOdcFile { get; set; }
+    string? ConnectionOdcFile { get; set; }
 
-    string ConnectionName { get; set; }
+    string? ConnectionName { get; set; }
 
     uint ConnectionType { get; set; }
 
@@ -28,7 +28,7 @@ public class ConnectionTestEntities
 
     bool ConnectionBackground { get; set; }
 
-    string X15ConnectionId { get; set; }
+    string? X15ConnectionId { get; set; }
 
     bool X15ConnectionAutoDelete { get; set; }
 
@@ -36,18 +36,18 @@ public class ConnectionTestEntities
     {
         using (var package = SpreadsheetDocument.Open(stream, false))
         {
-            var connectionsPart = package.WorkbookPart.ConnectionsPart;
-            foreach (Connection connection in connectionsPart.Connections)
+            var connectionsPart = package.WorkbookPart!.ConnectionsPart;
+            foreach (Connection connection in connectionsPart!.Connections!)
             {
-                if (connection.Id == 1)
+                if (connection.Id! == 1)
                 {
-                    ConnectionId = connection.Id;
+                    ConnectionId = connection.Id!;
                     ConnectionOdcFile = connection.ConnectionFile;
                     ConnectionName = connection.Name;
-                    ConnectionType = connection.Type;
-                    ConnectionRefreshedVersion = connection.RefreshedVersion;
-                    ConnectionMinRefreshedVersion = connection.MinRefreshableVersion;
-                    ConnectionBackground = connection.Background;
+                    ConnectionType = connection.Type!;
+                    ConnectionRefreshedVersion = connection.RefreshedVersion!;
+                    ConnectionMinRefreshedVersion = connection.MinRefreshableVersion!;
+                    ConnectionBackground = connection.Background!;
                 }
             }
 
@@ -58,15 +58,15 @@ public class ConnectionTestEntities
             }
 
             X15ConnectionId = x15connection.Id;
-            X15ConnectionAutoDelete = x15connection.AutoDelete;
+            X15ConnectionAutoDelete = x15connection.AutoDelete!;
 
-            var connectionExtension = new ConnectionExtension(x15connection.Parent.OuterXml);
+            var connectionExtension = new ConnectionExtension(x15connection.Parent!.OuterXml);
             ConnectionExtUri = connectionExtension.Uri;
 
             var oleDbPrpoperties = x15connection.OleDbPrpoperties;
-            ConnectionString = oleDbPrpoperties.Connection;
+            ConnectionString = oleDbPrpoperties!.Connection;
             var dbCommand = oleDbPrpoperties.DbCommand;
-            DBCommandText = dbCommand.Text;
+            DBCommandText = dbCommand!.Text;
         }
     }
 
@@ -74,16 +74,16 @@ public class ConnectionTestEntities
     {
         using (var package = SpreadsheetDocument.Open(stream, false))
         {
-            var connectionsPart = package.WorkbookPart.ConnectionsPart;
-            var connection = connectionsPart.Connections.Descendants<X15.Connection>().Where(e => e.Descendants<X15.OleDbPrpoperties>().Any()).First();
+            var connectionsPart = package.WorkbookPart!.ConnectionsPart;
+            var connection = connectionsPart!.Connections!.Descendants<X15.Connection>().Where(e => e.Descendants<X15.OleDbPrpoperties>().Any()).First();
             await Assert.That(connection is not null).IsTrue().Because("Unable to obtain the X15.Connection");
 
-            var oleDbPrpoperties = connection.OleDbPrpoperties;
+            var oleDbPrpoperties = connection!.OleDbPrpoperties;
             await Assert.That(oleDbPrpoperties is not null).IsTrue().Because("Unable to obtain the X15.OleDbPrpoperties");
 
-            var dbTables = oleDbPrpoperties.DbTables;
+            var dbTables = oleDbPrpoperties!.DbTables;
 
-            string connectionString = oleDbPrpoperties.Connection;
+            string connectionString = oleDbPrpoperties.Connection!;
             await Assert.That(connectionString is not null).IsTrue().Because("Unable to obtain the X15.OleDbPrpoperties on Connection");
 
             var dbCommand = oleDbPrpoperties.DbCommand;
@@ -95,15 +95,15 @@ public class ConnectionTestEntities
     {
         using (var package = SpreadsheetDocument.Open(stream, true))
         {
-            var connectionsPart = package.WorkbookPart.ConnectionsPart;
-            var connection = connectionsPart.Connections.Descendants<X15.Connection>().First();
+            var connectionsPart = package.WorkbookPart!.ConnectionsPart;
+            var connection = connectionsPart!.Connections!.Descendants<X15.Connection>().First();
 
             var oleDbPrpoperties = connection.OleDbPrpoperties;
-            oleDbPrpoperties.Connection = ConnectionString;
+            oleDbPrpoperties!.Connection = ConnectionString;
             Console.WriteLine("Edited the OleDbPrpoperties connection");
 
             var dbCommand = oleDbPrpoperties.DbCommand;
-            dbCommand.Text = DBCommandText;
+            dbCommand!.Text = DBCommandText;
             Console.WriteLine("Edited the DbCommand.");
         }
     }
@@ -112,14 +112,14 @@ public class ConnectionTestEntities
     {
         using (var package = SpreadsheetDocument.Open(stream, false))
         {
-            var connectionsPart = package.WorkbookPart.ConnectionsPart;
-            var connection = connectionsPart.Connections.Descendants<X15.Connection>().First();
+            var connectionsPart = package.WorkbookPart!.ConnectionsPart;
+            var connection = connectionsPart!.Connections!.Descendants<X15.Connection>().First();
 
             var oleDbPrpoperties = connection.OleDbPrpoperties;
-            await Assert.That((string)oleDbPrpoperties.Connection).IsEqualTo(ConnectionString);
+            await Assert.That((string?)oleDbPrpoperties!.Connection).IsEqualTo(ConnectionString);
 
             var dbCommand = oleDbPrpoperties.DbCommand;
-            await Assert.That((string)dbCommand.Text).IsEqualTo(DBCommandText);
+            await Assert.That((string?)dbCommand!.Text).IsEqualTo(DBCommandText);
         }
     }
 
@@ -127,18 +127,18 @@ public class ConnectionTestEntities
     {
         using (var package = SpreadsheetDocument.Open(stream, true))
         {
-            var connectionsPart = package.WorkbookPart.ConnectionsPart;
-            var connection = connectionsPart.Connections.Descendants<X15.Connection>().First();
+            var connectionsPart = package.WorkbookPart!.ConnectionsPart;
+            var connection = connectionsPart!.Connections!.Descendants<X15.Connection>().First();
 
             var oleDbPrpoperties = connection.OleDbPrpoperties;
 
-            oleDbPrpoperties.DbCommand.Remove();
+            oleDbPrpoperties!.DbCommand!.Remove();
             Console.WriteLine("Deleted The DbCommand.");
 
             oleDbPrpoperties.Remove();
             Console.WriteLine("Deleted The OleDbPrpoperties.");
 
-            connection.Parent.Parent.Parent.Remove();
+            connection.Parent!.Parent!.Parent!.Remove();
             Console.WriteLine("Deleted The Connection.");
         }
     }
@@ -148,9 +148,9 @@ public class ConnectionTestEntities
         using (var package = SpreadsheetDocument.Open(stream, false))
         {
             var hasConnection = false;
-            foreach (Connection connection in package.WorkbookPart.ConnectionsPart.Connections)
+            foreach (Connection connection in package.WorkbookPart!.ConnectionsPart!.Connections!)
             {
-                if (connection.Id == 1)
+                if (connection.Id! == 1)
                 {
                     hasConnection = true;
                 }
@@ -164,8 +164,8 @@ public class ConnectionTestEntities
     {
         using (var package = SpreadsheetDocument.Open(stream, true))
         {
-            var connectionsPart = package.WorkbookPart.ConnectionsPart;
-            var connectionNum = connectionsPart.Connections.Descendants<X15.Connection>().Count();
+            var connectionsPart = package.WorkbookPart!.ConnectionsPart;
+            var connectionNum = connectionsPart!.Connections!.Descendants<X15.Connection>().Count();
 
             var x15connection = new X15.Connection
             {
@@ -206,7 +206,7 @@ public class ConnectionTestEntities
             connection.AppendChild(connectionExtensionList);
             Console.WriteLine("Added the ConnectionExtensionList.");
 
-            package.WorkbookPart.ConnectionsPart.Connections.Append(connection);
+            package.WorkbookPart.ConnectionsPart!.Connections!.Append(connection);
             Console.WriteLine("Added the Connection.");
         }
     }
@@ -215,11 +215,11 @@ public class ConnectionTestEntities
     {
         using (var package = SpreadsheetDocument.Open(stream, true))
         {
-            var connectionsPart = package.WorkbookPart.ConnectionsPart;
+            var connectionsPart = package.WorkbookPart!.ConnectionsPart;
 
-            X15.Connection connection = null;
+            X15.Connection? connection = null;
 
-            foreach (var x15connection in connectionsPart.Connections.Descendants<X15.Connection>())
+            foreach (var x15connection in connectionsPart!.Connections!.Descendants<X15.Connection>())
             {
                 if (x15connection.OleDbPrpoperties is not null)
                 {
@@ -227,11 +227,11 @@ public class ConnectionTestEntities
                 }
             }
 
-            await Assert.That(connection.OleDbPrpoperties is not null).IsTrue().Because("Missing X15.OleDbPrpoperties element.");
-            await Assert.That((string)connection.OleDbPrpoperties.Connection).IsEqualTo(ConnectionString);
+            await Assert.That(connection!.OleDbPrpoperties is not null).IsTrue().Because("Missing X15.OleDbPrpoperties element.");
+            await Assert.That((string?)connection.OleDbPrpoperties!.Connection).IsEqualTo(ConnectionString);
 
             await Assert.That(connection.OleDbPrpoperties is not null).IsTrue().Because("Missing X15.DbCommand element.");
-            await Assert.That((string)connection.OleDbPrpoperties.DbCommand.Text).IsEqualTo(DBCommandText);
+            await Assert.That((string?)connection.OleDbPrpoperties!.DbCommand!.Text).IsEqualTo(DBCommandText);
         }
     }
 }

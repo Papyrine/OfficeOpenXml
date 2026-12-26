@@ -53,10 +53,10 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
         using (var package = file.Open(false))
         {
             var part = package.DescendantParts().Where(p => p.IsReflectable()).FirstOrDefault();
-            var dom = part.RootElement;
-            var e1 = dom.Descendants().Where(d => !d.HasChildren).PickSecond();
+            var dom = part!.RootElement;
+            var e1 = dom!.Descendants().Where(d => !d.HasChildren).PickSecond();
             var e2 = dom.Descendants().Where(d => !d.HasChildren).PickFirst(d => d != e1);
-            await Assert.That(e2.ChildElements).IsEquivalentTo(e1.ChildElements, CollectionOrdering.Matching);
+            await Assert.That(e2!.ChildElements).IsEquivalentTo(e1!.ChildElements, CollectionOrdering.Matching);
         }
     }
 
@@ -616,14 +616,14 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
         using (var package = testfile.Open(false))
         {
             var part = package.DescendantParts().Where(p => p.IsReflectable()).FirstOrDefault();
-            var dom = part.RootElement;
-            var e1 = dom.Descendants().Where(d => !d.ExtendedAttributes.Any()).PickSecond();
+            var dom = part!.RootElement;
+            var e1 = dom!.Descendants().Where(d => !d.ExtendedAttributes.Any()).PickSecond();
 
-            await Assert.That(e1.ExtendedAttributes).IsNotNull();
+            await Assert.That(e1!.ExtendedAttributes).IsNotNull();
 
             var e2 = dom.Descendants().Where(d => !d.ExtendedAttributes.Any()).PickFirst(d => d != e1);
 
-            await Assert.That(e2.ExtendedAttributes).IsNotNull();
+            await Assert.That(e2!.ExtendedAttributes).IsNotNull();
             await Assert.That(e2.ExtendedAttributes).IsEquivalentTo(e1.ExtendedAttributes, CollectionOrdering.Matching);
         }
     }
@@ -1997,7 +1997,7 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
         using (var target = testfile.Open(true))
         {
             Console.WriteLine("Loading target MainPart...");
-            var hostPart = GetSlidePart(target);
+            var hostPart = GetSlidePart(target)!;
 
             if (!hostPart.IsReflectable())
             {
@@ -2019,7 +2019,7 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
         using (var target = testfile.Open(true))
         {
             Console.WriteLine("Loading target MainPart...");
-            var hostPart = GetLastSheetPart(target);
+            var hostPart = GetLastSheetPart(target)!;
 
             if (!hostPart.IsReflectable())
             {
@@ -2048,11 +2048,11 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
                                                                                                   using (var testfile = TestAssets.OpenFile(testPath, false))
                                                                                                   using (var testPackage = testfile.Open(false))
                                                                                                   {
-                                                                                                      var root = sourcePackage.MainPart().RootElement();
+                                                                                                      var root = sourcePackage.MainPart().RootElement()!;
 
-                                                                                                      GetFirstChild(root).AppendChild(testPackage.MainPart().RootElement().Elements().FirstOrDefault());
+                                                                                                      GetFirstChild(root)!.AppendChild(testPackage.MainPart().RootElement()!.Elements().FirstOrDefault());
 
-                                                                                                      root.PartRootElement().Save();
+                                                                                                      root.PartRootElement()!.Save();
                                                                                                   }
                                                                                               });
 
@@ -2070,8 +2070,8 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
         using (var testpackage = testfile.Open(true))
         {
             var root = testpackage.MainPart().RootElement();
-            var root2 = new Document(sourcePackage.MainPart().RootElement().OuterXml);
-            root2.Save(testpackage.MainPart() as MainDocumentPart);
+            var root2 = new Document(sourcePackage.MainPart().RootElement()!.OuterXml);
+            root2.Save((MainDocumentPart) testpackage.MainPart());
         }
     }
 
@@ -2085,7 +2085,7 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
             var root = testpackage.MainPart().RootElement();
             var document = await Assert.That(root).IsTypeOf<Document>();
 
-            document.GetPartRootElement().Save();
+            document!.GetPartRootElement()!.Save();
         }
     }
 
@@ -2098,7 +2098,7 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
         {
             var unknowns = testpackage.DescendantParts()
                 .Where(p => p.IsReflectable())
-                .SelectMany(p => p.RootElement().Descendants<OpenXmlUnknownElement>())
+                .SelectMany(p => p.RootElement()!.Descendants<OpenXmlUnknownElement>())
                 .ToList();
 
             await Assert.That(unknowns).IsNotEmpty();
@@ -2117,10 +2117,10 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
         using (var testfile = TestAssets.OpenFile(path, false))
         using (var package = testfile.Open(false))
         {
-            var doc = (package as WordprocessingDocument).MainDocumentPart.Document;
+            var doc = ((WordprocessingDocument) package).MainDocumentPart!.Document;
 
             // OfficeOpenXml.Drawing.LockedCanvas
-            var element = doc.Descendants().Where(e => e.LocalName == "lockedCanvas").FirstOrDefault();
+            var element = doc!.Descendants().Where(e => e.LocalName == "lockedCanvas").FirstOrDefault();
             if (element is null)
             {
                 Console.WriteLine("Warning: No lockedCanvas element found in specified document.");
@@ -2183,11 +2183,11 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
                 // xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml" mc:Ignorable="w14">
                 //   ....
                 // </w:fonts>
-                var fontTablePart = (package as WordprocessingDocument).MainDocumentPart.GetPartsOfType<FontTablePart>().First();
+                var fontTablePart = ((WordprocessingDocument) package).MainDocumentPart!.GetPartsOfType<FontTablePart>().First();
                 var fonts = fontTablePart.Fonts;
 
                 // check if mc:Ignorable="w14" and if there is an attribute named xmlns:w14
-                var ignorable = fonts.GetAttributes().Where(a => a.LocalName == "Ignorable" && a.Value == "w14").FirstOrDefault();
+                var ignorable = fonts!.GetAttributes().Where(a => a.LocalName == "Ignorable" && a.Value == "w14").FirstOrDefault();
                 if (ignorable == default(OpenXmlAttribute))
                 {
                     Assert.Fail(string.Format("No mc:Ignorable attribute with value {0} exists", "w14"));
@@ -2213,11 +2213,11 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
                 // <w:fonts mc:Ignorable="w14" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
                 //   ....
                 // </w>
-                var fontTablePart = (package as WordprocessingDocument).MainDocumentPart.GetPartsOfType<FontTablePart>().First();
+                var fontTablePart = ((WordprocessingDocument) package).MainDocumentPart!.GetPartsOfType<FontTablePart>().First();
                 var fonts = fontTablePart.Fonts;
 
                 // check if mc:Ignorable="w14" and if there is an attribute named xmlns:w14
-                var ignorable = fonts.GetAttributes().Where(a => a.LocalName == "Ignorable" && a.Value == "w14").FirstOrDefault();
+                var ignorable = fonts!.GetAttributes().Where(a => a.LocalName == "Ignorable" && a.Value == "w14").FirstOrDefault();
                 if (ignorable == default(OpenXmlAttribute))
                 {
                     Assert.Fail(string.Format("No mc:Ignorable attribute with value {0} exists", "w14"));

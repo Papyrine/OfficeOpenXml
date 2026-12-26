@@ -5,7 +5,7 @@ namespace OfficeOpenXml.Generator.Models;
 
 public class SchemaAttribute
 {
-    public QName QName { get; set; } = null!;
+    public required QName QName { get; init; }
 
     public string PropertyName
     {
@@ -21,11 +21,11 @@ public class SchemaAttribute
         set;
     }
 
-    public string Type { get; set; } = null!;
+    public required string Type { get; init; }
 
     public OfficeVersion Version { get; set; }
 
-    public string PropertyComments { get; set; } = null!;
+    public required string PropertyComments { get; init; }
 
     public IEnumerable<Validator> Validators { get; set; } = [];
 }

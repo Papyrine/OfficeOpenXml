@@ -16,11 +16,11 @@ public class Particle
 
     public bool RequireFilter { get; set; }
 
-    public TypedQName Name { get; set; } = null!;
+    public TypedQName? Name { get; init; }
 
     public ParticleType Kind { get; set; }
 
-    public string Namespace { get; set; } = null!;
+    public string? Namespace { get; init; }
 
     public IEnumerable<ParticleVersion> Occurs { get; set; } = defaultOccurs;
 

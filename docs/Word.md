@@ -60,7 +60,7 @@ document.Body.AddTable(
 
 var bytes = document.ToArray();
 ```
-<sup><a href='/src/OfficeOpenXml.Tests/Word/WordSamples.cs#L14-L29' title='Snippet source file'>snippet source</a> | <a href='#snippet-NestedBuilder' title='Start of snippet'>anchor</a></sup>
+<sup><a href='/src/OfficeOpenXml.Tests/Word/WordSamples.cs#L12-L27' title='Snippet source file'>snippet source</a> | <a href='#snippet-NestedBuilder' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 The cursor suits a document written front to back:
@@ -89,7 +89,7 @@ using (builder.Row())
     builder.Write("B");
 }
 ```
-<sup><a href='/src/OfficeOpenXml.Tests/Word/WordSamples.cs#L39-L62' title='Snippet source file'>snippet source</a> | <a href='#snippet-CursorBuilder' title='Start of snippet'>anchor</a></sup>
+<sup><a href='/src/OfficeOpenXml.Tests/Word/WordSamples.cs#L37-L60' title='Snippet source file'>snippet source</a> | <a href='#snippet-CursorBuilder' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 `PushFormatting` scopes character, paragraph, cell, row and table formatting together, and every
@@ -112,7 +112,7 @@ foreach (var paragraph in document.Body.Paragraphs)
     Console.WriteLine(paragraph.Text);
 }
 ```
-<sup><a href='/src/OfficeOpenXml.Tests/Word/WordSamples.cs#L74-L83' title='Snippet source file'>snippet source</a> | <a href='#snippet-Reading' title='Start of snippet'>anchor</a></sup>
+<sup><a href='/src/OfficeOpenXml.Tests/Word/WordSamples.cs#L72-L81' title='Snippet source file'>snippet source</a> | <a href='#snippet-Reading' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 The part worth knowing about is the resolver, which answers what formatting *applies* rather than
@@ -123,7 +123,7 @@ what is written:
 ```cs
 var font = document.Formatting.FontFor(run, paragraph, tableStyleId: "Branded");
 ```
-<sup><a href='/src/OfficeOpenXml.Tests/Word/WordSamples.cs#L100-L104' title='Snippet source file'>snippet source</a> | <a href='#snippet-ResolvingFormatting' title='Start of snippet'>anchor</a></sup>
+<sup><a href='/src/OfficeOpenXml.Tests/Word/WordSamples.cs#L98-L102' title='Snippet source file'>snippet source</a> | <a href='#snippet-ResolvingFormatting' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 Content that is not plain text is reachable too — a link resolves back to the address it points at,
@@ -146,7 +146,7 @@ Console.WriteLine($"{field.Code} = {field.Value}");
 var level = document.Numbering.LevelFor(paragraphs[2].List!.Value)!;
 Console.WriteLine($"{level.Format} in {level.Font.Name}");
 ```
-<sup><a href='/src/OfficeOpenXml.Tests/Word/WordSamples.cs#L123-L138' title='Snippet source file'>snippet source</a> | <a href='#snippet-ReadingContent' title='Start of snippet'>anchor</a></sup>
+<sup><a href='/src/OfficeOpenXml.Tests/Word/WordSamples.cs#L121-L136' title='Snippet source file'>snippet source</a> | <a href='#snippet-ReadingContent' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 Each of those is its own view: `HyperlinkView` resolves the relationship back to the address, and
@@ -207,7 +207,7 @@ document.Body.AddTable(
         table.Row("Grant", "1,200");
     });
 ```
-<sup><a href='/src/OfficeOpenXml.Tests/Word/WordSamples.cs#L150-L183' title='Snippet source file'>snippet source</a> | <a href='#snippet-TableStyles' title='Start of snippet'>anchor</a></sup>
+<sup><a href='/src/OfficeOpenXml.Tests/Word/WordSamples.cs#L148-L181' title='Snippet source file'>snippet source</a> | <a href='#snippet-TableStyles' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 Each block is a `TableStyleConditional`, and reading one back is `StyleView.ConditionalFormats`.
@@ -322,7 +322,7 @@ var raw = table.ToOpenXml();
 using var document = Document.Create();
 document.Body.AppendElement(raw);
 ```
-<sup><a href='/src/OfficeOpenXml.Tests/Word/WordSamples.cs#L193-L201' title='Snippet source file'>snippet source</a> | <a href='#snippet-EscapeHatch' title='Start of snippet'>anchor</a></sup>
+<sup><a href='/src/OfficeOpenXml.Tests/Word/WordSamples.cs#L191-L199' title='Snippet source file'>snippet source</a> | <a href='#snippet-EscapeHatch' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 This is deliberate and load-bearing. A library that adopts this does so a piece at a time,

@@ -3,7 +3,6 @@
   <PropertyGroup>
     <TargetFramework>net11.0</TargetFramework>
     <OutputType>Exe</OutputType>
-    <Nullable>disable</Nullable>
     <!-- Benchmarks can't be static -->
     <NoWarn>$(NoWarn);CA1822</NoWarn>
   </PropertyGroup>

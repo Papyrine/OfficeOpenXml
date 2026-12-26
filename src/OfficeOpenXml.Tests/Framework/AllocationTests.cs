@@ -1,6 +1,4 @@
-﻿#nullable enable
-
-#if NET
+﻿#if NET
 
 using OfficeOpenXml.Features;
 using OfficeOpenXml.Wordprocessing;

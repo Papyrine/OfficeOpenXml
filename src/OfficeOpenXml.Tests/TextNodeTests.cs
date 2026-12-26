@@ -56,7 +56,7 @@ public class TextNodeTests
     public async Task IsKeptWhenReading(string text)
     {
         var xml = $"<w:p {namespaceDeclaration}>{text}<w:r /></w:p>";
-        (string Name, Func<OpenXmlElement, object> Read)[] members =
+        (string Name, Func<OpenXmlElement, object?> Read)[] members =
         [
             ("HasAttributes", _ => _.HasAttributes),
             ("GetAttributes", _ => _.GetAttributes()),

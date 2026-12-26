@@ -1,5 +1,3 @@
-#nullable enable
-
 using System.IO.Compression;
 using OfficeOpenXml.Presentation;
 using OfficeOpenXml.Spreadsheet;

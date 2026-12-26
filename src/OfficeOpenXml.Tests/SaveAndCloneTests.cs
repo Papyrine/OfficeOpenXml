@@ -19,8 +19,8 @@ public class SaveAndCloneTests
             using (var source = WordprocessingDocument.Open(stream, false))
             using (var clone = source.Clone())
             {
-                var body = clone.MainDocumentPart.Document.Body;
-                body.InsertBefore(new Paragraph(new Run(new Text("Hello World"))), body.FirstChild);
+                var body = clone.MainDocumentPart!.Document!.Body;
+                body!.InsertBefore(new Paragraph(new Run(new Text("Hello World"))), body.FirstChild);
                 using (var temp = clone.Clone(file.Path))
                 {
                     // clean up the temp package.
@@ -83,31 +83,31 @@ public class SaveAndCloneTests
             {
                 using (var clone1 = source.Clone())
                 {
-                    var body1 = clone1.MainDocumentPart.Document.Body;
-                    body1.GetFirstChild<Paragraph>()
+                    var body1 = clone1.MainDocumentPart!.Document!.Body;
+                    body1!.GetFirstChild<Paragraph>()!
                         .InsertBeforeSelf(new Paragraph(new Run(new Text("Clone 1"))));
 
                     using (var tempFile = TemporaryFile.Create())
                     using (var clone2 = clone1.Clone(tempFile.Path))
                     {
-                        var body2 = clone2.MainDocumentPart.Document.Body;
-                        body2.GetFirstChild<Paragraph>()
+                        var body2 = clone2.MainDocumentPart!.Document!.Body;
+                        body2!.GetFirstChild<Paragraph>()!
                             .InsertBeforeSelf(new Paragraph(new Run(new Text("Clone 2"))));
                     }
 
                     // Clone clone1 again.
                     using (var clone3 = clone1.Clone())
                     {
-                        var body3 = clone3.MainDocumentPart.Document.Body;
-                        body3.GetFirstChild<Paragraph>()
+                        var body3 = clone3.MainDocumentPart!.Document!.Body;
+                        body3!.GetFirstChild<Paragraph>()!
                             .InsertBeforeSelf(new Paragraph(new Run(new Text("Clone 3"))));
                     }
 
                     // Clone source again.
                     using (var clone4 = source.Clone())
                     {
-                        var body4 = clone4.MainDocumentPart.Document.Body;
-                        body4.GetFirstChild<Paragraph>()
+                        var body4 = clone4.MainDocumentPart!.Document!.Body;
+                        body4!.GetFirstChild<Paragraph>()!
                             .InsertBeforeSelf(new Paragraph(new Run(new Text("Clone 4"))));
                     }
                 }
@@ -125,8 +125,8 @@ public class SaveAndCloneTests
             {
                 using (var clone = source.Clone())
                 {
-                    var body = clone.MainDocumentPart.Document.Body;
-                    body.GetFirstChild<Paragraph>().InsertBeforeSelf(new Paragraph(new Run(new Text("Hello"))));
+                    var body = clone.MainDocumentPart!.Document!.Body;
+                    body!.GetFirstChild<Paragraph>()!.InsertBeforeSelf(new Paragraph(new Run(new Text("Hello"))));
                 }
             });
         }
@@ -143,14 +143,14 @@ public class SaveAndCloneTests
                 using (var clone = wordDoc.Clone())
                 {
                     var secondClone = clone.Clone();
-                    secondClone.MainDocumentPart.Document.Body
-                        .GetFirstChild<Paragraph>()
+                    secondClone.MainDocumentPart!.Document!.Body!
+                        .GetFirstChild<Paragraph>()!
                         .InsertBeforeSelf(new Paragraph(new Run(new Text("Changes."))));
                     secondClone.Package.Save();
 
                     // Change the main document part.
-                    clone.MainDocumentPart.Document.Body
-                            .GetFirstChild<Paragraph>()
+                    clone.MainDocumentPart!.Document!.Body!
+                            .GetFirstChild<Paragraph>()!
                             .InsertBeforeSelf(new Paragraph(new Run(new Text("Changes."))));
 
                     // Create a new Custom XML part.
@@ -167,8 +167,8 @@ public class SaveAndCloneTests
                     clone.Package.Save();
 
                     var thirdClone = clone.Clone();
-                    thirdClone.MainDocumentPart.Document.Body
-                        .GetFirstChild<Paragraph>()
+                    thirdClone.MainDocumentPart!.Document!.Body!
+                        .GetFirstChild<Paragraph>()!
                         .InsertBeforeSelf(new Paragraph(new Run(new Text("Changes."))));
                     thirdClone.Package.Save();
 
@@ -261,7 +261,7 @@ public class SaveAndCloneTests
                        AutoSave = false
                    }))
             {
-                await Assert.That(package.MainDocumentPart.Document).IsNull();
+                await Assert.That(package.MainDocumentPart!.Document).IsNull();
                 package.MainDocumentPart.Document = new();
                 await Assert.That(package.MainDocumentPart.Document).IsNotNull();
 
@@ -287,11 +287,11 @@ public class SaveAndCloneTests
         using (var memoryStream = new MemoryStream())
         using (var dest = source.Clone(memoryStream))
         {
-            var document = dest.MainDocumentPart.Document;
-            var body = document.Body;
+            var document = dest.MainDocumentPart!.Document;
+            var body = document!.Body;
 
             // Make whatever changes you want to make on any part of the document.
-            body.GetFirstChild<Paragraph>().InsertBeforeSelf(new Paragraph(new Run(new Text("Hello World"))));
+            body!.GetFirstChild<Paragraph>()!.InsertBeforeSelf(new Paragraph(new Run(new Text("Hello World"))));
 
             // Get the document element's XML.
             var sb = new StringBuilder();
@@ -357,7 +357,7 @@ public class SaveAndCloneTests
             using (var source = SpreadsheetDocument.Create(stream, SpreadsheetDocumentType.Workbook))
             {
                 source.AddWorkbookPart();
-                source.WorkbookPart.Workbook = new();
+                source.WorkbookPart!.Workbook = new();
                 source.WorkbookPart.Workbook.AppendChild(new Spreadsheet.Sheets());
                 source.Save();
                 source.WorkbookPart.Workbook.AppendChild(new Spreadsheet.Sheets());
@@ -375,7 +375,7 @@ public class SaveAndCloneTests
         using (var stream = new MemoryStream(bytes))
         using (var source = SpreadsheetDocument.Open(stream, false))
         {
-            await Assert.That(source.WorkbookPart.Workbook.ChildElements).HasSingleItem();
+            await Assert.That(source.WorkbookPart!.Workbook!.ChildElements).HasSingleItem();
         }
     }
 
@@ -487,7 +487,7 @@ public class SaveAndCloneTests
 
         // Act
         using var duplicate = presentation.Clone();
-        duplicate.PresentationPart.AddNewPart<SlidePart>();
+        duplicate.PresentationPart!.AddNewPart<SlidePart>();
         duplicate.Save();
 
         // Assert

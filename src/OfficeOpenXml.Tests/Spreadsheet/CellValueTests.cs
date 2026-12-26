@@ -115,11 +115,11 @@ public class CellValueTests
     [Arguments("")]
     [Arguments("other")]
     [Test]
-    public async Task CellDoubleTestFalse(string input)
+    public async Task CellDoubleTestFalse(string? input)
     {
         var value = new CellValue
         {
-            Text = input
+            Text = input!
         };
 
         await Assert.That(value.TryGetDouble(out _)).IsFalse();
@@ -161,11 +161,11 @@ public class CellValueTests
     [Arguments("")]
     [Arguments("other")]
     [Test]
-    public async Task CellIntTestNegative(string input)
+    public async Task CellIntTestNegative(string? input)
     {
         var value = new CellValue
         {
-            Text = input
+            Text = input!
         };
 
         await Assert.That(value.TryGetInt(out _)).IsFalse();
@@ -202,11 +202,11 @@ public class CellValueTests
     [Arguments("")]
     [Arguments("other")]
     [Test]
-    public async Task CellDecimalTestNegative(string input)
+    public async Task CellDecimalTestNegative(string? input)
     {
         var value = new CellValue
         {
-            Text = input
+            Text = input!
         };
 
         await Assert.That(value.TryGetDecimal(out _)).IsFalse();
@@ -269,11 +269,11 @@ public class CellValueTests
     [Arguments("False")]
     [Arguments("True")]
     [Test]
-    public async Task CellBooleanTestNegative(string input)
+    public async Task CellBooleanTestNegative(string? input)
     {
         var value = new CellValue
         {
-            Text = input
+            Text = input!
         };
 
         await Assert.That(value.TryGetBoolean(out _)).IsFalse();

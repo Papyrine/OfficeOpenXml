@@ -10,10 +10,10 @@ public class Int16ValueTests : OpenXmlComparableSimpleValueTests<short>
 
     protected override short[] Values => [short.MinValue, short.MinValue + 1, 0, short.MaxValue - 1, short.MaxValue];
 
-    public Int16ValueTests()
+    public Int16ValueTests() : base(
+        new Int16Value((short)10),
+        new Int16Value((short)10),
+        new Int16Value((short)20))
     {
-        SmallValue1 = new Int16Value((short)10);
-        SmallValue2 = new Int16Value((short)10);
-        LargeValue = new Int16Value((short)20);
     }
 }

@@ -7,7 +7,7 @@ namespace OfficeOpenXml.Generator.Schematron;
 
 public class SchematronEntry
 {
-    public QName Context { get; set; } = null!;
+    public required QName Context { get; init; }
 
     public string Test { get; set; } = string.Empty;
 

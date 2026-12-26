@@ -29,7 +29,7 @@ package.Features.GetRequired<IDisposableFeature>()
 part.Features.GetRequired<IDisposableFeature>()
     .Register(() => Console.WriteLine("The part was removed or closed"));
 ```
-<sup><a href='/src/OfficeOpenXml.Tests/Snippets/FeatureSnippets.cs#L21-L29' title='Snippet source file'>snippet source</a> | <a href='#snippet-DisposableFeature' title='Start of snippet'>anchor</a></sup>
+<sup><a href='/src/OfficeOpenXml.Tests/Snippets/FeatureSnippets.cs#L19-L27' title='Snippet source file'>snippet source</a> | <a href='#snippet-DisposableFeature' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 Packages and parts will have their own implementations of this feature. Elements will retrieve the feature for their containing part if available.
@@ -46,7 +46,7 @@ package.AddPackageEventsFeature();
 var feature = package.Features.GetRequired<IPackageEventsFeature>();
 feature.Change += _ => Console.WriteLine($"Package: {_.Type}");
 ```
-<sup><a href='/src/OfficeOpenXml.Tests/Snippets/FeatureSnippets.cs#L42-L49' title='Snippet source file'>snippet source</a> | <a href='#snippet-PackageEventsFeature' title='Start of snippet'>anchor</a></sup>
+<sup><a href='/src/OfficeOpenXml.Tests/Snippets/FeatureSnippets.cs#L40-L47' title='Snippet source file'>snippet source</a> | <a href='#snippet-PackageEventsFeature' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 > Note: There may be times when the package is changed but an event is not fired. Not all areas have been identified where it would make sense to raise an event. Please file an issue if you find one.
@@ -63,7 +63,7 @@ package.AddPartEventsFeature();
 var feature = package.Features.GetRequired<IPartEventsFeature>();
 feature.Change += _ => Console.WriteLine($"{_.Argument.Uri}: {_.Type}");
 ```
-<sup><a href='/src/OfficeOpenXml.Tests/Snippets/FeatureSnippets.cs#L63-L70' title='Snippet source file'>snippet source</a> | <a href='#snippet-PartEventsFeature' title='Start of snippet'>anchor</a></sup>
+<sup><a href='/src/OfficeOpenXml.Tests/Snippets/FeatureSnippets.cs#L61-L68' title='Snippet source file'>snippet source</a> | <a href='#snippet-PartEventsFeature' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 Generally, assume that there may be a singleton implementation for the events and verify that the part is the correct part.
@@ -82,7 +82,7 @@ part.AddPartRootEventsFeature();
 var feature = part.Features.GetRequired<IPartRootEventsFeature>();
 feature.Change += _ => Console.WriteLine($"{_.Argument.Uri}: {_.Type}");
 ```
-<sup><a href='/src/OfficeOpenXml.Tests/Snippets/FeatureSnippets.cs#L83-L90' title='Snippet source file'>snippet source</a> | <a href='#snippet-PartRootEventsFeature' title='Start of snippet'>anchor</a></sup>
+<sup><a href='/src/OfficeOpenXml.Tests/Snippets/FeatureSnippets.cs#L81-L88' title='Snippet source file'>snippet source</a> | <a href='#snippet-PartRootEventsFeature' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 Generally, assume that there may be a singleton implementation for the events and verify that the part is the correct part.
@@ -114,7 +114,7 @@ var paragraph = new Paragraph();
 // Sets paragraph.ParagraphId to a unique, valid value
 body.AddChild(paragraph);
 ```
-<sup><a href='/src/OfficeOpenXml.Tests/Snippets/FeatureSnippets.cs#L102-L115' title='Snippet source file'>snippet source</a> | <a href='#snippet-ParagraphIdFeature' title='Start of snippet'>anchor</a></sup>
+<sup><a href='/src/OfficeOpenXml.Tests/Snippets/FeatureSnippets.cs#L100-L113' title='Snippet source file'>snippet source</a> | <a href='#snippet-ParagraphIdFeature' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 This feature can also be used to ensure uniqueness among multiple documents with a slight change:
@@ -143,7 +143,7 @@ var paragraph2 = new Paragraph
 };
 body2.AddChild(paragraph2);
 ```
-<sup><a href='/src/OfficeOpenXml.Tests/Snippets/FeatureSnippets.cs#L126-L149' title='Snippet source file'>snippet source</a> | <a href='#snippet-SharedParagraphIdFeature' title='Start of snippet'>anchor</a></sup>
+<sup><a href='/src/OfficeOpenXml.Tests/Snippets/FeatureSnippets.cs#L124-L147' title='Snippet source file'>snippet source</a> | <a href='#snippet-SharedParagraphIdFeature' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 ## LINQ to XML
@@ -166,7 +166,7 @@ var element = new XElement(
 
 part.SetXElement(element);
 ```
-<sup><a href='/src/OfficeOpenXml.Tests/Snippets/FeatureSnippets.cs#L161-L176' title='Snippet source file'>snippet source</a> | <a href='#snippet-SetXElement' title='Start of snippet'>anchor</a></sup>
+<sup><a href='/src/OfficeOpenXml.Tests/Snippets/FeatureSnippets.cs#L159-L174' title='Snippet source file'>snippet source</a> | <a href='#snippet-SetXElement' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 This `XElement` is cached but will be kept in sync with the underlying part if it were to change.

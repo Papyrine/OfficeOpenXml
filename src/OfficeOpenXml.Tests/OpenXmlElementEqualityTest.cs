@@ -14,7 +14,7 @@ public class OpenXmlElementEqualityTest
         var para = new Paragraph(paragraphOuterXmlrsidP001);
 
 #pragma warning disable xUnit2003 // Do not use equality check to test for null value
-        await Assert.That(OpenXmlElementComparers.Default.Equals(null, para)).IsFalse();
+        await Assert.That(OpenXmlElementComparers.Default.Equals(null!, para)).IsFalse();
 #pragma warning restore xUnit2003 // Do not use equality check to test for null value
     }
 
@@ -325,7 +325,7 @@ public class OpenXmlElementEqualityTest
         var second = new Tabs($"<w:tabs {wordNamespace}><w:tab {secondAttributes}/></w:tabs>");
 
         await Assert.That(parsedComparer.Equals(first, second)).IsEqualTo(expected);
-        await Assert.That(OpenXmlElementComparers.Default.Equals(first.FirstChild, second.FirstChild)).IsEqualTo(expected);
+        await Assert.That(OpenXmlElementComparers.Default.Equals(first.FirstChild!, second.FirstChild!)).IsEqualTo(expected);
 
         var firstHash = parsedComparer.GetHashCode(first);
         var secondHash = parsedComparer.GetHashCode(second);
@@ -339,8 +339,8 @@ public class OpenXmlElementEqualityTest
     [Test]
     public async Task ListValueAttributesWithSameTextAreEqual()
     {
-        var first = new Spreadsheet.SheetView(sheetViewXml).GetFirstChild<Spreadsheet.Selection>();
-        var second = new Spreadsheet.SheetView(sheetViewXml).GetFirstChild<Spreadsheet.Selection>();
+        var first = new Spreadsheet.SheetView(sheetViewXml).GetFirstChild<Spreadsheet.Selection>()!;
+        var second = new Spreadsheet.SheetView(sheetViewXml).GetFirstChild<Spreadsheet.Selection>()!;
 
         await Assert.That(parsedComparer.Equals(first, second)).IsTrue();
         await Assert.That(OpenXmlElementComparers.Default.Equals(first, second)).IsTrue();
@@ -358,11 +358,11 @@ public class OpenXmlElementEqualityTest
     [Test]
     public async Task ChangedItemOfAListValueIsCompared()
     {
-        var first = new Spreadsheet.SheetView(sheetViewXml).GetFirstChild<Spreadsheet.Selection>();
+        var first = new Spreadsheet.SheetView(sheetViewXml).GetFirstChild<Spreadsheet.Selection>()!;
         var second = new Spreadsheet.SheetView(sheetViewXml).GetFirstChild<Spreadsheet.Selection>();
-        var references = second.SequenceOfReferences;
+        var references = second!.SequenceOfReferences;
 
-        await Assert.That(references.HasValue).IsTrue();
+        await Assert.That(references!.HasValue).IsTrue();
         await Assert.That(parsedComparer.Equals(first, second)).IsTrue();
         var hash = parsedComparer.GetHashCode(second);
 
@@ -403,9 +403,9 @@ public class OpenXmlElementEqualityTest
 
         await Assert.That(firstParagraph.FirstChild).IsTypeOf<OpenXmlUnknownElement>();
         await Assert.That(parsedComparer.Equals(firstParagraph, secondParagraph)).IsFalse();
-        await Assert.That(parsedComparer.Equals(firstParagraph.FirstChild, secondParagraph.FirstChild)).IsFalse();
-        await Assert.That(OpenXmlElementComparers.Default.Equals(firstParagraph.FirstChild, secondParagraph.FirstChild)).IsFalse();
-        await Assert.That(parsedComparer.GetHashCode(secondParagraph.FirstChild)).IsNotEqualTo(parsedComparer.GetHashCode(firstParagraph.FirstChild));
+        await Assert.That(parsedComparer.Equals(firstParagraph.FirstChild!, secondParagraph.FirstChild!)).IsFalse();
+        await Assert.That(OpenXmlElementComparers.Default.Equals(firstParagraph.FirstChild!, secondParagraph.FirstChild!)).IsFalse();
+        await Assert.That(parsedComparer.GetHashCode(secondParagraph.FirstChild!)).IsNotEqualTo(parsedComparer.GetHashCode(firstParagraph.FirstChild!));
     }
 
     [Test]
@@ -416,7 +416,7 @@ public class OpenXmlElementEqualityTest
         var second = new Paragraph(xml);
 
         await Assert.That(parsedComparer.Equals(first, second)).IsTrue();
-        await Assert.That(OpenXmlElementComparers.Default.Equals(first.FirstChild, second.FirstChild)).IsTrue();
+        await Assert.That(OpenXmlElementComparers.Default.Equals(first.FirstChild!, second.FirstChild!)).IsTrue();
         await Assert.That(parsedComparer.GetHashCode(second)).IsEqualTo(parsedComparer.GetHashCode(first));
     }
 }

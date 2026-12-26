@@ -110,7 +110,7 @@ readonly struct ParticleCollection : IEnumerable<OpenXmlElement>
 
         while (enumerator.MoveNext())
         {
-            var data = enumerator.Current;
+            var data = enumerator.Current!;
             var compared = elementPath.CompareTo(enumerator.Path);
 
             if (compared < 0)
@@ -121,7 +121,7 @@ readonly struct ParticleCollection : IEnumerable<OpenXmlElement>
             {
                 var result = enumerator.Current;
 
-                while (enumerator.MoveNext() && enumerator.Path.Equals(elementPath))
+                while (enumerator.MoveNext() && elementPath.Equals(enumerator.Path))
                 {
                     result = enumerator.Current;
                 }
@@ -189,15 +189,15 @@ readonly struct ParticleCollection : IEnumerable<OpenXmlElement>
     {
         ParticleCollection collection = collection;
 
-        public OpenXmlElement Current { get; private set; } = default!;
+        public OpenXmlElement? Current { get; private set; }
 
-        public ParticlePath Path { get; private set; } = null!;
+        public ParticlePath? Path { get; private set; }
 
         bool Complete()
         {
             collection = default;
-            Path = null!;
-            Current = null!;
+            Path = null;
+            Current = null;
             return false;
         }
 

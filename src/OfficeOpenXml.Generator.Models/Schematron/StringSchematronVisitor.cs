@@ -213,7 +213,7 @@ class StringSchematronVisitor : SchematronVisitor<string>
         return $"typeof({name})";
     }
 
-    static string TypeOf(ElementReference name) => name is null ? "null" : $"builder.CreateQName(\"{name.Name}\")";
+    static string TypeOf(ElementReference? name) => name is null ? "null" : $"builder.CreateQName(\"{name.Name}\")";
 
     static string Literal(AttributeReference a) => $"builder.CreateQName(\"{a.Name}\")";
 

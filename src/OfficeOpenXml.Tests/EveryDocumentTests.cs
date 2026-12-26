@@ -40,7 +40,7 @@ public class EveryDocumentTests
         {
             try
             {
-                using var package = Opener(name)(path);
+                using var package = Opener(name)!(path);
                 result.Opened();
 
                 // Not as an extension method, which would be the one of TestPackageExtensions here
@@ -87,7 +87,7 @@ public class EveryDocumentTests
                 // What is inside an unknown element is unknown too
                 if (element.Parent is not OpenXmlUnknownElement)
                 {
-                    result.UnknownElements.Add($"{Describe(element)} in {Describe(element.Parent)}", name);
+                    result.UnknownElements.Add($"{Describe(element)} in {Describe(element.Parent!)}", name);
                 }
 
                 continue;
@@ -125,7 +125,7 @@ public class EveryDocumentTests
                         _.GetIndexParameters().Length == 0)
     ];
 
-    static Func<string, OpenXmlPackage> Opener(string name) =>
+    static Func<string, OpenXmlPackage>? Opener(string name) =>
         Path.GetExtension(name).ToLowerInvariant() switch
         {
             ".docx" or ".docm" or ".dotx" or ".dotm" => _ => WordprocessingDocument.Open(_, false),
@@ -202,7 +202,7 @@ public class EveryDocumentTests
     {
         readonly SortedDictionary<string, Finding> kinds = new(StringComparer.Ordinal);
 
-        public void Add(string kind, string document, string text = null)
+        public void Add(string kind, string document, string? text = null)
         {
             lock (kinds)
             {
@@ -224,7 +224,7 @@ public class EveryDocumentTests
 
                 if (finding.Texts.Count > textsShown)
                 {
-                    finding.Texts.Remove(finding.Texts.Max);
+                    finding.Texts.Remove(finding.Texts.Max!);
                 }
             }
         }

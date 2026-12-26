@@ -99,7 +99,7 @@ public class BugRegressionTest : OpenXmlDomTestBase
         await Assert.That(items[0].Id).IsEqualTo("Sch_IncompleteContentExpectingComplex");
         await Assert.That(items[0].Node).IsSameReferenceAs(p.FirstChild);
         await Assert.That(items[1].Id).IsEqualTo("Sch_UnexpectedElementContentExpectingComplex");
-        await Assert.That(items[1].RelatedNode).IsSameReferenceAs(p.FirstChild!.NextSibling()!.FirstChild.NextSibling());
+        await Assert.That(items[1].RelatedNode).IsSameReferenceAs(p.FirstChild!.NextSibling()!.FirstChild!.NextSibling());
 
         // append an empty "Choice"
         p.AddNamespaceDeclaration("w14", "http://w14");
@@ -648,7 +648,7 @@ public class BugRegressionTest : OpenXmlDomTestBase
         await Assert.That(tablecellmar.TopMargin).IsSameReferenceAs(tablecellmar.FirstChild);
 
         // the wrong child should still be there.
-        await Assert.That(tablecellmar.FirstChild.NextSibling()).IsSameReferenceAs(wrongChild);
+        await Assert.That(tablecellmar.FirstChild!.NextSibling()).IsSameReferenceAs(wrongChild);
 
         // =========== case for xsd:choice ==============
         var shapeTaget = new ShapeTarget();
@@ -669,9 +669,9 @@ public class BugRegressionTest : OpenXmlDomTestBase
         using (var stream = GetStream(TestFiles.Mailmerge, true))
         using (var doc = WordprocessingDocument.Open(stream, true))
         {
-            var part = doc.MainDocumentPart.DocumentSettingsPart.MailMergeRecipientDataPart;
+            var part = doc.MainDocumentPart!.DocumentSettingsPart!.MailMergeRecipientDataPart;
 
-            await Assert.That(part.MailMergeRecipients).IsNull();
+            await Assert.That(part!.MailMergeRecipients).IsNull();
             await Assert.That(part.Recipients).IsNotNull();
             await Assert.That(part.PartRootElement).IsNotNull();
             await Assert.That(part.PartRootElement).IsTypeOf<Recipients>();
@@ -693,10 +693,10 @@ public class BugRegressionTest : OpenXmlDomTestBase
         using (var stream = GetStream(TestFiles.Animation, true))
         using (var doc = PresentationDocument.Open(stream, true, s))
         {
-            var sp = doc.PresentationPart.GetPartById("rId4") as SlidePart;
-            var t = sp.Slide.ChildElements[2] as Transition;
+            var sp = doc.PresentationPart!.GetPartById("rId4") as SlidePart;
+            var t = sp!.Slide!.ChildElements[2] as Transition;
 
-            await Assert.That(t.ExtendedAttributes).IsEmpty();
+            await Assert.That(t!.ExtendedAttributes).IsEmpty();
             await Assert.That(t.NamespaceDeclarations).HasSingleItem();
         }
     }

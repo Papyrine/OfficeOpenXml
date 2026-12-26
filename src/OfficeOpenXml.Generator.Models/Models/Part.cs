@@ -5,9 +5,9 @@ namespace OfficeOpenXml.Generator.Models;
 
 public class Part
 {
-    public string Name { get; set; } = null!;
+    public required string Name { get; init; }
 
-    public string Base { get; set; } = null!;
+    public required string Base { get; init; }
 
     public bool IsPackage => string.Equals(Base, "OpenXmlPackage", StringComparison.Ordinal);
 
@@ -15,19 +15,19 @@ public class Part
 
     public string? ContentType { get; set; }
 
-    public string RelationshipType { get; set; } = null!;
+    public string? RelationshipType { get; init; }
 
-    public string Target { get; set; } = null!;
+    public string? Target { get; init; }
 
     public OfficeVersion Version { get; set; }
 
     public QName? Root { get; set; }
 
-    public string RootElement { get; set; } = null!;
+    public string? RootElement { get; init; }
 
     public string? Extension { get; set; }
 
-    public PartPaths Paths { get; set; } = null!;
+    public required PartPaths Paths { get; init; }
 
     public IEnumerable<PartChild> Children { get; set; } = [];
 

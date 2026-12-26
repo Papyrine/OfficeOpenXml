@@ -7,7 +7,7 @@ namespace OfficeOpenXml.Benchmarks;
 
 public class BuilderBenchmarks
 {
-    TestBuilder builder;
+    TestBuilder builder = null!;
 
     [GlobalSetup]
     public void Setup() => builder = (TestBuilder) CreateBuilder();
@@ -60,7 +60,7 @@ public class BuilderBenchmarks
     [Benchmark]
     public object SubsequentCall() => builder.OpenEmpty();
 
-    class TestBuilder(TestBuilder builder = null) : OpenXmlPackageBuilder<MyPackage>(builder)
+    class TestBuilder(TestBuilder? builder = null) : OpenXmlPackageBuilder<MyPackage>(builder)
     {
         public override MyPackage Create() => new();
 

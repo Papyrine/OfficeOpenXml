@@ -17,8 +17,8 @@ public class DocxTests01
         using (var stream = GetStream(TestFiles.DataBoundContentControls, true))
         using (var doc = WordprocessingDocument.Open(stream, true))
         {
-            var body = doc.MainDocumentPart.Document.Body;
-            var para = body.Elements<W.Paragraph>().First();
+            var body = doc.MainDocumentPart!.Document!.Body;
+            var para = body!.Elements<W.Paragraph>().First();
             var newPara = new W.Paragraph(
                 new W.Run(
                     new W.Text("Test")));
@@ -39,8 +39,8 @@ public class DocxTests01
         {
             await Assert.That(doc.StrictRelationshipFound).IsTrue();
 
-            var body = doc.MainDocumentPart.Document.Body;
-            var para = body.Elements<W.Paragraph>().First();
+            var body = doc.MainDocumentPart!.Document!.Body;
+            var para = body!.Elements<W.Paragraph>().First();
             var newPara = new W.Paragraph(
                 new W.Run(
                     new W.Text("Test")));
@@ -100,7 +100,7 @@ public class DocxTests01
         using (var doc = WordprocessingDocument.Open(stream, false))
         {
             var mdp = doc.MainDocumentPart;
-            var cnt = mdp.Document.Descendants().Count();
+            var cnt = mdp!.Document!.Descendants().Count();
             var v = new OpenXmlValidator(FileFormatVersions.Office2013);
             var errs = v.Validate(doc);
 
@@ -114,7 +114,7 @@ public class DocxTests01
         using (var stream = GetStream(TestFiles.Hyperlink, true))
         using (var doc = WordprocessingDocument.Open(stream, true))
         {
-            var footer = doc.MainDocumentPart.AddNewPart<FooterPart>();
+            var footer = doc.MainDocumentPart!.AddNewPart<FooterPart>();
             footer.Footer = new();
             var v = new OpenXmlValidator(FileFormatVersions.Office2013);
             var errs = v.Validate(doc);
@@ -132,8 +132,8 @@ public class DocxTests01
             var corePart = doc.CoreFilePropertiesPart;
             var appPart = doc.ExtendedFilePropertiesPart;
 
-            doc.DeletePart(corePart);
-            doc.DeletePart(appPart);
+            doc.DeletePart(corePart!);
+            doc.DeletePart(appPart!);
             var cfpp = doc.AddCoreFilePropertiesPart();
 
             var xml = "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><coreProperties><title>hello</title></coreProperties>";
@@ -214,7 +214,7 @@ public class DocxTests01
         {
             var mdp = doc.MainDocumentPart;
 
-            doc.DeletePart(mdp);
+            doc.DeletePart(mdp!);
 
             var wpcp = doc.AddNewPart<RibbonExtensibilityPart>();
             var v = new OpenXmlValidator(FileFormatVersions.Office2013);
@@ -230,7 +230,7 @@ public class DocxTests01
         using (var stream = GetStream(TestFiles.Hyperlink, true))
         using (var doc = WordprocessingDocument.Open(stream, true))
         {
-            var wpcp = doc.MainDocumentPart.AddNewPart<WordprocessingCommentsPart>("application/vnd.openxmlformats-officedocument.wordprocessingml.comments+xml", "rid1232131");
+            var wpcp = doc.MainDocumentPart!.AddNewPart<WordprocessingCommentsPart>("application/vnd.openxmlformats-officedocument.wordprocessingml.comments+xml", "rid1232131");
             wpcp.Comments = new();
             var v = new OpenXmlValidator(FileFormatVersions.Office2013);
             var errs = v.Validate(doc);
@@ -247,7 +247,7 @@ public class DocxTests01
         {
             Assert.ThrowsExactly<ArgumentOutOfRangeException>(() =>
             {
-                doc.MainDocumentPart.AddNewPart<WordprocessingCommentsPart>("myfunnycontenttype", "rid1232131");
+                doc.MainDocumentPart!.AddNewPart<WordprocessingCommentsPart>("myfunnycontenttype", "rid1232131");
             });
         }
     }
@@ -258,7 +258,7 @@ public class DocxTests01
         using (var stream = GetStream(TestFiles.Hyperlink, true))
         using (var doc = WordprocessingDocument.Open(stream, true))
         {
-            var wpcp = doc.MainDocumentPart.AddNewPart<WordprocessingCommentsPart>("rid123123");
+            var wpcp = doc.MainDocumentPart!.AddNewPart<WordprocessingCommentsPart>("rid123123");
             wpcp.Comments = new();
             var v = new OpenXmlValidator(FileFormatVersions.Office2013);
             var errs = v.Validate(doc);
@@ -273,7 +273,7 @@ public class DocxTests01
         using (var stream = GetStream(TestFiles.Hyperlink, true))
         using (var doc = WordprocessingDocument.Open(stream, true))
         {
-            var wpcp = doc.MainDocumentPart.AddNewPart<WordprocessingCommentsPart>();
+            var wpcp = doc.MainDocumentPart!.AddNewPart<WordprocessingCommentsPart>();
             wpcp.Comments = new();
             var v = new OpenXmlValidator(FileFormatVersions.Office2013);
             var errs = v.Validate(doc);
@@ -306,7 +306,7 @@ public class DocxTests01
         using (var doc = WordprocessingDocument.Open(stream, true))
         {
             var mdp = doc.MainDocumentPart;
-            var hl = mdp.HyperlinkRelationships;
+            var hl = mdp!.HyperlinkRelationships;
 
             mdp.AddExternalRelationship(
                 ResourceRelationshipType,
@@ -345,7 +345,7 @@ public class DocxTests01
         using (var package = Package.Open(stream, FileMode.Open, FileAccess.ReadWrite))
         using (var doc = WordprocessingDocument.Open(package))
         {
-            var cnt = doc.MainDocumentPart.Document.Descendants().Count();
+            var cnt = doc.MainDocumentPart!.Document!.Descendants().Count();
             var v = new OpenXmlValidator(FileFormatVersions.Office2013);
 
             await Assert.That(v.Validate(doc)).IsEmpty();
@@ -365,7 +365,7 @@ public class DocxTests01
 
             using (var doc = WordprocessingDocument.Open(package, openSettings))
             {
-                var cnt = doc.MainDocumentPart.Document.Descendants().Count();
+                var cnt = doc.MainDocumentPart!.Document!.Descendants().Count();
                 var s = doc.MarkupCompatibilityProcessSettings;
 
                 var v = new OpenXmlValidator(FileFormatVersions.Office2013);
@@ -384,7 +384,7 @@ public class DocxTests01
             Assert.ThrowsExactly<OpenXmlPackageException>(() =>
             {
                 doc.AddMainDocumentPart();
-                doc.MainDocumentPart.Document =
+                doc.MainDocumentPart!.Document =
                     new(
                         new W.Body(
                             new W.Paragraph(
@@ -403,7 +403,7 @@ public class DocxTests01
         using (var doc = WordprocessingDocument.Create(package, WordprocessingDocumentType.Document))
         {
             doc.AddMainDocumentPart();
-            doc.MainDocumentPart.Document =
+            doc.MainDocumentPart!.Document =
                 new(
                     new W.Body(
                         new W.Paragraph(
@@ -425,7 +425,7 @@ public class DocxTests01
         using (var doc = WordprocessingDocument.Create(ms, WordprocessingDocumentType.Document))
         {
             doc.AddMainDocumentPart();
-            doc.MainDocumentPart.Document =
+            doc.MainDocumentPart!.Document =
                 new(
                     new W.Body(
                         new W.Paragraph(
@@ -447,9 +447,9 @@ public class DocxTests01
         using (var doc = WordprocessingDocument.Open(stream, false))
         {
             var mdp = doc.MainDocumentPart;
-            var fp = mdp.Document.Body.ElementAtOrDefault(0);
+            var fp = mdp!.Document!.Body!.ElementAtOrDefault(0);
 
-            fp.AddAnnotation("Test");
+            fp!.AddAnnotation("Test");
 
             await Assert.That(fp.Annotation(typeof(string))).IsNotNull();
             await Assert.That(fp.Annotation<string>()).IsNotNull();
@@ -472,7 +472,7 @@ public class DocxTests01
         using (var doc = WordprocessingDocument.Open(stream, false))
         {
             var mdp = doc.MainDocumentPart;
-            mdp.AddAnnotation("Test");
+            mdp!.AddAnnotation("Test");
 
             var firstAnno = mdp.Annotation(typeof(string));
             var f = mdp.Annotation<string>();
@@ -495,7 +495,7 @@ public class DocxTests01
         using (var doc = WordprocessingDocument.Open(stream, true))
         {
             var mdp = doc.MainDocumentPart;
-            var r = mdp.GetReferenceRelationship("rId26");
+            var r = mdp!.GetReferenceRelationship("rId26");
 
             mdp.DeleteReferenceRelationship("rId26");
 
@@ -515,7 +515,7 @@ public class DocxTests01
         {
             var mdp = doc.MainDocumentPart;
 
-            Assert.ThrowsExactly<KeyNotFoundException>(() => mdp.GetReferenceRelationship("rId1"));
+            Assert.ThrowsExactly<KeyNotFoundException>(() => mdp!.GetReferenceRelationship("rId1"));
         }
     }
 
@@ -526,9 +526,9 @@ public class DocxTests01
         using (var doc = WordprocessingDocument.Open(stream, false))
         {
             var mdp = doc.MainDocumentPart;
-            var f = mdp.Document.Body.GetFirstChild<W.Paragraph>();
+            var f = mdp!.Document!.Body!.GetFirstChild<W.Paragraph>();
 
-            await Assert.That(f.Ancestors()).IsNotNull();
+            await Assert.That(f!.Ancestors()).IsNotNull();
             await Assert.That(f.Ancestors<W.Paragraph>()).IsNotNull();
         }
     }
@@ -540,13 +540,13 @@ public class DocxTests01
         using (var doc = WordprocessingDocument.Open(stream, false))
         {
             var mdp = doc.MainDocumentPart;
-            var l = mdp.Document.Body.LastChild;
-            var p = l.PreviousSibling();
+            var l = mdp!.Document!.Body!.LastChild;
+            var p = l!.PreviousSibling();
 
             p = l.PreviousSibling<W.Paragraph>();
 
             var f = mdp.Document.Body.GetFirstChild<W.Paragraph>();
-            var n = f.NextSibling();
+            var n = f!.NextSibling();
 
             n = f.NextSibling<W.Paragraph>();
         }
@@ -559,9 +559,9 @@ public class DocxTests01
         using (var doc = WordprocessingDocument.Open(stream, false))
         {
             var mdp = doc.MainDocumentPart;
-            var firstPara = mdp.Document.Body.LastChild;
+            var firstPara = mdp!.Document!.Body!.LastChild;
 
-            firstPara.AddNamespaceDeclaration("f", "http://ericwhite.com");
+            firstPara!.AddNamespaceDeclaration("f", "http://ericwhite.com");
             firstPara.RemoveNamespaceDeclaration("f");
 
             var v = new OpenXmlValidator(FileFormatVersions.Office2013);
@@ -577,9 +577,9 @@ public class DocxTests01
         using (var doc = WordprocessingDocument.Open(stream, false))
         {
             var mdp = doc.MainDocumentPart;
-            var firstPara = mdp.Document.Body.LastChild;
+            var firstPara = mdp!.Document!.Body!.LastChild;
 
-            firstPara.ClearAllAttributes();
+            firstPara!.ClearAllAttributes();
 
             var v = new OpenXmlValidator(FileFormatVersions.Office2013);
 
@@ -594,8 +594,8 @@ public class DocxTests01
         using (var doc = WordprocessingDocument.Open(stream, false))
         {
             var mdp = doc.MainDocumentPart;
-            var firstPara = mdp.Document.Body.LastChild;
-            var p = firstPara.LookupPrefix("http://schemas.openxmlformats.org/wordprocessingml/2006/main");
+            var firstPara = mdp!.Document!.Body!.LastChild;
+            var p = firstPara!.LookupPrefix("http://schemas.openxmlformats.org/wordprocessingml/2006/main");
             var v = new OpenXmlValidator(FileFormatVersions.Office2013);
 
             await Assert.That(v.Validate(doc)).IsEmpty();
@@ -609,8 +609,8 @@ public class DocxTests01
         using (var doc = WordprocessingDocument.Open(stream, false))
         {
             var mdp = doc.MainDocumentPart;
-            var firstPara = mdp.Document.Body.FirstChild;
-            var ns = firstPara.NamespaceDeclarations;
+            var firstPara = mdp!.Document!.Body!.FirstChild;
+            var ns = firstPara!.NamespaceDeclarations;
             var v = new OpenXmlValidator(FileFormatVersions.Office2013);
 
             await Assert.That(v.Validate(doc)).IsEmpty();
@@ -624,8 +624,8 @@ public class DocxTests01
         using (var doc = WordprocessingDocument.Open(stream, false))
         {
             var mdp = doc.MainDocumentPart;
-            var firstPara = mdp.Document.Body.FirstChild;
-            var s = firstPara.InnerXml;
+            var firstPara = mdp!.Document!.Body!.FirstChild;
+            var s = firstPara!.InnerXml;
             var s2 = firstPara.InnerText;
             var v = new OpenXmlValidator(FileFormatVersions.Office2013);
 
@@ -640,8 +640,8 @@ public class DocxTests01
         using (var doc = WordprocessingDocument.Open(stream, false))
         {
             var mdp = doc.MainDocumentPart;
-            var firstPara = mdp.Document.Body.FirstChild;
-            var s = firstPara.OuterXml;
+            var firstPara = mdp!.Document!.Body!.FirstChild;
+            var s = firstPara!.OuterXml;
             var v = new OpenXmlValidator(FileFormatVersions.Office2013);
 
             await Assert.That(v.Validate(doc)).IsEmpty();
@@ -655,8 +655,8 @@ public class DocxTests01
         using (var doc = WordprocessingDocument.Open(stream, false))
         {
             var mdp = doc.MainDocumentPart;
-            var firstPara = mdp.Document.Body.FirstChild;
-            var atts = firstPara.GetAttributes();
+            var firstPara = mdp!.Document!.Body!.FirstChild;
+            var atts = firstPara!.GetAttributes();
             var att = atts.First();
 
             firstPara.GetAttribute(att.LocalName, att.NamespaceUri);
@@ -674,8 +674,8 @@ public class DocxTests01
         using (var doc = WordprocessingDocument.Open(stream, false))
         {
             var mdp = doc.MainDocumentPart;
-            var firstPara = mdp.Document.Body.FirstChild;
-            var atts = firstPara.GetAttributes();
+            var firstPara = mdp!.Document!.Body!.FirstChild;
+            var atts = firstPara!.GetAttributes();
 
             foreach (var att in atts)
             {
@@ -697,8 +697,8 @@ public class DocxTests01
         using (var doc = WordprocessingDocument.Open(stream, false))
         {
             var mdp = doc.MainDocumentPart;
-            var firstPara = mdp.Document.Body.FirstChild;
-            firstPara.RemoveAttribute("displacedByCustomXml", "http://schemas.openxmlformats.org/wordprocessingml/2006/main");
+            var firstPara = mdp!.Document!.Body!.FirstChild;
+            firstPara!.RemoveAttribute("displacedByCustomXml", "http://schemas.openxmlformats.org/wordprocessingml/2006/main");
 
             var v = new OpenXmlValidator(FileFormatVersions.Office2013);
 
@@ -716,7 +716,7 @@ public class DocxTests01
             var newPara = new W.Paragraph(
                 new W.Run(
                     new W.Text("Hello")));
-            var firstPara = mdp.Document.Body.Elements<W.Paragraph>().FirstOrDefault();
+            var firstPara = mdp!.Document!.Body!.Elements<W.Paragraph>().FirstOrDefault();
             mdp.Document.Body.InsertBefore(newPara, firstPara);
 
             var newPara2 = (OpenXmlElement) newPara.Clone();
@@ -738,9 +738,9 @@ public class DocxTests01
             var newPara = new W.Paragraph(
                 new W.Run(
                     new W.Text("Hello")));
-            var firstPara = mdp.Document.Body.Elements<W.Paragraph>().FirstOrDefault();
+            var firstPara = mdp!.Document!.Body!.Elements<W.Paragraph>().FirstOrDefault();
 
-            firstPara.InsertAfterSelf(newPara);
+            firstPara!.InsertAfterSelf(newPara);
 
             var v = new OpenXmlValidator(FileFormatVersions.Office2013);
 
@@ -758,9 +758,9 @@ public class DocxTests01
             var newPara = new W.Paragraph(
                 new W.Run(
                     new W.Text("Hello")));
-            var firstPara = mdp.Document.Body.Elements<W.Paragraph>().FirstOrDefault();
+            var firstPara = mdp!.Document!.Body!.Elements<W.Paragraph>().FirstOrDefault();
 
-            firstPara.InsertBeforeSelf(newPara);
+            firstPara!.InsertBeforeSelf(newPara);
 
             var v = new OpenXmlValidator(FileFormatVersions.Office2013);
 
@@ -861,7 +861,7 @@ public class DocxTests01
         using (var doc = WordprocessingDocument.Open(stream, false))
         {
             var mdp = doc.MainDocumentPart;
-            var extRels = mdp.HyperlinkRelationships;
+            var extRels = mdp!.HyperlinkRelationships;
             var hyperlinkRel = extRels.First();
             var v = new OpenXmlValidator(FileFormatVersions.Office2013);
             var errs = v.Validate(doc);
@@ -888,7 +888,7 @@ public class DocxTests01
         using (var stream = GetStream(TestFiles.CommentsDocx, true))
         using (var doc = WordprocessingDocument.Open(stream, true))
         {
-            var mainPart = doc.MainDocumentPart;
+            var mainPart = doc.MainDocumentPart!;
             var imagePart = mainPart.AddImagePart(ImagePartType.Jpeg);
 
             using (var image = GetStream(TestFiles.Image))
@@ -911,7 +911,7 @@ public class DocxTests01
         using (var stream = GetStream(TestFiles.CommentsDocx, true))
         using (var doc = WordprocessingDocument.Open(stream, true))
         {
-            var mainPart = doc.MainDocumentPart;
+            var mainPart = doc.MainDocumentPart!;
             var imagePart = mainPart.AddImagePart("image/jpeg", null);
 
             using (var image = GetStream(TestFiles.Image))
@@ -935,7 +935,7 @@ public class DocxTests01
         using (var doc = WordprocessingDocument.Open(stream, true))
         {
             var mainPart = doc.MainDocumentPart;
-            var imagePart = mainPart.AddNewPart<ImagePart>("image/jpeg", null);
+            var imagePart = mainPart!.AddNewPart<ImagePart>("image/jpeg", null);
 
             using (var image = GetStream(TestFiles.Image))
             {
@@ -958,7 +958,7 @@ public class DocxTests01
         using (var doc = WordprocessingDocument.Open(stream, true))
         {
             var mainPart = doc.MainDocumentPart;
-            var imagePart = mainPart.AddNewPart<ImagePart>("image/jpeg");
+            var imagePart = mainPart!.AddNewPart<ImagePart>("image/jpeg");
 
             using (var image = GetStream(TestFiles.Image))
             {
@@ -980,7 +980,7 @@ public class DocxTests01
         using (var stream = GetStream(TestFiles.CommentsDocx, true))
         using (var doc = WordprocessingDocument.Open(stream, true))
         {
-            var mainPart = doc.MainDocumentPart;
+            var mainPart = doc.MainDocumentPart!;
             var imagePart = mainPart.AddImagePart("image/jpeg");
 
             using (var image = GetStream(TestFiles.Image))
@@ -1077,7 +1077,7 @@ public class DocxTests01
                     DistanceFromRight = 0U,
                     EditId = "50D07946",
                 });
-        wordDoc.MainDocumentPart.Document.Body.AppendChild(new W.Paragraph(new W.Run(element)));
+        wordDoc.MainDocumentPart!.Document!.Body!.AppendChild(new W.Paragraph(new W.Run(element)));
     }
 
     [Test]
@@ -1088,7 +1088,7 @@ public class DocxTests01
         {
             var partList = new[]
             {
-                doc.MainDocumentPart.GetPartById("rId1")
+                doc.MainDocumentPart!.GetPartById("rId1")
             };
             doc.MainDocumentPart.DeleteParts(partList);
 
@@ -1105,8 +1105,8 @@ public class DocxTests01
         using (var stream = GetStream(TestFiles.CommentsDocx, true))
         using (var doc = WordprocessingDocument.Open(stream, true))
         {
-            var commentsPart = doc.MainDocumentPart.WordprocessingCommentsPart;
-            doc.MainDocumentPart.DeletePart(commentsPart);
+            var commentsPart = doc.MainDocumentPart!.WordprocessingCommentsPart;
+            doc.MainDocumentPart.DeletePart(commentsPart!);
 
             var v = new OpenXmlValidator(FileFormatVersions.Office2013);
             var errs = v.Validate(doc);
@@ -1127,8 +1127,8 @@ public class DocxTests01
         using (var doc = WordprocessingDocument.Open(stream, true))
         {
             var firstParagraph =
-                doc.MainDocumentPart.Document.Descendants<W.Paragraph>().First();
-            W.Comments comments = null;
+                doc.MainDocumentPart!.Document!.Descendants<W.Paragraph>().First();
+            W.Comments? comments = null;
 
             var commentPart =
                 doc.MainDocumentPart.AddNewPart<WordprocessingCommentsPart>();
@@ -1210,7 +1210,7 @@ public class DocxTests01
         using (var stream = GetStream(TestFiles.Plain, true))
         using (var wDoc = WordprocessingDocument.Open(stream, true))
         {
-            await Assert.That(wDoc.MainDocumentPart.Document.Descendants().Count()).IsEqualTo(11);
+            await Assert.That(wDoc.MainDocumentPart!.Document!.Descendants().Count()).IsEqualTo(11);
         }
     }
 }

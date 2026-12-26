@@ -21,8 +21,8 @@ public class SequenceParticleValidatorTest
         var validationContext = new ValidationContext(new OpenXmlNamespaceResolver());
         OpenXmlElement errorChild;
         var categories = new ColorTransformCategories();
-        var particleConstraint = categories.Metadata.Particle.Particle.Build(version);
-        var target = particleConstraint.ParticleValidator as SequenceParticleValidator;
+        var particleConstraint = categories.Metadata.Particle!.Particle!.Build(version);
+        var target = (SequenceParticleValidator) particleConstraint!.ParticleValidator!;
         validationContext.Stack.Push(element: categories);
 
         // <xsd:complexType name="CT_CTCategories">
@@ -90,8 +90,8 @@ public class SequenceParticleValidatorTest
         var divs = new Divs();
         OpenXmlElement errorChild;
 
-        var particleConstraint = divs.Metadata.Particle.Particle.Build(version);
-        var target = particleConstraint.ParticleValidator as SequenceParticleValidator;
+        var particleConstraint = divs.Metadata.Particle!.Particle!.Build(version);
+        var target = (SequenceParticleValidator) particleConstraint!.ParticleValidator!;
         validationContext.Stack.Push(element: divs);
 
         // <xsd:complexType name="CT_Divs">
@@ -158,10 +158,10 @@ public class SequenceParticleValidatorTest
         var log = new ValidationLog();
         var validationContext = new ValidationContext(new OpenXmlNamespaceResolver());
         var ruby = new Ruby();
-        OpenXmlElement errorChild;
+        OpenXmlElement? errorChild;
 
-        var particleConstraint = ruby.Metadata.Particle.Particle.Build(version);
-        var target = particleConstraint.ParticleValidator as SequenceParticleValidator;
+        var particleConstraint = ruby.Metadata.Particle!.Particle!.Build(version);
+        var target = (SequenceParticleValidator) particleConstraint!.ParticleValidator!;
         validationContext.Stack.Push(element: ruby);
 
         // <xsd:complexType name="CT_Ruby">
@@ -219,7 +219,7 @@ public class SequenceParticleValidatorTest
         validationContext.Clear();
 
         // 2nd and 3rd are same element, error
-        errorChild = ruby.FirstChild.NextSibling();
+        errorChild = ruby.FirstChild!.NextSibling();
         ruby.PrependChild(new RubyProperties());
         log.Validate(target, validationContext);
 
@@ -240,8 +240,8 @@ public class SequenceParticleValidatorTest
         //  </xsd:sequence>
         // </xsd:complexType>
         var ddList = new DropDownListFormField();
-        var particleConstraint = ddList.Metadata.Particle.Particle.Build(version);
-        var target = particleConstraint.ParticleValidator as SequenceParticleValidator;
+        var particleConstraint = ddList.Metadata.Particle!.Particle!.Build(version);
+        var target = (SequenceParticleValidator) particleConstraint!.ParticleValidator!;
 
         validationContext.Stack.Push(element: ddList);
 
@@ -265,7 +265,7 @@ public class SequenceParticleValidatorTest
         validationContext.Stack.Push(element: ddList);
 
         // invalid child
-        OpenXmlElement errorChild = ddList.AppendChild(new Paragraph());
+        OpenXmlElement? errorChild = ddList.AppendChild(new Paragraph());
         log.Validate(target, validationContext);
 
         validationContext.Clear();

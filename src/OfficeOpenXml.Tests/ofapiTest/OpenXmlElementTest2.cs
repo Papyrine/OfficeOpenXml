@@ -32,18 +32,18 @@ public class OpenXmlElementTest2
     public async Task TestGetNextNonMiscElementSibling()
     {
         var p = new Paragraph(new Run(), new OpenXmlMiscNode(System.Xml.XmlNodeType.Comment, "<!-- comment -->"), new OpenXmlMiscNode(System.Xml.XmlNodeType.Comment, "<!-- comment -->"), new Run(new Text()));
-        OpenXmlElement target;
+        OpenXmlElement? target;
 
         target = p.GetNextNonMiscElementSibling();
         await Assert.That(target).IsNull();
 
-        target = p.LastChild.GetNextNonMiscElementSibling();
+        target = p.LastChild!.GetNextNonMiscElementSibling();
         await Assert.That(target).IsNull();
 
-        target = p.FirstChild.GetNextNonMiscElementSibling();
+        target = p.FirstChild!.GetNextNonMiscElementSibling();
         await Assert.That(target).IsSameReferenceAs(p.LastChild);
 
-        target = p.FirstChild.NextSibling().GetNextNonMiscElementSibling();
+        target = p.FirstChild.NextSibling()!.GetNextNonMiscElementSibling();
         await Assert.That(target).IsSameReferenceAs(p.LastChild);
     }
 
@@ -56,7 +56,7 @@ public class OpenXmlElementTest2
         var p1 = new Paragraph(new Run(), new OpenXmlMiscNode(System.Xml.XmlNodeType.Comment, "<!-- comment -->"), new Run(new Text()));
         var p2 = new Paragraph(new OpenXmlMiscNode(System.Xml.XmlNodeType.Comment, "<!-- comment -->"), new OpenXmlMiscNode(System.Xml.XmlNodeType.Comment, "<!-- comment -->"), new Run(new Text()));
         var p3 = new Paragraph();
-        OpenXmlElement target;
+        OpenXmlElement? target;
 
         target = p1.GetFirstNonMiscElementChild();
         await Assert.That(target).IsSameReferenceAs(p1.FirstChild);
@@ -90,7 +90,7 @@ public class OpenXmlElementTest2
         {
             doc.AddMainDocumentPart();
             var run = new Run(new Text("Text"));
-            doc.MainDocumentPart.Document = new(new Body(new Paragraph(new Run(), run)));
+            doc.MainDocumentPart!.Document = new(new Body(new Paragraph(new Run(), run)));
 
             target = run.GetPartUri();
             await Assert.That(target).IsSameReferenceAs(doc.MainDocumentPart.Uri);
@@ -110,7 +110,7 @@ public class OpenXmlElementTest2
         target = p.GetXPathIndex();
         await Assert.That(target).IsEqualTo(1);
 
-        target = p.FirstChild.GetXPathIndex();
+        target = p.FirstChild!.GetXPathIndex();
         await Assert.That(target).IsEqualTo(1);
 
         var run1 = p.AppendChild(new Run());
@@ -147,7 +147,7 @@ public class OpenXmlElementTest2
     public async Task TestSetRawOuterXmlField_NullValueIsSet_FieldShouldNotBeNull()
     {
         var openXmlElement = new Document();
-        openXmlElement.RawOuterXml = null;
+        openXmlElement.RawOuterXml = null!;
         await Assert.That(openXmlElement.RawOuterXml).IsNotNull();
     }
 
@@ -192,7 +192,7 @@ public class OpenXmlElementTest2
 
     class WithChildElement : OpenXmlCompositeElement
     {
-        public ChildElement Child
+        public ChildElement? Child
         {
             get => GetElement(ChildElement.ElementType) as ChildElement;
             set => SetElement(value, ChildElement.ElementType);
@@ -265,7 +265,7 @@ public class OpenXmlElementTest2
         Paragraph parentElement = new();
 
         // Act
-        var result = parentElement.IsValidChild(null);
+        var result = parentElement.IsValidChild(null!);
 
         // Assert
         await Assert.That(result).IsFalse();

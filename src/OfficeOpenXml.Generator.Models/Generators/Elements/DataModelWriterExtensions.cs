@@ -981,7 +981,7 @@ public static class DataModelWriterExtensions
         var prefix = services.GetNamespaceInfoByUri(model.TargetNamespace).Prefix;
         var namespaces = model.Types
             .SelectMany(t => t.Elements)
-            .Select(e => e.Name.Type.Prefix)
+            .Select(e => e.Name!.Type.Prefix)
             .Where(p => p != prefix)
             .Distinct()
             .Select(services.GetNamespaceApiByPrefix);

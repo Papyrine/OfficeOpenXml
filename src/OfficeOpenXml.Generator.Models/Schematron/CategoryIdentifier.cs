@@ -1,8 +1,6 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-#nullable disable
-
 namespace OfficeOpenXml.Generator.Schematron;
 
 /// <summary>
@@ -10,7 +8,7 @@ namespace OfficeOpenXml.Generator.Schematron;
 /// </summary>
 public static class CategoryIdentifier
 {
-    static IdentificationTreeNode root;
+    static readonly IdentificationTreeNode root = new(string.Empty);
 
     static CategoryIdentifier() =>
         Initialize();
@@ -26,19 +24,17 @@ public static class CategoryIdentifier
             // leaf element is not a keyword
             if (node.Children.Any())
             {
-                cur = cur.GetChildByText(node.Text);
-
-                Debug.Assert(cur != null);
+                cur = cur.GetChildByText(node.Text) ??
+                      throw new InvalidOperationException($"No category of schematron rules has '{node.Text}' here.");
             }
         }
 
-        return cur.Category;
+        return cur.Category ??
+               throw new InvalidOperationException($"The schematron rule ends at '{cur.Text}', which doesn't complete any category.");
     }
 
     static void Initialize()
     {
-        root = new(string.Empty);
-
         // root.Category = "1.1";
 
         // Category modality is composed by a keywords sequence.
@@ -129,7 +125,7 @@ public static class CategoryIdentifier
         }
 
         var cur = root;
-        IdentificationTreeNode ringHead = null;
+        IdentificationTreeNode? ringHead = null;
         var ringHeadStack = new Stack<IdentificationTreeNode>();
 
         for (var i = 0; i < keywords.Length; i++)
@@ -165,7 +161,7 @@ public static class CategoryIdentifier
             if (ringEnds.Contains(i))
             {
                 Debug.Assert(ringHead != null);
-                cur.Children.Add(ringHead);
+                cur.Children.Add(ringHead!);
 
                 if (ringHeadStack.Count != 0)
                 {

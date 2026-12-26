@@ -57,7 +57,7 @@ static void AddThreadedComment(WorkbookPart workbookPart, WorksheetPart workshee
 static string NewId() =>
     $"{{{Guid.NewGuid().ToString().ToUpperInvariant()}}}";
 ```
-<sup><a href='/src/OfficeOpenXml.Tests/Samples/ThreadedCommentSample.cs#L30-L73' title='Snippet source file'>snippet source</a> | <a href='#snippet-AddThreadedComment' title='Start of snippet'>anchor</a></sup>
+<sup><a href='/src/OfficeOpenXml.Tests/Samples/ThreadedCommentSample.cs#L28-L71' title='Snippet source file'>snippet source</a> | <a href='#snippet-AddThreadedComment' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 The normal comment also needs a VML drawing for the box that it is shown in. The [full sample](/src/OfficeOpenXml.Tests/Samples/ThreadedCommentSample.cs) has one.
@@ -75,9 +75,9 @@ This makes the PNG with the [Svg](https://www.nuget.org/packages/Svg) package, w
 public static void AddSvg(string presentationPath, string svgPath)
 {
     using var document = PresentationDocument.Open(presentationPath, true);
-    var presentationPart = document.PresentationPart;
-    var slideId = presentationPart.Presentation.SlideIdList.Elements<P.SlideId>().First();
-    var slidePart = (SlidePart) presentationPart.GetPartById(slideId.RelationshipId);
+    var presentationPart = document.PresentationPart!;
+    var slideId = presentationPart.Presentation!.SlideIdList!.Elements<P.SlideId>().First();
+    var slidePart = (SlidePart) presentationPart.GetPartById(slideId.RelationshipId!);
 
     // PowerPoint shows the PNG where it can't show the SVG
     var pngPart = slidePart.AddImagePart(ImagePartType.Png);
@@ -95,8 +95,8 @@ public static void AddSvg(string presentationPath, string svgPath)
         svgPart.FeedData(svg);
     }
 
-    var shapes = slidePart.Slide.CommonSlideData.ShapeTree;
-    var nextId = shapes.Descendants<P.NonVisualDrawingProperties>().Max(_ => _.Id.Value) + 1;
+    var shapes = slidePart.Slide!.CommonSlideData!.ShapeTree!;
+    var nextId = shapes.Descendants<P.NonVisualDrawingProperties>().Max(_ => _.Id!.Value) + 1;
     shapes.AppendChild(
         new P.Picture(
             new P.NonVisualPictureProperties(

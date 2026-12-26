@@ -15,30 +15,30 @@ public class CodeGenSanityTest : OpenXmlDomTestBase
         using (var stream = GetStream(TestDataStorage.V2FxTestFiles.Bvt.Complex2005_12rtm))
         using (var package = WordprocessingDocument.Open(stream, false))
         {
-            var themePart = package.MainDocumentPart.ThemePart;
-            var themeFromPart = themePart.Theme;
+            var themePart = package.MainDocumentPart!.ThemePart;
+            var themeFromPart = themePart!.Theme!;
             var theme = BuildRootElementFromPart(themePart, RootElementConstructors.OuterXml);
             var xThemeFromFile = ConvertToXElement(themePart, themeFromPart);
             var xThemeInMemory = theme.ToXElement();
 
             await Assert.That(xThemeInMemory.Compare(xThemeFromFile)).IsTrue();
-            await Assert.That(themeFromPart.Name.HasValue).IsTrue();
+            await Assert.That(themeFromPart.Name!.HasValue).IsTrue();
             await Assert.That(themeFromPart.Name.Value).IsEqualTo("Office Theme");
 
             var hClone = themeFromPart.CloneNode(false) as Dr.Theme;
 
             foreach (var ao in themeFromPart.GetAttributes())
             {
-                var ac = hClone.GetAttribute(ao.LocalName, ao.NamespaceUri);
+                var ac = hClone!.GetAttribute(ao.LocalName, ao.NamespaceUri);
 
                 await Assert.That(ao.Value).IsEqualTo(ac.Value);
             }
 
             var dClone = themeFromPart.CloneNode(true) as Dr.Theme;
 
-            await Assert.That(xThemeFromFile.Compare(dClone.ToXElement())).IsTrue();
+            await Assert.That(xThemeFromFile.Compare(dClone!.ToXElement())).IsTrue();
             await Assert.That(theme.LocalName).IsEqualTo("theme");
-            await Assert.That(themePart.Theme.ThemePart).IsSameReferenceAs(themePart);
+            await Assert.That(themePart.Theme!.ThemePart).IsSameReferenceAs(themePart);
         }
     }
 
@@ -48,7 +48,7 @@ public class CodeGenSanityTest : OpenXmlDomTestBase
         using (var stream = GetStream(TestDataStorage.V2FxTestFiles.Bvt.Complex2005_12rtm))
         using (var package = WordprocessingDocument.Open(stream, false))
         {
-            var themePart = package.MainDocumentPart.ThemePart;
+            var themePart = package.MainDocumentPart!.ThemePart!;
             var theme = BuildRootElementFromPart(themePart, RootElementConstructors.DefaultConstructor);
             var xThemeFromFile = ConvertToXElement(themePart, theme);
             var xTheme = ConvertToXElement(themePart, theme);
@@ -57,19 +57,19 @@ public class CodeGenSanityTest : OpenXmlDomTestBase
             var ecsl = theme.ExtraColorSchemeList;
             await Assert.That(ecsl).IsNotNull();
             var xecsl = xTheme.Element(ecsl.GetXName());
-            await Assert.That(xecsl.Compare(ecsl.ToXElement())).IsTrue();
+            await Assert.That(xecsl!.Compare(ecsl.ToXElement())).IsTrue();
 
             // doc.ObjectDefaults;
             var od = theme.ObjectDefaults;
             await Assert.That(od).IsNotNull();
             var xod = xTheme.Element(od.GetXName());
-            await Assert.That(xod.Compare(od.ToXElement())).IsTrue();
+            await Assert.That(xod!.Compare(od.ToXElement())).IsTrue();
 
             // doc.ThemeElements;
             var te = theme.ThemeElements;
             await Assert.That(te).IsNotNull();
             var xte = xTheme.Element(te.GetXName());
-            await Assert.That(xte.Compare(te.ToXElement())).IsTrue();
+            await Assert.That(xte!.Compare(te.ToXElement())).IsTrue();
         }
     }
 
@@ -80,8 +80,8 @@ public class CodeGenSanityTest : OpenXmlDomTestBase
         using (var package = WordprocessingDocument.Open(stream, false))
         {
             var mainPart = package.MainDocumentPart;
-            var doc = mainPart.Document;
-            var colors = doc.Descendants<Color>();
+            var doc = mainPart!.Document;
+            var colors = doc!.Descendants<Color>();
 
             foreach (var color in colors)
             {
@@ -106,7 +106,7 @@ public class CodeGenSanityTest : OpenXmlDomTestBase
         using (var package = WordprocessingDocument.Open(stream, false))
         {
             var mainPart = package.MainDocumentPart;
-            var doc = mainPart.Document;
+            var doc = mainPart!.Document!;
             var xDoc = ConvertToXElement(mainPart, doc);
             var fields = doc.Descendants<FieldCode>();
 
@@ -178,7 +178,7 @@ public class CodeGenSanityTest : OpenXmlDomTestBase
 
     Dr.Theme BuildRootElementFromPart(ThemePart part, RootElementConstructors buildWay)
     {
-        Dr.Theme root = null;
+        Dr.Theme root;
         switch (buildWay)
         {
             case RootElementConstructors.DefaultConstructor:
@@ -186,14 +186,16 @@ public class CodeGenSanityTest : OpenXmlDomTestBase
                 root.Load(part);
                 break;
             case RootElementConstructors.IEnumerable:
-                root = new(part.Theme.Elements().AsEnumerable());
+                root = new(part.Theme!.Elements().AsEnumerable());
                 break;
             case RootElementConstructors.Params:
-                root = new(part.Theme.Elements().ToArray());
+                root = new(part.Theme!.Elements().ToArray());
                 break;
             case RootElementConstructors.OuterXml:
-                root = new(part.Theme.OuterXml);
+                root = new(part.Theme!.OuterXml);
                 break;
+            default:
+                throw new ArgumentOutOfRangeException(nameof(buildWay));
         }
 
         return root;

@@ -11,7 +11,7 @@ public class TestEntities
     /// <summary>
     /// Gets or sets URI attribute value of PresentationPropertiesExtension
     /// </summary>
-    string ChartTrackingReferenceBasedExtUri { get; set; }
+    string? ChartTrackingReferenceBasedExtUri { get; set; }
 
     /// <summary>
     /// Constructor
@@ -21,8 +21,8 @@ public class TestEntities
     {
         using var package = PresentationDocument.Open(stream, false);
         // Get Extension Uri value
-        var chartTrackingReferenceBased = package.PresentationPart.PresentationPropertiesPart.PresentationProperties.PresentationPropertiesExtensionList.Descendants<P15.ChartTrackingReferenceBased>().Single();
-        var presentationPropertiesExtension = (PresentationPropertiesExtension)chartTrackingReferenceBased.Parent;
+        var chartTrackingReferenceBased = package.PresentationPart!.PresentationPropertiesPart!.PresentationProperties!.PresentationPropertiesExtensionList!.Descendants<P15.ChartTrackingReferenceBased>().Single();
+        var presentationPropertiesExtension = (PresentationPropertiesExtension)chartTrackingReferenceBased.Parent!;
         ChartTrackingReferenceBasedExtUri = presentationPropertiesExtension.Uri;
 
         if (string.IsNullOrEmpty(ChartTrackingReferenceBasedExtUri))
@@ -37,8 +37,8 @@ public class TestEntities
     internal void EditElements(Stream stream)
     {
         using var package = PresentationDocument.Open(stream, true);
-        var chartTrackingReferenceBased = package.PresentationPart.PresentationPropertiesPart.PresentationProperties.PresentationPropertiesExtensionList.Descendants<P15.ChartTrackingReferenceBased>().Single();
-        chartTrackingReferenceBased.Val.Value = true;
+        var chartTrackingReferenceBased = package.PresentationPart!.PresentationPropertiesPart!.PresentationProperties!.PresentationPropertiesExtensionList!.Descendants<P15.ChartTrackingReferenceBased>().Single();
+        chartTrackingReferenceBased.Val!.Value = true;
 
         Console.WriteLine("Edited ChartTrackingReferenceBase value.");
     }
@@ -49,9 +49,9 @@ public class TestEntities
     internal async Task VerifyElements(Stream stream)
     {
         using var package = PresentationDocument.Open(stream, false);
-        var chartTrackingReferenceBased = package.PresentationPart.PresentationPropertiesPart.PresentationProperties.PresentationPropertiesExtensionList.Descendants<P15.ChartTrackingReferenceBased>().Single();
+        var chartTrackingReferenceBased = package.PresentationPart!.PresentationPropertiesPart!.PresentationProperties!.PresentationPropertiesExtensionList!.Descendants<P15.ChartTrackingReferenceBased>().Single();
 
-        await Assert.That(chartTrackingReferenceBased.Val.Value).IsTrue().Because("UnChanged in the ChartTrackingReferenceBase element.");
+        await Assert.That(chartTrackingReferenceBased.Val!.Value).IsTrue().Because("UnChanged in the ChartTrackingReferenceBase element.");
     }
 
     /// <summary>
@@ -60,7 +60,7 @@ public class TestEntities
     internal void DeleteElements(Stream stream)
     {
         using var package = PresentationDocument.Open(stream, true);
-        var presentationPropertiesExtension = package.PresentationPart.PresentationPropertiesPart.PresentationProperties.PresentationPropertiesExtensionList.Descendants<PresentationPropertiesExtension>().Where(e => e.Uri == ChartTrackingReferenceBasedExtUri).Single();
+        var presentationPropertiesExtension = package.PresentationPart!.PresentationPropertiesPart!.PresentationProperties!.PresentationPropertiesExtensionList!.Descendants<PresentationPropertiesExtension>().Where(e => e.Uri == ChartTrackingReferenceBasedExtUri).Single();
         var chartTrackingReferenceBased = presentationPropertiesExtension.Descendants<P15.ChartTrackingReferenceBased>().Single();
 
         chartTrackingReferenceBased.Remove();
@@ -75,7 +75,7 @@ public class TestEntities
     internal async Task VerifyDeleteElements(Stream stream)
     {
         using var package = PresentationDocument.Open(stream, false);
-        var chartTrackingReferenceBasedExtCount = package.PresentationPart.PresentationPropertiesPart.PresentationProperties.PresentationPropertiesExtensionList.Descendants<PresentationPropertiesExtension>().Where(e => e.Uri == ChartTrackingReferenceBasedExtUri).Count();
+        var chartTrackingReferenceBasedExtCount = package.PresentationPart!.PresentationPropertiesPart!.PresentationProperties!.PresentationPropertiesExtensionList!.Descendants<PresentationPropertiesExtension>().Where(e => e.Uri == ChartTrackingReferenceBasedExtUri).Count();
         await Assert.That(chartTrackingReferenceBasedExtCount).IsEqualTo(0);
 
         var chartTrackingReferenceBasedCount = package.PresentationPart.PresentationPropertiesPart.PresentationProperties.PresentationPropertiesExtensionList.Descendants<P15.ChartTrackingReferenceBased>().Count();
@@ -98,7 +98,7 @@ public class TestEntities
         };
 
         presentationPropertiesExtension.AppendChild(chartTrackingReferenceBased);
-        package.PresentationPart.PresentationPropertiesPart.PresentationProperties.PresentationPropertiesExtensionList.AppendChild(presentationPropertiesExtension);
+        package.PresentationPart!.PresentationPropertiesPart!.PresentationProperties!.PresentationPropertiesExtensionList!.AppendChild(presentationPropertiesExtension);
 
         Console.WriteLine("Added ChartTrackingReferenceBased element.");
     }
@@ -109,7 +109,7 @@ public class TestEntities
     internal async Task VerifyAddElements(Stream stream)
     {
         using var package = PresentationDocument.Open(stream, false);
-        var chartTrackingReferenceBasedExtCount = package.PresentationPart.PresentationPropertiesPart.PresentationProperties.PresentationPropertiesExtensionList.Descendants<PresentationPropertiesExtension>().Where(e => e.Uri == ChartTrackingReferenceBasedExtUri).Count();
+        var chartTrackingReferenceBasedExtCount = package.PresentationPart!.PresentationPropertiesPart!.PresentationProperties!.PresentationPropertiesExtensionList!.Descendants<PresentationPropertiesExtension>().Where(e => e.Uri == ChartTrackingReferenceBasedExtUri).Count();
 
         await Assert.That(chartTrackingReferenceBasedExtCount).IsEqualTo(1);
 

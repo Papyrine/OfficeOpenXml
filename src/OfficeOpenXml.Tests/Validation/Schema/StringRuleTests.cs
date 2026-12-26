@@ -146,7 +146,7 @@ public class StringRuleTests
     class ValueElement<T> : RuleElement<T>
         where T : IRule, new()
     {
-        public StringValue Value
+        public StringValue? Value
         {
             get => GetAttribute<StringValue>();
             set => SetAttribute(value);
@@ -163,7 +163,7 @@ public class StringRuleTests
     class ListElement<T> : RuleElement<T>
         where T : IRule, new()
     {
-        public ListValue<StringValue> Values
+        public ListValue<StringValue>? Values
         {
             get => GetAttribute<ListValue<StringValue>>();
             set => SetAttribute(value);

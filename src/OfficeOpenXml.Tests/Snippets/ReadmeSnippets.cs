@@ -1,5 +1,3 @@
-#nullable enable
-
 // The readme shows these, so the one that is also a global using stays
 // ReSharper disable RedundantUsingDirective
 #region Namespaces

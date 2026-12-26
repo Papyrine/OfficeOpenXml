@@ -1,8 +1,6 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-#nullable disable
-
 namespace OfficeOpenXml.Generator.Schematron;
 
 /// <summary>
@@ -10,7 +8,7 @@ namespace OfficeOpenXml.Generator.Schematron;
 /// </summary>
 public class SyntaxTree
 {
-    public SyntaxTreeNode Root { get; set; }
+    public required SyntaxTreeNode Root { get; set; }
 
     public IEnumerable<SyntaxTreeNode> PreorderTraverse()
     {

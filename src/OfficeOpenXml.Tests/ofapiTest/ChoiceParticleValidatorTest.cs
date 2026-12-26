@@ -23,8 +23,8 @@ public class ChoiceParticleValidatorTest
         OpenXmlElement errorChild;
 
         var rRowColumn = new RevisionRowColumn();
-        var particleConstraint = rRowColumn.Metadata.Particle.Particle.Build(FileFormatVersions.Office2007);
-        var target = particleConstraint.ParticleValidator as ChoiceParticleValidator;
+        var particleConstraint = rRowColumn.Metadata.Particle!.Particle!.Build(FileFormatVersions.Office2007);
+        var target = (ChoiceParticleValidator) particleConstraint!.ParticleValidator!;
         validationContext.Stack.Push(element: rRowColumn);
 
         // <xsd:complexType name="CT_RevisionRowColumn">
@@ -86,8 +86,8 @@ public class ChoiceParticleValidatorTest
         OpenXmlElement errorChild;
 
         var ffData = new FormFieldData();
-        var particleConstraint = ffData.Metadata.Particle.Particle.Build(version);
-        var target = particleConstraint.ParticleValidator as ChoiceParticleValidator;
+        var particleConstraint = ffData.Metadata.Particle!.Particle!.Build(version);
+        var target = (ChoiceParticleValidator) particleConstraint!.ParticleValidator!;
         validationContext.Stack.Push(element: ffData);
 
         // <xs:complexType name="CT_FFData">
@@ -174,11 +174,11 @@ public class ChoiceParticleValidatorTest
     {
         var log = new ValidationLog();
         var validationContext = new ValidationContext(new OpenXmlNamespaceResolver());
-        OpenXmlElement errorChild;
+        OpenXmlElement? errorChild;
 
         var bldSub = new BuildSubElement();
-        var particleConstraint = bldSub.Metadata.Particle.Particle.Build(version);
-        var target = particleConstraint.ParticleValidator as ChoiceParticleValidator;
+        var particleConstraint = bldSub.Metadata.Particle!.Particle!.Build(version);
+        var target = (ChoiceParticleValidator) particleConstraint!.ParticleValidator!;
         validationContext.Stack.Push(element: bldSub);
 
         // <xsd:complexType name="CT_AnimationGraphicalObjectBuildProperties">
@@ -223,11 +223,11 @@ public class ChoiceParticleValidatorTest
     {
         var log = new ValidationLog();
         var validationContext = new ValidationContext(new OpenXmlNamespaceResolver());
-        OpenXmlElement errorChild;
+        OpenXmlElement? errorChild;
 
         var fldChar = new FieldChar();
-        var particleConstraint = fldChar.Metadata.Particle.Particle.Build(version);
-        var target = particleConstraint.ParticleValidator as ChoiceParticleValidator;
+        var particleConstraint = fldChar.Metadata.Particle!.Particle!.Build(version);
+        var target = (ChoiceParticleValidator) particleConstraint!.ParticleValidator!;
         validationContext.Stack.Push(element: fldChar);
 
         // <xsd:complexType name="CT_FldChar">

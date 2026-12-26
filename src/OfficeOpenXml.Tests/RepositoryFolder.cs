@@ -1,5 +1,3 @@
-#nullable enable
-
 /// <summary>
 /// Finds files of this repository from the folder the tests run in.
 /// </summary>

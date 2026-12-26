@@ -10,10 +10,10 @@ public class DecimalValueTests : OpenXmlComparableSimpleValueTests<decimal>
 
     protected override decimal[] Values => [decimal.MinValue, decimal.MinValue + 1, decimal.MinusOne, decimal.Zero, decimal.One, decimal.MaxValue - 1, decimal.MaxValue];
 
-    public DecimalValueTests()
+    public DecimalValueTests() : base(
+        new DecimalValue(10m),
+        new DecimalValue(10m),
+        new DecimalValue(20m))
     {
-        SmallValue1 = new DecimalValue(10m);
-        SmallValue2 = new DecimalValue(10m);
-        LargeValue = new DecimalValue(20m);
     }
 }

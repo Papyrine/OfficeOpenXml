@@ -9,7 +9,7 @@ namespace OfficeOpenXml.Benchmarks;
 
 public class ValidationTests
 {
-    byte[] file;
+    byte[] file = null!;
 
     [GlobalSetup]
     public void SetupFile()

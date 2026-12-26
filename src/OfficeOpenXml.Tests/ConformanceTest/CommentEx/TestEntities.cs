@@ -16,10 +16,10 @@ public static class TestEntities
     public static void EditElements(Stream stream)
     {
         using var package = WordprocessingDocument.Open(stream, true);
-        var commentPart = package.MainDocumentPart.WordprocessingCommentsPart;
-        var commentExPart = package.MainDocumentPart.WordprocessingCommentsExPart;
-        Comment comment = null;
-        W15.CommentEx commentEx = null;
+        var commentPart = package.MainDocumentPart!.WordprocessingCommentsPart!;
+        var commentExPart = package.MainDocumentPart.WordprocessingCommentsExPart!;
+        Comment comment;
+        W15.CommentEx commentEx;
 
         // 2.1 Change comment text
         comment = GetComment(commentPart, CommentIDs.CommentID1);
@@ -62,7 +62,7 @@ public static class TestEntities
             Id = CommentIDs.CommentID4
         };
 
-        var paragraph1 = package.MainDocumentPart.Document.Descendants<Paragraph>().Where(e => e.InnerText == CommentBodyStrings.Comment2).First();
+        var paragraph1 = package.MainDocumentPart.Document!.Descendants<Paragraph>().Where(e => e.InnerText == CommentBodyStrings.Comment2).First();
         paragraph1.Descendants<Run>().Where(e => e.InnerText == CommentBodyStrings.Comment2).First().InsertBeforeSelf(commentRangeStart1);
         paragraph1.Descendants<Run>().Where(e => e.InnerText == CommentBodyStrings.Comment2).First().InsertAfterSelf(commentRangeEnd1);
 
@@ -77,13 +77,13 @@ public static class TestEntities
         comment1.Descendants<Text>().First().Text = CommentStrings.CommentAppendString1;
         comment1.Descendants<Paragraph>().First().ParagraphId = AppendCommentExIDs.AppendCommentID1;
 
-        commentPart.Comments.AppendChild(comment1);
+        commentPart.Comments!.AppendChild(comment1);
 
         var commentEx1 = new W15.CommentEx
         {
             ParaId = AppendCommentExIDs.AppendCommentID1
         };
-        commentExPart.CommentsEx.AppendChild(commentEx1);
+        commentExPart.CommentsEx!.AppendChild(commentEx1);
 
         // 2.5 Add comment and CommentEx.
         var commentRangeStart2 = new CommentRangeStart
@@ -130,10 +130,10 @@ public static class TestEntities
     public static async Task VerifyElements(Stream stream)
     {
         using var package = WordprocessingDocument.Open(stream, false);
-        var commentPart = package.MainDocumentPart.WordprocessingCommentsPart;
-        var commentExPart = package.MainDocumentPart.WordprocessingCommentsExPart;
-        Comment comment = null;
-        W15.CommentEx commentEx = null;
+        var commentPart = package.MainDocumentPart!.WordprocessingCommentsPart!;
+        var commentExPart = package.MainDocumentPart.WordprocessingCommentsExPart!;
+        Comment comment;
+        W15.CommentEx commentEx;
 
         // 2.1 Verifying comment text
         comment = GetComment(commentPart, CommentIDs.CommentID1);
@@ -145,7 +145,7 @@ public static class TestEntities
         await Assert.That(CommentInitials.Initial2).IsEqualTo(comment.Initials);
 
         // 2.2 Verifying comment date attribute
-        await Assert.That(comment.Date.Value.Year).IsEqualTo(2015);
+        await Assert.That(comment.Date!.Value.Year).IsEqualTo(2015);
         await Assert.That(comment.Date.Value.Month).IsEqualTo(12);
         await Assert.That(comment.Date.Value.Day).IsEqualTo(24);
         await Assert.That(comment.Date.Value.Hour).IsEqualTo(12);
@@ -163,13 +163,13 @@ public static class TestEntities
         // 2.3 Verifying comment parent-child relationship, Case of parent attribute appending.
         commentEx = GetCommentEx(commentPart, commentExPart, CommentIDs.CommentID3);
         var comEx = GetCommentEx(commentPart, commentExPart, CommentIDs.CommentID2);
-        await Assert.That(GetCommentEx(commentPart, commentExPart, CommentIDs.CommentID2).ParaId.Value).IsEqualTo(commentEx.ParaIdParent.Value);
+        await Assert.That(GetCommentEx(commentPart, commentExPart, CommentIDs.CommentID2).ParaId!.Value).IsEqualTo(commentEx.ParaIdParent!.Value);
 
         // 2.4 Verifying commentEx done attribute, Case of value "1" setting.
-        await Assert.That((bool)GetCommentEx(commentPart, commentExPart, CommentIDs.CommentID1).Done).IsTrue();
+        await Assert.That((bool)GetCommentEx(commentPart, commentExPart, CommentIDs.CommentID1).Done!).IsTrue();
 
         // 2.4 Verifying commentEx done attribute, Case of value "0" setting.
-        await Assert.That((bool)GetCommentEx(commentPart, commentExPart, CommentIDs.CommentID3).Done).IsFalse();
+        await Assert.That((bool)GetCommentEx(commentPart, commentExPart, CommentIDs.CommentID3).Done!).IsFalse();
 
         // 2.5 Verifying comment and CommentEx append.
         await Assert.That(GetComment(commentPart, CommentIDs.CommentID4)).IsNotNull();
@@ -178,7 +178,7 @@ public static class TestEntities
         // 2.5 Verifying comment and CommentEx append.
         await Assert.That(GetComment(commentPart, CommentIDs.CommentID5)).IsNotNull();
         await Assert.That(GetCommentEx(commentPart, commentExPart, CommentIDs.CommentID5)).IsNotNull();
-        await Assert.That(GetCommentEx(commentPart, commentExPart, CommentIDs.CommentID4).ParaId.Value).IsEqualTo(GetCommentEx(commentPart, commentExPart, CommentIDs.CommentID5).ParaIdParent.Value);
+        await Assert.That(GetCommentEx(commentPart, commentExPart, CommentIDs.CommentID4).ParaId!.Value).IsEqualTo(GetCommentEx(commentPart, commentExPart, CommentIDs.CommentID5).ParaIdParent!.Value);
     }
 
     /// <summary>
@@ -189,7 +189,7 @@ public static class TestEntities
     public static void DeleteElements(Stream stream)
     {
         using var package = WordprocessingDocument.Open(stream, true);
-        foreach (var commentRangeStart in package.MainDocumentPart.Document.Descendants<CommentRangeStart>().Reverse())
+        foreach (var commentRangeStart in package.MainDocumentPart!.Document!.Descendants<CommentRangeStart>().Reverse())
         {
             commentRangeStart.Remove();
         }
@@ -204,8 +204,8 @@ public static class TestEntities
             commentReference.Ancestors<Run>().First().Remove();
         }
 
-        package.MainDocumentPart.DeletePart(package.MainDocumentPart.WordprocessingCommentsPart);
-        package.MainDocumentPart.DeletePart(package.MainDocumentPart.WordprocessingCommentsExPart);
+        package.MainDocumentPart.DeletePart(package.MainDocumentPart.WordprocessingCommentsPart!);
+        package.MainDocumentPart.DeletePart(package.MainDocumentPart.WordprocessingCommentsExPart!);
     }
 
     /// <summary>
@@ -216,9 +216,9 @@ public static class TestEntities
     public static async Task VerifyDeletedElements(Stream stream)
     {
         using var package = WordprocessingDocument.Open(stream, false);
-        await Assert.That(package.MainDocumentPart.WordprocessingCommentsPart).IsNull();
+        await Assert.That(package.MainDocumentPart!.WordprocessingCommentsPart).IsNull();
         await Assert.That(package.MainDocumentPart.WordprocessingCommentsExPart).IsNull();
-        await Assert.That(package.MainDocumentPart.Document.Descendants<CommentRangeStart>()).IsEmpty();
+        await Assert.That(package.MainDocumentPart.Document!.Descendants<CommentRangeStart>()).IsEmpty();
         await Assert.That(package.MainDocumentPart.Document.Descendants<CommentRangeEnd>()).IsEmpty();
         await Assert.That(package.MainDocumentPart.Document.Descendants<CommentReference>()).IsEmpty();
     }
@@ -229,7 +229,7 @@ public static class TestEntities
     /// <param name="commentsPart">Target comment include commentsPart</param>
     /// <param name="commentID">Comment ID</param>
     /// <returns>Comment Object</returns>
-    static Comment GetComment(WordprocessingCommentsPart commentsPart, string commentID) => commentsPart.Comments.Descendants<Comment>().Where(e => e.Id == commentID).Single();
+    static Comment GetComment(WordprocessingCommentsPart commentsPart, string commentID) => commentsPart.Comments!.Descendants<Comment>().Where(e => e.Id == commentID).Single();
 
     /// <summary>
     /// CommentEx object, Get support mothod.
@@ -242,7 +242,7 @@ public static class TestEntities
     {
         var comment = GetComment(commentsPart, commentID);
         var p = comment.Descendants<Paragraph>().First();
-        var commentEx = commentsExPart.CommentsEx.Descendants<W15.CommentEx>().Where(e => e.ParaId.Value == p.ParagraphId.Value).Single();
+        var commentEx = commentsExPart.CommentsEx!.Descendants<W15.CommentEx>().Where(e => e.ParaId!.Value == p.ParagraphId!.Value).Single();
 
         return commentEx;
     }

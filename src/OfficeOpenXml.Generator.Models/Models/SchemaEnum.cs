@@ -5,9 +5,9 @@ namespace OfficeOpenXml.Generator.Models;
 
 public class SchemaEnum
 {
-    public QName Type { get; set; } = null!;
+    public required QName Type { get; init; }
 
-    public string Name { get; set; } = null!;
+    public required string Name { get; init; }
 
     public string Summary
     {

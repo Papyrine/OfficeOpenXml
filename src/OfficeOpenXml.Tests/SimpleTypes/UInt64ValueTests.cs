@@ -10,10 +10,10 @@ public class UInt64ValueTests : OpenXmlComparableSimpleValueTests<ulong>
 
     protected override ulong[] Values => [ulong.MinValue, ulong.MinValue + 1, ulong.MaxValue - 1, ulong.MaxValue];
 
-    public UInt64ValueTests()
+    public UInt64ValueTests() : base(
+        new UInt64Value(10UL),
+        new UInt64Value(10UL),
+        new UInt64Value(20UL))
     {
-        SmallValue1 = new UInt64Value(10UL);
-        SmallValue2 = new UInt64Value(10UL);
-        LargeValue = new UInt64Value(20UL);
     }
 }

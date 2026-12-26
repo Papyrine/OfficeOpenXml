@@ -1,5 +1,3 @@
-#nullable enable
-
 using OfficeOpenXml.Word;
 
 /// <summary>

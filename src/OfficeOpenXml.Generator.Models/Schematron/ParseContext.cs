@@ -1,8 +1,6 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-#nullable disable
-
 using OfficeOpenXml.Generator.Models;
 using OfficeOpenXml.Generator.Schematron;
 
@@ -25,14 +23,14 @@ static class ParseContext
         return part;
     }
 
-    public static (ElementReference Element, ElementReference Parent) ParseElement(string element)
+    public static (ElementReference Element, ElementReference? Parent) ParseElement(string element)
         => ParseElement(element.AsSpan());
 
-    public static (ElementReference Element, ElementReference Parent) ParseElement(ReadOnlySpan<char> element)
+    public static (ElementReference Element, ElementReference? Parent) ParseElement(ReadOnlySpan<char> element)
     {
         if (element.IsEmpty)
         {
-            return default;
+            throw new ArgumentException("A schematron rule has no name where it needs the name of an element.");
         }
 
         element = TrimQuotes(element);
@@ -58,7 +56,7 @@ static class ParseContext
 
         if (element.IsEmpty)
         {
-            return null;
+            throw new ArgumentException("The context of a schematron rule is empty.");
         }
 
         var elements = TrimQuotes(element).ToString().Split('/');
@@ -102,7 +100,7 @@ static class ParseContext
     {
         if (attribute.IsEmpty)
         {
-            return default;
+            throw new ArgumentException("A schematron rule has no name where it needs the name of an attribute.");
         }
 
         var (ns, tag) = ExtractNamespace(attribute);

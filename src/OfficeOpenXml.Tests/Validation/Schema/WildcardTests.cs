@@ -54,7 +54,7 @@ public class WildcardTests
         // Ends the run of children that match
         parent.AppendChild(new OpenXmlUnknownElement("a"));
 
-        var match = new ParticleMatchInfo(parent.FirstChild);
+        var match = new ParticleMatchInfo(parent.FirstChild!);
         var context = new ValidationContext(new OpenXmlNamespaceResolver());
         context.Stack.Push(element: parent);
         new AnyParticle(XsdAny.TargetNamespace, 2, 3).ParticleValidator.TryMatch(match, context);

@@ -56,7 +56,7 @@ public class OpenXmlSimpleTypeTest : OpenXmlDomTestBase
 
         Console.WriteLine("Constructing with value {0} and testing with Clone()...", validValue1);
         var clone = new EnumValue<HeaderFooterValues>(validValue1).Clone();
-        await SimpleValueValidTest(clone as EnumValue<HeaderFooterValues>, validValue1, validString1);  // O14: 253869
+        await SimpleValueValidTest((EnumValue<HeaderFooterValues>) clone, validValue1, validString1);  // O14: 253869
 
         Console.WriteLine("Set Value with value {0} and testing...", validValue2);
         var objA = new EnumValue<HeaderFooterValues>();
@@ -122,12 +122,12 @@ public class OpenXmlSimpleTypeTest : OpenXmlDomTestBase
         Console.WriteLine("ErrorHandling: Constructing with another instance of null...");
         objA = null;
         objB = null;
-        await InvalidOperation(objA, objB, (a, expectedValue) => { expectedValue = new(a); return Task.CompletedTask; });
+        await InvalidOperation(objA!, objB, (a, expectedValue) => { expectedValue = new(a); return Task.CompletedTask; });
 
         Console.WriteLine("ErrorHandling: Implicit string operator on null reference...");
         objA = null;
         var val = default(HeaderFooterValues);
-        await InvalidOperation(objA, val, (a, expectedValue) => { expectedValue = a; return Task.CompletedTask; });
+        await InvalidOperation(objA!, val, (a, expectedValue) => { expectedValue = a; return Task.CompletedTask; });
 
         Console.WriteLine("ErrorHandling: Set InnerText with invalid value {0}...", invalidNum0);
         objA = new();
@@ -189,7 +189,7 @@ public class OpenXmlSimpleTypeTest : OpenXmlDomTestBase
         where T1 : struct, IEnumValue, IEnumValueFactory<T1>
     {
         Console.WriteLine(string.Format("ObjectA {0} value.", a.HasValue ? "HAS" : "has NO"));
-        await Assert.That(expectedValue.Equals(a.InnerText)).IsTrue().Because("Instance constructed with invalid value does NOT keep the text.");
+        await Assert.That(expectedValue!.Equals(a.InnerText)).IsTrue().Because("Instance constructed with invalid value does NOT keep the text.");
         await Assert.That(expectedValue.Equals(a.Value)).IsTrue().Because("Instance constructed with invalid value CAN parse without error!");
     }
 
@@ -242,7 +242,7 @@ public class OpenXmlSimpleTypeTest : OpenXmlDomTestBase
         await SimpleValueValidTest1(new(validValue), validValue, validString);
 
         Console.WriteLine("Constructing with value {0} and testing with Clone()...", validString);
-        await SimpleValueValidTest1(new ListValue<StringValue>(validValue).Clone() as ListValue<StringValue>, validValue, validString);
+        await SimpleValueValidTest1((ListValue<StringValue>) new ListValue<StringValue>(validValue).Clone(), validValue, validString);
 
         Console.WriteLine("Since property Items is read only, no need to set Items.");
 
@@ -270,7 +270,7 @@ public class OpenXmlSimpleTypeTest : OpenXmlDomTestBase
         Console.WriteLine("ErrorHandling: Constructing with another instance of null...");
         objA = null;
         objB = null;
-        await InvalidOperation(objA, objB, (a, b) => { b = new(a); return Task.CompletedTask; });
+        await InvalidOperation(objA!, objB, (a, b) => { b = new(a); return Task.CompletedTask; });
     }
 
     async Task InvalidOperation<T1, T2>(ListValue<T1> a, T2 b, Func<ListValue<T1>, T2, Task> action)
@@ -361,7 +361,7 @@ public class OpenXmlSimpleTypeTest : OpenXmlDomTestBase
         await SimpleValueValidTest1(new StringValue(validValue), validValue, validValue.ToString());
 
         Console.WriteLine("Constructing with value {0} and testing with Clone()...", validValue);
-        await SimpleValueValidTest1(new StringValue(validValue).Clone() as StringValue, validValue, validValue.ToString());
+        await SimpleValueValidTest1((StringValue) new StringValue(validValue).Clone(), validValue, validValue.ToString());
 
         Console.WriteLine("Set Value with value {0} and testing...", validValue);
         var objA = new StringValue();
@@ -437,7 +437,7 @@ public class OpenXmlSimpleTypeTest : OpenXmlDomTestBase
     async Task ActionOfCompare1<T>(StringValue a, T expectedValue)
     {
         Console.WriteLine(string.Format("ObjectA {0} value.", a.HasValue ? "HAS" : "has NO"));
-        await Assert.That(expectedValue.Equals(a.InnerText)).IsTrue().Because("Instance constructed with invalid value does NOT keep the text.");
+        await Assert.That(expectedValue!.Equals(a.InnerText)).IsTrue().Because("Instance constructed with invalid value does NOT keep the text.");
         await Assert.That(expectedValue.Equals(a.Value)).IsTrue().Because("Instance constructed with invalid value CAN parse without error!");
     }
 
@@ -455,10 +455,10 @@ public class OpenXmlSimpleTypeTest : OpenXmlDomTestBase
         await Assert.That(stringValue).IsEqualTo(expectedText);
 
         await Assert.That(oxObj.HasValue).IsTrue().Because(string.Format("{0} with valid value has NO value.", oxObj.GetType().Name));
-        await Assert.That(oxObj.Value.Equals(expectedValue)).IsTrue().Because(string.Format("Property Value {0} does NOT equal to expected {1}.", oxObj.Value, expectedValue));
+        await Assert.That(oxObj.Value!.Equals(expectedValue)).IsTrue().Because(string.Format("Property Value {0} does NOT equal to expected {1}.", oxObj.Value, expectedValue));
 
-        string val = oxObj as OpenXmlSimpleType;
-        await Assert.That(val.Equals(expectedValue)).IsTrue().Because(string.Format("{0} operator result {1} does NOT equal to expected {2}.", typeof(OpenXmlSimpleType).Name, val, expectedValue));
+        string? val = oxObj as OpenXmlSimpleType;
+        await Assert.That(val!.Equals(expectedValue)).IsTrue().Because(string.Format("{0} operator result {1} does NOT equal to expected {2}.", typeof(OpenXmlSimpleType).Name, val, expectedValue));
 
         Console.WriteLine("Leaving Non-Generic Test Method...");
     }
@@ -483,7 +483,7 @@ public class OpenXmlSimpleTypeTest : OpenXmlDomTestBase
         await SimpleValueValidTest1(new(validValue), validValue, validValue.ToString());
 
         Console.WriteLine("Constructing with value {0} and testing with Clone()...", validValue);
-        await SimpleValueValidTest1(new Base64BinaryValue(validValue).Clone() as Base64BinaryValue, validValue, validValue.ToString());
+        await SimpleValueValidTest1((Base64BinaryValue) new Base64BinaryValue(validValue).Clone(), validValue, validValue.ToString());
 
         Console.WriteLine("Set Value with value {0} and testing...", validValue);
         var objA = new Base64BinaryValue();
@@ -533,7 +533,7 @@ public class OpenXmlSimpleTypeTest : OpenXmlDomTestBase
         Console.WriteLine("ErrorHandling: Constructing with another instance of null...");
         objA = null;
         objB = null;
-        await InvalidOperation(objA, objB, (a, expectedValue) => { expectedValue = new(a); return Task.CompletedTask; });
+        await InvalidOperation(objA!, objB, (a, expectedValue) => { expectedValue = new(a); return Task.CompletedTask; });
     }
 
     async Task InvalidOperation<T>(
@@ -555,7 +555,7 @@ public class OpenXmlSimpleTypeTest : OpenXmlDomTestBase
     async Task ActionOfCompare1<T>(Base64BinaryValue a, T expectedValue)
     {
         Console.WriteLine(string.Format("ObjectA {0} value.", a.HasValue ? "HAS" : "has NO"));
-        await Assert.That(expectedValue.Equals(a.InnerText)).IsTrue().Because("Instance constructed with invalid value does NOT keep the text.");
+        await Assert.That(expectedValue!.Equals(a.InnerText)).IsTrue().Because("Instance constructed with invalid value does NOT keep the text.");
         await Assert.That(expectedValue.Equals(a.Value)).IsTrue().Because("Instance constructed with invalid value CAN parse without error!");
     }
 
@@ -573,10 +573,10 @@ public class OpenXmlSimpleTypeTest : OpenXmlDomTestBase
         await Assert.That(stringValue).IsEqualTo(expectedText);
 
         await Assert.That(oxObj.HasValue).IsTrue().Because(string.Format("{0} with valid value has NO value.", oxObj.GetType().Name));
-        await Assert.That(oxObj.Value.Equals(expectedValue)).IsTrue().Because(string.Format("Property Value {0} does NOT equal to expected {1}.", oxObj.Value, expectedValue));
+        await Assert.That(oxObj.Value!.Equals(expectedValue)).IsTrue().Because(string.Format("Property Value {0} does NOT equal to expected {1}.", oxObj.Value, expectedValue));
 
-        string val = oxObj as OpenXmlSimpleType;
-        await Assert.That(val.Equals(expectedValue)).IsTrue().Because(string.Format("{0} operator result {1} does NOT equal to expected {2}.", typeof(OpenXmlSimpleType).Name, val, expectedValue));
+        string? val = oxObj as OpenXmlSimpleType;
+        await Assert.That(val!.Equals(expectedValue)).IsTrue().Because(string.Format("{0} operator result {1} does NOT equal to expected {2}.", typeof(OpenXmlSimpleType).Name, val, expectedValue));
 
         Console.WriteLine("Leaving Non-Generic Test Method...");
     }
@@ -601,7 +601,7 @@ public class OpenXmlSimpleTypeTest : OpenXmlDomTestBase
         await SimpleValueValidTest(new(validValue), validValue, validValue.ToString());
 
         Console.WriteLine("Constructing with value {0} and testing with Clone()...", validValue);
-        await SimpleValueValidTest(new HexBinaryValue(validValue).Clone() as HexBinaryValue, validValue, validValue.ToString());
+        await SimpleValueValidTest((HexBinaryValue) new HexBinaryValue(validValue).Clone(), validValue, validValue.ToString());
 
         Console.WriteLine("Set Value with value {0} and testing...", validValue);
         var objA = new HexBinaryValue();
@@ -651,7 +651,7 @@ public class OpenXmlSimpleTypeTest : OpenXmlDomTestBase
         Console.WriteLine("ErrorHandling: Constructing with another instance of null...");
         objA = null;
         objB = null;
-        await InvalidOperation(objA, objB, (a, expectedValue) => { expectedValue = new(a); return Task.CompletedTask; });
+        await InvalidOperation(objA!, objB, (a, expectedValue) => { expectedValue = new(a); return Task.CompletedTask; });
     }
 
     async Task InvalidOperation<T>(
@@ -684,10 +684,10 @@ public class OpenXmlSimpleTypeTest : OpenXmlDomTestBase
         await Assert.That(stringValue).IsEqualTo(expectedText);
 
         await Assert.That(oxObj.HasValue).IsTrue().Because(string.Format("{0} with valid value has NO value.", oxObj.GetType().Name));
-        await Assert.That(oxObj.Value.Equals(expectedValue)).IsTrue().Because(string.Format("Property Value {0} does NOT equal to expected {1}.", oxObj.Value, expectedValue));
+        await Assert.That(oxObj.Value!.Equals(expectedValue)).IsTrue().Because(string.Format("Property Value {0} does NOT equal to expected {1}.", oxObj.Value, expectedValue));
 
-        string val = oxObj as OpenXmlSimpleType;
-        await Assert.That(val.Equals(expectedValue)).IsTrue().Because(string.Format("{0} operator result {1} does NOT equal to expected {2}.", typeof(OpenXmlSimpleType).Name, val, expectedValue));
+        string? val = oxObj as OpenXmlSimpleType;
+        await Assert.That(val!.Equals(expectedValue)).IsTrue().Because(string.Format("{0} operator result {1} does NOT equal to expected {2}.", typeof(OpenXmlSimpleType).Name, val, expectedValue));
 
         Console.WriteLine("Leaving Non-Generic Test Method...");
     }
@@ -716,7 +716,7 @@ public class OpenXmlSimpleTypeTest : OpenXmlDomTestBase
         await SimpleTypeValueValidTest(new OnOffValue(maxValue), maxValue, maxValue == true ? validValueTrue : validValueFalse);
 
         Console.WriteLine("Constructing with Max value and testing with Clone()....");
-        await SimpleTypeValueValidTest(new OnOffValue(maxValue).Clone() as OnOffValue, maxValue, maxValue == true ? validValueTrue : validValueFalse);
+        await SimpleTypeValueValidTest((OnOffValue) new OnOffValue(maxValue).Clone(), maxValue, maxValue == true ? validValueTrue : validValueFalse);
 
         Console.WriteLine("Set Value with Min value and testing....");
         var objA = new OnOffValue();
@@ -768,11 +768,11 @@ public class OpenXmlSimpleTypeTest : OpenXmlDomTestBase
         Console.WriteLine("ErrorHandling: Constructing with another instance of null...");
         objA = null;
         objB = null;
-        await InvalidOperation(objA, objB, (a, b) => { b = new(a); return Task.CompletedTask; });
+        await InvalidOperation(objA!, objB, (a, b) => { b = new(a); return Task.CompletedTask; });
 
         Console.WriteLine("ErrorHandling: Implicit Int operator on null reference...");
         objA = null;
-        OnOffValue val = validValue;
+        OnOffValue? val = validValue;
         val = objA;
         if (val is null)
         {
@@ -830,7 +830,7 @@ public class OpenXmlSimpleTypeTest : OpenXmlDomTestBase
         await SimpleTypeValueValidTest(new(maxValue), maxValue, maxValue == true ? validValueTrue : validValueFalse);
 
         Console.WriteLine("Constructing with Max value and testing with Clone()....");
-        await SimpleTypeValueValidTest(new TrueFalseBlankValue(maxValue).Clone() as TrueFalseBlankValue, maxValue, maxValue == true ? validValueTrue : validValueFalse);
+        await SimpleTypeValueValidTest((TrueFalseBlankValue) new TrueFalseBlankValue(maxValue).Clone(), maxValue, maxValue == true ? validValueTrue : validValueFalse);
 
         Console.WriteLine("Set Value with Min value and testing....");
         var objA = new TrueFalseBlankValue();
@@ -880,11 +880,11 @@ public class OpenXmlSimpleTypeTest : OpenXmlDomTestBase
         Console.WriteLine("ErrorHandling: Constructing with another instance of null...");
         objA = null;
         objB = null;
-        await InvalidOperation(objA, objB, (a, b) => { b = new(a); return Task.CompletedTask; });
+        await InvalidOperation(objA!, objB, (a, b) => { b = new(a); return Task.CompletedTask; });
 
         Console.WriteLine("ErrorHandling: Implicit Int operator on null reference...");
         objA = null;
-        TrueFalseBlankValue val = validValue;
+        TrueFalseBlankValue? val = validValue;
         val = objA;
         if (val is null)
         {
@@ -929,11 +929,11 @@ public class OpenXmlSimpleTypeTest : OpenXmlDomTestBase
 
         if (oxObj.GetType() == typeof(OnOffValue))
         {
-            val = (oxObj as OnOffValue).Value;
+            val = ((OnOffValue) oxObj).Value;
         }
         else if (oxObj.GetType() == typeof(TrueFalseBlankValue))
         {
-            val = (oxObj as TrueFalseBlankValue).Value;
+            val = ((TrueFalseBlankValue) oxObj).Value;
         }
         else
         {
@@ -1014,14 +1014,14 @@ public class OpenXmlSimpleTypeTest : OpenXmlDomTestBase
     async Task ActionOfCompare1<T>(OnOffValue a, T expectedValue)
     {
         Console.WriteLine(string.Format("ObjectA {0} value.", a.HasValue ? "HAS" : "has NO"));
-        await Assert.That(expectedValue.ToString().Equals(a.InnerText)).IsTrue().Because("Instance constructed with invalid value does NOT keep the text.");
+        await Assert.That(expectedValue!.ToString()!.Equals(a.InnerText)).IsTrue().Because("Instance constructed with invalid value does NOT keep the text.");
         await Assert.That(expectedValue.Equals(a.Value)).IsTrue().Because("Instance constructed with invalid value CAN parse without error!");
     }
 
     async Task ActionOfCompare1<T>(TrueFalseBlankValue a, T expectedValue)
     {
         Console.WriteLine(string.Format("ObjectA {0} value.", a.HasValue ? "HAS" : "has NO"));
-        await Assert.That(expectedValue.ToString().Equals(a.InnerText)).IsTrue().Because("Instance constructed with invalid value does NOT keep the text.");
+        await Assert.That(expectedValue!.ToString()!.Equals(a.InnerText)).IsTrue().Because("Instance constructed with invalid value does NOT keep the text.");
         await Assert.That(expectedValue.Equals(a.Value)).IsTrue().Because("Instance constructed with invalid value CAN parse without error!");
     }
 

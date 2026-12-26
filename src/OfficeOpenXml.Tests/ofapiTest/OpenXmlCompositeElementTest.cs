@@ -98,17 +98,17 @@ public class OpenXmlCompositeElementTest
         var drawing = new W.Drawing(outerXml);
 
         await Assert.That(drawing.FirstChild).IsTypeOf<OfficeOpenXml.Drawing.Wordprocessing.Inline>();
-        await Assert.That(drawing.FirstChild.FirstChild).IsTypeOf<Drawing.Graphic>();
-        await Assert.That(drawing.FirstChild.FirstChild.FirstChild).IsTypeOf<Drawing.GraphicData>();
-        await Assert.That(drawing.FirstChild.FirstChild.FirstChild.FirstChild).IsTypeOf<Drawing.LockedCanvas.LockedCanvas>();
+        await Assert.That(drawing.FirstChild!.FirstChild).IsTypeOf<Drawing.Graphic>();
+        await Assert.That(drawing.FirstChild.FirstChild!.FirstChild).IsTypeOf<Drawing.GraphicData>();
+        await Assert.That(drawing.FirstChild.FirstChild.FirstChild!.FirstChild).IsTypeOf<Drawing.LockedCanvas.LockedCanvas>();
 
         var lockedCanvas = drawing.FirstChild.FirstChild.FirstChild.FirstChild as Drawing.LockedCanvas.LockedCanvas;
 
-        await Assert.That(lockedCanvas.FirstChild.FirstChild.FirstChild.FirstChild.FirstChild).IsTypeOf<OfficeOpenXml.Drawing.Run>();
+        await Assert.That(lockedCanvas!.FirstChild!.FirstChild!.FirstChild!.FirstChild!.FirstChild).IsTypeOf<OfficeOpenXml.Drawing.Run>();
 
         var run = lockedCanvas.FirstChild.FirstChild.FirstChild.FirstChild.FirstChild as OfficeOpenXml.Drawing.Run;
 
-        await Assert.That(run.Text.Text).IsEqualTo("Text in drawing.");
+        await Assert.That(run!.Text!.Text).IsEqualTo("Text in drawing.");
         await Assert.That(run.InnerText).IsEqualTo("Text in drawing.");
         await Assert.That(lockedCanvas.InnerText).IsEqualTo("Text in drawing.");
         await Assert.That(drawing.InnerText).IsEqualTo("Text in drawing.");

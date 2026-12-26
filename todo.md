@@ -235,7 +235,6 @@ The comments at the end say what the snippet prints now, and what it should prin
 
 ```cs
 #:project C:/Code/OfficeOpenXml/src/OfficeOpenXml/OfficeOpenXml.csproj
-#:property Nullable=disable
 using System.Diagnostics;
 using System.IO.Compression;
 using System.Text.RegularExpressions;
@@ -265,7 +264,7 @@ using (var document = SpreadsheetDocument.Open(source, true))
 
 // The target of the link, as it is in the clone
 using var zip = new ZipArchive(clone, ZipArchiveMode.Read);
-using var reader = new StreamReader(zip.GetEntry("xl/worksheets/_rels/sheet1.xml.rels").Open());
+using var reader = new StreamReader(zip.GetEntry("xl/worksheets/_rels/sheet1.xml.rels")!.Open());
 var relationship = Regex.Match(reader.ReadToEnd(), "<Relationship [^>]*External[^>]*>").Value;
 Console.WriteLine(Regex.Match(relationship, "Target=\"([^\"]*)\"").Groups[1].Value);
 // Now: rewritten://1bf19152-91c6-4296-9663-1bd20118b7a6, with another GUID each time
@@ -290,7 +289,7 @@ using (var word = WordprocessingDocument.Open(stream, true))
 
 // The macros are gone here, but their content types aren't
 using (var zip = new ZipArchive(stream, ZipArchiveMode.Read, true))
-using (var reader = new StreamReader(zip.GetEntry("[Content_Types].xml").Open()))
+using (var reader = new StreamReader(zip.GetEntry("[Content_Types].xml")!.Open()))
 {
     var contentTypes = reader.ReadToEnd();
     Console.WriteLine(contentTypes.Contains("vbaProject"));
@@ -392,7 +391,7 @@ using (var excel = SpreadsheetDocument.Create(stream, SpreadsheetDocumentType.Wo
 
 using (var excel = SpreadsheetDocument.Open(stream, true))
 {
-    excel.WorkbookPart.Workbook.Save();
+    excel.WorkbookPart!.Workbook!.Save();
     using var reader = new StreamReader(excel.WorkbookPart.GetStream());
     Console.WriteLine(Regex.Match(reader.ReadToEnd(), "<[^?> ]*workbook").Value);
 }

@@ -67,16 +67,16 @@ public class McValidationTest
         log.Validate(validator, ac);
         ac.RemoveAttribute(langAttribute.LocalName, langAttribute.NamespaceUri);
 
-        ac.FirstChild.SetAttribute(langAttribute);
+        ac.FirstChild!.SetAttribute(langAttribute);
         log.Validate(validator, ac);
         ac.FirstChild.RemoveAttribute(langAttribute.LocalName, langAttribute.NamespaceUri);
 
-        ac.LastChild.SetAttribute(langAttribute);
+        ac.LastChild!.SetAttribute(langAttribute);
         log.Validate(validator, ac);
         ac.LastChild.RemoveAttribute(langAttribute.LocalName, langAttribute.NamespaceUri);
 
         var choice1 = ac.FirstChild as AlternateContentChoice;
-        choice1.Requires = "o17 o15";
+        choice1!.Requires = "o17 o15";
         log.Validate(validator, ac);
 
         choice1.Requires = null;
@@ -181,9 +181,9 @@ public class McValidationTest
 
         var target = p.GetFirstChildMc(mcContext, FileFormatVersions.Office2007);
         await Assert.That(target).IsSameReferenceAs(pPr);
-        target = p.GetNextChildMc(target, mcContext, FileFormatVersions.Office2007);
+        target = p.GetNextChildMc(target!, mcContext, FileFormatVersions.Office2007);
         await Assert.That(target).IsSameReferenceAs(run1);
-        target = p.GetNextChildMc(target, mcContext, FileFormatVersions.Office2007);
+        target = p.GetNextChildMc(target!, mcContext, FileFormatVersions.Office2007);
         await Assert.That(target).IsSameReferenceAs(run2);
 
         var ignorableElement = new OpenXmlUnknownElement("w14test", "span", "http://w14.com");
@@ -198,9 +198,9 @@ public class McValidationTest
         mcContext = new(new OpenXmlNamespaceResolver());
         target = p.GetFirstChildMc(mcContext, FileFormatVersions.Office2007);
         await Assert.That(target).IsSameReferenceAs(pPr);
-        target = p.GetNextChildMc(target, mcContext, FileFormatVersions.Office2007);
+        target = p.GetNextChildMc(target!, mcContext, FileFormatVersions.Office2007);
         await Assert.That(target).IsSameReferenceAs(run1);
-        target = p.GetNextChildMc(target, mcContext, FileFormatVersions.Office2007);
+        target = p.GetNextChildMc(target!, mcContext, FileFormatVersions.Office2007);
         await Assert.That(target).IsSameReferenceAs(run2);
 
         var runInAcb = new Run(new Text("Text in ACB."));
@@ -215,11 +215,11 @@ public class McValidationTest
         mcContext = new(new OpenXmlNamespaceResolver());
         target = p.GetFirstChildMc(mcContext, FileFormatVersions.Office2007);
         await Assert.That(target).IsSameReferenceAs(pPr);
-        target = p.GetNextChildMc(target, mcContext, FileFormatVersions.Office2007);
+        target = p.GetNextChildMc(target!, mcContext, FileFormatVersions.Office2007);
         await Assert.That(target).IsSameReferenceAs(runInAcb);
-        target = p.GetNextChildMc(target, mcContext, FileFormatVersions.Office2007);
+        target = p.GetNextChildMc(target!, mcContext, FileFormatVersions.Office2007);
         await Assert.That(target).IsSameReferenceAs(run1);
-        target = p.GetNextChildMc(target, mcContext, FileFormatVersions.Office2007);
+        target = p.GetNextChildMc(target!, mcContext, FileFormatVersions.Office2007);
         await Assert.That(target).IsSameReferenceAs(run2);
     }
 
@@ -272,7 +272,7 @@ public class McValidationTest
         await Assert.That(errors).HasSingleItem();
         p.RemoveChild(p.LastChild);
 
-        acb.LastChild.Append(new OpenXmlUnknownElement("w15test", "art", "http://w15.com"));
+        acb.LastChild!.Append(new OpenXmlUnknownElement("w15test", "art", "http://w15.com"));
         errors = validator.Validate(p);
         await Assert.That(errors).HasSingleItem();
     }
@@ -293,14 +293,14 @@ public class McValidationTest
         "</w:p>";
 
         var p = new Paragraph(xml);
-        var acb = await Assert.That(p.FirstChild.FirstChild).IsTypeOf<AlternateContent>();
+        var acb = await Assert.That(p.FirstChild!.FirstChild).IsTypeOf<AlternateContent>();
 
         // Should report error in "Fallback" branch.
         var validator = new OpenXmlValidator(FileFormatVersions.Office2007);
         var errors = validator.Validate(p);
         var error = await Assert.That(errors).HasSingleItem();
 
-        await Assert.That(error.Node).IsSameReferenceAs(acb.LastChild.FirstChild);
+        await Assert.That(error.Node).IsSameReferenceAs(acb!.LastChild!.FirstChild);
     }
 
     /// <summary>
@@ -319,13 +319,13 @@ public class McValidationTest
         "</w:p>";
 
         var p = new Paragraph(xml);
-        var acb = await Assert.That(p.FirstChild.FirstChild).IsTypeOf<AlternateContent>();
+        var acb = await Assert.That(p.FirstChild!.FirstChild).IsTypeOf<AlternateContent>();
 
         // Should report error in the "Choice" branch.
         var validator = new OpenXmlValidator(FileFormatVersions.Office2010);
         var errors = validator.Validate(p);
         var error = await Assert.That(errors).HasSingleItem();
 
-        await Assert.That(error.Node).IsSameReferenceAs(acb.FirstChild.FirstChild);
+        await Assert.That(error.Node).IsSameReferenceAs(acb!.FirstChild!.FirstChild);
     }
 }

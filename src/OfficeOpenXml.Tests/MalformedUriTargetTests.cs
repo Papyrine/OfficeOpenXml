@@ -82,7 +82,7 @@ public class MalformedUriTargetTests
 
         using (var document = SpreadsheetDocument.Open(stream, isEditable: true))
         {
-            change(document.WorkbookPart.WorksheetParts.Single());
+            change(document.WorkbookPart!.WorksheetParts.Single());
         }
 
         await Assert.That(ExternalTargets(stream.ToArray())).IsEquivalentTo(expected, CollectionOrdering.Matching);
@@ -151,7 +151,7 @@ public class MalformedUriTargetTests
     {
         using var source = GetStream(TestFiles.Malformed_uri_xlsx);
         using var document = SpreadsheetDocument.Open(source, isEditable: false);
-        var uri = document.WorkbookPart.WorksheetParts.Single().HyperlinkRelationships.Single().Uri;
+        var uri = document.WorkbookPart!.WorksheetParts.Single().HyperlinkRelationships.Single().Uri;
 
         using var stream = new MemoryStream();
 
@@ -191,7 +191,7 @@ public class MalformedUriTargetTests
 
         using (var document = SpreadsheetDocument.Open(stream, isEditable: true))
         {
-            var worksheetPart = document.WorkbookPart.WorksheetParts.Single();
+            var worksheetPart = document.WorkbookPart!.WorksheetParts.Single();
 
             document.Save();
             worksheetPart.AddHyperlinkRelationship(new(added), true);
@@ -214,13 +214,13 @@ public class MalformedUriTargetTests
         stream.Position = 0;
 
         using var saved = SpreadsheetDocument.Open(stream, isEditable: false);
-        var read = saved.WorkbookPart.WorksheetParts.Single().HyperlinkRelationships.Select(_ => _.Uri.ToString()).ToList();
+        var read = saved.WorkbookPart!.WorksheetParts.Single().HyperlinkRelationships.Select(_ => _.Uri.ToString()).ToList();
 
         await Assert.That(read).IsEquivalentTo([target, added], CollectionOrdering.Matching);
     }
 
     static string Link(SpreadsheetDocument document) =>
-        document.WorkbookPart.WorksheetParts.Single().HyperlinkRelationships.Single().Uri.ToString();
+        document.WorkbookPart!.WorksheetParts.Single().HyperlinkRelationships.Single().Uri.ToString();
 
     // The targets as they are in the package. Opening the document would hide what was replaced.
     static List<string> ExternalTargets(byte[] bytes)
@@ -239,11 +239,11 @@ public class MalformedUriTargetTests
 
             using var partStream = part.GetStream(FileMode.Open, FileAccess.Read);
 
-            foreach (var relationship in XDocument.Load(partStream).Root.Elements())
+            foreach (var relationship in XDocument.Load(partStream).Root!.Elements())
             {
-                if ((string) relationship.Attribute("TargetMode") == "External")
+                if ((string?) relationship.Attribute("TargetMode") == "External")
                 {
-                    targets.Add((string) relationship.Attribute("Target"));
+                    targets.Add(relationship.Attribute("Target")!.Value);
                 }
             }
         }

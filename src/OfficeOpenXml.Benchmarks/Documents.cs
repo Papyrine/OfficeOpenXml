@@ -8,7 +8,7 @@ namespace OfficeOpenXml.Benchmarks;
 
 public class Documents
 {
-    byte[] file;
+    byte[] file = null!;
 
     [GlobalSetup]
     public void SetupFile()

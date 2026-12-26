@@ -15,5 +15,5 @@ public class TokenRestrictionTests
     [Arguments("abc def", true)]
     [Arguments("abc  def", false)]
     [Test]
-    public async Task VerifyTOKEN(string text, bool expected) => await Assert.That(TokenRestriction.VerifyTOKEN(text)).IsEqualTo(expected);
+    public async Task VerifyTOKEN(string? text, bool expected) => await Assert.That(TokenRestriction.VerifyTOKEN(text)).IsEqualTo(expected);
 }

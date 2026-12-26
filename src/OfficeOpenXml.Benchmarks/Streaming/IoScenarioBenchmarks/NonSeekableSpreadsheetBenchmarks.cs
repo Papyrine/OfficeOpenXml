@@ -1,5 +1,3 @@
-#nullable enable
-
 using BenchmarkDotNet.Attributes;
 
 [MemoryDiagnoser]

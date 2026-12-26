@@ -37,12 +37,12 @@ public class TestEntities
     /// <summary>
     /// Gets or sets URI attribute value of PresentationExtension.(Parent of P15.SlideGuideList element)
     /// </summary>
-    string SldExtUri { get; set; }
+    string? SldExtUri { get; set; }
 
     /// <summary>
     /// Gets or sets URI attribute value of PresentationExtension.(Parent of P15.NotesGuideList element)
     /// </summary>
-    string NotesExtUri { get; set; }
+    string? NotesExtUri { get; set; }
 
     /// <summary>
     /// Constructor
@@ -54,8 +54,8 @@ public class TestEntities
         using (var package = PresentationDocument.Open(stream, false))
         {
             // Get Extension Uri value. (This element is P15.SlideGuideList parent element.)
-            var slideGuideList = package.PresentationPart.RootElement.Descendants<P15.SlideGuideList>().Single();
-            var slideGuidePresentationExtension = (PresentationExtension)slideGuideList.Parent;
+            var slideGuideList = package.PresentationPart!.RootElement!.Descendants<P15.SlideGuideList>().Single();
+            var slideGuidePresentationExtension = (PresentationExtension)slideGuideList.Parent!;
             SldExtUri = slideGuidePresentationExtension.Uri;
             if (string.IsNullOrEmpty(SldExtUri))
             {
@@ -64,7 +64,7 @@ public class TestEntities
 
             // Get Extension Uri value. (This element is P15.SlideGuideList parent element.)
             var notesGuideList = package.PresentationPart.RootElement.Descendants<P15.NotesGuideList>().Single();
-            var notesGuidePresentationExtension = (PresentationExtension)notesGuideList.Parent;
+            var notesGuidePresentationExtension = (PresentationExtension)notesGuideList.Parent!;
             NotesExtUri = notesGuidePresentationExtension.Uri;
             if (string.IsNullOrEmpty(NotesExtUri))
             {
@@ -82,25 +82,25 @@ public class TestEntities
     {
         using (var package = PresentationDocument.Open(stream, true))
         {
-            var presentationExtensionList = package.PresentationPart.RootElement.Descendants<PresentationExtensionList>().Single();
+            var presentationExtensionList = package.PresentationPart!.RootElement!.Descendants<PresentationExtensionList>().Single();
             var presentationExtension1 = package.PresentationPart.RootElement.Descendants<PresentationExtension>().Where(e => e.Uri == SldExtUri).Single();
             P15.ExtendedGuideList extendedGuideList1 = presentationExtension1.Descendants<P15.SlideGuideList>().Single();
 
             // Editing Guide(1) element
-            var extendedGuide1 = extendedGuideList1.Descendants<P15.ExtendedGuide>().Where(e => e.Id == id1).Single();
+            var extendedGuide1 = extendedGuideList1.Descendants<P15.ExtendedGuide>().Where(e => e.Id! == id1).Single();
             extendedGuide1.Position = position1;
             extendedGuide1.Orientation = directionValues1;
 
             var rgbColorModelHex1 = extendedGuide1.Descendants<A.RgbColorModelHex>().First();
-            rgbColorModelHex1.Val.Value = color1;
+            rgbColorModelHex1.Val!.Value = color1;
 
             // Editing Guide(2) element
-            var extendedGuide2 = extendedGuideList1.Descendants<P15.ExtendedGuide>().Where(e => e.Id == id2).Single();
+            var extendedGuide2 = extendedGuideList1.Descendants<P15.ExtendedGuide>().Where(e => e.Id! == id2).Single();
             extendedGuide2.Position = position2;
             extendedGuide2.Orientation = directionValues2;
 
             var rgbColorModelHex2 = extendedGuide2.Descendants<A.RgbColorModelHex>().First();
-            rgbColorModelHex2.Val.Value = color2;
+            rgbColorModelHex2.Val!.Value = color2;
 
             Console.WriteLine("Edited the ExtendedGuideList element.");
 
@@ -109,20 +109,20 @@ public class TestEntities
             var notesGuideList = presentationExtension2.Descendants<P15.NotesGuideList>().Single();
 
             // Editing Guide(NotesGuide_1) element
-            var extendedGuide3 = notesGuideList.Descendants<P15.ExtendedGuide>().Where(e => e.Id == id1).Single();
+            var extendedGuide3 = notesGuideList.Descendants<P15.ExtendedGuide>().Where(e => e.Id! == id1).Single();
             extendedGuide3.Position = position3;
             extendedGuide3.Orientation = directionValues2;
 
             var rgbColorModelHex3 = extendedGuide3.Descendants<A.RgbColorModelHex>().First();
-            rgbColorModelHex3.Val.Value = color3;
+            rgbColorModelHex3.Val!.Value = color3;
 
             // Editing Guide(NotesGuide_2) element
-            var extendedGuide4 = notesGuideList.Descendants<P15.ExtendedGuide>().Where(e => e.Id == id2).Single();
+            var extendedGuide4 = notesGuideList.Descendants<P15.ExtendedGuide>().Where(e => e.Id! == id2).Single();
             extendedGuide4.Position = position4;
             extendedGuide4.Orientation = directionValues1;
 
             var rgbColorModelHex4 = extendedGuide4.Descendants<A.RgbColorModelHex>().First();
-            rgbColorModelHex4.Val.Value = color4;
+            rgbColorModelHex4.Val!.Value = color4;
 
             Console.WriteLine("Edited the NotesGuideList element.");
         }
@@ -138,45 +138,45 @@ public class TestEntities
         using (var package = PresentationDocument.Open(stream, false))
         {
             // Verify ExtendedGuideList
-            var presentationExtensionList = package.PresentationPart.RootElement.Descendants<PresentationExtensionList>().Single();
+            var presentationExtensionList = package.PresentationPart!.RootElement!.Descendants<PresentationExtensionList>().Single();
             var presentationExtension1 = package.PresentationPart.RootElement.Descendants<PresentationExtension>().Where(e => e.Uri == SldExtUri).Single();
             P15.ExtendedGuideList extendedGuideList1 = presentationExtension1.Descendants<P15.SlideGuideList>().Single();
 
             // Verifying Guide(1) element
-            var extendedGuide1 = extendedGuideList1.Descendants<P15.ExtendedGuide>().Where(e => e.Id == id1).Single();
+            var extendedGuide1 = extendedGuideList1.Descendants<P15.ExtendedGuide>().Where(e => e.Id! == id1).Single();
 
-            await Assert.That(extendedGuide1.Position.Value).IsEqualTo(position1);
-            await Assert.That(extendedGuide1.Orientation.Value).IsEqualTo(directionValues1);
+            await Assert.That(extendedGuide1.Position!.Value).IsEqualTo(position1);
+            await Assert.That(extendedGuide1.Orientation!.Value).IsEqualTo(directionValues1);
             var rgbColorModelHex1 = extendedGuide1.Descendants<A.RgbColorModelHex>().First();
-            await Assert.That(rgbColorModelHex1.Val.Value).IsEqualTo(color1);
+            await Assert.That(rgbColorModelHex1.Val!.Value).IsEqualTo(color1);
 
             // Verifying Guide(2) element
-            var extendedGuide2 = extendedGuideList1.Descendants<P15.ExtendedGuide>().Where(e => e.Id == id2).Single();
+            var extendedGuide2 = extendedGuideList1.Descendants<P15.ExtendedGuide>().Where(e => e.Id! == id2).Single();
 
-            await Assert.That(extendedGuide2.Position.Value).IsEqualTo(position2);
-            await Assert.That(extendedGuide2.Orientation.Value).IsEqualTo(directionValues2);
+            await Assert.That(extendedGuide2.Position!.Value).IsEqualTo(position2);
+            await Assert.That(extendedGuide2.Orientation!.Value).IsEqualTo(directionValues2);
             var rgbColorModelHex2 = extendedGuide2.Descendants<A.RgbColorModelHex>().First();
-            await Assert.That(rgbColorModelHex2.Val.Value).IsEqualTo(color2);
+            await Assert.That(rgbColorModelHex2.Val!.Value).IsEqualTo(color2);
 
             // Verify NotesGuideList
             var presentationExtension2 = package.PresentationPart.RootElement.Descendants<PresentationExtension>().Where(e => e.Uri == NotesExtUri).Single();
             var notesGuideList = presentationExtension2.Descendants<P15.NotesGuideList>().Single();
 
             // Verifying Guide(1) element
-            var extendedGuide3 = notesGuideList.Descendants<P15.ExtendedGuide>().Where(e => e.Id == id1).Single();
+            var extendedGuide3 = notesGuideList.Descendants<P15.ExtendedGuide>().Where(e => e.Id! == id1).Single();
 
-            await Assert.That(extendedGuide3.Position.Value).IsEqualTo(position3);
-            await Assert.That(extendedGuide3.Orientation.Value).IsEqualTo(directionValues2);
+            await Assert.That(extendedGuide3.Position!.Value).IsEqualTo(position3);
+            await Assert.That(extendedGuide3.Orientation!.Value).IsEqualTo(directionValues2);
             var rgbColorModelHex3 = extendedGuide3.Descendants<A.RgbColorModelHex>().First();
-            await Assert.That(rgbColorModelHex3.Val.Value).IsEqualTo(color3);
+            await Assert.That(rgbColorModelHex3.Val!.Value).IsEqualTo(color3);
 
             // Verifying Guide(2) element
-            var extendedGuide4 = notesGuideList.Descendants<P15.ExtendedGuide>().Where(e => e.Id == id2).Single();
+            var extendedGuide4 = notesGuideList.Descendants<P15.ExtendedGuide>().Where(e => e.Id! == id2).Single();
 
-            await Assert.That(extendedGuide4.Position.Value).IsEqualTo(position4);
-            await Assert.That(extendedGuide4.Orientation.Value).IsEqualTo(directionValues1);
+            await Assert.That(extendedGuide4.Position!.Value).IsEqualTo(position4);
+            await Assert.That(extendedGuide4.Orientation!.Value).IsEqualTo(directionValues1);
             var rgbColorModelHex4 = extendedGuide4.Descendants<A.RgbColorModelHex>().First();
-            await Assert.That(rgbColorModelHex4.Val.Value).IsEqualTo(color4);
+            await Assert.That(rgbColorModelHex4.Val!.Value).IsEqualTo(color4);
         }
     }
 
@@ -190,7 +190,7 @@ public class TestEntities
         using (var package = PresentationDocument.Open(stream, true))
         {
             // Delete RgbColorModelHex element
-            foreach (var rgbColorModelHex in package.PresentationPart.RootElement.Descendants<A.RgbColorModelHex>())
+            foreach (var rgbColorModelHex in package.PresentationPart!.RootElement!.Descendants<A.RgbColorModelHex>())
             {
                 rgbColorModelHex.Remove();
             }
@@ -245,7 +245,7 @@ public class TestEntities
     {
         using (var package = PresentationDocument.Open(stream, false))
         {
-            await Assert.That(!package.PresentationPart.RootElement.Descendants<PresentationExtensionList>().Any()).IsTrue().Because("Exist PresentationExtensionList element.");
+            await Assert.That(!package.PresentationPart!.RootElement!.Descendants<PresentationExtensionList>().Any()).IsTrue().Because("Exist PresentationExtensionList element.");
 
             await Assert.That(!package.PresentationPart.RootElement.Descendants<PresentationExtension>().Any()).IsTrue().Because("Exist PresentationExtension element.");
 
@@ -335,7 +335,7 @@ public class TestEntities
             presentationExtensionList.AppendChild(presentationExtension2);
             Console.WriteLine("Added PresentationExtension element. It SlideGuideList.");
 
-            package.PresentationPart.Presentation.Append(presentationExtensionList);
+            package.PresentationPart!.Presentation!.Append(presentationExtensionList);
             Console.WriteLine("Added PresentationExtensionList element. It SlideGuideList.");
         }
     }
@@ -349,7 +349,7 @@ public class TestEntities
     {
         using (var package = PresentationDocument.Open(stream, false))
         {
-            var presentationExtensionList = package.PresentationPart.RootElement.Descendants<PresentationExtensionList>().Single();
+            var presentationExtensionList = package.PresentationPart!.RootElement!.Descendants<PresentationExtensionList>().Single();
             await Assert.That(package.PresentationPart.RootElement.Descendants<PresentationExtensionList>()).HasSingleItem();
 
             var presentationExtension1 = presentationExtensionList.Descendants<PresentationExtension>().Where(e => e.Uri == SldExtUri).Single();

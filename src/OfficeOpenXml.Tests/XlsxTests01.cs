@@ -57,8 +57,8 @@ public class XlsxTests01
         {
             var corePart = doc.CoreFilePropertiesPart;
             var appPart = doc.ExtendedFilePropertiesPart;
-            doc.DeletePart(corePart);
-            doc.DeletePart(appPart);
+            doc.DeletePart(corePart!);
+            doc.DeletePart(appPart!);
             var cFPP = doc.AddCoreFilePropertiesPart();
             var cFPPStream = cFPP.GetStream();
 
@@ -176,7 +176,7 @@ public class XlsxTests01
             workbookpart.Workbook = new();
             var worksheetPart = workbookpart.AddNewPart<WorksheetPart>();
             worksheetPart.Worksheet = new(new S.SheetData());
-            var sheets = doc.WorkbookPart.Workbook.AppendChild<S.Sheets>(new());
+            var sheets = doc.WorkbookPart!.Workbook!.AppendChild<S.Sheets>(new());
             var sheet = new S.Sheet
             {
                 Id = doc.WorkbookPart.

@@ -9,9 +9,9 @@ namespace OfficeOpenXml.Tests.WorkBookPr;
 
 public class TestEntities
 {
-    string WorkbookPrExtUri { get; set; }
+    string? WorkbookPrExtUri { get; set; }
 
-    string AbsolutePathUri { get; set; }
+    string? AbsolutePathUri { get; set; }
 
     public TestEntities(Stream stream)
     {
@@ -20,13 +20,13 @@ public class TestEntities
                    MarkupCompatibilityProcessSettings = new(MarkupCompatibilityProcessMode.ProcessAllParts, FileFormatVersions.Office2013)
                }))
         {
-            var workbookProperties = package.WorkbookPart.Workbook.Descendants<X15.WorkbookProperties>().FirstOrDefault();
+            var workbookProperties = package.WorkbookPart!.Workbook!.Descendants<X15.WorkbookProperties>().FirstOrDefault();
             if (workbookProperties is null)
             {
                 throw new("Unable to obtain the X15.WorkbookProperties.");
             }
 
-            var workbookExtension = (WorkbookExtension)workbookProperties.Parent;
+            var workbookExtension = (WorkbookExtension)workbookProperties.Parent!;
             WorkbookPrExtUri = workbookExtension.Uri;
 
             var absolutePath = package.WorkbookPart.Workbook.AbsolutePath;
@@ -49,15 +49,15 @@ public class TestEntities
                    MarkupCompatibilityProcessSettings = new(MarkupCompatibilityProcessMode.ProcessAllParts, FileFormatVersions.Office2013)
                }))
         {
-            var workbookExtensionList = package.WorkbookPart.Workbook.Descendants<WorkbookExtensionList>().Single();
+            var workbookExtensionList = package.WorkbookPart!.Workbook!.Descendants<WorkbookExtensionList>().Single();
             var workbookProperties = workbookExtensionList.Descendants<X15.WorkbookProperties>().Single();
-            workbookProperties.ChartTrackingReferenceBase.Value = false;
+            workbookProperties.ChartTrackingReferenceBase!.Value = false;
 
             Console.WriteLine("Edited ChartTrackingReferenceBase value.");
 
             var absolutePath = package.WorkbookPart.Workbook.AbsolutePath;
             await Assert.That(absolutePath is not null).IsTrue().Because("Unable to obtain the X15ac.AbsolutePath.");
-            absolutePath.Url = string.Empty;
+            absolutePath!.Url = string.Empty;
         }
     }
 
@@ -73,14 +73,14 @@ public class TestEntities
                    MarkupCompatibilityProcessSettings = new(MarkupCompatibilityProcessMode.ProcessAllParts, FileFormatVersions.Office2013)
                }))
         {
-            var workbookExtensionList = package.WorkbookPart.Workbook.Descendants<WorkbookExtensionList>().Single();
+            var workbookExtensionList = package.WorkbookPart!.Workbook!.Descendants<WorkbookExtensionList>().Single();
             var workbookProperties = workbookExtensionList.Descendants<X15.WorkbookProperties>().Single();
 
-            await Assert.That(workbookProperties.ChartTrackingReferenceBase.Value).IsFalse().Because("UnChanged in the ChartTrackingReferenceBase attribute value on workbookPr element.");
+            await Assert.That(workbookProperties.ChartTrackingReferenceBase!.Value).IsFalse().Because("UnChanged in the ChartTrackingReferenceBase attribute value on workbookPr element.");
 
             var absolutePath = package.WorkbookPart.Workbook.AbsolutePath;
             await Assert.That(absolutePath).IsNotNull();
-            await Assert.That((string)absolutePath.Url).IsEqualTo(string.Empty);
+            await Assert.That((string?)absolutePath.Url).IsEqualTo(string.Empty);
         }
     }
 
@@ -96,7 +96,7 @@ public class TestEntities
                    MarkupCompatibilityProcessSettings = new(MarkupCompatibilityProcessMode.ProcessAllParts, FileFormatVersions.Office2013)
                }))
         {
-            var workbookExtensionList = package.WorkbookPart.Workbook.Descendants<WorkbookExtensionList>().Single();
+            var workbookExtensionList = package.WorkbookPart!.Workbook!.Descendants<WorkbookExtensionList>().Single();
             var workbookProperties = workbookExtensionList.Descendants<X15.WorkbookProperties>().Single();
             workbookProperties.Remove();
 
@@ -106,7 +106,7 @@ public class TestEntities
             Console.WriteLine("Deleted workbookPr element.");
 
             var absolutePath = package.WorkbookPart.Workbook.AbsolutePath;
-            absolutePath.Remove();
+            absolutePath!.Remove();
             Console.WriteLine("Deleted AbsolutePath element.");
         }
     }
@@ -123,7 +123,7 @@ public class TestEntities
                    MarkupCompatibilityProcessSettings = new(MarkupCompatibilityProcessMode.ProcessAllParts, FileFormatVersions.Office2013)
                }))
         {
-            var workbookExtensionNum = package.WorkbookPart.Workbook.Descendants<WorkbookExtension>().Where(e => e.Uri == WorkbookPrExtUri).Count();
+            var workbookExtensionNum = package.WorkbookPart!.Workbook!.Descendants<WorkbookExtension>().Where(e => e.Uri == WorkbookPrExtUri).Count();
             await Assert.That(workbookExtensionNum).IsEqualTo(0);
 
             var workbookPrCount = package.WorkbookPart.Workbook.Descendants<X15.WorkbookProperties>().Count();
@@ -146,7 +146,7 @@ public class TestEntities
                    MarkupCompatibilityProcessSettings = new(MarkupCompatibilityProcessMode.ProcessAllParts, FileFormatVersions.Office2013)
                }))
         {
-            package.WorkbookPart.Workbook.AbsolutePath = null;
+            package.WorkbookPart!.Workbook!.AbsolutePath = null;
             var absolutePath = new X15ac.AbsolutePath
             {
                 Url = AbsolutePathUri
@@ -196,7 +196,7 @@ public class TestEntities
                    MarkupCompatibilityProcessSettings = new(MarkupCompatibilityProcessMode.ProcessAllParts, FileFormatVersions.Office2013)
                }))
         {
-            var workbookExtensionList = package.WorkbookPart.Workbook.Descendants<WorkbookExtensionList>().Single();
+            var workbookExtensionList = package.WorkbookPart!.Workbook!.Descendants<WorkbookExtensionList>().Single();
             var workbookPrNum = workbookExtensionList.Descendants<X15.WorkbookProperties>().Count();
             await Assert.That(workbookPrNum).IsEqualTo(1);
 

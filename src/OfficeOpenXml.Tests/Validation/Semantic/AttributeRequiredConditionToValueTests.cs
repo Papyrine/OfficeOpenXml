@@ -15,7 +15,7 @@ public class AttributeRequiredConditionToValueTests
     [Arguments(requiredValue, unexpectedConditionValue)]
     [Arguments(requiredValue, null)]
     [Arguments(requiredValue, expectedConditionValue)]
-    public async Task NoErrors(string required, string condition)
+    public async Task NoErrors(string? required, string? condition)
     {
         var validator = new OpenXmlValidator();
         var element = new TestElement();
@@ -52,13 +52,13 @@ public class AttributeRequiredConditionToValueTests
 
     class TestElement : OpenXmlCompositeElement
     {
-        public StringValue Required
+        public StringValue? Required
         {
             get => GetAttribute<StringValue>();
             set => SetAttribute(value);
         }
 
-        public StringValue Condition
+        public StringValue? Condition
         {
             get => GetAttribute<StringValue>();
             set => SetAttribute(value);

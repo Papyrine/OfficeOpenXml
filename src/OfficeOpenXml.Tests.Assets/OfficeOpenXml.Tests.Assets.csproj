@@ -2,7 +2,6 @@
 
   <PropertyGroup>
     <TargetFrameworks>$(ProductTargetFrameworks)</TargetFrameworks>
-    <Nullable>disable</Nullable>
   </PropertyGroup>
 
   <ItemGroup>

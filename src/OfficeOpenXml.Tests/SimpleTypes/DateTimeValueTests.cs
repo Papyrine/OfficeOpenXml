@@ -10,10 +10,10 @@ public class DateTimeValueTests : OpenXmlComparableSimpleValueTests<DateTime>
 
     protected override DateTime[] Values => [DateTime.MinValue, DateTime.MinValue.AddDays(1), DateTime.MaxValue.AddDays(-1), DateTime.MaxValue];
 
-    public DateTimeValueTests()
+    public DateTimeValueTests() : base(
+        new DateTimeValue(DateTime.MinValue),
+        new DateTimeValue(DateTime.MinValue),
+        new DateTimeValue(DateTime.MaxValue))
     {
-        SmallValue1 = new DateTimeValue(DateTime.MinValue);
-        SmallValue2 = new DateTimeValue(DateTime.MinValue);
-        LargeValue = new DateTimeValue(DateTime.MaxValue);
     }
 }

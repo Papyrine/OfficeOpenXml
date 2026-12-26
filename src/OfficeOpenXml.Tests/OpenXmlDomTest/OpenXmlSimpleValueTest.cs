@@ -50,7 +50,7 @@ public class OpenXmlSimpleValueTest : OpenXmlDomTestBase
         await SimpleValueValidTest(new BooleanValue(maxValue), maxValue, maxValue == true ? "1" : "0");
 
         Console.WriteLine("Constructing with Max value and testing with Clone()...");
-        await SimpleValueValidTest(new BooleanValue(maxValue).Clone() as BooleanValue, maxValue, maxValue == true ? "1" : "0");
+        await SimpleValueValidTest((BooleanValue) new BooleanValue(maxValue).Clone(), maxValue, maxValue == true ? "1" : "0");
 
         Console.WriteLine("Set Value with Min value and testing...");
         var objA = new BooleanValue();
@@ -98,12 +98,12 @@ public class OpenXmlSimpleValueTest : OpenXmlDomTestBase
         Console.WriteLine("ErrorHandling: Constructing with another instance of null...");
         objA = null;
         objB = null;
-        await InvalidOperation(objA, objB, (a, b) => { b = new(a); return Task.CompletedTask; });
+        await InvalidOperation(objA!, objB, (a, b) => { b = new(a); return Task.CompletedTask; });
 
         Console.WriteLine("ErrorHandling: Implicit Int operator on null reference...");
         objA = null;
         var val = defaultValue;
-        await InvalidOperation(objA, val, (a, b) => { b = a; return Task.CompletedTask; });
+        await InvalidOperation(objA!, val, (a, b) => { b = a; return Task.CompletedTask; });
 
         Console.WriteLine("ErrorHandling: Set InnerText with invalid value {0}...", invalidValueFalse);
         objA = new();
@@ -159,7 +159,7 @@ public class OpenXmlSimpleValueTest : OpenXmlDomTestBase
         await SimpleValueValidTest(new ByteValue(maxValue), maxValue, maxValue.ToString());
 
         Console.WriteLine("Constructing with Max value and testing with Clone()...");
-        await SimpleValueValidTest(new ByteValue(maxValue).Clone() as ByteValue, maxValue, maxValue.ToString());
+        await SimpleValueValidTest((ByteValue) new ByteValue(maxValue).Clone(), maxValue, maxValue.ToString());
 
         Console.WriteLine("Set Value with Min value and testing...");
         var objA = new ByteValue();
@@ -196,12 +196,12 @@ public class OpenXmlSimpleValueTest : OpenXmlDomTestBase
         Console.WriteLine("ErrorHandling: Constructing with another instance of null...");
         objA = null;
         objB = null;
-        await InvalidOperation(objA, objB, (a, b) => { b = new(a); return Task.CompletedTask; });
+        await InvalidOperation(objA!, objB, (a, b) => { b = new(a); return Task.CompletedTask; });
 
         Console.WriteLine("ErrorHandling: Implicit Int operator on null reference...");
         objA = null;
         var val = default(byte);
-        await InvalidOperation(objA, val, (a, b) => { b = a; return Task.CompletedTask; });
+        await InvalidOperation(objA!, val, (a, b) => { b = a; return Task.CompletedTask; });
 
         Console.WriteLine("ErrorHandling: Set InnerText with invalid value...");
         objA = new();
@@ -227,7 +227,7 @@ public class OpenXmlSimpleValueTest : OpenXmlDomTestBase
         await SimpleValueValidTest(new SByteValue(maxValue), maxValue, maxValue.ToString());
 
         Console.WriteLine("Constructing with Max value and testing with Clone()...");
-        await SimpleValueValidTest(new SByteValue(maxValue).Clone() as SByteValue, maxValue, maxValue.ToString());
+        await SimpleValueValidTest((SByteValue) new SByteValue(maxValue).Clone(), maxValue, maxValue.ToString());
 
         Console.WriteLine("Set Value with Min value and testing...");
         var objA = new SByteValue();
@@ -264,12 +264,12 @@ public class OpenXmlSimpleValueTest : OpenXmlDomTestBase
         Console.WriteLine("ErrorHandling: Constructing with another instance of null...");
         objA = null;
         objB = null;
-        await InvalidOperation(objA, objB, (a, b) => { b = new(a); return Task.CompletedTask; });
+        await InvalidOperation(objA!, objB, (a, b) => { b = new(a); return Task.CompletedTask; });
 
         Console.WriteLine("ErrorHandling: Implicit Int operator on null reference...");
         objA = null;
         var val = default(sbyte);
-        await InvalidOperation(objA, val, (a, b) => { b = a; return Task.CompletedTask; });
+        await InvalidOperation(objA!, val, (a, b) => { b = a; return Task.CompletedTask; });
 
         Console.WriteLine("ErrorHandling: Set InnerText with invalid value...");
         objA = new();
@@ -295,7 +295,7 @@ public class OpenXmlSimpleValueTest : OpenXmlDomTestBase
         await SimpleValueValidTest(new UInt16Value(maxValue), maxValue, maxValue.ToString());
 
         Console.WriteLine("Constructing with Max value and testing with Clone()...");
-        await SimpleValueValidTest(new UInt16Value(maxValue).Clone() as UInt16Value, maxValue, maxValue.ToString());
+        await SimpleValueValidTest((UInt16Value) new UInt16Value(maxValue).Clone(), maxValue, maxValue.ToString());
 
         Console.WriteLine("Set Value with Min value and testing...");
         var objA = new UInt16Value();
@@ -332,12 +332,12 @@ public class OpenXmlSimpleValueTest : OpenXmlDomTestBase
         Console.WriteLine("ErrorHandling: Constructing with another instance of null...");
         objA = null;
         objB = null;
-        await InvalidOperation(objA, objB, (a, b) => { b = new(a); return Task.CompletedTask; });
+        await InvalidOperation(objA!, objB, (a, b) => { b = new(a); return Task.CompletedTask; });
 
         Console.WriteLine("ErrorHandling: Implicit Int operator on null reference...");
         objA = null;
         var val = default(ushort);
-        await InvalidOperation(objA, val, (a, b) => { b = a; return Task.CompletedTask; });
+        await InvalidOperation(objA!, val, (a, b) => { b = a; return Task.CompletedTask; });
 
         Console.WriteLine("ErrorHandling: Set InnerText with invalid value...");
         objA = new();
@@ -363,7 +363,7 @@ public class OpenXmlSimpleValueTest : OpenXmlDomTestBase
         await SimpleValueValidTest(new UInt32Value(maxValue), maxValue, maxValue.ToString());
 
         Console.WriteLine("Constructing with Max value and testing with Clone()...");
-        await SimpleValueValidTest(new UInt32Value(maxValue).Clone() as UInt32Value, maxValue, maxValue.ToString());
+        await SimpleValueValidTest((UInt32Value) new UInt32Value(maxValue).Clone(), maxValue, maxValue.ToString());
 
         Console.WriteLine("Set Value with Min value and testing...");
         var objA = new UInt32Value();
@@ -400,12 +400,12 @@ public class OpenXmlSimpleValueTest : OpenXmlDomTestBase
         Console.WriteLine("ErrorHandling: Constructing with another instance of null...");
         objA = null;
         objB = null;
-        await InvalidOperation(objA, objB, (a, b) => { b = new(a); return Task.CompletedTask; });
+        await InvalidOperation(objA!, objB, (a, b) => { b = new(a); return Task.CompletedTask; });
 
         Console.WriteLine("ErrorHandling: Implicit Int operator on null reference...");
         objA = null;
         var val = default(uint);
-        await InvalidOperation(objA, val, (a, b) => { b = a; return Task.CompletedTask; });
+        await InvalidOperation(objA!, val, (a, b) => { b = a; return Task.CompletedTask; });
 
         Console.WriteLine("ErrorHandling: Set InnerText with invalid value...");
         objA = new();
@@ -431,7 +431,7 @@ public class OpenXmlSimpleValueTest : OpenXmlDomTestBase
         await SimpleValueValidTest(new Int32Value(maxValue), maxValue, maxValue.ToString());
 
         Console.WriteLine("Constructing with Max value and testing with Clone()...");
-        await SimpleValueValidTest(new Int32Value(maxValue).Clone() as Int32Value, maxValue, maxValue.ToString());
+        await SimpleValueValidTest((Int32Value) new Int32Value(maxValue).Clone(), maxValue, maxValue.ToString());
 
         Console.WriteLine("Set Value with Min value and testing...");
         var objA = new Int32Value();
@@ -468,12 +468,12 @@ public class OpenXmlSimpleValueTest : OpenXmlDomTestBase
         Console.WriteLine("ErrorHandling: Constructing with another instance of null...");
         objA = null;
         objB = null;
-        await InvalidOperation(objA, objB, (a, b) => { b = new(a); return Task.CompletedTask; });
+        await InvalidOperation(objA!, objB, (a, b) => { b = new(a); return Task.CompletedTask; });
 
         Console.WriteLine("ErrorHandling: Implicit Int operator on null reference...");
         objA = null;
         var val = default(int);
-        await InvalidOperation(objA, val, (a, b) => { b = a; return Task.CompletedTask; });
+        await InvalidOperation(objA!, val, (a, b) => { b = a; return Task.CompletedTask; });
 
         Console.WriteLine("ErrorHandling: Set InnerText with invalid value...");
         objA = new();
@@ -499,7 +499,7 @@ public class OpenXmlSimpleValueTest : OpenXmlDomTestBase
         await SimpleValueValidTest(new UInt64Value(maxValue), maxValue, maxValue.ToString());
 
         Console.WriteLine("Constructing with Max value and testing with Clone()...");
-        await SimpleValueValidTest(new UInt64Value(maxValue).Clone() as UInt64Value, maxValue, maxValue.ToString());
+        await SimpleValueValidTest((UInt64Value) new UInt64Value(maxValue).Clone(), maxValue, maxValue.ToString());
 
         Console.WriteLine("Set Value with Min value and testing...");
         var objA = new UInt64Value();
@@ -536,12 +536,12 @@ public class OpenXmlSimpleValueTest : OpenXmlDomTestBase
         Console.WriteLine("ErrorHandling: Constructing with another instance of null...");
         objA = null;
         objB = null;
-        await InvalidOperation(objA, objB, (a, b) => { b = new(a); return Task.CompletedTask; });
+        await InvalidOperation(objA!, objB, (a, b) => { b = new(a); return Task.CompletedTask; });
 
         Console.WriteLine("ErrorHandling: Implicit Int operator on null reference...");
         objA = null;
         var val = default(ulong);
-        await InvalidOperation(objA, val, (a, b) => { b = a; return Task.CompletedTask; });
+        await InvalidOperation(objA!, val, (a, b) => { b = a; return Task.CompletedTask; });
 
         Console.WriteLine("ErrorHandling: Set InnerText with invalid value...");
         objA = new();
@@ -567,7 +567,7 @@ public class OpenXmlSimpleValueTest : OpenXmlDomTestBase
         await SimpleValueValidTest(new Int64Value(maxValue), maxValue, maxValue.ToString());
 
         Console.WriteLine("Constructing with Max value and testing with Clone()...");
-        await SimpleValueValidTest(new Int64Value(maxValue).Clone() as Int64Value, maxValue, maxValue.ToString());
+        await SimpleValueValidTest((Int64Value) new Int64Value(maxValue).Clone(), maxValue, maxValue.ToString());
 
         Console.WriteLine("Set Value with Min value and testing...");
         var objA = new Int64Value();
@@ -607,12 +607,12 @@ public class OpenXmlSimpleValueTest : OpenXmlDomTestBase
         Console.WriteLine("ErrorHandling: Constructing with another instance of null...");
         objA = null;
         objB = null;
-        await InvalidOperation(objA, objB, (a, b) => { b = new(a); return Task.CompletedTask; });
+        await InvalidOperation(objA!, objB, (a, b) => { b = new(a); return Task.CompletedTask; });
 
         Console.WriteLine("ErrorHandling: Implicit Int operator on null reference...");
         objA = null;
         var val = default(long);
-        await InvalidOperation(objA, val, (a, b) => { b = a; return Task.CompletedTask; });
+        await InvalidOperation(objA!, val, (a, b) => { b = a; return Task.CompletedTask; });
 
         Console.WriteLine("ErrorHandling: Set InnerText with invalid value...");
         objA = new();
@@ -638,7 +638,7 @@ public class OpenXmlSimpleValueTest : OpenXmlDomTestBase
         await SimpleValueValidTest(new IntegerValue(maxValue), maxValue, maxValue.ToString());
 
         Console.WriteLine("Constructing with Max value and testing with Clone()...");
-        await SimpleValueValidTest(new IntegerValue(maxValue).Clone() as IntegerValue, maxValue, maxValue.ToString());
+        await SimpleValueValidTest((IntegerValue) new IntegerValue(maxValue).Clone(), maxValue, maxValue.ToString());
 
         Console.WriteLine("Set Value with Min value and testing...");
         var objA = new IntegerValue();
@@ -678,12 +678,12 @@ public class OpenXmlSimpleValueTest : OpenXmlDomTestBase
         Console.WriteLine("ErrorHandling: Constructing with another instance of null...");
         objA = null;
         objB = null;
-        await InvalidOperation(objA, objB, (a, b) => { b = new(a); return Task.CompletedTask; });
+        await InvalidOperation(objA!, objB, (a, b) => { b = new(a); return Task.CompletedTask; });
 
         Console.WriteLine("ErrorHandling: Implicit Int operator on null reference...");
         objA = null;
         var val = default(long);
-        await InvalidOperation(objA, val, (a, b) => { b = a; return Task.CompletedTask; });
+        await InvalidOperation(objA!, val, (a, b) => { b = a; return Task.CompletedTask; });
 
         Console.WriteLine("ErrorHandling: Set InnerText with invalid value...");
         objA = new();
@@ -714,7 +714,7 @@ public class OpenXmlSimpleValueTest : OpenXmlDomTestBase
         await SimpleValueValidTest(new DecimalValue(maxValue), maxValue, maxValue.ToString(CultureInfo.InvariantCulture));
 
         Console.WriteLine("Constructing with Max value and testing with Clone()...");
-        await SimpleValueValidTest(new DecimalValue(maxValue).Clone() as DecimalValue, maxValue, maxValue.ToString(CultureInfo.InvariantCulture));
+        await SimpleValueValidTest((DecimalValue) new DecimalValue(maxValue).Clone(), maxValue, maxValue.ToString(CultureInfo.InvariantCulture));
 
         Console.WriteLine("Set Value with Min value and testing...");
         var objA = new DecimalValue();
@@ -760,12 +760,12 @@ public class OpenXmlSimpleValueTest : OpenXmlDomTestBase
         Console.WriteLine("ErrorHandling: Constructing with another instance of null...");
         objA = null;
         objB = null;
-        await InvalidOperation(objA, objB, (a, b) => { b = new(a); return Task.CompletedTask; });
+        await InvalidOperation(objA!, objB, (a, b) => { b = new(a); return Task.CompletedTask; });
 
         Console.WriteLine("ErrorHandling: Implicit Int operator on null reference...");
         objA = null;
         var val = default(decimal);
-        await InvalidOperation(objA, val, (a, b) => { b = a; return Task.CompletedTask; });
+        await InvalidOperation(objA!, val, (a, b) => { b = a; return Task.CompletedTask; });
 
         Console.WriteLine("ErrorHandling: Set InnerText with invalid value...");
         objA = new();
@@ -805,7 +805,7 @@ public class OpenXmlSimpleValueTest : OpenXmlDomTestBase
         await SimpleValueValidTest(new SingleValue(maxValue), maxValue, maxValue.ToString("R", CultureInfo.InvariantCulture));
 
         Console.WriteLine("Constructing with Max value and testing with Clone()...");
-        await SimpleValueValidTest(new SingleValue(maxValue).Clone() as SingleValue, maxValue, maxValue.ToString("R", CultureInfo.InvariantCulture));
+        await SimpleValueValidTest((SingleValue) new SingleValue(maxValue).Clone(), maxValue, maxValue.ToString("R", CultureInfo.InvariantCulture));
 
         Console.WriteLine("Set Value with Min value and testing...");
         var objA = new SingleValue();
@@ -874,12 +874,12 @@ public class OpenXmlSimpleValueTest : OpenXmlDomTestBase
         Console.WriteLine("ErrorHandling: Constructing with another instance of null...");
         objA = null;
         objB = null;
-        await InvalidOperation(objA, objB, (a, b) => { b = new(a); return Task.CompletedTask; });
+        await InvalidOperation(objA!, objB, (a, b) => { b = new(a); return Task.CompletedTask; });
 
         Console.WriteLine("ErrorHandling: Implicit Int operator on null reference...");
         objA = null;
         var val = default(float);
-        await InvalidOperation(objA, val, (a, b) => { b = a; return Task.CompletedTask; });
+        await InvalidOperation(objA!, val, (a, b) => { b = a; return Task.CompletedTask; });
 
         Console.WriteLine("ErrorHandling: Set InnerText with invalid value {0}...", invalidStringValue);
         objA = new();
@@ -939,7 +939,7 @@ public class OpenXmlSimpleValueTest : OpenXmlDomTestBase
         await SimpleValueValidTest(new DoubleValue(maxValue), maxValue, maxValue.ToString("R", CultureInfo.InvariantCulture));
 
         Console.WriteLine("Constructing with Max value and testing with Clone()...");
-        await SimpleValueValidTest(new DoubleValue(maxValue).Clone() as DoubleValue, maxValue, maxValue.ToString("R", CultureInfo.InvariantCulture));
+        await SimpleValueValidTest((DoubleValue) new DoubleValue(maxValue).Clone(), maxValue, maxValue.ToString("R", CultureInfo.InvariantCulture));
 
         Console.WriteLine("Set Value with Min value and testing...");
         var objA = new DoubleValue();
@@ -1008,12 +1008,12 @@ public class OpenXmlSimpleValueTest : OpenXmlDomTestBase
         Console.WriteLine("ErrorHandling: Constructing with another instance of null...");
         objA = null;
         objB = null;
-        await InvalidOperation(objA, objB, (a, b) => { b = new(a); return Task.CompletedTask; });
+        await InvalidOperation(objA!, objB, (a, b) => { b = new(a); return Task.CompletedTask; });
 
         Console.WriteLine("ErrorHandling: Implicit Int operator on null reference...");
         objA = null;
         var val = default(double);
-        await InvalidOperation(objA, val, (a, b) => { b = a; return Task.CompletedTask; });
+        await InvalidOperation(objA!, val, (a, b) => { b = a; return Task.CompletedTask; });
 
         Console.WriteLine("ErrorHandling: Set InnerText with invalid value {0}...", invalidStringValue);
         objA = new();
@@ -1064,7 +1064,7 @@ public class OpenXmlSimpleValueTest : OpenXmlDomTestBase
         await SimpleValueValidTest(new DateTimeValue(maxValue), maxValue, maxValue.ToString(datatimePattern));
 
         Console.WriteLine("Constructing with Max value and testing with Clone()...");
-        await SimpleValueValidTest(new DateTimeValue(maxValue).Clone() as DateTimeValue, maxValue, maxValue.ToString(datatimePattern));
+        await SimpleValueValidTest((DateTimeValue) new DateTimeValue(maxValue).Clone(), maxValue, maxValue.ToString(datatimePattern));
 
         Console.WriteLine("Set Value with Min value and testing...");
         var objA = new DateTimeValue();
@@ -1101,12 +1101,12 @@ public class OpenXmlSimpleValueTest : OpenXmlDomTestBase
         Console.WriteLine("ErrorHandling: Constructing with another instance of null...");
         objA = null;
         objB = null;
-        await InvalidOperation(objA, objB, (a, b) => { b = new(a); return Task.CompletedTask; });
+        await InvalidOperation(objA!, objB, (a, b) => { b = new(a); return Task.CompletedTask; });
 
         Console.WriteLine("ErrorHandling: Implicit Int operator on null reference...");
         objA = null;
         var val = default(DateTime);
-        await InvalidOperation(objA, val, (a, b) => { b = a; return Task.CompletedTask; });
+        await InvalidOperation(objA!, val, (a, b) => { b = a; return Task.CompletedTask; });
 
         Console.WriteLine("ErrorHandling: Set InnerText with invalid value...");
         objA = new();
@@ -1162,7 +1162,7 @@ public class OpenXmlSimpleValueTest : OpenXmlDomTestBase
         where T1 : struct
     {
         Console.WriteLine(string.Format("ObjectA {0} value.", a.HasValue ? "HAS" : "has NO"));
-        await Assert.That(b.Equals(a.InnerText)).IsTrue().Because("Instance constructed with invalid value does NOT keep the text.");
+        await Assert.That(b!.Equals(a.InnerText)).IsTrue().Because("Instance constructed with invalid value does NOT keep the text.");
         await Assert.That(b.Equals(a.Value)).IsTrue().Because("Instance constructed with invalid value CAN parse without error!");
     }
 

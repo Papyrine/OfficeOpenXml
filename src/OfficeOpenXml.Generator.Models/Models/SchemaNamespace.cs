@@ -5,7 +5,7 @@ namespace OfficeOpenXml.Generator.Models;
 
 public class SchemaNamespace
 {
-    public string TargetNamespace { get; set; } = null!;
+    public required string TargetNamespace { get; init; }
 
     public IEnumerable<SchemaType> Types { get; set; } = [];
 

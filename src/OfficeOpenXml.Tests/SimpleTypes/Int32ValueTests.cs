@@ -10,11 +10,11 @@ public class Int32ValueTests : OpenXmlComparableSimpleValueTests<int>
 
     protected override int[] Values => [int.MinValue, int.MinValue + 1, int.MaxValue - 1, int.MaxValue];
 
-    public Int32ValueTests()
+    public Int32ValueTests() : base(
+        new Int32Value(10),
+        new Int32Value(10),
+        new Int32Value(20))
     {
-        SmallValue1 = new Int32Value(10);
-        SmallValue2 = new Int32Value(10);
-        LargeValue = new Int32Value(20);
     }
 
     // Percentage attributes, such as the thresh of a:biLevel, are a number of 1000ths of a percent, or a percentage
@@ -107,7 +107,7 @@ public class Int32ValueTests : OpenXmlComparableSimpleValueTests<int>
         var level = container.GetFirstChild<Drawing.BiLevel>();
 
         await Assert.That(level).IsNotNull();
-        await Assert.That(level.Threshold.Value).IsEqualTo(expected);
+        await Assert.That(level.Threshold!.Value).IsEqualTo(expected);
     }
 
     [Test]
@@ -115,13 +115,13 @@ public class Int32ValueTests : OpenXmlComparableSimpleValueTests<int>
     {
         using var stream = TestAssets.GetStream(TestAssets.TestFiles.Strict01);
         using var word = Packaging.WordprocessingDocument.Open(stream, false);
-        var tints = word.MainDocumentPart.ThemePart.Theme.Descendants<Drawing.Tint>().ToList();
+        var tints = word.MainDocumentPart!.ThemePart!.Theme!.Descendants<Drawing.Tint>().ToList();
 
         await Assert.That(tints).IsNotEmpty();
 
         foreach (var tint in tints)
         {
-            await Assert.That(tint.Val.InnerText).EndsWith("%");
+            await Assert.That(tint.Val!.InnerText).EndsWith("%");
             await Assert.That(tint.Val.HasValue).IsTrue();
             await Assert.That(tint.Val.Value).IsBetween(0, 100000);
         }

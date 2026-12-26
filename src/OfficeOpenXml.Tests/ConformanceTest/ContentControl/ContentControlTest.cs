@@ -29,7 +29,7 @@ public class ContentControlTest
 
             using (var package = WordprocessingDocument.Open(stream, true))
             {
-                foreach (var sdtElement in package.MainDocumentPart.Document.Descendants<SdtElement>().Reverse())
+                foreach (var sdtElement in package.MainDocumentPart!.Document!.Descendants<SdtElement>().Reverse())
                 {
                     sdtElement.Remove();
                 }
@@ -37,7 +37,7 @@ public class ContentControlTest
 
             using (var package = WordprocessingDocument.Open(stream, false))
             {
-                await Assert.That(package.MainDocumentPart.Document.Descendants<SdtElement>()).IsEmpty();
+                await Assert.That(package.MainDocumentPart!.Document!.Descendants<SdtElement>()).IsEmpty();
             }
         }
     }

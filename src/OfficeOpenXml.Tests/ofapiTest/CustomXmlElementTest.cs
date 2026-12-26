@@ -45,10 +45,10 @@ public class CustomXmlElementTest
         using (var doc = WordprocessingDocument.Open(stream, false))
         {
             // find customXml
-            var customXml = doc.MainDocumentPart.Document.Descendants<CustomXmlRun>().First();
-            await Assert.That(customXml.Element.Value).IsEqualTo("firstName");
+            var customXml = doc.MainDocumentPart!.Document!.Descendants<CustomXmlRun>().First();
+            await Assert.That(customXml.Element!.Value).IsEqualTo("firstName");
             await Assert.That(customXml.Uri).IsNull();
-            await Assert.That(customXml.FirstChild.GetType()).IsEqualTo(typeof(Run));
+            await Assert.That(customXml.FirstChild!.GetType()).IsEqualTo(typeof(Run));
             customXml.Uri = "urn:sampleUri";
             customXml.Append(new Hyperlink());
             await Assert.That(customXml.ChildElements.Count).IsEqualTo(2);
@@ -83,18 +83,18 @@ public class CustomXmlElementTest
         using (var doc = WordprocessingDocument.Open(stream, false))
         {
             // find sdt
-            var sdt = doc.MainDocumentPart.Document.Descendants<SdtBlock>().First();
+            var sdt = doc.MainDocumentPart!.Document!.Descendants<SdtBlock>().First();
 
             // get
             await Assert.That(sdt.ChildElements.Count).IsEqualTo(2);
             await Assert.That(sdt.ChildElements[0].GetType()).IsEqualTo(typeof(SdtProperties));
             await Assert.That(sdt.ChildElements[1].GetType()).IsEqualTo(typeof(SdtContentBlock));
             await Assert.That(sdt.ChildElements[0].ChildElements[0].GetType()).IsEqualTo(typeof(SdtAlias));
-            await Assert.That((sdt.ChildElements[0].ChildElements[0] as SdtAlias).Val.Value).IsEqualTo("SDT1");
+            await Assert.That(((SdtAlias) sdt.ChildElements[0].ChildElements[0]).Val!.Value).IsEqualTo("SDT1");
 
             // set
             var contentRun = sdt.ChildElements[1] as SdtContentBlock;
-            contentRun.Append(new Paragraph());
+            contentRun!.Append(new Paragraph());
 
             await Assert.That(contentRun.ChildElements.Last().GetType()).IsEqualTo(typeof(Paragraph));
         }

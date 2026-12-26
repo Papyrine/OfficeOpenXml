@@ -16,7 +16,7 @@ namespace OfficeOpenXml.Benchmarks;
 [Config(typeof(ComparisonConfig))]
 public class PresentationScenarios
 {
-    byte[] file;
+    byte[] file = null!;
 
     [GlobalSetup]
     public void Setup() => file = ScenarioFiles.Read(TestAssets.TestDataStorage.V2FxTestFiles.Bvt.O12Typical);
@@ -27,7 +27,7 @@ public class PresentationScenarios
         using var stream = new MemoryStream(file);
         using var document = PresentationDocument.Open(stream, false);
         var length = 0;
-        foreach (var text in SlideTexts(document.PresentationPart))
+        foreach (var text in SlideTexts(document.PresentationPart!))
         {
             length += text.Text.Length;
         }
@@ -44,7 +44,7 @@ public class PresentationScenarios
         using var stream = ScenarioFiles.ToEditableStream(file);
         using (var document = PresentationDocument.Open(stream, true))
         {
-            foreach (var text in SlideTexts(document.PresentationPart))
+            foreach (var text in SlideTexts(document.PresentationPart!))
             {
                 text.Text = text.Text.Replace("e", "ee");
             }
@@ -55,10 +55,10 @@ public class PresentationScenarios
 
     // In the order that they are shown in
     static IEnumerable<Drawing.Text> SlideTexts(PresentationPart presentationPart) =>
-        presentationPart.Presentation.SlideIdList
+        presentationPart.Presentation!.SlideIdList!
             .Elements<SlideId>()
-            .Select(_ => (SlidePart) presentationPart.GetPartById(_.RelationshipId))
-            .SelectMany(_ => _.Slide.Descendants<Drawing.Text>());
+            .Select(_ => (SlidePart) presentationPart.GetPartById(_.RelationshipId!))
+            .SelectMany(_ => _.Slide!.Descendants<Drawing.Text>());
 
     [Benchmark]
     public long AddSlide()
@@ -66,16 +66,16 @@ public class PresentationScenarios
         using var stream = ScenarioFiles.ToEditableStream(file);
         using (var document = PresentationDocument.Open(stream, true))
         {
-            var presentationPart = document.PresentationPart;
+            var presentationPart = document.PresentationPart!;
             var slidePart = presentationPart.AddNewPart<SlidePart>();
             slidePart.Slide = BuildSlide("A new slide");
             slidePart.AddPart(presentationPart.SlideMasterParts.First().SlideLayoutParts.First());
 
-            var slideIds = presentationPart.Presentation.SlideIdList;
+            var slideIds = presentationPart.Presentation!.SlideIdList!;
             slideIds.AppendChild(
                 new SlideId
                 {
-                    Id = slideIds.Elements<SlideId>().Max(_ => _.Id.Value) + 1,
+                    Id = slideIds.Elements<SlideId>().Max(_ => _.Id!.Value) + 1,
                     RelationshipId = presentationPart.GetIdOfPart(slidePart)
                 });
         }

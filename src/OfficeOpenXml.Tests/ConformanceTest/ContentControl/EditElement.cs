@@ -13,19 +13,19 @@ public static class EditElement
     {
         using (var package = WordprocessingDocument.Open(stream, true))
         {
-            foreach (var tag in package.MainDocumentPart.Document.Descendants<Tag>())
+            foreach (var tag in package.MainDocumentPart!.Document!.Descendants<Tag>())
             {
                 SdtBlock sdtBlock;
                 W15.SdtRepeatedSection sdtRepeatedSection;
 
-                switch (tag.Val.Value)
+                switch (tag.Val!.Value)
                 {
                     // Tag is "Test1.1.1"
                     // Edit run style(value="PlaceholderText") element is remove
                     case ConstStr.TestTagStrings.TagContent01:
                         sdtBlock = tag.Ancestors<SdtBlock>().First();
 
-                        sdtBlock.SdtContentBlock.Descendants<RunStyle>().Where(e => e.Val == ConstStr.RunStyleValues.Placeholder).First().Remove();
+                        sdtBlock.SdtContentBlock!.Descendants<RunStyle>().Where(e => e.Val == ConstStr.RunStyleValues.Placeholder).First().Remove();
                         sdtBlock.SdtContentBlock.Descendants<Text>().First().Text = ConstStr.TestStrings.ContentControlString2;
 
                         Console.WriteLine(string.Format("Edit Content Control string and string style of target tag=[{0}], Remove is style(value=\"PlaceholderText\") element.", ConstStr.TestTagStrings.TagContent01));
@@ -38,7 +38,7 @@ public static class EditElement
 
                         var runStyle = new RunStyle();
                         runStyle.Val = ConstStr.RunStyleValues.Placeholder;
-                        sdtBlock.SdtContentBlock.Descendants<Run>().First().RunProperties.AppendChild(runStyle);
+                        sdtBlock.SdtContentBlock!.Descendants<Run>().First().RunProperties!.AppendChild(runStyle);
 
                         sdtBlock.SdtContentBlock.Descendants<Text>().First().Text = ConstStr.TestStrings.ContentControlString1;
 
@@ -50,7 +50,7 @@ public static class EditElement
                     case ConstStr.TestTagStrings.TagContent03:
                         sdtBlock = tag.Ancestors<SdtBlock>().First();
 
-                        if (!sdtBlock.SdtProperties.Descendants<W15.Appearance>().Any())
+                        if (!sdtBlock.SdtProperties!.Descendants<W15.Appearance>().Any())
                         {
                             var appearance = new W15.Appearance();
                             appearance.Val = W15.SdtAppearance.Tags;
@@ -61,7 +61,7 @@ public static class EditElement
                         }
                         else
                         {
-                            sdtBlock.SdtProperties.Descendants<W15.Appearance>().First().Val.Value = W15.SdtAppearance.Tags;
+                            sdtBlock.SdtProperties.Descendants<W15.Appearance>().First().Val!.Value = W15.SdtAppearance.Tags;
 
                             Console.WriteLine(string.Format("Edit Content Control an appearance element in attribute of target tag=[{0}], Change an appearance attribute(value=Tga).", ConstStr.TestTagStrings.TagContent03));
                         }
@@ -73,7 +73,7 @@ public static class EditElement
                     case ConstStr.TestTagStrings.TagContent04:
                         sdtBlock = tag.Ancestors<SdtBlock>().First();
 
-                        if (!sdtBlock.SdtProperties.Descendants<W15.Appearance>().Any())
+                        if (!sdtBlock.SdtProperties!.Descendants<W15.Appearance>().Any())
                         {
                             var appearance = new W15.Appearance();
                             appearance.Val = W15.SdtAppearance.Hidden;
@@ -84,7 +84,7 @@ public static class EditElement
                         }
                         else
                         {
-                            sdtBlock.SdtProperties.Descendants<W15.Appearance>().First().Val.Value = W15.SdtAppearance.Hidden;
+                            sdtBlock.SdtProperties.Descendants<W15.Appearance>().First().Val!.Value = W15.SdtAppearance.Hidden;
 
                             Console.WriteLine(string.Format("Edit Content Control an appearance element in attribute of target tag=[{0}], Change an appearance attribute(value=Hidden).", ConstStr.TestTagStrings.TagContent04));
                         }
@@ -96,7 +96,7 @@ public static class EditElement
                     case ConstStr.TestTagStrings.TagContent05:
                         sdtBlock = tag.Ancestors<SdtBlock>().First();
 
-                        if (!sdtBlock.SdtProperties.Descendants<W15.Appearance>().Any())
+                        if (!sdtBlock.SdtProperties!.Descendants<W15.Appearance>().Any())
                         {
                             var appearance = new W15.Appearance();
                             appearance.Val = W15.SdtAppearance.BoundingBox;
@@ -107,7 +107,7 @@ public static class EditElement
                         }
                         else
                         {
-                            sdtBlock.SdtProperties.Descendants<W15.Appearance>().First().Val.Value = W15.SdtAppearance.BoundingBox;
+                            sdtBlock.SdtProperties.Descendants<W15.Appearance>().First().Val!.Value = W15.SdtAppearance.BoundingBox;
 
                             Console.WriteLine(string.Format("Edit Content Control an appearance element in attribute of target tag=[{0}], Change an appearance attribute(value=BoundingBox).", ConstStr.TestTagStrings.TagContent05));
                         }
@@ -119,7 +119,7 @@ public static class EditElement
                     case ConstStr.TestTagStrings.TagContent06:
                         sdtBlock = tag.Ancestors<SdtBlock>().First();
 
-                        if (!sdtBlock.SdtProperties.Descendants<W15.Color>().Any())
+                        if (!sdtBlock.SdtProperties!.Descendants<W15.Color>().Any())
                         {
                             var color = new W15.Color();
                             color.Val = ConstStr.TestColorValues.TestColor;
@@ -143,7 +143,7 @@ public static class EditElement
                     case ConstStr.TestTagStrings.TagContent07:
                         sdtBlock = tag.Ancestors<SdtBlock>().First();
 
-                        if (sdtBlock.SdtProperties.Descendants<W15.Color>().Any())
+                        if (sdtBlock.SdtProperties!.Descendants<W15.Color>().Any())
                         {
                             sdtBlock.SdtProperties.Descendants<W15.Color>().First().Remove();
 
@@ -161,17 +161,17 @@ public static class EditElement
                     case ConstStr.TestTagStrings.TagContent10:
                         sdtBlock = tag.Ancestors<SdtBlock>().First();
 
-                        if (sdtBlock.SdtProperties.Descendants<W15.SdtRepeatedSection>().Any())
+                        if (sdtBlock.SdtProperties!.Descendants<W15.SdtRepeatedSection>().Any())
                         {
                             sdtRepeatedSection = sdtBlock.SdtProperties.Descendants<W15.SdtRepeatedSection>().First();
-                            sdtRepeatedSection.DoNotAllowInsertDeleteSection.Val.Value = false;
+                            sdtRepeatedSection.DoNotAllowInsertDeleteSection!.Val!.Value = false;
 
                             Console.WriteLine(string.Format("Edit Content Control a DoNotAllowInsertDeleteSection element of target tag=[{0}], Change The DoNotAllowInsertDeleteSection element. Its element in attribute value is false.", ConstStr.TestTagStrings.TagContent10));
                         }
                         else
                         {
                             sdtRepeatedSection = new();
-                            sdtRepeatedSection.DoNotAllowInsertDeleteSection.Val.Value = false;
+                            sdtRepeatedSection.DoNotAllowInsertDeleteSection!.Val!.Value = false;
                             sdtBlock.SdtProperties.AppendChild(sdtRepeatedSection);
 
                             Console.WriteLine(string.Format("Edit Content Control a DoNotAllowInsertDeleteSection element of target tag=[{0}], Append The DoNotAllowInsertDeleteSection element. Its element in attribute value is false.", ConstStr.TestTagStrings.TagContent10));

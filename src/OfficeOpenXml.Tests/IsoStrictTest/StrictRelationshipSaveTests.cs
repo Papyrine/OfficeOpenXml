@@ -23,10 +23,10 @@ public class StrictRelationshipSaveTests
         using (var excel = SpreadsheetDocument.Open(stream, true))
         {
             var workbook = excel.WorkbookPart;
-            var sheet = workbook.WorksheetParts.Single(_ => _.Uri.OriginalString.EndsWith("sheet3.xml", StringComparison.Ordinal));
+            var sheet = workbook!.WorksheetParts.Single(_ => _.Uri.OriginalString.EndsWith("sheet3.xml", StringComparison.Ordinal));
             var id = workbook.GetIdOfPart(sheet);
 
-            workbook.Workbook.Descendants<Spreadsheet.Sheet>().Single(_ => _.Id == id).Remove();
+            workbook.Workbook!.Descendants<Spreadsheet.Sheet>().Single(_ => _.Id == id).Remove();
             workbook.DeletePart(sheet);
         }
 
@@ -35,7 +35,7 @@ public class StrictRelationshipSaveTests
 
         using (var excel = SpreadsheetDocument.Open(stream, false))
         {
-            await Assert.That(excel.WorkbookPart.Workbook).IsNotNull();
+            await Assert.That(excel.WorkbookPart!.Workbook).IsNotNull();
             await Assert.That(excel.WorkbookPart.WorksheetParts.Count()).IsEqualTo(2);
         }
     }
@@ -48,14 +48,14 @@ public class StrictRelationshipSaveTests
         using (var excel = SpreadsheetDocument.Open(stream, true))
         {
             var workbook = excel.WorkbookPart;
-            workbook.DeletePart(workbook.CalculationChainPart);
+            workbook!.DeletePart(workbook.CalculationChainPart!);
         }
 
         await Assert.That(DanglingRelationships(stream)).IsEmpty();
 
         using (var excel = SpreadsheetDocument.Open(stream, false))
         {
-            await Assert.That(excel.WorkbookPart.Workbook).IsNotNull();
+            await Assert.That(excel.WorkbookPart!.Workbook).IsNotNull();
             await Assert.That(excel.WorkbookPart.CalculationChainPart).IsNull();
         }
     }
@@ -67,14 +67,14 @@ public class StrictRelationshipSaveTests
 
         using (var excel = SpreadsheetDocument.Open(stream, true))
         {
-            excel.DeletePart(excel.ExtendedFilePropertiesPart);
+            excel.DeletePart(excel.ExtendedFilePropertiesPart!);
         }
 
         await Assert.That(DanglingRelationships(stream)).IsEmpty();
 
         using (var excel = SpreadsheetDocument.Open(stream, false))
         {
-            await Assert.That(excel.WorkbookPart.Workbook).IsNotNull();
+            await Assert.That(excel.WorkbookPart!.Workbook).IsNotNull();
             await Assert.That(excel.ExtendedFilePropertiesPart).IsNull();
         }
     }
@@ -102,9 +102,9 @@ public class StrictRelationshipSaveTests
         using (var excel = SpreadsheetDocument.Open(stream, true))
         {
             var workbook = excel.WorkbookPart;
-            id = workbook.GetIdOfPart(workbook.CalculationChainPart);
+            id = workbook!.GetIdOfPart(workbook.CalculationChainPart!);
 
-            workbook.DeletePart(workbook.CalculationChainPart);
+            workbook.DeletePart(workbook.CalculationChainPart!);
             workbook.AddNewPart<WorksheetPart>(id).Worksheet = new(new Spreadsheet.SheetData());
         }
 

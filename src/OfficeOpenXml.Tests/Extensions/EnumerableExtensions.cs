@@ -9,7 +9,7 @@ public static class EnumerableExtensions
     /// <typeparam name="TSource">Type of collection content</typeparam>
     /// <param name="source">source collection</param>
     /// <returns>chosen element of source collection</returns>
-    public static TSource PickSecond<TSource>(this IEnumerable<TSource> source)
+    public static TSource? PickSecond<TSource>(this IEnumerable<TSource> source)
     {
         var chosenElement = source.Skip(1).FirstOrDefault();
         if (chosenElement is not null)
@@ -30,5 +30,5 @@ public static class EnumerableExtensions
     /// <param name="source">source collection</param>
     /// <param name="predicate">predicate on collection element</param>
     /// <returns>chosen element of source collection</returns>
-    public static TSource PickFirst<TSource>(this IEnumerable<TSource> source, Func<TSource, bool> predicate) => source.Where(predicate).FirstOrDefault();
+    public static TSource? PickFirst<TSource>(this IEnumerable<TSource> source, Func<TSource, bool> predicate) => source.Where(predicate).FirstOrDefault();
 }

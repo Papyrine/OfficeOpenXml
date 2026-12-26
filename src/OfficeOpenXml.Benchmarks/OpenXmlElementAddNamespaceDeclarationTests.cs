@@ -14,5 +14,5 @@ public class OpenXmlElementAddNamespaceDeclarationTests
     [Benchmark]
     public void AddNamespaceDeclaration() => element.AddNamespaceDeclaration("test", "test");
 
-    OpenXmlElement element;
+    OpenXmlElement element = null!;
 }

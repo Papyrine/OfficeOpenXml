@@ -57,9 +57,9 @@ public class OpenXmlReaderTest
         await Assert.That(element).IsNotNull();
         await Assert.That(element).IsTypeOf<Run>();
 
-        var run = (Run)element;
-        await Assert.That((run.FirstChild as Text).Text).IsEqualTo("Run Text.");
-        await Assert.That((run.LastChild as Text).Text).IsEqualTo("Run 2.");
+        var run = (Run)element!;
+        await Assert.That(((Text) run.FirstChild!).Text).IsEqualTo("Run Text.");
+        await Assert.That(((Text) run.LastChild!).Text).IsEqualTo("Run 2.");
 
         targetReader.Close();
     }
@@ -287,7 +287,7 @@ public class OpenXmlReaderTest
         body = new(new Paragraph(new ParagraphProperties(), new Run(new Text("test"))));
         miscNode = body.AppendChild(new OpenXmlMiscNode(System.Xml.XmlNodeType.Comment, "<!-- start body -->"));
 
-        using (var reader = OpenXmlReader.Create(body.FirstChild, true))
+        using (var reader = OpenXmlReader.Create(body.FirstChild!, true))
         {
             var moved = reader.Read();
             await Assert.That(moved).IsTrue();
@@ -305,7 +305,7 @@ public class OpenXmlReaderTest
         }
 
         // case bug #253890
-        using (var reader = OpenXmlReader.Create(body.FirstChild, true))
+        using (var reader = OpenXmlReader.Create(body.FirstChild!, true))
         {
             var moved = reader.Read();
 
@@ -314,7 +314,7 @@ public class OpenXmlReaderTest
         }
 
         // case bug #253890
-        using (var reader = OpenXmlReader.Create(body.FirstChild, true))
+        using (var reader = OpenXmlReader.Create(body.FirstChild!, true))
         {
             var moved = reader.Read();
             moved = reader.Read();
@@ -656,9 +656,9 @@ public class OpenXmlReaderTest
         await Assert.That(element).IsNotNull();
         await Assert.That(element).IsTypeOf<Paragraph>();
 
-        var run = (Run)element.FirstChild;
-        await Assert.That((run.FirstChild as Text).Text).IsEqualTo("Run Text.");
-        await Assert.That((run.LastChild as Text).Text).IsEqualTo("Run 2.");
+        var run = (Run)element.FirstChild!;
+        await Assert.That(((Text) run.FirstChild!).Text).IsEqualTo("Run Text.");
+        await Assert.That(((Text) run.LastChild!).Text).IsEqualTo("Run 2.");
 
         targetReader.Close();
     }

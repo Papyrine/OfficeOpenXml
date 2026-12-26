@@ -1,5 +1,3 @@
-#nullable enable
-
 public static class ModuleInitializer
 {
     [ModuleInitializer]

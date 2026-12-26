@@ -19,20 +19,20 @@ public static class VerifyElement
     {
         using (var package = WordprocessingDocument.Open(stream, false))
         {
-            foreach (var tag in package.MainDocumentPart.Document.Descendants<Tag>())
+            foreach (var tag in package.MainDocumentPart!.Document!.Descendants<Tag>())
             {
                 SdtBlock sdtBlock;
                 SdtCell sdtCell;
                 W15.SdtRepeatedSection sdtRepeatedSection;
                 int elementNum;
 
-                switch (tag.Val.Value)
+                switch (tag.Val!.Value)
                 {
                     // Tag is "Test1.1.1"
                     case ConstStr.TestTagStrings.TagContent01:
                         sdtBlock = tag.Ancestors<SdtBlock>().First();
 
-                        elementNum = sdtBlock.SdtContentBlock.Descendants<RunStyle>().Where(e => e.Val == ConstStr.RunStyleValues.Placeholder).Count();
+                        elementNum = sdtBlock.SdtContentBlock!.Descendants<RunStyle>().Where(e => e.Val == ConstStr.RunStyleValues.Placeholder).Count();
 
                         await Assert.That(elementNum).IsEqualTo(0);
                         await Assert.That(sdtBlock.SdtContentBlock.InnerText).IsEqualTo(ConstStr.TestStrings.ContentControlString2);
@@ -42,7 +42,7 @@ public static class VerifyElement
                     case ConstStr.TestTagStrings.TagContent02:
                         sdtBlock = tag.Ancestors<SdtBlock>().First();
 
-                        elementNum = sdtBlock.SdtContentBlock.Descendants<RunStyle>().Where(e => e.Val == ConstStr.RunStyleValues.Placeholder).Count();
+                        elementNum = sdtBlock.SdtContentBlock!.Descendants<RunStyle>().Where(e => e.Val == ConstStr.RunStyleValues.Placeholder).Count();
 
                         await Assert.That(elementNum).IsNotEqualTo(0);
                         await Assert.That(sdtBlock.SdtContentBlock.InnerText).IsEqualTo(ConstStr.TestStrings.ContentControlString1);
@@ -52,13 +52,13 @@ public static class VerifyElement
                     case ConstStr.TestTagStrings.TagContent03:
                         sdtBlock = tag.Ancestors<SdtBlock>().First();
 
-                        elementNum = sdtBlock.SdtProperties.Descendants<W15.Appearance>().Count();
+                        elementNum = sdtBlock.SdtProperties!.Descendants<W15.Appearance>().Count();
 
                         await Assert.That(elementNum).IsNotEqualTo(0);
 
                         if (elementNum != 0)
                         {
-                            await Assert.That(sdtBlock.SdtProperties.Descendants<W15.Appearance>().First().Val.Value).IsEqualTo(W15.SdtAppearance.Tags);
+                            await Assert.That(sdtBlock.SdtProperties.Descendants<W15.Appearance>().First().Val!.Value).IsEqualTo(W15.SdtAppearance.Tags);
                         }
 
                         break;
@@ -67,13 +67,13 @@ public static class VerifyElement
                     case ConstStr.TestTagStrings.TagContent04:
                         sdtBlock = tag.Ancestors<SdtBlock>().First();
 
-                        elementNum = sdtBlock.SdtProperties.Descendants<W15.Appearance>().Count();
+                        elementNum = sdtBlock.SdtProperties!.Descendants<W15.Appearance>().Count();
 
                         await Assert.That(elementNum).IsNotEqualTo(0);
 
                         if (elementNum != 0)
                         {
-                            await Assert.That(sdtBlock.SdtProperties.Descendants<W15.Appearance>().First().Val.Value).IsEqualTo(W15.SdtAppearance.Hidden);
+                            await Assert.That(sdtBlock.SdtProperties.Descendants<W15.Appearance>().First().Val!.Value).IsEqualTo(W15.SdtAppearance.Hidden);
                         }
 
                         break;
@@ -82,11 +82,11 @@ public static class VerifyElement
                     case ConstStr.TestTagStrings.TagContent05:
                         sdtBlock = tag.Ancestors<SdtBlock>().First();
 
-                        elementNum = sdtBlock.SdtProperties.Descendants<W15.Appearance>().Count();
+                        elementNum = sdtBlock.SdtProperties!.Descendants<W15.Appearance>().Count();
 
                         if (elementNum != 0)
                         {
-                            await Assert.That(sdtBlock.SdtProperties.Descendants<W15.Appearance>().First().Val.Value).IsEqualTo(W15.SdtAppearance.BoundingBox);
+                            await Assert.That(sdtBlock.SdtProperties.Descendants<W15.Appearance>().First().Val!.Value).IsEqualTo(W15.SdtAppearance.BoundingBox);
                         }
                         else
                         {
@@ -99,17 +99,17 @@ public static class VerifyElement
                     case ConstStr.TestTagStrings.TagContent06:
                         sdtBlock = tag.Ancestors<SdtBlock>().First();
 
-                        elementNum = sdtBlock.SdtProperties.Descendants<W15.Color>().Count();
+                        elementNum = sdtBlock.SdtProperties!.Descendants<W15.Color>().Count();
 
                         await Assert.That(elementNum).IsNotEqualTo(0);
-                        await Assert.That(sdtBlock.SdtProperties.Descendants<W15.Color>().First().Val.Value).IsEqualTo(ConstStr.TestColorValues.TestColor);
+                        await Assert.That(sdtBlock.SdtProperties.Descendants<W15.Color>().First().Val!.Value).IsEqualTo(ConstStr.TestColorValues.TestColor);
                         break;
 
                     // Tag is "Test1.3.2"
                     case ConstStr.TestTagStrings.TagContent07:
                         sdtBlock = tag.Ancestors<SdtBlock>().First();
 
-                        elementNum = sdtBlock.SdtProperties.Descendants<W15.Color>().Count();
+                        elementNum = sdtBlock.SdtProperties!.Descendants<W15.Color>().Count();
 
                         await Assert.That(elementNum).IsEqualTo(0);
                         break;
@@ -118,7 +118,7 @@ public static class VerifyElement
                     case ConstStr.TestTagStrings.TagContent08:
                         sdtBlock = tag.Ancestors<SdtBlock>().First();
 
-                        elementNum = sdtBlock.SdtProperties.Descendants<W15.SdtRepeatedSection>().Count();
+                        elementNum = sdtBlock.SdtProperties!.Descendants<W15.SdtRepeatedSection>().Count();
 
                         await Assert.That(elementNum).IsNotEqualTo(0);
                         break;
@@ -127,7 +127,7 @@ public static class VerifyElement
                     case ConstStr.TestTagStrings.TagContent09:
                         sdtBlock = tag.Ancestors<SdtBlock>().First();
 
-                        elementNum = sdtBlock.SdtContentBlock.Descendants<SdtBlock>().First().SdtProperties.Descendants<W15.SdtRepeatedSectionItem>().Count();
+                        elementNum = sdtBlock.SdtContentBlock!.Descendants<SdtBlock>().First().SdtProperties!.Descendants<W15.SdtRepeatedSectionItem>().Count();
 
                         await Assert.That(elementNum).IsNotEqualTo(0);
                         break;
@@ -136,9 +136,9 @@ public static class VerifyElement
                     case ConstStr.TestTagStrings.TagContent10:
                         sdtBlock = tag.Ancestors<SdtBlock>().First();
 
-                        sdtRepeatedSection = sdtBlock.SdtProperties.Descendants<W15.SdtRepeatedSection>().First();
+                        sdtRepeatedSection = sdtBlock.SdtProperties!.Descendants<W15.SdtRepeatedSection>().First();
 
-                        await Assert.That(sdtRepeatedSection.DoNotAllowInsertDeleteSection.Val.Value).IsFalse().Because("Do not have the expected value element. Its values is \"0\" or \"false\".");
+                        await Assert.That(sdtRepeatedSection.DoNotAllowInsertDeleteSection!.Val!.Value).IsFalse().Because("Do not have the expected value element. Its values is \"0\" or \"false\".");
                         break;
 
                     // Tag is "Test1.4.4"
@@ -147,7 +147,7 @@ public static class VerifyElement
                         var sectionTitles = sdtBlock.Descendants<W15.SectionTitle>();
                         if (sectionTitles.Any())
                         {
-                            await Assert.That(sectionTitles.First().Val.Value).Contains("TEST_TEST");
+                            await Assert.That(sectionTitles.First().Val!.Value).Contains("TEST_TEST");
                         }
                         else
                         {

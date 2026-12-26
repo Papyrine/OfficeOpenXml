@@ -98,8 +98,8 @@ public class PackageTests
 
         var driver = GeneratorRunner.Run(
             [
-                new("Part", $$"""{ "Name": "{{package}}", "Base": "OpenXmlPackage", "Children": [{{children}}] }"""),
-                .. parts.Select(_ => new DataFile("Part", $$"""{ "Name": "{{_}}", "Base": "OpenXmlPart" }""")),
+                new("Part", $$"""{ "Name": "{{package}}", "Base": "OpenXmlPackage", "Paths": {}, "Children": [{{children}}] }"""),
+                .. parts.Select(_ => new DataFile("Part", $$"""{ "Name": "{{_}}", "Base": "OpenXmlPart", "Paths": {} }""")),
             ],
             [],
             Source.Replace("\"WordprocessingDocument\"", $"\"{package}\""));

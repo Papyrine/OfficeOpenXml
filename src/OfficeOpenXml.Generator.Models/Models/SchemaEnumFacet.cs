@@ -13,7 +13,7 @@ public class SchemaEnumFacet
         set;
     }
 
-    public string Value { get; set; } = null!;
+    public required string Value { get; init; }
 
     public string Name
     {

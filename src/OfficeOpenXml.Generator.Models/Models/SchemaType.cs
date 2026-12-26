@@ -5,19 +5,19 @@ namespace OfficeOpenXml.Generator.Models;
 
 public class SchemaType
 {
-    public TypedQName Name { get; set; } = null!;
+    public required TypedQName Name { get; init; }
 
-    public string Summary { get; set; } = null!;
+    public required string Summary { get; init; }
 
     public bool IsPart => !string.IsNullOrEmpty(Part);
 
     public bool IsRootElement => IsPart || BaseClass == "OpenXmlPartRootElement" || BaseClass == "OpenXmlPartRootElement";
 
-    public string Part { get; set; } = null!;
+    public string? Part { get; init; }
 
     public ParticleOrderType CompositeType { get; set; }
 
-    public string BaseClass { get; set; } = null!;
+    public required string BaseClass { get; init; }
 
     public bool IsAbstract { get; set; }
 
@@ -38,7 +38,7 @@ public class SchemaType
     public IEnumerable<TypedQName> KnownChildren => field ??=
     [
         .. Elements
-            .Select(e => e.Name)
+            .Select(e => e.Name!)
             .Concat(AdditionalElements)
             .Distinct()
             .OrderBy(e => e.Type.Prefix, StringComparer.Ordinal)

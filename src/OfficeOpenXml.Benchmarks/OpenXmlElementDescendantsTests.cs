@@ -29,5 +29,5 @@ public class OpenXmlElementDescendantsTests
     [Benchmark]
     public List<OpenXmlElement> Descendants() => element.Descendants().ToList();
 
-    OpenXmlElement element;
+    OpenXmlElement element = null!;
 }

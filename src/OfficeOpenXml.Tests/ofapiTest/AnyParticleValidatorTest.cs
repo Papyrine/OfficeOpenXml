@@ -19,8 +19,8 @@ public class AnyParticleValidatorTest
         OpenXmlElement errorChild;
 
         var textBox = new TextBox();
-        var particleConstraint = textBox.Metadata.Particle.Particle.Build(FileFormatVersions.Office2007);
-        var target = particleConstraint.ParticleValidator as ChoiceParticleValidator;
+        var particleConstraint = textBox.Metadata.Particle!.Particle!.Build(FileFormatVersions.Office2007);
+        var target = (ChoiceParticleValidator) particleConstraint!.ParticleValidator!;
         validationContext.Stack.Push(element: textBox);
 
         // <xsd:complexType name="CT_Textbox">

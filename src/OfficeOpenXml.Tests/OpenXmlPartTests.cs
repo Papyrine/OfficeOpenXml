@@ -33,7 +33,7 @@ public class OpenXmlPartTests
         using var spreadsheet = SpreadsheetDocument.Open(stream, isEditable: false);
 
         // Assert
-        await Assert.That(spreadsheet.WorkbookPart.SharedStringTablePart.RootElement.OuterXml).IsEqualTo(expected);
+        await Assert.That(spreadsheet.WorkbookPart!.SharedStringTablePart!.RootElement!.OuterXml).IsEqualTo(expected);
     }
 
     [Arguments(FileAccess.Write)]
@@ -62,6 +62,6 @@ public class OpenXmlPartTests
         using var spreadsheet = SpreadsheetDocument.Open(stream, isEditable: false);
 
         // Assert
-        await Assert.That(spreadsheet.WorkbookPart.SharedStringTablePart.RootElement.OuterXml).IsEqualTo(expected);
+        await Assert.That(spreadsheet.WorkbookPart!.SharedStringTablePart!.RootElement!.OuterXml).IsEqualTo(expected);
     }
 }

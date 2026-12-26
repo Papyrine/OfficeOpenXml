@@ -48,8 +48,8 @@ public class OpenXmlElementFunctionalExtensionsTests
 
         var paragraph = new Paragraph().With(attributeList);
 
-        await Assert.That((string)paragraph.ParagraphId).IsEqualTo(attributeList[0].Value);
-        await Assert.That((string)paragraph.TextId).IsEqualTo(attributeList[1].Value);
+        await Assert.That((string?)paragraph.ParagraphId).IsEqualTo(attributeList[0].Value);
+        await Assert.That((string?)paragraph.TextId).IsEqualTo(attributeList[1].Value);
         await Assert.That(paragraph.Elements<Run>()).IsEmpty();
     }
 
@@ -60,7 +60,7 @@ public class OpenXmlElementFunctionalExtensionsTests
 
         var paragraph = new Paragraph().With(attribute);
 
-        await Assert.That((string)paragraph.ParagraphId).IsEqualTo(attribute.Value);
+        await Assert.That((string?)paragraph.ParagraphId).IsEqualTo(attribute.Value);
         await Assert.That(paragraph.Elements<Run>()).IsEmpty();
     }
 
@@ -141,7 +141,7 @@ public class OpenXmlElementFunctionalExtensionsTests
     [Test]
     public async Task With_NullContent_NothingAdded()
     {
-        var paragraph = new Paragraph().With(null);
+        var paragraph = new Paragraph().With(null!);
 
         await Assert.That(paragraph.InnerText).IsEqualTo(string.Empty);
         await Assert.That(paragraph.Elements<Run>()).IsEmpty();
@@ -150,9 +150,9 @@ public class OpenXmlElementFunctionalExtensionsTests
     [Test]
     public void With_NullOpenXmlElement_ArgumentNullExceptionThrown()
     {
-        Paragraph paragraph = null;
+        Paragraph? paragraph = null;
 
-        Assert.ThrowsExactly<ArgumentNullException>(() => paragraph.With(new Run()));
+        Assert.ThrowsExactly<ArgumentNullException>(() => paragraph!.With(new Run()));
     }
 
     [Test]
@@ -170,8 +170,8 @@ public class OpenXmlElementFunctionalExtensionsTests
             new Run(new Text(",3:")),   // 1 w:r
             GetNestedElementList());    // 4 w:r
 
-        await Assert.That((string)paragraph.ParagraphId).IsEqualTo(attributeList[0].Value);
-        await Assert.That((string)paragraph.TextId).IsEqualTo(attributeList[1].Value);
+        await Assert.That((string?)paragraph.ParagraphId).IsEqualTo(attributeList[0].Value);
+        await Assert.That((string?)paragraph.TextId).IsEqualTo(attributeList[1].Value);
 
         await Assert.That(paragraph.InnerText).IsEqualTo("1:AB,2:CD,3:ABCD");
         await Assert.That(paragraph.Elements<Run>().Count()).IsEqualTo(11);

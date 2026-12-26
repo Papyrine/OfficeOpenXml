@@ -77,9 +77,9 @@ public class OpenXmlGeneratorServices
 
     public bool TryFindType(TypedQName type, [MaybeNullWhen(false)] out SchemaType schemaType) => types.TryGetValue(type, out schemaType) && schemaType is { };
 
-    public bool TryGetPartClassName(QName? type, string name, out (string Namespace, string Class) apiName)
+    public bool TryGetPartClassName(QName? type, string? name, out (string Namespace, string Class) apiName)
     {
-        if (type is not null && partLookup.TryGetValue((type, name), out var result) && prefixToApi.TryGetValue(result.Name.QName.Prefix, out var ns))
+        if (type is not null && name is not null && partLookup.TryGetValue((type, name), out var result) && prefixToApi.TryGetValue(result.Name.QName.Prefix, out var ns))
         {
             apiName = (ns, result.ClassName);
             return true;

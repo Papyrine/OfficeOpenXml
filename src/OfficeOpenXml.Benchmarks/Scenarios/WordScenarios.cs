@@ -18,7 +18,7 @@ namespace OfficeOpenXml.Benchmarks;
 [Config(typeof(ComparisonConfig))]
 public class WordScenarios
 {
-    byte[] file;
+    byte[] file = null!;
 
     [GlobalSetup]
     public void Setup() => file = ScenarioFiles.Read(TestAssets.TestFiles.Complex0docx);
@@ -112,7 +112,7 @@ public class WordScenarios
         using var stream = new MemoryStream(file);
         using var document = WordprocessingDocument.Open(stream, false);
         var length = 0;
-        foreach (var paragraph in document.MainDocumentPart.Document.Body.Descendants<Paragraph>())
+        foreach (var paragraph in document.MainDocumentPart!.Document!.Body!.Descendants<Paragraph>())
         {
             length += paragraph.InnerText.Length;
         }
@@ -129,7 +129,7 @@ public class WordScenarios
         using var stream = ScenarioFiles.ToEditableStream(file);
         using (var document = WordprocessingDocument.Open(stream, true))
         {
-            foreach (var text in document.MainDocumentPart.Document.Body.Descendants<Text>())
+            foreach (var text in document.MainDocumentPart!.Document!.Body!.Descendants<Text>())
             {
                 if (text.Text.Contains("the"))
                 {

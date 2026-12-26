@@ -21,21 +21,21 @@ public class PresetTransitionTest :
     public async Task PresetTransitionReadWriteTest() => await SimpleReadWriteTest(
             async (e) =>
             {
-                await Assert.That(e.Preset.Value).IsEqualTo(originalPresetTransition);
-                await Assert.That(e.InvX.Value).IsTrue();
+                await Assert.That(e.Preset!.Value).IsEqualTo(originalPresetTransition);
+                await Assert.That(e.InvX!.Value).IsTrue();
                 await Assert.That(e.InvY).IsNull();
             },
             (e) =>
             {
-                e.Preset.Value = modifiedPresetTransition;
+                e.Preset!.Value = modifiedPresetTransition;
                 e.InvX = new(false);
                 e.InvY = new(true);
             },
             async (e) =>
             {
-                await Assert.That(e.Preset.Value).IsEqualTo(modifiedPresetTransition);
-                await Assert.That(e.InvX.Value).IsFalse();
-                await Assert.That(e.InvY.Value).IsTrue();
+                await Assert.That(e.Preset!.Value).IsEqualTo(modifiedPresetTransition);
+                await Assert.That(e.InvX!.Value).IsFalse();
+                await Assert.That(e.InvY!.Value).IsTrue();
             });
     #endregion
 }

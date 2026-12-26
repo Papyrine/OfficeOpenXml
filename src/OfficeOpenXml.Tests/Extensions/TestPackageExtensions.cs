@@ -9,27 +9,20 @@ public static class TestPackageExtensions
     /// Get Main Part of current package
     /// </summary>
     /// <param name="package">current package</param>
-    /// <returns>Return main part of current package, null if not exist.</returns>
+    /// <returns>Return main part of current package.</returns>
     public static OpenXmlPart MainPart(this OpenXmlPackage package)
     {
         ArgumentNullException.ThrowIfNull(package);
 
-        if (package is WordprocessingDocument word)
+        OpenXmlPart? part = package switch
         {
-            return word.MainDocumentPart;
-        }
-        else if (package is SpreadsheetDocument spreadsheet)
-        {
-            return spreadsheet.WorkbookPart;
-        }
-        else if (package is PresentationDocument presentation)
-        {
-            return presentation.PresentationPart;
-        }
-        else
-        {
-            return null;
-        }
+            WordprocessingDocument word => word.MainDocumentPart,
+            SpreadsheetDocument spreadsheet => spreadsheet.WorkbookPart,
+            PresentationDocument presentation => presentation.PresentationPart,
+            _ => null
+        };
+
+        return part ?? throw new ArgumentException($"The {package.GetType().Name} has no main part.", nameof(package));
     }
 
     /// <summary>

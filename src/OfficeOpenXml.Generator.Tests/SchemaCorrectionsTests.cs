@@ -113,13 +113,13 @@ public class SchemaCorrectionsTests
     [Test]
     public async Task FailsWhenTheTypeHasNoParticle()
     {
-        var exception = Assert.ThrowsExactly<InvalidOperationException>(() => Read(spreadsheet, $$"""{ "Name": "{{filters}}" }"""));
+        var exception = Assert.ThrowsExactly<InvalidOperationException>(() => Read(spreadsheet, $$"""{ "Name": "{{filters}}", "Summary": "", "BaseClass": "" }"""));
 
         await Assert.That(exception.Message).Contains(filters);
     }
 
     static string Type(string name, string particle) =>
-        $$"""{ "Name": "{{name}}", "Particle": {{particle}} }""";
+        $$"""{ "Name": "{{name}}", "Summary": "", "BaseClass": "", "Particle": {{particle}} }""";
 
     static SchemaNamespace Read(string targetNamespace, params string[] types)
     {
@@ -137,7 +137,7 @@ public class SchemaCorrectionsTests
         var times = $"{occurs.Min}..{occurs.Max}";
 
         return particle.Kind == ParticleType.Element
-            ? $"{particle.Name.QName} {times} {particle.InitialVersion}"
+            ? $"{particle.Name!.QName} {times} {particle.InitialVersion}"
             : $"{particle.Kind} {times} ({string.Join(", ", particle.Items.Select(Describe))})";
     }
 }

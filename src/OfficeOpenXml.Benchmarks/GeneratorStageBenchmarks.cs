@@ -15,8 +15,8 @@ namespace OfficeOpenXml.Benchmarks;
 /// </remarks>
 public class GeneratorStageBenchmarks
 {
-    OpenXmlGeneratorDataSource data;
-    OpenXmlGeneratorServices services;
+    OpenXmlGeneratorDataSource data = null!;
+    OpenXmlGeneratorServices services = null!;
 
     [IterationSetup(Target = nameof(CreateServices))]
     public void SetupData() =>

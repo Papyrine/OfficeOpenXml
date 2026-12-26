@@ -18,7 +18,7 @@ public class TestEntities
     {
         using (var package = PresentationDocument.Open(stream, true))
         {
-            package.PresentationPart.SlideMasterParts.First().ThemePart.Theme.ThemeId.Value = themeId2;
+            package.PresentationPart!.SlideMasterParts.First().ThemePart!.Theme!.ThemeId!.Value = themeId2;
 
             Console.WriteLine("Edit theme id attribute. Set value is \"{0}\"", themeId2);
         }
@@ -33,7 +33,7 @@ public class TestEntities
     {
         using (var package = PresentationDocument.Open(stream, false))
         {
-            await Assert.That(package.PresentationPart.SlideMasterParts.First().ThemePart.Theme.ThemeId.Value).IsEqualTo(themeId2);
+            await Assert.That(package.PresentationPart!.SlideMasterParts.First().ThemePart!.Theme!.ThemeId!.Value).IsEqualTo(themeId2);
         }
     }
 
@@ -46,7 +46,7 @@ public class TestEntities
     {
         using (var package = PresentationDocument.Open(stream, true))
         {
-            package.PresentationPart.SlideMasterParts.First().ThemePart.Theme.ThemeId = null;
+            package.PresentationPart!.SlideMasterParts.First().ThemePart!.Theme!.ThemeId = null;
 
             Console.WriteLine("Delete theme id attribute.");
         }
@@ -61,7 +61,7 @@ public class TestEntities
     {
         using (var package = PresentationDocument.Open(stream, false))
         {
-            await Assert.That(package.PresentationPart.SlideMasterParts.First().ThemePart.Theme.ThemeId is null).IsTrue().Because(string.Format("Theme id attribute is not deleted. ID value=[{0}]", package.PresentationPart.SlideMasterParts.First().ThemePart.Theme.ThemeId));
+            await Assert.That(package.PresentationPart!.SlideMasterParts.First().ThemePart!.Theme!.ThemeId is null).IsTrue().Because(string.Format("Theme id attribute is not deleted. ID value=[{0}]", package.PresentationPart.SlideMasterParts.First().ThemePart!.Theme!.ThemeId));
         }
     }
 
@@ -74,7 +74,7 @@ public class TestEntities
     {
         using (var package = PresentationDocument.Open(stream, true))
         {
-            package.PresentationPart.SlideMasterParts.First().ThemePart.Theme.ThemeId = themeId1;
+            package.PresentationPart!.SlideMasterParts.First().ThemePart!.Theme!.ThemeId = themeId1;
 
             Console.WriteLine("Add theme id attribute.");
         }
@@ -89,7 +89,7 @@ public class TestEntities
     {
         using (var package = PresentationDocument.Open(stream, false))
         {
-            await Assert.That(package.PresentationPart.SlideMasterParts.First().ThemePart.Theme.ThemeId.Value).IsEqualTo(themeId1);
+            await Assert.That(package.PresentationPart!.SlideMasterParts.First().ThemePart!.Theme!.ThemeId!.Value).IsEqualTo(themeId1);
         }
     }
 }

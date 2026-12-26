@@ -9,7 +9,7 @@ using OfficeOpenXml.Generator.Schematron;
 /// element;attribute;part;element;index-base
 /// OfficeOpenXml.Wordprocessing.CommentReference;w:id;WordprocessingCommentsPart;OfficeOpenXml.Wordprocessing.Comment;1
 /// </summary>
-record Schematron3_2(ElementReference Type, AttributeReference Attribute, string Part, ElementReference Parent, ElementReference Element, int Index) : ISchematron
+record Schematron3_2(ElementReference Type, AttributeReference Attribute, string Part, ElementReference? Parent, ElementReference Element, int Index) : ISchematron
 {
     // index exist
     // element;attribute;part;element;index-base

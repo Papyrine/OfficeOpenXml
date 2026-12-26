@@ -24,7 +24,7 @@ public static class RichDataSample
         }
 
         using var spreadsheetDocument = SpreadsheetDocument.Open(xlsxPath, true);
-        var workbookPart = spreadsheetDocument.WorkbookPart;
+        var workbookPart = spreadsheetDocument.WorkbookPart!;
 
         AddRdRichValueWebImagePart(workbookPart);
 
@@ -60,7 +60,7 @@ public static class RichDataSample
         var hyperLinkRel2 = rdRichValueWebImagePart.AddHyperlinkRelationship(new("https://www.bing.com/th?id=AMMS_348b88a346e44ffe38a8fd278b585309&amp;qlt=95"), true);
 
         // add the elements for the RdRichValueWebImagePart
-        workbookPart.RdRichValueWebImagePart.WebImagesSupportingRichData = new();
+        workbookPart.RdRichValueWebImagePart!.WebImagesSupportingRichData = new();
         workbookPart.RdRichValueWebImagePart.WebImagesSupportingRichData.AddNamespaceDeclaration("r", "http://schemas.openxmlformats.org/officeDocument/2006/relationships");
         var webImageSupportingRichData = workbookPart.RdRichValueWebImagePart.WebImagesSupportingRichData.AppendChild(new WebImageSupportingRichData());
         webImageSupportingRichData.AppendChild(new AddressWebImageSupportingRichDataRelationship
@@ -1517,7 +1517,7 @@ public static class RichDataSample
 
     static void AddSheetData(SpreadsheetDocument spreadsheetDocument)
     {
-        if (!spreadsheetDocument.WorkbookPart.GetPartsOfType<SharedStringTablePart>().Any())
+        if (!spreadsheetDocument.WorkbookPart!.GetPartsOfType<SharedStringTablePart>().Any())
         {
             var shareStringPart = spreadsheetDocument.WorkbookPart.AddNewPart<SharedStringTablePart>();
             shareStringPart.SharedStringTable = new();
@@ -1578,7 +1578,7 @@ public static class RichDataSample
             workbookPart.AddNewPart<CellMetadataPart>();
         }
 
-        workbookPart.CellMetadataPart.Metadata =
+        workbookPart.CellMetadataPart!.Metadata =
             new(
                 new MetadataTypes(
                     new MetadataType

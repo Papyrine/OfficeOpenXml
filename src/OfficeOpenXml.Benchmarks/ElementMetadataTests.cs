@@ -7,8 +7,8 @@ namespace OfficeOpenXml.Benchmarks;
 
 public class ElementMetadataTests
 {
-    OpenXmlElement element;
-    ElementMetadataFactoryFeature provider;
+    OpenXmlElement element = null!;
+    ElementMetadataFactoryFeature provider = null!;
 
     [GlobalSetup]
     public void Setup()

@@ -26,7 +26,7 @@ public static partial class OpenXmlPartExtensions
     {
         if (part is CustomXmlPart)
         {
-            XElement partRoot = null;
+            XElement partRoot;
             using (var stream = part.GetStream())
             using (var reader = XmlReader.Create(stream))
             {
@@ -46,7 +46,7 @@ public static partial class OpenXmlPartExtensions
     {
         if (part is CustomXmlPart)
         {
-            XElement partRoot = null;
+            XElement partRoot;
             using (var stream = part.GetStream())
             using (var reader = XmlReader.Create(stream))
             {
@@ -66,7 +66,7 @@ public static partial class OpenXmlPartExtensions
     {
         if (part is CustomXmlPart)
         {
-            XElement partRoot = null;
+            XElement partRoot;
             using (var stream = part.GetStream())
             using (var reader = XmlReader.Create(stream))
             {
@@ -150,7 +150,7 @@ public static partial class OpenXmlPartExtensions
     /// </summary>
     /// <param name="part">Current Part</param>
     /// <returns>Return Root element of the pass-in part</returns>
-    public static OpenXmlPartRootElement RootElement(this OpenXmlPart part)
+    public static OpenXmlPartRootElement? RootElement(this OpenXmlPart part)
     {
         ArgumentNullException.ThrowIfNull(part);
 
@@ -163,11 +163,11 @@ public static partial class OpenXmlPartExtensions
 
                 if (part.IsBibliographyPart())
                 {
-                    return new Sources(xmlDoc.DocumentElement.OuterXml);
+                    return new Sources(xmlDoc.DocumentElement!.OuterXml);
                 }
                 else if (part.IsInkPart())
                 {
-                    return new InkML.Ink(xmlDoc.DocumentElement.OuterXml);
+                    return new InkML.Ink(xmlDoc.DocumentElement!.OuterXml);
                 }
             }
         }
@@ -188,7 +188,7 @@ public static partial class OpenXmlPartExtensions
         }
         catch (TargetInvocationException e)
         {
-            throw e.InnerException;
+            throw e.InnerException!;
         }
     }
 
@@ -220,7 +220,7 @@ public static partial class OpenXmlPartExtensions
         }
 
         // if two parts have different content type, return false
-        if (sourcePart.ContentType != targetPart.ContentType)
+        if (sourcePart!.ContentType != targetPart!.ContentType)
         {
             return false;
         }
@@ -326,7 +326,7 @@ public static partial class OpenXmlPartExtensions
         else
         {
             // if the part contains OpenXml Elements, compare their root elements
-            if (sourcePart.RootElement.ToXElement().Compare(targetPart.RootElement.ToXElement()) == false)
+            if (sourcePart.RootElement.ToXElement().Compare(targetPart.RootElement!.ToXElement()) == false)
             {
                 return false;
             }

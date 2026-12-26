@@ -13,7 +13,7 @@ public static class NamedSheetViewSample
     public static void InsertNamedSheetView(string xlsxPath)
     {
         using var document = SpreadsheetDocument.Open(xlsxPath, true);
-        var worksheetPart = document.WorkbookPart.GetPartsOfType<WorksheetPart>().First();
+        var worksheetPart = document.WorkbookPart!.GetPartsOfType<WorksheetPart>().First();
         var namedSheetViewsPart = worksheetPart.AddNewPart<NamedSheetViewsPart>();
 
         namedSheetViewsPart.NamedSheetViews = new(

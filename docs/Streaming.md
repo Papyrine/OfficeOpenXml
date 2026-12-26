@@ -66,7 +66,7 @@ using var word = StreamingDocument.CreateWord(stream, leaveOpen: true);
 using var spreadsheet = StreamingDocument.CreateSpreadsheet(stream, leaveOpen: true);
 using var presentation = StreamingDocument.CreatePresentation(stream, leaveOpen: true);
 ```
-<sup><a href='/src/OfficeOpenXml.Tests/Streaming/StreamingSamples.Word.cs#L101-L109' title='Snippet source file'>snippet source</a> | <a href='#snippet-construction-variants' title='Start of snippet'>anchor</a></sup>
+<sup><a href='/src/OfficeOpenXml.Tests/Streaming/StreamingSamples.Word.cs#L99-L107' title='Snippet source file'>snippet source</a> | <a href='#snippet-construction-variants' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 | Method | Description |
@@ -98,7 +98,7 @@ var relationship = new PartRelationship(
     // default
     targetMode: TargetMode.Internal);
 ```
-<sup><a href='/src/OfficeOpenXml.Tests/Streaming/StreamingSamples.Word.cs#L115-L124' title='Snippet source file'>snippet source</a> | <a href='#snippet-part-relationship-struct' title='Start of snippet'>anchor</a></sup>
+<sup><a href='/src/OfficeOpenXml.Tests/Streaming/StreamingSamples.Word.cs#L113-L122' title='Snippet source file'>snippet source</a> | <a href='#snippet-part-relationship-struct' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 
@@ -167,7 +167,7 @@ workbook.AddWorksheet(
 // DisposeAsync (triggered by `await using`) writes xl/workbook.xml
 // referencing both sheets — no manual rId wiring.
 ```
-<sup><a href='/src/OfficeOpenXml.Tests/Streaming/StreamingSamples.Spreadsheet.cs#L84-L132' title='Snippet source file'>snippet source</a> | <a href='#snippet-workbook-builder' title='Start of snippet'>anchor</a></sup>
+<sup><a href='/src/OfficeOpenXml.Tests/Streaming/StreamingSamples.Spreadsheet.cs#L82-L130' title='Snippet source file'>snippet source</a> | <a href='#snippet-workbook-builder' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 The text of an inline string goes in `InlineString`. Excel shows the cell as blank when it is in `CellValue`.
@@ -203,7 +203,7 @@ await workbook.AddWorksheetAsync(
         }),
     ReadOrders());
 ```
-<sup><a href='/src/OfficeOpenXml.Tests/Streaming/StreamingSamples.Spreadsheet.cs#L140-L160' title='Snippet source file'>snippet source</a> | <a href='#snippet-worksheet-from-rows' title='Start of snippet'>anchor</a></sup>
+<sup><a href='/src/OfficeOpenXml.Tests/Streaming/StreamingSamples.Spreadsheet.cs#L138-L158' title='Snippet source file'>snippet source</a> | <a href='#snippet-worksheet-from-rows' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 `ReadOrders` returns an `IAsyncEnumerable<Row>`. The synchronous overload takes an `IEnumerable<Row>`. The worksheet is everything but the rows, such as column widths, merged cells and page setup, and each of those goes on the side of the rows the schema puts it. If the worksheet has rows of its own, they come first.
@@ -253,7 +253,7 @@ await worksheet.CompleteAsync(cancel);
 // Without this the file is not finished.
 await streaming.CompleteAsync(cancel);
 ```
-<sup><a href='/src/OfficeOpenXml.Tests/Streaming/StreamingSamples.Spreadsheet.cs#L169-L203' title='Snippet source file'>snippet source</a> | <a href='#snippet-streaming-spreadsheet-document' title='Start of snippet'>anchor</a></sup>
+<sup><a href='/src/OfficeOpenXml.Tests/Streaming/StreamingSamples.Spreadsheet.cs#L167-L201' title='Snippet source file'>snippet source</a> | <a href='#snippet-streaming-spreadsheet-document' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 The document is held in memory until `CompleteAsync` copies it in after the worksheets. A worksheet that is not passed to `StartWorksheet` is copied with it, rows and all.
@@ -290,7 +290,7 @@ worksheetPart.Worksheet!.InsertAt(
     0);
 await worksheet.CompleteAsync();
 ```
-<sup><a href='/src/OfficeOpenXml.Tests/Streaming/StreamingSamples.Spreadsheet.cs#L227-L248' title='Snippet source file'>snippet source</a> | <a href='#snippet-streaming-held-rows' title='Start of snippet'>anchor</a></sup>
+<sup><a href='/src/OfficeOpenXml.Tests/Streaming/StreamingSamples.Spreadsheet.cs#L225-L246' title='Snippet source file'>snippet source</a> | <a href='#snippet-streaming-held-rows' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 Worksheets with held rows can be written at the same time as each other. Otherwise one has to be completed before the next is started.
@@ -356,7 +356,7 @@ word.WriteDocument(
                     Id = footerId
                 }))));
 ```
-<sup><a href='/src/OfficeOpenXml.Tests/Streaming/StreamingSamples.Word.cs#L185-L240' title='Snippet source file'>snippet source</a> | <a href='#snippet-word-document-builder' title='Start of snippet'>anchor</a></sup>
+<sup><a href='/src/OfficeOpenXml.Tests/Streaming/StreamingSamples.Word.cs#L183-L238' title='Snippet source file'>snippet source</a> | <a href='#snippet-word-document-builder' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 `AddStyles`/`AddNumbering`/`AddHeader`/`AddFooter` write the sub-part immediately and return the relationship id. For sub-parts that the document body needs to reference by id (`HeaderReference`, `FooterReference`), pass the returned string into the appropriate content element. `WriteDocument` writes the main `word/document.xml` last, with all accumulated relationships wired up — **it is explicit rather than dispose-triggered** because only the caller can produce a body that references the ids the builder hands out. A document that is disposed without that call gets an empty body, because Word does not open a package with no main document.
@@ -404,7 +404,7 @@ presentation.AddSlide(
 // DisposeAsync writes ppt/presentation.xml referencing the slide
 // master and every slide that was added.
 ```
-<sup><a href='/src/OfficeOpenXml.Tests/Streaming/StreamingSamples.Presentation.cs#L29-L66' title='Snippet source file'>snippet source</a> | <a href='#snippet-presentation-builder' title='Start of snippet'>anchor</a></sup>
+<sup><a href='/src/OfficeOpenXml.Tests/Streaming/StreamingSamples.Presentation.cs#L27-L64' title='Snippet source file'>snippet source</a> | <a href='#snippet-presentation-builder' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 The builder ships with a minimal default theme + slide master + slide layout. They're written lazily on the first `AddSlide` call, so an empty presentation still produces a structurally valid `.pptx`. For a presentation with a custom theme, multiple slide masters, or notes/handout masters, drop down to `OpenXmlPackageWriter` directly and follow the pattern in the migration guide.
@@ -430,7 +430,7 @@ writer.WritePart(
     "application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml",
     new Document(new Body(new Paragraph(new Run(new Text("Hello!"))))));
 ```
-<sup><a href='/src/OfficeOpenXml.Tests/Streaming/StreamingSamples.Word.cs#L14-L26' title='Snippet source file'>snippet source</a> | <a href='#snippet-minimal-word' title='Start of snippet'>anchor</a></sup>
+<sup><a href='/src/OfficeOpenXml.Tests/Streaming/StreamingSamples.Word.cs#L12-L24' title='Snippet source file'>snippet source</a> | <a href='#snippet-minimal-word' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 
@@ -448,7 +448,7 @@ writer.WritePart(
     "application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml",
     new Document(new Body(new Paragraph(new Run(new Text("Forward-only!"))))));
 ```
-<sup><a href='/src/OfficeOpenXml.Tests/Streaming/StreamingSamples.Word.cs#L34-L41' title='Snippet source file'>snippet source</a> | <a href='#snippet-streaming-document-factory' title='Start of snippet'>anchor</a></sup>
+<sup><a href='/src/OfficeOpenXml.Tests/Streaming/StreamingSamples.Word.cs#L32-L39' title='Snippet source file'>snippet source</a> | <a href='#snippet-streaming-document-factory' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 `CreateSpreadsheet` and `CreatePresentation` are also provided.
@@ -475,7 +475,7 @@ xmlWriter.WriteElement(new Paragraph(new Run(new Text("Streamed!"))));
 xmlWriter.WriteEndElement();
 xmlWriter.WriteEndElement();
 ```
-<sup><a href='/src/OfficeOpenXml.Tests/Streaming/StreamingSamples.Word.cs#L55-L69' title='Snippet source file'>snippet source</a> | <a href='#snippet-streaming-part-content' title='Start of snippet'>anchor</a></sup>
+<sup><a href='/src/OfficeOpenXml.Tests/Streaming/StreamingSamples.Word.cs#L53-L67' title='Snippet source file'>snippet source</a> | <a href='#snippet-streaming-part-content' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 Only one part may be open at a time. Creating a new part or disposing the writer automatically closes the current part.
@@ -506,7 +506,7 @@ writer.WritePart(
             id: "rId1")
     ]);
 ```
-<sup><a href='/src/OfficeOpenXml.Tests/Streaming/StreamingSamples.Spreadsheet.cs#L14-L32' title='Snippet source file'>snippet source</a> | <a href='#snippet-part-relationships' title='Start of snippet'>anchor</a></sup>
+<sup><a href='/src/OfficeOpenXml.Tests/Streaming/StreamingSamples.Spreadsheet.cs#L12-L30' title='Snippet source file'>snippet source</a> | <a href='#snippet-part-relationships' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 External relationships (e.g. hyperlinks) are written by passing `TargetMode.External`:
@@ -520,7 +520,7 @@ entry.AddRelationship(
     TargetMode.External,
     "rId1");
 ```
-<sup><a href='/src/OfficeOpenXml.Tests/Streaming/StreamingSamples.Word.cs#L87-L93' title='Snippet source file'>snippet source</a> | <a href='#snippet-external-relationship' title='Start of snippet'>anchor</a></sup>
+<sup><a href='/src/OfficeOpenXml.Tests/Streaming/StreamingSamples.Word.cs#L85-L91' title='Snippet source file'>snippet source</a> | <a href='#snippet-external-relationship' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 
@@ -536,7 +536,7 @@ writer.WritePart(
     "application/vnd.openxmlformats-officedocument.presentationml.presentation.main+xml",
     new Presentation(new SlideIdList()));
 ```
-<sup><a href='/src/OfficeOpenXml.Tests/Streaming/StreamingSamples.Presentation.cs#L14-L21' title='Snippet source file'>snippet source</a> | <a href='#snippet-create-presentation' title='Start of snippet'>anchor</a></sup>
+<sup><a href='/src/OfficeOpenXml.Tests/Streaming/StreamingSamples.Presentation.cs#L12-L19' title='Snippet source file'>snippet source</a> | <a href='#snippet-create-presentation' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 That is the smallest package this library opens. PowerPoint also needs a slide master, a layout and a theme, and the layout has to point back at its master. `StreamingPresentationBuilder` writes them all, and the [migration guide](#presentation--title-slide-with-slide-master-layout-and-theme) shows them written by hand.
@@ -564,7 +564,7 @@ await writer.WritePartAsync(
 // DisposeAsync (triggered by `await using`) writes the rest of the
 // package, including the ZIP central directory, asynchronously too.
 ```
-<sup><a href='/src/OfficeOpenXml.Tests/Streaming/StreamingSamples.Word.cs#L134-L144' title='Snippet source file'>snippet source</a> | <a href='#snippet-async-usage' title='Start of snippet'>anchor</a></sup>
+<sup><a href='/src/OfficeOpenXml.Tests/Streaming/StreamingSamples.Word.cs#L132-L142' title='Snippet source file'>snippet source</a> | <a href='#snippet-async-usage' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 The builders have the same: `AddWorksheetAsync`, `AddSlideAsync`, and an async version of each method of `StreamingWordDocumentBuilder`.
@@ -585,7 +585,7 @@ using var writer = new OpenXmlPackageWriter(
     // 1 MB
     bufferSize: 1024 * 1024);
 ```
-<sup><a href='/src/OfficeOpenXml.Tests/Streaming/StreamingSamples.Word.cs#L152-L161' title='Snippet source file'>snippet source</a> | <a href='#snippet-custom-buffer-size' title='Start of snippet'>anchor</a></sup>
+<sup><a href='/src/OfficeOpenXml.Tests/Streaming/StreamingSamples.Word.cs#L150-L159' title='Snippet source file'>snippet source</a> | <a href='#snippet-custom-buffer-size' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 `bufferSize: 0` disables buffering and writes directly to the target, so use it only when the target is already a local/in-memory stream where the extra copy isn't worth it. The async methods still hold each part until it is complete, and then send it in one write.
@@ -624,7 +624,7 @@ writer.WritePart(
             id: "rId1"),
     ]);
 ```
-<sup><a href='/src/OfficeOpenXml.Tests/Streaming/StreamingSamples.Spreadsheet.cs#L47-L76' title='Snippet source file'>snippet source</a> | <a href='#snippet-flush-async' title='Start of snippet'>anchor</a></sup>
+<sup><a href='/src/OfficeOpenXml.Tests/Streaming/StreamingSamples.Spreadsheet.cs#L45-L74' title='Snippet source file'>snippet source</a> | <a href='#snippet-flush-async' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 `FlushAsync` pushes whatever is currently sitting in the internal buffer to the target stream via `WriteAsync`. It's a no-op when the buffer is empty or when the writer is unbuffered (`bufferSize: 0`).
@@ -653,7 +653,7 @@ await using var workbook = new StreamingWorkbookBuilder(
     leaveOpen: true,
     compressionLevel: CompressionLevel.Fastest);
 ```
-<sup><a href='/src/OfficeOpenXml.Tests/Streaming/StreamingSamples.Word.cs#L169-L177' title='Snippet source file'>snippet source</a> | <a href='#snippet-custom-compression-level' title='Start of snippet'>anchor</a></sup>
+<sup><a href='/src/OfficeOpenXml.Tests/Streaming/StreamingSamples.Word.cs#L167-L175' title='Snippet source file'>snippet source</a> | <a href='#snippet-custom-compression-level' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 
@@ -739,7 +739,7 @@ using (var doc = WordprocessingDocument.Create(stream, WordprocessingDocumentTyp
                     new Run(new Text("Operating costs held flat.")))));
 }
 ```
-<sup><a href='/src/OfficeOpenXml.Tests/Streaming/MigrationGuide/WordMigrationGuide.cs#L13-L63' title='Snippet source file'>snippet source</a> | <a href='#snippet-migration-word-standard' title='Start of snippet'>anchor</a></sup>
+<sup><a href='/src/OfficeOpenXml.Tests/Streaming/MigrationGuide/WordMigrationGuide.cs#L11-L61' title='Snippet source file'>snippet source</a> | <a href='#snippet-migration-word-standard' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 </details>
@@ -808,7 +808,7 @@ await using (var writer = StreamingDocument.CreateWord(stream, leaveOpen: true))
         ]);
 }
 ```
-<sup><a href='/src/OfficeOpenXml.Tests/Streaming/MigrationGuide/WordMigrationGuide.cs#L74-L132' title='Snippet source file'>snippet source</a> | <a href='#snippet-migration-word-streaming' title='Start of snippet'>anchor</a></sup>
+<sup><a href='/src/OfficeOpenXml.Tests/Streaming/MigrationGuide/WordMigrationGuide.cs#L72-L130' title='Snippet source file'>snippet source</a> | <a href='#snippet-migration-word-streaming' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 
@@ -865,7 +865,7 @@ await using (var word = new StreamingWordDocumentBuilder(stream, leaveOpen: true
                     new Run(new Text("Operating costs held flat."))))));
 }
 ```
-<sup><a href='/src/OfficeOpenXml.Tests/Streaming/MigrationGuide/WordMigrationGuide.cs#L143-L191' title='Snippet source file'>snippet source</a> | <a href='#snippet-migration-word-builder' title='Start of snippet'>anchor</a></sup>
+<sup><a href='/src/OfficeOpenXml.Tests/Streaming/MigrationGuide/WordMigrationGuide.cs#L141-L189' title='Snippet source file'>snippet source</a> | <a href='#snippet-migration-word-builder' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 
@@ -944,7 +944,7 @@ using (var doc = SpreadsheetDocument.Create(stream, SpreadsheetDocumentType.Work
     workbookPart.Workbook = new(sheets);
 }
 ```
-<sup><a href='/src/OfficeOpenXml.Tests/Streaming/MigrationGuide/SpreadsheetMigrationGuide.cs#L13-L77' title='Snippet source file'>snippet source</a> | <a href='#snippet-migration-spreadsheet-standard' title='Start of snippet'>anchor</a></sup>
+<sup><a href='/src/OfficeOpenXml.Tests/Streaming/MigrationGuide/SpreadsheetMigrationGuide.cs#L11-L75' title='Snippet source file'>snippet source</a> | <a href='#snippet-migration-spreadsheet-standard' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 </details>
@@ -1030,7 +1030,7 @@ await using (var writer = StreamingDocument.CreateSpreadsheet(stream, leaveOpen:
         ]);
 }
 ```
-<sup><a href='/src/OfficeOpenXml.Tests/Streaming/MigrationGuide/SpreadsheetMigrationGuide.cs#L88-L163' title='Snippet source file'>snippet source</a> | <a href='#snippet-migration-spreadsheet-streaming' title='Start of snippet'>anchor</a></sup>
+<sup><a href='/src/OfficeOpenXml.Tests/Streaming/MigrationGuide/SpreadsheetMigrationGuide.cs#L86-L161' title='Snippet source file'>snippet source</a> | <a href='#snippet-migration-spreadsheet-streaming' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 
@@ -1085,7 +1085,7 @@ await using (var workbook = new StreamingWorkbookBuilder(stream, leaveOpen: true
 // xl/workbook.xml referencing every worksheet. No sheet URIs or
 // rIds to track.
 ```
-<sup><a href='/src/OfficeOpenXml.Tests/Streaming/MigrationGuide/SpreadsheetMigrationGuide.cs#L174-L220' title='Snippet source file'>snippet source</a> | <a href='#snippet-migration-spreadsheet-builder' title='Start of snippet'>anchor</a></sup>
+<sup><a href='/src/OfficeOpenXml.Tests/Streaming/MigrationGuide/SpreadsheetMigrationGuide.cs#L172-L218' title='Snippet source file'>snippet source</a> | <a href='#snippet-migration-spreadsheet-builder' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 
@@ -1155,7 +1155,7 @@ using (var doc = PresentationDocument.Create(stream, PresentationDocumentType.Pr
             });
 }
 ```
-<sup><a href='/src/OfficeOpenXml.Tests/Streaming/MigrationGuide/PresentationMigrationGuide.cs#L18-L71' title='Snippet source file'>snippet source</a> | <a href='#snippet-migration-presentation-standard' title='Start of snippet'>anchor</a></sup>
+<sup><a href='/src/OfficeOpenXml.Tests/Streaming/MigrationGuide/PresentationMigrationGuide.cs#L16-L69' title='Snippet source file'>snippet source</a> | <a href='#snippet-migration-presentation-standard' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 </details>
@@ -1257,7 +1257,7 @@ await using (var writer = StreamingDocument.CreatePresentation(stream, leaveOpen
         ]);
 }
 ```
-<sup><a href='/src/OfficeOpenXml.Tests/Streaming/MigrationGuide/PresentationMigrationGuide.cs#L82-L170' title='Snippet source file'>snippet source</a> | <a href='#snippet-migration-presentation-streaming' title='Start of snippet'>anchor</a></sup>
+<sup><a href='/src/OfficeOpenXml.Tests/Streaming/MigrationGuide/PresentationMigrationGuide.cs#L80-L168' title='Snippet source file'>snippet source</a> | <a href='#snippet-migration-presentation-streaming' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 </details>
@@ -1276,7 +1276,7 @@ await using (var presentation = new StreamingPresentationBuilder(stream, leaveOp
     presentation.AddSlide(BuildTitleSlide("Kickoff"));
 }
 ```
-<sup><a href='/src/OfficeOpenXml.Tests/Streaming/MigrationGuide/PresentationMigrationGuide.cs#L181-L189' title='Snippet source file'>snippet source</a> | <a href='#snippet-migration-presentation-builder' title='Start of snippet'>anchor</a></sup>
+<sup><a href='/src/OfficeOpenXml.Tests/Streaming/MigrationGuide/PresentationMigrationGuide.cs#L179-L187' title='Snippet source file'>snippet source</a> | <a href='#snippet-migration-presentation-builder' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 

@@ -1,8 +1,6 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-#nullable disable
-
 namespace OfficeOpenXml.Generator.Schematron;
 
 /// <summary>
@@ -92,7 +90,7 @@ public static class SyntaxAnalysor
     /// </param>
     /// <param name="keywordCandidates">Keyword candidates.</param>
     /// <returns></returns>
-    static string IdentifyKeyWord(string text, ref int pos, string[] keywordCandidates)
+    static string? IdentifyKeyWord(string text, ref int pos, string[] keywordCandidates)
     {
         if (string.IsNullOrEmpty(text))
         {
@@ -104,7 +102,7 @@ public static class SyntaxAnalysor
             return null;
         }
 
-        string result = null;
+        string? result = null;
         foreach (var candidate in keywordCandidates)
         {
             var targetLength = candidate.Length;
@@ -212,11 +210,11 @@ public static class SyntaxAnalysor
             {
                 currentNode.Text = currentNode.Text.Trim();
 
-                var parent = currentNode.Parent;
+                var parent = currentNode.Parent!;
                 while (parent.Weight < 5)
                 {
                     currentNode = parent;
-                    parent = parent.Parent;
+                    parent = parent.Parent!;
                 }
 
                 var newNode = new SyntaxTreeNode
@@ -236,7 +234,7 @@ public static class SyntaxAnalysor
                 currentNode.Text = currentNode.Text.Trim();
                 if (string.IsNullOrEmpty(currentNode.Text))
                 {
-                    currentNode.Parent.RemoveChild(currentNode);
+                    currentNode.Parent!.RemoveChild(currentNode);
                 }
 
                 currentNode = nodeStack.Pop();
@@ -263,7 +261,7 @@ public static class SyntaxAnalysor
                 currentNode.Text = currentNode.Text.Trim();
                 if (string.IsNullOrEmpty(currentNode.Text))
                 {
-                    currentNode.Parent.RemoveChild(currentNode);
+                    currentNode.Parent!.RemoveChild(currentNode);
                 }
 
                 currentNode = nodeStack.Pop();
@@ -273,7 +271,7 @@ public static class SyntaxAnalysor
                 currentNode.Text = currentNode.Text.Trim();
                 if (string.IsNullOrEmpty(currentNode.Text))
                 {
-                    currentNode.Parent.RemoveChild(currentNode);
+                    currentNode.Parent!.RemoveChild(currentNode);
                 }
 
                 do
@@ -287,17 +285,17 @@ public static class SyntaxAnalysor
             else if (keyWorDictionary.Keys.Contains(text[i]))
             {
                 var keyWord = IdentifyKeyWord(text, ref i, keyWorDictionary[text[i]]);
-                if (!string.IsNullOrEmpty(keyWord))
+                if (keyWord is not null)
                 {
                     currentNode.Text = currentNode.Text.Trim();
 
                     var weight = weightDictionary[keyWord];
-                    while (currentNode.Parent != syntaxTree.Root && currentNode.Parent.Weight < weight)
+                    while (currentNode.Parent != syntaxTree.Root && currentNode.Parent!.Weight < weight)
                     {
                         currentNode = currentNode.Parent;
                     }
 
-                    var parent = currentNode.Parent;
+                    var parent = currentNode.Parent!;
                     var old = parent.RemoveChild(currentNode);
 
                     currentNode = parent.AppendChild(keyWord);
@@ -347,7 +345,7 @@ public static class SyntaxAnalysor
         {
             Debug.Assert(node.Children.Count() == 1);
 
-            node = node.Parent.ReplaceChild(node, node.Children.ElementAt(0));
+            node = node.Parent!.ReplaceChild(node, node.Children.ElementAt(0));
         }
 
         foreach (var ch in node.Children.ToArray())

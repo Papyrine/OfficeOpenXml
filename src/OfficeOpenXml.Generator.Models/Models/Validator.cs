@@ -11,7 +11,7 @@ public class Validator
 
     public bool IsList { get; set; }
 
-    public string Name { get; set; } = null!;
+    public required string Name { get; init; }
 
     public OfficeVersion? Version { get; set; }
 

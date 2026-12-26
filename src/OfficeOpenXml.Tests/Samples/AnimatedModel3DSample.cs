@@ -46,7 +46,7 @@ public static class AnimatedModel3DSample
 
             if (slideIds.Count > 0)
             {
-                string relId = ((SlideId)slideIds[0]).RelationshipId;
+                string relId = ((SlideId)slideIds[0]).RelationshipId!;
                 var slidePart = (SlidePart)presentationPart.GetPartById(relId);
                 var partsCount = slidePart.Parts.Count();
 

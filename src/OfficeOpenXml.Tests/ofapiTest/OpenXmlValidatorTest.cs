@@ -1277,10 +1277,10 @@ public class OpenXmlValidatorTest
         var items = actual.OrderBy(e => e.Description, StringComparer.Ordinal).ToList();
         await Assert.That(items).Count().IsEqualTo(2);
         await Assert.That(items[0].Description).IsEqualTo("The attribute 'http://schemas.openxmlformats.org/wordprocessingml/2006/main:val' has invalid value 'invalid'. The Pattern constraint failed. The expected pattern is [01]*.");
-        await Assert.That(items[0].Path.XPath).IsEqualTo("/w:cnfStyle[1]");
+        await Assert.That(items[0].Path!.XPath).IsEqualTo("/w:cnfStyle[1]");
         await Assert.That(items[0].Node).IsSameReferenceAs(element);
         await Assert.That(items[1].Description).IsEqualTo("The attribute 'http://schemas.openxmlformats.org/wordprocessingml/2006/main:val' has invalid value 'invalid'. The actual length according to data type 'string' is not equal to the specified length. The expected length is 12.");
-        await Assert.That(items[1].Path.XPath).IsEqualTo("/w:cnfStyle[1]");
+        await Assert.That(items[1].Path!.XPath).IsEqualTo("/w:cnfStyle[1]");
         await Assert.That(items[1].Node).IsSameReferenceAs(element);
 
         // minLength. maxLength
@@ -2191,11 +2191,11 @@ public class OpenXmlValidatorTest
         using (var testDocument = SpreadsheetDocument.Open(stream, false))
         {
             // validate the workbook part only.
-            var o12actual = O12Validator.Validate(testDocument.WorkbookPart);
+            var o12actual = O12Validator.Validate(testDocument.WorkbookPart!);
             await Assert.That(o12actual).IsEmpty();
 
             // Office2010
-            var o14actual = O14Validator.Validate(testDocument.WorkbookPart);
+            var o14actual = O14Validator.Validate(testDocument.WorkbookPart!);
             await Assert.That(o14actual).IsEmpty();
         }
     }
@@ -2210,11 +2210,11 @@ public class OpenXmlValidatorTest
         using (var testDocument = WordprocessingDocument.Open(stream, false))
         {
             // validate the main document part only
-            var o12actual = O12Validator.Validate(testDocument.MainDocumentPart);
+            var o12actual = O12Validator.Validate(testDocument.MainDocumentPart!);
             await Assert.That(o12actual).IsEmpty();
 
             // Office2010
-            var o14actual = O14Validator.Validate(testDocument.MainDocumentPart);
+            var o14actual = O14Validator.Validate(testDocument.MainDocumentPart!);
             await Assert.That(o14actual).IsEmpty();
         }
     }
@@ -2229,11 +2229,11 @@ public class OpenXmlValidatorTest
         using (var testDocument = WordprocessingDocument.Open(stream, false))
         {
             // validate the StyleDefinitionsPart
-            var o12actual = O12Validator.Validate(testDocument.MainDocumentPart.StyleDefinitionsPart);
+            var o12actual = O12Validator.Validate(testDocument.MainDocumentPart!.StyleDefinitionsPart!);
             await Assert.That(o12actual).IsEmpty();
 
             // Office2010
-            var o14actual = O14Validator.Validate(testDocument.MainDocumentPart.StyleDefinitionsPart);
+            var o14actual = O14Validator.Validate(testDocument.MainDocumentPart.StyleDefinitionsPart!);
             await Assert.That(o14actual).IsEmpty();
 
             // can not validate the StylesWithEffectsPart against Office2007
@@ -2241,7 +2241,7 @@ public class OpenXmlValidatorTest
             // Assert.Equal(0, actual.Count());
 
             // Office2010
-            var o14effectsActual = O14Validator.Validate(testDocument.MainDocumentPart.StylesWithEffectsPart);
+            var o14effectsActual = O14Validator.Validate(testDocument.MainDocumentPart.StylesWithEffectsPart!);
             await Assert.That(o14effectsActual).IsEmpty();
         }
     }
@@ -2256,7 +2256,7 @@ public class OpenXmlValidatorTest
         using (var testDocument = PresentationDocument.Open(stream, false))
         {
             // validate one Slide part only
-            var o12actual = O12Validator.Validate(testDocument.PresentationPart.SlideParts.First());
+            var o12actual = O12Validator.Validate(testDocument.PresentationPart!.SlideParts.First());
             await Assert.That(o12actual).IsEmpty();
 
             // Office2010
@@ -2275,11 +2275,11 @@ public class OpenXmlValidatorTest
         using (var testDocument = SpreadsheetDocument.Open(stream, false))
         {
             // validate the workbook part only.
-            var o12actual = O12Validator.Validate(testDocument.WorkbookPart.Workbook);
+            var o12actual = O12Validator.Validate(testDocument.WorkbookPart!.Workbook!);
             await Assert.That(o12actual).IsEmpty();
 
             // Office2010
-            var o14actual = O14Validator.Validate(testDocument.WorkbookPart.Workbook);
+            var o14actual = O14Validator.Validate(testDocument.WorkbookPart.Workbook!);
             await Assert.That(o14actual).IsEmpty();
         }
     }
@@ -2294,11 +2294,11 @@ public class OpenXmlValidatorTest
         using (var testDocument = WordprocessingDocument.Open(stream, false))
         {
             // validate the main document part only
-            var o12actual = O12Validator.Validate(testDocument.MainDocumentPart.Document);
+            var o12actual = O12Validator.Validate(testDocument.MainDocumentPart!.Document!);
             await Assert.That(o12actual).IsEmpty();
 
             // Office2010
-            var o14actual = O14Validator.Validate(testDocument.MainDocumentPart.Document);
+            var o14actual = O14Validator.Validate(testDocument.MainDocumentPart.Document!);
             await Assert.That(o14actual).IsEmpty();
         }
     }
@@ -2313,11 +2313,11 @@ public class OpenXmlValidatorTest
         using (var testDocument = PresentationDocument.Open(stream, false))
         {
             // validate the Slide element
-            var o12actual = O12Validator.Validate(testDocument.PresentationPart.SlideParts.First().Slide);
+            var o12actual = O12Validator.Validate(testDocument.PresentationPart!.SlideParts.First().Slide!);
             await Assert.That(o12actual).IsEmpty();
 
             // Office2010
-            var o14actual = O14Validator.Validate(testDocument.PresentationPart.SlideParts.First().Slide);
+            var o14actual = O14Validator.Validate(testDocument.PresentationPart.SlideParts.First().Slide!);
             await Assert.That(o14actual).IsEmpty();
         }
     }
@@ -2393,11 +2393,11 @@ public class OpenXmlValidatorTest
                 await Assert.That(items[0].Part).IsSameReferenceAs(loadedDoc.MainDocumentPart);
                 await Assert.That(items[0].RelatedPart).IsSameReferenceAs(loadedDoc.MainDocumentPart);
                 await Assert.That(items[0].Id).IsEqualTo("Pkg_PartIsNotAllowed");
-                await Assert.That(items[0].Path.PartUri.ToString()).IsEqualTo("/word/document.xml");
+                await Assert.That(items[0].Path!.PartUri!.ToString()).IsEqualTo("/word/document.xml");
                 await Assert.That(items[0].Description).IsEqualTo("The package/part 'MainDocumentPart{/word/document.xml}' cannot have a relationship that targets part 'MainDocumentPart{/word/document.xml}'.");
                 await Assert.That(items[1].Part).IsSameReferenceAs(loadedDoc.MainDocumentPart);
                 await Assert.That(items[1].Id).IsEqualTo("Pkg_OnlyOnePartAllowed");
-                await Assert.That(items[1].Path.PartUri.ToString()).IsEqualTo("/word/document.xml");
+                await Assert.That(items[1].Path!.PartUri!.ToString()).IsEqualTo("/word/document.xml");
                 await Assert.That(items[1].Description).IsEqualTo("The package/part 'MainDocumentPart{/word/document.xml}' can only have one instance of relationship that targets part 'http://schemas.openxmlformats.org/officeDocument/2006/relationships/comments'.");
             }
         }
@@ -2418,7 +2418,7 @@ public class OpenXmlValidatorTest
                 await Assert.That(first.Part).IsSameReferenceAs(presettationPart);
                 await Assert.That(first.RelatedPart).IsNull();
                 await Assert.That(first.Id).IsEqualTo("Pkg_RequiredPartDoNotExist");
-                await Assert.That(first.Path.PartUri.ToString()).IsEqualTo("/ppt/presentation.xml");
+                await Assert.That(first.Path!.PartUri!.ToString()).IsEqualTo("/ppt/presentation.xml");
                 await Assert.That(first.Description).IsEqualTo("A required part 'http://schemas.openxmlformats.org/officeDocument/2006/relationships/slideMaster' is missing.");
             }
         }
@@ -2458,7 +2458,7 @@ public class OpenXmlValidatorTest
                 }
 
                 errors = log.Validate(validator, commentsPart);
-                await Assert.That(errors.First().Path.PartUri.ToString()).IsEqualTo("/word/comments.xml");
+                await Assert.That(errors.First().Path!.PartUri!.ToString()).IsEqualTo("/word/comments.xml");
             }
         }
 
@@ -2479,25 +2479,25 @@ public class OpenXmlValidatorTest
 
             // validate the main document part only
             actual = log.Validate(O12Validator, testDocument);
-            actual = log.Validate(O12Validator, testDocument.MainDocumentPart);
-            actual = log.Validate(O12Validator, testDocument.MainDocumentPart.Document);
+            actual = log.Validate(O12Validator, testDocument.MainDocumentPart!);
+            actual = log.Validate(O12Validator, testDocument.MainDocumentPart!.Document!);
 
             var savedMaxErrors = O12Validator.MaxNumberOfErrors;
 
             O12Validator.MaxNumberOfErrors = 4;
             actual = log.Validate(O12Validator, testDocument);
             actual = log.Validate(O12Validator, testDocument.MainDocumentPart);
-            actual = log.Validate(O12Validator, testDocument.MainDocumentPart.Document);
+            actual = log.Validate(O12Validator, testDocument.MainDocumentPart.Document!);
 
             O12Validator.MaxNumberOfErrors = 3;
             actual = log.Validate(O12Validator, testDocument);
             actual = log.Validate(O12Validator, testDocument.MainDocumentPart);
-            actual = log.Validate(O12Validator, testDocument.MainDocumentPart.Document);
+            actual = log.Validate(O12Validator, testDocument.MainDocumentPart.Document!);
 
             O12Validator.MaxNumberOfErrors = 1;
             actual = log.Validate(O12Validator, testDocument);
             actual = log.Validate(O12Validator, testDocument.MainDocumentPart);
-            actual = log.Validate(O12Validator, testDocument.MainDocumentPart.Document);
+            actual = log.Validate(O12Validator, testDocument.MainDocumentPart.Document!);
 
             O12Validator.MaxNumberOfErrors = savedMaxErrors;
         }
@@ -2542,9 +2542,9 @@ public class OpenXmlValidatorTest
                                                                        using (var wordDoc = WordprocessingDocument.Create(stream, WordprocessingDocumentType.Document))
                                                                        {
                                                                            wordDoc.AddMainDocumentPart();
-                                                                           wordDoc.MainDocumentPart.AddNewPart<StylesWithEffectsPart>();
+                                                                           wordDoc.MainDocumentPart!.AddNewPart<StylesWithEffectsPart>();
 
-                                                                           var actual = O12Validator.Validate(wordDoc.MainDocumentPart.StylesWithEffectsPart);
+                                                                           var actual = O12Validator.Validate(wordDoc.MainDocumentPart.StylesWithEffectsPart!);
                                                                        }
                                                                    }
                                                                });
@@ -2923,8 +2923,8 @@ public class OpenXmlValidatorTest
         "xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\" mc:Ignorable=\"w14\"><w:body><w:p w:rsidR=\"00A35C47\" w14:paraId=\"017B6C57\" w14:editId=\"32F17AD3\" /></w:body></w:document>";
 
         var element = new Document(xml);
-        var p = element.Body.FirstChild as Wordprocessing.Paragraph;
-        await Assert.That(p.ParagraphId).IsNull(); // the w14:paraId in the xml has different namespace than expected.
+        var p = element.Body!.FirstChild as Wordprocessing.Paragraph;
+        await Assert.That(p!.ParagraphId).IsNull(); // the w14:paraId in the xml has different namespace than expected.
         await Assert.That(element.OuterXml).IsEqualTo(xml);
 
         // set a O14 paraId
@@ -2939,7 +2939,7 @@ public class OpenXmlValidatorTest
         await Assert.That(items[0].RelatedNode).IsNull();
         await Assert.That(items[0].ErrorType).IsEqualTo(ValidationErrorType.Schema);
         await Assert.That(items[0].Id).IsEqualTo("Sch_UndeclaredAttribute");
-        await Assert.That(items[0].Path.XPath).IsEqualTo("/w:document[1]/w:body[1]/w:p[1]");
+        await Assert.That(items[0].Path!.XPath).IsEqualTo("/w:document[1]/w:body[1]/w:p[1]");
 
         actual = O14Validator.Validate(element);
         await Assert.That(actual).IsEmpty();
@@ -2947,7 +2947,7 @@ public class OpenXmlValidatorTest
         var outerxml = element.OuterXml;
         var newElement = new Document(outerxml);
         p = element.Body.FirstChild as Wordprocessing.Paragraph;
-        await Assert.That(p.TextId).IsNull();
+        await Assert.That(p!.TextId).IsNull();
         await Assert.That(p.ParagraphId).IsNotNull();
 
         actual = O12Validator.Validate(element);
@@ -3000,10 +3000,10 @@ public class OpenXmlValidatorTest
                    MarkupCompatibilityProcessSettings = new(MarkupCompatibilityProcessMode.ProcessAllParts, FileFormatVersions.Office2007)
                }))
         {
-            var actual = O12Validator.Validate(wordTestDocument.MainDocumentPart);
+            var actual = O12Validator.Validate(wordTestDocument.MainDocumentPart!);
             await Assert.That(actual).IsEmpty();
 
-            Assert.ThrowsExactly<InvalidOperationException>(() => O14Validator.Validate(wordTestDocument.MainDocumentPart));
+            Assert.ThrowsExactly<InvalidOperationException>(() => O14Validator.Validate(wordTestDocument.MainDocumentPart!));
         }
     }
 
@@ -3019,7 +3019,7 @@ public class OpenXmlValidatorTest
             var info = errors.FirstOrDefault();
 
             await Assert.That(errors).HasSingleItem();
-            await Assert.That(info.Id).IsEqualTo("Sch_MissingPartRootElement");
+            await Assert.That(info!.Id).IsEqualTo("Sch_MissingPartRootElement");
             await Assert.That(info.Description).IsEqualTo("The '/word/document.xml' part is missing its root element.");
             await Assert.That(info.ErrorType).IsEqualTo(ValidationErrorType.Schema);
         }

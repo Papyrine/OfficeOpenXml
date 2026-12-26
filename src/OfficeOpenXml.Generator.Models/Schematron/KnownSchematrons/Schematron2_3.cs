@@ -1,8 +1,6 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-#nullable disable
-
 using OfficeOpenXml.Generator.Schematron;
 
 /// <summary>
@@ -11,7 +9,7 @@ using OfficeOpenXml.Generator.Schematron;
 /// element;attribute;ancestor;IsCaseSensitive
 /// OfficeOpenXml.Wordprocessing.Comment;w:id;OfficeOpenXml.Wordprocessing.Comments;true
 /// </summary>
-record Schematron2_3(ElementReference Type, ElementReference Parent, AttributeReference Attribute, bool IsLowerCase) : ISchematron
+record Schematron2_3(ElementReference Type, ElementReference? Parent, AttributeReference Attribute, bool IsLowerCase) : ISchematron
 {
     // Unique attribute
     // element;attribute;ancestor;IsCaseSensitive
@@ -26,7 +24,7 @@ record Schematron2_3(ElementReference Type, ElementReference Parent, AttributeRe
             var type = contextElements[i];
             var attribute = ParseContext.ParseAttribute(paraNodes[^1].Text);
 
-            ElementReference parent = default;
+            ElementReference? parent = null;
             if (paraNodes.Length == 6)
             {
                 (parent, _) = ParseContext.ParseElement(paraNodes[0].Text);

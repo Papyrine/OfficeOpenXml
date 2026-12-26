@@ -29,7 +29,7 @@ public class DocumentValidatorTests
         await Assert.That(result[0].Node).IsSameReferenceAs(openxmlElement.LastChild);
         await Assert.That(result[0].Id).IsEqualTo("Sch_InvalidChildinLeafElement");
         await Assert.That(result[0].Description).IsEqualTo("The element 'http://schemas.openxmlformats.org/wordprocessingml/2006/main:t' is a leaf element and cannot contain children.");
-        await Assert.That(result[1].Node).IsSameReferenceAs(openxmlElement.GetFirstChild<RunProperties>().WebHidden);
+        await Assert.That(result[1].Node).IsSameReferenceAs(openxmlElement.GetFirstChild<RunProperties>()!.WebHidden);
         await Assert.That(result[1].Id).IsEqualTo("Sch_InvalidChildinLeafElement");
         await Assert.That(result[1].Description).IsEqualTo("The element 'http://schemas.openxmlformats.org/wordprocessingml/2006/main:webHidden' is a leaf element and cannot contain children.");
     }

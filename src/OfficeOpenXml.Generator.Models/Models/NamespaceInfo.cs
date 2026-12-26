@@ -5,9 +5,9 @@ namespace OfficeOpenXml.Generator.Models;
 
 public class NamespaceInfo
 {
-    public string Prefix { get; set; } = null!;
+    public required string Prefix { get; init; }
 
-    public string Uri { get; set; } = null!;
+    public required string Uri { get; init; }
 
     public OfficeVersion Version { get; set; }
 }

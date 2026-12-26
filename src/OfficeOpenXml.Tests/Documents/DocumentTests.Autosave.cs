@@ -45,19 +45,19 @@ public abstract partial class DocumentTests<T>
     {
         using (var stream = OpenFile(Path, true))
         {
-            string expected;
+            string? expected;
 
             using (var package = stream.Open(true, new()
                    {
                        AutoSave = autosave
                    }))
             {
-                expected = package.MainPart().RootElement.FirstChild?.InnerText;
-                package.MainPart().RootElement.FirstChild.Remove();
+                expected = package.MainPart().RootElement!.FirstChild?.InnerText;
+                package.MainPart().RootElement!.FirstChild!.Remove();
 
                 if (autosave)
                 {
-                    expected = package.MainPart().RootElement.FirstChild?.InnerText;
+                    expected = package.MainPart().RootElement!.FirstChild?.InnerText;
                 }
             }
 
@@ -66,7 +66,7 @@ public abstract partial class DocumentTests<T>
                        AutoSave = false
                    }))
             {
-                var actual = package.MainPart().RootElement.FirstChild?.InnerText;
+                var actual = package.MainPart().RootElement!.FirstChild?.InnerText;
 
                 await Assert.That(actual).IsEqualTo(expected);
             }
@@ -163,19 +163,19 @@ public abstract partial class DocumentTests<T>
     {
         using (var stream = OpenFile(Path, true))
         {
-            string expected;
+            string? expected;
 
             using (var package = stream.Open(edit, new()
                    {
                        AutoSave = autosave
                    }))
             {
-                expected = package.MainPart().RootElement.FirstChild?.InnerText;
-                package.MainPart().RootElement.FirstChild.Remove();
+                expected = package.MainPart().RootElement!.FirstChild?.InnerText;
+                package.MainPart().RootElement!.FirstChild!.Remove();
 
                 if (autosave && edit)
                 {
-                    expected = package.MainPart().RootElement.FirstChild?.InnerText;
+                    expected = package.MainPart().RootElement!.FirstChild?.InnerText;
                 }
             }
 
@@ -184,7 +184,7 @@ public abstract partial class DocumentTests<T>
                        AutoSave = false
                    }))
             {
-                var actual = package.MainPart().RootElement.FirstChild?.InnerText;
+                var actual = package.MainPart().RootElement!.FirstChild?.InnerText;
 
                 await Assert.That(actual).IsEqualTo(expected);
             }

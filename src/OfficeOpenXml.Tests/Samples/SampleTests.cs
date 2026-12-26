@@ -15,8 +15,8 @@ public class SampleTests
         ThreadedCommentSample.Create(path);
 
         using var document = SpreadsheetDocument.Open(path, false);
-        var worksheetPart = document.WorkbookPart.WorksheetParts.Single();
-        var comment = worksheetPart.WorksheetThreadedCommentsParts.Single().ThreadedComments.Single();
+        var worksheetPart = document.WorkbookPart!.WorksheetParts.Single();
+        var comment = worksheetPart.WorksheetThreadedCommentsParts.Single().ThreadedComments!.Single();
         await Assert.That(comment.InnerText).IsEqualTo("Ok, here's a threaded comment!");
         await AssertValid(document);
     }
@@ -28,8 +28,8 @@ public class SampleTests
         DocumentTaskSample.AddDocumentTask(path);
 
         using var document = WordprocessingDocument.Open(path, false);
-        await Assert.That(document.MainDocumentPart.DocumentTasksPart.Tasks.ChildElements).Count().IsEqualTo(1);
-        await Assert.That(document.MainDocumentPart.WordprocessingCommentsPart.Comments.ChildElements).Count().IsEqualTo(1);
+        await Assert.That(document.MainDocumentPart!.DocumentTasksPart!.Tasks!.ChildElements).Count().IsEqualTo(1);
+        await Assert.That(document.MainDocumentPart.WordprocessingCommentsPart!.Comments!.ChildElements).Count().IsEqualTo(1);
         await AssertValid(document);
     }
 
@@ -40,7 +40,7 @@ public class SampleTests
         NamedSheetViewSample.InsertNamedSheetView(path);
 
         using var document = SpreadsheetDocument.Open(path, false);
-        await Assert.That(document.WorkbookPart.WorksheetParts.SelectMany(_ => _.NamedSheetViewsParts)).Count().IsEqualTo(1);
+        await Assert.That(document.WorkbookPart!.WorksheetParts.SelectMany(_ => _.NamedSheetViewsParts)).Count().IsEqualTo(1);
         await AssertValid(document);
     }
 
@@ -51,7 +51,7 @@ public class SampleTests
         RichDataSample.InsertRichData(path);
 
         using var document = SpreadsheetDocument.Open(path, false);
-        await Assert.That(document.WorkbookPart.RdRichValueParts.Single().RichValueData.InnerText).Contains("Seattle");
+        await Assert.That(document.WorkbookPart!.RdRichValueParts.Single().RichValueData!.InnerText).Contains("Seattle");
         await AssertValid(document);
     }
 
@@ -61,7 +61,7 @@ public class SampleTests
         var path = CreateBlankPresentation("BlankPresentation.pptx");
 
         using var document = PresentationDocument.Open(path, false);
-        await Assert.That(document.PresentationPart.SlideParts).Count().IsEqualTo(1);
+        await Assert.That(document.PresentationPart!.SlideParts).Count().IsEqualTo(1);
         await AssertValid(document);
     }
 
@@ -72,7 +72,7 @@ public class SampleTests
         SunburstChartSample.CreatePresentation(path);
 
         using var document = PresentationDocument.Open(path, false);
-        await Assert.That(document.PresentationPart.SlideParts.Single().ExtendedChartParts).Count().IsEqualTo(1);
+        await Assert.That(document.PresentationPart!.SlideParts.Single().ExtendedChartParts).Count().IsEqualTo(1);
         await AssertValid(document);
     }
 
@@ -86,7 +86,7 @@ public class SampleTests
         AnimatedModel3DSample.InsertAnimatedModel3D(path, png, glb);
 
         using var document = PresentationDocument.Open(path, false);
-        await Assert.That(document.PresentationPart.SlideParts.Single().Model3DReferenceRelationshipParts).Count().IsEqualTo(1);
+        await Assert.That(document.PresentationPart!.SlideParts.Single().Model3DReferenceRelationshipParts).Count().IsEqualTo(1);
         await AssertValid(document);
     }
 
@@ -149,7 +149,7 @@ public class SampleTests
     static async Task AssertHasSvg(string path)
     {
         using var document = PresentationDocument.Open(path, false);
-        var types = document.PresentationPart.SlideParts.Single().ImageParts.Select(_ => _.ContentType).ToList();
+        var types = document.PresentationPart!.SlideParts.Single().ImageParts.Select(_ => _.ContentType).ToList();
         await Assert.That(types).Contains("image/png");
         await Assert.That(types).Contains("image/svg+xml");
         await AssertValid(document);

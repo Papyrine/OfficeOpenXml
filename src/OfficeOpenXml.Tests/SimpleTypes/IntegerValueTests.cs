@@ -10,10 +10,10 @@ public class IntegerValueTests : OpenXmlComparableSimpleValueTests<long>
 
     protected override long[] Values => [long.MinValue, long.MinValue + 1, 0, long.MaxValue - 1, long.MaxValue];
 
-    public IntegerValueTests()
+    public IntegerValueTests() : base(
+        new IntegerValue(10L),
+        new IntegerValue(10L),
+        new IntegerValue(20L))
     {
-        SmallValue1 = new IntegerValue(10L);
-        SmallValue2 = new IntegerValue(10L);
-        LargeValue = new IntegerValue(20L);
     }
 }

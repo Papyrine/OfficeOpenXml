@@ -18,11 +18,11 @@ public class CompositeParticleValidatorTest
     {
         var log = new ValidationLog();
         var validationContext = new ValidationContext(new OpenXmlNamespaceResolver());
-        OpenXmlElement errorChild;
+        OpenXmlElement? errorChild;
 
         var pPr = new ParagraphProperties();
-        var particleConstraint = pPr.Metadata.Particle.Particle.Build(version);
-        var target = particleConstraint.ParticleValidator as ParticleValidator;
+        var particleConstraint = pPr.Metadata.Particle!.Particle!.Build(version);
+        var target = (ParticleValidator) particleConstraint!.ParticleValidator!;
         validationContext.Stack.Push(element: pPr);
 
         // <xsd:complexType name="CT_PPr">
@@ -127,11 +127,11 @@ public class CompositeParticleValidatorTest
     {
         var log = new ValidationLog();
         var validationContext = new ValidationContext(new OpenXmlNamespaceResolver());
-        OpenXmlElement errorChild;
+        OpenXmlElement? errorChild;
 
         var body = new Body();
-        var particleConstraint = body.Metadata.Particle.Particle.Build(version);
-        var target = particleConstraint.ParticleValidator as ParticleValidator;
+        var particleConstraint = body.Metadata.Particle!.Particle!.Build(version);
+        var target = (ParticleValidator) particleConstraint!.ParticleValidator!;
         validationContext.Stack.Push(element: body);
 
         // <xsd:complexType name="CT_Body">
@@ -293,11 +293,11 @@ public class CompositeParticleValidatorTest
     {
         var log = new ValidationLog();
         var validationContext = new ValidationContext(new OpenXmlNamespaceResolver());
-        OpenXmlElement errorChild;
+        OpenXmlElement? errorChild;
 
         var blip = new Drawing.Blip();
-        var particleConstraint = blip.Metadata.Particle.Particle.Build(version);
-        var target = particleConstraint.ParticleValidator as ParticleValidator;
+        var particleConstraint = blip.Metadata.Particle!.Particle!.Build(version);
+        var target = (ParticleValidator) particleConstraint!.ParticleValidator!;
         validationContext.Stack.Push(element: blip);
 
         // <xsd:complexType name="CT_Blip">

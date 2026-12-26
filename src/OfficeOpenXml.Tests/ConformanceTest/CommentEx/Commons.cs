@@ -21,7 +21,7 @@ public static class Commons
     {
         ArgumentNullException.ThrowIfNull(commentsPart);
 
-        return commentsPart.Comments.Descendants<Comment>().Where(e => e.Id == commentID).Single();
+        return commentsPart.Comments!.Descendants<Comment>().Where(e => e.Id == commentID).Single();
     }
 
     /// <summary>
@@ -35,7 +35,7 @@ public static class Commons
     {
         var comment = GetComment(commentsPart, commentID);
         var p = comment.Descendants<Paragraph>().First();
-        var commentEx = commentsExPart.CommentsEx.Descendants<W15.CommentEx>().Where(e => e.ParaId.Value == p.ParagraphId.Value).Single();
+        var commentEx = commentsExPart.CommentsEx!.Descendants<W15.CommentEx>().Where(e => e.ParaId!.Value == p.ParagraphId!.Value).Single();
 
         return commentEx;
     }

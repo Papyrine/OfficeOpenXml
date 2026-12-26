@@ -112,7 +112,7 @@ public class PptxTests01
         };
         var defaultTextStyle1 = new P.DefaultTextStyle();
 
-        presentationPart.Presentation.Append(slideMasterIdList1, slideIdList1, slideSize1, notesSize1, defaultTextStyle1);
+        presentationPart.Presentation!.Append(slideMasterIdList1, slideIdList1, slideSize1, notesSize1, defaultTextStyle1);
 
         SlidePart slidePart1;
         SlideLayoutPart slideLayoutPart1;
@@ -689,8 +689,8 @@ public class PptxTests01
 
             var thumbNailPart = doc.ThumbnailPart;
 
-            doc.DeletePart(corePart);
-            doc.DeletePart(appPart);
+            doc.DeletePart(corePart!);
+            doc.DeletePart(appPart!);
 
             if (thumbNailPart is not null)
             {

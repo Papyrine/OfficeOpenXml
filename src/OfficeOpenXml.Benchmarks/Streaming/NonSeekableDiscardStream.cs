@@ -1,5 +1,3 @@
-#nullable enable
-
 /// <summary>
 /// A write-only, non-seekable sink that discards everything written to it.
 /// Used to isolate the cost of *producing* a package for a non-seekable

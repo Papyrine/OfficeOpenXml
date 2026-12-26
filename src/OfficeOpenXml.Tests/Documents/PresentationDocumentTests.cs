@@ -17,7 +17,7 @@ public class PresentationDocumentTests : DocumentTests<PresentationDocument>
     protected override void DuplicateMainPart(PresentationDocument source, PresentationDocument result)
     {
         var part = result.AddPresentationPart();
-        part.Presentation = new(source.PresentationPart.Presentation.OuterXml);
+        part.Presentation = new(source.PresentationPart!.Presentation!.OuterXml);
     }
 
     protected override PresentationDocument FromFlatOpcDocument(XDocument document) => PresentationDocument.FromFlatOpcDocument(document);

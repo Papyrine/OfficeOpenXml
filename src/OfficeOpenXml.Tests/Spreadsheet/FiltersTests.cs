@@ -106,7 +106,7 @@ public class FiltersTests
         using var stream = GetStream(TestFiles.MixedFilters);
         using var document = SpreadsheetDocument.Open(stream, false);
 
-        var filters = document.WorkbookPart.WorksheetParts.Single().Worksheet.Descendants<Filters>().Single();
+        var filters = document.WorkbookPart!.WorksheetParts.Single().Worksheet!.Descendants<Filters>().Single();
 
         await Assert.That(filters.ChildElements.Select(_ => _.GetType()))
             .IsEquivalentTo([typeof(Filter), typeof(DateGroupItem)], CollectionOrdering.Matching);

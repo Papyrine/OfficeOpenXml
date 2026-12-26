@@ -18,7 +18,7 @@ public class SpreadsheetScenarios
 {
     const int columns = 10;
 
-    byte[] file;
+    byte[] file = null!;
 
     [GlobalSetup]
     public void Setup() => file = ScenarioFiles.Read(TestAssets.TestDataStorage.V2FxTestFiles.Bvt.PerformanceEng);
@@ -130,10 +130,10 @@ public class SpreadsheetScenarios
 
     static int ReadCells(SpreadsheetDocument document)
     {
-        var workbookPart = document.WorkbookPart;
+        var workbookPart = document.WorkbookPart!;
         var strings = ReadSharedStrings(workbookPart);
         var length = 0;
-        foreach (var cell in FirstWorksheet(workbookPart).Worksheet.Descendants<Cell>())
+        foreach (var cell in FirstWorksheet(workbookPart).Worksheet!.Descendants<Cell>())
         {
             length += ReadCell(cell, strings).Length;
         }
@@ -149,7 +149,7 @@ public class SpreadsheetScenarios
     {
         using var stream = new MemoryStream(file);
         using var document = SpreadsheetDocument.Open(stream, false);
-        var workbookPart = document.WorkbookPart;
+        var workbookPart = document.WorkbookPart!;
         var strings = ReadSharedStrings(workbookPart);
         var length = 0;
         using var reader = OpenXmlReader.Create(FirstWorksheet(workbookPart));
@@ -157,7 +157,7 @@ public class SpreadsheetScenarios
         {
             if (reader.ElementType == typeof(Cell))
             {
-                length += ReadCell((Cell) reader.LoadCurrentElement(), strings).Length;
+                length += ReadCell((Cell) reader.LoadCurrentElement()!, strings).Length;
             }
         }
 
@@ -166,12 +166,12 @@ public class SpreadsheetScenarios
 
     static WorksheetPart FirstWorksheet(WorkbookPart workbookPart)
     {
-        var sheet = workbookPart.Workbook.Sheets.Elements<Sheet>().First();
-        return (WorksheetPart) workbookPart.GetPartById(sheet.Id);
+        var sheet = workbookPart.Workbook!.Sheets!.Elements<Sheet>().First();
+        return (WorksheetPart) workbookPart.GetPartById(sheet.Id!);
     }
 
     static string[] ReadSharedStrings(WorkbookPart workbookPart) =>
-        workbookPart.SharedStringTablePart.SharedStringTable
+        workbookPart.SharedStringTablePart!.SharedStringTable!
             .Elements<SharedStringItem>()
             .Select(_ => _.InnerText)
             .ToArray();
@@ -207,7 +207,7 @@ public class SpreadsheetScenarios
         using var stream = ScenarioFiles.ToEditableStream(file);
         using (var document = SpreadsheetDocument.Open(stream, true))
         {
-            var worksheet = FirstWorksheet(document.WorkbookPart).Worksheet;
+            var worksheet = FirstWorksheet(document.WorkbookPart!).Worksheet!;
             var cell = worksheet.Descendants<Cell>().First(_ => _.CellReference == "B100");
             cell.DataType = CellValues.String;
             cell.CellValue = new("Changed");

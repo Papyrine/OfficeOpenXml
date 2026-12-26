@@ -10,10 +10,10 @@ public class ByteValueTests : OpenXmlComparableSimpleValueTests<byte>
 
     protected override byte[] Values { get; } = [byte.MinValue, byte.MinValue + 1, byte.MaxValue - 1, byte.MaxValue];
 
-    public ByteValueTests()
+    public ByteValueTests() : base(
+        new ByteValue((byte)10),
+        new ByteValue((byte)10),
+        new ByteValue((byte)20))
     {
-        SmallValue1 = new ByteValue((byte)10);
-        SmallValue2 = new ByteValue((byte)10);
-        LargeValue = new ByteValue((byte)20);
     }
 }

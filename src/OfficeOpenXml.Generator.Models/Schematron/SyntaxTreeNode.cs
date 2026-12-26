@@ -1,8 +1,6 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-#nullable disable
-
 namespace OfficeOpenXml.Generator.Schematron;
 
 /// <summary>
@@ -12,14 +10,11 @@ public class SyntaxTreeNode
 {
     readonly List<SyntaxTreeNode> children = [];
 
-    public SyntaxTreeNode Parent { get; set; }
+    public SyntaxTreeNode? Parent { get; set; }
 
-    public string Text { get; set; }
+    public required string Text { get; set; }
 
     public int Weight { get; set; }
-
-    public SyntaxTreeNode() =>
-        Weight = 0;
 
     public SyntaxTreeNode AppendChild(string text) => AppendChild(new SyntaxTreeNode
     {

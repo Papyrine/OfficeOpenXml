@@ -1,8 +1,6 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-#nullable enable
-
 using System.Diagnostics.CodeAnalysis;
 using OfficeOpenXml.Features;
 using static TestUtility;
@@ -37,9 +35,7 @@ public class ElementLookupTests
         // Act/Assert
         foreach (var rootType in allTypedParts)
         {
-#nullable disable
-            var root = ((OpenXmlElement)Activator.CreateInstance(rootType))!;
-#nullable enable
+            var root = ((OpenXmlElement)Activator.CreateInstance(rootType)!)!;
             await Assert.That(feature.TryCreate(root.QName, out var created)).IsTrue();
             await Assert.That(created!.GetType()).IsEqualTo(rootType);
         }
@@ -94,10 +90,8 @@ public class ElementLookupTests
             {
                 if (type.GetConstructor([]) is not null)
                 {
-#nullable disable
-                    var instance = (OpenXmlElement)Activator.CreateInstance(type);
-#nullable enable
-                    return instance!.Metadata.Children;
+                    var instance = (OpenXmlElement)Activator.CreateInstance(type)!;
+                    return instance.Metadata.Children;
                 }
                 else
                 {

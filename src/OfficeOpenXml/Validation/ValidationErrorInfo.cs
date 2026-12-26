@@ -14,6 +14,11 @@ public class ValidationErrorInfo
     XmlPath? xmlPath;
     OpenXmlElement? element;
 
+    // Only the validator can set the properties
+    internal ValidationErrorInfo()
+    {
+    }
+
     /// <summary>
     /// Gets the unique identifier of this error.
     /// </summary>

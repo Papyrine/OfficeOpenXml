@@ -33,7 +33,7 @@ public static class XmlExtensions
 
         foreach (var attr in left.Attributes().Where(x => x.IsNamespaceDeclaration == false))
         {
-            if (right.Attribute(attr.Name) is null || !SpecialAttrValueCompare(attr, right.Attribute(attr.Name)))
+            if (right.Attribute(attr.Name) is not { } target || !SpecialAttrValueCompare(attr, target))
             {
                 return false;
             }

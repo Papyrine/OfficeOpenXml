@@ -17,7 +17,7 @@ public static class DocumentTaskSample
     {
         using var document = WordprocessingDocument.Open(path, true);
         document.AddParagraphIdFeature();
-        var mainPart = document.MainDocumentPart;
+        var mainPart = document.MainDocumentPart!;
 
         var commentId = "3";
         var comment = " Here's another sentence that is just too long. Shorten it please.";

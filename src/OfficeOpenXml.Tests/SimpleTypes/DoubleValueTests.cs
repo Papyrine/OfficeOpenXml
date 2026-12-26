@@ -10,10 +10,10 @@ public class DoubleValueTests : OpenXmlComparableSimpleValueTests<double>
 
     protected override double[] Values => [double.NegativeInfinity, double.MinValue, double.MinValue + 1, double.NaN, double.MaxValue - 1, double.MaxValue, double.PositiveInfinity];
 
-    public DoubleValueTests()
+    public DoubleValueTests() : base(
+        new DoubleValue(10.0),
+        new DoubleValue(10.0),
+        new DoubleValue(20.0))
     {
-        SmallValue1 = new DoubleValue(10.0);
-        SmallValue2 = new DoubleValue(10.0);
-        LargeValue = new DoubleValue(20.0);
     }
 }

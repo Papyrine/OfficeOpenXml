@@ -11,9 +11,9 @@ public class PartChild
 
     public bool IsDataPartReference { get; set; }
 
-    public string ApiName { get; set; } = null!;
+    public required string ApiName { get; init; }
 
-    public string Name { get; set; } = null!;
+    public required string Name { get; init; }
 
     public bool HasFixedContent { get; set; }
 

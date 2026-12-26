@@ -92,7 +92,7 @@ static class ParticleWriterExtensions
     {
         if (particle.Kind == ParticleType.Element)
         {
-            var info = services.FindClassName(particle.Name);
+            var info = services.FindClassName(particle.Name!);
             writer.WriteObject("ElementParticle", particle, w =>
             {
                 w.Write(info);

@@ -10,10 +10,10 @@ public class Int64ValueTests : OpenXmlComparableSimpleValueTests<long>
 
     protected override long[] Values => [long.MinValue, long.MinValue + 1, long.MaxValue - 1, long.MaxValue];
 
-    public Int64ValueTests()
+    public Int64ValueTests() : base(
+        new Int64Value(10L),
+        new Int64Value(10L),
+        new Int64Value(20L))
     {
-        SmallValue1 = new Int64Value(10L);
-        SmallValue2 = new Int64Value(10L);
-        LargeValue = new Int64Value(20L);
     }
 }

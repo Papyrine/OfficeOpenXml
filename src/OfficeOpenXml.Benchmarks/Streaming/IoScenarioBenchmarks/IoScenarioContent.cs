@@ -1,5 +1,3 @@
-#nullable enable
-
 using OfficeOpenXml.Spreadsheet;
 using OfficeOpenXml.Streaming;
 using OfficeOpenXml.Wordprocessing;

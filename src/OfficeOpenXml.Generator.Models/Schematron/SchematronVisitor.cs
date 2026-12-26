@@ -1,11 +1,9 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-#nullable disable
-
 using OfficeOpenXml.Generator.Schematron;
 
-class SchematronVisitor<T>
+abstract class SchematronVisitor<T>
 {
     public T Visit(ISchematron schematron)
     {
@@ -98,39 +96,39 @@ class SchematronVisitor<T>
         throw new ArgumentOutOfRangeException(nameof(schematron), schematron, "Unknown schematron type");
     }
 
-    public virtual T Visit(Schematron1_1 schematron) => default;
+    public abstract T Visit(Schematron1_1 schematron);
 
-    public virtual T Visit(Schematron1_2 schematron) => default;
+    public abstract T Visit(Schematron1_2 schematron);
 
-    public virtual T Visit(Schematron1_3 schematron) => default;
+    public abstract T Visit(Schematron1_3 schematron);
 
-    public virtual T Visit(Schematron1_4 schematron) => default;
+    public abstract T Visit(Schematron1_4 schematron);
 
-    public virtual T Visit(Schematron1_10 schematron) => default;
+    public abstract T Visit(Schematron1_10 schematron);
 
-    public virtual T Visit(Schematron1_12 schematron) => default;
+    public abstract T Visit(Schematron1_12 schematron);
 
-    public virtual T Visit(Schematron1_14 schematron) => default;
+    public abstract T Visit(Schematron1_14 schematron);
 
-    public virtual T Visit(Schematron1_15 schematron) => default;
+    public abstract T Visit(Schematron1_15 schematron);
 
-    public virtual T Visit(Schematron1_16 schematron) => default;
+    public abstract T Visit(Schematron1_16 schematron);
 
-    public virtual T Visit(Schematron1_17 schematron) => default;
+    public abstract T Visit(Schematron1_17 schematron);
 
-    public virtual T Visit(Schematron1_18 schematron) => default;
+    public abstract T Visit(Schematron1_18 schematron);
 
-    public virtual T Visit(Schematron1_19 schematron) => default;
+    public abstract T Visit(Schematron1_19 schematron);
 
-    public virtual T Visit(Schematron2_1 schematron) => default;
+    public abstract T Visit(Schematron2_1 schematron);
 
-    public virtual T Visit(Schematron2_2 schematron) => default;
+    public abstract T Visit(Schematron2_2 schematron);
 
-    public virtual T Visit(Schematron2_3 schematron) => default;
+    public abstract T Visit(Schematron2_3 schematron);
 
-    public virtual T Visit(Schematron3_1 schematron) => default;
+    public abstract T Visit(Schematron3_1 schematron);
 
-    public virtual T Visit(Schematron3_2 schematron) => default;
+    public abstract T Visit(Schematron3_2 schematron);
 
-    public virtual T Visit(Schematron3_3 schematron) => default;
+    public abstract T Visit(Schematron3_3 schematron);
 }

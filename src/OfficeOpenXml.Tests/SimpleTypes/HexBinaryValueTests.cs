@@ -33,7 +33,7 @@ public class HexBinaryValueTests : OpenXmlComparableSimpleReferenceTests<string>
     [Arguments("5AbC5AbC5AbC5AbC5AbC5AbC5AbC5AbC", true)]
     [Arguments("5AbC5AbC5AbC5AbC5AbC5AbC5AbC5Ab", false)]
     [Test]
-    public async Task ValidateValue(string innerText, bool expected)
+    public async Task ValidateValue(string? innerText, bool expected)
     {
         var type = new HexBinaryValue
         {
@@ -53,17 +53,17 @@ public class HexBinaryValueTests : OpenXmlComparableSimpleReferenceTests<string>
         type.InnerText = "00";
         await Assert.That(type.TryGetBytes(out var result1)).IsTrue();
         await Assert.That(result1).Count().IsEqualTo(1);
-        await Assert.That((int) result1[0]).IsEqualTo(0);
+        await Assert.That((int) result1![0]).IsEqualTo(0);
 
         type.InnerText = "01";
         await Assert.That(type.TryGetBytes(out var result2)).IsTrue();
         await Assert.That(result2).Count().IsEqualTo(1);
-        await Assert.That((int) result2[0]).IsEqualTo(1);
+        await Assert.That((int) result2![0]).IsEqualTo(1);
 
         type.InnerText = "FF";
         await Assert.That(type.TryGetBytes(out var result3)).IsTrue();
         await Assert.That(result3).Count().IsEqualTo(1);
-        await Assert.That((int) result3[0]).IsEqualTo(0xFF);
+        await Assert.That((int) result3![0]).IsEqualTo(0xFF);
 
         type.InnerText = "FFF";
         await Assert.That(type.TryGetBytes(out _)).IsFalse();
@@ -71,7 +71,7 @@ public class HexBinaryValueTests : OpenXmlComparableSimpleReferenceTests<string>
         type.InnerText = "FF01";
         await Assert.That(type.TryGetBytes(out var result4)).IsTrue();
         await Assert.That(result4).Count().IsEqualTo(2);
-        await Assert.That((int) result4[0]).IsEqualTo(0xFF);
+        await Assert.That((int) result4![0]).IsEqualTo(0xFF);
         await Assert.That((int) result4[1]).IsEqualTo(0x01);
     }
 
@@ -97,7 +97,7 @@ public class HexBinaryValueTests : OpenXmlComparableSimpleReferenceTests<string>
     // Half of an odd length rounds down, so the buffer looks like the right size
     [Arguments("FFF", 1, false)]
     [Arguments(null, 0, false)]
-    public async Task TryWriteBytes(string value, int length, bool expected)
+    public async Task TryWriteBytes(string? value, int length, bool expected)
     {
         var buffer = new byte[length];
 
@@ -105,7 +105,7 @@ public class HexBinaryValueTests : OpenXmlComparableSimpleReferenceTests<string>
 
         if (expected)
         {
-            await Assert.That(Convert.ToHexString(buffer)).IsEqualTo(value.ToUpperInvariant());
+            await Assert.That(Convert.ToHexString(buffer)).IsEqualTo(value!.ToUpperInvariant());
         }
     }
 #endif
@@ -118,7 +118,7 @@ public class HexBinaryValueTests : OpenXmlComparableSimpleReferenceTests<string>
         await Assert.That(HexBinaryValue.Create(1).Value).IsEqualTo("01");
         await Assert.That(HexBinaryValue.Create(0xFF).Value).IsEqualTo("FF");
         await Assert.That(HexBinaryValue.Create(0xFF, 0x01).Value).IsEqualTo("FF01");
-        await Assert.That(HexBinaryValue.Create((byte[]) null).Value).IsEqualTo(string.Empty);
+        await Assert.That(HexBinaryValue.Create((byte[]) null!).Value).IsEqualTo(string.Empty);
     }
 
     // Upstream builds the text on the stack, which overflows for arrays of about 260 KB. If that comes back,

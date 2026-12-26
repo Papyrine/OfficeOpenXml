@@ -21,13 +21,13 @@ public class TestEntities
     {
         using (var package = WordprocessingDocument.Open(stream, true))
         {
-            var peoplePart = package.MainDocumentPart.WordprocessingPeoplePart;
-            var person = peoplePart.People.Descendants<W15.Person>().First();
+            var peoplePart = package.MainDocumentPart!.WordprocessingPeoplePart;
+            var person = peoplePart!.People!.Descendants<W15.Person>().First();
             var presenceInfo = person.Descendants<W15.PresenceInfo>().First();
 
-            await Assert.That(person.Author.Value).IsEqualTo(verifyAuthor);
-            await Assert.That(presenceInfo.ProviderId.Value).IsEqualTo(verifyProviderId);
-            await Assert.That(presenceInfo.UserId.Value).IsEqualTo(verifyUserId);
+            await Assert.That(person.Author!.Value).IsEqualTo(verifyAuthor);
+            await Assert.That(presenceInfo.ProviderId!.Value).IsEqualTo(verifyProviderId);
+            await Assert.That(presenceInfo.UserId!.Value).IsEqualTo(verifyUserId);
         }
     }
 
@@ -38,13 +38,13 @@ public class TestEntities
     {
         using (var package = WordprocessingDocument.Open(stream, true))
         {
-            var peoplePart = package.MainDocumentPart.WordprocessingPeoplePart;
-            var person = peoplePart.People.Descendants<W15.Person>().First();
+            var peoplePart = package.MainDocumentPart!.WordprocessingPeoplePart;
+            var person = peoplePart!.People!.Descendants<W15.Person>().First();
             var presenceInfo = person.Descendants<W15.PresenceInfo>().First();
 
-            person.Author.Value = editAuthor;
-            presenceInfo.ProviderId.Value = editProviderId;
-            presenceInfo.UserId.Value = editUserId;
+            person.Author!.Value = editAuthor;
+            presenceInfo.ProviderId!.Value = editProviderId;
+            presenceInfo.UserId!.Value = editUserId;
 
             Console.WriteLine("PresenceInfo in PeoplePart is updated");
         }
@@ -57,13 +57,13 @@ public class TestEntities
     {
         using (var package = WordprocessingDocument.Open(stream, false))
         {
-            var peoplePart = package.MainDocumentPart.WordprocessingPeoplePart;
-            var person = peoplePart.People.Descendants<W15.Person>().First();
-            var presenceInfo = peoplePart.RootElement.Descendants<W15.PresenceInfo>().First();
+            var peoplePart = package.MainDocumentPart!.WordprocessingPeoplePart;
+            var person = peoplePart!.People!.Descendants<W15.Person>().First();
+            var presenceInfo = peoplePart.RootElement!.Descendants<W15.PresenceInfo>().First();
 
-            await Assert.That(person.Author.Value).IsEqualTo(editAuthor);
-            await Assert.That(presenceInfo.ProviderId.Value).IsEqualTo(editProviderId);
-            await Assert.That(presenceInfo.UserId.Value).IsEqualTo(editUserId);
+            await Assert.That(person.Author!.Value).IsEqualTo(editAuthor);
+            await Assert.That(presenceInfo.ProviderId!.Value).IsEqualTo(editProviderId);
+            await Assert.That(presenceInfo.UserId!.Value).IsEqualTo(editUserId);
         }
     }
 }

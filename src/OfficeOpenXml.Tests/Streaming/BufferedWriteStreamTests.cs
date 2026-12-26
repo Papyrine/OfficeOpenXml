@@ -1,5 +1,3 @@
-#nullable enable
-
 using System.Buffers;
 using OfficeOpenXml.Streaming;
 using W = OfficeOpenXml.Wordprocessing;

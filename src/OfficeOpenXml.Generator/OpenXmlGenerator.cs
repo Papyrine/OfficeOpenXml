@@ -99,7 +99,7 @@ public class OpenXmlGenerator : IIncrementalGenerator
                     foreach (var type in roots.OrderBy(t => t.Part, StringComparer.Ordinal).ThenBy(t => t.Name))
                     {
                         // TODO: Do we want to include elements that don't have a registered type?
-                        if (string.IsNullOrEmpty(type.Part) || parts.Contains(type.Part))
+                        if (type.Part is null or "" || parts.Contains(type.Part))
                         {
                             var className = context.Services.FindClassName(type.Name, fullyQualified: true);
 

@@ -17,7 +17,7 @@ public class ThemeTest
             // Adding ThemeId
             using (var doc = PresentationDocument.Open(stream, true))
             {
-                doc.PresentationPart.SlideMasterParts.First().ThemePart.Theme.ThemeId = new("TEST");
+                doc.PresentationPart!.SlideMasterParts.First().ThemePart!.Theme!.ThemeId = new("TEST");
             }
 
             var testEntities = new TestEntities();

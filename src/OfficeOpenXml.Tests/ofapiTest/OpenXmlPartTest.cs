@@ -21,16 +21,16 @@ public class OpenXmlPartTest
         using (var stream = GetStream(TestFiles.Complex0docx))
         using (var testDocument = WordprocessingDocument.Open(stream, false))
         {
-            OpenXmlPart target = testDocument.MainDocumentPart;
-            OpenXmlPartRootElement actual;
-            actual = target.RootElement;
+            OpenXmlPart? target = testDocument.MainDocumentPart!;
+            OpenXmlPartRootElement? actual;
+            actual = target!.RootElement;
             await Assert.That(actual).IsTypeOf<Document>();
-            await Assert.That(actual).IsSameReferenceAs(testDocument.MainDocumentPart.Document);
+            await Assert.That(actual).IsSameReferenceAs(testDocument.MainDocumentPart!.Document);
 
             target = testDocument.MainDocumentPart.WordprocessingCommentsPart;
-            actual = target.RootElement;
+            actual = target!.RootElement;
             await Assert.That(actual).IsTypeOf<Comments>();
-            await Assert.That(actual).IsSameReferenceAs(testDocument.MainDocumentPart.WordprocessingCommentsPart.Comments);
+            await Assert.That(actual).IsSameReferenceAs(testDocument.MainDocumentPart.WordprocessingCommentsPart!.Comments);
 
             target = testDocument.MainDocumentPart.ImageParts.First();
             actual = target.RootElement;
@@ -72,7 +72,7 @@ public class OpenXmlPartTest
 
             var mainPart = testDocument.MainDocumentPart;
 
-            await Assert.That(mainPart.ExternalRelationships).IsEmpty();
+            await Assert.That(mainPart!.ExternalRelationships).IsEmpty();
             await Assert.That(mainPart.HyperlinkRelationships.Count()).IsEqualTo(71);
 
             var rid15 = mainPart.GetReferenceRelationship("rId15");
@@ -127,7 +127,7 @@ public class OpenXmlPartTest
             using (var sourceDocument = WordprocessingDocument.Open(sourcestream, false))
             {
                 var parts = new Dictionary<OpenXmlPart, bool>();
-                sourceDocument.MainDocumentPart.FindAllReachableParts(parts);
+                sourceDocument.MainDocumentPart!.FindAllReachableParts(parts);
                 var partCounts = parts.Count;
 
                 var hyperlinksBefore = sourceDocument.MainDocumentPart.HyperlinkRelationships.ToArray();
@@ -135,7 +135,7 @@ public class OpenXmlPartTest
 
                 testDocument.AddPart(sourceDocument.MainDocumentPart);
                 parts.Clear();
-                testDocument.MainDocumentPart.FindAllReachableParts(parts);
+                testDocument.MainDocumentPart!.FindAllReachableParts(parts);
 
                 // all parts under the main document part should be imported.
                 await Assert.That(parts.Count).IsEqualTo(partCounts);
@@ -186,7 +186,7 @@ public class OpenXmlPartTest
             // System.Xml.XmlException occurs while opening
             using (var wordDocument = WordprocessingDocument.Open(stream, true))
             {
-                await Assert.That(wordDocument.MainDocumentPart.HyperlinkRelationships).HasSingleItem();
+                await Assert.That(wordDocument.MainDocumentPart!.HyperlinkRelationships).HasSingleItem();
             }
         }
     }
@@ -212,7 +212,7 @@ public class OpenXmlPartTest
                 await Assert.That(mainDocPart.ChildrenRelationshipParts.Contains("rId2")).IsFalse();
                 await Assert.That(mainDocPart.ChildrenRelationshipParts.Contains("rId3")).IsTrue();
 
-                var rId = mainDocPart.GetIdOfPart(mainDocPart.WordprocessingCommentsPart);
+                var rId = mainDocPart.GetIdOfPart(mainDocPart.WordprocessingCommentsPart!);
                 await Assert.That(rId).IsEqualTo("rId3");
                 var rId1Part = mainDocPart.GetPartById("rId1");
                 await Assert.That(rId1Part).IsTypeOf<HeaderPart>();
@@ -224,9 +224,9 @@ public class OpenXmlPartTest
             using (var loadedDoc = WordprocessingDocument.Open(stream, false))
             {
                 var mainDocPart = loadedDoc.MainDocumentPart;
-                await Assert.That(mainDocPart.ChildrenRelationshipParts.Count).IsEqualTo(2);
+                await Assert.That(mainDocPart!.ChildrenRelationshipParts.Count).IsEqualTo(2);
 
-                var rId = mainDocPart.GetIdOfPart(mainDocPart.WordprocessingCommentsPart);
+                var rId = mainDocPart.GetIdOfPart(mainDocPart.WordprocessingCommentsPart!);
                 await Assert.That(rId).IsEqualTo("rId3");
                 var headerPart = mainDocPart.GetPartById("rId1");
                 await Assert.That(headerPart).IsTypeOf<HeaderPart>();
@@ -246,7 +246,7 @@ public class OpenXmlPartTest
             using (var doc = WordprocessingDocument.Create(stream, WordprocessingDocumentType.Document))
             {
                 doc.AddMainDocumentPart();
-                var document = doc.MainDocumentPart.Document = new();
+                var document = doc.MainDocumentPart!.Document = new();
                 document.Save();
                 var imagePart = doc.MainDocumentPart.AddImagePart(ImagePartType.Jpeg);
                 var extendedSubPart = doc.MainDocumentPart.AddExtendedPart("http://temp", "text/xml", ".xml", "tempId");
@@ -273,7 +273,7 @@ public class OpenXmlPartTest
 
                 extendedPart.DeletePart(subPart);
 
-                extendedPart.DeletePart(extendedPart.GetSubPartOfType<ImagePart>());
+                extendedPart.DeletePart(extendedPart.GetSubPartOfType<ImagePart>()!);
                 await Assert.That(extendedPart.GetSubPartOfType<ImagePart>()).IsNull();
 
                 extendedPart.DeleteParts(extendedPart.GetPartsOfType<ImagePart>().ToArray());
@@ -335,7 +335,7 @@ public class OpenXmlPartTest
         await Assert.That(rootElement).IsNotNull();
 
         // Act
-        mainPart.RootElement.Save();
+        mainPart.RootElement!.Save();
 
         // Assert
         await Assert.That(mainPart.RootElement).IsSameReferenceAs(rootElement);

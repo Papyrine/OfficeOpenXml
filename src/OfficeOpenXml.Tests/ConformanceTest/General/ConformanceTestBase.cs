@@ -81,18 +81,18 @@ public abstract class ConformanceTestBase
 
         if (wordprocessing is not null)
         {
-            elements.AddRange(wordprocessing.MainDocumentPart.Document.Descendants<TElement>());
+            elements.AddRange(wordprocessing.MainDocumentPart!.Document!.Descendants<TElement>());
         }
         else if (presentation is not null)
         {
-            foreach (var slidePart in presentation.PresentationPart.SlideParts)
+            foreach (var slidePart in presentation.PresentationPart!.SlideParts)
             {
-                elements.AddRange(slidePart.Slide.Descendants<TElement>());
+                elements.AddRange(slidePart.Slide!.Descendants<TElement>());
             }
         }
         else if (spreadsheet is not null)
         {
-            foreach (var sheet in spreadsheet.WorkbookPart.Workbook.Sheets)
+            foreach (var sheet in spreadsheet.WorkbookPart!.Workbook!.Sheets!)
             {
                 elements.AddRange(sheet.Descendants<TElement>());
             }

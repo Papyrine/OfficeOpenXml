@@ -10,10 +10,10 @@ public class TrueFalseValueTests : OpenXmlComparableSimpleValueTests<bool>
 
     protected override bool[] Values => [true, false];
 
-    public TrueFalseValueTests()
+    public TrueFalseValueTests() : base(
+        new TrueFalseValue(false),
+        new TrueFalseValue(false),
+        new TrueFalseValue(true))
     {
-        SmallValue1 = new TrueFalseValue(false);
-        SmallValue2 = new TrueFalseValue(false);
-        LargeValue = new TrueFalseValue(true);
     }
 }

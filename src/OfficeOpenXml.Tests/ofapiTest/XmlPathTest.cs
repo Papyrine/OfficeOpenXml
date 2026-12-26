@@ -34,7 +34,7 @@ public class XmlPathTest
         var body = new Body(p);
         body.PrependChild(new Paragraph());
 
-        await AssertNamespace(XmlPath.GetXPath(p.FirstChild.NextSibling()), @"/w:body[1]/w:p[2]/w:bookmarkEnd[1]",
+        await AssertNamespace(XmlPath.GetXPath(p.FirstChild!.NextSibling()), @"/w:body[1]/w:p[2]/w:bookmarkEnd[1]",
             new NS("w", "http://schemas.openxmlformats.org/wordprocessingml/2006/main"));
     }
 
@@ -110,7 +110,7 @@ public class XmlPathTest
         using (var doc = WordprocessingDocument.Create(stream, WordprocessingDocumentType.Document))
         {
             doc.AddMainDocumentPart();
-            doc.MainDocumentPart.Document = new(body);
+            doc.MainDocumentPart!.Document = new(body);
             await AssertNamespace(XmlPath.GetXPath(r), doc.MainDocumentPart.Uri, @"/w:document[1]/w:body[1]/w:p[2]/w:r[2]",
                 new NS("w", "http://schemas.openxmlformats.org/wordprocessingml/2006/main"));
         }
@@ -125,11 +125,11 @@ public class XmlPathTest
         public KeyValuePair<string, string> ToPair() => new(Prefix, Namespace);
     }
 
-    static async Task AssertNamespace(XmlPath xmlPath, string uri, params NS[] namespaces) => await AssertNamespace(xmlPath, null, uri, namespaces);
+    static async Task AssertNamespace(XmlPath? xmlPath, string uri, params NS[] namespaces) => await AssertNamespace(xmlPath, null, uri, namespaces);
 
-    static async Task AssertNamespace(XmlPath xmlPath, Uri partUri, string uri, params NS[] namespaces)
+    static async Task AssertNamespace(XmlPath? xmlPath, Uri? partUri, string uri, params NS[] namespaces)
     {
-        await Assert.That(xmlPath.PartUri).IsEqualTo(partUri);
+        await Assert.That(xmlPath!.PartUri).IsEqualTo(partUri);
         await Assert.That(xmlPath.XPath).IsEqualTo(uri);
 
         var actualNamespaces = xmlPath.Namespaces.GetNamespacesInScope(XmlNamespaceScope.Local);

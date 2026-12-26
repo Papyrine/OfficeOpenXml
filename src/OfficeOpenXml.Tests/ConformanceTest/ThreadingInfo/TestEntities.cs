@@ -17,7 +17,7 @@ public class TestEntities
     /// <summary>
     /// URI attribute value of PresentationExtension.(Parent of P15.ThreadingInfo element)
     /// </summary>
-    string ThreadingInfoExtUri { get; set; }
+    string? ThreadingInfoExtUri { get; set; }
     #endregion
 
     /// <summary>
@@ -29,9 +29,9 @@ public class TestEntities
         using (var package = PresentationDocument.Open(stream, false))
         {
             // Get Extension Uri value
-            var comment = GetComment(package.PresentationPart.SlideParts, 1);
-            var threadingInfo = comment.CommentExtensionList.Descendants<P15.ThreadingInfo>().Single();
-            var commentExtension = (CommentExtension)threadingInfo.Parent;
+            var comment = GetComment(package.PresentationPart!.SlideParts, 1);
+            var threadingInfo = comment.CommentExtensionList!.Descendants<P15.ThreadingInfo>().Single();
+            var commentExtension = (CommentExtension)threadingInfo.Parent!;
             ThreadingInfoExtUri = commentExtension.Uri;
 
             if (string.IsNullOrEmpty(ThreadingInfoExtUri))
@@ -48,9 +48,9 @@ public class TestEntities
     {
         using (var package = PresentationDocument.Open(stream, true))
         {
-            var comment = GetComment(package.PresentationPart.SlideParts, 1);
-            var threadingInfo = comment.CommentExtensionList.Descendants<P15.ThreadingInfo>().Single();
-            threadingInfo.TimeZoneBias.Value = timeZoneBiasValue;
+            var comment = GetComment(package.PresentationPart!.SlideParts, 1);
+            var threadingInfo = comment.CommentExtensionList!.Descendants<P15.ThreadingInfo>().Single();
+            threadingInfo.TimeZoneBias!.Value = timeZoneBiasValue;
 
             Console.WriteLine("Edited ThreadingInfo value.");
         }
@@ -63,10 +63,10 @@ public class TestEntities
     {
         using (var package = PresentationDocument.Open(stream, false))
         {
-            var comment = GetComment(package.PresentationPart.SlideParts, 1);
-            var threadingInfo = comment.CommentExtensionList.Descendants<P15.ThreadingInfo>().Single();
+            var comment = GetComment(package.PresentationPart!.SlideParts, 1);
+            var threadingInfo = comment.CommentExtensionList!.Descendants<P15.ThreadingInfo>().Single();
 
-            await Assert.That(threadingInfo.TimeZoneBias.Value).IsEqualTo(timeZoneBiasValue);
+            await Assert.That(threadingInfo.TimeZoneBias!.Value).IsEqualTo(timeZoneBiasValue);
         }
     }
 
@@ -77,8 +77,8 @@ public class TestEntities
     {
         using (var package = PresentationDocument.Open(stream, true))
         {
-            var comment = GetComment(package.PresentationPart.SlideParts, 1);
-            var commentExtension = comment.CommentExtensionList.Descendants<CommentExtension>().Where(e => e.Uri == ThreadingInfoExtUri).Single();
+            var comment = GetComment(package.PresentationPart!.SlideParts, 1);
+            var commentExtension = comment.CommentExtensionList!.Descendants<CommentExtension>().Where(e => e.Uri == ThreadingInfoExtUri).Single();
             var threadingInfo = commentExtension.Descendants<P15.ThreadingInfo>().Single();
 
             threadingInfo.Remove();
@@ -96,9 +96,9 @@ public class TestEntities
     {
         using (var package = PresentationDocument.Open(stream, false))
         {
-            var comment = GetComment(package.PresentationPart.SlideParts, 1);
+            var comment = GetComment(package.PresentationPart!.SlideParts, 1);
 
-            var threadingInfoExtCount = comment.CommentExtensionList.Descendants<CommentExtension>().Where(e => e.Uri == ThreadingInfoExtUri).Count();
+            var threadingInfoExtCount = comment.CommentExtensionList!.Descendants<CommentExtension>().Where(e => e.Uri == ThreadingInfoExtUri).Count();
             await Assert.That(threadingInfoExtCount).IsEqualTo(0);
 
             var threadingInfoCount = comment.CommentExtensionList.Descendants<P15.ThreadingInfo>().Count();
@@ -113,7 +113,7 @@ public class TestEntities
     {
         using (var package = PresentationDocument.Open(stream, true))
         {
-            var comment = GetComment(package.PresentationPart.SlideParts, 1);
+            var comment = GetComment(package.PresentationPart!.SlideParts, 1);
             var commentExtension = new CommentExtension
             {
                 Uri = ThreadingInfoExtUri
@@ -123,7 +123,7 @@ public class TestEntities
                 TimeZoneBias = timeZoneBiasValue
             };
             commentExtension.AppendChild(threadingInfo);
-            comment.CommentExtensionList.AppendChild(commentExtension);
+            comment.CommentExtensionList!.AppendChild(commentExtension);
 
             Console.WriteLine("Added ThreadingInfo element.");
         }
@@ -136,9 +136,9 @@ public class TestEntities
     {
         using (var package = PresentationDocument.Open(stream, false))
         {
-            var comment = GetComment(package.PresentationPart.SlideParts, 1);
+            var comment = GetComment(package.PresentationPart!.SlideParts, 1);
 
-            var threadingInfoExtCount = comment.CommentExtensionList.Descendants<CommentExtension>().Where(e => e.Uri == ThreadingInfoExtUri).Count();
+            var threadingInfoExtCount = comment.CommentExtensionList!.Descendants<CommentExtension>().Where(e => e.Uri == ThreadingInfoExtUri).Count();
             await Assert.That(threadingInfoExtCount).IsEqualTo(1);
 
             var threadingInfoCount = comment.CommentExtensionList.Descendants<P15.ThreadingInfo>().Count();
@@ -154,20 +154,17 @@ public class TestEntities
     /// <returns>Comment</returns>
     Comment GetComment(IEnumerable<SlidePart> slideParts, int commentId)
     {
-        Comment returnComment = null;
-
         foreach (var slidePart in slideParts)
         {
-            foreach (Comment comment in slidePart.SlideCommentsPart.CommentList)
+            foreach (Comment comment in slidePart.SlideCommentsPart!.CommentList!)
             {
-                if (comment.Index == commentId)
+                if (comment.Index! == commentId)
                 {
-                    returnComment = comment;
-                    break;
+                    return comment;
                 }
             }
         }
 
-        return returnComment;
+        throw new ArgumentException($"There is no comment {commentId}.");
     }
 }

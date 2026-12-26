@@ -17,14 +17,14 @@ public class EqualityBenchmark
         SkipPrefixComparison = true
     });
 
-    OpenXmlElement largeElement;
-    OpenXmlElement largeElement2;
+    OpenXmlElement largeElement = null!;
+    OpenXmlElement largeElement2 = null!;
 
-    OpenXmlElement smallElementUnParsed;
-    OpenXmlElement smallElement2UnParsed;
+    OpenXmlElement smallElementUnParsed = null!;
+    OpenXmlElement smallElement2UnParsed = null!;
 
-    OpenXmlElement smallElementParsed;
-    OpenXmlElement smallElement2Parsed;
+    OpenXmlElement smallElementParsed = null!;
+    OpenXmlElement smallElement2Parsed = null!;
 
     [GlobalSetup]
     public void Setup()

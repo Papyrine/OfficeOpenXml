@@ -23,7 +23,7 @@ public class GenerateList4LowLevelTest : OpenXmlDomTestBase
 
         using (var doc = WordprocessingDocument.Open(stream, true))
         {
-            await Assert.That(doc.MainDocumentPart.Document).IsNotNull();
+            await Assert.That(doc.MainDocumentPart!.Document).IsNotNull();
         }
     }
 
@@ -34,10 +34,10 @@ public class GenerateList4LowLevelTest : OpenXmlDomTestBase
     {
         using var stream = GetStream(TestDataStorage.V2FxTestFiles.BugRegression._537826vmlpart);
         using var vmldoc = SpreadsheetDocument.Open(stream, false);
-        var vmlDrawingPart = vmldoc.WorkbookPart.GetPartById("rId1").GetPartById("rId1");
+        var vmlDrawingPart = vmldoc.WorkbookPart!.GetPartById("rId1").GetPartById("rId1");
         var vmlPart = await Assert.That(vmlDrawingPart).IsTypeOf<VmlDrawingPart>();
 
-        await Assert.That(vmlPart.RootElement).IsNull();
+        await Assert.That(vmlPart!.RootElement).IsNull();
 
         using var reader = OpenXmlReader.Create(vmlDrawingPart);
         await Assert.That(reader.Read()).IsTrue();
@@ -198,14 +198,14 @@ public class GenerateList4LowLevelTest : OpenXmlDomTestBase
         using (var package = WordprocessingDocument.Open(stream, true))
         {
             var container = package.DescendantParts().PickFirst(pc => pc.Parts.Count() > 1);
-            var target = container.Parts.PickSecond();
+            var target = container!.Parts.PickSecond();
             var part = target.OpenXmlPart;
 
             await Assert.That(container.GetIdOfPart(part)).IsNotNull();
-            Assert.ThrowsExactly<ArgumentNullException>(() => container.ChangeIdOfPart(part, null));
+            Assert.ThrowsExactly<ArgumentNullException>(() => container.ChangeIdOfPart(part, null!));
 
             await Assert.That(container.GetIdOfPart(part)).IsNotNull();
-            Assert.ThrowsExactly<ArgumentNullException>(() => container.ChangeIdOfPart(null, "newId"));
+            Assert.ThrowsExactly<ArgumentNullException>(() => container.ChangeIdOfPart(null!, "newId"));
 
             // Change Id of Part } with Non-SubPart.
             Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => container.ChangeIdOfPart(container, "newId"));
@@ -223,7 +223,7 @@ public class GenerateList4LowLevelTest : OpenXmlDomTestBase
             await Assert.That(oldId2).IsEqualTo(newId1);
 
             var dupId = container.Parts.Where(p => p.RelationshipId != oldId2).Select(p => p.RelationshipId).FirstOrDefault();
-            Assert.ThrowsExactly<ArgumentException>(() => container.ChangeIdOfPart(part, dupId));
+            Assert.ThrowsExactly<ArgumentException>(() => container.ChangeIdOfPart(part, dupId!));
         }
     }
 
@@ -235,7 +235,7 @@ public class GenerateList4LowLevelTest : OpenXmlDomTestBase
         {
             var part = package.DescendantParts().PickFirst(p => p.IsReflectable());
 
-            using (var reader = OpenXmlReader.Create(part))
+            using (var reader = OpenXmlReader.Create(part!))
             {
                 if (reader.Read())
                 {
@@ -259,12 +259,12 @@ public class GenerateList4LowLevelTest : OpenXmlDomTestBase
         var para = new Wordprocessing.Paragraph(rawxml);
         await Assert.That(para.NamespaceDeclarations.Count()).IsEqualTo(2);
         var run = para.FirstChild;
-        await Assert.That(run.NamespaceDeclarations).HasSingleItem();
+        await Assert.That(run!.NamespaceDeclarations).HasSingleItem();
         await Assert.That(run.Prefix).IsEqualTo("w12");
         await Assert.That(run.NamespaceUri).IsEqualTo(run.NamespaceDeclarations.ElementAt(0).Value);
         await Assert.That(para.NamespaceUri).IsEqualTo(run.NamespaceUri);
         var text = run.FirstChild;
-        await Assert.That(text.NamespaceDeclarations).HasSingleItem();
+        await Assert.That(text!.NamespaceDeclarations).HasSingleItem();
         await Assert.That(text.Prefix).IsEqualTo("w");
         await Assert.That(text.NamespaceUri).IsEqualTo(text.NamespaceDeclarations.ElementAt(0).Value);
         await Assert.That(run.NamespaceUri).IsEqualTo(text.NamespaceUri);
@@ -287,9 +287,9 @@ public class GenerateList4LowLevelTest : OpenXmlDomTestBase
         using (var package = testfile.Open(true))
         {
             var part = package.DescendantParts().Where(p => p.IsReflectable()).FirstOrDefault();
-            partUri = part.Uri;
+            partUri = part!.Uri;
             var dom = part.RootElement;
-            var host = dom.Descendants<OpenXmlCompositeElement>().PickSecond();
+            var host = dom!.Descendants<OpenXmlCompositeElement>().PickSecond()!;
             hostPath = host.Path();
 
             var unknown = new OpenXmlUnknownElement(prefix, localname, namespaceUri);
@@ -308,11 +308,11 @@ public class GenerateList4LowLevelTest : OpenXmlDomTestBase
         using (var package = testfile.Open(false))
         {
             var part = package.DescendantParts().Where(p => p.IsReflectable() && p.Uri == partUri).FirstOrDefault();
-            var dom = part.RootElement;
-            var host = dom.Descendants<OpenXmlCompositeElement>().Where(d => d.Path() == hostPath).FirstOrDefault();
+            var dom = part!.RootElement;
+            var host = dom!.Descendants<OpenXmlCompositeElement>().Where(d => d.Path() == hostPath).FirstOrDefault();
 
-            var unknown = host.LastChild;
-            var ns = unknown.NamespaceDeclarations.Where(kvp => kvp.Key == prefix && kvp.Value == namespaceUri);
+            var unknown = host!.LastChild;
+            var ns = unknown!.NamespaceDeclarations.Where(kvp => kvp.Key == prefix && kvp.Value == namespaceUri);
 
             await Assert.That(ns.FirstOrDefault().Key).IsEqualTo(prefix);
             await Assert.That(ns.FirstOrDefault().Value).IsEqualTo(namespaceUri);

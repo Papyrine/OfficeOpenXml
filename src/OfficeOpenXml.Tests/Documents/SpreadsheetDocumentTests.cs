@@ -18,7 +18,7 @@ public class SpreadsheetDocumentTests : DocumentTests<SpreadsheetDocument>
     {
         var part = result.AddWorkbookPart();
         part.Workbook = new();
-        part.Workbook.Append(source.WorkbookPart.Workbook.ChildElements.Select(c => c.CloneNode(true)));
+        part.Workbook.Append(source.WorkbookPart!.Workbook!.ChildElements.Select(c => c.CloneNode(true)));
     }
 
     protected override SpreadsheetDocument FromFlatOpcDocument(XDocument document) => SpreadsheetDocument.FromFlatOpcDocument(document);

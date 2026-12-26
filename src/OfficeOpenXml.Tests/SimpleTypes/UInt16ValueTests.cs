@@ -10,10 +10,10 @@ public class UInt16ValueTests : OpenXmlComparableSimpleValueTests<ushort>
 
     protected override ushort[] Values => [ushort.MinValue, ushort.MinValue + 1, 0, ushort.MaxValue - 1, ushort.MaxValue];
 
-    public UInt16ValueTests()
+    public UInt16ValueTests() : base(
+        new UInt16Value((ushort)10),
+        new UInt16Value((ushort)10),
+        new UInt16Value((ushort)20))
     {
-        SmallValue1 = new UInt16Value((ushort)10);
-        SmallValue2 = new UInt16Value((ushort)10);
-        LargeValue = new UInt16Value((ushort)20);
     }
 }

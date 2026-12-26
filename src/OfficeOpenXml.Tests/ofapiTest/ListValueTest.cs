@@ -23,7 +23,7 @@ public class ListValueTest
         await Assert.That(target.Items).IsNotNull();
         await Assert.That(target.InnerText).IsNotNull();
         await Assert.That(target.Items.First().ToString()).IsEqualTo("Item1");
-        await Assert.That((string) target).IsEqualTo("Item1");
+        await Assert.That((string?) target).IsEqualTo("Item1");
 
         target.Items.Add(new("Item2"));
         await Assert.That(target.Items).IsNotNull();
@@ -57,7 +57,7 @@ public class ListValueTest
 
         await Assert.That(target.HasValue).IsTrue();
         await Assert.That(target.Items.Count).IsEqualTo(2);
-        await Assert.That(target.Select(_ => _.Value)).IsEquivalentTo(["A1", "B2"], CollectionOrdering.Matching);
+        await Assert.That(target.Select(_ => _.Value!)).IsEquivalentTo(["A1", "B2"], CollectionOrdering.Matching);
         await Assert.That(target.InnerText).IsEqualTo("  A1 \t B2\n");
     }
 
@@ -83,7 +83,7 @@ public class ListValueTest
         item.Value = "C3";
         await Assert.That(target.InnerText).IsEqualTo("C3 B2");
         await Assert.That(target.ToString()).IsEqualTo("C3 B2");
-        await Assert.That((string) target).IsEqualTo("C3 B2");
+        await Assert.That((string?) target).IsEqualTo("C3 B2");
 
         item.InnerText = "D4";
         await Assert.That(target.InnerText).IsEqualTo("D4 B2");

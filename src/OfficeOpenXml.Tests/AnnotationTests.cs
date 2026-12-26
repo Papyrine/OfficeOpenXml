@@ -104,7 +104,7 @@ public class AnnotationTests
         element.AddAnnotation("one");
 
         await Assert.That(((Paragraph)element.CloneNode(true)).Annotation<string>()).IsNull();
-        Assert.ThrowsExactly<ArgumentNullException>(() => element.AddAnnotation(null));
+        Assert.ThrowsExactly<ArgumentNullException>(() => element.AddAnnotation(null!));
     }
 
     [Test]

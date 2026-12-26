@@ -11,9 +11,9 @@ public sealed record QName : IComparable<QName>
         Name = name;
     }
 
-    public string Prefix { get; set; } = null!;
+    public string Prefix { get; }
 
-    public string Name { get; set; } = null!;
+    public string Name { get; }
 
     public bool IsEmpty => string.IsNullOrEmpty(Name);
 

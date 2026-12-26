@@ -3,14 +3,17 @@
 
 namespace OfficeOpenXml.Tests.SimpleTypes;
 
-public abstract class OpenXmlComparableSimpleValueTests<T>
+public abstract class OpenXmlComparableSimpleValueTests<T>(
+    OpenXmlComparableSimpleValue<T> smallValue1,
+    OpenXmlComparableSimpleValue<T> smallValue2,
+    OpenXmlComparableSimpleValue<T> largeValue)
     where T : struct, IComparable, IComparable<T>, IEquatable<T>, IConvertible
 {
-    protected OpenXmlComparableSimpleValue<T> SmallValue1 { get; set; }
+    protected OpenXmlComparableSimpleValue<T> SmallValue1 { get; } = smallValue1;
 
-    protected OpenXmlComparableSimpleValue<T> SmallValue2 { get; set; }
+    protected OpenXmlComparableSimpleValue<T> SmallValue2 { get; } = smallValue2;
 
-    protected OpenXmlComparableSimpleValue<T> LargeValue { get; set; }
+    protected OpenXmlComparableSimpleValue<T> LargeValue { get; } = largeValue;
 
     protected abstract T[] Values { get; }
 
@@ -19,11 +22,7 @@ public abstract class OpenXmlComparableSimpleValueTests<T>
     [Test]
     public async Task TestValuesAreConsistent()
     {
-        await Assert.That(SmallValue1?.Value).IsNotNull();
-        await Assert.That(SmallValue2?.Value).IsNotNull();
         await Assert.That(SmallValue2.Value).IsEqualTo(SmallValue1.Value);
-
-        await Assert.That(LargeValue?.Value).IsNotNull();
 
         await Assert.That(SmallValue1.Value.CompareTo(LargeValue.Value) < 0).IsTrue();
     }
@@ -53,7 +52,7 @@ public abstract class OpenXmlComparableSimpleValueTests<T>
     public async Task CompareTo_ArgumentIsNull_PositiveValueReturned()
     {
         await Assert.That(SmallValue1.CompareTo(null) > 0).IsTrue();
-        await Assert.That(SmallValue1.CompareTo((object)null) > 0).IsTrue();
+        await Assert.That(SmallValue1.CompareTo((object?)null) > 0).IsTrue();
     }
 
     [Test]
@@ -144,7 +143,7 @@ public abstract class OpenXmlComparableSimpleValueTests<T>
     [Test]
     public async Task Operators_Equality()
     {
-        OpenXmlComparableSimpleValue<T> nothing = null;
+        OpenXmlComparableSimpleValue<T>? nothing = null;
 
         await Assert.That(SmallValue1 == SmallValue2).IsTrue();
         await Assert.That(SmallValue1 == LargeValue).IsFalse();
@@ -158,7 +157,7 @@ public abstract class OpenXmlComparableSimpleValueTests<T>
         await Assert.That(nothing < SmallValue1).IsTrue();
         await Assert.That(nothing <= SmallValue1).IsTrue();
         await Assert.That(nothing > SmallValue1).IsFalse();
-        await Assert.That(nothing >= SmallValue1).IsFalse();
+        await Assert.That(nothing! >= SmallValue1).IsFalse();
     }
 
     [Test]
@@ -169,8 +168,8 @@ public abstract class OpenXmlComparableSimpleValueTests<T>
         await Assert.That(SmallValue1.Equals((object)LargeValue)).IsFalse();
         await Assert.That(SmallValue1.Equals((object)SmallValue2.Value)).IsTrue();
         await Assert.That(SmallValue1.Equals((object)LargeValue.Value)).IsFalse();
-        await Assert.That(SmallValue1.Equals((object)null)).IsFalse();
-        await Assert.That(SmallValue1.Equals(new object())).IsFalse();
+        await Assert.That(SmallValue1.Equals((object?)null)).IsFalse();
+        await Assert.That(SmallValue1!.Equals(new object())).IsFalse();
     }
 
     [Test]

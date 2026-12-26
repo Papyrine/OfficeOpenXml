@@ -23,19 +23,19 @@ public class OpenXmlReaderWriterTest : OpenXmlDomTestBase
 
     ConstrReader partConstrWithNoMisc = (WordprocessingDocument x, out OpenXmlReader y, out XmlReader z) =>
     {
-        y = OpenXmlReader.Create(x.MainDocumentPart);
-        z = XmlReader.Create(x.MainDocumentPart.GetStream());
+        y = OpenXmlReader.Create(x.MainDocumentPart!);
+        z = XmlReader.Create(x.MainDocumentPart!.GetStream());
     };
 
     ConstrReader partConstrWithMisc = (WordprocessingDocument x, out OpenXmlReader y, out XmlReader z) =>
     {
-        y = OpenXmlReader.Create(x.MainDocumentPart, true);
-        z = XmlReader.Create(x.MainDocumentPart.GetStream());
+        y = OpenXmlReader.Create(x.MainDocumentPart!, true);
+        z = XmlReader.Create(x.MainDocumentPart!.GetStream());
     };
 
     ConstrReader domConstrWithNoMisc = (WordprocessingDocument x, out OpenXmlReader y, out XmlReader z) =>
     {
-        var firstChild = x.MainDocumentPart.Document.FirstChild;
+        var firstChild = x.MainDocumentPart!.Document!.FirstChild!;
         y = OpenXmlDomReader.Create(firstChild);
 
         var xfirstChild = ConvertToXElement(x.MainDocumentPart, firstChild);
@@ -44,14 +44,14 @@ public class OpenXmlReaderWriterTest : OpenXmlDomTestBase
 
     ConstrReader domConstrWithMisc = (WordprocessingDocument x, out OpenXmlReader y, out XmlReader z) =>
     {
-        var firstChild = x.MainDocumentPart.Document.FirstChild;
+        var firstChild = x.MainDocumentPart!.Document!.FirstChild!;
         y = new OpenXmlDomReader(firstChild, true);
 
         var xfirstChild = ConvertToXElement(x.MainDocumentPart, firstChild);
         z = XmlReader.Create(new StringReader(firstChild.OuterXml));
     };
 
-    PreRead initialReader = (OpenXmlReader x, XmlReader y, out string standalone) =>
+    PreRead initialReader = (OpenXmlReader x, XmlReader y, out string? standalone) =>
     {
         Read(x);
         Read(y);
@@ -256,7 +256,7 @@ public class OpenXmlReaderWriterTest : OpenXmlDomTestBase
         writer.WriteElement(p);
         writer.Close();
 
-        XElement xEle = null;
+        XElement xEle;
         using (var partStream = part.GetStream())
         using (var reader = XmlReader.Create(partStream))
         {
@@ -304,7 +304,7 @@ public class OpenXmlReaderWriterTest : OpenXmlDomTestBase
         if (standalone.HasValue)
         {
             Console.WriteLine("verify if the standalone is set correctly");
-            await Assert.That(standaloneValue.Equals(standalone.Value == true ? "yes" : "no", StringComparison.OrdinalIgnoreCase)).IsTrue().Because(string.Format("expected: {0} <> actual: {1}", standalone.Value == true ? "yes" : "no", standaloneValue));
+            await Assert.That(standaloneValue!.Equals(standalone.Value == true ? "yes" : "no", StringComparison.OrdinalIgnoreCase)).IsTrue().Because(string.Format("expected: {0} <> actual: {1}", standalone.Value == true ? "yes" : "no", standaloneValue));
         }
         else
         {
@@ -325,35 +325,35 @@ public class OpenXmlReaderWriterTest : OpenXmlDomTestBase
         }
     }
 
-    void WriteStartE(OpenXmlWriter writer, object writeSource, IEnumerable<OpenXmlAttribute> attributes, IEnumerable<KeyValuePair<string, string>> namespaceDeclarations)
+    void WriteStartE(OpenXmlWriter writer, object writeSource, IEnumerable<OpenXmlAttribute>? attributes, IEnumerable<KeyValuePair<string, string>>? namespaceDeclarations)
     {
         if (writeSource is OpenXmlReader && attributes is null)
         {
-            writer.WriteStartElement(writeSource as OpenXmlReader);
+            writer.WriteStartElement((OpenXmlReader) writeSource);
         }
         else if (writeSource is OpenXmlReader && attributes is not null && namespaceDeclarations is null)
         {
-            writer.WriteStartElement(writeSource as OpenXmlReader, attributes);
+            writer.WriteStartElement((OpenXmlReader) writeSource, attributes);
         }
         else if (writeSource is OpenXmlReader && attributes is not null && namespaceDeclarations is not null)
         {
-            writer.WriteStartElement(writeSource as OpenXmlReader, attributes, namespaceDeclarations);
+            writer.WriteStartElement((OpenXmlReader) writeSource, attributes, namespaceDeclarations);
         }
         else if (writeSource is OpenXmlElement && attributes is null)
         {
-            writer.WriteStartElement(writeSource as OpenXmlElement);
+            writer.WriteStartElement((OpenXmlElement) writeSource);
         }
         else if (writeSource is OpenXmlElement && attributes is not null && namespaceDeclarations is null)
         {
-            writer.WriteStartElement(writeSource as OpenXmlElement, attributes);
+            writer.WriteStartElement((OpenXmlElement) writeSource, attributes);
         }
         else if (writeSource is OpenXmlElement && attributes is not null && namespaceDeclarations is not null)
         {
-            writer.WriteStartElement(writeSource as OpenXmlElement, attributes);
+            writer.WriteStartElement((OpenXmlElement) writeSource, attributes);
         }
     }
 
-    async Task TestWriteStartElement(ConstrWriter writerConstr, WriteStartEle write, object writeSource, IEnumerable<OpenXmlAttribute> attributes, IEnumerable<KeyValuePair<string, string>> namespaceDeclarations)
+    async Task TestWriteStartElement(ConstrWriter writerConstr, WriteStartEle write, object writeSource, IEnumerable<OpenXmlAttribute>? attributes, IEnumerable<KeyValuePair<string, string>>? namespaceDeclarations)
     {
         using var ms = new MemoryStream();
         using var newDoc = WordprocessingDocument.Create(ms, WordprocessingDocumentType.Document);
@@ -376,7 +376,7 @@ public class OpenXmlReaderWriterTest : OpenXmlDomTestBase
         }
     }
 
-    async Task VerifyStartElement(OpenXmlPart part, object writeSource, IEnumerable<OpenXmlAttribute> attributes, IEnumerable<KeyValuePair<string, string>> namespaceDeclarations)
+    async Task VerifyStartElement(OpenXmlPart part, object writeSource, IEnumerable<OpenXmlAttribute>? attributes, IEnumerable<KeyValuePair<string, string>>? namespaceDeclarations)
     {
         using var stream = part.GetStream();
         using var xmlReader = XmlReader.Create(stream);
@@ -389,7 +389,7 @@ public class OpenXmlReaderWriterTest : OpenXmlDomTestBase
         if (writeSource is OpenXmlReader)
         {
             var oReader = writeSource as OpenXmlReader;
-            await Assert.That(xmlReader.LocalName).IsEqualTo(oReader.LocalName);
+            await Assert.That(xmlReader.LocalName).IsEqualTo(oReader!.LocalName);
 
             if (attributes is not null)
             {
@@ -425,7 +425,7 @@ public class OpenXmlReaderWriterTest : OpenXmlDomTestBase
         {
             var element = writeSource as OpenXmlElement;
 
-            await Assert.That(xmlReader.LocalName).IsEqualTo(element.LocalName);
+            await Assert.That(xmlReader.LocalName).IsEqualTo(element!.LocalName);
 
             if (attributes is not null)
             {
@@ -485,7 +485,7 @@ public class OpenXmlReaderWriterTest : OpenXmlDomTestBase
 
     delegate bool Reading(OpenXmlReader oreader, XmlReader xreader);
 
-    delegate void PreRead(OpenXmlReader oreader, XmlReader xreader, out string standalone);
+    delegate void PreRead(OpenXmlReader oreader, XmlReader xreader, out string? standalone);
 
     delegate void ConstrReader(WordprocessingDocument doc, out OpenXmlReader oreader, out XmlReader treader);
 
@@ -493,7 +493,7 @@ public class OpenXmlReaderWriterTest : OpenXmlDomTestBase
 
     delegate void WriteStartDoc(OpenXmlWriter writer, bool? standalone);
 
-    delegate void WriteStartEle(OpenXmlWriter writer, object writeSource, IEnumerable<OpenXmlAttribute> attributes, IEnumerable<KeyValuePair<string, string>> namespaceDeclarations);
+    delegate void WriteStartEle(OpenXmlWriter writer, object writeSource, IEnumerable<OpenXmlAttribute>? attributes, IEnumerable<KeyValuePair<string, string>>? namespaceDeclarations);
 
     /// <summary>
     /// Call OpenXmlReader LoadCurrentElement() method, and move the corresponding XmlReader to
@@ -568,7 +568,7 @@ public class OpenXmlReaderWriterTest : OpenXmlDomTestBase
         {
             var loaded = reader.LoadCurrentElement();
             Console.WriteLine("check if the current element is a misc element");
-            await Assert.That(loaded is OpenXmlMiscNode).IsTrue().Because(string.Format("expect OpenXmlMiscNode, Actual{0}", loaded.GetType().Name));
+            await Assert.That(loaded is OpenXmlMiscNode).IsTrue().Because(string.Format("expect OpenXmlMiscNode, Actual{0}", loaded!.GetType().Name));
 
             Read(xreader);
         }
@@ -650,7 +650,7 @@ public class OpenXmlReaderWriterTest : OpenXmlDomTestBase
         }
         else
         {
-            await Assert.That((Activator.CreateInstance(type) as OpenXmlElement).LocalName.Equals(xTreader.LocalName.Replace(xTreader.Prefix + ":", string.Empty), StringComparison.OrdinalIgnoreCase)).IsTrue().Because(string.Format("Expect: {0} <> actual: {1}", xTreader.LocalName, reader.LocalName));
+            await Assert.That(((OpenXmlElement) Activator.CreateInstance(type)!).LocalName.Equals(xTreader.LocalName.Replace(xTreader.Prefix + ":", string.Empty), StringComparison.OrdinalIgnoreCase)).IsTrue().Because(string.Format("Expect: {0} <> actual: {1}", xTreader.LocalName, reader.LocalName));
         }
     }
 
@@ -1200,8 +1200,8 @@ public class OpenXmlReaderWriterTest : OpenXmlDomTestBase
         using var stream1 = TestAssets.GetStream(TestAssets.TestDataStorage.V2FxTestFiles.Wordprocessing.Paragraph.AutoSpaceDE, true);
         using var word0 = WordprocessingDocument.Open(stream0, true);
         using var word1 = WordprocessingDocument.Open(stream1, true);
-        var doc = word0.MainDocumentPart.Document;
-        doc.Load(word1.MainDocumentPart);
+        var doc = word0.MainDocumentPart!.Document;
+        doc!.Load(word1.MainDocumentPart!);
         doc.Save();
     }
 

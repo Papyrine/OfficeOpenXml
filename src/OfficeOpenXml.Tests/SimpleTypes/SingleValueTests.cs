@@ -10,10 +10,10 @@ public class SingleValueTests : OpenXmlComparableSimpleValueTests<float>
 
     protected override float[] Values => [float.NegativeInfinity, float.MinValue, float.MinValue + 1, 0, float.NaN, float.MaxValue - 1, float.MaxValue];
 
-    public SingleValueTests()
+    public SingleValueTests() : base(
+        new SingleValue(10.0F),
+        new SingleValue(10.0F),
+        new SingleValue(20.0F))
     {
-        SmallValue1 = new SingleValue(10.0F);
-        SmallValue2 = new SingleValue(10.0F);
-        LargeValue = new SingleValue(20.0F);
     }
 }

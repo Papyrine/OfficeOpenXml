@@ -14,7 +14,7 @@ public class CreateFromTemplateTests
         using (var packageDocument = PresentationDocument.CreateFromTemplate(stream.Path))
         {
             var part = packageDocument.PresentationPart;
-            var root = part.Presentation;
+            var root = part!.Presentation;
 
             _ = packageDocument.Clone(Path.GetTempFileName());
         }
@@ -27,7 +27,7 @@ public class CreateFromTemplateTests
         using (var packageDocument = SpreadsheetDocument.CreateFromTemplate(stream.Path))
         {
             var part = packageDocument.WorkbookPart;
-            var root = part.Workbook;
+            var root = part!.Workbook;
 
             _ = packageDocument.Clone(Path.GetTempFileName());
         }
@@ -40,7 +40,7 @@ public class CreateFromTemplateTests
         using (var packageDocument = WordprocessingDocument.CreateFromTemplate(stream.Path))
         {
             var part = packageDocument.MainDocumentPart;
-            var root = part.Document;
+            var root = part!.Document;
 
             _ = packageDocument.Clone(Path.GetTempFileName());
         }

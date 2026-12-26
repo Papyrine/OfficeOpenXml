@@ -58,12 +58,12 @@ public class UnchangedPartTests
 
         using (var document = WordprocessingDocument.Open(stream, true))
         {
-            var root = document.MainDocumentPart.Document;
+            var root = document.MainDocumentPart!.Document!;
             ReadEverything(root);
-            await Assert.That(root.Body.GetFirstChild<Paragraph>().RsidParagraphAddition.Value).IsEqualTo("00A11111");
-            await Assert.That(root.Descendants<Justification>().Single().Val.Value).IsEqualTo(JustificationValues.Left);
-            await Assert.That(root.Descendants<Bold>().Single().Val.Value).IsFalse();
-            await Assert.That(root.MCAttributes.Ignorable.Value).IsEqualTo("w14 x");
+            await Assert.That(root.Body!.GetFirstChild<Paragraph>()!.RsidParagraphAddition!.Value).IsEqualTo("00A11111");
+            await Assert.That(root.Descendants<Justification>().Single().Val!.Value).IsEqualTo(JustificationValues.Left);
+            await Assert.That(root.Descendants<Bold>().Single().Val!.Value).IsFalse();
+            await Assert.That(root.MCAttributes!.Ignorable!.Value).IsEqualTo("w14 x");
             _ = root.CloneNode(true);
             new OpenXmlValidator().Validate(document);
         }
@@ -84,7 +84,7 @@ public class UnchangedPartTests
                        AutoSave = false
                    }))
         {
-            ReadEverything(document.MainDocumentPart.Document);
+            ReadEverything(document.MainDocumentPart!.Document!);
             document.Save();
         }
 
@@ -134,15 +134,15 @@ public class UnchangedPartTests
         string name;
         using (var document = WordprocessingDocument.Open(stream, true))
         {
-            var part = document.MainDocumentPart.AddNewPart<HeaderPart>();
+            var part = document.MainDocumentPart!.AddNewPart<HeaderPart>();
             part.FeedData(new MemoryStream(Encoding.UTF8.GetBytes(header)));
             name = part.Uri.ToString();
         }
 
         using (var document = WordprocessingDocument.Open(stream, true))
         {
-            ReadEverything(document.MainDocumentPart.HeaderParts.Single().Header);
-            document.MainDocumentPart.Document.Body.AppendChild(new Paragraph());
+            ReadEverything(document.MainDocumentPart!.HeaderParts.Single().Header!);
+            document.MainDocumentPart.Document!.Body!.AppendChild(new Paragraph());
         }
 
         await Assert.That(ReadPart(stream, name)).IsEqualTo(header);
@@ -156,7 +156,7 @@ public class UnchangedPartTests
 
         using (var document = WordprocessingDocument.Open(stream, true))
         {
-            document.MainDocumentPart.Document.Save();
+            document.MainDocumentPart!.Document!.Save();
         }
 
         await Assert.That(ReadPart(stream, "/word/document.xml")).IsNotEqualTo(documentXml);
@@ -167,33 +167,33 @@ public class UnchangedPartTests
         (string, Action<Document>)[] changes =
         [
             // Children
-            ("AppendChild", _ => _.Body.AppendChild(new Paragraph())),
-            ("Append", _ => _.Body.Append(new Paragraph(), new Paragraph())),
-            ("AddChild", _ => First<Run>(_).RunProperties.AddChild(new Italic())),
-            ("InsertAfter", _ => _.Body.InsertAfter(new Paragraph(), _.Body.FirstChild)),
-            ("InsertAfterSelf", _ => _.Body.FirstChild.InsertAfterSelf(new Paragraph())),
-            ("InsertBefore", _ => _.Body.InsertBefore(new Paragraph(), _.Body.LastChild)),
-            ("InsertBeforeSelf", _ => _.Body.LastChild.InsertBeforeSelf(new Paragraph())),
-            ("InsertAt", _ => _.Body.InsertAt(new Paragraph(), 1)),
-            ("PrependChild", _ => _.Body.PrependChild(new Paragraph())),
-            ("GetOrAddFirstChild", _ => _.Body.GetOrAddFirstChild<SdtBlock>()),
-            ("RemoveChild", _ => _.Body.RemoveChild(_.Body.FirstChild)),
+            ("AppendChild", _ => _.Body!.AppendChild(new Paragraph())),
+            ("Append", _ => _.Body!.Append(new Paragraph(), new Paragraph())),
+            ("AddChild", _ => First<Run>(_).RunProperties!.AddChild(new Italic())),
+            ("InsertAfter", _ => _.Body!.InsertAfter(new Paragraph(), _.Body.FirstChild)),
+            ("InsertAfterSelf", _ => _.Body!.FirstChild!.InsertAfterSelf(new Paragraph())),
+            ("InsertBefore", _ => _.Body!.InsertBefore(new Paragraph(), _.Body.LastChild)),
+            ("InsertBeforeSelf", _ => _.Body!.LastChild!.InsertBeforeSelf(new Paragraph())),
+            ("InsertAt", _ => _.Body!.InsertAt(new Paragraph(), 1)),
+            ("PrependChild", _ => _.Body!.PrependChild(new Paragraph())),
+            ("GetOrAddFirstChild", _ => _.Body!.GetOrAddFirstChild<SdtBlock>()),
+            ("RemoveChild", _ => _.Body!.RemoveChild(_.Body.FirstChild)),
             ("Remove", _ => First<Bold>(_).Remove()),
             ("Remove comment", _ => _.Descendants<OpenXmlMiscNode>().First().Remove()),
-            ("RemoveAllChildren", _ => _.Body.RemoveAllChildren()),
-            ("RemoveAllChildren of a type", _ => _.Body.RemoveAllChildren<Paragraph>()),
-            ("ReplaceChild", _ => _.Body.ReplaceChild(new Paragraph(), _.Body.FirstChild)),
-            ("InnerXml", _ => _.Body.InnerXml = $"<w:p xmlns:w='{w}' />"),
-            ("Set child property", _ => First<Run>(_).RunProperties.Italic = new()),
-            ("Replace child property", _ => First<Run>(_).RunProperties.FontSize = new()),
-            ("Clear child property", _ => First<Run>(_).RunProperties.FontSize = null),
-            ("Move to another parent", _ => _.Body.AppendChild((Paragraph) _.Body.RemoveChild(_.Body.FirstChild))),
+            ("RemoveAllChildren", _ => _.Body!.RemoveAllChildren()),
+            ("RemoveAllChildren of a type", _ => _.Body!.RemoveAllChildren<Paragraph>()),
+            ("ReplaceChild", _ => _.Body!.ReplaceChild(new Paragraph(), _.Body.FirstChild)),
+            ("InnerXml", _ => _.Body!.InnerXml = $"<w:p xmlns:w='{w}' />"),
+            ("Set child property", _ => First<Run>(_).RunProperties!.Italic = new()),
+            ("Replace child property", _ => First<Run>(_).RunProperties!.FontSize = new()),
+            ("Clear child property", _ => First<Run>(_).RunProperties!.FontSize = null),
+            ("Move to another parent", _ => _.Body!.AppendChild((Paragraph) _.Body.RemoveChild(_.Body.FirstChild)!)),
             ("Change while detached", _ =>
             {
                 var paragraph = First<Paragraph>(_);
                 paragraph.Remove();
                 paragraph.RsidParagraphAddition = "00B22222";
-                _.Body.PrependChild(paragraph);
+                _.Body!.PrependChild(paragraph);
             }),
 
             // Text
@@ -220,24 +220,24 @@ public class UnchangedPartTests
             ("Attribute of an unknown element", _ => First<OpenXmlUnknownElement>(_).SetAttribute(new("", "name", "", "changed"))),
 
             // Values that are changed themselves, rather than replaced
-            ("HexBinaryValue.Value", _ => First<Paragraph>(_).RsidParagraphAddition.Value = "00B22222"),
-            ("HexBinaryValue.InnerText", _ => First<Paragraph>(_).RsidParagraphAddition.InnerText = "00B22222"),
-            ("StringValue.Value", _ => First<FontSize>(_).Val.Value = "30"),
-            ("StringValue.InnerText", _ => First<Indentation>(_).Left.InnerText = "30"),
-            ("UInt32Value.Value", _ => First<PageSize>(_).Width.Value = 300),
-            ("UInt32Value.InnerText", _ => First<PageSize>(_).Width.InnerText = "300"),
-            ("OnOffValue.Value", _ => First<Bold>(_).Val.Value = true),
-            ("EnumValue.Value", _ => First<Justification>(_).Val.Value = JustificationValues.Right),
-            ("EnumValue.InnerText", _ => First<Justification>(_).Val.InnerText = "right"),
+            ("HexBinaryValue.Value", _ => First<Paragraph>(_).RsidParagraphAddition!.Value = "00B22222"),
+            ("HexBinaryValue.InnerText", _ => First<Paragraph>(_).RsidParagraphAddition!.InnerText = "00B22222"),
+            ("StringValue.Value", _ => First<FontSize>(_).Val!.Value = "30"),
+            ("StringValue.InnerText", _ => First<Indentation>(_).Left!.InnerText = "30"),
+            ("UInt32Value.Value", _ => First<PageSize>(_).Width!.Value = 300),
+            ("UInt32Value.InnerText", _ => First<PageSize>(_).Width!.InnerText = "300"),
+            ("OnOffValue.Value", _ => First<Bold>(_).Val!.Value = true),
+            ("EnumValue.Value", _ => First<Justification>(_).Val!.Value = JustificationValues.Right),
+            ("EnumValue.InnerText", _ => First<Justification>(_).Val!.InnerText = "right"),
             ("Value that was read first", _ =>
             {
                 var width = First<PageSize>(_).Width;
-                width.Value += 1;
+                width!.Value += 1;
             }),
             ("Value of an attribute that was set", _ =>
             {
                 First<Paragraph>(_).SetAttribute(new("w", "rsidR", w, "00B22222"));
-                First<Paragraph>(_).RsidParagraphAddition.Value = "00C33333";
+                First<Paragraph>(_).RsidParagraphAddition!.Value = "00C33333";
             }),
 
             // Namespaces and markup compatibility
@@ -248,9 +248,9 @@ public class UnchangedPartTests
                 Ignorable = "w14"
             }),
             ("Clear MCAttributes", _ => _.MCAttributes = null),
-            ("Set mc attribute", _ => _.MCAttributes.PreserveElements = "x:unknown"),
-            ("Clear mc attribute", _ => _.MCAttributes.Ignorable = null),
-            ("Value of mc attribute", _ => _.MCAttributes.Ignorable.Value = "w14")
+            ("Set mc attribute", _ => _.MCAttributes!.PreserveElements = "x:unknown"),
+            ("Clear mc attribute", _ => _.MCAttributes!.Ignorable = null),
+            ("Value of mc attribute", _ => _.MCAttributes!.Ignorable!.Value = "w14")
         ];
 
         return changes.Select(_ => new Func<(string, Action<Document>)>(() => _));
@@ -266,8 +266,8 @@ public class UnchangedPartTests
 
         using (var document = WordprocessingDocument.Open(stream, true))
         {
-            var root = document.MainDocumentPart.Document;
-            original = root.OuterXml;
+            var root = document.MainDocumentPart!.Document;
+            original = root!.OuterXml;
             change(root);
             expected = root.OuterXml;
         }
@@ -275,7 +275,7 @@ public class UnchangedPartTests
         using (var document = WordprocessingDocument.Open(stream, false))
         {
             await Assert.That(expected).IsNotEqualTo(original).Because(name);
-            await Assert.That(document.MainDocumentPart.Document.OuterXml).IsEqualTo(expected).Because(name);
+            await Assert.That(document.MainDocumentPart!.Document!.OuterXml).IsEqualTo(expected).Because(name);
         }
     }
 
@@ -283,15 +283,15 @@ public class UnchangedPartTests
     {
         (string, Action<Worksheet>)[] changes =
         [
-            ("Add to a list", _ => First<Row>(_).Spans.Items.Add("5:6")),
-            ("Remove from a list", _ => First<Row>(_).Spans.Items.Remove(First<Row>(_).Spans.Items.First())),
-            ("Item of a list", _ => First<Row>(_).Spans.Items.First().Value = "5:6"),
-            ("InnerText of a list", _ => First<Row>(_).Spans.InnerText = "5:6"),
-            ("CellValue", _ => First<Cell>(_).CellValue.Text = "changed"),
+            ("Add to a list", _ => First<Row>(_).Spans!.Items.Add("5:6")),
+            ("Remove from a list", _ => First<Row>(_).Spans!.Items.Remove(First<Row>(_).Spans!.Items.First())),
+            ("Item of a list", _ => First<Row>(_).Spans!.Items.First().Value = "5:6"),
+            ("InnerText of a list", _ => First<Row>(_).Spans!.InnerText = "5:6"),
+            ("CellValue", _ => First<Cell>(_).CellValue!.Text = "changed"),
             ("Replace CellValue", _ => First<Cell>(_).CellValue = new("changed")),
-            ("Cell style", _ => First<Cell>(_).StyleIndex.Value = 2),
-            ("Cell type", _ => First<Cell>(_).DataType.Value = CellValues.Number),
-            ("Cell reference", _ => First<Cell>(_).CellReference.Value = "B1")
+            ("Cell style", _ => First<Cell>(_).StyleIndex!.Value = 2),
+            ("Cell type", _ => First<Cell>(_).DataType!.Value = CellValues.Number),
+            ("Cell reference", _ => First<Cell>(_).CellReference!.Value = "B1")
         ];
 
         return changes.Select(_ => new Func<(string, Action<Worksheet>)>(() => _));
@@ -314,8 +314,8 @@ public class UnchangedPartTests
 
         using (var document = SpreadsheetDocument.Open(stream, true))
         {
-            var root = document.WorkbookPart.WorksheetParts.Single().Worksheet;
-            original = root.OuterXml;
+            var root = document.WorkbookPart!.WorksheetParts.Single().Worksheet;
+            original = root!.OuterXml;
             change(root);
             expected = root.OuterXml;
         }
@@ -323,7 +323,7 @@ public class UnchangedPartTests
         using (var document = SpreadsheetDocument.Open(stream, false))
         {
             await Assert.That(expected).IsNotEqualTo(original).Because(name);
-            await Assert.That(document.WorkbookPart.WorksheetParts.Single().Worksheet.OuterXml).IsEqualTo(expected).Because(name);
+            await Assert.That(document.WorkbookPart!.WorksheetParts.Single().Worksheet!.OuterXml).IsEqualTo(expected).Because(name);
         }
     }
 
@@ -337,15 +337,15 @@ public class UnchangedPartTests
         }),
         ("HasValue", _ => Use(_.HasValue)),
         ("IsValid", _ => Use(_.IsValid)),
-        ("InnerText", _ => Use(_.InnerText)),
+        ("InnerText", _ => Use(_.InnerText!)),
         ("Items", _ => Use(_.Items.Count)),
         ("foreach", _ => Use(_.Count())),
         ("Clone", _ => Use(_.Clone())),
         ("HasValue, then Items", _ => Use(_.HasValue, _.Items.Count)),
-        ("Items, then InnerText", _ => Use(_.Items.Count, _.InnerText)),
-        ("Items, then ToString", _ => Use(_.Items.Count, _.ToString())),
+        ("Items, then InnerText", _ => Use(_.Items.Count, _.InnerText!)),
+        ("Items, then ToString", _ => Use(_.Items.Count, _.ToString()!)),
         ("Items, then Clone", _ => Use(_.Items.Count, _.Clone())),
-        ("foreach, then IsValid and InnerText", _ => Use(_.Count(), _.IsValid, _.InnerText))
+        ("foreach, then IsValid and InnerText", _ => Use(_.Count(), _.IsValid, _.InnerText!))
     ];
 
     static void Use(params object[] values)
@@ -401,7 +401,7 @@ public class UnchangedPartTests
 
         using (var document = SpreadsheetDocument.Open(stream, true))
         {
-            var spans = First<Row>(document.WorkbookPart.WorksheetParts.Single().Worksheet).Spans;
+            var spans = First<Row>(document.WorkbookPart!.WorksheetParts.Single().Worksheet!).Spans!;
             var taken = takeItemFirst ? spans.Items.First() : null;
             read(spans);
             (taken ?? spans.Items.First()).Value = "5:6";
@@ -418,8 +418,8 @@ public class UnchangedPartTests
 
         using (var document = SpreadsheetDocument.Open(stream, false))
         {
-            var spans = First<Row>(document.WorkbookPart.WorksheetParts.Single().Worksheet).Spans;
-            await Assert.That(spans.InnerText).IsEqualTo("5:6 3:4").Because(name);
+            var spans = First<Row>(document.WorkbookPart!.WorksheetParts.Single().Worksheet!).Spans;
+            await Assert.That(spans!.InnerText).IsEqualTo("5:6 3:4").Because(name);
         }
     }
 
@@ -434,7 +434,7 @@ public class UnchangedPartTests
 
         using (var document = SpreadsheetDocument.Open(stream, true))
         {
-            var spans = First<Row>(document.WorkbookPart.WorksheetParts.Single().Worksheet).Spans;
+            var spans = First<Row>(document.WorkbookPart!.WorksheetParts.Single().Worksheet!).Spans!;
             read(spans);
             var item = spans.Items.First();
             read(spans);
@@ -458,8 +458,8 @@ public class UnchangedPartTests
         using (var document1 = WordprocessingDocument.Open(stream1, true))
         using (var document2 = WordprocessingDocument.Open(stream2, true))
         {
-            var paragraph1 = First<Paragraph>(document1.MainDocumentPart.Document);
-            var paragraph2 = First<Paragraph>(document2.MainDocumentPart.Document);
+            var paragraph1 = First<Paragraph>(document1.MainDocumentPart!.Document!);
+            var paragraph2 = First<Paragraph>(document2.MainDocumentPart!.Document!);
             paragraph2.RsidParagraphAddition = paragraph1.RsidParagraphAddition;
             paragraph2.SetAttribute(new("w", "rsidR", w, "00B22222"));
         }
@@ -483,8 +483,8 @@ public class UnchangedPartTests
 
         using (var document = WordprocessingDocument.Open(stream, false))
         {
-            await Assert.That(Header(document, "id1").Header.InnerText).IsEqualTo("");
-            await Assert.That(Header(document, "id2").Header.InnerText).IsEqualTo("header 1");
+            await Assert.That(Header(document, "id1").Header!.InnerText).IsEqualTo("");
+            await Assert.That(Header(document, "id2").Header!.InnerText).IsEqualTo("header 1");
         }
     }
 
@@ -495,12 +495,12 @@ public class UnchangedPartTests
 
         using (var document = WordprocessingDocument.Open(stream, true))
         {
-            Header(document, "id2").Header.Load(Header(document, "id1"));
+            Header(document, "id2").Header!.Load(Header(document, "id1"));
         }
 
         using (var document = WordprocessingDocument.Open(stream, false))
         {
-            await Assert.That(Header(document, "id2").Header.InnerText).IsEqualTo("header 1");
+            await Assert.That(Header(document, "id2").Header!.InnerText).IsEqualTo("header 1");
         }
     }
 
@@ -511,8 +511,8 @@ public class UnchangedPartTests
 
         using (var document = WordprocessingDocument.Open(stream, true))
         {
-            var root = document.MainDocumentPart.Document;
-            root.Body.RemoveAllChildren();
+            var root = document.MainDocumentPart!.Document;
+            root!.Body!.RemoveAllChildren();
             root.Reload();
             ReadEverything(root);
         }
@@ -527,8 +527,8 @@ public class UnchangedPartTests
 
         using (var document = WordprocessingDocument.Open(stream, true))
         {
-            var root = document.MainDocumentPart.Document;
-            root.Reload();
+            var root = document.MainDocumentPart!.Document;
+            root!.Reload();
             First<Text>(root).Text = "changed";
         }
 
@@ -551,7 +551,7 @@ public class UnchangedPartTests
 
         using (var document = WordprocessingDocument.Open(stream, true, settings))
         {
-            ReadEverything(document.MainDocumentPart.Document);
+            ReadEverything(document.MainDocumentPart!.Document!);
         }
 
         await Assert.That(ReadPart(stream, "/word/document.xml")).DoesNotContain("x:unknown");
@@ -567,16 +567,16 @@ public class UnchangedPartTests
 
         using (var document = WordprocessingDocument.Open(stream, true))
         {
-            var part = document.MainDocumentPart;
+            var part = document.MainDocumentPart!;
             part.AddPartRootEventsFeature();
             part.Features.GetRequired<IPartRootEventsFeature>().Change += _ =>
             {
                 if (_.Type == EventType.Saving)
                 {
-                    First<Text>(part.Document).Text = "changed";
+                    First<Text>(part.Document!).Text = "changed";
                 }
             };
-            ReadEverything(part.Document);
+            ReadEverything(part.Document!);
         }
 
         await Assert.That(ReadPart(stream, "/word/document.xml")).Contains("changed");
@@ -614,7 +614,7 @@ public class UnchangedPartTests
 
         foreach (var property in properties)
         {
-            var value = (OpenXmlSimpleType) Activator.CreateInstance(type);
+            var value = (OpenXmlSimpleType) Activator.CreateInstance(type)!;
             await Assert.That(value.IsAsLoaded).IsFalse();
             value.InnerText = ValidText(type);
             value.MarkAsLoaded();
@@ -647,7 +647,7 @@ public class UnchangedPartTests
             attributes.MarkAsLoaded();
             await Assert.That(attributes.IsAsLoaded).IsTrue();
 
-            ((StringValue) property.GetValue(attributes)).Value = "w15";
+            ((StringValue) property.GetValue(attributes)!).Value = "w15";
             await Assert.That(attributes.IsAsLoaded).IsFalse();
 
             attributes.MarkAsLoaded();
@@ -681,7 +681,7 @@ public class UnchangedPartTests
         element.Descendants<T>().First();
 
     static HeaderPart Header(WordprocessingDocument document, string id) =>
-        (HeaderPart) document.MainDocumentPart.GetPartById(id);
+        (HeaderPart) document.MainDocumentPart!.GetPartById(id);
 
     static void ReadEverything(OpenXmlElement root)
     {
@@ -730,7 +730,7 @@ public class UnchangedPartTests
         {
             for (var index = 1; index <= 2; index++)
             {
-                document.MainDocumentPart.AddNewPart<HeaderPart>($"id{index}").Header =
+                document.MainDocumentPart!.AddNewPart<HeaderPart>($"id{index}").Header =
                     new(new Paragraph(new Run(new Text($"header {index}"))));
             }
         }

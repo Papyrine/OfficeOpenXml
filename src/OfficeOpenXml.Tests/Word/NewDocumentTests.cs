@@ -1,5 +1,3 @@
-#nullable enable
-
 using System.Text.RegularExpressions;
 using OfficeOpenXml.Word;
 using W = OfficeOpenXml.Wordprocessing;

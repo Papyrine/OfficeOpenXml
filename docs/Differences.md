@@ -129,7 +129,9 @@ The package also has an MSBuild file, `OfficeOpenXml.props`. It does nothing unl
 
 ## Removed APIs
 
-None on the frameworks that are still supported. Apart from the namespaces and the added APIs, the net10.0 assembly has the same public API as upstream's four net10.0 assemblies together. The net11.0 assembly is built from the same code as the net10.0 one. The net472 assembly has the same as upstream's four net46 assemblies, which are the ones net472 apps get from upstream.
+One, on the frameworks that are still supported: the constructor of `ValidationErrorInfo` is now internal. Its properties can only be set by the library, so an instance made elsewhere was always empty, and its `Id` was null although its type says it can't be.
+
+Apart from that, the namespaces and the added APIs, the net10.0 assembly has the same public API as upstream's four net10.0 assemblies together. The net11.0 assembly is built from the same code as the net10.0 one. The net472 assembly has the same as upstream's four net46 assemblies, which are the ones net472 apps get from upstream.
 
 ## Supported frameworks
 

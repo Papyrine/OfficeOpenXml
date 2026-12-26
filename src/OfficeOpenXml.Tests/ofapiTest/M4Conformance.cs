@@ -30,7 +30,7 @@ public class M4Conformance
         using (var stream = GetStream(TestFiles.Excel14))
         using (var doc = SpreadsheetDocument.Open(stream, false))
         {
-            var ele14 = doc.WorkbookPart.RootElement.LastChild.First().First();
+            var ele14 = doc.WorkbookPart!.RootElement!.LastChild!.First().First();
             await Assert.That(ele14 is Office2010.Excel.WorkbookProperties).IsTrue();
         }
     }
@@ -41,7 +41,7 @@ public class M4Conformance
         using (var stream = GetStream(TestFiles.Extlst))
         using (var doc = SpreadsheetDocument.Open(stream, false))
         {
-            var ele14 = doc.WorkbookPart.GetPartById("rId1").GetPartById("rId2").GetPartById("rId1").RootElement.LastChild.FirstChild.FirstChild;
+            var ele14 = doc.WorkbookPart!.GetPartById("rId1").GetPartById("rId2").GetPartById("rId1").RootElement!.LastChild!.FirstChild!.FirstChild;
             await Assert.That(ele14 is Office2010.Drawing.Charts.PivotOptions).IsTrue();
         }
     }

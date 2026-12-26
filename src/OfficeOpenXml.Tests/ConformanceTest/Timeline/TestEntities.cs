@@ -37,15 +37,15 @@ public class TestEntities
     /// <summary>
     /// URI attribute value of PresentationExtension.(Parent of TimelineStyles element)
     /// </summary>
-    readonly string stylesheetExtensionUri;
+    readonly string? stylesheetExtensionUri;
 
     public TestEntities(Stream stream)
     {
         using (var package = SpreadsheetDocument.Open(stream, false))
         {
             // Get Extension Uri value
-            var timelineStyles = package.WorkbookPart.WorkbookStylesPart.Stylesheet.StylesheetExtensionList.Descendants<TimelineStyles>().Single();
-            var stylesheetExtension = (StylesheetExtension)timelineStyles.Parent;
+            var timelineStyles = package.WorkbookPart!.WorkbookStylesPart!.Stylesheet!.StylesheetExtensionList!.Descendants<TimelineStyles>().Single();
+            var stylesheetExtension = (StylesheetExtension)timelineStyles.Parent!;
 
             stylesheetExtensionUri = stylesheetExtension.Uri;
 
@@ -61,46 +61,46 @@ public class TestEntities
         using (var package = SpreadsheetDocument.Open(stream, true))
         {
             // ShowTimeLevel
-            GetTimeLine(package.WorkbookPart, tileLine01).ShowTimeLevel = true;
-            GetTimeLine(package.WorkbookPart, tileLine02).ShowTimeLevel = false;
+            GetTimeLine(package, tileLine01).ShowTimeLevel = true;
+            GetTimeLine(package, tileLine02).ShowTimeLevel = false;
 
             // Cache
-            GetTimeLine(package.WorkbookPart, tileLine03).Cache = "NativeTimeline_Date";
-            GetTimeLine(package.WorkbookPart, tileLine04).Cache = "NativeTimeline_DeliveryDate";
+            GetTimeLine(package, tileLine03).Cache = "NativeTimeline_Date";
+            GetTimeLine(package, tileLine04).Cache = "NativeTimeline_DeliveryDate";
 
             // ShowSelectionLabel
-            GetTimeLine(package.WorkbookPart, tileLine05).ShowSelectionLabel = true;
-            GetTimeLine(package.WorkbookPart, tileLine06).ShowSelectionLabel = false;
+            GetTimeLine(package, tileLine05).ShowSelectionLabel = true;
+            GetTimeLine(package, tileLine06).ShowSelectionLabel = false;
 
             // ShowHeader
-            GetTimeLine(package.WorkbookPart, tileLine07).ShowHeader = true;
-            GetTimeLine(package.WorkbookPart, tileLine08).ShowHeader = false;
+            GetTimeLine(package, tileLine07).ShowHeader = true;
+            GetTimeLine(package, tileLine08).ShowHeader = false;
 
             // Style
-            GetTimeLine(package.WorkbookPart, tileLine09).Style = "TimeSlicerStyleLight2";
-            GetTimeLine(package.WorkbookPart, tileLine10).Style = null;
+            GetTimeLine(package, tileLine09).Style = "TimeSlicerStyleLight2";
+            GetTimeLine(package, tileLine10).Style = null;
 
             // Caption
-            GetTimeLine(package.WorkbookPart, tileLine11).Caption = null;
-            GetTimeLine(package.WorkbookPart, tileLine12).Caption = "0123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789";
+            GetTimeLine(package, tileLine11).Caption = null;
+            GetTimeLine(package, tileLine12).Caption = "0123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789";
 
             // ScrollPosition
-            GetTimeLine(package.WorkbookPart, tileLine13).ScrollPosition = DateTime.Parse("1900-01-01");
-            GetTimeLine(package.WorkbookPart, tileLine14).ScrollPosition = DateTime.Parse("2010-12-31");
+            GetTimeLine(package, tileLine13).ScrollPosition = DateTime.Parse("1900-01-01");
+            GetTimeLine(package, tileLine14).ScrollPosition = DateTime.Parse("2010-12-31");
 
             // Level
-            GetTimeLine(package.WorkbookPart, tileLine15).Level.Value = 0U;
-            GetTimeLine(package.WorkbookPart, tileLine16).Level.Value = 1U;
-            GetTimeLine(package.WorkbookPart, tileLine17).Level.Value = 2U;
-            GetTimeLine(package.WorkbookPart, tileLine18).Level.Value = 3U;
+            GetTimeLine(package, tileLine15).Level!.Value = 0U;
+            GetTimeLine(package, tileLine16).Level!.Value = 1U;
+            GetTimeLine(package, tileLine17).Level!.Value = 2U;
+            GetTimeLine(package, tileLine18).Level!.Value = 3U;
 
             // ShowHorizontalScrollbar
-            GetTimeLine(package.WorkbookPart, tileLine19).ShowHorizontalScrollbar = true;
-            GetTimeLine(package.WorkbookPart, tileLine20).ShowHorizontalScrollbar = false;
+            GetTimeLine(package, tileLine19).ShowHorizontalScrollbar = true;
+            GetTimeLine(package, tileLine20).ShowHorizontalScrollbar = false;
 
             // DefaultTimelineStyle attribute in TimelineStyle element
-            var timelineStyles = package.WorkbookPart.WorkbookStylesPart.Stylesheet.StylesheetExtensionList.Descendants<TimelineStyles>().Single();
-            timelineStyles.DefaultTimelineStyle.Value = timelineStyleName2;
+            var timelineStyles = package.WorkbookPart!.WorkbookStylesPart!.Stylesheet!.StylesheetExtensionList!.Descendants<TimelineStyles>().Single();
+            timelineStyles.DefaultTimelineStyle!.Value = timelineStyleName2;
         }
     }
 
@@ -112,46 +112,46 @@ public class TestEntities
         using (var package = SpreadsheetDocument.Open(stream, false))
         {
             // verify ShowTimeLevel
-            await Assert.That((bool)GetTimeLine(package.WorkbookPart, tileLine01).ShowTimeLevel).IsTrue();
-            await Assert.That((bool)GetTimeLine(package.WorkbookPart, tileLine02).ShowTimeLevel).IsFalse();
+            await Assert.That((bool)GetTimeLine(package, tileLine01).ShowTimeLevel!).IsTrue();
+            await Assert.That((bool)GetTimeLine(package, tileLine02).ShowTimeLevel!).IsFalse();
 
             // Verify Cache
-            await Assert.That((string)GetTimeLine(package.WorkbookPart, tileLine03).Cache).IsEqualTo("NativeTimeline_Date");
-            await Assert.That((string)GetTimeLine(package.WorkbookPart, tileLine04).Cache).IsEqualTo("NativeTimeline_DeliveryDate");
+            await Assert.That((string?)GetTimeLine(package, tileLine03).Cache).IsEqualTo("NativeTimeline_Date");
+            await Assert.That((string?)GetTimeLine(package, tileLine04).Cache).IsEqualTo("NativeTimeline_DeliveryDate");
 
             // Verify ShowSelectionLabel
-            await Assert.That((bool)GetTimeLine(package.WorkbookPart, tileLine05).ShowSelectionLabel).IsTrue();
-            await Assert.That((bool)GetTimeLine(package.WorkbookPart, tileLine06).ShowSelectionLabel).IsFalse();
+            await Assert.That((bool)GetTimeLine(package, tileLine05).ShowSelectionLabel!).IsTrue();
+            await Assert.That((bool)GetTimeLine(package, tileLine06).ShowSelectionLabel!).IsFalse();
 
             // Verify ShowHeader
-            await Assert.That((bool)GetTimeLine(package.WorkbookPart, tileLine07).ShowHeader).IsTrue();
-            await Assert.That((bool)GetTimeLine(package.WorkbookPart, tileLine08).ShowHeader).IsFalse();
+            await Assert.That((bool)GetTimeLine(package, tileLine07).ShowHeader!).IsTrue();
+            await Assert.That((bool)GetTimeLine(package, tileLine08).ShowHeader!).IsFalse();
 
             // Verify Style
-            await Assert.That((string)GetTimeLine(package.WorkbookPart, tileLine09).Style).IsEqualTo("TimeSlicerStyleLight2");
-            await Assert.That(GetTimeLine(package.WorkbookPart, tileLine10).Style).IsNull();
+            await Assert.That((string?)GetTimeLine(package, tileLine09).Style).IsEqualTo("TimeSlicerStyleLight2");
+            await Assert.That(GetTimeLine(package, tileLine10).Style).IsNull();
 
             // Verify Caption
-            await Assert.That(GetTimeLine(package.WorkbookPart, tileLine11).Caption).IsNull();
-            await Assert.That((string)GetTimeLine(package.WorkbookPart, tileLine12).Caption).IsEqualTo("0123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789");
+            await Assert.That(GetTimeLine(package, tileLine11).Caption).IsNull();
+            await Assert.That((string?)GetTimeLine(package, tileLine12).Caption).IsEqualTo("0123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789");
 
             // Verify ScrollPosition
-            await Assert.That(GetTimeLine(package.WorkbookPart, tileLine13).ScrollPosition.Value).IsEqualTo(DateTime.Parse("1900-01-01"));
-            await Assert.That(GetTimeLine(package.WorkbookPart, tileLine14).ScrollPosition.Value).IsEqualTo(DateTime.Parse("2010-12-31"));
+            await Assert.That(GetTimeLine(package, tileLine13).ScrollPosition!.Value).IsEqualTo(DateTime.Parse("1900-01-01"));
+            await Assert.That(GetTimeLine(package, tileLine14).ScrollPosition!.Value).IsEqualTo(DateTime.Parse("2010-12-31"));
 
             // Verify Level
-            await Assert.That(GetTimeLine(package.WorkbookPart, tileLine15).Level.Value).IsEqualTo(0U);
-            await Assert.That(GetTimeLine(package.WorkbookPart, tileLine16).Level.Value).IsEqualTo(1U);
-            await Assert.That(GetTimeLine(package.WorkbookPart, tileLine17).Level.Value).IsEqualTo(2U);
-            await Assert.That(GetTimeLine(package.WorkbookPart, tileLine18).Level.Value).IsEqualTo(3U);
+            await Assert.That(GetTimeLine(package, tileLine15).Level!.Value).IsEqualTo(0U);
+            await Assert.That(GetTimeLine(package, tileLine16).Level!.Value).IsEqualTo(1U);
+            await Assert.That(GetTimeLine(package, tileLine17).Level!.Value).IsEqualTo(2U);
+            await Assert.That(GetTimeLine(package, tileLine18).Level!.Value).IsEqualTo(3U);
 
             // Verify ShowHorizontalScrollbar
-            await Assert.That((bool)GetTimeLine(package.WorkbookPart, tileLine19).ShowHorizontalScrollbar).IsTrue();
-            await Assert.That((bool)GetTimeLine(package.WorkbookPart, tileLine20).ShowHorizontalScrollbar).IsFalse();
+            await Assert.That((bool)GetTimeLine(package, tileLine19).ShowHorizontalScrollbar!).IsTrue();
+            await Assert.That((bool)GetTimeLine(package, tileLine20).ShowHorizontalScrollbar!).IsFalse();
 
             // Verify DefaultTimelineStyle attribute in TimelineStyle element
-            var timelineStyles = package.WorkbookPart.WorkbookStylesPart.Stylesheet.StylesheetExtensionList.Descendants<TimelineStyles>().Single();
-            await Assert.That((string)timelineStyles.DefaultTimelineStyle).IsEqualTo(timelineStyleName2);
+            var timelineStyles = package.WorkbookPart!.WorkbookStylesPart!.Stylesheet!.StylesheetExtensionList!.Descendants<TimelineStyles>().Single();
+            await Assert.That((string?)timelineStyles.DefaultTimelineStyle).IsEqualTo(timelineStyleName2);
         }
     }
 
@@ -163,8 +163,8 @@ public class TestEntities
         // Delete TimelineStyle
         using (var package = SpreadsheetDocument.Open(stream, true))
         {
-            var timelineStyles = package.WorkbookPart.WorkbookStylesPart.Stylesheet.StylesheetExtensionList.Descendants<TimelineStyles>().Single();
-            var stylesheetExtension = (StylesheetExtension)timelineStyles.Parent;
+            var timelineStyles = package.WorkbookPart!.WorkbookStylesPart!.Stylesheet!.StylesheetExtensionList!.Descendants<TimelineStyles>().Single();
+            var stylesheetExtension = (StylesheetExtension)timelineStyles.Parent!;
 
             timelineStyles.Remove();
             stylesheetExtension.Remove();
@@ -179,7 +179,7 @@ public class TestEntities
         // Verify TimelineStyle Deleted
         using (var package = SpreadsheetDocument.Open(stream, false))
         {
-            var stylesheetExtensions = package.WorkbookPart.WorkbookStylesPart.Stylesheet.StylesheetExtensionList.Descendants<StylesheetExtension>().Where(e => e.Uri == stylesheetExtensionUri);
+            var stylesheetExtensions = package.WorkbookPart!.WorkbookStylesPart!.Stylesheet!.StylesheetExtensionList!.Descendants<StylesheetExtension>().Where(e => e.Uri == stylesheetExtensionUri);
             await Assert.That(stylesheetExtensions).IsEmpty();
 
             var timelineStyles = package.WorkbookPart.WorkbookStylesPart.Stylesheet.StylesheetExtensionList.Descendants<TimelineStyles>();
@@ -203,7 +203,7 @@ public class TestEntities
             {
                 DefaultTimelineStyle = timelineStyleName3
             });
-            package.WorkbookPart.WorkbookStylesPart.Stylesheet.StylesheetExtensionList.AppendChild(stylesheetExtension);
+            package.WorkbookPart!.WorkbookStylesPart!.Stylesheet!.StylesheetExtensionList!.AppendChild(stylesheetExtension);
         }
     }
 
@@ -215,27 +215,27 @@ public class TestEntities
         // Verify TimelineStyle added
         using (var package = SpreadsheetDocument.Open(stream, false))
         {
-            var stylesheetExtensions = package.WorkbookPart.WorkbookStylesPart.Stylesheet.StylesheetExtensionList.Descendants<StylesheetExtension>().Where(e => e.Uri == stylesheetExtensionUri);
+            var stylesheetExtensions = package.WorkbookPart!.WorkbookStylesPart!.Stylesheet!.StylesheetExtensionList!.Descendants<StylesheetExtension>().Where(e => e.Uri == stylesheetExtensionUri);
             await Assert.That(stylesheetExtensions).IsNotEmpty();
 
             var timelineStyles = package.WorkbookPart.WorkbookStylesPart.Stylesheet.StylesheetExtensionList.Descendants<TimelineStyles>().Single();
-            await Assert.That(timelineStyles.DefaultTimelineStyle.Value).IsEqualTo(timelineStyleName3);
+            await Assert.That(timelineStyles.DefaultTimelineStyle!.Value).IsEqualTo(timelineStyleName3);
         }
     }
 
     /// <summary>
     /// Retrieved by specifying a name from WorkbookPart to Timeline.
     /// </summary>
-    /// <param name="workbookPart">Including Timeline in WorkbookPart</param>
+    /// <param name="package">The document to look in</param>
     /// <param name="slicerName">Timeline name</param>
     /// <returns>Timeline name match Timeline</returns>
-    Timeline GetTimeLine(WorkbookPart workbookPart, string tileLineName)
+    Timeline GetTimeLine(SpreadsheetDocument package, string tileLineName)
     {
-        foreach (var worksheetPart in workbookPart.WorksheetParts)
+        foreach (var worksheetPart in package.WorkbookPart!.WorksheetParts)
         {
             foreach (var timeLinePart in worksheetPart.TimeLineParts)
             {
-                foreach (Timeline timeline in timeLinePart.Timelines)
+                foreach (Timeline timeline in timeLinePart.Timelines!)
                 {
                     if (timeline.Name == tileLineName)
                     {
@@ -245,6 +245,6 @@ public class TestEntities
             }
         }
 
-        return null;
+        throw new ArgumentException($"There is no timeline named {tileLineName}.");
     }
 }

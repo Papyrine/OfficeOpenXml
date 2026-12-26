@@ -5,11 +5,11 @@ namespace OfficeOpenXml.Generator.Models;
 
 public class SchemaElement
 {
-    public TypedQName Name { get; set; } = null!;
+    public required TypedQName Name { get; init; }
 
-    public string PropertyName { get; set; } = null!;
+    public string? PropertyName { get; init; }
 
-    public string PropertyComments
+    public string? PropertyComments
     {
         get => field ?? PropertyName;
         set;

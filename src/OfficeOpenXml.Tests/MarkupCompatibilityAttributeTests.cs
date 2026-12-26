@@ -20,7 +20,7 @@ public class MarkupCompatibilityAttributeTests
         }
 
         var attributes = paragraph.MCAttributes;
-        await Assert.That(new[] { attributes.Ignorable, attributes.ProcessContent, attributes.PreserveElements, attributes.PreserveAttributes, attributes.MustUnderstand }.Select(_ => _.Value))
+        await Assert.That(new[] { attributes!.Ignorable, attributes.ProcessContent, attributes.PreserveElements, attributes.PreserveAttributes, attributes.MustUnderstand }.Select(_ => _!.Value!))
             .IsEquivalentTo(names.Select(_ => $"{_}1"));
 
         var other = new MarkupCompatibilityAttributes
@@ -57,7 +57,7 @@ public class MarkupCompatibilityAttributeTests
     [Arguments("w14", FileFormatVersions.Office2007, typeof(NamespaceNotUnderstandException))]
     [Arguments("w14 new", FileFormatVersions.Office2010, typeof(NamespaceNotUnderstandException))]
     [Arguments("missing", FileFormatVersions.Office2010, typeof(InvalidMCContentException))]
-    public async Task MustUnderstand(string prefixes, FileFormatVersions version, Type expected)
+    public async Task MustUnderstand(string prefixes, FileFormatVersions version, Type? expected)
     {
         var paragraph = $"<w:p mc:MustUnderstand=\"{prefixes}\"/>";
 
@@ -69,7 +69,7 @@ public class MarkupCompatibilityAttributeTests
         await Assert.That(Load(paragraph, null)).IsNull();
     }
 
-    static Exception Load(string body, FileFormatVersions? version)
+    static Exception? Load(string body, FileFormatVersions? version)
     {
         using var stream = new MemoryStream();
         using (var document = WordprocessingDocument.Create(stream, WordprocessingDocumentType.Document))
@@ -94,7 +94,7 @@ public class MarkupCompatibilityAttributeTests
             try
             {
                 // Reads every element
-                _ = document.MainDocumentPart.Document.Descendants().Count();
+                _ = document.MainDocumentPart!.Document!.Descendants().Count();
                 return null;
             }
             catch (Exception exception)
