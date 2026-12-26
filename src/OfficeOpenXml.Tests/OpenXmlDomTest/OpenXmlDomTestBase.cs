@@ -571,7 +571,7 @@ public class OpenXmlDomTestBase
             Assert.Fail("Either hostPart or srcHostPart is NOT reflectable.");
         }
 
-        await InsertTest(hostPart, getHostElement, srcHostPart, getSourceHost, getRef, InsertType.Before);
+        await InsertTest(hostPart, getHostElement, srcHostPart, getSourceHost, getRef, insertType);
     }
 
     /// <summary>
