@@ -73,7 +73,6 @@ How to measure:
 The items:
 
 - [ ] **Measure the streaming benchmarks here.** The numbers in `docs/Streaming.md` were measured in OpenXmlKit on .NET 10, and compare with upstream's package. The code is in `src/OfficeOpenXml.Benchmarks/Streaming`. Ask before starting this run too.
-- [ ] **Remember the last namespace ([#2167]).** In `XmlConvertingReader.cs` and `Features/OpenXmlNamespaceResolver.cs`. Claimed: worksheets load 15% faster. It only remembers one namespace and allocates each time that changes, so also measure documents that switch often, such as Word documents with drawings.
 - [ ] **Don't copy every document that is only read.** Opening for reading first copies the whole package to a temporary file, in case a relationship has a target that .NET can't read as a URI. `EnableUriHandling` does it for every file, and for every stream that can seek but not be written, by calling `EnableWriteableStream`. Copy only once such a target is found.
   - Rough numbers on net10.0, from a stopwatch and not a benchmark: opening and closing a workbook of 40 MB took 18 ms for reading and 2 ms for editing.
   - A file is then read from the copy and not kept open, so something else can change or delete it while the document is open. Decide whether that should stay.
@@ -185,6 +184,7 @@ Do these in order.
 ## Reviewed, nothing to do
 
 - Already here: [#2042], [#2148], [#2149], [#2150], [#2164], [#2168], [#2169], [#2172], [#2173], [#2174], [#2176], [#2177], [#2178].
+- [#2167]: the last namespace is remembered here too, but in a way that allocates nothing when it changes.
 - [#2094]: looking up child factories without allocating is here. [#2150] replaced the rest of it, and made [#1844] unnecessary.
 - [#2076] adds cancellation tokens that are only checked once, before opening.
 - [#1959] is a prototype for a single element.
@@ -394,7 +394,6 @@ The last commit of each pull request with something left to do. If one has newer
 | [#2075] | `7aa9cc01` |
 | [#2151] | `0d74d1bc` |
 | [#2158] | `84974905` |
-| [#2167] | `753379ee` |
 | [#2180] | `bb81df48` |
 
 [#1844]: https://github.com/dotnet/Open-XML-SDK/pull/1844

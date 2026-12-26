@@ -136,7 +136,7 @@ class XmlConvertingReader : XmlReader,
     public override string Name => BaseReader.Name;
 
     /// <inheritdoc/>
-    public override string NamespaceURI => ApplyStrictTranslation(BaseReader.NamespaceURI);
+    public override string NamespaceURI => TranslateNamespace(BaseReader.NamespaceURI);
 
     /// <inheritdoc/>
     public override XmlNameTable NameTable => BaseReader.NameTable;
@@ -167,6 +167,27 @@ class XmlConvertingReader : XmlReader,
     int IXmlLineInfo.LinePosition => XmlLineInfo.Get(BaseReader).LinePosition;
 
     bool IXmlLineInfo.HasLineInfo() => XmlLineInfo.Get(BaseReader).HasLineInfo();
+
+    // Nearly every node has the same namespace as the one before, and the reader gives the same string for it. So the
+    // last one is kept with what it was translated to, which saves looking it up for every node.
+    string? lastNamespace;
+    string lastTranslatedNamespace = string.Empty;
+
+    string TranslateNamespace(string uri)
+    {
+        if (uri.Length == 0)
+        {
+            return uri;
+        }
+
+        if (!ReferenceEquals(uri, lastNamespace))
+        {
+            lastTranslatedNamespace = ApplyStrictTranslation(uri);
+            lastNamespace = uri;
+        }
+
+        return lastTranslatedNamespace;
+    }
 
     string ApplyStrictTranslation(OpenXmlNamespace ns)
     {

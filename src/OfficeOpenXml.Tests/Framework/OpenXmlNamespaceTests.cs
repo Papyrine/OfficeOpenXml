@@ -129,4 +129,81 @@ public class OpenXmlNamespaceTests
             await Assert.That(resolver.HasVersion(ns, target)).IsFalse();
         }
     }
+
+    [Test]
+    [Arguments("http://schemas.openxmlformats.org/wordprocessingml/2006/3/main", "http://schemas.openxmlformats.org/wordprocessingml/2006/main", FileFormatVersions.Office2007)]
+    [Arguments("http://schemas.openxmlformats.org/spreadsheetml/2006/7/main", "http://schemas.openxmlformats.org/spreadsheetml/2006/main", FileFormatVersions.Office2007)]
+    [Arguments("http://schemas.openxmlformats.org/drawingml/2006/3/main", "http://schemas.openxmlformats.org/drawingml/2006/main", FileFormatVersions.Office2007)]
+    [Arguments("http://schemas.microsoft.com/office/word/2010/11/wordml", "http://schemas.microsoft.com/office/word/2012/wordml", FileFormatVersions.Office2013)]
+    public async Task ObsoleteNamespaceHasTheVersionOfTheOneThatReplacedIt(string obsolete, string replacement, FileFormatVersions version)
+    {
+        var resolver = new OpenXmlNamespaceResolver();
+
+        await Assert.That(resolver.GetVersion(new(replacement))).IsEqualTo(version);
+        await Assert.That(resolver.GetVersion(new(obsolete))).IsEqualTo(version);
+
+        // The same after another namespace was asked for, which is then the one that is remembered
+        await Assert.That(resolver.GetVersion(new("urn:unknown"))).IsEqualTo(FileFormatVersions.None);
+        await Assert.That(resolver.GetVersion(new(obsolete))).IsEqualTo(version);
+    }
+
+    [Test]
+    public async Task GetVersionOfManyNamespacesFromManyThreads()
+    {
+        (string Uri, FileFormatVersions Version)[] expected =
+        [
+            ("http://schemas.openxmlformats.org/spreadsheetml/2006/main", FileFormatVersions.Office2007),
+            ("http://schemas.microsoft.com/office/spreadsheetml/2009/9/ac", FileFormatVersions.Office2010),
+            ("http://schemas.microsoft.com/office/spreadsheetml/2014/revision", FileFormatVersions.Office2016),
+            ("http://schemas.openxmlformats.org/spreadsheetml/2006/7/main", FileFormatVersions.Office2007),
+            ("http://example.com/unknown", FileFormatVersions.None),
+        ];
+        var resolver = new OpenXmlNamespaceResolver();
+        var wrong = 0;
+
+        Parallel.For(
+            0,
+            8,
+            thread =>
+            {
+                for (var i = 0; i < 10_000; i++)
+                {
+                    var (uri, version) = expected[(i + thread) % expected.Length];
+
+                    // Another string with the same text, as a second reader gives
+                    var copy = new string(uri.ToCharArray());
+
+                    if (resolver.GetVersion(new(uri)) != version || resolver.GetVersion(new(copy)) != version)
+                    {
+                        Interlocked.Increment(ref wrong);
+                    }
+                }
+            });
+
+        await Assert.That(wrong).IsEqualTo(0);
+    }
+
+#if NET
+    [Test]
+    public async Task GetVersionAllocatesNothingWhenTheNamespaceChanges()
+    {
+        var resolver = new OpenXmlNamespaceResolver();
+        OpenXmlNamespace word = "http://schemas.openxmlformats.org/wordprocessingml/2006/main";
+        OpenXmlNamespace drawing = "http://schemas.openxmlformats.org/drawingml/2006/main";
+        OpenXmlNamespace unknown = "urn:unknown";
+
+        resolver.GetVersion(word);
+
+        var before = GC.GetAllocatedBytesForCurrentThread();
+
+        for (var i = 0; i < 100; i++)
+        {
+            resolver.GetVersion(word);
+            resolver.GetVersion(drawing);
+            resolver.GetVersion(unknown);
+        }
+
+        await Assert.That(GC.GetAllocatedBytesForCurrentThread() - before).IsEqualTo(0);
+    }
+#endif
 }
