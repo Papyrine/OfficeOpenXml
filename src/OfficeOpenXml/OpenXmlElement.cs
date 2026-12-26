@@ -21,7 +21,26 @@ public abstract partial class OpenXmlElement : IEnumerable<OpenXmlElement>,
     // What most elements don't have is kept in one object, so that it only costs each element one reference
     RareElementState? rareState;
 
-    RareElementState RareState => rareState ??= new();
+    RareElementState RareState => rareState ?? CreateRareState();
+
+    // Reading a child by index stores something here, so several threads that only read can create it at the same time.
+    // The first one is kept.
+    RareElementState CreateRareState()
+    {
+        Interlocked.CompareExchange(ref rareState, new(), null);
+
+        return rareState;
+    }
+
+    // The children of a composite element in order. It is created when a child is read by index, and discarded when
+    // the children change.
+    private protected OpenXmlElement[]? ChildIndex
+    {
+        get => rareState?.ChildIndex;
+        set => RareState.ChildIndex = value;
+    }
+
+    private protected void ClearChildIndex() => rareState?.ChildIndex = null;
 
     // attributes not defined in schema
     List<OpenXmlAttribute>? ExtendedAttributesField

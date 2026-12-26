@@ -227,6 +227,7 @@ public abstract class OpenXmlCompositeElement : OpenXmlElement
             lastChild = nextNode;
         }
 
+        ClearChildIndex();
         newChild.Parent = this;
         MarkChanged();
 
@@ -278,6 +279,7 @@ public abstract class OpenXmlCompositeElement : OpenXmlElement
             prevNode.Next = nextNode;
         }
 
+        ClearChildIndex();
         newChild.Parent = this;
         MarkChanged();
 
@@ -339,6 +341,7 @@ public abstract class OpenXmlCompositeElement : OpenXmlElement
             previousSibling.Next = prevNode;
         }
 
+        ClearChildIndex();
         newChild.Parent = this;
         MarkChanged();
 
@@ -362,23 +365,38 @@ public abstract class OpenXmlCompositeElement : OpenXmlElement
             throw new InvalidOperationException(ExceptionMessages.ElementIsPartOfTree);
         }
 
-        if (index < 0 || index > ChildElements.Count)
-        {
-            throw new ArgumentOutOfRangeException(nameof(index));
-        }
-        else if (index == 0)
+        ArgumentOutOfRangeException.ThrowIfNegative(index);
+
+        if (index == 0)
         {
             return PrependChild(newChild);
         }
-        else if (index == ChildElements.Count)
+
+        // Doesn't create the array of children, because inserting discards it
+        OpenXmlElement? referenceChild;
+
+        if (ChildIndex is { } children)
         {
-            return AppendChild(newChild);
+            ArgumentOutOfRangeException.ThrowIfGreaterThan(index, children.Length);
+
+            referenceChild = index == children.Length ? null : children[index];
         }
         else
         {
-            var refChild = ChildElements[index];
-            return InsertBefore(newChild, refChild);
+            referenceChild = FirstChild;
+
+            for (var i = 0; i < index; i++)
+            {
+                if (referenceChild is null)
+                {
+                    throw new ArgumentOutOfRangeException(nameof(index));
+                }
+
+                referenceChild = referenceChild.NextSibling();
+            }
         }
+
+        return referenceChild is null ? AppendChild(newChild) : InsertBefore(newChild, referenceChild);
     }
 
     /// <inheritdoc/>
@@ -465,6 +483,7 @@ public abstract class OpenXmlCompositeElement : OpenXmlElement
 
         removedElement.Next = null;
         removedElement.Parent = null;
+        ClearChildIndex();
         MarkChanged();
 
         ElementRemovedEvent(removedElement);
@@ -797,8 +816,71 @@ public abstract class OpenXmlCompositeElement : OpenXmlElement
     private protected bool SetElement(OpenXmlElement? value, OpenXmlSchemaType type)
         => Metadata.Particle.Set(this, value, type);
 
+    /// <summary>
+    /// Gets the child at an index from an array of the children. The array is kept until the children change, so that
+    /// reading many of them by index doesn't walk the list for each one.
+    /// </summary>
+    internal OpenXmlElement GetChildAt(int index)
+    {
+        var children = ChildIndex ??= CreateChildIndex();
+
+        if ((uint) index >= (uint) children.Length)
+        {
+            throw new ArgumentOutOfRangeException(nameof(index));
+        }
+
+        return children[index];
+    }
+
+    internal int CountChildren()
+    {
+        if (ChildIndex is { } children)
+        {
+            return children.Length;
+        }
+
+        var count = 0;
+
+        for (var element = FirstChild; element is not null; element = element.NextSibling())
+        {
+            count++;
+        }
+
+        return count;
+    }
+
+    OpenXmlElement[] CreateChildIndex()
+    {
+        // Parses the element if that is still to do
+        var last = LastChild;
+
+        if (last is null)
+        {
+            return [];
+        }
+
+        var count = 1;
+
+        for (var element = last.Next!; element != last; element = element.Next!)
+        {
+            count++;
+        }
+
+        var children = new OpenXmlElement[count];
+        var current = last;
+
+        for (var i = 0; i < children.Length; i++)
+        {
+            current = current.Next!;
+            children[i] = current;
+        }
+
+        return children;
+    }
+
     void AddANode(OpenXmlElement node)
     {
+        ClearChildIndex();
         node.Parent = this;
         if (lastChild is null)
         {

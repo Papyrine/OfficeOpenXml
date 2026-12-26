@@ -74,15 +74,6 @@ How to measure:
 The items:
 
 - [ ] **Measure the streaming benchmarks here.** The numbers in `docs/Streaming.md` were measured in OpenXmlKit on .NET 10, and compare with upstream's package. The code is in `src/OfficeOpenXml.Benchmarks/Streaming`. Ask before starting this run too.
-- [ ] **Port the stacked pull requests, one commit each.** Each of them also contains the commits of the ones before it, so the diffs on GitHub show too much. Use these instead, after `git fetch --no-tags https://github.com/dotnet/Open-XML-SDK pull/2169/head`:
-  4. [#2169], `git diff f5c01f40 62058e0e`: `ChildElements[i]` uses a cached array. Claimed: 165 µs to 64 ns with 100,000 children.
-
-  These parts of the fork are different and have to keep working:
-  - Upstream's `ElementState` is `ElementMetadataState` here.
-  - `ElementMetadataFactoryFeature` has a fix for validating on several threads.
-  - Saving uses `IsAsLoaded` and `MarkChanged` to find changed parts, and `UnchangedPartTests` has to pass.
-  - `HasAttributes` no longer creates state for elements without attributes. `AllocationTests` covers it.
-  - The sizes in `ObjectSizeTests` change.
 - [ ] **Write start tags without a list of attributes ([#2174]).** In `OpenXmlPartWriter.WriteStartElement`. Should also remove the 4% extra memory of `OpenXmlWriter` that `docs/Differences.md` lists. After [#2149] it has to read `InnerText`, not `Value`, or it creates every value again. The async overload isn't covered by the pull request.
 - [ ] **Don't make room for every attribute.** Since [#2045], `OpenXmlElement.GetAttributes` creates its list with room for every attribute that the type of element can have, instead of those that are set. It allocates 472 bytes for a `Row` with one attribute and 248 for a `Cell` with two, where 3.5.1 allocates 184 for each (only checked on .NET 11).
   - Count the attributes that have a value first.
@@ -200,7 +191,7 @@ Do these in order.
 
 ## Reviewed, nothing to do
 
-- Already here: [#2148], [#2149], [#2150], [#2164], [#2168], [#2172], [#2176], [#2177], [#2178].
+- Already here: [#2148], [#2149], [#2150], [#2164], [#2168], [#2169], [#2172], [#2176], [#2177], [#2178].
 - [#2094]: looking up child factories without allocating is here. [#2150] replaced the rest of it, and made [#1844] unnecessary.
 - [#2076] adds cancellation tokens that are only checked once, before opening.
 - [#1959] is a prototype for a single element.
@@ -429,7 +420,6 @@ The last commit of each pull request with something left to do. If one has newer
 | [#2151] | `0d74d1bc` |
 | [#2158] | `84974905` |
 | [#2167] | `753379ee` |
-| [#2169] | `62058e0e` |
 | [#2173] | `056d309f` |
 | [#2174] | `60855427` |
 | [#2180] | `bb81df48` |

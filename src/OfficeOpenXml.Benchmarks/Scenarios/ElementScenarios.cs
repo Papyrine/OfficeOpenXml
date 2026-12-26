@@ -17,9 +17,19 @@ namespace OfficeOpenXml.Benchmarks;
 public class ElementScenarios
 {
     RunProperties runProperties = null!;
+    Body manyParagraphs = null!;
 
     [GlobalSetup]
-    public void Setup() => runProperties = BuildRunProperties();
+    public void Setup()
+    {
+        runProperties = BuildRunProperties();
+        manyParagraphs = new();
+
+        for (var index = 0; index < 1_000; index++)
+        {
+            manyParagraphs.AppendChild(new Paragraph());
+        }
+    }
 
     [Benchmark]
     public RunProperties BuildRunProperties() =>
@@ -60,6 +70,32 @@ public class ElementScenarios
     // The elements are new each time, because they keep what they allocate for their attributes
     [Benchmark]
     public bool HasAttributes() => new Paragraph().HasAttributes;
+
+    /// <summary>
+    /// Reads each of 1,000 children by its index.
+    /// </summary>
+    [Benchmark]
+    public int ChildElementsByIndex()
+    {
+        // The children change each time, so that nothing is kept from the time before
+        var last = manyParagraphs.LastChild!;
+        manyParagraphs.RemoveChild(last);
+        manyParagraphs.AppendChild(last);
+
+        var children = manyParagraphs.ChildElements;
+        var count = children.Count;
+        var withChildren = 0;
+
+        for (var index = 0; index < count; index++)
+        {
+            if (children[index].HasChildren)
+            {
+                withChildren++;
+            }
+        }
+
+        return withChildren;
+    }
 
     /// <summary>
     /// Builds and writes 100 paragraphs, whose elements have no attributes.

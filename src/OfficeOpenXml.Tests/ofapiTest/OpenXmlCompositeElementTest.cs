@@ -88,12 +88,12 @@ public class OpenXmlCompositeElementTest
     public async Task GraphicObjectDataTest()
     {
         var outerXml = "<w:drawing xmlns:wp=\"http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing\" xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\" >" +
-                          "<wp:inline distT=\"0\" distB=\"0\" distL=\"0\" distR=\"0\">" +
-                          "<a:graphic xmlns:a=\"http://schemas.openxmlformats.org/drawingml/2006/main\">" +
-                          "<a:graphicData uri=\"http://schemas.openxmlformats.org/drawingml/2006/lockedCanvas\">" +
-                          "<lc:lockedCanvas xmlns:lc=\"http://schemas.openxmlformats.org/drawingml/2006/lockedCanvas\">" +
-                          "<a:sp><a:txSp><a:txBody><a:p><a:r><a:t>Text in drawing.</a:t></a:r></a:p></a:txBody></a:txSp></a:sp>" +
-                          "</lc:lockedCanvas></a:graphicData></a:graphic></wp:inline></w:drawing>";
+                       "<wp:inline distT=\"0\" distB=\"0\" distL=\"0\" distR=\"0\">" +
+                       "<a:graphic xmlns:a=\"http://schemas.openxmlformats.org/drawingml/2006/main\">" +
+                       "<a:graphicData uri=\"http://schemas.openxmlformats.org/drawingml/2006/lockedCanvas\">" +
+                       "<lc:lockedCanvas xmlns:lc=\"http://schemas.openxmlformats.org/drawingml/2006/lockedCanvas\">" +
+                       "<a:sp><a:txSp><a:txBody><a:p><a:r><a:t>Text in drawing.</a:t></a:r></a:p></a:txBody></a:txSp></a:sp>" +
+                       "</lc:lockedCanvas></a:graphicData></a:graphic></wp:inline></w:drawing>";
 
         var drawing = new W.Drawing(outerXml);
 
@@ -119,33 +119,33 @@ public class OpenXmlCompositeElementTest
     /// </summary>
     [Test]
     public void ReplaceChildExceptionTest() => Assert.ThrowsExactly<InvalidOperationException>(() =>
-                                                            {
-                                                                var p = new Paragraph();
-                                                                var ppr = p.AppendChild(new ParagraphProperties());
-                                                                var autoSpace = ppr.AppendChild(new AutoSpaceDE());
-                                                                autoSpace.Val = true;
+    {
+        var p = new Paragraph();
+        var ppr = p.AppendChild(new ParagraphProperties());
+        var autoSpace = ppr.AppendChild(new AutoSpaceDE());
+        autoSpace.Val = true;
 
-                                                                var autoSpace2 = new AutoSpaceDE
-                                                                {
-                                                                    Val = false
-                                                                };
+        var autoSpace2 = new AutoSpaceDE
+        {
+            Val = false
+        };
 
-                                                                p.ReplaceChild(autoSpace2, autoSpace);
-                                                            });
+        p.ReplaceChild(autoSpace2, autoSpace);
+    });
 
     /// <summary>
     /// Test the exception case for OpenXmlCompositeElement.RemoveChild().
     /// </summary>
     [Test]
     public void RemoveChildExceptionTest() => Assert.ThrowsExactly<InvalidOperationException>(() =>
-                                                       {
-                                                           var p = new Paragraph();
-                                                           var ppr = p.AppendChild(new ParagraphProperties());
-                                                           var autoSpace = ppr.AppendChild(new AutoSpaceDE());
-                                                           autoSpace.Val = true;
+    {
+        var p = new Paragraph();
+        var ppr = p.AppendChild(new ParagraphProperties());
+        var autoSpace = ppr.AppendChild(new AutoSpaceDE());
+        autoSpace.Val = true;
 
-                                                           p.RemoveChild(autoSpace);
-                                                       });
+        p.RemoveChild(autoSpace);
+    });
 
     /// <summary>
     /// Test the bug case for OpenXmlPartRootElement.
@@ -177,12 +177,12 @@ public class OpenXmlCompositeElementTest
     public async Task Bug225919Test()
     {
         var propertiesXml = "<ap:Properties xmlns:ap=\"http://schemas.openxmlformats.org/officeDocument/2006/extended-properties\">" +
-                                    "<ap:TitlesOfParts>" +
-                                        "<vt:vector baseType=\"lpstr\" size=\"1\" xmlns:vt=\"http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes\">" +
-                                            "<vt:lpstr />" +
-                                        "</vt:vector>" +
-                                    "</ap:TitlesOfParts>" +
-                                "</ap:Properties>";
+                            "<ap:TitlesOfParts>" +
+                            "<vt:vector baseType=\"lpstr\" size=\"1\" xmlns:vt=\"http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes\">" +
+                            "<vt:lpstr />" +
+                            "</vt:vector>" +
+                            "</ap:TitlesOfParts>" +
+                            "</ap:Properties>";
 
         var properties = new ExtendedProperties.Properties();
         var property = properties.AppendChild(new ExtendedProperties.TitlesOfParts());
@@ -231,5 +231,133 @@ public class OpenXmlCompositeElementTest
         await Assert.That(children).Count().IsEqualTo(2);
         await Assert.That(children[0]).IsTypeOf<Spreadsheet.SheetViews>();
         await Assert.That(children[1]).IsTypeOf<Spreadsheet.SheetData>();
+    }
+
+    [Test]
+    public async Task ChildElementsByIndexFollowEveryChange()
+    {
+        var body = new Body(Paragraphs("a", "b", "c"));
+
+        await AssertIndexMatchesOrder(body, "a", "b", "c");
+
+        body.AppendChild(TextParagraph("d"));
+        await AssertIndexMatchesOrder(body, "a", "b", "c", "d");
+
+        body.PrependChild(TextParagraph("z"));
+        await AssertIndexMatchesOrder(body, "z", "a", "b", "c", "d");
+
+        body.InsertAfter(TextParagraph("a2"), body.ChildElements[1]);
+        await AssertIndexMatchesOrder(body, "z", "a", "a2", "b", "c", "d");
+
+        body.InsertBefore(TextParagraph("c0"), body.ChildElements[4]);
+        await AssertIndexMatchesOrder(body, "z", "a", "a2", "b", "c0", "c", "d");
+
+        body.InsertAt(TextParagraph("m"), 3);
+        await AssertIndexMatchesOrder(body, "z", "a", "a2", "m", "b", "c0", "c", "d");
+
+        body.RemoveChild(body.ChildElements[0]);
+        body.RemoveChild(body.ChildElements[6]);
+        await AssertIndexMatchesOrder(body, "a", "a2", "m", "b", "c0", "c");
+
+        body.ReplaceChild(TextParagraph("r"), body.ChildElements[2]);
+        await AssertIndexMatchesOrder(body, "a", "a2", "r", "b", "c0", "c");
+
+        body.Append(TextParagraph("e"), TextParagraph("f"));
+        await AssertIndexMatchesOrder(body, "a", "a2", "r", "b", "c0", "c", "e", "f");
+
+        body.ChildElements[7].Remove();
+        await AssertIndexMatchesOrder(body, "a", "a2", "r", "b", "c0", "c", "e");
+
+        body.InnerXml = "<w:p xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"><w:r><w:t>x</w:t></w:r></w:p>";
+        await AssertIndexMatchesOrder(body, "x");
+
+        body.RemoveAllChildren();
+        await AssertIndexMatchesOrder(body);
+    }
+
+    [Test]
+    public async Task InsertAtChecksTheIndex()
+    {
+        var body = new Body(Paragraphs("a", "b"));
+
+        await Assert.That(() => body.InsertAt(TextParagraph("c"), -1)).Throws<ArgumentOutOfRangeException>();
+        await Assert.That(() => body.InsertAt(TextParagraph("c"), 3)).Throws<ArgumentOutOfRangeException>();
+
+        // The same after the children were read by index, which is when an array of them exists
+        await Assert.That(body.ChildElements[1].InnerText).IsEqualTo("b");
+        await Assert.That(() => body.InsertAt(TextParagraph("c"), 3)).Throws<ArgumentOutOfRangeException>();
+
+        body.InsertAt(TextParagraph("c"), 2);
+        body.InsertAt(TextParagraph("d"), 1);
+        await AssertIndexMatchesOrder(body, "a", "d", "b", "c");
+
+        body.InsertAt(TextParagraph("e"), 4);
+        body.InsertAt(TextParagraph("f"), 0);
+        await AssertIndexMatchesOrder(body, "f", "a", "d", "b", "c", "e");
+    }
+
+    [Test]
+    public async Task ChildElementsByIndexOfUnparsedElement()
+    {
+        var body = new Body("<w:body xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"><w:p><w:r><w:t>x</w:t></w:r></w:p><w:p><w:r><w:t>y</w:t></w:r></w:p></w:body>");
+
+        await AssertIndexMatchesOrder(body, "x", "y");
+    }
+
+    [Test]
+    public async Task ChildElementsByIndexFromManyThreads()
+    {
+        var labels = new string[1_000];
+
+        for (var i = 0; i < labels.Length; i++)
+        {
+            labels[i] = i.ToString(System.Globalization.CultureInfo.InvariantCulture);
+        }
+
+        var body = new Body(Paragraphs(labels));
+        var mismatches = 0;
+
+        Parallel.For(
+            0,
+            8,
+            _ =>
+            {
+                var children = body.ChildElements;
+
+                for (var i = labels.Length - 1; i >= 0; i--)
+                {
+                    if (children[i].InnerText != labels[i])
+                    {
+                        Interlocked.Increment(ref mismatches);
+                    }
+                }
+
+                if (children.Count != labels.Length)
+                {
+                    Interlocked.Increment(ref mismatches);
+                }
+            });
+
+        await Assert.That(mismatches).IsEqualTo(0);
+    }
+
+    static Paragraph TextParagraph(string text) => new(new Run(new Text(text)));
+
+    static OpenXmlElement[] Paragraphs(params string[] texts)
+        => Array.ConvertAll(texts, OpenXmlElement (_) => TextParagraph(_));
+
+    static async Task AssertIndexMatchesOrder(OpenXmlElement parent, params string[] expected)
+    {
+        var children = parent.ChildElements;
+
+        await Assert.That(children.Count).IsEqualTo(expected.Length);
+
+        for (var i = 0; i < expected.Length; i++)
+        {
+            await Assert.That(children[i].InnerText).IsEqualTo(expected[i]);
+        }
+
+        await Assert.That(() => children[expected.Length]).Throws<ArgumentOutOfRangeException>();
+        await Assert.That(() => children[-1]).Throws<ArgumentOutOfRangeException>();
     }
 }

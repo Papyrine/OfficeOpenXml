@@ -19,4 +19,6 @@ sealed class RareElementState
     internal MarkupCompatibilityAttributes? McAttributes { get; set; }
 
     internal List<KeyValuePair<string, string>>? NsMappings { get; set; }
+
+    internal OpenXmlElement[]? ChildIndex { get; set; }
 }
