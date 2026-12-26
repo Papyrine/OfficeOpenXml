@@ -84,7 +84,7 @@ public class SchemaCorrectionsTests
     [Test]
     public async Task OtherTypesAreLeftAlone()
     {
-        var types = Read(spreadsheet, Type(filters, choice), Type("x:CT_Other/x:other", choice)).Types.ToList();
+        var types = Read(spreadsheet, Type(filters, choice), Type("x:CT_Other/x:other", choice)).Types;
 
         await Assert.That(Describe(types[0].Particle!)).StartsWith("Sequence");
         await Assert.That(Describe(types[1].Particle!)).StartsWith("Choice");

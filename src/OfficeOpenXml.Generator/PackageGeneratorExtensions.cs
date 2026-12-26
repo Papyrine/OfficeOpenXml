@@ -75,7 +75,7 @@ static class PackageGeneratorExtensions
             };
             var gContext = new OpenXmlGeneratorContext(data.Right, properties);
 
-            var features = builder.Build(gContext).ToList();
+            var features = builder.Build(gContext);
 
             var sb = new StringBuilder();
             var writer = new IndentedTextWriter(

@@ -34,6 +34,6 @@ class SchematronDataParser
         var tree = SyntaxAnalysor.Analysis(schematron.Test);
         var category = CategoryIdentifier.Identify(tree);
 
-        return lookup[category](schematron, tree).ToArray();
+        return lookup[category](schematron, tree);
     }
 }
