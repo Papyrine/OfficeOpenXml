@@ -167,7 +167,7 @@ workbook.AddWorksheet(
 // DisposeAsync (triggered by `await using`) writes xl/workbook.xml
 // referencing both sheets — no manual rId wiring.
 ```
-<sup><a href='/src/OfficeOpenXml.Tests/Streaming/StreamingSamples.Spreadsheet.cs#L82-L130' title='Snippet source file'>snippet source</a> | <a href='#snippet-workbook-builder' title='Start of snippet'>anchor</a></sup>
+<sup><a href='/src/OfficeOpenXml.Tests/Streaming/StreamingSamples.Spreadsheet.cs#L83-L131' title='Snippet source file'>snippet source</a> | <a href='#snippet-workbook-builder' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 The text of an inline string goes in `InlineString`. Excel shows the cell as blank when it is in `CellValue`.
@@ -203,7 +203,7 @@ await workbook.AddWorksheetAsync(
         }),
     ReadOrders());
 ```
-<sup><a href='/src/OfficeOpenXml.Tests/Streaming/StreamingSamples.Spreadsheet.cs#L138-L158' title='Snippet source file'>snippet source</a> | <a href='#snippet-worksheet-from-rows' title='Start of snippet'>anchor</a></sup>
+<sup><a href='/src/OfficeOpenXml.Tests/Streaming/StreamingSamples.Spreadsheet.cs#L139-L159' title='Snippet source file'>snippet source</a> | <a href='#snippet-worksheet-from-rows' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 `ReadOrders` returns an `IAsyncEnumerable<Row>`. The synchronous overload takes an `IEnumerable<Row>`. The worksheet is everything but the rows, such as column widths, merged cells and page setup, and each of those goes on the side of the rows the schema puts it. If the worksheet has rows of its own, they come first.
@@ -253,7 +253,7 @@ await worksheet.CompleteAsync(cancel);
 // Without this the file is not finished.
 await streaming.CompleteAsync(cancel);
 ```
-<sup><a href='/src/OfficeOpenXml.Tests/Streaming/StreamingSamples.Spreadsheet.cs#L167-L201' title='Snippet source file'>snippet source</a> | <a href='#snippet-streaming-spreadsheet-document' title='Start of snippet'>anchor</a></sup>
+<sup><a href='/src/OfficeOpenXml.Tests/Streaming/StreamingSamples.Spreadsheet.cs#L168-L202' title='Snippet source file'>snippet source</a> | <a href='#snippet-streaming-spreadsheet-document' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 The document is held in memory until `CompleteAsync` copies it in after the worksheets. A worksheet that is not passed to `StartWorksheet` is copied with it, rows and all.
@@ -290,7 +290,7 @@ worksheetPart.Worksheet!.InsertAt(
     0);
 await worksheet.CompleteAsync();
 ```
-<sup><a href='/src/OfficeOpenXml.Tests/Streaming/StreamingSamples.Spreadsheet.cs#L225-L246' title='Snippet source file'>snippet source</a> | <a href='#snippet-streaming-held-rows' title='Start of snippet'>anchor</a></sup>
+<sup><a href='/src/OfficeOpenXml.Tests/Streaming/StreamingSamples.Spreadsheet.cs#L226-L247' title='Snippet source file'>snippet source</a> | <a href='#snippet-streaming-held-rows' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 Worksheets with held rows can be written at the same time as each other. Otherwise one has to be completed before the next is started.
@@ -404,7 +404,7 @@ presentation.AddSlide(
 // DisposeAsync writes ppt/presentation.xml referencing the slide
 // master and every slide that was added.
 ```
-<sup><a href='/src/OfficeOpenXml.Tests/Streaming/StreamingSamples.Presentation.cs#L27-L64' title='Snippet source file'>snippet source</a> | <a href='#snippet-presentation-builder' title='Start of snippet'>anchor</a></sup>
+<sup><a href='/src/OfficeOpenXml.Tests/Streaming/StreamingSamples.Presentation.cs#L28-L65' title='Snippet source file'>snippet source</a> | <a href='#snippet-presentation-builder' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 The builder ships with a minimal default theme + slide master + slide layout. They're written lazily on the first `AddSlide` call, so an empty presentation still produces a structurally valid `.pptx`. For a presentation with a custom theme, multiple slide masters, or notes/handout masters, drop down to `OpenXmlPackageWriter` directly and follow the pattern in the migration guide.
@@ -506,7 +506,7 @@ writer.WritePart(
             id: "rId1")
     ]);
 ```
-<sup><a href='/src/OfficeOpenXml.Tests/Streaming/StreamingSamples.Spreadsheet.cs#L12-L30' title='Snippet source file'>snippet source</a> | <a href='#snippet-part-relationships' title='Start of snippet'>anchor</a></sup>
+<sup><a href='/src/OfficeOpenXml.Tests/Streaming/StreamingSamples.Spreadsheet.cs#L13-L31' title='Snippet source file'>snippet source</a> | <a href='#snippet-part-relationships' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 External relationships (e.g. hyperlinks) are written by passing `TargetMode.External`:
@@ -536,7 +536,7 @@ writer.WritePart(
     "application/vnd.openxmlformats-officedocument.presentationml.presentation.main+xml",
     new Presentation(new SlideIdList()));
 ```
-<sup><a href='/src/OfficeOpenXml.Tests/Streaming/StreamingSamples.Presentation.cs#L12-L19' title='Snippet source file'>snippet source</a> | <a href='#snippet-create-presentation' title='Start of snippet'>anchor</a></sup>
+<sup><a href='/src/OfficeOpenXml.Tests/Streaming/StreamingSamples.Presentation.cs#L13-L20' title='Snippet source file'>snippet source</a> | <a href='#snippet-create-presentation' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 That is the smallest package this library opens. PowerPoint also needs a slide master, a layout and a theme, and the layout has to point back at its master. `StreamingPresentationBuilder` writes them all, and the [migration guide](#presentation--title-slide-with-slide-master-layout-and-theme) shows them written by hand.
@@ -624,7 +624,7 @@ writer.WritePart(
             id: "rId1"),
     ]);
 ```
-<sup><a href='/src/OfficeOpenXml.Tests/Streaming/StreamingSamples.Spreadsheet.cs#L45-L74' title='Snippet source file'>snippet source</a> | <a href='#snippet-flush-async' title='Start of snippet'>anchor</a></sup>
+<sup><a href='/src/OfficeOpenXml.Tests/Streaming/StreamingSamples.Spreadsheet.cs#L46-L75' title='Snippet source file'>snippet source</a> | <a href='#snippet-flush-async' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 `FlushAsync` pushes whatever is currently sitting in the internal buffer to the target stream via `WriteAsync`. It's a no-op when the buffer is empty or when the writer is unbuffered (`bufferSize: 0`).
