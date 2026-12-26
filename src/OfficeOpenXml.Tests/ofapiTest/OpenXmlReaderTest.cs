@@ -191,7 +191,7 @@ public class OpenXmlReaderTest
     public async Task DomReaderMiscNodeTest()
     {
         var body = new Body(new Paragraph(new ParagraphProperties(), new Run(new Text("test"))));
-        body.PrependChild(new OpenXmlMiscNode(System.Xml.XmlNodeType.Comment, "<!-- start body -->"));
+        body.PrependChild(new OpenXmlMiscNode(XmlNodeType.Comment, "<!-- start body -->"));
 
         // ======== new test with a new reader ========
         using (var reader = OpenXmlReader.Create(body, true)) // read misc node
@@ -266,7 +266,7 @@ public class OpenXmlReaderTest
         }
 
         // test case: root element is misc node
-        using (var reader = OpenXmlReader.Create(new OpenXmlMiscNode(System.Xml.XmlNodeType.ProcessingInstruction, "<?pi test?>"), true))
+        using (var reader = OpenXmlReader.Create(new OpenXmlMiscNode(XmlNodeType.ProcessingInstruction, "<?pi test?>"), true))
         {
             var moved = reader.Read();
             await Assert.That(moved).IsTrue();
@@ -285,7 +285,7 @@ public class OpenXmlReaderTest
 
         // case bug #253890
         body = new(new Paragraph(new ParagraphProperties(), new Run(new Text("test"))));
-        miscNode = body.AppendChild(new OpenXmlMiscNode(System.Xml.XmlNodeType.Comment, "<!-- start body -->"));
+        miscNode = body.AppendChild(new OpenXmlMiscNode(XmlNodeType.Comment, "<!-- start body -->"));
 
         using (var reader = OpenXmlReader.Create(body.FirstChild!, true))
         {
@@ -440,16 +440,18 @@ public class OpenXmlReaderTest
     [Arguments(false)]
     public async Task TestIgnoreWhitespaceWithFormattedXml(bool ignoreWhitespace)
     {
-        const string PartText = @"
-    <w:document xmlns:v=""urn:schemas-microsoft-com:vml"" xmlns:w=""http://schemas.openxmlformats.org/wordprocessingml/2006/main"">
-      <w:body>
-        <w:p>
-          <w:r>
-            <w:t>First Text</w:t>
-          </w:r>
-        </w:p>
-      </w:body>
-    </w:document>";
+        const string PartText = """
+
+                                    <w:document xmlns:v="urn:schemas-microsoft-com:vml" xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
+                                      <w:body>
+                                        <w:p>
+                                          <w:r>
+                                            <w:t>First Text</w:t>
+                                          </w:r>
+                                        </w:p>
+                                      </w:body>
+                                    </w:document>
+                                """;
 
         using var stream = new MemoryStream(Encoding.UTF8.GetBytes(PartText), false);
         using var reader = new WordprocessingDocumentPartReader(
@@ -504,13 +506,15 @@ public class OpenXmlReaderTest
     [Arguments(false)]
     public async Task TestIgnoreWhitespaceWhitespaceAfterLastElement(bool ignoreWhitespace)
     {
-        const string PartText = @"
-    <w:document xmlns:v=""urn:schemas-microsoft-com:vml"" xmlns:w=""http://schemas.openxmlformats.org/wordprocessingml/2006/main"">
-      <w:body>
-        <w:p>
-        </w:p>
-      </w:body>
-    </w:document> ";
+        const string PartText = """
+
+                                    <w:document xmlns:v="urn:schemas-microsoft-com:vml" xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
+                                      <w:body>
+                                        <w:p>
+                                        </w:p>
+                                      </w:body>
+                                    </w:document> 
+                                """;
 
         using var stream = new MemoryStream(Encoding.UTF8.GetBytes(PartText), false);
         using var reader = new WordprocessingDocumentPartReader(
@@ -551,13 +555,15 @@ public class OpenXmlReaderTest
     [Test]
     public async Task TestMiscNodeAfterDocument()
     {
-        const string PartText = @"
-    <w:document xmlns:v=""urn:schemas-microsoft-com:vml"" xmlns:w=""http://schemas.openxmlformats.org/wordprocessingml/2006/main"">
-      <w:body>
-        <w:p>
-        </w:p>
-      </w:body>
-    </w:document> <!--Your comment-->";
+        const string PartText = """
+
+                                    <w:document xmlns:v="urn:schemas-microsoft-com:vml" xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
+                                      <w:body>
+                                        <w:p>
+                                        </w:p>
+                                      </w:body>
+                                    </w:document> <!--Your comment-->
+                                """;
 
         using var stream = new MemoryStream(Encoding.UTF8.GetBytes(PartText), true);
         using var reader = new WordprocessingDocumentPartReader(stream);

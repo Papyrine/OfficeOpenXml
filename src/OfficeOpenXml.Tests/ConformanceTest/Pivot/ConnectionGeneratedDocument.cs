@@ -4746,8 +4746,8 @@ public class ConnectionGeneratedDocument
     void SetPackageProperties(OpenXmlPackage document)
     {
         document.PackageProperties.Creator = "Paul Berruti";
-        document.PackageProperties.Created = System.Xml.XmlConvert.ToDateTime("2011-11-08T19:46:02Z", System.Xml.XmlDateTimeSerializationMode.RoundtripKind);
-        document.PackageProperties.Modified = System.Xml.XmlConvert.ToDateTime("2012-10-03T08:42:31Z", System.Xml.XmlDateTimeSerializationMode.RoundtripKind);
+        document.PackageProperties.Created = XmlConvert.ToDateTime("2011-11-08T19:46:02Z", XmlDateTimeSerializationMode.RoundtripKind);
+        document.PackageProperties.Modified = XmlConvert.ToDateTime("2012-10-03T08:42:31Z", XmlDateTimeSerializationMode.RoundtripKind);
         document.PackageProperties.LastModifiedBy = "Dan Ito";
     }
 

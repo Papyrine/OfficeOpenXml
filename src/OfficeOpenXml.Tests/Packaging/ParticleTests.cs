@@ -17,8 +17,8 @@ public class ParticleTests
     {
         var particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1, requireFilter: true)
         {
-            new CompositeParticle(ParticleType.Group,  1, 1),
-            new CompositeParticle(ParticleType.Group,  1, 2, version: FileFormatVersions.Office2010),
+            new CompositeParticle(ParticleType.Group, 1, 1),
+            new CompositeParticle(ParticleType.Group, 1, 2, version: FileFormatVersions.Office2010),
         }.Build();
 
         var built2007 = (await Assert.That(particle.Build(FileFormatVersions.Office2007)).IsTypeOf<CompositeParticle>())!;
@@ -162,7 +162,7 @@ public class ParticleTests
 
                 if (constructor is not null)
                 {
-                    var element = (OpenXmlElement)Activator.CreateInstance(type)!;
+                    var element = (OpenXmlElement) Activator.CreateInstance(type)!;
 
                     if (version.AtLeast(element.InitialVersion))
                     {
@@ -178,7 +178,7 @@ public class ParticleTests
                             {
                                 constraints.Add(type, new()
                                 {
-                                    { version, constraint }
+                                    {version, constraint}
                                 });
                             }
                         }
@@ -210,12 +210,12 @@ public class ParticleTests
 
         using var stream = new MemoryStream();
         using (var writer = new Utf8JsonWriter(
-            stream,
-            new()
-            {
-                Indented = true,
-                IndentSize = 1,
-            }))
+                   stream,
+                   new()
+                   {
+                       Indented = true,
+                       IndentSize = 1,
+                   }))
         {
             JsonSerializer.Serialize(writer, orderedData, options);
         }
@@ -261,10 +261,11 @@ public class ParticleTests
 
     sealed class TypeNameConverter : JsonConverter<Type>
     {
+        public override Type Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options) =>
+            throw new NotImplementedException();
 
-        public override Type? Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options) => throw new NotImplementedException();
-
-        public override void Write(Utf8JsonWriter writer, Type value, JsonSerializerOptions options) => writer.WriteStringValue(value.FullName);
+        public override void Write(Utf8JsonWriter writer, Type value, JsonSerializerOptions options) =>
+            writer.WriteStringValue(value.FullName);
     }
 
     sealed class QNameConverter : JsonConverter<OpenXmlQualifiedName>
@@ -276,7 +277,8 @@ public class ParticleTests
 
     sealed class ParticleConstraintConverter : JsonConverter<ParticleConstraint>
     {
-        public override ParticleConstraint? Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options) => throw new NotImplementedException();
+        public override ParticleConstraint Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options) =>
+            throw new NotImplementedException();
 
         public override void Write(Utf8JsonWriter writer, ParticleConstraint value, JsonSerializerOptions options)
         {

@@ -1597,8 +1597,8 @@ public class GeneratedDocument
     void SetPackageProperties(OpenXmlPackage document)
     {
         document.PackageProperties.Creator = "Masaki Tamura (Pasona Tech)";
-        document.PackageProperties.Created = System.Xml.XmlConvert.ToDateTime("2012-01-25T05:39:43Z", System.Xml.XmlDateTimeSerializationMode.RoundtripKind);
-        document.PackageProperties.Modified = System.Xml.XmlConvert.ToDateTime("2012-10-03T08:51:17Z", System.Xml.XmlDateTimeSerializationMode.RoundtripKind);
+        document.PackageProperties.Created = XmlConvert.ToDateTime("2012-01-25T05:39:43Z", XmlDateTimeSerializationMode.RoundtripKind);
+        document.PackageProperties.Modified = XmlConvert.ToDateTime("2012-10-03T08:51:17Z", XmlDateTimeSerializationMode.RoundtripKind);
         document.PackageProperties.LastModifiedBy = "Dan Ito";
     }
 }

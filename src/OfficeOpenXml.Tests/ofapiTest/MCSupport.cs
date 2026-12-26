@@ -472,7 +472,7 @@ public class MCSupport
             OpenXmlPart target = testDocument.MainDocumentPart!.FontTablePart!;
 
             using (var stream = target!.GetStream())
-            using (var reader = System.Xml.XmlReader.Create(stream))
+            using (var reader = XmlReader.Create(stream))
             {
                 reader.Read();
                 reader.MoveToContent();

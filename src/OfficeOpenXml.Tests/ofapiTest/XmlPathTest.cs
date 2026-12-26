@@ -8,49 +8,49 @@ namespace OfficeOpenXml.Tests;
 public class XmlPathTest
 {
     [Test]
-    public async Task GetXPathTest1()
+    public Task GetXPathTest1()
     {
         var p = new Paragraph(new Run(), new BookmarkEnd(), new Run());
         var body = new Body(p);
 
-        await AssertNamespace(XmlPath.GetXPath(p), @"/w:body[1]/w:p[1]",
+        return AssertNamespace(XmlPath.GetXPath(p), @"/w:body[1]/w:p[1]",
             new NS("w", "http://schemas.openxmlformats.org/wordprocessingml/2006/main"));
     }
 
     [Test]
-    public async Task GetXPathTest2()
+    public Task GetXPathTest2()
     {
         var p = new Paragraph(new Run(), new BookmarkEnd(), new Run());
         var body = new Body(p);
 
-        await AssertNamespace(XmlPath.GetXPath(p.FirstChild), @"/w:body[1]/w:p[1]/w:r[1]",
+        return AssertNamespace(XmlPath.GetXPath(p.FirstChild), @"/w:body[1]/w:p[1]/w:r[1]",
             new NS("w", "http://schemas.openxmlformats.org/wordprocessingml/2006/main"));
     }
 
     [Test]
-    public async Task GetXPathTest3()
-    {
-        var p = new Paragraph(new Run(), new BookmarkEnd(), new Run());
-        var body = new Body(p);
-        body.PrependChild(new Paragraph());
-
-        await AssertNamespace(XmlPath.GetXPath(p.FirstChild!.NextSibling()), @"/w:body[1]/w:p[2]/w:bookmarkEnd[1]",
-            new NS("w", "http://schemas.openxmlformats.org/wordprocessingml/2006/main"));
-    }
-
-    [Test]
-    public async Task GetXPathTest4()
+    public Task GetXPathTest3()
     {
         var p = new Paragraph(new Run(), new BookmarkEnd(), new Run());
         var body = new Body(p);
         body.PrependChild(new Paragraph());
 
-        await AssertNamespace(XmlPath.GetXPath(p.LastChild), @"/w:body[1]/w:p[2]/w:r[2]",
+        return AssertNamespace(XmlPath.GetXPath(p.FirstChild!.NextSibling()), @"/w:body[1]/w:p[2]/w:bookmarkEnd[1]",
             new NS("w", "http://schemas.openxmlformats.org/wordprocessingml/2006/main"));
     }
 
     [Test]
-    public async Task GetXPathTest5()
+    public Task GetXPathTest4()
+    {
+        var p = new Paragraph(new Run(), new BookmarkEnd(), new Run());
+        var body = new Body(p);
+        body.PrependChild(new Paragraph());
+
+        return AssertNamespace(XmlPath.GetXPath(p.LastChild), @"/w:body[1]/w:p[2]/w:r[2]",
+            new NS("w", "http://schemas.openxmlformats.org/wordprocessingml/2006/main"));
+    }
+
+    [Test]
+    public Task GetXPathTest5()
     {
         var p = new Paragraph(new Run(), new BookmarkEnd(), new Run());
         var body = new Body(p);
@@ -58,13 +58,13 @@ public class XmlPathTest
         var r = p.LastChild;
         var unknown1 = p.PrependChild(new OpenXmlUnknownElement("my:test", "http://my"));
 
-        await AssertNamespace(XmlPath.GetXPath(unknown1), @"/w:body[1]/w:p[2]/my:test[1]",
+        return AssertNamespace(XmlPath.GetXPath(unknown1), @"/w:body[1]/w:p[2]/my:test[1]",
             new NS("w", "http://schemas.openxmlformats.org/wordprocessingml/2006/main"),
             new NS("my", "http://my"));
     }
 
     [Test]
-    public async Task GetXPathTest6()
+    public Task GetXPathTest6()
     {
         var p = new Paragraph(new Run(), new BookmarkEnd(), new Run());
         var body = new Body(p);
@@ -73,13 +73,13 @@ public class XmlPathTest
         var unknown1 = p.PrependChild(new OpenXmlUnknownElement("my:test", "http://my"));
         var unknown2 = p.AppendChild(new OpenXmlUnknownElement("my:test", "http://my"));
 
-        await AssertNamespace(XmlPath.GetXPath(unknown2), @"/w:body[1]/w:p[2]/my:test[2]",
+        return AssertNamespace(XmlPath.GetXPath(unknown2), @"/w:body[1]/w:p[2]/my:test[2]",
             new NS("w", "http://schemas.openxmlformats.org/wordprocessingml/2006/main"),
             new NS("my", "http://my"));
     }
 
     [Test]
-    public async Task GetXPathTest7()
+    public Task GetXPathTest7()
     {
         var p = new Paragraph(new Run(), new BookmarkEnd(), new Run());
         var body = new Body(p);
@@ -89,7 +89,7 @@ public class XmlPathTest
         var unknown2 = p.AppendChild(new OpenXmlUnknownElement("my:test", "http://my"));
         var miscNode = p.AppendChild(new OpenXmlMiscNode(XmlNodeType.Comment, "<!-- comment -->"));
 
-        await AssertNamespace(XmlPath.GetXPath(miscNode), @"/w:body[1]/w:p[2]/<!-- comment -->",
+        return AssertNamespace(XmlPath.GetXPath(miscNode), @"/w:body[1]/w:p[2]/<!-- comment -->",
             new NS("w", "http://schemas.openxmlformats.org/wordprocessingml/2006/main"));
     }
 
@@ -123,7 +123,7 @@ public class XmlPathTest
         public KeyValuePair<string, string> ToPair() => new(Prefix, Namespace);
     }
 
-    static async Task AssertNamespace(XmlPath? xmlPath, string uri, params NS[] namespaces) => await AssertNamespace(xmlPath, null, uri, namespaces);
+    static Task AssertNamespace(XmlPath? xmlPath, string uri, params NS[] namespaces) => AssertNamespace(xmlPath, null, uri, namespaces);
 
     static async Task AssertNamespace(XmlPath? xmlPath, Uri? partUri, string uri, params NS[] namespaces)
     {

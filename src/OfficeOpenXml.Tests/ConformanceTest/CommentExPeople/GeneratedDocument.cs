@@ -23,7 +23,7 @@ public class GeneratedDocument
     }
 
     // Adds child parts and generates content of the specified part.
-    void CreateParts(WordprocessingDocument document)
+    static void CreateParts(WordprocessingDocument document)
     {
         var extendedFilePropertiesPart1 = document.AddNewPart<ExtendedFilePropertiesPart>("rId3");
         GenerateExtendedFilePropertiesPart1Content(extendedFilePropertiesPart1);
@@ -5247,7 +5247,7 @@ public class GeneratedDocument
         document.PackageProperties.Creator = "Masaki Tamura (Pasona Tech)";
         document.PackageProperties.Revision = "2";
         document.PackageProperties.Created = XmlConvert.ToDateTime("2012-10-05T05:32:00Z", XmlDateTimeSerializationMode.RoundtripKind);
-        document.PackageProperties.Modified = XmlConvert.ToDateTime("2012-10-05T05:32:00Z", System.Xml.XmlDateTimeSerializationMode.RoundtripKind);
+        document.PackageProperties.Modified = XmlConvert.ToDateTime("2012-10-05T05:32:00Z", XmlDateTimeSerializationMode.RoundtripKind);
         document.PackageProperties.LastModifiedBy = "Dan Ito";
     }
 }

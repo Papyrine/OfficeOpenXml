@@ -7,7 +7,7 @@ namespace Samples;
 
 static class ExampleUtilities
 {
-    public static SpreadsheetDocument? CreateSpreadsheetWorkbook(string filepath, string sheetName)
+    public static SpreadsheetDocument CreateSpreadsheetWorkbook(string filepath, string sheetName)
     {
         // Create a spreadsheet document by supplying the filepath.
         // By default, AutoSave = true, Editable = true, and Type = xlsx.

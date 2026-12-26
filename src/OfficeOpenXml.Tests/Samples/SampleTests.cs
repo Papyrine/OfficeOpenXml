@@ -92,16 +92,16 @@ public class SampleTests
 
     [Test]
     [RunOn(OS.Windows)]
-    public async Task Svg()
+    public Task Svg()
     {
         var path = CreateBlankPresentation("Svg.pptx");
         SvgSample.AddSvg(path, CopyContent("Dinosaur.svg", "Svg.svg"));
-        await AssertHasSvg(path);
+        return AssertHasSvg(path);
     }
 
     [Test]
     [RunOn(OS.Windows)]
-    public async Task SvgLinqToXml()
+    public Task SvgLinqToXml()
     {
         var path = CopyContent("EmptySlide.pptx", "SvgLinqToXml.pptx");
         var svg = CopyContent("Dinosaur.svg", "SvgLinqToXml.svg");
@@ -110,12 +110,12 @@ public class SampleTests
             SvgLinqToXmlSample.AddSvg(stream, svg, 0.5);
         }
 
-        await AssertHasSvg(path);
+        return AssertHasSvg(path);
     }
 
     [Test]
     [RunOn(OS.Windows)]
-    public async Task SvgStronglyTyped()
+    public Task SvgStronglyTyped()
     {
         var path = CopyContent("EmptySlide.pptx", "SvgStronglyTyped.pptx");
         var svg = CopyContent("Dinosaur.svg", "SvgStronglyTyped.svg");
@@ -124,7 +124,7 @@ public class SampleTests
             SvgStronglyTypedSample.AddSvg(stream, svg, 0.5);
         }
 
-        await AssertHasSvg(path);
+        return AssertHasSvg(path);
     }
 
 #if NETFRAMEWORK
@@ -199,7 +199,7 @@ public class SampleTests
     // The smallest valid file: a header, and a chunk of JSON that has to be a multiple of four bytes long
     static void WriteEmptyModel(string path)
     {
-        var json = Encoding.UTF8.GetBytes("""{"asset":{"version":"2.0"}} """);
+        var json = """{"asset":{"version":"2.0"}} """u8.ToArray();
         using var writer = new BinaryWriter(File.Create(path));
         writer.Write("glTF"u8.ToArray());
         writer.Write(2);

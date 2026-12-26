@@ -29921,8 +29921,8 @@ public class GeneratedDocument : IGeneratedDocument
         document.PackageProperties.Creator = "Dan Ito";
         document.PackageProperties.Title = "PowerPoint プレゼンテーション";
         document.PackageProperties.Revision = "15";
-        document.PackageProperties.Created = System.Xml.XmlConvert.ToDateTime("2012-01-27T09:12:05Z", System.Xml.XmlDateTimeSerializationMode.RoundtripKind);
-        document.PackageProperties.Modified = System.Xml.XmlConvert.ToDateTime("2012-10-03T08:43:44Z", System.Xml.XmlDateTimeSerializationMode.RoundtripKind);
+        document.PackageProperties.Created = XmlConvert.ToDateTime("2012-01-27T09:12:05Z", XmlDateTimeSerializationMode.RoundtripKind);
+        document.PackageProperties.Modified = XmlConvert.ToDateTime("2012-10-03T08:43:44Z", XmlDateTimeSerializationMode.RoundtripKind);
         document.PackageProperties.LastModifiedBy = "Dan Ito";
     }
 

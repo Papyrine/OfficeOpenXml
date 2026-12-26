@@ -14519,8 +14519,8 @@ public class GeneratedDocument
         document.PackageProperties.Creator = "aanchals";
         document.PackageProperties.Title = "Slide 1";
         document.PackageProperties.Revision = "2";
-        document.PackageProperties.Created = System.Xml.XmlConvert.ToDateTime("2008-01-03T22:28:03Z", System.Xml.XmlDateTimeSerializationMode.RoundtripKind);
-        document.PackageProperties.Modified = System.Xml.XmlConvert.ToDateTime("2012-10-03T08:41:17Z", System.Xml.XmlDateTimeSerializationMode.RoundtripKind);
+        document.PackageProperties.Created = XmlConvert.ToDateTime("2008-01-03T22:28:03Z", XmlDateTimeSerializationMode.RoundtripKind);
+        document.PackageProperties.Modified = XmlConvert.ToDateTime("2012-10-03T08:41:17Z", XmlDateTimeSerializationMode.RoundtripKind);
         document.PackageProperties.LastModifiedBy = "Dan Ito";
     }
 

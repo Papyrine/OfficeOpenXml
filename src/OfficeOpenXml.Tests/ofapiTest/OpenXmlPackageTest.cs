@@ -22,7 +22,7 @@ public class OpenXmlPackageTest
     [Test]
     public async Task AutoSaveTestDocxNoWrite()
     {
-        byte[] GetBytes(Stream input)
+        static byte[] GetBytes(Stream input)
         {
             input.Position = 0;
 
@@ -50,7 +50,7 @@ public class OpenXmlPackageTest
     {
         // Open and close the file with SDK to normalize the file
         // since the SDK will change contents when closing the package.
-        Stream NormalizeDocument(Stream input)
+        static Stream NormalizeDocument(Stream input)
         {
             using (var doc = WordprocessingDocument.Open(input, true))
             {
@@ -329,7 +329,7 @@ public class OpenXmlPackageTest
 
         stream.Position = 0;
 
-        using (var docxPackage = System.IO.Packaging.Package.Open(stream, FileMode.OpenOrCreate, FileAccess.ReadWrite))
+        using (var docxPackage = Package.Open(stream, FileMode.OpenOrCreate, FileAccess.ReadWrite))
         using (var doc = WordprocessingDocument.Open(docxPackage, s))
         {
             var firstText = doc.MainDocumentPart!.Document!.Descendants<Text>().First();
@@ -406,7 +406,7 @@ public class OpenXmlPackageTest
 
         stream.Position = 0;
 
-        using (var pptxPackage = System.IO.Packaging.Package.Open(stream, FileMode.OpenOrCreate, FileAccess.ReadWrite))
+        using (var pptxPackage = Package.Open(stream, FileMode.OpenOrCreate, FileAccess.ReadWrite))
         using (var doc = PresentationDocument.Open(pptxPackage, s))
         {
             var slideMaster1 = doc.PresentationPart!.GetPartById("rId1"); // Get slideMaster1.xml
@@ -487,7 +487,7 @@ public class OpenXmlPackageTest
 
         stream.Position = 0;
 
-        using (var xlsxPackage = System.IO.Packaging.Package.Open(stream, FileMode.OpenOrCreate, FileAccess.ReadWrite))
+        using (var xlsxPackage = Package.Open(stream, FileMode.OpenOrCreate, FileAccess.ReadWrite))
         using (var doc = SpreadsheetDocument.Open(xlsxPackage, s))
         {
             var sharedStringsPart = doc.WorkbookPart!.GetPartById("rId7");

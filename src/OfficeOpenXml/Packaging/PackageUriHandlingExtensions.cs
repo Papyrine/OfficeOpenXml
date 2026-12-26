@@ -333,7 +333,7 @@ static class PackageUriHandlingExtensions
             var relationshipUri = PackUriHelper.GetRelationshipPartUri(partUri);
 
             // All the relationships of the part may have been removed
-            if (!base.PartExists(relationshipUri))
+            if (!PartExists(relationshipUri))
             {
                 return;
             }

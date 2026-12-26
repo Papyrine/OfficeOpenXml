@@ -19,17 +19,17 @@ public class FootnoteColumnsTest :
     /// Document Read/Write Test for FootnoteColumns
     /// </summary>
     [Test]
-    public async Task FootnoteColumnsReadWriteTest() => await SimpleReadWriteTest(
-            async (e) =>
-            {
-                await Assert.That(e.Val!.Value).IsEqualTo(originalValue);
-            },
-            (e) =>
-            {
-                e.Val!.Value = modifiedValue;
-            },
-            async (e) =>
-            {
-                await Assert.That(e.Val!.Value).IsEqualTo(modifiedValue);
-            });
+    public Task FootnoteColumnsReadWriteTest() => SimpleReadWriteTest(
+        async e =>
+        {
+            await Assert.That(e.Val!.Value).IsEqualTo(originalValue);
+        },
+        e =>
+        {
+            e.Val!.Value = modifiedValue;
+        },
+        async e =>
+        {
+            await Assert.That(e.Val!.Value).IsEqualTo(modifiedValue);
+        });
 }

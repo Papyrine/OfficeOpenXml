@@ -171,11 +171,11 @@ public class OpenXmlSimpleTypeTest : OpenXmlDomTestBase
         stringValue = oxObj.ToString();
         await Assert.That(stringValue).IsEqualTo(expectedText);
 
-        await Assert.That(oxObj.HasValue).IsTrue().Because(string.Format("{0} with valid value has NO value.", oxObj.GetType().Name));
-        await Assert.That(oxObj.Value.Equals(expectedValue)).IsTrue().Because(string.Format("Property Value {0} does NOT equal to expected {1}.", oxObj.Value, expectedValue));
+        await Assert.That(oxObj.HasValue).IsTrue().Because($"{oxObj.GetType().Name} with valid value has NO value.");
+        await Assert.That(oxObj.Value.Equals(expectedValue)).IsTrue().Because($"Property Value {oxObj.Value} does NOT equal to expected {expectedValue}.");
 
         T val = oxObj;
-        await Assert.That(val.Equals(expectedValue)).IsTrue().Because(string.Format("{0} operator result {1} does NOT equal to expected {2}.", typeof(T).Name, val, expectedValue));
+        await Assert.That(val.Equals(expectedValue)).IsTrue().Because($"{typeof(T).Name} operator result {val} does NOT equal to expected {expectedValue}.");
     }
 
     #endregion EnumValue
@@ -251,8 +251,8 @@ public class OpenXmlSimpleTypeTest : OpenXmlDomTestBase
         stringValue = oxObj.ToString();
         await Assert.That(stringValue).IsEqualTo(expectedText);
 
-        await Assert.That(oxObj.HasValue).IsTrue().Because(string.Format("{0} with valid value has NO value.", oxObj.GetType().Name));
-        await Assert.That(IsSequenceEqual(oxObj.Items, expectedValue)).IsTrue().Because(string.Format("Property Items {0} does NOT equal to expected {1}.", oxObj.Items, expectedValue));
+        await Assert.That(oxObj.HasValue).IsTrue().Because($"{oxObj.GetType().Name} with valid value has NO value.");
+        await Assert.That(IsSequenceEqual(oxObj.Items, expectedValue)).IsTrue().Because($"Property Items {oxObj.Items} does NOT equal to expected {expectedValue}.");
     }
 
     bool IsSequenceEqual<T1>(ICollection<T1> items, IEnumerable<T1> listB)
@@ -348,11 +348,11 @@ public class OpenXmlSimpleTypeTest : OpenXmlDomTestBase
         stringValue = oxObj.ToString();
         await Assert.That(stringValue).IsEqualTo(expectedText);
 
-        await Assert.That(oxObj.HasValue).IsTrue().Because(string.Format("{0} with valid value has NO value.", oxObj.GetType().Name));
-        await Assert.That(oxObj.Value!.Equals(expectedValue)).IsTrue().Because(string.Format("Property Value {0} does NOT equal to expected {1}.", oxObj.Value, expectedValue));
+        await Assert.That(oxObj.HasValue).IsTrue().Because($"{oxObj.GetType().Name} with valid value has NO value.");
+        await Assert.That(oxObj.Value!.Equals(expectedValue)).IsTrue().Because($"Property Value {oxObj.Value} does NOT equal to expected {expectedValue}.");
 
         string? val = oxObj as OpenXmlSimpleType;
-        await Assert.That(val!.Equals(expectedValue)).IsTrue().Because(string.Format("{0} operator result {1} does NOT equal to expected {2}.", typeof(OpenXmlSimpleType).Name, val, expectedValue));
+        await Assert.That(val!.Equals(expectedValue)).IsTrue().Because($"{typeof(OpenXmlSimpleType).Name} operator result {val} does NOT equal to expected {expectedValue}.");
     }
     #endregion StringValue
 
@@ -432,11 +432,11 @@ public class OpenXmlSimpleTypeTest : OpenXmlDomTestBase
         stringValue = oxObj.ToString();
         await Assert.That(stringValue).IsEqualTo(expectedText);
 
-        await Assert.That(oxObj.HasValue).IsTrue().Because(string.Format("{0} with valid value has NO value.", oxObj.GetType().Name));
-        await Assert.That(oxObj.Value!.Equals(expectedValue)).IsTrue().Because(string.Format("Property Value {0} does NOT equal to expected {1}.", oxObj.Value, expectedValue));
+        await Assert.That(oxObj.HasValue).IsTrue().Because($"{oxObj.GetType().Name} with valid value has NO value.");
+        await Assert.That(oxObj.Value!.Equals(expectedValue)).IsTrue().Because($"Property Value {oxObj.Value} does NOT equal to expected {expectedValue}.");
 
         string? val = oxObj as OpenXmlSimpleType;
-        await Assert.That(val!.Equals(expectedValue)).IsTrue().Because(string.Format("{0} operator result {1} does NOT equal to expected {2}.", typeof(OpenXmlSimpleType).Name, val, expectedValue));
+        await Assert.That(val!.Equals(expectedValue)).IsTrue().Because($"{typeof(OpenXmlSimpleType).Name} operator result {val} does NOT equal to expected {expectedValue}.");
     }
     #endregion Base64BinaryValue
 
@@ -515,11 +515,11 @@ public class OpenXmlSimpleTypeTest : OpenXmlDomTestBase
         stringValue = oxObj.ToString();
         await Assert.That(stringValue).IsEqualTo(expectedText);
 
-        await Assert.That(oxObj.HasValue).IsTrue().Because(string.Format("{0} with valid value has NO value.", oxObj.GetType().Name));
-        await Assert.That(oxObj.Value!.Equals(expectedValue)).IsTrue().Because(string.Format("Property Value {0} does NOT equal to expected {1}.", oxObj.Value, expectedValue));
+        await Assert.That(oxObj.HasValue).IsTrue().Because($"{oxObj.GetType().Name} with valid value has NO value.");
+        await Assert.That(oxObj.Value!.Equals(expectedValue)).IsTrue().Because($"Property Value {oxObj.Value} does NOT equal to expected {expectedValue}.");
 
         string? val = oxObj as OpenXmlSimpleType;
-        await Assert.That(val!.Equals(expectedValue)).IsTrue().Because(string.Format("{0} operator result {1} does NOT equal to expected {2}.", typeof(OpenXmlSimpleType).Name, val, expectedValue));
+        await Assert.That(val!.Equals(expectedValue)).IsTrue().Because($"{typeof(OpenXmlSimpleType).Name} operator result {val} does NOT equal to expected {expectedValue}.");
     }
     #endregion HexBinaryValue
 
@@ -737,10 +737,10 @@ public class OpenXmlSimpleTypeTest : OpenXmlDomTestBase
         stringValue = oxObj.ToString();
         await Assert.That(stringValue).IsEqualTo(expectedText);
 
-        await Assert.That(oxObj.HasValue).IsTrue().Because(string.Format("{0} with valid value has NO value.", oxObj.GetType().Name));
-        await Assert.That(val.Equals(expectedValue)).IsTrue().Because(string.Format("Property Value {0} does NOT equal to expected {1}.", val, expectedValue));
+        await Assert.That(oxObj.HasValue).IsTrue().Because($"{oxObj.GetType().Name} with valid value has NO value.");
+        await Assert.That(val.Equals(expectedValue)).IsTrue().Because($"Property Value {val} does NOT equal to expected {expectedValue}.");
 
-        await Assert.That(val.Equals(expectedValue)).IsTrue().Because(string.Format("{0} operator result {1} does NOT equal to expected {2}.", typeof(OpenXmlSimpleType).Name, val, expectedValue));
+        await Assert.That(val.Equals(expectedValue)).IsTrue().Because($"{typeof(OpenXmlSimpleType).Name} operator result {val} does NOT equal to expected {expectedValue}.");
     }
 
     async Task SimpleTypeValueValidTest(TrueFalseBlankValue oxObj, bool expectedValue, string expectedText)
@@ -754,11 +754,11 @@ public class OpenXmlSimpleTypeTest : OpenXmlDomTestBase
         stringValue = oxObj.ToString();
         await Assert.That(stringValue).IsEqualTo(expectedText);
 
-        await Assert.That(oxObj.HasValue).IsTrue().Because(string.Format("{0} with valid value has NO value.", oxObj.GetType().Name));
-        await Assert.That(oxObj.Value.Equals(expectedValue)).IsTrue().Because(string.Format("Property Value {0} does NOT equal to expected {1}.", oxObj.Value, expectedValue));
+        await Assert.That(oxObj.HasValue).IsTrue().Because($"{oxObj.GetType().Name} with valid value has NO value.");
+        await Assert.That(oxObj.Value.Equals(expectedValue)).IsTrue().Because($"Property Value {oxObj.Value} does NOT equal to expected {expectedValue}.");
 
         var val = oxObj.Value;
-        await Assert.That(val.Equals(expectedValue)).IsTrue().Because(string.Format("{0} operator result {1} does NOT equal to expected {2}.", typeof(OpenXmlSimpleType).Name, val, expectedValue));
+        await Assert.That(val.Equals(expectedValue)).IsTrue().Because($"{typeof(OpenXmlSimpleType).Name} operator result {val} does NOT equal to expected {expectedValue}.");
     }
 
     async Task InvalidOperation<T>(

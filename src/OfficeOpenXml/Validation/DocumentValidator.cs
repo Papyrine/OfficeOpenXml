@@ -119,7 +119,7 @@ sealed class DocumentValidator
                 }
             }
         }
-        catch (System.Xml.XmlException e)
+        catch (XmlException e)
         {
             var errorInfo = new ValidationErrorInfo
             {

@@ -12439,8 +12439,8 @@ public class GeneratedDocument
         document.PackageProperties.Creator = "Masaki Tamura (Pasona Tech)";
         document.PackageProperties.Title = "PowerPoint Presentation";
         document.PackageProperties.Revision = "2";
-        document.PackageProperties.Created = System.Xml.XmlConvert.ToDateTime("2012-01-27T07:18:02Z", System.Xml.XmlDateTimeSerializationMode.RoundtripKind);
-        document.PackageProperties.Modified = System.Xml.XmlConvert.ToDateTime("2012-10-03T08:46:12Z", System.Xml.XmlDateTimeSerializationMode.RoundtripKind);
+        document.PackageProperties.Created = XmlConvert.ToDateTime("2012-01-27T07:18:02Z", XmlDateTimeSerializationMode.RoundtripKind);
+        document.PackageProperties.Modified = XmlConvert.ToDateTime("2012-10-03T08:46:12Z", XmlDateTimeSerializationMode.RoundtripKind);
         document.PackageProperties.LastModifiedBy = "Dan Ito";
     }
 

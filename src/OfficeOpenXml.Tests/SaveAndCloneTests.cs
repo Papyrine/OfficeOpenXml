@@ -74,7 +74,7 @@ public class SaveAndCloneTests
     {
         using var stream = GetStream(TestFiles.Document, true);
         using var source = WordprocessingDocument.Open(stream, true);
-        Parallel.For(0, 10, index =>
+        Parallel.For(0, 10, _ =>
         {
             using var clone1 = source.Clone();
             var body1 = clone1.MainDocumentPart!.Document!.Body;
@@ -112,7 +112,7 @@ public class SaveAndCloneTests
     {
         using var stream = GetStream(TestFiles.Document, true);
         using var source = WordprocessingDocument.Open(stream, true);
-        Parallel.For(0, 10, index =>
+        Parallel.For(0, 10, _ =>
         {
             using var clone = source.Clone();
             var body = clone.MainDocumentPart!.Document!.Body;
@@ -125,7 +125,7 @@ public class SaveAndCloneTests
     {
         using var input = GetStream(TestFiles.Document, true);
         using var wordDoc = WordprocessingDocument.Open(input, true);
-        Parallel.For(0, 10, index =>
+        Parallel.For(0, 10, _ =>
         {
             using var clone = wordDoc.Clone();
             var secondClone = clone.Clone();
@@ -323,7 +323,7 @@ public class SaveAndCloneTests
     [Test]
     public async Task SaveWithoutClosing()
     {
-        async Task<byte[]> GetNewSpreadsheet()
+        static async Task<byte[]> GetNewSpreadsheet()
         {
             using var stream = new MemoryStream();
             using var source = SpreadsheetDocument.Create(stream, SpreadsheetDocumentType.Workbook);

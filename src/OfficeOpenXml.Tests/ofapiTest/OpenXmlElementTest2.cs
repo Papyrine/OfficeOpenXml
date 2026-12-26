@@ -31,7 +31,7 @@ public class OpenXmlElementTest2
     [Test]
     public async Task TestGetNextNonMiscElementSibling()
     {
-        var p = new Paragraph(new Run(), new OpenXmlMiscNode(System.Xml.XmlNodeType.Comment, "<!-- comment -->"), new OpenXmlMiscNode(System.Xml.XmlNodeType.Comment, "<!-- comment -->"), new Run(new Text()));
+        var p = new Paragraph(new Run(), new OpenXmlMiscNode(XmlNodeType.Comment, "<!-- comment -->"), new OpenXmlMiscNode(XmlNodeType.Comment, "<!-- comment -->"), new Run(new Text()));
         OpenXmlElement? target;
 
         target = p.GetNextNonMiscElementSibling();
@@ -53,8 +53,8 @@ public class OpenXmlElementTest2
     [Test]
     public async Task TestGetFirstNonMiscElementChild()
     {
-        var p1 = new Paragraph(new Run(), new OpenXmlMiscNode(System.Xml.XmlNodeType.Comment, "<!-- comment -->"), new Run(new Text()));
-        var p2 = new Paragraph(new OpenXmlMiscNode(System.Xml.XmlNodeType.Comment, "<!-- comment -->"), new OpenXmlMiscNode(System.Xml.XmlNodeType.Comment, "<!-- comment -->"), new Run(new Text()));
+        var p1 = new Paragraph(new Run(), new OpenXmlMiscNode(XmlNodeType.Comment, "<!-- comment -->"), new Run(new Text()));
+        var p2 = new Paragraph(new OpenXmlMiscNode(XmlNodeType.Comment, "<!-- comment -->"), new OpenXmlMiscNode(XmlNodeType.Comment, "<!-- comment -->"), new Run(new Text()));
         var p3 = new Paragraph();
         OpenXmlElement? target;
 

@@ -68,7 +68,7 @@ public class CellValueTests
 
         await Assert.That(value.Text).IsEqualTo(valueString);
         await Assert.That(value.InnerText).IsEqualTo(valueString);
-        await Assert.That(value.OuterXml).IsEqualTo(@$"<x:v xmlns:x=""http://schemas.openxmlformats.org/spreadsheetml/2006/main"">{valueString}</x:v>");
+        await Assert.That(value.OuterXml).IsEqualTo($"""<x:v xmlns:x="http://schemas.openxmlformats.org/spreadsheetml/2006/main">{valueString}</x:v>""");
         await Assert.That(value.TryGetDouble(out var result)).IsTrue();
         await Assert.That(result).IsEqualTo(num);
     }
@@ -106,7 +106,7 @@ public class CellValueTests
 
         await Assert.That(value.Text).IsEqualTo(num);
         await Assert.That(value.InnerText).IsEqualTo(num);
-        await Assert.That(value.OuterXml).IsEqualTo(@$"<x:v xmlns:x=""http://schemas.openxmlformats.org/spreadsheetml/2006/main"">{num}</x:v>");
+        await Assert.That(value.OuterXml).IsEqualTo($"""<x:v xmlns:x="http://schemas.openxmlformats.org/spreadsheetml/2006/main">{num}</x:v>""");
         await Assert.That(value.TryGetDouble(out var result)).IsTrue();
         await Assert.That(result).IsEqualTo(expected);
     }
@@ -139,7 +139,7 @@ public class CellValueTests
 
         await Assert.That(value.Text).IsEqualTo(num.ToString());
         await Assert.That(value.InnerText).IsEqualTo(num.ToString());
-        await Assert.That(value.OuterXml).IsEqualTo(@$"<x:v xmlns:x=""http://schemas.openxmlformats.org/spreadsheetml/2006/main"">{num}</x:v>");
+        await Assert.That(value.OuterXml).IsEqualTo($"""<x:v xmlns:x="http://schemas.openxmlformats.org/spreadsheetml/2006/main">{num}</x:v>""");
         await Assert.That(value.TryGetInt(out var result)).IsTrue();
         await Assert.That(result).IsEqualTo(num);
     }
@@ -152,7 +152,7 @@ public class CellValueTests
 
         await Assert.That(value.Text).IsEqualTo(num);
         await Assert.That(value.InnerText).IsEqualTo(num);
-        await Assert.That(value.OuterXml).IsEqualTo(@$"<x:v xmlns:x=""http://schemas.openxmlformats.org/spreadsheetml/2006/main"">{num}</x:v>");
+        await Assert.That(value.OuterXml).IsEqualTo($"""<x:v xmlns:x="http://schemas.openxmlformats.org/spreadsheetml/2006/main">{num}</x:v>""");
         await Assert.That(value.TryGetInt(out var result)).IsTrue();
         await Assert.That(result).IsEqualTo(expected);
     }
@@ -179,7 +179,7 @@ public class CellValueTests
 
         await Assert.That(value.Text).IsEqualTo(num.ToString());
         await Assert.That(value.InnerText).IsEqualTo(num.ToString());
-        await Assert.That(value.OuterXml).IsEqualTo(@$"<x:v xmlns:x=""http://schemas.openxmlformats.org/spreadsheetml/2006/main"">{num}</x:v>");
+        await Assert.That(value.OuterXml).IsEqualTo($"""<x:v xmlns:x="http://schemas.openxmlformats.org/spreadsheetml/2006/main">{num}</x:v>""");
         await Assert.That(value.TryGetDecimal(out var result)).IsTrue();
         await Assert.That(result).IsEqualTo(num);
     }
@@ -193,7 +193,7 @@ public class CellValueTests
 
         await Assert.That(value.Text).IsEqualTo(num);
         await Assert.That(value.InnerText).IsEqualTo(num);
-        await Assert.That(value.OuterXml).IsEqualTo(@$"<x:v xmlns:x=""http://schemas.openxmlformats.org/spreadsheetml/2006/main"">{num}</x:v>");
+        await Assert.That(value.OuterXml).IsEqualTo($"""<x:v xmlns:x="http://schemas.openxmlformats.org/spreadsheetml/2006/main">{num}</x:v>""");
         await Assert.That(value.TryGetDecimal(out var result)).IsTrue();
         await Assert.That(result).IsEqualTo(expected);
     }

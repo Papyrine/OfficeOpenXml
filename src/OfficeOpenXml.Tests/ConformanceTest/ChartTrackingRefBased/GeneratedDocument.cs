@@ -4436,7 +4436,7 @@ public class GeneratedDocument
         Comment comment1 = new Comment
         {
             AuthorId = 0U,
-            DateTime = System.Xml.XmlConvert.ToDateTime("2008-01-03T13:29:23.575Z", System.Xml.XmlDateTimeSerializationMode.RoundtripKind),
+            DateTime = XmlConvert.ToDateTime("2008-01-03T13:29:23.575Z", XmlDateTimeSerializationMode.RoundtripKind),
             Index = 1U
         };
         Position position1 = new Position
@@ -4471,7 +4471,7 @@ public class GeneratedDocument
         Comment comment2 = new Comment
         {
             AuthorId = 0U,
-            DateTime = System.Xml.XmlConvert.ToDateTime("2008-01-03T13:29:45.682Z", System.Xml.XmlDateTimeSerializationMode.RoundtripKind),
+            DateTime = XmlConvert.ToDateTime("2008-01-03T13:29:45.682Z", XmlDateTimeSerializationMode.RoundtripKind),
             Index = 2U
         };
         Position position2 = new Position
@@ -14597,8 +14597,8 @@ public class GeneratedDocument
         document.PackageProperties.Creator = "aanchals";
         document.PackageProperties.Title = "Slide 1";
         document.PackageProperties.Revision = "1";
-        document.PackageProperties.Created = System.Xml.XmlConvert.ToDateTime("2008-01-03T21:28:26Z", System.Xml.XmlDateTimeSerializationMode.RoundtripKind);
-        document.PackageProperties.Modified = System.Xml.XmlConvert.ToDateTime("2012-10-03T08:34:57Z", System.Xml.XmlDateTimeSerializationMode.RoundtripKind);
+        document.PackageProperties.Created = XmlConvert.ToDateTime("2008-01-03T21:28:26Z", XmlDateTimeSerializationMode.RoundtripKind);
+        document.PackageProperties.Modified = XmlConvert.ToDateTime("2012-10-03T08:34:57Z", XmlDateTimeSerializationMode.RoundtripKind);
         document.PackageProperties.LastModifiedBy = "Dan Ito";
     }
 

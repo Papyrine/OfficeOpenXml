@@ -854,10 +854,8 @@ public class OpenXmlDomTestBase
             var xbefore = ConvertToXElement(hostPart, hostElement);
             return VerifyNoChildren(xbefore);
         }
-        else
-        {
-            Assert.Fail("Host element NOT found.");
-        }
+
+        Assert.Fail("Host element NOT found.");
 
         return Task.CompletedTask;
     }
@@ -899,7 +897,7 @@ public class OpenXmlDomTestBase
 
                 var childrenOfTypeAfter = hostElement.ChildElements
                     .Where(c => isOfType(c.GetType(), deleteType));
-                await Assert.That(!childrenOfTypeAfter.Any()).IsTrue().Because(string.Format("Children of specified {0} still exists.", deleteType));
+                await Assert.That(!childrenOfTypeAfter.Any()).IsTrue().Because($"Children of specified {deleteType} still exists.");
 
                 var xAfter = ConvertToXElement(hostPart, hostElement);
                 await VerifyRemove(xAfter, xbefore, childrenPosition);
@@ -1231,7 +1229,7 @@ public class OpenXmlDomTestBase
                 var xa = xBefore.Attribute(a.GetXName());
                 if (xa is null)
                 {
-                    Assert.Fail(string.Format("Attribute {0} does NOT exist.", a.GetFullName()));
+                    Assert.Fail($"Attribute {a.GetFullName()} does NOT exist.");
                 }
                 else
                 {
@@ -1570,7 +1568,7 @@ public class OpenXmlDomTestBase
             {
                 hostElement.RemoveNamespaceDeclaration(remove.Key!);
 
-                await Assert.That(!hostElement.NamespaceDeclarations.Where(ns => ns.Key == remove.Key).Any()).IsTrue().Because(string.Format("NamespaceDeclaration {0} was NOT removed as expected.", remove.Key));
+                await Assert.That(!hostElement.NamespaceDeclarations.Where(ns => ns.Key == remove.Key).Any()).IsTrue().Because($"NamespaceDeclaration {remove.Key} was NOT removed as expected.");
 
                 main.Save();
             }
@@ -1617,7 +1615,7 @@ public class OpenXmlDomTestBase
                 var nsUri = xBefore.GetNamespaceOfPrefix(ns.Key)!.NamespaceName;
                 if (nsUri is null)
                 {
-                    Assert.Fail(string.Format("NamespaceDeclaration {0} does NOT exist.", ns.Key));
+                    Assert.Fail($"NamespaceDeclaration {ns.Key} does NOT exist.");
                 }
                 else
                 {
@@ -1743,7 +1741,7 @@ public class OpenXmlDomTestBase
                 var result = attributes.Any(a => a.GetFullName() == ca.GetFullName() && a.Value == ca.Value);
                 if (!result)
                 {
-                    Assert.Fail(string.Format("attribute {0} not found with expected value {1}", ca.GetFullName(), ca.Value));
+                    Assert.Fail($"attribute {ca.GetFullName()} not found with expected value {ca.Value}");
                 }
             }
         }
@@ -1843,7 +1841,7 @@ public class OpenXmlDomTestBase
                     var result = attributes.Any(a => a.GetFullName() == ca.GetFullName() && a.Value == ca.Value);
                     if (!result)
                     {
-                        Assert.Fail(string.Format("attribute {0} not found with expected value {1}", ca.GetFullName(), ca.Value));
+                        Assert.Fail($"attribute {ca.GetFullName()} not found with expected value {ca.Value}");
                     }
                 }
 
@@ -2220,7 +2218,7 @@ public class OpenXmlDomTestBase
             {
                 if (!xElement.ElementAt(i).Compare(ConvertToXElement(part, oElement.ElementAt(i))))
                 {
-                    Assert.Fail(string.Format("the Elements at position {0} are different", i));
+                    Assert.Fail($"the Elements at position {i} are different");
                     pass = false;
                     break;
                 }
@@ -2250,14 +2248,14 @@ public class OpenXmlDomTestBase
 
         for (var i = 0; i < childPosition; i++)
         {
-            await Assert.That(resultElement.Elements().ElementAt(i).Compare(originalElement.Elements().ElementAt(i))).IsTrue().Because(string.Format("the child elements at position {0} are not same", i));
+            await Assert.That(resultElement.Elements().ElementAt(i).Compare(originalElement.Elements().ElementAt(i))).IsTrue().Because($"the child elements at position {i} are not same");
         }
 
         if (childPosition < resultElement.Elements().Count())
         {
             for (var i = childPosition; i < resultElement.Elements().Count(); i++)
             {
-                await Assert.That(resultElement.Elements().ElementAt(i).Compare(originalElement.Elements().ElementAt(i + 1))).IsTrue().Because(string.Format("the child elements at position {0} are not same", i));
+                await Assert.That(resultElement.Elements().ElementAt(i).Compare(originalElement.Elements().ElementAt(i + 1))).IsTrue().Because($"the child elements at position {i} are not same");
             }
         }
     }
@@ -2292,7 +2290,7 @@ public class OpenXmlDomTestBase
             }
 
             var expectPos = i - childrenPosition.Count(j => j < i);
-            await Assert.That(resultElement.Elements().ElementAt(expectPos).Compare(originalElement.Elements().ElementAt(i))).IsTrue().Because(string.Format("Child element at position ({0}:{1}) is NOT same.", i, expectPos));
+            await Assert.That(resultElement.Elements().ElementAt(expectPos).Compare(originalElement.Elements().ElementAt(i))).IsTrue().Because($"Child element at position ({i}:{expectPos}) is NOT same.");
         }
     }
     #endregion

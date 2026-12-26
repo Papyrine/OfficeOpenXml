@@ -29,8 +29,8 @@ public class ReaderNavigationTests
     [Test]
     [Arguments(true)]
     [Arguments(false)]
-    public async Task Read(bool readMiscNodes) =>
-        await Navigate(readMiscNodes, (reader, log) =>
+    public Task Read(bool readMiscNodes) =>
+        Navigate(readMiscNodes, (reader, log) =>
         {
             while (log("Read", reader.Read()))
             {
@@ -40,8 +40,8 @@ public class ReaderNavigationTests
     [Test]
     [Arguments(true)]
     [Arguments(false)]
-    public async Task ChildrenAndSiblings(bool readMiscNodes) =>
-        await Navigate(readMiscNodes, (reader, log) =>
+    public Task ChildrenAndSiblings(bool readMiscNodes) =>
+        Navigate(readMiscNodes, (reader, log) =>
         {
             reader.Read();
             log("ReadFirstChild", reader.ReadFirstChild());
@@ -61,8 +61,8 @@ public class ReaderNavigationTests
     [Test]
     [Arguments(true)]
     [Arguments(false)]
-    public async Task Skip(bool readMiscNodes) =>
-        await Navigate(readMiscNodes, (reader, log) =>
+    public Task Skip(bool readMiscNodes) =>
+        Navigate(readMiscNodes, (reader, log) =>
         {
             reader.Read();
             reader.Read();
@@ -77,8 +77,8 @@ public class ReaderNavigationTests
     [Test]
     [Arguments(true)]
     [Arguments(false)]
-    public async Task LoadCurrentElement(bool readMiscNodes) =>
-        await Navigate(readMiscNodes, (reader, log) =>
+    public Task LoadCurrentElement(bool readMiscNodes) =>
+        Navigate(readMiscNodes, (reader, log) =>
         {
             reader.Read();
             reader.Read();
@@ -126,7 +126,7 @@ public class ReaderNavigationTests
 
         using var reader = OpenXmlReader.Create(document.MainDocumentPart);
 
-        Assert.ThrowsExactly<System.Xml.XmlException>(() => reader.Read());
+        Assert.ThrowsExactly<XmlException>(() => reader.Read());
     }
 
     static async Task Navigate(bool readMiscNodes, Action<OpenXmlReader, Func<string, bool?, bool>> navigate)

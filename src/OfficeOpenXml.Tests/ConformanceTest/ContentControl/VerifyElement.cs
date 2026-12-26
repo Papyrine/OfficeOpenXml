@@ -180,7 +180,7 @@ public static class VerifyElement
                     break;
 
                 default:
-                    Assert.Fail(string.Format("Unknown tag appeared. Tag name is [{0}]", tag.Val.Value));
+                    Assert.Fail($"Unknown tag appeared. Tag name is [{tag.Val.Value}]");
                     break;
             }
         }

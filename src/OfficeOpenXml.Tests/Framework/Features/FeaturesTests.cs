@@ -106,7 +106,7 @@ public class FeaturesTests
     [Test]
     public async Task EnumeratesFeaturesOfContainers()
     {
-        using var document = Packaging.WordprocessingDocument.Create(new MemoryStream(), WordprocessingDocumentType.Document);
+        using var document = WordprocessingDocument.Create(new MemoryStream(), WordprocessingDocumentType.Document);
         var part = document.AddMainDocumentPart();
         part.Document = new();
         document.Features.Set("package");

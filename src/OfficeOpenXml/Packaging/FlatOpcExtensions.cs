@@ -38,7 +38,9 @@ public static class FlatOpcExtensions
 
         if (openXmlPackage.Features.Get<IProgrammaticIdentifierFeature>() is { ProgramId: { } progId })
         {
-            instruction = new("mso-application", $@"progid=""{progId}""");
+            instruction = new("mso-application", $"""
+                                                  progid="{progId}"
+                                                  """);
         }
 
         // Save the contents of all parts and relationships that are contained

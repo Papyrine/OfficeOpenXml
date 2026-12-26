@@ -10,7 +10,7 @@ public static class PackageAssert
     /// </summary>
     /// <param name="first">The first OpenXmlPackage</param>
     /// <param name="second">The second OpenXmlPackage</param>
-    public static async Task Equal(OpenXmlPackage first, OpenXmlPackage second) => await Validate(first, second);
+    public static Task Equal(OpenXmlPackage first, OpenXmlPackage second) => Validate(first, second);
 
     /// <summary>
     /// Asserts that two OpenXmlPackage instances do not have the same content.
@@ -21,9 +21,9 @@ public static class PackageAssert
 
     static async Task Validate(OpenXmlPackage first, OpenXmlPackage second)
     {
-        bool IsXml(OpenXmlPart part) => part.ContentType.EndsWith("xml", StringComparison.OrdinalIgnoreCase);
+        static bool IsXml(OpenXmlPart part) => part.ContentType.EndsWith("xml", StringComparison.OrdinalIgnoreCase);
 
-        byte[] GetBytes(Stream stream)
+        static byte[] GetBytes(Stream stream)
         {
             using var ms = new MemoryStream();
             stream.CopyTo(ms);

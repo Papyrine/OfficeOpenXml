@@ -59,26 +59,46 @@ public static class GeneratedDocument
     {
         var properties1 = new Ap.Properties();
         properties1.AddNamespaceDeclaration("vt", "http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes");
-        var template1 = new Ap.Template();
-        template1.Text = "Normal.dotm";
-        var totalTime1 = new Ap.TotalTime();
-        totalTime1.Text = "0";
-        var pages1 = new Ap.Pages();
-        pages1.Text = "1";
-        var words1 = new Ap.Words();
-        words1.Text = "2";
-        var characters1 = new Ap.Characters();
-        characters1.Text = "13";
-        var application1 = new Ap.Application();
-        application1.Text = "Microsoft Office Word";
-        var documentSecurity1 = new Ap.DocumentSecurity();
-        documentSecurity1.Text = "0";
-        var lines1 = new Ap.Lines();
-        lines1.Text = "1";
-        var paragraphs1 = new Ap.Paragraphs();
-        paragraphs1.Text = "1";
-        var scaleCrop1 = new Ap.ScaleCrop();
-        scaleCrop1.Text = "false";
+        var template1 = new Ap.Template
+        {
+            Text = "Normal.dotm"
+        };
+        var totalTime1 = new Ap.TotalTime
+        {
+            Text = "0"
+        };
+        var pages1 = new Ap.Pages
+        {
+            Text = "1"
+        };
+        var words1 = new Ap.Words
+        {
+            Text = "2"
+        };
+        var characters1 = new Ap.Characters
+        {
+            Text = "13"
+        };
+        var application1 = new Ap.Application
+        {
+            Text = "Microsoft Office Word"
+        };
+        var documentSecurity1 = new Ap.DocumentSecurity
+        {
+            Text = "0"
+        };
+        var lines1 = new Ap.Lines
+        {
+            Text = "1"
+        };
+        var paragraphs1 = new Ap.Paragraphs
+        {
+            Text = "1"
+        };
+        var scaleCrop1 = new Ap.ScaleCrop
+        {
+            Text = "false"
+        };
 
         var headingPairs1 = new Ap.HeadingPairs();
 
@@ -89,26 +109,34 @@ public static class GeneratedDocument
         };
 
         var variant1 = new Vt.Variant();
-        var vTLPSTR1 = new Vt.VTLPSTR();
-        vTLPSTR1.Text = "タイトル";
+        var vTLPSTR1 = new Vt.VTLPSTR
+        {
+            Text = "タイトル"
+        };
 
         variant1.Append(vTLPSTR1);
 
         var variant2 = new Vt.Variant();
-        var vTInt321 = new Vt.VTInt32();
-        vTInt321.Text = "1";
+        var vTInt321 = new Vt.VTInt32
+        {
+            Text = "1"
+        };
 
         variant2.Append(vTInt321);
 
         var variant3 = new Vt.Variant();
-        var vTLPSTR2 = new Vt.VTLPSTR();
-        vTLPSTR2.Text = "Title";
+        var vTLPSTR2 = new Vt.VTLPSTR
+        {
+            Text = "Title"
+        };
 
         variant3.Append(vTLPSTR2);
 
         var variant4 = new Vt.Variant();
-        var vTInt322 = new Vt.VTInt32();
-        vTInt322.Text = "1";
+        var vTInt322 = new Vt.VTInt32
+        {
+            Text = "1"
+        };
 
         variant4.Append(vTInt322);
 
@@ -126,27 +154,43 @@ public static class GeneratedDocument
             BaseType = Vt.VectorBaseValues.Lpstr,
             Size = 2U
         };
-        var vTLPSTR3 = new Vt.VTLPSTR();
-        vTLPSTR3.Text = string.Empty;
-        var vTLPSTR4 = new Vt.VTLPSTR();
-        vTLPSTR4.Text = string.Empty;
+        var vTLPSTR3 = new Vt.VTLPSTR
+        {
+            Text = string.Empty
+        };
+        var vTLPSTR4 = new Vt.VTLPSTR
+        {
+            Text = string.Empty
+        };
 
         vTVector2.Append(vTLPSTR3);
         vTVector2.Append(vTLPSTR4);
 
         titlesOfParts1.Append(vTVector2);
-        var company1 = new Ap.Company();
-        company1.Text = string.Empty;
-        var linksUpToDate1 = new Ap.LinksUpToDate();
-        linksUpToDate1.Text = "false";
-        var charactersWithSpaces1 = new Ap.CharactersWithSpaces();
-        charactersWithSpaces1.Text = "14";
-        var sharedDocument1 = new Ap.SharedDocument();
-        sharedDocument1.Text = "false";
-        var hyperlinksChanged1 = new Ap.HyperlinksChanged();
-        hyperlinksChanged1.Text = "false";
-        var applicationVersion1 = new Ap.ApplicationVersion();
-        applicationVersion1.Text = "15.0000";
+        var company1 = new Ap.Company
+        {
+            Text = string.Empty
+        };
+        var linksUpToDate1 = new Ap.LinksUpToDate
+        {
+            Text = "false"
+        };
+        var charactersWithSpaces1 = new Ap.CharactersWithSpaces
+        {
+            Text = "14"
+        };
+        var sharedDocument1 = new Ap.SharedDocument
+        {
+            Text = "false"
+        };
+        var hyperlinksChanged1 = new Ap.HyperlinksChanged
+        {
+            Text = "false"
+        };
+        var applicationVersion1 = new Ap.ApplicationVersion
+        {
+            Text = "15.0000"
+        };
 
         properties1.Append(template1);
         properties1.Append(totalTime1);
@@ -234,8 +278,10 @@ public static class GeneratedDocument
         };
 
         runProperties1.Append(runFonts1);
-        var text1 = new Text();
-        text1.Text = "Test1";
+        var text1 = new Text
+        {
+            Text = "Test1"
+        };
 
         run1.Append(runProperties1);
         run1.Append(text1);
@@ -315,8 +361,10 @@ public static class GeneratedDocument
         };
 
         runProperties4.Append(runFonts2);
-        var text2 = new Text();
-        text2.Text = "Test2";
+        var text2 = new Text
+        {
+            Text = "Test2"
+        };
 
         run4.Append(runProperties4);
         run4.Append(text2);
@@ -4985,7 +5033,7 @@ public static class GeneratedDocument
         {
             Initials = "M.T",
             Author = "Masaki Tamura (Pasona Tech)",
-            Date = System.Xml.XmlConvert.ToDateTime("2012-01-19T19:33:00Z", System.Xml.XmlDateTimeSerializationMode.RoundtripKind),
+            Date = XmlConvert.ToDateTime("2012-01-19T19:33:00Z", XmlDateTimeSerializationMode.RoundtripKind),
             Id = "1"
         };
 
@@ -5028,8 +5076,10 @@ public static class GeneratedDocument
         };
 
         runProperties7.Append(runFonts6);
-        var text3 = new Text();
-        text3.Text = "Comment1";
+        var text3 = new Text
+        {
+            Text = "Comment1"
+        };
 
         run7.Append(runProperties7);
         run7.Append(text3);
@@ -5044,7 +5094,7 @@ public static class GeneratedDocument
         {
             Initials = "M.T",
             Author = "Masaki Tamura (Pasona Tech)",
-            Date = System.Xml.XmlConvert.ToDateTime("2012-01-19T19:33:00Z", System.Xml.XmlDateTimeSerializationMode.RoundtripKind),
+            Date = XmlConvert.ToDateTime("2012-01-19T19:33:00Z", XmlDateTimeSerializationMode.RoundtripKind),
             Id = "2"
         };
 
@@ -5087,8 +5137,10 @@ public static class GeneratedDocument
         };
 
         runProperties9.Append(runFonts7);
-        var text4 = new Text();
-        text4.Text = "Comment2";
+        var text4 = new Text
+        {
+            Text = "Comment2"
+        };
 
         run9.Append(runProperties9);
         run9.Append(text4);
@@ -5103,7 +5155,7 @@ public static class GeneratedDocument
         {
             Initials = "M.T",
             Author = "Masaki Tamura (Pasona Tech)",
-            Date = System.Xml.XmlConvert.ToDateTime("2012-01-19T19:33:00Z", System.Xml.XmlDateTimeSerializationMode.RoundtripKind),
+            Date = XmlConvert.ToDateTime("2012-01-19T19:33:00Z", XmlDateTimeSerializationMode.RoundtripKind),
             Id = "3"
         };
 
@@ -5146,8 +5198,10 @@ public static class GeneratedDocument
         };
 
         runProperties11.Append(runFonts8);
-        var text5 = new Text();
-        text5.Text = "Comment3";
+        var text5 = new Text
+        {
+            Text = "Comment3"
+        };
 
         run11.Append(runProperties11);
         run11.Append(text5);
@@ -5169,8 +5223,8 @@ public static class GeneratedDocument
     {
         document.PackageProperties.Creator = "Masaki Tamura (Pasona Tech)";
         document.PackageProperties.Revision = "2";
-        document.PackageProperties.Created = System.Xml.XmlConvert.ToDateTime("2012-10-05T03:12:00Z", System.Xml.XmlDateTimeSerializationMode.RoundtripKind);
-        document.PackageProperties.Modified = System.Xml.XmlConvert.ToDateTime("2012-10-05T03:12:00Z", System.Xml.XmlDateTimeSerializationMode.RoundtripKind);
+        document.PackageProperties.Created = XmlConvert.ToDateTime("2012-10-05T03:12:00Z", XmlDateTimeSerializationMode.RoundtripKind);
+        document.PackageProperties.Modified = XmlConvert.ToDateTime("2012-10-05T03:12:00Z", XmlDateTimeSerializationMode.RoundtripKind);
         document.PackageProperties.LastModifiedBy = "Dan Ito";
     }
 }

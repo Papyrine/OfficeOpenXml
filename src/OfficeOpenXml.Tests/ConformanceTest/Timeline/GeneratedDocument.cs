@@ -1030,7 +1030,7 @@ public static class GeneratedDocument
             Caption = "ShowTimeLevel1",
             Level = 2U,
             SelectionLevel = 2U,
-            ScrollPosition = System.Xml.XmlConvert.ToDateTime("2003-03-16T00:00:00Z", System.Xml.XmlDateTimeSerializationMode.RoundtripKind)
+            ScrollPosition = XmlConvert.ToDateTime("2003-03-16T00:00:00Z", XmlDateTimeSerializationMode.RoundtripKind)
         };
         X15.Timeline timeline2 = new X15.Timeline
         {
@@ -1039,7 +1039,7 @@ public static class GeneratedDocument
             Caption = "ShowTimeLevel2",
             Level = 2U,
             SelectionLevel = 2U,
-            ScrollPosition = System.Xml.XmlConvert.ToDateTime("2003-03-06T00:00:00Z", System.Xml.XmlDateTimeSerializationMode.RoundtripKind)
+            ScrollPosition = XmlConvert.ToDateTime("2003-03-06T00:00:00Z", XmlDateTimeSerializationMode.RoundtripKind)
         };
 
         timelines1.Append(timeline1);
@@ -4533,25 +4533,25 @@ public static class GeneratedDocument
             ContainsNonDate = false,
             ContainsDate = true,
             ContainsString = false,
-            MinDate = System.Xml.XmlConvert.ToDateTime("2000-01-01T15:40:41Z", System.Xml.XmlDateTimeSerializationMode.RoundtripKind),
-            MaxDate = System.Xml.XmlConvert.ToDateTime("2002-12-30T20:50:43Z", System.Xml.XmlDateTimeSerializationMode.RoundtripKind),
+            MinDate = XmlConvert.ToDateTime("2000-01-01T15:40:41Z", XmlDateTimeSerializationMode.RoundtripKind),
+            MaxDate = XmlConvert.ToDateTime("2002-12-30T20:50:43Z", XmlDateTimeSerializationMode.RoundtripKind),
             Count = 4U
         };
         DateTimeItem dateTimeItem1 = new DateTimeItem
         {
-            Val = System.Xml.XmlConvert.ToDateTime("2000-01-01T15:40:41Z", System.Xml.XmlDateTimeSerializationMode.RoundtripKind)
+            Val = XmlConvert.ToDateTime("2000-01-01T15:40:41Z", XmlDateTimeSerializationMode.RoundtripKind)
         };
         DateTimeItem dateTimeItem2 = new DateTimeItem
         {
-            Val = System.Xml.XmlConvert.ToDateTime("2000-01-02T03:35:07Z", System.Xml.XmlDateTimeSerializationMode.RoundtripKind)
+            Val = XmlConvert.ToDateTime("2000-01-02T03:35:07Z", XmlDateTimeSerializationMode.RoundtripKind)
         };
         DateTimeItem dateTimeItem3 = new DateTimeItem
         {
-            Val = System.Xml.XmlConvert.ToDateTime("2002-12-30T06:43:15Z", System.Xml.XmlDateTimeSerializationMode.RoundtripKind)
+            Val = XmlConvert.ToDateTime("2002-12-30T06:43:15Z", XmlDateTimeSerializationMode.RoundtripKind)
         };
         DateTimeItem dateTimeItem4 = new DateTimeItem
         {
-            Val = System.Xml.XmlConvert.ToDateTime("2002-12-30T20:50:43Z", System.Xml.XmlDateTimeSerializationMode.RoundtripKind)
+            Val = XmlConvert.ToDateTime("2002-12-30T20:50:43Z", XmlDateTimeSerializationMode.RoundtripKind)
         };
 
         sharedItems1.Append(dateTimeItem1);
@@ -4567,8 +4567,8 @@ public static class GeneratedDocument
         RangeProperties rangeProperties1 = new RangeProperties
         {
             GroupBy = GroupByValues.Months,
-            StartDate = System.Xml.XmlConvert.ToDateTime("2000-01-01T15:40:41Z", System.Xml.XmlDateTimeSerializationMode.RoundtripKind),
-            EndDate = System.Xml.XmlConvert.ToDateTime("2002-12-30T20:50:43Z", System.Xml.XmlDateTimeSerializationMode.RoundtripKind)
+            StartDate = XmlConvert.ToDateTime("2000-01-01T15:40:41Z", XmlDateTimeSerializationMode.RoundtripKind),
+            EndDate = XmlConvert.ToDateTime("2002-12-30T20:50:43Z", XmlDateTimeSerializationMode.RoundtripKind)
         };
 
         GroupItems groupItems1 = new GroupItems
@@ -4770,25 +4770,25 @@ public static class GeneratedDocument
             ContainsNonDate = false,
             ContainsDate = true,
             ContainsString = false,
-            MinDate = System.Xml.XmlConvert.ToDateTime("2000-01-06T15:40:41Z", System.Xml.XmlDateTimeSerializationMode.RoundtripKind),
-            MaxDate = System.Xml.XmlConvert.ToDateTime("2003-01-03T06:43:15Z", System.Xml.XmlDateTimeSerializationMode.RoundtripKind),
+            MinDate = XmlConvert.ToDateTime("2000-01-06T15:40:41Z", XmlDateTimeSerializationMode.RoundtripKind),
+            MaxDate = XmlConvert.ToDateTime("2003-01-03T06:43:15Z", XmlDateTimeSerializationMode.RoundtripKind),
             Count = 4U
         };
         DateTimeItem dateTimeItem5 = new DateTimeItem
         {
-            Val = System.Xml.XmlConvert.ToDateTime("2000-01-06T15:40:41Z", System.Xml.XmlDateTimeSerializationMode.RoundtripKind)
+            Val = XmlConvert.ToDateTime("2000-01-06T15:40:41Z", XmlDateTimeSerializationMode.RoundtripKind)
         };
         DateTimeItem dateTimeItem6 = new DateTimeItem
         {
-            Val = System.Xml.XmlConvert.ToDateTime("2000-01-07T03:35:07Z", System.Xml.XmlDateTimeSerializationMode.RoundtripKind)
+            Val = XmlConvert.ToDateTime("2000-01-07T03:35:07Z", XmlDateTimeSerializationMode.RoundtripKind)
         };
         DateTimeItem dateTimeItem7 = new DateTimeItem
         {
-            Val = System.Xml.XmlConvert.ToDateTime("2003-01-03T06:43:15Z", System.Xml.XmlDateTimeSerializationMode.RoundtripKind)
+            Val = XmlConvert.ToDateTime("2003-01-03T06:43:15Z", XmlDateTimeSerializationMode.RoundtripKind)
         };
         DateTimeItem dateTimeItem8 = new DateTimeItem
         {
-            Val = System.Xml.XmlConvert.ToDateTime("2002-12-31T20:50:43Z", System.Xml.XmlDateTimeSerializationMode.RoundtripKind)
+            Val = XmlConvert.ToDateTime("2002-12-31T20:50:43Z", XmlDateTimeSerializationMode.RoundtripKind)
         };
 
         sharedItems5.Append(dateTimeItem5);
@@ -4821,8 +4821,8 @@ public static class GeneratedDocument
         RangeProperties rangeProperties2 = new RangeProperties
         {
             GroupBy = GroupByValues.Years,
-            StartDate = System.Xml.XmlConvert.ToDateTime("2000-01-01T15:40:41Z", System.Xml.XmlDateTimeSerializationMode.RoundtripKind),
-            EndDate = System.Xml.XmlConvert.ToDateTime("2002-12-30T20:50:43Z", System.Xml.XmlDateTimeSerializationMode.RoundtripKind)
+            StartDate = XmlConvert.ToDateTime("2000-01-01T15:40:41Z", XmlDateTimeSerializationMode.RoundtripKind),
+            EndDate = XmlConvert.ToDateTime("2002-12-30T20:50:43Z", XmlDateTimeSerializationMode.RoundtripKind)
         };
 
         GroupItems groupItems2 = new GroupItems
@@ -5069,8 +5069,8 @@ public static class GeneratedDocument
         };
         X15.BoundsTimelineRange boundsTimelineRange1 = new X15.BoundsTimelineRange
         {
-            StartDate = System.Xml.XmlConvert.ToDateTime("2000-01-01T00:00:00Z", System.Xml.XmlDateTimeSerializationMode.RoundtripKind),
-            EndDate = System.Xml.XmlConvert.ToDateTime("2004-01-01T00:00:00Z", System.Xml.XmlDateTimeSerializationMode.RoundtripKind)
+            StartDate = XmlConvert.ToDateTime("2000-01-01T00:00:00Z", XmlDateTimeSerializationMode.RoundtripKind),
+            EndDate = XmlConvert.ToDateTime("2004-01-01T00:00:00Z", XmlDateTimeSerializationMode.RoundtripKind)
         };
 
         timelineState1.Append(boundsTimelineRange1);
@@ -5365,7 +5365,7 @@ public static class GeneratedDocument
             Caption = "Cache1",
             Level = 2U,
             SelectionLevel = 2U,
-            ScrollPosition = System.Xml.XmlConvert.ToDateTime("2002-03-15T00:00:00Z", System.Xml.XmlDateTimeSerializationMode.RoundtripKind)
+            ScrollPosition = XmlConvert.ToDateTime("2002-03-15T00:00:00Z", XmlDateTimeSerializationMode.RoundtripKind)
         };
         X15.Timeline timeline4 = new X15.Timeline
         {
@@ -5374,7 +5374,7 @@ public static class GeneratedDocument
             Caption = "Cache2",
             Level = 2U,
             SelectionLevel = 2U,
-            ScrollPosition = System.Xml.XmlConvert.ToDateTime("2002-03-09T00:00:00Z", System.Xml.XmlDateTimeSerializationMode.RoundtripKind)
+            ScrollPosition = XmlConvert.ToDateTime("2002-03-09T00:00:00Z", XmlDateTimeSerializationMode.RoundtripKind)
         };
 
         timelines2.Append(timeline3);
@@ -7417,29 +7417,29 @@ public static class GeneratedDocument
             ContainsNonDate = false,
             ContainsDate = true,
             ContainsString = false,
-            MinDate = System.Xml.XmlConvert.ToDateTime("2000-01-01T13:54:32Z", System.Xml.XmlDateTimeSerializationMode.RoundtripKind),
-            MaxDate = System.Xml.XmlConvert.ToDateTime("2002-12-30T22:26:24Z", System.Xml.XmlDateTimeSerializationMode.RoundtripKind),
+            MinDate = XmlConvert.ToDateTime("2000-01-01T13:54:32Z", XmlDateTimeSerializationMode.RoundtripKind),
+            MaxDate = XmlConvert.ToDateTime("2002-12-30T22:26:24Z", XmlDateTimeSerializationMode.RoundtripKind),
             Count = 5U
         };
         DateTimeItem dateTimeItem9 = new DateTimeItem
         {
-            Val = System.Xml.XmlConvert.ToDateTime("2000-01-01T13:54:32Z", System.Xml.XmlDateTimeSerializationMode.RoundtripKind)
+            Val = XmlConvert.ToDateTime("2000-01-01T13:54:32Z", XmlDateTimeSerializationMode.RoundtripKind)
         };
         DateTimeItem dateTimeItem10 = new DateTimeItem
         {
-            Val = System.Xml.XmlConvert.ToDateTime("2000-01-01T15:32:03Z", System.Xml.XmlDateTimeSerializationMode.RoundtripKind)
+            Val = XmlConvert.ToDateTime("2000-01-01T15:32:03Z", XmlDateTimeSerializationMode.RoundtripKind)
         };
         DateTimeItem dateTimeItem11 = new DateTimeItem
         {
-            Val = System.Xml.XmlConvert.ToDateTime("2000-01-01T16:56:19Z", System.Xml.XmlDateTimeSerializationMode.RoundtripKind)
+            Val = XmlConvert.ToDateTime("2000-01-01T16:56:19Z", XmlDateTimeSerializationMode.RoundtripKind)
         };
         DateTimeItem dateTimeItem12 = new DateTimeItem
         {
-            Val = System.Xml.XmlConvert.ToDateTime("2000-01-01T18:04:48Z", System.Xml.XmlDateTimeSerializationMode.RoundtripKind)
+            Val = XmlConvert.ToDateTime("2000-01-01T18:04:48Z", XmlDateTimeSerializationMode.RoundtripKind)
         };
         DateTimeItem dateTimeItem13 = new DateTimeItem
         {
-            Val = System.Xml.XmlConvert.ToDateTime("2002-12-30T22:26:24Z", System.Xml.XmlDateTimeSerializationMode.RoundtripKind)
+            Val = XmlConvert.ToDateTime("2002-12-30T22:26:24Z", XmlDateTimeSerializationMode.RoundtripKind)
         };
 
         sharedItems7.Append(dateTimeItem9);
@@ -7566,8 +7566,8 @@ public static class GeneratedDocument
             ContainsNonDate = false,
             ContainsDate = true,
             ContainsString = false,
-            MinDate = System.Xml.XmlConvert.ToDateTime("2000-01-02T04:31:50Z", System.Xml.XmlDateTimeSerializationMode.RoundtripKind),
-            MaxDate = System.Xml.XmlConvert.ToDateTime("2003-01-01T04:01:28Z", System.Xml.XmlDateTimeSerializationMode.RoundtripKind)
+            MinDate = XmlConvert.ToDateTime("2000-01-02T04:31:50Z", XmlDateTimeSerializationMode.RoundtripKind),
+            MaxDate = XmlConvert.ToDateTime("2003-01-01T04:01:28Z", XmlDateTimeSerializationMode.RoundtripKind)
         };
 
         cacheField12.Append(sharedItems11);
@@ -7639,7 +7639,7 @@ public static class GeneratedDocument
         };
         DateTimeItem dateTimeItem14 = new DateTimeItem
         {
-            Val = System.Xml.XmlConvert.ToDateTime("2000-01-02T04:31:50Z", System.Xml.XmlDateTimeSerializationMode.RoundtripKind)
+            Val = XmlConvert.ToDateTime("2000-01-02T04:31:50Z", XmlDateTimeSerializationMode.RoundtripKind)
         };
         StringItem stringItem44 = new StringItem
         {
@@ -7672,7 +7672,7 @@ public static class GeneratedDocument
         };
         DateTimeItem dateTimeItem15 = new DateTimeItem
         {
-            Val = System.Xml.XmlConvert.ToDateTime("2000-01-04T03:14:24Z", System.Xml.XmlDateTimeSerializationMode.RoundtripKind)
+            Val = XmlConvert.ToDateTime("2000-01-04T03:14:24Z", XmlDateTimeSerializationMode.RoundtripKind)
         };
         StringItem stringItem45 = new StringItem
         {
@@ -7705,7 +7705,7 @@ public static class GeneratedDocument
         };
         DateTimeItem dateTimeItem16 = new DateTimeItem
         {
-            Val = System.Xml.XmlConvert.ToDateTime("2000-01-03T11:10:19Z", System.Xml.XmlDateTimeSerializationMode.RoundtripKind)
+            Val = XmlConvert.ToDateTime("2000-01-03T11:10:19Z", XmlDateTimeSerializationMode.RoundtripKind)
         };
         StringItem stringItem46 = new StringItem
         {
@@ -7738,7 +7738,7 @@ public static class GeneratedDocument
         };
         DateTimeItem dateTimeItem17 = new DateTimeItem
         {
-            Val = System.Xml.XmlConvert.ToDateTime("2000-01-02T06:54:09Z", System.Xml.XmlDateTimeSerializationMode.RoundtripKind)
+            Val = XmlConvert.ToDateTime("2000-01-02T06:54:09Z", XmlDateTimeSerializationMode.RoundtripKind)
         };
         StringItem stringItem47 = new StringItem
         {
@@ -7771,7 +7771,7 @@ public static class GeneratedDocument
         };
         DateTimeItem dateTimeItem18 = new DateTimeItem
         {
-            Val = System.Xml.XmlConvert.ToDateTime("2003-01-01T04:01:28Z", System.Xml.XmlDateTimeSerializationMode.RoundtripKind)
+            Val = XmlConvert.ToDateTime("2003-01-01T04:01:28Z", XmlDateTimeSerializationMode.RoundtripKind)
         };
         StringItem stringItem48 = new StringItem
         {
@@ -7822,8 +7822,8 @@ public static class GeneratedDocument
         };
         X15.BoundsTimelineRange boundsTimelineRange2 = new X15.BoundsTimelineRange
         {
-            StartDate = System.Xml.XmlConvert.ToDateTime("2000-01-01T00:00:00Z", System.Xml.XmlDateTimeSerializationMode.RoundtripKind),
-            EndDate = System.Xml.XmlConvert.ToDateTime("2004-01-01T00:00:00Z", System.Xml.XmlDateTimeSerializationMode.RoundtripKind)
+            StartDate = XmlConvert.ToDateTime("2000-01-01T00:00:00Z", XmlDateTimeSerializationMode.RoundtripKind),
+            EndDate = XmlConvert.ToDateTime("2004-01-01T00:00:00Z", XmlDateTimeSerializationMode.RoundtripKind)
         };
 
         timelineState2.Append(boundsTimelineRange2);
@@ -8169,7 +8169,7 @@ public static class GeneratedDocument
             Caption = "ShowSelectionLabel1",
             Level = 2U,
             SelectionLevel = 2U,
-            ScrollPosition = System.Xml.XmlConvert.ToDateTime("2003-03-16T00:00:00Z", System.Xml.XmlDateTimeSerializationMode.RoundtripKind)
+            ScrollPosition = XmlConvert.ToDateTime("2003-03-16T00:00:00Z", XmlDateTimeSerializationMode.RoundtripKind)
         };
         X15.Timeline timeline6 = new X15.Timeline
         {
@@ -8178,7 +8178,7 @@ public static class GeneratedDocument
             Caption = "ShowSelectionLabel2",
             Level = 2U,
             SelectionLevel = 2U,
-            ScrollPosition = System.Xml.XmlConvert.ToDateTime("2003-03-16T00:00:00Z", System.Xml.XmlDateTimeSerializationMode.RoundtripKind)
+            ScrollPosition = XmlConvert.ToDateTime("2003-03-16T00:00:00Z", XmlDateTimeSerializationMode.RoundtripKind)
         };
 
         timelines3.Append(timeline5);
@@ -11516,8 +11516,8 @@ public static class GeneratedDocument
         };
         X15.BoundsTimelineRange boundsTimelineRange3 = new X15.BoundsTimelineRange
         {
-            StartDate = System.Xml.XmlConvert.ToDateTime("2000-01-01T00:00:00Z", System.Xml.XmlDateTimeSerializationMode.RoundtripKind),
-            EndDate = System.Xml.XmlConvert.ToDateTime("2004-01-01T00:00:00Z", System.Xml.XmlDateTimeSerializationMode.RoundtripKind)
+            StartDate = XmlConvert.ToDateTime("2000-01-01T00:00:00Z", XmlDateTimeSerializationMode.RoundtripKind),
+            EndDate = XmlConvert.ToDateTime("2004-01-01T00:00:00Z", XmlDateTimeSerializationMode.RoundtripKind)
         };
 
         timelineState3.Append(boundsTimelineRange3);
@@ -13163,8 +13163,8 @@ public static class GeneratedDocument
         };
         X15.BoundsTimelineRange boundsTimelineRange4 = new X15.BoundsTimelineRange
         {
-            StartDate = System.Xml.XmlConvert.ToDateTime("2000-01-01T00:00:00Z", System.Xml.XmlDateTimeSerializationMode.RoundtripKind),
-            EndDate = System.Xml.XmlConvert.ToDateTime("2004-01-01T00:00:00Z", System.Xml.XmlDateTimeSerializationMode.RoundtripKind)
+            StartDate = XmlConvert.ToDateTime("2000-01-01T00:00:00Z", XmlDateTimeSerializationMode.RoundtripKind),
+            EndDate = XmlConvert.ToDateTime("2004-01-01T00:00:00Z", XmlDateTimeSerializationMode.RoundtripKind)
         };
 
         timelineState4.Append(boundsTimelineRange4);
@@ -13203,13 +13203,13 @@ public static class GeneratedDocument
         };
         X15.SelectionTimelineRange selectionTimelineRange1 = new X15.SelectionTimelineRange
         {
-            StartDate = System.Xml.XmlConvert.ToDateTime("2000-01-01T00:00:00Z", System.Xml.XmlDateTimeSerializationMode.RoundtripKind),
-            EndDate = System.Xml.XmlConvert.ToDateTime("2003-12-31T00:00:00Z", System.Xml.XmlDateTimeSerializationMode.RoundtripKind)
+            StartDate = XmlConvert.ToDateTime("2000-01-01T00:00:00Z", XmlDateTimeSerializationMode.RoundtripKind),
+            EndDate = XmlConvert.ToDateTime("2003-12-31T00:00:00Z", XmlDateTimeSerializationMode.RoundtripKind)
         };
         X15.BoundsTimelineRange boundsTimelineRange5 = new X15.BoundsTimelineRange
         {
-            StartDate = System.Xml.XmlConvert.ToDateTime("2000-01-01T00:00:00Z", System.Xml.XmlDateTimeSerializationMode.RoundtripKind),
-            EndDate = System.Xml.XmlConvert.ToDateTime("2004-01-01T00:00:00Z", System.Xml.XmlDateTimeSerializationMode.RoundtripKind)
+            StartDate = XmlConvert.ToDateTime("2000-01-01T00:00:00Z", XmlDateTimeSerializationMode.RoundtripKind),
+            EndDate = XmlConvert.ToDateTime("2004-01-01T00:00:00Z", XmlDateTimeSerializationMode.RoundtripKind)
         };
 
         timelineState5.Append(selectionTimelineRange1);
@@ -14753,7 +14753,7 @@ public static class GeneratedDocument
             Caption = "ShowHeader1",
             Level = 2U,
             SelectionLevel = 2U,
-            ScrollPosition = System.Xml.XmlConvert.ToDateTime("2003-03-16T00:00:00Z", System.Xml.XmlDateTimeSerializationMode.RoundtripKind)
+            ScrollPosition = XmlConvert.ToDateTime("2003-03-16T00:00:00Z", XmlDateTimeSerializationMode.RoundtripKind)
         };
         X15.Timeline timeline8 = new X15.Timeline
         {
@@ -14762,7 +14762,7 @@ public static class GeneratedDocument
             Caption = "ShowHeader2",
             Level = 2U,
             SelectionLevel = 2U,
-            ScrollPosition = System.Xml.XmlConvert.ToDateTime("2003-03-16T00:00:00Z", System.Xml.XmlDateTimeSerializationMode.RoundtripKind)
+            ScrollPosition = XmlConvert.ToDateTime("2003-03-16T00:00:00Z", XmlDateTimeSerializationMode.RoundtripKind)
         };
 
         timelines4.Append(timeline7);
@@ -18265,7 +18265,7 @@ public static class GeneratedDocument
             Caption = "Style1",
             Level = 2U,
             SelectionLevel = 2U,
-            ScrollPosition = System.Xml.XmlConvert.ToDateTime("2003-03-16T00:00:00Z", System.Xml.XmlDateTimeSerializationMode.RoundtripKind)
+            ScrollPosition = XmlConvert.ToDateTime("2003-03-16T00:00:00Z", XmlDateTimeSerializationMode.RoundtripKind)
         };
         X15.Timeline timeline10 = new X15.Timeline
         {
@@ -18274,7 +18274,7 @@ public static class GeneratedDocument
             Caption = "Style2",
             Level = 2U,
             SelectionLevel = 2U,
-            ScrollPosition = System.Xml.XmlConvert.ToDateTime("2003-03-16T00:00:00Z", System.Xml.XmlDateTimeSerializationMode.RoundtripKind),
+            ScrollPosition = XmlConvert.ToDateTime("2003-03-16T00:00:00Z", XmlDateTimeSerializationMode.RoundtripKind),
             Style = "TimeSlicerStyleLight2"
         };
 
@@ -22990,7 +22990,7 @@ public static class GeneratedDocument
             Caption = "Caption1",
             Level = 2U,
             SelectionLevel = 2U,
-            ScrollPosition = System.Xml.XmlConvert.ToDateTime("2003-03-16T00:00:00Z", System.Xml.XmlDateTimeSerializationMode.RoundtripKind)
+            ScrollPosition = XmlConvert.ToDateTime("2003-03-16T00:00:00Z", XmlDateTimeSerializationMode.RoundtripKind)
         };
         X15.Timeline timeline12 = new X15.Timeline
         {
@@ -22999,7 +22999,7 @@ public static class GeneratedDocument
             Caption = "Caption2",
             Level = 2U,
             SelectionLevel = 2U,
-            ScrollPosition = System.Xml.XmlConvert.ToDateTime("2003-03-16T00:00:00Z", System.Xml.XmlDateTimeSerializationMode.RoundtripKind)
+            ScrollPosition = XmlConvert.ToDateTime("2003-03-16T00:00:00Z", XmlDateTimeSerializationMode.RoundtripKind)
         };
 
         timelines6.Append(timeline11);
@@ -26053,8 +26053,8 @@ public static class GeneratedDocument
         };
         X15.BoundsTimelineRange boundsTimelineRange6 = new X15.BoundsTimelineRange
         {
-            StartDate = System.Xml.XmlConvert.ToDateTime("2000-01-01T00:00:00Z", System.Xml.XmlDateTimeSerializationMode.RoundtripKind),
-            EndDate = System.Xml.XmlConvert.ToDateTime("2004-01-01T00:00:00Z", System.Xml.XmlDateTimeSerializationMode.RoundtripKind)
+            StartDate = XmlConvert.ToDateTime("2000-01-01T00:00:00Z", XmlDateTimeSerializationMode.RoundtripKind),
+            EndDate = XmlConvert.ToDateTime("2004-01-01T00:00:00Z", XmlDateTimeSerializationMode.RoundtripKind)
         };
 
         timelineState6.Append(boundsTimelineRange6);
@@ -27430,7 +27430,7 @@ public static class GeneratedDocument
             Caption = "ScrollPosition1",
             Level = 2U,
             SelectionLevel = 2U,
-            ScrollPosition = System.Xml.XmlConvert.ToDateTime("2003-03-16T00:00:00Z", System.Xml.XmlDateTimeSerializationMode.RoundtripKind)
+            ScrollPosition = XmlConvert.ToDateTime("2003-03-16T00:00:00Z", XmlDateTimeSerializationMode.RoundtripKind)
         };
         X15.Timeline timeline14 = new X15.Timeline
         {
@@ -27439,7 +27439,7 @@ public static class GeneratedDocument
             Caption = "ScrollPosition2",
             Level = 2U,
             SelectionLevel = 2U,
-            ScrollPosition = System.Xml.XmlConvert.ToDateTime("2003-03-16T00:00:00Z", System.Xml.XmlDateTimeSerializationMode.RoundtripKind)
+            ScrollPosition = XmlConvert.ToDateTime("2003-03-16T00:00:00Z", XmlDateTimeSerializationMode.RoundtripKind)
         };
 
         timelines7.Append(timeline13);
@@ -31203,8 +31203,8 @@ public static class GeneratedDocument
         };
         X15.BoundsTimelineRange boundsTimelineRange7 = new X15.BoundsTimelineRange
         {
-            StartDate = System.Xml.XmlConvert.ToDateTime("2000-01-01T00:00:00Z", System.Xml.XmlDateTimeSerializationMode.RoundtripKind),
-            EndDate = System.Xml.XmlConvert.ToDateTime("2004-01-01T00:00:00Z", System.Xml.XmlDateTimeSerializationMode.RoundtripKind)
+            StartDate = XmlConvert.ToDateTime("2000-01-01T00:00:00Z", XmlDateTimeSerializationMode.RoundtripKind),
+            EndDate = XmlConvert.ToDateTime("2004-01-01T00:00:00Z", XmlDateTimeSerializationMode.RoundtripKind)
         };
 
         timelineState7.Append(boundsTimelineRange7);
@@ -31550,7 +31550,7 @@ public static class GeneratedDocument
             Caption = "Level1",
             Level = 2U,
             SelectionLevel = 2U,
-            ScrollPosition = System.Xml.XmlConvert.ToDateTime("2003-03-16T00:00:00Z", System.Xml.XmlDateTimeSerializationMode.RoundtripKind)
+            ScrollPosition = XmlConvert.ToDateTime("2003-03-16T00:00:00Z", XmlDateTimeSerializationMode.RoundtripKind)
         };
         X15.Timeline timeline16 = new X15.Timeline
         {
@@ -31559,7 +31559,7 @@ public static class GeneratedDocument
             Caption = "Level2",
             Level = 2U,
             SelectionLevel = 2U,
-            ScrollPosition = System.Xml.XmlConvert.ToDateTime("2003-03-06T00:00:00Z", System.Xml.XmlDateTimeSerializationMode.RoundtripKind)
+            ScrollPosition = XmlConvert.ToDateTime("2003-03-06T00:00:00Z", XmlDateTimeSerializationMode.RoundtripKind)
         };
         X15.Timeline timeline17 = new X15.Timeline
         {
@@ -31568,7 +31568,7 @@ public static class GeneratedDocument
             Caption = "Level3",
             Level = 2U,
             SelectionLevel = 2U,
-            ScrollPosition = System.Xml.XmlConvert.ToDateTime("2003-03-16T00:00:00Z", System.Xml.XmlDateTimeSerializationMode.RoundtripKind)
+            ScrollPosition = XmlConvert.ToDateTime("2003-03-16T00:00:00Z", XmlDateTimeSerializationMode.RoundtripKind)
         };
         X15.Timeline timeline18 = new X15.Timeline
         {
@@ -31577,7 +31577,7 @@ public static class GeneratedDocument
             Caption = "Level4",
             Level = 2U,
             SelectionLevel = 2U,
-            ScrollPosition = System.Xml.XmlConvert.ToDateTime("2003-03-16T00:00:00Z", System.Xml.XmlDateTimeSerializationMode.RoundtripKind)
+            ScrollPosition = XmlConvert.ToDateTime("2003-03-16T00:00:00Z", XmlDateTimeSerializationMode.RoundtripKind)
         };
 
         timelines8.Append(timeline15);
@@ -35213,7 +35213,7 @@ public static class GeneratedDocument
             Caption = "ShowHorizontalScrollbar1",
             Level = 2U,
             SelectionLevel = 0U,
-            ScrollPosition = System.Xml.XmlConvert.ToDateTime("2003-03-06T00:00:00Z", System.Xml.XmlDateTimeSerializationMode.RoundtripKind)
+            ScrollPosition = XmlConvert.ToDateTime("2003-03-06T00:00:00Z", XmlDateTimeSerializationMode.RoundtripKind)
         };
         X15.Timeline timeline20 = new X15.Timeline
         {
@@ -35222,7 +35222,7 @@ public static class GeneratedDocument
             Caption = "ShowHorizontalScrollbar2",
             Level = 2U,
             SelectionLevel = 0U,
-            ScrollPosition = System.Xml.XmlConvert.ToDateTime("2003-03-16T00:00:00Z", System.Xml.XmlDateTimeSerializationMode.RoundtripKind)
+            ScrollPosition = XmlConvert.ToDateTime("2003-03-16T00:00:00Z", XmlDateTimeSerializationMode.RoundtripKind)
         };
 
         timelines9.Append(timeline19);
@@ -38911,8 +38911,8 @@ public static class GeneratedDocument
         };
         X15.BoundsTimelineRange boundsTimelineRange8 = new X15.BoundsTimelineRange
         {
-            StartDate = System.Xml.XmlConvert.ToDateTime("2000-01-01T00:00:00Z", System.Xml.XmlDateTimeSerializationMode.RoundtripKind),
-            EndDate = System.Xml.XmlConvert.ToDateTime("2003-01-01T00:00:00Z", System.Xml.XmlDateTimeSerializationMode.RoundtripKind)
+            StartDate = XmlConvert.ToDateTime("2000-01-01T00:00:00Z", XmlDateTimeSerializationMode.RoundtripKind),
+            EndDate = XmlConvert.ToDateTime("2003-01-01T00:00:00Z", XmlDateTimeSerializationMode.RoundtripKind)
         };
 
         timelineState8.Append(boundsTimelineRange8);
@@ -38951,8 +38951,8 @@ public static class GeneratedDocument
         };
         X15.BoundsTimelineRange boundsTimelineRange9 = new X15.BoundsTimelineRange
         {
-            StartDate = System.Xml.XmlConvert.ToDateTime("2000-01-01T00:00:00Z", System.Xml.XmlDateTimeSerializationMode.RoundtripKind),
-            EndDate = System.Xml.XmlConvert.ToDateTime("2004-01-01T00:00:00Z", System.Xml.XmlDateTimeSerializationMode.RoundtripKind)
+            StartDate = XmlConvert.ToDateTime("2000-01-01T00:00:00Z", XmlDateTimeSerializationMode.RoundtripKind),
+            EndDate = XmlConvert.ToDateTime("2004-01-01T00:00:00Z", XmlDateTimeSerializationMode.RoundtripKind)
         };
 
         timelineState9.Append(boundsTimelineRange9);
@@ -38966,8 +38966,8 @@ public static class GeneratedDocument
     static void SetPackageProperties(OpenXmlPackage document)
     {
         document.PackageProperties.Creator = "Masaki Tamura (Pasona Tech)";
-        document.PackageProperties.Created = System.Xml.XmlConvert.ToDateTime("2011-12-19T07:19:18Z", System.Xml.XmlDateTimeSerializationMode.RoundtripKind);
-        document.PackageProperties.Modified = System.Xml.XmlConvert.ToDateTime("2012-10-03T08:48:40Z", System.Xml.XmlDateTimeSerializationMode.RoundtripKind);
+        document.PackageProperties.Created = XmlConvert.ToDateTime("2011-12-19T07:19:18Z", XmlDateTimeSerializationMode.RoundtripKind);
+        document.PackageProperties.Modified = XmlConvert.ToDateTime("2012-10-03T08:48:40Z", XmlDateTimeSerializationMode.RoundtripKind);
         document.PackageProperties.LastModifiedBy = "Dan Ito";
     }
 }

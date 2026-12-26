@@ -27,20 +27,22 @@ public class OpenXmlPackageTests
 
     // Contents of the application/xhtml+xml altChunk part.
     const string xhtmlString =
-        @"<!DOCTYPE html PUBLIC ""-//W3C//DTD XHTML 1.0 Transitional//EN"" ""http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"">
-<html xmlns=""http://www.w3.org/1999/xhtml"">
-<head>
-  <title>Title of XHTML Document</title>
-</head>
-<body>
-  <h1>XHTML Document Heading</h1>
-  <p>This is a paragraph.</p>
-</body>
-</html>";
+        """
+        <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+        <html xmlns="http://www.w3.org/1999/xhtml">
+        <head>
+          <title>Title of XHTML Document</title>
+        </head>
+        <body>
+          <h1>XHTML Document Heading</h1>
+          <p>This is a paragraph.</p>
+        </body>
+        </html>
+        """;
 
     // Contents of the application/xml altChunk part.
     const string xmlString =
-        @"<?xml version=""1.0"" encoding=""UTF-8"" standalone=""yes""?><root><element>Some text</element></root>";
+        """<?xml version="1.0" encoding="UTF-8" standalone="yes"?><root><element>Some text</element></root>""";
 
     // XML namespace of Flat OPC documents.
     static readonly XNamespace pkg = "http://schemas.microsoft.com/office/2006/xmlPackage";

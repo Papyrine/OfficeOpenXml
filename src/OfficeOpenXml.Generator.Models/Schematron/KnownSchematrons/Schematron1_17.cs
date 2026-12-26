@@ -22,9 +22,8 @@ record Schematron1_17(ElementReference Type, AttributeReference Attribute1, Attr
 
         var canEqual = tree.Root.Text == "<" ? false : true;
 
-        for (var i = 0; i < contextElements.Length; i++)
+        foreach (var type in contextElements)
         {
-            var type = contextElements[i];
             var attribute1 = ParseContext.ParseAttribute(paraNodes[0].Text);
             var attribute2 = ParseContext.ParseAttribute(paraNodes[1].Text);
 

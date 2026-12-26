@@ -20,14 +20,13 @@ record Schematron1_16(ElementReference Type, IReadOnlyCollection<AttributeRefere
 
         var contextElements = ParseContext.ParseContextElement(data.Context, [paraNodes[0].Text, paraNodes[1].Text]);
 
-        for (var i = 0; i < contextElements.Length; i++)
+        foreach (var type in contextElements)
         {
-            var type = contextElements[i];
             var attributes = new List<AttributeReference>();
 
-            for (var j = 0; j < paraNodes.Length; j++)
+            foreach (var t in paraNodes)
             {
-                var attr = ParseContext.ParseAttribute(paraNodes[j].Text);
+                var attr = ParseContext.ParseAttribute(t.Text);
                 if (!attributes.Contains(attr))
                 {
                     attributes.Add(attr);

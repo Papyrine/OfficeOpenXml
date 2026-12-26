@@ -81,7 +81,8 @@ abstract class SchematronVisitor<T>
         {
             return Visit(a2_3);
         }
-        else if (schematron is Schematron3_1 a3_1)
+
+        if (schematron is Schematron3_1 a3_1)
         {
             return Visit(a3_1);
         }

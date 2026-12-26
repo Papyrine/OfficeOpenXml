@@ -1890,7 +1890,7 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
 
         if (element is OpenXmlUnknownElement)
         {
-            Assert.Fail(string.Format("Element {0} is loaded as OpenXmlUnknownElement, instead of expected LockedCanvasElement.", element.Path()));
+            Assert.Fail($"Element {element.Path()} is loaded as OpenXmlUnknownElement, instead of expected LockedCanvasElement.");
         }
     }
 
@@ -1915,7 +1915,7 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
         }
         catch (NullReferenceException ex)
         {
-            Assert.Fail(string.Format("{0} thrown out unexpected.\n{1}", ex.GetType().FullName, ex.ToString()));
+            Assert.Fail($"{ex.GetType().FullName} thrown out unexpected.\n{ex.ToString()}");
         }
     }
 
@@ -1941,7 +1941,7 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
             var ignorable = fonts!.GetAttributes().Where(a => a.LocalName == "Ignorable" && a.Value == "w14").FirstOrDefault();
             if (ignorable == default(OpenXmlAttribute))
             {
-                Assert.Fail(string.Format("No mc:Ignorable attribute with value {0} exists", "w14"));
+                Assert.Fail($"No mc:Ignorable attribute with value {"w14"} exists");
             }
 
             var w14ns = fonts.OuterXml.Contains(@"xmlns:w14=""http://schemas.microsoft.com/office/word/2010/wordml");
@@ -1963,7 +1963,7 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
             var ignorable = fonts!.GetAttributes().Where(a => a.LocalName == "Ignorable" && a.Value == "w14").FirstOrDefault();
             if (ignorable == default(OpenXmlAttribute))
             {
-                Assert.Fail(string.Format("No mc:Ignorable attribute with value {0} exists", "w14"));
+                Assert.Fail($"No mc:Ignorable attribute with value {"w14"} exists");
             }
 
             var w14ns = fonts.OuterXml.Contains(@"xmlns:w14=""http://schemas.microsoft.com/office/word/2010/wordml");

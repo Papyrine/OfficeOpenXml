@@ -10826,8 +10826,8 @@ public class GeneratedDocument
     {
         document.PackageProperties.Creator = "Masaki Tamura (Pasona Tech)";
         document.PackageProperties.Revision = "5";
-        document.PackageProperties.Created = System.Xml.XmlConvert.ToDateTime("2012-01-11T07:24:00Z", System.Xml.XmlDateTimeSerializationMode.RoundtripKind);
-        document.PackageProperties.Modified = System.Xml.XmlConvert.ToDateTime("2012-01-12T04:45:00Z", System.Xml.XmlDateTimeSerializationMode.RoundtripKind);
+        document.PackageProperties.Created = XmlConvert.ToDateTime("2012-01-11T07:24:00Z", XmlDateTimeSerializationMode.RoundtripKind);
+        document.PackageProperties.Modified = XmlConvert.ToDateTime("2012-01-12T04:45:00Z", XmlDateTimeSerializationMode.RoundtripKind);
         document.PackageProperties.LastModifiedBy = "Masaki Tamura (Pasona Tech)";
     }
 }

@@ -66,8 +66,10 @@ public static class TestEntities
         paragraph1.Descendants<Run>().Where(e => e.InnerText == CommentBodyStrings.Comment2).First().InsertBeforeSelf(commentRangeStart1);
         paragraph1.Descendants<Run>().Where(e => e.InnerText == CommentBodyStrings.Comment2).First().InsertAfterSelf(commentRangeEnd1);
 
-        var commentReference1 = new CommentReference();
-        commentReference1.Id = CommentIDs.CommentID4;
+        var commentReference1 = new CommentReference
+        {
+            Id = CommentIDs.CommentID4
+        };
         var run1 = new Run();
         run1.AppendChild(commentReference1);
 

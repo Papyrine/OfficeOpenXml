@@ -123,40 +123,40 @@ public class PptxTests01
     {
         var slidePart1 = presentationPart.AddNewPart<SlidePart>("rId2");
         slidePart1.Slide = new(
-                new P.CommonSlideData(
-                    new P.ShapeTree(
-                        new P.NonVisualGroupShapeProperties(
+            new P.CommonSlideData(
+                new P.ShapeTree(
+                    new P.NonVisualGroupShapeProperties(
+                        new P.NonVisualDrawingProperties
+                        {
+                            Id = 1U,
+                            Name = string.Empty
+                        },
+                        new P.NonVisualGroupShapeDrawingProperties(),
+                        new P.ApplicationNonVisualDrawingProperties()),
+                    new P.GroupShapeProperties(new D.TransformGroup()),
+                    new P.Shape(
+                        new P.NonVisualShapeProperties(
                             new P.NonVisualDrawingProperties
                             {
-                                Id = 1U,
-                                Name = string.Empty
+                                Id = 2U,
+                                Name = "Title 1"
                             },
-                            new P.NonVisualGroupShapeDrawingProperties(),
-                            new P.ApplicationNonVisualDrawingProperties()),
-                        new P.GroupShapeProperties(new D.TransformGroup()),
-                        new P.Shape(
-                            new P.NonVisualShapeProperties(
-                                new P.NonVisualDrawingProperties
+                            new P.NonVisualShapeDrawingProperties(
+                                new D.ShapeLocks
                                 {
-                                    Id = 2U,
-                                    Name = "Title 1"
-                                },
-                                new P.NonVisualShapeDrawingProperties(
-                                    new D.ShapeLocks
-                                    {
-                                        NoGrouping = true
-                                    }),
-                                new P.ApplicationNonVisualDrawingProperties(new P.PlaceholderShape())),
-                            new P.ShapeProperties(),
-                            new P.TextBody(
-                                new D.BodyProperties(),
-                                new D.ListStyle(),
-                                new D.Paragraph(
-                                    new D.EndParagraphRunProperties
-                                    {
-                                        Language = "en-US"
-                                    }))))),
-                new P.ColorMapOverride(new D.MasterColorMapping()));
+                                    NoGrouping = true
+                                }),
+                            new P.ApplicationNonVisualDrawingProperties(new P.PlaceholderShape())),
+                        new P.ShapeProperties(),
+                        new P.TextBody(
+                            new D.BodyProperties(),
+                            new D.ListStyle(),
+                            new D.Paragraph(
+                                new D.EndParagraphRunProperties
+                                {
+                                    Language = "en-US"
+                                }))))),
+            new P.ColorMapOverride(new D.MasterColorMapping()));
         return slidePart1;
     }
 
@@ -164,35 +164,35 @@ public class PptxTests01
     {
         var slideLayoutPart1 = slidePart1.AddNewPart<SlideLayoutPart>("rId1");
         var slideLayout = new P.SlideLayout(
-        new P.CommonSlideData(new P.ShapeTree(
-          new P.NonVisualGroupShapeProperties(
-          new P.NonVisualDrawingProperties
-          {
-              Id = 1U,
-              Name = string.Empty
-          },
-          new P.NonVisualGroupShapeDrawingProperties(),
-          new P.ApplicationNonVisualDrawingProperties()),
-          new P.GroupShapeProperties(new D.TransformGroup()),
-          new P.Shape(
-          new P.NonVisualShapeProperties(
-            new P.NonVisualDrawingProperties
-            {
-                Id = 2U,
-                Name = string.Empty
-            },
-            new P.NonVisualShapeDrawingProperties(
-                new D.ShapeLocks
-                {
-                    NoGrouping = true
-                }),
-            new P.ApplicationNonVisualDrawingProperties(new P.PlaceholderShape())),
-          new P.ShapeProperties(),
-          new P.TextBody(
-            new D.BodyProperties(),
-            new D.ListStyle(),
-            new D.Paragraph(new D.EndParagraphRunProperties()))))),
-        new P.ColorMapOverride(new D.MasterColorMapping()));
+            new P.CommonSlideData(new P.ShapeTree(
+                new P.NonVisualGroupShapeProperties(
+                    new P.NonVisualDrawingProperties
+                    {
+                        Id = 1U,
+                        Name = string.Empty
+                    },
+                    new P.NonVisualGroupShapeDrawingProperties(),
+                    new P.ApplicationNonVisualDrawingProperties()),
+                new P.GroupShapeProperties(new D.TransformGroup()),
+                new P.Shape(
+                    new P.NonVisualShapeProperties(
+                        new P.NonVisualDrawingProperties
+                        {
+                            Id = 2U,
+                            Name = string.Empty
+                        },
+                        new P.NonVisualShapeDrawingProperties(
+                            new D.ShapeLocks
+                            {
+                                NoGrouping = true
+                            }),
+                        new P.ApplicationNonVisualDrawingProperties(new P.PlaceholderShape())),
+                    new P.ShapeProperties(),
+                    new P.TextBody(
+                        new D.BodyProperties(),
+                        new D.ListStyle(),
+                        new D.Paragraph(new D.EndParagraphRunProperties()))))),
+            new P.ColorMapOverride(new D.MasterColorMapping()));
         slideLayoutPart1.SlideLayout = slideLayout;
         return slideLayoutPart1;
     }
@@ -201,60 +201,60 @@ public class PptxTests01
     {
         var slideMasterPart1 = slideLayoutPart1.AddNewPart<SlideMasterPart>("rId1");
         var slideMaster = new P.SlideMaster(
-        new P.CommonSlideData(new P.ShapeTree(
-          new P.NonVisualGroupShapeProperties(
-          new P.NonVisualDrawingProperties
-          {
-              Id = 1U,
-              Name = string.Empty
-          },
-          new P.NonVisualGroupShapeDrawingProperties(),
-          new P.ApplicationNonVisualDrawingProperties()),
-          new P.GroupShapeProperties(new D.TransformGroup()),
-          new P.Shape(
-          new P.NonVisualShapeProperties(
-            new P.NonVisualDrawingProperties
+            new P.CommonSlideData(new P.ShapeTree(
+                new P.NonVisualGroupShapeProperties(
+                    new P.NonVisualDrawingProperties
+                    {
+                        Id = 1U,
+                        Name = string.Empty
+                    },
+                    new P.NonVisualGroupShapeDrawingProperties(),
+                    new P.ApplicationNonVisualDrawingProperties()),
+                new P.GroupShapeProperties(new D.TransformGroup()),
+                new P.Shape(
+                    new P.NonVisualShapeProperties(
+                        new P.NonVisualDrawingProperties
+                        {
+                            Id = 2U,
+                            Name = "Title Placeholder 1"
+                        },
+                        new P.NonVisualShapeDrawingProperties(
+                            new D.ShapeLocks
+                            {
+                                NoGrouping = true
+                            }),
+                        new P.ApplicationNonVisualDrawingProperties(
+                            new P.PlaceholderShape
+                            {
+                                Type = P.PlaceholderValues.Title
+                            })),
+                    new P.ShapeProperties(),
+                    new P.TextBody(
+                        new D.BodyProperties(),
+                        new D.ListStyle(),
+                        new D.Paragraph())))),
+            new P.ColorMap
             {
-                Id = 2U,
-                Name = "Title Placeholder 1"
+                Background1 = D.ColorSchemeIndexValues.Light1,
+                Text1 = D.ColorSchemeIndexValues.Dark1,
+                Background2 = D.ColorSchemeIndexValues.Light2,
+                Text2 = D.ColorSchemeIndexValues.Dark2,
+                Accent1 = D.ColorSchemeIndexValues.Accent1,
+                Accent2 = D.ColorSchemeIndexValues.Accent2,
+                Accent3 = D.ColorSchemeIndexValues.Accent3,
+                Accent4 = D.ColorSchemeIndexValues.Accent4,
+                Accent5 = D.ColorSchemeIndexValues.Accent5,
+                Accent6 = D.ColorSchemeIndexValues.Accent6,
+                Hyperlink = D.ColorSchemeIndexValues.Hyperlink,
+                FollowedHyperlink = D.ColorSchemeIndexValues.FollowedHyperlink
             },
-            new P.NonVisualShapeDrawingProperties(
-                new D.ShapeLocks
+            new P.SlideLayoutIdList(
+                new P.SlideLayoutId
                 {
-                    NoGrouping = true
+                    Id = 2147483649U,
+                    RelationshipId = "rId1"
                 }),
-            new P.ApplicationNonVisualDrawingProperties(
-                new P.PlaceholderShape
-                {
-                    Type = P.PlaceholderValues.Title
-                })),
-          new P.ShapeProperties(),
-          new P.TextBody(
-            new D.BodyProperties(),
-            new D.ListStyle(),
-            new D.Paragraph())))),
-        new P.ColorMap
-        {
-            Background1 = D.ColorSchemeIndexValues.Light1,
-            Text1 = D.ColorSchemeIndexValues.Dark1,
-            Background2 = D.ColorSchemeIndexValues.Light2,
-            Text2 = D.ColorSchemeIndexValues.Dark2,
-            Accent1 = D.ColorSchemeIndexValues.Accent1,
-            Accent2 = D.ColorSchemeIndexValues.Accent2,
-            Accent3 = D.ColorSchemeIndexValues.Accent3,
-            Accent4 = D.ColorSchemeIndexValues.Accent4,
-            Accent5 = D.ColorSchemeIndexValues.Accent5,
-            Accent6 = D.ColorSchemeIndexValues.Accent6,
-            Hyperlink = D.ColorSchemeIndexValues.Hyperlink,
-            FollowedHyperlink = D.ColorSchemeIndexValues.FollowedHyperlink
-        },
-        new P.SlideLayoutIdList(
-            new P.SlideLayoutId
-            {
-                Id = 2147483649U,
-                RelationshipId = "rId1"
-            }),
-        new P.TextStyles(new P.TitleStyle(), new P.BodyStyle(), new P.OtherStyle()));
+            new P.TextStyles(new P.TitleStyle(), new P.BodyStyle(), new P.OtherStyle()));
         slideMasterPart1.SlideMaster = slideMaster;
 
         return slideMasterPart1;
@@ -269,395 +269,395 @@ public class PptxTests01
         };
 
         var themeElements1 = new D.ThemeElements(
-        new D.ColorScheme(
-          new D.Dark1Color(
-              new D.SystemColor
-              {
-                  Val = D.SystemColorValues.WindowText,
-                  LastColor = "000000"
-              }),
-          new D.Light1Color(
-              new D.SystemColor
-              {
-                  Val = D.SystemColorValues.Window,
-                  LastColor = "FFFFFF"
-              }),
-          new D.Dark2Color(
-              new D.RgbColorModelHex
-              {
-                  Val = "1F497D"
-              }),
-          new D.Light2Color(
-              new D.RgbColorModelHex
-              {
-                  Val = "EEECE1"
-              }),
-          new D.Accent1Color(
-              new D.RgbColorModelHex
-              {
-                  Val = "4F81BD"
-              }),
-          new D.Accent2Color(
-              new D.RgbColorModelHex
-              {
-                  Val = "C0504D"
-              }),
-          new D.Accent3Color(
-              new D.RgbColorModelHex
-              {
-                  Val = "9BBB59"
-              }),
-          new D.Accent4Color(
-              new D.RgbColorModelHex
-              {
-                  Val = "8064A2"
-              }),
-          new D.Accent5Color(
-              new D.RgbColorModelHex
-              {
-                  Val = "4BACC6"
-              }),
-          new D.Accent6Color(
-              new D.RgbColorModelHex
-              {
-                  Val = "F79646"
-              }),
-          new D.Hyperlink(
-              new D.RgbColorModelHex
-              {
-                  Val = "0000FF"
-              }),
-          new D.FollowedHyperlinkColor(
-              new D.RgbColorModelHex
-              {
-                  Val = "800080"
-              }))
-        {
-            Name = "Office"
-        },
-        new D.FontScheme(
-          new D.MajorFont(
-          new D.LatinFont
-          {
-              Typeface = "Calibri"
-          },
-          new D.EastAsianFont
-          {
-              Typeface = string.Empty
-          },
-          new D.ComplexScriptFont
-          {
-              Typeface = string.Empty
-          }),
-          new D.MinorFont(
-          new D.LatinFont
-          {
-              Typeface = "Calibri"
-          },
-          new D.EastAsianFont
-          {
-              Typeface = string.Empty
-          },
-          new D.ComplexScriptFont
-          {
-              Typeface = string.Empty
-          }))
-        {
-            Name = "Office"
-        },
-        new D.FormatScheme(
-          new D.FillStyleList(
-          new D.SolidFill(
-              new D.SchemeColor
-              {
-                  Val = D.SchemeColorValues.PhColor
-              }),
-          new D.GradientFill(
-            new D.GradientStopList(
-            new D.GradientStop(
-                new D.SchemeColor(
-                    new D.Tint
+            new D.ColorScheme(
+                new D.Dark1Color(
+                    new D.SystemColor
                     {
-                        Val = 50000
+                        Val = D.SystemColorValues.WindowText,
+                        LastColor = "000000"
+                    }),
+                new D.Light1Color(
+                    new D.SystemColor
+                    {
+                        Val = D.SystemColorValues.Window,
+                        LastColor = "FFFFFF"
+                    }),
+                new D.Dark2Color(
+                    new D.RgbColorModelHex
+                    {
+                        Val = "1F497D"
+                    }),
+                new D.Light2Color(
+                    new D.RgbColorModelHex
+                    {
+                        Val = "EEECE1"
+                    }),
+                new D.Accent1Color(
+                    new D.RgbColorModelHex
+                    {
+                        Val = "4F81BD"
+                    }),
+                new D.Accent2Color(
+                    new D.RgbColorModelHex
+                    {
+                        Val = "C0504D"
+                    }),
+                new D.Accent3Color(
+                    new D.RgbColorModelHex
+                    {
+                        Val = "9BBB59"
+                    }),
+                new D.Accent4Color(
+                    new D.RgbColorModelHex
+                    {
+                        Val = "8064A2"
+                    }),
+                new D.Accent5Color(
+                    new D.RgbColorModelHex
+                    {
+                        Val = "4BACC6"
+                    }),
+                new D.Accent6Color(
+                    new D.RgbColorModelHex
+                    {
+                        Val = "F79646"
+                    }),
+                new D.Hyperlink(
+                    new D.RgbColorModelHex
+                    {
+                        Val = "0000FF"
+                    }),
+                new D.FollowedHyperlinkColor(
+                    new D.RgbColorModelHex
+                    {
+                        Val = "800080"
+                    }))
+            {
+                Name = "Office"
+            },
+            new D.FontScheme(
+                new D.MajorFont(
+                    new D.LatinFont
+                    {
+                        Typeface = "Calibri"
                     },
-                    new D.SaturationModulation
+                    new D.EastAsianFont
                     {
-                        Val = 300000
-                    })
-                {
-                    Val = D.SchemeColorValues.PhColor
-                })
-            {
-                Position = 0
-            },
-            new D.GradientStop(
-                new D.SchemeColor(
-                    new D.Tint
-                    {
-                        Val = 37000
+                        Typeface = string.Empty
                     },
-                    new D.SaturationModulation
+                    new D.ComplexScriptFont
                     {
-                        Val = 300000
-                    })
-                {
-                    Val = D.SchemeColorValues.PhColor
-                })
-            {
-                Position = 35000
-            },
-            new D.GradientStop(
-                new D.SchemeColor(
-                    new D.Tint
+                        Typeface = string.Empty
+                    }),
+                new D.MinorFont(
+                    new D.LatinFont
                     {
-                        Val = 15000
+                        Typeface = "Calibri"
                     },
-                    new D.SaturationModulation
+                    new D.EastAsianFont
                     {
-                        Val = 350000
-                    })
-                {
-                    Val = D.SchemeColorValues.PhColor
-                })
+                        Typeface = string.Empty
+                    },
+                    new D.ComplexScriptFont
+                    {
+                        Typeface = string.Empty
+                    }))
             {
-                Position = 100000
-            }),
-            new D.LinearGradientFill
-            {
-                Angle = 16200000,
-                Scaled = true
-            }),
-          new D.NoFill(),
-          new D.PatternFill(),
-          new D.GroupFill()),
-          new D.LineStyleList(
-          new D.Outline(
-            new D.SolidFill(
-            new D.SchemeColor(
-              new D.Shade
-              {
-                  Val = 95000
-              },
-              new D.SaturationModulation
-              {
-                  Val = 105000
-              })
-            {
-                Val = D.SchemeColorValues.PhColor
-            }),
-            new D.PresetDash
-            {
-                Val = D.PresetLineDashValues.Solid
-            })
-          {
-              Width = 9525,
-              CapType = D.LineCapValues.Flat,
-              CompoundLineType = D.CompoundLineValues.Single,
-              Alignment = D.PenAlignmentValues.Center,
-          },
-          new D.Outline(
-            new D.SolidFill(
-            new D.SchemeColor(
-              new D.Shade
-              {
-                  Val = 95000
-              },
-              new D.SaturationModulation
-              {
-                  Val = 105000
-              })
-            {
-                Val = D.SchemeColorValues.PhColor
-            }),
-            new D.PresetDash
-            {
-                Val = D.PresetLineDashValues.Solid
-            })
-          {
-              Width = 9525,
-              CapType = D.LineCapValues.Flat,
-              CompoundLineType = D.CompoundLineValues.Single,
-              Alignment = D.PenAlignmentValues.Center,
-          },
-          new D.Outline(
-            new D.SolidFill(
-            new D.SchemeColor(
-              new D.Shade
-              {
-                  Val = 95000
-              },
-              new D.SaturationModulation
-              {
-                  Val = 105000
-              })
-            {
-                Val = D.SchemeColorValues.PhColor
-            }),
-            new D.PresetDash
-            {
-                Val = D.PresetLineDashValues.Solid
-            })
-          {
-              Width = 9525,
-              CapType = D.LineCapValues.Flat,
-              CompoundLineType = D.CompoundLineValues.Single,
-              Alignment = D.PenAlignmentValues.Center,
-          }),
-          new D.EffectStyleList(
-          new D.EffectStyle(
-            new D.EffectList(
-            new D.OuterShadow(
-              new D.RgbColorModelHex(
-              new D.Alpha
-              {
-                  Val = 38000
-              })
-              {
-                  Val = "000000"
-              })
-            {
-                BlurRadius = 40000L,
-                Distance = 20000L,
-                Direction = 5400000,
-                RotateWithShape = false
-            })),
-          new D.EffectStyle(
-            new D.EffectList(
-            new D.OuterShadow(
-              new D.RgbColorModelHex(
-              new D.Alpha
-              {
-                  Val = 38000
-              })
-              {
-                  Val = "000000"
-              })
-            {
-                BlurRadius = 40000L,
-                Distance = 20000L,
-                Direction = 5400000,
-                RotateWithShape = false
-            })),
-          new D.EffectStyle(
-            new D.EffectList(
-            new D.OuterShadow(
-              new D.RgbColorModelHex(
-              new D.Alpha
-              {
-                  Val = 38000
-              })
-              {
-                  Val = "000000"
-              })
-            {
-                BlurRadius = 40000L,
-                Distance = 20000L,
-                Direction = 5400000,
-                RotateWithShape = false
-            }))),
-          new D.BackgroundFillStyleList(
-          new D.SolidFill(
-              new D.SchemeColor
-              {
-                  Val = D.SchemeColorValues.PhColor
-              }),
-          new D.GradientFill(
-            new D.GradientStopList(
-            new D.GradientStop(
-              new D.SchemeColor(
-                  new D.Tint
-                  {
-                      Val = 50000
-                  },
-                  new D.SaturationModulation
-                  {
-                      Val = 300000
-                  })
-              {
-                  Val = D.SchemeColorValues.PhColor
-              })
-            {
-                Position = 0
+                Name = "Office"
             },
-            new D.GradientStop(
-              new D.SchemeColor(
-                  new D.Tint
-                  {
-                      Val = 50000
-                  },
-                  new D.SaturationModulation
-                  {
-                      Val = 300000
-                  })
-              {
-                  Val = D.SchemeColorValues.PhColor
-              })
+            new D.FormatScheme(
+                new D.FillStyleList(
+                    new D.SolidFill(
+                        new D.SchemeColor
+                        {
+                            Val = D.SchemeColorValues.PhColor
+                        }),
+                    new D.GradientFill(
+                        new D.GradientStopList(
+                            new D.GradientStop(
+                                new D.SchemeColor(
+                                    new D.Tint
+                                    {
+                                        Val = 50000
+                                    },
+                                    new D.SaturationModulation
+                                    {
+                                        Val = 300000
+                                    })
+                                {
+                                    Val = D.SchemeColorValues.PhColor
+                                })
+                            {
+                                Position = 0
+                            },
+                            new D.GradientStop(
+                                new D.SchemeColor(
+                                    new D.Tint
+                                    {
+                                        Val = 37000
+                                    },
+                                    new D.SaturationModulation
+                                    {
+                                        Val = 300000
+                                    })
+                                {
+                                    Val = D.SchemeColorValues.PhColor
+                                })
+                            {
+                                Position = 35000
+                            },
+                            new D.GradientStop(
+                                new D.SchemeColor(
+                                    new D.Tint
+                                    {
+                                        Val = 15000
+                                    },
+                                    new D.SaturationModulation
+                                    {
+                                        Val = 350000
+                                    })
+                                {
+                                    Val = D.SchemeColorValues.PhColor
+                                })
+                            {
+                                Position = 100000
+                            }),
+                        new D.LinearGradientFill
+                        {
+                            Angle = 16200000,
+                            Scaled = true
+                        }),
+                    new D.NoFill(),
+                    new D.PatternFill(),
+                    new D.GroupFill()),
+                new D.LineStyleList(
+                    new D.Outline(
+                        new D.SolidFill(
+                            new D.SchemeColor(
+                                new D.Shade
+                                {
+                                    Val = 95000
+                                },
+                                new D.SaturationModulation
+                                {
+                                    Val = 105000
+                                })
+                            {
+                                Val = D.SchemeColorValues.PhColor
+                            }),
+                        new D.PresetDash
+                        {
+                            Val = D.PresetLineDashValues.Solid
+                        })
+                    {
+                        Width = 9525,
+                        CapType = D.LineCapValues.Flat,
+                        CompoundLineType = D.CompoundLineValues.Single,
+                        Alignment = D.PenAlignmentValues.Center,
+                    },
+                    new D.Outline(
+                        new D.SolidFill(
+                            new D.SchemeColor(
+                                new D.Shade
+                                {
+                                    Val = 95000
+                                },
+                                new D.SaturationModulation
+                                {
+                                    Val = 105000
+                                })
+                            {
+                                Val = D.SchemeColorValues.PhColor
+                            }),
+                        new D.PresetDash
+                        {
+                            Val = D.PresetLineDashValues.Solid
+                        })
+                    {
+                        Width = 9525,
+                        CapType = D.LineCapValues.Flat,
+                        CompoundLineType = D.CompoundLineValues.Single,
+                        Alignment = D.PenAlignmentValues.Center,
+                    },
+                    new D.Outline(
+                        new D.SolidFill(
+                            new D.SchemeColor(
+                                new D.Shade
+                                {
+                                    Val = 95000
+                                },
+                                new D.SaturationModulation
+                                {
+                                    Val = 105000
+                                })
+                            {
+                                Val = D.SchemeColorValues.PhColor
+                            }),
+                        new D.PresetDash
+                        {
+                            Val = D.PresetLineDashValues.Solid
+                        })
+                    {
+                        Width = 9525,
+                        CapType = D.LineCapValues.Flat,
+                        CompoundLineType = D.CompoundLineValues.Single,
+                        Alignment = D.PenAlignmentValues.Center,
+                    }),
+                new D.EffectStyleList(
+                    new D.EffectStyle(
+                        new D.EffectList(
+                            new D.OuterShadow(
+                                new D.RgbColorModelHex(
+                                    new D.Alpha
+                                    {
+                                        Val = 38000
+                                    })
+                                {
+                                    Val = "000000"
+                                })
+                            {
+                                BlurRadius = 40000L,
+                                Distance = 20000L,
+                                Direction = 5400000,
+                                RotateWithShape = false
+                            })),
+                    new D.EffectStyle(
+                        new D.EffectList(
+                            new D.OuterShadow(
+                                new D.RgbColorModelHex(
+                                    new D.Alpha
+                                    {
+                                        Val = 38000
+                                    })
+                                {
+                                    Val = "000000"
+                                })
+                            {
+                                BlurRadius = 40000L,
+                                Distance = 20000L,
+                                Direction = 5400000,
+                                RotateWithShape = false
+                            })),
+                    new D.EffectStyle(
+                        new D.EffectList(
+                            new D.OuterShadow(
+                                new D.RgbColorModelHex(
+                                    new D.Alpha
+                                    {
+                                        Val = 38000
+                                    })
+                                {
+                                    Val = "000000"
+                                })
+                            {
+                                BlurRadius = 40000L,
+                                Distance = 20000L,
+                                Direction = 5400000,
+                                RotateWithShape = false
+                            }))),
+                new D.BackgroundFillStyleList(
+                    new D.SolidFill(
+                        new D.SchemeColor
+                        {
+                            Val = D.SchemeColorValues.PhColor
+                        }),
+                    new D.GradientFill(
+                        new D.GradientStopList(
+                            new D.GradientStop(
+                                new D.SchemeColor(
+                                    new D.Tint
+                                    {
+                                        Val = 50000
+                                    },
+                                    new D.SaturationModulation
+                                    {
+                                        Val = 300000
+                                    })
+                                {
+                                    Val = D.SchemeColorValues.PhColor
+                                })
+                            {
+                                Position = 0
+                            },
+                            new D.GradientStop(
+                                new D.SchemeColor(
+                                    new D.Tint
+                                    {
+                                        Val = 50000
+                                    },
+                                    new D.SaturationModulation
+                                    {
+                                        Val = 300000
+                                    })
+                                {
+                                    Val = D.SchemeColorValues.PhColor
+                                })
+                            {
+                                Position = 0
+                            },
+                            new D.GradientStop(
+                                new D.SchemeColor(
+                                    new D.Tint
+                                    {
+                                        Val = 50000
+                                    },
+                                    new D.SaturationModulation
+                                    {
+                                        Val = 300000
+                                    })
+                                {
+                                    Val = D.SchemeColorValues.PhColor
+                                })
+                            {
+                                Position = 0
+                            }),
+                        new D.LinearGradientFill
+                        {
+                            Angle = 16200000,
+                            Scaled = true
+                        }),
+                    new D.GradientFill(
+                        new D.GradientStopList(
+                            new D.GradientStop(
+                                new D.SchemeColor(
+                                    new D.Tint
+                                    {
+                                        Val = 50000
+                                    },
+                                    new D.SaturationModulation
+                                    {
+                                        Val = 300000
+                                    })
+                                {
+                                    Val = D.SchemeColorValues.PhColor
+                                })
+                            {
+                                Position = 0
+                            },
+                            new D.GradientStop(
+                                new D.SchemeColor(
+                                    new D.Tint
+                                    {
+                                        Val = 50000
+                                    },
+                                    new D.SaturationModulation
+                                    {
+                                        Val = 300000
+                                    })
+                                {
+                                    Val = D.SchemeColorValues.PhColor
+                                })
+                            {
+                                Position = 0
+                            }),
+                        new D.LinearGradientFill
+                        {
+                            Angle = 16200000,
+                            Scaled = true
+                        })))
             {
-                Position = 0
-            },
-            new D.GradientStop(
-              new D.SchemeColor(
-                  new D.Tint
-                  {
-                      Val = 50000
-                  },
-                  new D.SaturationModulation
-                  {
-                      Val = 300000
-                  })
-              {
-                  Val = D.SchemeColorValues.PhColor
-              })
-            {
-                Position = 0
-            }),
-            new D.LinearGradientFill
-            {
-                Angle = 16200000,
-                Scaled = true
-            }),
-          new D.GradientFill(
-            new D.GradientStopList(
-            new D.GradientStop(
-              new D.SchemeColor(
-                  new D.Tint
-                  {
-                      Val = 50000
-                  },
-                  new D.SaturationModulation
-                  {
-                      Val = 300000
-                  })
-              {
-                  Val = D.SchemeColorValues.PhColor
-              })
-            {
-                Position = 0
-            },
-            new D.GradientStop(
-              new D.SchemeColor(
-                  new D.Tint
-                  {
-                      Val = 50000
-                  },
-                  new D.SaturationModulation
-                  {
-                      Val = 300000
-                  })
-              {
-                  Val = D.SchemeColorValues.PhColor
-              })
-            {
-                Position = 0
-            }),
-            new D.LinearGradientFill
-            {
-                Angle = 16200000,
-                Scaled = true
-            })))
-        {
-            Name = "Office"
-        });
+                Name = "Office"
+            });
 
         theme1.Append(themeElements1);
         theme1.Append(new D.ObjectDefaults());
@@ -688,91 +688,94 @@ public class PptxTests01
 
         var coreFPP = doc.AddCoreFilePropertiesPart();
         var coreFPPStream = coreFPP.GetStream();
-        using (var writer = new System.Xml.XmlTextWriter(coreFPPStream, Encoding.UTF8))
+        using (var writer = new XmlTextWriter(coreFPPStream, Encoding.UTF8))
         {
-            writer.WriteRaw("""
-                            <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-                            <cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:dcmitype="http://purl.org/dc/dcmitype/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
-                              <dc:title></dc:title>
-                              <dc:creator>Joey Daccord</dc:creator>
-                              <cp:lastModifiedBy>Joey Daccord</cp:lastModifiedBy>
-                              <cp:revision>2</cp:revision>
-                              <dcterms:created xsi:type="dcterms:W3CDTF">2025-06-12T19:21:34Z</dcterms:created>
-                              <dcterms:modified xsi:type="dcterms:W3CDTF">2025-06-12T21:23:11Z</dcterms:modified>
-                            </cp:coreProperties>
-                            """);
+            writer.WriteRaw(
+                """
+                <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+                <cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:dcmitype="http://purl.org/dc/dcmitype/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+                  <dc:title></dc:title>
+                  <dc:creator>Joey Daccord</dc:creator>
+                  <cp:lastModifiedBy>Joey Daccord</cp:lastModifiedBy>
+                  <cp:revision>2</cp:revision>
+                  <dcterms:created xsi:type="dcterms:W3CDTF">2025-06-12T19:21:34Z</dcterms:created>
+                  <dcterms:modified xsi:type="dcterms:W3CDTF">2025-06-12T21:23:11Z</dcterms:modified>
+                </cp:coreProperties>
+                """);
             writer.Flush();
         }
 
         var appFPP = doc.AddExtendedFilePropertiesPart();
         var appFPPStream = appFPP.GetStream();
-        using (var writer = new System.Xml.XmlTextWriter(appFPPStream, Encoding.UTF8))
+        using (var writer = new XmlTextWriter(appFPPStream, Encoding.UTF8))
         {
-            writer.WriteRaw("""
-                            <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-                            <Properties xmlns="http://schemas.openxmlformats.org/officeDocument/2006/extended-properties" xmlns:vt="http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes">
-                              <TotalTime>12</TotalTime>
-                              <Words>0</Words>
-                              <Application>Microsoft Office PowerPoint</Application>
-                              <PresentationFormat>Widescreen</PresentationFormat>
-                              <Paragraphs>0</Paragraphs>
-                              <Slides>1</Slides>
-                              <Notes>0</Notes>
-                              <HiddenSlides>0</HiddenSlides>
-                              <MMClips>0</MMClips>
-                              <ScaleCrop>false</ScaleCrop>
-                              <HeadingPairs>
-                                <vt:vector size="6" baseType="variant">
-                                  <vt:variant>
-                                    <vt:lpstr>Fonts Used</vt:lpstr>
-                                  </vt:variant>
-                                  <vt:variant>
-                                    <vt:i4>3</vt:i4>
-                                  </vt:variant>
-                                  <vt:variant>
-                                    <vt:lpstr>Theme</vt:lpstr>
-                                  </vt:variant>
-                                  <vt:variant>
-                                    <vt:i4>1</vt:i4>
-                                  </vt:variant>
-                                  <vt:variant>
-                                    <vt:lpstr>Slide Titles</vt:lpstr>
-                                  </vt:variant>
-                                  <vt:variant>
-                                    <vt:i4>1</vt:i4>
-                                  </vt:variant>
-                                </vt:vector>
-                              </HeadingPairs>
-                              <TitlesOfParts>
-                                <vt:vector size="5" baseType="lpstr">
-                                  <vt:lpstr>Aptos</vt:lpstr>
-                                  <vt:lpstr>Aptos Display</vt:lpstr>
-                                  <vt:lpstr>Arial</vt:lpstr>
-                                  <vt:lpstr>Office Theme</vt:lpstr>
-                                  <vt:lpstr>PowerPoint Presentation</vt:lpstr>
-                                </vt:vector>
-                              </TitlesOfParts>
-                              <Company></Company>
-                              <LinksUpToDate>false</LinksUpToDate>
-                              <SharedDoc>false</SharedDoc>
-                              <HyperlinksChanged>false</HyperlinksChanged>
-                              <AppVersion>16.0000</AppVersion>
-                            </Properties>
-                            """);
+            writer.WriteRaw(
+                """
+                <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+                <Properties xmlns="http://schemas.openxmlformats.org/officeDocument/2006/extended-properties" xmlns:vt="http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes">
+                  <TotalTime>12</TotalTime>
+                  <Words>0</Words>
+                  <Application>Microsoft Office PowerPoint</Application>
+                  <PresentationFormat>Widescreen</PresentationFormat>
+                  <Paragraphs>0</Paragraphs>
+                  <Slides>1</Slides>
+                  <Notes>0</Notes>
+                  <HiddenSlides>0</HiddenSlides>
+                  <MMClips>0</MMClips>
+                  <ScaleCrop>false</ScaleCrop>
+                  <HeadingPairs>
+                    <vt:vector size="6" baseType="variant">
+                      <vt:variant>
+                        <vt:lpstr>Fonts Used</vt:lpstr>
+                      </vt:variant>
+                      <vt:variant>
+                        <vt:i4>3</vt:i4>
+                      </vt:variant>
+                      <vt:variant>
+                        <vt:lpstr>Theme</vt:lpstr>
+                      </vt:variant>
+                      <vt:variant>
+                        <vt:i4>1</vt:i4>
+                      </vt:variant>
+                      <vt:variant>
+                        <vt:lpstr>Slide Titles</vt:lpstr>
+                      </vt:variant>
+                      <vt:variant>
+                        <vt:i4>1</vt:i4>
+                      </vt:variant>
+                    </vt:vector>
+                  </HeadingPairs>
+                  <TitlesOfParts>
+                    <vt:vector size="5" baseType="lpstr">
+                      <vt:lpstr>Aptos</vt:lpstr>
+                      <vt:lpstr>Aptos Display</vt:lpstr>
+                      <vt:lpstr>Arial</vt:lpstr>
+                      <vt:lpstr>Office Theme</vt:lpstr>
+                      <vt:lpstr>PowerPoint Presentation</vt:lpstr>
+                    </vt:vector>
+                  </TitlesOfParts>
+                  <Company></Company>
+                  <LinksUpToDate>false</LinksUpToDate>
+                  <SharedDoc>false</SharedDoc>
+                  <HyperlinksChanged>false</HyperlinksChanged>
+                  <AppVersion>16.0000</AppVersion>
+                </Properties>
+                """);
         }
 
         var custFPP = doc.AddCustomFilePropertiesPart();
         var custFPPStream = custFPP.GetStream();
-        using (var writer = new System.Xml.XmlTextWriter(custFPPStream, Encoding.UTF8))
+        using (var writer = new XmlTextWriter(custFPPStream, Encoding.UTF8))
         {
-            writer.WriteRaw("""
-                            <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-                            <Properties xmlns="http://schemas.openxmlformats.org/officeDocument/2006/custom-properties" xmlns:vt="http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes">
-                              <property fmtid="{D5CDD505-2E9C-101B-9397-08002B2CF9AE}" pid="2" name="MyCustomProp">
-                                <vt:lpwstr>foobar</vt:lpwstr>
-                              </property>
-                            </Properties>
-                            """);
+            writer.WriteRaw(
+                """
+                <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+                <Properties xmlns="http://schemas.openxmlformats.org/officeDocument/2006/custom-properties" xmlns:vt="http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes">
+                  <property fmtid="{D5CDD505-2E9C-101B-9397-08002B2CF9AE}" pid="2" name="MyCustomProp">
+                    <vt:lpwstr>foobar</vt:lpwstr>
+                  </property>
+                </Properties>
+                """);
             writer.Flush();
         }
 

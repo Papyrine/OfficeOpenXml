@@ -196,7 +196,7 @@ public class OpenXmlSimpleValueTest2
         var utcTime = "2008-07-17T16:11:10.518Z";
 
         // System.Globalization.CultureInfo cultureInfo = System.Globalization.CultureInfo.GetCultureInfo("zh-CN");
-        var dateTime = System.Xml.XmlConvert.ToDateTime(utcTime, System.Xml.XmlDateTimeSerializationMode.Utc);
+        var dateTime = XmlConvert.ToDateTime(utcTime, XmlDateTimeSerializationMode.Utc);
 
         var target = new DateTimeValue(dateTime);
 

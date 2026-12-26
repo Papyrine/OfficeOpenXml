@@ -95,7 +95,7 @@ public class OpenXmlPartTest
             var newUri = new Uri("#New", UriKind.Relative);
             var ridnew = mainPart.AddHyperlinkRelationship(newUri, false);
             var newRel = mainPart.PackagePart.Relationships[ridnew.Id];
-            await Assert.That(newRel.TargetMode).IsEqualTo(System.IO.Packaging.TargetMode.Internal);
+            await Assert.That(newRel.TargetMode).IsEqualTo(TargetMode.Internal);
             await Assert.That(newRel.Id).IsEqualTo(ridnew.Id);
             await Assert.That(newRel.TargetUri).IsEqualTo(newUri);
             await Assert.That(newRel.RelationshipType).IsEqualTo("http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink");
@@ -106,7 +106,7 @@ public class OpenXmlPartTest
             newUri = new("http://microsoft.com", UriKind.Absolute);
             ridnew = mainPart.AddHyperlinkRelationship(newUri, true, ridnew.Id);
             newRel = mainPart.PackagePart.Relationships[ridnew.Id];
-            await Assert.That(newRel.TargetMode).IsEqualTo(System.IO.Packaging.TargetMode.External);
+            await Assert.That(newRel.TargetMode).IsEqualTo(TargetMode.External);
             await Assert.That(newRel.Id).IsEqualTo(ridnew.Id);
             await Assert.That(newRel.TargetUri).IsEqualTo(newUri);
             await Assert.That(newRel.RelationshipType).IsEqualTo("http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink");

@@ -2350,7 +2350,7 @@ public class OpenXmlValidatorTest
                 var commentsPart2 = mainPart.AddExtendedPart(commentsPart.RelationshipType, commentsPart.ContentType, "xml");
                 commentsPart.Comments.SaveToPart(commentsPart2);
 
-                mainPart.Relationships.Create(mainPart.Uri, System.IO.Packaging.TargetMode.Internal, mainPart.RelationshipType);
+                mainPart.Relationships.Create(mainPart.Uri, TargetMode.Internal, mainPart.RelationshipType);
             }
 
             stream.Flush();

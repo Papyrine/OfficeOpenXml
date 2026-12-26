@@ -21,20 +21,20 @@ public class FiltersTests
     [Test]
     [Arguments(FileFormatVersions.Office2007)]
     [Arguments(FileFormatVersions.Microsoft365)]
-    public async Task EmptyIsValid(FileFormatVersions version) =>
-        await AssertValid(version, new());
+    public Task EmptyIsValid(FileFormatVersions version) =>
+        AssertValid(version, new());
 
     [Test]
     [Arguments(FileFormatVersions.Office2007)]
     [Arguments(FileFormatVersions.Microsoft365)]
-    public async Task FiltersOnlyIsValid(FileFormatVersions version) =>
-        await AssertValid(version, new(CreateFilter("a"), CreateFilter("b")));
+    public Task FiltersOnlyIsValid(FileFormatVersions version) =>
+        AssertValid(version, new(CreateFilter("a"), CreateFilter("b")));
 
     [Test]
     [Arguments(FileFormatVersions.Office2007)]
     [Arguments(FileFormatVersions.Microsoft365)]
-    public async Task DateGroupItemsOnlyIsValid(FileFormatVersions version) =>
-        await AssertValid(version, new(CreateDateGroupItem(2023), CreateDateGroupItem(2024)));
+    public Task DateGroupItemsOnlyIsValid(FileFormatVersions version) =>
+        AssertValid(version, new(CreateDateGroupItem(2023), CreateDateGroupItem(2024)));
 
     [Test]
     [Arguments(FileFormatVersions.Office2007)]
@@ -44,8 +44,8 @@ public class FiltersTests
     [Arguments(FileFormatVersions.Office2019)]
     [Arguments(FileFormatVersions.Office2021)]
     [Arguments(FileFormatVersions.Microsoft365)]
-    public async Task FilterFollowedByDateGroupItemIsValid(FileFormatVersions version) =>
-        await AssertValid(
+    public Task FilterFollowedByDateGroupItemIsValid(FileFormatVersions version) =>
+        AssertValid(
             version,
             new(
                 CreateFilter("a"),
@@ -56,8 +56,8 @@ public class FiltersTests
     [Test]
     [Arguments(FileFormatVersions.Office2010)]
     [Arguments(FileFormatVersions.Microsoft365)]
-    public async Task X14FilterFollowedByDateGroupItemIsValid(FileFormatVersions version) =>
-        await AssertValid(
+    public Task X14FilterFollowedByDateGroupItemIsValid(FileFormatVersions version) =>
+        AssertValid(
             version,
             new(
                 new X14.Filter
@@ -73,12 +73,12 @@ public class FiltersTests
     [Test]
     [Arguments(FileFormatVersions.Office2007)]
     [Arguments(FileFormatVersions.Microsoft365)]
-    public async Task DateGroupItemFollowedByFilterIsInvalid(FileFormatVersions version) =>
-        await AssertInvalid(version, new(CreateDateGroupItem(2024), CreateFilter("a")));
+    public Task DateGroupItemFollowedByFilterIsInvalid(FileFormatVersions version) =>
+        AssertInvalid(version, new(CreateDateGroupItem(2024), CreateFilter("a")));
 
     [Test]
-    public async Task X14FilterIsInvalidInOffice2007() =>
-        await AssertInvalid(
+    public Task X14FilterIsInvalidInOffice2007() =>
+        AssertInvalid(
             FileFormatVersions.Office2007,
             new(
                 new X14.Filter
@@ -87,8 +87,8 @@ public class FiltersTests
                 }));
 
     [Test]
-    public async Task X14FilterMixedWithFilterIsInvalid() =>
-        await AssertInvalid(
+    public Task X14FilterMixedWithFilterIsInvalid() =>
+        AssertInvalid(
             FileFormatVersions.Microsoft365,
             new(
                 new X14.Filter

@@ -130,7 +130,7 @@ public static class EditElement
                     }
                     else
                     {
-                        Assert.Fail(string.Format("Not found to be edited. Target tag=[{0}].", ConstStr.TestTagStrings.TagContent07));
+                        Assert.Fail($"Not found to be edited. Target tag=[{ConstStr.TestTagStrings.TagContent07}].");
                     }
 
                     break;

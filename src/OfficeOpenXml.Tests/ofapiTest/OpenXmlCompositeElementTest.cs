@@ -63,7 +63,7 @@ public class OpenXmlCompositeElementTest
         await Assert.That(target.Italic).IsSameReferenceAs(italic);
         await Assert.That(target.LastChild).IsSameReferenceAs(italic);
 
-        var miscNod = new OpenXmlMiscNode(System.Xml.XmlNodeType.Comment, @"<!-- my comment --> ");
+        var miscNod = new OpenXmlMiscNode(XmlNodeType.Comment, @"<!-- my comment --> ");
         target.InsertAfter(miscNod, italic);
         await Assert.That(target.Bold).IsSameReferenceAs(bold);
         await Assert.That(target.Italic).IsSameReferenceAs(italic);
@@ -96,7 +96,7 @@ public class OpenXmlCompositeElementTest
         await Assert.That(fieldChar.FormFieldData).IsSameReferenceAs(ffData);
         await Assert.That(fieldChar.FieldData).IsNull();
 
-        miscNod = new(System.Xml.XmlNodeType.Comment, @"<!-- OpenXmlCompositeType.OneChoice --> ");
+        miscNod = new(XmlNodeType.Comment, @"<!-- OpenXmlCompositeType.OneChoice --> ");
         fieldChar.PrependChild(miscNod);
         await Assert.That(fieldChar.FirstChild).IsSameReferenceAs(miscNod);
         await Assert.That(fieldChar.LastChild).IsSameReferenceAs(ffData);
@@ -347,11 +347,11 @@ public class OpenXmlCompositeElementTest
     }
 
     [Test]
-    public async Task ChildElementsByIndexOfUnparsedElement()
+    public Task ChildElementsByIndexOfUnparsedElement()
     {
         var body = new Body("<w:body xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"><w:p><w:r><w:t>x</w:t></w:r></w:p><w:p><w:r><w:t>y</w:t></w:r></w:p></w:body>");
 
-        await AssertIndexMatchesOrder(body, "x", "y");
+        return AssertIndexMatchesOrder(body, "x", "y");
     }
 
     [Test]

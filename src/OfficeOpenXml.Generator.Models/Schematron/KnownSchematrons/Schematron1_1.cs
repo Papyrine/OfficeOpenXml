@@ -17,9 +17,8 @@ record Schematron1_1(ElementReference Type, AttributeReference Attribute) : ISch
     public static IEnumerable<ISchematron> Parse(SchematronEntry data, SyntaxTree tree)
     {
         var contextElements = ParseContext.ParseContextElement(data.Context, [data.Test]);
-        for (var i = 0; i < contextElements.Length; i++)
+        foreach (var type in contextElements)
         {
-            var type = contextElements[i];
             var attribute = ParseContext.ParseAttribute(data.Test);
 
             yield return new Schematron1_1(type, attribute);

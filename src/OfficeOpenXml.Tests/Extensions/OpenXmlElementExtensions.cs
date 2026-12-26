@@ -63,9 +63,9 @@ public static class OpenXmlElementExtensions
     {
         ArgumentNullException.ThrowIfNull(element);
 
-        var path = string.Format(@"/{0}@{1}", element.LocalName, element.Index());
+        var path = $@"/{element.LocalName}@{element.Index()}";
 
-        return element.Ancestors().Aggregate(path, (s, a) => string.Format(@"/{0}@{1}", a.LocalName, a.Index()) + s);
+        return element.Ancestors().Aggregate(path, (s, a) => $@"/{a.LocalName}@{a.Index()}" + s);
     }
 
     /// <summary>
@@ -82,7 +82,7 @@ public static class OpenXmlElementExtensions
             return element.LocalName;
         }
 
-        return string.Format("{0}:{1}", element.Prefix, element.LocalName);
+        return $"{element.Prefix}:{element.LocalName}";
     }
 
     /// <summary>

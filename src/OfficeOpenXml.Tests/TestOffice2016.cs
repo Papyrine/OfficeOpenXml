@@ -159,7 +159,7 @@ public class TestOffice2016
 
     static string DumpOpenXmlObjectTree(OpenXmlElement startElement)
     {
-        void DumpOpenXmlObjectTreeRecursive(OpenXmlElement element, StringBuilder sb)
+        static void DumpOpenXmlObjectTreeRecursive(OpenXmlElement element, StringBuilder sb)
         {
             var depth = element.Ancestors().Count();
 

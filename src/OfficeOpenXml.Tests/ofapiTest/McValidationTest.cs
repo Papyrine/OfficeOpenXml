@@ -175,7 +175,7 @@ public class McValidationTest
                     Val = true
                 }
             },
-            new OpenXmlMiscNode(System.Xml.XmlNodeType.Comment, "<!-- comments -->"),
+            new OpenXmlMiscNode(XmlNodeType.Comment, "<!-- comments -->"),
             run1 = new(new Text("Text 1.")),
             run2 = new(new Text("Text 2.")));
 
@@ -240,7 +240,7 @@ public class McValidationTest
                     Val = true
                 }
             },
-            new OpenXmlMiscNode(System.Xml.XmlNodeType.Comment, "<!-- comments -->"),
+            new OpenXmlMiscNode(XmlNodeType.Comment, "<!-- comments -->"),
             run1 = new(new Text("Text 1.")),
             run2 = new(new Text("Text 2.")));
 

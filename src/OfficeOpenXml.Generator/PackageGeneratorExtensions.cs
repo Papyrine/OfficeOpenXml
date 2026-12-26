@@ -35,8 +35,8 @@ static class PackageGeneratorExtensions
         var package = context.SyntaxProvider
             .ForAttributeWithMetadataName(
                 "OpenXmlPackageAttribute",
-                (node, token) => node.IsKind(SyntaxKind.ClassDeclaration),
-                (context, token) =>
+                (node, _) => node.IsKind(SyntaxKind.ClassDeclaration),
+                (context, _) =>
                 {
                     var classNode = (ClassDeclarationSyntax) context.TargetNode;
 

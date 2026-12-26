@@ -55,7 +55,7 @@ public class XlsxTests01
         var cFPP = doc.AddCoreFilePropertiesPart();
         var cFPPStream = cFPP.GetStream();
 
-        using (var writer = new System.Xml.XmlTextWriter(cFPPStream, Encoding.UTF8))
+        using (var writer = new XmlTextWriter(cFPPStream, Encoding.UTF8))
         {
             writer.WriteRaw("""
                             <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
@@ -73,7 +73,7 @@ public class XlsxTests01
         var eFPP = doc.AddExtendedFilePropertiesPart();
         var eFPPStream = eFPP.GetStream();
 
-        using (var writer = new System.Xml.XmlTextWriter(eFPPStream, Encoding.UTF8))
+        using (var writer = new XmlTextWriter(eFPPStream, Encoding.UTF8))
         {
             writer.WriteRaw("""
                             <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
@@ -110,7 +110,7 @@ public class XlsxTests01
         var custFPP = doc.AddCustomFilePropertiesPart();
         var custFPPStream = custFPP.GetStream();
 
-        using (var writer = new System.Xml.XmlTextWriter(custFPPStream, Encoding.UTF8))
+        using (var writer = new XmlTextWriter(custFPPStream, Encoding.UTF8))
         {
             writer.WriteRaw("""
                             <?xml version="1.0" encoding="UTF-8" standalone="yes"?>

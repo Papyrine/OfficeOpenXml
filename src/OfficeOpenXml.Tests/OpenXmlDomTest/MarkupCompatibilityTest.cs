@@ -3745,7 +3745,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
         var hasAttribute = host.GetAttributes().Where(a => a.LocalName == mcName && a.Value == expectedValue).FirstOrDefault() != default(OpenXmlAttribute);
         if (!hasAttribute)
         {
-            Assert.Fail(string.Format("{0} does NOT exist or is set wrong value.", mcName));
+            Assert.Fail($"{mcName} does NOT exist or is set wrong value.");
         }
     }
 
@@ -3754,7 +3754,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
         var hasAttribute = host.GetAttributes().Where(a => a.LocalName == "Ignorable" && a.Value == expectedValue).FirstOrDefault() != default(OpenXmlAttribute);
         if (hasAttribute)
         {
-            Assert.Fail(string.Format("{0} attribute still exist on host element:{1}", mcName, host.Path()));
+            Assert.Fail($"{mcName} attribute still exist on host element:{host.Path()}");
         }
     }
 
@@ -3773,7 +3773,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
         var exist = host.GetAttributes().Any(a => a == expectedAttribute);
         if (exist)
         {
-            Assert.Fail(string.Format("Verifyied attribute {0} exist with value {1}.", expectedAttribute.GetFullName(), expectedAttribute.Value));
+            Assert.Fail($"Verifyied attribute {expectedAttribute.GetFullName()} exist with value {expectedAttribute.Value}.");
         }
     }
 
@@ -3781,29 +3781,29 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
     {
         if (!host.ExtendedAttributes.Any(ea => ea == expectedAttribute))
         {
-            Assert.Fail(string.Format("Attribute {0} from unknown ns is NOT loaded as Extended attribute.", expectedAttribute.GetFullName()));
+            Assert.Fail($"Attribute {expectedAttribute.GetFullName()} from unknown ns is NOT loaded as Extended attribute.");
         }
     }
 
-    void VerifyNoExtendedAttribute(OpenXmlElement host, OpenXmlAttribute expectedAttribute)
+    static void VerifyNoExtendedAttribute(OpenXmlElement host, OpenXmlAttribute expectedAttribute)
     {
         var verified = !host.ExtendedAttributes.Any(ea => ea == expectedAttribute);
         if (!verified)
         {
-            Assert.Fail(string.Format("Attribute {0} from unknown ns is loaded as Extended attribute.", expectedAttribute.GetFullName()));
+            Assert.Fail($"Attribute {expectedAttribute.GetFullName()} from unknown ns is loaded as Extended attribute.");
         }
     }
 
-    void VerifyKnownAttribute(OpenXmlElement host, OpenXmlAttribute expectedAttribute)
+    static void VerifyKnownAttribute(OpenXmlElement host, OpenXmlAttribute expectedAttribute)
     {
         var verified = (host.GetAttributes().First() == expectedAttribute) && host.ExtendedAttributes.All(ea => ea != expectedAttribute);
         if (!verified)
         {
-            Assert.Fail(string.Format("Attribute {0} from known ns is NOT loaded as built-in attribute.", expectedAttribute.GetFullName()));
+            Assert.Fail($"Attribute {expectedAttribute.GetFullName()} from known ns is NOT loaded as built-in attribute.");
         }
     }
 
-    async Task VerifyUnknownElement(OpenXmlElement host, OpenXmlElement expectedElement)
+    static async Task VerifyUnknownElement(OpenXmlElement host, OpenXmlElement expectedElement)
     {
         await Assert.That(host).IsTypeOf<OpenXmlUnknownElement>();
         await Assert.That(host.ToXElement().Compare(expectedElement.ToXElement())).IsTrue();
@@ -3814,16 +3814,16 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
         var unknown = (host is OpenXmlUnknownElement) && host.ToXElement().Compare(expectedElement.ToXElement());
         if (unknown)
         {
-            Assert.Fail(string.Format("Element {0} from unknown ns is loaded as OpenXmlUnknownElement.", expectedElement.GetFullName()));
+            Assert.Fail($"Element {expectedElement.GetFullName()} from unknown ns is loaded as OpenXmlUnknownElement.");
         }
     }
 
-    void VerifyKnownElement(OpenXmlElement host, OpenXmlElement expectedElement)
+    static void VerifyKnownElement(OpenXmlElement host, OpenXmlElement expectedElement)
     {
         var known = !(host is OpenXmlUnknownElement) && host.ToXElement().Compare(expectedElement.ToXElement());
         if (!known)
         {
-            Assert.Fail(string.Format("Element {0} from known ns is NOT loaded as strongly typed.", expectedElement.GetFullName()));
+            Assert.Fail($"Element {expectedElement.GetFullName()} from known ns is NOT loaded as strongly typed.");
         }
     }
 
@@ -3833,18 +3833,18 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
         {
             if (!(host.ChildElements[i] is OpenXmlUnknownElement) || !host.ChildElements[i].ToXElement().Compare(children[i].ToXElement()))
             {
-                Assert.Fail(string.Format("Element {0} under unknown element is NOT loaded as OpenXmlUnknownElement.", host.ChildElements[i].GetFullName()));
+                Assert.Fail($"Element {host.ChildElements[i].GetFullName()} under unknown element is NOT loaded as OpenXmlUnknownElement.");
             }
         }
     }
 
-    void VerifyKnownChildren(OpenXmlElement parent, List<OpenXmlElement> children)
+    static void VerifyKnownChildren(OpenXmlElement parent, List<OpenXmlElement> children)
     {
         for (var i = 0; i < children.Count; i++)
         {
             if (parent.ChildElements[i] is OpenXmlUnknownElement || !parent.ChildElements[i].ToXElement().Compare(children[i].ToXElement()))
             {
-                Assert.Fail(string.Format("Child elements {0} is NOT loaded as strongly typed or changed.", parent.ChildElements[i].GetFullName()));
+                Assert.Fail($"Child elements {parent.ChildElements[i].GetFullName()} is NOT loaded as strongly typed or changed.");
             }
         }
     }
@@ -3854,7 +3854,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
         var hasUnknown = host.ChildElements.Any(c => (c is OpenXmlUnknownElement) && (c.GetFullName() == qualified));
         if (hasUnknown)
         {
-            Assert.Fail(string.Format("Element {0} from unknown ns is loaded as OpenXmlUnknownElement.", qualified));
+            Assert.Fail($"Element {qualified} from unknown ns is loaded as OpenXmlUnknownElement.");
         }
     }
 

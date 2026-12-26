@@ -50,7 +50,7 @@ public class TestEntities
     internal async Task VerifyDeletedAttribute(Stream stream)
     {
         using var package = PresentationDocument.Open(stream, false);
-        await Assert.That(package.PresentationPart!.SlideMasterParts.First().ThemePart!.Theme!.ThemeId is null).IsTrue().Because(string.Format("Theme id attribute is not deleted. ID value=[{0}]", package.PresentationPart.SlideMasterParts.First().ThemePart!.Theme!.ThemeId));
+        await Assert.That(package.PresentationPart!.SlideMasterParts.First().ThemePart!.Theme!.ThemeId is null).IsTrue().Because($"Theme id attribute is not deleted. ID value=[{package.PresentationPart.SlideMasterParts.First().ThemePart!.Theme!.ThemeId}]");
     }
 
     /// <summary>

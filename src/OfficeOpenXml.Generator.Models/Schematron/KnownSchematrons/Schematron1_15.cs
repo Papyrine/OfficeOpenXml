@@ -19,9 +19,8 @@ record Schematron1_15(ElementReference Type, AttributeReference Attribute1, Attr
         var paraNodes = tree.PreorderTraverse().Where(n => !n.Children.Any()).ToArray();
 
         var contextElements = ParseContext.ParseContextElement(data.Context, [paraNodes[0].Text, paraNodes[1].Text]);
-        for (var i = 0; i < contextElements.Length; i++)
+        foreach (var type in contextElements)
         {
-            var type = contextElements[i];
             var attribute1 = ParseContext.ParseAttribute(paraNodes[0].Text);
             var attribute2 = ParseContext.ParseAttribute(paraNodes[1].Text);
 
