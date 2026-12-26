@@ -2,6 +2,13 @@
 
 The notable changes in each version of the `OfficeOpenXml` and `OfficeOpenXml.Html` packages. Versions before 1.0.0 can have breaking changes.
 
+## 0.2.0
+
+- New package `OfficeOpenXml.Html`, which converts HTML to Word and Excel content. It was the OpenXmlHtml package. It needs .NET 10 or later, and always has the same version as `OfficeOpenXml`.
+- `OfficeOpenXml` has an assembly for .NET 11, built from the same code as the one for .NET 10.
+
+Moving from OpenXmlHtml: https://github.com/Papyrine/OfficeOpenXml/blob/main/docs/UpgradeFromOpenXmlHtml.md
+
 ## 0.1.0
 
 The first release. This is a fork of Microsoft's Open XML SDK, taken 40 commits after its version 3.5.1. Compared with that:
