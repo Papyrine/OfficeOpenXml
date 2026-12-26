@@ -61,32 +61,18 @@ None of the test documents has `a14:m`, `a16:rowId` or `a16:colId`, so each need
 
 ## 4. Performance
 
-Do these in order.
+Do these in order, and measure after each one. `docs/Differences.md` has the results of the `Scenarios` benchmarks at `7305a9a5`, from before all of them.
 
-- [ ] **Measure first.** The numbers in `docs/Differences.md` were measured at `7ee4f14f`, before the improvements in `d9b2f3e2` and `6132276a`. Run the `Scenarios` benchmarks again, and after each item below.
-  - Ask the maintainer before starting a run. All of them should take about 40 minutes, and the computer has to be idle.
-  - `ElementScenarios` is done. A run at `4a9792bb` was stopped on 2026-12-25, but it had finished that class and nothing disturbed it. These results aren't in `docs/Differences.md` yet:
+How to measure:
 
-    | | Upstream 3.5.1 | This fork | Time ratio | Upstream allocated | This fork allocated |
-    |---|--:|--:|--:|--:|--:|
-    | `BuildRunProperties` | 4,759 ns | 1,520 ns | 0.32 | 13,176 B | 1,112 B |
-    | `BuildCell` | 117 ns | 79 ns | 0.68 | 416 B | 224 B |
-    | `GetChild` | 90 ns | 51 ns | 0.57 | 384 B | 0 B |
-    | `GetMissingChild` | 88 ns | 59 ns | 0.67 | 320 B | 0 B |
-    | `HasAttributes` | 47 ns | 6 ns | 0.13 | 216 B | 88 B |
-    | `WriteParagraphs` | 95.8 µs | 85.3 µs | 0.89 | 141,056 B | 113,056 B |
+- Ask the maintainer before starting a run. All of the scenarios take about 35 minutes, and the computer has to be idle. For one item, only run the scenarios that it affects, with `--filter`.
+- Start when the CPU use has been below 10% for half a minute, and log it during the run, for example with `typeperf`. Other builds on the same computer change the results.
+- Each scenario runs in three processes. `*-report-full-compressed.json` has the times of each. Only trust a difference that shows in all three, because processes with the same library differed by up to 12%.
+- A run that is stopped leaves the folder `src/OfficeOpenXml.Benchmarks/.bdn` behind. Git ignores it, and it can be deleted.
+- After the last item, run all of them and update the measurements in `docs/Differences.md`: the tables, the commits and the summary in bold.
 
-  - The others still have to be measured. `ReadCellsOfEditable` in `SpreadsheetScenarios` was added for the improvements, and has never been measured. To run everything except `ElementScenarios`, which should take about 30 minutes:
+The items:
 
-    ```bash
-    dotnet run --project src/OfficeOpenXml.Benchmarks -c Release -- --filter "*WordScenarios*" "*SpreadsheetScenarios*" "*PresentationScenarios*" "*StartupScenarios*"
-    ```
-
-  - Start when the CPU use has been below 10% for half a minute, and log it during the run, for example with `typeperf`. Other builds on the same computer change the results.
-  - Each scenario runs in three processes. `*-report-full-compressed.json` has the times of each. Only trust a difference that shows in all three, because processes with the same library differed by up to 12%.
-  - A run that is stopped leaves the folder `src/OfficeOpenXml.Benchmarks/.bdn` behind. Git ignores it, and it can be deleted.
-  - Rough numbers from before the improvements, on net10.0. Setting four child properties of `RunProperties` allocated 14,040 bytes, where `AppendChild` allocated 440. Opening a workbook with 100,000 cells for editing and only counting them took 187 ms, where it took 136 ms with `AutoSave` off.
-  - Then update the measurements in `docs/Differences.md`: the table, the commit, the summary in bold, and the sentence that says they are from before the changes.
 - [ ] **Measure the streaming benchmarks here.** The numbers in `docs/Streaming.md` were measured in OpenXmlKit on .NET 10, and compare with upstream's package. The code is in `src/OfficeOpenXml.Benchmarks/Streaming`. Ask before starting this run too.
 - [ ] **Look up child factories without allocating (part of [#2094]).** `Framework/Metadata/ElementFactoryCollection.cs` creates a temporary `ElementFactory` for each lookup. Only take that part, because [#2150] replaces the rest. It also makes [#1844] unnecessary.
 - [ ] **Port the four stacked pull requests, one commit each.** Each of them also contains the commits of the ones before it, so the diffs on GitHub show too much. Use these instead, after `git fetch --no-tags https://github.com/dotnet/Open-XML-SDK pull/2169/head`:
