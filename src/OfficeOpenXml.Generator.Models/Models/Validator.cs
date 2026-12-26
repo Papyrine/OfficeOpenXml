@@ -5,7 +5,7 @@ namespace OfficeOpenXml.Generator.Models;
 
 public class Validator
 {
-    public IEnumerable<Argument> Arguments { get; init; } = [];
+    public IReadOnlyList<Argument> Arguments { get; init; } = [];
 
     public QName? Type { get; init; }
 

@@ -8,7 +8,7 @@ static class ValidatorWriterExtensions
 {
     public static void WriteValidator(this IndentedTextWriter writer, Validator validator)
     {
-        if (!validator.Version.HasValue && !validator.Arguments.Any())
+        if (!validator.Version.HasValue && validator.Arguments.Count == 0)
         {
             writer.Write(validator.Name);
             writer.Write(".Instance");

@@ -43,7 +43,7 @@ static class SchemaCorrections
     {
         TypedQName[] expected = ["x14:CT_Filter/x14:filter", "x:CT_Filter/x:filter", "x:CT_DateGroupItem/x:dateGroupItem"];
 
-        var items = type.Particle?.Items.ToList() ?? [];
+        var items = type.Particle?.Items ?? [];
 
         if (type.Particle is not {Kind: ParticleType.Choice} ||
             !items.Select(_ => _.Name).SequenceEqual(expected))

@@ -7,7 +7,7 @@ public class SchemaNamespace
 {
     public required string TargetNamespace { get; init; }
 
-    public IEnumerable<SchemaType> Types { get; init; } = [];
+    public IReadOnlyList<SchemaType> Types { get; init; } = [];
 
-    public IEnumerable<SchemaEnum> Enums { get; init; } = [];
+    public IReadOnlyList<SchemaEnum> Enums { get; init; } = [];
 }

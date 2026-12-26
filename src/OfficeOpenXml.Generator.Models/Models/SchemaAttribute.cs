@@ -27,5 +27,5 @@ public class SchemaAttribute
 
     public required string PropertyComments { get; init; }
 
-    public IEnumerable<Validator> Validators { get; init; } = [];
+    public IReadOnlyList<Validator> Validators { get; init; } = [];
 }

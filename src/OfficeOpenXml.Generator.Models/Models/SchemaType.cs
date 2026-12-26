@@ -29,13 +29,13 @@ public class SchemaType
 
     public OfficeVersion Version { get; init; }
 
-    public IEnumerable<SchemaAttribute> Attributes { get; init; } = [];
+    public IReadOnlyList<SchemaAttribute> Attributes { get; init; } = [];
 
-    public IEnumerable<SchemaElement> Children { get; init; } = [];
+    public IReadOnlyList<SchemaElement> Children { get; init; } = [];
 
-    public IEnumerable<TypedQName> AdditionalElements { get; init; } = [];
+    public IReadOnlyList<TypedQName> AdditionalElements { get; init; } = [];
 
-    public IEnumerable<TypedQName> KnownChildren => field ??=
+    public IReadOnlyList<TypedQName> KnownChildren => field ??=
     [
         .. Elements
             .Select(e => e.Name!)
@@ -45,7 +45,7 @@ public class SchemaType
             .ThenBy(e => e.Type.Name, StringComparer.Ordinal)
     ];
 
-    public IEnumerable<Particle> Elements
+    public IReadOnlyList<Particle> Elements
     {
         get
         {
@@ -73,7 +73,7 @@ public class SchemaType
         }
     }
 
-    public IEnumerable<Validator> Validators { get; init; } = [];
+    public IReadOnlyList<Validator> Validators { get; init; } = [];
 
     public Particle? Particle { get; set; }
 }

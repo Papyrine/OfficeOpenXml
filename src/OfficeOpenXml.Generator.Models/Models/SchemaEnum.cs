@@ -15,7 +15,7 @@ public class SchemaEnum
         init;
     }
 
-    public required IEnumerable<SchemaEnumFacet> Facets { get; init; }
+    public required IReadOnlyList<SchemaEnumFacet> Facets { get; init; }
 
     public OfficeVersion Version { get; init; }
 }

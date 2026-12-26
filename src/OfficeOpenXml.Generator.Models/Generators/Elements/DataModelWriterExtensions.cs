@@ -418,7 +418,7 @@ public static class DataModelWriterExtensions
                 }
             }
 
-            if (attributes.Any())
+            if (attributes.Count > 0)
             {
                 var className = services.FindClassName(containingType.Name, fullyQualified: false);
 
@@ -444,7 +444,7 @@ public static class DataModelWriterExtensions
                         writer.Write(", a => a.");
                         writer.Write(attribute.PropertyName);
 
-                        if (attribute.Validators.Any())
+                        if (attribute.Validators.Count > 0)
                         {
                             writer.WriteLine(", aBuilder =>");
 
@@ -711,7 +711,7 @@ public static class DataModelWriterExtensions
             writer.WriteLine("string IEnumValue.Value => InternalValue;");
 
             writer.Write("private string InternalValue => _value ?? ");
-            writer.WriteString(som.Facets.First().Value);
+            writer.WriteString(som.Facets[0].Value);
             writer.WriteLine(";");
 
             if (som.Facets.Any(f => f.Version > som.Version))
