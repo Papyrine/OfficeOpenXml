@@ -232,14 +232,8 @@ public class OpenXmlPartWriter : OpenXmlWriter
 
         xmlWriter.WriteStartElement(elementObject.Prefix, elementObject.LocalName, elementObject.NamespaceUri);
 
-        if (elementObject.HasAttributes)
-        {
-            // write attributes
-            foreach (var attribute in elementObject.GetAttributes())
-            {
-                xmlWriter.WriteAttributeString(attribute.Prefix, attribute.LocalName, attribute.NamespaceUri, attribute.Value);
-            }
-        }
+        // What GetAttributes returns, without the list. This is called for every row and cell of a worksheet.
+        elementObject.WriteAttributeStrings(xmlWriter);
 
         if (elementObject is OpenXmlLeafTextElement)
         {

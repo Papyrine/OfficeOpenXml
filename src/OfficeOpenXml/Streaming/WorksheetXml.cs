@@ -151,9 +151,6 @@ sealed class WorksheetXml(Worksheet worksheet)
         }
 
         // Has mc:Ignorable and the other markup compatibility attributes in it.
-        foreach (var attribute in element.GetAttributes())
-        {
-            writer.WriteAttributeString(attribute.Prefix, attribute.LocalName, attribute.NamespaceUri, attribute.Value);
-        }
+        element.WriteAttributeStrings(writer);
     }
 }

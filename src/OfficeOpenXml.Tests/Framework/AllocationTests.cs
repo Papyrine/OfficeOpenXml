@@ -108,6 +108,34 @@ public class AllocationTests
         await Assert.That(Allocated(() => _ = clones[index++].CellReference)).IsGreaterThan(0);
     }
 
+    [Test]
+    public async Task WritingAStartTagDoesNotListTheAttributes()
+    {
+        // A worksheet that is written with OpenXmlWriter does this for every row and cell
+        var row = new Row
+        {
+            RowIndex = 1,
+        };
+        var cell = new Cell
+        {
+            CellReference = "A1",
+            StyleIndex = 1,
+        };
+        using var writer = OpenXmlWriter.Create(Stream.Null);
+
+        writer.WriteStartElement(new Spreadsheet.SheetData());
+
+        var allocated = Allocated(() =>
+        {
+            writer.WriteStartElement(row);
+            writer.WriteStartElement(cell);
+            writer.WriteEndElement();
+            writer.WriteEndElement();
+        });
+
+        await Assert.That(allocated).IsEqualTo(0);
+    }
+
     // More cells than Allocated makes calls, so that each call gets a cell that wasn't used yet
     static Cell[] ReadCells(string cell)
     {

@@ -74,10 +74,9 @@ How to measure:
 The items:
 
 - [ ] **Measure the streaming benchmarks here.** The numbers in `docs/Streaming.md` were measured in OpenXmlKit on .NET 10, and compare with upstream's package. The code is in `src/OfficeOpenXml.Benchmarks/Streaming`. Ask before starting this run too.
-- [ ] **Write start tags without a list of attributes ([#2174]).** In `OpenXmlPartWriter.WriteStartElement`. Should also remove the 4% extra memory of `OpenXmlWriter` that `docs/Differences.md` lists. After [#2149] it has to read `InnerText`, not `Value`, or it creates every value again. The async overload isn't covered by the pull request.
 - [ ] **Don't make room for every attribute.** Since [#2045], `OpenXmlElement.GetAttributes` creates its list with room for every attribute that the type of element can have, instead of those that are set. It allocates 472 bytes for a `Row` with one attribute and 248 for a `Cell` with two, where 3.5.1 allocates 184 for each (only checked on .NET 11).
   - Count the attributes that have a value first.
-  - [#2174] only stops `WriteStartElement` from calling it. `WriteStartElementAsync`, `OpenXmlDomReader`, `Streaming/WorksheetXml.cs` and apps still do.
+  - `WriteStartElement` no longer calls it, but `WriteStartElementAsync`, `OpenXmlDomReader` and apps still do.
 - [ ] **`Append(OpenXmlElement)` ([#2173]).** Avoids an array for each call. Depends on the decision in section 1.
 - [ ] **Parse qualified names without an array ([#2042]).** In `Framework/PrefixName.cs` and `MCContext.cs`. Small gain.
 - [ ] **Remember the last namespace ([#2167]).** In `XmlConvertingReader.cs` and `Features/OpenXmlNamespaceResolver.cs`. Claimed: worksheets load 15% faster. It only remembers one namespace and allocates each time that changes, so also measure documents that switch often, such as Word documents with drawings.
@@ -191,7 +190,7 @@ Do these in order.
 
 ## Reviewed, nothing to do
 
-- Already here: [#2148], [#2149], [#2150], [#2164], [#2168], [#2169], [#2172], [#2176], [#2177], [#2178].
+- Already here: [#2148], [#2149], [#2150], [#2164], [#2168], [#2169], [#2172], [#2174], [#2176], [#2177], [#2178].
 - [#2094]: looking up child factories without allocating is here. [#2150] replaced the rest of it, and made [#1844] unnecessary.
 - [#2076] adds cancellation tokens that are only checked once, before opening.
 - [#1959] is a prototype for a single element.
@@ -421,7 +420,6 @@ The last commit of each pull request with something left to do. If one has newer
 | [#2158] | `84974905` |
 | [#2167] | `753379ee` |
 | [#2173] | `056d309f` |
-| [#2174] | `60855427` |
 | [#2180] | `bb81df48` |
 
 [#1844]: https://github.com/dotnet/Open-XML-SDK/pull/1844

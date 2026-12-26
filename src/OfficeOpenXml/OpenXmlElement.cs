@@ -577,6 +577,50 @@ public abstract partial class OpenXmlElement : IEnumerable<OpenXmlElement>,
     }
 
     /// <summary>
+    /// Writes the attributes that <see cref="GetAttributes"/> returns, in the same order and with the same prefixes,
+    /// without creating the list or an <see cref="OpenXmlAttribute"/> for each.
+    /// </summary>
+    internal void WriteAttributeStrings(XmlWriter xmlWriter)
+    {
+        MakeSureParsed();
+
+        IOpenXmlNamespaceResolver? resolver = null;
+
+        // Uses the text of each attribute, which doesn't create the value of one that was only loaded
+        foreach (var attribute in StoredAttributes)
+        {
+            if (attribute.HasValue)
+            {
+                var qname = attribute.Property.QName;
+
+                resolver ??= NamespaceResolver;
+                xmlWriter.WriteAttributeString(resolver.LookupPrefix(qname.Namespace.Uri) ?? string.Empty, qname.Name, qname.Namespace.Uri, attribute.InnerText);
+            }
+        }
+
+        if (ExtendedAttributesField is not null)
+        {
+            foreach (var attribute in ExtendedAttributesField)
+            {
+                xmlWriter.WriteAttributeString(attribute.Prefix, attribute.LocalName, attribute.NamespaceUri, attribute.Value);
+            }
+        }
+
+        if (MCAttributes is not null)
+        {
+            // Few elements have these, so they are still listed first
+            var markupCompatibilityAttributes = new List<OpenXmlAttribute>();
+
+            AddMCAttributes(markupCompatibilityAttributes);
+
+            foreach (var attribute in markupCompatibilityAttributes)
+            {
+                xmlWriter.WriteAttributeString(attribute.Prefix, attribute.LocalName, attribute.NamespaceUri, attribute.Value);
+            }
+        }
+    }
+
+    /// <summary>
     /// Sets an attribute to the specified element.
     /// If the attribute is a known attribute, the value of the attribute is set.
     /// If the attribute is an extended attribute, the 'openxmlAttribute' is added to the extended attributes list.
