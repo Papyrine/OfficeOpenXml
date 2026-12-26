@@ -159,6 +159,22 @@ public class AllocationTests
         await Assert.That(Allocated(() => cell.GetAttributes()) / 50).IsEqualTo(152);
     }
 
+    [Test]
+    public async Task AppendingOneElementCreatesNoArray()
+    {
+        var run = new Run();
+        var text = new Text("text");
+
+        var allocated = Allocated(() =>
+        {
+            run.Append(text);
+            text.Remove();
+        });
+
+        await Assert.That(allocated).IsEqualTo(0);
+        await Assert.That(run.HasChildren).IsFalse();
+    }
+
     // More cells than Allocated makes calls, so that each call gets a cell that wasn't used yet
     static Cell[] ReadCells(string cell)
     {

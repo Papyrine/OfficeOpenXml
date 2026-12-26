@@ -1183,6 +1183,17 @@ public abstract partial class OpenXmlElement : IEnumerable<OpenXmlElement>,
     }
 
     /// <summary>
+    /// Appends an element to the end of the current element's list of child elements.
+    /// </summary>
+    /// <param name="newChild">The <see cref="OpenXmlElement"/> element to be appended.</param>
+    /// <remarks>
+    /// Without this overload, a call with one element uses <see cref="Append(OpenXmlElement[])"/>, which creates an
+    /// array for it. With it, <c>Append(null)</c> no longer compiles, because <c>null</c> could be an element or
+    /// an array.
+    /// </remarks>
+    public void Append(OpenXmlElement newChild) => AppendChild(newChild);
+
+    /// <summary>
     /// Appends each element from an array of elements to the end of the current element's list of child elements.
     /// </summary>
     /// <param name="newChildren">The array of <see cref="OpenXmlElement"/> elements to be appended.</param>

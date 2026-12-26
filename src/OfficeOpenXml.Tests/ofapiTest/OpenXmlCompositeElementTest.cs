@@ -234,6 +234,25 @@ public class OpenXmlCompositeElementTest
     }
 
     [Test]
+    public async Task AppendOneElement()
+    {
+        var run = new Run();
+        var text = new Text("a");
+
+        run.Append(text);
+
+        await Assert.That(run.LastChild).IsSameReferenceAs(text);
+        await Assert.That(text.Parent).IsSameReferenceAs(run);
+
+        // An element or an array that is null adds nothing, as it did when there was only the overload for arrays
+        run.Append((OpenXmlElement) null!);
+        run.Append((OpenXmlElement[]) null!);
+
+        await Assert.That(run.ChildElements.Count).IsEqualTo(1);
+        await Assert.That(() => new Run().Append(text)).Throws<InvalidOperationException>();
+    }
+
+    [Test]
     public async Task ChildElementsByIndexFollowEveryChange()
     {
         var body = new Body(Paragraphs("a", "b", "c"));

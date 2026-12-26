@@ -72,6 +72,27 @@ public class ElementScenarios
     public bool HasAttributes() => new Paragraph().HasAttributes;
 
     /// <summary>
+    /// Builds 100 paragraphs by appending one element at a time.
+    /// </summary>
+    [Benchmark]
+    public Body AppendOneAtATime()
+    {
+        var body = new Body();
+
+        for (var index = 0; index < 100; index++)
+        {
+            var run = new Run();
+            run.Append(new Text("text"));
+
+            var paragraph = new Paragraph();
+            paragraph.Append(run);
+            body.Append(paragraph);
+        }
+
+        return body;
+    }
+
+    /// <summary>
     /// Reads each of 1,000 children by its index.
     /// </summary>
     [Benchmark]
