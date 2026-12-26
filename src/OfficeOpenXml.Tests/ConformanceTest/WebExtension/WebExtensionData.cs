@@ -1,7 +1,6 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using OfficeOpenXml.Packaging;
 using OfficeOpenXml.Spreadsheet;
 using A = OfficeOpenXml.Drawing;
 using Ap = OfficeOpenXml.ExtendedProperties;
@@ -1447,14 +1446,22 @@ public static class WebExtensionData
         var twoCellAnchor1 = new Xdr.TwoCellAnchor();
 
         var fromMarker1 = new Xdr.FromMarker();
-        var columnId1 = new Xdr.ColumnId();
-        columnId1.Text = "7";
-        var columnOffset1 = new Xdr.ColumnOffset();
-        columnOffset1.Text = "576262";
-        var rowId1 = new Xdr.RowId();
-        rowId1.Text = "2";
-        var rowOffset1 = new Xdr.RowOffset();
-        rowOffset1.Text = "109537";
+        var columnId1 = new Xdr.ColumnId
+        {
+            Text = "7"
+        };
+        var columnOffset1 = new Xdr.ColumnOffset
+        {
+            Text = "576262"
+        };
+        var rowId1 = new Xdr.RowId
+        {
+            Text = "2"
+        };
+        var rowOffset1 = new Xdr.RowOffset
+        {
+            Text = "109537"
+        };
 
         fromMarker1.Append(columnId1);
         fromMarker1.Append(columnOffset1);
@@ -1462,14 +1469,22 @@ public static class WebExtensionData
         fromMarker1.Append(rowOffset1);
 
         var toMarker1 = new Xdr.ToMarker();
-        var columnId2 = new Xdr.ColumnId();
-        columnId2.Text = "14";
-        var columnOffset2 = new Xdr.ColumnOffset();
-        columnOffset2.Text = "119062";
-        var rowId2 = new Xdr.RowId();
-        rowId2.Text = "22";
-        var rowOffset2 = new Xdr.RowOffset();
-        rowOffset2.Text = "109537";
+        var columnId2 = new Xdr.ColumnId
+        {
+            Text = "14"
+        };
+        var columnOffset2 = new Xdr.ColumnOffset
+        {
+            Text = "119062"
+        };
+        var rowId2 = new Xdr.RowId
+        {
+            Text = "22"
+        };
+        var rowOffset2 = new Xdr.RowOffset
+        {
+            Text = "109537"
+        };
 
         toMarker1.Append(columnId2);
         toMarker1.Append(columnOffset2);
@@ -1608,14 +1623,22 @@ public static class WebExtensionData
         var twoCellAnchor2 = new Xdr.TwoCellAnchor();
 
         var fromMarker2 = new Xdr.FromMarker();
-        var columnId3 = new Xdr.ColumnId();
-        columnId3.Text = "0";
-        var columnOffset3 = new Xdr.ColumnOffset();
-        columnOffset3.Text = "119062";
-        var rowId3 = new Xdr.RowId();
-        rowId3.Text = "3";
-        var rowOffset3 = new Xdr.RowOffset();
-        rowOffset3.Text = "42862";
+        var columnId3 = new Xdr.ColumnId
+        {
+            Text = "0"
+        };
+        var columnOffset3 = new Xdr.ColumnOffset
+        {
+            Text = "119062"
+        };
+        var rowId3 = new Xdr.RowId
+        {
+            Text = "3"
+        };
+        var rowOffset3 = new Xdr.RowOffset
+        {
+            Text = "42862"
+        };
 
         fromMarker2.Append(columnId3);
         fromMarker2.Append(columnOffset3);
@@ -1623,14 +1646,22 @@ public static class WebExtensionData
         fromMarker2.Append(rowOffset3);
 
         var toMarker2 = new Xdr.ToMarker();
-        var columnId4 = new Xdr.ColumnId();
-        columnId4.Text = "6";
-        var columnOffset4 = new Xdr.ColumnOffset();
-        columnOffset4.Text = "271462";
-        var rowId4 = new Xdr.RowId();
-        rowId4.Text = "23";
-        var rowOffset4 = new Xdr.RowOffset();
-        rowOffset4.Text = "42862";
+        var columnId4 = new Xdr.ColumnId
+        {
+            Text = "6"
+        };
+        var columnOffset4 = new Xdr.ColumnOffset
+        {
+            Text = "271462"
+        };
+        var rowId4 = new Xdr.RowId
+        {
+            Text = "23"
+        };
+        var rowOffset4 = new Xdr.RowOffset
+        {
+            Text = "42862"
+        };
 
         toMarker2.Append(columnId4);
         toMarker2.Append(columnOffset4);
@@ -1809,19 +1840,15 @@ public static class WebExtensionData
     // Generates content of imagePart1.
     static void GenerateImagePart1Content(ImagePart imagePart1)
     {
-        using (var data = GetBinaryDataStream(imagePart1Data))
-        {
-            imagePart1.FeedData(data);
-        }
+        using var data = GetBinaryDataStream(imagePart1Data);
+        imagePart1.FeedData(data);
     }
 
     // Generates content of imagePart2.
     static void GenerateImagePart2Content(ImagePart imagePart2)
     {
-        using (var data = GetBinaryDataStream(imagePart2Data))
-        {
-            imagePart2.FeedData(data);
-        }
+        using var data = GetBinaryDataStream(imagePart2Data);
+        imagePart2.FeedData(data);
     }
 
     // Generates content of webExtensionPart4.
@@ -1936,14 +1963,22 @@ public static class WebExtensionData
         var twoCellAnchor3 = new Xdr.TwoCellAnchor();
 
         var fromMarker3 = new Xdr.FromMarker();
-        var columnId5 = new Xdr.ColumnId();
-        columnId5.Text = "1";
-        var columnOffset5 = new Xdr.ColumnOffset();
-        columnOffset5.Text = "33337";
-        var rowId5 = new Xdr.RowId();
-        rowId5.Text = "2";
-        var rowOffset5 = new Xdr.RowOffset();
-        rowOffset5.Text = "61912";
+        var columnId5 = new Xdr.ColumnId
+        {
+            Text = "1"
+        };
+        var columnOffset5 = new Xdr.ColumnOffset
+        {
+            Text = "33337"
+        };
+        var rowId5 = new Xdr.RowId
+        {
+            Text = "2"
+        };
+        var rowOffset5 = new Xdr.RowOffset
+        {
+            Text = "61912"
+        };
 
         fromMarker3.Append(columnId5);
         fromMarker3.Append(columnOffset5);
@@ -1951,14 +1986,22 @@ public static class WebExtensionData
         fromMarker3.Append(rowOffset5);
 
         var toMarker3 = new Xdr.ToMarker();
-        var columnId6 = new Xdr.ColumnId();
-        columnId6.Text = "7";
-        var columnOffset6 = new Xdr.ColumnOffset();
-        columnOffset6.Text = "185737";
-        var rowId6 = new Xdr.RowId();
-        rowId6.Text = "22";
-        var rowOffset6 = new Xdr.RowOffset();
-        rowOffset6.Text = "61912";
+        var columnId6 = new Xdr.ColumnId
+        {
+            Text = "7"
+        };
+        var columnOffset6 = new Xdr.ColumnOffset
+        {
+            Text = "185737"
+        };
+        var rowId6 = new Xdr.RowId
+        {
+            Text = "22"
+        };
+        var rowOffset6 = new Xdr.RowOffset
+        {
+            Text = "61912"
+        };
 
         toMarker3.Append(columnId6);
         toMarker3.Append(columnOffset6);
@@ -2102,10 +2145,8 @@ public static class WebExtensionData
     // Generates content of imagePart3.
     static void GenerateImagePart3Content(ImagePart imagePart3)
     {
-        using (var data = GetBinaryDataStream(imagePart3Data))
-        {
-            imagePart3.FeedData(data);
-        }
+        using var data = GetBinaryDataStream(imagePart3Data);
+        imagePart3.FeedData(data);
     }
 
     // Generates content of webExtensionPart5.
@@ -2334,12 +2375,18 @@ public static class WebExtensionData
     {
         var properties1 = new Ap.Properties();
         properties1.AddNamespaceDeclaration("vt", "http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes");
-        var application1 = new Ap.Application();
-        application1.Text = "Microsoft Excel";
-        var documentSecurity1 = new Ap.DocumentSecurity();
-        documentSecurity1.Text = "0";
-        var scaleCrop1 = new Ap.ScaleCrop();
-        scaleCrop1.Text = "false";
+        var application1 = new Ap.Application
+        {
+            Text = "Microsoft Excel"
+        };
+        var documentSecurity1 = new Ap.DocumentSecurity
+        {
+            Text = "0"
+        };
+        var scaleCrop1 = new Ap.ScaleCrop
+        {
+            Text = "false"
+        };
 
         var headingPairs1 = new Ap.HeadingPairs();
 
@@ -2350,14 +2397,18 @@ public static class WebExtensionData
         };
 
         var variant1 = new Vt.Variant();
-        var vTLPSTR1 = new Vt.VTLPSTR();
-        vTLPSTR1.Text = "Worksheets";
+        var vTLPSTR1 = new Vt.VTLPSTR
+        {
+            Text = "Worksheets"
+        };
 
         variant1.Append(vTLPSTR1);
 
         var variant2 = new Vt.Variant();
-        var vTInt321 = new Vt.VTInt32();
-        vTInt321.Text = "2";
+        var vTInt321 = new Vt.VTInt32
+        {
+            Text = "2"
+        };
 
         variant2.Append(vTInt321);
 
@@ -2373,25 +2424,39 @@ public static class WebExtensionData
             BaseType = Vt.VectorBaseValues.Lpstr,
             Size = 2U
         };
-        var vTLPSTR2 = new Vt.VTLPSTR();
-        vTLPSTR2.Text = "Sheet1";
-        var vTLPSTR3 = new Vt.VTLPSTR();
-        vTLPSTR3.Text = "Sheet2";
+        var vTLPSTR2 = new Vt.VTLPSTR
+        {
+            Text = "Sheet1"
+        };
+        var vTLPSTR3 = new Vt.VTLPSTR
+        {
+            Text = "Sheet2"
+        };
 
         vTVector2.Append(vTLPSTR2);
         vTVector2.Append(vTLPSTR3);
 
         titlesOfParts1.Append(vTVector2);
-        var company1 = new Ap.Company();
-        company1.Text = "Microsoft Corporation";
-        var linksUpToDate1 = new Ap.LinksUpToDate();
-        linksUpToDate1.Text = "false";
-        var sharedDocument1 = new Ap.SharedDocument();
-        sharedDocument1.Text = "false";
-        var hyperlinksChanged1 = new Ap.HyperlinksChanged();
-        hyperlinksChanged1.Text = "false";
-        var applicationVersion1 = new Ap.ApplicationVersion();
-        applicationVersion1.Text = "15.0300";
+        var company1 = new Ap.Company
+        {
+            Text = "Microsoft Corporation"
+        };
+        var linksUpToDate1 = new Ap.LinksUpToDate
+        {
+            Text = "false"
+        };
+        var sharedDocument1 = new Ap.SharedDocument
+        {
+            Text = "false"
+        };
+        var hyperlinksChanged1 = new Ap.HyperlinksChanged
+        {
+            Text = "false"
+        };
+        var applicationVersion1 = new Ap.ApplicationVersion
+        {
+            Text = "15.0300"
+        };
 
         properties1.Append(application1);
         properties1.Append(documentSecurity1);
@@ -2410,8 +2475,8 @@ public static class WebExtensionData
     static void SetPackageProperties(OpenXmlPackage document)
     {
         document.PackageProperties.Creator = "Max Levy";
-        document.PackageProperties.Created = System.Xml.XmlConvert.ToDateTime("2012-04-12T01:09:38Z", System.Xml.XmlDateTimeSerializationMode.RoundtripKind);
-        document.PackageProperties.Modified = System.Xml.XmlConvert.ToDateTime("2012-10-03T08:49:57Z", System.Xml.XmlDateTimeSerializationMode.RoundtripKind);
+        document.PackageProperties.Created = XmlConvert.ToDateTime("2012-04-12T01:09:38Z", XmlDateTimeSerializationMode.RoundtripKind);
+        document.PackageProperties.Modified = XmlConvert.ToDateTime("2012-10-03T08:49:57Z", XmlDateTimeSerializationMode.RoundtripKind);
         document.PackageProperties.LastModifiedBy = "Dan Ito";
     }
 

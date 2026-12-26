@@ -890,9 +890,8 @@ static class HtmlSegmentParser
         // Fast scan: if every whitespace char is already a single ' ' with a non-space neighbor,
         // the input is already in collapsed form and can be returned without allocation.
         var seed = lastWasSpace;
-        for (var i = 0; i < text.Length; i++)
+        foreach (var c in text)
         {
-            var c = text[i];
             if (char.IsWhiteSpace(c))
             {
                 if (c != ' ' || lastWasSpace)

@@ -117,7 +117,5 @@ public class FeaturesTests
         await Assert.That(part.Document.Features.Select(_ => _.Key)).Contains(typeof(string)).And.Contains(typeof(Feature));
     }
 
-    class Feature
-    {
-    }
+    class Feature;
 }

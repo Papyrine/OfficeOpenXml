@@ -57,7 +57,7 @@ public class CreateFromTemplateTests
     [Test]
     public void CanCreatePresentationFromTemplate()
     {
-        using (var stream = OpenFile(TestFiles.Templates.Presentation, FileAccess.ReadWrite))
+        using var stream = OpenFile(TestFiles.Templates.Presentation, FileAccess.ReadWrite);
         using (var packageDocument = PresentationDocument.CreateFromTemplate(stream.Path))
         {
             var part = packageDocument.PresentationPart;
@@ -70,7 +70,7 @@ public class CreateFromTemplateTests
     [Test]
     public void CanCreateSpreadsheetFromTemplate()
     {
-        using (var stream = OpenFile(TestFiles.Templates.Spreadsheet, FileAccess.ReadWrite))
+        using var stream = OpenFile(TestFiles.Templates.Spreadsheet, FileAccess.ReadWrite);
         using (var packageDocument = SpreadsheetDocument.CreateFromTemplate(stream.Path))
         {
             var part = packageDocument.WorkbookPart;
@@ -83,7 +83,7 @@ public class CreateFromTemplateTests
     [Test]
     public void CanCreateWordprocessingDocumentFromTemplate()
     {
-        using (var stream = OpenFile(TestFiles.Templates.Document, FileAccess.ReadWrite))
+        using var stream = OpenFile(TestFiles.Templates.Document, FileAccess.ReadWrite);
         using (var packageDocument = WordprocessingDocument.CreateFromTemplate(stream.Path))
         {
             var part = packageDocument.MainDocumentPart;

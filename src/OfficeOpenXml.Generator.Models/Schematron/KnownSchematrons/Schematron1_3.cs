@@ -21,9 +21,8 @@ record Schematron1_3(ElementReference Type, AttributeReference Attribute, double
 
         var contextElements = ParseContext.ParseContextElement(data.Context, [paraNodes[0].Text]);
 
-        for (var i = 0; i < contextElements.Length; i++)
+        foreach (var type in contextElements)
         {
-            var type = contextElements[i];
             var attribute = ParseContext.ParseAttribute(paraNodes[0].Text.AsSpan());
 
             if (tree.Root.Text.Equals(" and "))

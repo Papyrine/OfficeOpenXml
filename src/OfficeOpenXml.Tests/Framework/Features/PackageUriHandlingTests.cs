@@ -155,7 +155,7 @@ public class PackageUriHandlingTests
         await Assert.That(contents.Replace("\r\n", "\n")).IsEqualTo(expected.Replace("\r\n", "\n"));
     }
 
-    string GetPartContents(Stream stream, Uri uri)
+    static string GetPartContents(Stream stream, Uri uri)
     {
         stream.Position = 0;
 

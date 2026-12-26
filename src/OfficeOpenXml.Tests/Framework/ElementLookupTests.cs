@@ -181,10 +181,8 @@ public class ElementLookupTests
                     var instance = (OpenXmlElement) Activator.CreateInstance(type)!;
                     return instance.Metadata.Children;
                 }
-                else
-                {
-                    return ElementFactoryCollection.Empty;
-                }
+
+                return ElementFactoryCollection.Empty;
             }
 
             Children = GetLookup().Elements.Select(t => new OpenXmlTypeProxy(t.Type));

@@ -156,19 +156,17 @@ public static partial class OpenXmlPartExtensions
 
         if (part is CustomXmlPart)
         {
-            using (var stream = part.GetStream())
-            {
-                var xmlDoc = new XmlDocument();
-                xmlDoc.Load(stream);
+            using var stream = part.GetStream();
+            var xmlDoc = new XmlDocument();
+            xmlDoc.Load(stream);
 
-                if (part.IsBibliographyPart())
-                {
-                    return new Sources(xmlDoc.DocumentElement!.OuterXml);
-                }
-                else if (part.IsInkPart())
-                {
-                    return new InkML.Ink(xmlDoc.DocumentElement!.OuterXml);
-                }
+            if (part.IsBibliographyPart())
+            {
+                return new Sources(xmlDoc.DocumentElement!.OuterXml);
+            }
+            else if (part.IsInkPart())
+            {
+                return new InkML.Ink(xmlDoc.DocumentElement!.OuterXml);
             }
         }
 
@@ -299,7 +297,7 @@ public static partial class OpenXmlPartExtensions
             // else need to do binary compare
             if (!xmlCompareSuccess)
             {
-                using (var sourceStm = sourcePart.GetStream())
+                using var sourceStm = sourcePart.GetStream();
                 using (var targetStm = targetPart.GetStream())
                 {
                     if (sourceStm.Length != targetStm.Length)

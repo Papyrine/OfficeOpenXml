@@ -417,12 +417,10 @@ public class StreamPackageFeatureTests
     [Test]
     public async Task ThrowsForEncryptedOfficeFile()
     {
-        using (var stream = GetStream(TestFiles.Encrypted_pptx, false))
-        {
-            // Act & Assert
-            var ex = Assert.ThrowsExactly<OpenXmlPackageException>(() => new StreamPackageFeature(stream, PackageOpenMode.Read, isOwned: true));
-            await Assert.That(ex.Message).IsEqualTo(ExceptionMessages.EncryptedPackageNotSupported);
-        }
+        using var stream = GetStream(TestFiles.Encrypted_pptx, false);
+        // Act & Assert
+        var ex = Assert.ThrowsExactly<OpenXmlPackageException>(() => new StreamPackageFeature(stream, PackageOpenMode.Read, isOwned: true));
+        await Assert.That(ex.Message).IsEqualTo(ExceptionMessages.EncryptedPackageNotSupported);
     }
 
     static readonly PartInfo part1 = new(new("/part1", UriKind.Relative), "type1/content");

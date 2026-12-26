@@ -79,17 +79,11 @@ public class ObjectSizeTests
         internal override void FindAllReachableParts(IDictionary<OpenXmlPart, bool> reachableParts) => throw new NotImplementedException();
     }
 
-    sealed class TestOpenXmlCompositeElement : OpenXmlCompositeElement
-    {
-    }
+    sealed class TestOpenXmlCompositeElement : OpenXmlCompositeElement;
 
-    sealed class TestOpenXmlLeafElement : OpenXmlLeafElement
-    {
-    }
+    sealed class TestOpenXmlLeafElement : OpenXmlLeafElement;
 
-    sealed class TestOpenXmlLeafTextElement : OpenXmlLeafTextElement
-    {
-    }
+    sealed class TestOpenXmlLeafTextElement : OpenXmlLeafTextElement;
 }
 
 #endif

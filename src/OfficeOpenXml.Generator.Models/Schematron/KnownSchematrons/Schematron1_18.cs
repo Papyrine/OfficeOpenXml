@@ -24,14 +24,13 @@ record Schematron1_18(ElementReference Type, AttributeReference Attribute1, Attr
         var firstParaNodes = firstSubTree.PreorderTraverse().Where(n => !n.Children.Any()).ToArray();
 
         var contextElements = ParseContext.ParseContextElement(data.Context, [firstParaNodes[0].Text, firstParaNodes[1].Text]);
-        for (var i = 0; i < contextElements.Length; i++)
+        foreach (var type in contextElements)
         {
-            var type = contextElements[i];
             var attribute1 = ParseContext.ParseAttribute(firstParaNodes[0].Text);
             var attribute2 = ParseContext.ParseAttribute(firstParaNodes[1].Text);
 
             var result = new List<string>();
-            for (var j = 2; j < firstParaNodes.Length; j = j + 2)
+            for (var j = 2; j < firstParaNodes.Length; j += 2)
             {
                 result.Add(ParseContext.TrimQuotes(firstParaNodes[j].Text).ToString());
             }

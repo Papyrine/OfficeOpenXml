@@ -1,7 +1,6 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using OfficeOpenXml.Packaging;
 using OfficeOpenXml.Spreadsheet;
 using A = OfficeOpenXml.Drawing;
 using Ap = OfficeOpenXml.ExtendedProperties;
@@ -22,62 +21,68 @@ public class GeneratedDocument
     public static void CreatePackage(Stream stream)
     {
         var generator = new GeneratedDocument();
-        using (SpreadsheetDocument package = SpreadsheetDocument.Create(stream, SpreadsheetDocumentType.Workbook))
-        {
-            generator.CreateParts(package);
-        }
+        using var package = SpreadsheetDocument.Create(stream, SpreadsheetDocumentType.Workbook);
+        generator.CreateParts(package);
     }
 
     // Adds child parts and generates content of the specified part.
     void CreateParts(SpreadsheetDocument document)
     {
-        ExtendedFilePropertiesPart extendedFilePropertiesPart1 = document.AddNewPart<ExtendedFilePropertiesPart>("rId3");
+        var extendedFilePropertiesPart1 = document.AddNewPart<ExtendedFilePropertiesPart>("rId3");
         GenerateExtendedFilePropertiesPart1Content(extendedFilePropertiesPart1);
 
-        WorkbookPart workbookPart1 = document.AddWorkbookPart();
+        var workbookPart1 = document.AddWorkbookPart();
         GenerateWorkbookPart1Content(workbookPart1);
 
-        WorkbookStylesPart workbookStylesPart1 = workbookPart1.AddNewPart<WorkbookStylesPart>("rId3");
+        var workbookStylesPart1 = workbookPart1.AddNewPart<WorkbookStylesPart>("rId3");
         GenerateWorkbookStylesPart1Content(workbookStylesPart1);
 
-        ThemePart themePart1 = workbookPart1.AddNewPart<ThemePart>("rId2");
+        var themePart1 = workbookPart1.AddNewPart<ThemePart>("rId2");
         GenerateThemePart1Content(themePart1);
 
-        WorksheetPart worksheetPart1 = workbookPart1.AddNewPart<WorksheetPart>("rId1");
+        var worksheetPart1 = workbookPart1.AddNewPart<WorksheetPart>("rId1");
         GenerateWorksheetPart1Content(worksheetPart1);
 
         SetPackageProperties(document);
     }
 
     // Generates content of extendedFilePropertiesPart1.
-    void GenerateExtendedFilePropertiesPart1Content(ExtendedFilePropertiesPart extendedFilePropertiesPart1)
+    static void GenerateExtendedFilePropertiesPart1Content(ExtendedFilePropertiesPart extendedFilePropertiesPart1)
     {
-        Ap.Properties properties1 = new Ap.Properties();
+        var properties1 = new Ap.Properties();
         properties1.AddNamespaceDeclaration("vt", "http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes");
-        Ap.Application application1 = new Ap.Application();
-        application1.Text = "Microsoft Excel";
-        Ap.DocumentSecurity documentSecurity1 = new Ap.DocumentSecurity();
-        documentSecurity1.Text = "0";
-        Ap.ScaleCrop scaleCrop1 = new Ap.ScaleCrop();
+        var application1 = new Ap.Application
+        {
+            Text = "Microsoft Excel"
+        };
+        var documentSecurity1 = new Ap.DocumentSecurity
+        {
+            Text = "0"
+        };
+        var scaleCrop1 = new Ap.ScaleCrop();
         scaleCrop1.Text = "false";
 
-        Ap.HeadingPairs headingPairs1 = new Ap.HeadingPairs();
+        var headingPairs1 = new Ap.HeadingPairs();
 
-        Vt.VTVector vTVector1 = new Vt.VTVector
+        var vTVector1 = new Vt.VTVector
         {
             BaseType = Vt.VectorBaseValues.Variant,
             Size = 2U
         };
 
-        Vt.Variant variant1 = new Vt.Variant();
-        Vt.VTLPSTR vTLPSTR1 = new Vt.VTLPSTR();
-        vTLPSTR1.Text = "Worksheets";
+        var variant1 = new Vt.Variant();
+        var vTLPSTR1 = new Vt.VTLPSTR
+        {
+            Text = "Worksheets"
+        };
 
         variant1.Append(vTLPSTR1);
 
-        Vt.Variant variant2 = new Vt.Variant();
-        Vt.VTInt32 vTInt321 = new Vt.VTInt32();
-        vTInt321.Text = "1";
+        var variant2 = new Vt.Variant();
+        var vTInt321 = new Vt.VTInt32
+        {
+            Text = "1"
+        };
 
         variant2.Append(vTInt321);
 
@@ -86,27 +91,37 @@ public class GeneratedDocument
 
         headingPairs1.Append(vTVector1);
 
-        Ap.TitlesOfParts titlesOfParts1 = new Ap.TitlesOfParts();
+        var titlesOfParts1 = new Ap.TitlesOfParts();
 
-        Vt.VTVector vTVector2 = new Vt.VTVector
+        var vTVector2 = new Vt.VTVector
         {
             BaseType = Vt.VectorBaseValues.Lpstr,
             Size = 1U
         };
-        Vt.VTLPSTR vTLPSTR2 = new Vt.VTLPSTR();
-        vTLPSTR2.Text = "Sheet1";
+        var vTLPSTR2 = new Vt.VTLPSTR
+        {
+            Text = "Sheet1"
+        };
 
         vTVector2.Append(vTLPSTR2);
 
         titlesOfParts1.Append(vTVector2);
-        Ap.LinksUpToDate linksUpToDate1 = new Ap.LinksUpToDate();
-        linksUpToDate1.Text = "false";
-        Ap.SharedDocument sharedDocument1 = new Ap.SharedDocument();
-        sharedDocument1.Text = "false";
-        Ap.HyperlinksChanged hyperlinksChanged1 = new Ap.HyperlinksChanged();
-        hyperlinksChanged1.Text = "false";
-        Ap.ApplicationVersion applicationVersion1 = new Ap.ApplicationVersion();
-        applicationVersion1.Text = "15.0300";
+        var linksUpToDate1 = new Ap.LinksUpToDate
+        {
+            Text = "false"
+        };
+        var sharedDocument1 = new Ap.SharedDocument
+        {
+            Text = "false"
+        };
+        var hyperlinksChanged1 = new Ap.HyperlinksChanged
+        {
+            Text = "false"
+        };
+        var applicationVersion1 = new Ap.ApplicationVersion
+        {
+            Text = "15.0300"
+        };
 
         properties1.Append(application1);
         properties1.Append(documentSecurity1);
@@ -122,9 +137,9 @@ public class GeneratedDocument
     }
 
     // Generates content of workbookPart1.
-    void GenerateWorkbookPart1Content(WorkbookPart workbookPart1)
+    static void GenerateWorkbookPart1Content(WorkbookPart workbookPart1)
     {
-        Workbook workbook1 = new Workbook
+        var workbook1 = new Workbook
         {
             MCAttributes = new MarkupCompatibilityAttributes
             {
@@ -134,27 +149,27 @@ public class GeneratedDocument
         workbook1.AddNamespaceDeclaration("r", "http://schemas.openxmlformats.org/officeDocument/2006/relationships");
         workbook1.AddNamespaceDeclaration("mc", "http://schemas.openxmlformats.org/markup-compatibility/2006");
         workbook1.AddNamespaceDeclaration("x15", "http://schemas.microsoft.com/office/spreadsheetml/2010/11/main");
-        FileVersion fileVersion1 = new FileVersion
+        var fileVersion1 = new FileVersion
         {
             ApplicationName = "xl",
             LastEdited = "6",
             LowestEdited = "6",
             BuildVersion = "14420"
         };
-        WorkbookProperties workbookProperties1 = new WorkbookProperties
+        var workbookProperties1 = new WorkbookProperties
         {
             DefaultThemeVersion = 153222U
         };
 
-        AlternateContent alternateContent1 = new AlternateContent();
+        var alternateContent1 = new AlternateContent();
         alternateContent1.AddNamespaceDeclaration("mc", "http://schemas.openxmlformats.org/markup-compatibility/2006");
 
-        AlternateContentChoice alternateContentChoice1 = new AlternateContentChoice
+        var alternateContentChoice1 = new AlternateContentChoice
         {
             Requires = "x15"
         };
 
-        X15ac.AbsolutePath absolutePath1 = new X15ac.AbsolutePath
+        var absolutePath1 = new X15ac.AbsolutePath
         {
             Url = "D:\\Users\\dito\\Desktop\\TestDocumentResaver\\OpenXmlApiConversion\\WorkBookPr\\"
         };
@@ -164,8 +179,8 @@ public class GeneratedDocument
 
         alternateContent1.Append(alternateContentChoice1);
 
-        BookViews bookViews1 = new BookViews();
-        WorkbookView workbookView1 = new WorkbookView
+        var bookViews1 = new BookViews();
+        var workbookView1 = new WorkbookView
         {
             XWindow = 0,
             YWindow = 0,
@@ -175,8 +190,8 @@ public class GeneratedDocument
 
         bookViews1.Append(workbookView1);
 
-        Sheets sheets1 = new Sheets();
-        Sheet sheet1 = new Sheet
+        var sheets1 = new Sheets();
+        var sheet1 = new Sheet
         {
             Name = "Sheet1",
             SheetId = 1U,
@@ -184,19 +199,19 @@ public class GeneratedDocument
         };
 
         sheets1.Append(sheet1);
-        CalculationProperties calculationProperties1 = new CalculationProperties
+        var calculationProperties1 = new CalculationProperties
         {
             CalculationId = 152511U
         };
 
-        WorkbookExtensionList workbookExtensionList1 = new WorkbookExtensionList();
+        var workbookExtensionList1 = new WorkbookExtensionList();
 
-        WorkbookExtension workbookExtension1 = new WorkbookExtension
+        var workbookExtension1 = new WorkbookExtension
         {
             Uri = "{140A7094-0E35-4892-8432-C4D2E57EDEB5}"
         };
         workbookExtension1.AddNamespaceDeclaration("x15", "http://schemas.microsoft.com/office/spreadsheetml/2010/11/main");
-        X15.WorkbookProperties workbookProperties2 = new X15.WorkbookProperties
+        var workbookProperties2 = new X15.WorkbookProperties
         {
             ChartTrackingReferenceBase = true
         };
@@ -219,7 +234,7 @@ public class GeneratedDocument
     // Generates content of workbookStylesPart1.
     void GenerateWorkbookStylesPart1Content(WorkbookStylesPart workbookStylesPart1)
     {
-        Stylesheet stylesheet1 = new Stylesheet
+        var stylesheet1 = new Stylesheet
         {
             MCAttributes = new MarkupCompatibilityAttributes
             {
@@ -229,33 +244,33 @@ public class GeneratedDocument
         stylesheet1.AddNamespaceDeclaration("mc", "http://schemas.openxmlformats.org/markup-compatibility/2006");
         stylesheet1.AddNamespaceDeclaration("x14ac", "http://schemas.microsoft.com/office/spreadsheetml/2009/9/ac");
 
-        Fonts fonts1 = new Fonts
+        var fonts1 = new Fonts
         {
             Count = 2U
         };
 
-        Font font1 = new Font();
-        FontSize fontSize1 = new FontSize
+        var font1 = new Font();
+        var fontSize1 = new FontSize
         {
             Val = 11D
         };
-        Color color1 = new Color
+        var color1 = new Color
         {
             Theme = 1U
         };
-        FontName fontName1 = new FontName
+        var fontName1 = new FontName
         {
             Val = "Calibri"
         };
-        FontFamilyNumbering fontFamilyNumbering1 = new FontFamilyNumbering
+        var fontFamilyNumbering1 = new FontFamilyNumbering
         {
             Val = 2
         };
-        FontCharSet fontCharSet1 = new FontCharSet
+        var fontCharSet1 = new FontCharSet
         {
             Val = 128
         };
-        FontScheme fontScheme1 = new FontScheme
+        var fontScheme1 = new FontScheme
         {
             Val = FontSchemeValues.Minor
         };
@@ -267,24 +282,24 @@ public class GeneratedDocument
         font1.Append(fontCharSet1);
         font1.Append(fontScheme1);
 
-        Font font2 = new Font();
-        FontSize fontSize2 = new FontSize
+        var font2 = new Font();
+        var fontSize2 = new FontSize
         {
             Val = 6D
         };
-        FontName fontName2 = new FontName
+        var fontName2 = new FontName
         {
             Val = "Calibri"
         };
-        FontFamilyNumbering fontFamilyNumbering2 = new FontFamilyNumbering
+        var fontFamilyNumbering2 = new FontFamilyNumbering
         {
             Val = 2
         };
-        FontCharSet fontCharSet2 = new FontCharSet
+        var fontCharSet2 = new FontCharSet
         {
             Val = 128
         };
-        FontScheme fontScheme2 = new FontScheme
+        var fontScheme2 = new FontScheme
         {
             Val = FontSchemeValues.Minor
         };
@@ -298,21 +313,21 @@ public class GeneratedDocument
         fonts1.Append(font1);
         fonts1.Append(font2);
 
-        Fills fills1 = new Fills
+        var fills1 = new Fills
         {
             Count = 2U
         };
 
-        Fill fill1 = new Fill();
-        PatternFill patternFill1 = new PatternFill
+        var fill1 = new Fill();
+        var patternFill1 = new PatternFill
         {
             PatternType = PatternValues.None
         };
 
         fill1.Append(patternFill1);
 
-        Fill fill2 = new Fill();
-        PatternFill patternFill2 = new PatternFill
+        var fill2 = new Fill();
+        var patternFill2 = new PatternFill
         {
             PatternType = PatternValues.Gray125
         };
@@ -322,17 +337,17 @@ public class GeneratedDocument
         fills1.Append(fill1);
         fills1.Append(fill2);
 
-        Borders borders1 = new Borders
+        var borders1 = new Borders
         {
             Count = 1U
         };
 
-        Border border1 = new Border();
-        LeftBorder leftBorder1 = new LeftBorder();
-        RightBorder rightBorder1 = new RightBorder();
-        TopBorder topBorder1 = new TopBorder();
-        BottomBorder bottomBorder1 = new BottomBorder();
-        DiagonalBorder diagonalBorder1 = new DiagonalBorder();
+        var border1 = new Border();
+        var leftBorder1 = new LeftBorder();
+        var rightBorder1 = new RightBorder();
+        var topBorder1 = new TopBorder();
+        var bottomBorder1 = new BottomBorder();
+        var diagonalBorder1 = new DiagonalBorder();
 
         border1.Append(leftBorder1);
         border1.Append(rightBorder1);
@@ -342,19 +357,19 @@ public class GeneratedDocument
 
         borders1.Append(border1);
 
-        CellStyleFormats cellStyleFormats1 = new CellStyleFormats
+        var cellStyleFormats1 = new CellStyleFormats
         {
             Count = 1U
         };
 
-        CellFormat cellFormat1 = new CellFormat
+        var cellFormat1 = new CellFormat
         {
             NumberFormatId = 0U,
             FontId = 0U,
             FillId = 0U,
             BorderId = 0U
         };
-        Alignment alignment1 = new Alignment
+        var alignment1 = new Alignment
         {
             Vertical = VerticalAlignmentValues.Center
         };
@@ -363,12 +378,12 @@ public class GeneratedDocument
 
         cellStyleFormats1.Append(cellFormat1);
 
-        CellFormats cellFormats1 = new CellFormats
+        var cellFormats1 = new CellFormats
         {
             Count = 1U
         };
 
-        CellFormat cellFormat2 = new CellFormat
+        var cellFormat2 = new CellFormat
         {
             NumberFormatId = 0U,
             FontId = 0U,
@@ -376,7 +391,7 @@ public class GeneratedDocument
             BorderId = 0U,
             FormatId = 0U
         };
-        Alignment alignment2 = new Alignment
+        var alignment2 = new Alignment
         {
             Vertical = VerticalAlignmentValues.Center
         };
@@ -385,11 +400,11 @@ public class GeneratedDocument
 
         cellFormats1.Append(cellFormat2);
 
-        CellStyles cellStyles1 = new CellStyles
+        var cellStyles1 = new CellStyles
         {
             Count = 1U
         };
-        CellStyle cellStyle1 = new CellStyle
+        var cellStyle1 = new CellStyle
         {
             Name = "Normal",
             FormatId = 0U,
@@ -397,37 +412,37 @@ public class GeneratedDocument
         };
 
         cellStyles1.Append(cellStyle1);
-        DifferentialFormats differentialFormats1 = new DifferentialFormats
+        var differentialFormats1 = new DifferentialFormats
         {
             Count = 0U
         };
-        TableStyles tableStyles1 = new TableStyles
+        var tableStyles1 = new TableStyles
         {
             Count = 0U,
             DefaultTableStyle = "TableStyleMedium2",
             DefaultPivotStyle = "PivotStyleLight16"
         };
 
-        StylesheetExtensionList stylesheetExtensionList1 = new StylesheetExtensionList();
+        var stylesheetExtensionList1 = new StylesheetExtensionList();
 
-        StylesheetExtension stylesheetExtension1 = new StylesheetExtension
+        var stylesheetExtension1 = new StylesheetExtension
         {
             Uri = "{EB79DEF2-80B8-43e5-95BD-54CBDDF9020C}"
         };
         stylesheetExtension1.AddNamespaceDeclaration("x14", "http://schemas.microsoft.com/office/spreadsheetml/2009/9/main");
-        X14.SlicerStyles slicerStyles1 = new X14.SlicerStyles
+        var slicerStyles1 = new X14.SlicerStyles
         {
             DefaultSlicerStyle = "SlicerStyleLight1"
         };
 
         stylesheetExtension1.Append(slicerStyles1);
 
-        StylesheetExtension stylesheetExtension2 = new StylesheetExtension
+        var stylesheetExtension2 = new StylesheetExtension
         {
             Uri = "{9260A510-F301-46a8-8635-F512D64BE5F5}"
         };
         stylesheetExtension2.AddNamespaceDeclaration("x15", "http://schemas.microsoft.com/office/spreadsheetml/2010/11/main");
-        X15.TimelineStyles timelineStyles1 = new X15.TimelineStyles
+        var timelineStyles1 = new X15.TimelineStyles
         {
             DefaultTimelineStyle = "TimeSlicerStyleLight1"
         };
@@ -453,21 +468,21 @@ public class GeneratedDocument
     // Generates content of themePart1.
     void GenerateThemePart1Content(ThemePart themePart1)
     {
-        A.Theme theme1 = new A.Theme
+        var theme1 = new A.Theme
         {
             Name = "Office Theme"
         };
         theme1.AddNamespaceDeclaration("a", "http://schemas.openxmlformats.org/drawingml/2006/main");
 
-        A.ThemeElements themeElements1 = new A.ThemeElements();
+        var themeElements1 = new A.ThemeElements();
 
-        A.ColorScheme colorScheme1 = new A.ColorScheme
+        var colorScheme1 = new A.ColorScheme
         {
             Name = "Office"
         };
 
-        A.Dark1Color dark1Color1 = new A.Dark1Color();
-        A.SystemColor systemColor1 = new A.SystemColor
+        var dark1Color1 = new A.Dark1Color();
+        var systemColor1 = new A.SystemColor
         {
             Val = A.SystemColorValues.WindowText,
             LastColor = "000000"
@@ -475,8 +490,8 @@ public class GeneratedDocument
 
         dark1Color1.Append(systemColor1);
 
-        A.Light1Color light1Color1 = new A.Light1Color();
-        A.SystemColor systemColor2 = new A.SystemColor
+        var light1Color1 = new A.Light1Color();
+        var systemColor2 = new A.SystemColor
         {
             Val = A.SystemColorValues.Window,
             LastColor = "FFFFFF"
@@ -484,80 +499,80 @@ public class GeneratedDocument
 
         light1Color1.Append(systemColor2);
 
-        A.Dark2Color dark2Color1 = new A.Dark2Color();
-        A.RgbColorModelHex rgbColorModelHex1 = new A.RgbColorModelHex
+        var dark2Color1 = new A.Dark2Color();
+        var rgbColorModelHex1 = new A.RgbColorModelHex
         {
             Val = "44546A"
         };
 
         dark2Color1.Append(rgbColorModelHex1);
 
-        A.Light2Color light2Color1 = new A.Light2Color();
-        A.RgbColorModelHex rgbColorModelHex2 = new A.RgbColorModelHex
+        var light2Color1 = new A.Light2Color();
+        var rgbColorModelHex2 = new A.RgbColorModelHex
         {
             Val = "E7E6E6"
         };
 
         light2Color1.Append(rgbColorModelHex2);
 
-        A.Accent1Color accent1Color1 = new A.Accent1Color();
-        A.RgbColorModelHex rgbColorModelHex3 = new A.RgbColorModelHex
+        var accent1Color1 = new A.Accent1Color();
+        var rgbColorModelHex3 = new A.RgbColorModelHex
         {
             Val = "5B9BD5"
         };
 
         accent1Color1.Append(rgbColorModelHex3);
 
-        A.Accent2Color accent2Color1 = new A.Accent2Color();
-        A.RgbColorModelHex rgbColorModelHex4 = new A.RgbColorModelHex
+        var accent2Color1 = new A.Accent2Color();
+        var rgbColorModelHex4 = new A.RgbColorModelHex
         {
             Val = "ED7D31"
         };
 
         accent2Color1.Append(rgbColorModelHex4);
 
-        A.Accent3Color accent3Color1 = new A.Accent3Color();
-        A.RgbColorModelHex rgbColorModelHex5 = new A.RgbColorModelHex
+        var accent3Color1 = new A.Accent3Color();
+        var rgbColorModelHex5 = new A.RgbColorModelHex
         {
             Val = "A5A5A5"
         };
 
         accent3Color1.Append(rgbColorModelHex5);
 
-        A.Accent4Color accent4Color1 = new A.Accent4Color();
-        A.RgbColorModelHex rgbColorModelHex6 = new A.RgbColorModelHex
+        var accent4Color1 = new A.Accent4Color();
+        var rgbColorModelHex6 = new A.RgbColorModelHex
         {
             Val = "FFC000"
         };
 
         accent4Color1.Append(rgbColorModelHex6);
 
-        A.Accent5Color accent5Color1 = new A.Accent5Color();
-        A.RgbColorModelHex rgbColorModelHex7 = new A.RgbColorModelHex
+        var accent5Color1 = new A.Accent5Color();
+        var rgbColorModelHex7 = new A.RgbColorModelHex
         {
             Val = "4472C4"
         };
 
         accent5Color1.Append(rgbColorModelHex7);
 
-        A.Accent6Color accent6Color1 = new A.Accent6Color();
-        A.RgbColorModelHex rgbColorModelHex8 = new A.RgbColorModelHex
+        var accent6Color1 = new A.Accent6Color();
+        var rgbColorModelHex8 = new A.RgbColorModelHex
         {
             Val = "70AD47"
         };
 
         accent6Color1.Append(rgbColorModelHex8);
 
-        A.Hyperlink hyperlink1 = new A.Hyperlink();
-        A.RgbColorModelHex rgbColorModelHex9 = new A.RgbColorModelHex
+        var hyperlink1 = new A.Hyperlink();
+        var rgbColorModelHex9 = new A.RgbColorModelHex
         {
             Val = "0563C1"
         };
 
         hyperlink1.Append(rgbColorModelHex9);
 
-        A.FollowedHyperlinkColor followedHyperlinkColor1 = new A.FollowedHyperlinkColor();
-        A.RgbColorModelHex rgbColorModelHex10 = new A.RgbColorModelHex
+        var followedHyperlinkColor1 = new A.FollowedHyperlinkColor();
+        var rgbColorModelHex10 = new A.RgbColorModelHex
         {
             Val = "954F72"
         };
@@ -577,171 +592,171 @@ public class GeneratedDocument
         colorScheme1.Append(hyperlink1);
         colorScheme1.Append(followedHyperlinkColor1);
 
-        A.FontScheme fontScheme3 = new A.FontScheme
+        var fontScheme3 = new A.FontScheme
         {
             Name = "Office"
         };
 
-        A.MajorFont majorFont1 = new A.MajorFont();
-        A.LatinFont latinFont1 = new A.LatinFont
+        var majorFont1 = new A.MajorFont();
+        var latinFont1 = new A.LatinFont
         {
             Typeface = "Calibri Light",
             Panose = "020F0302020204030204"
         };
-        A.EastAsianFont eastAsianFont1 = new A.EastAsianFont
+        var eastAsianFont1 = new A.EastAsianFont
         {
             Typeface = string.Empty
         };
-        A.ComplexScriptFont complexScriptFont1 = new A.ComplexScriptFont
+        var complexScriptFont1 = new A.ComplexScriptFont
         {
             Typeface = string.Empty
         };
-        A.SupplementalFont supplementalFont1 = new A.SupplementalFont
+        var supplementalFont1 = new A.SupplementalFont
         {
             Script = "Jpan",
             Typeface = "ＭＳ Ｐゴシック"
         };
-        A.SupplementalFont supplementalFont2 = new A.SupplementalFont
+        var supplementalFont2 = new A.SupplementalFont
         {
             Script = "Hang",
             Typeface = "맑은 고딕"
         };
-        A.SupplementalFont supplementalFont3 = new A.SupplementalFont
+        var supplementalFont3 = new A.SupplementalFont
         {
             Script = "Hans",
             Typeface = "宋体"
         };
-        A.SupplementalFont supplementalFont4 = new A.SupplementalFont
+        var supplementalFont4 = new A.SupplementalFont
         {
             Script = "Hant",
             Typeface = "新細明體"
         };
-        A.SupplementalFont supplementalFont5 = new A.SupplementalFont
+        var supplementalFont5 = new A.SupplementalFont
         {
             Script = "Arab",
             Typeface = "Times New Roman"
         };
-        A.SupplementalFont supplementalFont6 = new A.SupplementalFont
+        var supplementalFont6 = new A.SupplementalFont
         {
             Script = "Hebr",
             Typeface = "Times New Roman"
         };
-        A.SupplementalFont supplementalFont7 = new A.SupplementalFont
+        var supplementalFont7 = new A.SupplementalFont
         {
             Script = "Thai",
             Typeface = "Tahoma"
         };
-        A.SupplementalFont supplementalFont8 = new A.SupplementalFont
+        var supplementalFont8 = new A.SupplementalFont
         {
             Script = "Ethi",
             Typeface = "Nyala"
         };
-        A.SupplementalFont supplementalFont9 = new A.SupplementalFont
+        var supplementalFont9 = new A.SupplementalFont
         {
             Script = "Beng",
             Typeface = "Vrinda"
         };
-        A.SupplementalFont supplementalFont10 = new A.SupplementalFont
+        var supplementalFont10 = new A.SupplementalFont
         {
             Script = "Gujr",
             Typeface = "Shruti"
         };
-        A.SupplementalFont supplementalFont11 = new A.SupplementalFont
+        var supplementalFont11 = new A.SupplementalFont
         {
             Script = "Khmr",
             Typeface = "MoolBoran"
         };
-        A.SupplementalFont supplementalFont12 = new A.SupplementalFont
+        var supplementalFont12 = new A.SupplementalFont
         {
             Script = "Knda",
             Typeface = "Tunga"
         };
-        A.SupplementalFont supplementalFont13 = new A.SupplementalFont
+        var supplementalFont13 = new A.SupplementalFont
         {
             Script = "Guru",
             Typeface = "Raavi"
         };
-        A.SupplementalFont supplementalFont14 = new A.SupplementalFont
+        var supplementalFont14 = new A.SupplementalFont
         {
             Script = "Cans",
             Typeface = "Euphemia"
         };
-        A.SupplementalFont supplementalFont15 = new A.SupplementalFont
+        var supplementalFont15 = new A.SupplementalFont
         {
             Script = "Cher",
             Typeface = "Plantagenet Cherokee"
         };
-        A.SupplementalFont supplementalFont16 = new A.SupplementalFont
+        var supplementalFont16 = new A.SupplementalFont
         {
             Script = "Yiii",
             Typeface = "Microsoft Yi Baiti"
         };
-        A.SupplementalFont supplementalFont17 = new A.SupplementalFont
+        var supplementalFont17 = new A.SupplementalFont
         {
             Script = "Tibt",
             Typeface = "Microsoft Himalaya"
         };
-        A.SupplementalFont supplementalFont18 = new A.SupplementalFont
+        var supplementalFont18 = new A.SupplementalFont
         {
             Script = "Thaa",
             Typeface = "MV Boli"
         };
-        A.SupplementalFont supplementalFont19 = new A.SupplementalFont
+        var supplementalFont19 = new A.SupplementalFont
         {
             Script = "Deva",
             Typeface = "Mangal"
         };
-        A.SupplementalFont supplementalFont20 = new A.SupplementalFont
+        var supplementalFont20 = new A.SupplementalFont
         {
             Script = "Telu",
             Typeface = "Gautami"
         };
-        A.SupplementalFont supplementalFont21 = new A.SupplementalFont
+        var supplementalFont21 = new A.SupplementalFont
         {
             Script = "Taml",
             Typeface = "Latha"
         };
-        A.SupplementalFont supplementalFont22 = new A.SupplementalFont
+        var supplementalFont22 = new A.SupplementalFont
         {
             Script = "Syrc",
             Typeface = "Estrangelo Edessa"
         };
-        A.SupplementalFont supplementalFont23 = new A.SupplementalFont
+        var supplementalFont23 = new A.SupplementalFont
         {
             Script = "Orya",
             Typeface = "Kalinga"
         };
-        A.SupplementalFont supplementalFont24 = new A.SupplementalFont
+        var supplementalFont24 = new A.SupplementalFont
         {
             Script = "Mlym",
             Typeface = "Kartika"
         };
-        A.SupplementalFont supplementalFont25 = new A.SupplementalFont
+        var supplementalFont25 = new A.SupplementalFont
         {
             Script = "Laoo",
             Typeface = "DokChampa"
         };
-        A.SupplementalFont supplementalFont26 = new A.SupplementalFont
+        var supplementalFont26 = new A.SupplementalFont
         {
             Script = "Sinh",
             Typeface = "Iskoola Pota"
         };
-        A.SupplementalFont supplementalFont27 = new A.SupplementalFont
+        var supplementalFont27 = new A.SupplementalFont
         {
             Script = "Mong",
             Typeface = "Mongolian Baiti"
         };
-        A.SupplementalFont supplementalFont28 = new A.SupplementalFont
+        var supplementalFont28 = new A.SupplementalFont
         {
             Script = "Viet",
             Typeface = "Times New Roman"
         };
-        A.SupplementalFont supplementalFont29 = new A.SupplementalFont
+        var supplementalFont29 = new A.SupplementalFont
         {
             Script = "Uigh",
             Typeface = "Microsoft Uighur"
         };
-        A.SupplementalFont supplementalFont30 = new A.SupplementalFont
+        var supplementalFont30 = new A.SupplementalFont
         {
             Script = "Geor",
             Typeface = "Sylfaen"
@@ -781,166 +796,166 @@ public class GeneratedDocument
         majorFont1.Append(supplementalFont29);
         majorFont1.Append(supplementalFont30);
 
-        A.MinorFont minorFont1 = new A.MinorFont();
-        A.LatinFont latinFont2 = new A.LatinFont
+        var minorFont1 = new A.MinorFont();
+        var latinFont2 = new A.LatinFont
         {
             Typeface = "Calibri",
             Panose = "020F0502020204030204"
         };
-        A.EastAsianFont eastAsianFont2 = new A.EastAsianFont
+        var eastAsianFont2 = new A.EastAsianFont
         {
             Typeface = string.Empty
         };
-        A.ComplexScriptFont complexScriptFont2 = new A.ComplexScriptFont
+        var complexScriptFont2 = new A.ComplexScriptFont
         {
             Typeface = string.Empty
         };
-        A.SupplementalFont supplementalFont31 = new A.SupplementalFont
+        var supplementalFont31 = new A.SupplementalFont
         {
             Script = "Jpan",
             Typeface = "ＭＳ Ｐゴシック"
         };
-        A.SupplementalFont supplementalFont32 = new A.SupplementalFont
+        var supplementalFont32 = new A.SupplementalFont
         {
             Script = "Hang",
             Typeface = "맑은 고딕"
         };
-        A.SupplementalFont supplementalFont33 = new A.SupplementalFont
+        var supplementalFont33 = new A.SupplementalFont
         {
             Script = "Hans",
             Typeface = "宋体"
         };
-        A.SupplementalFont supplementalFont34 = new A.SupplementalFont
+        var supplementalFont34 = new A.SupplementalFont
         {
             Script = "Hant",
             Typeface = "新細明體"
         };
-        A.SupplementalFont supplementalFont35 = new A.SupplementalFont
+        var supplementalFont35 = new A.SupplementalFont
         {
             Script = "Arab",
             Typeface = "Arial"
         };
-        A.SupplementalFont supplementalFont36 = new A.SupplementalFont
+        var supplementalFont36 = new A.SupplementalFont
         {
             Script = "Hebr",
             Typeface = "Arial"
         };
-        A.SupplementalFont supplementalFont37 = new A.SupplementalFont
+        var supplementalFont37 = new A.SupplementalFont
         {
             Script = "Thai",
             Typeface = "Tahoma"
         };
-        A.SupplementalFont supplementalFont38 = new A.SupplementalFont
+        var supplementalFont38 = new A.SupplementalFont
         {
             Script = "Ethi",
             Typeface = "Nyala"
         };
-        A.SupplementalFont supplementalFont39 = new A.SupplementalFont
+        var supplementalFont39 = new A.SupplementalFont
         {
             Script = "Beng",
             Typeface = "Vrinda"
         };
-        A.SupplementalFont supplementalFont40 = new A.SupplementalFont
+        var supplementalFont40 = new A.SupplementalFont
         {
             Script = "Gujr",
             Typeface = "Shruti"
         };
-        A.SupplementalFont supplementalFont41 = new A.SupplementalFont
+        var supplementalFont41 = new A.SupplementalFont
         {
             Script = "Khmr",
             Typeface = "DaunPenh"
         };
-        A.SupplementalFont supplementalFont42 = new A.SupplementalFont
+        var supplementalFont42 = new A.SupplementalFont
         {
             Script = "Knda",
             Typeface = "Tunga"
         };
-        A.SupplementalFont supplementalFont43 = new A.SupplementalFont
+        var supplementalFont43 = new A.SupplementalFont
         {
             Script = "Guru",
             Typeface = "Raavi"
         };
-        A.SupplementalFont supplementalFont44 = new A.SupplementalFont
+        var supplementalFont44 = new A.SupplementalFont
         {
             Script = "Cans",
             Typeface = "Euphemia"
         };
-        A.SupplementalFont supplementalFont45 = new A.SupplementalFont
+        var supplementalFont45 = new A.SupplementalFont
         {
             Script = "Cher",
             Typeface = "Plantagenet Cherokee"
         };
-        A.SupplementalFont supplementalFont46 = new A.SupplementalFont
+        var supplementalFont46 = new A.SupplementalFont
         {
             Script = "Yiii",
             Typeface = "Microsoft Yi Baiti"
         };
-        A.SupplementalFont supplementalFont47 = new A.SupplementalFont
+        var supplementalFont47 = new A.SupplementalFont
         {
             Script = "Tibt",
             Typeface = "Microsoft Himalaya"
         };
-        A.SupplementalFont supplementalFont48 = new A.SupplementalFont
+        var supplementalFont48 = new A.SupplementalFont
         {
             Script = "Thaa",
             Typeface = "MV Boli"
         };
-        A.SupplementalFont supplementalFont49 = new A.SupplementalFont
+        var supplementalFont49 = new A.SupplementalFont
         {
             Script = "Deva",
             Typeface = "Mangal"
         };
-        A.SupplementalFont supplementalFont50 = new A.SupplementalFont
+        var supplementalFont50 = new A.SupplementalFont
         {
             Script = "Telu",
             Typeface = "Gautami"
         };
-        A.SupplementalFont supplementalFont51 = new A.SupplementalFont
+        var supplementalFont51 = new A.SupplementalFont
         {
             Script = "Taml",
             Typeface = "Latha"
         };
-        A.SupplementalFont supplementalFont52 = new A.SupplementalFont
+        var supplementalFont52 = new A.SupplementalFont
         {
             Script = "Syrc",
             Typeface = "Estrangelo Edessa"
         };
-        A.SupplementalFont supplementalFont53 = new A.SupplementalFont
+        var supplementalFont53 = new A.SupplementalFont
         {
             Script = "Orya",
             Typeface = "Kalinga"
         };
-        A.SupplementalFont supplementalFont54 = new A.SupplementalFont
+        var supplementalFont54 = new A.SupplementalFont
         {
             Script = "Mlym",
             Typeface = "Kartika"
         };
-        A.SupplementalFont supplementalFont55 = new A.SupplementalFont
+        var supplementalFont55 = new A.SupplementalFont
         {
             Script = "Laoo",
             Typeface = "DokChampa"
         };
-        A.SupplementalFont supplementalFont56 = new A.SupplementalFont
+        var supplementalFont56 = new A.SupplementalFont
         {
             Script = "Sinh",
             Typeface = "Iskoola Pota"
         };
-        A.SupplementalFont supplementalFont57 = new A.SupplementalFont
+        var supplementalFont57 = new A.SupplementalFont
         {
             Script = "Mong",
             Typeface = "Mongolian Baiti"
         };
-        A.SupplementalFont supplementalFont58 = new A.SupplementalFont
+        var supplementalFont58 = new A.SupplementalFont
         {
             Script = "Viet",
             Typeface = "Arial"
         };
-        A.SupplementalFont supplementalFont59 = new A.SupplementalFont
+        var supplementalFont59 = new A.SupplementalFont
         {
             Script = "Uigh",
             Typeface = "Microsoft Uighur"
         };
-        A.SupplementalFont supplementalFont60 = new A.SupplementalFont
+        var supplementalFont60 = new A.SupplementalFont
         {
             Script = "Geor",
             Typeface = "Sylfaen"
@@ -983,46 +998,46 @@ public class GeneratedDocument
         fontScheme3.Append(majorFont1);
         fontScheme3.Append(minorFont1);
 
-        A.FormatScheme formatScheme1 = new A.FormatScheme
+        var formatScheme1 = new A.FormatScheme
         {
             Name = "Office"
         };
 
-        A.FillStyleList fillStyleList1 = new A.FillStyleList();
+        var fillStyleList1 = new A.FillStyleList();
 
-        A.SolidFill solidFill1 = new A.SolidFill();
-        A.SchemeColor schemeColor1 = new A.SchemeColor
+        var solidFill1 = new A.SolidFill();
+        var schemeColor1 = new A.SchemeColor
         {
             Val = A.SchemeColorValues.PhColor
         };
 
         solidFill1.Append(schemeColor1);
 
-        A.GradientFill gradientFill1 = new A.GradientFill
+        var gradientFill1 = new A.GradientFill
         {
             RotateWithShape = true
         };
 
-        A.GradientStopList gradientStopList1 = new A.GradientStopList();
+        var gradientStopList1 = new A.GradientStopList();
 
-        A.GradientStop gradientStop1 = new A.GradientStop
+        var gradientStop1 = new A.GradientStop
         {
             Position = 0
         };
 
-        A.SchemeColor schemeColor2 = new A.SchemeColor
+        var schemeColor2 = new A.SchemeColor
         {
             Val = A.SchemeColorValues.PhColor
         };
-        A.LuminanceModulation luminanceModulation1 = new A.LuminanceModulation
+        var luminanceModulation1 = new A.LuminanceModulation
         {
             Val = 110000
         };
-        A.SaturationModulation saturationModulation1 = new A.SaturationModulation
+        var saturationModulation1 = new A.SaturationModulation
         {
             Val = 105000
         };
-        A.Tint tint1 = new A.Tint
+        var tint1 = new A.Tint
         {
             Val = 67000
         };
@@ -1033,24 +1048,24 @@ public class GeneratedDocument
 
         gradientStop1.Append(schemeColor2);
 
-        A.GradientStop gradientStop2 = new A.GradientStop
+        var gradientStop2 = new A.GradientStop
         {
             Position = 50000
         };
 
-        A.SchemeColor schemeColor3 = new A.SchemeColor
+        var schemeColor3 = new A.SchemeColor
         {
             Val = A.SchemeColorValues.PhColor
         };
-        A.LuminanceModulation luminanceModulation2 = new A.LuminanceModulation
+        var luminanceModulation2 = new A.LuminanceModulation
         {
             Val = 105000
         };
-        A.SaturationModulation saturationModulation2 = new A.SaturationModulation
+        var saturationModulation2 = new A.SaturationModulation
         {
             Val = 103000
         };
-        A.Tint tint2 = new A.Tint
+        var tint2 = new A.Tint
         {
             Val = 73000
         };
@@ -1061,24 +1076,24 @@ public class GeneratedDocument
 
         gradientStop2.Append(schemeColor3);
 
-        A.GradientStop gradientStop3 = new A.GradientStop
+        var gradientStop3 = new A.GradientStop
         {
             Position = 100000
         };
 
-        A.SchemeColor schemeColor4 = new A.SchemeColor
+        var schemeColor4 = new A.SchemeColor
         {
             Val = A.SchemeColorValues.PhColor
         };
-        A.LuminanceModulation luminanceModulation3 = new A.LuminanceModulation
+        var luminanceModulation3 = new A.LuminanceModulation
         {
             Val = 105000
         };
-        A.SaturationModulation saturationModulation3 = new A.SaturationModulation
+        var saturationModulation3 = new A.SaturationModulation
         {
             Val = 109000
         };
-        A.Tint tint3 = new A.Tint
+        var tint3 = new A.Tint
         {
             Val = 81000
         };
@@ -1092,7 +1107,7 @@ public class GeneratedDocument
         gradientStopList1.Append(gradientStop1);
         gradientStopList1.Append(gradientStop2);
         gradientStopList1.Append(gradientStop3);
-        A.LinearGradientFill linearGradientFill1 = new A.LinearGradientFill
+        var linearGradientFill1 = new A.LinearGradientFill
         {
             Angle = 5400000,
             Scaled = false
@@ -1101,31 +1116,31 @@ public class GeneratedDocument
         gradientFill1.Append(gradientStopList1);
         gradientFill1.Append(linearGradientFill1);
 
-        A.GradientFill gradientFill2 = new A.GradientFill
+        var gradientFill2 = new A.GradientFill
         {
             RotateWithShape = true
         };
 
-        A.GradientStopList gradientStopList2 = new A.GradientStopList();
+        var gradientStopList2 = new A.GradientStopList();
 
-        A.GradientStop gradientStop4 = new A.GradientStop
+        var gradientStop4 = new A.GradientStop
         {
             Position = 0
         };
 
-        A.SchemeColor schemeColor5 = new A.SchemeColor
+        var schemeColor5 = new A.SchemeColor
         {
             Val = A.SchemeColorValues.PhColor
         };
-        A.SaturationModulation saturationModulation4 = new A.SaturationModulation
+        var saturationModulation4 = new A.SaturationModulation
         {
             Val = 103000
         };
-        A.LuminanceModulation luminanceModulation4 = new A.LuminanceModulation
+        var luminanceModulation4 = new A.LuminanceModulation
         {
             Val = 102000
         };
-        A.Tint tint4 = new A.Tint
+        var tint4 = new A.Tint
         {
             Val = 94000
         };
@@ -1136,24 +1151,24 @@ public class GeneratedDocument
 
         gradientStop4.Append(schemeColor5);
 
-        A.GradientStop gradientStop5 = new A.GradientStop
+        var gradientStop5 = new A.GradientStop
         {
             Position = 50000
         };
 
-        A.SchemeColor schemeColor6 = new A.SchemeColor
+        var schemeColor6 = new A.SchemeColor
         {
             Val = A.SchemeColorValues.PhColor
         };
-        A.SaturationModulation saturationModulation5 = new A.SaturationModulation
+        var saturationModulation5 = new A.SaturationModulation
         {
             Val = 110000
         };
-        A.LuminanceModulation luminanceModulation5 = new A.LuminanceModulation
+        var luminanceModulation5 = new A.LuminanceModulation
         {
             Val = 100000
         };
-        A.Shade shade1 = new A.Shade
+        var shade1 = new A.Shade
         {
             Val = 100000
         };
@@ -1164,24 +1179,24 @@ public class GeneratedDocument
 
         gradientStop5.Append(schemeColor6);
 
-        A.GradientStop gradientStop6 = new A.GradientStop
+        var gradientStop6 = new A.GradientStop
         {
             Position = 100000
         };
 
-        A.SchemeColor schemeColor7 = new A.SchemeColor
+        var schemeColor7 = new A.SchemeColor
         {
             Val = A.SchemeColorValues.PhColor
         };
-        A.LuminanceModulation luminanceModulation6 = new A.LuminanceModulation
+        var luminanceModulation6 = new A.LuminanceModulation
         {
             Val = 99000
         };
-        A.SaturationModulation saturationModulation6 = new A.SaturationModulation
+        var saturationModulation6 = new A.SaturationModulation
         {
             Val = 120000
         };
-        A.Shade shade2 = new A.Shade
+        var shade2 = new A.Shade
         {
             Val = 78000
         };
@@ -1195,7 +1210,7 @@ public class GeneratedDocument
         gradientStopList2.Append(gradientStop4);
         gradientStopList2.Append(gradientStop5);
         gradientStopList2.Append(gradientStop6);
-        A.LinearGradientFill linearGradientFill2 = new A.LinearGradientFill
+        var linearGradientFill2 = new A.LinearGradientFill
         {
             Angle = 5400000,
             Scaled = false
@@ -1208,9 +1223,9 @@ public class GeneratedDocument
         fillStyleList1.Append(gradientFill1);
         fillStyleList1.Append(gradientFill2);
 
-        A.LineStyleList lineStyleList1 = new A.LineStyleList();
+        var lineStyleList1 = new A.LineStyleList();
 
-        A.Outline outline1 = new A.Outline
+        var outline1 = new A.Outline
         {
             Width = 6350,
             CapType = A.LineCapValues.Flat,
@@ -1218,18 +1233,18 @@ public class GeneratedDocument
             Alignment = A.PenAlignmentValues.Center
         };
 
-        A.SolidFill solidFill2 = new A.SolidFill();
-        A.SchemeColor schemeColor8 = new A.SchemeColor
+        var solidFill2 = new A.SolidFill();
+        var schemeColor8 = new A.SchemeColor
         {
             Val = A.SchemeColorValues.PhColor
         };
 
         solidFill2.Append(schemeColor8);
-        A.PresetDash presetDash1 = new A.PresetDash
+        var presetDash1 = new A.PresetDash
         {
             Val = A.PresetLineDashValues.Solid
         };
-        A.Miter miter1 = new A.Miter
+        var miter1 = new A.Miter
         {
             Limit = 800000
         };
@@ -1238,7 +1253,7 @@ public class GeneratedDocument
         outline1.Append(presetDash1);
         outline1.Append(miter1);
 
-        A.Outline outline2 = new A.Outline
+        var outline2 = new A.Outline
         {
             Width = 12700,
             CapType = A.LineCapValues.Flat,
@@ -1246,18 +1261,18 @@ public class GeneratedDocument
             Alignment = A.PenAlignmentValues.Center
         };
 
-        A.SolidFill solidFill3 = new A.SolidFill();
-        A.SchemeColor schemeColor9 = new A.SchemeColor
+        var solidFill3 = new A.SolidFill();
+        var schemeColor9 = new A.SchemeColor
         {
             Val = A.SchemeColorValues.PhColor
         };
 
         solidFill3.Append(schemeColor9);
-        A.PresetDash presetDash2 = new A.PresetDash
+        var presetDash2 = new A.PresetDash
         {
             Val = A.PresetLineDashValues.Solid
         };
-        A.Miter miter2 = new A.Miter
+        var miter2 = new A.Miter
         {
             Limit = 800000
         };
@@ -1266,7 +1281,7 @@ public class GeneratedDocument
         outline2.Append(presetDash2);
         outline2.Append(miter2);
 
-        A.Outline outline3 = new A.Outline
+        var outline3 = new A.Outline
         {
             Width = 19050,
             CapType = A.LineCapValues.Flat,
@@ -1274,18 +1289,18 @@ public class GeneratedDocument
             Alignment = A.PenAlignmentValues.Center
         };
 
-        A.SolidFill solidFill4 = new A.SolidFill();
-        A.SchemeColor schemeColor10 = new A.SchemeColor
+        var solidFill4 = new A.SolidFill();
+        var schemeColor10 = new A.SchemeColor
         {
             Val = A.SchemeColorValues.PhColor
         };
 
         solidFill4.Append(schemeColor10);
-        A.PresetDash presetDash3 = new A.PresetDash
+        var presetDash3 = new A.PresetDash
         {
             Val = A.PresetLineDashValues.Solid
         };
-        A.Miter miter3 = new A.Miter
+        var miter3 = new A.Miter
         {
             Limit = 800000
         };
@@ -1298,23 +1313,23 @@ public class GeneratedDocument
         lineStyleList1.Append(outline2);
         lineStyleList1.Append(outline3);
 
-        A.EffectStyleList effectStyleList1 = new A.EffectStyleList();
+        var effectStyleList1 = new A.EffectStyleList();
 
-        A.EffectStyle effectStyle1 = new A.EffectStyle();
-        A.EffectList effectList1 = new A.EffectList();
+        var effectStyle1 = new A.EffectStyle();
+        var effectList1 = new A.EffectList();
 
         effectStyle1.Append(effectList1);
 
-        A.EffectStyle effectStyle2 = new A.EffectStyle();
-        A.EffectList effectList2 = new A.EffectList();
+        var effectStyle2 = new A.EffectStyle();
+        var effectList2 = new A.EffectList();
 
         effectStyle2.Append(effectList2);
 
-        A.EffectStyle effectStyle3 = new A.EffectStyle();
+        var effectStyle3 = new A.EffectStyle();
 
-        A.EffectList effectList3 = new A.EffectList();
+        var effectList3 = new A.EffectList();
 
-        A.OuterShadow outerShadow1 = new A.OuterShadow
+        var outerShadow1 = new A.OuterShadow
         {
             BlurRadius = 57150L,
             Distance = 19050L,
@@ -1323,11 +1338,11 @@ public class GeneratedDocument
             RotateWithShape = false
         };
 
-        A.RgbColorModelHex rgbColorModelHex11 = new A.RgbColorModelHex
+        var rgbColorModelHex11 = new A.RgbColorModelHex
         {
             Val = "000000"
         };
-        A.Alpha alpha1 = new A.Alpha
+        var alpha1 = new A.Alpha
         {
             Val = 63000
         };
@@ -1344,27 +1359,27 @@ public class GeneratedDocument
         effectStyleList1.Append(effectStyle2);
         effectStyleList1.Append(effectStyle3);
 
-        A.BackgroundFillStyleList backgroundFillStyleList1 = new A.BackgroundFillStyleList();
+        var backgroundFillStyleList1 = new A.BackgroundFillStyleList();
 
-        A.SolidFill solidFill5 = new A.SolidFill();
-        A.SchemeColor schemeColor11 = new A.SchemeColor
+        var solidFill5 = new A.SolidFill();
+        var schemeColor11 = new A.SchemeColor
         {
             Val = A.SchemeColorValues.PhColor
         };
 
         solidFill5.Append(schemeColor11);
 
-        A.SolidFill solidFill6 = new A.SolidFill();
+        var solidFill6 = new A.SolidFill();
 
-        A.SchemeColor schemeColor12 = new A.SchemeColor
+        var schemeColor12 = new A.SchemeColor
         {
             Val = A.SchemeColorValues.PhColor
         };
-        A.Tint tint5 = new A.Tint
+        var tint5 = new A.Tint
         {
             Val = 95000
         };
-        A.SaturationModulation saturationModulation7 = new A.SaturationModulation
+        var saturationModulation7 = new A.SaturationModulation
         {
             Val = 170000
         };
@@ -1374,35 +1389,35 @@ public class GeneratedDocument
 
         solidFill6.Append(schemeColor12);
 
-        A.GradientFill gradientFill3 = new A.GradientFill
+        var gradientFill3 = new A.GradientFill
         {
             RotateWithShape = true
         };
 
-        A.GradientStopList gradientStopList3 = new A.GradientStopList();
+        var gradientStopList3 = new A.GradientStopList();
 
-        A.GradientStop gradientStop7 = new A.GradientStop
+        var gradientStop7 = new A.GradientStop
         {
             Position = 0
         };
 
-        A.SchemeColor schemeColor13 = new A.SchemeColor
+        var schemeColor13 = new A.SchemeColor
         {
             Val = A.SchemeColorValues.PhColor
         };
-        A.Tint tint6 = new A.Tint
+        var tint6 = new A.Tint
         {
             Val = 93000
         };
-        A.SaturationModulation saturationModulation8 = new A.SaturationModulation
+        var saturationModulation8 = new A.SaturationModulation
         {
             Val = 150000
         };
-        A.Shade shade3 = new A.Shade
+        var shade3 = new A.Shade
         {
             Val = 98000
         };
-        A.LuminanceModulation luminanceModulation7 = new A.LuminanceModulation
+        var luminanceModulation7 = new A.LuminanceModulation
         {
             Val = 102000
         };
@@ -1414,28 +1429,28 @@ public class GeneratedDocument
 
         gradientStop7.Append(schemeColor13);
 
-        A.GradientStop gradientStop8 = new A.GradientStop
+        var gradientStop8 = new A.GradientStop
         {
             Position = 50000
         };
 
-        A.SchemeColor schemeColor14 = new A.SchemeColor
+        var schemeColor14 = new A.SchemeColor
         {
             Val = A.SchemeColorValues.PhColor
         };
-        A.Tint tint7 = new A.Tint
+        var tint7 = new A.Tint
         {
             Val = 98000
         };
-        A.SaturationModulation saturationModulation9 = new A.SaturationModulation
+        var saturationModulation9 = new A.SaturationModulation
         {
             Val = 130000
         };
-        A.Shade shade4 = new A.Shade
+        var shade4 = new A.Shade
         {
             Val = 90000
         };
-        A.LuminanceModulation luminanceModulation8 = new A.LuminanceModulation
+        var luminanceModulation8 = new A.LuminanceModulation
         {
             Val = 103000
         };
@@ -1447,20 +1462,20 @@ public class GeneratedDocument
 
         gradientStop8.Append(schemeColor14);
 
-        A.GradientStop gradientStop9 = new A.GradientStop
+        var gradientStop9 = new A.GradientStop
         {
             Position = 100000
         };
 
-        A.SchemeColor schemeColor15 = new A.SchemeColor
+        var schemeColor15 = new A.SchemeColor
         {
             Val = A.SchemeColorValues.PhColor
         };
-        A.Shade shade5 = new A.Shade
+        var shade5 = new A.Shade
         {
             Val = 63000
         };
-        A.SaturationModulation saturationModulation10 = new A.SaturationModulation
+        var saturationModulation10 = new A.SaturationModulation
         {
             Val = 120000
         };
@@ -1473,7 +1488,7 @@ public class GeneratedDocument
         gradientStopList3.Append(gradientStop7);
         gradientStopList3.Append(gradientStop8);
         gradientStopList3.Append(gradientStop9);
-        A.LinearGradientFill linearGradientFill3 = new A.LinearGradientFill
+        var linearGradientFill3 = new A.LinearGradientFill
         {
             Angle = 5400000,
             Scaled = false
@@ -1494,17 +1509,17 @@ public class GeneratedDocument
         themeElements1.Append(colorScheme1);
         themeElements1.Append(fontScheme3);
         themeElements1.Append(formatScheme1);
-        A.ObjectDefaults objectDefaults1 = new A.ObjectDefaults();
-        A.ExtraColorSchemeList extraColorSchemeList1 = new A.ExtraColorSchemeList();
+        var objectDefaults1 = new A.ObjectDefaults();
+        var extraColorSchemeList1 = new A.ExtraColorSchemeList();
 
-        A.OfficeStyleSheetExtensionList officeStyleSheetExtensionList1 = new A.OfficeStyleSheetExtensionList();
+        var officeStyleSheetExtensionList1 = new A.OfficeStyleSheetExtensionList();
 
-        A.OfficeStyleSheetExtension officeStyleSheetExtension1 = new A.OfficeStyleSheetExtension
+        var officeStyleSheetExtension1 = new A.OfficeStyleSheetExtension
         {
             Uri = "{05A4C25C-085E-4340-85A3-A5531E510DB2}"
         };
 
-        Thm15.ThemeFamily themeFamily1 = new Thm15.ThemeFamily
+        var themeFamily1 = new Thm15.ThemeFamily
         {
             Name = "Office Theme",
             Id = "{62F939B6-93AF-4DB8-9C6B-D6C7DFDC589F}",
@@ -1527,7 +1542,7 @@ public class GeneratedDocument
     // Generates content of worksheetPart1.
     void GenerateWorksheetPart1Content(WorksheetPart worksheetPart1)
     {
-        Worksheet worksheet1 = new Worksheet
+        var worksheet1 = new Worksheet
         {
             MCAttributes = new MarkupCompatibilityAttributes
             {
@@ -1537,29 +1552,29 @@ public class GeneratedDocument
         worksheet1.AddNamespaceDeclaration("r", "http://schemas.openxmlformats.org/officeDocument/2006/relationships");
         worksheet1.AddNamespaceDeclaration("mc", "http://schemas.openxmlformats.org/markup-compatibility/2006");
         worksheet1.AddNamespaceDeclaration("x14ac", "http://schemas.microsoft.com/office/spreadsheetml/2009/9/ac");
-        SheetDimension sheetDimension1 = new SheetDimension
+        var sheetDimension1 = new SheetDimension
         {
             Reference = "A1"
         };
 
-        SheetViews sheetViews1 = new SheetViews();
-        SheetView sheetView1 = new SheetView
+        var sheetViews1 = new SheetViews();
+        var sheetView1 = new SheetView
         {
             TabSelected = true,
             WorkbookViewId = 0U
         };
 
         sheetViews1.Append(sheetView1);
-        SheetFormatProperties sheetFormatProperties1 = new SheetFormatProperties
+        var sheetFormatProperties1 = new SheetFormatProperties
         {
             DefaultRowHeight = 15D
         };
-        SheetData sheetData1 = new SheetData();
-        PhoneticProperties phoneticProperties1 = new PhoneticProperties
+        var sheetData1 = new SheetData();
+        var phoneticProperties1 = new PhoneticProperties
         {
             FontId = 1U
         };
-        PageMargins pageMargins1 = new PageMargins
+        var pageMargins1 = new PageMargins
         {
             Left = 0.7D,
             Right = 0.7D,

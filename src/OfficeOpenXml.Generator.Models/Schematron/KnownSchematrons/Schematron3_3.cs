@@ -17,10 +17,8 @@ record Schematron3_3(ElementReference Type, AttributeReference Attribute, bool I
 
         var contextElements = ParseContext.ParseContextElement(data.Context, [paraNodes[2].Text]);
 
-        for (var i = 0; i < contextElements.Length; i++)
+        foreach (var type in contextElements)
         {
-            var type = contextElements[i];
-
             var para1 = ParseContext.ParseAttribute(paraNodes[2].Text);
 
             var caseInsensitive = !tree.PreorderTraverse()

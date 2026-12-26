@@ -1,7 +1,6 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using OfficeOpenXml.Packaging;
 using OfficeOpenXml.Wordprocessing;
 using A = OfficeOpenXml.Drawing;
 using Ap = OfficeOpenXml.ExtendedProperties;
@@ -60,30 +59,50 @@ public class GeneratedDocument
     }
 
     // Generates content of extendedFilePropertiesPart1.
-    void GenerateExtendedFilePropertiesPart1Content(ExtendedFilePropertiesPart extendedFilePropertiesPart1)
+    static void GenerateExtendedFilePropertiesPart1Content(ExtendedFilePropertiesPart extendedFilePropertiesPart1)
     {
         var properties1 = new Ap.Properties();
         properties1.AddNamespaceDeclaration("vt", "http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes");
-        var template1 = new Ap.Template();
-        template1.Text = "Normal.dotm";
-        var totalTime1 = new Ap.TotalTime();
-        totalTime1.Text = "0";
-        var pages1 = new Ap.Pages();
-        pages1.Text = "1";
-        var words1 = new Ap.Words();
-        words1.Text = "0";
-        var characters1 = new Ap.Characters();
-        characters1.Text = "3";
-        var application1 = new Ap.Application();
-        application1.Text = "Microsoft Office Word";
-        var documentSecurity1 = new Ap.DocumentSecurity();
-        documentSecurity1.Text = "0";
-        var lines1 = new Ap.Lines();
-        lines1.Text = "1";
-        var paragraphs1 = new Ap.Paragraphs();
-        paragraphs1.Text = "1";
-        var scaleCrop1 = new Ap.ScaleCrop();
-        scaleCrop1.Text = "false";
+        var template1 = new Ap.Template
+        {
+            Text = "Normal.dotm"
+        };
+        var totalTime1 = new Ap.TotalTime
+        {
+            Text = "0"
+        };
+        var pages1 = new Ap.Pages
+        {
+            Text = "1"
+        };
+        var words1 = new Ap.Words
+        {
+            Text = "0"
+        };
+        var characters1 = new Ap.Characters
+        {
+            Text = "3"
+        };
+        var application1 = new Ap.Application
+        {
+            Text = "Microsoft Office Word"
+        };
+        var documentSecurity1 = new Ap.DocumentSecurity
+        {
+            Text = "0"
+        };
+        var lines1 = new Ap.Lines
+        {
+            Text = "1"
+        };
+        var paragraphs1 = new Ap.Paragraphs
+        {
+            Text = "1"
+        };
+        var scaleCrop1 = new Ap.ScaleCrop
+        {
+            Text = "false"
+        };
 
         var headingPairs1 = new Ap.HeadingPairs();
 
@@ -94,26 +113,34 @@ public class GeneratedDocument
         };
 
         var variant1 = new Vt.Variant();
-        var vTLPSTR1 = new Vt.VTLPSTR();
-        vTLPSTR1.Text = "Title";
+        var vTLPSTR1 = new Vt.VTLPSTR
+        {
+            Text = "Title"
+        };
 
         variant1.Append(vTLPSTR1);
 
         var variant2 = new Vt.Variant();
-        var vTInt321 = new Vt.VTInt32();
-        vTInt321.Text = "1";
+        var vTInt321 = new Vt.VTInt32
+        {
+            Text = "1"
+        };
 
         variant2.Append(vTInt321);
 
         var variant3 = new Vt.Variant();
-        var vTLPSTR2 = new Vt.VTLPSTR();
-        vTLPSTR2.Text = "タイトル";
+        var vTLPSTR2 = new Vt.VTLPSTR
+        {
+            Text = "タイトル"
+        };
 
         variant3.Append(vTLPSTR2);
 
         var variant4 = new Vt.Variant();
-        var vTInt322 = new Vt.VTInt32();
-        vTInt322.Text = "1";
+        var vTInt322 = new Vt.VTInt32
+        {
+            Text = "1"
+        };
 
         variant4.Append(vTInt322);
 
@@ -131,27 +158,43 @@ public class GeneratedDocument
             BaseType = Vt.VectorBaseValues.Lpstr,
             Size = 2U
         };
-        var vTLPSTR3 = new Vt.VTLPSTR();
-        vTLPSTR3.Text = string.Empty;
-        var vTLPSTR4 = new Vt.VTLPSTR();
-        vTLPSTR4.Text = string.Empty;
+        var vTLPSTR3 = new Vt.VTLPSTR
+        {
+            Text = string.Empty
+        };
+        var vTLPSTR4 = new Vt.VTLPSTR
+        {
+            Text = string.Empty
+        };
 
         vTVector2.Append(vTLPSTR3);
         vTVector2.Append(vTLPSTR4);
 
         titlesOfParts1.Append(vTVector2);
-        var company1 = new Ap.Company();
-        company1.Text = "Microsoft IT";
-        var linksUpToDate1 = new Ap.LinksUpToDate();
-        linksUpToDate1.Text = "false";
-        var charactersWithSpaces1 = new Ap.CharactersWithSpaces();
-        charactersWithSpaces1.Text = "3";
-        var sharedDocument1 = new Ap.SharedDocument();
-        sharedDocument1.Text = "false";
-        var hyperlinksChanged1 = new Ap.HyperlinksChanged();
-        hyperlinksChanged1.Text = "false";
-        var applicationVersion1 = new Ap.ApplicationVersion();
-        applicationVersion1.Text = "15.0000";
+        var company1 = new Ap.Company
+        {
+            Text = "Microsoft IT"
+        };
+        var linksUpToDate1 = new Ap.LinksUpToDate
+        {
+            Text = "false"
+        };
+        var charactersWithSpaces1 = new Ap.CharactersWithSpaces
+        {
+            Text = "3"
+        };
+        var sharedDocument1 = new Ap.SharedDocument
+        {
+            Text = "false"
+        };
+        var hyperlinksChanged1 = new Ap.HyperlinksChanged
+        {
+            Text = "false"
+        };
+        var applicationVersion1 = new Ap.ApplicationVersion
+        {
+            Text = "15.0000"
+        };
 
         properties1.Append(template1);
         properties1.Append(totalTime1);
@@ -176,7 +219,7 @@ public class GeneratedDocument
     }
 
     // Generates content of mainDocumentPart1.
-    void GenerateMainDocumentPart1Content(MainDocumentPart mainDocumentPart1)
+    static void GenerateMainDocumentPart1Content(MainDocumentPart mainDocumentPart1)
     {
         var document1 = new Document
         {
@@ -238,8 +281,10 @@ public class GeneratedDocument
         };
 
         runProperties1.Append(runFonts1);
-        var text1 = new Text();
-        text1.Text = "A";
+        var text1 = new Text
+        {
+            Text = "A"
+        };
 
         run1.Append(runProperties1);
         run1.Append(text1);
@@ -338,7 +383,7 @@ public class GeneratedDocument
     }
 
     // Generates content of themePart1.
-    void GenerateThemePart1Content(ThemePart themePart1)
+    static void GenerateThemePart1Content(ThemePart themePart1)
     {
         var theme1 = new A.Theme
         {
@@ -1494,7 +1539,7 @@ public class GeneratedDocument
     }
 
     // Generates content of webSettingsPart1.
-    void GenerateWebSettingsPart1Content(WebSettingsPart webSettingsPart1)
+    static void GenerateWebSettingsPart1Content(WebSettingsPart webSettingsPart1)
     {
         var webSettings1 = new WebSettings
         {
@@ -1518,7 +1563,7 @@ public class GeneratedDocument
     }
 
     // Generates content of wordprocessingPeoplePart1.
-    void GenerateWordprocessingPeoplePart1Content(WordprocessingPeoplePart wordprocessingPeoplePart1)
+    static void GenerateWordprocessingPeoplePart1Content(WordprocessingPeoplePart wordprocessingPeoplePart1)
     {
         var people1 = new W15.People
         {
@@ -1562,7 +1607,7 @@ public class GeneratedDocument
     }
 
     // Generates content of documentSettingsPart1.
-    void GenerateDocumentSettingsPart1Content(DocumentSettingsPart documentSettingsPart1)
+    static void GenerateDocumentSettingsPart1Content(DocumentSettingsPart documentSettingsPart1)
     {
         var settings1 = new Settings
         {
@@ -1813,7 +1858,7 @@ public class GeneratedDocument
     }
 
     // Generates content of styleDefinitionsPart1.
-    void GenerateStyleDefinitionsPart1Content(StyleDefinitionsPart styleDefinitionsPart1)
+    static void GenerateStyleDefinitionsPart1Content(StyleDefinitionsPart styleDefinitionsPart1)
     {
         var styles1 = new Styles
         {
@@ -4784,7 +4829,7 @@ public class GeneratedDocument
     }
 
     // Generates content of fontTablePart1.
-    void GenerateFontTablePart1Content(FontTablePart fontTablePart1)
+    static void GenerateFontTablePart1Content(FontTablePart fontTablePart1)
     {
         var fonts1 = new Fonts
         {
@@ -4999,7 +5044,7 @@ public class GeneratedDocument
     }
 
     // Generates content of wordprocessingCommentsExPart1.
-    void GenerateWordprocessingCommentsExPart1Content(WordprocessingCommentsExPart wordprocessingCommentsExPart1)
+    static void GenerateWordprocessingCommentsExPart1Content(WordprocessingCommentsExPart wordprocessingCommentsExPart1)
     {
         var commentsEx1 = new W15.CommentsEx
         {
@@ -5043,7 +5088,7 @@ public class GeneratedDocument
     }
 
     // Generates content of wordprocessingCommentsPart1.
-    void GenerateWordprocessingCommentsPart1Content(WordprocessingCommentsPart wordprocessingCommentsPart1)
+    static void GenerateWordprocessingCommentsPart1Content(WordprocessingCommentsPart wordprocessingCommentsPart1)
     {
         var comments1 = new Comments
         {
@@ -5073,7 +5118,7 @@ public class GeneratedDocument
         {
             Initials = "M.T",
             Author = "Masaki Tamura (Pasona Tech)",
-            Date = System.Xml.XmlConvert.ToDateTime("2012-04-04T13:52:00Z", System.Xml.XmlDateTimeSerializationMode.RoundtripKind),
+            Date = XmlConvert.ToDateTime("2012-04-04T13:52:00Z", XmlDateTimeSerializationMode.RoundtripKind),
             Id = "1"
         };
 
@@ -5116,8 +5161,10 @@ public class GeneratedDocument
         };
 
         runProperties5.Append(runFonts5);
-        var text2 = new Text();
-        text2.Text = "A";
+        var text2 = new Text
+        {
+            Text = "A"
+        };
 
         run5.Append(runProperties5);
         run5.Append(text2);
@@ -5132,7 +5179,7 @@ public class GeneratedDocument
         {
             Initials = "M.T",
             Author = "Masaki Tamura (Pasona Tech)",
-            Date = System.Xml.XmlConvert.ToDateTime("2012-04-04T13:52:00Z", System.Xml.XmlDateTimeSerializationMode.RoundtripKind),
+            Date = XmlConvert.ToDateTime("2012-04-04T13:52:00Z", XmlDateTimeSerializationMode.RoundtripKind),
             Id = "2"
         };
 
@@ -5175,8 +5222,10 @@ public class GeneratedDocument
         };
 
         runProperties7.Append(runFonts6);
-        var text3 = new Text();
-        text3.Text = "B";
+        var text3 = new Text
+        {
+            Text = "B"
+        };
 
         run7.Append(runProperties7);
         run7.Append(text3);
@@ -5193,12 +5242,12 @@ public class GeneratedDocument
         wordprocessingCommentsPart1.Comments = comments1;
     }
 
-    void SetPackageProperties(OpenXmlPackage document)
+    static void SetPackageProperties(OpenXmlPackage document)
     {
         document.PackageProperties.Creator = "Masaki Tamura (Pasona Tech)";
         document.PackageProperties.Revision = "2";
-        document.PackageProperties.Created = System.Xml.XmlConvert.ToDateTime("2012-10-05T05:32:00Z", System.Xml.XmlDateTimeSerializationMode.RoundtripKind);
-        document.PackageProperties.Modified = System.Xml.XmlConvert.ToDateTime("2012-10-05T05:32:00Z", System.Xml.XmlDateTimeSerializationMode.RoundtripKind);
+        document.PackageProperties.Created = XmlConvert.ToDateTime("2012-10-05T05:32:00Z", XmlDateTimeSerializationMode.RoundtripKind);
+        document.PackageProperties.Modified = XmlConvert.ToDateTime("2012-10-05T05:32:00Z", System.Xml.XmlDateTimeSerializationMode.RoundtripKind);
         document.PackageProperties.LastModifiedBy = "Dan Ito";
     }
 }

@@ -33,11 +33,11 @@ public class MalformedDataTests
     [Arguments("Schematron", "{}")]
     [Arguments("TypedNamespace", "{}")]
     [Arguments("TypedSchema", "{}")]
-    public async Task JsonOfAnotherType(string type, string json)
+    public Task JsonOfAnotherType(string type, string json)
     {
         var driver = GeneratorRunner.Run([.. SampleData.All, new(type, json)], GeneratorRunner.AllSwitches);
 
-        await AssertNamesTheFile(driver, type, line: 0);
+        return AssertNamesTheFile(driver, type, line: 0);
     }
 
     /// <summary>

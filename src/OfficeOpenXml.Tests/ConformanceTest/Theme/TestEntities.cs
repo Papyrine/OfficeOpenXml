@@ -16,12 +16,10 @@ public class TestEntities
     /// <param name="log">Logger</param>
     internal void EditAttribute(Stream stream)
     {
-        using (var package = PresentationDocument.Open(stream, true))
-        {
-            package.PresentationPart!.SlideMasterParts.First().ThemePart!.Theme!.ThemeId!.Value = themeId2;
+        using var package = PresentationDocument.Open(stream, true);
+        package.PresentationPart!.SlideMasterParts.First().ThemePart!.Theme!.ThemeId!.Value = themeId2;
 
-            Console.WriteLine("Edit theme id attribute. Set value is \"{0}\"", themeId2);
-        }
+        Console.WriteLine("Edit theme id attribute. Set value is \"{0}\"", themeId2);
     }
 
     /// <summary>
@@ -31,10 +29,8 @@ public class TestEntities
     /// <param name="log">Logger</param>
     internal async Task VerifyAttribute(Stream stream)
     {
-        using (var package = PresentationDocument.Open(stream, false))
-        {
-            await Assert.That(package.PresentationPart!.SlideMasterParts.First().ThemePart!.Theme!.ThemeId!.Value).IsEqualTo(themeId2);
-        }
+        using var package = PresentationDocument.Open(stream, false);
+        await Assert.That(package.PresentationPart!.SlideMasterParts.First().ThemePart!.Theme!.ThemeId!.Value).IsEqualTo(themeId2);
     }
 
     /// <summary>
@@ -44,12 +40,10 @@ public class TestEntities
     /// <param name="log">Logger</param>
     internal void DeletAttribute(Stream stream)
     {
-        using (var package = PresentationDocument.Open(stream, true))
-        {
-            package.PresentationPart!.SlideMasterParts.First().ThemePart!.Theme!.ThemeId = null;
+        using var package = PresentationDocument.Open(stream, true);
+        package.PresentationPart!.SlideMasterParts.First().ThemePart!.Theme!.ThemeId = null;
 
-            Console.WriteLine("Delete theme id attribute.");
-        }
+        Console.WriteLine("Delete theme id attribute.");
     }
 
     /// <summary>
@@ -59,10 +53,8 @@ public class TestEntities
     /// <param name="log">Logger</param>
     internal async Task VerifyDeletedAttribute(Stream stream)
     {
-        using (var package = PresentationDocument.Open(stream, false))
-        {
-            await Assert.That(package.PresentationPart!.SlideMasterParts.First().ThemePart!.Theme!.ThemeId is null).IsTrue().Because(string.Format("Theme id attribute is not deleted. ID value=[{0}]", package.PresentationPart.SlideMasterParts.First().ThemePart!.Theme!.ThemeId));
-        }
+        using var package = PresentationDocument.Open(stream, false);
+        await Assert.That(package.PresentationPart!.SlideMasterParts.First().ThemePart!.Theme!.ThemeId is null).IsTrue().Because(string.Format("Theme id attribute is not deleted. ID value=[{0}]", package.PresentationPart.SlideMasterParts.First().ThemePart!.Theme!.ThemeId));
     }
 
     /// <summary>
@@ -72,12 +64,10 @@ public class TestEntities
     /// <param name="log">Logger</param>
     internal void AddAttribute(Stream stream)
     {
-        using (var package = PresentationDocument.Open(stream, true))
-        {
-            package.PresentationPart!.SlideMasterParts.First().ThemePart!.Theme!.ThemeId = themeId1;
+        using var package = PresentationDocument.Open(stream, true);
+        package.PresentationPart!.SlideMasterParts.First().ThemePart!.Theme!.ThemeId = themeId1;
 
-            Console.WriteLine("Add theme id attribute.");
-        }
+        Console.WriteLine("Add theme id attribute.");
     }
 
     /// <summary>
@@ -87,9 +77,7 @@ public class TestEntities
     /// <param name="log">Logger</param>
     internal async Task VerifyAddedAttribute(Stream stream)
     {
-        using (var package = PresentationDocument.Open(stream, false))
-        {
-            await Assert.That(package.PresentationPart!.SlideMasterParts.First().ThemePart!.Theme!.ThemeId!.Value).IsEqualTo(themeId1);
-        }
+        using var package = PresentationDocument.Open(stream, false);
+        await Assert.That(package.PresentationPart!.SlideMasterParts.First().ThemePart!.Theme!.ThemeId!.Value).IsEqualTo(themeId1);
     }
 }

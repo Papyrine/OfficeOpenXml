@@ -30,13 +30,12 @@ record Schematron1_19(ElementReference Type, AttributeReference Attribute1, Attr
         var secondParaNodes = secondSubTree.PreorderTraverse().Where(n => !n.Children.Any()).ToArray();
 
         var contextElements = ParseContext.ParseContextElement(data.Context, [firstParaNodes[0].Text, secondParaNodes[0].Text]);
-        for (var i = 0; i < contextElements.Length; i++)
+        foreach (var type in contextElements)
         {
-            var type = contextElements[i];
             var attribute1 = ParseContext.ParseAttribute(firstParaNodes[0].Text);
 
             var result1 = new List<string>();
-            for (var j = 1; j < firstParaNodes.Length; j = j + 2)
+            for (var j = 1; j < firstParaNodes.Length; j += 2)
             {
                 result1.Add(ParseContext.TrimQuotes(firstParaNodes[j].Text).ToString());
             }
@@ -44,7 +43,7 @@ record Schematron1_19(ElementReference Type, AttributeReference Attribute1, Attr
             var attribute2 = ParseContext.ParseAttribute(secondParaNodes[0].Text);
             var result2 = new List<string>();
 
-            for (var j = 1; j < secondParaNodes.Length; j = j + 2)
+            for (var j = 1; j < secondParaNodes.Length; j += 2)
             {
                 result2.Add(ParseContext.TrimQuotes(secondParaNodes[j].Text).ToString());
             }

@@ -17,10 +17,8 @@ record Schematron2_1(ElementReference Type, AttributeReference Attribute) : ISch
 
         var contextElements = ParseContext.ParseContextElement(data.Context, [paraNodes[4].Text]);
 
-        for (var i = 0; i < contextElements.Length; i++)
+        foreach (var type in contextElements)
         {
-            var type = contextElements[i];
-
             var attribute = ParseContext.ParseAttribute(paraNodes[4].Text);
 
             yield return new Schematron2_1(type, attribute);

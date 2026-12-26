@@ -34,7 +34,7 @@ public static class GeneratorExtensions
             .Select((t, _) => predicate(t.Right) ? t.Left : null);
 
     public static IncrementalValueProvider<OpenXmlGeneratorOptions> GetOpenXmlOptions(this IncrementalGeneratorInitializationContext context)
-        => context.AnalyzerConfigOptionsProvider.Select((options, token) =>
+        => context.AnalyzerConfigOptionsProvider.Select((options, _) =>
         {
             return new OpenXmlGeneratorOptions
             {
@@ -98,7 +98,7 @@ public static class GeneratorExtensions
         var stronglyTypedNamespace = openXmlFiles.GetStronglyTypedNamespace();
 
         return namespaces.Combine(namespaceTypes).Combine(parts).Combine(schematrons).Combine(stronglyTypedSchema).Combine(stronglyTypedNamespace)
-            .Select((arg, token) => new OpenXmlGeneratorDataSource
+            .Select((arg, _) => new OpenXmlGeneratorDataSource
             {
                 KnownNamespaces = arg.Left.Left.Left.Left.Left,
                 Namespaces = arg.Left.Left.Left.Left.Right,
@@ -116,7 +116,7 @@ public static class GeneratorExtensions
     public static IncrementalOpenXmlTextValuesProvider GetOpenXmlDataFiles(this IncrementalGeneratorInitializationContext context)
         => context.AdditionalTextsProvider
             .Combine(context.AnalyzerConfigOptionsProvider)
-            .Select((args, token) =>
+            .Select((args, _) =>
             {
                 if (args.Right.GetOptions(args.Left).TryGetValue("build_metadata.AdditionalFiles.OpenXml", out var result))
                 {

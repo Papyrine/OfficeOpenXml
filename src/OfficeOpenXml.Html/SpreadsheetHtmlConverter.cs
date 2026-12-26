@@ -170,7 +170,7 @@ public static class SpreadsheetHtmlConverter
             InsertHyperlinks(worksheet, hyperlinks);
         }
 
-        var hyperlink = new OfficeOpenXml.Spreadsheet.Hyperlink
+        var hyperlink = new Spreadsheet.Hyperlink
         {
             Reference = cellReference,
             Id = relationship.Id,
@@ -205,7 +205,7 @@ public static class SpreadsheetHtmlConverter
             SheetDimension or
             SheetViews or
             SheetFormatProperties or
-            OfficeOpenXml.Spreadsheet.Columns or
+            Spreadsheet.Columns or
             SheetData or
             SheetCalculationProperties or
             SheetProtection or
@@ -250,7 +250,7 @@ public static class SpreadsheetHtmlConverter
         }
 
         stylesheet.Fonts ??=
-            new(new OfficeOpenXml.Spreadsheet.Font())
+            new(new Spreadsheet.Font())
             {
                 Count = 1
             };
@@ -272,7 +272,7 @@ public static class SpreadsheetHtmlConverter
             };
         stylesheet.Borders ??=
             new(
-                new OfficeOpenXml.Spreadsheet.Border())
+                new Spreadsheet.Border())
             {
                 Count = 1
             };
@@ -394,7 +394,7 @@ public static class SpreadsheetHtmlConverter
         if (format.Superscript)
         {
             props.AppendChild(
-                new OfficeOpenXml.Spreadsheet.VerticalTextAlignment
+                new Spreadsheet.VerticalTextAlignment
                 {
                     Val = VerticalAlignmentRunValues.Superscript
                 });
@@ -402,7 +402,7 @@ public static class SpreadsheetHtmlConverter
         else if (format.Subscript)
         {
             props.AppendChild(
-                new OfficeOpenXml.Spreadsheet.VerticalTextAlignment
+                new Spreadsheet.VerticalTextAlignment
                 {
                     Val = VerticalAlignmentRunValues.Subscript
                 });

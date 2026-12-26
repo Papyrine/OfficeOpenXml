@@ -19,16 +19,14 @@ public class TestEntities
     /// </summary>
     internal async Task ReadElements(Stream stream)
     {
-        using (var package = WordprocessingDocument.Open(stream, true))
-        {
-            var peoplePart = package.MainDocumentPart!.WordprocessingPeoplePart;
-            var person = peoplePart!.People!.Descendants<W15.Person>().First();
-            var presenceInfo = person.Descendants<W15.PresenceInfo>().First();
+        using var package = WordprocessingDocument.Open(stream, true);
+        var peoplePart = package.MainDocumentPart!.WordprocessingPeoplePart;
+        var person = peoplePart!.People!.Descendants<W15.Person>().First();
+        var presenceInfo = person.Descendants<W15.PresenceInfo>().First();
 
-            await Assert.That(person.Author!.Value).IsEqualTo(verifyAuthor);
-            await Assert.That(presenceInfo.ProviderId!.Value).IsEqualTo(verifyProviderId);
-            await Assert.That(presenceInfo.UserId!.Value).IsEqualTo(verifyUserId);
-        }
+        await Assert.That(person.Author!.Value).IsEqualTo(verifyAuthor);
+        await Assert.That(presenceInfo.ProviderId!.Value).IsEqualTo(verifyProviderId);
+        await Assert.That(presenceInfo.UserId!.Value).IsEqualTo(verifyUserId);
     }
 
     /// <summary>
@@ -36,18 +34,16 @@ public class TestEntities
     /// </summary>
     internal void EditElements(Stream stream)
     {
-        using (var package = WordprocessingDocument.Open(stream, true))
-        {
-            var peoplePart = package.MainDocumentPart!.WordprocessingPeoplePart;
-            var person = peoplePart!.People!.Descendants<W15.Person>().First();
-            var presenceInfo = person.Descendants<W15.PresenceInfo>().First();
+        using var package = WordprocessingDocument.Open(stream, true);
+        var peoplePart = package.MainDocumentPart!.WordprocessingPeoplePart;
+        var person = peoplePart!.People!.Descendants<W15.Person>().First();
+        var presenceInfo = person.Descendants<W15.PresenceInfo>().First();
 
-            person.Author!.Value = editAuthor;
-            presenceInfo.ProviderId!.Value = editProviderId;
-            presenceInfo.UserId!.Value = editUserId;
+        person.Author!.Value = editAuthor;
+        presenceInfo.ProviderId!.Value = editProviderId;
+        presenceInfo.UserId!.Value = editUserId;
 
-            Console.WriteLine("PresenceInfo in PeoplePart is updated");
-        }
+        Console.WriteLine("PresenceInfo in PeoplePart is updated");
     }
 
     /// <summary>
@@ -55,15 +51,13 @@ public class TestEntities
     /// </summary>
     internal async Task VerifyElements(Stream stream)
     {
-        using (var package = WordprocessingDocument.Open(stream, false))
-        {
-            var peoplePart = package.MainDocumentPart!.WordprocessingPeoplePart;
-            var person = peoplePart!.People!.Descendants<W15.Person>().First();
-            var presenceInfo = peoplePart.RootElement!.Descendants<W15.PresenceInfo>().First();
+        using var package = WordprocessingDocument.Open(stream, false);
+        var peoplePart = package.MainDocumentPart!.WordprocessingPeoplePart;
+        var person = peoplePart!.People!.Descendants<W15.Person>().First();
+        var presenceInfo = peoplePart.RootElement!.Descendants<W15.PresenceInfo>().First();
 
-            await Assert.That(person.Author!.Value).IsEqualTo(editAuthor);
-            await Assert.That(presenceInfo.ProviderId!.Value).IsEqualTo(editProviderId);
-            await Assert.That(presenceInfo.UserId!.Value).IsEqualTo(editUserId);
-        }
+        await Assert.That(person.Author!.Value).IsEqualTo(editAuthor);
+        await Assert.That(presenceInfo.ProviderId!.Value).IsEqualTo(editProviderId);
+        await Assert.That(presenceInfo.UserId!.Value).IsEqualTo(editUserId);
     }
 }

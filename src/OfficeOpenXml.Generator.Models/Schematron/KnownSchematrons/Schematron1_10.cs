@@ -27,7 +27,7 @@ record Schematron1_10(ElementReference Type, AttributeReference Attribute, IRead
 
             var result = new List<string>();
 
-            for (var j = 1; j < paraNodes.Length; j = j + 2)
+            for (var j = 1; j < paraNodes.Length; j += 2)
             {
                 result.Add(ParseContext.TrimQuotes(paraNodes[j].Text).ToString());
             }
