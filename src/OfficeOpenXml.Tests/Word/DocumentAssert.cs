@@ -1,4 +1,3 @@
-using OfficeOpenXml.Word;
 
 /// <summary>
 /// Asserts that a produced document is one Word will open without offering to repair it.
@@ -12,7 +11,7 @@ using OfficeOpenXml.Word;
 /// </remarks>
 public static class DocumentAssert
 {
-    public static byte[] IsValid(Document document)
+    public static byte[] IsValid(WDocument document)
     {
         var bytes = document.ToArray();
         IsValid(bytes);
@@ -50,13 +49,13 @@ public static class DocumentAssert
     /// Through the file rather than through the builder, so an assertion checks what landed in the
     /// package rather than what is pending in memory.
     /// </remarks>
-    public static DocumentView Read(Document document) =>
-        DocumentView.Open(document.ToArray());
+    public static WDocumentView Read(WDocument document) =>
+        WDocumentView.Open(document.ToArray());
 
     /// <summary>
     /// The XML of the main document part, for asserting on what was actually written.
     /// </summary>
-    public static string MainPartXml(Document document)
+    public static string MainPartXml(WDocument document)
     {
         using var stream = new MemoryStream(document.ToArray());
         using var package = WordprocessingDocument.Open(stream, false);
@@ -66,7 +65,7 @@ public static class DocumentAssert
     /// <summary>
     /// The XML of a named part, or null when the document has none.
     /// </summary>
-    public static string? PartXml(Document document, string partName)
+    public static string? PartXml(WDocument document, string partName)
     {
         using var stream = new MemoryStream(document.ToArray());
         using var package = WordprocessingDocument.Open(stream, false);

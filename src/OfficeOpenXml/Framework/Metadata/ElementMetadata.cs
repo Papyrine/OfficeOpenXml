@@ -6,8 +6,6 @@ using OfficeOpenXml;
 
 class ElementMetadata : IElementMetadata
 {
-    public static readonly ElementMetadata None = new();
-
     readonly Lazy<ElementFactoryCollection>? children;
 
     internal ElementMetadata(

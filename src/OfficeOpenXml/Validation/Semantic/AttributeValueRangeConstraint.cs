@@ -1,29 +1,24 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using OfficeOpenXml;
-using OfficeOpenXml.Validation;
-
 /// <summary>
-/// 1.3 Attribute value is a number, it must (or must not) in range of min to max.
+/// 1.3 Attribute value is a number, it must be in the range of min to max.
 /// If valid/invalid values are not numbers or not contiguous, AttributeValueSetConstraint should be used.
 /// </summary>
 class AttributeValueRangeConstraint : SemanticConstraint
 {
     readonly OpenXmlQualifiedName attribute;
-    readonly bool isValidRange; // "true" means attribute value must in range. And the meaning of "false" is opposite.
     readonly double minValue;
     readonly double maxValue;
     readonly bool minInclusive;
     readonly bool maxInclusive;
 
-    public AttributeValueRangeConstraint(OpenXmlQualifiedName attribute, bool isValid, double minValue, bool minInclusive, double maxValue, bool maxInclusive)
+    public AttributeValueRangeConstraint(OpenXmlQualifiedName attribute, double minValue, bool minInclusive, double maxValue, bool maxInclusive)
         : base(SemanticValidationLevel.Element)
     {
         Debug.Assert(minValue <= maxValue);
 
         this.attribute = attribute;
-        isValidRange = isValid;
         this.minValue = minValue;
         this.maxValue = maxValue;
         this.minInclusive = minInclusive;
@@ -106,19 +101,17 @@ class AttributeValueRangeConstraint : SemanticConstraint
         {
             return null;
         }
-        else
+
+        return new()
         {
-            return new()
-            {
-                Id = "Sem_AttributeValueDataTypeDetailed",
-                ErrorType = ValidationErrorType.Schema,
-                Node = element,
-                Description = SR.Format(
-                    ValidationResources.Sem_AttributeValueDataTypeDetailed,
-                    attribute.Property.QName,
-                    attribute.Value,
-                    subMsg),
-            };
-        }
+            Id = "Sem_AttributeValueDataTypeDetailed",
+            ErrorType = ValidationErrorType.Schema,
+            Node = element,
+            Description = SR.Format(
+                ValidationResources.Sem_AttributeValueDataTypeDetailed,
+                attribute.Property.QName,
+                attribute.Value,
+                subMsg),
+        };
     }
 }

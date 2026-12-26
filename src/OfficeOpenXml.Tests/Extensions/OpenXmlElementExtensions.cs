@@ -92,11 +92,6 @@ public static class OpenXmlElementExtensions
     /// <returns>IEnumerable<OpenXmlAttribute> for fixed attributes of type of pass-in OpenXmlElement</returns>
     public static IEnumerable<OpenXmlAttribute> GetFixedAttributes(this OpenXmlElement e)
     {
-        if (e is null)
-        {
-            yield break;
-        }
-
         foreach (var attribute in e.ParsedState.Attributes)
         {
             var qname = attribute.Property.QName;
@@ -144,7 +139,7 @@ public static class OpenXmlElementExtensions
         }
         else
         {
-            mc.Ignorable = string.Join(" ", [mc.Ignorable, prefix]);
+            mc.Ignorable = string.Join(' ', mc.Ignorable, prefix);
         }
 
         element.MCAttributes = mc;
@@ -164,7 +159,7 @@ public static class OpenXmlElementExtensions
         }
         else
         {
-            mc.MustUnderstand = string.Join(" ", [mc.MustUnderstand, prefix]);
+            mc.MustUnderstand = string.Join(' ', mc.MustUnderstand, prefix);
         }
 
         element.MCAttributes = mc;
@@ -184,7 +179,7 @@ public static class OpenXmlElementExtensions
         }
         else
         {
-            mc.PreserveAttributes = string.Join(" ", [mc.PreserveAttributes, qualified]);
+            mc.PreserveAttributes = string.Join(' ', mc.PreserveAttributes, qualified);
         }
 
         element.MCAttributes = mc;
@@ -204,7 +199,7 @@ public static class OpenXmlElementExtensions
         }
         else
         {
-            mc.PreserveElements = string.Join(" ", [mc.PreserveElements, qualified]);
+            mc.PreserveElements = string.Join(' ', mc.PreserveElements, qualified);
         }
 
         element.MCAttributes = mc;
@@ -224,7 +219,7 @@ public static class OpenXmlElementExtensions
         }
         else
         {
-            mc.ProcessContent = string.Join(" ", [mc.ProcessContent, qualified]);
+            mc.ProcessContent = string.Join(' ', mc.ProcessContent, qualified);
         }
 
         element.MCAttributes = mc;
@@ -241,7 +236,7 @@ public static class OpenXmlElementExtensions
         }
         else
         {
-            choice.Requires = string.Join(" ", [choice.Requires, prefix]);
+            choice.Requires = string.Join(' ', choice.Requires, prefix);
         }
 
         return choice;

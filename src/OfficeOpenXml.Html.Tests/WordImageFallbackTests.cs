@@ -80,7 +80,7 @@ public class WordImageFallbackTests
         };
 
         var elements = WordHtmlConverter.ToElements(
-            $"""<p><img src="{missingPath.Replace("\\", "/")}" alt="Missing"></p>""",
+            $"""<p><img src="{missingPath.Replace('\\', '/')}" alt="Missing"></p>""",
             null,
             settings);
 

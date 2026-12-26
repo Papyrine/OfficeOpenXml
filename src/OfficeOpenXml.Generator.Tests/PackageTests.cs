@@ -94,7 +94,7 @@ public class PackageTests
     public async Task PartsOfOtherApplicationsAreExcluded(string package, string expected)
     {
         string[] parts = ["SlideCommentsPart", "WorksheetCommentsPart", "SpreadsheetPrinterSettingsPart"];
-        var children = string.Join(",", parts.Select(_ => $$"""{ "ApiName": "{{_}}", "Name": "{{_}}" }"""));
+        var children = string.Join(',', parts.Select(_ => $$"""{ "ApiName": "{{_}}", "Name": "{{_}}" }"""));
 
         var driver = GeneratorRunner.Run(
             [
@@ -105,7 +105,7 @@ public class PackageTests
             Source.Replace("\"WordprocessingDocument\"", $"\"{package}\""));
 
         var factory = driver.GetFile($"Package_{package}_IPartFactoryFeature.g.cs");
-        await Assert.That(parts.Where(_ => factory.Contains(_)))
+        await Assert.That(parts.Where(factory.Contains))
             .IsEquivalentTo(expected.Split([' '], StringSplitOptions.RemoveEmptyEntries));
     }
 

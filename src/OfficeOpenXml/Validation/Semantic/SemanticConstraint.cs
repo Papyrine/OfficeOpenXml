@@ -2,10 +2,7 @@
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
 using System.Globalization;
-using OfficeOpenXml;
 using OfficeOpenXml.Features;
-using OfficeOpenXml.Packaging;
-using OfficeOpenXml.Validation;
 
 /// <summary>
 /// Base class for each semantic constraint category.
@@ -95,7 +92,7 @@ abstract class SemanticConstraint(SemanticValidationLevel level) : IValidator
     {
         var current = context.Stack.Current;
 
-        if (current is null || current.Part is null)
+        if (current?.Part is null)
         {
             return null;
         }
@@ -116,16 +113,15 @@ abstract class SemanticConstraint(SemanticValidationLevel level) : IValidator
         {
             return GetPartThroughPartPath(current.Package.Parts, parts.Skip(1)); // absolute path
         }
-        else if (parts[0] == "..")
+
+        if (parts[0] == "..")
         {
             return current.Package
                 .GetAllParts()
                 .First(p => p.Parts.Any(r => r.OpenXmlPart.PackagePart.Uri == current.Part.PackagePart.Uri));
         }
-        else
-        {
-            return GetPartThroughPartPath(current.Part.Parts, parts); // relative path
-        }
+
+        return GetPartThroughPartPath(current.Part.Parts, parts); // relative path
     }
 
     protected static OpenXmlQualifiedName GetAttributeQualifiedName(OpenXmlElement element, byte attributeID) => element.ParsedState.Attributes[attributeID].Property.QName;
@@ -136,10 +132,8 @@ abstract class SemanticConstraint(SemanticValidationLevel level) : IValidator
         {
             return value1 == parsedValue;
         }
-        else
-        {
-            return false;
-        }
+
+        return false;
     }
 
     protected static bool AttributeValueEquals(OpenXmlSimpleType type, string value, bool ignoreCase)
@@ -210,10 +204,8 @@ abstract class SemanticConstraint(SemanticValidationLevel level) : IValidator
         {
             return string.Equals(value, type.InnerText, StringComparison.OrdinalIgnoreCase);
         }
-        else
-        {
-            return string.Equals(value, type.InnerText, StringComparison.Ordinal);
-        }
+
+        return string.Equals(value, type.InnerText, StringComparison.Ordinal);
     }
 
     protected static bool GetAttrNumVal(OpenXmlSimpleType attributeValue, out double value)
@@ -228,7 +220,7 @@ abstract class SemanticConstraint(SemanticValidationLevel level) : IValidator
         return double.TryParse(attributeValue.InnerText, NumberStyles.Float, CultureInfo.InvariantCulture, out value);
     }
 
-    [System.Diagnostics.CodeAnalysis.SuppressMessage("Performance", "CA1851:Possible multiple enumerations of 'IEnumerable' collection", Justification = "We're resetting the parts variable, but the analyzer doesn't realize that")]
+    [SuppressMessage("Performance", "CA1851:Possible multiple enumerations of 'IEnumerable' collection", Justification = "We're resetting the parts variable, but the analyzer doesn't realize that")]
     static OpenXmlPart? GetPartThroughPartPath(IEnumerable<IdPartPair> pairs, IEnumerable<string> path)
     {
         var foundPart = default(OpenXmlPart);

@@ -14,20 +14,9 @@ public static class AnimatedModel3DSample
 {
     public static void InsertAnimatedModel3D(string pptxPath, string pngPath, string glbPath)
     {
-        if (pptxPath == null)
-        {
-            throw new ArgumentNullException(nameof(pptxPath));
-        }
-
-        if (pngPath == null)
-        {
-            throw new ArgumentNullException(nameof(pngPath));
-        }
-
-        if (glbPath == null)
-        {
-            throw new ArgumentNullException(nameof(glbPath));
-        }
+        ArgumentNullException.ThrowIfNull(pptxPath);
+        ArgumentNullException.ThrowIfNull(pngPath);
+        ArgumentNullException.ThrowIfNull(glbPath);
 
         // mc:AternateContent & p:timing
         // Open the presentation document

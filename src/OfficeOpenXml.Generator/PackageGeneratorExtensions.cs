@@ -94,13 +94,13 @@ static class PackageGeneratorExtensions
                 {
                     writer.Write("using ");
                     writer.Write(n);
-                    writer.WriteLine(";");
+                    writer.WriteLine(';');
                 }
 
                 writer.WriteLine();
                 writer.Write("namespace ");
                 writer.Write(source.Namespace);
-                writer.WriteLine(";");
+                writer.WriteLine(';');
                 writer.WriteLine();
 
                 var count = writer.Indent;
@@ -122,7 +122,7 @@ static class PackageGeneratorExtensions
 
                     writer.Write(' ');
                     writer.WriteLine(c.Constraints);
-                    writer.WriteLine("{");
+                    writer.WriteLine('{');
 
                     writer.Indent++;
 
@@ -134,7 +134,7 @@ static class PackageGeneratorExtensions
                 while (writer.Indent > count)
                 {
                     writer.Indent--;
-                    writer.WriteLine("}");
+                    writer.WriteLine('}');
                 }
 
                 context.AddSource($"Package_{source.PackageName}_{feature.Name}.g.cs", sb.ToString());

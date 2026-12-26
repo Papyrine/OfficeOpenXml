@@ -1,8 +1,6 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System.Diagnostics.CodeAnalysis;
-
 namespace OfficeOpenXml;
 
 /// <summary>
@@ -131,7 +129,7 @@ public class HexBinaryValue : StringValue
     /// </summary>
     /// <param name="bytes">A byte array to use to create a new <see cref="HexBinaryValue"/> object.</param>
     /// <returns>A <see cref="HexBinaryValue"/> object that corresponds to the value parameter.</returns>
-    public static HexBinaryValue Create(params byte[] bytes)
+    public static HexBinaryValue Create(params byte[]? bytes)
         => new(Convert.ToHexString(bytes ?? []));
 
     /// <summary>

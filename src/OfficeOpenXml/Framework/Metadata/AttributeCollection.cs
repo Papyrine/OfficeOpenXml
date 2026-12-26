@@ -1,8 +1,6 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using OfficeOpenXml;
-
 readonly struct AttributeCollection(ReadOnlyArray<AttributeMetadata> tags, object?[] data) : IEnumerable<AttributeCollection.AttributeEntry>
 {
     // Each has the text that the attribute was loaded with, or an OpenXmlSimpleType for it. That is only created when
@@ -84,7 +82,7 @@ readonly struct AttributeCollection(ReadOnlyArray<AttributeMetadata> tags, objec
     {
         readonly AttributeCollection collection = collection;
 
-        public bool IsNil => index == -1 || collection.attributes.IsNull || collection.data is null;
+        public bool IsNil => index == -1 || collection.attributes.IsNull;
 
         public ref readonly AttributeMetadata Property => ref collection.attributes[index];
 

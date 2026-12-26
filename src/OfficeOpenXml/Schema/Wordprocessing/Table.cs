@@ -26,5 +26,5 @@ public partial class Table
     /// <summary>
     /// Gets the collection of TableRow elements.
     /// </summary>
-    public IEnumerable<TableRow> TableRows => Elements<TableRow>()?.OfType<TableRow>() ?? [];
+    public IEnumerable<TableRow> TableRows => Elements<TableRow>();
 }

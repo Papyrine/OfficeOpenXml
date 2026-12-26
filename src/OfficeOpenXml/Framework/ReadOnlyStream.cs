@@ -9,7 +9,7 @@ sealed class ReadOnlyStream(Stream innerStream) : DelegatingStream(innerStream)
     {
     }
 
-    public override Task FlushAsync(CancellationToken cancellationToken) => Task.CompletedTask;
+    public override Task FlushAsync(Cancel cancellationToken) => Task.CompletedTask;
 
     public override void SetLength(long value) => throw new NotSupportedException();
 
@@ -24,11 +24,11 @@ sealed class ReadOnlyStream(Stream innerStream) : DelegatingStream(innerStream)
     public override void WriteByte(byte value)
         => throw new NotSupportedException();
 
-    public override Task WriteAsync(byte[] buffer, int offset, int count, CancellationToken cancellationToken)
+    public override Task WriteAsync(byte[] buffer, int offset, int count, Cancel cancellationToken)
         => throw new NotSupportedException();
 
 #if NET
-    public override ValueTask WriteAsync(ReadOnlyMemory<byte> buffer, CancellationToken cancellationToken = default)
+    public override ValueTask WriteAsync(ReadOnlyMemory<byte> buffer, Cancel cancellationToken = default)
         => throw new NotSupportedException();
 #endif
 

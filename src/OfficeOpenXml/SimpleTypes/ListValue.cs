@@ -3,7 +3,6 @@
 
 using System.Collections.ObjectModel;
 using System.Collections.Specialized;
-using System.Diagnostics.CodeAnalysis;
 
 namespace OfficeOpenXml;
 
@@ -51,8 +50,15 @@ public class ListValue<T> : OpenXmlSimpleType,
     /// </summary>
     /// <param name="list">The source <see cref="ListValue{T}"/> class.</param>
     public ListValue(ListValue<T> list)
-        : this(list?.ParsedItems()!)
+        : this(GetItems(list))
     {
+    }
+
+    static ObservableCollection<T> GetItems(ListValue<T> list)
+    {
+        ArgumentNullException.ThrowIfNull(list);
+
+        return list.ParsedItems();
     }
 
     internal override bool IsValid

@@ -1,4 +1,3 @@
-using OfficeOpenXml.Word;
 
 /// <summary>
 /// The line between the two APIs, pinned.
@@ -14,7 +13,7 @@ public class OpenModeTests
     [Test]
     public async Task ReadingReads()
     {
-        using var read = DocumentView.Open(Source());
+        using var read = WDocumentView.Open(Source());
 
         await Assert.That(read.Body.Paragraphs.Select(_ => _.Text)).IsEquivalentTo(["original"], CollectionOrdering.Matching);
         await Assert.That(read.Text).IsEqualTo("original");
@@ -29,15 +28,15 @@ public class OpenModeTests
         Assert.ThrowsExactly<NotSupportedException>(
             () =>
             {
-                using var broken = Document.OpenForAppend(new MemoryStream(Source()));
+                using var broken = WDocument.OpenForAppend(new MemoryStream(Source()));
                 broken.Body.Paragraph("appended");
                 broken.Save();
             });
 
-        using var document = Document.OpenForAppend(Source());
+        using var document = WDocument.OpenForAppend(Source());
         document.Body.Paragraph("appended");
 
-        using var read = DocumentView.Open(document.ToArray());
+        using var read = WDocumentView.Open(document.ToArray());
         await Assert.That(read.Body.Paragraphs.Select(_ => _.Text)).IsEquivalentTo(["original", "appended"], CollectionOrdering.Matching);
     }
 
@@ -46,13 +45,13 @@ public class OpenModeTests
     {
         var stream = Expandable(Source());
         byte[] result;
-        using (var document = Document.OpenForAppend(stream))
+        using (var document = WDocument.OpenForAppend(stream))
         {
             document.Body.Paragraph("appended");
             result = document.ToArray();
         }
 
-        using var read = DocumentView.Open(result);
+        using var read = WDocumentView.Open(result);
         await Assert.That(read.Body.Paragraphs.Select(_ => _.Text)).IsEquivalentTo(["original", "appended"], CollectionOrdering.Matching);
     }
 
@@ -61,33 +60,33 @@ public class OpenModeTests
     {
         var stream = Expandable(Source());
         byte[] result;
-        using (var document = Document.OpenForAppend(stream))
+        using (var document = WDocument.OpenForAppend(stream))
         {
             var paragraph = document.Body.AddParagraph("added");
-            paragraph.Format.Alignment = ParagraphAlignment.Center;
+            paragraph.Format.Alignment = WParagraphAlignment.Center;
             result = document.ToArray();
         }
 
-        using var read = DocumentView.Open(result);
+        using var read = WDocumentView.Open(result);
         var added = read.Body.Paragraphs.Last();
         await Assert.That(added.Text).IsEqualTo("added");
-        await Assert.That(added.Format.Alignment).IsEqualTo(ParagraphAlignment.Center);
+        await Assert.That(added.Format.Alignment).IsEqualTo(WParagraphAlignment.Center);
     }
 
     [Test]
     public async Task AViewCanBeTakenOfADocumentStillBeingBuilt()
     {
-        using var document = Document.Create();
+        using var document = WDocument.Create();
         document.Body.Paragraph("first");
 
-        using (var view = DocumentView.Of(document))
+        using (var view = WDocumentView.Of(document))
         {
             await Assert.That(view.Body.Text).IsEqualTo("first");
         }
 
         // Disposing the view does not close the document it was taken of, so building continues.
         document.Body.Paragraph("second");
-        using var after = DocumentView.Of(document);
+        using var after = WDocumentView.Of(document);
         await Assert.That(after.Body.Paragraphs.Select(_ => _.Text)).IsEquivalentTo(["first", "second"], CollectionOrdering.Matching);
     }
 
@@ -97,18 +96,18 @@ public class OpenModeTests
         // The guarantee, stated as a test because the compiler enforces it silently. A view is not
         // a builder and cannot be handed to one, which is what makes "change this and save it"
         // unwritable rather than merely undocumented.
-        await Assert.That(typeof(ParagraphView).IsAssignableTo(typeof(Paragraph))).IsFalse();
-        await Assert.That(typeof(Paragraph).IsAssignableTo(typeof(ParagraphView))).IsFalse();
+        await Assert.That(typeof(WParagraphView).IsAssignableTo(typeof(WParagraph))).IsFalse();
+        await Assert.That(typeof(WParagraph).IsAssignableTo(typeof(WParagraphView))).IsFalse();
 
-        await Assert.That(typeof(ParagraphView).GetMethod("AddRun")).IsNull();
-        await Assert.That(typeof(ParagraphView).GetMethod("AddBookmark")).IsNull();
-        await Assert.That(typeof(ParagraphView).GetMethod("AddImage")).IsNull();
+        await Assert.That(typeof(WParagraphView).GetMethod("AddRun")).IsNull();
+        await Assert.That(typeof(WParagraphView).GetMethod("AddBookmark")).IsNull();
+        await Assert.That(typeof(WParagraphView).GetMethod("AddImage")).IsNull();
 
         // And the other direction: a builder has nothing to enumerate, so there is no way to reach
         // content already in the file through it.
-        await Assert.That(typeof(Body).GetProperty("Paragraphs")).IsNull();
-        await Assert.That(typeof(Table).GetProperty("Rows")).IsNull();
-        await Assert.That(typeof(Row).GetProperty("Cells")).IsNull();
+        await Assert.That(typeof(WBody).GetProperty("Paragraphs")).IsNull();
+        await Assert.That(typeof(WTable).GetProperty("Rows")).IsNull();
+        await Assert.That(typeof(WRow).GetProperty("Cells")).IsNull();
     }
 
     [Test]
@@ -116,12 +115,12 @@ public class OpenModeTests
     {
         // IFontView and friends carry the same properties as their mutable counterparts with the
         // setters removed, so formatting read off a document cannot be assigned to by mistake.
-        foreach (var property in typeof(IFontView).GetProperties())
+        foreach (var property in typeof(IWFontView).GetProperties())
         {
             await Assert.That(property.CanWrite).IsFalse().Because(property.Name);
         }
 
-        foreach (var property in typeof(IParagraphFormatView).GetProperties())
+        foreach (var property in typeof(IWParagraphFormatView).GetProperties())
         {
             await Assert.That(property.CanWrite).IsFalse().Because(property.Name);
         }
@@ -137,7 +136,7 @@ public class OpenModeTests
 
     static byte[] Source()
     {
-        using var document = Document.Create();
+        using var document = WDocument.Create();
         document.Body.Paragraph("original");
         return document.ToArray();
     }

@@ -15,7 +15,7 @@ public class DocumentTraverseTest : OpenXmlDomTestBase
     /// <typeparam name="T">the PartRootElement</typeparam>
     /// <param name="part">the openXmlPart which the root element existed on</param>
     /// <param name="root">the loaded part root element to be traversed</param>
-    async Task TestTraverseUp<T>(OpenXmlPart part, OpenXmlElement root)
+    static async Task TestTraverseUp<T>(OpenXmlPart part, OpenXmlElement root)
         where T : OpenXmlElement
     {
         var uTagName = ((OpenXmlElement) Activator.CreateInstance(typeof(T))!).LocalName;
@@ -38,7 +38,7 @@ public class DocumentTraverseTest : OpenXmlDomTestBase
     /// <typeparam name="T">The specified child type need to be traversed</typeparam>
     /// <param name="part">the OpenXmlPart in which the element exists</param>
     /// <param name="root">the OpenXmlElement need to be traversed</param>
-    async Task TestTraverseDown<T>(OpenXmlPart part, OpenXmlElement root)
+    static async Task TestTraverseDown<T>(OpenXmlPart part, OpenXmlElement root)
         where T : OpenXmlElement
     {
         var uTagName = ((OpenXmlElement) Activator.CreateInstance(typeof(T))!).LocalName;
@@ -110,7 +110,7 @@ public class DocumentTraverseTest : OpenXmlDomTestBase
     /// <typeparam name="T">Type of the sibling used by generic traversing method</typeparam>
     /// <param name="part">the OpenXmlPart in which the element exists</param>
     /// <param name="element">the OpenXmlElement need to be traversed</param>
-    async Task TestTraverseSibling<T>(OpenXmlPart part, OpenXmlElement element)
+    static async Task TestTraverseSibling<T>(OpenXmlPart part, OpenXmlElement element)
         where T : OpenXmlElement
     {
         var uTagName = ((OpenXmlElement) Activator.CreateInstance(typeof(T))!).LocalName;

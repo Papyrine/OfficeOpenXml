@@ -31,7 +31,7 @@ static class OpenXmlSimpleTypeExtensions
 
     public static XmlQualifiedName GetSimpleTypeQualifiedName(this Type type)
     {
-        if (type is not null && simpleTypeMapping.TryGetValue(type, out var value))
+        if (simpleTypeMapping.TryGetValue(type, out var value))
         {
             return value;
         }

@@ -50,7 +50,7 @@ static class ParseContext
         throw new ArgumentException();
     }
 
-    public static ElementReference[] ParseContextElement(QName qname, string[] attributes)
+    public static ElementReference[] ParseContextElement(QName qname)
     {
         var element = qname.ToString().AsSpan();
 

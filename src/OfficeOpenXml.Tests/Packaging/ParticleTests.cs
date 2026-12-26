@@ -150,7 +150,8 @@ public class ParticleTests
 
         var elements = typeof(SpreadsheetDocument).GetTypeInfo().Assembly.GetTypes()
             .Where(t => !t.GetTypeInfo().IsAbstract && typeof(OpenXmlElement).IsAssignableFrom(t))
-            .Where(t => !exclude.Contains(t));
+            .Where(t => !exclude.Contains(t))
+            .ToList();
 
         var constraints = new Dictionary<Type, VersionCollection<ParticleConstraint>>();
 

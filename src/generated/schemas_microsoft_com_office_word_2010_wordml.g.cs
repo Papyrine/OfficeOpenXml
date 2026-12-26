@@ -3675,7 +3675,7 @@ public partial class DocumentId : OpenXmlLeafElement
                 aBuilder.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2010));
                 aBuilder.AddValidator(new StringValidator() { Length = (4L) });
             });
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("w14:val"), true, 0, false, 2147483648, false) { Version = FileFormatVersions.Office2010 });
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("w14:val"), 0, false, 2147483648, false) { Version = FileFormatVersions.Office2010 });
     }
 
     /// <inheritdoc/>
@@ -4821,7 +4821,7 @@ public partial class StyleSet : OpenXmlLeafElement
             {
                 aBuilder.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2010));
             });
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("w14:id"), true, 1, true, 20, true) { Version = FileFormatVersions.Office2010 });
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("w14:id"), 1, true, 20, true) { Version = FileFormatVersions.Office2010 });
     }
 
     /// <inheritdoc/>

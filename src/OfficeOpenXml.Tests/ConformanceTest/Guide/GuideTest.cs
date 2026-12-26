@@ -23,8 +23,8 @@ public class GuideTest
         using var stream = GetStream(Generated.Guide, true);
         var testEntities = new TestEntities(stream);
 
-        testEntities.DeleteElement(stream);
-        await testEntities.VerifyDeletedElement(stream);
+        TestEntities.DeleteElement(stream);
+        await TestEntities.VerifyDeletedElement(stream);
 
         testEntities.AddElement(stream);
         await testEntities.VerifyAddedElemenet(stream);

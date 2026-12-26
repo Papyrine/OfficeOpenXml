@@ -20,8 +20,7 @@ static class SchemaCorrections
 
     public static void Apply(SchemaNamespace schema)
     {
-        if (schema.TargetNamespace is null ||
-            !corrections.TryGetValue(schema.TargetNamespace, out var ofNamespace))
+        if (!corrections.TryGetValue(schema.TargetNamespace, out var ofNamespace))
         {
             return;
         }

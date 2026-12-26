@@ -2115,7 +2115,7 @@ public partial class Index : UnsignedIntegerType
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("c:val"), true, double.NegativeInfinity, true, 2147483647, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("c:val"), double.NegativeInfinity, true, 2147483647, true));
     }
 
     /// <inheritdoc/>
@@ -2137,7 +2137,7 @@ public partial class Order : UnsignedIntegerType
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("c:val"), true, double.NegativeInfinity, true, 2147483647, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("c:val"), double.NegativeInfinity, true, 2147483647, true));
     }
 
     /// <inheritdoc/>
@@ -2159,7 +2159,7 @@ public partial class AxisId : UnsignedIntegerType
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("c:val"), true, double.NegativeInfinity, true, 2147483647, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("c:val"), double.NegativeInfinity, true, 2147483647, true));
     }
 
     /// <inheritdoc/>
@@ -2181,7 +2181,7 @@ public partial class CrossingAxis : UnsignedIntegerType
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("c:val"), true, double.NegativeInfinity, true, 2147483647, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("c:val"), double.NegativeInfinity, true, 2147483647, true));
     }
 
     /// <inheritdoc/>
@@ -2203,7 +2203,7 @@ public partial class PointCount : UnsignedIntegerType
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("c:val"), true, double.NegativeInfinity, true, 2147483647, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("c:val"), double.NegativeInfinity, true, 2147483647, true));
     }
 
     /// <inheritdoc/>
@@ -2225,7 +2225,7 @@ public partial class SecondPiePoint : UnsignedIntegerType
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("c:val"), true, double.NegativeInfinity, true, 2147483647, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("c:val"), double.NegativeInfinity, true, 2147483647, true));
     }
 
     /// <inheritdoc/>
@@ -2247,7 +2247,7 @@ public partial class Explosion : UnsignedIntegerType
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("c:val"), true, double.NegativeInfinity, true, 2147483647, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("c:val"), double.NegativeInfinity, true, 2147483647, true));
     }
 
     /// <inheritdoc/>
@@ -2269,7 +2269,7 @@ public partial class FormatId : UnsignedIntegerType
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("c:val"), true, double.NegativeInfinity, true, 2147483647, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("c:val"), double.NegativeInfinity, true, 2147483647, true));
     }
 
     /// <inheritdoc/>
@@ -4211,7 +4211,7 @@ public partial class Forward : DoubleType
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.AddConstraint(new AttributeValueSetConstraint(builder.CreateQName("c:val"), false, new string[] { "INF", "-INF", "NaN" }));
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("c:val"), true, 0, true, double.PositiveInfinity, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("c:val"), 0, true, double.PositiveInfinity, true));
     }
 
     /// <inheritdoc/>
@@ -4233,7 +4233,7 @@ public partial class Backward : DoubleType
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("c:val"), true, 0, true, double.PositiveInfinity, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("c:val"), 0, true, double.PositiveInfinity, true));
     }
 
     /// <inheritdoc/>
@@ -5337,8 +5337,8 @@ public partial class NumericPoint : OpenXmlCompositeElement
         {
             new ElementParticle(OfficeOpenXml.Drawing.Charts.NumericValue.ElementType, 1, 1)
         };
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("c:idx"), true, double.NegativeInfinity, true, 2147483647, true));
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("c:idx"), true, 0, true, 2147483647, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("c:idx"), double.NegativeInfinity, true, 2147483647, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("c:idx"), 0, true, 2147483647, true));
     }
 
     /// <summary>
@@ -7181,7 +7181,7 @@ public partial class PolynomialOrder : OpenXmlLeafElement
                 aBuilder.AddValidator(RequiredValidator.Instance);
                 aBuilder.AddValidator(new NumberValidator() { MinInclusive = (2L), MaxInclusive = (6L) });
             });
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("c:val"), true, double.NegativeInfinity, true, 2147483647, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("c:val"), double.NegativeInfinity, true, 2147483647, true));
     }
 
     /// <inheritdoc/>
@@ -9293,12 +9293,12 @@ public partial class PageMargins : OpenXmlLeafElement
             {
                 aBuilder.AddValidator(RequiredValidator.Instance);
             });
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("c:b"), true, 0, true, 49, false));
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("c:footer"), true, 0, true, 49, false));
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("c:header"), true, 0, true, 49, false));
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("c:l"), true, 0, true, 49, false));
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("c:r"), true, 0, true, 49, false));
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("c:t"), true, 0, true, 49, false));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("c:b"), 0, true, 49, false));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("c:footer"), 0, true, 49, false));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("c:header"), 0, true, 49, false));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("c:l"), 0, true, 49, false));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("c:r"), 0, true, 49, false));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("c:t"), 0, true, 49, false));
     }
 
     /// <inheritdoc/>
@@ -9420,8 +9420,8 @@ public partial class PageSetup : OpenXmlLeafElement
             .AddAttribute("horizontalDpi", a => a.HorizontalDpi)
             .AddAttribute("verticalDpi", a => a.VerticalDpi)
             .AddAttribute("copies", a => a.Copies);
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("c:copies"), true, double.NegativeInfinity, true, 2147483647, true));
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("c:paperSize"), true, double.NegativeInfinity, true, 2147483647, true) { Application = ApplicationType.Excel });
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("c:copies"), double.NegativeInfinity, true, 2147483647, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("c:paperSize"), double.NegativeInfinity, true, 2147483647, true) { Application = ApplicationType.Excel });
     }
 
     /// <inheritdoc/>
@@ -13031,8 +13031,8 @@ public partial class StringPoint : OpenXmlCompositeElement
         {
             new ElementParticle(OfficeOpenXml.Drawing.Charts.NumericValue.ElementType, 1, 1)
         };
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("c:idx"), true, double.NegativeInfinity, true, 2147483647, true));
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("c:idx"), true, 0, true, 2147483647, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("c:idx"), double.NegativeInfinity, true, 2147483647, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("c:idx"), 0, true, 2147483647, true));
     }
 
     /// <summary>

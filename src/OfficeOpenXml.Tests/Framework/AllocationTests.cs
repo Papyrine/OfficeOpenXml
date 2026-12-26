@@ -208,6 +208,25 @@ public class AllocationTests
         await Assert.That(tabColor.ParsedState.Attributes.GetProperty(nameof(Spreadsheet.TabColor.Rgb)).RawValue).IsTypeOf<string>();
     }
 
+    [Test]
+    public async Task ResettingAMatchDoesNotCreateExpectedChildren()
+    {
+        // Validation resets a match before each particle that it tries. What was expected is only needed for an error,
+        // but resetting created an object for it, to clear it.
+        var element = new Paragraph();
+        var matches = Enumerable.Range(0, 60).Select(_ => new ParticleMatchInfo()).ToArray();
+        var index = 0;
+
+        await Assert.That(Allocated(() => matches[index++].Reset(element))).IsEqualTo(0);
+
+        // It still clears what was expected
+        var match = matches[0];
+        match.ExpectedChildren.Add("urn:expected");
+        await Assert.That(match.ExpectedChildren.Count).IsEqualTo(1);
+        match.Reset(element);
+        await Assert.That(match.ExpectedChildren.Count).IsEqualTo(0);
+    }
+
     // More cells than Allocated makes calls, so that each call gets a cell that wasn't used yet
     static Cell[] ReadCells(string cell)
     {

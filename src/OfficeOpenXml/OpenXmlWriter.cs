@@ -71,7 +71,7 @@ public abstract class OpenXmlWriter : IDisposable
     /// </summary>
     /// <param name="elementReader">The OpenXmlReader to read from. </param>
     /// <param name="attributes">The attributes to be written, can be null if no attributes.</param>
-    public abstract void WriteStartElement(OpenXmlReader elementReader, IEnumerable<OpenXmlAttribute> attributes);
+    public abstract void WriteStartElement(OpenXmlReader elementReader, IEnumerable<OpenXmlAttribute>? attributes);
 
     /// <summary>
     /// Writes out a start element tag of the current element of the OpenXmlReader. And write the attributes in attributes.
@@ -79,7 +79,7 @@ public abstract class OpenXmlWriter : IDisposable
     /// <param name="elementReader">The OpenXmlReader to read from. </param>
     /// <param name="attributes">The attributes to be written, can be null if no attributes.</param>
     /// <param name="namespaceDeclarations">The namespace declarations to be written, can be null if no namespace declarations.</param>
-    public abstract void WriteStartElement(OpenXmlReader elementReader, IEnumerable<OpenXmlAttribute> attributes, IEnumerable<KeyValuePair<string, string>> namespaceDeclarations);
+    public abstract void WriteStartElement(OpenXmlReader elementReader, IEnumerable<OpenXmlAttribute>? attributes, IEnumerable<KeyValuePair<string, string>>? namespaceDeclarations);
 
     /// <summary>
     /// Writes out a start tag of the element and all the attributes of the element.
@@ -91,16 +91,16 @@ public abstract class OpenXmlWriter : IDisposable
     /// Writes out a start tag of the element. And write the attributes in attributes. The attributes of the element will be omitted.
     /// </summary>
     /// <param name="elementObject">The OpenXmlElement object to be written.</param>
-    /// <param name="attributes">The attributes to be written.</param>
-    public abstract void WriteStartElement(OpenXmlElement elementObject, IEnumerable<OpenXmlAttribute> attributes);
+    /// <param name="attributes">The attributes to be written, can be null if no attributes.</param>
+    public abstract void WriteStartElement(OpenXmlElement elementObject, IEnumerable<OpenXmlAttribute>? attributes);
 
     /// <summary>
     /// Writes out a start tag of the element. And write the attributes in attributes. The attributes of the element will be omitted.
     /// </summary>
     /// <param name="elementObject">The OpenXmlElement object to be written.</param>
-    /// <param name="attributes">The attributes to be written.</param>
+    /// <param name="attributes">The attributes to be written, can be null if no attributes.</param>
     /// <param name="namespaceDeclarations">The namespace declarations to be written, can be null if no namespace declarations.</param>
-    public abstract void WriteStartElement(OpenXmlElement elementObject, IEnumerable<OpenXmlAttribute> attributes, IEnumerable<KeyValuePair<string, string>> namespaceDeclarations);
+    public abstract void WriteStartElement(OpenXmlElement elementObject, IEnumerable<OpenXmlAttribute>? attributes, IEnumerable<KeyValuePair<string, string>>? namespaceDeclarations);
 
     /// <summary>
     /// Closes one element.
@@ -161,8 +161,8 @@ public abstract class OpenXmlWriter : IDisposable
     /// Asynchronously writes out a start tag of the element. And write the attributes in attributes. The attributes of the element will be omitted.
     /// </summary>
     /// <param name="elementObject">The OpenXmlElement object to be written.</param>
-    /// <param name="attributes">The attributes to be written.</param>
-    public virtual Task WriteStartElementAsync(OpenXmlElement elementObject, IEnumerable<OpenXmlAttribute> attributes)
+    /// <param name="attributes">The attributes to be written, can be null if no attributes.</param>
+    public virtual Task WriteStartElementAsync(OpenXmlElement elementObject, IEnumerable<OpenXmlAttribute>? attributes)
     {
         WriteStartElement(elementObject, attributes);
 
@@ -173,9 +173,9 @@ public abstract class OpenXmlWriter : IDisposable
     /// Asynchronously writes out a start tag of the element. And write the attributes in attributes. The attributes of the element will be omitted.
     /// </summary>
     /// <param name="elementObject">The OpenXmlElement object to be written.</param>
-    /// <param name="attributes">The attributes to be written.</param>
+    /// <param name="attributes">The attributes to be written, can be null if no attributes.</param>
     /// <param name="namespaceDeclarations">The namespace declarations to be written, can be null if no namespace declarations.</param>
-    public virtual Task WriteStartElementAsync(OpenXmlElement elementObject, IEnumerable<OpenXmlAttribute> attributes, IEnumerable<KeyValuePair<string, string>> namespaceDeclarations)
+    public virtual Task WriteStartElementAsync(OpenXmlElement elementObject, IEnumerable<OpenXmlAttribute>? attributes, IEnumerable<KeyValuePair<string, string>>? namespaceDeclarations)
     {
         WriteStartElement(elementObject, attributes, namespaceDeclarations);
 

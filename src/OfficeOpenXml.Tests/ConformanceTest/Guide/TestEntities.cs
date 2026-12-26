@@ -35,14 +35,14 @@ public class TestEntities
     #endregion
 
     /// <summary>
-    /// Gets or sets URI attribute value of PresentationExtension.(Parent of P15.SlideGuideList element)
+    /// Gets the URI attribute value of PresentationExtension.(Parent of P15.SlideGuideList element)
     /// </summary>
-    string? SldExtUri { get; set; }
+    string? SldExtUri { get; }
 
     /// <summary>
-    /// Gets or sets URI attribute value of PresentationExtension.(Parent of P15.NotesGuideList element)
+    /// Gets the URI attribute value of PresentationExtension.(Parent of P15.NotesGuideList element)
     /// </summary>
-    string? NotesExtUri { get; set; }
+    string? NotesExtUri { get; }
 
     /// <summary>
     /// Constructor
@@ -173,7 +173,7 @@ public class TestEntities
     /// </summary>
     /// <param name="stream">Target stream</param>
     /// <param name="log">Logger</param>
-    internal void DeleteElement(Stream stream)
+    internal static void DeleteElement(Stream stream)
     {
         using var package = PresentationDocument.Open(stream, true);
         // Delete RgbColorModelHex element
@@ -216,7 +216,7 @@ public class TestEntities
     /// </summary>
     /// <param name="stream">Target stream</param>
     /// <param name="log">Logger</param>
-    internal async Task VerifyDeletedElement(Stream stream)
+    internal static async Task VerifyDeletedElement(Stream stream)
     {
         using var package = PresentationDocument.Open(stream, false);
         await Assert.That(!package.PresentationPart!.RootElement!.Descendants<PresentationExtensionList>().Any()).IsTrue().Because("Exist PresentationExtensionList element.");

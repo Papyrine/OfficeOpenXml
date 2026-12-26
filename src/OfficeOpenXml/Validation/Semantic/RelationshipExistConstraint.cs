@@ -1,8 +1,6 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using OfficeOpenXml.Validation;
-
 class RelationshipExistConstraint(OpenXmlQualifiedName attribute) : SemanticConstraint(SemanticValidationLevel.Part)
 {
     readonly OpenXmlQualifiedName attribute = attribute;
@@ -43,18 +41,16 @@ class RelationshipExistConstraint(OpenXmlQualifiedName attribute) : SemanticCons
         {
             return null;
         }
-        else
+
+        return new()
         {
-            return new()
-            {
-                Id = "Sem_InvalidRelationshipId",
-                ErrorType = ValidationErrorType.Semantic,
-                Node = element,
-                Description = SR.Format(
-                    ValidationResources.Sem_InvalidRelationshipId,
-                    attribute.Value,
-                    attribute.Property.QName),
-            };
-        }
+            Id = "Sem_InvalidRelationshipId",
+            ErrorType = ValidationErrorType.Semantic,
+            Node = element,
+            Description = SR.Format(
+                ValidationResources.Sem_InvalidRelationshipId,
+                attribute.Value,
+                attribute.Property.QName),
+        };
     }
 }

@@ -43,7 +43,7 @@ static class DocumentCommentExtensions
 
         writer.Write("/// <");
         writer.Write(prefix);
-        writer.WriteLine(">");
+        writer.WriteLine('>');
 
         var count = 0;
 
@@ -90,6 +90,6 @@ static class DocumentCommentExtensions
 
         writer.Write("/// </");
         writer.Write(prefix);
-        writer.WriteLine(">");
+        writer.WriteLine('>');
     }
 }

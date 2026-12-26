@@ -7,7 +7,7 @@ namespace OfficeOpenXml.Tests.SimpleTypes;
 public class Base64BinaryValueTests : OpenXmlComparableSimpleReferenceTests<string>
 {
     static readonly string smallString = Convert.ToBase64String([31, 32, 33, 34, 35, 36]);
-    static readonly string largeString = Convert.ToBase64String([41, 42, 43, 44, 45, 46]);
+    static readonly string largeString = Convert.ToBase64String([.. ")*+,-."u8]);
 
     public Base64BinaryValueTests()
     {

@@ -299,10 +299,10 @@ public class GenerateList4LowLevelTest : OpenXmlDomTestBase
             var host = dom!.Descendants<OpenXmlCompositeElement>().FirstOrDefault(d => d.Path() == hostPath);
 
             var unknown = host!.LastChild;
-            var ns = unknown!.NamespaceDeclarations.Where(kvp => kvp.Key == prefix && kvp.Value == namespaceUri);
+            var ns = unknown!.NamespaceDeclarations.FirstOrDefault(_ => _.Key == prefix && _.Value == namespaceUri);
 
-            await Assert.That(ns.FirstOrDefault().Key).IsEqualTo(prefix);
-            await Assert.That(ns.FirstOrDefault().Value).IsEqualTo(namespaceUri);
+            await Assert.That(ns.Key).IsEqualTo(prefix);
+            await Assert.That(ns.Value).IsEqualTo(namespaceUri);
         }
     }
 }

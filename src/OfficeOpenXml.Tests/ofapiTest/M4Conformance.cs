@@ -42,7 +42,7 @@ public class M4Conformance
         await Assert.That(ele14 is Office2010.Drawing.Charts.PivotOptions).IsTrue();
     }
 
-    void CopyFileStream(byte[] srcBuffer, string fileName)
+    static void CopyFileStream(byte[] srcBuffer, string fileName)
     {
         using var target = File.Create(fileName);
         using var src = new MemoryStream(srcBuffer, false);

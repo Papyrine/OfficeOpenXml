@@ -47,7 +47,7 @@ public class StreamPackageFeatureTests
         using var stream = CreateSimplePackage();
         using var package = new StreamPackageFeature(stream, mode);
 
-        var asFeature = (IPackageFeature)package;
+        IPackageFeature asFeature = package;
         var asPackage = asFeature.Package;
 
         var canSaveExpected
@@ -79,7 +79,7 @@ public class StreamPackageFeatureTests
         // Arrange
         using var stream = CreateSimplePackage();
         using var feature = new StreamPackageFeature(stream, PackageOpenMode.Read);
-        var package = (IPackage)feature;
+        IPackage package = feature;
 
         // Act
         var relationships = package.Relationships.ToList();
@@ -101,7 +101,7 @@ public class StreamPackageFeatureTests
         // Arrange
         using var stream = CreateSimplePackage();
         using var feature = new StreamPackageFeature(stream, PackageOpenMode.Read);
-        var package = (IPackage)feature;
+        IPackage package = feature;
 
         // Act
         var relationships1 = package.Relationships.ToList();
@@ -120,7 +120,7 @@ public class StreamPackageFeatureTests
         // Arrange
         using var stream = CreateSimplePackage();
         using var feature = new StreamPackageFeature(stream, PackageOpenMode.Read);
-        var package = (IPackage)feature;
+        IPackage package = feature;
 
         // Act
         var relationship1 = package.Relationships[StreamPackageFeatureTests.relationship1.Id];
@@ -136,7 +136,7 @@ public class StreamPackageFeatureTests
         // Arrange
         using var stream = CreateSimplePackage();
         using var feature = new StreamPackageFeature(stream, PackageOpenMode.ReadWrite);
-        var package = (IPackage)feature;
+        IPackage package = feature;
 
         // Act/Assert
         await Assert.That(package.Relationships[relationship1.Id]).IsNotNull(); // This will cache the relationship
@@ -150,7 +150,7 @@ public class StreamPackageFeatureTests
         // Arrange
         using var stream = CreateSimplePackage();
         using var feature = new StreamPackageFeature(stream, PackageOpenMode.Read);
-        var package = (IPackage)feature;
+        IPackage package = feature;
 
         // Act
         var result = package.GetParts();
@@ -174,7 +174,7 @@ public class StreamPackageFeatureTests
         // Arrange
         using var stream = CreateSimplePackage();
         using var feature = new StreamPackageFeature(stream, PackageOpenMode.Read);
-        var package = (IPackage)feature;
+        IPackage package = feature;
 
         // Act
         var parts1 = package.GetParts().ToList();
@@ -191,7 +191,7 @@ public class StreamPackageFeatureTests
         // Arrange
         using var stream = CreateSimplePackage();
         using var feature = new StreamPackageFeature(stream, PackageOpenMode.Read);
-        var package = (IPackage)feature;
+        IPackage package = feature;
 
         // Act
         var result = package.GetPart(part1.Uri);
@@ -207,7 +207,7 @@ public class StreamPackageFeatureTests
         // Arrange
         using var stream = CreateSimplePackage();
         using var feature = new StreamPackageFeature(stream, PackageOpenMode.Read);
-        var package = (IPackage)feature;
+        IPackage package = feature;
 
         // Act
         var result1 = package.GetPart(part1.Uri);
@@ -223,7 +223,7 @@ public class StreamPackageFeatureTests
         // Arrange
         using var stream = CreateSimplePackage();
         using var streamFeature = new StreamPackageFeature(stream, PackageOpenMode.Read);
-        var feature = (IPackageFeature)streamFeature;
+        IPackageFeature feature = streamFeature;
 
         // Act
         var part1Before = feature.Package.GetPart(part1.Uri);
@@ -242,7 +242,7 @@ public class StreamPackageFeatureTests
         // Arrange
         using var stream = CreateSimplePackage();
         using var streamFeature = new StreamPackageFeature(stream, PackageOpenMode.Read);
-        var feature = (IPackageFeature)streamFeature;
+        IPackageFeature feature = streamFeature;
         await Assert.That(feature.Package.GetParts().Count()).IsGreaterThan(1);
 
         var emptyStream = new MemoryStream();
@@ -262,7 +262,7 @@ public class StreamPackageFeatureTests
         // Arrange
         using var stream = new MemoryStream();
         using var streamFeature = new StreamPackageFeature(stream, PackageOpenMode.Create);
-        var feature = (IPackageFeature)streamFeature;
+        IPackageFeature feature = streamFeature;
 
         // Act
         var part1Before = feature.Package.CreatePart(part1.Uri, part1.ContentType, CompressionOption.Normal);
@@ -281,7 +281,7 @@ public class StreamPackageFeatureTests
         // Arrange
         using var stream = CreateSimplePackage();
         using var streamFeature = new StreamPackageFeature(stream, PackageOpenMode.Read);
-        var feature = (IPackageFeature)streamFeature;
+        IPackageFeature feature = streamFeature;
 
         // Act
         var relationshipsBefore = feature.Package.Relationships.ToList();
@@ -304,7 +304,7 @@ public class StreamPackageFeatureTests
         // Arrange
         using var stream = CreateSimplePackage();
         using var streamFeature = new StreamPackageFeature(stream, PackageOpenMode.Read);
-        var feature = (IPackageFeature)streamFeature;
+        IPackageFeature feature = streamFeature;
         var part = feature.Package.GetPart(part1.Uri);
 
         // Act
@@ -323,7 +323,7 @@ public class StreamPackageFeatureTests
         // Arrange
         using var stream = CreateSimplePackage();
         using var streamFeature = new StreamPackageFeature(stream, PackageOpenMode.ReadWrite);
-        var feature = (IPackageFeature)streamFeature;
+        IPackageFeature feature = streamFeature;
         var part = feature.Package.GetPart(part1.Uri);
 
         // Act/Assert
@@ -338,7 +338,7 @@ public class StreamPackageFeatureTests
         // Arrange
         using var stream = CreateSimplePackage();
         using var streamFeature = new StreamPackageFeature(stream, PackageOpenMode.Read);
-        var feature = (IPackageFeature)streamFeature;
+        IPackageFeature feature = streamFeature;
         var part = feature.Package.GetPart(part1.Uri);
 
         // Act
@@ -359,7 +359,7 @@ public class StreamPackageFeatureTests
         // Arrange
         using var stream = CreateSimplePackage();
         using var streamFeature = new StreamPackageFeature(stream, PackageOpenMode.Read);
-        var feature = (IPackageFeature)streamFeature;
+        IPackageFeature feature = streamFeature;
         var part = feature.Package.GetPart(part1.Uri);
 
         // Act
@@ -376,7 +376,7 @@ public class StreamPackageFeatureTests
         // Arrange
         using var stream = CreateSimplePackage();
         using var streamFeature = new StreamPackageFeature(stream, PackageOpenMode.Read);
-        var feature = (IPackageFeature)streamFeature;
+        IPackageFeature feature = streamFeature;
         var part = feature.Package.GetPart(part1.Uri);
 
         // Act
@@ -441,7 +441,7 @@ public class StreamPackageFeatureTests
         var stream = new MemoryStream();
         var package = Package.Open(stream, FileMode.CreateNew);
 
-        var part1 = package.CreatePart(StreamPackageFeatureTests.part1.Uri, StreamPackageFeatureTests.part1.ContentType);
+        var part1 = package.CreatePart(StreamPackageFeatureTests.part1.Uri, StreamPackageFeatureTests.part1.ContentType)!;
         part1.CreateRelationship(part1Relationship1.TargetUri, part1Relationship1.Mode, part1Relationship1.Relationship, part1Relationship1.Id);
 
         package.CreatePart(part2.Uri, part2.ContentType);

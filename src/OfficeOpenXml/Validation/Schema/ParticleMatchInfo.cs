@@ -52,27 +52,27 @@ class ParticleMatchInfo
     /// Fill this field on partial match.
     /// </summary>
     /// <remarks>
-    /// Will be null if matched or not matched.
+    /// Will be empty if matched or not matched.
     /// Will contains the expected child element types if partial match.
     /// </remarks>
-    internal ExpectedChildren ExpectedChildren => field ??= new();
+    internal ExpectedChildren ExpectedChildren => expectedChildren ??= new();
+
+    // Only created when something is expected, which is rare in a valid document. So Reset doesn't use the property
+    ExpectedChildren? expectedChildren;
 
     /// <summary>
     /// Purpose:
     /// Reuse this.ExpectedChildren data field.
     /// Avoid this.ExpectedChildren be referenced by more than one object (so "this.ExpectedChildren = other.ExpectedChildren" is not allowed).
     /// </summary>
-    /// <param name="expectedChildren"></param>
-    internal void SetExpectedChildren(ExpectedChildren expectedChildren)
+    /// <param name="other"></param>
+    internal void SetExpectedChildren(ExpectedChildren other)
     {
-        if (expectedChildren is null || expectedChildren.Count == 0)
+        expectedChildren?.Clear();
+
+        if (other.Count > 0)
         {
-            ExpectedChildren.Clear();
-        }
-        else
-        {
-            ExpectedChildren.Clear();
-            ExpectedChildren.Add(expectedChildren);
+            ExpectedChildren.Add(other);
         }
     }
 
@@ -82,6 +82,6 @@ class ParticleMatchInfo
         Match = ParticleMatch.Nomatch;
         LastMatchedElement = null;
         ErrorMessage = null;
-        ExpectedChildren?.Clear();
+        expectedChildren?.Clear();
     }
 }

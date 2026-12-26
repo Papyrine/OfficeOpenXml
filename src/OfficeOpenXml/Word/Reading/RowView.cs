@@ -16,7 +16,7 @@ public readonly struct RowView
     /// The row's text, cells joined by tabs.
     /// </summary>
     public string Text =>
-        string.Join("\t", Cells.Select(_ => _.Text));
+        string.Join('\t', Cells.Select(_ => _.Text));
 
     /// <summary>
     /// The cells in the row, left to right.

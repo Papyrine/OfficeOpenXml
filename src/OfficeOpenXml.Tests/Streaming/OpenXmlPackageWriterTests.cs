@@ -269,7 +269,7 @@ public class OpenXmlPackageWriterTests
         stream.Position = 0;
 
         using var doc = SpreadsheetDocument.Open(stream, false);
-        await Assert.That(doc.WorkbookPart!.Workbook!.Sheets!).IsNotEmpty();
+        await Assert.That(doc.WorkbookPart!.Workbook!.Sheets).IsNotEmpty();
         stream.Position = 0;
 
         await Verify(stream, extension: "xlsx");

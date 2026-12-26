@@ -1,8 +1,6 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using OfficeOpenXml.Validation;
-
 /// <summary>
 /// 3.2 Class for package-level constraint "indexed element must exist".
 /// </summary>
@@ -14,7 +12,7 @@ class IndexReferenceConstraint : SemanticConstraint
     readonly OpenXmlQualifiedName refElement;
     readonly int indexBase;
 
-    public IndexReferenceConstraint(OpenXmlQualifiedName attribute, string referencedPart, OpenXmlQualifiedName? referencedElementParent, OpenXmlQualifiedName referencedElement, string referencedElementName, int indexBase)
+    public IndexReferenceConstraint(OpenXmlQualifiedName attribute, string referencedPart, OpenXmlQualifiedName? referencedElementParent, OpenXmlQualifiedName referencedElement, int indexBase)
         : base(SemanticValidationLevel.Package)
     {
         this.attribute = attribute;

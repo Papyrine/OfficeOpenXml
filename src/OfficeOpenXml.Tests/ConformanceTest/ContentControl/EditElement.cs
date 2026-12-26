@@ -15,7 +15,6 @@ public static class EditElement
         foreach (var tag in package.MainDocumentPart!.Document!.Descendants<Tag>())
         {
             SdtBlock sdtBlock;
-            W15.SdtRepeatedSection sdtRepeatedSection;
 
             switch (tag.Val!.Value)
             {
@@ -49,19 +48,7 @@ public static class EditElement
                 case ConstStr.TestTagStrings.TagContent03:
                     sdtBlock = tag.Ancestors<SdtBlock>().First();
 
-                    if (!sdtBlock.SdtProperties!.Descendants<W15.Appearance>().Any())
-                    {
-                        var appearance = new W15.Appearance
-                        {
-                            Val = W15.SdtAppearance.Tags
-                        };
-
-                        sdtBlock.SdtProperties.AppendChild(appearance);
-                    }
-                    else
-                    {
-                        sdtBlock.SdtProperties.Descendants<W15.Appearance>().First().Val!.Value = W15.SdtAppearance.Tags;
-                    }
+                    SetAppearance(sdtBlock, W15.SdtAppearance.Tags);
 
                     break;
 
@@ -70,19 +57,7 @@ public static class EditElement
                 case ConstStr.TestTagStrings.TagContent04:
                     sdtBlock = tag.Ancestors<SdtBlock>().First();
 
-                    if (!sdtBlock.SdtProperties!.Descendants<W15.Appearance>().Any())
-                    {
-                        var appearance = new W15.Appearance
-                        {
-                            Val = W15.SdtAppearance.Hidden
-                        };
-
-                        sdtBlock.SdtProperties.AppendChild(appearance);
-                    }
-                    else
-                    {
-                        sdtBlock.SdtProperties.Descendants<W15.Appearance>().First().Val!.Value = W15.SdtAppearance.Hidden;
-                    }
+                    SetAppearance(sdtBlock, W15.SdtAppearance.Hidden);
 
                     break;
 
@@ -91,19 +66,7 @@ public static class EditElement
                 case ConstStr.TestTagStrings.TagContent05:
                     sdtBlock = tag.Ancestors<SdtBlock>().First();
 
-                    if (!sdtBlock.SdtProperties!.Descendants<W15.Appearance>().Any())
-                    {
-                        var appearance = new W15.Appearance
-                        {
-                            Val = W15.SdtAppearance.BoundingBox
-                        };
-
-                        sdtBlock.SdtProperties.AppendChild(appearance);
-                    }
-                    else
-                    {
-                        sdtBlock.SdtProperties.Descendants<W15.Appearance>().First().Val!.Value = W15.SdtAppearance.BoundingBox;
-                    }
+                    SetAppearance(sdtBlock, W15.SdtAppearance.BoundingBox);
 
                     break;
 
@@ -112,20 +75,9 @@ public static class EditElement
                 case ConstStr.TestTagStrings.TagContent06:
                     sdtBlock = tag.Ancestors<SdtBlock>().First();
 
-                    if (!sdtBlock.SdtProperties!.Descendants<W15.Color>().Any())
-                    {
-                        var color = new W15.Color
-                        {
-                            Val = ConstStr.TestColorValues.TestColor
-                        };
-
-                        sdtBlock.SdtProperties.AppendChild(color);
-                    }
-                    else
-                    {
-                        var color = sdtBlock.SdtProperties.Descendants<W15.Color>().First();
-                        color.Val = ConstStr.TestColorValues.TestColor;
-                    }
+                    var color = sdtBlock.SdtProperties!.Descendants<W15.Color>().FirstOrDefault() ??
+                                sdtBlock.SdtProperties.AppendChild(new W15.Color());
+                    color.Val = ConstStr.TestColorValues.TestColor;
 
                     break;
 
@@ -134,13 +86,14 @@ public static class EditElement
                 case ConstStr.TestTagStrings.TagContent07:
                     sdtBlock = tag.Ancestors<SdtBlock>().First();
 
-                    if (sdtBlock.SdtProperties!.Descendants<W15.Color>().Any())
+                    var colorToRemove = sdtBlock.SdtProperties!.Descendants<W15.Color>().FirstOrDefault();
+                    if (colorToRemove is null)
                     {
-                        sdtBlock.SdtProperties.Descendants<W15.Color>().First().Remove();
+                        Assert.Fail($"Not found to be edited. Target tag=[{ConstStr.TestTagStrings.TagContent07}].");
                     }
                     else
                     {
-                        Assert.Fail($"Not found to be edited. Target tag=[{ConstStr.TestTagStrings.TagContent07}].");
+                        colorToRemove.Remove();
                     }
 
                     break;
@@ -150,17 +103,9 @@ public static class EditElement
                 case ConstStr.TestTagStrings.TagContent10:
                     sdtBlock = tag.Ancestors<SdtBlock>().First();
 
-                    if (sdtBlock.SdtProperties!.Descendants<W15.SdtRepeatedSection>().Any())
-                    {
-                        sdtRepeatedSection = sdtBlock.SdtProperties.Descendants<W15.SdtRepeatedSection>().First();
-                        sdtRepeatedSection.DoNotAllowInsertDeleteSection!.Val!.Value = false;
-                    }
-                    else
-                    {
-                        sdtRepeatedSection = new();
-                        sdtRepeatedSection.DoNotAllowInsertDeleteSection!.Val!.Value = false;
-                        sdtBlock.SdtProperties.AppendChild(sdtRepeatedSection);
-                    }
+                    var sdtRepeatedSection = sdtBlock.SdtProperties!.Descendants<W15.SdtRepeatedSection>().FirstOrDefault() ??
+                                             sdtBlock.SdtProperties.AppendChild(new W15.SdtRepeatedSection());
+                    sdtRepeatedSection.DoNotAllowInsertDeleteSection!.Val!.Value = false;
 
                     break;
 
@@ -169,18 +114,25 @@ public static class EditElement
                 case ConstStr.TestTagStrings.TagContent11:
                     sdtBlock = tag.Ancestors<SdtBlock>().First();
 
-                    var sectionTitles = sdtBlock.Descendants<W15.SectionTitle>();
-                    if (sectionTitles.Any())
+                    var sectionTitle = sdtBlock.Descendants<W15.SectionTitle>().FirstOrDefault();
+                    if (sectionTitle is null)
                     {
-                        sectionTitles.First().Val = "TEST_TEST";
+                        Assert.Fail("SectionTitle is not found.");
                     }
                     else
                     {
-                        Assert.Fail("SectionTitle is not found.");
+                        sectionTitle.Val = "TEST_TEST";
                     }
 
                     break;
             }
         }
+    }
+
+    static void SetAppearance(SdtBlock sdtBlock, W15.SdtAppearance value)
+    {
+        var appearance = sdtBlock.SdtProperties!.Descendants<W15.Appearance>().FirstOrDefault() ??
+                         sdtBlock.SdtProperties.AppendChild(new W15.Appearance());
+        appearance.Val = value;
     }
 }

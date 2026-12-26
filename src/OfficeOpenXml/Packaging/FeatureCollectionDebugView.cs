@@ -1,7 +1,6 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System.Diagnostics.CodeAnalysis;
 using OfficeOpenXml.Features;
 
 sealed class FeatureCollectionDebugView(IFeatureCollection features)
@@ -47,11 +46,6 @@ sealed class FeatureCollectionDebugView(IFeatureCollection features)
         List<Member> BuildMemberList()
         {
             var list = new List<Member>();
-
-            if (target == null)
-            {
-                return list;
-            }
 
             var flags = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance;
 

@@ -34,7 +34,7 @@ struct PackageValidator(OpenXmlPackage package)
     {
         var containerConstraints = container.Features.GetRequired<IPartConstraintFeature>();
 
-        foreach (var result in ValidateDataPartReferenceRelationships(container, version))
+        foreach (var result in ValidateDataPartReferenceRelationships(container))
         {
             yield return result;
         }
@@ -167,7 +167,7 @@ struct PackageValidator(OpenXmlPackage package)
         }
     }
 
-    static IEnumerable<OpenXmlPackageValidationResult> ValidateDataPartReferenceRelationships(OpenXmlPartContainer container, FileFormatVersions version)
+    static IEnumerable<OpenXmlPackageValidationResult> ValidateDataPartReferenceRelationships(OpenXmlPartContainer container)
     {
         var knownDataParts = container.Features.GetRequired<IKnownDataPartFeature>();
 

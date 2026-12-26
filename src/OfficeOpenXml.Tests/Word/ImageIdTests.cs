@@ -1,4 +1,3 @@
-using OfficeOpenXml.Word;
 using DW = OfficeOpenXml.Drawing.Wordprocessing;
 using W = OfficeOpenXml.Wordprocessing;
 
@@ -16,7 +15,7 @@ public class ImageIdTests
         var existing = SamplePng.Create(10, 10);
         var added = SamplePng.Create(20, 20);
 
-        using var document = Document.Create();
+        using var document = WDocument.Create();
         // What OpenXmlHtml leaves behind: a part under the id this library would pick next, and a
         // drawing pointing at it.
         AddImagePart(document.MainPart, "rImage1", existing);
@@ -28,7 +27,7 @@ public class ImageIdTests
         await Assert.That(ImagePartIds(bytes)).IsEquivalentTo(["rImage1", "rImage2"], CollectionOrdering.Matching);
 
         // Each drawing still points at its own picture.
-        using var read = DocumentView.Open(bytes);
+        using var read = WDocumentView.Open(bytes);
         var images = read.Body.Paragraphs
             .SelectMany(_ => _.Images)
             .Select(_ => _.GetBytes()!)
@@ -40,7 +39,7 @@ public class ImageIdTests
     [Test]
     public async Task AnIdHeldByAnotherKindOfRelationshipIsSkipped()
     {
-        using var document = Document.Create();
+        using var document = WDocument.Create();
         // Parts, hyperlinks and external targets share one id space on the main part.
         document.MainPart.AddHyperlinkRelationship(new("https://example.org"), true, "rImage1");
         document.MainPart.AddExternalRelationship(
@@ -62,7 +61,7 @@ public class ImageIdTests
         var third = SamplePng.Create(30, 30);
 
         byte[] source;
-        using (var original = Document.Create())
+        using (var original = WDocument.Create())
         {
             var paragraph = original.Body.AddParagraph();
             paragraph.AddImage(original, first);
@@ -70,13 +69,13 @@ public class ImageIdTests
             source = original.ToArray();
         }
 
-        using var document = Document.OpenForAppend(source);
+        using var document = WDocument.OpenForAppend(source);
         document.Body.AddParagraph().AddImage(document, third);
 
         var bytes = DocumentAssert.IsValid(document);
         await Assert.That(ImagePartIds(bytes)).IsEquivalentTo(["rImage1", "rImage2", "rImage3"], CollectionOrdering.Matching);
 
-        using var read = DocumentView.Open(bytes);
+        using var read = WDocumentView.Open(bytes);
         var images = read.Body.Paragraphs
             .SelectMany(_ => _.Images)
             .Select(_ => _.GetBytes()!)
@@ -90,7 +89,7 @@ public class ImageIdTests
     {
         var png = SamplePng.Create(10, 10);
 
-        using var document = Document.Create();
+        using var document = WDocument.Create();
 
         // The largest id is in the header, not the body, so a scan of the body alone would reuse it.
         document.Body.AddParagraph().AppendElement(new W.Run(ForeignDrawing(1)));
@@ -117,7 +116,7 @@ public class ImageIdTests
     // rImage1, which the test adds to the part the drawing lands in.
     static W.Drawing ForeignDrawing(uint id)
     {
-        using var source = Document.Create();
+        using var source = WDocument.Create();
         source.Body.AddParagraph().AddImage(source, SamplePng.Create(10, 10));
         var drawing = (W.Drawing) source.MainPart.Document!
             .Descendants<W.Drawing>()

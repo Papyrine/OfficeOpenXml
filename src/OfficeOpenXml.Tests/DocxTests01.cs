@@ -48,7 +48,7 @@ public class DocxTests01
         await ValidateRelationshipTypes(stream);
     }
 
-    async Task ValidateRelationshipTypes(Stream stream)
+    static async Task ValidateRelationshipTypes(Stream stream)
     {
         using var package = Package.Open(stream);
         var part = package.GetPart(new("/word/charts/chart1.xml", UriKind.Relative));
@@ -75,8 +75,8 @@ public class DocxTests01
         using var stream2 = GetStream(TestFiles.Hyperlink, true);
         using var doc1 = WordprocessingDocument.Open(stream1, true);
         using var doc2 = WordprocessingDocument.Open(stream2, true);
-        var pkg1 = (OpenXmlPackage) doc1;
-        var pkg2 = (OpenXmlPackage) doc2;
+        OpenXmlPackage pkg1 = doc1;
+        OpenXmlPackage pkg2 = doc2;
 
         var cp1 = pkg1.GetPartsOfType<CoreFilePropertiesPart>().First();
         var cp2 = pkg2.GetPartsOfType<CoreFilePropertiesPart>().First();
@@ -117,8 +117,8 @@ public class DocxTests01
         var corePart = doc.CoreFilePropertiesPart;
         var appPart = doc.ExtendedFilePropertiesPart;
 
-        doc.DeletePart(corePart!);
-        doc.DeletePart(appPart!);
+        doc.DeletePart(corePart);
+        doc.DeletePart(appPart);
         var cfpp = doc.AddCoreFilePropertiesPart();
 
         var xml = "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><coreProperties><title>hello</title></coreProperties>";
@@ -191,7 +191,7 @@ public class DocxTests01
         using var doc = WordprocessingDocument.Open(stream, true);
         var mdp = doc.MainDocumentPart;
 
-        doc.DeletePart(mdp!);
+        doc.DeletePart(mdp);
 
         doc.AddNewPart<RibbonExtensibilityPart>();
         var v = new OpenXmlValidator(FileFormatVersions.Office2013);
@@ -874,7 +874,7 @@ public class DocxTests01
         await Assert.That(errs).HasSingleItem();
     }
 
-    void AddImageToBody(WordprocessingDocument wordDoc, string relationshipId)
+    static void AddImageToBody(WordprocessingDocument wordDoc, string relationshipId)
     {
         // Define the reference of the image.
         var element =
@@ -980,7 +980,7 @@ public class DocxTests01
         using var stream = GetStream(TestFiles.CommentsDocx, true);
         using var doc = WordprocessingDocument.Open(stream, true);
         var commentsPart = doc.MainDocumentPart!.WordprocessingCommentsPart;
-        doc.MainDocumentPart.DeletePart(commentsPart!);
+        doc.MainDocumentPart.DeletePart(commentsPart);
 
         var v = new OpenXmlValidator(FileFormatVersions.Office2013);
         var errs = v.Validate(doc);
@@ -1000,12 +1000,11 @@ public class DocxTests01
         using var doc = WordprocessingDocument.Open(stream, true);
         var firstParagraph =
             doc.MainDocumentPart!.Document!.Descendants<W.Paragraph>().First();
-        W.Comments? comments = null;
 
         var commentPart =
             doc.MainDocumentPart.AddNewPart<WordprocessingCommentsPart>();
         commentPart.Comments = new();
-        comments = commentPart.Comments;
+        var comments = commentPart.Comments;
 
         var p = new W.Paragraph(new W.Run(new W.Text(comment)));
         var cmt =

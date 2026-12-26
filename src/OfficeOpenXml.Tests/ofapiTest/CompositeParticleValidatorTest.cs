@@ -114,7 +114,6 @@ public class CompositeParticleValidatorTest
         validationContext.Clear();
 
         // SectionProperties order wrong
-        errorChild = pPr.FirstChild;
         pPr.PrependChild(new SectionProperties());
         log.Validate(target, validationContext);
         pPr.RemoveChild(pPr.FirstChild);
@@ -252,7 +251,6 @@ public class CompositeParticleValidatorTest
 
         // ***** error case ******
         // sectProperties can not be the first
-        errorChild = body.FirstChild;
         body.PrependChild(new SectionProperties());
         log.Validate(target, validationContext);
         body.RemoveChild(body.FirstChild);
@@ -351,7 +349,6 @@ public class CompositeParticleValidatorTest
 
         // ***** error case ******
         // ExtensionList can not be the first
-        errorChild = blip.FirstChild;
         blip.PrependChild(new Drawing.BlipExtensionList());
         log.Validate(target, validationContext);
         blip.RemoveChild(blip.FirstChild);

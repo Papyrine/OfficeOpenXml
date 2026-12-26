@@ -9,9 +9,9 @@ namespace OfficeOpenXml.Tests.ChartTrackingRefBased;
 public class TestEntities
 {
     /// <summary>
-    /// Gets or sets URI attribute value of PresentationPropertiesExtension
+    /// Gets the URI attribute value of PresentationPropertiesExtension
     /// </summary>
-    string? ChartTrackingReferenceBasedExtUri { get; set; }
+    string? ChartTrackingReferenceBasedExtUri { get; }
 
     /// <summary>
     /// Constructor
@@ -34,7 +34,7 @@ public class TestEntities
     /// <summary>
     /// Editing chartTrackingReferenceBased element
     /// </summary>
-    internal void EditElements(Stream stream)
+    internal static void EditElements(Stream stream)
     {
         using var package = PresentationDocument.Open(stream, true);
         var chartTrackingReferenceBased = package.PresentationPart!.PresentationPropertiesPart!.PresentationProperties!.PresentationPropertiesExtensionList!.Descendants<P15.ChartTrackingReferenceBased>().Single();
@@ -44,7 +44,7 @@ public class TestEntities
     /// <summary>
     /// Verifying the chartTrackingReferenceBased element the existence
     /// </summary>
-    internal async Task VerifyElements(Stream stream)
+    internal static async Task VerifyElements(Stream stream)
     {
         using var package = PresentationDocument.Open(stream, false);
         var chartTrackingReferenceBased = package.PresentationPart!.PresentationPropertiesPart!.PresentationProperties!.PresentationPropertiesExtensionList!.Descendants<P15.ChartTrackingReferenceBased>().Single();

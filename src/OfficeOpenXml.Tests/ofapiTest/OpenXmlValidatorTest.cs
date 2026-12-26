@@ -10,15 +10,9 @@ namespace OfficeOpenXml.Tests;
 
 public class OpenXmlValidatorTest
 {
-    OpenXmlValidator O12Validator { get; }
+    OpenXmlValidator O12Validator { get; } = new(FileFormatVersions.Office2007);
 
-    OpenXmlValidator O14Validator { get; }
-
-    public OpenXmlValidatorTest()
-    {
-        O12Validator = new(FileFormatVersions.Office2007);
-        O14Validator = new(FileFormatVersions.Office2010);
-    }
+    OpenXmlValidator O14Validator { get; } = new(FileFormatVersions.Office2010);
 
     #region property validation
 
@@ -2310,17 +2304,15 @@ public class OpenXmlValidatorTest
         var paragraph = new Wordprocessing.Paragraph(new Body());
         var document = new Document(new Body(paragraph));
 
-        IEnumerable<ValidationErrorInfo> actual;
-
         // validate the element
-        actual = O12Validator.Validate(paragraph);
+        var actual = O12Validator.Validate(paragraph).ToList();
         await Assert.That(actual).HasSingleItem();
         var error = actual.First();
         await Assert.That(error.Part).IsNull();
         await Assert.That(error.Node).IsSameReferenceAs(paragraph);
 
         mainDocPart.Document = document;
-        actual = O12Validator.Validate(paragraph);
+        actual = O12Validator.Validate(paragraph).ToList();
         await Assert.That(actual).HasSingleItem();
         error = actual.First();
         await Assert.That(error.Part).IsSameReferenceAs(mainDocPart); // should return the part.
@@ -2357,10 +2349,7 @@ public class OpenXmlValidatorTest
 
             using (var loadedDoc = WordprocessingDocument.Open(stream, false))
             {
-                var errors = validator.Validate(loadedDoc);
-                await Assert.That(errors.Count()).IsEqualTo(2);
-
-                var items = errors.ToList();
+                var items = validator.Validate(loadedDoc).ToList();
                 await Assert.That(items).Count().IsEqualTo(2);
                 await Assert.That(items[0].Part).IsSameReferenceAs(loadedDoc.MainDocumentPart);
                 await Assert.That(items[0].RelatedPart).IsSameReferenceAs(loadedDoc.MainDocumentPart);
@@ -2383,8 +2372,8 @@ public class OpenXmlValidatorTest
                 presettationPart.Presentation.Save();
 
                 // must have a SlideMasterPart.
-                var errors = validator.Validate(pptdoc);
-                await Assert.That(errors.Count()).IsEqualTo(2);
+                var errors = validator.Validate(pptdoc).ToList();
+                await Assert.That(errors.Count).IsEqualTo(2);
                 var first = errors.First();
 
                 await Assert.That(first.Part).IsSameReferenceAs(presettationPart);
@@ -2974,7 +2963,7 @@ public class OpenXmlValidatorTest
         using var document = WordprocessingDocument.Create(stream, WordprocessingDocumentType.Document);
         document.AddMainDocumentPart();
 
-        var errors = O14Validator.Validate(document);
+        var errors = O14Validator.Validate(document).ToList();
         var info = errors.FirstOrDefault();
 
         await Assert.That(errors).HasSingleItem();

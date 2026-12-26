@@ -135,18 +135,16 @@ public static class CategoryIdentifier
                 .Where(c => c.Text == keywords[i])
                 .ToList();
 
-            Debug.Assert(!nodes.Any() || nodes.Count() == 1);
+            Debug.Assert(nodes.Count <= 1);
 
-            if (!nodes.Any())
+            var node = nodes.FirstOrDefault();
+            if (node == null)
             {
-                var node = new IdentificationTreeNode(keywords[i]);
+                node = new(keywords[i]);
                 cur.Children.Add(node);
-                cur = node;
             }
-            else
-            {
-                cur = nodes.First();
-            }
+
+            cur = node;
 
             if (ringStarts.Contains(i))
             {

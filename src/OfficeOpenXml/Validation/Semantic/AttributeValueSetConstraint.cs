@@ -1,8 +1,6 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using OfficeOpenXml.Validation;
-
 /// <summary>
 /// 1.4/1.10 Attribute value must (or must not) in specified value set.
 /// If valid/invalid values are numbers and contiguous, AttributeValueRangeConstraint should be used.

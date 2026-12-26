@@ -210,14 +210,8 @@ public static class OpenXmlPartExtensions
             return true;
         }
 
-        // if there is only one part is null, return false
-        if ((targetPart is null && sourcePart is not null) || (sourcePart is null && targetPart is not null))
-        {
-            return false;
-        }
-
         // if two parts have different content type, return false
-        if (sourcePart!.ContentType != targetPart!.ContentType)
+        if (sourcePart.ContentType != targetPart.ContentType)
         {
             return false;
         }
@@ -269,7 +263,7 @@ public static class OpenXmlPartExtensions
         if (sourcePart.RootElement is null)
         {
             // if the part is binary part, compare binary
-            var xmlCompareSuccess = false;
+            bool xmlCompareSuccess;
             using (var sourceStm = sourcePart.GetStream())
             using (var targetStm = targetPart.GetStream())
             using (var sourceReader = XmlReader.Create(sourceStm))
@@ -280,7 +274,7 @@ public static class OpenXmlPartExtensions
                     var xsource = XElement.Load(sourceReader);
                     var xtarget = XElement.Load(targetReader);
 
-                    if (xsource.Compare(xtarget) == false)
+                    if (!xsource.Compare(xtarget))
                     {
                         return false;
                     }
@@ -321,7 +315,7 @@ public static class OpenXmlPartExtensions
         else
         {
             // if the part contains OpenXml Elements, compare their root elements
-            if (sourcePart.RootElement.ToXElement().Compare(targetPart.RootElement!.ToXElement()) == false)
+            if (!sourcePart.RootElement.ToXElement().Compare(targetPart.RootElement!.ToXElement()))
             {
                 return false;
             }
@@ -333,7 +327,7 @@ public static class OpenXmlPartExtensions
         {
             if (!comparedPart.Contains(part.OpenXmlPart.Uri))
             {
-                if (part.OpenXmlPart.CompareDescendentsAndSelf(targetPart.Parts.Single(p => p.RelationshipId == part.RelationshipId).OpenXmlPart, comparedPart) == false)
+                if (!part.OpenXmlPart.CompareDescendentsAndSelf(targetPart.Parts.Single(p => p.RelationshipId == part.RelationshipId).OpenXmlPart, comparedPart))
                 {
                     return false;
                 }

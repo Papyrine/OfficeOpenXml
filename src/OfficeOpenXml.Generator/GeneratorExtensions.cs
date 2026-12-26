@@ -52,7 +52,7 @@ public static class GeneratorExtensions
         => types
             .IsOpenXmlType(additionalFileNamespace)
             .Deserialize<NamespaceInfo[]>()
-            .SelectMany((n, _) => n ?? Enumerable.Empty<NamespaceInfo>())
+            .SelectMany((namespaces, _) => namespaces)
             .Collect();
 
     public static IncrementalValueProvider<ImmutableArray<Part>> GetParts(this IncrementalOpenXmlTextValuesProvider types)
@@ -71,21 +71,21 @@ public static class GeneratorExtensions
         => texts
             .IsOpenXmlType(additionalFileSchematron)
             .Deserialize<SchematronEntry[]>()
-            .SelectMany((s, _) => s ?? Enumerable.Empty<SchematronEntry>())
+            .SelectMany((entries, _) => entries)
             .Collect();
 
     public static IncrementalValueProvider<ImmutableArray<StronglyTypedElement>> GetStronglyTypedSchemas(this IncrementalOpenXmlTextValuesProvider texts)
         => texts
             .IsOpenXmlType(additionalFileTypedSchema)
             .Deserialize<StronglyTypedElement[]>()
-            .SelectMany((s, _) => s ?? Enumerable.Empty<StronglyTypedElement>())
+            .SelectMany((elements, _) => elements)
             .Collect();
 
     public static IncrementalValueProvider<ImmutableArray<StronglyTypedNamespace>> GetStronglyTypedNamespace(this IncrementalOpenXmlTextValuesProvider texts)
         => texts
             .IsOpenXmlType(additionalFileTypedNamespace)
             .Deserialize<StronglyTypedNamespace[]>()
-            .SelectMany((s, _) => s ?? Enumerable.Empty<StronglyTypedNamespace>())
+            .SelectMany((namespaces, _) => namespaces)
             .Collect();
 
     public static IncrementalValueProvider<OpenXmlGeneratorDataSource> GetOpenXmlGeneratorContext(this IncrementalOpenXmlTextValuesProvider openXmlFiles)

@@ -2,13 +2,12 @@
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
 using System.Globalization;
-using OfficeOpenXml.Validation;
 
 namespace OfficeOpenXml.Spreadsheet;
 
 public partial class CellType : IValidator
 {
-    [System.Diagnostics.CodeAnalysis.SuppressMessage("Performance", "CA1863:Use 'CompositeFormat'", Justification = "Optimization not needed")]
+    [SuppressMessage("Performance", "CA1863:Use 'CompositeFormat'", Justification = "Optimization not needed")]
     void IValidator.Validate(ValidationContext context)
     {
         if (DataType is null || !DataType.HasValue)

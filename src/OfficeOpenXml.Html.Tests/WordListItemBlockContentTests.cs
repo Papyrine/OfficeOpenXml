@@ -192,7 +192,7 @@ public class WordListItemBlockContentTests
             .ToList();
         if (errors.Count > 0)
         {
-            throw new(string.Join("\n", errors));
+            throw new(string.Join('\n', errors));
         }
 
         var lines = new List<string>();

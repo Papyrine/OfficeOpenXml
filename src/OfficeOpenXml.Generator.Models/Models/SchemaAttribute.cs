@@ -9,15 +9,7 @@ public class SchemaAttribute
 
     public string PropertyName
     {
-        get
-        {
-            if (field is null && QName.Name is not null)
-            {
-                field = QName.Name[..1].ToUpperInvariant() + QName.Name[1..];
-            }
-
-            return field ?? string.Empty;
-        }
+        get => field ??= QName.Name[..1].ToUpperInvariant() + QName.Name[1..];
         init;
     }
 

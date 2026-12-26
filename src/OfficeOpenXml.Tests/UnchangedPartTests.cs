@@ -361,9 +361,7 @@ public class UnchangedPartTests
         ("foreach, then IsValid and InnerText", _ => Use(_.Count(), _.IsValid, _.InnerText!))
     ];
 
-    static void Use(params object[] values)
-    {
-    }
+    static void Use(params object[] values) => GC.KeepAlive(values);
 
     public static IEnumerable<Func<(string, Action<ListValue<StringValue>>)>> ListReads() =>
         listReads.Select(_ => new Func<(string, Action<ListValue<StringValue>>)>(() => _));

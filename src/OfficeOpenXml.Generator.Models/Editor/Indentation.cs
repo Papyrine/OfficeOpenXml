@@ -32,7 +32,7 @@ public readonly struct Indentation : IDisposable
 
             if (options.IncludeSemiColon)
             {
-                writer.Write(";");
+                writer.Write(';');
             }
         }
 

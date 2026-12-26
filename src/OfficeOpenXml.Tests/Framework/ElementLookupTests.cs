@@ -1,7 +1,6 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System.Diagnostics.CodeAnalysis;
 using OfficeOpenXml.Features;
 using static TestUtility;
 
@@ -35,7 +34,7 @@ public class ElementLookupTests
         // Act/Assert
         foreach (var rootType in allTypedParts)
         {
-            var root = ((OpenXmlElement) Activator.CreateInstance(rootType)!)!;
+            var root = (OpenXmlElement) Activator.CreateInstance(rootType)!;
             await Assert.That(feature.TryCreate(root.QName, out var created)).IsTrue();
             await Assert.That(created!.GetType()).IsEqualTo(rootType);
         }

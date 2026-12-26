@@ -74,8 +74,8 @@ public class EnumValue<T> : OpenXmlSimpleValue<T>
     /// Implicitly converts the specified value to a String value.
     /// </summary>
     /// <param name="value">The value to convert.</param>
-    /// <returns>The converted string.</returns>
-    public static implicit operator string?(EnumValue<T> value)
+    /// <returns>The converted string. Returns null when <paramref name="value"/> is <c>null</c>.</returns>
+    public static implicit operator string?(EnumValue<T>? value)
     {
         if (value is null)
         {

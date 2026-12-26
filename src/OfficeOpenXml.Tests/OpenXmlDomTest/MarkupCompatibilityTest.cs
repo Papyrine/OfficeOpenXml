@@ -3486,7 +3486,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
             .IsEquivalentTo(["MC_ErrorOnUnprefixedAttributeName", "Sch_InvalidElementContentExpectingComplex"], CollectionOrdering.Matching);
     }
 
-    AlternateContent AppendEmptyChildACB(OpenXmlElement e, List<OpenXmlElement> children)
+    static AlternateContent AppendEmptyChildACB(OpenXmlElement e, List<OpenXmlElement> children)
     {
         foreach (var c in e.ChildElements)
         {
@@ -3497,7 +3497,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
         return e.AppendChild(acb);
     }
 
-    AlternateContent WrapWithChoice(OpenXmlElement e, List<OpenXmlElement> children)
+    static AlternateContent WrapWithChoice(OpenXmlElement e, List<OpenXmlElement> children)
     {
         var choice = new AlternateContentChoice();
         foreach (var prefix in e.ChildElements.Select(c => c.Prefix).Distinct())
@@ -3518,7 +3518,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
         return e.AppendChild(acb);
     }
 
-    AlternateContent WrapEachChildWithChoice_NoFallback(OpenXmlElement e, List<OpenXmlElement> children)
+    static AlternateContent WrapEachChildWithChoice_NoFallback(OpenXmlElement e, List<OpenXmlElement> children)
     {
         var acb = new AlternateContent();
         foreach (var c in e.ChildElements)
@@ -3556,7 +3556,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
         return e.AppendChild(acb);
     }
 
-    AlternateContent WrapEachChildWithChoice_OneFallback(OpenXmlElement e, List<OpenXmlElement> children)
+    static AlternateContent WrapEachChildWithChoice_OneFallback(OpenXmlElement e, List<OpenXmlElement> children)
     {
         var acb = new AlternateContent();
         var fallback = new AlternateContentFallback();
@@ -3602,7 +3602,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
         return e.AppendChild(acb);
     }
 
-    AlternateContent WrapEachChildWithChoice_LeadingFallback(OpenXmlElement e, List<OpenXmlElement> children)
+    static AlternateContent WrapEachChildWithChoice_LeadingFallback(OpenXmlElement e, List<OpenXmlElement> children)
     {
         var acb = new AlternateContent();
         var fallback = new AlternateContentFallback();
@@ -3624,7 +3624,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
         return e.AppendChild(acb);
     }
 
-    AlternateContent WrapEachChildWithFallback_OneChoice(OpenXmlElement e)
+    static AlternateContent WrapEachChildWithFallback_OneChoice(OpenXmlElement e)
     {
         var acb = new AlternateContent();
         var choice = new AlternateContentChoice();
@@ -3658,9 +3658,9 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
 
     #region Helpers
 
-    async Task<OpenXmlElement> LocateElements(OpenXmlPackage package, Uri partUri, string hostPath) => (await LocateElements(package, partUri, hostPath, null)).Host;
+    static async Task<OpenXmlElement> LocateElements(OpenXmlPackage package, Uri partUri, string hostPath) => (await LocateElements(package, partUri, hostPath, null)).Host;
 
-    async Task<(OpenXmlElement Host, OpenXmlElement? Target)> LocateElements(OpenXmlPackage package, Uri partUri, string hostPath, string? targetPath)
+    static async Task<(OpenXmlElement Host, OpenXmlElement? Target)> LocateElements(OpenXmlPackage package, Uri partUri, string hostPath, string? targetPath)
     {
         var part = package
             .DescendantParts()
@@ -3694,7 +3694,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
         return (host, target);
     }
 
-    OpenXmlElement ChooseElementBetween(OpenXmlElement target, string startPath, string endPath)
+    static OpenXmlElement ChooseElementBetween(OpenXmlElement target, string startPath, string endPath)
     {
         if (startPath == endPath)
         {
@@ -3704,7 +3704,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
         return target.Ancestors().TakeWhile(a => a.Path().StartsWith(startPath)).Union([target]).PickSecond()!;
     }
 
-    void WrapChildrenWithElement(OpenXmlElement host, OpenXmlElement wrapper, List<OpenXmlElement> children)
+    static void WrapChildrenWithElement(OpenXmlElement host, OpenXmlElement wrapper, List<OpenXmlElement> children)
     {
         foreach (var d in host.ChildElements)
         {
@@ -3716,7 +3716,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
         host.AppendChild(wrapper);
     }
 
-    async Task ValidateMarkupCompatibility(OpenXmlPackage package, FileFormatVersions fileformat, int expectedErrors)
+    static async Task ValidateMarkupCompatibility(OpenXmlPackage package, FileFormatVersions fileformat, int expectedErrors)
     {
         var validator = new OpenXmlValidator(fileformat);
         var errors = validator.Validate(package)
@@ -3726,7 +3726,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
         await Assert.That(errors.Count).IsEqualTo(expectedErrors);
     }
 
-    async Task ValidateMarkupCompatibility(OpenXmlPackage package, FileFormatVersions fileformat, string path, int expectedCount)
+    static async Task ValidateMarkupCompatibility(OpenXmlPackage package, FileFormatVersions fileformat, string path, int expectedCount)
     {
         var validator = new OpenXmlValidator(fileformat);
         var errors = validator.Validate(package)
@@ -3739,7 +3739,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
 
     #region Verify Methods
 
-    void VerifyMcAttribute(OpenXmlElement host, string mcName, string expectedValue)
+    static void VerifyMcAttribute(OpenXmlElement host, string mcName, string expectedValue)
     {
         var hasAttribute = host.GetAttributes().FirstOrDefault(a => a.LocalName == mcName && a.Value == expectedValue) != default(OpenXmlAttribute);
         if (!hasAttribute)
@@ -3748,7 +3748,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
         }
     }
 
-    void VerifyNoMcAttribute(OpenXmlElement host, string mcName, string expectedValue)
+    static void VerifyNoMcAttribute(OpenXmlElement host, string mcName, string expectedValue)
     {
         var hasAttribute = host.GetAttributes().FirstOrDefault(a => a.LocalName == mcName && a.Value == expectedValue) != default(OpenXmlAttribute);
         if (hasAttribute)
@@ -3757,7 +3757,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
         }
     }
 
-    async Task VerifyAttribute(OpenXmlElement host, OpenXmlAttribute expectedAttribute)
+    static async Task VerifyAttribute(OpenXmlElement host, OpenXmlAttribute expectedAttribute)
     {
         var verified = host
             .GetAttributes()
@@ -3766,7 +3766,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
         await Assert.That(verified).IsNotEqualTo(default(OpenXmlAttribute));
     }
 
-    void VerifyNoAttribute(OpenXmlElement host, OpenXmlAttribute expectedAttribute)
+    static void VerifyNoAttribute(OpenXmlElement host, OpenXmlAttribute expectedAttribute)
     {
         var exist = host.GetAttributes().Any(a => a == expectedAttribute);
         if (exist)
@@ -3775,7 +3775,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
         }
     }
 
-    void VerifyExtendedAttribute(OpenXmlElement host, OpenXmlAttribute expectedAttribute)
+    static void VerifyExtendedAttribute(OpenXmlElement host, OpenXmlAttribute expectedAttribute)
     {
         if (!host.ExtendedAttributes.Any(ea => ea == expectedAttribute))
         {
@@ -3807,7 +3807,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
         await Assert.That(host.ToXElement().Compare(expectedElement.ToXElement())).IsTrue();
     }
 
-    void VerifyNoUnknownElement(OpenXmlElement host, OpenXmlElement expectedElement)
+    static void VerifyNoUnknownElement(OpenXmlElement host, OpenXmlElement expectedElement)
     {
         var unknown = (host is OpenXmlUnknownElement) && host.ToXElement().Compare(expectedElement.ToXElement());
         if (unknown)
@@ -3825,7 +3825,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
         }
     }
 
-    void VerifyUnknownChildren(OpenXmlElement host, List<OpenXmlElement> children)
+    static void VerifyUnknownChildren(OpenXmlElement host, List<OpenXmlElement> children)
     {
         for (var i = 0; i < children.Count; i++)
         {
@@ -3847,7 +3847,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
         }
     }
 
-    void VerifyNoUnkownChild(OpenXmlElement host, string qualified)
+    static void VerifyNoUnkownChild(OpenXmlElement host, string qualified)
     {
         var hasUnknown = host.ChildElements.Any(c => (c is OpenXmlUnknownElement) && (c.GetFullName() == qualified));
         if (hasUnknown)

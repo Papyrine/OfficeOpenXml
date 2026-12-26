@@ -1,8 +1,6 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using OfficeOpenXml.Validation;
-
 /// <summary>
 /// 1.19 attribute should be of some value if another attribute is of some value
 /// </summary>
@@ -61,7 +59,7 @@ class AttributeValueConditionToAnother(OpenXmlQualifiedName attribute, OpenXmlQu
                         sb.Append(", '").Append(values[i]).Append('\'');
                     }
 
-                    sb.Append(" or '").Append(values[values.Length - 1]).Append('\'');
+                    sb.Append(" or '").Append(values[^1]).Append('\'');
                 }
 
                 var attributeValueString = sb.ToString();
@@ -75,7 +73,7 @@ class AttributeValueConditionToAnother(OpenXmlQualifiedName attribute, OpenXmlQu
                         otherSb.Append(", '").Append(otherValues[i]).Append('\'');
                     }
 
-                    otherSb.Append(" or '").Append(otherValues[otherValues.Length - 1]).Append('\'');
+                    otherSb.Append(" or '").Append(otherValues[^1]).Append('\'');
                 }
 
                 var otherAttributeValueString = otherSb.ToString();

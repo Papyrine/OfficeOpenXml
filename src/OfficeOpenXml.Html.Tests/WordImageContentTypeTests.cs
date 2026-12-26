@@ -447,7 +447,7 @@ public class WordImageContentTypeTests
                 LocalImages = ImagePolicy.SafeDirectories(directory)
             };
 
-            var (parts, errors) = Store($"""<p><img src="{path.Replace("\\", "/")}" width="16" height="16"></p>""", settings);
+            var (parts, errors) = Store($"""<p><img src="{path.Replace('\\', '/')}" width="16" height="16"></p>""", settings);
 
             await Assert.That(parts).IsEquivalentTo([new StoredPart(contentType, extension)], CollectionOrdering.Matching);
             await Assert.That(errors).IsEmpty();

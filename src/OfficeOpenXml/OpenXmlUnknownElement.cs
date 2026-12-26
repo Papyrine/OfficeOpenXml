@@ -72,7 +72,7 @@ public class OpenXmlUnknownElement : OpenXmlCompositeElement
     /// <param name="prefix">The namespace prefix of the element.</param>
     /// <param name="localName">The local name of the element.</param>
     /// <param name="namespaceUri">The namespace URI of the element.</param>
-    public OpenXmlUnknownElement(string prefix, string localName, string namespaceUri)
+    public OpenXmlUnknownElement(string? prefix, string localName, string? namespaceUri)
         : this()
     {
         ArgumentNullException.ThrowIfNull(localName);
@@ -150,7 +150,7 @@ public class OpenXmlUnknownElement : OpenXmlCompositeElement
         {
             base.WriteContentTo(w);
         }
-        else if (Text is not null)
+        else
         {
             w.WriteString(Text);
         }
@@ -217,7 +217,7 @@ public class OpenXmlUnknownElement : OpenXmlCompositeElement
                         RemoveChild(miscNode);
                         break;
 
-                    case XmlNodeType.Whitespace: // O15:#3024890, OpenXmlUnknownElement ignores the Whitespace NodeType.
+                    // O15:#3024890, OpenXmlUnknownElement ignores the Whitespace NodeType.
                     default:
                         break;
                 }

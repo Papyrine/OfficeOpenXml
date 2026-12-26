@@ -1,4 +1,3 @@
-using OfficeOpenXml.Word;
 
 /// <summary>
 /// Everything the build API can write, read back.
@@ -14,7 +13,7 @@ public class ReadContentTests
     [Test]
     public async Task LinksAreReadable()
     {
-        using var document = Document.Create();
+        using var document = WDocument.Create();
         document.Body.AddParagraph().AddLink(document, "https://example.org/report", "the report");
         document.Body.AddParagraph().AddAnchorLink(document, "Summary", "see the summary");
 
@@ -37,9 +36,9 @@ public class ReadContentTests
     {
         var png = SamplePng.Create(40, 20);
 
-        using var document = Document.Create();
+        using var document = WDocument.Create();
         document.Body.AddParagraph()
-            .AddImage(document, png, width: Length.FromInches(2), description: "A chart");
+            .AddImage(document, png, width: WLength.FromInches(2), description: "A chart");
 
         using var read = DocumentAssert.Read(document);
         var image = read.Body.Paragraphs.Single().Images.Single();
@@ -56,9 +55,9 @@ public class ReadContentTests
     [Test]
     public async Task AFloatedPictureSaysSo()
     {
-        using var document = Document.Create();
+        using var document = WDocument.Create();
         document.Body.AddParagraph()
-            .AddImage(document, SamplePng.Create(10, 10), wrap: ImageWrap.Right);
+            .AddImage(document, SamplePng.Create(10, 10), wrap: WImageWrap.Right);
 
         using var read = DocumentAssert.Read(document);
         await Assert.That(read.Body.Paragraphs.Single().Images.Single().IsFloating).IsTrue();
@@ -67,7 +66,7 @@ public class ReadContentTests
     [Test]
     public async Task FieldsAreReadableWithTheirCachedValue()
     {
-        using var document = Document.Create();
+        using var document = WDocument.Create();
         document.Body.AddParagraph().AddPageNumber();
         document.Body.AddParagraph().AddPageReference("Summary", "12");
 
@@ -84,7 +83,7 @@ public class ReadContentTests
     [Test]
     public async Task FootnotesAreReadable()
     {
-        using var document = Document.Create();
+        using var document = WDocument.Create();
         document.Body.AddParagraph("Revenue rose.")
             .AddFootnote(document, _ => _.AddParagraph("Against the revised schedule."));
 
@@ -103,7 +102,7 @@ public class ReadContentTests
     [Test]
     public async Task AListResolvesToTheMarkerItDraws()
     {
-        using var document = Document.Create();
+        using var document = WDocument.Create();
         var numbered = document.Numbering.AddNumbered();
         var paragraph = document.Body.AddParagraph("first");
         paragraph.Format.List = numbered.At();
@@ -114,7 +113,7 @@ public class ReadContentTests
         // Reading the membership alone says only "list n, level 0" — which is not enough to know
         // whether that renders as "1." or as a bullet.
         var level = read.Numbering.LevelFor(membership)!;
-        await Assert.That(level.Format).IsEqualTo(NumberFormat.Decimal);
+        await Assert.That(level.Format).IsEqualTo(WNumberFormat.Decimal);
         await Assert.That(level.Text).IsEqualTo("%1.");
         await Assert.That(level.StartAt).IsEqualTo(1);
     }
@@ -122,7 +121,7 @@ public class ReadContentTests
     [Test]
     public async Task ABulletResolvesToItsGlyphAndFont()
     {
-        using var document = Document.Create();
+        using var document = WDocument.Create();
         var bullets = document.Numbering.AddBullet();
         var paragraph = document.Body.AddParagraph("point");
         paragraph.Format.List = bullets.At();
@@ -130,7 +129,7 @@ public class ReadContentTests
         using var read = DocumentAssert.Read(document);
         var level = read.Numbering.LevelFor(read.Body.Paragraphs.Single().List!.Value)!;
 
-        await Assert.That(level.Format).IsEqualTo(NumberFormat.Bullet);
+        await Assert.That(level.Format).IsEqualTo(WNumberFormat.Bullet);
         // The glyph comes from the font named on the level rather than from the paragraph's own.
         await Assert.That(level.Font.Name).IsEqualTo("Symbol");
         await Assert.That(level.Hanging.TotalInches).IsEqualTo(0.25).Within(0.001);
@@ -139,7 +138,7 @@ public class ReadContentTests
     [Test]
     public async Task EveryBlockContainerIsReachable()
     {
-        using var document = Document.Create();
+        using var document = WDocument.Create();
         document.Body.AddParagraph("body text")
             .AddFootnote(document, _ => _.AddParagraph("note text"));
         var section = document.Body.Section;
@@ -159,23 +158,23 @@ public class ReadContentTests
     [Test]
     public async Task AStyleTableFormatIsReadable()
     {
-        using var document = Document.Create();
+        using var document = WDocument.Create();
         document.Styles.Add(
-            StyleKind.Table,
+            WStyleKind.Table,
             "Branded",
             "Branded",
             style =>
             {
                 style.IsQuickStyle = true;
-                style.TableFormat.Borders.SetAll(BorderStyle.Single, Length.FromPoints(0.5));
-                style.TableFormat.SetDefaultMargins(Length.FromPoints(4), Length.FromPoints(2));
+                style.TableFormat.Borders.SetAll(WBorderStyle.Single, WLength.FromPoints(0.5));
+                style.TableFormat.SetDefaultMargins(WLength.FromPoints(4), WLength.FromPoints(2));
             });
 
         using var read = DocumentAssert.Read(document);
         var style = read.Styles["Branded"]!.Value;
 
         await Assert.That(style.IsQuickStyle).IsTrue();
-        await Assert.That(style.TableFormat.Borders.Top.Style).IsEqualTo(BorderStyle.Single);
+        await Assert.That(style.TableFormat.Borders.Top.Style).IsEqualTo(WBorderStyle.Single);
         await Assert.That(style.TableFormat.DefaultLeftMargin!.Value.TotalPoints).IsEqualTo(4);
     }
 }

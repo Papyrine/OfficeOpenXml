@@ -626,8 +626,7 @@ public class OpenXmlSimpleValueTest2
     public async Task OpenXmlSimpleTypeConverterTest()
     {
         // 1. Base64BinaryValue
-        var base64 = new Base64BinaryValue();
-        base64 = "AA3322";
+        Base64BinaryValue base64 = "AA3322";
         await Assert.That((string?)base64).IsEqualTo("AA3322");
         await Assert.That(base64.Value).IsEqualTo("AA3322");
         base64 = Base64BinaryValue.FromString("1234");
@@ -635,8 +634,7 @@ public class OpenXmlSimpleValueTest2
         await Assert.That(Base64BinaryValue.ToString(base64)).IsEqualTo("1234");
 
         // 2. BooleanValue
-        var booleanValue = new BooleanValue();
-        booleanValue = true;
+        BooleanValue booleanValue = true;
         await Assert.That((bool)booleanValue).IsTrue();
         await Assert.That(booleanValue.Value).IsTrue();
         booleanValue = BooleanValue.FromBoolean(false);
@@ -644,9 +642,8 @@ public class OpenXmlSimpleValueTest2
         await Assert.That(BooleanValue.ToBoolean(booleanValue)).IsFalse();
 
         // 3. ByteValue
-        var byteValue = new ByteValue();
         byte bt = 1;
-        byteValue = bt;
+        ByteValue byteValue = bt;
         await Assert.That(byteValue.Value).IsEqualTo(bt);
         await Assert.That(byteValue.Value).IsEqualTo(bt);
         bt = 2;
@@ -654,9 +651,8 @@ public class OpenXmlSimpleValueTest2
         await Assert.That(ByteValue.ToByte(byteValue)).IsEqualTo(bt);
 
         // 4. DateTimeValue
-        var dtValue = new DateTimeValue();
         var dt = DateTime.Now;
-        dtValue = dt;
+        DateTimeValue dtValue = dt;
         await Assert.That(dt).IsEqualTo(dtValue);
         dt = DateTime.Now.AddDays(1);
         dtValue = DateTimeValue.FromDateTime(dt);
@@ -664,27 +660,24 @@ public class OpenXmlSimpleValueTest2
         await Assert.That(DateTimeValue.ToDateTime(dt)).IsEqualTo(dt);
 
         // 5. DecimalValue
-        var decimalValue = new DecimalValue();
         decimal dcm = 10;
-        decimalValue = dcm;
+        DecimalValue decimalValue = dcm;
         await Assert.That(decimalValue.Value).IsEqualTo(dcm);
         decimalValue = DecimalValue.FromDecimal(20);
         await Assert.That(decimalValue.Value).IsEqualTo(20);
         await Assert.That(DecimalValue.ToDecimal(decimalValue)).IsEqualTo(20);
 
         // 6. DoubleValue
-        var doubleValue = new DoubleValue();
         var dbl = 1.1;
-        doubleValue = dbl;
+        DoubleValue doubleValue = dbl;
         await Assert.That(doubleValue.Value).IsEqualTo(dbl);
         doubleValue = DoubleValue.FromDouble(2.2);
         await Assert.That(doubleValue.Value).IsEqualTo(2.2);
         await Assert.That(DoubleValue.ToDouble(doubleValue)).IsEqualTo(2.2);
 
         // 7. HexBinaryValue
-        var hexBinaryValue = new HexBinaryValue();
         var hex = "0X99CCFF";
-        hexBinaryValue = hex;
+        HexBinaryValue hexBinaryValue = hex;
         await Assert.That(hex).IsEqualTo(hexBinaryValue);
         hex = "111111";
         hexBinaryValue = HexBinaryValue.FromString(hex);
@@ -692,9 +685,8 @@ public class OpenXmlSimpleValueTest2
         await Assert.That(HexBinaryValue.ToString(hexBinaryValue)).IsEqualTo(hex);
 
         // 8. Int16
-        var int16Value = new Int16Value();
         short int16 = 16;
-        int16Value = int16;
+        Int16Value int16Value = int16;
         await Assert.That(int16Value.Value).IsEqualTo(int16);
         int16 = 17;
         int16Value = Int16Value.FromInt16(int16);
@@ -702,9 +694,8 @@ public class OpenXmlSimpleValueTest2
         await Assert.That(Int16Value.ToInt16(int16Value)).IsEqualTo(int16);
 
         // 9. Int32
-        var int32Value = new Int32Value();
         var int32 = 32;
-        int32Value = int32;
+        Int32Value int32Value = int32;
         await Assert.That(int32Value.Value).IsEqualTo(int32);
         int32 = 33;
         int32Value = Int32Value.FromInt32(int32);
@@ -712,9 +703,8 @@ public class OpenXmlSimpleValueTest2
         await Assert.That(Int32Value.ToInt32(int32Value)).IsEqualTo(int32);
 
         // 10. Int64
-        var int64Value = new Int64Value();
         long int64 = 64;
-        int64Value = int64;
+        Int64Value int64Value = int64;
         await Assert.That(int64Value.Value).IsEqualTo(int64);
         int64 = 17;
         int64Value = Int64Value.FromInt64(int64);
@@ -722,9 +712,8 @@ public class OpenXmlSimpleValueTest2
         await Assert.That(Int64Value.ToInt64(int64Value)).IsEqualTo(int64);
 
         // 11. IntegerValue
-        var integerValue = new IntegerValue();
         var integer = 64;
-        integerValue = integer;
+        IntegerValue integerValue = integer;
         await Assert.That((IntegerValue)integer).IsEqualTo(integerValue);
         integer = 17;
         integerValue = IntegerValue.FromInt64(integer);
@@ -732,17 +721,15 @@ public class OpenXmlSimpleValueTest2
         await Assert.That(IntegerValue.ToInt64(integerValue)).IsEqualTo(integer);
 
         // 12. OnOffValue
-        var onOffValue = new OnOffValue();
-        onOffValue = true;
+        OnOffValue onOffValue = true;
         await Assert.That((bool)onOffValue).IsTrue();
         onOffValue = OnOffValue.FromBoolean(false);
         await Assert.That(onOffValue.Value).IsFalse();
         await Assert.That(OnOffValue.ToBoolean(onOffValue)).IsFalse();
 
         // 13. SByteValue
-        var sbyteValue = new SByteValue();
         var sbt = sbyte.MaxValue;
-        sbyteValue = sbt;
+        SByteValue sbyteValue = sbt;
         await Assert.That(sbyteValue.Value).IsEqualTo(sbt);
         sbt = sbyte.MinValue;
         sbyteValue = SByteValue.FromSByte(sbt);
@@ -750,9 +737,8 @@ public class OpenXmlSimpleValueTest2
         await Assert.That(SByteValue.ToSByte(sbt)).IsEqualTo(sbt);
 
         // 14. SingleValue
-        var singleValue = new SingleValue();
         var single = float.MaxValue;
-        singleValue = single;
+        SingleValue singleValue = single;
         await Assert.That(singleValue.Value).IsEqualTo(single);
         single = float.NaN;
         singleValue = SingleValue.FromSingle(single);
@@ -760,9 +746,8 @@ public class OpenXmlSimpleValueTest2
         await Assert.That(SingleValue.ToSingle(singleValue)).IsEqualTo(single);
 
         // 15. StringValue
-        var stringValue = new StringValue();
         var str = "Ethan";
-        stringValue = str;
+        StringValue stringValue = str;
         await Assert.That(str).IsEqualTo(stringValue);
         str = "Yin";
         stringValue = StringValue.FromString(str);
@@ -771,25 +756,22 @@ public class OpenXmlSimpleValueTest2
         await Assert.That(StringValue.ToString(stringValue)).IsEqualTo(str);
 
         // 16. TrueFalseBlankValue
-        var tfbValue = new TrueFalseBlankValue();
-        tfbValue = true;
+        TrueFalseBlankValue tfbValue = true;
         await Assert.That((bool)tfbValue).IsTrue();
         tfbValue = TrueFalseBlankValue.FromBoolean(false);
         await Assert.That(tfbValue.Value).IsFalse();
         await Assert.That(TrueFalseBlankValue.ToBoolean(tfbValue)).IsFalse();
 
         // 17. TrueFalseValue
-        var tfValue = new TrueFalseValue();
-        tfValue = true;
+        TrueFalseValue tfValue = true;
         await Assert.That((bool)tfValue).IsTrue();
         tfValue = TrueFalseValue.FromBoolean(false);
         await Assert.That(tfValue.Value).IsFalse();
         await Assert.That(TrueFalseValue.ToBoolean(tfValue)).IsFalse();
 
         // 18. UInt16Value
-        var uint16Value = new UInt16Value();
         var uint16 = ushort.MaxValue;
-        uint16Value = uint16;
+        UInt16Value uint16Value = uint16;
         await Assert.That(uint16Value.Value).IsEqualTo(uint16);
         uint16 = ushort.MinValue;
         uint16Value = UInt16Value.FromUInt16(uint16);
@@ -797,9 +779,8 @@ public class OpenXmlSimpleValueTest2
         await Assert.That(UInt16Value.ToUInt16(uint16Value)).IsEqualTo(uint16);
 
         // 19. UInt32Value
-        var uint32Value = new UInt32Value();
         var uint32 = uint.MaxValue;
-        uint32Value = uint32;
+        UInt32Value uint32Value = uint32;
         await Assert.That(uint32Value.Value).IsEqualTo(uint32);
         uint32 = uint.MinValue;
         uint32Value = UInt32Value.FromUInt32(uint32);
@@ -807,9 +788,8 @@ public class OpenXmlSimpleValueTest2
         await Assert.That(UInt32Value.ToUInt32(uint32Value)).IsEqualTo(uint32);
 
         // 20. UInt64Value
-        var uint64Value = new UInt64Value();
         var uint64 = ulong.MaxValue;
-        uint64Value = uint64;
+        UInt64Value uint64Value = uint64;
         await Assert.That(uint64Value.Value).IsEqualTo(uint64);
         uint64 = ulong.MinValue;
         uint64Value = UInt64Value.FromUInt64(uint64);

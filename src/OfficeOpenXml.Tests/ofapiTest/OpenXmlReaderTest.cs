@@ -17,7 +17,6 @@ public class OpenXmlReaderTest
     [Test]
     public async Task DomReaderBasicTest()
     {
-        var moved = false;
         var paragraphOuterXml = "<w:p w:rsidP=\"001\" xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"><w:r><w:t>Run Text.</w:t><w:t>Run 2.</w:t></w:r></w:p>";
         var para = new Paragraph(paragraphOuterXml);
 
@@ -26,7 +25,7 @@ public class OpenXmlReaderTest
 
         await TestReaderOnParagraph(targetReader);
 
-        moved = targetReader.Read(); // should be false
+        var moved = targetReader.Read(); // should be false
 
         await Assert.That(moved).IsFalse();
         await Assert.That(targetReader.EOF).IsTrue();
@@ -37,7 +36,7 @@ public class OpenXmlReaderTest
         targetReader = OpenXmlReader.Create(para);
         targetReader.Read();
 
-        moved = targetReader.ReadFirstChild(); // read to <w:r>
+        targetReader.ReadFirstChild(); // read to <w:r>
 
         var element = targetReader.LoadCurrentElement();
 
@@ -285,7 +284,7 @@ public class OpenXmlReaderTest
 
         // case bug #253890
         body = new(new Paragraph(new ParagraphProperties(), new Run(new Text("test"))));
-        miscNode = body.AppendChild(new OpenXmlMiscNode(XmlNodeType.Comment, "<!-- start body -->"));
+        body.AppendChild(new OpenXmlMiscNode(XmlNodeType.Comment, "<!-- start body -->"));
 
         using (var reader = OpenXmlReader.Create(body.FirstChild!, true))
         {
@@ -513,7 +512,7 @@ public class OpenXmlReaderTest
                                         <w:p>
                                         </w:p>
                                       </w:body>
-                                    </w:document> 
+                                    </w:document>
                                 """;
 
         using var stream = new MemoryStream(Encoding.UTF8.GetBytes(PartText), false);
@@ -672,10 +671,8 @@ public class OpenXmlReaderTest
     /// <summary>
     /// TestReaderOnPragraph.
     /// </summary>
-    async Task TestReaderOnParagraph(OpenXmlReader targetReader)
+    static async Task TestReaderOnParagraph(OpenXmlReader targetReader)
     {
-        var moved = false;
-
         await Assert.That(targetReader.EOF).IsFalse();
         await Assert.That(targetReader.Attributes).IsNotNull();
         await Assert.That(targetReader.Attributes).HasSingleItem();
@@ -686,7 +683,7 @@ public class OpenXmlReaderTest
         await Assert.That(string.IsNullOrEmpty(targetReader.GetText())).IsTrue();
         await Assert.That(targetReader.ElementType).IsEqualTo(typeof(Paragraph));
 
-        moved = targetReader.Read(); // read to <w:r>
+        var moved = targetReader.Read(); // read to <w:r>
 
         await Assert.That(moved).IsTrue();
         await Assert.That(targetReader.EOF).IsFalse();

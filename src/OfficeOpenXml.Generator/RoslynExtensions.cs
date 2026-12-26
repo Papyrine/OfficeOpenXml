@@ -23,7 +23,7 @@ static class RoslynExtensions
             ns = ns.ContainingNamespace;
         }
 
-        return string.Join(".", stack);
+        return string.Join('.', stack);
     }
 
     public static ParentClass GetContainingTypes(this ClassDeclarationSyntax typeSyntax)

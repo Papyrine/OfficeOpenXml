@@ -103,9 +103,8 @@ public class OpenXmlElementTest2
     public async Task TestGetXPathIndex()
     {
         var p = new Paragraph(new ParagraphProperties());
-        var target = -1;
 
-        target = p.GetXPathIndex();
+        var target = p.GetXPathIndex();
         await Assert.That(target).IsEqualTo(1);
 
         target = p.FirstChild!.GetXPathIndex();
@@ -144,8 +143,10 @@ public class OpenXmlElementTest2
     [Test]
     public async Task TestSetRawOuterXmlField_NullValueIsSet_FieldShouldNotBeNull()
     {
-        var openXmlElement = new Document();
-        openXmlElement.RawOuterXml = null!;
+        var openXmlElement = new Document
+        {
+            RawOuterXml = null!
+        };
         await Assert.That(openXmlElement.RawOuterXml).IsNotNull();
     }
 
@@ -168,8 +169,10 @@ public class OpenXmlElementTest2
     [Test]
     public async Task TestSetRawOuterXmlField_SetValueIsEmpty_FieldShouldBeEmpty()
     {
-        var openXmlElement = new Document();
-        openXmlElement.RawOuterXml = string.Empty;
+        var openXmlElement = new Document
+        {
+            RawOuterXml = string.Empty
+        };
         await Assert.That(openXmlElement.RawOuterXml).IsEqualTo(string.Empty);
     }
 
@@ -263,7 +266,7 @@ public class OpenXmlElementTest2
         Paragraph parentElement = new();
 
         // Act
-        var result = parentElement.IsValidChild(null!);
+        var result = parentElement.IsValidChild(null);
 
         // Assert
         await Assert.That(result).IsFalse();

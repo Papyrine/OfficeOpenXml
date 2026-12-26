@@ -1,4 +1,3 @@
-using OfficeOpenXml.Word;
 
 public class DeterminismTests
 {
@@ -35,8 +34,8 @@ public class DeterminismTests
     [Test]
     public async Task RelationshipIdsArePinnedRatherThanGenerated()
     {
-        using var document = Document.Create();
-        document.Styles.EnsureBuiltIn(BuiltInStyle.Normal);
+        using var document = WDocument.Create();
+        document.Styles.EnsureBuiltIn(WBuiltInStyle.Normal);
         document.Numbering.AddBullet();
         document.Body.AddParagraph().AddImage(document, SamplePng.Create(8, 8));
 
@@ -56,7 +55,7 @@ public class DeterminismTests
         using var package = WordprocessingDocument.Open(stream, false);
         var main = package.MainDocumentPart!;
         return string.Join(
-            "\n",
+            '\n',
             main.Document!.OuterXml,
             main.StyleDefinitionsPart?.Styles?.OuterXml ?? "",
             main.DocumentSettingsPart?.Settings?.OuterXml ?? "",
@@ -65,19 +64,19 @@ public class DeterminismTests
 
     static byte[] Build()
     {
-        using var document = Document.Create();
+        using var document = WDocument.Create();
         // Fixed rather than "now", because the created and modified timestamps are otherwise the
         // moment of generation and no two runs can agree.
         document.Properties.Created = new(2026, 1, 1, 0, 0, 0, DateTimeKind.Utc);
         document.Properties.Modified = document.Properties.Created;
         document.Properties.Title = "Determinism";
 
-        document.Styles.EnsureBuiltIn(BuiltInStyle.TableGrid);
+        document.Styles.EnsureBuiltIn(WBuiltInStyle.TableGrid);
         document.Body.Paragraph("Heading", "Heading1");
         document.Body.AddTable(
             _ => _
                 .Style("TableGrid")
-                .Width(Width.Percent(100))
+                .Width(WWidth.Percent(100))
                 .HeaderRow("Name", "Value")
                 .Row("a", "1"));
         return document.ToArray();

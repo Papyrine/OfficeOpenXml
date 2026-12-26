@@ -130,7 +130,5 @@ public class FeaturesInOpenXmlPartContainerTests
         await Assert.That(element.Features.Get<Feature>()).IsSameReferenceAs(feature2);
     }
 
-    class Feature
-    {
-    }
+    class Feature;
 }

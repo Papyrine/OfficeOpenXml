@@ -1910,7 +1910,7 @@ public partial class Presentation : OpenXmlPartRootElement
             new ElementParticle(OfficeOpenXml.Presentation.ModificationVerifier.ElementType, 0, 1),
             new ElementParticle(OfficeOpenXml.Presentation.PresentationExtensionList.ElementType, 0, 1)
         };
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("p:firstSlideNum"), true, 0, true, 9999, true) { Application = ApplicationType.PowerPoint });
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("p:firstSlideNum"), 0, true, 9999, true) { Application = ApplicationType.PowerPoint });
     }
 
     /// <summary>
@@ -4433,7 +4433,7 @@ public partial class TimePercentage : OpenXmlLeafElement
                 aBuilder.AddValidator(RequiredValidator.Instance);
                 aBuilder.AddValidator(new NumberValidator() { MinInclusive = (0L) });
             });
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("p:val"), true, double.NegativeInfinity, true, 2147483625, true) { Application = ApplicationType.PowerPoint });
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("p:val"), double.NegativeInfinity, true, 2147483625, true) { Application = ApplicationType.PowerPoint });
     }
 
     /// <inheritdoc/>
@@ -5824,7 +5824,7 @@ public partial class AnimateMotion : OpenXmlCompositeElement
             new ElementParticle(OfficeOpenXml.Presentation.ToPosition.ElementType, 0, 1),
             new ElementParticle(OfficeOpenXml.Presentation.RotationCenter.ElementType, 0, 1)
         };
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("p:rAng"), true, -2147483554, true, 2147483554, true) { Application = ApplicationType.PowerPoint });
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("p:rAng"), -2147483554, true, 2147483554, true) { Application = ApplicationType.PowerPoint });
     }
 
     /// <summary>
@@ -6005,9 +6005,9 @@ public partial class AnimateRotation : OpenXmlCompositeElement
         {
             new ElementParticle(OfficeOpenXml.Presentation.CommonBehavior.ElementType, 1, 1)
         };
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("p:by"), true, -2147483554, true, 2147483554, true) { Application = ApplicationType.PowerPoint });
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("p:from"), true, -2147483554, true, 2147483554, true) { Application = ApplicationType.PowerPoint });
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("p:to"), true, -2147483554, true, 2147483554, true) { Application = ApplicationType.PowerPoint });
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("p:by"), -2147483554, true, 2147483554, true) { Application = ApplicationType.PowerPoint });
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("p:from"), -2147483554, true, 2147483554, true) { Application = ApplicationType.PowerPoint });
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("p:to"), -2147483554, true, 2147483554, true) { Application = ApplicationType.PowerPoint });
     }
 
     /// <summary>
@@ -8972,7 +8972,7 @@ public partial class Template : OpenXmlCompositeElement
         {
             new ElementParticle(OfficeOpenXml.Presentation.TimeNodeList.ElementType, 1, 1)
         };
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("p:lvl"), true, double.NegativeInfinity, true, 9, true) { Application = ApplicationType.PowerPoint });
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("p:lvl"), double.NegativeInfinity, true, 9, true) { Application = ApplicationType.PowerPoint });
         builder.AddConstraint(new UniqueAttributeValueConstraint(builder.CreateQName("p:lvl"), true, builder.CreateQName("p:tmplLst")) { Application = ApplicationType.PowerPoint });
     }
 
@@ -10436,7 +10436,7 @@ public partial class CommentAuthor : OpenXmlCompositeElement
             new ElementParticle(OfficeOpenXml.Presentation.CommentAuthorExtensionList.ElementType, 0, 1)
         };
         builder.AddConstraint(new UniqueAttributeValueConstraint(builder.CreateQName("p:id"), false, null));
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("p:id"), true, 0, true, double.PositiveInfinity, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("p:id"), 0, true, double.PositiveInfinity, true));
         builder.AddConstraint(new UniqueAttributeValueConstraint(builder.CreateQName("p:clrIdx"), true, builder.CreateQName("p:cmAuthorLst")));
     }
 
@@ -16863,7 +16863,7 @@ public partial class Transition : OpenXmlCompositeElement
             new ElementParticle(OfficeOpenXml.Presentation.SoundAction.ElementType, 0, 1),
             new ElementParticle(OfficeOpenXml.Presentation.ExtensionListWithModification.ElementType, 0, 1)
         };
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("p:advTm"), true, 0, true, 2147483647, true) { Application = ApplicationType.PowerPoint });
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("p:advTm"), 0, true, 2147483647, true) { Application = ApplicationType.PowerPoint });
     }
 
     /// <inheritdoc/>

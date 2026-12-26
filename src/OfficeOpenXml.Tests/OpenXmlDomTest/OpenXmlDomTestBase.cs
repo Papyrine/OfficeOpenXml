@@ -159,30 +159,30 @@ public class OpenXmlDomTestBase
     #region Find Part
 
     /// <summary>Gets any reflectable part in given package. </summary>
-    internal GetTargetPart GetAnyOpenXmlPart =>
+    internal static GetTargetPart GetAnyOpenXmlPart =>
         p => p.DescendantParts()
             .Where(pa => pa.IsReflectable() && pa.ContentType != "application/xml")
             .PickSecond();
 
     /// <summary>Gets main part of given package. </summary>
-    internal GetTargetPart GetMainPart => p => p.MainPart();
+    internal static GetTargetPart GetMainPart => p => p.MainPart();
 
     /// <summary>Gets non-main part of given Package. </summary>
-    internal GetTargetPart GetNonMainPart =>
+    internal static GetTargetPart GetNonMainPart =>
         p => p.NonMainParts()
             .Where(pa => pa.IsReflectable() && pa.ContentType != "application/xml")
             .PickSecond();
 
     /// <summary>Gets the first slide part of given package. </summary>
-    internal GetTargetPart GetSlidePart =>
+    internal static GetTargetPart GetSlidePart =>
         p => p.MainPart().GetPartsOfType<SlidePart>().FirstOrDefault();
 
     /// <summary>Gets the first worksheet part of given package. </summary>
-    internal GetTargetPart GetFirstSheetPart =>
+    internal static GetTargetPart GetFirstSheetPart =>
         p => p.MainPart().GetPartsOfType<WorksheetPart>().FirstOrDefault();
 
     /// <summary>Gets the last worksheet part of given package. </summary>
-    internal GetTargetPart GetLastSheetPart =>
+    internal static GetTargetPart GetLastSheetPart =>
         p => p.MainPart().GetPartsOfType<WorksheetPart>().LastOrDefault();
 
     #endregion Find Part
@@ -190,93 +190,93 @@ public class OpenXmlDomTestBase
     #region Find Element
 
     /// <summary>Gets body element of the document.</summary>
-    internal GetTargetElement GetBody =>
+    internal static GetTargetElement GetBody =>
          e => e.Descendants().OfType<Body>().FirstOrDefault();
 
     /// <summary>Gets part root of current element.</summary>
-    internal GetTargetElement GetPartRoot =>
+    internal static GetTargetElement GetPartRoot =>
         e => e.Parent is null ? (e is OpenXmlPartRootElement ? e : null) : e.Ancestors<OpenXmlPartRootElement>().FirstOrDefault();
 
     /// <summary>Gets parent of current element.</summary>
-    internal GetTargetElement GetAnyAncestor =>
+    internal static GetTargetElement GetAnyAncestor =>
         e => e.Ancestors().PickSecond();
 
     /// <summary>Gets root element of current one.</summary>
-    internal GetTargetElement GetRootElement =>
+    internal static GetTargetElement GetRootElement =>
         e => e.Parent is null ? e : e.Ancestors().LastOrDefault();
 
     /// <summary>Gets parent of current element.</summary>
-    internal GetTargetElement GetParent =>
+    internal static GetTargetElement GetParent =>
         e => e.Parent;
 
     /// <summary>Gets current element itself.</summary>
-    internal GetTargetElement GetSelf =>
+    internal static GetTargetElement GetSelf =>
         e => e;
 
     /// <summary>Gets null as return vlaue. Useful for invalid cases.</summary>
-    internal GetTargetElement GetNull =>
+    internal static GetTargetElement GetNull =>
         e => null;
 
     /// <summary>Gets descendant of OpenXmlUnknownElement</summary>
-    internal GetTargetElement GetUnknownElement =>
+    internal static GetTargetElement GetUnknownElement =>
         e => e.Descendants<OpenXmlUnknownElement>().FirstOrDefault();
 
     /// <summary>Gets descendant of OpenXmlMiscNode</summary>
-    internal GetTargetElement GetMiscNode =>
+    internal static GetTargetElement GetMiscNode =>
         e => e.Descendants<OpenXmlMiscNode>().FirstOrDefault();
 
     /// <summary>Gets element with parent and sibling. </summary>
-    internal GetTargetElement GetElementWithParentAndSibling =>
+    internal static GetTargetElement GetElementWithParentAndSibling =>
         e => e.Descendants().First(d => d.Parent is not null && d.Parent.ChildElements.Count > 1);
 
     /// <summary>Gets element without children, preferring one that could have some</summary>
-    internal GetTargetElement GetElementWithoutChildren =>
+    internal static GetTargetElement GetElementWithoutChildren =>
         e => e.Descendants<OpenXmlCompositeElement>().FirstOrDefault(d => d.ChildElements.Count == 0) ??
              e.Descendants().FirstOrDefault(d => d.ChildElements.Count == 0);
 
     /// <summary>Gets element with ONE child</summary>
-    internal GetTargetElement GetElementWithChild =>
+    internal static GetTargetElement GetElementWithChild =>
         e => e.Descendants().FirstOrDefault(d => d.ChildElements.Count == 1);
 
     /// <summary>Gets element with children, preferring one with several</summary>
-    internal GetTargetElement GetElementWithChildren =>
+    internal static GetTargetElement GetElementWithChildren =>
         e => e.Descendants().FirstOrDefault(d => d.ChildElements.Count > 1) ??
              e.Descendants().FirstOrDefault(d => d.HasChildren);
 
     /// <summary>Gets element with attributes but no children, preferring one that could have some</summary>
-    internal GetTargetElement GetElementWithAttributesOnly =>
+    internal static GetTargetElement GetElementWithAttributesOnly =>
         e => e.Descendants<OpenXmlCompositeElement>().FirstOrDefault(d => d.GetAttributes().Count > 0 && d.ChildElements.Count == 0) ??
              e.Descendants().FirstOrDefault(d => d.GetAttributes().Count > 0 && d.ChildElements.Count == 0);
 
     /// <summary>Gets element with children</summary>
-    internal GetTargetElement GetElementWithAttributesAndChildren =>
+    internal static GetTargetElement GetElementWithAttributesAndChildren =>
         e => e.Descendants().FirstOrDefault(d => d.GetAttributes().Count > 0 && d.ChildElements.Count > 0);
 
     /// <summary>Gets any leaf element in descendants.</summary>
-    internal GetTargetElement GetAnyElement =>
+    internal static GetTargetElement GetAnyElement =>
         e => e.Descendants<OpenXmlElement>().PickSecond();
 
     /// <summary>Gets any leaf element in descendants.</summary>
-    internal GetTargetElement GetAnyLeaf =>
+    internal static GetTargetElement GetAnyLeaf =>
         e => e.Descendants<OpenXmlLeafElement>().PickSecond();
 
     /// <summary>Gets any composite element in descendant.</summary>
-    internal GetTargetElement GetAnyComposite =>
+    internal static GetTargetElement GetAnyComposite =>
         e => e.Descendants<OpenXmlCompositeElement>().PickSecond();
 
     /// <summary>Gets any paragraph.</summary>
-    internal GetTargetElement GetAnyParagraph =>
+    internal static GetTargetElement GetAnyParagraph =>
         e => e.Descendants<Paragraph>().PickSecond();
 
     /// <summary>Gets paragraph with text run only.</summary>
-    internal GetTargetElement GetTextParagraph =>
+    internal static GetTargetElement GetTextParagraph =>
         e => e.Descendants<Paragraph>()
             .Where(p => p.ChildElements.Count(c => !(c is ParagraphProperties)) == 1)
             .Where(p => p.Descendants<Wordprocessing.Text>().Count() == 1)
             .PickSecond();
 
     /// <summary>Gets descendant element of pass-in OpenXmlElement that has both leaf and composite child elements</summary>
-    internal GetTargetElement GetAnyWithLeafAndCompositeChild =>
+    internal static GetTargetElement GetAnyWithLeafAndCompositeChild =>
         e =>
         {
             return e.Descendants()
@@ -286,7 +286,7 @@ public class OpenXmlDomTestBase
         };
 
     /// <summary>Gets descendant element of pass-in OpenXmlElement that has composite child elements</summary>
-    internal GetTargetElement GetAnyWithCompositeChild =>
+    internal static GetTargetElement GetAnyWithCompositeChild =>
         e =>
         {
             return e.Descendants()
@@ -295,7 +295,7 @@ public class OpenXmlDomTestBase
         };
 
     /// <summary>Gets descendant element of pass-in OpenXmlElement that has leaf child elements</summary>
-    internal GetTargetElement GetAnyWithLeafChild =>
+    internal static GetTargetElement GetAnyWithLeafChild =>
         e =>
         {
             return e.Descendants()
@@ -304,64 +304,64 @@ public class OpenXmlDomTestBase
         };
 
     /// <summary>Gets grand child of pass-in OpenXmlElement</summary>
-    internal GetTargetElement GetGrandChild =>
+    internal static GetTargetElement GetGrandChild =>
         e => e.ChildElements
             .Where(c => c.ChildElements.Count > 0)
             .SelectMany(c => c.ChildElements)
             .PickSecond();
 
     /// <summary>Gets first child of pass-in OpenXmlElement</summary>
-    internal GetTargetElement GetFirstChild =>
+    internal static GetTargetElement GetFirstChild =>
         e => e.ChildElements.FirstOrDefault();
 
     /// <summary>Gets last child of pass-in OpenXmlElement</summary>
-    internal GetTargetElement GetLastChild =>
+    internal static GetTargetElement GetLastChild =>
         e => e.ChildElements.LastOrDefault();
 
     /// <summary>Gets first child of pass-in OpenXmlElement</summary>
-    internal GetTargetElement GetAnyChild =>
+    internal static GetTargetElement GetAnyChild =>
         e => e.ChildElements.PickSecond();
 
     /// <summary>Gets any leaf element in child element.</summary>
-    internal GetTargetElement GetAnyLeafChild =>
+    internal static GetTargetElement GetAnyLeafChild =>
         e => e.ChildElements.OfType<OpenXmlLeafElement>().PickSecond();
 
     /// <summary>Gets any composite element in child element.</summary>
-    internal GetTargetElement GetAnyCompositeChild =>
+    internal static GetTargetElement GetAnyCompositeChild =>
         e => e.ChildElements.OfType<OpenXmlCompositeElement>().PickSecond();
 
     /// <summary>Gets first child element which contains OpenXmlLeafTextElement only.</summary>
-    internal GetTargetElement GetChildWithLeafTextOnly =>
+    internal static GetTargetElement GetChildWithLeafTextOnly =>
         e => e.ChildElements
             .First(c => c.ChildElements.All(cc => cc is OpenXmlLeafTextElement));
 
     /// <summary>Gets first sibling of pass-in OpenXmlElement.</summary>
-    internal GetTargetElement GetFirstSibling =>
+    internal static GetTargetElement GetFirstSibling =>
         e => e.Parent is null ? null : e == e.Parent.First() ? e.NextSibling() : e.Parent.First();
 
     /// <summary>Gets last sibling of pass-in OpenXmlElement.</summary>
-    internal GetTargetElement GetLastSibling =>
+    internal static GetTargetElement GetLastSibling =>
         e => e.Parent is null ? null : e == e.Parent.Last() ? e.PreviousSibling() : e.Parent.Last();
 
     /// <summary>Gets any sibling of pass-in OpenXmlElement.</summary>
-    internal GetTargetElement GetAnySibling =>
+    internal static GetTargetElement GetAnySibling =>
         e => e.Parent?.ChildElements.Where(s => s != e).PickSecond();
 
     /// <summary>Gets any TextBody of given slide.</summary>
-    internal GetTargetElement GetSlideTextBody =>
+    internal static GetTargetElement GetSlideTextBody =>
         e => e.Descendants<Presentation.TextBody>().PickSecond();
 
     /// <summary>Gets any Paragraph of any TextBody.</summary>
-    internal GetTargetElement GetSlideTextParagraph =>
+    internal static GetTargetElement GetSlideTextParagraph =>
         e => e.Descendants<Presentation.TextBody>().PickSecond()!
         .Descendants<OfficeOpenXml.Drawing.Paragraph>().PickSecond();
 
     /// <summary>Gets any SheetData of given worksheet.</summary>
-    internal GetTargetElement GetSheetData =>
+    internal static GetTargetElement GetSheetData =>
         e => e.Descendants<SheetData>().PickSecond();
 
     /// <summary>Gets any SheetData Row of first worksheet.</summary>
-    internal GetTargetElement GetSheetDataRow =>
+    internal static GetTargetElement GetSheetDataRow =>
         e => e.Descendants<SheetData>().FirstOrDefault()!
             .Descendants<Row>().PickSecond();
 
@@ -375,7 +375,7 @@ public class OpenXmlDomTestBase
         Array,
     }
 
-    internal async Task AppendCollectionOnFile(IFile testfile, GetTargetPart getHostPart, GetTargetElement getHostElement,
+    internal static async Task AppendCollectionOnFile(IFile testfile, GetTargetPart getHostPart, GetTargetElement getHostElement,
         IFile sourceFile, GetTargetPart getSrcPart, GetTargetElement getImportee, AppendCollectionType operationType)
     {
         using var target = testfile.Open(true);
@@ -391,7 +391,7 @@ public class OpenXmlDomTestBase
         await AppendCollection(hostPart, getHostElement, srcHostPart, getImportee, operationType);
     }
 
-    async Task AppendCollection(OpenXmlPart hostPart, GetTargetElement getHost,
+    static async Task AppendCollection(OpenXmlPart hostPart, GetTargetElement getHost,
         OpenXmlPart srcPart, GetTargetElement getImportee, AppendCollectionType operationType)
     {
         var main = hostPart.RootElement()!;
@@ -455,7 +455,7 @@ public class OpenXmlDomTestBase
         Prepend,
     }
 
-    private protected async Task PendTestOnFile(IFile testFile, GetTargetPart getHostPart, GetTargetElement getHostElement,
+    private protected static async Task PendTestOnFile(IFile testFile, GetTargetPart getHostPart, GetTargetElement getHostElement,
         IFile sourceFile, GetTargetPart getSourcePart, GetTargetElement getSourceHost, PendType pendType)
     {
         using var target = testFile.Open(true);
@@ -479,7 +479,7 @@ public class OpenXmlDomTestBase
     /// <param name="srcPart">Source Part to import content from</param>
     /// <param name="getImportee">Delegate method to find specific OpenXmlElment in source part</param>
     /// <param name="operationType">Append or Prepend</param>
-    async Task PendTestBody(OpenXmlPart hostPart, GetTargetElement getHost,
+    static async Task PendTestBody(OpenXmlPart hostPart, GetTargetElement getHost,
         OpenXmlPart srcPart, GetTargetElement getImportee, PendType operationType)
     {
         var main = hostPart.RootElement()!;
@@ -535,7 +535,7 @@ public class OpenXmlDomTestBase
     /// <param name="pendOp">Delegate to PrependChild/AppendChild method on OpenXmlElement</param>
     /// <param name="pendee">The OpenXmlElement to be pended</param>
     /// <returns>Return value of <paramref name="PendOp"/></returns>
-    internal async Task<OpenXmlElement> PendOperation(PendChild<OpenXmlElement> pendOp, OpenXmlElement pendee)
+    internal static async Task<OpenXmlElement> PendOperation(PendChild<OpenXmlElement> pendOp, OpenXmlElement pendee)
     {
         ArgumentNullException.ThrowIfNull(pendOp);
 
@@ -556,7 +556,7 @@ public class OpenXmlDomTestBase
         After,
     }
 
-    private protected async Task InsertTestOnFile(IFile testfile, GetTargetPart getHostPart, GetTargetElement getHostElement,
+    private protected static async Task InsertTestOnFile(IFile testfile, GetTargetPart getHostPart, GetTargetElement getHostElement,
             IFile sourceFile, GetTargetPart getSourcePart, GetTargetElement getSourceHost, GetTargetElement getRef, InsertType insertType)
     {
         using var target = testfile.Open(true);
@@ -580,7 +580,7 @@ public class OpenXmlDomTestBase
     /// <param name="srcPart">source part to import element from</param>
     /// <param name="getImportee">delegate to find specific element in source part</param>
     /// <param name="type">the type of inserting to perform</param>
-    async Task InsertTest(OpenXmlPart hostPart, GetTargetElement getHost,
+    static async Task InsertTest(OpenXmlPart hostPart, GetTargetElement getHost,
         OpenXmlPart srcPart, GetTargetElement getImportee, GetTargetElement getRef, InsertType type)
     {
         var main = hostPart.RootElement()!;
@@ -647,7 +647,7 @@ public class OpenXmlDomTestBase
     /// <param name="insertee">OpenXmlElement to be inserted</param>
     /// <param name="refChild">Reference child of host element</param>
     /// <returns>Return value of <paramref name="insertOp"/></returns>
-    internal async Task<OpenXmlElement> InsertOperation(InsertChild<OpenXmlElement> insertOp, OpenXmlElement insertee, OpenXmlElement? refChild)
+    internal static async Task<OpenXmlElement> InsertOperation(InsertChild<OpenXmlElement> insertOp, OpenXmlElement insertee, OpenXmlElement? refChild)
     {
         if (insertOp is null || insertee is null)
         {
@@ -674,7 +674,7 @@ public class OpenXmlDomTestBase
         AsLast,
     }
 
-    private protected async Task InsertAtOnFile(IFile testfile, GetTargetPart getHostPart, GetTargetElement getHost,
+    private protected static async Task InsertAtOnFile(IFile testfile, GetTargetPart getHostPart, GetTargetElement getHost,
              IFile sourceFile, GetTargetPart getSrcPart, GetTargetElement getImportee, InsertAtPosition posType)
     {
         using var target = testfile.Open(true);
@@ -690,7 +690,7 @@ public class OpenXmlDomTestBase
         await InsertAt(hostPart, getHost, srcHostPart, getImportee, posType);
     }
 
-    async Task InsertAt(OpenXmlPart hostPart, GetTargetElement getHost,
+    static async Task InsertAt(OpenXmlPart hostPart, GetTargetElement getHost,
         OpenXmlPart srcPart, GetTargetElement getImportee, InsertAtPosition posType)
     {
         var main = hostPart.RootElement()!;
@@ -760,7 +760,7 @@ public class OpenXmlDomTestBase
         AfterSelf,
     }
 
-    private protected async Task InsertRelativeOnFile(IFile testfile, GetTargetPart getHostPart, GetTargetElement getHost,
+    private protected static async Task InsertRelativeOnFile(IFile testfile, GetTargetPart getHostPart, GetTargetElement getHost,
         IFile sourceFile, GetTargetPart getSrcPart, GetTargetElement getImportee, InsertRel posType)
     {
         using var target = testfile.Open(true);
@@ -776,7 +776,7 @@ public class OpenXmlDomTestBase
         await InsertRelative(hostPart, getHost, srcHostPart, getImportee, posType);
     }
 
-    async Task InsertRelative(OpenXmlPart hostPart, GetTargetElement getHost,
+    static async Task InsertRelative(OpenXmlPart hostPart, GetTargetElement getHost,
         OpenXmlPart srcPart, GetTargetElement getImportee, InsertRel posType)
     {
         var main = hostPart.RootElement()!;
@@ -830,14 +830,14 @@ public class OpenXmlDomTestBase
 
     #region RemoveAllChildren
 
-    private protected async Task RemoveAllChildrenOnFile(IFile testfile, GetTargetPart getHostPart, GetTargetElement getHost)
+    private protected static async Task RemoveAllChildrenOnFile(IFile testfile, GetTargetPart getHostPart, GetTargetElement getHost)
     {
         using var target = testfile.Open(true);
         var hostPart = getHostPart(target);
         await RemoveAllChildren(hostPart!, getHost);
     }
 
-    Task RemoveAllChildren(OpenXmlPart hostPart, GetTargetElement getHost)
+    static Task RemoveAllChildren(OpenXmlPart hostPart, GetTargetElement getHost)
     {
         var main = hostPart.RootElement()!;
 
@@ -857,7 +857,7 @@ public class OpenXmlDomTestBase
         return Task.CompletedTask;
     }
 
-    private protected async Task RemoveAllTypedChildrenOnFile(IFile testfile, GetTargetPart getHostPart, GetTargetElement getHost, Type deleteType)
+    private protected static async Task RemoveAllTypedChildrenOnFile(IFile testfile, GetTargetPart getHostPart, GetTargetElement getHost, Type deleteType)
     {
         using var target = testfile.Open(true);
         var hostPart = getHostPart(target);
@@ -865,7 +865,7 @@ public class OpenXmlDomTestBase
         await RemoveAllTypedChildren(hostPart!, getHost, deleteType);
     }
 
-    async Task RemoveAllTypedChildren(OpenXmlPart hostPart, GetTargetElement getHost, Type deleteType)
+    static async Task RemoveAllTypedChildren(OpenXmlPart hostPart, GetTargetElement getHost, Type deleteType)
     {
         var main = hostPart.RootElement()!;
 
@@ -913,7 +913,7 @@ public class OpenXmlDomTestBase
 
     #region RemoveChild
 
-    private protected async Task RemoveChildOnFile(IFile testfile, GetTargetPart getHostPart, GetTargetElement getHost, GetTargetElement getDelete)
+    private protected static async Task RemoveChildOnFile(IFile testfile, GetTargetPart getHostPart, GetTargetElement getHost, GetTargetElement getDelete)
     {
         using var target = testfile.Open(true);
         var hostPart = getHostPart(target);
@@ -926,7 +926,7 @@ public class OpenXmlDomTestBase
     /// <param name="doc">host part of an existing package</param>
     /// <param name="getTarget">delegate to return target element, which will perform the remove operation</param>
     /// <param name="getDelete">delegate to return the element to be removed</param>
-    Task RemoveChild(OpenXmlPart hostPart, GetTargetElement getHost, GetTargetElement getDelete)
+    static Task RemoveChild(OpenXmlPart hostPart, GetTargetElement getHost, GetTargetElement getDelete)
     {
         var main = hostPart.RootElement()!;
 
@@ -963,7 +963,7 @@ public class OpenXmlDomTestBase
 
     #region Remove
 
-    private protected async Task RemoveOnFile(IFile testfile, GetTargetPart getHostPart, GetTargetElement getTarget)
+    private protected static async Task RemoveOnFile(IFile testfile, GetTargetPart getHostPart, GetTargetElement getTarget)
     {
         using var target = testfile.Open(true);
         var hostPart = getHostPart(target);
@@ -976,7 +976,7 @@ public class OpenXmlDomTestBase
     /// </summary>
     /// <param name="hostPart">host part of an existing package</param>
     /// <param name="getTarget">delegate to return target element, which will perform the remove operation</param>
-    Task Remove(OpenXmlPart hostPart, GetTargetElement getTarget)
+    static Task Remove(OpenXmlPart hostPart, GetTargetElement getTarget)
     {
         var main = hostPart.RootElement()!;
 
@@ -1013,7 +1013,7 @@ public class OpenXmlDomTestBase
 
     #region ReplaceChild<T>(OpenXmlElement, T)
 
-    private protected async Task ReplaceChildOnFile(IFile testfile, GetTargetPart getHostPart, GetTargetElement getHost, GetTargetElement getTarget,
+    private protected static async Task ReplaceChildOnFile(IFile testfile, GetTargetPart getHostPart, GetTargetElement getHost, GetTargetElement getTarget,
         IFile sourceFile, GetTargetPart getSrcPart, GetTargetElement getReplace, Type replaceType)
     {
         using var target = testfile.Open(true);
@@ -1029,7 +1029,7 @@ public class OpenXmlDomTestBase
         await ReplaceChild(hostPart, getHost, getTarget, srcHostPart, getReplace, replaceType);
     }
 
-    async Task ReplaceChild(OpenXmlPart hostPart, GetTargetElement getHost, GetTargetElement getTarget,
+    static async Task ReplaceChild(OpenXmlPart hostPart, GetTargetElement getHost, GetTargetElement getTarget,
         OpenXmlPart srcPart, GetTargetElement getReplace, Type replaceType)
     {
         var main = hostPart.RootElement()!;
@@ -1077,57 +1077,57 @@ public class OpenXmlDomTestBase
 
     #region Find Element with condition on attributes
 
-    internal GetTargetElement GetElementWithMixedAttribute =>
+    internal static GetTargetElement GetElementWithMixedAttribute =>
         e => e.Descendants()
             .Where(d => d.ExtendedAttributes.Any())
             .FirstOrDefault(d => d.GetAttributes().Count > d.ExtendedAttributes.Count());
 
-    internal GetTargetElement GetElementWithFixedAttributeOnly =>
+    internal static GetTargetElement GetElementWithFixedAttributeOnly =>
         e => e.Descendants()
             .FirstOrDefault(d => !d.ExtendedAttributes.Any() && d.GetAttributes().Count > 0);
 
-    internal GetTargetElement GetElementWithExtendedAttributeOnly =>
+    internal static GetTargetElement GetElementWithExtendedAttributeOnly =>
         e => e.Descendants()
             .FirstOrDefault(d => d.ExtendedAttributes.Any() && d.GetAttributes().Count == d.ExtendedAttributes.Count());
 
-    internal GetTargetElement GetElementWithAttributes =>
+    internal static GetTargetElement GetElementWithAttributes =>
         e => e.Descendants()
             .FirstOrDefault(d => d.GetAttributes().Count > 0);
 
-    internal GetTargetElement GetElementWithoutAttributes =>
+    internal static GetTargetElement GetElementWithoutAttributes =>
         e => e.Descendants()
             .FirstOrDefault(d => d.GetAttributes().Count == 0);
 
     /// <summary>Gets element without all of the attributes in its schema.</summary>
-    internal GetTargetElement GetElementWithUnsetAttribute =>
+    internal static GetTargetElement GetElementWithUnsetAttribute =>
         e => e.Descendants()
             .FirstOrDefault(d => GetNonExistingFixedAttribute(d) != default);
 
-    internal GetTargetElement GetElementWithNamespaceDeclarations =>
+    internal static GetTargetElement GetElementWithNamespaceDeclarations =>
         e => e.Descendants().Union([e])
             .FirstOrDefault(d => d.NamespaceDeclarations.Any());
 
-    internal GetTargetElement GetElementWithoutNamespaceDeclarations =>
+    internal static GetTargetElement GetElementWithoutNamespaceDeclarations =>
         e => e.Descendants()
             .FirstOrDefault(d => !d.NamespaceDeclarations.Any());
     #endregion Find Element with condition on attributes
 
     #region Find Attribute
 
-    internal GetTargetAttribute GetFixedAttribute =>
+    internal static GetTargetAttribute GetFixedAttribute =>
         e => e.GetFixedAttributes().PickSecond();
 
-    internal GetTargetAttribute GetNonExistingFixedAttribute =>
+    internal static GetTargetAttribute GetNonExistingFixedAttribute =>
         e => e.GetFixedAttributes()
             .FirstOrDefault(fa => e.GetAttributes().All(ea => ea.NamespaceUri != fa.NamespaceUri || ea.LocalName != fa.LocalName));
 
-    internal GetTargetAttribute GetExistingAttribute =>
+    internal static GetTargetAttribute GetExistingAttribute =>
         e => e.GetAttributes().PickSecond();
 
-    internal GetTargetAttribute GetExistingExtendedAttribute =>
+    internal static GetTargetAttribute GetExistingExtendedAttribute =>
         e => e.ExtendedAttributes.PickSecond();
 
-    internal GetTargetAttribute GetExistingFixedAttribute =>
+    internal static GetTargetAttribute GetExistingFixedAttribute =>
         e =>
         {
             var attributes = e.GetAttributes()
@@ -1136,20 +1136,20 @@ public class OpenXmlDomTestBase
             return attributes.PickSecond();
         };
 
-    internal GetTargetNamespaceDeclaration GetNonExistingNamespaceDeclaration =>
+    internal static GetTargetNamespaceDeclaration GetNonExistingNamespaceDeclaration =>
         e => e.Ancestors()
             .SelectMany(a => a.NamespaceDeclarations)
             .Append(new("undeclared", "http://undeclared"))
             .First(an => !e.NamespaceDeclarations.Select(en => en.Key).Contains(an.Key));
 
-    internal GetTargetNamespaceDeclaration GetExistingNamespaceDeclaration =>
+    internal static GetTargetNamespaceDeclaration GetExistingNamespaceDeclaration =>
         e => e.NamespaceDeclarations.PickSecond();
 
     #endregion Find Attribute
 
     #region GetAttribute(string localName, string namespaceUri)
 
-    private protected async Task GetAttributeOnFile(IFile testfile, GetTargetPart getHostPart, GetTargetElement getHost)
+    private protected static async Task GetAttributeOnFile(IFile testfile, GetTargetPart getHostPart, GetTargetElement getHost)
     {
         using var target = testfile.Open(true);
         var hostPart = getHostPart(target)!;
@@ -1162,7 +1162,7 @@ public class OpenXmlDomTestBase
         await GetAttribute(hostPart, getHost);
     }
 
-    async Task GetAttribute(OpenXmlPart hostPart, GetTargetElement getHost)
+    static async Task GetAttribute(OpenXmlPart hostPart, GetTargetElement getHost)
     {
         var main = hostPart.RootElement();
 
@@ -1186,7 +1186,7 @@ public class OpenXmlDomTestBase
 
     #region GetAttributes
 
-    private protected async Task GetAttributesOnFile(IFile testfile, GetTargetPart getHostPart, GetTargetElement getHost)
+    private protected static async Task GetAttributesOnFile(IFile testfile, GetTargetPart getHostPart, GetTargetElement getHost)
     {
         using var target = testfile.Open(true);
         var hostPart = getHostPart(target)!;
@@ -1199,7 +1199,7 @@ public class OpenXmlDomTestBase
         await GetAttributes(hostPart, getHost);
     }
 
-    async Task GetAttributes(OpenXmlPart hostPart, GetTargetElement getHost)
+    static async Task GetAttributes(OpenXmlPart hostPart, GetTargetElement getHost)
     {
         var main = hostPart.RootElement();
 
@@ -1245,7 +1245,7 @@ public class OpenXmlDomTestBase
         main.Save();
     }
 
-    private protected async Task SetAttributeOnFile(IFile testfile, GetTargetPart getHostPart, GetTargetElement getHost,
+    private protected static async Task SetAttributeOnFile(IFile testfile, GetTargetPart getHostPart, GetTargetElement getHost,
         IFile sourceFile, GetTargetPart getSrcPart, GetTargetElement getImportee, GetTargetAttribute getAttribute)
     {
         using var target = testfile.Open(true);
@@ -1299,7 +1299,7 @@ public class OpenXmlDomTestBase
         }
     }
 
-    private protected async Task SetAttributesOnFile(IFile testfile, GetTargetPart getHostPart, GetTargetElement getHost,
+    private protected static async Task SetAttributesOnFile(IFile testfile, GetTargetPart getHostPart, GetTargetElement getHost,
         IFile sourceFile, GetTargetPart getSrcPart, GetTargetElement getImportee)
     {
         using var target = testfile.Open(true);
@@ -1327,7 +1327,7 @@ public class OpenXmlDomTestBase
             var importElement = getImportee(srcMain!);
             if (importElement is not null)
             {
-                var attributes = importElement.GetAttributes().AsEnumerable();
+                var attributes = importElement.GetAttributes();
 
                 hostElement.SetAttributes(attributes);
 
@@ -1361,7 +1361,7 @@ public class OpenXmlDomTestBase
 
     #region RemoveAttribute(localName, namespaceUri)
 
-    private protected async Task RemoveAttributeOnFile(IFile testfile, GetTargetPart getHostPart, GetTargetElement getHost, GetTargetAttribute getRemoveAttribute)
+    private protected static async Task RemoveAttributeOnFile(IFile testfile, GetTargetPart getHostPart, GetTargetElement getHost, GetTargetAttribute getRemoveAttribute)
     {
         using var target = testfile.Open(true);
         var hostPart = getHostPart(target)!;
@@ -1374,7 +1374,7 @@ public class OpenXmlDomTestBase
         await RemoveAttribute(hostPart, getHost, getRemoveAttribute);
     }
 
-    async Task RemoveAttribute(OpenXmlPart hostPart, GetTargetElement getHost, GetTargetAttribute getRemoveAttribute)
+    static async Task RemoveAttribute(OpenXmlPart hostPart, GetTargetElement getHost, GetTargetAttribute getRemoveAttribute)
     {
         var main = hostPart.RootElement()!;
 
@@ -1414,7 +1414,7 @@ public class OpenXmlDomTestBase
 
     #region ClearAllAttributes
 
-    private protected async Task ClearAllAttributesOnFile(IFile testfile, GetTargetPart getHostPart, GetTargetElement getHost)
+    private protected static async Task ClearAllAttributesOnFile(IFile testfile, GetTargetPart getHostPart, GetTargetElement getHost)
     {
         using var target = testfile.Open(true);
         var hostPart = getHostPart(target)!;
@@ -1427,7 +1427,7 @@ public class OpenXmlDomTestBase
         await ClearAllAttributes(hostPart, getHost);
     }
 
-    async Task ClearAllAttributes(OpenXmlPart hostPart, GetTargetElement getHost)
+    static async Task ClearAllAttributes(OpenXmlPart hostPart, GetTargetElement getHost)
     {
         var main = hostPart.RootElement()!;
 
@@ -1457,7 +1457,7 @@ public class OpenXmlDomTestBase
     #endregion ClearAllAttributes
 
     #region AddNamespaceDeclaration
-    private protected async Task AddNamespaceDeclarationOnFile(IFile testfile, GetTargetPart getHostPart, GetTargetElement getHost,
+    private protected static async Task AddNamespaceDeclarationOnFile(IFile testfile, GetTargetPart getHostPart, GetTargetElement getHost,
         IFile sourceFile, GetTargetPart getSrcPart, GetTargetElement getImportee, GetTargetNamespaceDeclaration getNamespaceDeclaration)
     {
         using var target = testfile.Open(true);
@@ -1473,7 +1473,7 @@ public class OpenXmlDomTestBase
         await AddNamespaceDeclaration(hostPart, getHost, srcHostPart, getImportee, getNamespaceDeclaration);
     }
 
-    async Task AddNamespaceDeclaration(OpenXmlPart hostPart, GetTargetElement getHost,
+    static async Task AddNamespaceDeclaration(OpenXmlPart hostPart, GetTargetElement getHost,
         OpenXmlPart srcPart, GetTargetElement getImportee, GetTargetNamespaceDeclaration getNamespaceDeclaration)
     {
         var main = hostPart.RootElement()!;
@@ -1516,7 +1516,7 @@ public class OpenXmlDomTestBase
 
     #region RemoveNamespaceDeclaration
 
-    private protected async Task RemoveNamespaceDeclarationOnFile(IFile testfile, GetTargetPart getHostPart, GetTargetElement getHost, GetTargetNamespaceDeclaration getRemoveNS)
+    private protected static async Task RemoveNamespaceDeclarationOnFile(IFile testfile, GetTargetPart getHostPart, GetTargetElement getHost, GetTargetNamespaceDeclaration getRemoveNS)
     {
         using var target = testfile.Open(true);
         var hostPart = getHostPart(target)!;
@@ -1529,7 +1529,7 @@ public class OpenXmlDomTestBase
         await RemoveNamespaceDeclaration(hostPart, getHost, getRemoveNS);
     }
 
-    async Task RemoveNamespaceDeclaration(OpenXmlPart hostPart, GetTargetElement getHost, GetTargetNamespaceDeclaration getRemoveNS)
+    static async Task RemoveNamespaceDeclaration(OpenXmlPart hostPart, GetTargetElement getHost, GetTargetNamespaceDeclaration getRemoveNS)
     {
         var main = hostPart.RootElement()!;
 
@@ -1562,7 +1562,7 @@ public class OpenXmlDomTestBase
 
     #region NamespaceDeclarations
 
-    private protected async Task NamespaceDeclarationsOnFile(IFile testfile, GetTargetPart getHostPart, GetTargetElement getHost)
+    private protected static async Task NamespaceDeclarationsOnFile(IFile testfile, GetTargetPart getHostPart, GetTargetElement getHost)
     {
         using var target = testfile.Open(true);
         var hostPart = getHostPart(target)!;
@@ -1575,16 +1575,16 @@ public class OpenXmlDomTestBase
         await NamespaceDeclarations(hostPart, getHost);
     }
 
-    async Task NamespaceDeclarations(OpenXmlPart hostPart, GetTargetElement getHost)
+    static async Task NamespaceDeclarations(OpenXmlPart hostPart, GetTargetElement getHost)
     {
         var main = hostPart.RootElement();
 
         var hostElement = getHost(main!);
         if (hostElement is not null)
         {
-            var namespaceDeclarations = hostElement.NamespaceDeclarations;
+            var namespaceDeclarations = hostElement.NamespaceDeclarations.ToList();
             var xBefore = ConvertToXElement(hostPart, hostElement);
-            await Assert.That(namespaceDeclarations.Count()).IsEqualTo(xBefore.Attributes().Count(a => a.IsNamespaceDeclaration && a.Name.LocalName != "xmlns"));
+            await Assert.That(namespaceDeclarations.Count).IsEqualTo(xBefore.Attributes().Count(a => a.IsNamespaceDeclaration && a.Name.LocalName != "xmlns"));
 
             foreach (var ns in namespaceDeclarations)
             {
@@ -1608,7 +1608,7 @@ public class OpenXmlDomTestBase
 
     #region OuterXml
 
-    private protected async Task GetOuterXmlOnFile(IFile testfile, GetTargetPart getHostPart, GetTargetElement getHost)
+    private protected static async Task GetOuterXmlOnFile(IFile testfile, GetTargetPart getHostPart, GetTargetElement getHost)
     {
         using var target = testfile.Open(true);
         var hostPart = getHostPart(target)!;
@@ -1621,7 +1621,7 @@ public class OpenXmlDomTestBase
         await GetOuterXml(hostPart, getHost);
     }
 
-    async Task GetOuterXml(OpenXmlPart hostPart, GetTargetElement getHost)
+    static async Task GetOuterXml(OpenXmlPart hostPart, GetTargetElement getHost)
     {
         var main = hostPart.RootElement();
 
@@ -1646,7 +1646,7 @@ public class OpenXmlDomTestBase
 
     #region Clone
 
-    private protected async Task CloneOnFile(IFile testfile, GetTargetPart getHostPart, GetTargetElement getHost)
+    private protected static async Task CloneOnFile(IFile testfile, GetTargetPart getHostPart, GetTargetElement getHost)
     {
         using var target = testfile.Open(true);
         var hostPart = getHostPart(target)!;
@@ -1659,7 +1659,7 @@ public class OpenXmlDomTestBase
         await Clone(hostPart, getHost);
     }
 
-    async Task Clone(OpenXmlPart hostPart, GetTargetElement getHost)
+    static async Task Clone(OpenXmlPart hostPart, GetTargetElement getHost)
     {
         var main = hostPart.RootElement();
 
@@ -1683,7 +1683,7 @@ public class OpenXmlDomTestBase
         }
     }
 
-    private protected async Task CloneNodeFalseOnFile(IFile testfile, GetTargetPart getHostPart, GetTargetElement getHost)
+    private protected static async Task CloneNodeFalseOnFile(IFile testfile, GetTargetPart getHostPart, GetTargetElement getHost)
     {
         using var target = testfile.Open(true);
         var hostPart = getHostPart(target)!;
@@ -1696,7 +1696,7 @@ public class OpenXmlDomTestBase
         await CloneNodeFalse(hostPart, getHost);
     }
 
-    async Task CloneNodeFalse(OpenXmlPart hostPart, GetTargetElement getHost)
+    static async Task CloneNodeFalse(OpenXmlPart hostPart, GetTargetElement getHost)
     {
         var main = hostPart.RootElement();
 
@@ -1729,7 +1729,7 @@ public class OpenXmlDomTestBase
 
     #region InnerXml
 
-    private protected async Task GetInnerXmlOnFile(IFile testfile, GetTargetPart getHostPart, GetTargetElement getHost)
+    private protected static async Task GetInnerXmlOnFile(IFile testfile, GetTargetPart getHostPart, GetTargetElement getHost)
     {
         using var target = testfile.Open(true);
         var hostPart = getHostPart(target)!;
@@ -1742,7 +1742,7 @@ public class OpenXmlDomTestBase
         await GetInnerXml(hostPart, getHost);
     }
 
-    async Task GetInnerXml(OpenXmlPart hostPart, GetTargetElement getHost)
+    static async Task GetInnerXml(OpenXmlPart hostPart, GetTargetElement getHost)
     {
         var main = hostPart.RootElement();
 
@@ -1768,7 +1768,7 @@ public class OpenXmlDomTestBase
         }
     }
 
-    private protected async Task SetInnerXmlOnFile(IFile testfile, GetTargetPart getHostPart, GetTargetElement getHost,
+    private protected static async Task SetInnerXmlOnFile(IFile testfile, GetTargetPart getHostPart, GetTargetElement getHost,
         IFile sourceFile, GetTargetPart getSrcPart, GetTargetElement getImportee)
     {
         using var target = testfile.Open(true);
@@ -1784,7 +1784,7 @@ public class OpenXmlDomTestBase
         await SetInnerXml(hostPart, getHost, srcHostPart, getImportee);
     }
 
-    async Task SetInnerXml(OpenXmlPart hostPart, GetTargetElement getHost,
+    static async Task SetInnerXml(OpenXmlPart hostPart, GetTargetElement getHost,
         OpenXmlPart srcPart, GetTargetElement getImportee)
     {
         var main = hostPart.RootElement()!;
@@ -1840,7 +1840,7 @@ public class OpenXmlDomTestBase
 
     #region WriteTo
 
-    private protected async Task WriteToOnFile(IFile testfile, GetTargetPart getHostPart, GetTargetElement getHost)
+    private protected static async Task WriteToOnFile(IFile testfile, GetTargetPart getHostPart, GetTargetElement getHost)
     {
         using var target = testfile.Open(true);
         var hostPart = getHostPart(target)!;
@@ -1853,7 +1853,7 @@ public class OpenXmlDomTestBase
         await WriteTo(hostPart, getHost);
     }
 
-    async Task WriteTo(OpenXmlPart hostPart, GetTargetElement getHost)
+    static async Task WriteTo(OpenXmlPart hostPart, GetTargetElement getHost)
     {
         var main = hostPart.RootElement();
 
@@ -1886,7 +1886,7 @@ public class OpenXmlDomTestBase
 
     #region EventHandlers
 
-    internal OpenXmlElement ValidReplaceEventHandler(OpenXmlElement hostElement)
+    internal static OpenXmlElement ValidReplaceEventHandler(OpenXmlElement hostElement)
     {
         hostElement.OpenXmlElementContext!.ElementInserting += new(ExpectedElementInserting);
         hostElement.OpenXmlElementContext.ElementInserted += new(ExpectedElementInserted);
@@ -1895,7 +1895,7 @@ public class OpenXmlDomTestBase
         return hostElement;
     }
 
-    internal OpenXmlElement ValidInsertEventHandler(OpenXmlElement hostElement)
+    internal static OpenXmlElement ValidInsertEventHandler(OpenXmlElement hostElement)
     {
         hostElement.OpenXmlElementContext!.ElementInserting += new(ExpectedElementInserting);
         hostElement.OpenXmlElementContext.ElementInserted += new(ExpectedElementInserted);
@@ -1904,7 +1904,7 @@ public class OpenXmlDomTestBase
         return hostElement;
     }
 
-    internal OpenXmlElement ValidRemoveEventHandler(OpenXmlElement hostElement)
+    internal static OpenXmlElement ValidRemoveEventHandler(OpenXmlElement hostElement)
     {
         hostElement.OpenXmlElementContext!.ElementInserting += new(SurprisingElementInserting);
         hostElement.OpenXmlElementContext.ElementInserted += new(SurprisingElementInserted);
@@ -1913,7 +1913,7 @@ public class OpenXmlDomTestBase
         return hostElement;
     }
 
-    internal OpenXmlElement InvalidEventHandler(OpenXmlElement hostElement)
+    internal static OpenXmlElement InvalidEventHandler(OpenXmlElement hostElement)
     {
         hostElement.OpenXmlElementContext!.ElementInserting += new(SurprisingElementInserting);
         hostElement.OpenXmlElementContext.ElementInserted += new(SurprisingElementInserted);
@@ -1987,7 +1987,7 @@ public class OpenXmlDomTestBase
     // Annotations<T>()
     // RemoveAnnotations(Type)
     // RemoveAnnotations<T>()
-    internal async Task AnnotationType(OpenXmlPart hostPart, GetTargetElement getHost)
+    internal static async Task AnnotationType(OpenXmlPart hostPart, GetTargetElement getHost)
     {
         var main = hostPart.RootElement();
 
@@ -2014,7 +2014,7 @@ public class OpenXmlDomTestBase
         await Assert.That(results).IsEmpty();
     }
 
-    internal async Task AnnotationT(OpenXmlPart hostPart, GetTargetElement getHost)
+    internal static async Task AnnotationT(OpenXmlPart hostPart, GetTargetElement getHost)
     {
         var main = hostPart.RootElement();
 
@@ -2041,7 +2041,7 @@ public class OpenXmlDomTestBase
         await Assert.That(results).IsEmpty();
     }
 
-    internal async Task AnnotationArray(OpenXmlPart hostPart, GetTargetElement getHost)
+    internal static async Task AnnotationArray(OpenXmlPart hostPart, GetTargetElement getHost)
     {
         var main = hostPart.RootElement();
 
@@ -2077,9 +2077,9 @@ public class OpenXmlDomTestBase
         expected[index++] = hostElement.FirstChild;
         expected[index++] = hostElement.LastChild;
 
-        results = hostElement.Annotations(typeof(OpenXmlElement));
-        await Assert.That(results.Count()).IsEqualTo(expected.Length);
-        if (!results.SequenceEqual(expected))
+        var elementAnnotations = hostElement.Annotations(typeof(OpenXmlElement)).ToList();
+        await Assert.That(elementAnnotations.Count).IsEqualTo(expected.Length);
+        if (!elementAnnotations.SequenceEqual(expected))
         {
             Assert.Fail("Annotations retrieved are different from the ones added.");
         }
@@ -2093,7 +2093,7 @@ public class OpenXmlDomTestBase
         await Assert.That(results).IsEmpty();
     }
 
-    internal async Task AnnotationCollection(OpenXmlPart hostPart, GetTargetElement getHost)
+    internal static async Task AnnotationCollection(OpenXmlPart hostPart, GetTargetElement getHost)
     {
         var main = hostPart.RootElement();
 
@@ -2128,7 +2128,7 @@ public class OpenXmlDomTestBase
     /// verify if the specified element has no child element.
     /// </summary>
     /// <param name="targetElement">the element to be checked</param>
-    internal async Task VerifyNoChildren(XElement targetElement)
+    internal static async Task VerifyNoChildren(XElement targetElement)
     {
         ArgumentNullException.ThrowIfNull(targetElement);
 
@@ -2141,7 +2141,7 @@ public class OpenXmlDomTestBase
     /// <param name="resultElement">the element after modifying</param>
     /// <param name="originalElement">the element before modifying</param>
     /// <param name="targetPosition">If null, compare these two elements. Otherwise, compare the originalElement with resultElement's targetPosition-th child</param>
-    internal async Task VerifyEqual(XElement resultElement, XElement originalElement, int? childPosition)
+    internal static async Task VerifyEqual(XElement resultElement, XElement originalElement, int? childPosition)
     {
         if (resultElement is null || originalElement is null)
         {
@@ -2167,9 +2167,9 @@ public class OpenXmlDomTestBase
         await Assert.That(targetElement.Compare(originalElement)).IsTrue().Because("Two elements are not same");
     }
 
-    internal Task VerifyEqual(XElement xelement, OpenXmlElement oelement, OpenXmlPart part) => VerifyEqual(xelement, ConvertToXElement(part, oelement), null);
+    internal static Task VerifyEqual(XElement xelement, OpenXmlElement oelement, OpenXmlPart part) => VerifyEqual(xelement, ConvertToXElement(part, oelement), null);
 
-    internal void VerifyEqual<T>(IEnumerable<XElement> xElement, IEnumerable<T> oElement, OpenXmlPart part)
+    internal static void VerifyEqual<T>(IEnumerable<XElement> xElement, IEnumerable<T> oElement, OpenXmlPart part)
         where T : OpenXmlElement
     {
         if (xElement is null || oElement is null)
@@ -2177,24 +2177,19 @@ public class OpenXmlDomTestBase
             throw new ArgumentNullException("one of the arguments passed in is NULL");
         }
 
-        var pass = true;
+        var xElements = xElement.ToList();
+        var oElements = oElement.ToList();
 
-        if (xElement.Count() != oElement.Count())
+        if (xElements.Count != oElements.Count)
         {
             Assert.Fail("Two List of elements have different count");
-            pass = false;
         }
 
-        if (pass)
+        for (var i = 0; i < oElements.Count; i++)
         {
-            for (var i = 0; i < oElement.Count(); i++)
+            if (!xElements[i].Compare(ConvertToXElement(part, oElements[i])))
             {
-                if (!xElement.ElementAt(i).Compare(ConvertToXElement(part, oElement.ElementAt(i))))
-                {
-                    Assert.Fail($"the Elements at position {i} are different");
-                    pass = false;
-                    break;
-                }
+                Assert.Fail($"the Elements at position {i} are different");
             }
         }
     }
@@ -2205,7 +2200,7 @@ public class OpenXmlDomTestBase
     /// <param name="resultElement">the element after child is removed</param>
     /// <param name="originalElement">the element before child is removed</param>
     /// <param name="targetPosition">the original position of the removed child</param>
-    internal async Task VerifyRemove(XElement resultElement, XElement originalElement, int childPosition)
+    internal static async Task VerifyRemove(XElement resultElement, XElement originalElement, int childPosition)
     {
         if (resultElement is null || originalElement is null)
         {
@@ -2239,7 +2234,7 @@ public class OpenXmlDomTestBase
     /// <param name="resultElement">the element after child is removed</param>
     /// <param name="originalElement">the element before child is removed</param>
     /// <param name="targetPosition">original position of removed children</param>
-    internal async Task VerifyRemove(XElement resultElement, XElement originalElement, IEnumerable<int> childrenPosition)
+    internal static async Task VerifyRemove(XElement resultElement, XElement originalElement, ICollection<int> childrenPosition)
     {
         if (resultElement is null || originalElement is null)
         {
@@ -2253,7 +2248,7 @@ public class OpenXmlDomTestBase
             throw new IndexOutOfRangeException("Child position is out of range");
         }
 
-        await Assert.That(originalElement.Elements().Count()).IsEqualTo(resultElement.Elements().Count() + childrenPosition.Count());
+        await Assert.That(originalElement.Elements().Count()).IsEqualTo(resultElement.Elements().Count() + childrenPosition.Count);
 
         for (var i = 0; i < originalElement.Elements().Count(); i++)
         {

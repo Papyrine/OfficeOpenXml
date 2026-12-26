@@ -14,8 +14,8 @@ public class WorkBookPrTest
 
         var testEntities = new TestEntities(stream);
 
-        await testEntities.EditElements(stream);
-        await testEntities.VerifyElements(stream);
+        await TestEntities.EditElements(stream);
+        await TestEntities.VerifyElements(stream);
     }
 
     [Test]
@@ -29,6 +29,6 @@ public class WorkBookPrTest
         await testEntities.VerifyDeleteElements(stream);
 
         testEntities.AddElement(stream);
-        await testEntities.VerifyAddElements(stream);
+        await TestEntities.VerifyAddElements(stream);
     }
 }

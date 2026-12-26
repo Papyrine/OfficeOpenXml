@@ -19,8 +19,8 @@ public class ThemeTest
         }
 
         var testEntities = new TestEntities();
-        testEntities.EditAttribute(stream);
-        await testEntities.VerifyAttribute(stream);
+        TestEntities.EditAttribute(stream);
+        await TestEntities.VerifyAttribute(stream);
     }
 
     [Test]
@@ -29,10 +29,10 @@ public class ThemeTest
         using var stream = GetStream(Generated.Theme, true);
 
         var testEntities = new TestEntities();
-        testEntities.DeletAttribute(stream);
-        await testEntities.VerifyDeletedAttribute(stream);
+        TestEntities.DeletAttribute(stream);
+        await TestEntities.VerifyDeletedAttribute(stream);
 
-        testEntities.AddAttribute(stream);
-        await testEntities.VerifyAddedAttribute(stream);
+        TestEntities.AddAttribute(stream);
+        await TestEntities.VerifyAddedAttribute(stream);
     }
 }

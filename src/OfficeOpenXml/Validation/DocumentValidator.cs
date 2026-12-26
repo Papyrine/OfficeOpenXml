@@ -1,10 +1,6 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using OfficeOpenXml;
-using OfficeOpenXml.Packaging;
-using OfficeOpenXml.Validation;
-
 #pragma warning disable CA1822
 
 /// <summary>
@@ -33,7 +29,7 @@ sealed class DocumentValidator
     /// <remarks>
     /// <para><b>Note:</b> This method can only validate transitional Open XML documents. Strict documents are not supported.</para>
     /// </remarks>
-    public List<ValidationErrorInfo> Validate(OpenXmlPackage document, ValidationSettings settings, CancellationToken token)
+    public List<ValidationErrorInfo> Validate(OpenXmlPackage document, ValidationSettings settings, Cancel token)
     {
         var context = new ValidationContext(document.Features.GetNamespaceResolver(), settings, cache, token);
 
@@ -67,7 +63,7 @@ sealed class DocumentValidator
     /// <remarks>
     /// <para><b>Note:</b> This method can only validate transitional Open XML documents. Strict documents are not supported.</para>
     /// </remarks>
-    public List<ValidationErrorInfo> Validate(OpenXmlPart part, ValidationSettings settings, CancellationToken token)
+    public List<ValidationErrorInfo> Validate(OpenXmlPart part, ValidationSettings settings, Cancel token)
     {
         var context = new ValidationContext(part.Features.GetNamespaceResolver(), settings, cache, token);
 
@@ -133,7 +129,7 @@ sealed class DocumentValidator
         }
     }
 
-    public void Validate(ValidationContext validationContext)
+    public static void Validate(ValidationContext validationContext)
     {
         var openxmlElement = validationContext.Stack.Current?.Element;
 
@@ -238,7 +234,6 @@ sealed class DocumentValidator
                         errorInfo.Description = SR.Format(ValidationResources.Pkg_PartIsNotAllowed, name, e.DataPartReferenceRelationship!.Uri);
                         break;
 
-                    case "Pkg_InvalidContentTypePart": // won't get this error.
                     default:
                         Debug.Assert(false, "Invalid package validation event.");
                         break;

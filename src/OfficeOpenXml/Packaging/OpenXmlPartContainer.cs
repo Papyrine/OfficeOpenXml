@@ -2,7 +2,6 @@
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
 using System.Collections.ObjectModel;
-using System.Diagnostics.CodeAnalysis;
 using OfficeOpenXml.Features;
 
 namespace OfficeOpenXml.Packaging;
@@ -701,7 +700,7 @@ public abstract class OpenXmlPartContainer
     /// <param name="part">The part to be deleted.</param>
     /// <returns>True if the part is successfully removed; otherwise, false. This method also returns false if the part was not found or the parameter is null.</returns>
     /// <exception cref="InvalidOperationException">Thrown when the part is not referenced by this part.</exception>
-    public bool DeletePart(OpenXmlPart part)
+    public bool DeletePart(OpenXmlPart? part)
     {
         ThrowIfObjectDisposed();
 
@@ -1477,9 +1476,7 @@ public abstract class OpenXmlPartContainer
     #endregion
 
     // Checks if the target part is in the same OpenXmlPackage as this part.
-    bool IsInSamePackage(OpenXmlPart targetPart) => InternalOpenXmlPackage is not null &&
-            targetPart.OpenXmlPackage is not null &&
-            targetPart.OpenXmlPackage == InternalOpenXmlPackage;
+    bool IsInSamePackage(OpenXmlPart targetPart) => InternalOpenXmlPackage == targetPart.OpenXmlPackage;
 
     /// <summary>
     /// Gets the features associated with this part.

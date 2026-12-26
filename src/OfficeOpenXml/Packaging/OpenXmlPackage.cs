@@ -275,20 +275,7 @@ public abstract class OpenXmlPackage : OpenXmlPartContainer, IDisposable
     /// <summary>
     /// Gets the markup compatibility settings applied at loading time.
     /// </summary>
-    public MarkupCompatibilityProcessSettings MarkupCompatibilityProcessSettings
-    {
-        get
-        {
-            if (OpenSettings.MarkupCompatibilityProcessSettings is null)
-            {
-                return new(MarkupCompatibilityProcessMode.NoProcess, FileFormatVersions.Office2007);
-            }
-            else
-            {
-                return OpenSettings.MarkupCompatibilityProcessSettings;
-            }
-        }
-    }
+    public MarkupCompatibilityProcessSettings MarkupCompatibilityProcessSettings => OpenSettings.MarkupCompatibilityProcessSettings;
     #endregion
 
     #region Auto-Save functions

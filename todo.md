@@ -145,14 +145,12 @@ Do these in order.
   - Push `main` first and wait for the Build and AOT workflows. The run of the tag builds and tests again before it publishes, but a tag on a commit that fails has to be moved.
   - Afterwards, set `PackageValidationBaselineVersion` in `src/OfficeOpenXml/OfficeOpenXml.csproj`, and change the version in the upgrade guide. Leave it unset until then: with 0.1.0 as the baseline, the breaking changes that 1.0.0 is for would fail the build.
   - A package that was built with 0.x needs a new release if it uses something that 1.0.0 removed or changed.
-- [ ] **Make the repository VerifyTests/Verify.OfficeOpenXml public.** `Verify.OfficeOpenXml` 1.0.0 is on NuGet, but its repository is still internal. The packages below need it in place of `Verify.OpenXml`, which only accepts documents from `DocumentFormat.OpenXml`.
+- [ ] **Make the repository VerifyTests/Verify.OfficeOpenXml public.** `Verify.OfficeOpenXml` 1.0.0 is on NuGet, but its repository is still internal. Parchment needs it in place of `Verify.OpenXml`, which only accepts documents from `DocumentFormat.OpenXml`.
   - It is a copy of [Verify.OpenXml](https://github.com/VerifyTests/Verify.OpenXml) 2.2.3, so a fix in one is usually needed in the other.
-- [ ] **Move the packages that use OpenXmlKit**, by following the guides for [OpenXmlKit](docs/UpgradeFromOpenXmlKit.md) and [OpenXmlHtml](docs/UpgradeFromOpenXmlHtml.md). They have to go in this order, because Parchment uses Excelsior. Both use OpenXmlKit 1.2.0, OpenXmlHtml 2.0.0 and `DocumentFormat.OpenXml` 3.5.1.
-  1. [Excelsior](https://github.com/Papyrine/Excelsior). Not tried yet.
-  2. [Parchment](https://github.com/Papyrine/Parchment). Not tried yet.
+- [ ] **Move [Parchment](https://github.com/Papyrine/Parchment)**, by following the guides for [OpenXmlKit](docs/UpgradeFromOpenXmlKit.md) and [OpenXmlHtml](docs/UpgradeFromOpenXmlHtml.md). Not tried yet. It uses OpenXmlKit 1.2.0, OpenXmlHtml 2.0.0, `DocumentFormat.OpenXml` 3.5.1 and Excelsior 8.1.0. Excelsior has moved, in 9.0.0.
 
-  Until a package has moved, apps that use it together with this library have to pass documents between them as bytes, because the types are different.
-- [ ] **Decide what happens to OpenXmlKit.** Suggested: once those packages have moved, deprecate it on NuGet with `OfficeOpenXml` as the replacement, and link to the guide from its readme.
+  Until it has moved, apps that use it together with this library have to pass documents between them as bytes, because the types are different.
+- [ ] **Decide what happens to OpenXmlKit.** Suggested: once Parchment has moved, deprecate it on NuGet with `OfficeOpenXml` as the replacement, and link to the guide from its readme.
 
 ## 8. Cleanup and CI
 

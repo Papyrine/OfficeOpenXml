@@ -11,5 +11,5 @@ public partial class TableRow
     /// <summary>
     /// Gets the collection of table cells within the table row.
     /// </summary>
-    public IEnumerable<TableCell> TableCells => Elements<TableCell>()?.OfType<TableCell>() ?? [];
+    public IEnumerable<TableCell> TableCells => Elements<TableCell>();
 }

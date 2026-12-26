@@ -1,4 +1,3 @@
-using OfficeOpenXml.Word;
 
 public class ReadTests
 {
@@ -6,7 +5,7 @@ public class ReadTests
     public async Task RoundTripsContentAndFormatting()
     {
         byte[] bytes;
-        using (var written = Document.Create())
+        using (var written = WDocument.Create())
         {
             written.Body.Paragraph("Heading", "Heading1");
             written.Body.AddParagraph(
@@ -15,13 +14,13 @@ public class ReadTests
                     .Append("normal"));
             written.Body.AddTable(
                 _ => _
-                    .Width(Width.Percent(100))
+                    .Width(WWidth.Percent(100))
                     .HeaderRow("Name", "Value")
                     .Row("a", "1"));
             bytes = written.ToArray();
         }
 
-        using var read = DocumentView.Open(bytes);
+        using var read = WDocumentView.Open(bytes);
 
         var paragraphs = read.Body.Paragraphs.ToList();
         await Assert.That(paragraphs[0].StyleId).IsEqualTo("Heading1");
@@ -30,7 +29,7 @@ public class ReadTests
         await Assert.That(paragraphs[1].Runs.Last().Font.Bold.IsSet).IsFalse();
 
         var table = read.Body.Tables.Single();
-        await Assert.That(table.Format.Width).IsEqualTo(Width.Percent(100));
+        await Assert.That(table.Format.Width).IsEqualTo(WWidth.Percent(100));
         await Assert.That(table.Rows.First().IsHeader).IsTrue();
         await Assert.That(table.Rows.Last().Cells.Select(_ => _.Text)).IsEquivalentTo(["a", "1"], CollectionOrdering.Matching);
     }
@@ -39,16 +38,16 @@ public class ReadTests
     public async Task UnitsSurviveTheRoundTrip()
     {
         byte[] bytes;
-        using (var written = Document.Create())
+        using (var written = WDocument.Create())
         {
             var paragraph = written.Body.AddParagraph("sized");
-            paragraph.Format.LeftIndent = Length.FromCentimeters(2);
-            paragraph.Format.SpaceAfter = Length.FromPoints(6);
-            paragraph.AddRun("text").Font.Size = Length.FromPoints(13.5);
+            paragraph.Format.LeftIndent = WLength.FromCentimeters(2);
+            paragraph.Format.SpaceAfter = WLength.FromPoints(6);
+            paragraph.AddRun("text").Font.Size = WLength.FromPoints(13.5);
             bytes = written.ToArray();
         }
 
-        using var read = DocumentView.Open(bytes);
+        using var read = WDocumentView.Open(bytes);
         var sized = read.Body.Paragraphs.Single();
 
         // Twips and half-points are both integers, so a round trip is exact only where the value
@@ -66,22 +65,22 @@ public class ReadTests
             {
                 document.Styles.SetDefaults(font => font.Name = "Calibri");
                 document.Styles.Add(
-                    StyleKind.Paragraph,
+                    WStyleKind.Paragraph,
                     "Base",
                     "Base",
                     style =>
                     {
-                        style.Font.Size = Length.FromPoints(10);
-                        style.Font.Italic = Toggle.On;
+                        style.Font.Size = WLength.FromPoints(10);
+                        style.Font.Italic = WToggle.On;
                     });
                 document.Styles.Add(
-                    StyleKind.Paragraph,
+                    WStyleKind.Paragraph,
                     "Derived",
                     "Derived",
                     style =>
                     {
                         style.BasedOn = "Base";
-                        style.Font.Size = Length.FromPoints(14);
+                        style.Font.Size = WLength.FromPoints(14);
                     });
                 document.Body.Paragraph("text", "Derived");
             });
@@ -102,10 +101,10 @@ public class ReadTests
         using var read = Read(
             document =>
             {
-                document.Styles.Add(StyleKind.Paragraph, "Loud", "Loud", style => style.Font.Bold = Toggle.On);
+                document.Styles.Add(WStyleKind.Paragraph, "Loud", "Loud", style => style.Font.Bold = WToggle.On);
                 var paragraph = document.Body.AddParagraph();
                 paragraph.Style("Loud");
-                paragraph.AddRun("quiet").Font.Bold = Toggle.Off;
+                paragraph.AddRun("quiet").Font.Bold = WToggle.Off;
             });
 
         var paragraph = read.Body.Paragraphs.Single();
@@ -122,8 +121,8 @@ public class ReadTests
         using var read = Read(
             document =>
             {
-                document.Styles.Add(StyleKind.Table, "Branded", "Branded", style => style.Font.Name = "Georgia");
-                document.Styles.Add(StyleKind.Paragraph, "Normal", "Normal", style => style.Font.Name = "Calibri");
+                document.Styles.Add(WStyleKind.Table, "Branded", "Branded", style => style.Font.Name = "Georgia");
+                document.Styles.Add(WStyleKind.Paragraph, "Normal", "Normal", style => style.Font.Name = "Calibri");
                 document.Body.Paragraph("cell text", "Normal");
             });
 
@@ -143,23 +142,23 @@ public class ReadTests
             document =>
             {
                 document.Styles.Add(
-                    StyleKind.Paragraph,
+                    WStyleKind.Paragraph,
                     "Quote",
                     "Quote",
                     style =>
                     {
-                        style.ParagraphFormat.LeftIndent = Length.FromInches(0.5);
-                        style.ParagraphFormat.Alignment = ParagraphAlignment.Center;
+                        style.ParagraphFormat.LeftIndent = WLength.FromInches(0.5);
+                        style.ParagraphFormat.Alignment = WParagraphAlignment.Center;
                     });
                 var paragraph = document.Body.AddParagraph("quoted");
                 paragraph.Style("Quote");
-                paragraph.Format.Alignment = ParagraphAlignment.Right;
+                paragraph.Format.Alignment = WParagraphAlignment.Right;
             });
 
         var format = read.Formatting.FormatFor(read.Body.Paragraphs.Single());
 
         await Assert.That(format.LeftIndent!.Value.TotalInches).IsEqualTo(0.5).Within(0.001);
-        await Assert.That(format.Alignment).IsEqualTo(ParagraphAlignment.Right);
+        await Assert.That(format.Alignment).IsEqualTo(WParagraphAlignment.Right);
         await Assert.That(format.StyleId).IsEqualTo("Quote");
     }
 
@@ -169,8 +168,8 @@ public class ReadTests
         using var read = Read(
             document =>
             {
-                document.Styles.Add(StyleKind.Paragraph, "A", "A", style => style.BasedOn = "B");
-                document.Styles.Add(StyleKind.Paragraph, "B", "B", style => style.BasedOn = "A");
+                document.Styles.Add(WStyleKind.Paragraph, "A", "A", style => style.BasedOn = "B");
+                document.Styles.Add(WStyleKind.Paragraph, "B", "B", style => style.BasedOn = "A");
                 document.Body.Paragraph("text", "A");
             });
 
@@ -190,15 +189,15 @@ public class ReadTests
             {
                 document.Body.Section.PageSetup.SetA4();
                 document.Body.Paragraph("Portrait.");
-                document.Body.AddSection().PageSetup.SetA4(PageOrientation.Landscape);
+                document.Body.AddSection().PageSetup.SetA4(WPageOrientation.Landscape);
                 document.Body.Paragraph("Landscape.");
             });
 
         var sections = read.Sections.ToList();
 
         await Assert.That(sections).Count().IsEqualTo(2);
-        await Assert.That(sections[0].PageSetup.Orientation).IsEqualTo(PageOrientation.Portrait);
-        await Assert.That(sections[1].PageSetup.Orientation).IsEqualTo(PageOrientation.Landscape);
+        await Assert.That(sections[0].PageSetup.Orientation).IsEqualTo(WPageOrientation.Portrait);
+        await Assert.That(sections[1].PageSetup.Orientation).IsEqualTo(WPageOrientation.Landscape);
     }
 
     [Test]
@@ -213,20 +212,20 @@ public class ReadTests
 
         var header = read.Sections.Last().Headers.Single();
 
-        await Assert.That(header.Key).IsEqualTo(HeaderFooterKind.Default);
+        await Assert.That(header.Key).IsEqualTo(WHeaderFooterKind.Default);
         await Assert.That(header.Value.Text).IsEqualTo("OFFICIAL");
     }
 
     [Test]
     public async Task StylesAreReadBackWithTheirInheritance()
     {
-        using var read = Read(document => document.Styles.EnsureBuiltIn(BuiltInStyle.TableGrid));
+        using var read = Read(document => document.Styles.EnsureBuiltIn(WBuiltInStyle.TableGrid));
 
-        var grid = read.Styles[BuiltInStyle.TableGrid];
+        var grid = read.Styles[WBuiltInStyle.TableGrid];
 
         await Assert.That(grid).IsNotNull();
         await Assert.That(grid!.Value.BasedOn).IsEqualTo("TableNormal");
-        await Assert.That(grid.Value.Kind).IsEqualTo(StyleKind.Table);
+        await Assert.That(grid.Value.Kind).IsEqualTo(WStyleKind.Table);
     }
 
     [Test]
@@ -244,7 +243,7 @@ public class ReadTests
     {
         byte[] bytes;
         int firstId;
-        using (var written = Document.Create())
+        using (var written = WDocument.Create())
         {
             var list = written.Numbering.AddNumbered();
             firstId = list.NumberingId;
@@ -258,7 +257,7 @@ public class ReadTests
         editable.Write(bytes, 0, bytes.Length);
         editable.Position = 0;
 
-        using var reopened = Document.OpenForAppend(editable);
+        using var reopened = WDocument.OpenForAppend(editable);
         var second = reopened.Numbering.AddBullet();
 
         // Continuing rather than restarting is what stops a second call quietly taking over the
@@ -266,10 +265,10 @@ public class ReadTests
         await Assert.That(second.NumberingId).IsGreaterThan(firstId);
     }
 
-    static DocumentView Read(Action<Document> build)
+    static WDocumentView Read(Action<WDocument> build)
     {
-        using var document = Document.Create();
+        using var document = WDocument.Create();
         build(document);
-        return DocumentView.Open(document.ToArray());
+        return WDocumentView.Open(document.ToArray());
     }
 }

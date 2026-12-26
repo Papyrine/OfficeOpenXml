@@ -367,7 +367,7 @@ static class StyleParser
     {
         var span = value.AsSpan().Trim();
 
-        if (span.EndsWith("%".AsSpan(), StringComparison.Ordinal) &&
+        if (span.EndsWith('%') &&
             double.TryParse(span[..^1], NumberStyles.Float, CultureInfo.InvariantCulture, out var pct))
         {
             return Clamp((int)Math.Round(pct));

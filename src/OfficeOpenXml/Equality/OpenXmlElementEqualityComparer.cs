@@ -1,7 +1,6 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System.Diagnostics.CodeAnalysis;
 using OfficeOpenXml;
 
 sealed class OpenXmlElementEqualityComparer : IEqualityComparer<OpenXmlElement>
@@ -167,35 +166,27 @@ sealed class OpenXmlElementEqualityComparer : IEqualityComparer<OpenXmlElement>
 
         if (Options.IncludeExtendedAttributes)
         {
-            if (x.ExtendedAttributes == null != (y.ExtendedAttributes == null))
-            {
-                return false;
-            }
+            using var xe = x.ExtendedAttributes.GetEnumerator();
+            using var ye = y.ExtendedAttributes.GetEnumerator();
 
-            if (x.ExtendedAttributes != null && y.ExtendedAttributes != null)
+            while (true)
             {
-                using var xe = x.ExtendedAttributes.GetEnumerator();
-                using var ye = y.ExtendedAttributes.GetEnumerator();
+                var xMoved = xe.MoveNext();
+                var yMoved = ye.MoveNext();
 
-                while (true)
+                if (xMoved != yMoved)
                 {
-                    var xMoved = xe.MoveNext();
-                    var yMoved = ye.MoveNext();
+                    return false; // different count
+                }
 
-                    if (xMoved != yMoved)
-                    {
-                        return false; // different count
-                    }
+                if (!xMoved)
+                {
+                    break; // both exhausted
+                }
 
-                    if (!xMoved)
-                    {
-                        break; // both exhausted
-                    }
-
-                    if (!xe.Current.Equals(ye.Current))
-                    {
-                        return false;
-                    }
+                if (!xe.Current.Equals(ye.Current))
+                {
+                    return false;
                 }
             }
         }
@@ -216,7 +207,7 @@ sealed class OpenXmlElementEqualityComparer : IEqualityComparer<OpenXmlElement>
     /// </summary>
     /// <param name="obj">The object to get a hashcode for.</param>
     /// <returns></returns>
-    public int GetHashCode([DisallowNull] OpenXmlElement obj)
+    public int GetHashCode(OpenXmlElement? obj)
     {
         if (obj == null)
         {

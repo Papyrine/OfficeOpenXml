@@ -1,8 +1,6 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using OfficeOpenXml.Validation;
-
 /// <summary>
 /// 3.1 Class for package-level constraint "referenced element must exist".
 /// </summary>

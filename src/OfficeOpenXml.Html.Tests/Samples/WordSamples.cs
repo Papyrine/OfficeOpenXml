@@ -39,7 +39,7 @@ public class WordSamples
 
         #endregion
 
-        return Verify(main.Document.Body!);
+        return Verify(main.Document.Body);
     }
 
     [Test]

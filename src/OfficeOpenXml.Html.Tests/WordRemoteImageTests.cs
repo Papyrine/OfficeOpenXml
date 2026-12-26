@@ -100,7 +100,7 @@ public class WordRemoteImageTests
 
             using var stream = new MemoryStream();
             WordHtmlConverter.ConvertToDocx(
-                $"""<p><img src="{imagePath.Replace("\\", "/")}" width="50" height="50"></p>""",
+                $"""<p><img src="{imagePath.Replace('\\', '/')}" width="50" height="50"></p>""",
                 stream,
                 settings);
             stream.Position = 0;

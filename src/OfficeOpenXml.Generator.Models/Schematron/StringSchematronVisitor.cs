@@ -126,7 +126,7 @@ class StringSchematronVisitor : SchematronVisitor<string>
         Combine("AttributeValuePatternConstraint", schematron.Attribute, schematron.Text);
 
     public override string Visit(Schematron1_3 schematron) =>
-        $"new AttributeValueRangeConstraint({Literal(schematron.Attribute)}, true, {Literal(schematron.MinValue)}, {Literal(schematron.MinInclusive)}, {Literal(schematron.MaxValue)}, {Literal(schematron.MaxInclusive)})";
+        $"new AttributeValueRangeConstraint({Literal(schematron.Attribute)}, {Literal(schematron.MinValue)}, {Literal(schematron.MinInclusive)}, {Literal(schematron.MaxValue)}, {Literal(schematron.MaxInclusive)})";
 
     public override string Visit(Schematron1_4 schematron) =>
         $"new AttributeValueSetConstraint({Literal(schematron.Attribute)}, true, {Literal(schematron.Items)})";
@@ -168,7 +168,7 @@ class StringSchematronVisitor : SchematronVisitor<string>
         $"new ReferenceExistConstraint({Literal(schematron.Attribute)}, \"{schematron.Part}\", {TypeOf(schematron.Element)}, \"{schematron.Element}\", {Literal(schematron.ElementAttribute)})";
 
     public override string Visit(Schematron3_2 schematron) =>
-        $"new IndexReferenceConstraint({Literal(schematron.Attribute)}, \"{schematron.Part}\", {TypeOf(schematron.Parent)}, {TypeOf(schematron.Element)}, \"{schematron.Element}\", {schematron.Index})";
+        $"new IndexReferenceConstraint({Literal(schematron.Attribute)}, \"{schematron.Part}\", {TypeOf(schematron.Parent)}, {TypeOf(schematron.Element)}, {schematron.Index})";
 
     public override string Visit(Schematron3_3 schematron) =>
         $"new RootAttributeUniqueConstraint({Literal(schematron.Attribute)}, {Literal(schematron.IsCaseSensitive)})";
@@ -183,7 +183,7 @@ class StringSchematronVisitor : SchematronVisitor<string>
         }
         else
         {
-            sb.Append("\"");
+            sb.Append('"');
         }
 
         sb.Append(string.Join("\", \"", array));
@@ -194,7 +194,7 @@ class StringSchematronVisitor : SchematronVisitor<string>
         }
         else
         {
-            sb.Append("\"");
+            sb.Append('"');
         }
 
         return sb.ToString();

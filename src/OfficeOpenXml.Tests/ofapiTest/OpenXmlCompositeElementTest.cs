@@ -278,8 +278,8 @@ public class OpenXmlCompositeElementTest
         await Assert.That(text.Parent).IsSameReferenceAs(run);
 
         // An element or an array that is null adds nothing, as it did when there was only the overload for arrays
-        run.Append((OpenXmlElement) null!);
-        run.Append((OpenXmlElement[]) null!);
+        run.Append((OpenXmlElement?) null);
+        run.Append((OpenXmlElement[]?) null);
 
         await Assert.That(run.ChildElements.Count).IsEqualTo(1);
         await Assert.That(() => new Run().Append(text)).Throws<InvalidOperationException>();
@@ -396,7 +396,7 @@ public class OpenXmlCompositeElementTest
     static Paragraph TextParagraph(string text) => new(new Run(new Text(text)));
 
     static OpenXmlElement[] Paragraphs(params string[] texts)
-        => Array.ConvertAll(texts, OpenXmlElement (_) => TextParagraph(_));
+        => Array.ConvertAll(texts, TextParagraph);
 
     static async Task AssertIndexMatchesOrder(OpenXmlElement parent, params string[] expected)
     {

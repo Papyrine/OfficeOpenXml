@@ -1,4 +1,3 @@
-using OfficeOpenXml.Word;
 using W = OfficeOpenXml.Wordprocessing;
 
 /// <summary>
@@ -16,8 +15,8 @@ public class HeaderFooterTests
     [Test]
     public async Task HeaderContentIsFlushed()
     {
-        using var document = Document.Create();
-        document.Styles.EnsureBuiltIn(BuiltInStyle.Header);
+        using var document = WDocument.Create();
+        document.Styles.EnsureBuiltIn(WBuiltInStyle.Header);
         Fill(document.Body.Section.AddHeader(), "Header");
         document.Body.Paragraph("Body.");
 
@@ -29,8 +28,8 @@ public class HeaderFooterTests
     [Test]
     public async Task FooterContentIsFlushed()
     {
-        using var document = Document.Create();
-        document.Styles.EnsureBuiltIn(BuiltInStyle.Footer);
+        using var document = WDocument.Create();
+        document.Styles.EnsureBuiltIn(WBuiltInStyle.Footer);
         Fill(document.Body.Section.AddFooter(), "Footer");
         document.Body.Paragraph("Body.");
 
@@ -42,8 +41,8 @@ public class HeaderFooterTests
     [Test]
     public async Task FormattingSetAfterTheContentIsAddedLands()
     {
-        using var document = Document.Create();
-        document.Styles.EnsureBuiltIn(BuiltInStyle.Header);
+        using var document = WDocument.Create();
+        document.Styles.EnsureBuiltIn(WBuiltInStyle.Header);
         var section = document.Body.Section;
         var header = section.AddHeader();
         var footer = section.AddFooter();
@@ -57,24 +56,24 @@ public class HeaderFooterTests
         // Everything is in place before any of the formatting is stated, which is the order the
         // deferred design exists to allow.
         styled.Style("Header");
-        table.Width(Width.Percent(100));
-        aligned.Alignment(ParagraphAlignment.Right);
+        table.Width(WWidth.Percent(100));
+        aligned.Alignment(WParagraphAlignment.Right);
 
         DocumentAssert.IsValid(document);
         using var read = DocumentAssert.Read(document);
         var sectionView = read.Sections.Single();
         var headerView = sectionView.Headers.Single().Value;
         await Assert.That(headerView.Paragraphs.First().StyleId).IsEqualTo("Header");
-        await Assert.That(headerView.Tables.Single().Format.Width).IsEqualTo(Width.Percent(100));
+        await Assert.That(headerView.Tables.Single().Format.Width).IsEqualTo(WWidth.Percent(100));
         await Assert.That(
             sectionView.Footers.Single().Value.Paragraphs.Single().Format.Alignment)
-            .IsEqualTo(ParagraphAlignment.Right);
+            .IsEqualTo(WParagraphAlignment.Right);
     }
 
     [Test]
     public async Task EditsAfterAFlushStillLandWithoutDuplicating()
     {
-        using var document = Document.Create();
+        using var document = WDocument.Create();
         var header = document.Body.Section.AddHeader();
         var paragraph = header.AddParagraph("OFFICIAL");
         var table = header.AddTable();
@@ -82,14 +81,14 @@ public class HeaderFooterTests
 
         // Saving flushes, and a caller is free to carry on editing afterwards.
         _ = document.ToArray();
-        paragraph.Alignment(ParagraphAlignment.Center);
-        table.Width(Width.Percent(100));
+        paragraph.Alignment(WParagraphAlignment.Center);
+        table.Width(WWidth.Percent(100));
 
         DocumentAssert.IsValid(document);
         using var read = DocumentAssert.Read(document);
         var headerView = read.Sections.Single().Headers.Single().Value;
-        await Assert.That(headerView.Paragraphs.First().Format.Alignment).IsEqualTo(ParagraphAlignment.Center);
-        await Assert.That(headerView.Tables.Single().Format.Width).IsEqualTo(Width.Percent(100));
+        await Assert.That(headerView.Paragraphs.First().Format.Alignment).IsEqualTo(WParagraphAlignment.Center);
+        await Assert.That(headerView.Tables.Single().Format.Width).IsEqualTo(WWidth.Percent(100));
 
         // A flush rebuilds the properties rather than adding to them, so two leave one of each.
         var element = headerView.ToOpenXml();
@@ -102,7 +101,7 @@ public class HeaderFooterTests
     [Test]
     public async Task AHeaderOnASectionLaterClosedIsStillFlushed()
     {
-        using var document = Document.Create();
+        using var document = WDocument.Create();
         var paragraph = document.Body.Section.AddHeader().AddParagraph("OFFICIAL");
         document.Body.Paragraph("First section.");
 
@@ -110,18 +109,18 @@ public class HeaderFooterTests
         // set, so the wrapper that handed the header out is no longer the body's section.
         document.Body.AddSection();
         document.Body.Paragraph("Second section.");
-        paragraph.Alignment(ParagraphAlignment.Center);
+        paragraph.Alignment(WParagraphAlignment.Center);
 
         DocumentAssert.IsValid(document);
         using var read = DocumentAssert.Read(document);
         var header = read.Sections.First().Headers.Single().Value;
-        await Assert.That(header.Paragraphs.Single().Format.Alignment).IsEqualTo(ParagraphAlignment.Center);
+        await Assert.That(header.Paragraphs.Single().Format.Alignment).IsEqualTo(WParagraphAlignment.Center);
     }
 
     [Test]
     public async Task ATableTheCursorWritesIntoAHeaderIsFlushed()
     {
-        using var document = Document.Create();
+        using var document = WDocument.Create();
         var builder = document.Builder;
         builder.MoveToHeader();
         using (builder.Table())
@@ -144,7 +143,7 @@ public class HeaderFooterTests
     [Test]
     public async Task ToOpenXmlAppliesPendingFormatting()
     {
-        using var document = Document.Create();
+        using var document = WDocument.Create();
         var header = document.Body.Section.AddHeader();
         header.Paragraph("OFFICIAL", "Header");
 
@@ -156,7 +155,7 @@ public class HeaderFooterTests
     [Test]
     public async Task ReplacingAHeaderOrFooterRemovesThePartItReplaced()
     {
-        using var document = Document.Create();
+        using var document = WDocument.Create();
         var section = document.Body.Section;
         var replaced = section.AddHeader();
         replaced.Paragraph("first header");
@@ -166,13 +165,13 @@ public class HeaderFooterTests
         document.Body.Paragraph("Body.");
 
         // Writing into a header after it has been replaced reaches nothing, and breaks nothing.
-        replaced.AddParagraph("late").Alignment(ParagraphAlignment.Center);
+        replaced.AddParagraph("late").Alignment(WParagraphAlignment.Center);
 
         var bytes = DocumentAssert.IsValid(document);
         await Assert.That(PartCount<HeaderPart>(bytes)).IsEqualTo(1);
         await Assert.That(PartCount<FooterPart>(bytes)).IsEqualTo(1);
 
-        using var read = DocumentView.Open(bytes);
+        using var read = WDocumentView.Open(bytes);
         var sectionView = read.Sections.Single();
         await Assert.That(sectionView.Headers.Single().Value.Text).IsEqualTo("second header");
         await Assert.That(sectionView.Footers.Single().Value.Text).IsEqualTo("second footer");
@@ -181,26 +180,26 @@ public class HeaderFooterTests
     [Test]
     public async Task ReplacingOneKindLeavesTheOthers()
     {
-        using var document = Document.Create();
+        using var document = WDocument.Create();
         var section = document.Body.Section;
         section.AddHeader().Paragraph("every page");
-        section.AddHeader(HeaderFooterKind.First).Paragraph("first draft");
-        section.AddHeader(HeaderFooterKind.First).Paragraph("cover");
+        section.AddHeader(WHeaderFooterKind.First).Paragraph("first draft");
+        section.AddHeader(WHeaderFooterKind.First).Paragraph("cover");
         document.Body.Paragraph("Body.");
 
         var bytes = DocumentAssert.IsValid(document);
         await Assert.That(PartCount<HeaderPart>(bytes)).IsEqualTo(2);
 
-        using var read = DocumentView.Open(bytes);
+        using var read = WDocumentView.Open(bytes);
         var headers = read.Sections.Single().Headers.ToDictionary(_ => _.Key, _ => _.Value.Text);
-        await Assert.That(headers[HeaderFooterKind.Default]).IsEqualTo("every page");
-        await Assert.That(headers[HeaderFooterKind.First]).IsEqualTo("cover");
+        await Assert.That(headers[WHeaderFooterKind.Default]).IsEqualTo("every page");
+        await Assert.That(headers[WHeaderFooterKind.First]).IsEqualTo("cover");
     }
 
     [Test]
     public async Task AHeaderAnEarlierSectionStillUsesIsKept()
     {
-        using var document = Document.Create();
+        using var document = WDocument.Create();
         document.Body.Section.AddHeader().Paragraph("shared");
         document.Body.Paragraph("First section.");
 
@@ -212,7 +211,7 @@ public class HeaderFooterTests
         var bytes = DocumentAssert.IsValid(document);
         await Assert.That(PartCount<HeaderPart>(bytes)).IsEqualTo(2);
 
-        using var read = DocumentView.Open(bytes);
+        using var read = WDocumentView.Open(bytes);
         var sections = read.Sections.ToList();
         await Assert.That(sections[0].Headers.Single().Value.Text).IsEqualTo("shared");
         await Assert.That(sections[1].Headers.Single().Value.Text).IsEqualTo("second");
@@ -221,7 +220,7 @@ public class HeaderFooterTests
     [Test]
     public async Task APartAnotherKindStillPointsAtIsKept()
     {
-        using var document = Document.Create();
+        using var document = WDocument.Create();
         var section = document.Body.Section;
         section.AddHeader().Paragraph("shared");
         document.Body.Paragraph("Body.");
@@ -243,30 +242,30 @@ public class HeaderFooterTests
         var bytes = DocumentAssert.IsValid(document);
         await Assert.That(PartCount<HeaderPart>(bytes)).IsEqualTo(2);
 
-        using var read = DocumentView.Open(bytes);
+        using var read = WDocumentView.Open(bytes);
         var headers = read.Sections.Single().Headers.ToDictionary(_ => _.Key, _ => _.Value.Text);
-        await Assert.That(headers[HeaderFooterKind.First]).IsEqualTo("shared");
-        await Assert.That(headers[HeaderFooterKind.Default]).IsEqualTo("every page");
+        await Assert.That(headers[WHeaderFooterKind.First]).IsEqualTo("shared");
+        await Assert.That(headers[WHeaderFooterKind.Default]).IsEqualTo("every page");
     }
 
     [Test]
     public async Task ReplacingATemplatesHeaderRemovesItsPart()
     {
         byte[] template;
-        using (var source = Document.Create())
+        using (var source = WDocument.Create())
         {
             source.Body.Section.AddHeader().Paragraph("template header");
             source.Body.Paragraph("Template body.");
             template = source.ToArray();
         }
 
-        using var document = Document.OpenForAppend(template);
+        using var document = WDocument.OpenForAppend(template);
         document.Body.Section.AddHeader().Paragraph("replacement");
 
         var bytes = DocumentAssert.IsValid(document);
         await Assert.That(PartCount<HeaderPart>(bytes)).IsEqualTo(1);
 
-        using var read = DocumentView.Open(bytes);
+        using var read = WDocumentView.Open(bytes);
         await Assert.That(read.Sections.Single().Headers.Single().Value.Text).IsEqualTo("replacement");
     }
 
@@ -278,17 +277,17 @@ public class HeaderFooterTests
         return package.MainDocumentPart!.GetPartsOfType<T>().Count();
     }
 
-    static void Fill(HeaderFooter container, string styleId) =>
+    static void Fill(WHeaderFooter container, string styleId) =>
         container
             .Paragraph("OFFICIAL", styleId)
-            .AddParagraph(_ => _.Alignment(ParagraphAlignment.Center).Append("Centred"))
+            .AddParagraph(_ => _.Alignment(WParagraphAlignment.Center).Append("Centred"))
             .AddTable(_ => _.Row("cell"));
 
-    static async Task AssertLanded(BlockContainerView container, string styleId)
+    static async Task AssertLanded(WBlockContainerView container, string styleId)
     {
         var paragraphs = container.Paragraphs.ToList();
         await Assert.That(paragraphs[0].StyleId).IsEqualTo(styleId);
-        await Assert.That(paragraphs[1].Format.Alignment).IsEqualTo(ParagraphAlignment.Center);
+        await Assert.That(paragraphs[1].Format.Alignment).IsEqualTo(WParagraphAlignment.Center);
 
         // tblPr is required by CT_Tbl and tblGrid carries the column widths; both are written by
         // the table's flush and nowhere else.

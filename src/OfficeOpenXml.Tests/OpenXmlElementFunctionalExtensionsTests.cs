@@ -141,7 +141,7 @@ public class OpenXmlElementFunctionalExtensionsTests
     [Test]
     public async Task With_NullContent_NothingAdded()
     {
-        var paragraph = new Paragraph().With(null!);
+        var paragraph = new Paragraph().With(null);
 
         await Assert.That(paragraph.InnerText).IsEqualTo(string.Empty);
         await Assert.That(paragraph.Elements<Run>()).IsEmpty();

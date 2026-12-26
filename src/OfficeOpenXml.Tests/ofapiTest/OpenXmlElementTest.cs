@@ -844,13 +844,13 @@ public class OpenXmlElementTest
 
             target.WriteStartElement(new Body(), [new("a:a", "http://aa", "ab")]);
 
-            target.WriteStartElement(new Paragraph(), null!, null!);
+            target.WriteStartElement(new Paragraph(), null, null);
             target.WriteEndElement();
 
             var ns = new List<KeyValuePair<string, string>>();
             var item = new KeyValuePair<string, string>("b", "http://aaa");
             ns.Add(item);
-            target.WriteStartElement(new Table(), null!, ns);
+            target.WriteStartElement(new Table(), null, ns);
             target.WriteEndElement();
 
             target.WriteEndElement();

@@ -1,9 +1,6 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using OfficeOpenXml;
-using OfficeOpenXml.Validation;
-
 sealed class NumberValidator : VersionedValidator, INameProvider
 {
     public static IValidator Instance { get; } = new NumberValidator();
@@ -52,14 +49,13 @@ sealed class NumberValidator : VersionedValidator, INameProvider
             {
                 return positiveQname;
             }
-            else if (IsNonNegative)
+
+            if (IsNonNegative)
             {
                 return nonNegativeQname;
             }
-            else
-            {
-                return null;
-            }
+
+            return null;
         }
     }
 
@@ -67,7 +63,7 @@ sealed class NumberValidator : VersionedValidator, INameProvider
     {
         var current = context.Stack.Current;
 
-        if (current is null || current.Value is null || current.Property is null)
+        if (current?.Value is null || current.Property is null)
         {
             return;
         }
@@ -151,7 +147,7 @@ sealed class NumberValidator : VersionedValidator, INameProvider
     {
         value = 0;
 
-        if (simpleType is null || !simpleType.HasValue)
+        if (!simpleType.HasValue)
         {
             return false;
         }

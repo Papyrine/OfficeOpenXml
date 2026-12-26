@@ -12,8 +12,10 @@ class XmlConvertingReader : XmlReader,
     /// </summary>
     public XmlConvertingReader(XmlReader baseReader, IOpenXmlNamespaceResolver resolver, bool strictRelationshipFound)
     {
+        ArgumentNullException.ThrowIfNull(baseReader);
+
         this.resolver = resolver;
-        BaseReader = baseReader ?? throw new ArgumentNullException(nameof(baseReader));
+        BaseReader = baseReader;
         StrictRelationshipFound = strictRelationshipFound;
     }
 

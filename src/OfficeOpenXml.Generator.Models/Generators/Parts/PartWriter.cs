@@ -47,7 +47,7 @@ public static class PartWriter
         {
             writer.Write("using ");
             writer.Write(@using);
-            writer.WriteLine(";");
+            writer.WriteLine(';');
         }
 
         writer.WriteLine();
@@ -65,7 +65,7 @@ public static class PartWriter
 
         foreach (var i in GetInterfaces(type).Order(StringComparer.Ordinal))
         {
-            writer.WriteLine(",");
+            writer.WriteLine(',');
             writer.Write(i);
         }
 
@@ -191,7 +191,7 @@ public static class PartWriter
             writer.Write(".RelationshipTypeConst");
         }
 
-        writer.WriteLine(";");
+        writer.WriteLine(';');
     }
 
     static void WritePartConstraints(this IndentedTextWriter writer, OpenXmlGeneratorServices services, Part type)
@@ -252,7 +252,7 @@ public static class PartWriter
             {
                 writer.Write("internal const string ContentTypeConstant = ");
                 writer.WriteItem(type.ContentType);
-                writer.Write(";");
+                writer.Write(';');
             });
         }
 
@@ -262,7 +262,7 @@ public static class PartWriter
             {
                 writer.Write("internal const string RelationshipTypeConstant = ");
                 writer.WriteItem(type.RelationshipType);
-                writer.Write(";");
+                writer.Write(';');
             });
         }
     }
@@ -273,14 +273,14 @@ public static class PartWriter
         {
             writer.Write("string ITargetFeature.Extension => ");
             writer.WriteString(type.Extension);
-            writer.WriteLine(";");
+            writer.WriteLine(';');
         }
 
         if (type.Target is not null)
         {
             writer.Write("string ITargetFeature.Name => ");
             writer.WriteString(type.Target);
-            writer.WriteLine(";");
+            writer.WriteLine(';');
         }
 
         var types = new List<(string, string)>();
@@ -306,7 +306,7 @@ public static class PartWriter
             {
                 writer.Write("string ITargetFeature.Path => ");
                 writer.WriteString(general);
-                writer.WriteLine(";");
+                writer.WriteLine(';');
             }
         }
         else
@@ -324,14 +324,14 @@ public static class PartWriter
                     writer.Write(item.Item1);
                     writer.Write(" => ");
                     writer.WriteString(item.Item2);
-                    writer.WriteLine(",");
+                    writer.WriteLine(',');
                 }
 
                 if (type.Paths.General is { } general)
                 {
                     writer.Write("_ => ");
                     writer.WriteString(general);
-                    writer.WriteLine(",");
+                    writer.WriteLine(',');
                 }
                 else
                 {
@@ -395,7 +395,7 @@ public static class PartWriter
                 {
                     writer.Write("_rootElement = value as ");
                     writer.Write(apiName);
-                    writer.WriteLine(";");
+                    writer.WriteLine(';');
                 }
 
                 writer.WriteLine();
@@ -406,7 +406,7 @@ public static class PartWriter
         {
             writer.Write("internal override OpenXmlPartRootElement? PartRootElement => ");
             writer.Write(api.Class);
-            writer.Write(";");
+            writer.Write(';');
         });
 
         yield return new(ItemType.Property, api.Class, writer =>
@@ -482,11 +482,11 @@ public static class PartWriter
                 writer.WriteDocumentationComment($"Gets the {p.ApiName} of the {type.Name}");
                 writer.Write("public ");
                 writer.Write(returnType);
-                writer.Write(" ");
+                writer.Write(' ');
                 writer.Write(p.ApiName);
                 writer.Write(" => ");
                 writer.Write(expression);
-                writer.Write(";");
+                writer.Write(';');
             });
         });
 
@@ -498,8 +498,8 @@ public static class PartWriter
             writer.Write("internal ");
             writer.Write(type.Name);
             writer.WriteLine("()");
-            writer.WriteLine("{");
-            writer.Write("}");
+            writer.WriteLine('{');
+            writer.Write('}');
         });
     }
 
@@ -573,7 +573,7 @@ public static class PartWriter
         writer.Write(p.Name);
         writer.Write(" Add");
         writer.Write(p.Name);
-        writer.Write("(");
+        writer.Write('(');
 
         if (partParameter == AddPartParameter.ContentType)
         {
@@ -594,7 +594,7 @@ public static class PartWriter
             writer.Write(", string " + IdParameterName);
         }
 
-        writer.WriteLine(")");
+        writer.WriteLine(')');
 
         using (writer.AddBlock(options))
         {

@@ -21,9 +21,8 @@ public class DocumentValidatorTests
         "<w:rPr><w:strike /><w:vanish><!-- comments is OK --></w:vanish><w:webHidden><w:invalidChild /></w:webHidden></w:rPr>" +
         "<w:t>Run Text.</w:t><w:t><!-- comments is ok -->Text 2</w:t><w:t>Text 3.<invalidElement /></w:t></w:r>";
 
-        var target = new DocumentValidator(new(FileFormatVersions.Office2007));
         var openxmlElement = new Run(runOuterXml);
-        var result = target.Validate(openxmlElement);
+        var result = SchemaValidation.Validate(openxmlElement);
 
         await Assert.That(result).Count().IsEqualTo(2);
         await Assert.That(result[0].Node).IsSameReferenceAs(openxmlElement.LastChild);

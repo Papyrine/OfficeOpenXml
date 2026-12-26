@@ -80,7 +80,7 @@ public readonly struct BlockContainerView
                 }
             }
 
-            return string.Join("\n", blocks);
+            return string.Join('\n', blocks);
         }
     }
 

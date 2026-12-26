@@ -1,4 +1,3 @@
-using OfficeOpenXml.Word;
 using W = OfficeOpenXml.Wordprocessing;
 
 /// <summary>
@@ -16,7 +15,7 @@ public class TableSeparatorTests
     [Test]
     public async Task AParagraphAfterATableTakesTheSeparatorsPlace()
     {
-        using var document = Document.Create();
+        using var document = WDocument.Create();
         document.Body.AddTable(_ => _.Row("cell"));
         document.Body.Paragraph("after");
 
@@ -26,7 +25,7 @@ public class TableSeparatorTests
     [Test]
     public async Task ATableAtTheEndKeepsItsSeparator()
     {
-        using var document = Document.Create();
+        using var document = WDocument.Create();
         document.Body.Paragraph("before");
         document.Body.AddTable(_ => _.Row("cell"));
 
@@ -36,7 +35,7 @@ public class TableSeparatorTests
     [Test]
     public async Task TwoTablesKeepTheSeparatorBetweenThem()
     {
-        using var document = Document.Create();
+        using var document = WDocument.Create();
         document.Body.AddTable(_ => _.Row("first"));
         document.Body.AddTable(_ => _.Row("second"));
         document.Body.Paragraph("after");
@@ -49,7 +48,7 @@ public class TableSeparatorTests
     [Test]
     public async Task AHeadingAfterACursorTableHasNoBlankLineAboveIt()
     {
-        using var document = Document.Create();
+        using var document = WDocument.Create();
         var builder = document.Builder;
         using (builder.Table())
         {
@@ -66,7 +65,7 @@ public class TableSeparatorTests
     [Test]
     public async Task AnEmptyParagraphTheCallerAddsIsKept()
     {
-        using var document = Document.Create();
+        using var document = WDocument.Create();
         document.Body.AddTable(_ => _.Row("cell"));
         document.Body.AddParagraph();
         document.Body.Paragraph("after");
@@ -79,7 +78,7 @@ public class TableSeparatorTests
     [Test]
     public async Task AnExplicitBlankLineFromTheCursorIsKept()
     {
-        using var document = Document.Create();
+        using var document = WDocument.Create();
         var builder = document.Builder;
         using (builder.Table())
         {
@@ -96,9 +95,9 @@ public class TableSeparatorTests
     [Test]
     public async Task ARawTableGetsASeparatorToo()
     {
-        using var document = Document.Create();
-        document.Body.AppendElement(Table.Create().Row("first").ToOpenXml());
-        document.Body.AppendElement(Table.Create().Row("second").ToOpenXml());
+        using var document = WDocument.Create();
+        document.Body.AppendElement(WTable.Create().Row("first").ToOpenXml());
+        document.Body.AppendElement(WTable.Create().Row("second").ToOpenXml());
 
         // Through the escape hatch these used to go in back to back, and were read as one table.
         await Assert.That(Blocks(document)).IsEquivalentTo(["table", "empty", "table", "empty"], CollectionOrdering.Matching);
@@ -109,8 +108,8 @@ public class TableSeparatorTests
     [Test]
     public async Task ARawParagraphAfterATableTakesTheSeparatorsPlace()
     {
-        using var document = Document.Create();
-        document.Body.Append(Table.Create().Row("cell"));
+        using var document = WDocument.Create();
+        document.Body.Append(WTable.Create().Row("cell"));
         document.Body.AppendElement(new W.Paragraph(new W.Run(new W.Text("raw"))));
 
         await Assert.That(Blocks(document)).IsEquivalentTo(["table", "raw"], CollectionOrdering.Matching);
@@ -119,7 +118,7 @@ public class TableSeparatorTests
     [Test]
     public async Task ASectionBreakAfterATableTakesTheSeparatorsPlace()
     {
-        using var document = Document.Create();
+        using var document = WDocument.Create();
         document.Body.AddTable(_ => _.Row("cell"));
         document.Body.AddSection();
         document.Body.Paragraph("next");
@@ -130,7 +129,7 @@ public class TableSeparatorTests
     [Test]
     public async Task HeadersAndFootersDoTheSame()
     {
-        using var document = Document.Create();
+        using var document = WDocument.Create();
         var header = document.Body.Section.AddHeader();
         header.AddTable(_ => _.Row("logo"));
         header.Paragraph("after");
@@ -143,7 +142,7 @@ public class TableSeparatorTests
         DocumentAssert.IsValid(document);
     }
 
-    static List<string> Blocks(Document document)
+    static List<string> Blocks(WDocument document)
     {
         DocumentAssert.IsValid(document);
         using var stream = new MemoryStream(document.ToArray());

@@ -165,5 +165,5 @@ public abstract class OpenXmlComparableSimpleValue<T> : OpenXmlSimpleValue<T>,
     /// <param name="left">The left operand, or null.</param>
     /// <param name="right">The right operand, or null.</param>
     /// <returns>True if the left operand is greater than or equal to the right operand; otherwise, false.</returns>
-    public static bool operator >=(OpenXmlComparableSimpleValue<T> left, OpenXmlComparableSimpleValue<T> right) => left is null ? right is null : left.CompareTo(right) >= 0;
+    public static bool operator >=(OpenXmlComparableSimpleValue<T>? left, OpenXmlComparableSimpleValue<T>? right) => left is null ? right is null : left.CompareTo(right) >= 0;
 }

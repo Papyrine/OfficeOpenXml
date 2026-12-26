@@ -328,7 +328,7 @@ class MCContext
     int PushPreserveAttribute(MarkupCompatibilityAttributes attr)
     {
         var ret = 0;
-        if (attr is not null && attr.PreserveAttributes is not null && !attr.PreserveAttributes.Value.IsNullOrEmpty())
+        if (attr.PreserveAttributes is not null && !attr.PreserveAttributes.Value.IsNullOrEmpty())
         {
             ret = PushQName(currentPreserveAttr, attr.PreserveAttributes.Value);
         }
@@ -339,7 +339,7 @@ class MCContext
     int PushPreserveElement(MarkupCompatibilityAttributes attr)
     {
         var ret = 0;
-        if (attr is not null && attr.PreserveElements is not null && !attr.PreserveElements.Value.IsNullOrEmpty())
+        if (attr.PreserveElements is not null && !attr.PreserveElements.Value.IsNullOrEmpty())
         {
             ret = PushQName(currentPreserveEle, attr.PreserveElements.Value);
         }

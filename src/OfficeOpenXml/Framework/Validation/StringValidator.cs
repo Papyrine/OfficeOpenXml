@@ -2,8 +2,6 @@
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
 using System.Text.RegularExpressions;
-using OfficeOpenXml;
-using OfficeOpenXml.Validation;
 
 sealed class StringValidator : VersionedValidator, INameProvider
 {
@@ -23,19 +21,23 @@ sealed class StringValidator : VersionedValidator, INameProvider
             {
                 return qname;
             }
-            else if (IsToken)
+
+            if (IsToken)
             {
                 return token;
             }
-            else if (IsId)
+
+            if (IsId)
             {
                 return id;
             }
-            else if (IsNcName)
+
+            if (IsNcName)
             {
                 return ncName;
             }
-            else if (IsUri)
+
+            if (IsUri)
             {
                 return anyUri;
             }
@@ -93,7 +95,7 @@ sealed class StringValidator : VersionedValidator, INameProvider
         set => length = value;
     }
 
-    [System.Diagnostics.CodeAnalysis.SuppressMessage("Maintainability", "CA1508:Avoid dead conditional code", Justification = "Variable may be updated in callback")]
+    [SuppressMessage("Maintainability", "CA1508:Avoid dead conditional code", Justification = "Variable may be updated in callback")]
     protected override void ValidateVersion(ValidationContext context)
     {
         var current = context.Stack.Current;
@@ -168,13 +170,11 @@ sealed class StringValidator : VersionedValidator, INameProvider
                 InvalidEmpty(context, current, id, description);
                 return;
             }
-            else
-            {
-                context.CreateError(
-                    id: id,
-                    description: SR.Format(description, current.Property.QName, current.Value.InnerText, SR.Format(ValidationResources.Sch_StringIsNotValidValue, current.Value.InnerText, StringValidator.id)),
-                    errorType: ValidationErrorType.Schema);
-            }
+
+            context.CreateError(
+                id: id,
+                description: SR.Format(description, current.Property.QName, current.Value.InnerText, SR.Format(ValidationResources.Sch_StringIsNotValidValue, current.Value.InnerText, StringValidator.id)),
+                errorType: ValidationErrorType.Schema);
         }
         else if (IsNcName)
         {
@@ -185,13 +185,11 @@ sealed class StringValidator : VersionedValidator, INameProvider
                     InvalidEmpty(context, current, id, description);
                     return;
                 }
-                else
-                {
-                    context.CreateError(
-                        id: id,
-                        description: SR.Format(description, current.Property.QName, current.Value, SR.Format(ValidationResources.Sch_StringIsNotValidValue, current.Value, ncName)),
-                        errorType: ValidationErrorType.Schema);
-                }
+
+                context.CreateError(
+                    id: id,
+                    description: SR.Format(description, current.Property.QName, current.Value, SR.Format(ValidationResources.Sch_StringIsNotValidValue, current.Value, ncName)),
+                    errorType: ValidationErrorType.Schema);
             }
             else if (current.Value.InnerText is not null && current.Value.InnerText.Length > 255)
             {
@@ -208,13 +206,11 @@ sealed class StringValidator : VersionedValidator, INameProvider
                 InvalidEmpty(context, current, id, description);
                 return;
             }
-            else
-            {
-                context.CreateError(
-                    id: id,
-                    description: SR.Format(description, current.Property.QName, current.Value, SR.Format(ValidationResources.Sch_StringIsNotValidValue, current.Value, qname)),
-                    errorType: ValidationErrorType.Schema);
-            }
+
+            context.CreateError(
+                id: id,
+                description: SR.Format(description, current.Property.QName, current.Value, SR.Format(ValidationResources.Sch_StringIsNotValidValue, current.Value, qname)),
+                errorType: ValidationErrorType.Schema);
         }
         else if (IsToken && !TokenRestriction.VerifyTOKEN(str.InnerText))
         {
@@ -230,15 +226,13 @@ sealed class StringValidator : VersionedValidator, INameProvider
                 InvalidEmpty(context, current, id, description);
                 return;
             }
-            else
-            {
-                context.CreateError(
-                    id: id,
-                    description: SR.Format(description, current.Property.QName, str.InnerText, SR.Format(ValidationResources.Sch_StringIsNotValidValue, str.InnerText, "Uri")),
-                    errorType: ValidationErrorType.Schema);
-            }
+
+            context.CreateError(
+                id: id,
+                description: SR.Format(description, current.Property.QName, str.InnerText, SR.Format(ValidationResources.Sch_StringIsNotValidValue, str.InnerText, "Uri")),
+                errorType: ValidationErrorType.Schema);
         }
-        else if (Pattern is not null && str.Value is not null && Regex is Regex regex && !regex.IsMatch(str.Value))
+        else if (Pattern is not null && str.Value is not null && !Regex.IsMatch(str.Value))
         {
             context.CreateError(
                 id: id,

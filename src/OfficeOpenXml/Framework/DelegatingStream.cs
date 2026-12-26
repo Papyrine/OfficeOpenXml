@@ -37,11 +37,7 @@ abstract class DelegatingStream : Stream
 
     #endregion Properties
 
-    protected DelegatingStream(Stream innerStream)
-    {
-        Debug.Assert(innerStream != null);
-        this.innerStream = innerStream!;
-    }
+    protected DelegatingStream(Stream innerStream) => this.innerStream = innerStream;
 
     protected override void Dispose(bool disposing)
     {
@@ -73,17 +69,17 @@ abstract class DelegatingStream : Stream
 
     public override int ReadByte() => innerStream.ReadByte();
 
-    public override Task<int> ReadAsync(byte[] buffer, int offset, int count, CancellationToken cancellationToken) => innerStream.ReadAsync(buffer, offset, count, cancellationToken);
+    public override Task<int> ReadAsync(byte[] buffer, int offset, int count, Cancel cancellationToken) => innerStream.ReadAsync(buffer, offset, count, cancellationToken);
 
 #if NET
-    public override ValueTask<int> ReadAsync(Memory<byte> buffer, CancellationToken cancellationToken = default) => innerStream.ReadAsync(buffer, cancellationToken);
+    public override ValueTask<int> ReadAsync(Memory<byte> buffer, Cancel cancellationToken = default) => innerStream.ReadAsync(buffer, cancellationToken);
 #endif
 
 #if NET
     public override void CopyTo(Stream destination, int bufferSize) => innerStream.CopyTo(destination, bufferSize);
 #endif
 
-    public override Task CopyToAsync(Stream destination, int bufferSize, CancellationToken cancellationToken) => innerStream.CopyToAsync(destination, bufferSize, cancellationToken);
+    public override Task CopyToAsync(Stream destination, int bufferSize, Cancel cancellationToken) => innerStream.CopyToAsync(destination, bufferSize, cancellationToken);
 
     #endregion Read
 
@@ -91,7 +87,7 @@ abstract class DelegatingStream : Stream
 
     public override void Flush() => innerStream.Flush();
 
-    public override Task FlushAsync(CancellationToken cancellationToken) => innerStream.FlushAsync(cancellationToken);
+    public override Task FlushAsync(Cancel cancellationToken) => innerStream.FlushAsync(cancellationToken);
 
     public override void SetLength(long value) => innerStream.SetLength(value);
 
@@ -103,10 +99,10 @@ abstract class DelegatingStream : Stream
 
     public override void WriteByte(byte value) => innerStream.WriteByte(value);
 
-    public override Task WriteAsync(byte[] buffer, int offset, int count, CancellationToken cancellationToken) => innerStream.WriteAsync(buffer, offset, count, cancellationToken);
+    public override Task WriteAsync(byte[] buffer, int offset, int count, Cancel cancellationToken) => innerStream.WriteAsync(buffer, offset, count, cancellationToken);
 
 #if NET
-    public override ValueTask WriteAsync(ReadOnlyMemory<byte> buffer, CancellationToken cancellationToken = default) => innerStream.WriteAsync(buffer, cancellationToken);
+    public override ValueTask WriteAsync(ReadOnlyMemory<byte> buffer, Cancel cancellationToken = default) => innerStream.WriteAsync(buffer, cancellationToken);
 #endif
 
     public override IAsyncResult BeginWrite(byte[] buffer, int offset, int count, AsyncCallback? callback, object? state) => innerStream.BeginWrite(buffer, offset, count, callback, state);

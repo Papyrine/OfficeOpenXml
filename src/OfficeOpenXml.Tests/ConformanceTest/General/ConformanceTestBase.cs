@@ -17,17 +17,17 @@ public abstract class ConformanceTestBase<TPackage, TElement>
 
         using (var package = OpenDocument(stream, true))
         {
-            var elements = await GetElements(package);
+            var element = (await GetElements(package)).First();
 
-            await preTest(elements.First());
-            update(elements.First());
+            await preTest(element);
+            update(element);
         }
 
         using (var package = OpenDocument(stream, false))
         {
-            var elements = await GetElements(package);
+            var element = (await GetElements(package)).First();
 
-            await postTest(elements.First());
+            await postTest(element);
         }
     }
 

@@ -298,10 +298,7 @@ public class TableFormat :
             properties.TableCellMarginDefault = margin;
         }
 
-        if (Look.ToOpenXml() is { } look)
-        {
-            properties.TableLook = look;
-        }
+        properties.TableLook = Look.ToOpenXml();
 
         if (Caption != null)
         {

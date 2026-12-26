@@ -942,7 +942,7 @@ public partial class Luminance : PercentageType
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("a:val"), true, 0, true, 100000, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("a:val"), 0, true, 100000, true));
     }
 
     /// <inheritdoc/>
@@ -5737,7 +5737,7 @@ public partial class LuminanceEffect : OpenXmlLeafElement
             {
                 aBuilder.AddValidator(new NumberValidator() { MinInclusive = (-100000L), MaxInclusive = (100000L) });
             });
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("a:val"), true, 0, true, 100000, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("a:val"), 0, true, 100000, true));
     }
 
     /// <inheritdoc/>
@@ -20830,8 +20830,8 @@ public partial class DashStop : OpenXmlLeafElement
                 aBuilder.AddValidator(RequiredValidator.Instance);
                 aBuilder.AddValidator(new NumberValidator() { MinInclusive = (0L) });
             });
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("a:d"), true, 1, true, double.PositiveInfinity, true));
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("a:sp"), true, 1, true, double.PositiveInfinity, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("a:d"), 1, true, double.PositiveInfinity, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("a:sp"), 1, true, double.PositiveInfinity, true));
     }
 
     /// <inheritdoc/>
@@ -23027,8 +23027,8 @@ public partial class TableCell : OpenXmlCompositeElement
             new ElementParticle(OfficeOpenXml.Drawing.TableCellProperties.ElementType, 0, 1),
             new ElementParticle(OfficeOpenXml.Drawing.ExtensionList.ElementType, 0, 1)
         };
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("a:rowSpan"), true, 1, true, double.PositiveInfinity, true));
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("a:gridSpan"), true, 1, true, double.PositiveInfinity, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("a:rowSpan"), 1, true, double.PositiveInfinity, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("a:gridSpan"), 1, true, double.PositiveInfinity, true));
     }
 
     /// <summary>

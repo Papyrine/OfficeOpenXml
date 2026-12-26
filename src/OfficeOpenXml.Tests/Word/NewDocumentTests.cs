@@ -1,5 +1,4 @@
 using System.Text.RegularExpressions;
-using OfficeOpenXml.Word;
 using W = OfficeOpenXml.Wordprocessing;
 
 /// <summary>
@@ -29,15 +28,15 @@ public class NewDocumentTests
         var bytes = Create(overload);
         DocumentAssert.IsValid(bytes);
 
-        using var read = DocumentView.Open(bytes);
+        using var read = WDocumentView.Open(bytes);
         var font = read.Styles.DefaultFont!;
         await Assert.That(font.Name).IsEqualTo("Calibri");
-        await Assert.That(font.Size).IsEqualTo(Length.FromPoints(12));
-        await Assert.That(font.SizeComplexScript).IsEqualTo(Length.FromPoints(12));
+        await Assert.That(font.Size).IsEqualTo(WLength.FromPoints(12));
+        await Assert.That(font.SizeComplexScript).IsEqualTo(WLength.FromPoints(12));
 
         var paragraph = read.Styles.DefaultParagraphFormat!;
-        await Assert.That(paragraph.SpaceAfter).IsEqualTo(Length.FromPoints(8));
-        await Assert.That(paragraph.LineSpacingRule).IsEqualTo(LineSpacingRule.Multiple);
+        await Assert.That(paragraph.SpaceAfter).IsEqualTo(WLength.FromPoints(8));
+        await Assert.That(paragraph.LineSpacingRule).IsEqualTo(WLineSpacingRule.Multiple);
         // Not 1.15: Word's line is 278/240, which is the 13.9pt it reports at 12pt.
         await Assert.That(paragraph.LineSpacingMultiple).IsEqualTo(278d / 240);
     }
@@ -66,7 +65,7 @@ public class NewDocumentTests
     [Test]
     public async Task EastAsianAndComplexScriptTextKeepsTheThemeFonts()
     {
-        using var document = Document.Create();
+        using var document = WDocument.Create();
         var styles = DocumentAssert.PartXml(document, "styles")!;
 
         // Word's fallback for those scripts is the theme's body fonts, not Calibri. Naming a face
@@ -79,7 +78,7 @@ public class NewDocumentTests
     [Test]
     public async Task ContentInANewDocumentResolvesToTheDefaults()
     {
-        using var document = Document.Create();
+        using var document = WDocument.Create();
         document.Body.Paragraph("text");
 
         using var read = DocumentAssert.Read(document);
@@ -87,25 +86,25 @@ public class NewDocumentTests
 
         var font = read.Formatting.FontFor(paragraph.Runs.Single(), paragraph);
         await Assert.That(font.Name).IsEqualTo("Calibri");
-        await Assert.That(font.Size).IsEqualTo(Length.FromPoints(12));
+        await Assert.That(font.Size).IsEqualTo(WLength.FromPoints(12));
 
         var format = read.Formatting.FormatFor(paragraph);
-        await Assert.That(format.SpaceAfter).IsEqualTo(Length.FromPoints(8));
+        await Assert.That(format.SpaceAfter).IsEqualTo(WLength.FromPoints(8));
     }
 
     [Test]
     public async Task SetDefaultsWithOnlyASizeKeepsTheFace()
     {
-        using var document = Document.Create();
+        using var document = WDocument.Create();
         document.Styles.SetDefaults(_ => _.Size = 11);
 
         var bytes = DocumentAssert.IsValid(document);
-        using var read = DocumentView.Open(bytes);
+        using var read = WDocumentView.Open(bytes);
 
         // Replacing the half instead dropped the rFonts, and Word laid the document out in Times
         // New Roman while other viewers picked a sans face of their own.
         var font = read.Styles.DefaultFont!;
-        await Assert.That(font.Size).IsEqualTo(Length.FromPoints(11));
+        await Assert.That(font.Size).IsEqualTo(WLength.FromPoints(11));
         await Assert.That(font.NameAscii).IsEqualTo("Calibri");
         await Assert.That(font.NameHighAnsi).IsEqualTo("Calibri");
         var fonts = DocDefaults(bytes).RunPropertiesDefault!.RunPropertiesBaseStyle!.RunFonts!;
@@ -114,25 +113,25 @@ public class NewDocumentTests
 
         // The paragraph half was not given, so it is untouched.
         var paragraph = read.Styles.DefaultParagraphFormat!;
-        await Assert.That(paragraph.SpaceAfter).IsEqualTo(Length.FromPoints(8));
+        await Assert.That(paragraph.SpaceAfter).IsEqualTo(WLength.FromPoints(8));
         await Assert.That(paragraph.LineSpacingMultiple).IsEqualTo(278d / 240);
     }
 
     [Test]
     public async Task SetDefaultsWithOnlyAFaceKeepsTheSize()
     {
-        using var document = Document.Create();
+        using var document = WDocument.Create();
         document.Styles.SetDefaults(_ => _.Name = "Arial");
 
         var bytes = DocumentAssert.IsValid(document);
-        using var read = DocumentView.Open(bytes);
+        using var read = WDocumentView.Open(bytes);
 
         // A font default with a face and no size is 10pt in Word.
         var font = read.Styles.DefaultFont!;
         await Assert.That(font.NameAscii).IsEqualTo("Arial");
         await Assert.That(font.NameHighAnsi).IsEqualTo("Arial");
-        await Assert.That(font.Size).IsEqualTo(Length.FromPoints(12));
-        await Assert.That(font.SizeComplexScript).IsEqualTo(Length.FromPoints(12));
+        await Assert.That(font.Size).IsEqualTo(WLength.FromPoints(12));
+        await Assert.That(font.SizeComplexScript).IsEqualTo(WLength.FromPoints(12));
 
         // Naming a face is about Latin text. East Asian and complex-script text stay on the theme
         // fonts, because naming nothing for them in Word moves them to Times New Roman.
@@ -146,7 +145,7 @@ public class NewDocumentTests
     [Test]
     public async Task SetDefaultsNamingEveryScriptReplacesTheThemeReferences()
     {
-        using var document = Document.Create();
+        using var document = WDocument.Create();
         document.Styles.SetDefaults(
             _ =>
             {
@@ -169,28 +168,28 @@ public class NewDocumentTests
     [Test]
     public async Task SetDefaultsWithOnlyTheSpaceAfterKeepsTheLine()
     {
-        using var document = Document.Create();
+        using var document = WDocument.Create();
         document.Styles.SetDefaults(paragraph: _ => _.SpaceAfter = 0);
 
         var bytes = DocumentAssert.IsValid(document);
-        using var read = DocumentView.Open(bytes);
+        using var read = WDocumentView.Open(bytes);
 
         // A paragraph default that states only the space after is single-spaced in Word.
         var paragraph = read.Styles.DefaultParagraphFormat!;
-        await Assert.That(paragraph.SpaceAfter).IsEqualTo(Length.Zero);
-        await Assert.That(paragraph.LineSpacingRule).IsEqualTo(LineSpacingRule.Multiple);
+        await Assert.That(paragraph.SpaceAfter).IsEqualTo(WLength.Zero);
+        await Assert.That(paragraph.LineSpacingRule).IsEqualTo(WLineSpacingRule.Multiple);
         await Assert.That(paragraph.LineSpacingMultiple).IsEqualTo(278d / 240);
 
         // The font half was not given, so it is untouched.
         var font = read.Styles.DefaultFont!;
         await Assert.That(font.Name).IsEqualTo("Calibri");
-        await Assert.That(font.Size).IsEqualTo(Length.FromPoints(12));
+        await Assert.That(font.Size).IsEqualTo(WLength.FromPoints(12));
     }
 
     [Test]
     public async Task SetDefaultsCanStillAskForSingleSpacing()
     {
-        using var document = Document.Create();
+        using var document = WDocument.Create();
         document.Styles.SetDefaults(
             paragraph: _ =>
             {
@@ -198,24 +197,24 @@ public class NewDocumentTests
                 _.LineSpacingMultiple = 1;
             });
 
-        using var read = DocumentView.Open(DocumentAssert.IsValid(document));
+        using var read = WDocumentView.Open(DocumentAssert.IsValid(document));
         var paragraph = read.Styles.DefaultParagraphFormat!;
-        await Assert.That(paragraph.SpaceAfter).IsEqualTo(Length.Zero);
-        await Assert.That(paragraph.LineSpacingRule).IsEqualTo(LineSpacingRule.Multiple);
+        await Assert.That(paragraph.SpaceAfter).IsEqualTo(WLength.Zero);
+        await Assert.That(paragraph.LineSpacingRule).IsEqualTo(WLineSpacingRule.Multiple);
         await Assert.That(paragraph.LineSpacingMultiple).IsEqualTo(1);
     }
 
     [Test]
     public async Task SetDefaultsPutsWhatItAddsWhereTheSchemaSays()
     {
-        using var document = Document.Create();
+        using var document = WDocument.Create();
         // Bold and colour go between the rFonts and the sz already there, and lang after them.
         document.Styles.SetDefaults(
             _ =>
             {
                 _.Language = "en-AU";
-                _.Color = Color.Parse("FF0000");
-                _.Bold = Toggle.On;
+                _.Color = WColor.Parse("FF0000");
+                _.Bold = WToggle.On;
             });
 
         var bytes = DocumentAssert.IsValid(document);
@@ -268,13 +267,13 @@ public class NewDocumentTests
             }
         };
 
-        using var document = Document.OpenForAppend(Template(null, docDefaults));
+        using var document = WDocument.OpenForAppend(Template(null, docDefaults));
         document.Styles.SetDefaults(
             font => font.Name = "Arial",
             paragraph =>
             {
                 paragraph.SpaceAfter = 0;
-                paragraph.FirstLineIndent = Length.FromPoints(36);
+                paragraph.FirstLineIndent = WLength.FromPoints(36);
             });
 
         var bytes = DocumentAssert.IsValid(document);
@@ -307,9 +306,9 @@ public class NewDocumentTests
     [Test]
     public async Task SetDefaultsDoesNotDuplicateTheDefaultsElement()
     {
-        using var document = Document.Create();
+        using var document = WDocument.Create();
         document.Styles.SetDefaults(_ => _.Size = 10, _ => _.SpaceAfter = 0);
-        document.Styles.EnsureBuiltIn(BuiltInStyle.Heading1);
+        document.Styles.EnsureBuiltIn(WBuiltInStyle.Heading1);
 
         var styles = DocumentAssert.PartXml(document, "styles")!;
         await Assert.That(Regex.Matches(styles, "<w:docDefaults>").Count).IsEqualTo(1);
@@ -325,7 +324,7 @@ public class NewDocumentTests
     {
         // A template that states neither: what it says, or does not, is what the appended content
         // is meant to inherit, so appending to it must not write a new document's values in.
-        using var document = Document.OpenForAppend(Template(null));
+        using var document = WDocument.OpenForAppend(Template(null));
         document.Body.Paragraph("appended");
 
         using var stream = new MemoryStream(document.ToArray());
@@ -338,8 +337,8 @@ public class NewDocumentTests
     [Test]
     public async Task EvenPageHeadersGoAheadOfCompat()
     {
-        using var document = Document.Create();
-        document.Body.Section.AddHeader(HeaderFooterKind.Even).Paragraph("Even");
+        using var document = WDocument.Create();
+        document.Body.Section.AddHeader(WHeaderFooterKind.Even).Paragraph("Even");
         document.Body.Paragraph("Body.");
 
         DocumentAssert.IsValid(document);
@@ -361,8 +360,8 @@ public class NewDocumentTests
         settings.AppendChild(new W.Compatibility());
         settings.AppendChild(new W.Rsids());
 
-        using var document = Document.OpenForAppend(Template(settings));
-        document.Body.Section.AddHeader(HeaderFooterKind.Even).Paragraph("Even");
+        using var document = WDocument.OpenForAppend(Template(settings));
+        document.Body.Section.AddHeader(WHeaderFooterKind.Even).Paragraph("Even");
 
         DocumentAssert.IsValid(document);
         await Assert.That(
@@ -370,7 +369,7 @@ public class NewDocumentTests
             .IsEquivalentTo(["defaultTabStop", "evenAndOddHeaders", "compat", "rsids"], CollectionOrdering.Matching);
     }
 
-    static List<string> SettingsChildren(Document document)
+    static List<string> SettingsChildren(WDocument document)
     {
         using var stream = new MemoryStream(document.ToArray());
         using var package = WordprocessingDocument.Open(stream, false);
@@ -385,14 +384,14 @@ public class NewDocumentTests
         {
             case CreateOverload.InMemory:
             {
-                using var document = Document.Create();
+                using var document = WDocument.Create();
                 document.Body.Paragraph("text");
                 return document.ToArray();
             }
             case CreateOverload.Stream:
             {
                 var stream = new MemoryStream();
-                using (var document = Document.Create(stream))
+                using (var document = WDocument.Create(stream))
                 {
                     document.Body.Paragraph("text");
                 }
@@ -403,7 +402,7 @@ public class NewDocumentTests
             {
                 using var directory = new TempDirectory();
                 var path = directory.BuildPath("document.docx");
-                using (var document = Document.Create(path))
+                using (var document = WDocument.Create(path))
                 {
                     document.Body.Paragraph("text");
                 }

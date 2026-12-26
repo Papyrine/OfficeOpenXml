@@ -87,7 +87,7 @@ public class OpenXmlMiscNode : OpenXmlElement
     /// <summary>
     /// Gets the type of XML node.
     /// </summary>
-    public XmlNodeType XmlNodeType { get; private set; }
+    public XmlNodeType XmlNodeType { get; }
 
     /// <inheritdoc/>
     public override bool HasChildren => false;
@@ -274,8 +274,6 @@ public class OpenXmlMiscNode : OpenXmlElement
             case XmlNodeType.Entity:
                 break;
 
-            case XmlNodeType.DocumentFragment:
-            case XmlNodeType.EndEntity:
             default:
                 break;
         }

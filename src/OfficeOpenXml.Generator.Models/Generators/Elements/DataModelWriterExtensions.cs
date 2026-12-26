@@ -147,14 +147,14 @@ public static class DataModelWriterExtensions
         {
             writer.Write("using ");
             writer.Write(ns);
-            writer.WriteLine(";");
+            writer.WriteLine(';');
         }
 
         writer.WriteLine();
 
         writer.Write("namespace ");
         writer.Write(services.GetNamespaceApi(model.TargetNamespace));
-        writer.WriteLine(";");
+        writer.WriteLine(';');
         writer.WriteLine();
 
         var delimiter = writer.TrackDelimiter(separator: string.Empty, newLineCount: 2);
@@ -198,11 +198,11 @@ public static class DataModelWriterExtensions
         // Some types don't hide a field of a base class, so their "new" gets CS0109. The start of the file turns that off
         writer.Write("internal static readonly new OpenXmlQualifiedName ElementQName = ");
         writer.WriteQName(services, element.Name.QName);
-        writer.WriteLine(";");
+        writer.WriteLine(';');
 
         writer.Write("internal static readonly new OpenXmlQualifiedName ElementTypeName = ");
         writer.WriteQName(services, element.Name.Type);
-        writer.WriteLine(";");
+        writer.WriteLine(';');
 
         writer.Write("internal static readonly new OpenXmlSchemaType ElementType = new(ElementQName, ElementTypeName);");
         if (endLastLine)
@@ -264,7 +264,7 @@ public static class DataModelWriterExtensions
 
                 writer.WriteDocumentationComment($"Initializes a new instance of the {className} class.");
                 writer.Write(element.GetAccessibility());
-                writer.Write(" ");
+                writer.Write(' ');
                 writer.Write(className);
                 writer.WriteLine("()");
 
@@ -378,12 +378,12 @@ public static class DataModelWriterExtensions
 
                 if (v.Type is not null)
                 {
-                    writer.Write("<");
+                    writer.Write('<');
                     writer.Write(services.GetSimpleType(v.Type, v.IsList));
-                    writer.Write(">");
+                    writer.Write('>');
                 }
 
-                writer.Write("(");
+                writer.Write('(');
                 writer.WriteValidator(v);
                 writer.WriteLine(");");
             }
@@ -401,7 +401,7 @@ public static class DataModelWriterExtensions
             {
                 writer.Write("builder.Availability = ");
                 writer.WriteItem(containingType.Version);
-                writer.WriteLine(";");
+                writer.WriteLine(';');
             }
 
             if (!containingType.IsDerived)
@@ -486,30 +486,30 @@ public static class DataModelWriterExtensions
 
                                     if (validator.Type is not null)
                                     {
-                                        writer.Write("<");
+                                        writer.Write('<');
                                         writer.Write(services.GetSimpleType(validator.Type, validator.IsList));
-                                        writer.Write(">");
+                                        writer.Write('>');
                                     }
 
-                                    writer.Write("(");
+                                    writer.Write('(');
                                     writer.WriteValidator(validator);
                                     writer.WriteLine(");");
                                 }
                             }
                         }
 
-                        writer.Write(")");
+                        writer.Write(')');
                     }
                 }
 
-                writer.WriteLine(";");
+                writer.WriteLine(';');
             }
 
             if (containingType.Particle is not null)
             {
                 writer.Write("builder.Particle = ");
                 writer.WriteParticle(services, containingType, containingType.Particle);
-                writer.WriteLine(";");
+                writer.WriteLine(';');
             }
 
             StringSchematronVisitor.WriteSchematrons(writer, "builder", services.GetSchematrons(containingType.Name.QName));
@@ -560,7 +560,7 @@ public static class DataModelWriterExtensions
             writer.Write(className);
             writer.Write(".ElementType) as ");
             writer.Write(className);
-            writer.WriteLine(";");
+            writer.WriteLine(';');
 
             writer.Write("set => SetElement(value, ");
             writer.Write(className);
@@ -574,7 +574,7 @@ public static class DataModelWriterExtensions
         writer.WriteString(services.GetNamespaceInfo(qname.Prefix).Uri);
         writer.Write(", ");
         writer.WriteString(qname.Name);
-        writer.Write(")");
+        writer.Write(')');
     }
 
     internal static void WriteTypedName(this IndentedTextWriter writer, OpenXmlGeneratorServices services, TypedQName typed)
@@ -583,7 +583,7 @@ public static class DataModelWriterExtensions
         writer.WriteQName(services, typed.Type);
         writer.Write(", ");
         writer.WriteQName(services, typed.QName);
-        writer.Write(")");
+        writer.Write(')');
     }
 
     static void WriteAttributeProperty(this IndentedTextWriter writer, OpenXmlGeneratorServices services, SchemaAttribute attribute, List<string>? attributeStrings = null)
@@ -672,7 +672,7 @@ public static class DataModelWriterExtensions
         writer.Write(som.Name);
         writer.Write(" : IEnumValue, IEnumValueFactory<");
         writer.Write(som.Name);
-        writer.WriteLine(">");
+        writer.WriteLine('>');
 
         using (writer.AddBlock(new()
                {
@@ -712,7 +712,7 @@ public static class DataModelWriterExtensions
 
             writer.Write("private string InternalValue => _value ?? ");
             writer.WriteString(som.Facets[0].Value);
-            writer.WriteLine(";");
+            writer.WriteLine(';');
 
             if (som.Facets.Any(f => f.Version > som.Version))
             {
@@ -729,20 +729,20 @@ public static class DataModelWriterExtensions
                             writer.WriteString(f.Value, isConstant: true);
                             writer.Write(" => ");
                             writer.WriteEnum("FileFormatVersions", f.Version);
-                            writer.WriteLine(",");
+                            writer.WriteLine(',');
                         }
                     }
 
                     writer.Write("_ => ");
                     writer.WriteEnum("FileFormatVersions", som.Version);
-                    writer.WriteLine(",");
+                    writer.WriteLine(',');
                 }
             }
             else
             {
                 writer.Write("FileFormatVersions IEnumValue.Version => ");
                 writer.WriteEnum("FileFormatVersions", som.Version);
-                writer.WriteLine(";");
+                writer.WriteLine(';');
             }
 
             foreach (var f in som.Facets)
@@ -760,7 +760,7 @@ public static class DataModelWriterExtensions
 
                 writer.Write("public static ");
                 writer.Write(som.Name);
-                writer.Write(" ");
+                writer.Write(' ');
 
                 writer.Write(f.Name);
 
@@ -782,7 +782,7 @@ public static class DataModelWriterExtensions
 
         writer.Write("internal ");
         writer.Write(className);
-        writer.Write("(");
+        writer.Write('(');
         writer.Write(type.Part);
         writer.WriteLine(" ownerPart) : base(ownerPart)");
         using (writer.AddBlock(new()
@@ -852,7 +852,7 @@ public static class DataModelWriterExtensions
         {
             writer.Write("get => OpenXmlPart as ");
             writer.Write(type.Part);
-            writer.WriteLine(";");
+            writer.WriteLine(';');
 
             writer.WriteLine("internal set => OpenXmlPart = value;");
         }
@@ -876,7 +876,7 @@ public static class DataModelWriterExtensions
                 },
             });
             writer.Write(element.GetAccessibility());
-            writer.Write(" ");
+            writer.Write(' ');
             writer.Write(className);
             writer.WriteLine("(string text) : base(text)");
 
@@ -916,7 +916,7 @@ public static class DataModelWriterExtensions
             delimiter.AddDelimiter();
             writer.WriteDocumentationComment(comments);
             writer.Write(element.GetAccessibility());
-            writer.Write(" ");
+            writer.Write(' ');
             writer.Write(className);
             writer.WriteLine("(IEnumerable<OpenXmlElement> childElements) : base(childElements)");
 
@@ -930,7 +930,7 @@ public static class DataModelWriterExtensions
             delimiter.AddDelimiter();
             writer.WriteDocumentationComment(comments);
             writer.Write(element.GetAccessibility());
-            writer.Write(" ");
+            writer.Write(' ');
             writer.Write(className);
             writer.WriteLine("(params OpenXmlElement[] childElements) : base(childElements)");
 
@@ -953,7 +953,7 @@ public static class DataModelWriterExtensions
                 },
             });
             writer.Write(element.GetAccessibility());
-            writer.Write(" ");
+            writer.Write(' ');
             writer.Write(className);
             writer.WriteLine("(string outerXml) : base(outerXml)");
 

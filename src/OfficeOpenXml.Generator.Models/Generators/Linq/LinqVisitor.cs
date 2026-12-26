@@ -71,16 +71,13 @@ class LinqVisitor(OpenXmlGeneratorServices services)
             {
                 if (classNames.Add(@base!))
                 {
-                    if (FindBaseClass(@base) is { } foundElements)
+                    foreach (var found in FindBaseClass(@base))
                     {
-                        foreach (var found in foundElements)
-                        {
-                            VisitType(parent, found);
-                            @base = found.BaseClass;
-                        }
-
-                        continue;
+                        VisitType(parent, found);
+                        @base = found.BaseClass;
                     }
+
+                    continue;
                 }
 
                 @base = null;

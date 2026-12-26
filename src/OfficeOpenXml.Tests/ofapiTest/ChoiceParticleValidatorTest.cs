@@ -72,7 +72,7 @@ public class ChoiceParticleValidatorTest
 
         // invalid child in last
         rRowColumn.RemoveChild(errorChild);
-        errorChild = rRowColumn.AppendChild(new Paragraph());
+        rRowColumn.AppendChild(new Paragraph());
         log.Validate(target, validationContext);
 
         await Verify(log.ToString());
@@ -163,7 +163,7 @@ public class ChoiceParticleValidatorTest
 
         // invalid child in last
         ffData.RemoveChild(errorChild);
-        errorChild = ffData.AppendChild(new Paragraph());
+        ffData.AppendChild(new Paragraph());
         log.Validate(target, validationContext);
 
         await Verify(log.ToString());
@@ -260,7 +260,7 @@ public class ChoiceParticleValidatorTest
 
         // second is invalid
         fldChar.RemoveChild(errorChild);
-        errorChild = fldChar.AppendChild(new Paragraph());
+        fldChar.AppendChild(new Paragraph());
         log.Validate(target, validationContext);
 
         validationContext.Clear();
@@ -268,7 +268,6 @@ public class ChoiceParticleValidatorTest
         // dup first child
         fldChar.RemoveAllChildren();
         fldChar.Append(new FieldData(), new FieldData());
-        errorChild = fldChar.LastChild;
         log.Validate(target, validationContext);
 
         validationContext.Clear();
@@ -276,7 +275,6 @@ public class ChoiceParticleValidatorTest
         // two different
         fldChar.RemoveAllChildren();
         fldChar.Append(new FieldData(), new FormFieldData());
-        errorChild = fldChar.LastChild;
         log.Validate(target, validationContext);
 
         validationContext.Clear();
@@ -284,7 +282,6 @@ public class ChoiceParticleValidatorTest
         // two different
         fldChar.RemoveAllChildren();
         fldChar.Append(new FormFieldData(), new FieldData());
-        errorChild = fldChar.LastChild;
         log.Validate(target, validationContext);
 
         await Verify(log.ToString());

@@ -16,7 +16,7 @@ record Schematron1_1(ElementReference Type, AttributeReference Attribute) : ISch
     // ((@a=1 or @a=2 or @a=3) and (@b=4 or @b=5 or @b=6)) or (@b!=4 and @b!=5 and @b!=6)
     public static IEnumerable<ISchematron> Parse(SchematronEntry data, SyntaxTree tree)
     {
-        var contextElements = ParseContext.ParseContextElement(data.Context, [data.Test]);
+        var contextElements = ParseContext.ParseContextElement(data.Context);
         foreach (var type in contextElements)
         {
             var attribute = ParseContext.ParseAttribute(data.Test);

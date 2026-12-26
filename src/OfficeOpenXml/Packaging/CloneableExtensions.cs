@@ -177,7 +177,7 @@ public static class CloneableExtensions
     /// <param name="package">The specified instance of Package.</param>
     /// <param name="openSettings">The advanced settings for opening a document.</param>
     /// <returns>The cloned OpenXml package.</returns>
-    public static TPackage Clone<TPackage>(this TPackage openXmlPackage, Package package, OpenSettings openSettings)
+    public static TPackage Clone<TPackage>(this TPackage openXmlPackage, Package package, OpenSettings? openSettings)
         where TPackage : OpenXmlPackage
     {
         ArgumentNullException.ThrowIfNull(openXmlPackage);

@@ -9,9 +9,9 @@ namespace OfficeOpenXml.Tests.WorkBookPr;
 
 public class TestEntities
 {
-    string? WorkbookPrExtUri { get; set; }
+    string? WorkbookPrExtUri { get; }
 
-    string? AbsolutePathUri { get; set; }
+    string? AbsolutePathUri { get; }
 
     public TestEntities(Stream stream)
     {
@@ -40,7 +40,7 @@ public class TestEntities
     /// <summary>
     /// Editing workbookPr element
     /// </summary>
-    internal async Task EditElements(Stream stream)
+    internal static async Task EditElements(Stream stream)
     {
         using var package = SpreadsheetDocument.Open(stream, true, new()
         {
@@ -60,7 +60,7 @@ public class TestEntities
     /// </summary>
     /// <param name="stream">Target Excel stream</param>
     /// <param name="log">Logger</param>
-    internal async Task VerifyElements(Stream stream)
+    internal static async Task VerifyElements(Stream stream)
     {
         using var package = SpreadsheetDocument.Open(stream, false, new()
         {
@@ -156,8 +156,10 @@ public class TestEntities
         };
         workbookExtension.AddNamespaceDeclaration("x15", "http://schemas.microsoft.com/office/spreadsheetml/2010/11/main");
 
-        var workbookProperties = new X15.WorkbookProperties();
-        workbookProperties.ChartTrackingReferenceBase = false;
+        var workbookProperties = new X15.WorkbookProperties
+        {
+            ChartTrackingReferenceBase = false
+        };
 
         workbookExtension.AppendChild(workbookProperties);
         workbookExtensionList.AppendChild(workbookExtension);
@@ -168,7 +170,7 @@ public class TestEntities
     /// </summary>
     /// <param name="stream">Target Excel stream</param>
     /// <param name="log">Logger</param>
-    internal async Task VerifyAddElements(Stream stream)
+    internal static async Task VerifyAddElements(Stream stream)
     {
         using var package = SpreadsheetDocument.Open(stream, false, new()
         {

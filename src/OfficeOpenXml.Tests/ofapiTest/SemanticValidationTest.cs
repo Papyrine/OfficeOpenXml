@@ -15,7 +15,7 @@ public class SemanticValidationTest
         var errShowsUp = false;
         foreach (var error in errors)
         {
-            if (error.Description == "Attribute 'totalsRowLabel' should be absent when the value of attribute 'totalsRowFunction' is 'custom'.")
+            if (error.Description == errorDescription)
             {
                 errShowsUp = true;
                 break;

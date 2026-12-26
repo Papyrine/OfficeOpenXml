@@ -22,7 +22,7 @@ public static class VerifyElement
         {
             SdtBlock sdtBlock;
             SdtCell sdtCell;
-            W15.SdtRepeatedSection sdtRepeatedSection;
+            W15.Appearance? appearance;
             int elementNum;
 
             switch (tag.Val!.Value)
@@ -51,14 +51,10 @@ public static class VerifyElement
                 case ConstStr.TestTagStrings.TagContent03:
                     sdtBlock = tag.Ancestors<SdtBlock>().First();
 
-                    elementNum = sdtBlock.SdtProperties!.Descendants<W15.Appearance>().Count();
+                    appearance = sdtBlock.SdtProperties!.Descendants<W15.Appearance>().FirstOrDefault();
 
-                    await Assert.That(elementNum).IsNotEqualTo(0);
-
-                    if (elementNum != 0)
-                    {
-                        await Assert.That(sdtBlock.SdtProperties.Descendants<W15.Appearance>().First().Val!.Value).IsEqualTo(W15.SdtAppearance.Tags);
-                    }
+                    await Assert.That(appearance).IsNotNull();
+                    await Assert.That(appearance.Val!.Value).IsEqualTo(W15.SdtAppearance.Tags);
 
                     break;
 
@@ -66,14 +62,10 @@ public static class VerifyElement
                 case ConstStr.TestTagStrings.TagContent04:
                     sdtBlock = tag.Ancestors<SdtBlock>().First();
 
-                    elementNum = sdtBlock.SdtProperties!.Descendants<W15.Appearance>().Count();
+                    appearance = sdtBlock.SdtProperties!.Descendants<W15.Appearance>().FirstOrDefault();
 
-                    await Assert.That(elementNum).IsNotEqualTo(0);
-
-                    if (elementNum != 0)
-                    {
-                        await Assert.That(sdtBlock.SdtProperties.Descendants<W15.Appearance>().First().Val!.Value).IsEqualTo(W15.SdtAppearance.Hidden);
-                    }
+                    await Assert.That(appearance).IsNotNull();
+                    await Assert.That(appearance.Val!.Value).IsEqualTo(W15.SdtAppearance.Hidden);
 
                     break;
 
@@ -81,11 +73,11 @@ public static class VerifyElement
                 case ConstStr.TestTagStrings.TagContent05:
                     sdtBlock = tag.Ancestors<SdtBlock>().First();
 
-                    elementNum = sdtBlock.SdtProperties!.Descendants<W15.Appearance>().Count();
+                    appearance = sdtBlock.SdtProperties!.Descendants<W15.Appearance>().FirstOrDefault();
 
-                    if (elementNum != 0)
+                    if (appearance is not null)
                     {
-                        await Assert.That(sdtBlock.SdtProperties.Descendants<W15.Appearance>().First().Val!.Value).IsEqualTo(W15.SdtAppearance.BoundingBox);
+                        await Assert.That(appearance.Val!.Value).IsEqualTo(W15.SdtAppearance.BoundingBox);
                     }
 
                     break;
@@ -94,10 +86,10 @@ public static class VerifyElement
                 case ConstStr.TestTagStrings.TagContent06:
                     sdtBlock = tag.Ancestors<SdtBlock>().First();
 
-                    elementNum = sdtBlock.SdtProperties!.Descendants<W15.Color>().Count();
+                    var color = sdtBlock.SdtProperties!.Descendants<W15.Color>().FirstOrDefault();
 
-                    await Assert.That(elementNum).IsNotEqualTo(0);
-                    await Assert.That(sdtBlock.SdtProperties.Descendants<W15.Color>().First().Val!.Value).IsEqualTo(ConstStr.TestColorValues.TestColor);
+                    await Assert.That(color).IsNotNull();
+                    await Assert.That(color.Val!.Value).IsEqualTo(ConstStr.TestColorValues.TestColor);
                     break;
 
                 // Tag is "Test1.3.2"
@@ -131,7 +123,7 @@ public static class VerifyElement
                 case ConstStr.TestTagStrings.TagContent10:
                     sdtBlock = tag.Ancestors<SdtBlock>().First();
 
-                    sdtRepeatedSection = sdtBlock.SdtProperties!.Descendants<W15.SdtRepeatedSection>().First();
+                    var sdtRepeatedSection = sdtBlock.SdtProperties!.Descendants<W15.SdtRepeatedSection>().First();
 
                     await Assert.That(sdtRepeatedSection.DoNotAllowInsertDeleteSection!.Val!.Value).IsFalse().Because("Do not have the expected value element. Its values is \"0\" or \"false\".");
                     break;
@@ -139,16 +131,10 @@ public static class VerifyElement
                 // Tag is "Test1.4.4"
                 case ConstStr.TestTagStrings.TagContent11:
                     sdtBlock = tag.Ancestors<SdtBlock>().First();
-                    var sectionTitles = sdtBlock.Descendants<W15.SectionTitle>();
-                    if (sectionTitles.Any())
-                    {
-                        await Assert.That(sectionTitles.First().Val!.Value).Contains("TEST_TEST");
-                    }
-                    else
-                    {
-                        Assert.Fail("SectionTitle is not detected.");
-                    }
+                    var sectionTitle = sdtBlock.Descendants<W15.SectionTitle>().FirstOrDefault();
 
+                    await Assert.That(sectionTitle).IsNotNull();
+                    await Assert.That(sectionTitle.Val!.Value).Contains("TEST_TEST");
                     break;
 
                 // Tag is "Test1.5.1_1"

@@ -14,7 +14,7 @@ public class TestEntities
     /// </summary>
     /// <param name="stream">Target Excel stream</param>
     /// <param name="log">Logger</param>
-    internal void EditAttribute(Stream stream)
+    internal static void EditAttribute(Stream stream)
     {
         using var package = PresentationDocument.Open(stream, true);
         package.PresentationPart!.SlideMasterParts.First().ThemePart!.Theme!.ThemeId!.Value = themeId2;
@@ -25,7 +25,7 @@ public class TestEntities
     /// </summary>
     /// <param name="stream">Target Excel stream</param>
     /// <param name="log">Logger</param>
-    internal async Task VerifyAttribute(Stream stream)
+    internal static async Task VerifyAttribute(Stream stream)
     {
         using var package = PresentationDocument.Open(stream, false);
         await Assert.That(package.PresentationPart!.SlideMasterParts.First().ThemePart!.Theme!.ThemeId!.Value).IsEqualTo(themeId2);
@@ -36,7 +36,7 @@ public class TestEntities
     /// </summary>
     /// <param name="stream">Target Excel stream</param>
     /// <param name="log">Logger</param>
-    internal void DeletAttribute(Stream stream)
+    internal static void DeletAttribute(Stream stream)
     {
         using var package = PresentationDocument.Open(stream, true);
         package.PresentationPart!.SlideMasterParts.First().ThemePart!.Theme!.ThemeId = null;
@@ -47,7 +47,7 @@ public class TestEntities
     /// </summary>
     /// <param name="stream">Target Excel stream</param>
     /// <param name="log">Logger</param>
-    internal async Task VerifyDeletedAttribute(Stream stream)
+    internal static async Task VerifyDeletedAttribute(Stream stream)
     {
         using var package = PresentationDocument.Open(stream, false);
         await Assert.That(package.PresentationPart!.SlideMasterParts.First().ThemePart!.Theme!.ThemeId is null).IsTrue().Because($"Theme id attribute is not deleted. ID value=[{package.PresentationPart.SlideMasterParts.First().ThemePart!.Theme!.ThemeId}]");
@@ -58,7 +58,7 @@ public class TestEntities
     /// </summary>
     /// <param name="stream">Target excel stream</param>
     /// <param name="log">Logger</param>
-    internal void AddAttribute(Stream stream)
+    internal static void AddAttribute(Stream stream)
     {
         using var package = PresentationDocument.Open(stream, true);
         package.PresentationPart!.SlideMasterParts.First().ThemePart!.Theme!.ThemeId = themeId1;
@@ -69,7 +69,7 @@ public class TestEntities
     /// </summary>
     /// <param name="stream">Target Excel stream</param>
     /// <param name="log">Logger</param>
-    internal async Task VerifyAddedAttribute(Stream stream)
+    internal static async Task VerifyAddedAttribute(Stream stream)
     {
         using var package = PresentationDocument.Open(stream, false);
         await Assert.That(package.PresentationPart!.SlideMasterParts.First().ThemePart!.Theme!.ThemeId!.Value).IsEqualTo(themeId1);

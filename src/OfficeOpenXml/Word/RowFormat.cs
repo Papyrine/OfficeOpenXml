@@ -149,7 +149,7 @@ public class RowFormat :
 
         if (CantSplit.IsSet)
         {
-            properties.Append(Toggles.OnOffOnly<W.CantSplit>(CantSplit)!);
+            properties.Append(Toggles.OnOffOnly<W.CantSplit>(CantSplit));
         }
 
         if (Height is { } height)
@@ -172,7 +172,7 @@ public class RowFormat :
 
         if (IsHeader.IsSet)
         {
-            properties.Append(Toggles.OnOffOnly<W.TableHeader>(IsHeader)!);
+            properties.Append(Toggles.OnOffOnly<W.TableHeader>(IsHeader));
         }
 
         return properties;

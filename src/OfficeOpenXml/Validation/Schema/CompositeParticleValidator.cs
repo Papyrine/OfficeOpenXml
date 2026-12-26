@@ -2,7 +2,6 @@
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
 using OfficeOpenXml;
-using OfficeOpenXml.Validation;
 
 /// <summary>
 /// Base class for composite particle - sequence, choice, all, group. Defines some common functions.
@@ -236,7 +235,6 @@ abstract class CompositeParticleValidator : ParticleValidator
             child = validationContext.GetFirstChildMc();
             validationContext.CollectExpectedChildren = true;
             particleMatchInfo.Reset(child);
-            particleMatchInfo.ExpectedChildren.Clear();
             TryMatch(particleMatchInfo, validationContext);
             validationContext.CollectExpectedChildren = false;
 

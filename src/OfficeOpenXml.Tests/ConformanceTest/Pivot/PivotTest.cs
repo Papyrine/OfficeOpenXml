@@ -25,8 +25,8 @@ public class PivotTest
 
         var connectionTestEntities = new ConnectionTestEntities(stream);
 
-        connectionTestEntities.DeleteElement(stream);
-        await connectionTestEntities.VerifyDeletedElement(stream);
+        ConnectionTestEntities.DeleteElement(stream);
+        await ConnectionTestEntities.VerifyDeletedElement(stream);
     }
 
     [Test]

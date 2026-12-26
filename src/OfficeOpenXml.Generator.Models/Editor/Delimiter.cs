@@ -23,7 +23,7 @@ public struct Delimiter(IndentedTextWriter writer, string separator, int newLine
             }
             else
             {
-                writer.Write(" ");
+                writer.Write(' ');
             }
         }
 

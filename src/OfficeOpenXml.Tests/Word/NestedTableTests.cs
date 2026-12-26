@@ -1,4 +1,3 @@
-using OfficeOpenXml.Word;
 using W = OfficeOpenXml.Wordprocessing;
 
 /// <summary>
@@ -16,7 +15,7 @@ public class NestedTableTests
     [Test]
     public async Task TwoNestedTablesStayTwoTables()
     {
-        using var document = Document.Create();
+        using var document = WDocument.Create();
         var cell = OuterCell(document);
         cell.AddTable(_ => _.Row("first"));
         cell.AddTable(_ => _.Row("second"));
@@ -34,7 +33,7 @@ public class NestedTableTests
     [Test]
     public async Task AParagraphAfterANestedTableTakesTheSeparatorsPlace()
     {
-        using var document = Document.Create();
+        using var document = WDocument.Create();
         var cell = OuterCell(document);
         cell.AddTable(_ => _.Row("inner"));
         cell.Paragraph("after");
@@ -45,7 +44,7 @@ public class NestedTableTests
     [Test]
     public async Task ANestedTableAtTheEndOfTheCellKeepsItsSeparator()
     {
-        using var document = Document.Create();
+        using var document = WDocument.Create();
         var cell = OuterCell(document);
         cell.Paragraph("before");
         cell.AddTable(_ => _.Row("inner"));
@@ -56,7 +55,7 @@ public class NestedTableTests
     [Test]
     public async Task AnEmptyParagraphTheCallerAddsIsKept()
     {
-        using var document = Document.Create();
+        using var document = WDocument.Create();
         var cell = OuterCell(document);
         cell.AddTable(_ => _.Row("inner"));
         cell.AddParagraph();
@@ -70,10 +69,10 @@ public class NestedTableTests
     [Test]
     public async Task ARawTableGetsASeparatorToo()
     {
-        using var document = Document.Create();
+        using var document = WDocument.Create();
         OuterCell(document)
-            .AppendElement(Table.Create().Row("first").ToOpenXml())
-            .AppendElement(Table.Create().Row("second").ToOpenXml());
+            .AppendElement(WTable.Create().Row("first").ToOpenXml())
+            .AppendElement(WTable.Create().Row("second").ToOpenXml());
 
         DocumentAssert.IsValid(document);
         using var read = DocumentAssert.Read(document);
@@ -85,7 +84,7 @@ public class NestedTableTests
     [Test]
     public async Task ARawParagraphAfterANestedTableTakesTheSeparatorsPlace()
     {
-        using var document = Document.Create();
+        using var document = WDocument.Create();
         var cell = OuterCell(document);
         cell.AddTable(_ => _.Row("inner"));
         cell.AppendElement(new W.Paragraph(new W.Run(new W.Text("raw"))));
@@ -96,7 +95,7 @@ public class NestedTableTests
     [Test]
     public async Task ASeparatorWrittenIntoIsKept()
     {
-        using var document = Document.Create();
+        using var document = WDocument.Create();
         var cell = OuterCell(document);
         cell.AddTable(_ => _.Row("inner"));
 
@@ -113,7 +112,7 @@ public class NestedTableTests
     {
         // The cursor writes into a cell through Cell.Container after opening it, so nothing the
         // cell does on its own may put a paragraph in first.
-        using var document = Document.Create();
+        using var document = WDocument.Create();
         var builder = document.Builder;
         using (builder.Table())
         {
@@ -124,20 +123,20 @@ public class NestedTableTests
         await Assert.That(Blocks(document)).IsEquivalentTo(["cell"], CollectionOrdering.Matching);
     }
 
-    static Cell OuterCell(Document document) =>
+    static WCell OuterCell(WDocument document) =>
         document.Body.AddTable().AddRow().AddCell();
 
-    static CellView SingleCell(DocumentView read) =>
+    static WCellView SingleCell(WDocumentView read) =>
         read.Body.Tables.Single().Rows.Single().Cells.Single();
 
-    static List<string> Blocks(Document document)
+    static List<string> Blocks(WDocument document)
     {
         DocumentAssert.IsValid(document);
         using var read = DocumentAssert.Read(document);
         return Blocks(SingleCell(read));
     }
 
-    static List<string> Blocks(CellView cell) =>
+    static List<string> Blocks(WCellView cell) =>
         cell.ToOpenXml().ChildElements
             .Where(_ => _ is not W.TableCellProperties)
             .Select(Describe)

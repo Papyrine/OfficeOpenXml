@@ -501,8 +501,6 @@ public class OpenXmlPartReader : OpenXmlReader
     /// <remarks>Current will move to the end tag of the parent if no more sibling element.</remarks>
     bool MoveToNextSibling()
     {
-        Debug.Assert(xmlReader is not null);
-
         if (elementState == ElementState.EOF)
         {
             return false;

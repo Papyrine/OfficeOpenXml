@@ -1,21 +1,18 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-static class ValidatorExtension
+static class SchemaValidation
 {
     /// <summary>
     /// Validate the DOM tree under the specified OpenXmlElement.
     /// </summary>
-    /// <param name="schemaValidator">The schemaValidator.</param>
     /// <param name="openXmlElement">The root of the sub tree.</param>
     /// <returns>Returns the validation result in ValidationResult.</returns>
     /// <remarks>
     /// Only schema validating.
     /// </remarks>
-    public static List<ValidationErrorInfo> Validate(this DocumentValidator schemaValidator, OpenXmlElement openXmlElement)
+    public static List<ValidationErrorInfo> Validate(OpenXmlElement openXmlElement)
     {
-        Debug.Assert(openXmlElement is not null);
-
         Debug.Assert(!(openXmlElement is OpenXmlUnknownElement or OpenXmlMiscNode));
 
         // Can not just validate AlternateContent / Choice / Fallback
@@ -25,7 +22,7 @@ static class ValidatorExtension
 
         validationContext.Stack.Push(element: openXmlElement);
 
-        schemaValidator.Validate(validationContext);
+        DocumentValidator.Validate(validationContext);
 
         return validationContext.Errors;
     }

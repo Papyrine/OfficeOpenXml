@@ -242,7 +242,7 @@ public class WordTableTests
     {
         var table = WordHtmlConverter.ToElements(html).Single();
 
-        await Assert.That(string.Join(",", table.Elements<TableRow>().Select(_ => _.InnerText))).IsEqualTo(expected);
+        await Assert.That(string.Join(',', table.Elements<TableRow>().Select(_ => _.InnerText))).IsEqualTo(expected);
     }
 
     // colspan="100" is a common way to say "span every column". The columns it names past the last

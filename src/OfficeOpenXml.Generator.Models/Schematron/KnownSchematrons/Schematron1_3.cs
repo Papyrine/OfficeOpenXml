@@ -19,7 +19,7 @@ record Schematron1_3(ElementReference Type, AttributeReference Attribute, double
     {
         var paraNodes = tree.PreorderTraverse().Where(n => !n.Children.Any()).ToArray();
 
-        var contextElements = ParseContext.ParseContextElement(data.Context, [paraNodes[0].Text]);
+        var contextElements = ParseContext.ParseContextElement(data.Context);
 
         foreach (var type in contextElements)
         {
@@ -62,7 +62,7 @@ record Schematron1_3(ElementReference Type, AttributeReference Attribute, double
             return uint.Parse(input.Slice(2).ToString(), NumberStyles.HexNumber, CultureInfo.InvariantCulture);
         }
 
-        if (input.EndsWith("f".AsSpan(), StringComparison.Ordinal))
+        if (input.EndsWith('f'))
         {
             input = input.Slice(0, input.Length - 1);
         }

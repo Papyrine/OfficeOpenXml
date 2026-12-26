@@ -17,7 +17,7 @@ public readonly struct TableView
     /// The table's text, rows joined by newlines and cells within a row by tabs.
     /// </summary>
     public string Text =>
-        string.Join("\n", Rows.Select(_ => _.Text));
+        string.Join('\n', Rows.Select(_ => _.Text));
 
     /// <summary>
     /// The rows in the table, top to bottom.

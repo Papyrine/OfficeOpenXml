@@ -1,7 +1,6 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System.Diagnostics.CodeAnalysis;
 using OfficeOpenXml.Features;
 
 namespace OfficeOpenXml.Packaging;
@@ -637,7 +636,7 @@ public abstract class OpenXmlPart : OpenXmlPartContainer
             base.Write(buffer, offset, count);
         }
 
-        public override Task WriteAsync(byte[] buffer, int offset, int count, CancellationToken cancellationToken)
+        public override Task WriteAsync(byte[] buffer, int offset, int count, Cancel cancellationToken)
         {
             NotifyOfWrite();
             return base.WriteAsync(buffer, offset, count, cancellationToken);
@@ -650,7 +649,7 @@ public abstract class OpenXmlPart : OpenXmlPartContainer
             base.Write(buffer);
         }
 
-        public override ValueTask WriteAsync(ReadOnlyMemory<byte> buffer, CancellationToken cancellationToken = default)
+        public override ValueTask WriteAsync(ReadOnlyMemory<byte> buffer, Cancel cancellationToken = default)
         {
             NotifyOfWrite();
             return base.WriteAsync(buffer, cancellationToken);

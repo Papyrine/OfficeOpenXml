@@ -266,7 +266,7 @@ static class ColorParser
     static bool IsTransparent(ReadOnlySpan<char> alpha)
     {
         alpha = alpha.Trim();
-        if (alpha.EndsWith("%".AsSpan(), StringComparison.Ordinal))
+        if (alpha.EndsWith('%'))
         {
             alpha = alpha[..^1];
         }
@@ -279,7 +279,7 @@ static class ColorParser
     static bool TryParseComponent(ReadOnlySpan<char> value, out int component)
     {
         value = value.Trim();
-        if (value.EndsWith("%".AsSpan(), StringComparison.Ordinal))
+        if (value.EndsWith('%'))
         {
             if (double.TryParse(value[..^1], NumberStyles.Float, CultureInfo.InvariantCulture, out var percent))
             {

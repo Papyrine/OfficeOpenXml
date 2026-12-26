@@ -1,4 +1,3 @@
-using OfficeOpenXml.Word;
 
 /// <summary>
 /// Conditional table formatting — what makes a table style more than a set of borders.

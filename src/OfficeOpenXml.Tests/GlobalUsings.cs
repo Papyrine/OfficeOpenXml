@@ -1,3 +1,4 @@
+global using System.Diagnostics.CodeAnalysis;
 global using System.IO.Packaging;
 global using System.Xml;
 global using System.Xml.Linq;

@@ -92,7 +92,7 @@ public class BugRegressionTest : OpenXmlDomTestBase
                 })));
 
         // an empty "AlternateContent"
-        var errors = validator.Validate(p); // should no hang, no OOM
+        var errors = validator.Validate(p).ToList(); // should no hang, no OOM
 
         var items = errors.OrderBy(e => e.Id).ToList();
         await Assert.That(items).Count().IsEqualTo(2);
@@ -107,13 +107,13 @@ public class BugRegressionTest : OpenXmlDomTestBase
         {
             Requires = "w14"
         });
-        errors = validator.Validate(p); // should no hang, no OOM
+        errors = validator.Validate(p).ToList(); // should no hang, no OOM
         await Assert.That(errors).HasSingleItem();
         await Assert.That(errors.ElementAt(0).RelatedNode).IsSameReferenceAs(p.FirstChild.NextSibling()!.FirstChild!.NextSibling());
 
         // append an empty "Fallback"
         acb.AppendChild(new AlternateContentFallback());
-        errors = validator.Validate(p); // should no hang, no OOM
+        errors = validator.Validate(p).ToList(); // should no hang, no OOM
         await Assert.That(errors).HasSingleItem();
         await Assert.That(errors.ElementAt(0).RelatedNode).IsSameReferenceAs(p.FirstChild.NextSibling()!.FirstChild!.NextSibling());
     }
@@ -332,11 +332,11 @@ public class BugRegressionTest : OpenXmlDomTestBase
 
         var fp = new Office2010.Excel.FormControlProperties();
 
-        var errors = validator.Validate(fp);
+        var errors = validator.Validate(fp).ToList();
         await Assert.That(errors).IsEmpty();
 
         fp.AppendChild(new Office2010.Excel.BorderColor());
-        errors = validator.Validate(fp);
+        errors = validator.Validate(fp).ToList();
         await Assert.That(errors).HasSingleItem();
         await Assert.That(errors.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
         await Assert.That(errors.First().Id).IsEqualTo("Sch_InvalidElementContentExpectingComplex");
@@ -356,7 +356,7 @@ public class BugRegressionTest : OpenXmlDomTestBase
         };
 
         // In Office2007, the OleObject has no children.
-        var errors = validator.Validate(element);
+        var errors = validator.Validate(element).ToList();
         await Assert.That(errors).HasSingleItem();
         await Assert.That(errors.First().Node).IsSameReferenceAs(element);
         await Assert.That(errors.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
@@ -364,7 +364,7 @@ public class BugRegressionTest : OpenXmlDomTestBase
 
         // Office2010, no error on OleObject, but an error on EmbeddedObjectProperties.
         var o14Validator = new OpenXmlValidator(FileFormatVersions.Office2010);
-        errors = o14Validator.Validate(element);
+        errors = o14Validator.Validate(element).ToList();
         await Assert.That(errors).HasSingleItem();
         await Assert.That(errors.First().Node).IsSameReferenceAs(element.EmbeddedObjectProperties);
         await Assert.That(errors.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
@@ -386,7 +386,7 @@ public class BugRegressionTest : OpenXmlDomTestBase
             }
         };
 
-        var errors = validator.Validate(element);
+        var errors = validator.Validate(element).ToList();
         await Assert.That(errors).HasSingleItem();
         await Assert.That(errors.First().Node).IsSameReferenceAs(element);
         await Assert.That(errors.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
@@ -404,7 +404,7 @@ public class BugRegressionTest : OpenXmlDomTestBase
         tcmd.AppendChild(new TopMargin());
         var errorChild = tcmd.AppendChild(new LeftMargin()); // LeftMargin is wrong element, it should be TableCellLeftMargin, but the two element has same element tag.
 
-        var errors = validator.Validate(tcmd);
+        var errors = validator.Validate(tcmd).ToList();
         await Assert.That(errors).HasSingleItem();
         await Assert.That(errors.First().Node).IsSameReferenceAs(tcmd);
         await Assert.That(errors.First().RelatedNode).IsSameReferenceAs(errorChild);
@@ -426,7 +426,7 @@ public class BugRegressionTest : OpenXmlDomTestBase
         var rsidR = paragraph.GetAttribute("rsidR", paragraph.NamespaceUri);
         var newattr = new OpenXmlAttribute(rsidR.LocalName, rsidR.NamespaceUri, "0102");
         paragraph.SetAttribute(newattr);
-        var errors = validator.Validate(paragraph);
+        var errors = validator.Validate(paragraph).ToList();
         await Assert.That(errors).HasSingleItem();
         await Assert.That(errors.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
         await Assert.That(errors.First().Id).IsEqualTo("Sch_AttributeValueDataTypeDetailed");
@@ -522,7 +522,7 @@ public class BugRegressionTest : OpenXmlDomTestBase
         var validator = new OpenXmlValidator(version);
 
         var p = new Paragraph(new SectionProperties());
-        var errors = validator.Validate(p);
+        var errors = validator.Validate(p).ToList();
         await Assert.That(errors).HasSingleItem();
         await Assert.That(errors.First().Node).IsSameReferenceAs(p);
         await Assert.That(errors.First().Description).EndsWith("List of possible elements expected: <http://schemas.openxmlformats.org/wordprocessingml/2006/main:pPr>.");
@@ -564,13 +564,13 @@ public class BugRegressionTest : OpenXmlDomTestBase
         {
             Uri = "test"
         };
-        var errors = validator.Validate(ext);
+        var errors = validator.Validate(ext).ToList();
         await Assert.That(errors).IsEmpty();
 
         // CT_Extension in PPT, <xsd:any > without minOccurs
         var pext = new Extension();
         pext.Uri = "http://www.live.com";
-        errors = validator.Validate(pext);
+        errors = validator.Validate(pext).ToList();
         await Assert.That(errors).HasSingleItem();
         await Assert.That(errors.First().Description).EndsWith("any element in namespace '##any'.");
     }
@@ -582,7 +582,7 @@ public class BugRegressionTest : OpenXmlDomTestBase
         var validator = new OpenXmlValidator(version);
 
         var element = new OfficeOpenXml.Drawing.Spreadsheet.Shape();
-        var errors = validator.Validate(element);
+        var errors = validator.Validate(element).ToList();
         await Assert.That(errors).HasSingleItem();
         await Assert.That(errors.First().Description.LastIndexOf(" List of possible elements expected:")).IsEqualTo("The element has incomplete content.".Length);
     }
@@ -594,7 +594,7 @@ public class BugRegressionTest : OpenXmlDomTestBase
         var validator = new OpenXmlValidator(version);
 
         var element = new OfficeOpenXml.Drawing.Spreadsheet.Shape();
-        var errors = validator.Validate(element);
+        var errors = validator.Validate(element).ToList();
         await Assert.That(errors).HasSingleItem();
         await Assert.That(errors.First().Description.LastIndexOf(" List of possible elements expected:")).IsEqualTo("The element has incomplete content.".Length);
 

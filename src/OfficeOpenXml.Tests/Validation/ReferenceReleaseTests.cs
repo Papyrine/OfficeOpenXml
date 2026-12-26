@@ -39,7 +39,7 @@ public class ReferenceReleaseTests
     }
 
     [MethodImpl(MethodImplOptions.NoInlining)]
-    WeakReference RunWordprocessing(OpenXmlValidator validator)
+    static WeakReference RunWordprocessing(OpenXmlValidator validator)
     {
         using var ms = new MemoryStream();
         using (var document = WordprocessingDocument.Create(ms, WordprocessingDocumentType.Document))
@@ -57,7 +57,7 @@ public class ReferenceReleaseTests
     }
 
     [MethodImpl(MethodImplOptions.NoInlining)]
-    WeakReference RunSpreadsheet(OpenXmlValidator validator)
+    static WeakReference RunSpreadsheet(OpenXmlValidator validator)
     {
         using var ms = new MemoryStream();
         using (var spreadsheet = SpreadsheetDocument.Create(ms, SpreadsheetDocumentType.Workbook))
@@ -75,7 +75,7 @@ public class ReferenceReleaseTests
     }
 
     [MethodImpl(MethodImplOptions.NoInlining)]
-    WeakReference RunPresentation(OpenXmlValidator validator)
+    static WeakReference RunPresentation(OpenXmlValidator validator)
     {
         using var ms = new MemoryStream();
         using (var presentation = PresentationDocument.Create(ms, PresentationDocumentType.Presentation))

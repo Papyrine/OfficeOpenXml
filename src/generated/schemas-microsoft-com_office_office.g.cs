@@ -1366,10 +1366,10 @@ public partial class Extrusion : OpenXmlLeafElement
             .AddAttribute("lightposition2", a => a.LightPosition2)
             .AddAttribute("lightlevel2", a => a.LightLevel2)
             .AddAttribute("lightharsh2", a => a.LightHarsh2);
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("ovml:facet"), true, 1, true, 65536, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("ovml:facet"), 1, true, 65536, true));
         builder.AddConstraint(new AttributeValuePatternConstraint(builder.CreateQName("ovml:edge"), @"(\d{1,5}|1[0-6][0-8]\d{3}|1690[0-8]\d|16909[0-3])pt"));
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("ovml:orientationangle"), true, -32767, true, 32767, true));
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("ovml:skewangle"), true, -32767, true, 32767, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("ovml:orientationangle"), -32767, true, 32767, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("ovml:skewangle"), -32767, true, 32767, true));
     }
 
     /// <inheritdoc/>
@@ -2018,8 +2018,8 @@ public partial class BottomStroke : StrokeChildType
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("ovml:weight"), true, 0, true, 20116800, true));
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("ovml:miterlimit"), true, double.NegativeInfinity, true, 32767, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("ovml:weight"), 0, true, 20116800, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("ovml:miterlimit"), double.NegativeInfinity, true, 32767, true));
     }
 
     /// <inheritdoc/>

@@ -164,7 +164,7 @@ public class CodeGenSanityTest : OpenXmlDomTestBase
         OuterXml,
     }
 
-    Dr.Theme BuildRootElementFromPart(ThemePart part, RootElementConstructors buildWay)
+    static Dr.Theme BuildRootElementFromPart(ThemePart part, RootElementConstructors buildWay)
     {
         Dr.Theme root;
         switch (buildWay)

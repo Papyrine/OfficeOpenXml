@@ -152,6 +152,6 @@ public class OpenXmlElementContextTests
     public static IEnumerable<Func<XmlReaderSettings>> GetXmlReaders()
     {
         yield return () => new OpenXmlElementContext(new OpenXmlNamespaceResolver(), new ElementMetadataFactoryFeature()).XmlReaderSettings;
-        yield return () => OpenXmlElementContext.CreateDefaultXmlReaderSettings();
+        yield return OpenXmlElementContext.CreateDefaultXmlReaderSettings;
     }
 }

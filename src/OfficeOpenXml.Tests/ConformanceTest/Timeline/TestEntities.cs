@@ -215,7 +215,7 @@ public class TestEntities
     /// <param name="package">The document to look in</param>
     /// <param name="slicerName">Timeline name</param>
     /// <returns>Timeline name match Timeline</returns>
-    Timeline GetTimeLine(SpreadsheetDocument package, string tileLineName)
+    static Timeline GetTimeLine(SpreadsheetDocument package, string tileLineName)
     {
         foreach (var worksheetPart in package.WorkbookPart!.WorksheetParts)
         {

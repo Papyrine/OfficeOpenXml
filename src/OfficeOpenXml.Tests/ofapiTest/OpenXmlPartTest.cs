@@ -21,8 +21,7 @@ public class OpenXmlPartTest
         using var stream = GetStream(TestFiles.Complex0docx);
         using var testDocument = WordprocessingDocument.Open(stream, false);
         OpenXmlPart? target = testDocument.MainDocumentPart!;
-        OpenXmlPartRootElement? actual;
-        actual = target!.RootElement;
+        var actual = target!.RootElement;
         await Assert.That(actual).IsTypeOf<Document>();
         await Assert.That(actual).IsSameReferenceAs(testDocument.MainDocumentPart!.Document);
 
@@ -47,7 +46,7 @@ public class OpenXmlPartTest
         using (var partStream = mainPart.GetStream(FileMode.OpenOrCreate, FileAccess.Write))
         using (var textWriter = new StreamWriter(partStream))
         {
-            textWriter.WriteLine(" ");
+            textWriter.WriteLine(' ');
         }
 
         await Assert.That(mainPart.Document).IsNull();
@@ -259,7 +258,7 @@ public class OpenXmlPartTest
 
         extendedPart.DeletePart(subPart);
 
-        extendedPart.DeletePart(extendedPart.GetSubPartOfType<ImagePart>()!);
+        extendedPart.DeletePart(extendedPart.GetSubPartOfType<ImagePart>());
         await Assert.That(extendedPart.GetSubPartOfType<ImagePart>()).IsNull();
 
         extendedPart.DeleteParts(extendedPart.GetPartsOfType<ImagePart>().ToArray());

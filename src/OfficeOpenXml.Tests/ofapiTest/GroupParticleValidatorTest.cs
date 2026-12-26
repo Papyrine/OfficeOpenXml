@@ -239,7 +239,6 @@ public class GroupParticleValidatorTest
         validationContext.Clear();
 
         // order wrong
-        errorChild = sectPr.FirstChild;
         sectPr.PrependChild(new SectionType());
         log.Validate(target, validationContext);
 
@@ -263,7 +262,7 @@ public class GroupParticleValidatorTest
 
         // out of order error
         sectPr.AppendChild(new SectionPropertiesChange());
-        errorChild = sectPr.AppendChild(new SectionType());
+        sectPr.AppendChild(new SectionType());
         log.Validate(target, validationContext);
 
         await Verify(log.ToString());

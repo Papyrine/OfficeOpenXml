@@ -1,8 +1,6 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using OfficeOpenXml;
-
 /// <summary>
 /// This struct represents a way to access elements in a structured way based on its compiled particle.
 /// </summary>
@@ -53,7 +51,7 @@ readonly struct ParticleCollection : IEnumerable<OpenXmlElement>
     /// <summary>
     /// Gets a value indicating whether the collection has value or not.
     /// </summary>
-    public bool IsNil => compiled is null || elementPath is null;
+    public bool IsNil => elementPath is null;
 
     /// <summary>
     /// Adds an element into the collection at the appropriate location.
@@ -117,7 +115,8 @@ readonly struct ParticleCollection : IEnumerable<OpenXmlElement>
             {
                 return data.PreviousSibling();
             }
-            else if (compared == 0)
+
+            if (compared == 0)
             {
                 var result = enumerator.Current;
 
@@ -128,7 +127,8 @@ readonly struct ParticleCollection : IEnumerable<OpenXmlElement>
 
                 return result;
             }
-            else if (data == element.LastChild)
+
+            if (data == element.LastChild)
             {
                 return data;
             }

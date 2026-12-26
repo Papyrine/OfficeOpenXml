@@ -1,4 +1,3 @@
-using OfficeOpenXml.Word;
 using W = OfficeOpenXml.Wordprocessing;
 
 // The guarantee the whole emitter layer is built on.
@@ -258,7 +257,7 @@ public class SchemaOrderTests
         // the only option left, and appending is wrong as soon as sectPr holds a child
         // this library does not model.
         using var stream = new MemoryStream();
-        using (var document = Document.Create(stream))
+        using (var document = WDocument.Create(stream))
         {
             document.Body.Paragraph("text");
             var section = document.Body.Section;
@@ -272,13 +271,13 @@ public class SchemaOrderTests
                             Size = 4
                         }));
 
-            section.PageSetup.PageWidth = Length.FromInches(8.5);
-            section.PageSetup.PageHeight = Length.FromInches(11);
+            section.PageSetup.PageWidth = WLength.FromInches(8.5);
+            section.PageSetup.PageHeight = WLength.FromInches(11);
         }
 
         DocumentAssert.IsValid(stream.ToArray());
 
-        using var read = DocumentView.Open(stream.ToArray());
+        using var read = WDocumentView.Open(stream.ToArray());
         var properties = read.MainPart.Document!.Body!.GetFirstChild<W.SectionProperties>()!;
 
         // pgSz precedes pgBorders in CT_SectPr, and did not before this was pinned.
@@ -288,14 +287,14 @@ public class SchemaOrderTests
     [Test]
     public async Task HeaderReferencesStillLeadTheSection()
     {
-        using var document = Document.Create();
+        using var document = WDocument.Create();
         var section = document.Body.Section;
-        section.PageSetup.PageWidth = Length.FromInches(8.5);
+        section.PageSetup.PageWidth = WLength.FromInches(8.5);
         section.AddHeader().AddParagraph("header");
 
         var bytes = DocumentAssert.IsValid(document);
 
-        using var read = DocumentView.Open(bytes);
+        using var read = WDocumentView.Open(bytes);
         var properties = read.MainPart.Document!.Body!.GetFirstChild<W.SectionProperties>()!;
         await Assert.That(LocalNames(properties).First()).IsEqualTo("headerReference");
     }
@@ -364,7 +363,7 @@ public class SchemaOrderTests
             }
 
             var positions = container.ChildElements
-                .Select(_ => SchemaOrder.IndexOf(container, _))
+                .Select(_ => WSchemaOrder.IndexOf(container, _))
                 .ToList();
             if (positions.All(_ => _ < 0))
             {
@@ -392,21 +391,21 @@ public class SchemaOrderTests
         // Spot checks written from the specification rather than from the generator, so a bad
         // regeneration is caught by something that read the order independently.
         await Assert.That(
-            SchemaOrder.IndexOf(new W.SectionProperties(), new W.PageSize()))
-            .IsLessThan(SchemaOrder.IndexOf(new W.SectionProperties(), new W.PageBorders()));
+            WSchemaOrder.IndexOf(new W.SectionProperties(), new W.PageSize()))
+            .IsLessThan(WSchemaOrder.IndexOf(new W.SectionProperties(), new W.PageBorders()));
 
         await Assert.That(
-            SchemaOrder.IndexOf(new W.TableCellProperties(), new W.GridSpan()))
-            .IsLessThan(SchemaOrder.IndexOf(new W.TableCellProperties(), new W.VerticalMerge()));
+            WSchemaOrder.IndexOf(new W.TableCellProperties(), new W.GridSpan()))
+            .IsLessThan(WSchemaOrder.IndexOf(new W.TableCellProperties(), new W.VerticalMerge()));
 
         // The case the typed properties cannot reach: documentProtection is the
         // thirty-fifth child of CT_Settings, and the generator stops emitting them at twenty-one.
         await Assert.That(
-            SchemaOrder.IndexOf(new W.Settings(), new W.DocumentProtection()))
-            .IsGreaterThan(SchemaOrder.IndexOf(new W.Settings(), new W.Zoom()));
+            WSchemaOrder.IndexOf(new W.Settings(), new W.DocumentProtection()))
+            .IsGreaterThan(WSchemaOrder.IndexOf(new W.Settings(), new W.Zoom()));
         await Assert.That(
-            SchemaOrder.IndexOf(new W.Settings(), new W.DocumentProtection()))
-            .IsLessThan(SchemaOrder.IndexOf(new W.Settings(), new W.Compatibility()));
+            WSchemaOrder.IndexOf(new W.Settings(), new W.DocumentProtection()))
+            .IsLessThan(WSchemaOrder.IndexOf(new W.Settings(), new W.Compatibility()));
     }
 
     [Test]
@@ -422,7 +421,7 @@ public class SchemaOrderTests
         settings.AppendChild(new W.Compatibility());
         settings.AppendChild(new W.Rsids());
 
-        SchemaOrder.Place(
+        WSchemaOrder.Place(
             settings,
             new W.DocumentProtection
             {
@@ -439,11 +438,11 @@ public class SchemaOrderTests
     public async Task PlaceReplacesRatherThanDuplicating()
     {
         var properties = new W.SectionProperties();
-        SchemaOrder.Place(properties, new W.PageSize
+        WSchemaOrder.Place(properties, new W.PageSize
         {
             Width = 100U
         });
-        SchemaOrder.Place(properties, new W.PageSize
+        WSchemaOrder.Place(properties, new W.PageSize
         {
             Width = 200U
         });
@@ -459,7 +458,7 @@ public class SchemaOrderTests
         // appending — which is what would have happened anyway.
         var properties = new W.SectionProperties();
         properties.AppendChild(new W.PageSize());
-        SchemaOrder.Place(properties, new W.Bold());
+        WSchemaOrder.Place(properties, new W.Bold());
 
         await Assert.That(LocalNames(properties)).IsEquivalentTo(["pgSz", "b"], CollectionOrdering.Matching);
     }

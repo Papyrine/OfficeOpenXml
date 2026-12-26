@@ -32,7 +32,5 @@ public static class PartEventFeatureExtensions
         }
     }
 
-    class PartEventsFeature : FeatureEvent<OpenXmlPart>, IPartEventsFeature
-    {
-    }
+    class PartEventsFeature : FeatureEvent<OpenXmlPart>, IPartEventsFeature;
 }

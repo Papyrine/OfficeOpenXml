@@ -183,8 +183,8 @@ public partial class DataValidations : OpenXmlCompositeElement
         {
             new ElementParticle(OfficeOpenXml.Office2010.Excel.DataValidation.ElementType, 1, 0, version: FileFormatVersions.Office2010)
         };
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x14:xWindow"), true, double.NegativeInfinity, true, 65535, true) { Version = FileFormatVersions.Office2010 });
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x14:yWindow"), true, double.NegativeInfinity, true, 65535, true) { Application = ApplicationType.Excel, Version = FileFormatVersions.Office2010 });
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x14:xWindow"), double.NegativeInfinity, true, 65535, true) { Version = FileFormatVersions.Office2010 });
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x14:yWindow"), double.NegativeInfinity, true, 65535, true) { Application = ApplicationType.Excel, Version = FileFormatVersions.Office2010 });
     }
 
     /// <inheritdoc/>
@@ -2750,11 +2750,11 @@ public partial class FormControlProperties : OpenXmlPartRootElement
             new ElementParticle(OfficeOpenXml.Office2010.Excel.ListItems.ElementType, 0, 1, version: FileFormatVersions.Office2010),
             new ElementParticle(OfficeOpenXml.Office2010.Excel.ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2010)
         };
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x14:dropLines"), true, 0, true, 30000, true) { Version = FileFormatVersions.Office2010 });
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x14:inc"), true, 0, true, 30000, true) { Version = FileFormatVersions.Office2010 });
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x14:max"), true, 0, true, 30000, true) { Version = FileFormatVersions.Office2010 });
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x14:min"), true, 0, true, 30000, true) { Version = FileFormatVersions.Office2010 });
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x14:page"), true, 0, true, 30000, true) { Version = FileFormatVersions.Office2010 });
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x14:dropLines"), 0, true, 30000, true) { Version = FileFormatVersions.Office2010 });
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x14:inc"), 0, true, 30000, true) { Version = FileFormatVersions.Office2010 });
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x14:max"), 0, true, 30000, true) { Version = FileFormatVersions.Office2010 });
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x14:min"), 0, true, 30000, true) { Version = FileFormatVersions.Office2010 });
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x14:page"), 0, true, 30000, true) { Version = FileFormatVersions.Office2010 });
     }
 
     /// <summary>
@@ -3395,7 +3395,7 @@ public partial class ConditionalFormattingRule : OpenXmlCompositeElement
             new ElementParticle(OfficeOpenXml.Office2010.Excel.DifferentialType.ElementType, 0, 1, version: FileFormatVersions.Office2010),
             new ElementParticle(OfficeOpenXml.Office2010.Excel.ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2010)
         };
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x14:priority"), true, 0, false, double.PositiveInfinity, true) { Version = FileFormatVersions.Office2010 });
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x14:priority"), 0, false, double.PositiveInfinity, true) { Version = FileFormatVersions.Office2010 });
         builder.AddConstraint(new UniqueAttributeValueConstraint(builder.CreateQName("x14:priority"), true, null) { Version = FileFormatVersions.Office2010 });
         builder.AddConstraint(new AttributeAbsentConditionToNonValue(builder.CreateQName("x14:aboveAverage"), builder.CreateQName("x14:type"), "aboveAverage") { Version = FileFormatVersions.Office2010 });
         builder.AddConstraint(new AttributeAbsentConditionToNonValue(builder.CreateQName("x14:percent"), builder.CreateQName("x14:type"), "top10") { Version = FileFormatVersions.Office2010 });
@@ -4193,7 +4193,7 @@ public partial class SparklineGroup : OpenXmlCompositeElement
             new ElementParticle(OfficeOpenXml.Office2010.Excel.Sparklines.ElementType, 1, 1, version: FileFormatVersions.Office2010)
         };
         builder.AddConstraint(new AttributeValueConditionToAnother(builder.CreateQName("x14:manualMin"), builder.CreateQName("x14:minAxisType"), new string[] { "0" }, new string[] { "individual", "group" }) { Version = FileFormatVersions.Office2010 });
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x14:lineWeight"), true, 0, true, 1584, true) { Version = FileFormatVersions.Office2010 });
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x14:lineWeight"), 0, true, 1584, true) { Version = FileFormatVersions.Office2010 });
     }
 
     /// <summary>
@@ -4915,7 +4915,7 @@ public partial class SlicerRef : OpenXmlLeafElement
         builder.AddConstraint(new UniqueAttributeValueConstraint(builder.CreateQName("x14:name"), false, null) { Version = FileFormatVersions.Office2010 });
         builder.AddConstraint(new AttributeValueLengthConstraint(builder.CreateQName("x14:name"), 1, 32767) { Version = FileFormatVersions.Office2010 });
         builder.AddConstraint(new AttributeValueLengthConstraint(builder.CreateQName("x14:caption"), 1, int.MaxValue) { Version = FileFormatVersions.Office2010 });
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x14:columnCount"), true, 1, true, 20000, true) { Version = FileFormatVersions.Office2010 });
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x14:columnCount"), 1, true, 20000, true) { Version = FileFormatVersions.Office2010 });
         builder.AddConstraint(new RelationshipExistConstraint(builder.CreateQName("r:id")) { Version = FileFormatVersions.Office2010 });
     }
 
@@ -5624,7 +5624,7 @@ public partial class SetLevel : OpenXmlLeafElement
             {
                 aBuilder.AddValidator(RequiredValidator.Instance);
             });
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x14:hierarchy"), true, -2, true, double.PositiveInfinity, true) { Version = FileFormatVersions.Office2010 });
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x14:hierarchy"), -2, true, double.PositiveInfinity, true) { Version = FileFormatVersions.Office2010 });
     }
 
     /// <inheritdoc/>
@@ -5948,7 +5948,7 @@ public partial class DataBar : OpenXmlCompositeElement
             new ElementParticle(OfficeOpenXml.Office2010.Excel.BarAxisColor.ElementType, 0, 1, version: FileFormatVersions.Office2010)
         };
         builder.AddConstraint(new AttributeValueLessEqualToAnother(builder.CreateQName("x14:minLength"), builder.CreateQName("x14:maxLength"), true) { Version = FileFormatVersions.Office2010 });
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x14:maxLength"), true, double.NegativeInfinity, true, 100, true) { Version = FileFormatVersions.Office2010 });
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x14:maxLength"), double.NegativeInfinity, true, 100, true) { Version = FileFormatVersions.Office2010 });
     }
 
     /// <inheritdoc/>
@@ -7704,7 +7704,7 @@ public partial class ConditionalFormat : OpenXmlCompositeElement
             new ElementParticle(OfficeOpenXml.Office2010.Excel.ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2010)
         };
         builder.AddConstraint(new AttributeValueSetConstraint(builder.CreateQName("x14:type"), true, new string[] { "none" }) { Version = FileFormatVersions.Office2010 });
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x14:priority"), true, 1, true, double.PositiveInfinity, true) { Version = FileFormatVersions.Office2010 });
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x14:priority"), 1, true, double.PositiveInfinity, true) { Version = FileFormatVersions.Office2010 });
         builder.AddConstraint(new ReferenceExistConstraint(builder.CreateQName("x14:priority"), "..", builder.CreateQName("x14:cfRule"), "x14:cfRule", builder.CreateQName("x14:priority")) { Version = FileFormatVersions.Office2010 });
     }
 
@@ -7952,7 +7952,7 @@ public partial class SlicerStyleElement : OpenXmlLeafElement
             })
             .AddAttribute("dxfId", a => a.FormatId);
         builder.AddConstraint(new UniqueAttributeValueConstraint(builder.CreateQName("x14:type"), true, builder.CreateQName("x14:slicerStyleElements")) { Version = FileFormatVersions.Office2010 });
-        builder.AddConstraint(new IndexReferenceConstraint(builder.CreateQName("x14:dxfId"), ".", null, builder.CreateQName("x:dxf"), "x:dxf", 0) { Version = FileFormatVersions.Office2010 });
+        builder.AddConstraint(new IndexReferenceConstraint(builder.CreateQName("x14:dxfId"), ".", null, builder.CreateQName("x:dxf"), 0) { Version = FileFormatVersions.Office2010 });
     }
 
     /// <inheritdoc/>
@@ -8279,7 +8279,7 @@ public partial class ProtectedRange : OpenXmlCompositeElement
             new ElementParticle(OfficeOpenXml.Office.Excel.ReferenceSequence.ElementType, 1, 1)
         };
         builder.AddConstraint(new AttributeMutualExclusive(builder.CreateQName("x14:password"), builder.CreateQName("x14:algorithmName")) { Version = FileFormatVersions.Office2010 });
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x14:spinCount"), true, double.NegativeInfinity, true, 10000000, true) { Version = FileFormatVersions.Office2010 });
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x14:spinCount"), double.NegativeInfinity, true, 10000000, true) { Version = FileFormatVersions.Office2010 });
         builder.AddConstraint(new AttributeValueLengthConstraint(builder.CreateQName("x14:name"), 1, 255) { Version = FileFormatVersions.Office2010 });
     }
 
@@ -8630,7 +8630,7 @@ public partial class Slicer : OpenXmlCompositeElement
         builder.AddConstraint(new UniqueAttributeValueConstraint(builder.CreateQName("x14:name"), false, null) { Version = FileFormatVersions.Office2010 });
         builder.AddConstraint(new AttributeValueLengthConstraint(builder.CreateQName("x14:name"), 1, 32767) { Version = FileFormatVersions.Office2010 });
         builder.AddConstraint(new AttributeValueLengthConstraint(builder.CreateQName("x14:caption"), 1, int.MaxValue) { Version = FileFormatVersions.Office2010 });
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x14:columnCount"), true, 1, true, 20000, true) { Version = FileFormatVersions.Office2010 });
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x14:columnCount"), 1, true, 20000, true) { Version = FileFormatVersions.Office2010 });
         builder.AddConstraint(new RelationshipExistConstraint(builder.CreateQName("r:id")) { Version = FileFormatVersions.Office2010 });
     }
 

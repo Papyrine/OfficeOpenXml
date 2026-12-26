@@ -15,7 +15,7 @@ record Schematron2_1(ElementReference Type, AttributeReference Attribute) : ISch
     {
         var paraNodes = tree.PreorderTraverse().Where(n => !n.Children.Any()).ToArray();
 
-        var contextElements = ParseContext.ParseContextElement(data.Context, [paraNodes[4].Text]);
+        var contextElements = ParseContext.ParseContextElement(data.Context);
 
         foreach (var type in contextElements)
         {

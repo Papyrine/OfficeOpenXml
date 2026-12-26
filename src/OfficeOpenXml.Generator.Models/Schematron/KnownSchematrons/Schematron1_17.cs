@@ -18,7 +18,7 @@ record Schematron1_17(ElementReference Type, AttributeReference Attribute1, Attr
     {
         var paraNodes = tree.PreorderTraverse().Where(n => !n.Children.Any()).ToArray();
 
-        var contextElements = ParseContext.ParseContextElement(data.Context, [paraNodes[0].Text, paraNodes[1].Text]);
+        var contextElements = ParseContext.ParseContextElement(data.Context);
 
         var canEqual = tree.Root.Text == "<" ? false : true;
 

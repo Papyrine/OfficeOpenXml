@@ -118,7 +118,7 @@ public class HexBinaryValueTests : OpenXmlComparableSimpleReferenceTests<string>
         await Assert.That(HexBinaryValue.Create(1).Value).IsEqualTo("01");
         await Assert.That(HexBinaryValue.Create(0xFF).Value).IsEqualTo("FF");
         await Assert.That(HexBinaryValue.Create(0xFF, 0x01).Value).IsEqualTo("FF01");
-        await Assert.That(HexBinaryValue.Create((byte[]) null!).Value).IsEqualTo(string.Empty);
+        await Assert.That(HexBinaryValue.Create((byte[]?) null).Value).IsEqualTo(string.Empty);
     }
 
     // Upstream builds the text on the stack, which overflows for arrays of about 260 KB. If that comes back,
@@ -138,8 +138,8 @@ public class HexBinaryValueTests : OpenXmlComparableSimpleReferenceTests<string>
 
         // Only the ends are compared, so that a failure doesn't print 800,000 characters
         await Assert.That(text.Length).IsEqualTo(800_000);
-        await Assert.That(text.Substring(0, 8)).IsEqualTo("00010203");
-        await Assert.That(text.Substring(text.Length - 8)).IsEqualTo("7C7D7E7F");
+        await Assert.That(text[..8]).IsEqualTo("00010203");
+        await Assert.That(text[^8..]).IsEqualTo("7C7D7E7F");
         await Assert.That(value.IsValid).IsTrue();
         await Assert.That(value.TryGetBytes(out var result)).IsTrue();
         await Assert.That(result.SequenceEqual(bytes)).IsTrue();

@@ -16,7 +16,7 @@ class PartFeatureCollection(OpenXmlPart part) :
     Action? disposable;
     AnnotationsFeature? annotationsFeature;
 
-    protected override IFeatureCollection? Parent => part?._openXmlPackage?.Features;
+    protected override IFeatureCollection? Parent => part._openXmlPackage?.Features;
 
     string ITargetFeature.Path => ".";
 

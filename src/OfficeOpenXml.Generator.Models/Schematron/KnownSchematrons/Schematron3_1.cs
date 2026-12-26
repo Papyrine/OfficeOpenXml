@@ -16,7 +16,7 @@ record Schematron3_1(ElementReference Type, AttributeReference Attribute, string
     {
         var paraNodes = tree.PreorderTraverse().Where(n => !n.Children.Any()).ToArray();
 
-        var contextElements = ParseContext.ParseContextElement(data.Context, [paraNodes[3].Text]);
+        var contextElements = ParseContext.ParseContextElement(data.Context);
         foreach (var type in contextElements)
         {
             var attribute = ParseContext.ParseAttribute(paraNodes[3].Text);

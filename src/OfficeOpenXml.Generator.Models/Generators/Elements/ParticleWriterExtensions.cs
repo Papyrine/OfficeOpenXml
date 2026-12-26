@@ -76,9 +76,9 @@ static class ParticleWriterExtensions
 
             writer.Write("new ");
             writer.Write(name);
-            writer.Write("(");
+            writer.Write('(');
             writer.WriteArgumentList(p, info, arg);
-            writer.Write(")");
+            writer.Write(')');
 
             if (block is not null)
             {

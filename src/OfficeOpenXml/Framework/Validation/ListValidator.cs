@@ -1,8 +1,6 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using OfficeOpenXml.Validation;
-
 class ListValidator : IValidator
 {
     public static IValidator Instance { get; } = new ListValidator();
@@ -15,7 +13,7 @@ class ListValidator : IValidator
     {
         var current = context.Stack.Current;
 
-        if (current is null || current.Value is null || current.Property is null)
+        if (current?.Value is null || current.Property is null)
         {
             return;
         }

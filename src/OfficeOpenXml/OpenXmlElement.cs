@@ -1,7 +1,6 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
 using System.Xml.Linq;
 using OfficeOpenXml.Features;
@@ -487,7 +486,7 @@ public abstract class OpenXmlElement : IEnumerable<OpenXmlElement>,
     /// <returns>Returns a clone of the OpenXmlAttribute with local name equal to "localName" and namespace URI equal to "namespaceUri".</returns>
     /// <exception cref="ArgumentOutOfRangeException">When the "localName" is empty.</exception>
     /// <exception cref="KeyNotFoundException">When the element does not have the specified attribute.</exception>
-    public OpenXmlAttribute GetAttribute(string localName, string namespaceUri)
+    public OpenXmlAttribute GetAttribute(string localName, string? namespaceUri)
     {
         ArgumentNullException.ThrowIfNull(localName);
 
@@ -698,7 +697,7 @@ public abstract class OpenXmlElement : IEnumerable<OpenXmlElement>,
     /// <param name="localName">The local name of the attribute.</param>
     /// <param name="namespaceUri">The namespace URI of the attribute.</param>
     /// <exception cref="ArgumentOutOfRangeException">Thrown when the localName is empty.</exception>
-    public void RemoveAttribute(string localName, string namespaceUri)
+    public void RemoveAttribute(string localName, string? namespaceUri)
     {
         ArgumentNullException.ThrowIfNull(localName);
 
@@ -1179,19 +1178,19 @@ public abstract class OpenXmlElement : IEnumerable<OpenXmlElement>,
     /// <summary>
     /// Appends an element to the end of the current element's list of child elements.
     /// </summary>
-    /// <param name="newChild">The <see cref="OpenXmlElement"/> element to be appended.</param>
+    /// <param name="newChild">The <see cref="OpenXmlElement"/> element to be appended. If it is null, nothing is appended.</param>
     /// <remarks>
     /// Without this overload, a call with one element uses <see cref="Append(OpenXmlElement[])"/>, which creates an
     /// array for it. With it, <c>Append(null)</c> no longer compiles, because <c>null</c> could be an element or
     /// an array.
     /// </remarks>
-    public void Append(OpenXmlElement newChild) => AppendChild(newChild);
+    public void Append(OpenXmlElement? newChild) => AppendChild(newChild);
 
     /// <summary>
     /// Appends each element from an array of elements to the end of the current element's list of child elements.
     /// </summary>
     /// <param name="newChildren">The array of <see cref="OpenXmlElement"/> elements to be appended.</param>
-    public void Append(params OpenXmlElement[] newChildren)
+    public void Append(params OpenXmlElement[]? newChildren)
     {
         if (newChildren is not null)
         {

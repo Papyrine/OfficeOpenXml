@@ -59,7 +59,7 @@ public static class XmlChars
     /// over its input, typically — where going through a string would allocate one per call for
     /// text that virtually never needs changing. Clean input comes back as the same memory.
     /// </remarks>
-    public static ReadOnlySpan<char> Strip(ReadOnlySpan<char> value)
+    public static Characters Strip(Characters value)
     {
         var suspect = IndexOfSuspect(value);
         if (suspect < 0)
@@ -147,7 +147,7 @@ public static class XmlChars
     // in one pass rather than a character at a time.
     static readonly SearchValues<char> suspects = SearchValues.Create(BuildSuspects());
 
-    static int IndexOfSuspect(ReadOnlySpan<char> value) =>
+    static int IndexOfSuspect(Characters value) =>
         value.IndexOfAny(suspects);
 
     static char[] BuildSuspects()

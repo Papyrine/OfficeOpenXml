@@ -1,8 +1,6 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System.Diagnostics.CodeAnalysis;
-
 /// <summary>
 /// A structure that defines a namespace.
 /// </summary>
@@ -37,7 +35,7 @@ readonly struct OpenXmlNamespace : IComparable<OpenXmlNamespace>, IEquatable<Ope
     {
         var hashcode = default(HashCode);
 
-        hashcode.Add(Uri, StringComparer.Ordinal);
+        hashcode.Add(Uri);
 
         return hashcode.ToHashCode();
     }

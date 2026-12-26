@@ -2,23 +2,22 @@
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
 using OfficeOpenXml;
-using OfficeOpenXml.Validation;
 
 class ValidationContext
 {
-    readonly CancellationToken token;
+    readonly Cancel token;
 
     public ValidationContext(IOpenXmlNamespaceResolver resolver, FileFormatVersions version = FileFormatVersions.Office2007)
         : this(resolver, new(version), new(version), default)
     {
     }
 
-    public ValidationContext(IOpenXmlNamespaceResolver resolver, ValidationSettings settings, ValidationCache cache, CancellationToken token)
+    public ValidationContext(IOpenXmlNamespaceResolver resolver, ValidationSettings settings, ValidationCache cache, Cancel token)
     {
         this.token = token;
 
-        Cache = cache ?? throw new ArgumentNullException(nameof(cache));
-        Settings = settings ?? throw new ArgumentNullException(nameof(settings));
+        Cache = cache;
+        Settings = settings;
         Errors = [];
         McContext = new(resolver, false);
 
@@ -94,7 +93,7 @@ class ValidationContext
 
     public void AddError(ValidationErrorInfo error)
     {
-        if (error is not null && !CheckIfCancelled())
+        if (!CheckIfCancelled())
         {
             Stack.Current?.AddError?.Invoke(error);
         }

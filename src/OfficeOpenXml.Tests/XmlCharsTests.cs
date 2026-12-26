@@ -1,5 +1,3 @@
-using OfficeOpenXml.Word;
-
 /// <summary>
 /// The characters XML forbids, which nothing rejects until Save.
 /// </summary>
@@ -78,7 +76,7 @@ public class XmlCharsTests
     [Test]
     public async Task TextWrittenThroughTheBuildApiIsStripped()
     {
-        using var document = Document.Create();
+        using var document = WDocument.Create();
         document.Body.Paragraph("before\u0001after");
         document.Body.AddParagraph().AddField("PAGE", "12\u0002");
 
@@ -86,7 +84,7 @@ public class XmlCharsTests
         // at fault.
         var bytes = DocumentAssert.IsValid(document);
 
-        using var read = DocumentView.Open(bytes);
+        using var read = WDocumentView.Open(bytes);
         await Assert.That(read.Body.Paragraphs.First().Text).IsEqualTo("beforeafter");
         await Assert.That(read.Body.Paragraphs.ElementAt(1).Fields.Single().Value).IsEqualTo("12");
     }

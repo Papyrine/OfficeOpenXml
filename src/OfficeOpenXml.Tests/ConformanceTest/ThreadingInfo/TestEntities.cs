@@ -17,7 +17,7 @@ public class TestEntities
     /// <summary>
     /// URI attribute value of PresentationExtension.(Parent of P15.ThreadingInfo element)
     /// </summary>
-    string? ThreadingInfoExtUri { get; set; }
+    string? ThreadingInfoExtUri { get; }
     #endregion
 
     /// <summary>
@@ -132,7 +132,7 @@ public class TestEntities
     /// <param name="slideParts">slideParts</param>
     /// <param name="commentId">comment Id</param>
     /// <returns>Comment</returns>
-    Comment GetComment(IEnumerable<SlidePart> slideParts, int commentId)
+    static Comment GetComment(IEnumerable<SlidePart> slideParts, int commentId)
     {
         foreach (var slidePart in slideParts)
         {

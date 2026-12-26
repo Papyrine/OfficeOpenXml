@@ -1,8 +1,6 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using OfficeOpenXml;
-
 class ValidatorBuilder
 {
     readonly List<IValidator> validators = [];
@@ -38,5 +36,5 @@ class ValidatorBuilder
 
     public void InsertValidator(int index, IValidator validator) => validators.Insert(index, validator);
 
-    protected IValidator[] GetValidators() => validators?.ToArray() ?? [];
+    protected IValidator[] GetValidators() => validators.ToArray();
 }

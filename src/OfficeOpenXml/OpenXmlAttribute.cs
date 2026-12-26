@@ -132,9 +132,9 @@ public readonly struct OpenXmlAttribute : IEquatable<OpenXmlAttribute>
     {
         var hashcode = default(HashCode);
 
-        hashcode.Add(Value, StringComparer.Ordinal);
+        hashcode.Add(Value);
         hashcode.Add(QName);
-        hashcode.Add(Prefix, StringComparer.Ordinal);
+        hashcode.Add(Prefix);
 
         return hashcode.ToHashCode();
     }

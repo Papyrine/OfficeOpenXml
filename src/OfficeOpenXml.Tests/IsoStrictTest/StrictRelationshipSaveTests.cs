@@ -48,7 +48,7 @@ public class StrictRelationshipSaveTests
         using (var excel = SpreadsheetDocument.Open(stream, true))
         {
             var workbook = excel.WorkbookPart;
-            workbook!.DeletePart(workbook.CalculationChainPart!);
+            workbook!.DeletePart(workbook.CalculationChainPart);
         }
 
         await Assert.That(DanglingRelationships(stream)).IsEmpty();
@@ -67,7 +67,7 @@ public class StrictRelationshipSaveTests
 
         using (var excel = SpreadsheetDocument.Open(stream, true))
         {
-            excel.DeletePart(excel.ExtendedFilePropertiesPart!);
+            excel.DeletePart(excel.ExtendedFilePropertiesPart);
         }
 
         await Assert.That(DanglingRelationships(stream)).IsEmpty();
@@ -104,7 +104,7 @@ public class StrictRelationshipSaveTests
             var workbook = excel.WorkbookPart;
             id = workbook!.GetIdOfPart(workbook.CalculationChainPart!);
 
-            workbook.DeletePart(workbook.CalculationChainPart!);
+            workbook.DeletePart(workbook.CalculationChainPart);
             workbook.AddNewPart<WorksheetPart>(id).Worksheet = new(new Spreadsheet.SheetData());
         }
 

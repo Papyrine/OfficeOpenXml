@@ -168,7 +168,7 @@ public class ElementTreeTests
 
         await Assert.That(parent.HasChildren).IsFalse();
         await Assert.That(parent.LastChild).IsNull();
-        Assert.ThrowsExactly<InvalidOperationException>(() => parent.Remove());
+        Assert.ThrowsExactly<InvalidOperationException>(parent.Remove);
     }
 
     [Test]
@@ -196,11 +196,11 @@ public class ElementTreeTests
         await Assert.That(parent.InsertBefore<Run>(null, child)).IsNull();
         await Assert.That(parent.RemoveChild<Run>(null)).IsNull();
         await Assert.That(parent.ReplaceChild<Run>(new Run(), null)).IsNull();
-        await Assert.That(parent.AddChild(null!, throwOnError: false)).IsFalse();
+        await Assert.That(parent.AddChild(null, throwOnError: false)).IsFalse();
         await Assert.That(Names(parent)).IsEqualTo("1");
 
         Assert.ThrowsExactly<ArgumentNullException>(() => parent.ReplaceChild(null!, child));
-        Assert.ThrowsExactly<ArgumentNullException>(() => parent.AddChild(null!));
+        Assert.ThrowsExactly<ArgumentNullException>(() => parent.AddChild(null));
     }
 
     [Test]
@@ -294,7 +294,7 @@ public class ElementTreeTests
 
         // Names that aren't there are ignored
         run.RemoveAttribute("unknown", "urn:x");
-        run.RemoveAttribute("unknown", null!);
+        run.RemoveAttribute("unknown", null);
         await Assert.That(run.GetAttributes().Count).IsEqualTo(2);
 
         run.RemoveAttribute("other", "urn:x");
@@ -335,5 +335,5 @@ public class ElementTreeTests
         }));
 
     static string Names(OpenXmlElement parent) =>
-        string.Join(" ", parent.Elements<Run>().Select(_ => _.RsidRunAddition!.Value));
+        string.Join(' ', parent.Elements<Run>().Select(_ => _.RsidRunAddition!.Value));
 }

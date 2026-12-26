@@ -19,7 +19,7 @@ public class TestEntities
     /// </summary>
     /// <param name="stream">Editing target stream</param>
     /// <param name="log">Logger</param>
-    internal void EditElements(Stream stream)
+    internal static void EditElements(Stream stream)
     {
         using var package = SpreadsheetDocument.Open(stream, true);
         // Getting of SlicerCacheParts.
@@ -79,7 +79,7 @@ public class TestEntities
             Uri = "{2F2917AC-EB37-4324-AD4E-5DD8C200BD13}"
         };
         extension1.AddNamespaceDeclaration("x15", "http://schemas.microsoft.com/office/spreadsheetml/2010/11/main");
-        extension1.Append(newTableSlicerCache1!);
+        extension1.Append(newTableSlicerCache1);
         slicerCachePart1.SlicerCacheDefinition!.SlicerCacheDefinitionExtensionList!.AppendChild(extension1);
 
         var extension2 = new SlicerCacheDefinitionExtension
@@ -87,7 +87,7 @@ public class TestEntities
             Uri = "{2F2917AC-EB37-4324-AD4E-5DD8C200BD13}"
         };
         extension2.AddNamespaceDeclaration("x15", "http://schemas.microsoft.com/office/spreadsheetml/2010/11/main");
-        extension2.Append(newTableSlicerCache2!);
+        extension2.Append(newTableSlicerCache2);
         slicerCachePart2.SlicerCacheDefinition!.SlicerCacheDefinitionExtensionList!.AppendChild(extension2);
 
         var extension3 = new SlicerCacheDefinitionExtension
@@ -95,7 +95,7 @@ public class TestEntities
             Uri = "{2F2917AC-EB37-4324-AD4E-5DD8C200BD13}"
         };
         extension3.AddNamespaceDeclaration("x15", "http://schemas.microsoft.com/office/spreadsheetml/2010/11/main");
-        extension3.Append(newTableSlicerCache3!);
+        extension3.Append(newTableSlicerCache3);
         slicerCachePart3.SlicerCacheDefinition!.SlicerCacheDefinitionExtensionList!.AppendChild(extension3);
 
         // Append SlicerCacheHideItemsWithNoData element.
@@ -113,7 +113,7 @@ public class TestEntities
     /// </summary>
     /// <param name="stream">Target stream</param>
     /// <param name="log">Logger</param>
-    internal async Task VerifyElements(Stream stream)
+    internal static async Task VerifyElements(Stream stream)
     {
         using var package = SpreadsheetDocument.Open(stream, false);
         // Getting of SlicerCacheParts.

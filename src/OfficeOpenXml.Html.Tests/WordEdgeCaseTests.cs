@@ -390,7 +390,7 @@ public class WordEdgeCaseTests
     // Paragraphs joined with "|", line breaks shown as "↵".
     static string Flatten(IEnumerable<OpenXmlElement> paragraphs) =>
         string.Join(
-            "|",
+            '|',
             paragraphs.Select(paragraph => string.Concat(
                 paragraph.Descendants()
                     .Select(_ =>
@@ -452,8 +452,8 @@ public class WordEdgeCaseTests
     [Arguments("<div>\n<p>a</p>\n</div>\n<p><b>b</b> <i>c</i></p>", "a|b c")]
     public async Task WhitespaceBetweenBlocksIsStillDropped(string html, string expected)
     {
-        await Assert.That(string.Join("|", WordHtmlConverter.ToElements(html).Select(_ => _.InnerText))).IsEqualTo(expected);
-        await Assert.That(string.Join("|", WordHtmlConverter.ToParagraphs(html).Select(_ => _.InnerText))).IsEqualTo(expected);
+        await Assert.That(string.Join('|', WordHtmlConverter.ToElements(html).Select(_ => _.InnerText))).IsEqualTo(expected);
+        await Assert.That(string.Join('|', WordHtmlConverter.ToParagraphs(html).Select(_ => _.InnerText))).IsEqualTo(expected);
     }
 
     // A long pretty-printed document: many sibling blocks with a newline between each. This took

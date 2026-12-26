@@ -1,4 +1,3 @@
-using OfficeOpenXml.Word;
 using W = OfficeOpenXml.Wordprocessing;
 
 /// <summary>
@@ -19,7 +18,7 @@ public class PartRelationshipTests
         var footnote = SamplePng.Create(30, 30);
         var cell = SamplePng.Create(40, 40);
 
-        using var document = Document.Create();
+        using var document = WDocument.Create();
         var section = document.Body.Section;
         section.AddHeader()
             .AddParagraph(_ => PictureAndLink(_, document, header))
@@ -44,7 +43,7 @@ public class PartRelationshipTests
 
         // The read side resolves against the part the content is in, so this is the check that
         // each picture and link reaches what it points at.
-        using var read = DocumentView.Open(bytes);
+        using var read = WDocumentView.Open(bytes);
         await Assert.That(ImagesByContainer(read)).IsEquivalentTo([header, cell, footer, footnote], CollectionOrdering.Matching);
         await Assert.That(UrlsByContainer(read)).IsEquivalentTo([url, url, url], CollectionOrdering.Matching);
     }
@@ -54,9 +53,9 @@ public class PartRelationshipTests
     {
         var png = SamplePng.Create(10, 10);
 
-        using var document = Document.Create();
+        using var document = WDocument.Create();
         // Not in a document yet, so all it can register with is the main part.
-        var paragraph = new Paragraph();
+        var paragraph = new WParagraph();
         PictureAndLink(paragraph, document, png);
         document.Body.Section.AddHeader().Append(paragraph);
 
@@ -71,7 +70,7 @@ public class PartRelationshipTests
             await Assert.That(main.HyperlinkRelationships).IsEmpty();
         }
 
-        using var read = DocumentView.Open(bytes);
+        using var read = WDocumentView.Open(bytes);
         await Assert.That(ImagesByContainer(read)).IsEquivalentTo([png], CollectionOrdering.Matching);
         await Assert.That(UrlsByContainer(read)).IsEquivalentTo([url], CollectionOrdering.Matching);
     }
@@ -81,14 +80,14 @@ public class PartRelationshipTests
     {
         var png = SamplePng.Create(10, 10);
 
-        using var document = Document.Create();
-        var table = new Table();
+        using var document = WDocument.Create();
+        var table = new WTable();
         table.AddRow(_ => _.AddCell(_ => _.AddParagraph().AddImage(document, png)));
         document.Body.Section.AddFooter().Append(table);
 
         var bytes = DocumentAssert.IsValid(document);
 
-        using var read = DocumentView.Open(bytes);
+        using var read = WDocumentView.Open(bytes);
         await Assert.That(ImagesByContainer(read)).IsEquivalentTo([png], CollectionOrdering.Matching);
     }
 
@@ -97,7 +96,7 @@ public class PartRelationshipTests
     {
         var png = SamplePng.Create(10, 10);
 
-        using var document = Document.Create();
+        using var document = WDocument.Create();
         // What OpenXmlHtml produces: drawings whose part it added to the main part. The body
         // keeps one, and the same markup lands in the header too.
         var body = document.Body.AddParagraph();
@@ -115,7 +114,7 @@ public class PartRelationshipTests
             await Assert.That(main.HeaderParts.Single().ImageParts.Count()).IsEqualTo(1);
         }
 
-        using var read = DocumentView.Open(bytes);
+        using var read = WDocumentView.Open(bytes);
         await Assert.That(ImagesByContainer(read)).IsEquivalentTo([png, png], CollectionOrdering.Matching);
     }
 
@@ -124,7 +123,7 @@ public class PartRelationshipTests
     {
         var png = SamplePng.Create(10, 10);
 
-        using var document = Document.Create();
+        using var document = WDocument.Create();
         var body = document.Body.AddParagraph();
         body.AddImage(document, png);
         var drawing = (W.Drawing) body.ToOpenXml().Descendants<W.Drawing>().Single().CloneNode(true);
@@ -143,25 +142,25 @@ public class PartRelationshipTests
             await Assert.That(package.GetAllParts().OfType<ImagePart>().Count()).IsEqualTo(1);
         }
 
-        using var read = DocumentView.Open(bytes);
+        using var read = WDocumentView.Open(bytes);
         await Assert.That(ImagesByContainer(read)).IsEquivalentTo([png, png], CollectionOrdering.Matching);
     }
 
-    static void PictureAndLink(Paragraph paragraph, Document document, byte[] png)
+    static void PictureAndLink(WParagraph paragraph, WDocument document, byte[] png)
     {
         paragraph.AddImage(document, png);
         paragraph.AddLink(document, url, "link");
     }
 
     // Body first, then headers, footers and footnotes, as DocumentView.Containers lists them.
-    static List<byte[]> ImagesByContainer(DocumentView read) =>
+    static List<byte[]> ImagesByContainer(WDocumentView read) =>
         read.Containers
             .SelectMany(_ => _.Value.AllParagraphs)
             .SelectMany(_ => _.Images)
             .Select(_ => _.GetBytes()!)
             .ToList();
 
-    static List<string> UrlsByContainer(DocumentView read) =>
+    static List<string> UrlsByContainer(WDocumentView read) =>
         read.Containers
             .SelectMany(_ => _.Value.AllParagraphs)
             .SelectMany(_ => _.Hyperlinks)

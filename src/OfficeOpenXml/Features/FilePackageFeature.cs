@@ -1,13 +1,9 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-sealed class FilePackageFeature : StreamPackageFeature
+sealed class FilePackageFeature(string path, PackageOpenMode mode) :
+    StreamPackageFeature(CreateStream(path, mode), mode, isOwned: true)
 {
-    readonly string path;
-
-    public FilePackageFeature(string path, PackageOpenMode mode)
-        : base(CreateStream(path, mode), mode, isOwned: true) => this.path = path;
-
     static FileStream CreateStream(string path, PackageOpenMode openMode)
     {
         var access = openMode == PackageOpenMode.Read ? FileAccess.Read : FileAccess.ReadWrite;
@@ -25,11 +21,6 @@ sealed class FilePackageFeature : StreamPackageFeature
 
     protected override Stream GetStream(FileMode mode, FileAccess access)
     {
-        if (path is null)
-        {
-            return Stream;
-        }
-
         if (Mode == mode && Access == access)
         {
             return Stream;

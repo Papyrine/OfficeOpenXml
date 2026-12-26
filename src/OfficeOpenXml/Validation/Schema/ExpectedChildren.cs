@@ -1,9 +1,6 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using OfficeOpenXml;
-using OfficeOpenXml.Validation;
-
 /// <summary>
 /// Hold expected children for error reporting.
 /// </summary>
@@ -94,7 +91,7 @@ class ExpectedChildren
     /// </summary>
     /// <param name="parent">The parent element. Used to map ElementTypeId to element name for child element.</param>
     /// <returns>The Fmt_ListOfPossibleElements sub string to be used in error reporting.</returns>
-    [System.Diagnostics.CodeAnalysis.SuppressMessage("Maintainability", "CA1508:Avoid dead conditional code", Justification = "Needs refactoring")]
+    [SuppressMessage("Maintainability", "CA1508:Avoid dead conditional code", Justification = "Needs refactoring")]
     internal string GetExpectedChildrenMessage(OpenXmlElement parent)
     {
         if (elements is not null || xsdanyNamespaces is not null)

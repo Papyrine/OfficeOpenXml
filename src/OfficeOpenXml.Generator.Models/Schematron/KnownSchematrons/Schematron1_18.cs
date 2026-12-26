@@ -23,7 +23,7 @@ record Schematron1_18(ElementReference Type, AttributeReference Attribute1, Attr
         };
         var firstParaNodes = firstSubTree.PreorderTraverse().Where(n => !n.Children.Any()).ToArray();
 
-        var contextElements = ParseContext.ParseContextElement(data.Context, [firstParaNodes[0].Text, firstParaNodes[1].Text]);
+        var contextElements = ParseContext.ParseContextElement(data.Context);
         foreach (var type in contextElements)
         {
             var attribute1 = ParseContext.ParseAttribute(firstParaNodes[0].Text);

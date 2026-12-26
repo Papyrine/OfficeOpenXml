@@ -31,14 +31,12 @@ public class SyntaxTreeNode
         return newNode;
     }
 
-    public IEnumerable<SyntaxTreeNode> AppendChildren(IEnumerable<SyntaxTreeNode> nodes)
+    public void AppendChildren(IEnumerable<SyntaxTreeNode> nodes)
     {
         foreach (var node in nodes)
         {
             AppendChild(node);
         }
-
-        return nodes;
     }
 
     public IEnumerable<SyntaxTreeNode> RemoveAll()

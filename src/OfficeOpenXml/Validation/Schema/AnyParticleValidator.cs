@@ -195,7 +195,7 @@ class AnyParticleValidator : IParticleValidator
     /// <returns>True if there are expected elements in this particle.</returns>
     public virtual bool GetExpectedElements(ExpectedChildren result)
     {
-        result?.Add(particleConstraint.NamespaceValue.GetNamespaceString());
+        result.Add(particleConstraint.NamespaceValue.GetNamespaceString());
 
         return true;
     }

@@ -192,9 +192,9 @@ public class WordListStyleTests
     [Arguments("""<ol type="a" start="0"><li>a</li><li>b</li></ol>""", "0. a|a) b")]
     public async Task TextMarkersFollowTheListsAttributes(string html, string expected)
     {
-        var elements = string.Join("|", WordHtmlConverter.ToElements(html).Select(_ => _.InnerText));
-        var paragraphs = string.Join("|", WordHtmlConverter.ToParagraphs(html).Select(_ => _.InnerText));
-        var cell = SpreadsheetHtmlConverter.ToInlineString(html).InnerText.Replace("\n", "|");
+        var elements = string.Join('|', WordHtmlConverter.ToElements(html).Select(_ => _.InnerText));
+        var paragraphs = string.Join('|', WordHtmlConverter.ToParagraphs(html).Select(_ => _.InnerText));
+        var cell = SpreadsheetHtmlConverter.ToInlineString(html).InnerText.Replace('\n', '|');
 
         await Assert.That(elements).IsEqualTo(expected);
         await Assert.That(paragraphs).IsEqualTo(expected);

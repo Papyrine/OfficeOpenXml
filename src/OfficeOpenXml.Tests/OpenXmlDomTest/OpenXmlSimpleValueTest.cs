@@ -43,15 +43,15 @@ public class OpenXmlSimpleValueTest : OpenXmlDomTestBase
         var defaultObj = default(BooleanValue);
         await Assert.That(defaultObj).IsNull();
 
-        await SimpleValueValidTest(new BooleanValue(maxValue), maxValue, maxValue == true ? "1" : "0");
+        await SimpleValueValidTest(new BooleanValue(maxValue), maxValue, maxValue ? "1" : "0");
 
-        await SimpleValueValidTest((BooleanValue) new BooleanValue(maxValue).Clone(), maxValue, maxValue == true ? "1" : "0");
+        await SimpleValueValidTest((BooleanValue) new BooleanValue(maxValue).Clone(), maxValue, maxValue ? "1" : "0");
 
         var objA = new BooleanValue
         {
             Value = minValue
         };
-        await SimpleValueValidTest(objA, minValue, minValue == true ? "1" : "0");
+        await SimpleValueValidTest(objA, minValue, minValue ? "1" : "0");
 
         var objB = new BooleanValue
         {
@@ -60,13 +60,13 @@ public class OpenXmlSimpleValueTest : OpenXmlDomTestBase
         await SimpleValueValidTest(objB, minValue, minValue.ToString().ToLower());
 
         objB = minValue;
-        await SimpleValueValidTest(objB, minValue, minValue == true ? "1" : "0");
+        await SimpleValueValidTest(objB, minValue, minValue ? "1" : "0");
 
         objB = BooleanValue.FromBoolean(validValue);
         await Assert.That(BooleanValue.ToBoolean(objB)).IsEqualTo(validValue);
 
         objA = new(validValue);
-        await SimpleValueValidTest(new BooleanValue(objA), validValue, validValue == true ? "1" : "0");
+        await SimpleValueValidTest(new BooleanValue(objA), validValue, validValue ? "1" : "0");
 
         objA = new(validValue);
         objB = new(validValue);
@@ -90,7 +90,6 @@ public class OpenXmlSimpleValueTest : OpenXmlDomTestBase
         await SimpleValueValidTest(objA, true, specialValuetrue);
 
         objA = null;
-        objB = null;
         await Assert.That(() => new BooleanValue(objA!)).Throws<ArgumentNullException>();
 
         objA = null;
@@ -185,7 +184,6 @@ public class OpenXmlSimpleValueTest : OpenXmlDomTestBase
         await Assert.That(Equals(objA, objB)).IsTrue().Because("Assigned instance is NOT equal to original one.");
 
         objA = null;
-        objB = null;
         await Assert.That(() => new ByteValue(objA!)).Throws<ArgumentNullException>();
 
         objA = null;
@@ -244,7 +242,6 @@ public class OpenXmlSimpleValueTest : OpenXmlDomTestBase
         await Assert.That(Equals(objA, objB)).IsTrue().Because("Assigned instance is NOT equal to original one.");
 
         objA = null;
-        objB = null;
         await Assert.That(() => new SByteValue(objA!)).Throws<ArgumentNullException>();
 
         objA = null;
@@ -303,7 +300,6 @@ public class OpenXmlSimpleValueTest : OpenXmlDomTestBase
         await Assert.That(Equals(objA, objB)).IsTrue().Because("Assigned instance is NOT equal to original one.");
 
         objA = null;
-        objB = null;
         await Assert.That(() => new UInt16Value(objA!)).Throws<ArgumentNullException>();
 
         objA = null;
@@ -362,7 +358,6 @@ public class OpenXmlSimpleValueTest : OpenXmlDomTestBase
         await Assert.That(Equals(objA, objB)).IsTrue().Because("Assigned instance is NOT equal to original one.");
 
         objA = null;
-        objB = null;
         await Assert.That(() => new UInt32Value(objA!)).Throws<ArgumentNullException>();
 
         objA = null;
@@ -421,7 +416,6 @@ public class OpenXmlSimpleValueTest : OpenXmlDomTestBase
         await Assert.That(Equals(objA, objB)).IsTrue().Because("Assigned instance is NOT equal to original one.");
 
         objA = null;
-        objB = null;
         await Assert.That(() => new Int32Value(objA!)).Throws<ArgumentNullException>();
 
         objA = null;
@@ -480,7 +474,6 @@ public class OpenXmlSimpleValueTest : OpenXmlDomTestBase
         await Assert.That(Equals(objA, objB)).IsTrue().Because("Assigned instance is NOT equal to original one.");
 
         objA = null;
-        objB = null;
         await Assert.That(() => new UInt64Value(objA!)).Throws<ArgumentNullException>();
 
         objA = null;
@@ -542,7 +535,6 @@ public class OpenXmlSimpleValueTest : OpenXmlDomTestBase
         }
 
         objA = null;
-        objB = null;
         await Assert.That(() => new Int64Value(objA!)).Throws<ArgumentNullException>();
 
         objA = null;
@@ -604,7 +596,6 @@ public class OpenXmlSimpleValueTest : OpenXmlDomTestBase
         }
 
         objA = null;
-        objB = null;
         await Assert.That(() => new IntegerValue(objA!)).Throws<ArgumentNullException>();
 
         objA = null;
@@ -674,7 +665,6 @@ public class OpenXmlSimpleValueTest : OpenXmlDomTestBase
         await Assert.That(Equals(objA, objB)).IsTrue().Because("Assigned instance is NOT equal to original one.");
 
         objA = null;
-        objB = null;
         await Assert.That(() => new DecimalValue(objA!)).Throws<ArgumentNullException>();
 
         objA = null;
@@ -779,7 +769,6 @@ public class OpenXmlSimpleValueTest : OpenXmlDomTestBase
         await Assert.That(Equals(objA, objB)).IsTrue().Because("Assigned instance is NOT equal to original one.");
 
         objA = null;
-        objB = null;
         await Assert.That(() => new SingleValue(objA!)).Throws<ArgumentNullException>();
 
         objA = null;
@@ -917,7 +906,6 @@ public class OpenXmlSimpleValueTest : OpenXmlDomTestBase
         await Assert.That(Equals(objA, objB)).IsTrue().Because("Assigned instance is NOT equal to original one.");
 
         objA = null;
-        objB = null;
         await Assert.That(() => new DoubleValue(objA!)).Throws<ArgumentNullException>();
 
         objA = null;
@@ -1014,7 +1002,6 @@ public class OpenXmlSimpleValueTest : OpenXmlDomTestBase
         await Assert.That(Equals(objA, objB)).IsTrue().Because("Assigned instance is NOT equal to original one.");
 
         objA = null;
-        objB = null;
         await Assert.That(() => new DateTimeValue(objA!)).Throws<ArgumentNullException>();
 
         objA = null;
@@ -1038,7 +1025,7 @@ public class OpenXmlSimpleValueTest : OpenXmlDomTestBase
         await Assert.That(() => value.Value).Throws<FormatException>();
     }
 
-    async Task SimpleValueValidTest<T>(OpenXmlSimpleValue<T> oxObj, T expectedValue, string expectedText)
+    static async Task SimpleValueValidTest<T>(OpenXmlSimpleValue<T> oxObj, T expectedValue, string expectedText)
         where T : struct
     {
         var stringValue = oxObj.InnerText;
@@ -1060,7 +1047,7 @@ public class OpenXmlSimpleValueTest : OpenXmlDomTestBase
         await Assert.That(val.Equals(expectedValue)).IsTrue().Because($"{typeof(OpenXmlSimpleValue<T>).Name} operator result {val} does NOT equal to expected {expectedValue}.");
     }
 
-    async Task SimpleValueValidTestNonGeneric(Int32Value oxObj, int expectedValue, string expectedText)
+    static async Task SimpleValueValidTestNonGeneric(Int32Value oxObj, int expectedValue, string expectedText)
     {
         var stringValue = oxObj.InnerText;
         await Assert.That(stringValue).IsEqualTo(expectedText);

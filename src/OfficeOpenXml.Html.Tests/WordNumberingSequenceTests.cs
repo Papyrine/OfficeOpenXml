@@ -178,7 +178,7 @@ public class WordNumberingSequenceTests
 
         var names = numbering.ChildElements.Select(_ => _.LocalName).ToList();
         var inOrder = names.OrderBy(_ => Array.IndexOf(sequence, _));
-        await Assert.That(string.Join(" ", names)).IsEqualTo(string.Join(" ", inOrder));
+        await Assert.That(string.Join(' ', names)).IsEqualTo(string.Join(' ', inOrder));
 
         var errors = new OpenXmlValidator(FileFormatVersions.Microsoft365)
             .Validate(document)

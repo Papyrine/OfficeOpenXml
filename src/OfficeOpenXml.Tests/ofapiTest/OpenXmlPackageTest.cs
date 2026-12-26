@@ -394,7 +394,7 @@ public class OpenXmlPackageTest
             var slideMaster1 = doc.PresentationPart!.GetPartById("rId1"); // Get slideMaster1.xml
 
             // check first.
-            var texts = slideMaster1.RootElement!.Descendants<a.Text>().Where(t => t.Text == "5/9/2009");
+            var texts = slideMaster1.RootElement!.Descendants<a.Text>().Where(_ => _.Text == "5/9/2009").ToList();
             await Assert.That(texts).IsNotEmpty();
 
             // change and save.
@@ -412,7 +412,7 @@ public class OpenXmlPackageTest
             var slideMaster1 = doc.PresentationPart!.GetPartById("rId1"); // Get slideMaster1.xml
 
             // check first.
-            var texts = slideMaster1.RootElement!.Descendants<a.Text>().Where(t => t.Text == "5/10/2009");
+            var texts = slideMaster1.RootElement!.Descendants<a.Text>().Where(_ => _.Text == "5/10/2009").ToList();
             await Assert.That(texts).IsNotEmpty();
 
             // change and save.
@@ -477,7 +477,7 @@ public class OpenXmlPackageTest
         using (var doc = SpreadsheetDocument.Open(stream, true))
         {
             var sharedStringsPart = doc.WorkbookPart!.GetPartById("rId7");
-            var fonts = sharedStringsPart.RootElement!.Descendants<x.RunFont>().Where(e => e.Val == "微软雅黑");
+            var fonts = sharedStringsPart.RootElement!.Descendants<x.RunFont>().Where(_ => _.Val == "微软雅黑").ToList();
             await Assert.That(fonts).IsNotEmpty();
             foreach (var font in fonts)
             {
@@ -491,7 +491,7 @@ public class OpenXmlPackageTest
         using (var doc = SpreadsheetDocument.Open(xlsxPackage, s))
         {
             var sharedStringsPart = doc.WorkbookPart!.GetPartById("rId7");
-            var fonts = sharedStringsPart.RootElement!.Descendants<x.RunFont>().Where(e => e.Val == "仿宋");
+            var fonts = sharedStringsPart.RootElement!.Descendants<x.RunFont>().Where(_ => _.Val == "仿宋").ToList();
             await Assert.That(fonts).IsNotEmpty();
             foreach (var font in fonts)
             {
@@ -522,6 +522,7 @@ public class OpenXmlPackageTest
         await Assert.That(parts.Count()).IsEqualTo(31);
 
         // Make sure it works well for multi calls
+        // ReSharper disable once PossibleMultipleEnumeration
         await Assert.That(parts.Count()).IsEqualTo(31);
     }
 
@@ -801,7 +802,7 @@ public class OpenXmlPackageTest
     }
 
     // TODO: Remove test copy
-    void PrepareTestFile(string testFile, byte[] source)
+    static void PrepareTestFile(string testFile, byte[] source)
     {
         if (File.Exists(testFile))
         {

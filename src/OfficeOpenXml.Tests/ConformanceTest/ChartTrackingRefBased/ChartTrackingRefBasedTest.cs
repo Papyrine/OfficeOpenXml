@@ -14,8 +14,8 @@ public class ChartTrackingRefBasedTest
 
         var testEntities = new TestEntities(stream);
 
-        testEntities.EditElements(stream);
-        await testEntities.VerifyElements(stream);
+        TestEntities.EditElements(stream);
+        await TestEntities.VerifyElements(stream);
     }
 
     [Test]

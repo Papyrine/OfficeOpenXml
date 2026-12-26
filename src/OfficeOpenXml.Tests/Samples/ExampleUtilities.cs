@@ -42,16 +42,8 @@ static class ExampleUtilities
     public static void InsertText(SpreadsheetDocument sd, string sheetName, string text, string column, uint row)
     {
         // Get the SharedStringTablePart. If it does not exist, create a new one.
-        SharedStringTablePart? shareStringPart = null;
-
-        if (sd.WorkbookPart?.GetPartsOfType<SharedStringTablePart>().Count() > 0)
-        {
-            shareStringPart = sd.WorkbookPart.GetPartsOfType<SharedStringTablePart>().First();
-        }
-        else if (sd.WorkbookPart != null)
-        {
-            shareStringPart = sd.WorkbookPart.AddNewPart<SharedStringTablePart>();
-        }
+        var shareStringPart = sd.WorkbookPart?.GetPartsOfType<SharedStringTablePart>().FirstOrDefault() ??
+                              sd.WorkbookPart?.AddNewPart<SharedStringTablePart>();
 
         // Insert the text into the SharedStringTablePart.
         var index = InsertSharedStringItem(text, shareStringPart);

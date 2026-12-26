@@ -1,9 +1,6 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using OfficeOpenXml;
-using OfficeOpenXml.Validation;
-
 /// <summary>
 /// Validate an OpenXmlElement based on the schema.
 /// </summary>
@@ -149,15 +146,13 @@ class SchemaTypeValidator
             return;
         }
 
-        ValidationErrorInfo errorInfo;
-
         if (leafElement.ShadowElement is not null)
         {
             foreach (var child in leafElement.ShadowElement.ChildElements)
             {
                 if (!(child is OpenXmlMiscNode))
                 {
-                    errorInfo = validationContext.ComposeSchemaValidationError(leafElement, null, "Sch_InvalidChildinLeafElement", leafElement.XmlQualifiedName.ToString());
+                    var errorInfo = validationContext.ComposeSchemaValidationError(leafElement, null, "Sch_InvalidChildinLeafElement", leafElement.XmlQualifiedName.ToString());
                     validationContext.AddError(errorInfo);
                     return; // just return one error is enough.
                 }
@@ -175,13 +170,11 @@ class SchemaTypeValidator
             return;
         }
 
-        ValidationErrorInfo errorInfo;
-
         foreach (var child in element.ChildElements)
         {
             if (!(child is OpenXmlMiscNode))
             {
-                errorInfo = validationContext.ComposeSchemaValidationError(element, null, "Sch_InvalidChildinLeafElement", element.XmlQualifiedName.ToString());
+                var errorInfo = validationContext.ComposeSchemaValidationError(element, null, "Sch_InvalidChildinLeafElement", element.XmlQualifiedName.ToString());
                 validationContext.AddError(errorInfo);
                 return; // just return one error is enough.
             }
@@ -228,9 +221,6 @@ class SchemaTypeValidator
                 particleValidator?.Validate(validationContext);
                 break;
 
-            case ParticleType.Invalid:
-            case ParticleType.Element:
-            case ParticleType.Any:
             default:
                 Debug.Assert(false);
                 break;

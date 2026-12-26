@@ -53,11 +53,7 @@
         }
 
         var rootFormat = new FormatState();
-        if (document.DocumentElement is { } htmlRoot)
-        {
-            ApplyDirAttribute(htmlRoot, ref rootFormat);
-        }
-
+        ApplyDirAttribute(document.DocumentElement, ref rootFormat);
         ApplyDirAttribute(body, ref rootFormat);
         if (rootFormat.RightToLeft)
         {

@@ -32,7 +32,7 @@ public class WordValidationTests
         var validator = new OpenXmlValidator();
         var errors = validator.Validate(document).ToList();
 
-        await Assert.That(errors).IsEmpty().Because(string.Join("\n", errors.Select(_ => $"{_.Description} ({_.Path?.XPath})")));
+        await Assert.That(errors).IsEmpty().Because(string.Join('\n', errors.Select(_ => $"{_.Description} ({_.Path?.XPath})")));
     }
 
     // css reaches the builder in the order it is written, which is not the order CT_PPrBase declares
@@ -59,7 +59,7 @@ public class WordValidationTests
 
         var validator = new OpenXmlValidator();
         var errors = validator.Validate(document).ToList();
-        await Assert.That(errors).IsEmpty().Because(string.Join("\n", errors.Select(_ => $"{_.Description} ({_.Path?.XPath})")));
+        await Assert.That(errors).IsEmpty().Because(string.Join('\n', errors.Select(_ => $"{_.Description} ({_.Path?.XPath})")));
     }
 
     // A drawing's docPr id has to be unique in the document. Every image carried id 1, which no

@@ -5,10 +5,10 @@ matches(@s:val, ".{1}")
     builder.AddConstraint(new AttributeValuePatternConstraint(builder.CreateQName("s:val"), @".{1}"));
 
 @s:x >= 0
-    builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("s:x"), true, 0, true, double.PositiveInfinity, true));
+    builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("s:x"), 0, true, double.PositiveInfinity, true));
 
 @s:x >= 1 and @s:x <= 5
-    builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("s:x"), true, 1, true, 5, true));
+    builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("s:x"), 1, true, 5, true));
 
 @s:id = 1
     builder.AddConstraint(new AttributeValueSetConstraint(builder.CreateQName("s:id"), true, new string[] { "1" }));
@@ -59,4 +59,4 @@ Index-of(document('Part:.')//s:shape/@s:id, @s:shapeId)
     builder.AddConstraint(new ReferenceExistConstraint(builder.CreateQName("s:shapeId"), ".", builder.CreateQName("s:shape"), "s:shape", builder.CreateQName("s:id")));
 
 @s:i < count(document('Part:.')//s:field) + 0
-    builder.AddConstraint(new IndexReferenceConstraint(builder.CreateQName("s:i"), ".", null, builder.CreateQName("s:field"), "s:field", 0));
+    builder.AddConstraint(new IndexReferenceConstraint(builder.CreateQName("s:i"), ".", null, builder.CreateQName("s:field"), 0));

@@ -1,12 +1,13 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
+using System.Collections.Immutable;
 using OfficeOpenXml.Generator.Editor;
 using OfficeOpenXml.Generator.Models;
 
 static class NamespaceGeneratorExtensions
 {
-    public static string Generate(this IEnumerable<NamespaceInfo> namespaces)
+    public static string Generate(this ImmutableArray<NamespaceInfo> namespaces)
     {
         var sb = new StringWriter
         {
@@ -24,46 +25,49 @@ static class NamespaceGeneratorExtensions
         {
             writer.WriteLine("private readonly Dictionary<string, string> _urlToPrefix = new()");
 
-            using (writer.AddBlock(new()
-                   {
-                       IncludeSemiColon = true
-                   }))
+            using (writer.AddBlock(
+                       new()
+                       {
+                           IncludeSemiColon = true
+                       }))
             {
                 foreach (var ns in namespaces)
                 {
                     writer.WriteList(ns.Uri, ns.Prefix);
-                    writer.WriteLine(",");
+                    writer.WriteLine(',');
                 }
             }
 
             writer.WriteLineNoTabs();
             writer.WriteLine("private readonly Dictionary<string, string> _prefixToUrl = new()");
 
-            using (writer.AddBlock(new()
-                   {
-                       IncludeSemiColon = true
-                   }))
+            using (writer.AddBlock(
+                       new()
+                       {
+                           IncludeSemiColon = true
+                       }))
             {
                 foreach (var ns in namespaces)
                 {
                     writer.WriteList(ns.Prefix, ns.Uri);
-                    writer.WriteLine(",");
+                    writer.WriteLine(',');
                 }
             }
 
             writer.WriteLineNoTabs();
             writer.WriteLine("private readonly Dictionary<string, FileFormatVersions> _prefixToVersion = new()");
 
-            using (writer.AddBlock(new()
-                   {
-                       IncludeSemiColon = true
-                   }))
+            using (writer.AddBlock(
+                       new()
+                       {
+                           IncludeSemiColon = true
+                       }))
             {
                 foreach (var ns in namespaces)
                 {
                     writer.WriteList(ns.Prefix, ns.Version);
 
-                    writer.WriteLine(",");
+                    writer.WriteLine(',');
                 }
             }
         }

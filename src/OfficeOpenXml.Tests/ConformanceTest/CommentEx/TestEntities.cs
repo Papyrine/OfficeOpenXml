@@ -206,8 +206,8 @@ public static class TestEntities
             commentReference.Ancestors<Run>().First().Remove();
         }
 
-        package.MainDocumentPart.DeletePart(package.MainDocumentPart.WordprocessingCommentsPart!);
-        package.MainDocumentPart.DeletePart(package.MainDocumentPart.WordprocessingCommentsExPart!);
+        package.MainDocumentPart.DeletePart(package.MainDocumentPart.WordprocessingCommentsPart);
+        package.MainDocumentPart.DeletePart(package.MainDocumentPart.WordprocessingCommentsExPart);
     }
 
     /// <summary>

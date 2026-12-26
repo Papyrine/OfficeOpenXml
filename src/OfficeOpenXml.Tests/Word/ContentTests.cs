@@ -1,4 +1,3 @@
-using OfficeOpenXml.Word;
 
 public class ContentTests
 {
@@ -7,7 +6,7 @@ public class ContentTests
     {
         var png = SamplePng.Create(192, 96);
 
-        using var document = Document.Create();
+        using var document = WDocument.Create();
         document.Body.AddParagraph().AddImage(document, png);
 
         var xml = DocumentAssert.MainPartXml(document);
@@ -23,8 +22,8 @@ public class ContentTests
     {
         var png = SamplePng.Create(200, 100);
 
-        using var document = Document.Create();
-        document.Body.AddParagraph().AddImage(document, png, width: Length.FromInches(1));
+        using var document = WDocument.Create();
+        document.Body.AddParagraph().AddImage(document, png, width: WLength.FromInches(1));
 
         DocumentAssert.IsValid(document);
         var xml = DocumentAssert.MainPartXml(document);
@@ -38,9 +37,9 @@ public class ContentTests
     {
         var png = SamplePng.Create(64, 64);
 
-        using var document = Document.Create();
+        using var document = WDocument.Create();
         document.Body.AddParagraph()
-            .AddImage(document, png, wrap: ImageWrap.Right, description: "A chart");
+            .AddImage(document, png, wrap: WImageWrap.Right, description: "A chart");
 
         var xml = DocumentAssert.MainPartXml(document);
         DocumentAssert.IsValid(document);
@@ -54,7 +53,7 @@ public class ContentTests
     [Test]
     public async Task ImagesGetDistinctRelationshipsAndIds()
     {
-        using var document = Document.Create();
+        using var document = WDocument.Create();
         var paragraph = document.Body.AddParagraph();
         paragraph.AddImage(document, SamplePng.Create(10, 10));
         paragraph.AddImage(document, SamplePng.Create(20, 20));
@@ -72,7 +71,7 @@ public class ContentTests
     [Test]
     public async Task ExternalLinkGetsARelationshipAndTheHyperlinkStyle()
     {
-        using var document = Document.Create();
+        using var document = WDocument.Create();
         document.Body.AddParagraph()
             .AddLink(document, "https://example.org/report", "the report");
 
@@ -90,7 +89,7 @@ public class ContentTests
     [Test]
     public async Task BookmarkAndAnchorLinkPointAtEachOther()
     {
-        using var document = Document.Create();
+        using var document = WDocument.Create();
         document.Body.AddParagraph()
             .AddAnchorLink(document, "du3", "Jump to the third update");
         document.Body.AddParagraph()
@@ -111,27 +110,27 @@ public class ContentTests
     [Arguments("!!!", "bookmark")]
     public async Task BookmarkNamesAreSanitisedToWhatWordAccepts(string input, string expected)
     {
-        var sanitised = Bookmarks.Sanitise(input);
+        var sanitised = WBookmarks.Sanitise(input);
 
         await Assert.That(sanitised).IsEqualTo(expected);
-        await Assert.That(Bookmarks.IsValid(sanitised)).IsTrue();
+        await Assert.That(WBookmarks.IsValid(sanitised)).IsTrue();
     }
 
     [Test]
     public async Task LongBookmarkNamesAreTruncatedToTheLimit()
     {
-        var sanitised = Bookmarks.Sanitise(new('a', 100));
+        var sanitised = WBookmarks.Sanitise(new('a', 100));
 
         // Word drops a bookmark whose name breaks its rules rather than reporting it, and every
         // cross-reference to it then renders as an error in the reader's copy.
-        await Assert.That(sanitised).Length().IsEqualTo(Bookmarks.MaxLength);
-        await Assert.That(Bookmarks.IsValid(sanitised)).IsTrue();
+        await Assert.That(sanitised).Length().IsEqualTo(WBookmarks.MaxLength);
+        await Assert.That(WBookmarks.IsValid(sanitised)).IsTrue();
     }
 
     [Test]
     public async Task FieldsCarryACachedValueSoWordDoesNotPrompt()
     {
-        using var document = Document.Create();
+        using var document = WDocument.Create();
         document.Body.AddParagraph()
             .Append("Page ")
             .AddPageNumber();
@@ -150,7 +149,7 @@ public class ContentTests
     [Test]
     public async Task FootnotesGetTheirOwnPartAndNumbering()
     {
-        using var document = Document.Create();
+        using var document = WDocument.Create();
         document.Body.AddParagraph()
             .Append("Delivered on time")
             .AddFootnote(document, _ => _.AddParagraph("Against the revised schedule."));
@@ -164,7 +163,7 @@ public class ContentTests
     [Test]
     public async Task DocumentPropertiesRoundTrip()
     {
-        using var document = Document.Create();
+        using var document = WDocument.Create();
         document.Properties.Title = "Stocktake delivery update";
         document.Properties.Creator = "CompassManager";
         document.Properties.SetCustom("Classification", "OFFICIAL");
@@ -180,7 +179,7 @@ public class ContentTests
     [Test]
     public async Task CustomPropertyIdsStayUniqueAfterOneIsRemoved()
     {
-        using var document = Document.Create();
+        using var document = WDocument.Create();
         document.Properties.SetCustom("First", "1");
         document.Properties.SetCustom("Second", "2");
         document.Properties.SetCustom("Third", "3");
@@ -201,15 +200,15 @@ public class ContentTests
     [Test]
     public async Task ImageInfoReadsEachSupportedFormat()
     {
-        await Assert.That(ImageInfo.Read(SamplePng.Create(3, 7)).WidthPixels).IsEqualTo(3);
-        await Assert.That(ImageInfo.Read(SamplePng.Create(3, 7)).HeightPixels).IsEqualTo(7);
-        await Assert.That(ImageInfo.Read(SamplePng.Create(3, 7)).Format).IsEqualTo(ImageFormat.Png);
+        await Assert.That(WImageInfo.Read(SamplePng.Create(3, 7)).WidthPixels).IsEqualTo(3);
+        await Assert.That(WImageInfo.Read(SamplePng.Create(3, 7)).HeightPixels).IsEqualTo(7);
+        await Assert.That(WImageInfo.Read(SamplePng.Create(3, 7)).Format).IsEqualTo(WImageFormat.Png);
     }
 
     [Test]
     public void UnreadableImageWithoutASizeIsRefusedRatherThanGuessed()
     {
-        using var document = Document.Create();
+        using var document = WDocument.Create();
         var paragraph = document.Body.AddParagraph();
 
         // Better than defaulting to an arbitrary size: a picture silently drawn at the wrong scale

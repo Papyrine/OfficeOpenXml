@@ -44,8 +44,8 @@ public class PartContainerTests
         var main = document.MainDocumentPart!;
 
         await Assert.That(main.DeletePart("unknown")).IsFalse();
-        await Assert.That(main.DeletePart((OpenXmlPart)null!)).IsFalse();
-        Assert.ThrowsExactly<InvalidOperationException>(() => main.DeletePart(other.MainDocumentPart!));
+        await Assert.That(main.DeletePart((OpenXmlPart?)null)).IsFalse();
+        Assert.ThrowsExactly<InvalidOperationException>(() => main.DeletePart(other.MainDocumentPart));
         Assert.ThrowsExactly<ArgumentNullException>(() => main.DeletePart((string)null!));
     }
 

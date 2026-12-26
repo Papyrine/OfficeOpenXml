@@ -1,8 +1,6 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System.Diagnostics.CodeAnalysis;
-
 /// <summary>
 /// A structure that defines a fully qualified name with a namespace and name.
 /// </summary>
@@ -56,7 +54,7 @@ readonly struct OpenXmlQualifiedName : IComparable<OpenXmlQualifiedName>, IEquat
         var hashcode = default(HashCode);
 
         hashcode.Add(Namespace);
-        hashcode.Add(Name, StringComparer.Ordinal);
+        hashcode.Add(Name);
 
         return hashcode.ToHashCode();
     }

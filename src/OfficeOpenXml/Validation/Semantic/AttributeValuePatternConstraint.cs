@@ -2,7 +2,6 @@
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
 using System.Text.RegularExpressions;
-using OfficeOpenXml.Validation;
 
 /// <summary>
 /// 1.2 Attribute value should follow specified regular expression

@@ -15,8 +15,8 @@ public static class OpenXmlElementFunctionalExtensions
     /// <param name="element">The element.</param>
     /// <param name="content">The content to be added to the element.</param>
     /// <returns>The element with the content added to it.</returns>
-    public static TElement With<TElement>(this TElement element, params object[] content)
-        where TElement : OpenXmlElement => element.With((object) content);
+    public static TElement With<TElement>(this TElement element, params object[]? content)
+        where TElement : OpenXmlElement => element.With((object?) content);
 
     /// <summary>
     /// Adds child elements or attributes to the given element.
@@ -25,7 +25,7 @@ public static class OpenXmlElementFunctionalExtensions
     /// <param name="element">The element.</param>
     /// <param name="content">The content to be added to the element.</param>
     /// <returns>The element with the content added to it.</returns>
-    public static TElement With<TElement>(this TElement element, object content)
+    public static TElement With<TElement>(this TElement element, object? content)
         where TElement : OpenXmlElement
     {
         ArgumentNullException.ThrowIfNull(element);
@@ -34,7 +34,7 @@ public static class OpenXmlElementFunctionalExtensions
         return element;
     }
 
-    static void AddContent(OpenXmlElement element, object content)
+    static void AddContent(OpenXmlElement element, object? content)
     {
         switch (content)
         {

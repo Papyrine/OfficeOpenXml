@@ -6,7 +6,5 @@ namespace OfficeOpenXml.Packaging;
 /// <summary>
 /// Called from constructors of derived parts to initialize the IFixedContentTypePart interface. All derived parts must be parts that have fixed content type.
 /// </summary>
-[System.Diagnostics.CodeAnalysis.SuppressMessage("Design", "CA1040:Avoid empty interfaces", Justification = "Existing API")]
-public interface IFixedContentTypePart
-{
-}
+[SuppressMessage("Design", "CA1040:Avoid empty interfaces", Justification = "Existing API")]
+public interface IFixedContentTypePart;

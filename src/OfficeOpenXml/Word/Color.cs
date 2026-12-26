@@ -1,4 +1,3 @@
-using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
 
 #if NET
@@ -83,7 +82,7 @@ public readonly struct Color :
     /// it came from, and a colour is a slice of that. Offering only the string form would put a
     /// ToString on every one of those boundaries, for text that is being read rather than kept.
     /// </remarks>
-    public static bool TryParse(ReadOnlySpan<char> value, out Color color) =>
+    public static bool TryParse(Characters value, out Color color) =>
         ParseText(value, out color);
 #endif
 
@@ -170,7 +169,7 @@ public readonly struct Color :
 
 #if NET
     /// <inheritdoc cref="TryParseArgb(string?, out Color)"/>
-    public static bool TryParseArgb(ReadOnlySpan<char> value, out Color color) =>
+    public static bool TryParseArgb(Characters value, out Color color) =>
         ParseArgbText(value, out color);
 #endif
 

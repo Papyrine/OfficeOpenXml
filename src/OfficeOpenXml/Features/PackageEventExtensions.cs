@@ -32,7 +32,5 @@ public static class PackageEventExtensions
         }
     }
 
-    class PackageClosingEventsFeature : FeatureEvent<OpenXmlPackage>, IPackageEventsFeature
-    {
-    }
+    class PackageClosingEventsFeature : FeatureEvent<OpenXmlPackage>, IPackageEventsFeature;
 }

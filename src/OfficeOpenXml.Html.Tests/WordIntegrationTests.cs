@@ -11,7 +11,7 @@ public class WordIntegrationTests
         WordHtmlConverter.AppendHtml(main.Document.Body!,
             "<h1>Report Title</h1><p>This is a <b>bold</b> statement.</p>");
 
-        return Verify(main.Document.Body!);
+        return Verify(main.Document.Body);
     }
 
     [Test]

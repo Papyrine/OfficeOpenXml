@@ -6950,7 +6950,7 @@ public partial class OutlineLevel : DecimalNumberType
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("w:val"), true, 0, true, 9, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("w:val"), 0, true, 9, true));
     }
 
     /// <inheritdoc/>
@@ -16618,8 +16618,8 @@ public partial class Paragraph : OpenXmlCompositeElement
                 }
             }
         };
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("w14:paraId"), true, 0, false, 2147483648, false) { Version = FileFormatVersions.Office2010 });
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("w14:textId"), true, 0, false, 2147483648, false) { Version = FileFormatVersions.Office2010 });
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("w14:paraId"), 0, false, 2147483648, false) { Version = FileFormatVersions.Office2010 });
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("w14:textId"), 0, false, 2147483648, false) { Version = FileFormatVersions.Office2010 });
     }
 
     /// <summary>
@@ -17190,8 +17190,8 @@ public partial class TableRow : OpenXmlCompositeElement
                 }
             }
         };
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("w14:paraId"), true, 0, false, 2147483648, false) { Version = FileFormatVersions.Office2010 });
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("w14:textId"), true, 0, false, 2147483648, false) { Version = FileFormatVersions.Office2010 });
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("w14:paraId"), 0, false, 2147483648, false) { Version = FileFormatVersions.Office2010 });
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("w14:textId"), 0, false, 2147483648, false) { Version = FileFormatVersions.Office2010 });
     }
 
     /// <summary>

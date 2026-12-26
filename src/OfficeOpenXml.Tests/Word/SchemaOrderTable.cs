@@ -76,7 +76,7 @@ public static class SchemaOrderTable
         foreach (var container in containers)
         {
             builder.AppendLine($"""        ["{container.Key}"] =""");
-            builder.AppendLine($"""            "{string.Join(" ", container.Value)}",""");
+            builder.AppendLine($"""            "{string.Join(' ', container.Value)}",""");
         }
 
         builder.AppendLine("    };");

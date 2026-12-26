@@ -83,13 +83,6 @@ abstract class ParticleValidator : IParticleValidator
         return expectedElements;
     }
 
-    internal static string GetExpectedChildrenMessage(OpenXmlElement parent, ExpectedChildren expectedChildrenIds)
-    {
-        if (expectedChildrenIds is not null)
-        {
-            return expectedChildrenIds.GetExpectedChildrenMessage(parent);
-        }
-
-        return string.Empty;
-    }
+    internal static string GetExpectedChildrenMessage(OpenXmlElement parent, ExpectedChildren expectedChildrenIds) =>
+        expectedChildrenIds.GetExpectedChildrenMessage(parent);
 }

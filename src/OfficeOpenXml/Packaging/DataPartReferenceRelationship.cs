@@ -16,16 +16,19 @@ public class DataPartReferenceRelationship : ReferenceRelationship
     /// <param name="relationshipType">The relationship type of the reference relationship.</param>
     /// <param name="id">The relationship ID.</param>
     internal protected DataPartReferenceRelationship(DataPart dataPart, string relationshipType, string id)
-        : base(dataPart?.Uri ?? throw new ArgumentNullException(nameof(dataPart)), false, relationshipType, id) => DataPart = dataPart ?? throw new ArgumentNullException(nameof(dataPart));
+        : base(GetUri(dataPart), false, relationshipType, id) => DataPart = dataPart;
+
+    static Uri GetUri(DataPart dataPart)
+    {
+        ArgumentNullException.ThrowIfNull(dataPart);
+
+        return dataPart.Uri;
+    }
 
     /// <summary>
     /// Gets the referenced target DataPart.
     /// </summary>
-    public virtual DataPart DataPart
-    {
-        get;
-        private set;
-    }
+    public virtual DataPart DataPart { get; }
 
     /// <summary>
     /// Initializes the current instance of the DataPartRelationship class.

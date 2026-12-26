@@ -18,8 +18,8 @@ sealed class ValidationLog
     public List<ValidationErrorInfo> Validate(OpenXmlValidator validator, OpenXmlPackage package) =>
         Add(validator.FileFormat, package.GetType().Name, validator.Validate(package));
 
-    public List<ValidationErrorInfo> Validate(DocumentValidator validator, OpenXmlElement element) =>
-        Add(null, GetXml(element), validator.Validate(element));
+    public List<ValidationErrorInfo> Validate(OpenXmlElement element) =>
+        Add(null, GetXml(element), SchemaValidation.Validate(element));
 
     /// <summary>
     /// Validates the element at the top of the stack. The errors stay in the context until it is cleared.

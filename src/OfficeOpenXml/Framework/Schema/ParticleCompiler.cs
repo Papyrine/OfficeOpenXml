@@ -5,14 +5,8 @@ using OfficeOpenXml;
 
 class ParticleCompiler
 {
-    readonly Stack<ParticlePathItem> values;
-    readonly List<LookupItem> path;
-
-    ParticleCompiler()
-    {
-        path = [];
-        values = new(4);
-    }
+    readonly Stack<ParticlePathItem> values = new(4);
+    readonly List<LookupItem> path = [];
 
     public static LookupItem[] Compile(ParticleConstraint particle)
     {

@@ -152,7 +152,7 @@ These come from [OpenXmlKit](https://github.com/Papyrine/OpenXmlKit), which was 
 
 The overloads of `Color.TryParse`, `Color.TryParseArgb` and `XmlChars.Strip` that take a `ReadOnlySpan<char>` aren't in the net472 assembly.
 
-`OpenXmlElement.Append(OpenXmlElement)` is from upstream's pull request [#2173](https://github.com/dotnet/Open-XML-SDK/pull/2173), which isn't merged there. Calls with one element use it without a change to the code, and no longer create an array. `Append(null)` no longer compiles, because `null` can now be an element or an array. It did nothing, so remove the call, or cast `null` to `OpenXmlElement`.
+`OpenXmlElement.Append(OpenXmlElement)` is from upstream's pull request [#2173](https://github.com/dotnet/Open-XML-SDK/pull/2173), which isn't merged there. Calls with one element use it without a change to the code, and no longer create an array. `Append(null)` no longer compiles, because `null` can now be an element or an array. It did nothing, so remove the call, or cast `null` to `OpenXmlElement?`.
 
 The package also has an MSBuild file, `OfficeOpenXml.props`. It does nothing unless a project sets `OfficeOpenXmlAliases`, which adds [aliases for the types in `OfficeOpenXml.Word`](Word.md#name-collisions).
 
@@ -161,6 +161,8 @@ The package also has an MSBuild file, `OfficeOpenXml.props`. It does nothing unl
 One, on the frameworks that are still supported: the constructor of `ValidationErrorInfo` is now internal. Its properties can only be set by the library, so an instance made elsewhere was always empty, and its `Id` was null although its type says it can't be.
 
 Apart from that, the namespaces and the added APIs, the net10.0 assembly has the same public API as upstream's four net10.0 assemblies together. The net11.0 assembly is built from the same code as the net10.0 one. The net472 assembly has the same as upstream's four net46 assemblies, which are the ones net472 apps get from upstream.
+
+Some parameters that already accepted null are now also marked as nullable, such as the attributes and namespace declarations of `OpenXmlWriter.WriteStartElement`, the namespace of `OpenXmlElement.GetAttribute`, and the part of `DeletePart`. What they do with null is the same. A class that overrides one of them, such as one that derives from `OpenXmlWriter`, gets a nullable warning until its parameters are marked as nullable too.
 
 ## Supported frameworks
 

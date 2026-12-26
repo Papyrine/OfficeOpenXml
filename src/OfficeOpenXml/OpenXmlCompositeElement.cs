@@ -1,7 +1,6 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
 
 namespace OfficeOpenXml;
@@ -11,8 +10,6 @@ namespace OfficeOpenXml;
 /// </summary>
 public abstract class OpenXmlCompositeElement : OpenXmlElement
 {
-    private protected const string UseGenericVersion = "Should use the generic version of this. This overload will be removed in a future version.";
-
     OpenXmlElement? lastChild;
 
     /// <summary>
@@ -185,7 +182,7 @@ public abstract class OpenXmlCompositeElement : OpenXmlElement
     /// <param name="newChild">The OpenXmlElement element to append.</param>
     /// <param name="throwOnError">A flag to indicate if the method should throw if the child could not be added.</param>
     /// <returns>Success if the element was added, otherwise <c>false</c>.</returns>
-    public bool AddChild(OpenXmlElement newChild, bool throwOnError = true)
+    public bool AddChild(OpenXmlElement? newChild, bool throwOnError = true)
     {
         if (newChild is null)
         {
@@ -559,7 +556,7 @@ public abstract class OpenXmlCompositeElement : OpenXmlElement
     /// <returns>
     /// <c>true</c> if the specified element is a valid child; otherwise, <c>false</c>.
     /// </returns>
-    public virtual bool IsValidChild(OpenXmlElement element)
+    public virtual bool IsValidChild(OpenXmlElement? element)
     {
         if (element is null)
         {

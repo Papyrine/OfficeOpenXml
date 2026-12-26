@@ -17,11 +17,10 @@ public class McValidationTest
     public async Task AcbSyntaxValidationTest()
     {
         var log = new ValidationLog();
-        var validator = new DocumentValidator(new(FileFormatVersions.Office2007));
         var element = new Run();
         var acFallback = new AlternateContentFallback();
         var ac = element.AppendChild(new AlternateContent());
-        log.Validate(validator, ac);
+        log.Validate(ac);
 
         // Error case: must have one choice, can not have AlternateContent as ID
 
@@ -32,55 +31,55 @@ public class McValidationTest
         {
             Requires = "o15"
         });
-        log.Validate(validator, ac);
+        log.Validate(ac);
 
         ac.AddNamespaceDeclaration("o14", "http://o14.com");
         ac.PrependChild(new AlternateContentChoice
         {
             Requires = "o14"
         });
-        log.Validate(validator, ac);
+        log.Validate(ac);
 
         ac.AppendChild(acFallback);
-        log.Validate(validator, ac);
+        log.Validate(ac);
 
         // Error case: should not contains AlternateContent directly as child.
         ac.AppendChild(new AlternateContent());
-        log.Validate(validator, ac);
+        log.Validate(ac);
         ac.RemoveChild(ac.LastChild);
 
         // Error case: can only contains one Fallback.
         ac.AppendChild(new AlternateContentFallback());
-        log.Validate(validator, ac);
+        log.Validate(ac);
         ac.RemoveChild(ac.LastChild);
 
         ac.RemoveChild(acFallback);
 
         // Error case: wrong sequence
         ac.PrependChild(acFallback);
-        log.Validate(validator, ac);
+        log.Validate(ac);
         ac.RemoveChild(acFallback);
         ac.Append(acFallback);
 
         var langAttribute = new OpenXmlAttribute("xml:lang", "http://www.w3.org/XML/1998/namespace", "en-us");
         ac.SetAttribute(langAttribute);
-        log.Validate(validator, ac);
+        log.Validate(ac);
         ac.RemoveAttribute(langAttribute.LocalName, langAttribute.NamespaceUri);
 
         ac.FirstChild!.SetAttribute(langAttribute);
-        log.Validate(validator, ac);
+        log.Validate(ac);
         ac.FirstChild.RemoveAttribute(langAttribute.LocalName, langAttribute.NamespaceUri);
 
         ac.LastChild!.SetAttribute(langAttribute);
-        log.Validate(validator, ac);
+        log.Validate(ac);
         ac.LastChild.RemoveAttribute(langAttribute.LocalName, langAttribute.NamespaceUri);
 
         var choice1 = ac.FirstChild as AlternateContentChoice;
         choice1!.Requires = "o17 o15";
-        log.Validate(validator, ac);
+        log.Validate(ac);
 
         choice1.Requires = null;
-        log.Validate(validator, ac);
+        log.Validate(ac);
 
         await Verify(log.ToString());
     }
@@ -92,68 +91,67 @@ public class McValidationTest
     public async Task CompatibilityRuleAttributesValidationTest()
     {
         var log = new ValidationLog();
-        var validator = new DocumentValidator(new(FileFormatVersions.Office2007));
         var element = new Paragraph();
         var run = new Run();
 
         element.AppendChild(run);
 
-        log.Validate(validator, element);
+        log.Validate(element);
 
         element.AddNamespaceDeclaration("o15", "http://o15.com");
-        log.Validate(validator, element);
+        log.Validate(element);
 
         run.MCAttributes = new()
         {
             Ignorable = "o15"
         };
-        log.Validate(validator, element);
+        log.Validate(element);
 
         run.AddNamespaceDeclaration("w15", "http://w15.com");
-        log.Validate(validator, element);
+        log.Validate(element);
 
         run.MCAttributes.Ignorable = "o15 w15";
-        log.Validate(validator, element);
+        log.Validate(element);
 
         run.MCAttributes.PreserveAttributes = "  o15:id w15:*";
         run.MCAttributes.PreserveElements = "o15:*  w15:*  ";
         run.MCAttributes.ProcessContent = "  o15:newE   w15:newW  ";
-        log.Validate(validator, element);
+        log.Validate(element);
 
         run.MCAttributes.PreserveElements = "x15:* ";
-        log.Validate(validator, element);
+        log.Validate(element);
 
         run.MCAttributes.Ignorable = null;
         run.MCAttributes.PreserveAttributes = null;
         run.MCAttributes.PreserveElements = "w15:*";
         run.MCAttributes.ProcessContent = string.Empty;
-        log.Validate(validator, element);
+        log.Validate(element);
 
         run.MCAttributes.Ignorable = "o15";
         run.MCAttributes.PreserveAttributes = string.Empty;
         run.MCAttributes.PreserveElements = "w15:*";
-        log.Validate(validator, element);
+        log.Validate(element);
         run.MCAttributes.PreserveElements = null;
 
         run.MCAttributes.ProcessContent = "w14:newW";
-        log.Validate(validator, element);
+        log.Validate(element);
         run.MCAttributes.ProcessContent = null;
 
         var spaceAttribute = new OpenXmlAttribute("xml:space", "http://www.w3.org/XML/1998/namespace", "preserve");
         run.MCAttributes.ProcessContent = "o15:newP";
         run.SetAttribute(spaceAttribute);
-        log.Validate(validator, element);
+        log.Validate(element);
         run.MCAttributes.ProcessContent = null;
 
         run.SetAttribute(new("o15:id", "http://o15.com", "1"));
-        log.Validate(validator, element);
+        log.Validate(element);
 
         run.MCAttributes.Ignorable = "o15 w15 x15";
-        log.Validate(validator, element);
+        log.Validate(element);
 
         run.MCAttributes.Ignorable = "o15 w15";
         run.SetAttribute(new("x15:id", "http://x15.com", "1"));
-        log.Validate(validator, element);
+        log.Validate(element);
 
         await Verify(log.ToString());
     }

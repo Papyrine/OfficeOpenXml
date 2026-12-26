@@ -1,7 +1,6 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System.Diagnostics.CodeAnalysis;
 using System.IO.Compression;
 using System.IO.Packaging;
 using OfficeOpenXml;
@@ -48,17 +47,18 @@ class StreamPackageFeature : PackageFeatureBase,
 
         try
         {
-            InitializePackage(initialMode, Access);
+            // Not InitializePackage, because that can ask GetStream for another stream than the one passed in
+            OpenPackage(initialMode, Access);
         }
         catch when (isOwned)
         {
-            if (this.stream is not null && OpenXmlPackage.IsEncryptedOfficeFile(this.stream))
+            if (OpenXmlPackage.IsEncryptedOfficeFile(this.stream))
             {
                 this.stream.Dispose();
                 throw new OpenXmlPackageException(ExceptionMessages.EncryptedPackageNotSupported);
             }
 
-            this.stream?.Dispose();
+            this.stream.Dispose();
             throw;
         }
 
@@ -113,22 +113,27 @@ class StreamPackageFeature : PackageFeatureBase,
 
     protected virtual Stream GetStream(FileMode mode, FileAccess access) => Stream;
 
-    [MemberNotNull(nameof(package))]
-    void InitializePackage(FileMode? mode = default, FileAccess? access = default)
+    void InitializePackage(FileMode? mode, FileAccess? access)
     {
         mode ??= Mode;
         access ??= Access;
 
-        package?.Close();
+        package.Close();
 
         if (stream is null || Mode != mode || Access != access)
         {
             SetStream(GetStream(mode.Value, access.Value));
         }
 
+        OpenPackage(mode.Value, access.Value);
+    }
+
+    [MemberNotNull(nameof(package))]
+    void OpenPackage(FileMode mode, FileAccess access)
+    {
         try
         {
-            package = Package.Open(stream, mode.Value, access.Value);
+            package = Package.Open(stream, mode, access);
         }
         catch (ArgumentException ex)
         {

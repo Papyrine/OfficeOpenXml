@@ -46,17 +46,17 @@ public static class FileExtensions
         {
             return WordprocessingDocument.Open(file.Open(), isEditable, settings);
         }
-        else if (spreadsheetExtension.Contains(extension))
+
+        if (spreadsheetExtension.Contains(extension))
         {
             return SpreadsheetDocument.Open(file.Open(), isEditable, settings);
         }
-        else if (presentationExtension.Contains(extension))
+
+        if (presentationExtension.Contains(extension))
         {
             return PresentationDocument.Open(file.Open(), isEditable, settings);
         }
-        else
-        {
-            throw new ArgumentException();
-        }
+
+        throw new ArgumentException();
     }
 }

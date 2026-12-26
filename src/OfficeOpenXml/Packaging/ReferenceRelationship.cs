@@ -33,8 +33,10 @@ public abstract class ReferenceRelationship
     /// <param name="isExternal">A value that indicates whether the target of the relationship is Internal or External to the Package.</param>
     internal protected ReferenceRelationship(Uri targetUri, bool isExternal, string relationshipType, string id)
     {
+        ArgumentNullException.ThrowIfNull(targetUri);
+
         RelationshipType = relationshipType;
-        Uri = targetUri ?? throw new ArgumentNullException(nameof(targetUri));
+        Uri = targetUri;
         Id = id;
         IsExternal = isExternal;
     }
@@ -47,20 +49,20 @@ public abstract class ReferenceRelationship
     /// <summary>
     /// Gets the relationship type.
     /// </summary>
-    public virtual string RelationshipType { get; private set; }
+    public virtual string RelationshipType { get; }
 
     /// <summary>
     /// Gets a value indicating whether the target of the relationship is Internal or External to the <see cref="OpenXmlPackage"/>.
     /// </summary>
-    public virtual bool IsExternal { get; private set; }
+    public virtual bool IsExternal { get; }
 
     /// <summary>
     /// Gets the relationship ID.
     /// </summary>
-    public virtual string Id { get; private set; }
+    public virtual string Id { get; }
 
     /// <summary>
     /// Gets the target URI of the relationship.
     /// </summary>
-    public virtual Uri Uri { get; private set; }
+    public virtual Uri Uri { get; }
 }

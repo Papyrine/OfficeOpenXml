@@ -54,7 +54,7 @@ public static class TextWriterExtensions
 
     public static Indentation AddBlock(this IndentedTextWriter writer, BlockOptions? options = null)
     {
-        writer.WriteLine("{");
+        writer.WriteLine('{');
         var finalText = options?.FinalText is null ? "}" : options.FinalText + "}";
 
         return new(writer, options is null
@@ -79,7 +79,7 @@ public static class TextWriterExtensions
         where T : Enum
     {
         writer.Write(typeName);
-        writer.Write(".");
+        writer.Write('.');
         writer.Write(value.ToString());
     }
 
@@ -105,8 +105,8 @@ public static class TextWriterExtensions
         writer.WriteItem(item1);
         writer.Write(", ");
         writer.WriteItem(item2);
-        writer.Write(" ");
-        writer.Write("}");
+        writer.Write(' ');
+        writer.Write('}');
     }
 
     public static void WriteList<T1, T2, T3>(this TextWriter writer, T1 item1, T2 item2, T3 item3)
@@ -117,8 +117,8 @@ public static class TextWriterExtensions
         writer.WriteItem(item2);
         writer.Write(", ");
         writer.WriteItem(item3);
-        writer.Write(" ");
-        writer.Write("}");
+        writer.Write(' ');
+        writer.Write('}');
     }
 
     public static void WriteItem<T>(this TextWriter writer, T item, bool isConstant = false)
@@ -131,7 +131,7 @@ public static class TextWriterExtensions
         {
             writer.Write("typeof(");
             writer.Write(((TypeOf)(object)item).Type);
-            writer.Write(")");
+            writer.Write(')');
         }
         else if (typeof(T) == typeof(Verbatim))
         {
@@ -180,9 +180,9 @@ public static class TextWriterExtensions
         }
         else
         {
-            writer.Write("\"");
+            writer.Write('"');
             writer.Write(input);
-            writer.Write("\"");
+            writer.Write('"');
         }
     }
 

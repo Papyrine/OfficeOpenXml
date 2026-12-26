@@ -100,7 +100,7 @@ public class ReaderNavigationTests
 
         // Before the first element
         Assert.ThrowsExactly<InvalidOperationException>(() => reader.LoadCurrentElement());
-        Assert.ThrowsExactly<InvalidOperationException>(() => reader.Skip());
+        Assert.ThrowsExactly<InvalidOperationException>(reader.Skip);
         Assert.ThrowsExactly<InvalidOperationException>(() => reader.ReadFirstChild());
 
         reader.Read();

@@ -8,29 +8,29 @@ namespace OfficeOpenXml.Tests.Pivot;
 
 public class ConnectionTestEntities
 {
-    string? ConnectionString { get; set; }
+    string? ConnectionString { get; }
 
-    string? DBCommandText { get; set; }
+    string? DBCommandText { get; }
 
-    string? ConnectionExtUri { get; set; }
+    string? ConnectionExtUri { get; }
 
-    uint ConnectionId { get; set; }
+    uint ConnectionId { get; }
 
-    string? ConnectionOdcFile { get; set; }
+    string? ConnectionOdcFile { get; }
 
-    string? ConnectionName { get; set; }
+    string? ConnectionName { get; }
 
-    uint ConnectionType { get; set; }
+    uint ConnectionType { get; }
 
-    byte ConnectionRefreshedVersion { get; set; }
+    byte ConnectionRefreshedVersion { get; }
 
-    byte ConnectionMinRefreshedVersion { get; set; }
+    byte ConnectionMinRefreshedVersion { get; }
 
-    bool ConnectionBackground { get; set; }
+    bool ConnectionBackground { get; }
 
-    string? X15ConnectionId { get; set; }
+    string? X15ConnectionId { get; }
 
-    bool X15ConnectionAutoDelete { get; set; }
+    bool X15ConnectionAutoDelete { get; }
 
     public ConnectionTestEntities(Stream stream)
     {
@@ -68,7 +68,7 @@ public class ConnectionTestEntities
         DBCommandText = dbCommand!.Text;
     }
 
-    internal async Task VerifyConnection(Stream stream)
+    internal static async Task VerifyConnection(Stream stream)
     {
         using var package = SpreadsheetDocument.Open(stream, false);
         var connectionsPart = package.WorkbookPart!.ConnectionsPart;
@@ -111,7 +111,7 @@ public class ConnectionTestEntities
         await Assert.That((string?)dbCommand!.Text).IsEqualTo(DBCommandText);
     }
 
-    internal void DeleteElement(Stream stream)
+    internal static void DeleteElement(Stream stream)
     {
         using var package = SpreadsheetDocument.Open(stream, true);
         var connectionsPart = package.WorkbookPart!.ConnectionsPart;
@@ -126,7 +126,7 @@ public class ConnectionTestEntities
         connection.Parent!.Parent!.Parent!.Remove();
     }
 
-    internal async Task VerifyDeletedElement(Stream stream)
+    internal static async Task VerifyDeletedElement(Stream stream)
     {
         using var package = SpreadsheetDocument.Open(stream, false);
         var hasConnection = false;

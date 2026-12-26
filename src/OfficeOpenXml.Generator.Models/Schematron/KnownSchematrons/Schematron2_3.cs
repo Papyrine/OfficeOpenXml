@@ -17,7 +17,7 @@ record Schematron2_3(ElementReference Type, ElementReference? Parent, AttributeR
     public static IEnumerable<ISchematron> Parse(SchematronEntry data, SyntaxTree tree)
     {
         var paraNodes = tree.PreorderTraverse().Where(n => !n.Children.Any()).ToArray();
-        var contextElements = ParseContext.ParseContextElement(data.Context, [paraNodes[^1].Text]);
+        var contextElements = ParseContext.ParseContextElement(data.Context);
 
         foreach (var type in contextElements)
         {

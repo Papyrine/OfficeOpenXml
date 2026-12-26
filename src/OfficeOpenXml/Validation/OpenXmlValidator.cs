@@ -78,7 +78,7 @@ public class OpenXmlValidator
     /// <param name="token">Cancellation token</param>
     /// <returns>A set of validation errors.</returns>
     /// <exception cref="ArgumentNullException">Thrown when the <paramref name="openXmlPackage"/> parameter is null.</exception>
-    public IEnumerable<ValidationErrorInfo> Validate(OpenXmlPackage openXmlPackage, CancellationToken token = default)
+    public IEnumerable<ValidationErrorInfo> Validate(OpenXmlPackage openXmlPackage, Cancel token = default)
     {
         ArgumentNullException.ThrowIfNull(openXmlPackage);
 
@@ -114,7 +114,7 @@ public class OpenXmlValidator
     /// <returns>A set of validation errors.</returns>
     /// <exception cref="ArgumentNullException">Thrown when the <paramref name="openXmlPart"/> parameter is null.</exception>
     /// <exception cref="InvalidOperationException">Throw when the specified part is not a defined part in the specified <see cref="FileFormat"/> version.</exception>
-    public IEnumerable<ValidationErrorInfo> Validate(OpenXmlPart openXmlPart, CancellationToken token = default)
+    public IEnumerable<ValidationErrorInfo> Validate(OpenXmlPart openXmlPart, Cancel token = default)
     {
         ArgumentNullException.ThrowIfNull(openXmlPart);
 
@@ -155,7 +155,7 @@ public class OpenXmlValidator
     /// <exception cref="ArgumentNullException">Thrown when the <paramref name="openXmlElement"/> parameter is null.</exception>
     /// <exception cref="ArgumentOutOfRangeException">Thrown when the <paramref name="openXmlElement"/> is type of <see cref="OpenXmlUnknownElement"/>, <see cref="OpenXmlMiscNode"/>, <see cref="AlternateContent"/>, <see cref="AlternateContentChoice"/> or <see cref="AlternateContentFallback"/>.</exception>
     /// <exception cref="InvalidOperationException">Thrown when the <paramref name="openXmlElement"/> is not defined in the specified <see cref="FileFormat"/>.</exception>
-    public IEnumerable<ValidationErrorInfo> Validate(OpenXmlElement openXmlElement, CancellationToken token = default)
+    public IEnumerable<ValidationErrorInfo> Validate(OpenXmlElement openXmlElement, Cancel token = default)
     {
         ArgumentNullException.ThrowIfNull(openXmlElement);
 
@@ -180,7 +180,7 @@ public class OpenXmlValidator
 
         using (validationContext.Stack.Push(element: openXmlElement))
         {
-            documentValidator.Validate(validationContext);
+            DocumentValidator.Validate(validationContext);
 
             return validationContext.Errors;
         }

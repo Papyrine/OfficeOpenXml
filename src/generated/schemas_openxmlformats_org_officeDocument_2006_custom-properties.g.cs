@@ -317,7 +317,7 @@ public partial class CustomDocumentProperty : OpenXmlCompositeElement
             new ElementParticle(OfficeOpenXml.VariantTypes.VTClassId.ElementType, 1, 1),
             new ElementParticle(OfficeOpenXml.VariantTypes.VTClipboardData.ElementType, 1, 1)
         };
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("op:pid"), true, 2, true, double.PositiveInfinity, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("op:pid"), 2, true, double.PositiveInfinity, true));
         builder.AddConstraint(new UniqueAttributeValueConstraint(builder.CreateQName("op:name"), false, null));
     }
 

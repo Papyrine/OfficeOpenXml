@@ -68,7 +68,7 @@ public class SchematronTests
 
     static async Task VerifyConstraints(string[] rules)
     {
-        var constraints = rules.Select(_ => $"{_}\n{string.Join("\n", GetConstraints(_))}");
+        var constraints = rules.Select(_ => $"{_}\n{string.Join('\n', GetConstraints(_))}");
 
         await Verify(string.Join("\n\n", constraints));
     }

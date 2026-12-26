@@ -50,8 +50,8 @@ public class XlsxTests01
         using var doc = SpreadsheetDocument.Open(stream, true);
         var corePart = doc.CoreFilePropertiesPart;
         var appPart = doc.ExtendedFilePropertiesPart;
-        doc.DeletePart(corePart!);
-        doc.DeletePart(appPart!);
+        doc.DeletePart(corePart);
+        doc.DeletePart(appPart);
         var cFPP = doc.AddCoreFilePropertiesPart();
         var cFPPStream = cFPP.GetStream();
 

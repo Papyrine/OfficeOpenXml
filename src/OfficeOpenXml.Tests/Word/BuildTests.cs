@@ -1,5 +1,4 @@
 using System.Text.RegularExpressions;
-using OfficeOpenXml.Word;
 using W = OfficeOpenXml.Wordprocessing;
 
 public class BuildTests
@@ -7,21 +6,21 @@ public class BuildTests
     [Test]
     public void EmptyDocumentIsValid()
     {
-        using var document = Document.Create();
+        using var document = WDocument.Create();
         DocumentAssert.IsValid(document);
     }
 
     [Test]
     public async Task ParagraphsAndRuns()
     {
-        using var document = Document.Create();
+        using var document = WDocument.Create();
         document.Body
             .Paragraph("Plain text.")
             .AddParagraph(
                 _ => _
                     .Append("Bold ", font => font.Bold = true)
                     .Append("and italic ", font => font.Italic = true)
-                    .Append("and coloured.", font => font.Color = Color.Parse("#C00000")));
+                    .Append("and coloured.", font => font.Color = WColor.Parse("#C00000")));
 
         DocumentAssert.IsValid(document);
         using var read = DocumentAssert.Read(document);
@@ -31,7 +30,7 @@ public class BuildTests
     [Test]
     public async Task NewlinesBecomeBreaksAndTabsBecomeTabs()
     {
-        using var document = Document.Create();
+        using var document = WDocument.Create();
         document.Body.Paragraph("first\nsecond\tindented");
 
         var xml = DocumentAssert.MainPartXml(document);
@@ -48,7 +47,7 @@ public class BuildTests
     [Test]
     public async Task WhitespaceIsPreserved()
     {
-        using var document = Document.Create();
+        using var document = WDocument.Create();
         document.Body.Paragraph("  leading and trailing  ");
 
         DocumentAssert.IsValid(document);
@@ -58,9 +57,9 @@ public class BuildTests
     [Test]
     public async Task ToggleOffCancelsAnInheritedStyle()
     {
-        using var document = Document.Create();
+        using var document = WDocument.Create();
         var paragraph = document.Body.AddParagraph();
-        paragraph.AddRun("not bold").Font.Bold = Toggle.Off;
+        paragraph.AddRun("not bold").Font.Bold = WToggle.Off;
 
         var xml = DocumentAssert.MainPartXml(document);
         DocumentAssert.IsValid(document);
@@ -73,7 +72,7 @@ public class BuildTests
     [Test]
     public async Task ToggleInheritWritesNothing()
     {
-        using var document = Document.Create();
+        using var document = WDocument.Create();
         document.Body.AddParagraph().AddRun("plain");
 
         var xml = DocumentAssert.MainPartXml(document);
@@ -87,7 +86,7 @@ public class BuildTests
     [Test]
     public async Task FontSizeIsWrittenInHalfPoints()
     {
-        using var document = Document.Create();
+        using var document = WDocument.Create();
         document.Body.AddParagraph().AddRun("twelve point").Font.Size = 12;
 
         DocumentAssert.IsValid(document);
@@ -97,10 +96,10 @@ public class BuildTests
     [Test]
     public async Task BorderWidthIsWrittenInEighthsOfAPoint()
     {
-        using var document = Document.Create();
+        using var document = WDocument.Create();
         document.Body.AddTable(
             _ => _
-                .Borders(BorderStyle.Single, Length.FromPoints(0.5))
+                .Borders(WBorderStyle.Single, WLength.FromPoints(0.5))
                 .Row("one"));
 
         DocumentAssert.IsValid(document);
@@ -111,14 +110,14 @@ public class BuildTests
     [Test]
     public async Task TableWithPercentageWidths()
     {
-        using var document = Document.Create();
+        using var document = WDocument.Create();
         document.Body.AddTable(
             _ => _
-                .Width(Width.Percent(100))
+                .Width(WWidth.Percent(100))
                 .Row(
                     row => row
-                        .Cell(Width.Percent(22), "Source")
-                        .Cell(Width.Percent(78), "Budget paper 2")));
+                        .Cell(WWidth.Percent(22), "Source")
+                        .Cell(WWidth.Percent(78), "Budget paper 2")));
 
         var xml = DocumentAssert.MainPartXml(document);
         DocumentAssert.IsValid(document);
@@ -131,7 +130,7 @@ public class BuildTests
     [Test]
     public async Task TableGridIsWrittenEvenWithoutDeclaredWidths()
     {
-        using var document = Document.Create();
+        using var document = WDocument.Create();
         document.Body.AddTable(_ => _.Row("a", "b", "c"));
 
         var xml = DocumentAssert.MainPartXml(document);
@@ -145,12 +144,12 @@ public class BuildTests
     [Test]
     public async Task TableCellShadingAndSpans()
     {
-        using var document = Document.Create();
+        using var document = WDocument.Create();
         document.Body.AddTable(
             _ => _
                 .Row(
                     row => row
-                        .AddCell(_ => _.Background(Color.Parse("#E0E8F2")).Paragraph("shaded"))
+                        .AddCell(_ => _.Background(WColor.Parse("#E0E8F2")).Paragraph("shaded"))
                         .AddCell(_ => _.ColumnSpan(2).Paragraph("wide"))));
 
         var xml = DocumentAssert.MainPartXml(document);
@@ -163,7 +162,7 @@ public class BuildTests
     [Test]
     public async Task HeaderRowRepeatsAcrossPages()
     {
-        using var document = Document.Create();
+        using var document = WDocument.Create();
         document.Body.AddTable(
             _ => _
                 .HeaderRow("Name", "Value")
@@ -178,8 +177,8 @@ public class BuildTests
     [Test]
     public async Task BuiltInStylesAreSeededWithTheirDependencies()
     {
-        using var document = Document.Create();
-        document.Styles.EnsureBuiltIn(BuiltInStyle.TableGrid);
+        using var document = WDocument.Create();
+        document.Styles.EnsureBuiltIn(WBuiltInStyle.TableGrid);
         document.Body.AddTable(_ => _.Style("TableGrid").Row("a"));
 
         var styles = DocumentAssert.PartXml(document, "styles");
@@ -195,9 +194,9 @@ public class BuildTests
     [Test]
     public async Task EnsureBuiltInLeavesAnExistingDefinitionAlone()
     {
-        using var document = Document.Create();
-        var mine = document.Styles.Add(StyleKind.Table, "TableGrid", "My Table Grid");
-        document.Styles.EnsureBuiltIn(BuiltInStyle.TableGrid);
+        using var document = WDocument.Create();
+        var mine = document.Styles.Add(WStyleKind.Table, "TableGrid", "My Table Grid");
+        document.Styles.EnsureBuiltIn(WBuiltInStyle.TableGrid);
 
         await Assert.That(document.Styles["TableGrid"]!.Name).IsEqualTo("My Table Grid");
         await Assert.That(document.Styles["TableGrid"]).IsSameReferenceAs(mine);
@@ -207,7 +206,7 @@ public class BuildTests
     [Test]
     public async Task HeadingsCarryOutlineLevels()
     {
-        using var document = Document.Create();
+        using var document = WDocument.Create();
         document.Builder
             .Heading(1, "Delivery update")
             .Writeln("Body text.");
@@ -224,7 +223,7 @@ public class BuildTests
     [Test]
     public async Task NumberedAndBulletedLists()
     {
-        using var document = Document.Create();
+        using var document = WDocument.Create();
         var numbered = document.Numbering.AddNumbered();
         var bullets = document.Numbering.AddBullet();
 
@@ -248,7 +247,7 @@ public class BuildTests
     [Test]
     public async Task RestartedListSharesAppearanceButNotCounting()
     {
-        using var document = Document.Create();
+        using var document = WDocument.Create();
         var first = document.Numbering.AddNumbered();
         var second = document.Numbering.Restart(first);
 
@@ -268,13 +267,13 @@ public class BuildTests
     [Test]
     public async Task PageSetupAndLandscapeSection()
     {
-        using var document = Document.Create();
+        using var document = WDocument.Create();
         document.Body.Section.PageSetup.SetA4();
-        document.Body.Section.PageSetup.SetMargins(Length.FromCentimeters(2));
+        document.Body.Section.PageSetup.SetMargins(WLength.FromCentimeters(2));
         document.Body.Paragraph("Portrait.");
 
         var landscape = document.Body.AddSection();
-        landscape.PageSetup.SetA4(PageOrientation.Landscape);
+        landscape.PageSetup.SetA4(WPageOrientation.Landscape);
         document.Body.Paragraph("Landscape.");
 
         var xml = DocumentAssert.MainPartXml(document);
@@ -290,7 +289,7 @@ public class BuildTests
     [Test]
     public async Task HeaderReferencesLeadSectionProperties()
     {
-        using var document = Document.Create();
+        using var document = WDocument.Create();
         document.Body.Section.PageSetup.SetA4();
         document.Body.Section.AddHeader().Paragraph("OFFICIAL");
         document.Body.Section.AddFooter().Paragraph("Page");
@@ -311,8 +310,8 @@ public class BuildTests
     [Test]
     public async Task FirstPageHeaderSetsTheFlagThatMakesItShow()
     {
-        using var document = Document.Create();
-        document.Body.Section.AddHeader(HeaderFooterKind.First).Paragraph("Cover");
+        using var document = WDocument.Create();
+        document.Body.Section.AddHeader(WHeaderFooterKind.First).Paragraph("Cover");
         document.Body.Paragraph("Body.");
 
         DocumentAssert.IsValid(document);
@@ -324,18 +323,18 @@ public class BuildTests
     [Test]
     public async Task CursorBuilderAndNestedBuilderProduceTheSameTable()
     {
-        using var nested = Document.Create();
+        using var nested = WDocument.Create();
         nested.Body.Append(
-            Table.Create()
-                .Width(Width.Percent(100))
-                .Row(_ => _.Cell(Width.Percent(50), "a").Cell(Width.Percent(50), "b")));
+            WTable.Create()
+                .Width(WWidth.Percent(100))
+                .Row(_ => _.Cell(WWidth.Percent(50), "a").Cell(WWidth.Percent(50), "b")));
 
-        using var cursor = Document.Create();
+        using var cursor = WDocument.Create();
         var builder = cursor.Builder;
-        builder.CellFormat.Width = Width.Percent(50);
+        builder.CellFormat.Width = WWidth.Percent(50);
         using (builder.Table())
         {
-            builder.TableFormat.Width = Width.Percent(100);
+            builder.TableFormat.Width = WWidth.Percent(100);
             using (builder.Row())
             {
                 builder.InsertCell();
@@ -360,16 +359,16 @@ public class BuildTests
     [Test]
     public async Task PushFormattingRestoresEverythingItSaved()
     {
-        using var document = Document.Create();
+        using var document = WDocument.Create();
         var builder = document.Builder;
         builder.Font.Bold = true;
-        builder.ParagraphFormat.Alignment = ParagraphAlignment.Center;
+        builder.ParagraphFormat.Alignment = WParagraphAlignment.Center;
 
         using (builder.PushFormatting())
         {
             builder.Font.Bold = false;
             builder.Font.Italic = true;
-            builder.ParagraphFormat.Alignment = ParagraphAlignment.Right;
+            builder.ParagraphFormat.Alignment = WParagraphAlignment.Right;
             builder.Writeln("inner");
         }
 
@@ -378,13 +377,13 @@ public class BuildTests
 
         await Assert.That(builder.Font.Bold.IsOn).IsTrue();
         await Assert.That(builder.Font.Italic.IsSet).IsFalse();
-        await Assert.That(builder.ParagraphFormat.Alignment).IsEqualTo(ParagraphAlignment.Center);
+        await Assert.That(builder.ParagraphFormat.Alignment).IsEqualTo(WParagraphAlignment.Center);
     }
 
     [Test]
     public async Task SymbolCharacterDrawsACheckbox()
     {
-        using var document = Document.Create();
+        using var document = WDocument.Create();
         document.Body.AddParagraph().AddRun().AppendSymbol("Wingdings", '');
 
         DocumentAssert.IsValid(document);
@@ -394,7 +393,7 @@ public class BuildTests
     [Test]
     public async Task RawElementsCanBeAppended()
     {
-        using var document = Document.Create();
+        using var document = WDocument.Create();
         // The escape hatch: anything the library does not model is still reachable.
         document.Body.AddParagraph()
             .AppendElement(new W.Run(new W.Text("raw")));
@@ -407,12 +406,12 @@ public class BuildTests
     [Test]
     public async Task BuiltTableCanBeHandedOverAsARawElement()
     {
-        var table = Table.Create()
-            .Width(Width.Percent(100))
+        var table = WTable.Create()
+            .Width(WWidth.Percent(100))
             .Row("a", "b")
             .ToOpenXml();
 
-        using var document = Document.Create();
+        using var document = WDocument.Create();
         document.Body.AppendElement(table);
 
         DocumentAssert.IsValid(document);

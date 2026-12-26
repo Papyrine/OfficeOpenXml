@@ -85,7 +85,6 @@ public class OpenXmlSimpleTypeTest : OpenXmlDomTestBase
         await Assert.That(() => { objA.Value = invalidValue3i; }).Throws<ArgumentOutOfRangeException>();
 
         objA = null;
-        objB = null;
         await Assert.That(() => new EnumValue<HeaderFooterValues>(objA!)).Throws<ArgumentNullException>();
 
         objA = null;
@@ -124,7 +123,7 @@ public class OpenXmlSimpleTypeTest : OpenXmlDomTestBase
         await OpenXmlSimpleValueTest.VerifyInvalid(objA, invalidString2);
     }
 
-    async Task SimpleValueValidTest<T>(EnumValue<T> oxObj, T expectedValue, string expectedText)
+    static async Task SimpleValueValidTest<T>(EnumValue<T> oxObj, T expectedValue, string expectedText)
         where T : struct, IEnumValue, IEnumValueFactory<T>
     {
         var stringValue = oxObj.InnerText;
@@ -152,9 +151,9 @@ public class OpenXmlSimpleTypeTest : OpenXmlDomTestBase
     {
         // String, Int32, UInt32, Boolean used as T in OpenXml SDK
         var validString = "Normal String Content";
-        var validValue = validString.Split().Select(s => new StringValue(s));
+        var validValue = validString.Split().Select(_ => new StringValue(_)).ToList();
         var specialString = validString + " " + string.Empty + " " + validString;
-        var specialValue = new List<StringValue>((validValue.Count() * 2) + 1);
+        var specialValue = new List<StringValue>((validValue.Count * 2) + 1);
         specialValue.AddRange(validValue);
         specialValue.Add(new(string.Empty));
         specialValue.AddRange(validValue);
@@ -184,11 +183,10 @@ public class OpenXmlSimpleTypeTest : OpenXmlDomTestBase
         await Assert.That(Equals(objA, objB)).IsTrue().Because("Assigned instance is NOT equal to original one.");
 
         objA = null;
-        objB = null;
         await Assert.That(() => new ListValue<StringValue>(objA!)).Throws<ArgumentNullException>();
     }
 
-    async Task SimpleValueValidTest1<T>(ListValue<T> oxObj, IEnumerable<T> expectedValue, string expectedText)
+    static async Task SimpleValueValidTest1<T>(ListValue<T> oxObj, IEnumerable<T> expectedValue, string expectedText)
         where T : OpenXmlSimpleType, new()
     {
         var stringValue = oxObj.InnerText;
@@ -204,7 +202,7 @@ public class OpenXmlSimpleTypeTest : OpenXmlDomTestBase
         await Assert.That(IsSequenceEqual(oxObj.Items, expectedValue)).IsTrue().Because($"Property Items {oxObj.Items} does NOT equal to expected {expectedValue}.");
     }
 
-    bool IsSequenceEqual<T1>(ICollection<T1> items, IEnumerable<T1> listB)
+    static bool IsSequenceEqual<T1>(ICollection<T1> items, IEnumerable<T1> listB)
         where T1 : OpenXmlSimpleType, new()
     {
         ArgumentNullException.ThrowIfNull(items);
@@ -265,15 +263,14 @@ public class OpenXmlSimpleTypeTest : OpenXmlDomTestBase
         await Assert.That(Equals(objA, objB)).IsTrue().Because("Assigned instance is NOT equal to original one.");
 
         objA = null;
-        var val = string.Empty;
-        val = objA;
+        string? val = objA;
         if (val is not null)
         {
             Assert.Fail("Implicit string operator on null reference return NON-null.");
         }
     }
 
-    async Task SimpleValueValidTest1(StringValue oxObj, string expectedValue, string expectedText)
+    static async Task SimpleValueValidTest1(StringValue oxObj, string expectedValue, string expectedText)
     {
         var stringValue = oxObj.InnerText;
         await Assert.That(stringValue).IsEqualTo(expectedText);
@@ -348,7 +345,7 @@ public class OpenXmlSimpleTypeTest : OpenXmlDomTestBase
         await Assert.That(() => new Base64BinaryValue(objA!)).Throws<ArgumentNullException>();
     }
 
-    async Task SimpleValueValidTest1(Base64BinaryValue oxObj, string expectedValue, string expectedText)
+    static async Task SimpleValueValidTest1(Base64BinaryValue oxObj, string expectedValue, string expectedText)
     {
         var stringValue = oxObj.InnerText;
         await Assert.That(stringValue).IsEqualTo(expectedText);
@@ -420,11 +417,10 @@ public class OpenXmlSimpleTypeTest : OpenXmlDomTestBase
         await Assert.That(Equals(objA, objB)).IsTrue().Because("Assigned instance is NOT equal to original one.");
 
         objA = null;
-        objB = null;
         await Assert.That(() => new HexBinaryValue(objA!)).Throws<ArgumentNullException>();
     }
 
-    async Task SimpleValueValidTest(HexBinaryValue oxObj, string expectedValue, string expectedText)
+    static async Task SimpleValueValidTest(HexBinaryValue oxObj, string expectedValue, string expectedText)
     {
         var stringValue = oxObj.InnerText;
         await Assert.That(stringValue).IsEqualTo(expectedText);
@@ -462,26 +458,26 @@ public class OpenXmlSimpleTypeTest : OpenXmlDomTestBase
         var invalidValue3 = "Invalid 1.0 String!";
         var invalidValue = "Invalid String!";
 
-        await SimpleTypeValueValidTest(new OnOffValue(maxValue), maxValue, maxValue == true ? validValueTrue : validValueFalse);
+        await SimpleTypeValueValidTest(new OnOffValue(maxValue), maxValue, maxValue ? validValueTrue : validValueFalse);
 
-        await SimpleTypeValueValidTest((OnOffValue) new OnOffValue(maxValue).Clone(), maxValue, maxValue == true ? validValueTrue : validValueFalse);
+        await SimpleTypeValueValidTest((OnOffValue) new OnOffValue(maxValue).Clone(), maxValue, maxValue ? validValueTrue : validValueFalse);
 
         var objA = new OnOffValue();
         objA.Value = minValue;
-        await SimpleTypeValueValidTest(objA, minValue, minValue == true ? validValueTrue : validValueFalse);
+        await SimpleTypeValueValidTest(objA, minValue, minValue ? validValueTrue : validValueFalse);
 
         var objB = new OnOffValue();
         objB.InnerText = minValue.ToString().ToLower(); // True -> true, False -> false
         await SimpleTypeValueValidTest(objB, minValue, minValue.ToString().ToLower());
 
         objB = minValue;
-        await SimpleTypeValueValidTest(objB, minValue, minValue == true ? validValueTrue : validValueFalse);
+        await SimpleTypeValueValidTest(objB, minValue, minValue ? validValueTrue : validValueFalse);
 
         objB = OnOffValue.FromBoolean(validValue);
         await Assert.That(OnOffValue.ToBoolean(objB)).IsEqualTo(validValue);
 
         objA = new(validValue);
-        await SimpleTypeValueValidTest(new OnOffValue(objA), validValue, validValue == true ? validValueTrue : validValueFalse);
+        await SimpleTypeValueValidTest(new OnOffValue(objA), validValue, validValue ? validValueTrue : validValueFalse);
 
         objA = new(validValue);
         objB = new(validValue);
@@ -507,12 +503,10 @@ public class OpenXmlSimpleTypeTest : OpenXmlDomTestBase
         await SimpleTypeValueValidTest(objA, false, validValueOff);
 
         objA = null;
-        objB = null;
         await Assert.That(() => new OnOffValue(objA!)).Throws<ArgumentNullException>();
 
         objA = null;
-        OnOffValue? val = validValue;
-        val = objA;
+        var val = objA;
         if (val is not null)
         {
             Assert.Fail("Implicit string operator on null reference return NON-null.");
@@ -556,26 +550,26 @@ public class OpenXmlSimpleTypeTest : OpenXmlDomTestBase
         var invalidValue3 = "Invalid 1.0 String!";
         var invalidValue = "Invalid String!";
 
-        await SimpleTypeValueValidTest(new(maxValue), maxValue, maxValue == true ? validValueTrue : validValueFalse);
+        await SimpleTypeValueValidTest(new(maxValue), maxValue, maxValue ? validValueTrue : validValueFalse);
 
-        await SimpleTypeValueValidTest((TrueFalseBlankValue) new TrueFalseBlankValue(maxValue).Clone(), maxValue, maxValue == true ? validValueTrue : validValueFalse);
+        await SimpleTypeValueValidTest((TrueFalseBlankValue) new TrueFalseBlankValue(maxValue).Clone(), maxValue, maxValue ? validValueTrue : validValueFalse);
 
         var objA = new TrueFalseBlankValue();
         objA.Value = minValue;
-        await SimpleTypeValueValidTest(objA, minValue, minValue == true ? validValueTrue : validValueFalse);
+        await SimpleTypeValueValidTest(objA, minValue, minValue ? validValueTrue : validValueFalse);
 
         var objB = new TrueFalseBlankValue();
         objB.InnerText = minValue.ToString().ToLower(); // True -> true, False -> false
         await SimpleTypeValueValidTest(objB, minValue, minValue.ToString().ToLower());
 
         objB = minValue;
-        await SimpleTypeValueValidTest(objB, minValue, minValue == true ? validValueTrue : validValueFalse);
+        await SimpleTypeValueValidTest(objB, minValue, minValue ? validValueTrue : validValueFalse);
 
         objB = TrueFalseBlankValue.FromBoolean(validValue);
         await Assert.That(TrueFalseBlankValue.ToBoolean(objB)).IsEqualTo(validValue);
 
         objA = new(validValue);
-        await SimpleTypeValueValidTest(new(objA), validValue, validValue == true ? validValueTrue : validValueFalse);
+        await SimpleTypeValueValidTest(new(objA), validValue, validValue ? validValueTrue : validValueFalse);
 
         objA = new(validValue);
         objB = new(validValue);
@@ -599,12 +593,10 @@ public class OpenXmlSimpleTypeTest : OpenXmlDomTestBase
         await SimpleTypeValueValidTest(objA, false, validValueBlank);
 
         objA = null;
-        objB = null;
         await Assert.That(() => new TrueFalseBlankValue(objA!)).Throws<ArgumentNullException>();
 
         objA = null;
-        TrueFalseBlankValue? val = validValue;
-        val = objA;
+        var val = objA;
         if (val is not null)
         {
             Assert.Fail("Implicit string operator on null reference return NON-null.");
@@ -631,9 +623,9 @@ public class OpenXmlSimpleTypeTest : OpenXmlDomTestBase
         await OpenXmlSimpleValueTest.VerifyInvalid(objA, invalidValue3);
     }
 
-    async Task SimpleTypeValueValidTest(OpenXmlSimpleType oxObj, bool expectedValue, string expectedText)
+    static async Task SimpleTypeValueValidTest(OpenXmlSimpleType oxObj, bool expectedValue, string expectedText)
     {
-        var val = expectedValue;
+        bool val;
 
         if (oxObj.GetType() == typeof(OnOffValue))
         {
@@ -663,7 +655,7 @@ public class OpenXmlSimpleTypeTest : OpenXmlDomTestBase
         await Assert.That(val.Equals(expectedValue)).IsTrue().Because($"{typeof(OpenXmlSimpleType).Name} operator result {val} does NOT equal to expected {expectedValue}.");
     }
 
-    async Task SimpleTypeValueValidTest(TrueFalseBlankValue oxObj, bool expectedValue, string expectedText)
+    static async Task SimpleTypeValueValidTest(TrueFalseBlankValue oxObj, bool expectedValue, string expectedText)
     {
         var stringValue = oxObj.InnerText;
         await Assert.That(stringValue).IsEqualTo(expectedText);

@@ -182,7 +182,7 @@ public class OpenXmlPackageTests
             .Descendants(pkg + "part")
             .First(p => p.Attributes(pkg + "name").Any(a => a.Value == "/word/document.xml"));
 
-        IEnumerable<XElement> altChunkParts = flatOpcDocument
+        var altChunkParts = flatOpcDocument
             .Descendants(pkg + "part")
             .Where(p => p.Attributes(pkg + "name").Any(a => a.Value.Contains("afchunk")))
             .ToList();
@@ -269,19 +269,13 @@ public class OpenXmlPackageTests
 
         // Check to see that the Model3DReferenceRelationshippart has content type 'model/gltf-binary'
         var presentationPart = presDoc.PresentationPart;
-        var slideParts = presentationPart!.GetPartsOfType<SlidePart>();
+        var slidePart = presentationPart!.GetPartsOfType<SlidePart>().FirstOrDefault();
 
-        await Assert.That(slideParts).IsNotNull();
+        await Assert.That(slidePart).IsNotNull();
 
-        await Assert.That(slideParts.Count() > 0).IsTrue();
+        var model3DReferenceRelationshipPart = slidePart.Model3DReferenceRelationshipParts.FirstOrDefault();
 
-        var slidePart = slideParts.First();
-
-        var model3DReferenceRelationshipParts = slidePart.Model3DReferenceRelationshipParts;
-
-        await Assert.That(model3DReferenceRelationshipParts.Count() > 0).IsTrue();
-
-        var model3DReferenceRelationshipPart = model3DReferenceRelationshipParts.First();
+        await Assert.That(model3DReferenceRelationshipPart).IsNotNull();
 
         await Assert.That(model3DReferenceRelationshipPart.ContentType).IsEqualTo("model/gltf-binary");
     }
@@ -312,7 +306,7 @@ public class OpenXmlPackageTests
         using var stmSpd = GetStream(TestFiles.MissingCalcChainPart, false);
         using var doc = SpreadsheetDocument.Open(stmSpd, false);
 
-        Assert.ThrowsExactly<InvalidOperationException>(() => doc.LoadAllParts());
+        Assert.ThrowsExactly<InvalidOperationException>(doc.LoadAllParts);
     }
 
     // When opening a workbook (SpreadsheetDocument.Open) with a missing calcChain part and OpenSettings

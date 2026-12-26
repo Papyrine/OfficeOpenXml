@@ -1,3 +1,5 @@
+// The samples use the names that a reader of the docs has, not the aliases of this project.
+// ReSharper disable UseSymbolAlias
 using OfficeOpenXml.Word;
 
 /// <summary>

@@ -72,7 +72,7 @@ document.Body.AddTable(
 
 var bytes = document.ToArray();
 ```
-<sup><a href='/src/OfficeOpenXml.Tests/Word/WordSamples.cs#L12-L27' title='Snippet source file'>snippet source</a> | <a href='#snippet-NestedBuilder' title='Start of snippet'>anchor</a></sup>
+<sup><a href='/src/OfficeOpenXml.Tests/Word/WordSamples.cs#L14-L29' title='Snippet source file'>snippet source</a> | <a href='#snippet-NestedBuilder' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 

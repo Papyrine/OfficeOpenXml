@@ -52,7 +52,8 @@ public class FeatureCollection : IFeatureCollection
         {
             return t;
         }
-        else if (defaults is not null)
+
+        if (defaults is not null)
         {
             return defaults.Get<TFeature>();
         }

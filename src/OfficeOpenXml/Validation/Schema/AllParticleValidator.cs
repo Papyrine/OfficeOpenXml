@@ -1,9 +1,6 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using OfficeOpenXml;
-using OfficeOpenXml.Validation;
-
 /// <summary>
 /// All particle validator.
 /// </summary>
@@ -90,10 +87,8 @@ class AllParticleValidator : CompositeParticleValidator
                     // error, maxOccurs > 1
                     break;
                 }
-                else
-                {
-                    childrenParticles[nextType] = true;
-                }
+
+                childrenParticles[nextType] = true;
             }
             else
             {
@@ -121,34 +116,32 @@ class AllParticleValidator : CompositeParticleValidator
 
             return;
         }
-        else
+
+        particleMatchInfo.Match = ParticleMatch.Matched;
+
+        // check if matched
+        foreach (var childParticle in ParticleConstraint.ChildrenParticles)
         {
-            particleMatchInfo.Match = ParticleMatch.Matched;
-
-            // check if matched
-            foreach (var childParticle in ParticleConstraint.ChildrenParticles)
+            if (childParticle is ElementParticle element)
             {
-                if (childParticle is ElementParticle element)
+                if (!childrenParticles[element.Type] && childParticle.MinOccurs == 1)
                 {
-                    if (!childrenParticles[element.Type] && childParticle.MinOccurs == 1)
-                    {
-                        // one of the required children are missed.
-                        particleMatchInfo.Match = ParticleMatch.Partial;
-                    }
+                    // one of the required children are missed.
+                    particleMatchInfo.Match = ParticleMatch.Partial;
                 }
             }
-
-            // find expected child elements.
-            foreach (var childParticle in ParticleConstraint.ChildrenParticles)
-            {
-                if (childParticle is ElementParticle element && !childrenParticles[element.Type])
-                {
-                    particleMatchInfo.ExpectedChildren.Add(element.Type);
-                }
-            }
-
-            return;
         }
+
+        // find expected child elements.
+        foreach (var childParticle in ParticleConstraint.ChildrenParticles)
+        {
+            if (childParticle is ElementParticle element && !childrenParticles[element.Type])
+            {
+                particleMatchInfo.ExpectedChildren.Add(element.Type);
+            }
+        }
+
+        return;
     }
 
     protected override void EmitInvalidElementError(ValidationContext validationContext, ParticleMatchInfo particleMatchInfo)

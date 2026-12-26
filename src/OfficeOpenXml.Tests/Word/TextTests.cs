@@ -1,4 +1,3 @@
-using OfficeOpenXml.Word;
 using W = OfficeOpenXml.Wordprocessing;
 
 /// <summary>
@@ -15,7 +14,7 @@ public class TextTests
     [Test]
     public async Task HyperlinkTextIsPartOfTheParagraph()
     {
-        using var document = Document.Create();
+        using var document = WDocument.Create();
         document.Body.AddParagraph("before ")
             .AddLink(document, "https://example.org", "the link")
             .Append(" after");
@@ -35,7 +34,7 @@ public class TextTests
     [Test]
     public async Task AnchorLinkTextIsPartOfTheParagraph()
     {
-        using var document = Document.Create();
+        using var document = WDocument.Create();
         document.Body.AddParagraph()
             .AddAnchorLink(document, "Section1", "see above");
 
@@ -46,7 +45,7 @@ public class TextTests
     [Test]
     public async Task TableTextIsPartOfTheDocument()
     {
-        using var document = Document.Create();
+        using var document = WDocument.Create();
         document.Body.AddTable(
             _ => _
                 .Row("a", "b")
@@ -65,7 +64,7 @@ public class TextTests
     [Test]
     public async Task BlocksComeOutInDocumentOrder()
     {
-        using var document = Document.Create();
+        using var document = WDocument.Create();
         document.Body.Paragraph("first");
         document.Body.AddTable(_ => _.Row("cell"));
         document.Body.Paragraph("last");
@@ -79,7 +78,7 @@ public class TextTests
     [Test]
     public async Task NestedTableTextIsPartOfTheCell()
     {
-        using var document = Document.Create();
+        using var document = WDocument.Create();
         document.Body.AddTable(
             _ => _.AddRow(
                 row => row.AddCell(
@@ -97,7 +96,7 @@ public class TextTests
     [Test]
     public async Task HyphensAndBreaksAreTheCharactersTheyStandFor()
     {
-        using var document = Document.Create();
+        using var document = WDocument.Create();
         var run = document.Body.AddParagraph().AddRun("co");
         run.AppendElement(new W.NoBreakHyphen());
         run.Append("operate");
@@ -115,7 +114,7 @@ public class TextTests
     [Test]
     public void EverythingHereIsStillAValidDocument()
     {
-        using var document = Document.Create();
+        using var document = WDocument.Create();
         document.Body.AddParagraph("text ").AddLink(document, "https://example.org", "link");
         document.Body.AddTable(_ => _.Row("a", "b"));
         DocumentAssert.IsValid(document);

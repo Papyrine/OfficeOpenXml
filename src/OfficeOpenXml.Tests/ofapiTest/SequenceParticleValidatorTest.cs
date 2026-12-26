@@ -69,14 +69,14 @@ public class SequenceParticleValidatorTest
 
         // 3rd child is invalid
         categories.RemoveChild(errorChild);
-        errorChild = categories.InsertBefore(new Paragraph(), categories.LastChild);
+        categories.InsertBefore(new Paragraph(), categories.LastChild);
         log.Validate(target, validationContext);
 
         validationContext.Clear();
 
         // only one invalid child
         categories.RemoveAllChildren();
-        errorChild = categories.AppendChild(new Paragraph());
+        categories.AppendChild(new Paragraph());
         log.Validate(target, validationContext);
 
         await Verify(log.ToString());
@@ -134,7 +134,7 @@ public class SequenceParticleValidatorTest
 
         // 3rd child is invalid
         divs.RemoveChild(errorChild);
-        errorChild = divs.InsertBefore(new Paragraph(), divs.LastChild);
+        divs.InsertBefore(new Paragraph(), divs.LastChild);
         log.Validate(target, validationContext);
 
         validationContext.Clear();
@@ -146,7 +146,7 @@ public class SequenceParticleValidatorTest
         validationContext.Clear();
 
         // only one invalid child
-        errorChild = divs.AppendChild(new Paragraph());
+        divs.AppendChild(new Paragraph());
         log.Validate(target, validationContext);
 
         await Verify(log.ToString());
@@ -260,7 +260,7 @@ public class SequenceParticleValidatorTest
         validationContext.Stack.Push(element: ddList);
 
         // invalid child
-        OpenXmlElement? errorChild = ddList.AppendChild(new Paragraph());
+        ddList.AppendChild(new Paragraph());
         log.Validate(target, validationContext);
 
         validationContext.Clear();
@@ -272,14 +272,13 @@ public class SequenceParticleValidatorTest
         validationContext.Clear();
 
         // the sequence of the first 2 children are wrong
-        errorChild = ddList.FirstChild;
         ddList.PrependChild(new DefaultDropDownListItemIndex());
         log.Validate(target, validationContext);
 
         validationContext.Clear();
 
         // 1st and 2nd are same type, maxOccurs error
-        errorChild = ddList.FirstChild;
+        var errorChild = ddList.FirstChild;
         ddList.PrependChild(new DefaultDropDownListItemIndex());
         log.Validate(target, validationContext);
 

@@ -1,7 +1,6 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System.Diagnostics.CodeAnalysis;
 using OfficeOpenXml;
 using OfficeOpenXml.Packaging;
 
@@ -126,9 +125,10 @@ static class OpenXmlPackageBuilderExtensions
 
     static void ValidateSettings(OpenXmlPackage package)
     {
-        if (package.OpenSettings is { } settings &&
-             settings.MarkupCompatibilityProcessSettings.ProcessMode != MarkupCompatibilityProcessMode.NoProcess &&
-             !settings.MarkupCompatibilityProcessSettings.TargetFileFormatVersions.Any())
+        var settings = package.OpenSettings.MarkupCompatibilityProcessSettings;
+
+        if (settings.ProcessMode != MarkupCompatibilityProcessMode.NoProcess &&
+            !settings.TargetFileFormatVersions.Any())
         {
             throw new ArgumentException(ExceptionMessages.InvalidMCMode);
         }

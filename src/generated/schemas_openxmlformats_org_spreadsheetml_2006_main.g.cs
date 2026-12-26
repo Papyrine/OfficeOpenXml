@@ -1994,10 +1994,10 @@ public partial class PivotTableDefinition : OpenXmlPartRootElement
             new ElementParticle(OfficeOpenXml.Spreadsheet.ColumnHierarchiesUsage.ElementType, 0, 1),
             new ElementParticle(OfficeOpenXml.Spreadsheet.PivotTableDefinitionExtensionList.ElementType, 0, 1)
         };
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:autoFormatId"), true, 0, true, 16, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:autoFormatId"), 0, true, 16, true));
         builder.AddConstraint(new ReferenceExistConstraint(builder.CreateQName("x:cacheId"), "/WorkbookPart", builder.CreateQName("x:pivotCache"), "x:pivotCache", builder.CreateQName("x:cacheId")));
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:indent"), true, double.NegativeInfinity, true, 127, true));
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:pageWrap"), true, double.NegativeInfinity, true, 255, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:indent"), double.NegativeInfinity, true, 127, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:pageWrap"), double.NegativeInfinity, true, 255, true));
         builder.AddConstraint(new AttributeValueLengthConstraint(builder.CreateQName("x:dataCaption"), 0, 255) { Application = ApplicationType.Excel });
         builder.AddConstraint(new AttributeValueLengthConstraint(builder.CreateQName(":grandTotalCaption"), 0, 255) { Application = ApplicationType.Excel });
         builder.AddConstraint(new AttributeValueLengthConstraint(builder.CreateQName("x:errorCaption"), 0, 255) { Application = ApplicationType.Excel });
@@ -2575,7 +2575,7 @@ public partial class QueryTable : OpenXmlPartRootElement
             new ElementParticle(OfficeOpenXml.Spreadsheet.QueryTableExtensionList.ElementType, 0, 1)
         };
         builder.AddConstraint(new AttributeValueConditionToAnother(builder.CreateQName("x:backgroundRefresh"), builder.CreateQName("x:firstBackgroundRefresh"), new string[] { "true" }, new string[] { "true" }));
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:connectionId"), true, 1, true, double.PositiveInfinity, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:connectionId"), 1, true, double.PositiveInfinity, true));
         builder.AddConstraint(new ReferenceExistConstraint(builder.CreateQName("x:connectionId"), "/WorkbookPart/ConnectionsPart", builder.CreateQName("x:connection"), "x:connection", builder.CreateQName("x:id")));
         builder.AddConstraint(new AttributeValueLengthConstraint(builder.CreateQName("x:name"), 1, 255));
     }
@@ -2724,8 +2724,8 @@ public partial class SharedStringTable : OpenXmlPartRootElement
             new ElementParticle(OfficeOpenXml.Spreadsheet.SharedStringItem.ElementType, 0, 0),
             new ElementParticle(OfficeOpenXml.Spreadsheet.ExtensionList.ElementType, 0, 1)
         };
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:uniqueCount"), true, double.NegativeInfinity, true, 2147483647, true));
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:count"), true, double.NegativeInfinity, true, 2147483647, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:uniqueCount"), double.NegativeInfinity, true, 2147483647, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:count"), double.NegativeInfinity, true, 2147483647, true));
     }
 
     /// <inheritdoc/>
@@ -2960,9 +2960,9 @@ public partial class Headers : OpenXmlPartRootElement
         {
             new ElementParticle(OfficeOpenXml.Spreadsheet.Header.ElementType, 1, 0)
         };
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:version"), true, 1, true, 2147483647, true));
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:preserveHistory"), true, 0, true, 32768, true));
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:revisionId"), true, double.NegativeInfinity, true, 2147483647, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:version"), 1, true, 2147483647, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:preserveHistory"), 0, true, 32768, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:revisionId"), double.NegativeInfinity, true, 2147483647, true));
         builder.AddConstraint(new AttributeValueSetConstraint(builder.CreateQName("x:guid"), false, new string[] { "00000000-0000-0000-0000-000000000000" }));
     }
 
@@ -3197,7 +3197,7 @@ public partial class Users : OpenXmlPartRootElement
         {
             new ElementParticle(OfficeOpenXml.Spreadsheet.UserInfo.ElementType, 0, 256)
         };
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:count"), true, double.NegativeInfinity, true, 256, true) { Application = ApplicationType.Excel });
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:count"), double.NegativeInfinity, true, 256, true) { Application = ApplicationType.Excel });
     }
 
     /// <inheritdoc/>
@@ -5093,21 +5093,21 @@ public partial class Table : OpenXmlPartRootElement
             new ElementParticle(OfficeOpenXml.Spreadsheet.TableStyleInfo.ElementType, 0, 1),
             new ElementParticle(OfficeOpenXml.Spreadsheet.TableExtensionList.ElementType, 0, 1)
         };
-        builder.AddConstraint(new IndexReferenceConstraint(builder.CreateQName("x:dataDxfId"), "/WorkbookPart/WorkbookStylesPart", null, builder.CreateQName("x:dxf"), "x:dxf", 0));
-        builder.AddConstraint(new IndexReferenceConstraint(builder.CreateQName("x:headerRowBorderDxfId"), "/WorkbookPart/WorkbookStylesPart", null, builder.CreateQName("x:dxf"), "x:dxf", 0));
-        builder.AddConstraint(new IndexReferenceConstraint(builder.CreateQName("x:headerRowDxfId"), "/WorkbookPart/WorkbookStylesPart", null, builder.CreateQName("x:dxf"), "x:dxf", 0));
-        builder.AddConstraint(new IndexReferenceConstraint(builder.CreateQName("x:tableBorderDxfId"), "/WorkbookPart/WorkbookStylesPart", null, builder.CreateQName("x:dxf"), "x:dxf", 0));
-        builder.AddConstraint(new IndexReferenceConstraint(builder.CreateQName("x:totalsRowBorderDxfId"), "/WorkbookPart/WorkbookStylesPart", null, builder.CreateQName("x:dxf"), "x:dxf", 0));
-        builder.AddConstraint(new IndexReferenceConstraint(builder.CreateQName("x:totalsRowDxfId"), "/WorkbookPart/WorkbookStylesPart", null, builder.CreateQName("x:dxf"), "x:dxf", 0));
+        builder.AddConstraint(new IndexReferenceConstraint(builder.CreateQName("x:dataDxfId"), "/WorkbookPart/WorkbookStylesPart", null, builder.CreateQName("x:dxf"), 0));
+        builder.AddConstraint(new IndexReferenceConstraint(builder.CreateQName("x:headerRowBorderDxfId"), "/WorkbookPart/WorkbookStylesPart", null, builder.CreateQName("x:dxf"), 0));
+        builder.AddConstraint(new IndexReferenceConstraint(builder.CreateQName("x:headerRowDxfId"), "/WorkbookPart/WorkbookStylesPart", null, builder.CreateQName("x:dxf"), 0));
+        builder.AddConstraint(new IndexReferenceConstraint(builder.CreateQName("x:tableBorderDxfId"), "/WorkbookPart/WorkbookStylesPart", null, builder.CreateQName("x:dxf"), 0));
+        builder.AddConstraint(new IndexReferenceConstraint(builder.CreateQName("x:totalsRowBorderDxfId"), "/WorkbookPart/WorkbookStylesPart", null, builder.CreateQName("x:dxf"), 0));
+        builder.AddConstraint(new IndexReferenceConstraint(builder.CreateQName("x:totalsRowDxfId"), "/WorkbookPart/WorkbookStylesPart", null, builder.CreateQName("x:dxf"), 0));
         builder.AddConstraint(new ReferenceExistConstraint(builder.CreateQName("x:connectionId"), "/WorkbookPart/ConnectionsPart", builder.CreateQName("x:connection"), "x:connection", builder.CreateQName("x:id")));
         builder.AddConstraint(new AttributeValueSetConstraint(builder.CreateQName("x:id"), false, new string[] { "0", "" }));
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:id"), true, 1, true, 4294967294, true) { Application = ApplicationType.Excel });
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:id"), 1, true, 4294967294, true) { Application = ApplicationType.Excel });
         builder.AddConstraint(new AttributeValueLengthConstraint(builder.CreateQName("x:name"), 0, 255) { Application = ApplicationType.Excel });
         builder.AddConstraint(new AttributeValueLengthConstraint(builder.CreateQName("x:comment"), 0, 255) { Application = ApplicationType.Excel });
         builder.AddConstraint(new AttributeValueLengthConstraint(builder.CreateQName("x:dataCellStyle"), 1, 255) { Application = ApplicationType.Excel });
         builder.AddConstraint(new AttributeValueLengthConstraint(builder.CreateQName("x:headerRowCellStyle"), 1, 255) { Application = ApplicationType.Excel });
         builder.AddConstraint(new AttributeValueLengthConstraint(builder.CreateQName("x:totalsRowCellStyle"), 1, 255) { Application = ApplicationType.Excel });
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:connectionId"), true, double.NegativeInfinity, true, 2147483647, true) { Application = ApplicationType.Excel });
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:connectionId"), double.NegativeInfinity, true, 2147483647, true) { Application = ApplicationType.Excel });
     }
 
     /// <summary>
@@ -6218,15 +6218,15 @@ public partial class CalculationCell : OpenXmlLeafElement
             .AddAttribute("l", a => a.NewLevel)
             .AddAttribute("t", a => a.NewThread)
             .AddAttribute("a", a => a.Array);
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:cm"), true, double.NegativeInfinity, true, 2147483647, true));
-        builder.AddConstraint(new IndexReferenceConstraint(builder.CreateQName("x:cm"), "/WorkbookPart/CellMetadataPart", builder.CreateQName("x:cellMetadata"), builder.CreateQName("x:bk"), "x:bk", 1));
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:vm"), true, double.NegativeInfinity, true, 2147483648, true));
-        builder.AddConstraint(new IndexReferenceConstraint(builder.CreateQName("x:vm"), "/WorkbookPart/CellMetadataPart", builder.CreateQName("x:valueMetadata"), builder.CreateQName("x:bk"), "x:bk", 1));
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:s"), true, 0, true, 65490, true));
-        builder.AddConstraint(new IndexReferenceConstraint(builder.CreateQName("x:s"), "/WorkbookPart/WorkbookStylesPart", builder.CreateQName("x:cellXfs"), builder.CreateQName("x:xf"), "x:xf", 0));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:cm"), double.NegativeInfinity, true, 2147483647, true));
+        builder.AddConstraint(new IndexReferenceConstraint(builder.CreateQName("x:cm"), "/WorkbookPart/CellMetadataPart", builder.CreateQName("x:cellMetadata"), builder.CreateQName("x:bk"), 1));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:vm"), double.NegativeInfinity, true, 2147483648, true));
+        builder.AddConstraint(new IndexReferenceConstraint(builder.CreateQName("x:vm"), "/WorkbookPart/CellMetadataPart", builder.CreateQName("x:valueMetadata"), builder.CreateQName("x:bk"), 1));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:s"), 0, true, 65490, true));
+        builder.AddConstraint(new IndexReferenceConstraint(builder.CreateQName("x:s"), "/WorkbookPart/WorkbookStylesPart", builder.CreateQName("x:cellXfs"), builder.CreateQName("x:xf"), 0));
         builder.AddConstraint(new AttributeMutualExclusive(builder.CreateQName("x:l"), builder.CreateQName("x:s")));
         builder.AddConstraint(new ReferenceExistConstraint(builder.CreateQName("x:i"), "/WorkbookPart", builder.CreateQName("x:sheet"), "x:sheet", builder.CreateQName("x:sheetId")));
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:i"), true, 1, true, 65534, true) { Application = ApplicationType.Excel });
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:i"), 1, true, 65534, true) { Application = ApplicationType.Excel });
     }
 
     /// <inheritdoc/>
@@ -6476,7 +6476,7 @@ public partial class Comment : OpenXmlCompositeElement
             new ElementParticle(OfficeOpenXml.Spreadsheet.CommentText.ElementType, 1, 1),
             new ElementParticle(OfficeOpenXml.Spreadsheet.CommentProperties.ElementType, 0, 1, version: FileFormatVersions.Office2010)
         };
-        builder.AddConstraint(new IndexReferenceConstraint(builder.CreateQName("x:authorId"), ".", null, builder.CreateQName("x:author"), "x:author", 0));
+        builder.AddConstraint(new IndexReferenceConstraint(builder.CreateQName("x:authorId"), ".", null, builder.CreateQName("x:author"), 0));
         builder.AddConstraint(new UniqueAttributeValueConstraint(builder.CreateQName("x:guid"), false, null));
     }
 
@@ -6586,10 +6586,10 @@ public partial class Text : XstringType
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:si"), true, double.NegativeInfinity, true, 2147483647, true));
-        builder.AddConstraint(new IndexReferenceConstraint(builder.CreateQName("x:si"), "/WorkbookPart/CellMetadataPart", builder.CreateQName("x:metadataStrings"), builder.CreateQName("x:s"), "x:s", 0));
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:c"), true, double.NegativeInfinity, true, 2147483647, true));
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:fi"), true, double.NegativeInfinity, true, 58, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:si"), double.NegativeInfinity, true, 2147483647, true));
+        builder.AddConstraint(new IndexReferenceConstraint(builder.CreateQName("x:si"), "/WorkbookPart/CellMetadataPart", builder.CreateQName("x:metadataStrings"), builder.CreateQName("x:s"), 0));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:c"), double.NegativeInfinity, true, 2147483647, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:fi"), double.NegativeInfinity, true, 58, true));
     }
 
     /// <inheritdoc/>
@@ -7465,7 +7465,7 @@ public partial class Map : OpenXmlCompositeElement
         builder.AddConstraint(new UniqueAttributeValueConstraint(builder.CreateQName("x:SchemaID"), true, null));
         builder.AddConstraint(new AttributeValueLengthConstraint(builder.CreateQName("x:Name"), 0, 65535));
         builder.AddConstraint(new AttributeValueLengthConstraint(builder.CreateQName("x:RootElement"), 0, 65535));
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:ID"), true, 1, true, 2147483647, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:ID"), 1, true, 2147483647, true));
     }
 
     /// <summary>
@@ -7596,12 +7596,12 @@ public partial class DataBinding : OpenXmlCompositeElement
         };
         builder.AddConstraint(new UniqueAttributeValueConstraint(builder.CreateQName("x:DataBindingName"), true, null));
         builder.AddConstraint(new UniqueAttributeValueConstraint(builder.CreateQName("x:FileBindingName"), true, null));
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:DataBindingLoadMode"), true, 0, true, 4, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:DataBindingLoadMode"), 0, true, 4, true));
         builder.AddConstraint(new AttributeAbsentConditionToValue(builder.CreateQName("x:ConnectionID"), builder.CreateQName("x:FileBinding"), "false"));
         builder.AddConstraint(new AttributeRequiredConditionToValue(builder.CreateQName("x:ConnectionID"), builder.CreateQName("x:FileBinding") , "true"));
         builder.AddConstraint(new AttributeValueLengthConstraint(builder.CreateQName("x:DataBindingName"), 0, 65535) { Application = ApplicationType.Excel });
         builder.AddConstraint(new AttributeValueLengthConstraint(builder.CreateQName("x:FileBindingName"), 0, 65535) { Application = ApplicationType.Excel });
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:ConnectionID"), true, double.NegativeInfinity, true, 2147483647, true) { Application = ApplicationType.Excel });
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:ConnectionID"), double.NegativeInfinity, true, 2147483647, true) { Application = ApplicationType.Excel });
         builder.AddConstraint(new AttributeAbsentConditionToValue(builder.CreateQName("x:FileBindingName"), builder.CreateQName("x:FileBinding"), "false") { Application = ApplicationType.Excel });
     }
 
@@ -7909,9 +7909,9 @@ public partial class Connection : OpenXmlCompositeElement
             new ElementParticle(OfficeOpenXml.Spreadsheet.ConnectionExtensionList.ElementType, 0, 1)
         };
         builder.AddConstraint(new UniqueAttributeValueConstraint(builder.CreateQName("x:name"), true, null));
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:type"), true, 1, true, 8, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:type"), 1, true, 8, true));
         builder.AddConstraint(new UniqueAttributeValueConstraint(builder.CreateQName("x:id"), true, null));
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:interval"), true, double.NegativeInfinity, true, 32767, true) { Application = ApplicationType.Excel });
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:interval"), double.NegativeInfinity, true, 32767, true) { Application = ApplicationType.Excel });
         builder.AddConstraint(new AttributeValueLengthConstraint(builder.CreateQName("x:name"), 1, 255) { Application = ApplicationType.Excel });
         builder.AddConstraint(new AttributeValueLengthConstraint(builder.CreateQName("x:description"), 0, 255) { Application = ApplicationType.Excel });
         builder.AddConstraint(new AttributeValueLengthConstraint(builder.CreateQName("x:singleSignOnId"), 0, 255) { Application = ApplicationType.Excel });
@@ -8234,7 +8234,7 @@ public partial class MissingTable : OpenXmlLeafElement
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddConstraint(new IndexReferenceConstraint(builder.CreateQName("x:in"), ".", null, builder.CreateQName("x:serverFormat"), "x:serverFormat", 0));
+        builder.AddConstraint(new IndexReferenceConstraint(builder.CreateQName("x:in"), ".", null, builder.CreateQName("x:serverFormat"), 0));
         builder.AddConstraint(new AttributeValueLengthConstraint(builder.CreateQName("x:c"), 0, 65535) { Application = ApplicationType.Excel });
     }
 
@@ -8272,7 +8272,7 @@ public partial class CharacterValue : OpenXmlLeafElement
             {
                 aBuilder.AddValidator(RequiredValidator.Instance);
             });
-        builder.AddConstraint(new IndexReferenceConstraint(builder.CreateQName("x:in"), ".", null, builder.CreateQName("x:serverFormat"), "x:serverFormat", 0));
+        builder.AddConstraint(new IndexReferenceConstraint(builder.CreateQName("x:in"), ".", null, builder.CreateQName("x:serverFormat"), 0));
         builder.AddConstraint(new AttributeValueLengthConstraint(builder.CreateQName("x:c"), 0, 65535) { Application = ApplicationType.Excel });
     }
 
@@ -8354,7 +8354,7 @@ public partial class TextField : OpenXmlLeafElement
         builder.AddElement<TextField>()
             .AddAttribute("type", a => a.Type)
             .AddAttribute("position", a => a.Position);
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:position"), true, 0, true, 2147483647, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:position"), 0, true, 2147483647, true));
     }
 
     /// <inheritdoc/>
@@ -9171,7 +9171,7 @@ public partial class MissingItem : OpenXmlCompositeElement
             new ElementParticle(OfficeOpenXml.Spreadsheet.Tuples.ElementType, 0, 0),
             new ElementParticle(OfficeOpenXml.Spreadsheet.MemberPropertyIndex.ElementType, 0, 0)
         };
-        builder.AddConstraint(new IndexReferenceConstraint(builder.CreateQName("x:in"), ".", null, builder.CreateQName("x:serverFormat"), "x:serverFormat", 0));
+        builder.AddConstraint(new IndexReferenceConstraint(builder.CreateQName("x:in"), ".", null, builder.CreateQName("x:serverFormat"), 0));
         builder.AddConstraint(new AttributeValueLengthConstraint(builder.CreateQName("x:c"), 0, 65535) { Application = ApplicationType.Excel });
     }
 
@@ -9381,9 +9381,9 @@ public partial class NumberItem : OpenXmlCompositeElement
             new ElementParticle(OfficeOpenXml.Spreadsheet.Tuples.ElementType, 0, 0),
             new ElementParticle(OfficeOpenXml.Spreadsheet.MemberPropertyIndex.ElementType, 0, 0)
         };
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:x"), true, 0, true, double.PositiveInfinity, true));
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:x"), true, double.NegativeInfinity, true, 2147483647, true));
-        builder.AddConstraint(new IndexReferenceConstraint(builder.CreateQName("x:in"), ".", null, builder.CreateQName("x:serverFormat"), "x:serverFormat", 0));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:x"), 0, true, double.PositiveInfinity, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:x"), double.NegativeInfinity, true, 2147483647, true));
+        builder.AddConstraint(new IndexReferenceConstraint(builder.CreateQName("x:in"), ".", null, builder.CreateQName("x:serverFormat"), 0));
         builder.AddConstraint(new AttributeValueLengthConstraint(builder.CreateQName("x:c"), 0, 65535) { Application = ApplicationType.Excel });
         builder.AddConstraint(new AttributeValueSetConstraint(builder.CreateQName("x:v"), false, new string[] { "INF", "-INF", "NaN" }) { Application = ApplicationType.Excel });
     }
@@ -9717,7 +9717,7 @@ public partial class ErrorItem : OpenXmlCompositeElement
             new ElementParticle(OfficeOpenXml.Spreadsheet.Tuples.ElementType, 0, 1),
             new ElementParticle(OfficeOpenXml.Spreadsheet.MemberPropertyIndex.ElementType, 0, 0)
         };
-        builder.AddConstraint(new IndexReferenceConstraint(builder.CreateQName("x:in"), ".", null, builder.CreateQName("x:serverFormat"), "x:serverFormat", 0));
+        builder.AddConstraint(new IndexReferenceConstraint(builder.CreateQName("x:in"), ".", null, builder.CreateQName("x:serverFormat"), 0));
         builder.AddConstraint(new AttributeValueLengthConstraint(builder.CreateQName("x:c"), 0, 65535) { Application = ApplicationType.Excel });
     }
 
@@ -9940,7 +9940,7 @@ public partial class StringItem : OpenXmlCompositeElement
             new ElementParticle(OfficeOpenXml.Spreadsheet.Tuples.ElementType, 0, 0),
             new ElementParticle(OfficeOpenXml.Spreadsheet.MemberPropertyIndex.ElementType, 0, 0)
         };
-        builder.AddConstraint(new IndexReferenceConstraint(builder.CreateQName("x:in"), ".", null, builder.CreateQName("x:serverFormat"), "x:serverFormat", 0));
+        builder.AddConstraint(new IndexReferenceConstraint(builder.CreateQName("x:in"), ".", null, builder.CreateQName("x:serverFormat"), 0));
         builder.AddConstraint(new AttributeValueLengthConstraint(builder.CreateQName("x:c"), 0, 65535) { Application = ApplicationType.Excel });
     }
 
@@ -10298,7 +10298,7 @@ public partial class MemberPropertiesMap : XType
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddConstraint(new IndexReferenceConstraint(builder.CreateQName("x:v"), ".", null, builder.CreateQName("x:cacheField"), "x:cacheField", 0));
+        builder.AddConstraint(new IndexReferenceConstraint(builder.CreateQName("x:v"), ".", null, builder.CreateQName("x:cacheField"), 0));
     }
 
     /// <inheritdoc/>
@@ -10596,8 +10596,8 @@ public partial class FieldUsage : OpenXmlLeafElement
             {
                 aBuilder.AddValidator(RequiredValidator.Instance);
             });
-        builder.AddConstraint(new IndexReferenceConstraint(builder.CreateQName("x:x"), ".", null, builder.CreateQName("x:cacheField"), "x:cacheField", 0));
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:x"), true, -1, true, double.PositiveInfinity, true));
+        builder.AddConstraint(new IndexReferenceConstraint(builder.CreateQName("x:x"), ".", null, builder.CreateQName("x:cacheField"), 0));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:x"), -1, true, double.PositiveInfinity, true));
     }
 
     /// <inheritdoc/>
@@ -10946,7 +10946,7 @@ public partial class Group : OpenXmlCompositeElement
             new ElementParticle(OfficeOpenXml.Spreadsheet.GroupMembers.ElementType, 1, 1)
         };
         builder.AddConstraint(new UniqueAttributeValueConstraint(builder.CreateQName("x:id"), true, builder.CreateQName("x:groups")));
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:id"), true, 1, true, double.PositiveInfinity, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:id"), 1, true, double.PositiveInfinity, true));
         builder.AddConstraint(new AttributeValueLengthConstraint(builder.CreateQName("x:uniqueParent"), 0, 65535));
         builder.AddConstraint(new UniqueAttributeValueConstraint(builder.CreateQName("x:uniqueName"), true, null));
     }
@@ -11500,8 +11500,8 @@ public partial class Tuple : OpenXmlLeafElement
             {
                 aBuilder.AddValidator(RequiredValidator.Instance);
             });
-        builder.AddConstraint(new IndexReferenceConstraint(builder.CreateQName("x:fld"), ".", null, builder.CreateQName("x:cacheField"), "x:cacheField", 0));
-        builder.AddConstraint(new IndexReferenceConstraint(builder.CreateQName("x:hier"), ".", null, builder.CreateQName("x:cacheHierarchy"), "x:cacheHierarchy", 0));
+        builder.AddConstraint(new IndexReferenceConstraint(builder.CreateQName("x:fld"), ".", null, builder.CreateQName("x:cacheField"), 0));
+        builder.AddConstraint(new IndexReferenceConstraint(builder.CreateQName("x:hier"), ".", null, builder.CreateQName("x:cacheHierarchy"), 0));
         builder.AddConstraint(new AttributeMutualExclusive(builder.CreateQName("x:fld"), builder.CreateQName("x:hier")) { Application = ApplicationType.Excel });
     }
 
@@ -11632,7 +11632,7 @@ public partial class TupleSet : OpenXmlCompositeElement
             new ElementParticle(OfficeOpenXml.Spreadsheet.SortByTuple.ElementType, 0, 1)
         };
         builder.AddConstraint(new AttributeValueLengthConstraint(builder.CreateQName("x:setDefinition"), 0, 65535) { Application = ApplicationType.Excel });
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:maxRank"), true, 0, true, 1048576, true) { Application = ApplicationType.Excel });
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:maxRank"), 0, true, 1048576, true) { Application = ApplicationType.Excel });
     }
 
     /// <inheritdoc/>
@@ -12039,7 +12039,7 @@ public partial class PivotArea : OpenXmlCompositeElement
             new ElementParticle(OfficeOpenXml.Spreadsheet.PivotAreaReferences.ElementType, 0, 1),
             new ElementParticle(OfficeOpenXml.Spreadsheet.ExtensionList.ElementType, 0, 1)
         };
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:fieldPosition"), true, 0, true, 255, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:fieldPosition"), 0, true, 255, true));
     }
 
     /// <summary>
@@ -13163,7 +13163,7 @@ public partial class DataField : OpenXmlCompositeElement
         {
             new ElementParticle(OfficeOpenXml.Spreadsheet.DataFieldExtensionList.ElementType, 0, 1)
         };
-        builder.AddConstraint(new IndexReferenceConstraint(builder.CreateQName("x:fld"), ".", null, builder.CreateQName("x:pivotField"), "x:pivotField", 0));
+        builder.AddConstraint(new IndexReferenceConstraint(builder.CreateQName("x:fld"), ".", null, builder.CreateQName("x:pivotField"), 0));
     }
 
     /// <summary>
@@ -13274,7 +13274,7 @@ public partial class RowItem : OpenXmlCompositeElement
         {
             new ElementParticle(OfficeOpenXml.Spreadsheet.MemberPropertyIndex.ElementType, 0, 0)
         };
-        builder.AddConstraint(new IndexReferenceConstraint(builder.CreateQName("x:i"), ".", null, builder.CreateQName("x:dataField"), "x:dataField", 0));
+        builder.AddConstraint(new IndexReferenceConstraint(builder.CreateQName("x:i"), ".", null, builder.CreateQName("x:dataField"), 0));
     }
 
     /// <inheritdoc/>
@@ -13401,7 +13401,7 @@ public partial class Format : OpenXmlCompositeElement
             new ElementParticle(OfficeOpenXml.Spreadsheet.PivotArea.ElementType, 1, 1),
             new ElementParticle(OfficeOpenXml.Spreadsheet.ExtensionList.ElementType, 0, 1)
         };
-        builder.AddConstraint(new IndexReferenceConstraint(builder.CreateQName("x:dxfId"), "/WorkbookPart/WorkbookStylesPart", null, builder.CreateQName("x:dxf"), "x:dxf", 0));
+        builder.AddConstraint(new IndexReferenceConstraint(builder.CreateQName("x:dxfId"), "/WorkbookPart/WorkbookStylesPart", null, builder.CreateQName("x:dxf"), 0));
     }
 
     /// <summary>
@@ -14152,7 +14152,7 @@ public partial class MemberProperty : OpenXmlLeafElement
             {
                 aBuilder.AddValidator(RequiredValidator.Instance);
             });
-        builder.AddConstraint(new IndexReferenceConstraint(builder.CreateQName("x:field"), "PivotTableCacheDefinitionPart", null, builder.CreateQName("x:cacheField"), "x:cacheField", 0));
+        builder.AddConstraint(new IndexReferenceConstraint(builder.CreateQName("x:field"), "PivotTableCacheDefinitionPart", null, builder.CreateQName("x:cacheField"), 0));
     }
 
     /// <inheritdoc/>
@@ -14567,10 +14567,10 @@ public partial class PivotFilter : OpenXmlCompositeElement
             new ElementParticle(OfficeOpenXml.Spreadsheet.AutoFilter.ElementType, 1, 1),
             new ElementParticle(OfficeOpenXml.Spreadsheet.PivotFilterExtensionList.ElementType, 0, 1)
         };
-        builder.AddConstraint(new IndexReferenceConstraint(builder.CreateQName("x:fld"), ".", null, builder.CreateQName("x:pivotField"), "x:pivotField", 0));
+        builder.AddConstraint(new IndexReferenceConstraint(builder.CreateQName("x:fld"), ".", null, builder.CreateQName("x:pivotField"), 0));
         builder.AddConstraint(new UniqueAttributeValueConstraint(builder.CreateQName("x:id"), false, null));
-        builder.AddConstraint(new IndexReferenceConstraint(builder.CreateQName("x:iMeasureFld"), ".", null, builder.CreateQName("x:pivotField"), "x:pivotField", 0));
-        builder.AddConstraint(new IndexReferenceConstraint(builder.CreateQName("x:iMeasureHier"), ".", null, builder.CreateQName("x:pivotHierarchy"), "x:pivotHierarchy", 0));
+        builder.AddConstraint(new IndexReferenceConstraint(builder.CreateQName("x:iMeasureFld"), ".", null, builder.CreateQName("x:pivotField"), 0));
+        builder.AddConstraint(new IndexReferenceConstraint(builder.CreateQName("x:iMeasureHier"), ".", null, builder.CreateQName("x:pivotHierarchy"), 0));
     }
 
     /// <summary>
@@ -14920,7 +14920,7 @@ public partial class CacheHierarchy : OpenXmlCompositeElement
         builder.AddConstraint(new UniqueAttributeValueConstraint(builder.CreateQName("x:uniqueName"), true, null));
         builder.AddConstraint(new AttributeValueLengthConstraint(builder.CreateQName("x:displayFolder"), 0, 65535) { Application = ApplicationType.Excel });
         builder.AddConstraint(new AttributeValueLengthConstraint(builder.CreateQName("x:measureGroup"), 0, 65535) { Application = ApplicationType.Excel });
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:iconSet"), true, 0, true, 11, true) { Application = ApplicationType.Excel });
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:iconSet"), 0, true, 11, true) { Application = ApplicationType.Excel });
     }
 
     /// <summary>
@@ -15358,7 +15358,7 @@ public partial class PageField : OpenXmlCompositeElement
         {
             new ElementParticle(OfficeOpenXml.Spreadsheet.ExtensionList.ElementType, 0, 1)
         };
-        builder.AddConstraint(new IndexReferenceConstraint(builder.CreateQName("x:fld"), "PivotTableCacheDefinitionPart", null, builder.CreateQName("x:cacheField"), "x:cacheField", 0));
+        builder.AddConstraint(new IndexReferenceConstraint(builder.CreateQName("x:fld"), "PivotTableCacheDefinitionPart", null, builder.CreateQName("x:cacheField"), 0));
         builder.AddConstraint(new UniqueAttributeValueConstraint(builder.CreateQName("x:name"), true, null));
     }
 
@@ -16373,7 +16373,7 @@ public partial class Italic : BooleanPropertyType
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddConstraint(new IndexReferenceConstraint(builder.CreateQName("x:i"), ".", null, builder.CreateQName("x:dataField"), "x:dataField", 0));
+        builder.AddConstraint(new IndexReferenceConstraint(builder.CreateQName("x:i"), ".", null, builder.CreateQName("x:dataField"), 0));
     }
 
     /// <inheritdoc/>
@@ -16613,7 +16613,7 @@ public partial class FontSize : OpenXmlLeafElement
             {
                 aBuilder.AddValidator(RequiredValidator.Instance);
             });
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:val"), true, 1, true, 409.55, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:val"), 1, true, 409.55, true));
     }
 
     /// <inheritdoc/>
@@ -16635,9 +16635,9 @@ public partial class Color : ColorType
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:tint"), true, -1, true, 1, true) { Application = ApplicationType.Excel });
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:indexed"), true, double.NegativeInfinity, true, 255, true) { Application = ApplicationType.Excel });
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:theme"), true, 0, true, 255, true) { Application = ApplicationType.Excel });
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:tint"), -1, true, 1, true) { Application = ApplicationType.Excel });
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:indexed"), double.NegativeInfinity, true, 255, true) { Application = ApplicationType.Excel });
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:theme"), 0, true, 255, true) { Application = ApplicationType.Excel });
     }
 
     /// <inheritdoc/>
@@ -16660,7 +16660,7 @@ public partial class TabColor : ColorType
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.AddConstraint(new AttributeMutualExclusive(builder.CreateQName("x:auto"), builder.CreateQName("x:indexed"), builder.CreateQName("x:rgb"), builder.CreateQName("x:theme")));
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:tint"), true, -1, true, 1, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:tint"), -1, true, 1, true));
     }
 
     /// <inheritdoc/>
@@ -16682,7 +16682,7 @@ public partial class ForegroundColor : ColorType
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:tint"), true, -1, true, 1, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:tint"), -1, true, 1, true));
     }
 
     /// <inheritdoc/>
@@ -16704,7 +16704,7 @@ public partial class BackgroundColor : ColorType
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:tint"), true, -1, true, 1, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:tint"), -1, true, 1, true));
     }
 
     /// <inheritdoc/>
@@ -16839,7 +16839,7 @@ public partial class FontFamily : InternationalPropertyType
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:val"), true, 0, true, 5, true) { Application = ApplicationType.Excel });
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:val"), 0, true, 5, true) { Application = ApplicationType.Excel });
     }
 
     /// <inheritdoc/>
@@ -16861,7 +16861,7 @@ public partial class RunPropertyCharSet : InternationalPropertyType
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:val"), true, 0, true, 255, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:val"), 0, true, 255, true));
     }
 
     /// <inheritdoc/>
@@ -17291,7 +17291,7 @@ public partial class PhoneticProperties : OpenXmlLeafElement
             })
             .AddAttribute("type", a => a.Type)
             .AddAttribute("alignment", a => a.Alignment);
-        builder.AddConstraint(new IndexReferenceConstraint(builder.CreateQName("x:fontId"), "/WorkbookPart/WorkbookStylesPart", null, builder.CreateQName("x:font"), "x:font", 0));
+        builder.AddConstraint(new IndexReferenceConstraint(builder.CreateQName("x:fontId"), "/WorkbookPart/WorkbookStylesPart", null, builder.CreateQName("x:font"), 0));
     }
 
     /// <inheritdoc/>
@@ -17458,9 +17458,9 @@ public partial class Header : OpenXmlCompositeElement
             new ElementParticle(OfficeOpenXml.Spreadsheet.ReviewedList.ElementType, 0, 1),
             new ElementParticle(OfficeOpenXml.Spreadsheet.ExtensionList.ElementType, 0, 1)
         };
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:maxSheetId"), true, double.NegativeInfinity, true, 32767, true) { Application = ApplicationType.Excel });
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:maxSheetId"), double.NegativeInfinity, true, 32767, true) { Application = ApplicationType.Excel });
         builder.AddConstraint(new AttributeValueLengthConstraint(builder.CreateQName("x:userName"), 1, 54) { Application = ApplicationType.Excel });
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:minRId"), true, double.NegativeInfinity, true, 2147483647, true) { Application = ApplicationType.Excel });
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:minRId"), double.NegativeInfinity, true, 2147483647, true) { Application = ApplicationType.Excel });
     }
 
     /// <summary>
@@ -17830,8 +17830,8 @@ public partial class RevisionMove : OpenXmlCompositeElement
             new ElementParticle(OfficeOpenXml.Spreadsheet.RevisionCellChange.ElementType, 0, 0),
             new ElementParticle(OfficeOpenXml.Spreadsheet.RevisionFormat.ElementType, 0, 0)
         };
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:sheetId"), true, double.NegativeInfinity, true, 32767, true));
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:sourceSheetId"), true, double.NegativeInfinity, true, 32767, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:sheetId"), double.NegativeInfinity, true, 32767, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:sourceSheetId"), double.NegativeInfinity, true, 32767, true));
     }
 
     /// <inheritdoc/>
@@ -18139,8 +18139,8 @@ public partial class RevisionInsertSheet : OpenXmlLeafElement
             {
                 aBuilder.AddValidator(RequiredValidator.Instance);
             });
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:sheetId"), true, double.NegativeInfinity, true, 32767, true) { Application = ApplicationType.Excel });
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:sheetPosition"), true, double.NegativeInfinity, true, 65533, true) { Application = ApplicationType.Excel });
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:sheetId"), double.NegativeInfinity, true, 32767, true) { Application = ApplicationType.Excel });
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:sheetPosition"), double.NegativeInfinity, true, 65533, true) { Application = ApplicationType.Excel });
     }
 
     /// <inheritdoc/>
@@ -18377,7 +18377,7 @@ public partial class RevisionCellChange : OpenXmlCompositeElement
             new ElementParticle(OfficeOpenXml.Spreadsheet.NewDifferentialFormat.ElementType, 0, 1),
             new ElementParticle(OfficeOpenXml.Spreadsheet.ExtensionList.ElementType, 0, 1)
         };
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:sId"), true, double.NegativeInfinity, true, 32767, true) { Application = ApplicationType.Excel });
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:sId"), double.NegativeInfinity, true, 32767, true) { Application = ApplicationType.Excel });
     }
 
     /// <summary>
@@ -18582,7 +18582,7 @@ public partial class RevisionFormat : OpenXmlCompositeElement
             new ElementParticle(OfficeOpenXml.Spreadsheet.DifferentialFormat.ElementType, 0, 1),
             new ElementParticle(OfficeOpenXml.Spreadsheet.ExtensionList.ElementType, 0, 1)
         };
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:sheetId"), true, 0, true, 32767, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:sheetId"), 0, true, 32767, true));
     }
 
     /// <summary>
@@ -18736,8 +18736,8 @@ public partial class RevisionAutoFormat : OpenXmlLeafElement
             {
                 aBuilder.AddValidator(RequiredValidator.Instance);
             });
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:autoFormatId"), true, 0, true, 16, true));
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:sheetId"), true, double.NegativeInfinity, true, 32767, true) { Application = ApplicationType.Excel });
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:autoFormatId"), 0, true, 16, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:sheetId"), double.NegativeInfinity, true, 32767, true) { Application = ApplicationType.Excel });
     }
 
     /// <inheritdoc/>
@@ -19078,8 +19078,8 @@ public partial class RevisionDefinedName : OpenXmlCompositeElement
             new ElementParticle(OfficeOpenXml.Spreadsheet.OldFormula.ElementType, 0, 1),
             new ElementParticle(OfficeOpenXml.Spreadsheet.ExtensionList.ElementType, 0, 1)
         };
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:functionGroupId"), true, 1, true, 14, true));
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:localSheetId"), true, double.NegativeInfinity, true, 32767, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:functionGroupId"), 1, true, 14, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:localSheetId"), double.NegativeInfinity, true, 32767, true));
         builder.AddConstraint(new AttributeValueLengthConstraint(builder.CreateQName("x:customMenu"), 0, 32767));
         builder.AddConstraint(new AttributeValueLengthConstraint(builder.CreateQName("x:oldCustomMenu"), 0, 32767));
         builder.AddConstraint(new AttributeValueLengthConstraint(builder.CreateQName("x:description"), 0, 32767));
@@ -19092,7 +19092,7 @@ public partial class RevisionDefinedName : OpenXmlCompositeElement
         builder.AddConstraint(new AttributeValuePatternConstraint(builder.CreateQName("x:name"), @"[a-zA-Z_\\][a-zA-Z0-9_.]*"));
         builder.AddConstraint(new AttributeValueLengthConstraint(builder.CreateQName("x:comment"), 0, 255) { Application = ApplicationType.Excel });
         builder.AddConstraint(new AttributeValueLengthConstraint(builder.CreateQName("x:oldComment"), 0, 255) { Application = ApplicationType.Excel });
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:rId"), true, double.NegativeInfinity, true, 2147483647, true) { Application = ApplicationType.Excel });
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:rId"), double.NegativeInfinity, true, 2147483647, true) { Application = ApplicationType.Excel });
     }
 
     /// <summary>
@@ -19422,7 +19422,7 @@ public partial class RevisionConflict : OpenXmlLeafElement
             .AddAttribute("ua", a => a.Ua)
             .AddAttribute("ra", a => a.Ra)
             .AddAttribute("sheetId", a => a.SheetId);
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:sheetId"), true, 0, true, 32767, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:sheetId"), 0, true, 32767, true));
     }
 
     /// <inheritdoc/>
@@ -19609,7 +19609,7 @@ public partial class Reviewed : OpenXmlLeafElement
             {
                 aBuilder.AddValidator(RequiredValidator.Instance);
             });
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:rId"), true, double.NegativeInfinity, true, 2147483647, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:rId"), double.NegativeInfinity, true, 2147483647, true));
     }
 
     /// <inheritdoc/>
@@ -19762,7 +19762,7 @@ public partial class Undo : OpenXmlLeafElement
             .AddAttribute("dn", a => a.DefinedName)
             .AddAttribute("r", a => a.CellReference)
             .AddAttribute("sId", a => a.SheetId);
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:sId"), true, double.NegativeInfinity, true, 32767, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:sId"), double.NegativeInfinity, true, 32767, true));
         builder.AddConstraint(new AttributeValueConditionToAnother(builder.CreateQName("x:ref3D"), builder.CreateQName("x:nf"), new string[] { "false" }, new string[] { "true" }));
         builder.AddConstraint(new AttributeMutualExclusive(builder.CreateQName("x:dn"), builder.CreateQName("x:r")));
         builder.AddConstraint(new AttributeMutualExclusive(builder.CreateQName("x:dn"), builder.CreateQName("x:sId")));
@@ -19834,9 +19834,9 @@ public partial class OldCell : CellType
             new ElementParticle(OfficeOpenXml.Spreadsheet.InlineString.ElementType, 0, 1),
             new ElementParticle(OfficeOpenXml.Spreadsheet.ExtensionList.ElementType, 0, 1)
         };
-        builder.AddConstraint(new IndexReferenceConstraint(builder.CreateQName("x:cm"), "/WorkbookPart/CellMetadataPart", builder.CreateQName("x:cellMetadata"), builder.CreateQName("x:bk"), "x:bk", 1));
-        builder.AddConstraint(new IndexReferenceConstraint(builder.CreateQName("x:s"), "/WorkbookPart/WorkbookStylesPart", builder.CreateQName("x:cellXfs"), builder.CreateQName("x:xf"), "x:xf", 0));
-        builder.AddConstraint(new IndexReferenceConstraint(builder.CreateQName("x:vm"), "/WorkbookPart/CellMetadataPart", builder.CreateQName("x:valueMetadata"), builder.CreateQName("x:bk"), "x:bk", 1));
+        builder.AddConstraint(new IndexReferenceConstraint(builder.CreateQName("x:cm"), "/WorkbookPart/CellMetadataPart", builder.CreateQName("x:cellMetadata"), builder.CreateQName("x:bk"), 1));
+        builder.AddConstraint(new IndexReferenceConstraint(builder.CreateQName("x:s"), "/WorkbookPart/WorkbookStylesPart", builder.CreateQName("x:cellXfs"), builder.CreateQName("x:xf"), 0));
+        builder.AddConstraint(new IndexReferenceConstraint(builder.CreateQName("x:vm"), "/WorkbookPart/CellMetadataPart", builder.CreateQName("x:valueMetadata"), builder.CreateQName("x:bk"), 1));
     }
 
     /// <inheritdoc/>
@@ -19905,15 +19905,15 @@ public partial class Cell : CellType
             new ElementParticle(OfficeOpenXml.Spreadsheet.InlineString.ElementType, 0, 1),
             new ElementParticle(OfficeOpenXml.Spreadsheet.ExtensionList.ElementType, 0, 1)
         };
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:cm"), true, double.NegativeInfinity, true, 2147483647, true));
-        builder.AddConstraint(new IndexReferenceConstraint(builder.CreateQName("x:cm"), "/WorkbookPart/CellMetadataPart", builder.CreateQName("x:cellMetadata"), builder.CreateQName("x:bk"), "x:bk", 1));
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:vm"), true, double.NegativeInfinity, true, 2147483648, true));
-        builder.AddConstraint(new IndexReferenceConstraint(builder.CreateQName("x:vm"), "/WorkbookPart/CellMetadataPart", builder.CreateQName("x:valueMetadata"), builder.CreateQName("x:bk"), "x:bk", 1));
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:s"), true, 0, true, 65490, true));
-        builder.AddConstraint(new IndexReferenceConstraint(builder.CreateQName("x:s"), "/WorkbookPart/WorkbookStylesPart", builder.CreateQName("x:cellXfs"), builder.CreateQName("x:xf"), "x:xf", 0));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:cm"), double.NegativeInfinity, true, 2147483647, true));
+        builder.AddConstraint(new IndexReferenceConstraint(builder.CreateQName("x:cm"), "/WorkbookPart/CellMetadataPart", builder.CreateQName("x:cellMetadata"), builder.CreateQName("x:bk"), 1));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:vm"), double.NegativeInfinity, true, 2147483648, true));
+        builder.AddConstraint(new IndexReferenceConstraint(builder.CreateQName("x:vm"), "/WorkbookPart/CellMetadataPart", builder.CreateQName("x:valueMetadata"), builder.CreateQName("x:bk"), 1));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:s"), 0, true, 65490, true));
+        builder.AddConstraint(new IndexReferenceConstraint(builder.CreateQName("x:s"), "/WorkbookPart/WorkbookStylesPart", builder.CreateQName("x:cellXfs"), builder.CreateQName("x:xf"), 0));
         builder.AddConstraint(new AttributeMutualExclusive(builder.CreateQName("x:l"), builder.CreateQName("x:s")));
         builder.AddConstraint(new ReferenceExistConstraint(builder.CreateQName("x:i"), "/WorkbookPart", builder.CreateQName("x:sheet"), "x:sheet", builder.CreateQName("x:sheetId")));
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:i"), true, 1, true, 65534, true) { Application = ApplicationType.Excel });
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:i"), 1, true, 65534, true) { Application = ApplicationType.Excel });
     }
 
     /// <inheritdoc/>
@@ -20707,7 +20707,7 @@ public partial class SheetId : OpenXmlLeafElement
             {
                 aBuilder.AddValidator(RequiredValidator.Instance);
             });
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:val"), true, double.NegativeInfinity, true, 65535, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:val"), double.NegativeInfinity, true, 65535, true));
     }
 
     /// <inheritdoc/>
@@ -21248,10 +21248,10 @@ public partial class Row : OpenXmlCompositeElement
             new ElementParticle(OfficeOpenXml.Spreadsheet.Cell.ElementType, 0, 0),
             new ElementParticle(OfficeOpenXml.Spreadsheet.ExtensionList.ElementType, 0, 1)
         };
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:r"), true, 1, true, 1048576, true));
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:outlineLevel"), true, 0, true, 7, true));
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:s"), true, 0, true, 65490, true));
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:r"), true, double.NegativeInfinity, true, 1048576, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:r"), 1, true, 1048576, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:outlineLevel"), 0, true, 7, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:s"), 0, true, 65490, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:r"), double.NegativeInfinity, true, 1048576, true));
     }
 
     /// <inheritdoc/>
@@ -21390,12 +21390,12 @@ public partial class Column : OpenXmlLeafElement
             .AddAttribute("phonetic", a => a.Phonetic)
             .AddAttribute("outlineLevel", a => a.OutlineLevel)
             .AddAttribute("collapsed", a => a.Collapsed);
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:outlineLevel"), true, 0, true, 7, true));
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:min"), true, 1, true, 16384, true));
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:max"), true, 1, true, 16384, true));
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:width"), true, 0, true, 255, true));
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:style"), true, 0, true, 65429, true));
-        builder.AddConstraint(new IndexReferenceConstraint(builder.CreateQName("x:style"), "/WorkbookPart/WorkbookStylesPart", null, builder.CreateQName("x:xf"), "x:xf", 0));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:outlineLevel"), 0, true, 7, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:min"), 1, true, 16384, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:max"), 1, true, 16384, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:width"), 0, true, 255, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:style"), 0, true, 65429, true));
+        builder.AddConstraint(new IndexReferenceConstraint(builder.CreateQName("x:style"), "/WorkbookPart/WorkbookStylesPart", null, builder.CreateQName("x:xf"), 0));
         builder.AddConstraint(new AttributeValueLessEqualToAnother(builder.CreateQName("x:min"), builder.CreateQName("x:max"), true) { Application = ApplicationType.Excel });
     }
 
@@ -21650,7 +21650,7 @@ public partial class Selection : OpenXmlLeafElement
             .AddAttribute("activeCell", a => a.ActiveCell)
             .AddAttribute("activeCellId", a => a.ActiveCellId)
             .AddAttribute("sqref", a => a.SequenceOfReferences);
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:activeCell"), true, double.NegativeInfinity, true, 8191, true) { Application = ApplicationType.Excel });
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:activeCell"), double.NegativeInfinity, true, 8191, true) { Application = ApplicationType.Excel });
     }
 
     /// <inheritdoc/>
@@ -21909,8 +21909,8 @@ public partial class PivotSelection : OpenXmlCompositeElement
             new ElementParticle(OfficeOpenXml.Spreadsheet.PivotArea.ElementType, 1, 1)
         };
         builder.AddConstraint(new AttributeValueSetConstraint(builder.CreateQName("x:axis"), false, new string[] { "axisValues" }));
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:previousCol"), true, double.NegativeInfinity, true, 16383, true) { Application = ApplicationType.Excel });
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:previousRow"), true, double.NegativeInfinity, true, 1048575, true) { Application = ApplicationType.Excel });
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:previousCol"), double.NegativeInfinity, true, 16383, true) { Application = ApplicationType.Excel });
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:previousRow"), double.NegativeInfinity, true, 1048575, true) { Application = ApplicationType.Excel });
     }
 
     /// <summary>
@@ -22001,9 +22001,9 @@ public partial class Break : OpenXmlLeafElement
             .AddAttribute("max", a => a.Max)
             .AddAttribute("man", a => a.ManualPageBreak)
             .AddAttribute("pt", a => a.PivotTablePageBreak);
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:min"), true, double.NegativeInfinity, true, 1048576, true) { Application = ApplicationType.Excel });
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:id"), true, 1, true, 1048576, true) { Application = ApplicationType.Excel });
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:max"), true, 1, true, 1048576, true) { Application = ApplicationType.Excel });
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:min"), double.NegativeInfinity, true, 1048576, true) { Application = ApplicationType.Excel });
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:id"), 1, true, 1048576, true) { Application = ApplicationType.Excel });
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:max"), 1, true, 1048576, true) { Application = ApplicationType.Excel });
     }
 
     /// <inheritdoc/>
@@ -22135,8 +22135,8 @@ public partial class RowBreaks : PageBreakType
         {
             new ElementParticle(OfficeOpenXml.Spreadsheet.Break.ElementType, 0, 0)
         };
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:count"), true, double.NegativeInfinity, true, 1022, true));
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:manualBreakCount"), true, double.NegativeInfinity, true, 1022, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:count"), double.NegativeInfinity, true, 1022, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:manualBreakCount"), double.NegativeInfinity, true, 1022, true));
     }
 
     /// <inheritdoc/>
@@ -22199,8 +22199,8 @@ public partial class ColumnBreaks : PageBreakType
         {
             new ElementParticle(OfficeOpenXml.Spreadsheet.Break.ElementType, 0, 0)
         };
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:count"), true, double.NegativeInfinity, true, 1023, true));
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:manualBreakCount"), true, double.NegativeInfinity, true, 1023, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:count"), double.NegativeInfinity, true, 1023, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:manualBreakCount"), double.NegativeInfinity, true, 1023, true));
     }
 
     /// <inheritdoc/>
@@ -22385,12 +22385,12 @@ public partial class PageMargins : OpenXmlLeafElement
             {
                 aBuilder.AddValidator(RequiredValidator.Instance);
             });
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:left"), true, 0, true, 49, false));
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:right"), true, 0, true, 49, false));
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:top"), true, 0, true, 49, false));
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:bottom"), true, 0, true, 49, false));
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:header"), true, 0, true, 49, false));
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:footer"), true, 0, true, 49, false));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:left"), 0, true, 49, false));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:right"), 0, true, 49, false));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:top"), 0, true, 49, false));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:bottom"), 0, true, 49, false));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:header"), 0, true, 49, false));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:footer"), 0, true, 49, false));
     }
 
     /// <inheritdoc/>
@@ -22680,11 +22680,11 @@ public partial class PageSetup : OpenXmlLeafElement
             .AddAttribute("verticalDpi", a => a.VerticalDpi)
             .AddAttribute("copies", a => a.Copies)
             .AddAttribute("r:id", a => a.Id);
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:fitToWidth"), true, double.NegativeInfinity, true, 32767, true) { Application = ApplicationType.Excel });
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:fitToHeight"), true, double.NegativeInfinity, true, 32767, true) { Application = ApplicationType.Excel });
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:copies"), true, 1, true, 32767, true) { Application = ApplicationType.Excel });
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:horizontalDpi"), true, 1, true, double.PositiveInfinity, true) { Application = ApplicationType.Excel });
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:verticalDpi"), true, 1, true, double.PositiveInfinity, true) { Application = ApplicationType.Excel });
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:fitToWidth"), double.NegativeInfinity, true, 32767, true) { Application = ApplicationType.Excel });
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:fitToHeight"), double.NegativeInfinity, true, 32767, true) { Application = ApplicationType.Excel });
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:copies"), 1, true, 32767, true) { Application = ApplicationType.Excel });
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:horizontalDpi"), 1, true, double.PositiveInfinity, true) { Application = ApplicationType.Excel });
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:verticalDpi"), 1, true, double.PositiveInfinity, true) { Application = ApplicationType.Excel });
     }
 
     /// <inheritdoc/>
@@ -23194,7 +23194,7 @@ public partial class ConditionalFormattingRule : OpenXmlCompositeElement
         };
         builder.AddConstraint(new AttributeRequiredConditionToValue(builder.CreateQName("x:operator"), builder.CreateQName("x:type") , "cells"));
         builder.AddConstraint(new AttributeRequiredConditionToValue(builder.CreateQName("x:timePeriod"), builder.CreateQName("x:type") , "timePeriod"));
-        builder.AddConstraint(new IndexReferenceConstraint(builder.CreateQName("x:dxfId"), "/WorkbookPart/WorkbookStylesPart", null, builder.CreateQName("x:dxf"), "x:dxf", 0));
+        builder.AddConstraint(new IndexReferenceConstraint(builder.CreateQName("x:dxfId"), "/WorkbookPart/WorkbookStylesPart", null, builder.CreateQName("x:dxf"), 0));
     }
 
     /// <inheritdoc/>
@@ -23529,7 +23529,7 @@ public partial class Scenario : OpenXmlCompositeElement
             new ElementParticle(OfficeOpenXml.Spreadsheet.InputCells.ElementType, 1, 32)
         };
         builder.AddConstraint(new UniqueAttributeValueConstraint(builder.CreateQName("x:name"), true, builder.CreateQName("x:worksheet")));
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:count"), true, 1, true, 32, true) { Application = ApplicationType.Excel });
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:count"), 1, true, 32, true) { Application = ApplicationType.Excel });
         builder.AddConstraint(new AttributeValueLengthConstraint(builder.CreateQName("x:name"), 0, 255) { Application = ApplicationType.Excel });
         builder.AddConstraint(new AttributeValueLengthConstraint(builder.CreateQName("x:user"), 1, 54) { Application = ApplicationType.Excel });
         builder.AddConstraint(new AttributeValueLengthConstraint(builder.CreateQName("x:comment"), 0, 255) { Application = ApplicationType.Excel });
@@ -23654,7 +23654,7 @@ public partial class ProtectedRange : OpenXmlLeafElement
             .AddAttribute("securityDescriptor", a => a.SecurityDescriptor);
         builder.AddConstraint(new UniqueAttributeValueConstraint(builder.CreateQName("x:name"), true, builder.CreateQName("x:protectedRanges")));
         builder.AddConstraint(new AttributeValueLengthConstraint(builder.CreateQName("x:name"), 1, 255) { Application = ApplicationType.Word });
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:sqref"), true, 1, true, double.PositiveInfinity, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:sqref"), 1, true, double.PositiveInfinity, true));
     }
 
     /// <inheritdoc/>
@@ -23838,11 +23838,11 @@ public partial class ChartSheetPageSetup : OpenXmlLeafElement
             .AddAttribute("verticalDpi", a => a.VerticalDpi)
             .AddAttribute("copies", a => a.Copies)
             .AddAttribute("r:id", a => a.Id);
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:fitToWidth"), true, double.NegativeInfinity, true, 32767, true) { Application = ApplicationType.Excel });
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:fitToHeight"), true, double.NegativeInfinity, true, 32767, true) { Application = ApplicationType.Excel });
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:copies"), true, 1, true, 32767, true) { Application = ApplicationType.Excel });
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:horizontalDpi"), true, 1, true, double.PositiveInfinity, true) { Application = ApplicationType.Excel });
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:verticalDpi"), true, 1, true, double.PositiveInfinity, true) { Application = ApplicationType.Excel });
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:fitToWidth"), double.NegativeInfinity, true, 32767, true) { Application = ApplicationType.Excel });
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:fitToHeight"), double.NegativeInfinity, true, 32767, true) { Application = ApplicationType.Excel });
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:copies"), 1, true, 32767, true) { Application = ApplicationType.Excel });
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:horizontalDpi"), 1, true, double.PositiveInfinity, true) { Application = ApplicationType.Excel });
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:verticalDpi"), 1, true, double.PositiveInfinity, true) { Application = ApplicationType.Excel });
     }
 
     /// <inheritdoc/>
@@ -24022,7 +24022,7 @@ public partial class WebPublishItem : OpenXmlLeafElement
         builder.AddConstraint(new AttributeValueLengthConstraint(builder.CreateQName("x:title"), 0, 255));
         builder.AddConstraint(new AttributeValueLengthConstraint(builder.CreateQName("x:destinationFile"), 1, 255));
         builder.AddConstraint(new AttributeValueLengthConstraint(builder.CreateQName("x:divId"), 1, 255));
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:id"), true, 1, true, 2147483647, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:id"), 1, true, 2147483647, true));
         builder.AddConstraint(new UniqueAttributeValueConstraint(builder.CreateQName("x:id"), true, null));
         builder.AddConstraint(new AttributeRequiredConditionToValue(builder.CreateQName("x:sourceRef"), builder.CreateQName("x:sourceType") , "range"));
         builder.AddConstraint(new AttributeAbsentConditionToNonValue(builder.CreateQName("x:sourceRef"), builder.CreateQName("x:sourceType"), "range"));
@@ -24176,12 +24176,12 @@ public partial class ChartSheetView : OpenXmlCompositeElement
         {
             new ElementParticle(OfficeOpenXml.Spreadsheet.ExtensionList.ElementType, 0, 1)
         };
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:colorId"), true, double.NegativeInfinity, true, 64, true));
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:zoomScale"), true, 10, true, 400, true));
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:zoomScaleNormal"), true, 10, true, 400, true));
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:zoomScalePageLayoutView"), true, 10, true, 400, true));
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:zoomScaleSheetLayoutView"), true, 10, true, 400, true));
-        builder.AddConstraint(new IndexReferenceConstraint(builder.CreateQName("x:workbookViewId"), "/WorkbookPart", null, builder.CreateQName("x:workbookView"), "x:workbookView", 0));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:colorId"), double.NegativeInfinity, true, 64, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:zoomScale"), 10, true, 400, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:zoomScaleNormal"), 10, true, 400, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:zoomScalePageLayoutView"), 10, true, 400, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:zoomScaleSheetLayoutView"), 10, true, 400, true));
+        builder.AddConstraint(new IndexReferenceConstraint(builder.CreateQName("x:workbookViewId"), "/WorkbookPart", null, builder.CreateQName("x:workbookView"), 0));
     }
 
     /// <summary>
@@ -24313,8 +24313,8 @@ public partial class CustomChartsheetView : OpenXmlCompositeElement
             new ElementParticle(OfficeOpenXml.Spreadsheet.ChartSheetPageSetup.ElementType, 0, 1),
             new ElementParticle(OfficeOpenXml.Spreadsheet.HeaderFooter.ElementType, 0, 1)
         };
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:scale"), true, 10, true, 400, true));
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:colorId"), true, double.NegativeInfinity, true, 64, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:scale"), 10, true, 400, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:colorId"), double.NegativeInfinity, true, 64, true));
         builder.AddConstraint(new AttributeValueSetConstraint(builder.CreateQName("x:guid"), false, new string[] { "00000000-0000-0000-0000-000000000000" }));
     }
 
@@ -24545,7 +24545,7 @@ public partial class Control : OpenXmlCompositeElement
         {
             new ElementParticle(OfficeOpenXml.Spreadsheet.ControlProperties.ElementType, 0, 1, version: FileFormatVersions.Office2010)
         };
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:shapeId"), true, 1, true, 67098623, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:shapeId"), 1, true, 67098623, true));
         builder.AddConstraint(new UniqueAttributeValueConstraint(builder.CreateQName("x:name"), true, null) { Application = ApplicationType.Excel });
         builder.AddConstraint(new AttributeValueLengthConstraint(builder.CreateQName("x:name"), 0, 32) { Application = ApplicationType.Excel });
     }
@@ -24696,7 +24696,7 @@ public partial class IgnoredError : OpenXmlLeafElement
             .AddAttribute("emptyCellReference", a => a.EmptyCellReference)
             .AddAttribute("listDataValidation", a => a.ListDataValidation)
             .AddAttribute("calculatedColumn", a => a.CalculatedColumn);
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:sqref"), true, double.NegativeInfinity, true, 2147483647, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:sqref"), double.NegativeInfinity, true, 2147483647, true));
     }
 
     /// <inheritdoc/>
@@ -24949,7 +24949,7 @@ public partial class DataValidation : OpenXmlCompositeElement
             new ElementParticle(OfficeOpenXml.Spreadsheet.Formula1.ElementType, 0, 1),
             new ElementParticle(OfficeOpenXml.Spreadsheet.Formula2.ElementType, 0, 1)
         };
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:sqref"), true, 1, true, 32767, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:sqref"), 1, true, 32767, true));
         builder.AddConstraint(new AttributeValueLengthConstraint(builder.CreateQName("x:errorTitle"), 0, 32));
         builder.AddConstraint(new AttributeValueLengthConstraint(builder.CreateQName("x:promptTitle"), 0, 32));
     }
@@ -25276,12 +25276,12 @@ public partial class SheetView : OpenXmlCompositeElement
             new ElementParticle(OfficeOpenXml.Spreadsheet.PivotSelection.ElementType, 0, 4),
             new ElementParticle(OfficeOpenXml.Spreadsheet.ExtensionList.ElementType, 0, 1)
         };
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:colorId"), true, double.NegativeInfinity, true, 64, true));
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:zoomScale"), true, 10, true, 400, true));
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:zoomScaleNormal"), true, 10, true, 400, true));
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:zoomScalePageLayoutView"), true, 10, true, 400, true));
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:zoomScaleSheetLayoutView"), true, 10, true, 400, true));
-        builder.AddConstraint(new IndexReferenceConstraint(builder.CreateQName("x:workbookViewId"), "/WorkbookPart", null, builder.CreateQName("x:workbookView"), "x:workbookView", 0));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:colorId"), double.NegativeInfinity, true, 64, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:zoomScale"), 10, true, 400, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:zoomScaleNormal"), 10, true, 400, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:zoomScalePageLayoutView"), 10, true, 400, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:zoomScaleSheetLayoutView"), 10, true, 400, true));
+        builder.AddConstraint(new IndexReferenceConstraint(builder.CreateQName("x:workbookViewId"), "/WorkbookPart", null, builder.CreateQName("x:workbookView"), 0));
     }
 
     /// <summary>
@@ -25610,8 +25610,8 @@ public partial class CustomSheetView : OpenXmlCompositeElement
             new ElementParticle(OfficeOpenXml.Spreadsheet.AutoFilter.ElementType, 0, 1),
             new ElementParticle(OfficeOpenXml.Spreadsheet.ExtensionList.ElementType, 0, 1)
         };
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:scale"), true, 10, true, 400, true));
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:colorId"), true, double.NegativeInfinity, true, 64, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:scale"), 10, true, 400, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:colorId"), double.NegativeInfinity, true, 64, true));
         builder.AddConstraint(new AttributeValueSetConstraint(builder.CreateQName("x:guid"), false, new string[] { "00000000-0000-0000-0000-000000000000" }));
     }
 
@@ -25892,7 +25892,7 @@ public partial class OleObject : OpenXmlCompositeElement
         };
         builder.AddConstraint(new AttributeValuePatternConstraint(builder.CreateQName("x:progId"), @"[^\d].*"));
         builder.AddConstraint(new AttributeValueLengthConstraint(builder.CreateQName("x:progId"), 0, 39));
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:shapeId"), true, 1, true, 67098623, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:shapeId"), 1, true, 67098623, true));
     }
 
     /// <summary>
@@ -25981,7 +25981,7 @@ public partial class MetadataTypes : OpenXmlCompositeElement
         {
             new ElementParticle(OfficeOpenXml.Spreadsheet.MetadataType.ElementType, 1, 0)
         };
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:count"), true, double.NegativeInfinity, true, 2147483647, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:count"), double.NegativeInfinity, true, 2147483647, true));
     }
 
     /// <inheritdoc/>
@@ -26057,7 +26057,7 @@ public partial class MetadataStrings : OpenXmlCompositeElement
         {
             new ElementParticle(OfficeOpenXml.Spreadsheet.CharacterValue.ElementType, 1, 0)
         };
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:count"), true, double.NegativeInfinity, true, 2147483647, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:count"), double.NegativeInfinity, true, 2147483647, true));
     }
 
     /// <inheritdoc/>
@@ -26133,7 +26133,7 @@ public partial class MdxMetadata : OpenXmlCompositeElement
         {
             new ElementParticle(OfficeOpenXml.Spreadsheet.Mdx.ElementType, 1, 0)
         };
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:count"), true, double.NegativeInfinity, true, 2147483647, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:count"), double.NegativeInfinity, true, 2147483647, true));
     }
 
     /// <inheritdoc/>
@@ -26226,7 +26226,7 @@ public partial class FutureMetadata : OpenXmlCompositeElement
             new ElementParticle(OfficeOpenXml.Spreadsheet.FutureMetadataBlock.ElementType, 0, 0),
             new ElementParticle(OfficeOpenXml.Spreadsheet.ExtensionList.ElementType, 0, 1)
         };
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:count"), true, double.NegativeInfinity, true, 2147483647, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:count"), double.NegativeInfinity, true, 2147483647, true));
         builder.AddConstraint(new UniqueAttributeValueConstraint(builder.CreateQName("x:name"), true, builder.CreateQName("x:metadata")));
         builder.AddConstraint(new AttributeValueSetConstraint(builder.CreateQName("x:name"), false, new string[] { "XLMDX" }));
         builder.AddConstraint(new AttributeValueLengthConstraint(builder.CreateQName("x:name"), 1, 65535));
@@ -26292,7 +26292,7 @@ public partial class CellMetadata : MetadataBlocksType
         {
             new ElementParticle(OfficeOpenXml.Spreadsheet.MetadataBlock.ElementType, 1, 0)
         };
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:count"), true, double.NegativeInfinity, true, 2147483647, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:count"), double.NegativeInfinity, true, 2147483647, true));
     }
 
     /// <inheritdoc/>
@@ -26355,7 +26355,7 @@ public partial class ValueMetadata : MetadataBlocksType
         {
             new ElementParticle(OfficeOpenXml.Spreadsheet.MetadataBlock.ElementType, 1, 0)
         };
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:count"), true, double.NegativeInfinity, true, 2147483647, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:count"), double.NegativeInfinity, true, 2147483647, true));
     }
 
     /// <inheritdoc/>
@@ -26874,8 +26874,8 @@ public partial class MetadataRecord : OpenXmlLeafElement
             {
                 aBuilder.AddValidator(RequiredValidator.Instance);
             });
-        builder.AddConstraint(new IndexReferenceConstraint(builder.CreateQName("x:t"), ".", null, builder.CreateQName("x:metadataType"), "x:metadataType", 1));
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:t"), true, double.NegativeInfinity, true, 2147483647, true));
+        builder.AddConstraint(new IndexReferenceConstraint(builder.CreateQName("x:t"), ".", null, builder.CreateQName("x:metadataType"), 1));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:t"), double.NegativeInfinity, true, 2147483647, true));
     }
 
     /// <inheritdoc/>
@@ -27053,8 +27053,8 @@ public partial class Mdx : OpenXmlCompositeElement
             new ElementParticle(OfficeOpenXml.Spreadsheet.MdxMemberProp.ElementType, 1, 1),
             new ElementParticle(OfficeOpenXml.Spreadsheet.MdxKpi.ElementType, 1, 1)
         };
-        builder.AddConstraint(new IndexReferenceConstraint(builder.CreateQName("x:n"), "/WorkbookPart/CellMetadataPart", builder.CreateQName("x:metadataStrings"), builder.CreateQName("x:s"), "x:s", 0));
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:n"), true, double.NegativeInfinity, true, 2147483647, true));
+        builder.AddConstraint(new IndexReferenceConstraint(builder.CreateQName("x:n"), "/WorkbookPart/CellMetadataPart", builder.CreateQName("x:metadataStrings"), builder.CreateQName("x:s"), 0));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:n"), double.NegativeInfinity, true, 2147483647, true));
     }
 
     /// <summary>
@@ -27287,10 +27287,10 @@ public partial class MdxTuple : OpenXmlCompositeElement
         {
             new ElementParticle(OfficeOpenXml.Spreadsheet.NameIndex.ElementType, 0, 0)
         };
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:si"), true, double.NegativeInfinity, true, 2147483647, true));
-        builder.AddConstraint(new IndexReferenceConstraint(builder.CreateQName("x:si"), "/WorkbookPart/CellMetadataPart", builder.CreateQName("x:metadataStrings"), builder.CreateQName("x:s"), "x:s", 0));
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:c"), true, double.NegativeInfinity, true, 2147483647, true));
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:fi"), true, double.NegativeInfinity, true, 58, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:si"), double.NegativeInfinity, true, 2147483647, true));
+        builder.AddConstraint(new IndexReferenceConstraint(builder.CreateQName("x:si"), "/WorkbookPart/CellMetadataPart", builder.CreateQName("x:metadataStrings"), builder.CreateQName("x:s"), 0));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:c"), double.NegativeInfinity, true, 2147483647, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:fi"), double.NegativeInfinity, true, 58, true));
     }
 
     /// <inheritdoc/>
@@ -27391,9 +27391,9 @@ public partial class MdxSet : OpenXmlCompositeElement
         {
             new ElementParticle(OfficeOpenXml.Spreadsheet.NameIndex.ElementType, 0, 0)
         };
-        builder.AddConstraint(new IndexReferenceConstraint(builder.CreateQName("x:ns"), "/WorkbookPart/CellMetadataPart", builder.CreateQName("x:metadataStrings"), builder.CreateQName("x:s"), "x:s", 0));
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:ns"), true, 0, true, 2147483647, true));
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:c"), true, 0, true, 2147483647, true));
+        builder.AddConstraint(new IndexReferenceConstraint(builder.CreateQName("x:ns"), "/WorkbookPart/CellMetadataPart", builder.CreateQName("x:metadataStrings"), builder.CreateQName("x:s"), 0));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:ns"), 0, true, 2147483647, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:c"), 0, true, 2147483647, true));
     }
 
     /// <inheritdoc/>
@@ -27444,10 +27444,10 @@ public partial class MdxMemberProp : OpenXmlLeafElement
             {
                 aBuilder.AddValidator(RequiredValidator.Instance);
             });
-        builder.AddConstraint(new IndexReferenceConstraint(builder.CreateQName("x:n"), "/WorkbookPart/CellMetadataPart", builder.CreateQName("x:metadataStrings"), builder.CreateQName("x:s"), "x:s", 0));
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:n"), true, double.NegativeInfinity, true, 2147483647, true));
-        builder.AddConstraint(new IndexReferenceConstraint(builder.CreateQName("x:np"), "/WorkbookPart/CellMetadataPart", builder.CreateQName("x:metadataStrings"), builder.CreateQName("x:s"), "x:s", 0));
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:np"), true, double.NegativeInfinity, true, 2147483647, true));
+        builder.AddConstraint(new IndexReferenceConstraint(builder.CreateQName("x:n"), "/WorkbookPart/CellMetadataPart", builder.CreateQName("x:metadataStrings"), builder.CreateQName("x:s"), 0));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:n"), double.NegativeInfinity, true, 2147483647, true));
+        builder.AddConstraint(new IndexReferenceConstraint(builder.CreateQName("x:np"), "/WorkbookPart/CellMetadataPart", builder.CreateQName("x:metadataStrings"), builder.CreateQName("x:s"), 0));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:np"), double.NegativeInfinity, true, 2147483647, true));
     }
 
     /// <inheritdoc/>
@@ -27512,10 +27512,10 @@ public partial class MdxKpi : OpenXmlLeafElement
             {
                 aBuilder.AddValidator(RequiredValidator.Instance);
             });
-        builder.AddConstraint(new IndexReferenceConstraint(builder.CreateQName("x:n"), ".", builder.CreateQName("x:metadataStrings"), builder.CreateQName("x:s"), "x:s", 0));
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:n"), true, double.NegativeInfinity, true, 2147483647, true));
-        builder.AddConstraint(new IndexReferenceConstraint(builder.CreateQName("x:np"), "/WorkbookPart/CellMetadataPart", builder.CreateQName("x:metadataStrings"), builder.CreateQName("x:s"), "x:s", 0));
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:np"), true, double.NegativeInfinity, true, 2147483647, true));
+        builder.AddConstraint(new IndexReferenceConstraint(builder.CreateQName("x:n"), ".", builder.CreateQName("x:metadataStrings"), builder.CreateQName("x:s"), 0));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:n"), double.NegativeInfinity, true, 2147483647, true));
+        builder.AddConstraint(new IndexReferenceConstraint(builder.CreateQName("x:np"), "/WorkbookPart/CellMetadataPart", builder.CreateQName("x:metadataStrings"), builder.CreateQName("x:s"), 0));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:np"), double.NegativeInfinity, true, 2147483647, true));
     }
 
     /// <inheritdoc/>
@@ -27563,9 +27563,9 @@ public partial class NameIndex : OpenXmlLeafElement
                 aBuilder.AddValidator(RequiredValidator.Instance);
             })
             .AddAttribute("s", a => a.IsASet);
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:x"), true, 0, true, double.PositiveInfinity, true));
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:x"), true, double.NegativeInfinity, true, 2147483647, true));
-        builder.AddConstraint(new IndexReferenceConstraint(builder.CreateQName("x:in"), ".", null, builder.CreateQName("x:serverFormat"), "x:serverFormat", 0));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:x"), 0, true, double.PositiveInfinity, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:x"), double.NegativeInfinity, true, 2147483647, true));
+        builder.AddConstraint(new IndexReferenceConstraint(builder.CreateQName("x:in"), ".", null, builder.CreateQName("x:serverFormat"), 0));
         builder.AddConstraint(new AttributeValueLengthConstraint(builder.CreateQName("x:c"), 0, 65535) { Application = ApplicationType.Excel });
         builder.AddConstraint(new AttributeValueSetConstraint(builder.CreateQName("x:v"), false, new string[] { "INF", "-INF", "NaN" }) { Application = ApplicationType.Excel });
     }
@@ -27677,8 +27677,8 @@ public partial class SingleXmlCell : OpenXmlCompositeElement
             new ElementParticle(OfficeOpenXml.Spreadsheet.XmlCellProperties.ElementType, 1, 1),
             new ElementParticle(OfficeOpenXml.Spreadsheet.ExtensionList.ElementType, 0, 1)
         };
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:id"), true, 1, true, 4294967294, true));
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:connectionId"), true, double.NegativeInfinity, true, 2147483647, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:id"), 1, true, 4294967294, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:connectionId"), double.NegativeInfinity, true, 2147483647, true));
         builder.AddConstraint(new UniqueAttributeValueConstraint(builder.CreateQName("x:id"), true, null));
     }
 
@@ -27937,7 +27937,7 @@ public partial class XmlProperties : OpenXmlCompositeElement
             new ElementParticle(OfficeOpenXml.Spreadsheet.ExtensionList.ElementType, 0, 1)
         };
         builder.AddConstraint(new AttributeValueLengthConstraint(builder.CreateQName("x:xpath"), 0, 32000));
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:mapId"), true, 1, true, 2147483647, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:mapId"), 1, true, 2147483647, true));
     }
 
     /// <summary>
@@ -28185,11 +28185,11 @@ public partial class GradientFill : OpenXmlCompositeElement
         {
             new ElementParticle(OfficeOpenXml.Spreadsheet.GradientStop.ElementType, 0, 0)
         };
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:top"), true, 0, true, 1, true));
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:bottom"), true, 0, true, 1, true));
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:left"), true, 0, true, 1, true));
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:right"), true, 0, true, 1, true));
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:degree"), true, -1.7E+308, true, 1.7E+308, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:top"), 0, true, 1, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:bottom"), 0, true, 1, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:left"), 0, true, 1, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:right"), 0, true, 1, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:degree"), -1.7E+308, true, 1.7E+308, true));
     }
 
     /// <inheritdoc/>
@@ -28268,7 +28268,7 @@ public partial class GradientStop : OpenXmlCompositeElement
         {
             new ElementParticle(OfficeOpenXml.Spreadsheet.Color.ElementType, 1, 1)
         };
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:position"), true, 0, true, 1, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:position"), 0, true, 1, true));
     }
 
     /// <summary>
@@ -28465,8 +28465,8 @@ public partial class Alignment : OpenXmlLeafElement
             .AddAttribute("shrinkToFit", a => a.ShrinkToFit)
             .AddAttribute("readingOrder", a => a.ReadingOrder)
             .AddAttribute("mergeCell", a => a.MergeCell);
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:readingOrder"), true, 0, true, 2, true));
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:indent"), true, double.NegativeInfinity, true, 255, true) { Application = ApplicationType.Excel });
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:readingOrder"), 0, true, 2, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:indent"), double.NegativeInfinity, true, 255, true) { Application = ApplicationType.Excel });
         builder.AddConstraint(new AttributeValueSetConstraint(builder.CreateQName("x:readingOrder"), true, new string[] { "0", "1", "2" }) { Application = ApplicationType.Excel });
     }
 
@@ -29550,10 +29550,10 @@ public partial class CellStyle : OpenXmlCompositeElement
             new ElementParticle(OfficeOpenXml.Spreadsheet.ExtensionList.ElementType, 0, 1)
         };
         builder.AddConstraint(new AttributeValueLengthConstraint(builder.CreateQName("x:name"), 0, 255));
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:builtinId"), true, 0, true, 53, true));
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:iLevel"), true, 0, true, 7, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:builtinId"), 0, true, 53, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:iLevel"), 0, true, 7, true));
         builder.AddConstraint(new UniqueAttributeValueConstraint(builder.CreateQName("x:xfId"), true, builder.CreateQName("x:cellStyles")));
-        builder.AddConstraint(new IndexReferenceConstraint(builder.CreateQName("x:xfId"), "/WorkbookPart/WorkbookStylesPart", null, builder.CreateQName("x:xf"), "x:xf", 0));
+        builder.AddConstraint(new IndexReferenceConstraint(builder.CreateQName("x:xfId"), "/WorkbookPart/WorkbookStylesPart", null, builder.CreateQName("x:xf"), 0));
     }
 
     /// <summary>
@@ -29780,11 +29780,11 @@ public partial class CellFormat : OpenXmlCompositeElement
             new ElementParticle(OfficeOpenXml.Spreadsheet.Protection.ElementType, 0, 1),
             new ElementParticle(OfficeOpenXml.Spreadsheet.ExtensionList.ElementType, 0, 1)
         };
-        builder.AddConstraint(new IndexReferenceConstraint(builder.CreateQName("x:borderId"), "/WorkbookPart/WorkbookStylesPart", null, builder.CreateQName("x:border"), "x:border", 0));
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:borderId"), true, 0, true, double.PositiveInfinity, true));
-        builder.AddConstraint(new IndexReferenceConstraint(builder.CreateQName("x:fillId"), "/WorkbookPart/WorkbookStylesPart", null, builder.CreateQName("x:fill"), "x:fill", 0));
-        builder.AddConstraint(new IndexReferenceConstraint(builder.CreateQName("x:fontId"), "/WorkbookPart/WorkbookStylesPart", null, builder.CreateQName("x:font"), "x:font", 0));
-        builder.AddConstraint(new IndexReferenceConstraint(builder.CreateQName("x:xfId"), "/WorkbookPart/WorkbookStylesPart", builder.CreateQName("x:cellStyleXfs"), builder.CreateQName("x:xf"), "x:xf", 0));
+        builder.AddConstraint(new IndexReferenceConstraint(builder.CreateQName("x:borderId"), "/WorkbookPart/WorkbookStylesPart", null, builder.CreateQName("x:border"), 0));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:borderId"), 0, true, double.PositiveInfinity, true));
+        builder.AddConstraint(new IndexReferenceConstraint(builder.CreateQName("x:fillId"), "/WorkbookPart/WorkbookStylesPart", null, builder.CreateQName("x:fill"), 0));
+        builder.AddConstraint(new IndexReferenceConstraint(builder.CreateQName("x:fontId"), "/WorkbookPart/WorkbookStylesPart", null, builder.CreateQName("x:font"), 0));
+        builder.AddConstraint(new IndexReferenceConstraint(builder.CreateQName("x:xfId"), "/WorkbookPart/WorkbookStylesPart", builder.CreateQName("x:cellStyleXfs"), builder.CreateQName("x:xf"), 0));
     }
 
     /// <summary>
@@ -29899,7 +29899,7 @@ public partial class FontFamilyNumbering : OpenXmlLeafElement
                 aBuilder.AddValidator(RequiredValidator.Instance);
                 aBuilder.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (5L) });
             });
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:val"), true, 0, true, 5, true) { Application = ApplicationType.Excel });
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:val"), 0, true, 5, true) { Application = ApplicationType.Excel });
     }
 
     /// <inheritdoc/>
@@ -29937,7 +29937,7 @@ public partial class FontCharSet : OpenXmlLeafElement
                 aBuilder.AddValidator(RequiredValidator.Instance);
                 aBuilder.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (255L) });
             });
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:val"), true, 0, true, 255, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:val"), 0, true, 255, true));
     }
 
     /// <inheritdoc/>
@@ -29996,8 +29996,8 @@ public partial class TableStyleElement : OpenXmlLeafElement
             })
             .AddAttribute("size", a => a.Size)
             .AddAttribute("dxfId", a => a.FormatId);
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:size"), true, 1, true, 9, true));
-        builder.AddConstraint(new IndexReferenceConstraint(builder.CreateQName("x:dxfId"), "/WorkbookPart/WorkbookStylesPart", null, builder.CreateQName("x:dxf"), "x:dxf", 0));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:size"), 1, true, 9, true));
+        builder.AddConstraint(new IndexReferenceConstraint(builder.CreateQName("x:dxfId"), "/WorkbookPart/WorkbookStylesPart", null, builder.CreateQName("x:dxf"), 0));
     }
 
     /// <inheritdoc/>
@@ -30056,10 +30056,10 @@ public partial class ExternalDefinedName : OpenXmlLeafElement
             })
             .AddAttribute("refersTo", a => a.RefersTo)
             .AddAttribute("sheetId", a => a.SheetId);
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:sheetId"), true, 0, true, 65533, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:sheetId"), 0, true, 65533, true));
         builder.AddConstraint(new AttributeValueLengthConstraint(builder.CreateQName("x:comment"), 0, 255) { Application = ApplicationType.Excel });
         builder.AddConstraint(new AttributeValueLengthConstraint(builder.CreateQName("x:name"), 1, 255) { Application = ApplicationType.Excel });
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:localSheetId"), true, double.NegativeInfinity, true, 32766, true) { Application = ApplicationType.Excel });
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:localSheetId"), double.NegativeInfinity, true, 32766, true) { Application = ApplicationType.Excel });
     }
 
     /// <inheritdoc/>
@@ -30149,7 +30149,7 @@ public partial class ExternalSheetData : OpenXmlCompositeElement
         {
             new ElementParticle(OfficeOpenXml.Spreadsheet.ExternalRow.ElementType, 0, 0)
         };
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:sheetId"), true, 0, true, 65533, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:sheetId"), 0, true, 65533, true));
     }
 
     /// <inheritdoc/>
@@ -30228,10 +30228,10 @@ public partial class ExternalRow : OpenXmlCompositeElement
         {
             new ElementParticle(OfficeOpenXml.Spreadsheet.ExternalCell.ElementType, 0, 0)
         };
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:r"), true, 1, true, 1048576, true));
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:outlineLevel"), true, 0, true, 7, true));
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:s"), true, 0, true, 65490, true));
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:r"), true, double.NegativeInfinity, true, 1048576, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:r"), 1, true, 1048576, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:outlineLevel"), 0, true, 7, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:s"), 0, true, 65490, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:r"), double.NegativeInfinity, true, 1048576, true));
     }
 
     /// <inheritdoc/>
@@ -30333,7 +30333,7 @@ public partial class ExternalCell : OpenXmlCompositeElement
             new ElementParticle(OfficeOpenXml.Spreadsheet.Xstring.ElementType, 0, 1)
         };
         builder.AddConstraint(new AttributeValueSetConstraint(builder.CreateQName("x:t"), false, new string[] { "s" }));
-        builder.AddConstraint(new IndexReferenceConstraint(builder.CreateQName("x:vm"), "/WorkbookPart/CellMetadataPart", builder.CreateQName("x:valueMetadata"), builder.CreateQName("x:bk"), "x:bk", 1));
+        builder.AddConstraint(new IndexReferenceConstraint(builder.CreateQName("x:vm"), "/WorkbookPart/CellMetadataPart", builder.CreateQName("x:valueMetadata"), builder.CreateQName("x:bk"), 1));
     }
 
     /// <summary>
@@ -30619,8 +30619,8 @@ public partial class Values : OpenXmlCompositeElement
         {
             new ElementParticle(OfficeOpenXml.Spreadsheet.Value.ElementType, 1, 0)
         };
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:cols"), true, 1, true, 16384, true) { Application = ApplicationType.Excel });
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:rows"), true, 1, true, 1048576, true) { Application = ApplicationType.Excel });
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:cols"), 1, true, 16384, true) { Application = ApplicationType.Excel });
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:rows"), 1, true, 1048576, true) { Application = ApplicationType.Excel });
     }
 
     /// <inheritdoc/>
@@ -31423,15 +31423,15 @@ public partial class TableColumn : OpenXmlCompositeElement
         builder.AddConstraint(new AttributeAbsentConditionToValue(builder.CreateQName("x:totalsRowLabel"), builder.CreateQName("x:totalsRowFunction"), "custom"));
         builder.AddConstraint(new AttributeValueLengthConstraint(builder.CreateQName("x:headerRowCellStyle"), 1, 255));
         builder.AddConstraint(new AttributeValueLengthConstraint(builder.CreateQName("x:totalsRowCellStyle"), 1, 255));
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:queryTableFieldId"), true, 1, true, double.PositiveInfinity, true));
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:id"), true, 1, true, double.PositiveInfinity, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:queryTableFieldId"), 1, true, double.PositiveInfinity, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:id"), 1, true, double.PositiveInfinity, true));
         builder.AddConstraint(new AttributeValueLengthConstraint(builder.CreateQName("x:totalsRowLabel"), 0, 32767));
         builder.AddConstraint(new AttributeValueLengthConstraint(builder.CreateQName("x:dataCellStyle"), 1, 255));
-        builder.AddConstraint(new IndexReferenceConstraint(builder.CreateQName("x:dataDxfId"), "/WorkbookPart/WorkbookStylesPart", builder.CreateQName("x:dxfs"), builder.CreateQName("x:dxf"), "x:dxf", 0));
-        builder.AddConstraint(new IndexReferenceConstraint(builder.CreateQName("x:headerRowDxfId"), "/WorkbookPart/WorkbookStylesPart", null, builder.CreateQName("x:dxf"), "x:dxf", 0));
+        builder.AddConstraint(new IndexReferenceConstraint(builder.CreateQName("x:dataDxfId"), "/WorkbookPart/WorkbookStylesPart", builder.CreateQName("x:dxfs"), builder.CreateQName("x:dxf"), 0));
+        builder.AddConstraint(new IndexReferenceConstraint(builder.CreateQName("x:headerRowDxfId"), "/WorkbookPart/WorkbookStylesPart", null, builder.CreateQName("x:dxf"), 0));
         builder.AddConstraint(new UniqueAttributeValueConstraint(builder.CreateQName("x:id"), true, builder.CreateQName("x:table")));
         builder.AddConstraint(new UniqueAttributeValueConstraint(builder.CreateQName("x:name"), true, builder.CreateQName("x:table")));
-        builder.AddConstraint(new IndexReferenceConstraint(builder.CreateQName("x:totalsRowDxfId"), "/WorkbookPart/WorkbookStylesPart", null, builder.CreateQName("x:dxf"), "x:dxf", 0));
+        builder.AddConstraint(new IndexReferenceConstraint(builder.CreateQName("x:totalsRowDxfId"), "/WorkbookPart/WorkbookStylesPart", null, builder.CreateQName("x:dxf"), 0));
         builder.AddConstraint(new AttributeValueLengthConstraint(builder.CreateQName("x:uniqueName"), 0, 255) { Application = ApplicationType.Excel });
     }
 
@@ -31749,7 +31749,7 @@ public partial class XmlColumnProperties : OpenXmlCompositeElement
         };
         builder.AddConstraint(new AttributeValueLengthConstraint(builder.CreateQName("x:xpath"), 0, 32000));
         builder.AddConstraint(new ReferenceExistConstraint(builder.CreateQName("x:mapId"), "CustomXmlMappingsPart", builder.CreateQName("x:Map"), "x:Map", builder.CreateQName("x:ID")));
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:mapId"), true, 1, true, 21474836477, true) { Application = ApplicationType.Excel });
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:mapId"), 1, true, 21474836477, true) { Application = ApplicationType.Excel });
     }
 
     /// <summary>
@@ -32064,7 +32064,7 @@ public partial class TopicReferences : OpenXmlLeafElement
             {
                 aBuilder.AddValidator(RequiredValidator.Instance);
             });
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:s"), true, 1, true, 65534, true) { Application = ApplicationType.Excel });
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:s"), 1, true, 65534, true) { Application = ApplicationType.Excel });
     }
 
     /// <inheritdoc/>
@@ -32221,7 +32221,7 @@ public partial class WebPublishObject : OpenXmlLeafElement
         builder.AddConstraint(new AttributeValueLengthConstraint(builder.CreateQName("x:sourceObject"), 0, 255) { Application = ApplicationType.Excel });
         builder.AddConstraint(new AttributeValueLengthConstraint(builder.CreateQName("x:destinationFile"), 1, 255) { Application = ApplicationType.Excel });
         builder.AddConstraint(new AttributeValueLengthConstraint(builder.CreateQName("x:divId"), 1, 255) { Application = ApplicationType.Excel });
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:id"), true, 1, true, 2147483647, true) { Application = ApplicationType.Excel });
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:id"), 1, true, 2147483647, true) { Application = ApplicationType.Excel });
     }
 
     /// <inheritdoc/>
@@ -32599,11 +32599,11 @@ public partial class CustomWorkbookView : OpenXmlCompositeElement
         {
             new ElementParticle(OfficeOpenXml.Spreadsheet.ExtensionList.ElementType, 0, 1)
         };
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:windowWidth"), true, double.NegativeInfinity, true, 2147483647, true));
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:tabRatio"), true, double.NegativeInfinity, true, 1000, true));
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:activeSheetId"), true, 1, true, 65534, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:windowWidth"), double.NegativeInfinity, true, 2147483647, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:tabRatio"), double.NegativeInfinity, true, 1000, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:activeSheetId"), 1, true, 65534, true));
         builder.AddConstraint(new AttributeValueSetConstraint(builder.CreateQName("x:guid"), false, new string[] { "00000000-0000-0000-0000-000000000000" }) { Application = ApplicationType.Excel });
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:windowHeight"), true, double.NegativeInfinity, true, 2147483647, true) { Application = ApplicationType.Excel });
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:windowHeight"), double.NegativeInfinity, true, 2147483647, true) { Application = ApplicationType.Excel });
     }
 
     /// <summary>
@@ -32699,7 +32699,7 @@ public partial class Sheet : OpenXmlLeafElement
         builder.AddConstraint(new AttributeValueLengthConstraint(builder.CreateQName("x:name"), 1, 31));
         builder.AddConstraint(new UniqueAttributeValueConstraint(builder.CreateQName("x:name"), false, null));
         builder.AddConstraint(new UniqueAttributeValueConstraint(builder.CreateQName("x:sheetId"), true, null));
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:sheetId"), true, 1, true, 65534, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:sheetId"), 1, true, 65534, true));
         builder.AddConstraint(new AttributeValueLengthConstraint(builder.CreateQName("x:id"), 0, 255));
         builder.AddConstraint(new RelationshipExistConstraint(builder.CreateQName("r:id")));
     }
@@ -32909,10 +32909,10 @@ public partial class WorkbookView : OpenXmlCompositeElement
         {
             new ElementParticle(OfficeOpenXml.Spreadsheet.ExtensionList.ElementType, 0, 1)
         };
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:windowWidth"), true, double.NegativeInfinity, true, 2147483647, true));
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:windowHeight"), true, double.NegativeInfinity, true, 2147483647, true));
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:tabRatio"), true, double.NegativeInfinity, true, 1000, true));
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:activeTab"), true, 0, true, 32766, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:windowWidth"), double.NegativeInfinity, true, 2147483647, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:windowHeight"), double.NegativeInfinity, true, 2147483647, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:tabRatio"), double.NegativeInfinity, true, 1000, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:activeTab"), 0, true, 32766, true));
     }
 
     /// <summary>
@@ -33136,10 +33136,10 @@ public partial class DefinedName : OpenXmlLeafTextElement
             .AddAttribute("shortcutKey", a => a.ShortcutKey)
             .AddAttribute("publishToServer", a => a.PublishToServer)
             .AddAttribute("workbookParameter", a => a.WorkbookParameter);
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:sheetId"), true, 0, true, 65533, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:sheetId"), 0, true, 65533, true));
         builder.AddConstraint(new AttributeValueLengthConstraint(builder.CreateQName("x:comment"), 0, 255) { Application = ApplicationType.Excel });
         builder.AddConstraint(new AttributeValueLengthConstraint(builder.CreateQName("x:name"), 1, 255) { Application = ApplicationType.Excel });
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:localSheetId"), true, double.NegativeInfinity, true, 32766, true) { Application = ApplicationType.Excel });
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:localSheetId"), double.NegativeInfinity, true, 32766, true) { Application = ApplicationType.Excel });
     }
 
     /// <inheritdoc/>
@@ -36012,8 +36012,8 @@ public partial class DataBar : OpenXmlCompositeElement
             new ElementParticle(OfficeOpenXml.Spreadsheet.ConditionalFormatValueObject.ElementType, 2, 2),
             new ElementParticle(OfficeOpenXml.Spreadsheet.Color.ElementType, 1, 1)
         };
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:maxLength"), true, double.NegativeInfinity, true, 100, true) { Application = ApplicationType.Excel });
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:minLength"), true, double.NegativeInfinity, true, 100, true) { Application = ApplicationType.Excel });
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:maxLength"), double.NegativeInfinity, true, 100, true) { Application = ApplicationType.Excel });
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:minLength"), double.NegativeInfinity, true, 100, true) { Application = ApplicationType.Excel });
     }
 
     /// <inheritdoc/>
@@ -36677,10 +36677,10 @@ public partial class SheetFormatProperties : OpenXmlLeafElement
             {
                 aBuilder.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2010));
             });
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:outlineLevelCol"), true, 0, true, 7, true));
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:outlineLevelRow"), true, 0, true, 7, true));
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:baseColWidth"), true, double.NegativeInfinity, true, 255, true));
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:defaultColWidth"), true, 0, true, 65535, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:outlineLevelCol"), 0, true, 7, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:outlineLevelRow"), 0, true, 7, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:baseColWidth"), double.NegativeInfinity, true, 255, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:defaultColWidth"), 0, true, 65535, true));
     }
 
     /// <inheritdoc/>
@@ -37292,7 +37292,7 @@ public partial class SheetData : OpenXmlCompositeElement
         {
             new ElementParticle(OfficeOpenXml.Spreadsheet.Row.ElementType, 0, 0)
         };
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:sheetId"), true, 0, true, 65533, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:sheetId"), 0, true, 65533, true));
     }
 
     /// <inheritdoc/>
@@ -38639,10 +38639,10 @@ public partial class Filter : OpenXmlLeafElement
             {
                 aBuilder.AddValidator(RequiredValidator.Instance);
             });
-        builder.AddConstraint(new IndexReferenceConstraint(builder.CreateQName("x:fld"), ".", null, builder.CreateQName("x:pivotField"), "x:pivotField", 0));
+        builder.AddConstraint(new IndexReferenceConstraint(builder.CreateQName("x:fld"), ".", null, builder.CreateQName("x:pivotField"), 0));
         builder.AddConstraint(new UniqueAttributeValueConstraint(builder.CreateQName("x:id"), false, null));
-        builder.AddConstraint(new IndexReferenceConstraint(builder.CreateQName("x:iMeasureFld"), ".", null, builder.CreateQName("x:pivotField"), "x:pivotField", 0));
-        builder.AddConstraint(new IndexReferenceConstraint(builder.CreateQName("x:iMeasureHier"), ".", null, builder.CreateQName("x:pivotHierarchy"), "x:pivotHierarchy", 0));
+        builder.AddConstraint(new IndexReferenceConstraint(builder.CreateQName("x:iMeasureFld"), ".", null, builder.CreateQName("x:pivotField"), 0));
+        builder.AddConstraint(new IndexReferenceConstraint(builder.CreateQName("x:iMeasureHier"), ".", null, builder.CreateQName("x:pivotHierarchy"), 0));
     }
 
     /// <inheritdoc/>
@@ -38748,12 +38748,12 @@ public partial class DateGroupItem : OpenXmlLeafElement
             {
                 aBuilder.AddValidator(RequiredValidator.Instance);
             });
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:day"), true, 1, true, 31, true));
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:hour"), true, 0, true, 23, true));
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:minute"), true, 0, true, 59, true));
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:month"), true, 1, true, 12, true));
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:second"), true, 0, true, 59, true));
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:year"), true, 1000, true, 9999, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:day"), 1, true, 31, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:hour"), 0, true, 23, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:minute"), 0, true, 59, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:month"), 1, true, 12, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:second"), 0, true, 59, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:year"), 1000, true, 9999, true));
     }
 
     /// <inheritdoc/>
@@ -39126,7 +39126,7 @@ public partial class ColorFilter : OpenXmlLeafElement
                 aBuilder.AddValidator(RequiredValidator.Instance);
             })
             .AddAttribute("cellColor", a => a.CellColor);
-        builder.AddConstraint(new IndexReferenceConstraint(builder.CreateQName("x:dxfId"), "/WorkbookPart/WorkbookStylesPart", null, builder.CreateQName("x:dxf"), "x:dxf", 0));
+        builder.AddConstraint(new IndexReferenceConstraint(builder.CreateQName("x:dxfId"), "/WorkbookPart/WorkbookStylesPart", null, builder.CreateQName("x:dxf"), 0));
     }
 
     /// <inheritdoc/>
@@ -39492,7 +39492,7 @@ public partial class DatabaseProperties : OpenXmlLeafElement
             .AddAttribute("command", a => a.Command)
             .AddAttribute("serverCommand", a => a.ServerCommand)
             .AddAttribute("commandType", a => a.CommandType);
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:commandType"), true, 1, true, 5, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:commandType"), 1, true, 5, true));
         builder.AddConstraint(new AttributeValueLengthConstraint(builder.CreateQName("x:connection"), 0, 65535) { Application = ApplicationType.Excel });
     }
 
@@ -39615,7 +39615,7 @@ public partial class OlapProperties : OpenXmlLeafElement
             .AddAttribute("serverNumberFormat", a => a.ServerNumberFormat)
             .AddAttribute("serverFont", a => a.ServerFont)
             .AddAttribute("serverFontColor", a => a.ServerFontColor);
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:rowDrillCount"), true, 1, true, 1048576, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:rowDrillCount"), 1, true, 1048576, true));
     }
 
     /// <inheritdoc/>
@@ -40079,7 +40079,7 @@ public partial class TextProperties : OpenXmlCompositeElement
         };
         builder.AddConstraint(new AttributeValueLengthConstraint(builder.CreateQName("x:decimal"), 1, 255));
         builder.AddConstraint(new AttributeValueLengthConstraint(builder.CreateQName("x:thousands"), 1, 255));
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:firstRow"), true, double.NegativeInfinity, true, 2147483647, true) { Application = ApplicationType.Excel });
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:firstRow"), double.NegativeInfinity, true, 2147483647, true) { Application = ApplicationType.Excel });
         builder.AddConstraint(new AttributeValueLengthConstraint(builder.CreateQName("x:sourceFile"), 1, 218) { Application = ApplicationType.Excel });
         builder.AddConstraint(new AttributeRequiredConditionToValue(builder.CreateQName("x:sourceFile"), builder.CreateQName("x:prompt") , "false") { Application = ApplicationType.Excel });
     }
@@ -41669,10 +41669,10 @@ public partial class QueryTableRefresh : OpenXmlCompositeElement
             new ElementParticle(OfficeOpenXml.Spreadsheet.SortState.ElementType, 0, 1),
             new ElementParticle(OfficeOpenXml.Spreadsheet.ExtensionList.ElementType, 0, 1)
         };
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:unboundColumnsLeft"), true, double.NegativeInfinity, true, 16383, true));
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:unboundColumnsRight"), true, double.NegativeInfinity, true, 16383, true));
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:nextId"), true, double.NegativeInfinity, true, 65535, true));
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:minimumVersion"), true, 0, true, 31, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:unboundColumnsLeft"), double.NegativeInfinity, true, 16383, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:unboundColumnsRight"), double.NegativeInfinity, true, 16383, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:nextId"), double.NegativeInfinity, true, 65535, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:minimumVersion"), 0, true, 31, true));
     }
 
     /// <summary>
@@ -42164,9 +42164,9 @@ public partial class DataValidations : OpenXmlCompositeElement
         {
             new ElementParticle(OfficeOpenXml.Spreadsheet.DataValidation.ElementType, 1, 65534)
         };
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:xWindow"), true, double.NegativeInfinity, true, 65535, true) { Application = ApplicationType.Excel });
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:yWindow"), true, double.NegativeInfinity, true, 65535, true) { Application = ApplicationType.Excel });
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:count"), true, double.NegativeInfinity, true, 65535, true) { Application = ApplicationType.Excel });
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:xWindow"), double.NegativeInfinity, true, 65535, true) { Application = ApplicationType.Excel });
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:yWindow"), double.NegativeInfinity, true, 65535, true) { Application = ApplicationType.Excel });
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:count"), double.NegativeInfinity, true, 65535, true) { Application = ApplicationType.Excel });
     }
 
     /// <inheritdoc/>
@@ -47272,7 +47272,7 @@ public partial class FunctionGroups : OpenXmlCompositeElement
         {
             new ElementParticle(OfficeOpenXml.Spreadsheet.FunctionGroup.ElementType, 0, 255)
         };
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:builtInGroupCount"), true, double.NegativeInfinity, true, 255, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:builtInGroupCount"), double.NegativeInfinity, true, 255, true));
     }
 
     /// <inheritdoc/>

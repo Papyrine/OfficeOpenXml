@@ -17,7 +17,7 @@ static class ValidatorWriterExtensions
         {
             writer.Write("new ");
             writer.Write(validator.Name);
-            writer.Write("(");
+            writer.Write('(');
 
             var hasInitialization = false;
 
@@ -33,7 +33,7 @@ static class ValidatorWriterExtensions
                 }
             }
 
-            writer.Write(")");
+            writer.Write(')');
 
             if (hasInitialization || validator.Version.HasValue)
             {
@@ -52,9 +52,9 @@ static class ValidatorWriterExtensions
 
                         writer.Write(arg.Name);
                         writer.Write(" = ");
-                        writer.Write("(");
+                        writer.Write('(');
                         writer.WriteArgument(arg);
-                        writer.Write(")");
+                        writer.Write(')');
                         written = true;
                     }
                 }
@@ -69,7 +69,7 @@ static class ValidatorWriterExtensions
                     writer.Write(validator.IsInitialVersion ? "InitialVersion" : "Version");
                     writer.Write(" = (FileFormatVersions.");
                     writer.Write(validator.Version.Value);
-                    writer.Write(")");
+                    writer.Write(')');
                 }
 
                 writer.Write(" }");
@@ -95,12 +95,12 @@ static class ValidatorWriterExtensions
         else if (arg.Type == ArgumentType.Long)
         {
             writer.Write(arg.Value);
-            writer.Write("L");
+            writer.Write('L');
         }
         else if (arg.Type == ArgumentType.Double)
         {
             writer.Write(arg.Value);
-            writer.Write("D");
+            writer.Write('D');
         }
         else if (arg.Type == ArgumentType.Boolean)
         {
@@ -108,9 +108,9 @@ static class ValidatorWriterExtensions
         }
         else if (arg.Type == ArgumentType.String)
         {
-            writer.Write("\"");
+            writer.Write('"');
             writer.Write(arg.Value.Replace("\\", "\\\\"));
-            writer.Write("\"");
+            writer.Write('"');
         }
         else
         {

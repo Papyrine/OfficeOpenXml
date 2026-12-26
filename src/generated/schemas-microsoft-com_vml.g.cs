@@ -710,8 +710,8 @@ public partial class Fill : OpenXmlCompositeElement
         builder.AddConstraint(new RelationshipTypeConstraint(builder.CreateQName("r:id"), "http://schemas.openxmlformats.org/officeDocument/2006/relationships/image"));
         builder.AddConstraint(new AttributeValuePatternConstraint(builder.CreateQName("v:focus"), @"-?(\d{1,2}|100)%"));
         builder.AddConstraint(new UniqueAttributeValueConstraint(builder.CreateQName(":id"), false, null));
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("v:angle"), true, -32767, true, 32767, true));
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("v:origin"), true, -32767, true, 32767, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("v:angle"), -32767, true, 32767, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("v:origin"), -32767, true, 32767, true));
         builder.AddConstraint(new AttributeValueSetConstraint(builder.CreateQName("v:title"), false, new string[] { "slashes", "colons" }));
         builder.AddConstraint(new RelationshipExistConstraint(builder.CreateQName("r:id")));
     }
@@ -1128,8 +1128,8 @@ public partial class Stroke : OpenXmlCompositeElement
         };
         builder.AddConstraint(new RelationshipTypeConstraint(builder.CreateQName("r:id"), "http://schemas.openxmlformats.org/officeDocument/2006/relationships/image"));
         builder.AddConstraint(new UniqueAttributeValueConstraint(builder.CreateQName(":id"), false, null));
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("v:miterlimit"), true, double.NegativeInfinity, true, 32767, true));
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("v:weight"), true, 0, true, 20116800, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("v:miterlimit"), double.NegativeInfinity, true, 32767, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("v:weight"), 0, true, 20116800, true));
         builder.AddConstraint(new RelationshipExistConstraint(builder.CreateQName("r:id")));
     }
 
@@ -1818,7 +1818,7 @@ public partial class ImageData : OpenXmlLeafElement
         builder.AddConstraint(new RelationshipTypeConstraint(builder.CreateQName("v:pict"), "http://schemas.openxmlformats.org/officeDocument/2006/relationships/image"));
         builder.AddConstraint(new RelationshipTypeConstraint(builder.CreateQName("v:relid"), "http://schemas.openxmlformats.org/officeDocument/2006/relationships/image"));
         builder.AddConstraint(new UniqueAttributeValueConstraint(builder.CreateQName(":id"), false, null));
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("v:blacklevel"), true, -0.5, true, 0.5, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("v:blacklevel"), -0.5, true, 0.5, true));
         builder.AddConstraint(new RelationshipExistConstraint(builder.CreateQName("r:id")));
         builder.AddConstraint(new RelationshipExistConstraint(builder.CreateQName("r:href")));
     }
@@ -5092,8 +5092,8 @@ public partial class Arc : OpenXmlCompositeElement
         };
         builder.AddConstraint(new AttributeValueSetConstraint(builder.CreateQName("v:dgmlayout"), true, new string[] { "0", "1", "2", "3" }));
         builder.AddConstraint(new AttributeValueSetConstraint(builder.CreateQName("v:dgmlayoutmru"), true, new string[] { "0", "1", "2", "3" }));
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("v:hrpct"), true, 0, true, 1000, true));
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("ovml:dgmnodekind"), true, 0, true, 6, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("v:hrpct"), 0, true, 1000, true));
+        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("ovml:dgmnodekind"), 0, true, 6, true));
         builder.AddConstraint(new AttributeValueSetConstraint(builder.CreateQName("v:spt"), true, new string[] { "19" }));
         builder.AddConstraint(new UniqueAttributeValueConstraint(builder.CreateQName("v:id"), true, null));
     }

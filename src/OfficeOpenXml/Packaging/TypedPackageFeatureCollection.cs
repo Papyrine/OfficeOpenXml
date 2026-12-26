@@ -1,7 +1,6 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System.Diagnostics.CodeAnalysis;
 using System.IO.Packaging;
 using OfficeOpenXml;
 using OfficeOpenXml.Features;
@@ -103,7 +102,7 @@ abstract class TypedPackageFeatureCollection<TDocumentType, TMainPart>(OpenXmlPa
         // The types without macros can't have a VBA project. In Word, the glossary document can have one as well.
         if (!AllowsMacros(newType))
         {
-            MainPart?.DeletePartsRecursivelyOfTypeBase<VbaProjectPart>();
+            MainPart.DeletePartsRecursivelyOfTypeBase<VbaProjectPart>();
         }
     }
 

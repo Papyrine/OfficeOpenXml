@@ -1,7 +1,6 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System.Diagnostics.CodeAnalysis;
 using OfficeOpenXml.Features;
 
 namespace OfficeOpenXml.Packaging;
@@ -227,12 +226,6 @@ public class DataPart
         if (openXmlPackage is null)
         {
             throw new ArgumentNullException(ExceptionMessages.PackageRelatedArgumentNullException);
-        }
-
-        // throw exception to catch error in our code
-        if (metroPart is not null)
-        {
-            throw new InvalidOperationException();
         }
 
         // set the openXmlPackage so ThrowIfObjectDisposed( ) do not throw.

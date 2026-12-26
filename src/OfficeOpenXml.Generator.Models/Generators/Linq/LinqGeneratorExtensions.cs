@@ -18,7 +18,7 @@ public static class LinqGeneratorExtensions
         var visitor = new LinqVisitor(services);
         var fieldInfos = visitor.Visit();
 
-        IEnumerable<IGrouping<string, FieldInfo>> fieldInfoGroupings = fieldInfos.Values
+        var fieldInfoGroupings = fieldInfos.Values
             .GroupBy(fi => fi.Prefix)
             .OrderBy(g => g.Key, StringComparer.Ordinal)
             .ToList();
@@ -127,7 +127,7 @@ public static class LinqGeneratorExtensions
 
         // Begin the class declaration.
         output.WriteLine($"public static partial class {className}");
-        output.WriteLine("{");
+        output.WriteLine('{');
 
         // Emit the XNamespace field and determine the RHS prefix of the field declaration.
         string fieldRhsPrefix;
@@ -286,6 +286,6 @@ public static class LinqGeneratorExtensions
         }
 
         // End class declaration.
-        output.WriteLine("}");
+        output.WriteLine('}');
     }
 }

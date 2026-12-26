@@ -676,8 +676,8 @@ public class PptxTests01
         var appPart = doc.ExtendedFilePropertiesPart;
         var thumbNailPart = doc.ThumbnailPart;
 
-        doc.DeletePart(corePart!);
-        doc.DeletePart(appPart!);
+        doc.DeletePart(corePart);
+        doc.DeletePart(appPart);
 
         if (thumbNailPart is not null)
         {
