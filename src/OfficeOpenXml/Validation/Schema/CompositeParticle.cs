@@ -124,11 +124,11 @@ class CompositeParticle : ParticleConstraint
             children.Add(constraint);
         }
 
-        public IEnumerator<ParticleConstraint> GetEnumerator() => children?.GetEnumerator() ?? Enumerable.Empty<ParticleConstraint>().GetEnumerator();
+        public readonly IEnumerator<ParticleConstraint> GetEnumerator() => children?.GetEnumerator() ?? Enumerable.Empty<ParticleConstraint>().GetEnumerator();
 
         IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
 
-        public CompositeParticle Build()
+        public readonly CompositeParticle Build()
             => new(particleType, minOccurs, maxOccurs, requireFilter, version, children?.ToArray());
 
         public static implicit operator CompositeParticle(Builder builder)
@@ -137,7 +137,7 @@ class CompositeParticle : ParticleConstraint
         public static implicit operator ParticleConstraint(Builder builder)
             => builder.Build();
 
-        bool Equals(ParticleConstraint constraint1, ParticleConstraint constraint2)
+        readonly bool Equals(ParticleConstraint constraint1, ParticleConstraint constraint2)
         {
             if (constraint1 is ElementParticle element1 && constraint2 is ElementParticle element2)
             {

@@ -316,7 +316,7 @@ public class MCSupport
         using (var testDocument = WordprocessingDocument.Open(stream, true, settings))
         {
             OpenXmlPart target = testDocument.MainDocumentPart!;
-            var root = target!.RootElement;
+            _ = target!.RootElement;
         }
 
         stream.Position = 0;
@@ -346,7 +346,7 @@ public class MCSupport
         using (var testDocument = WordprocessingDocument.Open(stream, true, settings))
         {
             OpenXmlPart target = testDocument.MainDocumentPart!;
-            var root = target!.RootElement;
+            _ = target!.RootElement;
         }
 
         stream.Position = 0;
@@ -404,7 +404,7 @@ public class MCSupport
             // should throw exception here
             Assert.ThrowsExactly<NamespaceNotUnderstandException>(() =>
             {
-                var root = target!.RootElement;
+                _ = target!.RootElement;
             });
         }
     }
@@ -426,9 +426,8 @@ public class MCSupport
             OpenXmlPart target = testDocument.MainDocumentPart!;
             var root = target!.RootElement;
             var sdt = root!.FirstChild!.FirstChild as SdtBlock;
-            var sdtpr = sdt!.SdtProperties;
 
-            var alias = sdt.SdtProperties!.FirstChild as SdtAlias;
+            var alias = sdt!.SdtProperties!.FirstChild as SdtAlias;
             await Assert.That(alias!.Val!.Value).IsEqualTo("SDT1");
             alias.Val.Value = "newsdt";
         }
@@ -441,9 +440,8 @@ public class MCSupport
             OpenXmlPart target = testDocument.MainDocumentPart!;
             var root = target!.RootElement;
             var sdt = root!.FirstChild!.FirstChild as SdtBlock;
-            var sdtpr = sdt!.SdtProperties;
 
-            var alias = sdt.SdtProperties!.FirstChild as SdtAlias;
+            var alias = sdt!.SdtProperties!.FirstChild as SdtAlias;
             await Assert.That(alias!.Val!.Value).IsEqualTo("newsdt");
         }
     }
@@ -459,9 +457,9 @@ public class MCSupport
         {
             // Touch the font table part.
             var fontTablePart = doc.MainDocumentPart!.GetPartsOfType<FontTablePart>().First();
-            var root = fontTablePart.Fonts;
+            _ = fontTablePart.Fonts;
 
-            var docNode = doc.MainDocumentPart.Document;
+            _ = doc.MainDocumentPart.Document;
         }
 
         testStream.Position = 0;

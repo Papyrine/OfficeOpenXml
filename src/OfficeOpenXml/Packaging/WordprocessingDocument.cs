@@ -12,7 +12,7 @@ namespace OfficeOpenXml.Packaging;
 /// Defines WordprocessingDocument - an OpenXmlPackage represents a Word document.
 /// </summary>
 [SuppressMessage("Reliability", "CA2000:Dispose objects before losing scope", Justification = "Disposable is returned")]
-public partial class WordprocessingDocument : OpenXmlPackage
+public partial class WordprocessingDocument
 {
     internal WordprocessingDocument()
     {
@@ -506,7 +506,6 @@ public partial class WordprocessingDocument : OpenXmlPackage
     [OpenXmlPackage("WordprocessingDocument")]
     partial class WordprocessingDocumentFeatures(OpenXmlPackage package) : TypedPackageFeatureCollection<WordprocessingDocumentType, MainDocumentPart>(package),
         IApplicationTypeFeature,
-        IMainPartFeature,
         IProgrammaticIdentifierFeature
     {
         ApplicationType IApplicationTypeFeature.Type => ApplicationType.Word;

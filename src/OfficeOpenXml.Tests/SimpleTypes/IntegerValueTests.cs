@@ -4,16 +4,12 @@
 namespace OfficeOpenXml.Tests.SimpleTypes;
 
 [InheritsTests]
-public class IntegerValueTests : OpenXmlComparableSimpleValueTests<long>
+public class IntegerValueTests() : OpenXmlComparableSimpleValueTests<long>(
+    new IntegerValue(10L),
+    new IntegerValue(10L),
+    new IntegerValue(20L))
 {
     protected override OpenXmlComparableSimpleValue<long> Create(long input) => new IntegerValue(input);
 
     protected override long[] Values => [long.MinValue, long.MinValue + 1, 0, long.MaxValue - 1, long.MaxValue];
-
-    public IntegerValueTests() : base(
-        new IntegerValue(10L),
-        new IntegerValue(10L),
-        new IntegerValue(20L))
-    {
-    }
 }

@@ -2298,7 +2298,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
             return (part.Uri, host.Path(), target.Path(), muhost.Path());
         }
 
-        var (partUri, hostPath, targetPath, muhostPath) = Setup();
+        var (partUri, _, _, _) = Setup();
 
         var settings = new OpenSettings
         {
@@ -2325,7 +2325,6 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
         {
             using var package = WordprocessingDocument.Open(stream, true);
             var part = package.MainPart();
-            var partUri = part.Uri.ToString();
             var host = part
                 .RootElement()!
                 .Descendants()
@@ -2461,10 +2460,9 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
                 .PickFirst(d => d is OpenXmlCompositeElement && d.HasChildren);
             var target = host!
                 .Descendants()
-                .PickFirst(d => d is OpenXmlCompositeElement && d.HasChildren);
+                .PickFirst(d => d is OpenXmlCompositeElement && d.HasChildren)!;
 
             var children = new List<OpenXmlElement>();
-            var expectedElement = target!.CloneNode(true);
 
             WrapChildrenWithElement(target, unknownElement11, children);
 
@@ -2541,7 +2539,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
             return (part.Uri, host.Path(), alternativeContent, children);
         }
 
-        var (partUri, hostPath, abc, expected) = Setup();
+        var (partUri, hostPath, _, expected) = Setup();
 
         var settings = new OpenSettings
         {
@@ -3743,7 +3741,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
 
     void VerifyMcAttribute(OpenXmlElement host, string mcName, string expectedValue)
     {
-        var hasAttribute = host.GetAttributes().Where(a => a.LocalName == mcName && a.Value == expectedValue).FirstOrDefault() != default(OpenXmlAttribute);
+        var hasAttribute = host.GetAttributes().FirstOrDefault(a => a.LocalName == mcName && a.Value == expectedValue) != default(OpenXmlAttribute);
         if (!hasAttribute)
         {
             Assert.Fail($"{mcName} does NOT exist or is set wrong value.");
@@ -3752,7 +3750,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
 
     void VerifyNoMcAttribute(OpenXmlElement host, string mcName, string expectedValue)
     {
-        var hasAttribute = host.GetAttributes().Where(a => a.LocalName == mcName && a.Value == expectedValue).FirstOrDefault() != default(OpenXmlAttribute);
+        var hasAttribute = host.GetAttributes().FirstOrDefault(a => a.LocalName == mcName && a.Value == expectedValue) != default(OpenXmlAttribute);
         if (hasAttribute)
         {
             Assert.Fail($"{mcName} attribute still exist on host element:{host.Path()}");
@@ -3763,8 +3761,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
     {
         var verified = host
             .GetAttributes()
-            .Where(a => a.Prefix == expectedAttribute.Prefix && a.LocalName == expectedAttribute.LocalName && a.Value == expectedAttribute.Value)
-            .FirstOrDefault();
+            .FirstOrDefault(a => a.Prefix == expectedAttribute.Prefix && a.LocalName == expectedAttribute.LocalName && a.Value == expectedAttribute.Value);
 
         await Assert.That(verified).IsNotEqualTo(default(OpenXmlAttribute));
     }

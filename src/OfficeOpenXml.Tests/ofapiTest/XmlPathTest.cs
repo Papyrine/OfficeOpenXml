@@ -11,7 +11,7 @@ public class XmlPathTest
     public Task GetXPathTest1()
     {
         var p = new Paragraph(new Run(), new BookmarkEnd(), new Run());
-        var body = new Body(p);
+        _ = new Body(p);
 
         return AssertNamespace(XmlPath.GetXPath(p), @"/w:body[1]/w:p[1]",
             new NS("w", "http://schemas.openxmlformats.org/wordprocessingml/2006/main"));
@@ -21,7 +21,7 @@ public class XmlPathTest
     public Task GetXPathTest2()
     {
         var p = new Paragraph(new Run(), new BookmarkEnd(), new Run());
-        var body = new Body(p);
+        _ = new Body(p);
 
         return AssertNamespace(XmlPath.GetXPath(p.FirstChild), @"/w:body[1]/w:p[1]/w:r[1]",
             new NS("w", "http://schemas.openxmlformats.org/wordprocessingml/2006/main"));
@@ -55,7 +55,6 @@ public class XmlPathTest
         var p = new Paragraph(new Run(), new BookmarkEnd(), new Run());
         var body = new Body(p);
         body.PrependChild(new Paragraph());
-        var r = p.LastChild;
         var unknown1 = p.PrependChild(new OpenXmlUnknownElement("my:test", "http://my"));
 
         return AssertNamespace(XmlPath.GetXPath(unknown1), @"/w:body[1]/w:p[2]/my:test[1]",
@@ -69,8 +68,7 @@ public class XmlPathTest
         var p = new Paragraph(new Run(), new BookmarkEnd(), new Run());
         var body = new Body(p);
         body.PrependChild(new Paragraph());
-        var r = p.LastChild;
-        var unknown1 = p.PrependChild(new OpenXmlUnknownElement("my:test", "http://my"));
+        p.PrependChild(new OpenXmlUnknownElement("my:test", "http://my"));
         var unknown2 = p.AppendChild(new OpenXmlUnknownElement("my:test", "http://my"));
 
         return AssertNamespace(XmlPath.GetXPath(unknown2), @"/w:body[1]/w:p[2]/my:test[2]",
@@ -84,9 +82,8 @@ public class XmlPathTest
         var p = new Paragraph(new Run(), new BookmarkEnd(), new Run());
         var body = new Body(p);
         body.PrependChild(new Paragraph());
-        var r = p.LastChild;
-        var unknown1 = p.PrependChild(new OpenXmlUnknownElement("my:test", "http://my"));
-        var unknown2 = p.AppendChild(new OpenXmlUnknownElement("my:test", "http://my"));
+        p.PrependChild(new OpenXmlUnknownElement("my:test", "http://my"));
+        p.AppendChild(new OpenXmlUnknownElement("my:test", "http://my"));
         var miscNode = p.AppendChild(new OpenXmlMiscNode(XmlNodeType.Comment, "<!-- comment -->"));
 
         return AssertNamespace(XmlPath.GetXPath(miscNode), @"/w:body[1]/w:p[2]/<!-- comment -->",
@@ -100,8 +97,8 @@ public class XmlPathTest
         var body = new Body(p);
         body.PrependChild(new Paragraph());
         var r = p.LastChild;
-        var unknown1 = p.PrependChild(new OpenXmlUnknownElement("my:test", "http://my"));
-        var unknown2 = p.AppendChild(new OpenXmlUnknownElement("my:test", "http://my"));
+        p.PrependChild(new OpenXmlUnknownElement("my:test", "http://my"));
+        p.AppendChild(new OpenXmlUnknownElement("my:test", "http://my"));
 
         await AssertNamespace(XmlPath.GetXPath(r), @"/w:body[1]/w:p[2]/w:r[2]",
             new NS("w", "http://schemas.openxmlformats.org/wordprocessingml/2006/main"));

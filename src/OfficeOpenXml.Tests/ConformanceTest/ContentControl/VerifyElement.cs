@@ -31,7 +31,7 @@ public static class VerifyElement
                 case ConstStr.TestTagStrings.TagContent01:
                     sdtBlock = tag.Ancestors<SdtBlock>().First();
 
-                    elementNum = sdtBlock.SdtContentBlock!.Descendants<RunStyle>().Where(e => e.Val == ConstStr.RunStyleValues.Placeholder).Count();
+                    elementNum = sdtBlock.SdtContentBlock!.Descendants<RunStyle>().Count(e => e.Val == ConstStr.RunStyleValues.Placeholder);
 
                     await Assert.That(elementNum).IsEqualTo(0);
                     await Assert.That(sdtBlock.SdtContentBlock.InnerText).IsEqualTo(ConstStr.TestStrings.ContentControlString2);
@@ -41,7 +41,7 @@ public static class VerifyElement
                 case ConstStr.TestTagStrings.TagContent02:
                     sdtBlock = tag.Ancestors<SdtBlock>().First();
 
-                    elementNum = sdtBlock.SdtContentBlock!.Descendants<RunStyle>().Where(e => e.Val == ConstStr.RunStyleValues.Placeholder).Count();
+                    elementNum = sdtBlock.SdtContentBlock!.Descendants<RunStyle>().Count(e => e.Val == ConstStr.RunStyleValues.Placeholder);
 
                     await Assert.That(elementNum).IsNotEqualTo(0);
                     await Assert.That(sdtBlock.SdtContentBlock.InnerText).IsEqualTo(ConstStr.TestStrings.ContentControlString1);

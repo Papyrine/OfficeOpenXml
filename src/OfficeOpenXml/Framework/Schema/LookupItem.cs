@@ -2,21 +2,4 @@
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
 [DebuggerDisplay("[{Type}] - {Path}")]
-readonly record struct LookupItem
-{
-    public LookupItem(OpenXmlSchemaType type, ParticlePath path)
-    {
-        Type = type;
-        Path = path;
-    }
-
-    public OpenXmlSchemaType Type { get; }
-
-    public ParticlePath Path { get; }
-
-    public void Deconstruct(out OpenXmlSchemaType type, out ParticlePath path)
-    {
-        type = Type;
-        path = Path;
-    }
-}
+readonly record struct LookupItem(OpenXmlSchemaType Type, ParticlePath Path);

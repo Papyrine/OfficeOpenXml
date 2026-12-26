@@ -67,13 +67,13 @@ readonly struct AttributeCollection(ReadOnlyArray<AttributeMetadata> tags, objec
         readonly AttributeCollection collection = collection;
         int index = -1;
 
-        public AttributeEntry Current => collection[index];
+        public readonly AttributeEntry Current => collection[index];
 
         object IEnumerator.Current => Current;
 
         public bool MoveNext() => ++index < collection.Length;
 
-        void IDisposable.Dispose()
+        readonly void IDisposable.Dispose()
         {
         }
 

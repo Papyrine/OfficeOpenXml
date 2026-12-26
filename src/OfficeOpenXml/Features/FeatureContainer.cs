@@ -16,13 +16,13 @@ struct FeatureContainer
         containerRevision = 0;
     }
 
-    public int Revision => containerRevision;
+    public readonly int Revision => containerRevision;
 
-    public IEnumerable<Type> Types => features?.Keys ?? Enumerable.Empty<Type>();
+    public readonly IEnumerable<Type> Types => features?.Keys ?? Enumerable.Empty<Type>();
 
     public object? this[Type key]
     {
-        get
+        readonly get
         {
             if (features is null)
             {

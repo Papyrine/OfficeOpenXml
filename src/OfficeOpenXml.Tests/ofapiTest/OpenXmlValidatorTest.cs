@@ -2514,7 +2514,7 @@ public class OpenXmlValidatorTest
         wordDoc.AddMainDocumentPart();
         wordDoc.MainDocumentPart!.AddNewPart<StylesWithEffectsPart>();
 
-        var actual = O12Validator.Validate(wordDoc.MainDocumentPart.StylesWithEffectsPart!);
+        O12Validator.Validate(wordDoc.MainDocumentPart.StylesWithEffectsPart!);
     });
 
     /// <summary>
@@ -2524,7 +2524,7 @@ public class OpenXmlValidatorTest
     public void ExpectedExceptionOnValidate2Test() => Assert.ThrowsExactly<InvalidOperationException>(() =>
                                                                {
                                                                    var o14Element = new StartBorder();
-                                                                   var actual = O12Validator.Validate(o14Element);
+                                                                   O12Validator.Validate(o14Element);
                                                                });
 
     /// <summary>
@@ -2828,7 +2828,7 @@ public class OpenXmlValidatorTest
         //// ***** error case ******
 
         // The CompatibilitySetting only valid in Office2010.
-        var o14element = compat.AppendChild(new CompatibilitySetting
+        compat.AppendChild(new CompatibilitySetting
         {
             Name = CompatSettingNameValues.CompatibilityMode,
             Uri = "foo",
@@ -2848,7 +2848,7 @@ public class OpenXmlValidatorTest
         actual = log.Validate(O14Validator, compat);
 
         // append
-        var errorElement = compat.AppendChild(new CachedColumnBalance());
+        compat.AppendChild(new CachedColumnBalance());
 
         actual = log.Validate(O12Validator, compat);
 
@@ -2914,14 +2914,14 @@ public class OpenXmlValidatorTest
 
         var outerxml = element.OuterXml;
         var newElement = new Document(outerxml);
-        p = element.Body.FirstChild as Wordprocessing.Paragraph;
+        p = newElement.Body!.FirstChild as Wordprocessing.Paragraph;
         await Assert.That(p!.TextId).IsNull();
         await Assert.That(p.ParagraphId).IsNotNull();
 
-        actual = O12Validator.Validate(element);
+        actual = O12Validator.Validate(newElement);
         await Assert.That(actual).HasSingleItem();
 
-        actual = O14Validator.Validate(element);
+        actual = O14Validator.Validate(newElement);
         await Assert.That(actual).IsEmpty();
     }
 

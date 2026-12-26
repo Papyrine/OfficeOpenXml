@@ -396,7 +396,7 @@ public class OpenXmlSimpleValueTest2
         await Assert.That(target.HasValue).IsFalse();
         try
         {
-            var v = target.Value;
+            _ = target.Value;
             Assert.Fail("FormatException is not thrown.");
         }
         catch (FormatException)
@@ -473,7 +473,7 @@ public class OpenXmlSimpleValueTest2
         await Assert.That(target.HasValue).IsFalse();
         try
         {
-            var v = target.Value;
+            _ = target.Value;
             Assert.Fail("FormatException is not thrown.");
         }
         catch (FormatException)
@@ -552,7 +552,7 @@ public class OpenXmlSimpleValueTest2
         await Assert.That(target.HasValue).IsFalse();
         try
         {
-            var v = target.Value;
+            _ = target.Value;
             Assert.Fail("FormatException is not thrown.");
         }
         catch (FormatException)

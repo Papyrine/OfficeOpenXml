@@ -116,13 +116,13 @@ public class PartContainerTests
         Assert.ThrowsExactly<ArgumentException>(() => main.AddNewPart<HeaderPart>("1 a"));
 
         // The content type has to fit the part
-        Assert.ThrowsExactly<ArgumentException>(() => main.AddNewPart<ImagePart>(string.Empty, null));
+        Assert.ThrowsExactly<ArgumentException>(() => main.AddNewPart<ImagePart>(string.Empty));
         Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => main.AddNewPart<HeaderPart>(imageType, null));
 
         // The part has to be one that a document can have, and have again
         Assert.ThrowsExactly<OpenXmlPackageException>(() => main.AddNewPart<SlidePart>());
         Assert.ThrowsExactly<OpenXmlPackageException>(() => main.AddNewPart<StyleDefinitionsPart>());
-        Assert.ThrowsExactly<OpenXmlPackageException>(() => main.AddNewPart<ExtendedPart>(imageType, null));
+        Assert.ThrowsExactly<OpenXmlPackageException>(() => main.AddNewPart<ExtendedPart>(imageType));
 
         await Assert.That(main.Parts.Count()).IsEqualTo(2);
     }

@@ -4,16 +4,12 @@
 namespace OfficeOpenXml.Tests.SimpleTypes;
 
 [InheritsTests]
-public class BooleanValueTests : OpenXmlComparableSimpleValueTests<bool>
+public class BooleanValueTests() : OpenXmlComparableSimpleValueTests<bool>(
+    new BooleanValue(false),
+    new BooleanValue(false),
+    new BooleanValue(true))
 {
     protected override OpenXmlComparableSimpleValue<bool> Create(bool input) => new BooleanValue(input);
 
     protected override bool[] Values => [true, false];
-
-    public BooleanValueTests() : base(
-        new BooleanValue(false),
-        new BooleanValue(false),
-        new BooleanValue(true))
-    {
-    }
 }

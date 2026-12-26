@@ -19,10 +19,6 @@ abstract class PackageFeatureBase : IPackage,
     Action<Uri>? relationshipsReading;
     Dictionary<Uri, PackagePart>? parts;
 
-    protected PackageFeatureBase()
-    {
-    }
-
     protected abstract Package Package { get; }
 
     PackagePart GetOrCreatePart(System.IO.Packaging.PackagePart part)

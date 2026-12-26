@@ -7,7 +7,6 @@ using OfficeOpenXml.Packaging;
 
 partial class PackageFeatureCollection(OpenXmlPackage package) :
     FeatureCollectionBase(FeatureCollection.Default),
-    IFeatureCollection,
     IPartFactoryFeature,
     IApplicationTypeFeature,
     IDisposableFeature,

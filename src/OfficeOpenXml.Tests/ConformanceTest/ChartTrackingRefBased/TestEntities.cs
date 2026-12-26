@@ -58,7 +58,7 @@ public class TestEntities
     internal void DeleteElements(Stream stream)
     {
         using var package = PresentationDocument.Open(stream, true);
-        var presentationPropertiesExtension = package.PresentationPart!.PresentationPropertiesPart!.PresentationProperties!.PresentationPropertiesExtensionList!.Descendants<PresentationPropertiesExtension>().Where(e => e.Uri == ChartTrackingReferenceBasedExtUri).Single();
+        var presentationPropertiesExtension = package.PresentationPart!.PresentationPropertiesPart!.PresentationProperties!.PresentationPropertiesExtensionList!.Descendants<PresentationPropertiesExtension>().Single(e => e.Uri == ChartTrackingReferenceBasedExtUri);
         var chartTrackingReferenceBased = presentationPropertiesExtension.Descendants<P15.ChartTrackingReferenceBased>().Single();
 
         chartTrackingReferenceBased.Remove();
@@ -71,7 +71,7 @@ public class TestEntities
     internal async Task VerifyDeleteElements(Stream stream)
     {
         using var package = PresentationDocument.Open(stream, false);
-        var chartTrackingReferenceBasedExtCount = package.PresentationPart!.PresentationPropertiesPart!.PresentationProperties!.PresentationPropertiesExtensionList!.Descendants<PresentationPropertiesExtension>().Where(e => e.Uri == ChartTrackingReferenceBasedExtUri).Count();
+        var chartTrackingReferenceBasedExtCount = package.PresentationPart!.PresentationPropertiesPart!.PresentationProperties!.PresentationPropertiesExtensionList!.Descendants<PresentationPropertiesExtension>().Count(e => e.Uri == ChartTrackingReferenceBasedExtUri);
         await Assert.That(chartTrackingReferenceBasedExtCount).IsEqualTo(0);
 
         var chartTrackingReferenceBasedCount = package.PresentationPart.PresentationPropertiesPart.PresentationProperties.PresentationPropertiesExtensionList.Descendants<P15.ChartTrackingReferenceBased>().Count();
@@ -103,7 +103,7 @@ public class TestEntities
     internal async Task VerifyAddElements(Stream stream)
     {
         using var package = PresentationDocument.Open(stream, false);
-        var chartTrackingReferenceBasedExtCount = package.PresentationPart!.PresentationPropertiesPart!.PresentationProperties!.PresentationPropertiesExtensionList!.Descendants<PresentationPropertiesExtension>().Where(e => e.Uri == ChartTrackingReferenceBasedExtUri).Count();
+        var chartTrackingReferenceBasedExtCount = package.PresentationPart!.PresentationPropertiesPart!.PresentationProperties!.PresentationPropertiesExtensionList!.Descendants<PresentationPropertiesExtension>().Count(e => e.Uri == ChartTrackingReferenceBasedExtUri);
 
         await Assert.That(chartTrackingReferenceBasedExtCount).IsEqualTo(1);
 

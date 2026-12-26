@@ -426,7 +426,7 @@ public class BugRegressionTest : OpenXmlDomTestBase
         var rsidR = paragraph.GetAttribute("rsidR", paragraph.NamespaceUri);
         var newattr = new OpenXmlAttribute(rsidR.LocalName, rsidR.NamespaceUri, "0102");
         paragraph.SetAttribute(newattr);
-        var errors = new OpenXmlValidator().Validate(paragraph);
+        var errors = validator.Validate(paragraph);
         await Assert.That(errors).HasSingleItem();
         await Assert.That(errors.First().ErrorType).IsEqualTo(ValidationErrorType.Schema);
         await Assert.That(errors.First().Id).IsEqualTo("Sch_AttributeValueDataTypeDetailed");

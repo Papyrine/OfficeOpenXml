@@ -4,16 +4,12 @@
 namespace OfficeOpenXml.Tests.SimpleTypes;
 
 [InheritsTests]
-public class DateTimeValueTests : OpenXmlComparableSimpleValueTests<DateTime>
+public class DateTimeValueTests() : OpenXmlComparableSimpleValueTests<DateTime>(
+    new DateTimeValue(DateTime.MinValue),
+    new DateTimeValue(DateTime.MinValue),
+    new DateTimeValue(DateTime.MaxValue))
 {
     protected override OpenXmlComparableSimpleValue<DateTime> Create(DateTime input) => new DateTimeValue(input);
 
     protected override DateTime[] Values => [DateTime.MinValue, DateTime.MinValue.AddDays(1), DateTime.MaxValue.AddDays(-1), DateTime.MaxValue];
-
-    public DateTimeValueTests() : base(
-        new DateTimeValue(DateTime.MinValue),
-        new DateTimeValue(DateTime.MinValue),
-        new DateTimeValue(DateTime.MaxValue))
-    {
-    }
 }

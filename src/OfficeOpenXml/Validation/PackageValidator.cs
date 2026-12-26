@@ -15,7 +15,7 @@ struct PackageValidator(OpenXmlPackage package)
     /// </summary>
     /// <param name="version">Version to validate against</param>
     /// <returns>The validation errors</returns>
-    public IEnumerable<OpenXmlPackageValidationResult> Validate(FileFormatVersions version)
+    public readonly IEnumerable<OpenXmlPackageValidationResult> Validate(FileFormatVersions version)
     {
         // for cycle defense
         var processedParts = new Dictionary<OpenXmlPart, bool>();

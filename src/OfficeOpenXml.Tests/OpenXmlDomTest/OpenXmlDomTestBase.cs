@@ -227,7 +227,7 @@ public class OpenXmlDomTestBase
 
     /// <summary>Gets element with parent and sibling. </summary>
     internal GetTargetElement GetElementWithParentAndSibling =>
-        e => e.Descendants().Where(d => d.Parent is not null && d.Parent.ChildElements.Count > 1).First();
+        e => e.Descendants().First(d => d.Parent is not null && d.Parent.ChildElements.Count > 1);
 
     /// <summary>Gets element without children, preferring one that could have some</summary>
     internal GetTargetElement GetElementWithoutChildren =>
@@ -236,7 +236,7 @@ public class OpenXmlDomTestBase
 
     /// <summary>Gets element with ONE child</summary>
     internal GetTargetElement GetElementWithChild =>
-        e => e.Descendants().Where(d => d.ChildElements.Count == 1).FirstOrDefault();
+        e => e.Descendants().FirstOrDefault(d => d.ChildElements.Count == 1);
 
     /// <summary>Gets element with children, preferring one with several</summary>
     internal GetTargetElement GetElementWithChildren =>
@@ -250,7 +250,7 @@ public class OpenXmlDomTestBase
 
     /// <summary>Gets element with children</summary>
     internal GetTargetElement GetElementWithAttributesAndChildren =>
-        e => e.Descendants().Where(d => d.GetAttributes().Count > 0 && d.ChildElements.Count > 0).FirstOrDefault();
+        e => e.Descendants().FirstOrDefault(d => d.GetAttributes().Count > 0 && d.ChildElements.Count > 0);
 
     /// <summary>Gets any leaf element in descendants.</summary>
     internal GetTargetElement GetAnyElement =>
@@ -333,8 +333,7 @@ public class OpenXmlDomTestBase
     /// <summary>Gets first child element which contains OpenXmlLeafTextElement only.</summary>
     internal GetTargetElement GetChildWithLeafTextOnly =>
         e => e.ChildElements
-            .Where(c => c.ChildElements.All(cc => cc is OpenXmlLeafTextElement))
-            .First();
+            .First(c => c.ChildElements.All(cc => cc is OpenXmlLeafTextElement));
 
     /// <summary>Gets first sibling of pass-in OpenXmlElement.</summary>
     internal GetTargetElement GetFirstSibling =>
@@ -888,8 +887,7 @@ public class OpenXmlDomTestBase
 
                 var flag = BindingFlags.Public | BindingFlags.Instance | BindingFlags.FlattenHierarchy;
                 var removeAll = typeof(OpenXmlElement).GetMethods(flag)
-                    .Where(m => m.IsGenericMethod && m.Name.StartsWith("RemoveAllChildren"))
-                    .First();
+                    .First(m => m.IsGenericMethod && m.Name.StartsWith("RemoveAllChildren"));
                 removeAll = removeAll.MakeGenericMethod(deleteType);
                 removeAll.Invoke(hostElement, null);
 
@@ -943,7 +941,7 @@ public class OpenXmlDomTestBase
                 var childPosition = deleteElement is null ? -1 : deleteElement.Index();
                 var xBefore = ConvertToXElement(hostPart, hostElement);
 
-                var result = hostElement.RemoveChild(deleteElement);
+                hostElement.RemoveChild(deleteElement);
 
                 main.Save();
 
@@ -1050,14 +1048,13 @@ public class OpenXmlDomTestBase
             {
                 var flag = BindingFlags.Public | BindingFlags.Instance | BindingFlags.FlattenHierarchy;
                 var replaceChild = hostElement.GetType().GetMethods(flag)
-                    .Where(m => m.IsGenericMethod && m.Name.StartsWith("ReplaceChild"))
-                    .First();
+                    .First(m => m.IsGenericMethod && m.Name.StartsWith("ReplaceChild"));
                 await Assert.That(replaceChild).IsNotNull();
 
                 var xBefore = ConvertToXElement(hostPart, hostElement);
                 var xImport = ConvertToXElement(srcPart, importElement);
                 replaceChild = replaceChild.MakeGenericMethod(replaceType);
-                var result = replaceChild.Invoke(hostElement, [importElement.CloneNode(true), targetElement]);
+                replaceChild.Invoke(hostElement, [importElement.CloneNode(true), targetElement]);
 
                 main.Save();
 
@@ -1085,28 +1082,23 @@ public class OpenXmlDomTestBase
     internal GetTargetElement GetElementWithMixedAttribute =>
         e => e.Descendants()
             .Where(d => d.ExtendedAttributes.Any())
-            .Where(d => d.GetAttributes().Count > d.ExtendedAttributes.Count())
-            .FirstOrDefault();
+            .FirstOrDefault(d => d.GetAttributes().Count > d.ExtendedAttributes.Count());
 
     internal GetTargetElement GetElementWithFixedAttributeOnly =>
         e => e.Descendants()
-            .Where(d => !d.ExtendedAttributes.Any() && d.GetAttributes().Count > 0)
-            .FirstOrDefault();
+            .FirstOrDefault(d => !d.ExtendedAttributes.Any() && d.GetAttributes().Count > 0);
 
     internal GetTargetElement GetElementWithExtendedAttributeOnly =>
         e => e.Descendants()
-            .Where(d => d.ExtendedAttributes.Any() && d.GetAttributes().Count == d.ExtendedAttributes.Count())
-            .FirstOrDefault();
+            .FirstOrDefault(d => d.ExtendedAttributes.Any() && d.GetAttributes().Count == d.ExtendedAttributes.Count());
 
     internal GetTargetElement GetElementWithAttributes =>
         e => e.Descendants()
-            .Where(d => d.GetAttributes().Count > 0)
-            .FirstOrDefault();
+            .FirstOrDefault(d => d.GetAttributes().Count > 0);
 
     internal GetTargetElement GetElementWithoutAttributes =>
         e => e.Descendants()
-            .Where(d => d.GetAttributes().Count == 0)
-            .FirstOrDefault();
+            .FirstOrDefault(d => d.GetAttributes().Count == 0);
 
     /// <summary>Gets element without all of the attributes in its schema.</summary>
     internal GetTargetElement GetElementWithUnsetAttribute =>
@@ -1115,13 +1107,11 @@ public class OpenXmlDomTestBase
 
     internal GetTargetElement GetElementWithNamespaceDeclarations =>
         e => e.Descendants().Union([e])
-            .Where(d => d.NamespaceDeclarations.Any())
-            .FirstOrDefault();
+            .FirstOrDefault(d => d.NamespaceDeclarations.Any());
 
     internal GetTargetElement GetElementWithoutNamespaceDeclarations =>
         e => e.Descendants()
-            .Where(d => !d.NamespaceDeclarations.Any())
-            .FirstOrDefault();
+            .FirstOrDefault(d => !d.NamespaceDeclarations.Any());
     #endregion Find Element with condition on attributes
 
     #region Find Attribute
@@ -1131,8 +1121,7 @@ public class OpenXmlDomTestBase
 
     internal GetTargetAttribute GetNonExistingFixedAttribute =>
         e => e.GetFixedAttributes()
-            .Where(fa => e.GetAttributes().All(ea => ea.NamespaceUri != fa.NamespaceUri || ea.LocalName != fa.LocalName))
-            .FirstOrDefault();
+            .FirstOrDefault(fa => e.GetAttributes().All(ea => ea.NamespaceUri != fa.NamespaceUri || ea.LocalName != fa.LocalName));
 
     internal GetTargetAttribute GetExistingAttribute =>
         e => e.GetAttributes().PickSecond();
@@ -1222,7 +1211,7 @@ public class OpenXmlDomTestBase
             var xBefore = ConvertToXElement(hostPart, hostElement);
             var attributes = hostElement.GetAttributes();
 
-            await Assert.That(attributes.Count).IsEqualTo(xBefore.Attributes().Where(xa => !xa.IsNamespaceDeclaration).Count());
+            await Assert.That(attributes.Count).IsEqualTo(xBefore.Attributes().Count(xa => !xa.IsNamespaceDeclaration));
 
             foreach (var a in attributes)
             {
@@ -1283,8 +1272,6 @@ public class OpenXmlDomTestBase
         var hostElement = getHost(main);
         if (hostElement is not null)
         {
-            var xBefore = ConvertToXElement(hostPart, hostElement);
-
             var importElement = getImportee(srcMain!);
             if (importElement is not null)
             {
@@ -1339,8 +1326,6 @@ public class OpenXmlDomTestBase
         var hostElement = getHost(main);
         if (hostElement is not null)
         {
-            var xBefore = ConvertToXElement(hostPart, hostElement);
-
             var importElement = getImportee(srcMain!);
             if (importElement is not null)
             {
@@ -1351,7 +1336,7 @@ public class OpenXmlDomTestBase
                 main.Save();
 
                 var xAfter = ConvertToXElement(hostPart, hostElement);
-                await Assert.That(xAfter.Attributes().Where(xa => !xa.IsNamespaceDeclaration).Count()).IsEqualTo(hostElement.GetAttributes().Count);
+                await Assert.That(xAfter.Attributes().Count(xa => !xa.IsNamespaceDeclaration)).IsEqualTo(hostElement.GetAttributes().Count);
 
                 foreach (var a in attributes)
                 {
@@ -1400,8 +1385,7 @@ public class OpenXmlDomTestBase
         {
             var xBefore = ConvertToXElement(hostPart, hostElement);
 
-            var attributes = hostElement.GetAttributes();       // Return non-live source of attributes
-            await Assert.That(xBefore.Attributes().Where(e => !e.IsNamespaceDeclaration).Count()).IsEqualTo(hostElement.GetAttributes().Count);
+            await Assert.That(xBefore.Attributes().Count(e => !e.IsNamespaceDeclaration)).IsEqualTo(hostElement.GetAttributes().Count);
 
             var remove = getRemoveAttribute(hostElement);
 
@@ -1412,7 +1396,7 @@ public class OpenXmlDomTestBase
                 main.Save();
 
                 var xAfter = ConvertToXElement(hostPart, hostElement);
-                await Assert.That(xAfter.Attributes().Where(xa => !xa.IsNamespaceDeclaration).Count()).IsEqualTo(hostElement.GetAttributes().Count);
+                await Assert.That(xAfter.Attributes().Count(xa => !xa.IsNamespaceDeclaration)).IsEqualTo(hostElement.GetAttributes().Count);
 
                 var a = xAfter.Attribute(remove.GetXName());
                 await Assert.That(a).IsNull();
@@ -1453,7 +1437,6 @@ public class OpenXmlDomTestBase
         if (hostElement is not null)
         {
             var attributes = hostElement.GetAttributes();
-            var xBefore = ConvertToXElement(hostPart, hostElement);
 
             hostElement.ClearAllAttributes();
 
@@ -1464,7 +1447,6 @@ public class OpenXmlDomTestBase
 
             foreach (var a in attributes)
             {
-                XNamespace xns = a.NamespaceUri;
                 await Assert.That(xAfter.Attribute(a.GetXName())).IsNull();
             }
         }
@@ -1502,15 +1484,13 @@ public class OpenXmlDomTestBase
         var hostElement = getHost(main);
         if (hostElement is not null)
         {
-            var namespaceDeclarations = hostElement.NamespaceDeclarations;
-            var xBefore = ConvertToXElement(hostPart, hostElement);
             var importElement = getImportee(srcMain!);
             if (importElement is not null)
             {
                 var newNs = getNamespaceDeclaration(importElement);
                 if (newNs.Key is not null || newNs.Value is not null)
                 {
-                    if (!hostElement.NamespaceDeclarations.Where(e => (e.Key == newNs.Key && e.Value == newNs.Value)).Any())
+                    if (!hostElement.NamespaceDeclarations.Any(e => (e.Key == newNs.Key && e.Value == newNs.Value)))
                     {
                         hostElement.AddNamespaceDeclaration(newNs.Key!, newNs.Value);
 
@@ -1558,17 +1538,15 @@ public class OpenXmlDomTestBase
         var hostElement = getHost(main);
         if (hostElement is not null)
         {
-            var namespaceDeclarations = hostElement.NamespaceDeclarations;
             var xBefore = ConvertToXElement(hostPart, hostElement);
-            var nss = hostElement.NamespaceDeclarations;       // Return non-live source of NamespaceDeclaration
-            await Assert.That(xBefore.Attributes().Where(xa => xa.IsNamespaceDeclaration && xa.Name != "xmlns").Count()).IsEqualTo(hostElement.NamespaceDeclarations.Count());
+            await Assert.That(xBefore.Attributes().Count(xa => xa.IsNamespaceDeclaration && xa.Name != "xmlns")).IsEqualTo(hostElement.NamespaceDeclarations.Count());
 
             var remove = getRemoveNS(hostElement);
             if (remove.Key is not null || remove.Value is not null)
             {
                 hostElement.RemoveNamespaceDeclaration(remove.Key!);
 
-                await Assert.That(!hostElement.NamespaceDeclarations.Where(ns => ns.Key == remove.Key).Any()).IsTrue().Because($"NamespaceDeclaration {remove.Key} was NOT removed as expected.");
+                await Assert.That(!hostElement.NamespaceDeclarations.Any(ns => ns.Key == remove.Key)).IsTrue().Because($"NamespaceDeclaration {remove.Key} was NOT removed as expected.");
 
                 main.Save();
             }
@@ -1608,7 +1586,7 @@ public class OpenXmlDomTestBase
         {
             var namespaceDeclarations = hostElement.NamespaceDeclarations;
             var xBefore = ConvertToXElement(hostPart, hostElement);
-            await Assert.That(namespaceDeclarations.Count()).IsEqualTo(xBefore.Attributes().Where(a => a.IsNamespaceDeclaration && a.Name.LocalName != "xmlns").Count());
+            await Assert.That(namespaceDeclarations.Count()).IsEqualTo(xBefore.Attributes().Count(a => a.IsNamespaceDeclaration && a.Name.LocalName != "xmlns"));
 
             foreach (var ns in namespaceDeclarations)
             {
@@ -1695,7 +1673,6 @@ public class OpenXmlDomTestBase
             // Clone() behaves as CloneNode(true) except it return object instead of OpenXmlElement
             var clone = (OpenXmlElement) hostElement.Clone();
             var outerXml = clone.OuterXml;
-            var xAfter = XElement.Parse(outerXml);
 
             await Assert.That(xBefore.Elements().Count()).IsEqualTo(hostElement.ChildElements.Count);
 
@@ -1729,7 +1706,6 @@ public class OpenXmlDomTestBase
         if (hostElement is not null)
         {
             var attributes = hostElement.GetAttributes();
-            var xBefore = ConvertToXElement(hostPart, hostElement);
 
             // CloneNode(false) returns tag and attributes of current element
             var clone = hostElement.CloneNode(false);
@@ -1822,7 +1798,6 @@ public class OpenXmlDomTestBase
             var importHost = getImportee(srcMain!);
             if (importHost is not null)
             {
-                var xBefore = ConvertToXElement(hostPart, hostElement);
                 var fullName = hostElement.GetFullName();
                 var attributes = hostElement.GetAttributes();
 

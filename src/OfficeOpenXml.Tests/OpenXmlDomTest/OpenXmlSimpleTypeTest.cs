@@ -19,11 +19,6 @@ public class OpenXmlSimpleTypeTest : OpenXmlDomTestBase
     [Test]
     public async Task EnumValueTest()
     {
-        var tablecellmar = new TableCellMarginDefault();
-        tablecellmar.AppendChild(new LeftMargin());
-        var leftmar = tablecellmar.TableCellLeftMargin;
-
-        var defaultValue = default(HeaderFooterValues);
         var validValue = HeaderFooterValues.Even;
         var validValue1 = HeaderFooterValues.Default;
         var validValue2 = HeaderFooterValues.First;
@@ -43,7 +38,6 @@ public class OpenXmlSimpleTypeTest : OpenXmlDomTestBase
         var invalidString2 = "undefined";
         var invalidValue3i = new HeaderFooterValues("invalid");
 
-        var expectedText = defaultValue.ToString();
         var defaultObj = default(EnumValue<HeaderFooterValues>);
         await Assert.That(defaultObj).IsNull();
 
@@ -158,7 +152,6 @@ public class OpenXmlSimpleTypeTest : OpenXmlDomTestBase
     public async Task ListValueTest()
     {
         // String, Int32, UInt32, Boolean used as T in OpenXml SDK
-        var defaultValue = default(string);
         var validString = "Normal String Content";
         var validValue = validString.Split().Select(s => new StringValue(s));
         var specialString = validString + " " + string.Empty + " " + validString;
@@ -167,7 +160,6 @@ public class OpenXmlSimpleTypeTest : OpenXmlDomTestBase
         specialValue.Add(new(string.Empty));
         specialValue.AddRange(validValue);
 
-        var expectedText = defaultValue;
         var defaultObj = default(ListValue<StringValue>);
         await Assert.That(defaultObj).IsNull();
 
@@ -228,13 +220,11 @@ public class OpenXmlSimpleTypeTest : OpenXmlDomTestBase
     [Test]
     public async Task StringValueTest()
     {
-        var defaultValue = default(string);
         var validValue = "Normal String Content";
         var specialString = @"</pPr>";
         var specialString2 = @"</w:pPr>";
         var specialString3 = string.Empty;
 
-        var expectedText = defaultValue;
         var defaultObj = default(StringValue);
         await Assert.That(defaultObj).IsNull();
 
@@ -307,13 +297,11 @@ public class OpenXmlSimpleTypeTest : OpenXmlDomTestBase
     [Test]
     public async Task Base64BinaryValueTest()
     {
-        var defaultValue = default(string);
         var validValue = "Normal String Content";
         var specialString = @"</pPr>";
         var specialString2 = @"</w:pPr>";
         var specialString3 = string.Empty;
 
-        var expectedText = defaultValue;
         var defaultObj = default(Base64BinaryValue);
         await Assert.That(defaultObj).IsNull();
 
@@ -384,13 +372,11 @@ public class OpenXmlSimpleTypeTest : OpenXmlDomTestBase
     [Test]
     public async Task HexBinaryValueTest()
     {
-        var defaultValue = default(string);
         var validValue = "Normal String Content";
         var specialString = @"</pPr>";
         var specialString2 = @"</w:pPr>";
         var specialString3 = string.Empty;
 
-        var expectedText = defaultValue;
         var defaultObj = default(HexBinaryValue);
         await Assert.That(defaultObj).IsNull();
 

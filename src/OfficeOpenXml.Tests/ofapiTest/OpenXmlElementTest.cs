@@ -289,7 +289,7 @@ public class OpenXmlElementTest
     {
         var para = new Paragraph();
         var r1 = para.AppendChild(new Run());
-        var b1 = r1.AppendChild(new RunProperties()).AppendChild(new Bold());
+        r1.AppendChild(new RunProperties()).AppendChild(new Bold());
         var t1 = r1.AppendChild(new Text());
 
         var bkStart = para.AppendChild(new BookmarkStart());
@@ -299,7 +299,7 @@ public class OpenXmlElementTest
 
         var bkEnd = para.AppendChild(new BookmarkEnd());
 
-        var r3 = para.AppendChild(new Run());
+        para.AppendChild(new Run());
 
         t1.Remove();
         await Assert.That(r1.ChildElements).HasSingleItem();
@@ -368,7 +368,7 @@ public class OpenXmlElementTest
         var para = new Paragraph();
         var r1 = para.AppendChild(new Run());
         r1.AppendChild(new RunProperties()).AppendChild(new Bold());
-        var t1 = r1.AppendChild(new Text());
+        r1.AppendChild(new Text());
 
         var bkStart = para.AppendChild(new BookmarkStart());
 
@@ -570,7 +570,7 @@ public class OpenXmlElementTest
         }
 
         // Deep clone the unknown element
-        var unknown = doc.MainDocumentPart.Document.Descendants<OpenXmlUnknownElement>().Where(e => e.LocalName == "wsp").First();
+        var unknown = doc.MainDocumentPart.Document.Descendants<OpenXmlUnknownElement>().First(e => e.LocalName == "wsp");
         var clonedUnknown = unknown.CloneNode(true);
         await Assert.That(clonedUnknown.OuterXml).IsEqualTo(unknown.OuterXml);
 
@@ -620,8 +620,8 @@ public class OpenXmlElementTest
         var validOuterXmlWithWhitespaces = "     <customUI  xmlns=\"http://schemas.microsoft.com/office/2006/01/customui\"></customUI>";
         var cUi3 = new Office.CustomUI.CustomUI(validOuterXmlWithWhitespaces);
 
-        // The whitespace should be trimmed when getting OuterXml.
-        await Assert.That(cUi2.OuterXml).IsEqualTo(validOuterXml);
+        // The text is returned as it was given until the element is parsed.
+        await Assert.That(cUi3.OuterXml).IsEqualTo(validOuterXmlWithWhitespaces);
 
         // verify bug #671248
         var paragraphXml = "<w:p xmlns:mc=\"http://schemas.openxmlformats.org/markup-compatibility/2006\" mc:Ignorable=\"w14\" " +

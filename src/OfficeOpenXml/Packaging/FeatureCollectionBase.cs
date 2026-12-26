@@ -16,7 +16,7 @@ abstract class FeatureCollectionBase(IFeatureCollection? parent = null) : IFeatu
         typeof(IEnumerable<KeyValuePair<Type, object>>),
     ];
 
-    FeatureContainer container;
+    FeatureContainer container = new(initialCapacity: 2);
 
     protected virtual IFeatureCollection? Parent { get; } = parent;
 

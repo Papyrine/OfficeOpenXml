@@ -47,7 +47,6 @@ public class CodeGenSanityTest : OpenXmlDomTestBase
         using var package = WordprocessingDocument.Open(stream, false);
         var themePart = package.MainDocumentPart!.ThemePart!;
         var theme = BuildRootElementFromPart(themePart, RootElementConstructors.DefaultConstructor);
-        var xThemeFromFile = ConvertToXElement(themePart, theme);
         var xTheme = ConvertToXElement(themePart, theme);
 
         // doc.ExtraColorSchemeList;
@@ -100,7 +99,6 @@ public class CodeGenSanityTest : OpenXmlDomTestBase
         using var package = WordprocessingDocument.Open(stream, false);
         var mainPart = package.MainDocumentPart;
         var doc = mainPart!.Document!;
-        var xDoc = ConvertToXElement(mainPart, doc);
         var fields = doc.Descendants<FieldCode>();
 
         foreach (var field in fields)

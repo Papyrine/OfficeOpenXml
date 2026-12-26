@@ -144,7 +144,6 @@ public class OpenXmlSimpleValueTest : OpenXmlDomTestBase
     [Test]
     public async Task ByteValueTest()
     {
-        var defaultValue = default(byte);
         var maxValue = byte.MaxValue;
         var minValue = byte.MinValue;
         byte validValue = 50;
@@ -265,13 +264,11 @@ public class OpenXmlSimpleValueTest : OpenXmlDomTestBase
     [Test]
     public async Task UInt16ValueTest()
     {
-        var defaultValue = default(ushort);
         var maxValue = ushort.MaxValue;
         var minValue = ushort.MinValue;
         ushort validValue = 123;
         var invalidValue = "Invalid String!";
 
-        var expectedText = defaultValue.ToString();
         var defaultObj = default(UInt16Value);
         await Assert.That(defaultObj).IsNull();
 
@@ -327,13 +324,11 @@ public class OpenXmlSimpleValueTest : OpenXmlDomTestBase
     [Test]
     public async Task UInt32ValueTest()
     {
-        var defaultValue = default(uint);
         var maxValue = uint.MaxValue;
         var minValue = uint.MinValue;
         uint validValue = 123456;
         var invalidValue = "Invalid String!";
 
-        var expectedText = defaultValue.ToString();
         var defaultObj = default(UInt32Value);
         await Assert.That(defaultObj).IsNull();
 
@@ -389,13 +384,11 @@ public class OpenXmlSimpleValueTest : OpenXmlDomTestBase
     [Test]
     public async Task Int32ValueTest()
     {
-        var defaultValue = default(int);
         var maxValue = int.MaxValue;
         var minValue = int.MinValue;
         var validValue = 123456;
         var invalidValue = "Invalid String!";
 
-        var expectedText = defaultValue.ToString();
         var defaultObj = default(Int32Value);
         await Assert.That(defaultObj).IsNull();
 
@@ -451,13 +444,11 @@ public class OpenXmlSimpleValueTest : OpenXmlDomTestBase
     [Test]
     public async Task UInt64ValueTest()
     {
-        var defaultValue = default(ulong);
         var maxValue = ulong.MaxValue;
         var minValue = ulong.MinValue;
         ulong validValue = 123456;
         var invalidValue = "Invalid String!";
 
-        var expectedText = defaultValue.ToString();
         var defaultObj = default(UInt64Value);
         await Assert.That(defaultObj).IsNull();
 
@@ -513,13 +504,11 @@ public class OpenXmlSimpleValueTest : OpenXmlDomTestBase
     [Test]
     public async Task Int64ValueTest()
     {
-        var defaultValue = default(long);
         var maxValue = long.MaxValue;
         var minValue = long.MinValue;
         var testValues = new[] { long.MaxValue, long.MinValue, int.MaxValue, int.MinValue, 0 };
         var invalidValue = "Invalid String!";
 
-        var expectedText = defaultValue.ToString();
         var defaultObj = default(Int64Value);
         await Assert.That(defaultObj).IsNull();
 
@@ -578,13 +567,11 @@ public class OpenXmlSimpleValueTest : OpenXmlDomTestBase
     [Test]
     public async Task IntegerValueTest()
     {
-        var defaultValue = default(long);
         var maxValue = long.MaxValue;
         var minValue = long.MinValue;
         var testValues = new[] { long.MaxValue, long.MinValue, int.MaxValue, int.MinValue, 0 };
         var invalidValue = "Invalid String!";
 
-        var expectedText = defaultValue.ToString();
         var defaultObj = default(IntegerValue);
         await Assert.That(defaultObj).IsNull();
 
@@ -643,7 +630,6 @@ public class OpenXmlSimpleValueTest : OpenXmlDomTestBase
     [Test]
     public async Task DecimalValueTest()
     {
-        var defaultValue = default(decimal);
         var maxValue = decimal.MaxValue;
         var minValue = decimal.MinValue;
         var specialValue1 = decimal.MinusOne;
@@ -654,7 +640,6 @@ public class OpenXmlSimpleValueTest : OpenXmlDomTestBase
         var validValue = 123.456M;
         var invalidValue = "Invalid String!";
 
-        var expectedText = defaultValue.ToString(CultureInfo.InvariantCulture);
         var defaultObj = default(DecimalValue);
         await Assert.That(defaultObj).IsNull();
 
@@ -716,7 +701,6 @@ public class OpenXmlSimpleValueTest : OpenXmlDomTestBase
     [Test]
     public async Task SingleValueTest()
     {
-        var defaultValue = default(float);
         var maxValue = float.MaxValue;
         var minValue = float.MinValue;
         var validValue = 123.456F;
@@ -736,7 +720,6 @@ public class OpenXmlSimpleValueTest : OpenXmlDomTestBase
         var invalidStringNINF = "-Inf";
         var invalidStringValue = "Invalid String!";
 
-        var expectedText = defaultValue.ToString();
         var defaultObj = default(SingleValue);
         await Assert.That(defaultObj).IsNull();
 
@@ -857,7 +840,6 @@ public class OpenXmlSimpleValueTest : OpenXmlDomTestBase
     [Test]
     public async Task DoubleValueTest()
     {
-        var defaultValue = default(double);
         var maxValue = double.MaxValue;
         var minValue = double.MinValue;
         var validValue = (double)123.456;
@@ -997,7 +979,6 @@ public class OpenXmlSimpleValueTest : OpenXmlDomTestBase
     [Test]
     public async Task DateTimeValueTest()
     {
-        var defaultValue = default(DateTime);
         var maxValue = DateTime.MaxValue;
         var minValue = DateTime.MinValue;
 
@@ -1008,7 +989,6 @@ public class OpenXmlSimpleValueTest : OpenXmlDomTestBase
 
         var datatimePattern = "yyyy'-'MM'-'dd'T'HH':'mm':'ss'.'FFFFFFF";
 
-        var expectedText = defaultValue.ToString();
         var defaultObj = default(DateTimeValue);
         await Assert.That(defaultObj).IsNull();
 

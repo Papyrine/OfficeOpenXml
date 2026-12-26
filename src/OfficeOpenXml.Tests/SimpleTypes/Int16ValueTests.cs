@@ -4,16 +4,12 @@
 namespace OfficeOpenXml.Tests.SimpleTypes;
 
 [InheritsTests]
-public class Int16ValueTests : OpenXmlComparableSimpleValueTests<short>
+public class Int16ValueTests() : OpenXmlComparableSimpleValueTests<short>(
+    new Int16Value((short)10),
+    new Int16Value((short)10),
+    new Int16Value((short)20))
 {
     protected override OpenXmlComparableSimpleValue<short> Create(short input) => new Int16Value(input);
 
     protected override short[] Values => [short.MinValue, short.MinValue + 1, 0, short.MaxValue - 1, short.MaxValue];
-
-    public Int16ValueTests() : base(
-        new Int16Value((short)10),
-        new Int16Value((short)10),
-        new Int16Value((short)20))
-    {
-    }
 }

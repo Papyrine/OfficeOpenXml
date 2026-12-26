@@ -116,7 +116,7 @@ public static partial class OpenXmlPartExtensions
     {
         foreach (var idPartPair in root.Parts)
         {
-            if (!list.Where(i => i.RelationshipId == idPartPair.RelationshipId && ReferenceEquals(i.OpenXmlPart, idPartPair.OpenXmlPart)).Any())
+            if (!list.Any(i => i.RelationshipId == idPartPair.RelationshipId && ReferenceEquals(i.OpenXmlPart, idPartPair.OpenXmlPart)))
             {
                 list.Add(idPartPair);
                 AddChildIdPartPairs(list, idPartPair.OpenXmlPart);
@@ -140,8 +140,7 @@ public static partial class OpenXmlPartExtensions
 
         var flag = BindingFlags.Public | BindingFlags.Instance | BindingFlags.FlattenHierarchy;
         var property = part.GetType().GetProperties(flag)
-            .Where(p => p.PropertyType.IsSubclassOf(typeof(OpenXmlPartRootElement)))
-            .FirstOrDefault();
+            .FirstOrDefault(p => p.PropertyType.IsSubclassOf(typeof(OpenXmlPartRootElement)));
         return property is not null;
     }
 
@@ -172,8 +171,7 @@ public static partial class OpenXmlPartExtensions
 
         var flag = BindingFlags.Public | BindingFlags.Instance | BindingFlags.FlattenHierarchy;
         var property = part.GetType().GetProperties(flag)
-            .Where(p => p.PropertyType.IsSubclassOf(typeof(OpenXmlPartRootElement)))
-            .FirstOrDefault();
+            .FirstOrDefault(p => p.PropertyType.IsSubclassOf(typeof(OpenXmlPartRootElement)));
 
         if (property is null)
         {
@@ -252,7 +250,7 @@ public static partial class OpenXmlPartExtensions
         // compare each external relationship
         foreach (var id in sourcePart.ExternalRelationships)
         {
-            if (targetPart.ExternalRelationships.Where(i => i.Id == id.Id && i.RelationshipType == id.RelationshipType && i.Uri == id.Uri).Count() != 1)
+            if (targetPart.ExternalRelationships.Count(i => i.Id == id.Id && i.RelationshipType == id.RelationshipType && i.Uri == id.Uri) != 1)
             {
                 return false;
             }
@@ -261,7 +259,7 @@ public static partial class OpenXmlPartExtensions
         // compare each hyperlink relationship
         foreach (var id in sourcePart.HyperlinkRelationships)
         {
-            if (targetPart.HyperlinkRelationships.Where(i => i.Id == id.Id && i.IsExternal == id.IsExternal && i.Uri == id.Uri).Count() != 1)
+            if (targetPart.HyperlinkRelationships.Count(i => i.Id == id.Id && i.IsExternal == id.IsExternal && i.Uri == id.Uri) != 1)
             {
                 return false;
             }

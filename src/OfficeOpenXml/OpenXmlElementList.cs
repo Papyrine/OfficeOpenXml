@@ -7,8 +7,7 @@ namespace OfficeOpenXml;
 /// A struct that helps enumerate the child elements of an <see cref="OpenXmlElement"/>
 /// </summary>
 public readonly record struct OpenXmlElementList :
-    IReadOnlyList<OpenXmlElement>,
-    IEnumerable<OpenXmlElement>
+    IReadOnlyList<OpenXmlElement>
 {
     readonly OpenXmlElement container;
 
@@ -132,7 +131,7 @@ public readonly record struct OpenXmlElementList :
         /// <summary>
         /// Gets the current <see cref="OpenXmlElement"/> for the enumerator.
         /// </summary>
-        public OpenXmlElement Current => current!;
+        public readonly OpenXmlElement Current => current!;
 
         object IEnumerator.Current => Current;
 
@@ -155,7 +154,7 @@ public readonly record struct OpenXmlElementList :
             return current is not null;
         }
 
-        void IDisposable.Dispose()
+        readonly void IDisposable.Dispose()
         {
         }
 

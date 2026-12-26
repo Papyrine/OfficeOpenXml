@@ -4,7 +4,7 @@
 using OfficeOpenXml;
 using OfficeOpenXml.Validation;
 
-sealed class NumberValidator : VersionedValidator, IValidator, INameProvider
+sealed class NumberValidator : VersionedValidator, INameProvider
 {
     public static IValidator Instance { get; } = new NumberValidator();
 

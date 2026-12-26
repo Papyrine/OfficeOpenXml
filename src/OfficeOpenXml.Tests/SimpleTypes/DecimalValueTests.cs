@@ -4,16 +4,12 @@
 namespace OfficeOpenXml.Tests.SimpleTypes;
 
 [InheritsTests]
-public class DecimalValueTests : OpenXmlComparableSimpleValueTests<decimal>
+public class DecimalValueTests() : OpenXmlComparableSimpleValueTests<decimal>(
+    new DecimalValue(10m),
+    new DecimalValue(10m),
+    new DecimalValue(20m))
 {
     protected override OpenXmlComparableSimpleValue<decimal> Create(decimal input) => new DecimalValue(input);
 
     protected override decimal[] Values => [decimal.MinValue, decimal.MinValue + 1, decimal.MinusOne, decimal.Zero, decimal.One, decimal.MaxValue - 1, decimal.MaxValue];
-
-    public DecimalValueTests() : base(
-        new DecimalValue(10m),
-        new DecimalValue(10m),
-        new DecimalValue(20m))
-    {
-    }
 }

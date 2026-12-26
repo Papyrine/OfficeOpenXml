@@ -4,18 +4,14 @@
 namespace OfficeOpenXml.Tests.SimpleTypes;
 
 [InheritsTests]
-public class Int32ValueTests : OpenXmlComparableSimpleValueTests<int>
+public class Int32ValueTests() : OpenXmlComparableSimpleValueTests<int>(
+    new Int32Value(10),
+    new Int32Value(10),
+    new Int32Value(20))
 {
     protected override OpenXmlComparableSimpleValue<int> Create(int input) => new Int32Value(input);
 
     protected override int[] Values => [int.MinValue, int.MinValue + 1, int.MaxValue - 1, int.MaxValue];
-
-    public Int32ValueTests() : base(
-        new Int32Value(10),
-        new Int32Value(10),
-        new Int32Value(20))
-    {
-    }
 
     // Percentage attributes, such as the thresh of a:biLevel, are a number of 1000ths of a percent, or a percentage
     // such as "50%". Strict documents have the second form.

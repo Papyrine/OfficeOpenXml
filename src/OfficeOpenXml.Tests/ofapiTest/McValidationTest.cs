@@ -231,7 +231,6 @@ public class McValidationTest
     [Test]
     public async Task AcbValidationTest()
     {
-        var mcContext = new MCContext(new OpenXmlNamespaceResolver());
         ParagraphProperties pPr;
         Run run1, run2;
         var p = new Paragraph(

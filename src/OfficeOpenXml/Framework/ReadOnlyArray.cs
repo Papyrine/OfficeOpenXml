@@ -27,7 +27,7 @@ readonly struct ReadOnlyArray<T> : IEnumerable<T>
     {
         int index = -1;
 
-        public ref T Current => ref array![index];
+        public readonly ref T Current => ref array![index];
 
         T IEnumerator<T>.Current => Current;
 
@@ -35,11 +35,11 @@ readonly struct ReadOnlyArray<T> : IEnumerable<T>
 
         public bool MoveNext() => array is null ? false : ++index < array.Length;
 
-        void IDisposable.Dispose()
+        readonly void IDisposable.Dispose()
         {
         }
 
-        void IEnumerator.Reset()
+        readonly void IEnumerator.Reset()
         {
         }
     }

@@ -11,7 +11,7 @@ namespace OfficeOpenXml.Packaging;
 /// Defines PresentationDocument - an OpenXmlPackage represents a Presentation document
 /// </summary>
 [SuppressMessage("Reliability", "CA2000:Dispose objects before losing scope", Justification = "Disposable is returned")]
-public partial class PresentationDocument : OpenXmlPackage
+public partial class PresentationDocument
 {
     internal PresentationDocument()
     {
@@ -459,7 +459,6 @@ public partial class PresentationDocument : OpenXmlPackage
     [OpenXmlPackage("PresentationDocument")]
     partial class PresentationDocumentFeatures(OpenXmlPackage package) : TypedPackageFeatureCollection<PresentationDocumentType, PresentationPart>(package),
         IApplicationTypeFeature,
-        IMainPartFeature,
         IProgrammaticIdentifierFeature
     {
         ApplicationType IApplicationTypeFeature.Type => ApplicationType.PowerPoint;

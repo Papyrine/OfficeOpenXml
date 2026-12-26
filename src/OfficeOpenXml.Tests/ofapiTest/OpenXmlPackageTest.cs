@@ -71,7 +71,7 @@ public class OpenXmlPackageTest
             firstText.Text = "Changed";
 
             var stylePart = document.MainDocumentPart.GetPartsOfType<StyleDefinitionsPart>().First();
-            var heading1Style = stylePart.Styles!.Descendants<Style>().Where(style => style.StyleId == "Heading1").Single();
+            var heading1Style = stylePart.Styles!.Descendants<Style>().Single(style => style.StyleId == "Heading1");
 
             // change color to be black
             heading1Style.Descendants<Color>().First().Val = "000000";
@@ -83,7 +83,7 @@ public class OpenXmlPackageTest
             var firstText = document.MainDocumentPart!.Document!.Descendants<Text>().First();
             await Assert.That(firstText.Text).IsEqualTo("Changed");
             var stylePart = document.MainDocumentPart.GetPartsOfType<StyleDefinitionsPart>().First();
-            var heading1Style = stylePart.Styles!.Descendants<Style>().Where(s => s.StyleId == "Heading1").Single();
+            var heading1Style = stylePart.Styles!.Descendants<Style>().Single(s => s.StyleId == "Heading1");
             await Assert.That(heading1Style.Descendants<Color>().First().Val!.Value).IsEqualTo("000000");
         }
 

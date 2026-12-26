@@ -4,16 +4,12 @@
 namespace OfficeOpenXml.Tests.SimpleTypes;
 
 [InheritsTests]
-public class OnOffValueTests : OpenXmlComparableSimpleValueTests<bool>
+public class OnOffValueTests() : OpenXmlComparableSimpleValueTests<bool>(
+    new OnOffValue(false),
+    new OnOffValue(false),
+    new OnOffValue(true))
 {
     protected override OpenXmlComparableSimpleValue<bool> Create(bool input) => new OnOffValue(input);
 
     protected override bool[] Values => [true, false];
-
-    public OnOffValueTests() : base(
-        new OnOffValue(false),
-        new OnOffValue(false),
-        new OnOffValue(true))
-    {
-    }
 }

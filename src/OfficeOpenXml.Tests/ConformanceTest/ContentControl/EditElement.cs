@@ -24,7 +24,7 @@ public static class EditElement
                 case ConstStr.TestTagStrings.TagContent01:
                     sdtBlock = tag.Ancestors<SdtBlock>().First();
 
-                    sdtBlock.SdtContentBlock!.Descendants<RunStyle>().Where(e => e.Val == ConstStr.RunStyleValues.Placeholder).First().Remove();
+                    sdtBlock.SdtContentBlock!.Descendants<RunStyle>().First(e => e.Val == ConstStr.RunStyleValues.Placeholder).Remove();
                     sdtBlock.SdtContentBlock.Descendants<Text>().First().Text = ConstStr.TestStrings.ContentControlString2;
 
                     break;

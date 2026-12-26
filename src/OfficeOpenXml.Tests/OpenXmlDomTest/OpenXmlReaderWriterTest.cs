@@ -38,7 +38,6 @@ public class OpenXmlReaderWriterTest : OpenXmlDomTestBase
         var firstChild = x.MainDocumentPart!.Document!.FirstChild!;
         y = OpenXmlDomReader.Create(firstChild);
 
-        var xfirstChild = ConvertToXElement(x.MainDocumentPart, firstChild);
         z = XmlReader.Create(new StringReader(firstChild.OuterXml));
     };
 
@@ -47,7 +46,6 @@ public class OpenXmlReaderWriterTest : OpenXmlDomTestBase
         var firstChild = x.MainDocumentPart!.Document!.FirstChild!;
         y = new OpenXmlDomReader(firstChild, true);
 
-        var xfirstChild = ConvertToXElement(x.MainDocumentPart, firstChild);
         z = XmlReader.Create(new StringReader(firstChild.OuterXml));
     };
 
@@ -215,7 +213,6 @@ public class OpenXmlReaderWriterTest : OpenXmlDomTestBase
     {
         using var stream = new MemoryStream();
         using var newDoc = WordprocessingDocument.Create(stream, WordprocessingDocumentType.Document);
-        var t = new Text();
         var part = newDoc.AddMainDocumentPart();
 
         using var writer = wConstrWithPart(part);
@@ -503,7 +500,7 @@ public class OpenXmlReaderWriterTest : OpenXmlDomTestBase
         {
             try
             {
-                var element = reader.LoadCurrentElement();
+                reader.LoadCurrentElement();
                 Assert.Fail("Expect InvalidOperationException");
             }
             catch (InvalidOperationException)

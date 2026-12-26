@@ -4,16 +4,12 @@
 namespace OfficeOpenXml.Tests.SimpleTypes;
 
 [InheritsTests]
-public class DoubleValueTests : OpenXmlComparableSimpleValueTests<double>
+public class DoubleValueTests() : OpenXmlComparableSimpleValueTests<double>(
+    new DoubleValue(10.0),
+    new DoubleValue(10.0),
+    new DoubleValue(20.0))
 {
     protected override OpenXmlComparableSimpleValue<double> Create(double input) => new DoubleValue(input);
 
     protected override double[] Values => [double.NegativeInfinity, double.MinValue, double.MinValue + 1, double.NaN, double.MaxValue - 1, double.MaxValue, double.PositiveInfinity];
-
-    public DoubleValueTests() : base(
-        new DoubleValue(10.0),
-        new DoubleValue(10.0),
-        new DoubleValue(20.0))
-    {
-    }
 }

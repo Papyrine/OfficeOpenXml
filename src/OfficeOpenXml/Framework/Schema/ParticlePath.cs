@@ -137,7 +137,7 @@ class ParticlePath : IComparable<ParticlePath>, IEquatable<ParticlePath>
         readonly ParticlePathItem[] path = path.values;
         int idx = -1;
 
-        public ParticlePathItem Current => path[idx];
+        public readonly ParticlePathItem Current => path[idx];
 
         public bool MoveNext()
         {

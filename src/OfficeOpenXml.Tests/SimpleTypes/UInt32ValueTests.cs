@@ -4,16 +4,12 @@
 namespace OfficeOpenXml.Tests.SimpleTypes;
 
 [InheritsTests]
-public class UInt32ValueTests : OpenXmlComparableSimpleValueTests<uint>
+public class UInt32ValueTests() : OpenXmlComparableSimpleValueTests<uint>(
+    new UInt32Value(10U),
+    new UInt32Value(10U),
+    new UInt32Value(20U))
 {
     protected override OpenXmlComparableSimpleValue<uint> Create(uint input) => new UInt32Value(input);
 
     protected override uint[] Values => [uint.MinValue, uint.MinValue + 1, 0, uint.MaxValue - 1, uint.MaxValue];
-
-    public UInt32ValueTests() : base(
-        new UInt32Value(10U),
-        new UInt32Value(10U),
-        new UInt32Value(20U))
-    {
-    }
 }

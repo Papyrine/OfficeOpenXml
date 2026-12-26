@@ -72,13 +72,13 @@ public class ConnectionTestEntities
     {
         using var package = SpreadsheetDocument.Open(stream, false);
         var connectionsPart = package.WorkbookPart!.ConnectionsPart;
-        var connection = connectionsPart!.Connections!.Descendants<X15.Connection>().Where(e => e.Descendants<X15.OleDbPrpoperties>().Any()).First();
+        var connection = connectionsPart!.Connections!.Descendants<X15.Connection>().First(e => e.Descendants<X15.OleDbPrpoperties>().Any());
         await Assert.That(connection is not null).IsTrue().Because("Unable to obtain the X15.Connection");
 
         var oleDbPrpoperties = connection!.OleDbPrpoperties;
         await Assert.That(oleDbPrpoperties is not null).IsTrue().Because("Unable to obtain the X15.OleDbPrpoperties");
 
-        string connectionString = oleDbPrpoperties.Connection!;
+        string connectionString = oleDbPrpoperties!.Connection!;
         await Assert.That(connectionString is not null).IsTrue().Because("Unable to obtain the X15.OleDbPrpoperties on Connection");
 
         var dbCommand = oleDbPrpoperties.DbCommand;
@@ -181,7 +181,7 @@ public class ConnectionTestEntities
 
         connection.AppendChild(connectionExtensionList);
 
-        package.WorkbookPart.ConnectionsPart!.Connections!.Append(connection);
+        package.WorkbookPart!.ConnectionsPart!.Connections!.Append(connection);
     }
 
     internal async Task VerifyAddedElement(Stream stream)

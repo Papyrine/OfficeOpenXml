@@ -11,7 +11,7 @@ namespace OfficeOpenXml.Packaging;
 /// Defines SpreadsheetDocument - an OpenXmlPackage represents a Spreadsheet document.
 /// </summary>
 [SuppressMessage("Reliability", "CA2000:Dispose objects before losing scope", Justification = "Disposable is returned")]
-public partial class SpreadsheetDocument : OpenXmlPackage
+public partial class SpreadsheetDocument
 {
     internal SpreadsheetDocument()
     {
@@ -458,8 +458,7 @@ public partial class SpreadsheetDocument : OpenXmlPackage
 
     [OpenXmlPackage("SpreadsheetDocument")]
     partial class SpreadsheetDocumentFeatures(OpenXmlPackage package) : TypedPackageFeatureCollection<SpreadsheetDocumentType, WorkbookPart>(package),
-        IApplicationTypeFeature,
-        IMainPartFeature
+        IApplicationTypeFeature
     {
         ApplicationType IApplicationTypeFeature.Type => ApplicationType.Excel;
 

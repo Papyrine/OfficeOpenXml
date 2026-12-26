@@ -4,16 +4,12 @@
 namespace OfficeOpenXml.Tests.SimpleTypes;
 
 [InheritsTests]
-public class SByteValueTests : OpenXmlComparableSimpleValueTests<sbyte>
+public class SByteValueTests() : OpenXmlComparableSimpleValueTests<sbyte>(
+    new SByteValue((sbyte)10),
+    new SByteValue((sbyte)10),
+    new SByteValue((sbyte)20))
 {
     protected override OpenXmlComparableSimpleValue<sbyte> Create(sbyte input) => new SByteValue(input);
 
     protected override sbyte[] Values => [sbyte.MinValue, sbyte.MinValue + 1, 0, sbyte.MaxValue - 1, sbyte.MaxValue];
-
-    public SByteValueTests() : base(
-        new SByteValue((sbyte)10),
-        new SByteValue((sbyte)10),
-        new SByteValue((sbyte)20))
-    {
-    }
 }

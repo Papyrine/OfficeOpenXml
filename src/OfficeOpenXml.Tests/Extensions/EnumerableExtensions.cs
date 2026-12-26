@@ -9,21 +9,13 @@ public static class EnumerableExtensions
     /// <typeparam name="TSource">Type of collection content</typeparam>
     /// <param name="source">source collection</param>
     /// <returns>chosen element of source collection</returns>
-    public static TSource? PickSecond<TSource>(this IEnumerable<TSource> source)
-    {
-        // Not a null check on the second item, because that would never be true for structs
-        var firstTwo = source.Take(2).ToList();
-        return firstTwo.LastOrDefault();
-
-        // This used to return a random element.  Bad idea for a test suite.
-        // int index = new Random ().Next(source.Count());
-        // return source.ElementAtOrDefault(index);
-    }
+    public static TSource? PickSecond<TSource>(this IEnumerable<TSource> source) =>
+        source.Take(2).LastOrDefault();
 
     /// <summary> Pick an element from source collection randomly. </summary>
     /// <typeparam name="TSource">Type of collection content</typeparam>
     /// <param name="source">source collection</param>
     /// <param name="predicate">predicate on collection element</param>
     /// <returns>chosen element of source collection</returns>
-    public static TSource? PickFirst<TSource>(this IEnumerable<TSource> source, Func<TSource, bool> predicate) => source.Where(predicate).FirstOrDefault();
+    public static TSource? PickFirst<TSource>(this IEnumerable<TSource> source, Func<TSource, bool> predicate) => source.FirstOrDefault(predicate);
 }

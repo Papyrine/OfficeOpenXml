@@ -6,8 +6,7 @@ namespace OfficeOpenXml.Packaging;
 /// <summary>
 /// Defines the CoreFilePropertiesPart
 /// </summary>
-public partial class CoreFilePropertiesPart : OpenXmlPart,
-    IFixedContentTypePart
+public partial class CoreFilePropertiesPart
 {
     /// <summary>
     /// Gets the package (core.xml) properties.

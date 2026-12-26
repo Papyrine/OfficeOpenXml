@@ -4,16 +4,12 @@
 namespace OfficeOpenXml.Tests.SimpleTypes;
 
 [InheritsTests]
-public class UInt64ValueTests : OpenXmlComparableSimpleValueTests<ulong>
+public class UInt64ValueTests() : OpenXmlComparableSimpleValueTests<ulong>(
+    new UInt64Value(10UL),
+    new UInt64Value(10UL),
+    new UInt64Value(20UL))
 {
     protected override OpenXmlComparableSimpleValue<ulong> Create(ulong input) => new UInt64Value(input);
 
     protected override ulong[] Values => [ulong.MinValue, ulong.MinValue + 1, ulong.MaxValue - 1, ulong.MaxValue];
-
-    public UInt64ValueTests() : base(
-        new UInt64Value(10UL),
-        new UInt64Value(10UL),
-        new UInt64Value(20UL))
-    {
-    }
 }

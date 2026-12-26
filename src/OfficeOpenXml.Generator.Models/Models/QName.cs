@@ -3,18 +3,8 @@
 
 namespace OfficeOpenXml.Generator.Models;
 
-public sealed record QName : IComparable<QName>
+public sealed record QName(string Prefix, string Name) : IComparable<QName>
 {
-    public QName(string prefix, string name)
-    {
-        Prefix = prefix;
-        Name = name;
-    }
-
-    public string Prefix { get; }
-
-    public string Name { get; }
-
     public bool IsEmpty => string.IsNullOrEmpty(Name);
 
     public override string ToString() => (Prefix, Name) switch

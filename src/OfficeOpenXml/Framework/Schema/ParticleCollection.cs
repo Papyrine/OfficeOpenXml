@@ -157,9 +157,9 @@ readonly struct ParticleCollection : IEnumerable<OpenXmlElement>
 
         public OpenXmlElement Current { get; private set; }
 
-        object IEnumerator.Current => Current;
+        readonly object IEnumerator.Current => Current;
 
-        void IDisposable.Dispose()
+        readonly void IDisposable.Dispose()
         {
         }
 
@@ -201,7 +201,7 @@ readonly struct ParticleCollection : IEnumerable<OpenXmlElement>
             return false;
         }
 
-        bool IsComplete => Current is null || Current == collection.element.FirstChild;
+        readonly bool IsComplete => Current is null || Current == collection.element.FirstChild;
 
         public bool MoveNext()
         {

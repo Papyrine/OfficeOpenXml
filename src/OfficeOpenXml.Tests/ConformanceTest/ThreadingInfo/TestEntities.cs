@@ -69,7 +69,7 @@ public class TestEntities
     {
         using var package = PresentationDocument.Open(stream, true);
         var comment = GetComment(package.PresentationPart!.SlideParts, 1);
-        var commentExtension = comment.CommentExtensionList!.Descendants<CommentExtension>().Where(e => e.Uri == ThreadingInfoExtUri).Single();
+        var commentExtension = comment.CommentExtensionList!.Descendants<CommentExtension>().Single(e => e.Uri == ThreadingInfoExtUri);
         var threadingInfo = commentExtension.Descendants<P15.ThreadingInfo>().Single();
 
         threadingInfo.Remove();
@@ -85,7 +85,7 @@ public class TestEntities
         using var package = PresentationDocument.Open(stream, false);
         var comment = GetComment(package.PresentationPart!.SlideParts, 1);
 
-        var threadingInfoExtCount = comment.CommentExtensionList!.Descendants<CommentExtension>().Where(e => e.Uri == ThreadingInfoExtUri).Count();
+        var threadingInfoExtCount = comment.CommentExtensionList!.Descendants<CommentExtension>().Count(e => e.Uri == ThreadingInfoExtUri);
         await Assert.That(threadingInfoExtCount).IsEqualTo(0);
 
         var threadingInfoCount = comment.CommentExtensionList.Descendants<P15.ThreadingInfo>().Count();
@@ -119,7 +119,7 @@ public class TestEntities
         using var package = PresentationDocument.Open(stream, false);
         var comment = GetComment(package.PresentationPart!.SlideParts, 1);
 
-        var threadingInfoExtCount = comment.CommentExtensionList!.Descendants<CommentExtension>().Where(e => e.Uri == ThreadingInfoExtUri).Count();
+        var threadingInfoExtCount = comment.CommentExtensionList!.Descendants<CommentExtension>().Count(e => e.Uri == ThreadingInfoExtUri);
         await Assert.That(threadingInfoExtCount).IsEqualTo(1);
 
         var threadingInfoCount = comment.CommentExtensionList.Descendants<P15.ThreadingInfo>().Count();

@@ -3,7 +3,7 @@
 
 using System.IO.Packaging;
 
-sealed class PackageFeature(Package package) : PackageFeatureBase, IPackageFeature
+sealed class PackageFeature(Package package) : PackageFeatureBase
 {
     protected override Package Package { get; } = package;
 }

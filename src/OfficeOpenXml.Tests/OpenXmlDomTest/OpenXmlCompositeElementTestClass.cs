@@ -55,7 +55,7 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     {
         using var file = TestAssets.OpenFile(path, false);
         using var package = file.Open(false);
-        var part = package.DescendantParts().Where(p => p.IsReflectable()).FirstOrDefault();
+        var part = package.DescendantParts().FirstOrDefault(p => p.IsReflectable());
         var dom = part!.RootElement;
         var e1 = dom!.Descendants().Where(d => !d.HasChildren).PickSecond();
         var e2 = dom.Descendants().Where(d => !d.HasChildren).PickFirst(d => d != e1);
@@ -539,7 +539,7 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
         using var source = TestAssets.OpenFile(TestAssets.TestDataStorage.V2FxTestFiles.AsSources.Wordprocessing.Complex1NOR, false);
         using var testfile = TestAssets.OpenFile(testPath, true);
         using var package = testfile.Open(false);
-        var part = package.DescendantParts().Where(p => p.IsReflectable()).FirstOrDefault();
+        var part = package.DescendantParts().FirstOrDefault(p => p.IsReflectable());
         var dom = part!.RootElement;
         var e1 = dom!.Descendants().Where(d => !d.ExtendedAttributes.Any()).PickSecond();
 
@@ -1031,7 +1031,6 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
         using var source = TestAssets.OpenFile(sourcePath, true);
         using var testfile = TestAssets.OpenFile(testPath, true);
         GetTargetElement getBody4Event = e => GetBody(e).SetEventHandler(ValidInsertEventHandler);
-        GetTargetElement getBodyNoEvent = e => GetBody(e).SetEventHandler(InvalidEventHandler);
         GetTargetElement getTextParagraphNoEvent = e => GetTextParagraph(e).SetEventHandler(InvalidEventHandler);
 
         await AppendCollectionOnFile(testfile, GetMainPart, getBody4Event, source, GetMainPart, getTextParagraphNoEvent, AppendCollectionType.Array);
@@ -1105,8 +1104,6 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     public async Task EventRemoveAllChildrenTest(string testPath)
     {
         using var testfile = TestAssets.OpenFile(testPath, true);
-        GetTargetElement getBody4Event = e => GetBody(e).SetEventHandler(ValidRemoveEventHandler);
-        GetTargetElement getElementWithoutChildren4Event = e => GetElementWithoutChildren(e).SetEventHandler(ValidRemoveEventHandler);
         GetTargetElement getElementWithChildren4Event = e => GetElementWithChildren(e).SetEventHandler(ValidRemoveEventHandler);
 
         await RemoveAllChildrenOnFile(testfile, GetMainPart, getElementWithChildren4Event);
@@ -1129,9 +1126,6 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     {
         using var testfile = TestAssets.OpenFile(testPath, true);
         GetTargetElement getBody4Event = e => GetBody(e).SetEventHandler(ValidRemoveEventHandler);
-        GetTargetElement getAnyChild4Event = e => GetAnyChild(e).SetEventHandler(ValidRemoveEventHandler);
-        GetTargetElement getAnyLeaf4Event = e => GetAnyLeaf(e).SetEventHandler(ValidRemoveEventHandler);
-        GetTargetElement getAnyComposite4Event = e => GetAnyComposite(e).SetEventHandler(ValidRemoveEventHandler);
 
         await RemoveChildOnFile(testfile, GetMainPart, getBody4Event, GetAnyChild);
     }
@@ -1141,7 +1135,6 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     public async Task EventRemoveTest(string testPath)
     {
         using var testfile = TestAssets.OpenFile(testPath, true);
-        GetTargetElement getBody4Event = e => GetBody(e).SetEventHandler(ValidRemoveEventHandler);
         GetTargetElement getAnyChild4Event = e => GetAnyChild(e).SetEventHandler(ValidRemoveEventHandler);
         GetTargetElement getAnyLeaf4Event = e => GetAnyLeaf(e).SetEventHandler(ValidRemoveEventHandler);
         GetTargetElement getAnyComposite4Event = e => GetAnyComposite(e).SetEventHandler(ValidRemoveEventHandler);
@@ -1157,16 +1150,8 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     {
         using var source = TestAssets.OpenFile(sourcePath, true);
         using var testfile = TestAssets.OpenFile(testPath, true);
-        GetTargetElement getBody4Event = e => GetBody(e).SetEventHandler(ValidReplaceEventHandler);
         GetTargetElement getAnyChild4Event = e => GetAnyChild(e).SetEventHandler(ValidReplaceEventHandler);
-        GetTargetElement getAnyLeafChild4Event = e => GetAnyLeafChild(e).SetEventHandler(ValidReplaceEventHandler);
-        GetTargetElement getAnyCompositeChild4Event = e => GetAnyCompositeChild(e).SetEventHandler(ValidReplaceEventHandler);
-        GetTargetElement getAnyWithLeafAndCompositeElement4Event = e => GetAnyWithLeafAndCompositeChild(e).SetEventHandler(ValidReplaceEventHandler);
-        GetTargetElement getBodyNoEvent = e => GetBody(e).SetEventHandler(InvalidEventHandler);
         GetTargetElement getAnyChildNoEvent = e => GetAnyChild(e).SetEventHandler(InvalidEventHandler);
-        GetTargetElement getAnyLeafChildNoEvent = e => GetAnyLeafChild(e).SetEventHandler(InvalidEventHandler);
-        GetTargetElement getAnyCompositeChildNoEvent = e => GetAnyCompositeChild(e).SetEventHandler(InvalidEventHandler);
-        GetTargetElement getAnyWithLeafAndCompositeElementNoEvent = e => GetAnyWithLeafAndCompositeChild(e).SetEventHandler(InvalidEventHandler);
 
         await ReplaceChildOnFile(testfile, GetMainPart, GetBody, getAnyChild4Event, source, GetMainPart, getAnyChildNoEvent, typeof(OpenXmlElement));
     }
@@ -1177,7 +1162,6 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     {
         using var testfile = TestAssets.OpenFile(testPath, true);
         GetTargetElement getElementWithAttributesNoEvent = e => GetElementWithAttributes(e).SetEventHandler(InvalidEventHandler);
-        GetTargetElement getElementWithoutAttributesNoEvent = e => GetElementWithoutAttributes(e).SetEventHandler(InvalidEventHandler);
 
         await GetAttributeOnFile(testfile, GetMainPart, getElementWithAttributesNoEvent);
     }
@@ -1189,9 +1173,6 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
         using var testfile = TestAssets.OpenFile(testPath, true);
         GetTargetElement getElementWithoutAttributesNoEvent = e => GetElementWithoutAttributes(e).SetEventHandler(InvalidEventHandler);
         GetTargetElement getElementWithAttributesNoEvent = e => GetElementWithAttributes(e).SetEventHandler(InvalidEventHandler);
-        GetTargetElement getElementWithFixedAttributeOnlyNoEvent = e => GetElementWithFixedAttributeOnly(e).SetEventHandler(InvalidEventHandler);
-        GetTargetElement getElementWithExtendedAttributeOnlyNoEvent = e => GetElementWithExtendedAttributeOnly(e).SetEventHandler(InvalidEventHandler);
-        GetTargetElement getElementWithMixedAttributeNoEvent = e => GetElementWithMixedAttribute(e).SetEventHandler(InvalidEventHandler);
 
         await GetAttributesOnFile(testfile, GetMainPart, getElementWithoutAttributesNoEvent);
         await GetAttributesOnFile(testfile, GetMainPart, getElementWithAttributesNoEvent);
@@ -1205,10 +1186,6 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
         using var testfile = TestAssets.OpenFile(testPath, true);
         GetTargetElement getAnyCompositeNoEvent = e => GetAnyComposite(e).SetEventHandler(InvalidEventHandler);
         GetTargetElement getElementWithAttributesNoEvent = e => GetElementWithAttributes(e).SetEventHandler(InvalidEventHandler);
-        GetTargetElement getElementWithoutAttributesNoEvent = e => GetElementWithoutAttributes(e).SetEventHandler(InvalidEventHandler);
-        GetTargetElement getElementWithFixedAttributeOnlyNoEvent = e => GetElementWithFixedAttributeOnly(e).SetEventHandler(InvalidEventHandler);
-        GetTargetElement getElementWithExtendedAttributeOnlyNoEvent = e => GetElementWithExtendedAttributeOnly(e).SetEventHandler(InvalidEventHandler);
-        GetTargetElement getElementWithMixedAttributeNoEvent = e => GetElementWithMixedAttribute(e).SetEventHandler(InvalidEventHandler);
 
         await SetAttributeOnFile(testfile, GetMainPart, getAnyCompositeNoEvent, source, GetMainPart, getElementWithAttributesNoEvent, GetExistingAttribute);
     }
@@ -1222,7 +1199,6 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
         GetTargetElement getAnyCompositeNoEvent = e => GetAnyComposite(e).SetEventHandler(InvalidEventHandler);
         GetTargetElement getElementWithoutAttributesNoEvent = e => GetElementWithoutAttributes(e).SetEventHandler(InvalidEventHandler);
         GetTargetElement getElementWithFixedAttributeOnlyNoEvent = e => GetElementWithFixedAttributeOnly(e).SetEventHandler(InvalidEventHandler);
-        GetTargetElement getElementWithExtendedAttributeOnlyNoEvent = e => GetElementWithExtendedAttributeOnly(e).SetEventHandler(InvalidEventHandler);
         GetTargetElement getElementWithMixedAttributeNoEvent = e => GetElementWithMixedAttribute(e).SetEventHandler(InvalidEventHandler);
 
         await SetAttributesOnFile(testfile, GetMainPart, getAnyCompositeNoEvent, source, GetMainPart, getElementWithoutAttributesNoEvent);
@@ -1235,12 +1211,7 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     public async Task EventRemoveAttributeTest(string testPath)
     {
         using var testfile = TestAssets.OpenFile(testPath, true);
-        GetTargetElement getAnyCompositeNoEvent = e => GetAnyComposite(e).SetEventHandler(InvalidEventHandler);
-        GetTargetElement getElementWithoutAttributesNoEvent = e => GetElementWithoutAttributes(e).SetEventHandler(InvalidEventHandler);
         GetTargetElement getElementWithAttributesNoEvent = e => GetElementWithAttributes(e).SetEventHandler(InvalidEventHandler);
-        GetTargetElement getElementWithFixedAttributeOnlyNoEvent = e => GetElementWithFixedAttributeOnly(e).SetEventHandler(InvalidEventHandler);
-        GetTargetElement getElementWithExtendedAttributeOnlyNoEvent = e => GetElementWithExtendedAttributeOnly(e).SetEventHandler(InvalidEventHandler);
-        GetTargetElement getElementWithMixedAttributeNoEvent = e => GetElementWithMixedAttribute(e).SetEventHandler(InvalidEventHandler);
 
         await RemoveAttributeOnFile(testfile, GetAnyOpenXmlPart, getElementWithAttributesNoEvent, GetExistingAttribute);
     }
@@ -1250,7 +1221,6 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     public async Task EventClearAllAttributesTest(string testPath)
     {
         using var testfile = TestAssets.OpenFile(testPath, true);
-        GetTargetElement getAnyCompositeNoEvent = e => GetAnyComposite(e).SetEventHandler(InvalidEventHandler);
         GetTargetElement getElementWithoutAttributesNoEvent = e => GetElementWithoutAttributes(e).SetEventHandler(InvalidEventHandler);
         GetTargetElement getElementWithFixedAttributeOnlyNoEvent = e => GetElementWithFixedAttributeOnly(e).SetEventHandler(InvalidEventHandler);
         GetTargetElement getElementWithExtendedAttributeOnlyNoEvent = e => GetElementWithExtendedAttributeOnly(e).SetEventHandler(InvalidEventHandler);
@@ -1269,7 +1239,6 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     public async Task EventGetOuterXmlTest(string testPath)
     {
         using var testfile = TestAssets.OpenFile(testPath, true);
-        GetTargetElement getAnyCompositeNoEvent = e => GetAnyComposite(e).SetEventHandler(InvalidEventHandler);
         GetTargetElement getElementWithoutAttributesNoEvent = e => GetElementWithoutAttributes(e).SetEventHandler(InvalidEventHandler);
         GetTargetElement getElementWithoutChildrenNoEvent = e => GetElementWithoutChildren(e).SetEventHandler(InvalidEventHandler);
         GetTargetElement getElementWithChildrenNoEvent = e => GetElementWithChildren(e).SetEventHandler(InvalidEventHandler);
@@ -1286,7 +1255,6 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     public async Task EventCloneTest(string testPath)
     {
         using var testfile = TestAssets.OpenFile(testPath, true);
-        GetTargetElement getAnyCompositeNoEvent = e => GetAnyComposite(e).SetEventHandler(InvalidEventHandler);
         GetTargetElement getElementWithoutAttributesNoEvent = e => GetElementWithoutAttributes(e).SetEventHandler(InvalidEventHandler);
         GetTargetElement getElementWithoutChildrenNoEvent = e => GetElementWithoutChildren(e).SetEventHandler(InvalidEventHandler);
         GetTargetElement getElementWithChildrenNoEvent = e => GetElementWithChildren(e).SetEventHandler(InvalidEventHandler);
@@ -1303,7 +1271,6 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     public async Task EventCloneNodeFalseTest(string testPath)
     {
         using var testfile = TestAssets.OpenFile(testPath, true);
-        GetTargetElement getAnyCompositeNoEvent = e => GetAnyComposite(e).SetEventHandler(InvalidEventHandler);
         GetTargetElement getElementWithoutAttributesNoEvent = e => GetElementWithoutAttributes(e).SetEventHandler(InvalidEventHandler);
         GetTargetElement getElementWithoutChildrenNoEvent = e => GetElementWithoutChildren(e).SetEventHandler(InvalidEventHandler);
         GetTargetElement getElementWithAttributesOnlyNoEvent = e => GetElementWithAttributesOnly(e).SetEventHandler(InvalidEventHandler);
@@ -1322,9 +1289,6 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
         using var testfile = TestAssets.OpenFile(testPath, true);
         GetTargetElement getAnyLeafNoEvent = e => GetAnyLeaf(e).SetEventHandler(InvalidEventHandler);
         GetTargetElement getAnyCompositeNoEvent = e => GetAnyComposite(e).SetEventHandler(InvalidEventHandler);
-        GetTargetElement getElementWithoutChildrenNoEvent = e => GetElementWithoutChildren(e).SetEventHandler(InvalidEventHandler);
-        GetTargetElement getElementWithAttributesOnlyNoEvent = e => GetElementWithAttributesOnly(e).SetEventHandler(InvalidEventHandler);
-        GetTargetElement getElementWithAttributesAndChildrenNoEvent = e => GetElementWithAttributesAndChildren(e).SetEventHandler(InvalidEventHandler);
 
         await GetInnerXmlOnFile(testfile, GetMainPart, getAnyLeafNoEvent);
         await GetInnerXmlOnFile(testfile, GetMainPart, getAnyCompositeNoEvent);
@@ -1336,12 +1300,8 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     {
         using var source = TestAssets.OpenFile(sourcePath, true);
         using var testfile = TestAssets.OpenFile(testPath, true);
-        GetTargetElement getElementWithoutChildren4Event = e => GetElementWithoutChildren(e).SetEventHandler(ValidReplaceEventHandler);
-        GetTargetElement getElementWithChildren4Event = e => GetElementWithChildren(e).SetEventHandler(ValidReplaceEventHandler);
         GetTargetElement getElementWithAttributesAndChildren4Event = e => GetElementWithAttributesAndChildren(e).SetEventHandler(ValidReplaceEventHandler);
 
-        GetTargetElement getElementWithAttributesOnlyNoEvent = e => GetElementWithAttributesOnly(e).SetEventHandler(InvalidEventHandler);
-        GetTargetElement getElementWithChildrenNoEvent = e => GetElementWithChildren(e).SetEventHandler(InvalidEventHandler);
         GetTargetElement getElementWithAttributesAndChildrenNoEvent = e => GetElementWithAttributesAndChildren(e).SetEventHandler(InvalidEventHandler);
 
         await SetInnerXmlOnFile(testfile, GetMainPart, getElementWithAttributesAndChildren4Event, source, GetMainPart, getElementWithAttributesAndChildrenNoEvent);
@@ -1352,7 +1312,6 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     public async Task EventWriteToTest(string testPath)
     {
         using var testfile = TestAssets.OpenFile(testPath, true);
-        GetTargetElement getBodyNoEvent = e => GetBody(e).SetEventHandler(InvalidEventHandler);
         GetTargetElement getElementWithoutChildrenNoEvent = e => GetElementWithoutChildren(e).SetEventHandler(InvalidEventHandler);
         GetTargetElement getElementWithChildrenNoEvent = e => GetElementWithChildren(e).SetEventHandler(InvalidEventHandler);
         GetTargetElement getElementWithAttributesAndChildrenNoEvent = e => GetElementWithAttributesAndChildren(e).SetEventHandler(InvalidEventHandler);
@@ -1397,7 +1356,6 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
         using var source = TestAssets.OpenFile(sourcePath, true);
         using var testfile = TestAssets.OpenFile(testPath, true);
         GetTargetElement getSlideTextBody4Event = e => GetSlideTextBody(e).SetEventHandler(ValidInsertEventHandler);
-        GetTargetElement getSlideTextBodyNoEvent = e => GetSlideTextBody(e).SetEventHandler(InvalidEventHandler);
         GetTargetElement getSlideTextParagraphNoEvent = e => GetSlideTextParagraph(e).SetEventHandler(InvalidEventHandler);
 
         await AppendCollectionOnFile(testfile, GetSlidePart, getSlideTextBody4Event, source, GetSlidePart, getSlideTextParagraphNoEvent, AppendCollectionType.Array);
@@ -1475,7 +1433,6 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     public async Task EventRemoveAllChildrenPPTTest(string testPath)
     {
         using var testfile = TestAssets.OpenFile(testPath, true);
-        GetTargetElement getSlideTextBody4Event = e => GetSlideTextBody(e).SetEventHandler(ValidRemoveEventHandler);
         GetTargetElement getElementWithoutChildren4Event = e => GetElementWithoutChildren(e).SetEventHandler(ValidRemoveEventHandler);
         GetTargetElement getElementWithChildren4Event = e => GetElementWithChildren(e).SetEventHandler(ValidRemoveEventHandler);
 
@@ -1500,9 +1457,6 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     {
         using var testfile = TestAssets.OpenFile(testPath, true);
         GetTargetElement getSlideTextBody4Event = e => GetSlideTextBody(e).SetEventHandler(ValidRemoveEventHandler);
-        GetTargetElement getAnyChild4Event = e => GetAnyChild(e).SetEventHandler(ValidRemoveEventHandler);
-        GetTargetElement getAnyLeaf4Event = e => GetAnyLeaf(e).SetEventHandler(ValidRemoveEventHandler);
-        GetTargetElement getAnyComposite4Event = e => GetAnyComposite(e).SetEventHandler(ValidRemoveEventHandler);
 
         await RemoveChildOnFile(testfile, GetSlidePart, getSlideTextBody4Event, GetFirstChild);
         await RemoveChildOnFile(testfile, GetSlidePart, getSlideTextBody4Event, GetAnyChild);
@@ -1531,16 +1485,10 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     {
         using var source = TestAssets.OpenFile(sourcePath, true);
         using var testfile = TestAssets.OpenFile(testPath, true);
-        GetTargetElement getSlideTextBody4Event = e => GetSlideTextBody(e).SetEventHandler(ValidReplaceEventHandler);
         GetTargetElement getAnyChild4Event = e => GetAnyChild(e).SetEventHandler(ValidReplaceEventHandler);
         GetTargetElement getAnyLeafChild4Event = e => GetAnyLeafChild(e).SetEventHandler(ValidReplaceEventHandler);
         GetTargetElement getAnyCompositeChild4Event = e => GetAnyCompositeChild(e).SetEventHandler(ValidReplaceEventHandler);
-        GetTargetElement getAnyWithLeafAndCompositeElement4Event = e => GetAnyWithLeafAndCompositeChild(e).SetEventHandler(ValidReplaceEventHandler);
-        GetTargetElement getSlideTextBodyNoEvent = e => GetSlideTextBody(e).SetEventHandler(InvalidEventHandler);
         GetTargetElement getAnyChildNoEvent = e => GetAnyChild(e).SetEventHandler(InvalidEventHandler);
-        GetTargetElement getAnyLeafChildNoEvent = e => GetAnyLeafChild(e).SetEventHandler(InvalidEventHandler);
-        GetTargetElement getAnyCompositeChildNoEvent = e => GetAnyCompositeChild(e).SetEventHandler(InvalidEventHandler);
-        GetTargetElement getAnyWithLeafAndCompositeElementNoEvent = e => GetAnyWithLeafAndCompositeChild(e).SetEventHandler(InvalidEventHandler);
 
         await ReplaceChildOnFile(testfile, GetSlidePart, GetSlideTextBody, getAnyChild4Event, source, GetSlidePart, getAnyChildNoEvent, typeof(OpenXmlElement));
         await ReplaceChildOnFile(testfile, GetSlidePart, GetAnyWithLeafAndCompositeChild, getAnyCompositeChild4Event, source, GetSlidePart, getAnyChildNoEvent, typeof(OpenXmlCompositeElement));
@@ -1553,7 +1501,6 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     {
         using var testfile = TestAssets.OpenFile(testPath, true);
         GetTargetElement getElementWithAttributesNoEvent = e => GetElementWithAttributes(e).SetEventHandler(InvalidEventHandler);
-        GetTargetElement getElementWithoutAttributesNoEvent = e => GetElementWithoutAttributes(e).SetEventHandler(InvalidEventHandler);
 
         await GetAttributeOnFile(testfile, GetSlidePart, getElementWithAttributesNoEvent);
     }
@@ -1563,10 +1510,6 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     public async Task EventGetAttributesPPTTest(string testPath)
     {
         using var testfile = TestAssets.OpenFile(testPath, true);
-        GetTargetElement getElementWithoutAttributesNoEvent = e => GetElementWithoutAttributes(e).SetEventHandler(InvalidEventHandler);
-        GetTargetElement getElementWithFixedAttributeOnlyNoEvent = e => GetElementWithFixedAttributeOnly(e).SetEventHandler(InvalidEventHandler);
-        GetTargetElement getElementWithExtendedAttributeOnlyNoEvent = e => GetElementWithExtendedAttributeOnly(e).SetEventHandler(InvalidEventHandler);
-        GetTargetElement getElementWithMixedAttributeNoEvent = e => GetElementWithMixedAttribute(e).SetEventHandler(InvalidEventHandler);
 
         await GetAttributesOnFile(testfile, GetSlidePart, GetElementWithFixedAttributeOnly);
     }
@@ -1579,10 +1522,7 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
         using var testfile = TestAssets.OpenFile(testPath, true);
         GetTargetElement getAnyCompositeNoEvent = e => GetAnyComposite(e).SetEventHandler(InvalidEventHandler);
         GetTargetElement getElementWithAttributesNoEvent = e => GetElementWithAttributes(e).SetEventHandler(InvalidEventHandler);
-        GetTargetElement getElementWithoutAttributesNoEvent = e => GetElementWithoutAttributes(e).SetEventHandler(InvalidEventHandler);
         GetTargetElement getElementWithFixedAttributeOnlyNoEvent = e => GetElementWithFixedAttributeOnly(e).SetEventHandler(InvalidEventHandler);
-        GetTargetElement getElementWithExtendedAttributeOnlyNoEvent = e => GetElementWithExtendedAttributeOnly(e).SetEventHandler(InvalidEventHandler);
-        GetTargetElement getElementWithMixedAttributeNoEvent = e => GetElementWithMixedAttribute(e).SetEventHandler(InvalidEventHandler);
         GetTargetElement getSlideTextParagraphNoEvent = e => GetSlideTextParagraph(e).SetEventHandler(InvalidEventHandler);
 
         await SetAttributeOnFile(testfile, GetSlidePart, getAnyCompositeNoEvent, source, GetSlidePart, getElementWithAttributesNoEvent, GetExistingAttribute);
@@ -1598,8 +1538,6 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
         GetTargetElement getAnyCompositeNoEvent = e => GetAnyComposite(e).SetEventHandler(InvalidEventHandler);
         GetTargetElement getElementWithoutAttributesNoEvent = e => GetElementWithoutAttributes(e).SetEventHandler(InvalidEventHandler);
         GetTargetElement getElementWithFixedAttributeOnlyNoEvent = e => GetElementWithFixedAttributeOnly(e).SetEventHandler(InvalidEventHandler);
-        GetTargetElement getElementWithExtendedAttributeOnlyNoEvent = e => GetElementWithExtendedAttributeOnly(e).SetEventHandler(InvalidEventHandler);
-        GetTargetElement getElementWithMixedAttributeNoEvent = e => GetElementWithMixedAttribute(e).SetEventHandler(InvalidEventHandler);
 
         await SetAttributesOnFile(testfile, GetSlidePart, getAnyCompositeNoEvent, source, GetMainPart, getElementWithoutAttributesNoEvent);
         await SetAttributesOnFile(testfile, GetSlidePart, getAnyCompositeNoEvent, source, GetMainPart, getElementWithFixedAttributeOnlyNoEvent);
@@ -1610,11 +1548,6 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     public async Task EventRemoveAttributePPTTest(string testPath)
     {
         using var testfile = TestAssets.OpenFile(testPath, true);
-        GetTargetElement getAnyCompositeNoEvent = e => GetAnyComposite(e).SetEventHandler(InvalidEventHandler);
-        GetTargetElement getElementWithoutAttributesNoEvent = e => GetElementWithoutAttributes(e).SetEventHandler(InvalidEventHandler);
-        GetTargetElement getElementWithFixedAttributeOnlyNoEvent = e => GetElementWithFixedAttributeOnly(e).SetEventHandler(InvalidEventHandler);
-        GetTargetElement getElementWithExtendedAttributeOnlyNoEvent = e => GetElementWithExtendedAttributeOnly(e).SetEventHandler(InvalidEventHandler);
-        GetTargetElement getElementWithMixedAttributeNoEvent = e => GetElementWithMixedAttribute(e).SetEventHandler(InvalidEventHandler);
 
         await RemoveAttributeOnFile(testfile, GetSlidePart, GetElementWithFixedAttributeOnly, GetExistingFixedAttribute);
     }
@@ -1624,11 +1557,8 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     public async Task EventClearAllAttributesPPTTest(string testPath)
     {
         using var testfile = TestAssets.OpenFile(testPath, true);
-        GetTargetElement getAnyCompositeNoEvent = e => GetAnyComposite(e).SetEventHandler(InvalidEventHandler);
         GetTargetElement getElementWithoutAttributesNoEvent = e => GetElementWithoutAttributes(e).SetEventHandler(InvalidEventHandler);
         GetTargetElement getElementWithFixedAttributeOnlyNoEvent = e => GetElementWithFixedAttributeOnly(e).SetEventHandler(InvalidEventHandler);
-        GetTargetElement getElementWithExtendedAttributeOnlyNoEvent = e => GetElementWithExtendedAttributeOnly(e).SetEventHandler(InvalidEventHandler);
-        GetTargetElement getElementWithMixedAttributeNoEvent = e => GetElementWithMixedAttribute(e).SetEventHandler(InvalidEventHandler);
 
         await ClearAllAttributesOnFile(testfile, GetSlidePart, getElementWithoutAttributesNoEvent);
         await ClearAllAttributesOnFile(testfile, GetSlidePart, getElementWithFixedAttributeOnlyNoEvent);
@@ -1639,7 +1569,6 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     public async Task EventGetOuterXmlPPTTest(string testPath)
     {
         using var testfile = TestAssets.OpenFile(testPath, true);
-        GetTargetElement getAnyCompositeNoEvent = e => GetAnyComposite(e).SetEventHandler(InvalidEventHandler);
         GetTargetElement getElementWithoutAttributesNoEvent = e => GetElementWithoutAttributes(e).SetEventHandler(InvalidEventHandler);
         GetTargetElement getElementWithoutChildrenNoEvent = e => GetElementWithoutChildren(e).SetEventHandler(InvalidEventHandler);
         GetTargetElement getElementWithChildrenNoEvent = e => GetElementWithChildren(e).SetEventHandler(InvalidEventHandler);
@@ -1656,7 +1585,6 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     public async Task EventClonePPTTest(string testPath)
     {
         using var testfile = TestAssets.OpenFile(testPath, true);
-        GetTargetElement getAnyCompositeNoEvent = e => GetAnyComposite(e).SetEventHandler(InvalidEventHandler);
         GetTargetElement getElementWithoutAttributesNoEvent = e => GetElementWithoutAttributes(e).SetEventHandler(InvalidEventHandler);
         GetTargetElement getElementWithoutChildrenNoEvent = e => GetElementWithoutChildren(e).SetEventHandler(InvalidEventHandler);
         GetTargetElement getElementWithChildrenNoEvent = e => GetElementWithChildren(e).SetEventHandler(InvalidEventHandler);
@@ -1673,7 +1601,6 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     public async Task EventCloneNodeFalsePPTTest(string testPath)
     {
         using var testfile = TestAssets.OpenFile(testPath, true);
-        GetTargetElement getAnyCompositeNoEvent = e => GetAnyComposite(e).SetEventHandler(InvalidEventHandler);
         GetTargetElement getElementWithoutAttributesNoEvent = e => GetElementWithoutAttributes(e).SetEventHandler(InvalidEventHandler);
         GetTargetElement getElementWithoutChildrenNoEvent = e => GetElementWithoutChildren(e).SetEventHandler(InvalidEventHandler);
         GetTargetElement getElementWithAttributesOnlyNoEvent = e => GetElementWithAttributesOnly(e).SetEventHandler(InvalidEventHandler);
@@ -1690,11 +1617,6 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     public async Task EventGetInnerXmlPPTTest(string testPath)
     {
         using var testfile = TestAssets.OpenFile(testPath, true);
-        GetTargetElement getAnyLeafNoEvent = e => GetAnyLeaf(e).SetEventHandler(InvalidEventHandler);
-        GetTargetElement getAnyCompositeNoEvent = e => GetAnyComposite(e).SetEventHandler(InvalidEventHandler);
-        GetTargetElement getElementWithoutChildrenNoEvent = e => GetElementWithoutChildren(e).SetEventHandler(InvalidEventHandler);
-        GetTargetElement getElementWithAttributesOnlyNoEvent = e => GetElementWithAttributesOnly(e).SetEventHandler(InvalidEventHandler);
-        GetTargetElement getElementWithAttributesAndChildrenNoEvent = e => GetElementWithAttributesAndChildren(e).SetEventHandler(InvalidEventHandler);
 
         await GetInnerXmlOnFile(testfile, GetSlidePart, GetAnyLeaf);
         await GetInnerXmlOnFile(testfile, GetSlidePart, GetAnyComposite);
@@ -1837,7 +1759,7 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
         using var sourcePackage = sourcefile.Open(false);
         using var testfile = TestAssets.OpenFile(testPath, true);
         using var testpackage = testfile.Open(true);
-        var root = testpackage.MainPart().RootElement();
+        _ = testpackage.MainPart().RootElement();
         var root2 = new Document(sourcePackage.MainPart().RootElement()!.OuterXml);
         root2.Save((MainDocumentPart) testpackage.MainPart());
     }
@@ -1882,7 +1804,7 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
         var doc = ((WordprocessingDocument) package).MainDocumentPart!.Document;
 
         // OfficeOpenXml.Drawing.LockedCanvas
-        var element = doc!.Descendants().Where(e => e.LocalName == "lockedCanvas").FirstOrDefault();
+        var element = doc!.Descendants().FirstOrDefault(e => e.LocalName == "lockedCanvas");
         if (element is null)
         {
             Assert.Fail("No lockedCanvas element found in specified document.");
@@ -1911,7 +1833,7 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
             "</w:p>";
             var p = new Paragraph(xml);
 
-            var r = p.FirstChild;
+            _ = p.FirstChild;
         }
         catch (NullReferenceException ex)
         {
@@ -1938,7 +1860,7 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
             var fonts = fontTablePart.Fonts;
 
             // check if mc:Ignorable="w14" and if there is an attribute named xmlns:w14
-            var ignorable = fonts!.GetAttributes().Where(a => a.LocalName == "Ignorable" && a.Value == "w14").FirstOrDefault();
+            var ignorable = fonts!.GetAttributes().FirstOrDefault(a => a.LocalName == "Ignorable" && a.Value == "w14");
             if (ignorable == default(OpenXmlAttribute))
             {
                 Assert.Fail($"No mc:Ignorable attribute with value {"w14"} exists");
@@ -1960,7 +1882,7 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
             var fonts = fontTablePart.Fonts;
 
             // check if mc:Ignorable="w14" and if there is an attribute named xmlns:w14
-            var ignorable = fonts!.GetAttributes().Where(a => a.LocalName == "Ignorable" && a.Value == "w14").FirstOrDefault();
+            var ignorable = fonts!.GetAttributes().FirstOrDefault(a => a.LocalName == "Ignorable" && a.Value == "w14");
             if (ignorable == default(OpenXmlAttribute))
             {
                 Assert.Fail($"No mc:Ignorable attribute with value {"w14"} exists");

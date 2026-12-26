@@ -273,7 +273,7 @@ public class GenerateList4LowLevelTest : OpenXmlDomTestBase
         using var testfile = OpenFile(path, true);
         using (var package = testfile.Open(true))
         {
-            var part = package.DescendantParts().Where(p => p.IsReflectable()).FirstOrDefault();
+            var part = package.DescendantParts().FirstOrDefault(p => p.IsReflectable());
             partUri = part!.Uri;
             var dom = part.RootElement;
             var host = dom!.Descendants<OpenXmlCompositeElement>().PickSecond()!;
@@ -281,7 +281,7 @@ public class GenerateList4LowLevelTest : OpenXmlDomTestBase
 
             var unknown = new OpenXmlUnknownElement(prefix, localname, namespaceUri);
             unknown = host.AppendChild(unknown);
-            var ns = unknown.NamespaceDeclarations.Where(kvp => kvp.Key == prefix && kvp.Value == namespaceUri).FirstOrDefault();
+            var ns = unknown.NamespaceDeclarations.FirstOrDefault(kvp => kvp.Key == prefix && kvp.Value == namespaceUri);
 
             if (ns.Key is null)
             {
@@ -294,9 +294,9 @@ public class GenerateList4LowLevelTest : OpenXmlDomTestBase
 
         using (var package = testfile.Open(false))
         {
-            var part = package.DescendantParts().Where(p => p.IsReflectable() && p.Uri == partUri).FirstOrDefault();
+            var part = package.DescendantParts().FirstOrDefault(p => p.IsReflectable() && p.Uri == partUri);
             var dom = part!.RootElement;
-            var host = dom!.Descendants<OpenXmlCompositeElement>().Where(d => d.Path() == hostPath).FirstOrDefault();
+            var host = dom!.Descendants<OpenXmlCompositeElement>().FirstOrDefault(d => d.Path() == hostPath);
 
             var unknown = host!.LastChild;
             var ns = unknown!.NamespaceDeclarations.Where(kvp => kvp.Key == prefix && kvp.Value == namespaceUri);

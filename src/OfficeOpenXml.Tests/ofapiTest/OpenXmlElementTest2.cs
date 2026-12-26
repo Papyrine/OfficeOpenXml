@@ -80,7 +80,7 @@ public class OpenXmlElementTest2
         var target = p.GetPartUri();
         await Assert.That(target).IsNull();
 
-        var document = new Document(body);
+        _ = new Document(body);
 
         target = p.GetPartUri();
         await Assert.That(target).IsNull();

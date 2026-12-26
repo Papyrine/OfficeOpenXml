@@ -272,7 +272,7 @@ public class DocxTests01
         using var doc = WordprocessingDocument.Open(stream, true);
         var mdp = doc.MainDocumentPart;
 
-        mdp.AddExternalRelationship(
+        mdp!.AddExternalRelationship(
             ResourceRelationshipType,
             new(@"c:/resources/image1.jpg", UriKind.Absolute),
             "rId12345");
@@ -436,7 +436,7 @@ public class DocxTests01
         using var stream = GetStream(TestFiles.Document, true);
         using var doc = WordprocessingDocument.Open(stream, true);
         var mdp = doc.MainDocumentPart;
-        var r = mdp!.GetReferenceRelationship("rId26");
+        mdp!.GetReferenceRelationship("rId26");
 
         mdp.DeleteReferenceRelationship("rId26");
 
@@ -534,7 +534,7 @@ public class DocxTests01
         using var doc = WordprocessingDocument.Open(stream, false);
         var mdp = doc.MainDocumentPart;
         var firstPara = mdp!.Document!.Body!.FirstChild;
-        var ns = firstPara!.NamespaceDeclarations;
+        _ = firstPara!.NamespaceDeclarations;
         var v = new OpenXmlValidator(FileFormatVersions.Office2013);
 
         await Assert.That(v.Validate(doc)).IsEmpty();
@@ -557,7 +557,7 @@ public class DocxTests01
         using var doc = WordprocessingDocument.Open(stream, false);
         var mdp = doc.MainDocumentPart;
         var firstPara = mdp!.Document!.Body!.FirstChild;
-        var s = firstPara!.OuterXml;
+        _ = firstPara!.OuterXml;
         var v = new OpenXmlValidator(FileFormatVersions.Office2013);
 
         await Assert.That(v.Validate(doc)).IsEmpty();
@@ -752,7 +752,7 @@ public class DocxTests01
         using var doc = WordprocessingDocument.Open(stream, false);
         var mdp = doc.MainDocumentPart;
         var extRels = mdp!.HyperlinkRelationships;
-        var hyperlinkRel = extRels.First();
+        _ = extRels.First();
         var v = new OpenXmlValidator(FileFormatVersions.Office2013);
         var errs = v.Validate(doc);
 
@@ -796,7 +796,7 @@ public class DocxTests01
         using var stream = GetStream(TestFiles.CommentsDocx, true);
         using var doc = WordprocessingDocument.Open(stream, true);
         var mainPart = doc.MainDocumentPart!;
-        var imagePart = mainPart.AddImagePart("image/jpeg", null);
+        var imagePart = mainPart.AddImagePart("image/jpeg");
 
         using (var image = GetStream(TestFiles.Image))
         {
@@ -817,7 +817,7 @@ public class DocxTests01
         using var stream = GetStream(TestFiles.CommentsDocx, true);
         using var doc = WordprocessingDocument.Open(stream, true);
         var mainPart = doc.MainDocumentPart;
-        var imagePart = mainPart!.AddNewPart<ImagePart>("image/jpeg", null);
+        var imagePart = mainPart!.AddNewPart<ImagePart>("image/jpeg");
 
         using (var image = GetStream(TestFiles.Image))
         {

@@ -75,7 +75,6 @@ public class CustomXmlElementTest
         await Assert.That(baseType.GetTypeInfo().IsAbstract).IsTrue();
 
         // Test loading and modification
-        var sdtRun = new SdtRun();
 
         using var stream = GetStream(TestFiles.SimpleSdt);
         using var doc = WordprocessingDocument.Open(stream, false);
