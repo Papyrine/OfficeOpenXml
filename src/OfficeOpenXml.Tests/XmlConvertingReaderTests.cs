@@ -25,12 +25,10 @@ public class XmlConvertingReaderTests
     [Arguments(false)]
     public async Task SetsProperties(bool strictRelationshipFound)
     {
-        using (var baseReader = Substitute.For<XmlReader>())
-        using (var reader = new AccessBaseReader(baseReader, strictRelationshipFound))
-        {
-            await Assert.That(reader.BaseReader).IsSameReferenceAs(baseReader);
-            await Assert.That(reader.StrictRelationshipFound).IsEqualTo(strictRelationshipFound);
-        }
+        using var baseReader = Substitute.For<XmlReader>();
+        using var reader = new AccessBaseReader(baseReader, strictRelationshipFound);
+        await Assert.That(reader.BaseReader).IsSameReferenceAs(baseReader);
+        await Assert.That(reader.StrictRelationshipFound).IsEqualTo(strictRelationshipFound);
     }
 
     [Test]
@@ -38,12 +36,10 @@ public class XmlConvertingReaderTests
     [Arguments(false)]
     public void DelegatesCallClose(bool strictRelationshipFound)
     {
-        using (var baseReader = Substitute.For<XmlReader>())
-        using (var reader = new XmlConvertingReader(baseReader, new OpenXmlNamespaceResolver(), strictRelationshipFound))
-        {
-            reader.Close();
-            baseReader.Received(1).Close();
-        }
+        using var baseReader = Substitute.For<XmlReader>();
+        using var reader = new XmlConvertingReader(baseReader, new OpenXmlNamespaceResolver(), strictRelationshipFound);
+        reader.Close();
+        baseReader.Received(1).Close();
     }
 
     [Test]
@@ -51,16 +47,14 @@ public class XmlConvertingReaderTests
     [Arguments(false)]
     public void DelegatesCallDispose(bool strictRelationshipFound)
     {
-        using (var baseReader = Substitute.For<XmlReader>())
-        using (var reader = new XmlConvertingReader(baseReader, new OpenXmlNamespaceResolver(), strictRelationshipFound))
-        {
-            ((IDisposable)reader).Dispose();
-            ((IDisposable)baseReader).Received(1).Dispose();
+        using var baseReader = Substitute.For<XmlReader>();
+        using var reader = new XmlConvertingReader(baseReader, new OpenXmlNamespaceResolver(), strictRelationshipFound);
+        ((IDisposable)reader).Dispose();
+        ((IDisposable)baseReader).Received(1).Dispose();
 
-            baseReader.ClearReceivedCalls();
-            reader.Dispose();
-            baseReader.Received(1).Dispose();
-        }
+        baseReader.ClearReceivedCalls();
+        reader.Dispose();
+        baseReader.Received(1).Dispose();
     }
 
     [Test]
@@ -72,13 +66,11 @@ public class XmlConvertingReaderTests
     [Arguments(extendedNamespace1, extendedNamespace1Result, false)]
     public async Task NamespaceUriIsHandled(string baseNamespaceUri, string expectedNamespaceUri, bool strictRelationshipFound)
     {
-        using (var baseReader = Substitute.For<XmlReader>())
-        using (var reader = new XmlConvertingReader(baseReader, new OpenXmlNamespaceResolver(), strictRelationshipFound))
-        {
-            baseReader.NamespaceURI.Returns(baseNamespaceUri);
+        using var baseReader = Substitute.For<XmlReader>();
+        using var reader = new XmlConvertingReader(baseReader, new OpenXmlNamespaceResolver(), strictRelationshipFound);
+        baseReader.NamespaceURI.Returns(baseNamespaceUri);
 
-            await Assert.That(reader.NamespaceURI).IsEqualTo(expectedNamespaceUri);
-        }
+        await Assert.That(reader.NamespaceURI).IsEqualTo(expectedNamespaceUri);
     }
 
     [Test]
@@ -96,14 +88,12 @@ public class XmlConvertingReaderTests
     [Arguments(extendedNamespace1, extendedNamespace1, XmlNodeType.Element, false)]
     public async Task StrictTranslationAppliesToValue(string baseValue, string expectedValue, XmlNodeType nodeType, bool strictRelationshipFound)
     {
-        using (var baseReader = Substitute.For<XmlReader>())
-        using (var reader = new XmlConvertingReader(baseReader, new OpenXmlNamespaceResolver(), strictRelationshipFound))
-        {
-            baseReader.Value.Returns(baseValue);
-            baseReader.NodeType.Returns(nodeType);
+        using var baseReader = Substitute.For<XmlReader>();
+        using var reader = new XmlConvertingReader(baseReader, new OpenXmlNamespaceResolver(), strictRelationshipFound);
+        baseReader.Value.Returns(baseValue);
+        baseReader.NodeType.Returns(nodeType);
 
-            await Assert.That(reader.Value).IsEqualTo(expectedValue);
-        }
+        await Assert.That(reader.Value).IsEqualTo(expectedValue);
     }
 
     class AccessBaseReader(XmlReader baseReader, bool strictRelationshipFound) : XmlConvertingReader(baseReader, new OpenXmlNamespaceResolver(), strictRelationshipFound)

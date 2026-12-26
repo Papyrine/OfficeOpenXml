@@ -74,15 +74,13 @@ public abstract class OpenXmlLeafTextElement : OpenXmlLeafElement
             }
             else
             {
-                using (var w = new StringWriter(CultureInfo.InvariantCulture))
+                using var w = new StringWriter(CultureInfo.InvariantCulture);
+                using (var writer2 = new XmlDOMTextWriter(w))
                 {
-                    using (var writer2 = new XmlDOMTextWriter(w))
-                    {
-                        WriteContentTo(writer2);
-                    }
-
-                    return w.ToString();
+                    WriteContentTo(writer2);
                 }
+
+                return w.ToString();
             }
         }
 

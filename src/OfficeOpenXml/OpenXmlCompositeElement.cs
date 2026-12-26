@@ -145,33 +145,31 @@ public abstract class OpenXmlCompositeElement : OpenXmlElement
             {
                 // create an outer XML by wrapping the InnerXml with this element.
                 // because XmlReader can not be created on InnerXml ( InnerXml may have several root elements ).
-                using (var w = new StringWriter(CultureInfo.InvariantCulture))
+                using var w = new StringWriter(CultureInfo.InvariantCulture);
+                using (var writer2 = new XmlDOMTextWriter(w))
                 {
-                    using (var writer2 = new XmlDOMTextWriter(w))
-                    {
-                        writer2.WriteStartElement(Prefix, LocalName, NamespaceUri);
-                        writer2.WriteRaw(value);
-                        writer2.WriteEndElement();
-                    }
+                    writer2.WriteStartElement(Prefix, LocalName, NamespaceUri);
+                    writer2.WriteRaw(value);
+                    writer2.WriteEndElement();
+                }
 
-                    // create a temp element to parse the xml.
-                    var newElement = CloneNode(false);
-                    newElement.OuterXml = w.ToString();
+                // create a temp element to parse the xml.
+                var newElement = CloneNode(false);
+                newElement.OuterXml = w.ToString();
 
-                    var child = newElement.FirstChild;
-                    var next = default(OpenXmlElement);
+                var child = newElement.FirstChild;
+                var next = default(OpenXmlElement);
 
-                    // then move all children to this element.
-                    while (child is not null)
-                    {
-                        next = child.NextSibling();
+                // then move all children to this element.
+                while (child is not null)
+                {
+                    next = child.NextSibling();
 
-                        child = newElement.RemoveChild(child);
+                    child = newElement.RemoveChild(child);
 
-                        AppendChild(child);
+                    AppendChild(child);
 
-                        child = next;
-                    }
+                    child = next;
                 }
             }
         }

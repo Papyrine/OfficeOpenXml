@@ -17,10 +17,8 @@ public class GeneratedDocument : IGeneratedDocument
 {
     public void CreatePackage(Stream stream)
     {
-        using (WordprocessingDocument package = WordprocessingDocument.Create(stream, WordprocessingDocumentType.Document))
-        {
-            CreateParts(package);
-        }
+        using WordprocessingDocument package = WordprocessingDocument.Create(stream, WordprocessingDocumentType.Document);
+        CreateParts(package);
     }
 
     // Adds child parts and generates content of the specified part.
@@ -5439,10 +5437,8 @@ public class GeneratedDocument : IGeneratedDocument
     // Generates content of customXmlPart1.
     void GenerateCustomXmlPart1Content(CustomXmlPart customXmlPart1)
     {
-        using (XmlWriter writer = XmlWriter.Create(customXmlPart1.GetStream(FileMode.Create)))
-        {
-            writer.WriteRaw("<b:Sources SelectedStyle=\"\" StyleName=\"\" Version=\"0\" xmlns:b=\"http://schemas.openxmlformats.org/officeDocument/2006/bibliography\" xmlns=\"http://schemas.openxmlformats.org/officeDocument/2006/bibliography\"></b:Sources>\r\n");
-        }
+        using XmlWriter writer = XmlWriter.Create(customXmlPart1.GetStream(FileMode.Create));
+        writer.WriteRaw("<b:Sources SelectedStyle=\"\" StyleName=\"\" Version=\"0\" xmlns:b=\"http://schemas.openxmlformats.org/officeDocument/2006/bibliography\" xmlns=\"http://schemas.openxmlformats.org/officeDocument/2006/bibliography\"></b:Sources>\r\n");
     }
 
     // Generates content of customXmlPropertiesPart1.

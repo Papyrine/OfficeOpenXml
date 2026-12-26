@@ -51,25 +51,23 @@ public class TestEntities
     /// <param name="stream">Generated stream</param>
     public TestEntities(Stream stream)
     {
-        using (var package = PresentationDocument.Open(stream, false))
+        using var package = PresentationDocument.Open(stream, false);
+        // Get Extension Uri value. (This element is P15.SlideGuideList parent element.)
+        var slideGuideList = package.PresentationPart!.RootElement!.Descendants<P15.SlideGuideList>().Single();
+        var slideGuidePresentationExtension = (PresentationExtension)slideGuideList.Parent!;
+        SldExtUri = slideGuidePresentationExtension.Uri;
+        if (string.IsNullOrEmpty(SldExtUri))
         {
-            // Get Extension Uri value. (This element is P15.SlideGuideList parent element.)
-            var slideGuideList = package.PresentationPart!.RootElement!.Descendants<P15.SlideGuideList>().Single();
-            var slideGuidePresentationExtension = (PresentationExtension)slideGuideList.Parent!;
-            SldExtUri = slideGuidePresentationExtension.Uri;
-            if (string.IsNullOrEmpty(SldExtUri))
-            {
-                throw new("Uri attribute value in Extension element is not set. It element of P15.SlideGuideList parent element.");
-            }
+            throw new("Uri attribute value in Extension element is not set. It element of P15.SlideGuideList parent element.");
+        }
 
-            // Get Extension Uri value. (This element is P15.SlideGuideList parent element.)
-            var notesGuideList = package.PresentationPart.RootElement.Descendants<P15.NotesGuideList>().Single();
-            var notesGuidePresentationExtension = (PresentationExtension)notesGuideList.Parent!;
-            NotesExtUri = notesGuidePresentationExtension.Uri;
-            if (string.IsNullOrEmpty(NotesExtUri))
-            {
-                throw new("Uri attribute value in Extension element is not set. It element of P15.SlideGuideList parent element.");
-            }
+        // Get Extension Uri value. (This element is P15.SlideGuideList parent element.)
+        var notesGuideList = package.PresentationPart.RootElement.Descendants<P15.NotesGuideList>().Single();
+        var notesGuidePresentationExtension = (PresentationExtension)notesGuideList.Parent!;
+        NotesExtUri = notesGuidePresentationExtension.Uri;
+        if (string.IsNullOrEmpty(NotesExtUri))
+        {
+            throw new("Uri attribute value in Extension element is not set. It element of P15.SlideGuideList parent element.");
         }
     }
 
@@ -183,53 +181,51 @@ public class TestEntities
     /// <param name="log">Logger</param>
     internal void DeleteElement(Stream stream)
     {
-        using (var package = PresentationDocument.Open(stream, true))
+        using var package = PresentationDocument.Open(stream, true);
+        // Delete RgbColorModelHex element
+        foreach (var rgbColorModelHex in package.PresentationPart!.RootElement!.Descendants<A.RgbColorModelHex>())
         {
-            // Delete RgbColorModelHex element
-            foreach (var rgbColorModelHex in package.PresentationPart!.RootElement!.Descendants<A.RgbColorModelHex>())
-            {
-                rgbColorModelHex.Remove();
-            }
-
-            Console.WriteLine("Deleted the RgbColorModelHex element.");
-
-            // Delete ColorType element
-            foreach (var colorType in package.PresentationPart.RootElement.Descendants<P15.ColorType>())
-            {
-                colorType.Remove();
-            }
-
-            Console.WriteLine("Deleted the ColorType element.");
-
-            // Delete ExtendedGuide element
-            foreach (var extendedGuide in package.PresentationPart.RootElement.Descendants<P15.ExtendedGuide>())
-            {
-                extendedGuide.Remove();
-            }
-
-            Console.WriteLine("Deleted the ExtendedGuide element.");
-
-            // Delete ExtendedGuideList element(P15.ExtendedGuideList = P15.SlideGuideList)
-            foreach (P15.ExtendedGuideList extendedGuideList in package.PresentationPart.RootElement.Descendants<P15.SlideGuideList>())
-            {
-                extendedGuideList.Remove();
-            }
-
-            Console.WriteLine("Deleted the ExtendedGuideList element.");
-
-            // Delete PresentationExtension element
-            foreach (var presentationExtension in package.PresentationPart.RootElement.Descendants<PresentationExtension>())
-            {
-                presentationExtension.Remove();
-            }
-
-            Console.WriteLine("Deleted the PresentationExtension element.");
-
-            // Delete PresentationExtensionList element
-            var presentationExtensionList = package.PresentationPart.RootElement.Descendants<PresentationExtensionList>().Single();
-            presentationExtensionList.Remove();
-            Console.WriteLine("Deleted the PresentationExtensionList element.");
+            rgbColorModelHex.Remove();
         }
+
+        Console.WriteLine("Deleted the RgbColorModelHex element.");
+
+        // Delete ColorType element
+        foreach (var colorType in package.PresentationPart.RootElement.Descendants<P15.ColorType>())
+        {
+            colorType.Remove();
+        }
+
+        Console.WriteLine("Deleted the ColorType element.");
+
+        // Delete ExtendedGuide element
+        foreach (var extendedGuide in package.PresentationPart.RootElement.Descendants<P15.ExtendedGuide>())
+        {
+            extendedGuide.Remove();
+        }
+
+        Console.WriteLine("Deleted the ExtendedGuide element.");
+
+        // Delete ExtendedGuideList element(P15.ExtendedGuideList = P15.SlideGuideList)
+        foreach (P15.ExtendedGuideList extendedGuideList in package.PresentationPart.RootElement.Descendants<P15.SlideGuideList>())
+        {
+            extendedGuideList.Remove();
+        }
+
+        Console.WriteLine("Deleted the ExtendedGuideList element.");
+
+        // Delete PresentationExtension element
+        foreach (var presentationExtension in package.PresentationPart.RootElement.Descendants<PresentationExtension>())
+        {
+            presentationExtension.Remove();
+        }
+
+        Console.WriteLine("Deleted the PresentationExtension element.");
+
+        // Delete PresentationExtensionList element
+        var presentationExtensionList = package.PresentationPart.RootElement.Descendants<PresentationExtensionList>().Single();
+        presentationExtensionList.Remove();
+        Console.WriteLine("Deleted the PresentationExtensionList element.");
     }
 
     /// <summary>

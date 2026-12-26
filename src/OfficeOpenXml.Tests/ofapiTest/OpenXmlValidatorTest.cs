@@ -2111,16 +2111,14 @@ public class OpenXmlValidatorTest
     [Test]
     public async Task SpreadsheetDocumentValidatingTest()
     {
-        using (var stream = GetStream(TestFiles.Basicspreadsheet))
-        using (var sdoc = SpreadsheetDocument.Open(stream, false))
-        {
-            var o12actual = O12Validator.Validate(sdoc);
-            await Assert.That(o12actual).IsEmpty();
+        using var stream = GetStream(TestFiles.Basicspreadsheet);
+        using var sdoc = SpreadsheetDocument.Open(stream, false);
+        var o12actual = O12Validator.Validate(sdoc);
+        await Assert.That(o12actual).IsEmpty();
 
-            // Office2010
-            var o14actual = O14Validator.Validate(sdoc);
-            await Assert.That(o14actual).IsEmpty();
-        }
+        // Office2010
+        var o14actual = O14Validator.Validate(sdoc);
+        await Assert.That(o14actual).IsEmpty();
     }
 
     /// <summary>
@@ -2129,17 +2127,15 @@ public class OpenXmlValidatorTest
     [Test]
     public async Task WordprocessingDocumentValidatingTest()
     {
-        using (var stream = GetStream(TestFiles.Complex0docx))
-        using (var wordTestDocument = WordprocessingDocument.Open(stream, false))
-        {
-            // TODO: Abstract for version
-            var o12actual = O12Validator.Validate(wordTestDocument);
-            await Assert.That(o12actual).HasSingleItem(); // The value 'actual' should contain one validation error for 'doNotEmbedSmartTags' in the test document.
+        using var stream = GetStream(TestFiles.Complex0docx);
+        using var wordTestDocument = WordprocessingDocument.Open(stream, false);
+        // TODO: Abstract for version
+        var o12actual = O12Validator.Validate(wordTestDocument);
+        await Assert.That(o12actual).HasSingleItem(); // The value 'actual' should contain one validation error for 'doNotEmbedSmartTags' in the test document.
 
-            // Office2010
-            var o14actual = O14Validator.Validate(wordTestDocument);
-            await Assert.That(o14actual).HasSingleItem(); // The value 'actual' should contain one validation error for 'doNotEmbedSmartTags' in the test document.
-        }
+        // Office2010
+        var o14actual = O14Validator.Validate(wordTestDocument);
+        await Assert.That(o14actual).HasSingleItem(); // The value 'actual' should contain one validation error for 'doNotEmbedSmartTags' in the test document.
     }
 
     /// <summary>
@@ -2148,22 +2144,18 @@ public class OpenXmlValidatorTest
     [Test]
     public async Task Wordprocessing2010DocumentValidatingTest()
     {
-        using (var stream = GetStream(TestFiles.Complex2010docx))
-        {
-            // use OpenXmlPackage
-            using (var wordTestDocument = WordprocessingDocument.Open(stream, false))
-            {
-                IEnumerable<ValidationErrorInfo> actual;
-                actual = O12Validator.Validate(wordTestDocument);
+        using var stream = GetStream(TestFiles.Complex2010docx);
+        // use OpenXmlPackage
+        using var wordTestDocument = WordprocessingDocument.Open(stream, false);
+        IEnumerable<ValidationErrorInfo> actual;
+        actual = O12Validator.Validate(wordTestDocument);
 
-                // There are Office2010 elements and attributes in the document, so there are should validation errors.
-                await Assert.That(actual.Count()).IsEqualTo(34); // The value 'actual' should contain 34 validation error including 'doNotEmbedSmartTags' in the test document.
+        // There are Office2010 elements and attributes in the document, so there are should validation errors.
+        await Assert.That(actual.Count()).IsEqualTo(34); // The value 'actual' should contain 34 validation error including 'doNotEmbedSmartTags' in the test document.
 
-                // Office2010
-                actual = O14Validator.Validate(wordTestDocument);
-                await Assert.That(actual).HasSingleItem(); // The value 'actual' should contain one validation error for 'doNotEmbedSmartTags' in the test document.
-            }
-        }
+        // Office2010
+        actual = O14Validator.Validate(wordTestDocument);
+        await Assert.That(actual).HasSingleItem(); // The value 'actual' should contain one validation error for 'doNotEmbedSmartTags' in the test document.
     }
 
     /// <summary>
@@ -2172,13 +2164,11 @@ public class OpenXmlValidatorTest
     [Test]
     public async Task PresentationDocumentValidatingTest()
     {
-        using (var stream = GetStream(TestFiles.O09_Performance_typical_pptx))
-        using (var pDoc = PresentationDocument.Open(stream, false))
-        {
-            // use stream
-            await Assert.That(O12Validator.Validate(pDoc)).IsEmpty();
-            await Assert.That(O14Validator.Validate(pDoc)).IsEmpty();
-        }
+        using var stream = GetStream(TestFiles.O09_Performance_typical_pptx);
+        using var pDoc = PresentationDocument.Open(stream, false);
+        // use stream
+        await Assert.That(O12Validator.Validate(pDoc)).IsEmpty();
+        await Assert.That(O14Validator.Validate(pDoc)).IsEmpty();
     }
 
     /// <summary>
@@ -2187,17 +2177,15 @@ public class OpenXmlValidatorTest
     [Test]
     public async Task SpreadsheetPartValidatingTest()
     {
-        using (var stream = GetStream(TestFiles.Basicspreadsheet))
-        using (var testDocument = SpreadsheetDocument.Open(stream, false))
-        {
-            // validate the workbook part only.
-            var o12actual = O12Validator.Validate(testDocument.WorkbookPart!);
-            await Assert.That(o12actual).IsEmpty();
+        using var stream = GetStream(TestFiles.Basicspreadsheet);
+        using var testDocument = SpreadsheetDocument.Open(stream, false);
+        // validate the workbook part only.
+        var o12actual = O12Validator.Validate(testDocument.WorkbookPart!);
+        await Assert.That(o12actual).IsEmpty();
 
-            // Office2010
-            var o14actual = O14Validator.Validate(testDocument.WorkbookPart!);
-            await Assert.That(o14actual).IsEmpty();
-        }
+        // Office2010
+        var o14actual = O14Validator.Validate(testDocument.WorkbookPart!);
+        await Assert.That(o14actual).IsEmpty();
     }
 
     /// <summary>
@@ -2206,17 +2194,15 @@ public class OpenXmlValidatorTest
     [Test]
     public async Task WordprocessingPartValidatingTest()
     {
-        using (var stream = GetStream(TestFiles.Complex0docx))
-        using (var testDocument = WordprocessingDocument.Open(stream, false))
-        {
-            // validate the main document part only
-            var o12actual = O12Validator.Validate(testDocument.MainDocumentPart!);
-            await Assert.That(o12actual).IsEmpty();
+        using var stream = GetStream(TestFiles.Complex0docx);
+        using var testDocument = WordprocessingDocument.Open(stream, false);
+        // validate the main document part only
+        var o12actual = O12Validator.Validate(testDocument.MainDocumentPart!);
+        await Assert.That(o12actual).IsEmpty();
 
-            // Office2010
-            var o14actual = O14Validator.Validate(testDocument.MainDocumentPart!);
-            await Assert.That(o14actual).IsEmpty();
-        }
+        // Office2010
+        var o14actual = O14Validator.Validate(testDocument.MainDocumentPart!);
+        await Assert.That(o14actual).IsEmpty();
     }
 
     /// <summary>
@@ -2225,25 +2211,23 @@ public class OpenXmlValidatorTest
     [Test]
     public async Task Wordprocessing2010PartValidatingTest()
     {
-        using (var stream = GetStream(TestFiles.Complex2010docx))
-        using (var testDocument = WordprocessingDocument.Open(stream, false))
-        {
-            // validate the StyleDefinitionsPart
-            var o12actual = O12Validator.Validate(testDocument.MainDocumentPart!.StyleDefinitionsPart!);
-            await Assert.That(o12actual).IsEmpty();
+        using var stream = GetStream(TestFiles.Complex2010docx);
+        using var testDocument = WordprocessingDocument.Open(stream, false);
+        // validate the StyleDefinitionsPart
+        var o12actual = O12Validator.Validate(testDocument.MainDocumentPart!.StyleDefinitionsPart!);
+        await Assert.That(o12actual).IsEmpty();
 
-            // Office2010
-            var o14actual = O14Validator.Validate(testDocument.MainDocumentPart.StyleDefinitionsPart!);
-            await Assert.That(o14actual).IsEmpty();
+        // Office2010
+        var o14actual = O14Validator.Validate(testDocument.MainDocumentPart.StyleDefinitionsPart!);
+        await Assert.That(o14actual).IsEmpty();
 
-            // can not validate the StylesWithEffectsPart against Office2007
-            // actual = O12Validator.Validate(testDocument.MainDocumentPart.StylesWithEffectsPart);
-            // Assert.Equal(0, actual.Count());
+        // can not validate the StylesWithEffectsPart against Office2007
+        // actual = O12Validator.Validate(testDocument.MainDocumentPart.StylesWithEffectsPart);
+        // Assert.Equal(0, actual.Count());
 
-            // Office2010
-            var o14effectsActual = O14Validator.Validate(testDocument.MainDocumentPart.StylesWithEffectsPart!);
-            await Assert.That(o14effectsActual).IsEmpty();
-        }
+        // Office2010
+        var o14effectsActual = O14Validator.Validate(testDocument.MainDocumentPart.StylesWithEffectsPart!);
+        await Assert.That(o14effectsActual).IsEmpty();
     }
 
     /// <summary>
@@ -2252,17 +2236,15 @@ public class OpenXmlValidatorTest
     [Test]
     public async Task SlidePartValidatingTest()
     {
-        using (var stream = GetStream(TestFiles.O09_Performance_typical_pptx))
-        using (var testDocument = PresentationDocument.Open(stream, false))
-        {
-            // validate one Slide part only
-            var o12actual = O12Validator.Validate(testDocument.PresentationPart!.SlideParts.First());
-            await Assert.That(o12actual).IsEmpty();
+        using var stream = GetStream(TestFiles.O09_Performance_typical_pptx);
+        using var testDocument = PresentationDocument.Open(stream, false);
+        // validate one Slide part only
+        var o12actual = O12Validator.Validate(testDocument.PresentationPart!.SlideParts.First());
+        await Assert.That(o12actual).IsEmpty();
 
-            // Office2010
-            var o14actual = O14Validator.Validate(testDocument.PresentationPart.SlideParts.First());
-            await Assert.That(o14actual).IsEmpty();
-        }
+        // Office2010
+        var o14actual = O14Validator.Validate(testDocument.PresentationPart.SlideParts.First());
+        await Assert.That(o14actual).IsEmpty();
     }
 
     /// <summary>
@@ -2271,17 +2253,15 @@ public class OpenXmlValidatorTest
     [Test]
     public async Task SpreadsheetElementValidatingTest()
     {
-        using (var stream = GetStream(TestFiles.Basicspreadsheet))
-        using (var testDocument = SpreadsheetDocument.Open(stream, false))
-        {
-            // validate the workbook part only.
-            var o12actual = O12Validator.Validate(testDocument.WorkbookPart!.Workbook!);
-            await Assert.That(o12actual).IsEmpty();
+        using var stream = GetStream(TestFiles.Basicspreadsheet);
+        using var testDocument = SpreadsheetDocument.Open(stream, false);
+        // validate the workbook part only.
+        var o12actual = O12Validator.Validate(testDocument.WorkbookPart!.Workbook!);
+        await Assert.That(o12actual).IsEmpty();
 
-            // Office2010
-            var o14actual = O14Validator.Validate(testDocument.WorkbookPart.Workbook!);
-            await Assert.That(o14actual).IsEmpty();
-        }
+        // Office2010
+        var o14actual = O14Validator.Validate(testDocument.WorkbookPart.Workbook!);
+        await Assert.That(o14actual).IsEmpty();
     }
 
     /// <summary>
@@ -2290,17 +2270,15 @@ public class OpenXmlValidatorTest
     [Test]
     public async Task WordprocessingElementValidatingTest()
     {
-        using (var stream = GetStream(TestFiles.Complex0docx))
-        using (var testDocument = WordprocessingDocument.Open(stream, false))
-        {
-            // validate the main document part only
-            var o12actual = O12Validator.Validate(testDocument.MainDocumentPart!.Document!);
-            await Assert.That(o12actual).IsEmpty();
+        using var stream = GetStream(TestFiles.Complex0docx);
+        using var testDocument = WordprocessingDocument.Open(stream, false);
+        // validate the main document part only
+        var o12actual = O12Validator.Validate(testDocument.MainDocumentPart!.Document!);
+        await Assert.That(o12actual).IsEmpty();
 
-            // Office2010
-            var o14actual = O14Validator.Validate(testDocument.MainDocumentPart.Document!);
-            await Assert.That(o14actual).IsEmpty();
-        }
+        // Office2010
+        var o14actual = O14Validator.Validate(testDocument.MainDocumentPart.Document!);
+        await Assert.That(o14actual).IsEmpty();
     }
 
     /// <summary>
@@ -2309,17 +2287,15 @@ public class OpenXmlValidatorTest
     [Test]
     public async Task SlideElementValidatingTest()
     {
-        using (var stream = GetStream(TestFiles.O09_Performance_typical_pptx))
-        using (var testDocument = PresentationDocument.Open(stream, false))
-        {
-            // validate the Slide element
-            var o12actual = O12Validator.Validate(testDocument.PresentationPart!.SlideParts.First().Slide!);
-            await Assert.That(o12actual).IsEmpty();
+        using var stream = GetStream(TestFiles.O09_Performance_typical_pptx);
+        using var testDocument = PresentationDocument.Open(stream, false);
+        // validate the Slide element
+        var o12actual = O12Validator.Validate(testDocument.PresentationPart!.SlideParts.First().Slide!);
+        await Assert.That(o12actual).IsEmpty();
 
-            // Office2010
-            var o14actual = O14Validator.Validate(testDocument.PresentationPart.SlideParts.First().Slide!);
-            await Assert.That(o14actual).IsEmpty();
-        }
+        // Office2010
+        var o14actual = O14Validator.Validate(testDocument.PresentationPart.SlideParts.First().Slide!);
+        await Assert.That(o14actual).IsEmpty();
     }
 
     /// <summary>
@@ -2328,31 +2304,27 @@ public class OpenXmlValidatorTest
     [Test]
     public async Task PartValidatingTest()
     {
-        using (Stream stream = new MemoryStream())
-        {
-            using (var testDocument = WordprocessingDocument.Create(stream, WordprocessingDocumentType.Document))
-            {
-                var mainDocPart = testDocument.AddMainDocumentPart();
-                var paragraph = new Wordprocessing.Paragraph(new Body());
-                var document = new Document(new Body(paragraph));
+        using Stream stream = new MemoryStream();
+        using var testDocument = WordprocessingDocument.Create(stream, WordprocessingDocumentType.Document);
+        var mainDocPart = testDocument.AddMainDocumentPart();
+        var paragraph = new Wordprocessing.Paragraph(new Body());
+        var document = new Document(new Body(paragraph));
 
-                IEnumerable<ValidationErrorInfo> actual;
+        IEnumerable<ValidationErrorInfo> actual;
 
-                // validate the element
-                actual = O12Validator.Validate(paragraph);
-                await Assert.That(actual).HasSingleItem();
-                var error = actual.First();
-                await Assert.That(error.Part).IsNull();
-                await Assert.That(error.Node).IsSameReferenceAs(paragraph);
+        // validate the element
+        actual = O12Validator.Validate(paragraph);
+        await Assert.That(actual).HasSingleItem();
+        var error = actual.First();
+        await Assert.That(error.Part).IsNull();
+        await Assert.That(error.Node).IsSameReferenceAs(paragraph);
 
-                mainDocPart.Document = document;
-                actual = O12Validator.Validate(paragraph);
-                await Assert.That(actual).HasSingleItem();
-                error = actual.First();
-                await Assert.That(error.Part).IsSameReferenceAs(mainDocPart); // should return the part.
-                await Assert.That(error.Node).IsSameReferenceAs(paragraph);
-            }
-        }
+        mainDocPart.Document = document;
+        actual = O12Validator.Validate(paragraph);
+        await Assert.That(actual).HasSingleItem();
+        error = actual.First();
+        await Assert.That(error.Part).IsSameReferenceAs(mainDocPart); // should return the part.
+        await Assert.That(error.Node).IsSameReferenceAs(paragraph);
     }
 
     /// <summary>
@@ -2536,18 +2508,14 @@ public class OpenXmlValidatorTest
     /// </summary>
     [Test]
     public void ExpectedExceptionOnValidate1Test() => Assert.ThrowsExactly<InvalidOperationException>(() =>
-                                                               {
-                                                                   using (var stream = new MemoryStream())
-                                                                   {
-                                                                       using (var wordDoc = WordprocessingDocument.Create(stream, WordprocessingDocumentType.Document))
-                                                                       {
-                                                                           wordDoc.AddMainDocumentPart();
-                                                                           wordDoc.MainDocumentPart!.AddNewPart<StylesWithEffectsPart>();
+    {
+        using var stream = new MemoryStream();
+        using var wordDoc = WordprocessingDocument.Create(stream, WordprocessingDocumentType.Document);
+        wordDoc.AddMainDocumentPart();
+        wordDoc.MainDocumentPart!.AddNewPart<StylesWithEffectsPart>();
 
-                                                                           var actual = O12Validator.Validate(wordDoc.MainDocumentPart.StylesWithEffectsPart!);
-                                                                       }
-                                                                   }
-                                                               });
+        var actual = O12Validator.Validate(wordDoc.MainDocumentPart.StylesWithEffectsPart!);
+    });
 
     /// <summary>
     /// ExpectedExceptionOnValidate2Test.
@@ -2965,27 +2933,23 @@ public class OpenXmlValidatorTest
     [Test]
     public async Task VersionMismatchValidatingTest()
     {
-        using (var stream = GetStream(TestFiles.Complex0docx))
+        using var stream = GetStream(TestFiles.Complex0docx);
+        // use OpenXmlPackage
+        using var wordTestDocument = WordprocessingDocument.Open(stream, false, new()
         {
-            // use OpenXmlPackage
-            using (var wordTestDocument = WordprocessingDocument.Open(stream, false, new()
-                   {
-                       MarkupCompatibilityProcessSettings = new(MarkupCompatibilityProcessMode.ProcessAllParts, FileFormatVersions.Office2010)
-                   }))
-            {
-                IEnumerable<ValidationErrorInfo> actual;
+            MarkupCompatibilityProcessSettings = new(MarkupCompatibilityProcessMode.ProcessAllParts, FileFormatVersions.Office2010)
+        });
+        IEnumerable<ValidationErrorInfo> actual;
 
-                // Office2010
-                actual = O14Validator.Validate(wordTestDocument);
-                await Assert.That(actual).HasSingleItem(); // The value 'actual' should contain one validation error for 'doNotEmbedSmartTags' in the test document.
+        // Office2010
+        actual = O14Validator.Validate(wordTestDocument);
+        await Assert.That(actual).HasSingleItem(); // The value 'actual' should contain one validation error for 'doNotEmbedSmartTags' in the test document.
 
-                // the following line should throw exception.
-                Assert.ThrowsExactly<InvalidOperationException>(() =>
-                {
-                    actual = O12Validator.Validate(wordTestDocument);
-                });
-            }
-        }
+        // the following line should throw exception.
+        Assert.ThrowsExactly<InvalidOperationException>(() =>
+        {
+            actual = O12Validator.Validate(wordTestDocument);
+        });
     }
 
     /// <summary>
@@ -2994,34 +2958,30 @@ public class OpenXmlValidatorTest
     [Test]
     public async Task VersionMismatchPartValidatingTest()
     {
-        using (var stream = GetStream(TestFiles.Complex0docx))
-        using (var wordTestDocument = WordprocessingDocument.Open(stream, false, new()
-               {
-                   MarkupCompatibilityProcessSettings = new(MarkupCompatibilityProcessMode.ProcessAllParts, FileFormatVersions.Office2007)
-               }))
+        using var stream = GetStream(TestFiles.Complex0docx);
+        using var wordTestDocument = WordprocessingDocument.Open(stream, false, new()
         {
-            var actual = O12Validator.Validate(wordTestDocument.MainDocumentPart!);
-            await Assert.That(actual).IsEmpty();
+            MarkupCompatibilityProcessSettings = new(MarkupCompatibilityProcessMode.ProcessAllParts, FileFormatVersions.Office2007)
+        });
+        var actual = O12Validator.Validate(wordTestDocument.MainDocumentPart!);
+        await Assert.That(actual).IsEmpty();
 
-            Assert.ThrowsExactly<InvalidOperationException>(() => O14Validator.Validate(wordTestDocument.MainDocumentPart!));
-        }
+        Assert.ThrowsExactly<InvalidOperationException>(() => O14Validator.Validate(wordTestDocument.MainDocumentPart!));
     }
 
     [Test]
     public async Task EmptyPartRootElementValidatingTest()
     {
-        using (Stream stream = new MemoryStream())
-        using (var document = WordprocessingDocument.Create(stream, WordprocessingDocumentType.Document))
-        {
-            document.AddMainDocumentPart();
+        using Stream stream = new MemoryStream();
+        using var document = WordprocessingDocument.Create(stream, WordprocessingDocumentType.Document);
+        document.AddMainDocumentPart();
 
-            var errors = O14Validator.Validate(document);
-            var info = errors.FirstOrDefault();
+        var errors = O14Validator.Validate(document);
+        var info = errors.FirstOrDefault();
 
-            await Assert.That(errors).HasSingleItem();
-            await Assert.That(info!.Id).IsEqualTo("Sch_MissingPartRootElement");
-            await Assert.That(info.Description).IsEqualTo("The '/word/document.xml' part is missing its root element.");
-            await Assert.That(info.ErrorType).IsEqualTo(ValidationErrorType.Schema);
-        }
+        await Assert.That(errors).HasSingleItem();
+        await Assert.That(info!.Id).IsEqualTo("Sch_MissingPartRootElement");
+        await Assert.That(info.Description).IsEqualTo("The '/word/document.xml' part is missing its root element.");
+        await Assert.That(info.ErrorType).IsEqualTo(ValidationErrorType.Schema);
     }
 }

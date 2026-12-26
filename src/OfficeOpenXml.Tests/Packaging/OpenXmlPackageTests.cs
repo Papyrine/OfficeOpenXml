@@ -130,85 +130,75 @@ public class OpenXmlPackageTests
 
     static async Task AssertXmlContentEquals(OpenXmlPart part, string expected)
     {
-        using (var stream = part.GetStream(FileMode.Open))
-        using (var reader = new StreamReader(stream))
-        {
-            await Assert.That(reader.ReadToEnd().Trim()).IsEqualTo(expected);
-        }
+        using var stream = part.GetStream(FileMode.Open);
+        using var reader = new StreamReader(stream);
+        await Assert.That(reader.ReadToEnd().Trim()).IsEqualTo(expected);
     }
 
     static async Task AssertBinaryContentEquals(OpenXmlPart part, byte[] expected)
     {
-        using (var stream = part.GetStream(FileMode.Open))
-        {
-            var buffer = new byte[stream.Length];
-            stream.ReadExactly(buffer);
+        using var stream = part.GetStream(FileMode.Open);
+        var buffer = new byte[stream.Length];
+        stream.ReadExactly(buffer);
 
-            await Assert.That(buffer).IsEquivalentTo(expected, CollectionOrdering.Matching);
-        }
+        await Assert.That(buffer).IsEquivalentTo(expected, CollectionOrdering.Matching);
     }
 
     [Test]
     public async Task CanRoundTripWordprocessingDocumentWithAltChunks()
     {
-        using (var stream = CreateWordprocessingDocumentWithAltChunks())
-        using (var original = WordprocessingDocument.Open(stream, false))
-        {
-            var flatOpcDocument = original.ToFlatOpcDocument();
+        using var stream = CreateWordprocessingDocumentWithAltChunks();
+        using var original = WordprocessingDocument.Open(stream, false);
+        var flatOpcDocument = original.ToFlatOpcDocument();
 
-            using (var roundTripped = WordprocessingDocument.FromFlatOpcDocument(flatOpcDocument))
-            {
-                var altChunkParts = roundTripped.MainDocumentPart!
-                    .GetPartsOfType<AlternativeFormatImportPart>()
-                    .ToList();
+        using var roundTripped = WordprocessingDocument.FromFlatOpcDocument(flatOpcDocument);
+        var altChunkParts = roundTripped.MainDocumentPart!
+            .GetPartsOfType<AlternativeFormatImportPart>()
+            .ToList();
 
-                await AssertXmlContentEquals(
-                    altChunkParts.First(p => p.ContentType == xhtmlContentType),
-                    xhtmlString);
+        await AssertXmlContentEquals(
+            altChunkParts.First(p => p.ContentType == xhtmlContentType),
+            xhtmlString);
 
-                await AssertXmlContentEquals(
-                    altChunkParts.First(p => p.ContentType == xmlContentType),
-                    xmlString);
+        await AssertXmlContentEquals(
+            altChunkParts.First(p => p.ContentType == xmlContentType),
+            xmlString);
 
-                await AssertBinaryContentEquals(
-                    altChunkParts.First(p => p.ContentType == wordprocessingMlContentType),
-                    wordprocessingMlBytes);
-            }
-        }
+        await AssertBinaryContentEquals(
+            altChunkParts.First(p => p.ContentType == wordprocessingMlContentType),
+            wordprocessingMlBytes);
     }
 
     [Test]
     public async Task CanTransformWordprocessingDocumentWithAltChunksToFlatOpc()
     {
-        using (Stream stream = CreateWordprocessingDocumentWithAltChunks())
-        using (var wordDocument = WordprocessingDocument.Open(stream, false))
+        using Stream stream = CreateWordprocessingDocumentWithAltChunks();
+        using var wordDocument = WordprocessingDocument.Open(stream, false);
+        var flatOpcDocument = wordDocument.ToFlatOpcDocument();
+
+        var mainDocumentPart = flatOpcDocument
+            .Descendants(pkg + "part")
+            .First(p => p.Attributes(pkg + "name").Any(a => a.Value == "/word/document.xml"));
+
+        IEnumerable<XElement> altChunkParts = flatOpcDocument
+            .Descendants(pkg + "part")
+            .Where(p => p.Attributes(pkg + "name").Any(a => a.Value.Contains("afchunk")))
+            .ToList();
+
+        // We want our MainDocumentPart to contain XML data.
+        await Assert.That((string?) mainDocumentPart.Attribute(pkg + "contentType")).IsEqualTo(wordprocessingMlContentType);
+        await Assert.That(mainDocumentPart.Elements(pkg + "xmlData")).IsNotEmpty();
+
+        // We want to see each one of our AlternativeFormatImportParts.
+        await Assert.That(altChunkParts).Contains(p => (string?) p.Attribute(pkg + "contentType") == xhtmlContentType);
+        await Assert.That(altChunkParts).Contains(p => (string?) p.Attribute(pkg + "contentType") == xmlContentType);
+        await Assert.That(altChunkParts).Contains(p => (string?) p.Attribute(pkg + "contentType") == wordprocessingMlContentType);
+
+        // We want all of our AlternativeFormatImportParts to contain binary data,
+        // even though two of them have a content type ending with "+xml".
+        foreach (var item in altChunkParts)
         {
-            var flatOpcDocument = wordDocument.ToFlatOpcDocument();
-
-            var mainDocumentPart = flatOpcDocument
-                .Descendants(pkg + "part")
-                .First(p => p.Attributes(pkg + "name").Any(a => a.Value == "/word/document.xml"));
-
-            IEnumerable<XElement> altChunkParts = flatOpcDocument
-                .Descendants(pkg + "part")
-                .Where(p => p.Attributes(pkg + "name").Any(a => a.Value.Contains("afchunk")))
-                .ToList();
-
-            // We want our MainDocumentPart to contain XML data.
-            await Assert.That((string?) mainDocumentPart.Attribute(pkg + "contentType")).IsEqualTo(wordprocessingMlContentType);
-            await Assert.That(mainDocumentPart.Elements(pkg + "xmlData")).IsNotEmpty();
-
-            // We want to see each one of our AlternativeFormatImportParts.
-            await Assert.That(altChunkParts).Contains(p => (string?) p.Attribute(pkg + "contentType") == xhtmlContentType);
-            await Assert.That(altChunkParts).Contains(p => (string?) p.Attribute(pkg + "contentType") == xmlContentType);
-            await Assert.That(altChunkParts).Contains(p => (string?) p.Attribute(pkg + "contentType") == wordprocessingMlContentType);
-
-            // We want all of our AlternativeFormatImportParts to contain binary data,
-            // even though two of them have a content type ending with "+xml".
-            foreach (var item in altChunkParts)
-            {
-                await Assert.That(item.Elements(pkg + "binaryData")).IsNotEmpty();
-            }
+            await Assert.That(item.Elements(pkg + "binaryData")).IsNotEmpty();
         }
     }
 
@@ -343,19 +333,15 @@ public class OpenXmlPackageTests
     [Test]
     public async Task IsEncryptedOfficeFile_ReturnsTrue_ForEncryptedFile()
     {
-        using (var stream = GetStream(TestFiles.Encrypted_pptx, false))
-        {
-            await Assert.That(OpenXmlPackage.IsEncryptedOfficeFile(stream)).IsTrue();
-        }
+        using var stream = GetStream(TestFiles.Encrypted_pptx, false);
+        await Assert.That(OpenXmlPackage.IsEncryptedOfficeFile(stream)).IsTrue();
     }
 
     [Test]
     public async Task IsEncryptedOfficeFile_ReturnsFalse_ForUnencryptedFile()
     {
-        using (var stream = GetStream(TestFiles.Presentation, false))
-        {
-            await Assert.That(OpenXmlPackage.IsEncryptedOfficeFile(stream)).IsFalse();
-        }
+        using var stream = GetStream(TestFiles.Presentation, false);
+        await Assert.That(OpenXmlPackage.IsEncryptedOfficeFile(stream)).IsFalse();
     }
 
     [Test]

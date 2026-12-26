@@ -178,70 +178,62 @@ public class GenerateList4LowLevelTest : OpenXmlDomTestBase
     public async Task MaxNumberOfErrorsTest(int maxErrorCount, int expectedErrorCount)
     {
         using var stream = GetStream(TestDataStorage.V2FxTestFiles.ForTestCase.Bug539654_529755);
-        using (var package = SpreadsheetDocument.Open(stream, false))
+        using var package = SpreadsheetDocument.Open(stream, false);
+        var validator = new OpenXmlValidator(FileFormatVersions.Office2007)
         {
-            var validator = new OpenXmlValidator(FileFormatVersions.Office2007)
-            {
-                MaxNumberOfErrors = maxErrorCount,
-            };
+            MaxNumberOfErrors = maxErrorCount,
+        };
 
-            var errors = validator.Validate(package);
+        var errors = validator.Validate(package);
 
-            await Assert.That(errors.Count()).IsEqualTo(expectedErrorCount);
-        }
+        await Assert.That(errors.Count()).IsEqualTo(expectedErrorCount);
     }
 
     [Test]
     public async Task ChangeRelationshipId()
     {
         using var stream = GetStream(TestDataStorage.V2FxTestFiles.Bvt.Complex2005_12rtm, true);
-        using (var package = WordprocessingDocument.Open(stream, true))
-        {
-            var container = package.DescendantParts().PickFirst(pc => pc.Parts.Count() > 1);
-            var target = container!.Parts.PickSecond();
-            var part = target.OpenXmlPart;
+        using var package = WordprocessingDocument.Open(stream, true);
+        var container = package.DescendantParts().PickFirst(pc => pc.Parts.Count() > 1);
+        var target = container!.Parts.PickSecond();
+        var part = target.OpenXmlPart;
 
-            await Assert.That(container.GetIdOfPart(part)).IsNotNull();
-            Assert.ThrowsExactly<ArgumentNullException>(() => container.ChangeIdOfPart(part, null!));
+        await Assert.That(container.GetIdOfPart(part)).IsNotNull();
+        Assert.ThrowsExactly<ArgumentNullException>(() => container.ChangeIdOfPart(part, null!));
 
-            await Assert.That(container.GetIdOfPart(part)).IsNotNull();
-            Assert.ThrowsExactly<ArgumentNullException>(() => container.ChangeIdOfPart(null!, "newId"));
+        await Assert.That(container.GetIdOfPart(part)).IsNotNull();
+        Assert.ThrowsExactly<ArgumentNullException>(() => container.ChangeIdOfPart(null!, "newId"));
 
-            // Change Id of Part } with Non-SubPart.
-            Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => container.ChangeIdOfPart(container, "newId"));
+        // Change Id of Part } with Non-SubPart.
+        Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => container.ChangeIdOfPart(container, "newId"));
 
-            Assert.ThrowsExactly<ArgumentException>(() => container.ChangeIdOfPart(part, string.Empty));
+        Assert.ThrowsExactly<ArgumentException>(() => container.ChangeIdOfPart(part, string.Empty));
 
-            var oldId1 = container.GetIdOfPart(part);
-            await Assert.That(oldId1).IsNotNull();
-            Assert.ThrowsExactly<ArgumentException>(() => container.ChangeIdOfPart(part, oldId1));
+        var oldId1 = container.GetIdOfPart(part);
+        await Assert.That(oldId1).IsNotNull();
+        Assert.ThrowsExactly<ArgumentException>(() => container.ChangeIdOfPart(part, oldId1));
 
-            var newId1 = "newId1";
-            await Assert.That(container.ChangeIdOfPart(part, newId1)).IsEqualTo(oldId1);
+        var newId1 = "newId1";
+        await Assert.That(container.ChangeIdOfPart(part, newId1)).IsEqualTo(oldId1);
 
-            var oldId2 = container.GetIdOfPart(part);
-            await Assert.That(oldId2).IsEqualTo(newId1);
+        var oldId2 = container.GetIdOfPart(part);
+        await Assert.That(oldId2).IsEqualTo(newId1);
 
-            var dupId = container.Parts.Where(p => p.RelationshipId != oldId2).Select(p => p.RelationshipId).FirstOrDefault();
-            Assert.ThrowsExactly<ArgumentException>(() => container.ChangeIdOfPart(part, dupId!));
-        }
+        var dupId = container.Parts.Where(p => p.RelationshipId != oldId2).Select(p => p.RelationshipId).FirstOrDefault();
+        Assert.ThrowsExactly<ArgumentException>(() => container.ChangeIdOfPart(part, dupId!));
     }
 
     [Test]
     public async Task LoadCurrentElementTest()
     {
         using var stream = GetStream(TestDataStorage.V2FxTestFiles.Bvt.Complex2005_12rtm, true);
-        using (var package = WordprocessingDocument.Open(stream, true))
-        {
-            var part = package.DescendantParts().PickFirst(p => p.IsReflectable());
+        using var package = WordprocessingDocument.Open(stream, true);
+        var part = package.DescendantParts().PickFirst(p => p.IsReflectable());
 
-            using (var reader = OpenXmlReader.Create(part!))
-            {
-                if (reader.Read())
-                {
-                    await Assert.That(reader.LoadCurrentElement()).IsNotNull();
-                }
-            }
+        using var reader = OpenXmlReader.Create(part!);
+        if (reader.Read())
+        {
+            await Assert.That(reader.LoadCurrentElement()).IsNotNull();
         }
     }
 

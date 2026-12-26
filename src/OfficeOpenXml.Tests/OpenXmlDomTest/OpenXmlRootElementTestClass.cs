@@ -24,21 +24,19 @@ public class OpenXmlRootElementTestClass
     [Test]
     public async Task PartRootElementFactoryTest(string path)
     {
-        using (var file = OpenFile(path, false))
-        using (var package = file.Open(false))
+        using var file = OpenFile(path, false);
+        using var package = file.Open(false);
+        var parts = package.DescendantParts()
+            .Where(p => p.IsReflectable());
+
+        foreach (var part in parts)
         {
-            var parts = package.DescendantParts()
-                .Where(p => p.IsReflectable());
+            var root = part.RootElement();
 
-            foreach (var part in parts)
-            {
-                var root = part.RootElement();
-
-                await Assert.That(root).IsNotNull();
-                await Assert.That(part.GetType().Name).IsNotNull();
-                await Assert.That(part.Uri).IsNotNull();
-                await Assert.That(root.GetFullName()).IsNotNull();
-            }
+            await Assert.That(root).IsNotNull<string>();
+            await Assert.That(part.GetType().Name).IsNotNull();
+            await Assert.That(part.Uri).IsNotNull<string>();
+            await Assert.That(root.GetFullName()).IsNotNull();
         }
     }
 }

@@ -26,27 +26,23 @@ public class OpenXmlPackageTest
         {
             input.Position = 0;
 
-            using (var ms = new MemoryStream())
-            {
-                input.CopyTo(ms);
-                input.Position = 0;
+            using var ms = new MemoryStream();
+            input.CopyTo(ms);
+            input.Position = 0;
 
-                return ms.ToArray();
-            }
+            return ms.ToArray();
         }
 
-        using (var stream = GetStream(TestFiles.Complex0docx))
+        using var stream = GetStream(TestFiles.Complex0docx);
+        var dataBefore = GetBytes(stream);
+
+        // open the file in readonly mode, nothing should be saved on disposing
+        using (var document = WordprocessingDocument.Open(stream, false))
         {
-            var dataBefore = GetBytes(stream);
-
-            // open the file in readonly mode, nothing should be saved on disposing
-            using (var document = WordprocessingDocument.Open(stream, false))
-            {
-                document.MainDocumentPart!.Document!.Body!.Append(new Paragraph());
-            }
-
-            await Assert.That(GetBytes(stream)).IsEquivalentTo(dataBefore, CollectionOrdering.Matching);
+            document.MainDocumentPart!.Document!.Body!.Append(new Paragraph());
         }
+
+        await Assert.That(GetBytes(stream)).IsEquivalentTo(dataBefore, CollectionOrdering.Matching);
     }
 
     [Test]
@@ -63,50 +59,48 @@ public class OpenXmlPackageTest
             return input;
         }
 
-        using (var stream = GetStream(TestFiles.Complex0docx, true))
+        using var stream = GetStream(TestFiles.Complex0docx, true);
+        NormalizeDocument(stream);
+
+        // open the file in readWrite mode, and then changes should be saved
+        using (var document = WordprocessingDocument.Open(stream, true))
         {
-            NormalizeDocument(stream);
+            var firstText = document.MainDocumentPart!.Document!.Descendants<Text>().First();
 
-            // open the file in readWrite mode, and then changes should be saved
-            using (var document = WordprocessingDocument.Open(stream, true))
+            // change text of the first run
+            firstText.Text = "Changed";
+
+            var stylePart = document.MainDocumentPart.GetPartsOfType<StyleDefinitionsPart>().First();
+            var heading1Style = stylePart.Styles!.Descendants<Style>().Where(style => style.StyleId == "Heading1").Single();
+
+            // change color to be black
+            heading1Style.Descendants<Color>().First().Val = "000000";
+        }
+
+        // check the changes. other parts should be the same
+        using (var document = WordprocessingDocument.Open(stream, false))
+        {
+            var firstText = document.MainDocumentPart!.Document!.Descendants<Text>().First();
+            await Assert.That(firstText.Text).IsEqualTo("Changed");
+            var stylePart = document.MainDocumentPart.GetPartsOfType<StyleDefinitionsPart>().First();
+            var heading1Style = stylePart.Styles!.Descendants<Style>().Where(s => s.StyleId == "Heading1").Single();
+            await Assert.That(heading1Style.Descendants<Color>().First().Val!.Value).IsEqualTo("000000");
+        }
+
+        using (var originalStream = GetStream(TestFiles.Complex0docx))
+        using (var originalDoc = WordprocessingDocument.Open(originalStream, false))
+        using (var changedDoc = WordprocessingDocument.Open(stream, false))
+        {
+            var changedDocIterator = changedDoc.GetAllParts();
+            using var changedDocEnumerator = changedDocIterator.GetEnumerator();
+
+            foreach (var originalPart in originalDoc.GetAllParts())
             {
-                var firstText = document.MainDocumentPart!.Document!.Descendants<Text>().First();
-
-                // change text of the first run
-                firstText.Text = "Changed";
-
-                var stylePart = document.MainDocumentPart.GetPartsOfType<StyleDefinitionsPart>().First();
-                var heading1Style = stylePart.Styles!.Descendants<Style>().Where(style => style.StyleId == "Heading1").Single();
-
-                // change color to be black
-                heading1Style.Descendants<Color>().First().Val = "000000";
-            }
-
-            // check the changes. other parts should be the same
-            using (var document = WordprocessingDocument.Open(stream, false))
-            {
-                var firstText = document.MainDocumentPart!.Document!.Descendants<Text>().First();
-                await Assert.That(firstText.Text).IsEqualTo("Changed");
-                var stylePart = document.MainDocumentPart.GetPartsOfType<StyleDefinitionsPart>().First();
-                var heading1Style = stylePart.Styles!.Descendants<Style>().Where(s => s.StyleId == "Heading1").Single();
-                await Assert.That(heading1Style.Descendants<Color>().First().Val!.Value).IsEqualTo("000000");
-            }
-
-            using (var originalStream = GetStream(TestFiles.Complex0docx))
-            using (var originalDoc = WordprocessingDocument.Open(originalStream, false))
-            using (var changedDoc = WordprocessingDocument.Open(stream, false))
-            {
-                var changedDocIterator = changedDoc.GetAllParts();
-                var changedDocEnumerator = changedDocIterator.GetEnumerator();
-
-                foreach (var originalPart in originalDoc.GetAllParts())
+                await Assert.That(changedDocEnumerator.MoveNext()).IsTrue();
+                if (!(originalPart is MainDocumentPart) && !(originalPart is StyleDefinitionsPart))
                 {
-                    await Assert.That(changedDocEnumerator.MoveNext()).IsTrue();
-                    if (!(originalPart is MainDocumentPart) && !(originalPart is StyleDefinitionsPart))
-                    {
-                        await Assert.That(changedDocEnumerator.Current.GetType()).IsEqualTo(originalPart.GetType());
-                        await Assert.That(changedDocEnumerator.Current.GetStream().Length).IsEqualTo(originalPart.GetStream().Length);
-                    }
+                    await Assert.That(changedDocEnumerator.Current.GetType()).IsEqualTo(originalPart.GetType());
+                    await Assert.That(changedDocEnumerator.Current.GetStream().Length).IsEqualTo(originalPart.GetStream().Length);
                 }
             }
         }
@@ -263,33 +257,31 @@ public class OpenXmlPackageTest
         // Change something in the master part.
         var textCount = 0;
 
-        using (var stream = GetStream(TestFiles.Autosave, true))
+        using var stream = GetStream(TestFiles.Autosave, true);
+        using (var doc = PresentationDocument.Open(stream, true))
         {
-            using (var doc = PresentationDocument.Open(stream, true))
+            var slide1 = doc.PresentationPart!.GetPartById("rId2"); // Get part slide1.xml
+            var slideLayout1 = slide1.GetPartById("rId1"); // Get part slideLayout1.xml
+            var slideMaster1 = slideLayout1.GetPartById("rId1"); // Get slideMaster1.xml
+            await Assert.That(slideMaster1.GetType()).IsEqualTo(typeof(SlideMasterPart));
+
+            // Change a text "5/7/2009" to be "5/9/2009"
+            var texts = slideMaster1.RootElement!.Descendants<a.Text>().Where(t => t.Text == "5/7/2009");
+            foreach (var text in texts)
             {
-                var slide1 = doc.PresentationPart!.GetPartById("rId2"); // Get part slide1.xml
-                var slideLayout1 = slide1.GetPartById("rId1"); // Get part slideLayout1.xml
-                var slideMaster1 = slideLayout1.GetPartById("rId1"); // Get slideMaster1.xml
-                await Assert.That(slideMaster1.GetType()).IsEqualTo(typeof(SlideMasterPart));
-
-                // Change a text "5/7/2009" to be "5/9/2009"
-                var texts = slideMaster1.RootElement!.Descendants<a.Text>().Where(t => t.Text == "5/7/2009");
-                foreach (var text in texts)
-                {
-                    text.Text = "5/9/2009";
-                    textCount++;
-                }
+                text.Text = "5/9/2009";
+                textCount++;
             }
+        }
 
-            await Assert.That(textCount > 0).IsTrue();
+        await Assert.That(textCount > 0).IsTrue();
 
-            // Validate
-            using (var doc = PresentationDocument.Open(stream, false))
-            {
-                var slideMaster1 = doc.PresentationPart!.GetPartById("rId1"); // Get slideMaster1.xml in anther way
-                var texts = slideMaster1.RootElement!.Descendants<a.Text>().Where(t => t.Text == "5/9/2009");
-                await Assert.That(texts.Count()).IsEqualTo(textCount);
-            }
+        // Validate
+        using (var doc = PresentationDocument.Open(stream, false))
+        {
+            var slideMaster1 = doc.PresentationPart!.GetPartById("rId1"); // Get slideMaster1.xml in anther way
+            var texts = slideMaster1.RootElement!.Descendants<a.Text>().Where(t => t.Text == "5/9/2009");
+            await Assert.That(texts.Count()).IsEqualTo(textCount);
         }
     }
 
@@ -304,57 +296,55 @@ public class OpenXmlPackageTest
             AutoSave = false,
         };
 
-        using (var stream = GetStream(TestFiles.Complex0docx, true))
+        using var stream = GetStream(TestFiles.Complex0docx, true);
+        using (var doc = WordprocessingDocument.Open(stream, true, s))
         {
-            using (var doc = WordprocessingDocument.Open(stream, true, s))
-            {
-                // do something, and changes should not be saved.
-                var firstText = doc.MainDocumentPart!.Document!.Descendants<Text>().First();
-                firstText.Text = "Changed";
-            }
+            // do something, and changes should not be saved.
+            var firstText = doc.MainDocumentPart!.Document!.Descendants<Text>().First();
+            firstText.Text = "Changed";
+        }
 
-            s.AutoSave = true;
-            stream.Position = 0;
+        s.AutoSave = true;
+        stream.Position = 0;
 
-            using (var doc = WordprocessingDocument.Open(stream, true, s))
-            {
-                // check first.
-                var firstText = doc.MainDocumentPart!.Document!.Descendants<Text>().First();
-                await Assert.That(firstText.Text).IsNotEqualTo("Changed");
+        using (var doc = WordprocessingDocument.Open(stream, true, s))
+        {
+            // check first.
+            var firstText = doc.MainDocumentPart!.Document!.Descendants<Text>().First();
+            await Assert.That(firstText.Text).IsNotEqualTo("Changed");
 
-                // do changes, and changes shoud be saved.
-                firstText.Text = "Changed";
-            }
+            // do changes, and changes shoud be saved.
+            firstText.Text = "Changed";
+        }
 
-            stream.Position = 0;
+        stream.Position = 0;
 
-            using (var doc = WordprocessingDocument.Open(stream, true))
-            {
-                var firstText = doc.MainDocumentPart!.Document!.Descendants<Text>().First();
-                await Assert.That(firstText.Text).IsEqualTo("Changed");
+        using (var doc = WordprocessingDocument.Open(stream, true))
+        {
+            var firstText = doc.MainDocumentPart!.Document!.Descendants<Text>().First();
+            await Assert.That(firstText.Text).IsEqualTo("Changed");
 
-                firstText.Text = "Changed2";
-            }
+            firstText.Text = "Changed2";
+        }
 
-            stream.Position = 0;
+        stream.Position = 0;
 
-            using (var docxPackage = System.IO.Packaging.Package.Open(stream, FileMode.OpenOrCreate, FileAccess.ReadWrite))
-            using (var doc = WordprocessingDocument.Open(docxPackage, s))
-            {
-                var firstText = doc.MainDocumentPart!.Document!.Descendants<Text>().First();
-                await Assert.That(firstText.Text).IsEqualTo("Changed2");
+        using (var docxPackage = System.IO.Packaging.Package.Open(stream, FileMode.OpenOrCreate, FileAccess.ReadWrite))
+        using (var doc = WordprocessingDocument.Open(docxPackage, s))
+        {
+            var firstText = doc.MainDocumentPart!.Document!.Descendants<Text>().First();
+            await Assert.That(firstText.Text).IsEqualTo("Changed2");
 
-                firstText.Text = "Changed3";
-            }
+            firstText.Text = "Changed3";
+        }
 
-            stream.Position = 0;
+        stream.Position = 0;
 
-            using (var doc = WordprocessingDocument.Open(stream, false))
-            {
-                // check
-                var firstText = doc.MainDocumentPart!.Document!.Descendants<Text>().First();
-                await Assert.That(firstText.Text).IsEqualTo("Changed3");
-            }
+        using (var doc = WordprocessingDocument.Open(stream, false))
+        {
+            // check
+            var firstText = doc.MainDocumentPart!.Document!.Descendants<Text>().First();
+            await Assert.That(firstText.Text).IsEqualTo("Changed3");
         }
     }
 
@@ -366,83 +356,81 @@ public class OpenXmlPackageTest
             AutoSave = false,
         };
 
-        using (var stream = GetStream(TestFiles.Autosave, true))
+        using var stream = GetStream(TestFiles.Autosave, true);
+        using (var doc = PresentationDocument.Open(stream, true, s))
         {
-            using (var doc = PresentationDocument.Open(stream, true, s))
+            // do something, and changes should not be saved.
+            var slideMaster1 = doc.PresentationPart!.GetPartById("rId1"); // Get slideMaster1.xml
+            var texts = slideMaster1.RootElement!.Descendants<a.Text>().Where(t => t.Text == "5/7/2009");
+            foreach (var text in texts)
             {
-                // do something, and changes should not be saved.
-                var slideMaster1 = doc.PresentationPart!.GetPartById("rId1"); // Get slideMaster1.xml
-                var texts = slideMaster1.RootElement!.Descendants<a.Text>().Where(t => t.Text == "5/7/2009");
-                foreach (var text in texts)
-                {
-                    text.Text = "5/9/2009";
-                }
+                text.Text = "5/9/2009";
             }
+        }
 
-            s.AutoSave = true;
-            stream.Position = 0;
+        s.AutoSave = true;
+        stream.Position = 0;
 
-            using (var doc = PresentationDocument.Open(stream, true, s))
+        using (var doc = PresentationDocument.Open(stream, true, s))
+        {
+            var slideMaster1 = doc.PresentationPart!.GetPartById("rId1"); // Get slideMaster1.xml
+
+            // check first.
+            var texts = slideMaster1.RootElement!.Descendants<a.Text>().Where(t => t.Text == "5/9/2009");
+            await Assert.That(texts).IsEmpty();
+
+            // change and save.
+            texts = slideMaster1.RootElement.Descendants<a.Text>().Where(t => t.Text == "5/7/2009");
+            foreach (var text in texts)
             {
-                var slideMaster1 = doc.PresentationPart!.GetPartById("rId1"); // Get slideMaster1.xml
-
-                // check first.
-                var texts = slideMaster1.RootElement!.Descendants<a.Text>().Where(t => t.Text == "5/9/2009");
-                await Assert.That(texts).IsEmpty();
-
-                // change and save.
-                texts = slideMaster1.RootElement.Descendants<a.Text>().Where(t => t.Text == "5/7/2009");
-                foreach (var text in texts)
-                {
-                    text.Text = "5/9/2009";
-                }
+                text.Text = "5/9/2009";
             }
+        }
 
-            stream.Position = 0;
+        stream.Position = 0;
 
-            using (var doc = PresentationDocument.Open(stream, true))
+        using (var doc = PresentationDocument.Open(stream, true))
+        {
+            var slideMaster1 = doc.PresentationPart!.GetPartById("rId1"); // Get slideMaster1.xml
+
+            // check first.
+            var texts = slideMaster1.RootElement!.Descendants<a.Text>().Where(t => t.Text == "5/9/2009");
+            await Assert.That(texts).IsNotEmpty();
+
+            // change and save.
+            foreach (var text in texts)
             {
-                var slideMaster1 = doc.PresentationPart!.GetPartById("rId1"); // Get slideMaster1.xml
-
-                // check first.
-                var texts = slideMaster1.RootElement!.Descendants<a.Text>().Where(t => t.Text == "5/9/2009");
-                await Assert.That(texts).IsNotEmpty();
-
-                // change and save.
-                foreach (var text in texts)
-                {
-                    text.Text = "5/10/2009";
-                }
+                text.Text = "5/10/2009";
             }
+        }
 
-            stream.Position = 0;
+        stream.Position = 0;
 
-            using (var pptxPackage = System.IO.Packaging.Package.Open(stream, FileMode.OpenOrCreate, FileAccess.ReadWrite))
-            using (var doc = PresentationDocument.Open(pptxPackage, s))
+        using (var pptxPackage = System.IO.Packaging.Package.Open(stream, FileMode.OpenOrCreate, FileAccess.ReadWrite))
+        using (var doc = PresentationDocument.Open(pptxPackage, s))
+        {
+            var slideMaster1 = doc.PresentationPart!.GetPartById("rId1"); // Get slideMaster1.xml
+
+            // check first.
+            var texts = slideMaster1.RootElement!.Descendants<a.Text>().Where(t => t.Text == "5/10/2009");
+            await Assert.That(texts).IsNotEmpty();
+
+            // change and save.
+            foreach (var text in texts)
             {
-                var slideMaster1 = doc.PresentationPart!.GetPartById("rId1"); // Get slideMaster1.xml
-
-                // check first.
-                var texts = slideMaster1.RootElement!.Descendants<a.Text>().Where(t => t.Text == "5/10/2009");
-                await Assert.That(texts).IsNotEmpty();
-
-                // change and save.
-                foreach (var text in texts)
-                {
-                    text.Text = "5/11/2009";
-                }
+                text.Text = "5/11/2009";
             }
+        }
 
-            stream.Position = 0;
+        stream.Position = 0;
 
-            using (var doc = PresentationDocument.Open(stream, false))
-            {
-                var slideMaster1 = doc.PresentationPart!.GetPartById("rId1"); // Get slideMaster1.xml
+        using (var doc = PresentationDocument.Open(stream, false))
+        {
+            var slideMaster1 = doc.PresentationPart!.GetPartById("rId1"); // Get slideMaster1.xml
 
-                // check first.
-                var texts = slideMaster1.RootElement!.Descendants<a.Text>().Where(t => t.Text == "5/11/2009");
-                await Assert.That(texts).IsNotEmpty();
-            }
+            // check first.
+            var texts = slideMaster1.RootElement!.Descendants<a.Text>().Where(t => t.Text == "5/11/2009");
+            await Assert.That(texts).IsNotEmpty();
         }
     }
 
@@ -454,72 +442,70 @@ public class OpenXmlPackageTest
             AutoSave = false,
         };
 
-        using (var stream = GetStream(TestFiles.Basicspreadsheet, true))
+        using var stream = GetStream(TestFiles.Basicspreadsheet, true);
+        using (var doc = SpreadsheetDocument.Open(stream, true, s))
         {
-            using (var doc = SpreadsheetDocument.Open(stream, true, s))
+            // do changes, and they should not be saved.
+            var sharedStringsPart = doc.WorkbookPart!.GetPartById("rId7");
+            var fonts = sharedStringsPart.RootElement!.Descendants<x.RunFont>().Where(e => e.Val == "宋体");
+            foreach (var font in fonts)
             {
-                // do changes, and they should not be saved.
-                var sharedStringsPart = doc.WorkbookPart!.GetPartById("rId7");
-                var fonts = sharedStringsPart.RootElement!.Descendants<x.RunFont>().Where(e => e.Val == "宋体");
-                foreach (var font in fonts)
-                {
-                    font.Val = "微软雅黑";
-                }
+                font.Val = "微软雅黑";
             }
+        }
 
-            s.AutoSave = true;
-            stream.Position = 0;
+        s.AutoSave = true;
+        stream.Position = 0;
 
-            using (var doc = SpreadsheetDocument.Open(stream, true, s))
+        using (var doc = SpreadsheetDocument.Open(stream, true, s))
+        {
+            // Check first
+            var sharedStringsPart = doc.WorkbookPart!.GetPartById("rId7");
+            var fonts = sharedStringsPart.RootElement!.Descendants<x.RunFont>().Where(e => e.Val == "微软雅黑");
+            await Assert.That(fonts).IsEmpty();
+
+            // do changes, and they should be saved.
+            fonts = sharedStringsPart.RootElement.Descendants<x.RunFont>().Where(e => e.Val == "宋体");
+            foreach (var font in fonts)
             {
-                // Check first
-                var sharedStringsPart = doc.WorkbookPart!.GetPartById("rId7");
-                var fonts = sharedStringsPart.RootElement!.Descendants<x.RunFont>().Where(e => e.Val == "微软雅黑");
-                await Assert.That(fonts).IsEmpty();
-
-                // do changes, and they should be saved.
-                fonts = sharedStringsPart.RootElement.Descendants<x.RunFont>().Where(e => e.Val == "宋体");
-                foreach (var font in fonts)
-                {
-                    font.Val = "微软雅黑";
-                }
+                font.Val = "微软雅黑";
             }
+        }
 
-            stream.Position = 0;
+        stream.Position = 0;
 
-            using (var doc = SpreadsheetDocument.Open(stream, true))
+        using (var doc = SpreadsheetDocument.Open(stream, true))
+        {
+            var sharedStringsPart = doc.WorkbookPart!.GetPartById("rId7");
+            var fonts = sharedStringsPart.RootElement!.Descendants<x.RunFont>().Where(e => e.Val == "微软雅黑");
+            await Assert.That(fonts).IsNotEmpty();
+            foreach (var font in fonts)
             {
-                var sharedStringsPart = doc.WorkbookPart!.GetPartById("rId7");
-                var fonts = sharedStringsPart.RootElement!.Descendants<x.RunFont>().Where(e => e.Val == "微软雅黑");
-                await Assert.That(fonts).IsNotEmpty();
-                foreach (var font in fonts)
-                {
-                    font.Val = "仿宋";
-                }
+                font.Val = "仿宋";
             }
+        }
 
-            stream.Position = 0;
+        stream.Position = 0;
 
-            using (var xlsxPackage = System.IO.Packaging.Package.Open(stream, FileMode.OpenOrCreate, FileAccess.ReadWrite))
-            using (var doc = SpreadsheetDocument.Open(xlsxPackage, s))
+        using (var xlsxPackage = System.IO.Packaging.Package.Open(stream, FileMode.OpenOrCreate, FileAccess.ReadWrite))
+        using (var doc = SpreadsheetDocument.Open(xlsxPackage, s))
+        {
+            var sharedStringsPart = doc.WorkbookPart!.GetPartById("rId7");
+            var fonts = sharedStringsPart.RootElement!.Descendants<x.RunFont>().Where(e => e.Val == "仿宋");
+            await Assert.That(fonts).IsNotEmpty();
+            foreach (var font in fonts)
             {
-                var sharedStringsPart = doc.WorkbookPart!.GetPartById("rId7");
-                var fonts = sharedStringsPart.RootElement!.Descendants<x.RunFont>().Where(e => e.Val == "仿宋");
-                await Assert.That(fonts).IsNotEmpty();
-                foreach (var font in fonts)
-                {
-                    font.Val = "楷体";
-                }
+                font.Val = "楷体";
             }
+        }
 
-            stream.Position = 0;
+        stream.Position = 0;
 
-            using (var doc = SpreadsheetDocument.Open(stream, false))
-            {
-                var sharedStringsPart = doc.WorkbookPart!.GetPartById("rId7");
-                var fonts = sharedStringsPart.RootElement!.Descendants<x.RunFont>().Where(e => e.Val == "楷体");
-                await Assert.That(fonts).IsNotEmpty();
-            }
+        using (var doc = SpreadsheetDocument.Open(stream, false))
+        {
+            var sharedStringsPart = doc.WorkbookPart!.GetPartById("rId7");
+            var fonts = sharedStringsPart.RootElement!.Descendants<x.RunFont>().Where(e => e.Val == "楷体");
+            await Assert.That(fonts).IsNotEmpty();
         }
     }
 
@@ -529,29 +515,25 @@ public class OpenXmlPackageTest
     [Test]
     public async Task OpenXmlPackageGetAllPartsTestWord()
     {
-        using (var stream = GetStream(TestFiles.Complex0docx))
-        using (var document = WordprocessingDocument.Open(stream, false))
-        {
-            var parts = document.GetAllParts();
+        using var stream = GetStream(TestFiles.Complex0docx);
+        using var document = WordprocessingDocument.Open(stream, false);
+        var parts = document.GetAllParts();
 
-            await Assert.That(parts.Count()).IsEqualTo(31);
+        await Assert.That(parts.Count()).IsEqualTo(31);
 
-            // Make sure it works well for multi calls
-            await Assert.That(parts.Count()).IsEqualTo(31);
-        }
+        // Make sure it works well for multi calls
+        await Assert.That(parts.Count()).IsEqualTo(31);
     }
 
     [Test]
     public async Task OpenXmlPackageGetAllPartsTestPowerPoint()
     {
-        using (var stream = GetStream(TestFiles.O09_Performance_typical_pptx))
-        using (var document = PresentationDocument.Open(stream, false))
-        {
-            await Assert.That(document.GetAllParts().Count()).IsEqualTo(65);
+        using var stream = GetStream(TestFiles.O09_Performance_typical_pptx);
+        using var document = PresentationDocument.Open(stream, false);
+        await Assert.That(document.GetAllParts().Count()).IsEqualTo(65);
 
-            // There is one audio part.
-            await Assert.That(document.DataParts).HasSingleItem();
-        }
+        // There is one audio part.
+        await Assert.That(document.DataParts).HasSingleItem();
     }
 
     /// <summary>
@@ -560,36 +542,34 @@ public class OpenXmlPackageTest
     [Test]
     public async Task CreateRelationshipToPartTest()
     {
-        using (var stream = GetStream(TestFiles.Autosave, true))
-        using (var doc = PresentationDocument.Open(stream, true))
-        {
-            var slide1 = doc.PresentationPart!.GetPartById("rId2");
-            var slide2 = doc.PresentationPart.GetPartById("rId3");
-            var slideLayout1 = slide1.GetPartById("rId1");
-            var slideLayout2 = slide2.GetPartById("rId1");
+        using var stream = GetStream(TestFiles.Autosave, true);
+        using var doc = PresentationDocument.Open(stream, true);
+        var slide1 = doc.PresentationPart!.GetPartById("rId2");
+        var slide2 = doc.PresentationPart.GetPartById("rId3");
+        var slideLayout1 = slide1.GetPartById("rId1");
+        var slideLayout2 = slide2.GetPartById("rId1");
 
-            // add slideLayout2 to slide1
-            slide1.DeletePart(slide1.GetPartById("rId1"));
+        // add slideLayout2 to slide1
+        slide1.DeletePart(slide1.GetPartById("rId1"));
 
-            Assert.ThrowsExactly<InvalidOperationException>(() => slide1.CreateRelationshipToPart(new SlideLayoutPart()));
+        Assert.ThrowsExactly<InvalidOperationException>(() => slide1.CreateRelationshipToPart(new SlideLayoutPart()));
 
-            var id = slide1.CreateRelationshipToPart(slideLayout2);
-            var part12 = slide1.GetPartById(id);
-            await Assert.That(part12).IsNotNull();
-            await Assert.That(part12).IsEqualTo(slideLayout2);
+        var id = slide1.CreateRelationshipToPart(slideLayout2);
+        var part12 = slide1.GetPartById(id);
+        await Assert.That(part12).IsNotNull();
+        await Assert.That(part12).IsEqualTo(slideLayout2);
 
-            // add slideLayout1 to slide2
-            slide2.DeletePart(slideLayout2);
+        // add slideLayout1 to slide2
+        slide2.DeletePart(slideLayout2);
 
-            // try to get exception
-            Assert.ThrowsExactly<InvalidOperationException>(() => slide2.CreateRelationshipToPart(new SlideLayoutPart()));
+        // try to get exception
+        Assert.ThrowsExactly<InvalidOperationException>(() => slide2.CreateRelationshipToPart(new SlideLayoutPart()));
 
-            var id2 = slide2.CreateRelationshipToPart(slideLayout1, "rId1001");
-            await Assert.That(id2).IsEqualTo("rId1001");
-            var part21 = slide2.GetPartById(id2);
-            await Assert.That(part21).IsNotNull();
-            await Assert.That(part21).IsEqualTo(slideLayout1);
-        }
+        var id2 = slide2.CreateRelationshipToPart(slideLayout1, "rId1001");
+        await Assert.That(id2).IsEqualTo("rId1001");
+        var part21 = slide2.GetPartById(id2);
+        await Assert.That(part21).IsNotNull();
+        await Assert.That(part21).IsEqualTo(slideLayout1);
     }
 
     [Test]
@@ -645,31 +625,29 @@ public class OpenXmlPackageTest
     [Test]
     public async Task ChangeDocumentTypeInternalTest()
     {
-        using (var stream = GetStream(TestFiles.May_12_04, true))
-        using (var doc = WordprocessingDocument.Open(stream, true))
+        using var stream = GetStream(TestFiles.May_12_04, true);
+        using var doc = WordprocessingDocument.Open(stream, true);
+        await Assert.That(doc.DocumentType).IsEqualTo(WordprocessingDocumentType.Document);
+        var hyperlinksBefore = doc.MainDocumentPart!.HyperlinkRelationships.ToArray();
+        var externalRelsBefore = doc.MainDocumentPart.ExternalRelationships.ToArray();
+
+        doc.ChangeDocumentType(WordprocessingDocumentType.Template);
+        await Assert.That(doc.DocumentType).IsEqualTo(WordprocessingDocumentType.Template);
+
+        var hyperlinksAfter = doc.MainDocumentPart.HyperlinkRelationships.ToArray();
+        var externalRelsAfter = doc.MainDocumentPart.ExternalRelationships.ToArray();
+
+        // all hyperlink relationships should be keeped.
+        await Assert.That(hyperlinksAfter.Length).IsEqualTo(hyperlinksBefore.Length);
+        for (var i = 0; i < hyperlinksBefore.Length; i++)
         {
-            await Assert.That(doc.DocumentType).IsEqualTo(WordprocessingDocumentType.Document);
-            var hyperlinksBefore = doc.MainDocumentPart!.HyperlinkRelationships.ToArray();
-            var externalRelsBefore = doc.MainDocumentPart.ExternalRelationships.ToArray();
-
-            doc.ChangeDocumentType(WordprocessingDocumentType.Template);
-            await Assert.That(doc.DocumentType).IsEqualTo(WordprocessingDocumentType.Template);
-
-            var hyperlinksAfter = doc.MainDocumentPart.HyperlinkRelationships.ToArray();
-            var externalRelsAfter = doc.MainDocumentPart.ExternalRelationships.ToArray();
-
-            // all hyperlink relationships should be keeped.
-            await Assert.That(hyperlinksAfter.Length).IsEqualTo(hyperlinksBefore.Length);
-            for (var i = 0; i < hyperlinksBefore.Length; i++)
-            {
-                await Assert.That(hyperlinksAfter[i].Id).IsEqualTo(hyperlinksBefore[i].Id);
-                await Assert.That(hyperlinksAfter[i].IsExternal).IsEqualTo(hyperlinksBefore[i].IsExternal);
-                await Assert.That(hyperlinksAfter[i].Uri).IsEqualTo(hyperlinksBefore[i].Uri);
-            }
-
-            // all external relationships should be keeped.
-            await Assert.That(externalRelsAfter.Length).IsEqualTo(externalRelsBefore.Length);
+            await Assert.That(hyperlinksAfter[i].Id).IsEqualTo(hyperlinksBefore[i].Id);
+            await Assert.That(hyperlinksAfter[i].IsExternal).IsEqualTo(hyperlinksBefore[i].IsExternal);
+            await Assert.That(hyperlinksAfter[i].Uri).IsEqualTo(hyperlinksBefore[i].Uri);
         }
+
+        // all external relationships should be keeped.
+        await Assert.That(externalRelsAfter.Length).IsEqualTo(externalRelsBefore.Length);
     }
 
     /// <summary>
@@ -678,38 +656,34 @@ public class OpenXmlPackageTest
     [Test]
     public async Task AutoSaveCreateTestDefault()
     {
-        using (var stream = new MemoryStream())
+        using var stream = new MemoryStream();
+        using (var doc = WordprocessingDocument.Create(stream, WordprocessingDocumentType.Document))
         {
-            using (var doc = WordprocessingDocument.Create(stream, WordprocessingDocumentType.Document))
-            {
-                doc.AddMainDocumentPart();
-                doc.MainDocumentPart!.Document = new();
-            }
+            doc.AddMainDocumentPart();
+            doc.MainDocumentPart!.Document = new();
+        }
 
-            // should be autosaved
-            using (var doc = WordprocessingDocument.Open(stream, false))
-            {
-                await Assert.That(doc.MainDocumentPart!.Document).IsNotNull();
-            }
+        // should be autosaved
+        using (var doc = WordprocessingDocument.Open(stream, false))
+        {
+            await Assert.That(doc.MainDocumentPart!.Document).IsNotNull();
         }
     }
 
     [Test]
     public async Task AutoSaveCreateTestFalse()
     {
-        using (var stream = new MemoryStream())
+        using var stream = new MemoryStream();
+        using (var doc = WordprocessingDocument.Create(stream, WordprocessingDocumentType.Document, false))
         {
-            using (var doc = WordprocessingDocument.Create(stream, WordprocessingDocumentType.Document, false))
-            {
-                doc.AddMainDocumentPart();
-                doc.MainDocumentPart!.Document = new();
-            }
+            doc.AddMainDocumentPart();
+            doc.MainDocumentPart!.Document = new();
+        }
 
-            // should not be autosaved
-            using (var doc = WordprocessingDocument.Open(stream, false))
-            {
-                await Assert.That(doc.MainDocumentPart!.Document).IsNull();
-            }
+        // should not be autosaved
+        using (var doc = WordprocessingDocument.Open(stream, false))
+        {
+            await Assert.That(doc.MainDocumentPart!.Document).IsNull();
         }
     }
 
@@ -719,94 +693,92 @@ public class OpenXmlPackageTest
     [Test]
     public async Task LoadPackageWithMediaReferenceTest()
     {
-        using (var stream = GetStream(TestFiles.Mediareference, true))
+        using var stream = GetStream(TestFiles.Mediareference, true);
+        using (var testDocument = PresentationDocument.Open(stream, true))
         {
-            using (var testDocument = PresentationDocument.Open(stream, true))
-            {
-                await Assert.That(testDocument.DataParts).HasSingleItem();
+            await Assert.That(testDocument.DataParts).HasSingleItem();
 
-                var slidePart1 = testDocument.PresentationPart!.SlideParts.First();
-                await Assert.That(slidePart1.DataPartReferenceRelationships).HasSingleItem();
-                await Assert.That(slidePart1.DataPartReferenceRelationships.First()).IsTypeOf<MediaReferenceRelationship>();
-                var mediaReference = slidePart1.DataPartReferenceRelationships.First() as MediaReferenceRelationship;
-                await Assert.That(mediaReference!.Container).IsSameReferenceAs(slidePart1);
+            var slidePart1 = testDocument.PresentationPart!.SlideParts.First();
+            await Assert.That(slidePart1.DataPartReferenceRelationships).HasSingleItem();
+            await Assert.That(slidePart1.DataPartReferenceRelationships.First()).IsTypeOf<MediaReferenceRelationship>();
+            var mediaReference = slidePart1.DataPartReferenceRelationships.First() as MediaReferenceRelationship;
+            await Assert.That(mediaReference!.Container).IsSameReferenceAs(slidePart1);
 
-                var slidePart2 = testDocument.PresentationPart.SlideParts.ElementAt(1);
-                await Assert.That(slidePart2.DataPartReferenceRelationships.Count()).IsEqualTo(2);
-                await Assert.That(slidePart2.DataPartReferenceRelationships.First().Container).IsSameReferenceAs(slidePart2);
-                await Assert.That(slidePart2.DataPartReferenceRelationships.Last().Container).IsSameReferenceAs(slidePart2);
+            var slidePart2 = testDocument.PresentationPart.SlideParts.ElementAt(1);
+            await Assert.That(slidePart2.DataPartReferenceRelationships.Count()).IsEqualTo(2);
+            await Assert.That(slidePart2.DataPartReferenceRelationships.First().Container).IsSameReferenceAs(slidePart2);
+            await Assert.That(slidePart2.DataPartReferenceRelationships.Last().Container).IsSameReferenceAs(slidePart2);
 
-                var dataPart = testDocument.DataParts.First();
-                await Assert.That(dataPart).IsTypeOf<MediaDataPart>();
-                await Assert.That(dataPart.OpenXmlPackage).IsSameReferenceAs(testDocument);
-                await Assert.That(dataPart.PackagePart).IsNotNull();
-                await Assert.That(dataPart.PackagePart).IsSameReferenceAs(testDocument.Package.GetPart(dataPart.Uri));
-                await Assert.That(dataPart.ContentType).IsEqualTo("audio/wav");
-                await Assert.That(dataPart.GetDataPartReferenceRelationships().Count()).IsEqualTo(3);
+            var dataPart = testDocument.DataParts.First();
+            await Assert.That(dataPart).IsTypeOf<MediaDataPart>();
+            await Assert.That(dataPart.OpenXmlPackage).IsSameReferenceAs(testDocument);
+            await Assert.That(dataPart.PackagePart).IsNotNull();
+            await Assert.That(dataPart.PackagePart).IsSameReferenceAs(testDocument.Package.GetPart(dataPart.Uri));
+            await Assert.That(dataPart.ContentType).IsEqualTo("audio/wav");
+            await Assert.That(dataPart.GetDataPartReferenceRelationships().Count()).IsEqualTo(3);
 
-                // Add a new reference
-                var newReference = slidePart1.AddAudioReferenceRelationship((MediaDataPart) mediaReference.DataPart);
-                await Assert.That(slidePart1.DataPartReferenceRelationships.Count()).IsEqualTo(2);
-                await Assert.That(newReference.Container).IsSameReferenceAs(slidePart1);
-                await Assert.That(newReference.DataPart).IsSameReferenceAs(mediaReference.DataPart);
+            // Add a new reference
+            var newReference = slidePart1.AddAudioReferenceRelationship((MediaDataPart) mediaReference.DataPart);
+            await Assert.That(slidePart1.DataPartReferenceRelationships.Count()).IsEqualTo(2);
+            await Assert.That(newReference.Container).IsSameReferenceAs(slidePart1);
+            await Assert.That(newReference.DataPart).IsSameReferenceAs(mediaReference.DataPart);
 
-                // delete the old reference
-                slidePart1.DeleteReferenceRelationship(mediaReference);
-                await Assert.That(slidePart1.DataPartReferenceRelationships).HasSingleItem();
-                await Assert.That(mediaReference.Container).IsNull();
+            // delete the old reference
+            slidePart1.DeleteReferenceRelationship(mediaReference);
+            await Assert.That(slidePart1.DataPartReferenceRelationships).HasSingleItem();
+            await Assert.That(mediaReference.Container).IsNull();
 
-                // delete one reference from slide2
-                var dataPartReference = slidePart2.DataPartReferenceRelationships.First();
-                slidePart2.DeleteReferenceRelationship(dataPartReference.Id);
-                await Assert.That(slidePart2.DataPartReferenceRelationships).HasSingleItem();
-                await Assert.That(mediaReference.Container).IsNull();
-            }
+            // delete one reference from slide2
+            var dataPartReference = slidePart2.DataPartReferenceRelationships.First();
+            slidePart2.DeleteReferenceRelationship(dataPartReference.Id);
+            await Assert.That(slidePart2.DataPartReferenceRelationships).HasSingleItem();
+            await Assert.That(mediaReference.Container).IsNull();
+        }
 
-            stream.Flush();
-            stream.Seek(0, SeekOrigin.Begin);
+        stream.Flush();
+        stream.Seek(0, SeekOrigin.Begin);
 
-            using (var testDocument = PresentationDocument.Open(stream, true))
-            {
-                await Assert.That(testDocument.DataParts).HasSingleItem();
+        using (var testDocument = PresentationDocument.Open(stream, true))
+        {
+            await Assert.That(testDocument.DataParts).HasSingleItem();
 
-                var slidePart1 = testDocument.PresentationPart!.SlideParts.First();
-                await Assert.That(slidePart1.DataPartReferenceRelationships).HasSingleItem();
-                await Assert.That(slidePart1.DataPartReferenceRelationships.First()).IsTypeOf<AudioReferenceRelationship>();
-                var audioReference = slidePart1.DataPartReferenceRelationships.First() as AudioReferenceRelationship;
-                await Assert.That(audioReference!.Container).IsSameReferenceAs(slidePart1);
+            var slidePart1 = testDocument.PresentationPart!.SlideParts.First();
+            await Assert.That(slidePart1.DataPartReferenceRelationships).HasSingleItem();
+            await Assert.That(slidePart1.DataPartReferenceRelationships.First()).IsTypeOf<AudioReferenceRelationship>();
+            var audioReference = slidePart1.DataPartReferenceRelationships.First() as AudioReferenceRelationship;
+            await Assert.That(audioReference!.Container).IsSameReferenceAs(slidePart1);
 
-                var slidePart2 = testDocument.PresentationPart.SlideParts.ElementAt(1);
-                await Assert.That(slidePart2.DataPartReferenceRelationships).HasSingleItem();
-                await Assert.That(slidePart2.DataPartReferenceRelationships.First().Container).IsSameReferenceAs(slidePart2);
+            var slidePart2 = testDocument.PresentationPart.SlideParts.ElementAt(1);
+            await Assert.That(slidePart2.DataPartReferenceRelationships).HasSingleItem();
+            await Assert.That(slidePart2.DataPartReferenceRelationships.First().Container).IsSameReferenceAs(slidePart2);
 
-                var dataPart = testDocument.DataParts.First();
-                await Assert.That(dataPart).IsTypeOf<MediaDataPart>();
-                await Assert.That(dataPart.OpenXmlPackage).IsSameReferenceAs(testDocument);
-                await Assert.That(dataPart.PackagePart).IsNotNull();
-                await Assert.That(dataPart.PackagePart).IsSameReferenceAs(testDocument.Package.GetPart(dataPart.Uri));
-                await Assert.That(dataPart.ContentType).IsEqualTo("audio/wav");
-                await Assert.That(dataPart.GetDataPartReferenceRelationships().Count()).IsEqualTo(2);
+            var dataPart = testDocument.DataParts.First();
+            await Assert.That(dataPart).IsTypeOf<MediaDataPart>();
+            await Assert.That(dataPart.OpenXmlPackage).IsSameReferenceAs(testDocument);
+            await Assert.That(dataPart.PackagePart).IsNotNull();
+            await Assert.That(dataPart.PackagePart).IsSameReferenceAs(testDocument.Package.GetPart(dataPart.Uri));
+            await Assert.That(dataPart.ContentType).IsEqualTo("audio/wav");
+            await Assert.That(dataPart.GetDataPartReferenceRelationships().Count()).IsEqualTo(2);
 
-                // remove all the reference
-                slidePart1.DeleteReferenceRelationship(audioReference);
-                slidePart2.DeleteReferenceRelationship(slidePart2.DataPartReferenceRelationships.First().Id);
+            // remove all the reference
+            slidePart1.DeleteReferenceRelationship(audioReference);
+            slidePart2.DeleteReferenceRelationship(slidePart2.DataPartReferenceRelationships.First().Id);
 
-                // dataPart is still there
-                dataPart = testDocument.DataParts.First();
-                await Assert.That(dataPart).IsTypeOf<MediaDataPart>();
-                await Assert.That(dataPart.OpenXmlPackage).IsSameReferenceAs(testDocument);
-                await Assert.That(dataPart.PackagePart).IsNotNull();
-                await Assert.That(dataPart.GetDataPartReferenceRelationships()).IsEmpty();
-            }
+            // dataPart is still there
+            dataPart = testDocument.DataParts.First();
+            await Assert.That(dataPart).IsTypeOf<MediaDataPart>();
+            await Assert.That(dataPart.OpenXmlPackage).IsSameReferenceAs(testDocument);
+            await Assert.That(dataPart.PackagePart).IsNotNull();
+            await Assert.That(dataPart.GetDataPartReferenceRelationships()).IsEmpty();
+        }
 
-            stream.Flush();
-            stream.Seek(0, SeekOrigin.Begin);
+        stream.Flush();
+        stream.Seek(0, SeekOrigin.Begin);
 
-            using (var testDocument = PresentationDocument.Open(stream, false))
-            {
-                // there should be no data part any more
-                await Assert.That(testDocument.DataParts).IsEmpty();
-            }
+        using (var testDocument = PresentationDocument.Open(stream, false))
+        {
+            // there should be no data part any more
+            await Assert.That(testDocument.DataParts).IsEmpty();
         }
     }
 
@@ -816,20 +788,16 @@ public class OpenXmlPackageTest
     [Test]
     public async Task MediaDataPartReferenceTest()
     {
-        using (var stream = new MemoryStream())
-        {
-            using (var doc = PresentationDocument.Create(stream, PresentationDocumentType.Presentation))
-            {
-                doc.AddPresentationPart();
-                var mediaDataPart = doc.CreateMediaDataPart("audio/wav", ".wav");
+        using var stream = new MemoryStream();
+        using var doc = PresentationDocument.Create(stream, PresentationDocumentType.Presentation);
+        doc.AddPresentationPart();
+        var mediaDataPart = doc.CreateMediaDataPart("audio/wav", ".wav");
 
-                await Assert.That(mediaDataPart.Uri.OriginalString).EndsWith(".wav");
+        await Assert.That(mediaDataPart.Uri.OriginalString).EndsWith(".wav");
 
-                var aviDataPart = doc.CreateMediaDataPart(MediaDataPartType.Avi);
+        var aviDataPart = doc.CreateMediaDataPart(MediaDataPartType.Avi);
 
-                await Assert.That(aviDataPart.Uri.OriginalString).EndsWith(".avi");
-            }
-        }
+        await Assert.That(aviDataPart.Uri.OriginalString).EndsWith(".avi");
     }
 
     // TODO: Remove test copy
@@ -840,10 +808,8 @@ public class OpenXmlPackageTest
             File.Delete(testFile);
         }
 
-        using (var writer = new BinaryWriter(new FileStream(testFile, FileMode.Create, FileAccess.ReadWrite)))
-        {
-            writer.Write(source, 0, source.Length);
-        }
+        using var writer = new BinaryWriter(new FileStream(testFile, FileMode.Create, FileAccess.ReadWrite));
+        writer.Write(source, 0, source.Length);
     }
 
     /// <summary>
@@ -854,15 +820,13 @@ public class OpenXmlPackageTest
     [Arguments(false)]
     public async Task StrictFileOpenTestWord(bool isEditable)
     {
-        using (var stream = GetStream(TestFiles.AnnotationRef, isEditable))
-        using (var doc = WordprocessingDocument.Open(stream, isEditable))
-        {
-            // Should open without exception.
+        using var stream = GetStream(TestFiles.AnnotationRef, isEditable);
+        using var doc = WordprocessingDocument.Open(stream, isEditable);
+        // Should open without exception.
 
-            // Referencing doc.MainDocumentPart.RootElement triggers to load the MainDocumentPart which underneath
-            // calls methods in XmlConvertingReader with the strictRelationshipFound flag enabled.
-            await Assert.That(doc.MainDocumentPart!.RootElement).IsNotNull();
-        }
+        // Referencing doc.MainDocumentPart.RootElement triggers to load the MainDocumentPart which underneath
+        // calls methods in XmlConvertingReader with the strictRelationshipFound flag enabled.
+        await Assert.That(doc.MainDocumentPart!.RootElement).IsNotNull();
     }
 
     /// <summary>
@@ -873,15 +837,13 @@ public class OpenXmlPackageTest
     [Arguments(false)]
     public async Task StrictFileOpenTestPowerpoint(bool isEditable)
     {
-        using (var stream = GetStream(TestFiles.Algn_tab_TabAlignment, isEditable))
-        using (var doc = PresentationDocument.Open(stream, isEditable))
-        {
-            // Should open without exception.
+        using var stream = GetStream(TestFiles.Algn_tab_TabAlignment, isEditable);
+        using var doc = PresentationDocument.Open(stream, isEditable);
+        // Should open without exception.
 
-            // Calling doc.PresentationPart.RootElement triggers to load the PresentationPart which underneath
-            // calls methods in XmlConvertingReader with the strictRelationshipFound flag enabled.
-            await Assert.That(doc.PresentationPart!.RootElement).IsNotNull();
-        }
+        // Calling doc.PresentationPart.RootElement triggers to load the PresentationPart which underneath
+        // calls methods in XmlConvertingReader with the strictRelationshipFound flag enabled.
+        await Assert.That(doc.PresentationPart!.RootElement).IsNotNull();
     }
 
     /// <summary>
@@ -892,15 +854,13 @@ public class OpenXmlPackageTest
     [Arguments(false)]
     public async Task StrictFileOpenTestExcelReadOnly(bool isEditable)
     {
-        using (var stream = GetStream(TestFiles.Comments, isEditable))
-        using (var doc = SpreadsheetDocument.Open(stream, isEditable))
-        {
-            // Should open without exception.
+        using var stream = GetStream(TestFiles.Comments, isEditable);
+        using var doc = SpreadsheetDocument.Open(stream, isEditable);
+        // Should open without exception.
 
-            // Referencing doc.WorkbookPart.RootElement triggers to load the WorkbookPart which underneath
-            // calls methods in XmlConvertingReader with the strictRelationshipFound flag enabled.
-            await Assert.That(doc.WorkbookPart!.RootElement).IsNotNull();
-        }
+        // Referencing doc.WorkbookPart.RootElement triggers to load the WorkbookPart which underneath
+        // calls methods in XmlConvertingReader with the strictRelationshipFound flag enabled.
+        await Assert.That(doc.WorkbookPart!.RootElement).IsNotNull();
     }
 
     /// <summary>
@@ -916,13 +876,11 @@ public class OpenXmlPackageTest
             MarkupCompatibilityProcessSettings = new(MarkupCompatibilityProcessMode.ProcessAllParts, FileFormatVersions.Office2013),
         };
 
-        using (var stream = GetStream(TestFiles.Youtube))
-        using (var doc = SpreadsheetDocument.Open(stream, false, settings2012))
-        {
-            var worksheetPart = doc.WorkbookPart!.WorksheetParts.First();
-            var webExtensionPart = worksheetPart.DrawingsPart!.WebExtensionParts.First();
+        using var stream = GetStream(TestFiles.Youtube);
+        using var doc = SpreadsheetDocument.Open(stream, false, settings2012);
+        var worksheetPart = doc.WorkbookPart!.WorksheetParts.First();
+        var webExtensionPart = worksheetPart.DrawingsPart!.WebExtensionParts.First();
 
-            await Assert.That(webExtensionPart).IsNotNull();
-        }
+        await Assert.That(webExtensionPart).IsNotNull();
     }
 }

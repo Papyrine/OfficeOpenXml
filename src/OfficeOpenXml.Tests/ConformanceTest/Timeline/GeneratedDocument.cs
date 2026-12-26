@@ -22,10 +22,8 @@ public static class GeneratedDocument
     // Creates a SpreadsheetDocument.
     public static void CreatePackage(Stream stream)
     {
-        using (SpreadsheetDocument package = SpreadsheetDocument.Create(stream, SpreadsheetDocumentType.Workbook))
-        {
-            CreateParts(package);
-        }
+        using SpreadsheetDocument package = SpreadsheetDocument.Create(stream, SpreadsheetDocumentType.Workbook);
+        CreateParts(package);
     }
 
     // Adds child parts and generates content of the specified part.

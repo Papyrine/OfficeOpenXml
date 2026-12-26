@@ -11,14 +11,12 @@ public class TestOffice2016
     [Arguments(TestFiles.Of16_10_symex_docx)]
     public async Task OF16_007_SymEx(string name)
     {
-        using (var stream = GetStream(name))
-        using (var wDoc = WordprocessingDocument.Open(stream, false))
-        {
-            var v = new OpenXmlValidator(FileFormatVersions.Office2016);
-            var errors = v.Validate(wDoc);
+        using var stream = GetStream(name);
+        using var wDoc = WordprocessingDocument.Open(stream, false);
+        var v = new OpenXmlValidator(FileFormatVersions.Office2016);
+        var errors = v.Validate(wDoc);
 
-            await Assert.That(errors).IsEmpty();
-        }
+        await Assert.That(errors).IsEmpty();
     }
 
 #if FALSE
@@ -78,14 +76,12 @@ public class TestOffice2016
 
     public async Task OF16_004_ValidatePptx_2013(string name)
     {
-        using (var stream = GetStream(name))
-        using (var pDoc = PresentationDocument.Open(stream, false))
-        {
-            var v = new OpenXmlValidator(FileFormatVersions.Office2013);
-            var errors = v.Validate(pDoc);
+        using var stream = GetStream(name);
+        using var pDoc = PresentationDocument.Open(stream, false);
+        var v = new OpenXmlValidator(FileFormatVersions.Office2013);
+        var errors = v.Validate(pDoc);
 
-            await Assert.That(errors).IsEmpty();
-        }
+        await Assert.That(errors).IsEmpty();
     }
 
     [Test]
@@ -100,14 +96,12 @@ public class TestOffice2016
 
     public async Task OF16_003_ValidateDocx_2013(string name)
     {
-        using (var stream = GetStream(name))
-        using (var wDoc = WordprocessingDocument.Open(stream, false))
-        {
-            var v = new OpenXmlValidator(FileFormatVersions.Office2013);
-            var errors = v.Validate(wDoc);
+        using var stream = GetStream(name);
+        using var wDoc = WordprocessingDocument.Open(stream, false);
+        var v = new OpenXmlValidator(FileFormatVersions.Office2013);
+        var errors = v.Validate(wDoc);
 
-            await Assert.That(errors).IsEmpty();
-        }
+        await Assert.That(errors).IsEmpty();
     }
 
     [Test]
@@ -117,14 +111,12 @@ public class TestOffice2016
 
     public async Task OF16_002_ValidatePptx_2016(string name)
     {
-        using (var stream = GetStream(name))
-        using (var pDoc = PresentationDocument.Open(stream, false))
-        {
-            var v = new OpenXmlValidator(FileFormatVersions.Office2016);
-            var errors = v.Validate(pDoc);
+        using var stream = GetStream(name);
+        using var pDoc = PresentationDocument.Open(stream, false);
+        var v = new OpenXmlValidator(FileFormatVersions.Office2016);
+        var errors = v.Validate(pDoc);
 
-            await Assert.That(errors).IsEmpty();
-        }
+        await Assert.That(errors).IsEmpty();
     }
 
     [Test]
@@ -139,14 +131,12 @@ public class TestOffice2016
 
     public async Task OF16_001_ValidateDocx_2016(string name)
     {
-        using (var stream = GetStream(name))
-        using (var wDoc = WordprocessingDocument.Open(stream, false))
-        {
-            var v = new OpenXmlValidator(FileFormatVersions.Office2016);
-            var errors = v.Validate(wDoc);
+        using var stream = GetStream(name);
+        using var wDoc = WordprocessingDocument.Open(stream, false);
+        var v = new OpenXmlValidator(FileFormatVersions.Office2016);
+        var errors = v.Validate(wDoc);
 
-            await Assert.That(errors).IsEmpty();
-        }
+        await Assert.That(errors).IsEmpty();
     }
 
     bool TestIfHasUnknownElement(OpenXmlElement element)

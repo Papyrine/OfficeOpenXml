@@ -298,27 +298,25 @@ public static partial class OpenXmlPartExtensions
             if (!xmlCompareSuccess)
             {
                 using var sourceStm = sourcePart.GetStream();
-                using (var targetStm = targetPart.GetStream())
+                using var targetStm = targetPart.GetStream();
+                if (sourceStm.Length != targetStm.Length)
                 {
-                    if (sourceStm.Length != targetStm.Length)
+                    return false;
+                }
+
+                int i;
+                int j;
+
+                do
+                {
+                    i = sourceStm.ReadByte();
+                    j = targetStm.ReadByte();
+                    if (i != j)
                     {
                         return false;
                     }
-
-                    int i;
-                    int j;
-
-                    do
-                    {
-                        i = sourceStm.ReadByte();
-                        j = targetStm.ReadByte();
-                        if (i != j)
-                        {
-                            return false;
-                        }
-                    }
-                    while (i != -1 && j != -1);
                 }
+                while (i != -1 && j != -1);
             }
         }
         else

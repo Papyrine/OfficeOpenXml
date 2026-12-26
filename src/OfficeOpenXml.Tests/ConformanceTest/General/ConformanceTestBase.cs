@@ -12,25 +12,23 @@ public abstract class ConformanceTestBase
 
     protected async Task SimpleReadWriteTest(ElementHandler preTest, Action<TElement> update, ElementHandler postTest)
     {
-        using (var stream = new MemoryStream())
+        using var stream = new MemoryStream();
+        var generator = new TGeneratedCode();
+        generator.CreatePackage(stream);
+
+        using (var package = OpenDocument(stream, true))
         {
-            var generator = new TGeneratedCode();
-            generator.CreatePackage(stream);
+            var elements = await GetElements(package);
 
-            using (var package = OpenDocument(stream, true))
-            {
-                var elements = await GetElements(package);
+            await preTest(elements.First());
+            update(elements.First());
+        }
 
-                await preTest(elements.First());
-                update(elements.First());
-            }
+        using (var package = OpenDocument(stream, false))
+        {
+            var elements = await GetElements(package);
 
-            using (var package = OpenDocument(stream, false))
-            {
-                var elements = await GetElements(package);
-
-                await postTest(elements.First());
-            }
+            await postTest(elements.First());
         }
     }
 

@@ -12,21 +12,17 @@ public class PptxTests01
     [Test]
     public async Task P007_PptxCreation_Package_Settings()
     {
-        using (var stream = GetStream(TestFiles.Presentation))
-        using (var package = Package.Open(stream))
+        using var stream = GetStream(TestFiles.Presentation);
+        using var package = Package.Open(stream);
+        var openSettings = new OpenSettings
         {
-            var openSettings = new OpenSettings
-            {
-                MarkupCompatibilityProcessSettings = new(MarkupCompatibilityProcessMode.ProcessAllParts, FileFormatVersions.Office2013),
-            };
+            MarkupCompatibilityProcessSettings = new(MarkupCompatibilityProcessMode.ProcessAllParts, FileFormatVersions.Office2013),
+        };
 
-            using (var doc = PresentationDocument.Open(package, openSettings))
-            {
-                var v = new OpenXmlValidator(FileFormatVersions.Office2013);
+        using var doc = PresentationDocument.Open(package, openSettings);
+        var v = new OpenXmlValidator(FileFormatVersions.Office2013);
 
-                await Assert.That(v.Validate(doc)).IsEmpty();
-            }
-        }
+        await Assert.That(v.Validate(doc)).IsEmpty();
     }
 
     [Test]
@@ -37,13 +33,11 @@ public class PptxTests01
             MarkupCompatibilityProcessSettings = new(MarkupCompatibilityProcessMode.ProcessAllParts, FileFormatVersions.Office2013),
         };
 
-        using (var stream = GetStream(TestFiles.Presentation))
-        using (var doc = PresentationDocument.Open(stream, false, openSettings))
-        {
-            var v = new OpenXmlValidator(FileFormatVersions.Office2013);
+        using var stream = GetStream(TestFiles.Presentation);
+        using var doc = PresentationDocument.Open(stream, false, openSettings);
+        var v = new OpenXmlValidator(FileFormatVersions.Office2013);
 
-            await Assert.That(v.Validate(doc)).IsEmpty();
-        }
+        await Assert.That(v.Validate(doc)).IsEmpty();
     }
 
     [Test]
@@ -54,28 +48,24 @@ public class PptxTests01
             MarkupCompatibilityProcessSettings = new(MarkupCompatibilityProcessMode.ProcessAllParts, FileFormatVersions.Office2013),
         };
 
-        using (var stream = GetStream(TestFiles.Presentation, true))
-        using (var doc = PresentationDocument.Open(stream, true, openSettings))
-        {
-            var v = new OpenXmlValidator(FileFormatVersions.Office2013);
+        using var stream = GetStream(TestFiles.Presentation, true);
+        using var doc = PresentationDocument.Open(stream, true, openSettings);
+        var v = new OpenXmlValidator(FileFormatVersions.Office2013);
 
-            await Assert.That(v.Validate(doc)).IsEmpty();
-        }
+        await Assert.That(v.Validate(doc)).IsEmpty();
     }
 
     [Test]
     public async Task P003_PptxCreation_Stream()
     {
-        using (var ms = new MemoryStream())
-        using (var doc = PresentationDocument.Create(ms, PresentationDocumentType.Presentation))
-        {
-            CreatePresentation(doc);
+        using var ms = new MemoryStream();
+        using var doc = PresentationDocument.Create(ms, PresentationDocumentType.Presentation);
+        CreatePresentation(doc);
 
-            var v = new OpenXmlValidator(FileFormatVersions.Office2013);
-            var errs = v.Validate(doc);
+        var v = new OpenXmlValidator(FileFormatVersions.Office2013);
+        var errs = v.Validate(doc);
 
-            await Assert.That(errs).IsEmpty();
-        }
+        await Assert.That(errs).IsEmpty();
     }
 
     static void CreatePresentation(PresentationDocument presentationDoc)
@@ -680,143 +670,139 @@ public class PptxTests01
     [Test]
     public async Task P002_Pptx_DeleteAdd_CoreExtendedProperties()
     {
-        using (var stream = GetStream(TestFiles.Presentation, true))
-        using (var doc = PresentationDocument.Open(stream, true))
+        using var stream = GetStream(TestFiles.Presentation, true);
+        using var doc = PresentationDocument.Open(stream, true);
+        var corePart = doc.CoreFilePropertiesPart;
+        var appPart = doc.ExtendedFilePropertiesPart;
+        var custFilePropsPart = doc.CustomFilePropertiesPart;
+
+        var thumbNailPart = doc.ThumbnailPart;
+
+        doc.DeletePart(corePart!);
+        doc.DeletePart(appPart!);
+
+        if (thumbNailPart is not null)
         {
-            var corePart = doc.CoreFilePropertiesPart;
-            var appPart = doc.ExtendedFilePropertiesPart;
-            var custFilePropsPart = doc.CustomFilePropertiesPart;
-
-            var thumbNailPart = doc.ThumbnailPart;
-
-            doc.DeletePart(corePart!);
-            doc.DeletePart(appPart!);
-
-            if (thumbNailPart is not null)
-            {
-                doc.DeletePart(thumbNailPart);
-            }
-
-            var coreFPP = doc.AddCoreFilePropertiesPart();
-            var coreFPPStream = coreFPP.GetStream();
-            using (var writer = new System.Xml.XmlTextWriter(coreFPPStream, Encoding.UTF8))
-            {
-                writer.WriteRaw("""
-                    <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-                    <cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:dcmitype="http://purl.org/dc/dcmitype/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
-                      <dc:title></dc:title>
-                      <dc:creator>Joey Daccord</dc:creator>
-                      <cp:lastModifiedBy>Joey Daccord</cp:lastModifiedBy>
-                      <cp:revision>2</cp:revision>
-                      <dcterms:created xsi:type="dcterms:W3CDTF">2025-06-12T19:21:34Z</dcterms:created>
-                      <dcterms:modified xsi:type="dcterms:W3CDTF">2025-06-12T21:23:11Z</dcterms:modified>
-                    </cp:coreProperties>
-                    """);
-                writer.Flush();
-            }
-
-            var appFPP = doc.AddExtendedFilePropertiesPart();
-            var appFPPStream = appFPP.GetStream();
-            using (var writer = new System.Xml.XmlTextWriter(appFPPStream, Encoding.UTF8))
-            {
-                writer.WriteRaw("""
-                    <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-                    <Properties xmlns="http://schemas.openxmlformats.org/officeDocument/2006/extended-properties" xmlns:vt="http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes">
-                      <TotalTime>12</TotalTime>
-                      <Words>0</Words>
-                      <Application>Microsoft Office PowerPoint</Application>
-                      <PresentationFormat>Widescreen</PresentationFormat>
-                      <Paragraphs>0</Paragraphs>
-                      <Slides>1</Slides>
-                      <Notes>0</Notes>
-                      <HiddenSlides>0</HiddenSlides>
-                      <MMClips>0</MMClips>
-                      <ScaleCrop>false</ScaleCrop>
-                      <HeadingPairs>
-                        <vt:vector size="6" baseType="variant">
-                          <vt:variant>
-                            <vt:lpstr>Fonts Used</vt:lpstr>
-                          </vt:variant>
-                          <vt:variant>
-                            <vt:i4>3</vt:i4>
-                          </vt:variant>
-                          <vt:variant>
-                            <vt:lpstr>Theme</vt:lpstr>
-                          </vt:variant>
-                          <vt:variant>
-                            <vt:i4>1</vt:i4>
-                          </vt:variant>
-                          <vt:variant>
-                            <vt:lpstr>Slide Titles</vt:lpstr>
-                          </vt:variant>
-                          <vt:variant>
-                            <vt:i4>1</vt:i4>
-                          </vt:variant>
-                        </vt:vector>
-                      </HeadingPairs>
-                      <TitlesOfParts>
-                        <vt:vector size="5" baseType="lpstr">
-                          <vt:lpstr>Aptos</vt:lpstr>
-                          <vt:lpstr>Aptos Display</vt:lpstr>
-                          <vt:lpstr>Arial</vt:lpstr>
-                          <vt:lpstr>Office Theme</vt:lpstr>
-                          <vt:lpstr>PowerPoint Presentation</vt:lpstr>
-                        </vt:vector>
-                      </TitlesOfParts>
-                      <Company></Company>
-                      <LinksUpToDate>false</LinksUpToDate>
-                      <SharedDoc>false</SharedDoc>
-                      <HyperlinksChanged>false</HyperlinksChanged>
-                      <AppVersion>16.0000</AppVersion>
-                    </Properties>
-                    """);
-            }
-
-            var custFPP = doc.AddCustomFilePropertiesPart();
-            var custFPPStream = custFPP.GetStream();
-            using (var writer = new System.Xml.XmlTextWriter(custFPPStream, Encoding.UTF8))
-            {
-                writer.WriteRaw("""
-                    <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-                    <Properties xmlns="http://schemas.openxmlformats.org/officeDocument/2006/custom-properties" xmlns:vt="http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes">
-                      <property fmtid="{D5CDD505-2E9C-101B-9397-08002B2CF9AE}" pid="2" name="MyCustomProp">
-                        <vt:lpwstr>foobar</vt:lpwstr>
-                      </property>
-                    </Properties>
-                    """);
-                writer.Flush();
-            }
-
-            doc.AddDigitalSignatureOriginPart();
-            doc.AddExtendedPart("relType", "contentType/xml", ".xml");
-
-            var tnPart = doc.AddThumbnailPart(ThumbnailPartType.Jpeg);
-            doc.DeletePart(tnPart);
-            tnPart = doc.AddThumbnailPart("image/jpg");
-
-            var v = new OpenXmlValidator(FileFormatVersions.Office2013);
-
-            await Assert.That(v.Validate(doc)).IsEmpty();
+            doc.DeletePart(thumbNailPart);
         }
+
+        var coreFPP = doc.AddCoreFilePropertiesPart();
+        var coreFPPStream = coreFPP.GetStream();
+        using (var writer = new System.Xml.XmlTextWriter(coreFPPStream, Encoding.UTF8))
+        {
+            writer.WriteRaw("""
+                            <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+                            <cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:dcmitype="http://purl.org/dc/dcmitype/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+                              <dc:title></dc:title>
+                              <dc:creator>Joey Daccord</dc:creator>
+                              <cp:lastModifiedBy>Joey Daccord</cp:lastModifiedBy>
+                              <cp:revision>2</cp:revision>
+                              <dcterms:created xsi:type="dcterms:W3CDTF">2025-06-12T19:21:34Z</dcterms:created>
+                              <dcterms:modified xsi:type="dcterms:W3CDTF">2025-06-12T21:23:11Z</dcterms:modified>
+                            </cp:coreProperties>
+                            """);
+            writer.Flush();
+        }
+
+        var appFPP = doc.AddExtendedFilePropertiesPart();
+        var appFPPStream = appFPP.GetStream();
+        using (var writer = new System.Xml.XmlTextWriter(appFPPStream, Encoding.UTF8))
+        {
+            writer.WriteRaw("""
+                            <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+                            <Properties xmlns="http://schemas.openxmlformats.org/officeDocument/2006/extended-properties" xmlns:vt="http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes">
+                              <TotalTime>12</TotalTime>
+                              <Words>0</Words>
+                              <Application>Microsoft Office PowerPoint</Application>
+                              <PresentationFormat>Widescreen</PresentationFormat>
+                              <Paragraphs>0</Paragraphs>
+                              <Slides>1</Slides>
+                              <Notes>0</Notes>
+                              <HiddenSlides>0</HiddenSlides>
+                              <MMClips>0</MMClips>
+                              <ScaleCrop>false</ScaleCrop>
+                              <HeadingPairs>
+                                <vt:vector size="6" baseType="variant">
+                                  <vt:variant>
+                                    <vt:lpstr>Fonts Used</vt:lpstr>
+                                  </vt:variant>
+                                  <vt:variant>
+                                    <vt:i4>3</vt:i4>
+                                  </vt:variant>
+                                  <vt:variant>
+                                    <vt:lpstr>Theme</vt:lpstr>
+                                  </vt:variant>
+                                  <vt:variant>
+                                    <vt:i4>1</vt:i4>
+                                  </vt:variant>
+                                  <vt:variant>
+                                    <vt:lpstr>Slide Titles</vt:lpstr>
+                                  </vt:variant>
+                                  <vt:variant>
+                                    <vt:i4>1</vt:i4>
+                                  </vt:variant>
+                                </vt:vector>
+                              </HeadingPairs>
+                              <TitlesOfParts>
+                                <vt:vector size="5" baseType="lpstr">
+                                  <vt:lpstr>Aptos</vt:lpstr>
+                                  <vt:lpstr>Aptos Display</vt:lpstr>
+                                  <vt:lpstr>Arial</vt:lpstr>
+                                  <vt:lpstr>Office Theme</vt:lpstr>
+                                  <vt:lpstr>PowerPoint Presentation</vt:lpstr>
+                                </vt:vector>
+                              </TitlesOfParts>
+                              <Company></Company>
+                              <LinksUpToDate>false</LinksUpToDate>
+                              <SharedDoc>false</SharedDoc>
+                              <HyperlinksChanged>false</HyperlinksChanged>
+                              <AppVersion>16.0000</AppVersion>
+                            </Properties>
+                            """);
+        }
+
+        var custFPP = doc.AddCustomFilePropertiesPart();
+        var custFPPStream = custFPP.GetStream();
+        using (var writer = new System.Xml.XmlTextWriter(custFPPStream, Encoding.UTF8))
+        {
+            writer.WriteRaw("""
+                            <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+                            <Properties xmlns="http://schemas.openxmlformats.org/officeDocument/2006/custom-properties" xmlns:vt="http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes">
+                              <property fmtid="{D5CDD505-2E9C-101B-9397-08002B2CF9AE}" pid="2" name="MyCustomProp">
+                                <vt:lpwstr>foobar</vt:lpwstr>
+                              </property>
+                            </Properties>
+                            """);
+            writer.Flush();
+        }
+
+        doc.AddDigitalSignatureOriginPart();
+        doc.AddExtendedPart("relType", "contentType/xml", ".xml");
+
+        var tnPart = doc.AddThumbnailPart(ThumbnailPartType.Jpeg);
+        doc.DeletePart(tnPart);
+        tnPart = doc.AddThumbnailPart("image/jpg");
+
+        var v = new OpenXmlValidator(FileFormatVersions.Office2013);
+
+        await Assert.That(v.Validate(doc)).IsEmpty();
     }
 
     [Test]
     [Arguments(TestFiles.Presentation, 0)]
     public async Task PptxValidation(string path, int expectedErrorCount)
     {
-        using (var stream = GetStream(path))
-        using (var doc = PresentationDocument.Open(stream, false))
-        {
-            var validator = new OpenXmlValidator(FileFormatVersions.Office2007);
-            var cnt = validator.Validate(doc).Count();
+        using var stream = GetStream(path);
+        using var doc = PresentationDocument.Open(stream, false);
+        var validator = new OpenXmlValidator(FileFormatVersions.Office2007);
+        var cnt = validator.Validate(doc).Count();
 
-            validator = new(FileFormatVersions.Office2010);
-            cnt += validator.Validate(doc).Count();
+        validator = new(FileFormatVersions.Office2010);
+        cnt += validator.Validate(doc).Count();
 
-            validator = new(FileFormatVersions.Office2013);
-            cnt += validator.Validate(doc).Count();
+        validator = new(FileFormatVersions.Office2013);
+        cnt += validator.Validate(doc).Count();
 
-            await Assert.That(cnt).IsEqualTo(expectedErrorCount);
-        }
+        await Assert.That(cnt).IsEqualTo(expectedErrorCount);
     }
 }

@@ -520,84 +520,82 @@ public class OpenXmlElementTest
     [Test]
     public async Task ElementCloneTest()
     {
-        using (var stream = GetStream(TestFiles.Mcdoc))
-        using (var doc = WordprocessingDocument.Open(stream, false))
+        using var stream = GetStream(TestFiles.Mcdoc);
+        using var doc = WordprocessingDocument.Open(stream, false);
+        // Shallow clone the body, which doesn't have attributes
+        var body = doc.MainDocumentPart!.Document!.Body;
+        var clonedBody = body!.CloneNode(false);
+        await Assert.That(clonedBody.HasChildren).IsFalse();
+        await Assert.That(clonedBody.HasAttributes).IsEqualTo(body.HasAttributes); // Cloned Body has no attributes.
+        await Assert.That(clonedBody.ExtendedAttributes.Count()).IsEqualTo(body.ExtendedAttributes.Count());
+
+        // Shallow clone the first paragraph, which has attributes
+        var paragraph = body.Descendants<Paragraph>().First();
+        var clonedParagraph = paragraph.CloneNode(false);
+        await Assert.That(clonedParagraph.HasChildren).IsFalse();
+        await Assert.That(clonedParagraph.HasAttributes).IsTrue();
+        await Assert.That(clonedParagraph.ParsedState.Attributes.Length).IsEqualTo(paragraph.ParsedState.Attributes.Length);
+        await Assert.That(clonedParagraph.ExtendedAttributes.Count()).IsEqualTo(paragraph.ExtendedAttributes.Count());
+
+        // Deep clone the document
+        var clonedDocument = doc.MainDocumentPart.Document.CloneNode(true);
+        await Assert.That(clonedDocument.HasChildren).IsTrue();
+        await Assert.That(clonedDocument.ChildElements.Count).IsEqualTo(doc.MainDocumentPart.Document.ChildElements.Count);
+        await Assert.That(clonedDocument.Descendants().Count()).IsEqualTo(doc.MainDocumentPart.Document.Descendants().Count());
+        using var docEnumerator = doc.MainDocumentPart.Document.Descendants().GetEnumerator();
+        foreach (var elem in clonedDocument.Descendants())
         {
-            // Shallow clone the body, which doesn't have attributes
-            var body = doc.MainDocumentPart!.Document!.Body;
-            var clonedBody = body!.CloneNode(false);
-            await Assert.That(clonedBody.HasChildren).IsFalse();
-            await Assert.That(clonedBody.HasAttributes).IsEqualTo(body.HasAttributes); // Cloned Body has no attributes.
-            await Assert.That(clonedBody.ExtendedAttributes.Count()).IsEqualTo(body.ExtendedAttributes.Count());
+            await Assert.That(docEnumerator.MoveNext()).IsTrue();
+            var curElem = docEnumerator.Current;
+            await Assert.That(elem.GetType()).IsEqualTo(curElem.GetType());
+            await Assert.That(elem.NamespaceUri).IsEqualTo(curElem.NamespaceUri);
+            await Assert.That(elem.XmlQualifiedName).IsEqualTo(curElem.XmlQualifiedName);
+            await Assert.That(elem.ParsedState.Attributes.Length).IsEqualTo(curElem.ParsedState.Attributes.Length);
 
-            // Shallow clone the first paragraph, which has attributes
-            var paragraph = body.Descendants<Paragraph>().First();
-            var clonedParagraph = paragraph.CloneNode(false);
-            await Assert.That(clonedParagraph.HasChildren).IsFalse();
-            await Assert.That(clonedParagraph.HasAttributes).IsTrue();
-            await Assert.That(clonedParagraph.ParsedState.Attributes.Length).IsEqualTo(paragraph.ParsedState.Attributes.Length);
-            await Assert.That(clonedParagraph.ExtendedAttributes.Count()).IsEqualTo(paragraph.ExtendedAttributes.Count());
-
-            // Deep clone the document
-            var clonedDocument = doc.MainDocumentPart.Document.CloneNode(true);
-            await Assert.That(clonedDocument.HasChildren).IsTrue();
-            await Assert.That(clonedDocument.ChildElements.Count).IsEqualTo(doc.MainDocumentPart.Document.ChildElements.Count);
-            await Assert.That(clonedDocument.Descendants().Count()).IsEqualTo(doc.MainDocumentPart.Document.Descendants().Count());
-            var docEnumerator = doc.MainDocumentPart.Document.Descendants().GetEnumerator();
-            foreach (var elem in clonedDocument.Descendants())
+            await Assert.That(elem.ExtendedAttributes.Count()).IsEqualTo(curElem.ExtendedAttributes.Count());
+            var a1 = curElem.ExtendedAttributes.ToArray();
+            var a2 = elem.ExtendedAttributes.ToArray();
+            for (var i = 0; i < a1.Length; i++)
             {
-                await Assert.That(docEnumerator.MoveNext()).IsTrue();
-                var curElem = docEnumerator.Current;
-                await Assert.That(elem.GetType()).IsEqualTo(curElem.GetType());
-                await Assert.That(elem.NamespaceUri).IsEqualTo(curElem.NamespaceUri);
-                await Assert.That(elem.XmlQualifiedName).IsEqualTo(curElem.XmlQualifiedName);
-                await Assert.That(elem.ParsedState.Attributes.Length).IsEqualTo(curElem.ParsedState.Attributes.Length);
-
-                await Assert.That(elem.ExtendedAttributes.Count()).IsEqualTo(curElem.ExtendedAttributes.Count());
-                var a1 = curElem.ExtendedAttributes.ToArray();
-                var a2 = elem.ExtendedAttributes.ToArray();
-                for (var i = 0; i < a1.Length; i++)
-                {
-                    await Assert.That(a2[i].NamespaceUri).IsEqualTo(a1[i].NamespaceUri);
-                    await Assert.That(a2[i].LocalName).IsEqualTo(a1[i].LocalName);
-                    await Assert.That(a2[i].Value).IsEqualTo(a1[i].Value);
-                }
-
-                await Assert.That(elem.MCAttributes is null).IsEqualTo(curElem.MCAttributes is null);
-                if (curElem is OpenXmlLeafTextElement)
-                {
-                    await Assert.That(((OpenXmlLeafTextElement) elem).Text).IsEqualTo(((OpenXmlLeafTextElement) curElem).Text);
-                }
+                await Assert.That(a2[i].NamespaceUri).IsEqualTo(a1[i].NamespaceUri);
+                await Assert.That(a2[i].LocalName).IsEqualTo(a1[i].LocalName);
+                await Assert.That(a2[i].Value).IsEqualTo(a1[i].Value);
             }
 
-            // Deep clone the unknown element
-            var unknown = doc.MainDocumentPart.Document.Descendants<OpenXmlUnknownElement>().Where(e => e.LocalName == "wsp").First();
-            var clonedUnknown = unknown.CloneNode(true);
-            await Assert.That(clonedUnknown.OuterXml).IsEqualTo(unknown.OuterXml);
-
-            // Clone the OpenXmlMiscNode
-            var miscNode = new OpenXmlMiscNode(XmlNodeType.Comment, "<!-- my comment -->");
-            var clonedMiscNode = miscNode.CloneNode(true) as OpenXmlMiscNode;
-            await Assert.That(clonedMiscNode).IsNotNull();
-            await Assert.That(clonedMiscNode.XmlNodeType).IsEqualTo(miscNode.XmlNodeType);
-            await Assert.That(clonedMiscNode.OuterXml).IsEqualTo(miscNode.OuterXml);
-
-            // Shallow clone mc element
-            var acb = body.Descendants<AlternateContent>().First();
-            acb.MCAttributes = new();
-            acb.MCAttributes.Ignorable = "w14";
-            acb.MCAttributes.MustUnderstand = "wp";
-            acb.MCAttributes.PreserveAttributes = "a";
-            acb.MCAttributes.PreserveElements = "w14";
-            acb.MCAttributes.ProcessContent = "wp";
-            var clonedAcb = acb.CloneNode(false);
-            await Assert.That(clonedAcb.MCAttributes).IsNotNull();
-            await Assert.That(clonedAcb.MCAttributes.Ignorable!.Value).IsEqualTo(acb.MCAttributes.Ignorable.Value);
-            await Assert.That(clonedAcb.MCAttributes.MustUnderstand!.Value).IsEqualTo(acb.MCAttributes.MustUnderstand.Value);
-            await Assert.That(clonedAcb.MCAttributes.PreserveAttributes!.Value).IsEqualTo(acb.MCAttributes.PreserveAttributes.Value);
-            await Assert.That(clonedAcb.MCAttributes.PreserveElements!.Value).IsEqualTo(acb.MCAttributes.PreserveElements.Value);
-            await Assert.That(clonedAcb.MCAttributes.ProcessContent!.Value).IsEqualTo(acb.MCAttributes.ProcessContent.Value);
+            await Assert.That(elem.MCAttributes is null).IsEqualTo(curElem.MCAttributes is null);
+            if (curElem is OpenXmlLeafTextElement)
+            {
+                await Assert.That(((OpenXmlLeafTextElement) elem).Text).IsEqualTo(((OpenXmlLeafTextElement) curElem).Text);
+            }
         }
+
+        // Deep clone the unknown element
+        var unknown = doc.MainDocumentPart.Document.Descendants<OpenXmlUnknownElement>().Where(e => e.LocalName == "wsp").First();
+        var clonedUnknown = unknown.CloneNode(true);
+        await Assert.That(clonedUnknown.OuterXml).IsEqualTo(unknown.OuterXml);
+
+        // Clone the OpenXmlMiscNode
+        var miscNode = new OpenXmlMiscNode(XmlNodeType.Comment, "<!-- my comment -->");
+        var clonedMiscNode = miscNode.CloneNode(true) as OpenXmlMiscNode;
+        await Assert.That(clonedMiscNode).IsNotNull();
+        await Assert.That(clonedMiscNode.XmlNodeType).IsEqualTo(miscNode.XmlNodeType);
+        await Assert.That(clonedMiscNode.OuterXml).IsEqualTo(miscNode.OuterXml);
+
+        // Shallow clone mc element
+        var acb = body.Descendants<AlternateContent>().First();
+        acb.MCAttributes = new();
+        acb.MCAttributes.Ignorable = "w14";
+        acb.MCAttributes.MustUnderstand = "wp";
+        acb.MCAttributes.PreserveAttributes = "a";
+        acb.MCAttributes.PreserveElements = "w14";
+        acb.MCAttributes.ProcessContent = "wp";
+        var clonedAcb = acb.CloneNode(false);
+        await Assert.That(clonedAcb.MCAttributes).IsNotNull();
+        await Assert.That(clonedAcb.MCAttributes.Ignorable!.Value).IsEqualTo(acb.MCAttributes.Ignorable.Value);
+        await Assert.That(clonedAcb.MCAttributes.MustUnderstand!.Value).IsEqualTo(acb.MCAttributes.MustUnderstand.Value);
+        await Assert.That(clonedAcb.MCAttributes.PreserveAttributes!.Value).IsEqualTo(acb.MCAttributes.PreserveAttributes.Value);
+        await Assert.That(clonedAcb.MCAttributes.PreserveElements!.Value).IsEqualTo(acb.MCAttributes.PreserveElements.Value);
+        await Assert.That(clonedAcb.MCAttributes.ProcessContent!.Value).IsEqualTo(acb.MCAttributes.ProcessContent.Value);
     }
 
     /// <summary>
@@ -651,7 +649,7 @@ public class OpenXmlElementTest
 
         await Assert.That(p.ChildElements.Count).IsEqualTo(4);
 
-        var enumerator = p.ChildElements.GetEnumerator();
+        using var enumerator = p.ChildElements.GetEnumerator();
         await Assert.That(enumerator.MoveNext()).IsTrue();
         await Assert.That(enumerator.Current).IsSameReferenceAs(pPr);
 
@@ -834,53 +832,51 @@ public class OpenXmlElementTest
     [Test]
     public async Task WriterWithNsTest()
     {
-        using (var memStream = new MemoryStream())
+        using var memStream = new MemoryStream();
+        using (var target = new OpenXmlPartWriter(memStream))
         {
-            using (var target = new OpenXmlPartWriter(memStream))
-            {
-                target.WriteStartDocument();
-                target.WriteStartElement(new Document());
+            target.WriteStartDocument();
+            target.WriteStartElement(new Document());
 
-                target.WriteStartElement(new Body(), [new("a:a", "http://aa", "ab")]);
+            target.WriteStartElement(new Body(), [new("a:a", "http://aa", "ab")]);
 
-                target.WriteStartElement(new Paragraph(), null!, null!);
-                target.WriteEndElement();
+            target.WriteStartElement(new Paragraph(), null!, null!);
+            target.WriteEndElement();
 
-                var ns = new List<KeyValuePair<string, string>>();
-                var item = new KeyValuePair<string, string>("b", "http://aaa");
-                ns.Add(item);
-                target.WriteStartElement(new Table(), null!, ns);
-                target.WriteEndElement();
+            var ns = new List<KeyValuePair<string, string>>();
+            var item = new KeyValuePair<string, string>("b", "http://aaa");
+            ns.Add(item);
+            target.WriteStartElement(new Table(), null!, ns);
+            target.WriteEndElement();
 
-                target.WriteEndElement();
+            target.WriteEndElement();
 
-                target.WriteEndElement();
-                target.Close();
-            }
+            target.WriteEndElement();
+            target.Close();
+        }
 
-            memStream.Flush();
-            memStream.Seek(0, SeekOrigin.Begin);
+        memStream.Flush();
+        memStream.Seek(0, SeekOrigin.Begin);
 
-            using (var reader = new WordprocessingDocumentPartReader(memStream))
-            {
-                // <w:document>
-                reader.Read();
-                await Assert.That(reader.NamespaceDeclarations).HasSingleItem();
+        using (var reader = new WordprocessingDocumentPartReader(memStream))
+        {
+            // <w:document>
+            reader.Read();
+            await Assert.That(reader.NamespaceDeclarations).HasSingleItem();
 
-                // <w:body>
-                reader.Read();
-                await Assert.That(reader.NamespaceDeclarations).HasSingleItem();
+            // <w:body>
+            reader.Read();
+            await Assert.That(reader.NamespaceDeclarations).HasSingleItem();
 
-                // <w:p>
-                reader.ReadFirstChild();
-                await Assert.That(reader.ElementType.Name).EndsWith("Paragraph");
-                await Assert.That(reader.NamespaceDeclarations).IsEmpty();
+            // <w:p>
+            reader.ReadFirstChild();
+            await Assert.That(reader.ElementType.Name).EndsWith("Paragraph");
+            await Assert.That(reader.NamespaceDeclarations).IsEmpty();
 
-                // <w:p>
-                reader.ReadNextSibling();
-                await Assert.That(reader.ElementType.Name).EndsWith("Table");
-                await Assert.That(reader.NamespaceDeclarations).HasSingleItem();
-            }
+            // <w:p>
+            reader.ReadNextSibling();
+            await Assert.That(reader.ElementType.Name).EndsWith("Table");
+            await Assert.That(reader.NamespaceDeclarations).HasSingleItem();
         }
     }
 

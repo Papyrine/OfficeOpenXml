@@ -22,10 +22,8 @@ public class GeneratedDocument
     public static void CreatePackage(Stream stream)
     {
         var generator = new GeneratedDocument();
-        using (PresentationDocument package = PresentationDocument.Create(stream, PresentationDocumentType.Presentation))
-        {
-            generator.CreateParts(package);
-        }
+        using PresentationDocument package = PresentationDocument.Create(stream, PresentationDocumentType.Presentation);
+        generator.CreateParts(package);
     }
 
     // Adds child parts and generates content of the specified part.
@@ -126,10 +124,8 @@ public class GeneratedDocument
     // Generates content of thumbnailPart1.
     void GenerateThumbnailPart1Content(ThumbnailPart thumbnailPart1)
     {
-        using (Stream data = GetBinaryDataStream(thumbnailPart1Data))
-        {
-            thumbnailPart1.FeedData(data);
-        }
+        using Stream data = GetBinaryDataStream(thumbnailPart1Data);
+        thumbnailPart1.FeedData(data);
     }
 
     // Generates content of presentationPart1.
@@ -7065,10 +7061,8 @@ public class GeneratedDocument
     // Generates content of imagePart1.
     void GenerateImagePart1Content(ImagePart imagePart1)
     {
-        using (Stream data = GetBinaryDataStream(imagePart1Data))
-        {
-            imagePart1.FeedData(data);
-        }
+        using Stream data = GetBinaryDataStream(imagePart1Data);
+        imagePart1.FeedData(data);
     }
 
     // Generates content of slideLayoutPart5.

@@ -32,10 +32,8 @@ public class GeneratedClass001
     // Creates a WordprocessingDocument.
     public void CreatePackage(Stream stream)
     {
-        using (WordprocessingDocument package = WordprocessingDocument.Create(stream, WordprocessingDocumentType.Document))
-        {
-            CreateParts(package);
-        }
+        using WordprocessingDocument package = WordprocessingDocument.Create(stream, WordprocessingDocumentType.Document);
+        CreateParts(package);
     }
 
     // Adds child parts and generates content of the specified part.
@@ -15169,10 +15167,8 @@ public class GeneratedClass001
     // Generates content of embeddedPackagePart1.
     void GenerateEmbeddedPackagePart1Content(EmbeddedPackagePart embeddedPackagePart1)
     {
-        using (Stream data = GetBinaryDataStream(embeddedPackagePart1Data))
-        {
-            embeddedPackagePart1.FeedData(data);
-        }
+        using Stream data = GetBinaryDataStream(embeddedPackagePart1Data);
+        embeddedPackagePart1.FeedData(data);
     }
 
     // Generates content of headerPart1.
@@ -15421,10 +15417,8 @@ public class GeneratedClass001
     // Generates content of imagePart1.
     void GenerateImagePart1Content(ImagePart imagePart1)
     {
-        using (Stream data = GetBinaryDataStream(imagePart1Data))
-        {
-            imagePart1.FeedData(data);
-        }
+        using Stream data = GetBinaryDataStream(imagePart1Data);
+        imagePart1.FeedData(data);
     }
 
     // Generates content of footerPart1.
@@ -27102,10 +27096,8 @@ public class GeneratedClass001
     // Generates content of imagePart2.
     void GenerateImagePart2Content(ImagePart imagePart2)
     {
-        using (Stream data = GetBinaryDataStream(imagePart2Data))
-        {
-            imagePart2.FeedData(data);
-        }
+        using Stream data = GetBinaryDataStream(imagePart2Data);
+        imagePart2.FeedData(data);
     }
 
     // Generates content of footerPart3.
@@ -27161,10 +27153,8 @@ public class GeneratedClass001
     // Generates content of customXmlPart1.
     void GenerateCustomXmlPart1Content(CustomXmlPart customXmlPart1)
     {
-        using (XmlWriter writer = XmlWriter.Create(customXmlPart1.GetStream(FileMode.Create)))
-        {
-            writer.WriteRaw("<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?><CoverPageProperties xmlns=\"http://schemas.microsoft.com/office/2006/coverPageProps\"><PublishDate/><Abstract>This is my interesting abstract</Abstract><CompanyAddress/><CompanyPhone/><CompanyFax/><CompanyEmail/></CoverPageProperties>");
-        }
+        using XmlWriter writer = XmlWriter.Create(customXmlPart1.GetStream(FileMode.Create));
+        writer.WriteRaw("<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?><CoverPageProperties xmlns=\"http://schemas.microsoft.com/office/2006/coverPageProps\"><PublishDate/><Abstract>This is my interesting abstract</Abstract><CompanyAddress/><CompanyPhone/><CompanyFax/><CompanyEmail/></CoverPageProperties>");
     }
 
     // Generates content of customXmlPropertiesPart1.
@@ -27344,10 +27334,8 @@ public class GeneratedClass001
     // Generates content of imagePart3.
     void GenerateImagePart3Content(ImagePart imagePart3)
     {
-        using (Stream data = GetBinaryDataStream(imagePart3Data))
-        {
-            imagePart3.FeedData(data);
-        }
+        using Stream data = GetBinaryDataStream(imagePart3Data);
+        imagePart3.FeedData(data);
     }
 
     // Generates content of footerPart4.
@@ -35276,10 +35264,8 @@ public class GeneratedClass001
     // Generates content of embeddedPackagePart2.
     void GenerateEmbeddedPackagePart2Content(EmbeddedPackagePart embeddedPackagePart2)
     {
-        using (Stream data = GetBinaryDataStream(embeddedPackagePart2Data))
-        {
-            embeddedPackagePart2.FeedData(data);
-        }
+        using Stream data = GetBinaryDataStream(embeddedPackagePart2Data);
+        embeddedPackagePart2.FeedData(data);
     }
 
     // Generates content of headerPart7.

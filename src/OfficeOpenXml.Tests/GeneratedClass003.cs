@@ -17,10 +17,8 @@ public class GeneratedClass003
     // Creates a WordprocessingDocument.
     public void CreatePackage(Stream stream)
     {
-        using (WordprocessingDocument package = WordprocessingDocument.Create(stream, WordprocessingDocumentType.Document))
-        {
-            CreateParts(package);
-        }
+        using WordprocessingDocument package = WordprocessingDocument.Create(stream, WordprocessingDocumentType.Document);
+        CreateParts(package);
     }
 
     // Adds child parts and generates content of the specified part.
@@ -5872,10 +5870,8 @@ public class GeneratedClass003
     // Generates content of customXmlPart1.
     void GenerateCustomXmlPart1Content(CustomXmlPart customXmlPart1)
     {
-        using (XmlWriter writer = XmlWriter.Create(customXmlPart1.GetStream(FileMode.Create)))
-        {
-            writer.WriteRaw("<?xml version=\"1.0\" encoding=\"utf-8\"?><Root><Name>Eric White</Name><Company>Microsoft Corporation</Company><Address>One Microsoft Way</Address><City>Redmond</City><State>WA</State><Country>USA</Country><PostalCode>98052</PostalCode></Root>");
-        }
+        using XmlWriter writer = XmlWriter.Create(customXmlPart1.GetStream(FileMode.Create));
+        writer.WriteRaw("<?xml version=\"1.0\" encoding=\"utf-8\"?><Root><Name>Eric White</Name><Company>Microsoft Corporation</Company><Address>One Microsoft Way</Address><City>Redmond</City><State>WA</State><Country>USA</Country><PostalCode>98052</PostalCode></Root>");
     }
 
     // Generates content of customXmlPropertiesPart1.

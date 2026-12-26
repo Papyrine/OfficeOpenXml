@@ -25,12 +25,10 @@ public static class PackageAssert
 
         byte[] GetBytes(Stream stream)
         {
-            using (var ms = new MemoryStream())
-            {
-                stream.CopyTo(ms);
+            using var ms = new MemoryStream();
+            stream.CopyTo(ms);
 
-                return ms.ToArray();
-            }
+            return ms.ToArray();
         }
 
         await Assert.That(second.GetAllParts().Count()).IsEqualTo(first.GetAllParts().Count());
@@ -47,11 +45,9 @@ public static class PackageAssert
             }
             else
             {
-                using (var firstStream = f.GetStream())
-                using (var secondStream = s.GetStream())
-                {
-                    await Assert.That(GetBytes(secondStream)).IsEquivalentTo(GetBytes(firstStream), CollectionOrdering.Matching);
-                }
+                using var firstStream = f.GetStream();
+                using var secondStream = s.GetStream();
+                await Assert.That(GetBytes(secondStream)).IsEquivalentTo(GetBytes(firstStream), CollectionOrdering.Matching);
             }
         }
     }

@@ -86,10 +86,8 @@ public abstract class OpenXmlPartRootElement : OpenXmlCompositeElement
         // Accessed before stream as it may cause the stream to reload
         var strictRelationshipFound = openXmlPart.OpenXmlPackage.StrictRelationshipFound;
 
-        using (var partStream = openXmlPart.GetStream(FileMode.Open))
-        {
-            LoadFromPart(openXmlPart, partStream, strictRelationshipFound);
-        }
+        using var partStream = openXmlPart.GetStream(FileMode.Open);
+        LoadFromPart(openXmlPart, partStream, strictRelationshipFound);
     }
 
     /// <summary>

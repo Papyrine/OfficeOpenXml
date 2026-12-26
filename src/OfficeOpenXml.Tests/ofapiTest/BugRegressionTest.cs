@@ -666,20 +666,18 @@ public class BugRegressionTest : OpenXmlDomTestBase
     [Test]
     public async Task Bug396358()
     {
-        using (var stream = GetStream(TestFiles.Mailmerge, true))
-        using (var doc = WordprocessingDocument.Open(stream, true))
-        {
-            var part = doc.MainDocumentPart!.DocumentSettingsPart!.MailMergeRecipientDataPart;
+        using var stream = GetStream(TestFiles.Mailmerge, true);
+        using var doc = WordprocessingDocument.Open(stream, true);
+        var part = doc.MainDocumentPart!.DocumentSettingsPart!.MailMergeRecipientDataPart;
 
-            await Assert.That(part!.MailMergeRecipients).IsNull();
-            await Assert.That(part.Recipients).IsNotNull();
-            await Assert.That(part.PartRootElement).IsNotNull();
-            await Assert.That(part.PartRootElement).IsTypeOf<Recipients>();
+        await Assert.That(part!.MailMergeRecipients).IsNull();
+        await Assert.That(part.Recipients).IsNotNull();
+        await Assert.That(part.PartRootElement).IsNotNull();
+        await Assert.That(part.PartRootElement).IsTypeOf<Recipients>();
 
-            part.Recipients = new();
+        part.Recipients = new();
 
-            Assert.ThrowsExactly<InvalidOperationException>(() => part.MailMergeRecipients = new());
-        }
+        Assert.ThrowsExactly<InvalidOperationException>(() => part.MailMergeRecipients = new());
     }
 
     [Test]
@@ -690,15 +688,13 @@ public class BugRegressionTest : OpenXmlDomTestBase
             MarkupCompatibilityProcessSettings = new(MarkupCompatibilityProcessMode.ProcessAllParts, FileFormatVersions.Office2007),
         };
 
-        using (var stream = GetStream(TestFiles.Animation, true))
-        using (var doc = PresentationDocument.Open(stream, true, s))
-        {
-            var sp = doc.PresentationPart!.GetPartById("rId4") as SlidePart;
-            var t = sp!.Slide!.ChildElements[2] as Transition;
+        using var stream = GetStream(TestFiles.Animation, true);
+        using var doc = PresentationDocument.Open(stream, true, s);
+        var sp = doc.PresentationPart!.GetPartById("rId4") as SlidePart;
+        var t = sp!.Slide!.ChildElements[2] as Transition;
 
-            await Assert.That(t!.ExtendedAttributes).IsEmpty();
-            await Assert.That(t.NamespaceDeclarations).HasSingleItem();
-        }
+        await Assert.That(t!.ExtendedAttributes).IsEmpty();
+        await Assert.That(t.NamespaceDeclarations).HasSingleItem();
     }
 
     [Test]

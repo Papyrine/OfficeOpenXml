@@ -26,18 +26,16 @@ public class TestEntities
     /// </summary>
     public TestEntities(Stream stream)
     {
-        using (var package = PresentationDocument.Open(stream, false))
-        {
-            // Get Extension Uri value
-            var comment = GetComment(package.PresentationPart!.SlideParts, 1);
-            var threadingInfo = comment.CommentExtensionList!.Descendants<P15.ThreadingInfo>().Single();
-            var commentExtension = (CommentExtension)threadingInfo.Parent!;
-            ThreadingInfoExtUri = commentExtension.Uri;
+        using var package = PresentationDocument.Open(stream, false);
+        // Get Extension Uri value
+        var comment = GetComment(package.PresentationPart!.SlideParts, 1);
+        var threadingInfo = comment.CommentExtensionList!.Descendants<P15.ThreadingInfo>().Single();
+        var commentExtension = (CommentExtension)threadingInfo.Parent!;
+        ThreadingInfoExtUri = commentExtension.Uri;
 
-            if (string.IsNullOrEmpty(ThreadingInfoExtUri))
-            {
-                throw new("Uri attribute value in Extension element is not set.");
-            }
+        if (string.IsNullOrEmpty(ThreadingInfoExtUri))
+        {
+            throw new("Uri attribute value in Extension element is not set.");
         }
     }
 
@@ -46,14 +44,12 @@ public class TestEntities
     /// </summary>
     internal void EditElements(Stream stream)
     {
-        using (var package = PresentationDocument.Open(stream, true))
-        {
-            var comment = GetComment(package.PresentationPart!.SlideParts, 1);
-            var threadingInfo = comment.CommentExtensionList!.Descendants<P15.ThreadingInfo>().Single();
-            threadingInfo.TimeZoneBias!.Value = timeZoneBiasValue;
+        using var package = PresentationDocument.Open(stream, true);
+        var comment = GetComment(package.PresentationPart!.SlideParts, 1);
+        var threadingInfo = comment.CommentExtensionList!.Descendants<P15.ThreadingInfo>().Single();
+        threadingInfo.TimeZoneBias!.Value = timeZoneBiasValue;
 
-            Console.WriteLine("Edited ThreadingInfo value.");
-        }
+        Console.WriteLine("Edited ThreadingInfo value.");
     }
 
     /// <summary>
@@ -61,13 +57,11 @@ public class TestEntities
     /// </summary>
     internal async Task VerifyElements(Stream stream)
     {
-        using (var package = PresentationDocument.Open(stream, false))
-        {
-            var comment = GetComment(package.PresentationPart!.SlideParts, 1);
-            var threadingInfo = comment.CommentExtensionList!.Descendants<P15.ThreadingInfo>().Single();
+        using var package = PresentationDocument.Open(stream, false);
+        var comment = GetComment(package.PresentationPart!.SlideParts, 1);
+        var threadingInfo = comment.CommentExtensionList!.Descendants<P15.ThreadingInfo>().Single();
 
-            await Assert.That(threadingInfo.TimeZoneBias!.Value).IsEqualTo(timeZoneBiasValue);
-        }
+        await Assert.That(threadingInfo.TimeZoneBias!.Value).IsEqualTo(timeZoneBiasValue);
     }
 
     /// <summary>
@@ -75,18 +69,16 @@ public class TestEntities
     /// </summary>
     internal void DeleteElements(Stream stream)
     {
-        using (var package = PresentationDocument.Open(stream, true))
-        {
-            var comment = GetComment(package.PresentationPart!.SlideParts, 1);
-            var commentExtension = comment.CommentExtensionList!.Descendants<CommentExtension>().Where(e => e.Uri == ThreadingInfoExtUri).Single();
-            var threadingInfo = commentExtension.Descendants<P15.ThreadingInfo>().Single();
+        using var package = PresentationDocument.Open(stream, true);
+        var comment = GetComment(package.PresentationPart!.SlideParts, 1);
+        var commentExtension = comment.CommentExtensionList!.Descendants<CommentExtension>().Where(e => e.Uri == ThreadingInfoExtUri).Single();
+        var threadingInfo = commentExtension.Descendants<P15.ThreadingInfo>().Single();
 
-            threadingInfo.Remove();
-            Console.WriteLine("Deleted ThreadingInfo element.");
+        threadingInfo.Remove();
+        Console.WriteLine("Deleted ThreadingInfo element.");
 
-            commentExtension.Remove();
-            Console.WriteLine("Deleted ThreadingInfo extension element.");
-        }
+        commentExtension.Remove();
+        Console.WriteLine("Deleted ThreadingInfo extension element.");
     }
 
     /// <summary>
@@ -94,16 +86,14 @@ public class TestEntities
     /// </summary>
     internal async Task VerifyDeleteElements(Stream stream)
     {
-        using (var package = PresentationDocument.Open(stream, false))
-        {
-            var comment = GetComment(package.PresentationPart!.SlideParts, 1);
+        using var package = PresentationDocument.Open(stream, false);
+        var comment = GetComment(package.PresentationPart!.SlideParts, 1);
 
-            var threadingInfoExtCount = comment.CommentExtensionList!.Descendants<CommentExtension>().Where(e => e.Uri == ThreadingInfoExtUri).Count();
-            await Assert.That(threadingInfoExtCount).IsEqualTo(0);
+        var threadingInfoExtCount = comment.CommentExtensionList!.Descendants<CommentExtension>().Where(e => e.Uri == ThreadingInfoExtUri).Count();
+        await Assert.That(threadingInfoExtCount).IsEqualTo(0);
 
-            var threadingInfoCount = comment.CommentExtensionList.Descendants<P15.ThreadingInfo>().Count();
-            await Assert.That(threadingInfoCount).IsEqualTo(0);
-        }
+        var threadingInfoCount = comment.CommentExtensionList.Descendants<P15.ThreadingInfo>().Count();
+        await Assert.That(threadingInfoCount).IsEqualTo(0);
     }
 
     /// <summary>
@@ -111,22 +101,20 @@ public class TestEntities
     /// </summary>
     internal void AddElements(Stream stream)
     {
-        using (var package = PresentationDocument.Open(stream, true))
+        using var package = PresentationDocument.Open(stream, true);
+        var comment = GetComment(package.PresentationPart!.SlideParts, 1);
+        var commentExtension = new CommentExtension
         {
-            var comment = GetComment(package.PresentationPart!.SlideParts, 1);
-            var commentExtension = new CommentExtension
-            {
-                Uri = ThreadingInfoExtUri
-            };
-            var threadingInfo = new P15.ThreadingInfo
-            {
-                TimeZoneBias = timeZoneBiasValue
-            };
-            commentExtension.AppendChild(threadingInfo);
-            comment.CommentExtensionList!.AppendChild(commentExtension);
+            Uri = ThreadingInfoExtUri
+        };
+        var threadingInfo = new P15.ThreadingInfo
+        {
+            TimeZoneBias = timeZoneBiasValue
+        };
+        commentExtension.AppendChild(threadingInfo);
+        comment.CommentExtensionList!.AppendChild(commentExtension);
 
-            Console.WriteLine("Added ThreadingInfo element.");
-        }
+        Console.WriteLine("Added ThreadingInfo element.");
     }
 
     /// <summary>
@@ -134,16 +122,14 @@ public class TestEntities
     /// </summary>
     internal async Task VerifyAddElements(Stream stream)
     {
-        using (var package = PresentationDocument.Open(stream, false))
-        {
-            var comment = GetComment(package.PresentationPart!.SlideParts, 1);
+        using var package = PresentationDocument.Open(stream, false);
+        var comment = GetComment(package.PresentationPart!.SlideParts, 1);
 
-            var threadingInfoExtCount = comment.CommentExtensionList!.Descendants<CommentExtension>().Where(e => e.Uri == ThreadingInfoExtUri).Count();
-            await Assert.That(threadingInfoExtCount).IsEqualTo(1);
+        var threadingInfoExtCount = comment.CommentExtensionList!.Descendants<CommentExtension>().Where(e => e.Uri == ThreadingInfoExtUri).Count();
+        await Assert.That(threadingInfoExtCount).IsEqualTo(1);
 
-            var threadingInfoCount = comment.CommentExtensionList.Descendants<P15.ThreadingInfo>().Count();
-            await Assert.That(threadingInfoCount).IsEqualTo(1);
-        }
+        var threadingInfoCount = comment.CommentExtensionList.Descendants<P15.ThreadingInfo>().Count();
+        await Assert.That(threadingInfoCount).IsEqualTo(1);
     }
 
     /// <summary>

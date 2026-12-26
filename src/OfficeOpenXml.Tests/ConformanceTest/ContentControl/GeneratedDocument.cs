@@ -23,10 +23,8 @@ public class GeneratedDocument
     public static void CreatePackage(Stream stream)
     {
         var generator = new GeneratedDocument();
-        using (WordprocessingDocument package = WordprocessingDocument.Create(stream, WordprocessingDocumentType.Document))
-        {
-            generator.CreateParts(package);
-        }
+        using WordprocessingDocument package = WordprocessingDocument.Create(stream, WordprocessingDocumentType.Document);
+        generator.CreateParts(package);
     }
 
     // Adds child parts and generates content of the specified part.

@@ -19,13 +19,11 @@ public class Robustness
     [Arguments(TestDataStorage.Robustness.File00df219ff99a4e93b049a666df53894c)]
     public async Task OFCATFull(string entry)
     {
-        using (var stream = GetStream(entry))
-        using (var doc = SpreadsheetDocument.Open(stream, false))
-        {
-            var validator = new OpenXmlValidator(FileFormatVersions.Office2013);
-            var validateResults = validator.Validate(doc);
+        using var stream = GetStream(entry);
+        using var doc = SpreadsheetDocument.Open(stream, false);
+        var validator = new OpenXmlValidator(FileFormatVersions.Office2013);
+        var validateResults = validator.Validate(doc);
 
-            await Assert.That(validateResults).IsEmpty();
-        }
+        await Assert.That(validateResults).IsEmpty();
     }
 }

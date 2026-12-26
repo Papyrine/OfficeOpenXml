@@ -8,30 +8,24 @@ public class GenCode01
     [Test]
     public void G001()
     {
-        using (var stream = new MemoryStream())
-        {
-            var gc = new GeneratedClass001();
-            gc.CreatePackage(stream);
-        }
+        using var stream = new MemoryStream();
+        var gc = new GeneratedClass001();
+        gc.CreatePackage(stream);
     }
 
     [Test]
     public void G002()
     {
-        using (var stream = new MemoryStream())
-        {
-            var gc = new GeneratedClass002();
-            gc.CreatePackage(stream);
-        }
+        using var stream = new MemoryStream();
+        var gc = new GeneratedClass002();
+        gc.CreatePackage(stream);
     }
 
     [Test]
     public void G003()
     {
-        using (var stream = new MemoryStream())
-        {
-            var gc = new GeneratedClass003();
-            gc.CreatePackage(stream);
-        }
+        using var stream = new MemoryStream();
+        var gc = new GeneratedClass003();
+        gc.CreatePackage(stream);
     }
 }

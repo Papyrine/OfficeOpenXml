@@ -93,56 +93,54 @@ public class MCSupport
     [Test]
     public async Task LoadAttributeTest()
     {
-        using (var stream = GetStream(TestFiles.Mcdoc, true))
+        using var stream = GetStream(TestFiles.Mcdoc, true);
+        using (var testDocument = WordprocessingDocument.Open(stream, true))
         {
-            using (var testDocument = WordprocessingDocument.Open(stream, true))
-            {
-                OpenXmlPart target = testDocument.MainDocumentPart!;
-                OpenXmlPartRootElement? actual;
-                actual = target!.RootElement;
+            OpenXmlPart target = testDocument.MainDocumentPart!;
+            OpenXmlPartRootElement? actual;
+            actual = target!.RootElement;
 
-                await Assert.That(actual!.MCAttributes!.Ignorable).IsNotNull();
+            await Assert.That(actual!.MCAttributes!.Ignorable).IsNotNull();
 
-                // get attribute, no exception thrown
-                var attr = actual.GetAttribute("Ignorable", AlternateContent.MarkupCompatibilityNamespace);
-                await Assert.That(attr.Value).IsEqualTo("w14 wp14");
+            // get attribute, no exception thrown
+            var attr = actual.GetAttribute("Ignorable", AlternateContent.MarkupCompatibilityNamespace);
+            await Assert.That(attr.Value).IsEqualTo("w14 wp14");
 
-                var list = actual.GetAttributes();
-                await Assert.That(list.Contains(attr)).IsTrue();
+            var list = actual.GetAttributes();
+            await Assert.That(list.Contains(attr)).IsTrue();
 
-                // set attribute
-                actual.MCAttributes = null;
+            // set attribute
+            actual.MCAttributes = null;
 
-                actual.FirstChild!.MCAttributes = new();
-                actual.FirstChild.MCAttributes.PreserveAttributes = "w14:editId";
-                actual.FirstChild.SetAttribute(new("mc:PreserveElements", AlternateContent.MarkupCompatibilityNamespace, "w14:para"));
+            actual.FirstChild!.MCAttributes = new();
+            actual.FirstChild.MCAttributes.PreserveAttributes = "w14:editId";
+            actual.FirstChild.SetAttribute(new("mc:PreserveElements", AlternateContent.MarkupCompatibilityNamespace, "w14:para"));
 
-                actual.FirstChild.FirstChild!.MCAttributes = new();
-                actual.FirstChild.FirstChild.MCAttributes.Ignorable = "w14";
-                actual.FirstChild.FirstChild.RemoveAllChildren();
+            actual.FirstChild.FirstChild!.MCAttributes = new();
+            actual.FirstChild.FirstChild.MCAttributes.Ignorable = "w14";
+            actual.FirstChild.FirstChild.RemoveAllChildren();
 
-                actual.Save();
-            }
+            actual.Save();
+        }
 
-            using (var testDocument = WordprocessingDocument.Open(stream, true))
-            {
-                OpenXmlPart target = testDocument.MainDocumentPart!;
-                OpenXmlPartRootElement? actual;
-                actual = target!.RootElement;
+        using (var testDocument = WordprocessingDocument.Open(stream, true))
+        {
+            OpenXmlPart target = testDocument.MainDocumentPart!;
+            OpenXmlPartRootElement? actual;
+            actual = target!.RootElement;
 
-                await Assert.That(actual!.MCAttributes).IsNull();
+            await Assert.That(actual!.MCAttributes).IsNull();
 
-                await Assert.That(actual.FirstChild!.MCAttributes!.PreserveAttributes).IsNotNull();
+            await Assert.That(actual.FirstChild!.MCAttributes!.PreserveAttributes).IsNotNull();
 
-                await Assert.That(actual.FirstChild.HasChildren).IsTrue();
+            await Assert.That(actual.FirstChild.HasChildren).IsTrue();
 
-                // get attribute, no exception thrown
-                var attr = actual.FirstChild.GetAttribute("PreserveAttributes", AlternateContent.MarkupCompatibilityNamespace);
-                await Assert.That(attr.Value).IsEqualTo("w14:editId");
+            // get attribute, no exception thrown
+            var attr = actual.FirstChild.GetAttribute("PreserveAttributes", AlternateContent.MarkupCompatibilityNamespace);
+            await Assert.That(attr.Value).IsEqualTo("w14:editId");
 
-                var list = actual.FirstChild.GetAttributes();
-                await Assert.That(list.Contains(attr)).IsTrue();
-            }
+            var list = actual.FirstChild.GetAttributes();
+            await Assert.That(list.Contains(attr)).IsTrue();
         }
     }
 
@@ -158,18 +156,16 @@ public class MCSupport
             MarkupCompatibilityProcessSettings = new(MarkupCompatibilityProcessMode.ProcessLoadedPartsOnly, FileFormatVersions.Office2007),
         };
 
-        using (var stream = GetStream(TestFiles.Mcdoc))
-        using (var testDocument = WordprocessingDocument.Open(stream, false, settings))
-        {
-            var target = testDocument.MainDocumentPart;
-            var root = target!.RootElement;
-            var p1 = root!.FirstChild!.FirstChild;
+        using var stream = GetStream(TestFiles.Mcdoc);
+        using var testDocument = WordprocessingDocument.Open(stream, false, settings);
+        var target = testDocument.MainDocumentPart;
+        var root = target!.RootElement;
+        var p1 = root!.FirstChild!.FirstChild;
 
-            Assert.ThrowsExactly<KeyNotFoundException>(() =>
-            {
-                p1!.GetAttribute("editId", "http://schemas.microsoft.com/office/word/2008/9/12/wordml");
-            });
-        }
+        Assert.ThrowsExactly<KeyNotFoundException>(() =>
+        {
+            p1!.GetAttribute("editId", "http://schemas.microsoft.com/office/word/2008/9/12/wordml");
+        });
     }
 
     /// <summary>
@@ -184,32 +180,30 @@ public class MCSupport
             MarkupCompatibilityProcessSettings = new(MarkupCompatibilityProcessMode.ProcessLoadedPartsOnly, FileFormatVersions.Office2007),
         };
 
-        using (var stream = GetStream(TestFiles.Mcdoc))
-        using (var testDocument = WordprocessingDocument.Open(stream, false, settings))
-        {
-            OpenXmlPart target = testDocument.MainDocumentPart!;
-            var root = target!.RootElement;
-            var ppr = root!.FirstChild!.FirstChild!.FirstChild;
+        using var stream = GetStream(TestFiles.Mcdoc);
+        using var testDocument = WordprocessingDocument.Open(stream, false, settings);
+        OpenXmlPart target = testDocument.MainDocumentPart!;
+        var root = target!.RootElement;
+        var ppr = root!.FirstChild!.FirstChild!.FirstChild;
 
-            var attr = ppr!.GetAttribute("myattr", "http://schemas.microsoft.com/office/word/2008/9/12/wordml");
-            await Assert.That(attr.Value).IsEqualTo("myattr");
+        var attr = ppr!.GetAttribute("myattr", "http://schemas.microsoft.com/office/word/2008/9/12/wordml");
+        await Assert.That(attr.Value).IsEqualTo("myattr");
 
-            var space = ppr.FirstChild;
-            attr = space!.GetAttribute("myattr", "http://schemas.microsoft.com/office/word/2008/9/12/wordml");
-            await Assert.That(attr.Value).IsEqualTo("myattr");
+        var space = ppr.FirstChild;
+        attr = space!.GetAttribute("myattr", "http://schemas.microsoft.com/office/word/2008/9/12/wordml");
+        await Assert.That(attr.Value).IsEqualTo("myattr");
 
-            await Assert.That(space.ExtendedAttributes).HasSingleItem();
+        await Assert.That(space.ExtendedAttributes).HasSingleItem();
 
-            var r = ppr.NextSibling();
-            attr = r!.GetAttribute("myattr", "http://schemas.microsoft.com/office/word/2008/9/12/wordml");
-            await Assert.That(attr.Value).IsEqualTo("myattr");
-            await Assert.That(r.ExtendedAttributes).HasSingleItem();
+        var r = ppr.NextSibling();
+        attr = r!.GetAttribute("myattr", "http://schemas.microsoft.com/office/word/2008/9/12/wordml");
+        await Assert.That(attr.Value).IsEqualTo("myattr");
+        await Assert.That(r.ExtendedAttributes).HasSingleItem();
 
-            var rpr = r.FirstChild;
-            attr = rpr!.GetAttribute("myanotherAttr", "http://schemas.microsoft.com/office/word/2008/9/12/wordml");
-            await Assert.That(attr.Value).IsEqualTo("anotherattr");
-            await Assert.That(r.ExtendedAttributes).HasSingleItem();
-        }
+        var rpr = r.FirstChild;
+        attr = rpr!.GetAttribute("myanotherAttr", "http://schemas.microsoft.com/office/word/2008/9/12/wordml");
+        await Assert.That(attr.Value).IsEqualTo("anotherattr");
+        await Assert.That(r.ExtendedAttributes).HasSingleItem();
     }
 
     /// <summary>
@@ -223,24 +217,22 @@ public class MCSupport
             MarkupCompatibilityProcessSettings = new(MarkupCompatibilityProcessMode.ProcessLoadedPartsOnly, FileFormatVersions.Office2007),
         };
 
-        using (var stream = GetStream(TestFiles.MCExecl))
-        using (var doc = SpreadsheetDocument.Open(stream, false, settings))
-        {
-            OpenXmlPart target = doc.WorkbookPart!.SharedStringTablePart!;
-            var root = target!.RootElement;
-            var si = root!.FirstChild;
-            await Assert.That(si!.ExtendedAttributes).IsEmpty();
+        using var stream = GetStream(TestFiles.MCExecl);
+        using var doc = SpreadsheetDocument.Open(stream, false, settings);
+        OpenXmlPart target = doc.WorkbookPart!.SharedStringTablePart!;
+        var root = target!.RootElement;
+        var si = root!.FirstChild;
+        await Assert.That(si!.ExtendedAttributes).IsEmpty();
 
-            await Assert.That(si.ChildElements.Count).IsEqualTo(3);
+        await Assert.That(si.ChildElements.Count).IsEqualTo(3);
 
-            var t = si.FirstChild;
-            var attr = t!.GetAttribute("a", "http://schemas.microsoft.com/office/word/2008/9/16/wordprocessingDrawing");
-            await Assert.That(attr.Value).IsEqualTo("a");
-            attr = t.GetAttribute("b", "http://schemas.microsoft.com/office/word/2008/9/16/wordprocessingDrawing");
-            await Assert.That(attr.Value).IsEqualTo("b");
+        var t = si.FirstChild;
+        var attr = t!.GetAttribute("a", "http://schemas.microsoft.com/office/word/2008/9/16/wordprocessingDrawing");
+        await Assert.That(attr.Value).IsEqualTo("a");
+        attr = t.GetAttribute("b", "http://schemas.microsoft.com/office/word/2008/9/16/wordprocessingDrawing");
+        await Assert.That(attr.Value).IsEqualTo("b");
 
-            await Assert.That(t.ExtendedAttributes.Count()).IsEqualTo(2);
-        }
+        await Assert.That(t.ExtendedAttributes.Count()).IsEqualTo(2);
     }
 
     /// <summary>
@@ -254,19 +246,17 @@ public class MCSupport
             MarkupCompatibilityProcessSettings = new(MarkupCompatibilityProcessMode.ProcessLoadedPartsOnly, FileFormatVersions.Office2007),
         };
 
-        using (var stream = GetStream(TestFiles.Mcdoc, true))
-        using (var testDocument = WordprocessingDocument.Open(stream, true, settings))
-        {
-            OpenXmlPart target = testDocument.MainDocumentPart!;
-            var root = target!.RootElement;
+        using var stream = GetStream(TestFiles.Mcdoc, true);
+        using var testDocument = WordprocessingDocument.Open(stream, true, settings);
+        OpenXmlPart target = testDocument.MainDocumentPart!;
+        var root = target!.RootElement;
 
-            var run = root!.FirstChild!.FirstChild!.FirstChild!.NextSibling();
-            var secondele = run!.FirstChild!.NextSibling();
+        var run = root!.FirstChild!.FirstChild!.FirstChild!.NextSibling();
+        var secondele = run!.FirstChild!.NextSibling();
 
-            root.Save();
+        root.Save();
 
-            await Assert.That(secondele).IsTypeOf<Picture>();
-        }
+        await Assert.That(secondele).IsTypeOf<Picture>();
     }
 
     /// <summary>
@@ -280,36 +270,34 @@ public class MCSupport
             MarkupCompatibilityProcessSettings = new(MarkupCompatibilityProcessMode.ProcessLoadedPartsOnly, FileFormatVersions.Office2007),
         };
 
-        using (var stream = GetStream(TestFiles.Mcppt))
-        using (var doc = PresentationDocument.Open(stream, false, settings))
-        {
-            OpenXmlPart target = doc.PresentationPart!.TableStylesPart!;
-            var root = target!.RootElement;
+        using var stream = GetStream(TestFiles.Mcppt);
+        using var doc = PresentationDocument.Open(stream, false, settings);
+        OpenXmlPart target = doc.PresentationPart!.TableStylesPart!;
+        var root = target!.RootElement;
 
-            var ele = root!.FirstChild;
-            await Assert.That(ele).IsTypeOf<Drawing.TableStyleEntry>();
-            var attr = ele!.GetAttribute("myattr", "http://schemas.microsoft.com/office/word/2008/9/16/wordprocessingDrawing");
-            await Assert.That(attr.Value).IsEqualTo("1");
-            await Assert.That(ele).IsTypeOf<Drawing.TableStyleEntry>();
+        var ele = root!.FirstChild;
+        await Assert.That(ele).IsTypeOf<Drawing.TableStyleEntry>();
+        var attr = ele!.GetAttribute("myattr", "http://schemas.microsoft.com/office/word/2008/9/16/wordprocessingDrawing");
+        await Assert.That(attr.Value).IsEqualTo("1");
+        await Assert.That(ele).IsTypeOf<Drawing.TableStyleEntry>();
 
-            ele = ele.NextSibling();
-            attr = ele!.GetAttribute("myattr", "http://schemas.microsoft.com/office/word/2008/9/16/wordprocessingDrawing");
-            await Assert.That(attr.Value).IsEqualTo("2");
-            await Assert.That(ele).IsTypeOf<Drawing.TableStyleEntry>();
+        ele = ele.NextSibling();
+        attr = ele!.GetAttribute("myattr", "http://schemas.microsoft.com/office/word/2008/9/16/wordprocessingDrawing");
+        await Assert.That(attr.Value).IsEqualTo("2");
+        await Assert.That(ele).IsTypeOf<Drawing.TableStyleEntry>();
 
-            ele = ele.NextSibling();
-            attr = ele!.GetAttribute("myattr", "http://schemas.microsoft.com/office/word/2008/9/16/wordprocessingDrawing");
-            await Assert.That(attr.Value).IsEqualTo("3");
-            await Assert.That(ele).IsTypeOf<Drawing.TableStyleEntry>();
+        ele = ele.NextSibling();
+        attr = ele!.GetAttribute("myattr", "http://schemas.microsoft.com/office/word/2008/9/16/wordprocessingDrawing");
+        await Assert.That(attr.Value).IsEqualTo("3");
+        await Assert.That(ele).IsTypeOf<Drawing.TableStyleEntry>();
 
-            ele = ele.NextSibling();
-            attr = ele!.GetAttribute("myattr", "http://schemas.microsoft.com/office/word/2008/9/16/wordprocessingDrawing");
-            await Assert.That(attr.Value).IsEqualTo("4");
-            await Assert.That(ele).IsTypeOf<Drawing.TableStyleEntry>();
+        ele = ele.NextSibling();
+        attr = ele!.GetAttribute("myattr", "http://schemas.microsoft.com/office/word/2008/9/16/wordprocessingDrawing");
+        await Assert.That(attr.Value).IsEqualTo("4");
+        await Assert.That(ele).IsTypeOf<Drawing.TableStyleEntry>();
 
-            ele = ele.NextSibling();
-            await Assert.That(ele).IsNull();
-        }
+        ele = ele.NextSibling();
+        await Assert.That(ele).IsNull();
     }
 
     /// <summary>
@@ -324,61 +312,59 @@ public class MCSupport
             MarkupCompatibilityProcessSettings = new(MarkupCompatibilityProcessMode.ProcessLoadedPartsOnly, FileFormatVersions.Office2007),
         };
 
-        using (var stream = GetStream(TestFiles.Mcdoc, true))
+        using var stream = GetStream(TestFiles.Mcdoc, true);
+        using (var testDocument = WordprocessingDocument.Open(stream, true, settings))
         {
-            using (var testDocument = WordprocessingDocument.Open(stream, true, settings))
-            {
-                OpenXmlPart target = testDocument.MainDocumentPart!;
-                var root = target!.RootElement;
-            }
+            OpenXmlPart target = testDocument.MainDocumentPart!;
+            var root = target!.RootElement;
+        }
 
-            stream.Position = 0;
+        stream.Position = 0;
 
-            // Open in full mode, style part still has MC
-            using (var testDocument = WordprocessingDocument.Open(stream, true))
-            {
-                OpenXmlPart? target = testDocument.MainDocumentPart!;
-                var root = target!.RootElement;
-                OpenXmlElement? p1 = null;
-                p1 = root!.FirstChild!.FirstChild;
+        // Open in full mode, style part still has MC
+        using (var testDocument = WordprocessingDocument.Open(stream, true))
+        {
+            OpenXmlPart? target = testDocument.MainDocumentPart!;
+            var root = target!.RootElement;
+            OpenXmlElement? p1 = null;
+            p1 = root!.FirstChild!.FirstChild;
 
-                // should throw exception
-                var attrs = p1!.GetAttributes();
-                await Assert.That(attrs.Count).IsEqualTo(3);
+            // should throw exception
+            var attrs = p1!.GetAttributes();
+            await Assert.That(attrs.Count).IsEqualTo(3);
 
-                target = testDocument.MainDocumentPart!.StyleDefinitionsPart;
-                root = target!.RootElement;
-                var rprDefault = root!.FirstChild!.FirstChild;
-                await Assert.That(rprDefault!.GetAttributes().Count).IsEqualTo(2);
-            }
+            target = testDocument.MainDocumentPart!.StyleDefinitionsPart;
+            root = target!.RootElement;
+            var rprDefault = root!.FirstChild!.FirstChild;
+            await Assert.That(rprDefault!.GetAttributes().Count).IsEqualTo(2);
+        }
 
-            stream.Position = 0;
+        stream.Position = 0;
 
-            // Process whole package, should process style part
-            settings.MarkupCompatibilityProcessSettings = new(MarkupCompatibilityProcessMode.ProcessAllParts, FileFormatVersions.Office2007);
-            using (var testDocument = WordprocessingDocument.Open(stream, true, settings))
-            {
-                OpenXmlPart target = testDocument.MainDocumentPart!;
-                var root = target!.RootElement;
-            }
+        // Process whole package, should process style part
+        settings.MarkupCompatibilityProcessSettings = new(MarkupCompatibilityProcessMode.ProcessAllParts, FileFormatVersions.Office2007);
+        using (var testDocument = WordprocessingDocument.Open(stream, true, settings))
+        {
+            OpenXmlPart target = testDocument.MainDocumentPart!;
+            var root = target!.RootElement;
+        }
 
-            stream.Position = 0;
+        stream.Position = 0;
 
-            // Open in full mode, style part has no MC
-            using (var testDocument = WordprocessingDocument.Open(stream, true))
-            {
-                OpenXmlPart? target = testDocument.MainDocumentPart!;
-                var root = target!.RootElement;
+        // Open in full mode, style part has no MC
+        using (var testDocument = WordprocessingDocument.Open(stream, true))
+        {
+            OpenXmlPart? target = testDocument.MainDocumentPart!;
+            var root = target!.RootElement;
 
-                OpenXmlElement? p1 = null;
-                p1 = root!.FirstChild!.FirstChild;
-                await Assert.That(p1!.GetAttributes().Count).IsEqualTo(3);
+            OpenXmlElement? p1 = null;
+            p1 = root!.FirstChild!.FirstChild;
+            await Assert.That(p1!.GetAttributes().Count).IsEqualTo(3);
 
-                target = testDocument.MainDocumentPart!.StyleDefinitionsPart;
-                root = target!.RootElement;
-                var rprDefault = root!.FirstChild!.FirstChild;
-                await Assert.That(rprDefault!.GetAttributes()).HasSingleItem();
-            }
+            target = testDocument.MainDocumentPart!.StyleDefinitionsPart;
+            root = target!.RootElement;
+            var rprDefault = root!.FirstChild!.FirstChild;
+            await Assert.That(rprDefault!.GetAttributes()).HasSingleItem();
         }
     }
 
@@ -393,35 +379,33 @@ public class MCSupport
             MarkupCompatibilityProcessSettings = new(MarkupCompatibilityProcessMode.ProcessLoadedPartsOnly, FileFormatVersions.Office2007),
         };
 
-        using (var stream = GetStream(TestFiles.Mcdoc, true))
+        using var stream = GetStream(TestFiles.Mcdoc, true);
+        using (var testDocument = WordprocessingDocument.Open(stream, true, settings))
         {
-            using (var testDocument = WordprocessingDocument.Open(stream, true, settings))
+            var target = testDocument.MainDocumentPart;
+            var root = target!.RootElement;
+            root!.FirstChild!.MCAttributes = new()
             {
-                var target = testDocument.MainDocumentPart;
+                MustUnderstand = "w14",
+            };
+
+            var run = root.FirstChild.FirstChild!.FirstChild!.NextSibling();
+            var secondele = run!.FirstChild!.NextSibling();
+
+            await Assert.That(secondele is Picture).IsTrue();
+        }
+
+        stream.Position = 0;
+
+        using (var testDocument = WordprocessingDocument.Open(stream, true, settings))
+        {
+            OpenXmlPart target = testDocument.MainDocumentPart!;
+
+            // should throw exception here
+            Assert.ThrowsExactly<NamespaceNotUnderstandException>(() =>
+            {
                 var root = target!.RootElement;
-                root!.FirstChild!.MCAttributes = new()
-                {
-                    MustUnderstand = "w14",
-                };
-
-                var run = root.FirstChild.FirstChild!.FirstChild!.NextSibling();
-                var secondele = run!.FirstChild!.NextSibling();
-
-                await Assert.That(secondele is Picture).IsTrue();
-            }
-
-            stream.Position = 0;
-
-            using (var testDocument = WordprocessingDocument.Open(stream, true, settings))
-            {
-                OpenXmlPart target = testDocument.MainDocumentPart!;
-
-                // should throw exception here
-                Assert.ThrowsExactly<NamespaceNotUnderstandException>(() =>
-                {
-                    var root = target!.RootElement;
-                });
-            }
+            });
         }
     }
 
@@ -436,33 +420,31 @@ public class MCSupport
             MarkupCompatibilityProcessSettings = new(MarkupCompatibilityProcessMode.ProcessLoadedPartsOnly, FileFormatVersions.Office2007),
         };
 
-        using (var stream = GetStream(TestFiles.SimpleSdt, true))
+        using var stream = GetStream(TestFiles.SimpleSdt, true);
+        using (var testDocument = WordprocessingDocument.Open(stream, true, settings))
         {
-            using (var testDocument = WordprocessingDocument.Open(stream, true, settings))
-            {
-                OpenXmlPart target = testDocument.MainDocumentPart!;
-                var root = target!.RootElement;
-                var sdt = root!.FirstChild!.FirstChild as SdtBlock;
-                var sdtpr = sdt!.SdtProperties;
+            OpenXmlPart target = testDocument.MainDocumentPart!;
+            var root = target!.RootElement;
+            var sdt = root!.FirstChild!.FirstChild as SdtBlock;
+            var sdtpr = sdt!.SdtProperties;
 
-                var alias = sdt.SdtProperties!.FirstChild as SdtAlias;
-                await Assert.That(alias!.Val!.Value).IsEqualTo("SDT1");
-                alias.Val.Value = "newsdt";
-            }
+            var alias = sdt.SdtProperties!.FirstChild as SdtAlias;
+            await Assert.That(alias!.Val!.Value).IsEqualTo("SDT1");
+            alias.Val.Value = "newsdt";
+        }
 
-            settings.MarkupCompatibilityProcessSettings = new(MarkupCompatibilityProcessMode.ProcessLoadedPartsOnly, FileFormatVersions.Office2007);
-            stream.Position = 0;
+        settings.MarkupCompatibilityProcessSettings = new(MarkupCompatibilityProcessMode.ProcessLoadedPartsOnly, FileFormatVersions.Office2007);
+        stream.Position = 0;
 
-            using (var testDocument = WordprocessingDocument.Open(stream, true, settings))
-            {
-                OpenXmlPart target = testDocument.MainDocumentPart!;
-                var root = target!.RootElement;
-                var sdt = root!.FirstChild!.FirstChild as SdtBlock;
-                var sdtpr = sdt!.SdtProperties;
+        using (var testDocument = WordprocessingDocument.Open(stream, true, settings))
+        {
+            OpenXmlPart target = testDocument.MainDocumentPart!;
+            var root = target!.RootElement;
+            var sdt = root!.FirstChild!.FirstChild as SdtBlock;
+            var sdtpr = sdt!.SdtProperties;
 
-                var alias = sdt.SdtProperties!.FirstChild as SdtAlias;
-                await Assert.That(alias!.Val!.Value).IsEqualTo("newsdt");
-            }
+            var alias = sdt.SdtProperties!.FirstChild as SdtAlias;
+            await Assert.That(alias!.Val!.Value).IsEqualTo("newsdt");
         }
     }
 
@@ -472,33 +454,31 @@ public class MCSupport
     [Test]
     public async Task WriteExtraAttr()
     {
-        using (var testStream = GetStream(TestFiles.HelloO14, true))
+        using var testStream = GetStream(TestFiles.HelloO14, true);
+        using (var doc = WordprocessingDocument.Open(testStream, true))
         {
-            using (var doc = WordprocessingDocument.Open(testStream, true))
+            // Touch the font table part.
+            var fontTablePart = doc.MainDocumentPart!.GetPartsOfType<FontTablePart>().First();
+            var root = fontTablePart.Fonts;
+
+            var docNode = doc.MainDocumentPart.Document;
+        }
+
+        testStream.Position = 0;
+
+        // Open it again, mark sure in font part, the "w14" prefix is still recognized
+        using (var testDocument = WordprocessingDocument.Open(testStream, true))
+        {
+            OpenXmlPart target = testDocument.MainDocumentPart!.FontTablePart!;
+
+            using (var stream = target!.GetStream())
+            using (var reader = System.Xml.XmlReader.Create(stream))
             {
-                // Touch the font table part.
-                var fontTablePart = doc.MainDocumentPart!.GetPartsOfType<FontTablePart>().First();
-                var root = fontTablePart.Fonts;
+                reader.Read();
+                reader.MoveToContent();
 
-                var docNode = doc.MainDocumentPart.Document;
-            }
-
-            testStream.Position = 0;
-
-            // Open it again, mark sure in font part, the "w14" prefix is still recognized
-            using (var testDocument = WordprocessingDocument.Open(testStream, true))
-            {
-                OpenXmlPart target = testDocument.MainDocumentPart!.FontTablePart!;
-
-                using (var stream = target!.GetStream())
-                using (var reader = System.Xml.XmlReader.Create(stream))
-                {
-                    reader.Read();
-                    reader.MoveToContent();
-
-                    var ns = reader.LookupNamespace("w14");
-                    await Assert.That(ns).IsNotNull();
-                }
+                var ns = reader.LookupNamespace("w14");
+                await Assert.That(ns).IsNotNull();
             }
         }
     }
@@ -509,25 +489,23 @@ public class MCSupport
     [Test]
     public async Task Bug718314()
     {
-        using (var stream = new MemoryStream())
+        using var stream = new MemoryStream();
+        using (var doc = WordprocessingDocument.Create(stream, WordprocessingDocumentType.Document))
         {
-            using (var doc = WordprocessingDocument.Create(stream, WordprocessingDocumentType.Document))
-            {
-                var mpart = doc.AddMainDocumentPart();
-                mpart.Document = new();
-                mpart.Document.Body = new();
-                mpart.Document.Body.Append(new AlternateContent());
-            }
+            var mpart = doc.AddMainDocumentPart();
+            mpart.Document = new();
+            mpart.Document.Body = new();
+            mpart.Document.Body.Append(new AlternateContent());
+        }
 
-            var s = new OpenSettings
-            {
-                MarkupCompatibilityProcessSettings = new(MarkupCompatibilityProcessMode.ProcessAllParts, FileFormatVersions.Office2007),
-            };
+        var s = new OpenSettings
+        {
+            MarkupCompatibilityProcessSettings = new(MarkupCompatibilityProcessMode.ProcessAllParts, FileFormatVersions.Office2007),
+        };
 
-            using (var doc = WordprocessingDocument.Open(stream, true, s))
-            {
-                await Assert.That(doc.MainDocumentPart!.Document!.Body!.FirstChild).IsNull();
-            }
+        using (var doc = WordprocessingDocument.Open(stream, true, s))
+        {
+            await Assert.That(doc.MainDocumentPart!.Document!.Body!.FirstChild).IsNull();
         }
     }
 
@@ -537,30 +515,28 @@ public class MCSupport
     [Test]
     public async Task Bug718316()
     {
-        using (var stream = new MemoryStream())
+        using var stream = new MemoryStream();
+        using (var doc = WordprocessingDocument.Create(stream, WordprocessingDocumentType.Document))
         {
-            using (var doc = WordprocessingDocument.Create(stream, WordprocessingDocumentType.Document))
-            {
-                var mpart = doc.AddMainDocumentPart();
-                mpart.Document = new();
-                mpart.Document.Body = new();
-                var ac = new AlternateContent();
-                mpart.Document.Body.Append(ac);
-                var c = new AlternateContentChoice();
-                c.AddNamespaceDeclaration("w13", "http://w13");
-                c.Requires = "w13";
-                ac.Append(c);
-            }
+            var mpart = doc.AddMainDocumentPart();
+            mpart.Document = new();
+            mpart.Document.Body = new();
+            var ac = new AlternateContent();
+            mpart.Document.Body.Append(ac);
+            var c = new AlternateContentChoice();
+            c.AddNamespaceDeclaration("w13", "http://w13");
+            c.Requires = "w13";
+            ac.Append(c);
+        }
 
-            var s = new OpenSettings
-            {
-                MarkupCompatibilityProcessSettings = new(MarkupCompatibilityProcessMode.ProcessAllParts, FileFormatVersions.Office2007),
-            };
+        var s = new OpenSettings
+        {
+            MarkupCompatibilityProcessSettings = new(MarkupCompatibilityProcessMode.ProcessAllParts, FileFormatVersions.Office2007),
+        };
 
-            using (var doc = WordprocessingDocument.Open(stream, true, s))
-            {
-                await Assert.That(doc.MainDocumentPart!.Document!.Body!.FirstChild).IsNull();
-            }
+        using (var doc = WordprocessingDocument.Open(stream, true, s))
+        {
+            await Assert.That(doc.MainDocumentPart!.Document!.Body!.FirstChild).IsNull();
         }
     }
 }

@@ -411,24 +411,20 @@ public abstract partial class OpenXmlElement : IEnumerable<OpenXmlElement>,
         {
             if (XmlParsed)
             {
-                using (var w = new StringWriter(CultureInfo.InvariantCulture))
+                using var w = new StringWriter(CultureInfo.InvariantCulture);
+                using (var writer2 = new XmlDOMTextWriter(w))
                 {
-                    using (var writer2 = new XmlDOMTextWriter(w))
-                    {
-                        WriteContentTo(writer2);
-                    }
-
-                    return w.ToString();
+                    WriteContentTo(writer2);
                 }
+
+                return w.ToString();
             }
             else
             {
-                using (TextReader stringReader = new StringReader(RawOuterXml))
-                using (var xmlReader = XmlConvertingReaderFactory.Create(stringReader, NamespaceResolver))
-                {
-                    xmlReader.Read();
-                    return xmlReader.ReadInnerXml();
-                }
+                using TextReader stringReader = new StringReader(RawOuterXml);
+                using var xmlReader = XmlConvertingReaderFactory.Create(stringReader, NamespaceResolver);
+                xmlReader.Read();
+                return xmlReader.ReadInnerXml();
             }
         }
 
@@ -445,15 +441,13 @@ public abstract partial class OpenXmlElement : IEnumerable<OpenXmlElement>,
             if (XmlParsed)
             {
                 // namespace, this element and attributes
-                using (var w = new StringWriter(CultureInfo.InvariantCulture))
+                using var w = new StringWriter(CultureInfo.InvariantCulture);
+                using (var writer2 = new XmlDOMTextWriter(w))
                 {
-                    using (var writer2 = new XmlDOMTextWriter(w))
-                    {
-                        WriteTo(writer2);
-                    }
-
-                    return w.ToString();
+                    WriteTo(writer2);
                 }
+
+                return w.ToString();
             }
             else
             {
@@ -1832,21 +1826,19 @@ public abstract partial class OpenXmlElement : IEnumerable<OpenXmlElement>,
             return;
         }
 
-        using (var xmlReader = CreateXmlReader())
+        using var xmlReader = CreateXmlReader();
+        // move the reader to the start of the element.
+        xmlReader.Read();
+
+        // Skip any whitespace
+        while (xmlReader.NodeType == XmlNodeType.Whitespace)
         {
-            // move the reader to the start of the element.
-            xmlReader.Read();
-
-            // Skip any whitespace
-            while (xmlReader.NodeType == XmlNodeType.Whitespace)
-            {
-                xmlReader.Skip();
-            }
-
-            var context = OpenXmlElementContext;
-
-            Populate(xmlReader, context?.LoadMode ?? OpenXmlLoadMode.Full, context);
+            xmlReader.Skip();
         }
+
+        var context = OpenXmlElementContext;
+
+        Populate(xmlReader, context?.LoadMode ?? OpenXmlLoadMode.Full, context);
     }
 
     private protected XmlReader CreateXmlReader() => CreateXmlReader(RawOuterXml);
@@ -2150,20 +2142,18 @@ public abstract partial class OpenXmlElement : IEnumerable<OpenXmlElement>,
 
     bool ValidOuterXml(string outerXml, string namespaceURI, string localName)
     {
-        using (var xmlReader = CreateXmlReader(outerXml))
+        using var xmlReader = CreateXmlReader(outerXml);
+        // Skip the leading whitespace since OpenXmlElement ignores the Whitespace NodeType.
+        do
         {
-            // Skip the leading whitespace since OpenXmlElement ignores the Whitespace NodeType.
-            do
+            if (xmlReader.Read())
             {
-                if (xmlReader.Read())
+                if (xmlReader.NodeType == XmlNodeType.Element)
                 {
-                    if (xmlReader.NodeType == XmlNodeType.Element)
-                    {
-                        return string.Equals(namespaceURI, xmlReader.NamespaceURI, StringComparison.Ordinal) && string.Equals(localName, xmlReader.LocalName, StringComparison.Ordinal);
-                    }
+                    return string.Equals(namespaceURI, xmlReader.NamespaceURI, StringComparison.Ordinal) && string.Equals(localName, xmlReader.LocalName, StringComparison.Ordinal);
                 }
-            } while (xmlReader.NodeType == XmlNodeType.Whitespace);
-        }
+            }
+        } while (xmlReader.NodeType == XmlNodeType.Whitespace);
 
         return false;
     }

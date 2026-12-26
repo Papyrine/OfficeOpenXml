@@ -268,36 +268,34 @@ public class DocumentTraverseTest : OpenXmlDomTestBase
     public async Task TraverseWordDocument(string path)
     {
         // description = " Case ID: 75567, 75568, 75505, 75506, 76083, 76084";
-        using (var file = TestAssets.GetStream(path))
-        using (var doc = WordprocessingDocument.Open(file, false))
-        {
-            Console.WriteLine("<<<<<<<<<<<<< Traverse MainDocumentPart >>>>>>>>>>>>");
+        using var file = TestAssets.GetStream(path);
+        using var doc = WordprocessingDocument.Open(file, false);
+        Console.WriteLine("<<<<<<<<<<<<< Traverse MainDocumentPart >>>>>>>>>>>>");
 
-            Console.WriteLine("<<<<<<<<<<<< Traverse Down >>>>>>>>>>>>>>");
-            Console.WriteLine("      <<<<<< traversing Body >>>>>>");
-            var body = doc.MainDocumentPart!.Document!.GetFirstChild<Body>()!;
-            await TestTraverseDown<Paragraph>(doc.MainDocumentPart, body);
+        Console.WriteLine("<<<<<<<<<<<< Traverse Down >>>>>>>>>>>>>>");
+        Console.WriteLine("      <<<<<< traversing Body >>>>>>");
+        var body = doc.MainDocumentPart!.Document!.GetFirstChild<Body>()!;
+        await TestTraverseDown<Paragraph>(doc.MainDocumentPart, body);
 
-            Console.WriteLine("      <<<<<< traversing Paragraph >>>>>>");
-            await TestTraverseDown<Wordprocessing.Run>(doc.MainDocumentPart, body.GetFirstChild<Paragraph>()!);
+        Console.WriteLine("      <<<<<< traversing Paragraph >>>>>>");
+        await TestTraverseDown<Wordprocessing.Run>(doc.MainDocumentPart, body.GetFirstChild<Paragraph>()!);
 
-            Console.WriteLine("<<<<<<<<<<<< Traverse Up >>>>>>>>>>>>>>");
-            await TestTraverseUp<Paragraph>(doc.MainDocumentPart, body.LastChild!);
+        Console.WriteLine("<<<<<<<<<<<< Traverse Up >>>>>>>>>>>>>>");
+        await TestTraverseUp<Paragraph>(doc.MainDocumentPart, body.LastChild!);
 
-            Console.WriteLine("<<<<<<<<<<<< Traverse Sibling >>>>>>>>>>>");
-            await TestTraverseSibling<Paragraph>(doc.MainDocumentPart, body.FirstChild!);
+        Console.WriteLine("<<<<<<<<<<<< Traverse Sibling >>>>>>>>>>>");
+        await TestTraverseSibling<Paragraph>(doc.MainDocumentPart, body.FirstChild!);
 
-            Console.WriteLine("<<<<<<<<<<<<< Traverse Non-MainDocumentPart >>>>>>>>>>>>");
+        Console.WriteLine("<<<<<<<<<<<<< Traverse Non-MainDocumentPart >>>>>>>>>>>>");
 
-            Console.WriteLine("<<<<<<<<<<<< Traverse Down >>>>>>>>>>>>>>");
-            await TestTraverseDown<Style>(doc.MainDocumentPart.StyleDefinitionsPart!, doc.MainDocumentPart.StyleDefinitionsPart!.Styles!);
+        Console.WriteLine("<<<<<<<<<<<< Traverse Down >>>>>>>>>>>>>>");
+        await TestTraverseDown<Style>(doc.MainDocumentPart.StyleDefinitionsPart!, doc.MainDocumentPart.StyleDefinitionsPart!.Styles!);
 
-            Console.WriteLine("<<<<<<<<<<<< Traverse Up >>>>>>>>>>>>>>");
-            await TestTraverseUp<Style>(doc.MainDocumentPart.StyleDefinitionsPart, doc.MainDocumentPart.StyleDefinitionsPart.Styles!.LastChild!);
+        Console.WriteLine("<<<<<<<<<<<< Traverse Up >>>>>>>>>>>>>>");
+        await TestTraverseUp<Style>(doc.MainDocumentPart.StyleDefinitionsPart, doc.MainDocumentPart.StyleDefinitionsPart.Styles!.LastChild!);
 
-            Console.WriteLine("<<<<<<<<<<<< Traverse Sibling >>>>>>>>>>>");
-            await TestTraverseSibling<Style>(doc.MainDocumentPart.StyleDefinitionsPart, doc.MainDocumentPart.StyleDefinitionsPart.Styles.FirstChild!);
-        }
+        Console.WriteLine("<<<<<<<<<<<< Traverse Sibling >>>>>>>>>>>");
+        await TestTraverseSibling<Style>(doc.MainDocumentPart.StyleDefinitionsPart, doc.MainDocumentPart.StyleDefinitionsPart.Styles.FirstChild!);
     }
 
     [Test]
@@ -306,37 +304,35 @@ public class DocumentTraverseTest : OpenXmlDomTestBase
     [Arguments(TestAssets.TestDataStorage.V2FxTestFiles.Spreadsheet.Smallset.SheetViewsFSB)]
     public async Task TraverseSpreadSheetDocument(string path)
     {
-        using (var file = TestAssets.GetStream(path))
-        using (var excel = SpreadsheetDocument.Open(file, false))
-        {
-            Console.WriteLine("<<<<<<<<<<<<< Traverse WorkBookPart >>>>>>>>>>>>");
-            Console.WriteLine("   <<<<<<< Traverse Down >>>>>>>>");
-            Console.WriteLine(" <<<<<< traversing WorkBook >>>>>>");
-            await TestTraverseDown<Sheets>(excel.WorkbookPart!, excel.WorkbookPart!.Workbook!);
+        using var file = TestAssets.GetStream(path);
+        using var excel = SpreadsheetDocument.Open(file, false);
+        Console.WriteLine("<<<<<<<<<<<<< Traverse WorkBookPart >>>>>>>>>>>>");
+        Console.WriteLine("   <<<<<<< Traverse Down >>>>>>>>");
+        Console.WriteLine(" <<<<<< traversing WorkBook >>>>>>");
+        await TestTraverseDown<Sheets>(excel.WorkbookPart!, excel.WorkbookPart!.Workbook!);
 
-            Console.WriteLine(" <<<<<< traversing Sheets >>>>>>");
-            await TestTraverseDown<Sheet>(excel.WorkbookPart, excel.WorkbookPart.Workbook!.GetFirstChild<Sheets>()!);
+        Console.WriteLine(" <<<<<< traversing Sheets >>>>>>");
+        await TestTraverseDown<Sheet>(excel.WorkbookPart, excel.WorkbookPart.Workbook!.GetFirstChild<Sheets>()!);
 
-            Console.WriteLine("   <<<<<<< Traverse Up >>>>>>>>> ");
-            await TestTraverseUp<Sheets>(excel.WorkbookPart, excel.WorkbookPart.Workbook.LastChild!);
+        Console.WriteLine("   <<<<<<< Traverse Up >>>>>>>>> ");
+        await TestTraverseUp<Sheets>(excel.WorkbookPart, excel.WorkbookPart.Workbook.LastChild!);
 
-            Console.WriteLine("  <<<<<< Traverse Sibling  >>>>>>");
-            await TestTraverseSibling<Sheets>(excel.WorkbookPart, excel.WorkbookPart.Workbook.FirstChild!);
+        Console.WriteLine("  <<<<<< Traverse Sibling  >>>>>>");
+        await TestTraverseSibling<Sheets>(excel.WorkbookPart, excel.WorkbookPart.Workbook.FirstChild!);
 
-            Console.WriteLine("<<<<<<<<<<<<< Traverse Non-WorkBookPart >>>>>>>>>>>>");
-            Console.WriteLine("   <<<<<<< Traverse Down >>>>>>>>");
-            Console.WriteLine(" <<<<<< traversing WorkSheet >>>>>>");
-            await TestTraverseDown<SheetData>(excel.WorkbookPart.WorksheetParts.First(), excel.WorkbookPart.WorksheetParts.First().Worksheet!);
+        Console.WriteLine("<<<<<<<<<<<<< Traverse Non-WorkBookPart >>>>>>>>>>>>");
+        Console.WriteLine("   <<<<<<< Traverse Down >>>>>>>>");
+        Console.WriteLine(" <<<<<< traversing WorkSheet >>>>>>");
+        await TestTraverseDown<SheetData>(excel.WorkbookPart.WorksheetParts.First(), excel.WorkbookPart.WorksheetParts.First().Worksheet!);
 
-            Console.WriteLine(" <<<<<< traversing SheetData >>>>>>");
-            await TestTraverseDown<Row>(excel.WorkbookPart.WorksheetParts.First(), excel.WorkbookPart.WorksheetParts.First().Worksheet!.GetFirstChild<SheetData>()!);
+        Console.WriteLine(" <<<<<< traversing SheetData >>>>>>");
+        await TestTraverseDown<Row>(excel.WorkbookPart.WorksheetParts.First(), excel.WorkbookPart.WorksheetParts.First().Worksheet!.GetFirstChild<SheetData>()!);
 
-            Console.WriteLine("   <<<<<<< Traverse Up >>>>>>>>> ");
-            await TestTraverseUp<SheetData>(excel.WorkbookPart.WorksheetParts.First(), excel.WorkbookPart.WorksheetParts.First().Worksheet!.LastChild!);
+        Console.WriteLine("   <<<<<<< Traverse Up >>>>>>>>> ");
+        await TestTraverseUp<SheetData>(excel.WorkbookPart.WorksheetParts.First(), excel.WorkbookPart.WorksheetParts.First().Worksheet!.LastChild!);
 
-            Console.WriteLine("  <<<<<< Traverse Sibling  >>>>>>");
-            await TestTraverseSibling<Sheets>(excel.WorkbookPart.WorksheetParts.First(), excel.WorkbookPart.WorksheetParts.First().Worksheet!.FirstChild!);
-        }
+        Console.WriteLine("  <<<<<< Traverse Sibling  >>>>>>");
+        await TestTraverseSibling<Sheets>(excel.WorkbookPart.WorksheetParts.First(), excel.WorkbookPart.WorksheetParts.First().Worksheet!.FirstChild!);
     }
 
     [Test]
@@ -345,33 +341,31 @@ public class DocumentTraverseTest : OpenXmlDomTestBase
     [Arguments(TestAssets.TestDataStorage.V2FxTestFiles.Presentation.Smallset.Text_withExtrusion_200charspptx)]
     public async Task TraversePPTDocument(string path)
     {
-        using (var file = TestAssets.GetStream(path))
-        using (var ppt = PresentationDocument.Open(file, false))
-        {
-            Console.WriteLine("<<<<<<<<<<<<< Traverse PresentationPart >>>>>>>>>>>>");
-            Console.WriteLine("   <<<<<<< Traverse Down >>>>>>>>");
-            Console.WriteLine(" <<<<<< traversing Presentation >>>>>>");
-            await TestTraverseDown<SlideIdList>(ppt.PresentationPart!, ppt.PresentationPart!.Presentation!);
+        using var file = TestAssets.GetStream(path);
+        using var ppt = PresentationDocument.Open(file, false);
+        Console.WriteLine("<<<<<<<<<<<<< Traverse PresentationPart >>>>>>>>>>>>");
+        Console.WriteLine("   <<<<<<< Traverse Down >>>>>>>>");
+        Console.WriteLine(" <<<<<< traversing Presentation >>>>>>");
+        await TestTraverseDown<SlideIdList>(ppt.PresentationPart!, ppt.PresentationPart!.Presentation!);
 
-            Console.WriteLine(" <<<<<< traversing SlideIdList >>>>>>");
-            await TestTraverseDown<SlideId>(ppt.PresentationPart, ppt.PresentationPart.Presentation!.GetFirstChild<SlideIdList>()!);
+        Console.WriteLine(" <<<<<< traversing SlideIdList >>>>>>");
+        await TestTraverseDown<SlideId>(ppt.PresentationPart, ppt.PresentationPart.Presentation!.GetFirstChild<SlideIdList>()!);
 
-            Console.WriteLine("   <<<<<<< Traverse Up >>>>>>>>> ");
-            await TestTraverseUp<SlideIdList>(ppt.PresentationPart, ppt.PresentationPart.Presentation.LastChild!);
+        Console.WriteLine("   <<<<<<< Traverse Up >>>>>>>>> ");
+        await TestTraverseUp<SlideIdList>(ppt.PresentationPart, ppt.PresentationPart.Presentation.LastChild!);
 
-            Console.WriteLine("  <<<<<< Traverse Sibling  >>>>>>");
-            await TestTraverseSibling<SlideIdList>(ppt.PresentationPart, ppt.PresentationPart.Presentation.FirstChild!);
+        Console.WriteLine("  <<<<<< Traverse Sibling  >>>>>>");
+        await TestTraverseSibling<SlideIdList>(ppt.PresentationPart, ppt.PresentationPart.Presentation.FirstChild!);
 
-            Console.WriteLine("<<<<<<<<<<<<< Traverse Non-PresentationPart >>>>>>>>>>>>");
-            Console.WriteLine("   <<<<<<< Traverse Down >>>>>>>>");
-            Console.WriteLine(" <<<<<< traversing Slide  >>>>>>");
-            await TestTraverseDown<CommonSlideData>(ppt.PresentationPart.SlideParts.First(), ppt.PresentationPart.SlideParts.First().Slide!);
+        Console.WriteLine("<<<<<<<<<<<<< Traverse Non-PresentationPart >>>>>>>>>>>>");
+        Console.WriteLine("   <<<<<<< Traverse Down >>>>>>>>");
+        Console.WriteLine(" <<<<<< traversing Slide  >>>>>>");
+        await TestTraverseDown<CommonSlideData>(ppt.PresentationPart.SlideParts.First(), ppt.PresentationPart.SlideParts.First().Slide!);
 
-            Console.WriteLine("   <<<<<<< Traverse Up >>>>>>>>> ");
-            await TestTraverseUp<CommonSlideData>(ppt.PresentationPart.SlideParts.First(), ppt.PresentationPart.SlideParts.First().Slide!.LastChild!);
+        Console.WriteLine("   <<<<<<< Traverse Up >>>>>>>>> ");
+        await TestTraverseUp<CommonSlideData>(ppt.PresentationPart.SlideParts.First(), ppt.PresentationPart.SlideParts.First().Slide!.LastChild!);
 
-            Console.WriteLine("  <<<<<< Traverse Sibling  >>>>>>");
-            await TestTraverseSibling<CommonSlideData>(ppt.PresentationPart.SlideParts.First(), ppt.PresentationPart.SlideParts.First().Slide!.FirstChild!);
-        }
+        Console.WriteLine("  <<<<<< Traverse Sibling  >>>>>>");
+        await TestTraverseSibling<CommonSlideData>(ppt.PresentationPart.SlideParts.First(), ppt.PresentationPart.SlideParts.First().Slide!.FirstChild!);
     }
 }

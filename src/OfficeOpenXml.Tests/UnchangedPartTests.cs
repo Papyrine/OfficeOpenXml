@@ -393,12 +393,10 @@ public class UnchangedPartTests
     static MemoryStream CreateWorkbook()
     {
         var stream = new MemoryStream();
-        using (var document = SpreadsheetDocument.Create(stream, SpreadsheetDocumentType.Workbook))
-        {
-            var workbook = document.AddWorkbookPart();
-            workbook.Workbook = new();
-            workbook.AddNewPart<WorksheetPart>().FeedData(new MemoryStream(Encoding.UTF8.GetBytes(worksheetXml)));
-        }
+        using var document = SpreadsheetDocument.Create(stream, SpreadsheetDocumentType.Workbook);
+        var workbook = document.AddWorkbookPart();
+        workbook.Workbook = new();
+        workbook.AddNewPart<WorksheetPart>().FeedData(new MemoryStream(Encoding.UTF8.GetBytes(worksheetXml)));
 
         return stream;
     }
@@ -734,10 +732,8 @@ public class UnchangedPartTests
     static MemoryStream CreateDocument()
     {
         var stream = new MemoryStream();
-        using (var document = WordprocessingDocument.Create(stream, WordprocessingDocumentType.Document))
-        {
-            document.AddMainDocumentPart().FeedData(new MemoryStream(Encoding.UTF8.GetBytes(documentXml)));
-        }
+        using var document = WordprocessingDocument.Create(stream, WordprocessingDocumentType.Document);
+        document.AddMainDocumentPart().FeedData(new MemoryStream(Encoding.UTF8.GetBytes(documentXml)));
 
         return stream;
     }
@@ -745,13 +741,11 @@ public class UnchangedPartTests
     static MemoryStream CreateHeaders()
     {
         var stream = CreateDocument();
-        using (var document = WordprocessingDocument.Open(stream, true))
+        using var document = WordprocessingDocument.Open(stream, true);
+        for (var index = 1; index <= 2; index++)
         {
-            for (var index = 1; index <= 2; index++)
-            {
-                document.MainDocumentPart!.AddNewPart<HeaderPart>($"id{index}").Header =
-                    new(new Paragraph(new Run(new Text($"header {index}"))));
-            }
+            document.MainDocumentPart!.AddNewPart<HeaderPart>($"id{index}").Header =
+                new(new Paragraph(new Run(new Text($"header {index}"))));
         }
 
         return stream;

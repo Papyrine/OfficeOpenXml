@@ -10,13 +10,11 @@ public class SlicerTest
     [Test]
     public async Task Slicer01EditElement()
     {
-        using (var stream = new MemoryStream())
-        {
-            GeneratedDocument.CreatePackage(stream);
+        using var stream = new MemoryStream();
+        GeneratedDocument.CreatePackage(stream);
 
-            var testEntities = new TestEntities();
-            testEntities.EditElements(stream);
-            await testEntities.VerifyElements(stream);
-        }
+        var testEntities = new TestEntities();
+        testEntities.EditElements(stream);
+        await testEntities.VerifyElements(stream);
     }
 }

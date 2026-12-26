@@ -24,10 +24,8 @@ public class GeneratedClass002
     // Creates a SpreadsheetDocument.
     public void CreatePackage(Stream stream)
     {
-        using (SpreadsheetDocument package = SpreadsheetDocument.Create(stream, SpreadsheetDocumentType.Workbook))
-        {
-            CreateParts(package);
-        }
+        using SpreadsheetDocument package = SpreadsheetDocument.Create(stream, SpreadsheetDocumentType.Workbook);
+        CreateParts(package);
     }
 
     // Adds child parts and generates content of the specified part.
@@ -6155,10 +6153,8 @@ public class GeneratedClass002
     // Generates content of extendedPart1.
     void GenerateExtendedPart1Content(ExtendedPart extendedPart1)
     {
-        using (Stream data = GetBinaryDataStream(extendedPart1Data))
-        {
-            extendedPart1.FeedData(data);
-        }
+        using Stream data = GetBinaryDataStream(extendedPart1Data);
+        extendedPart1.FeedData(data);
     }
 
     // Generates content of diagramLayoutDefinitionPart1.
@@ -7857,10 +7853,8 @@ public class GeneratedClass002
     // Generates content of imagePart1.
     void GenerateImagePart1Content(ImagePart imagePart1)
     {
-        using (Stream data = GetBinaryDataStream(imagePart1Data))
-        {
-            imagePart1.FeedData(data);
-        }
+        using Stream data = GetBinaryDataStream(imagePart1Data);
+        imagePart1.FeedData(data);
     }
 
     // Generates content of diagramPersistLayoutPart1.
@@ -15651,10 +15645,8 @@ public class GeneratedClass002
     // Generates content of spreadsheetPrinterSettingsPart1.
     void GenerateSpreadsheetPrinterSettingsPart1Content(SpreadsheetPrinterSettingsPart spreadsheetPrinterSettingsPart1)
     {
-        using (Stream data = GetBinaryDataStream(spreadsheetPrinterSettingsPart1Data))
-        {
-            spreadsheetPrinterSettingsPart1.FeedData(data);
-        }
+        using Stream data = GetBinaryDataStream(spreadsheetPrinterSettingsPart1Data);
+        spreadsheetPrinterSettingsPart1.FeedData(data);
     }
 
     // Generates content of worksheetCommentsPart1.
@@ -15815,10 +15807,8 @@ public class GeneratedClass002
     // Generates content of vmlDrawingPart1.
     void GenerateVmlDrawingPart1Content(VmlDrawingPart vmlDrawingPart1)
     {
-        using (XmlWriter writer = XmlWriter.Create(vmlDrawingPart1.GetStream(FileMode.Create)))
-        {
-            writer.WriteRaw("<xml xmlns:v=\"urn:schemas-microsoft-com:vml\"\r\n xmlns:o=\"urn:schemas-microsoft-com:office:office\"\r\n xmlns:x=\"urn:schemas-microsoft-com:office:excel\">\r\n <o:shapelayout v:ext=\"edit\">\r\n  <o:idmap v:ext=\"edit\" data=\"1\"/>\r\n </o:shapelayout><v:shapetype id=\"_x0000_t202\" coordsize=\"21600,21600\" o:spt=\"202\"\r\n  path=\"m,l,21600r21600,l21600,xe\">\r\n  <v:stroke joinstyle=\"miter\"/>\r\n  <v:path gradientshapeok=\"t\" o:connecttype=\"rect\"/>\r\n </v:shapetype><v:shape id=\"_x0000_s1025\" type=\"#_x0000_t202\" style=\'position:absolute;\r\n  margin-left:1067.25pt;margin-top:247.5pt;width:108pt;height:59.25pt;\r\n  z-index:1;visibility:visible\' fillcolor=\"#ffffe1\" o:insetmode=\"auto\">\r\n  <v:fill color2=\"#ffffe1\"/>\r\n  <v:shadow color=\"black\" obscured=\"t\"/>\r\n  <v:path o:connecttype=\"none\"/>\r\n  <v:textbox style=\'mso-direction-alt:auto\'>\r\n   <div style=\'text-align:left\'></div>\r\n  </v:textbox>\r\n  <x:ClientData ObjectType=\"Note\">\r\n   <x:MoveWithCells/>\r\n   <x:SizeWithCells/>\r\n   <x:Anchor>\r\n    22, 15, 8, 10, 24, 31, 12, 9</x:Anchor>\r\n   <x:AutoFill>False</x:AutoFill>\r\n   <x:Row>9</x:Row>\r\n   <x:Column>21</x:Column>\r\n   <x:Visible/>\r\n  </x:ClientData>\r\n </v:shape></xml>");
-        }
+        using XmlWriter writer = XmlWriter.Create(vmlDrawingPart1.GetStream(FileMode.Create));
+        writer.WriteRaw("<xml xmlns:v=\"urn:schemas-microsoft-com:vml\"\r\n xmlns:o=\"urn:schemas-microsoft-com:office:office\"\r\n xmlns:x=\"urn:schemas-microsoft-com:office:excel\">\r\n <o:shapelayout v:ext=\"edit\">\r\n  <o:idmap v:ext=\"edit\" data=\"1\"/>\r\n </o:shapelayout><v:shapetype id=\"_x0000_t202\" coordsize=\"21600,21600\" o:spt=\"202\"\r\n  path=\"m,l,21600r21600,l21600,xe\">\r\n  <v:stroke joinstyle=\"miter\"/>\r\n  <v:path gradientshapeok=\"t\" o:connecttype=\"rect\"/>\r\n </v:shapetype><v:shape id=\"_x0000_s1025\" type=\"#_x0000_t202\" style=\'position:absolute;\r\n  margin-left:1067.25pt;margin-top:247.5pt;width:108pt;height:59.25pt;\r\n  z-index:1;visibility:visible\' fillcolor=\"#ffffe1\" o:insetmode=\"auto\">\r\n  <v:fill color2=\"#ffffe1\"/>\r\n  <v:shadow color=\"black\" obscured=\"t\"/>\r\n  <v:path o:connecttype=\"none\"/>\r\n  <v:textbox style=\'mso-direction-alt:auto\'>\r\n   <div style=\'text-align:left\'></div>\r\n  </v:textbox>\r\n  <x:ClientData ObjectType=\"Note\">\r\n   <x:MoveWithCells/>\r\n   <x:SizeWithCells/>\r\n   <x:Anchor>\r\n    22, 15, 8, 10, 24, 31, 12, 9</x:Anchor>\r\n   <x:AutoFill>False</x:AutoFill>\r\n   <x:Row>9</x:Row>\r\n   <x:Column>21</x:Column>\r\n   <x:Visible/>\r\n  </x:ClientData>\r\n </v:shape></xml>");
     }
 
     // Generates content of calculationChainPart1.

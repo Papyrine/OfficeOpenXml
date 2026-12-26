@@ -58,38 +58,32 @@ public class CreateFromTemplateTests
     public void CanCreatePresentationFromTemplate()
     {
         using var stream = OpenFile(TestFiles.Templates.Presentation, FileAccess.ReadWrite);
-        using (var packageDocument = PresentationDocument.CreateFromTemplate(stream.Path))
-        {
-            var part = packageDocument.PresentationPart;
-            var root = part!.Presentation;
+        using var packageDocument = PresentationDocument.CreateFromTemplate(stream.Path);
+        var part = packageDocument.PresentationPart;
+        var root = part!.Presentation;
 
-            _ = packageDocument.Clone(Path.GetTempFileName());
-        }
+        _ = packageDocument.Clone(Path.GetTempFileName());
     }
 
     [Test]
     public void CanCreateSpreadsheetFromTemplate()
     {
         using var stream = OpenFile(TestFiles.Templates.Spreadsheet, FileAccess.ReadWrite);
-        using (var packageDocument = SpreadsheetDocument.CreateFromTemplate(stream.Path))
-        {
-            var part = packageDocument.WorkbookPart;
-            var root = part!.Workbook;
+        using var packageDocument = SpreadsheetDocument.CreateFromTemplate(stream.Path);
+        var part = packageDocument.WorkbookPart;
+        var root = part!.Workbook;
 
-            _ = packageDocument.Clone(Path.GetTempFileName());
-        }
+        _ = packageDocument.Clone(Path.GetTempFileName());
     }
 
     [Test]
     public void CanCreateWordprocessingDocumentFromTemplate()
     {
         using var stream = OpenFile(TestFiles.Templates.Document, FileAccess.ReadWrite);
-        using (var packageDocument = WordprocessingDocument.CreateFromTemplate(stream.Path))
-        {
-            var part = packageDocument.MainDocumentPart;
-            var root = part!.Document;
+        using var packageDocument = WordprocessingDocument.CreateFromTemplate(stream.Path);
+        var part = packageDocument.MainDocumentPart;
+        var root = part!.Document;
 
-            _ = packageDocument.Clone(Path.GetTempFileName());
-        }
+        _ = packageDocument.Clone(Path.GetTempFileName());
     }
 }

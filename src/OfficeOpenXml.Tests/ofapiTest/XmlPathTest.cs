@@ -106,14 +106,12 @@ public class XmlPathTest
         await AssertNamespace(XmlPath.GetXPath(r), @"/w:body[1]/w:p[2]/w:r[2]",
             new NS("w", "http://schemas.openxmlformats.org/wordprocessingml/2006/main"));
 
-        using (var stream = new MemoryStream())
-        using (var doc = WordprocessingDocument.Create(stream, WordprocessingDocumentType.Document))
-        {
-            doc.AddMainDocumentPart();
-            doc.MainDocumentPart!.Document = new(body);
-            await AssertNamespace(XmlPath.GetXPath(r), doc.MainDocumentPart.Uri, @"/w:document[1]/w:body[1]/w:p[2]/w:r[2]",
-                new NS("w", "http://schemas.openxmlformats.org/wordprocessingml/2006/main"));
-        }
+        using var stream = new MemoryStream();
+        using var doc = WordprocessingDocument.Create(stream, WordprocessingDocumentType.Document);
+        doc.AddMainDocumentPart();
+        doc.MainDocumentPart!.Document = new(body);
+        await AssertNamespace(XmlPath.GetXPath(r), doc.MainDocumentPart.Uri, @"/w:document[1]/w:body[1]/w:p[2]/w:r[2]",
+            new NS("w", "http://schemas.openxmlformats.org/wordprocessingml/2006/main"));
     }
 
     readonly struct NS(string prefix, string ns)

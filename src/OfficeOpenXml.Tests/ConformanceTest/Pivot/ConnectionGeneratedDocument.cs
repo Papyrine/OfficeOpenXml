@@ -22,10 +22,8 @@ public class ConnectionGeneratedDocument
     public static void CreatePackage(Stream stream)
     {
         var generator = new ConnectionGeneratedDocument();
-        using (SpreadsheetDocument package = SpreadsheetDocument.Create(stream, SpreadsheetDocumentType.Workbook))
-        {
-            generator.CreateParts(package);
-        }
+        using SpreadsheetDocument package = SpreadsheetDocument.Create(stream, SpreadsheetDocumentType.Workbook);
+        generator.CreateParts(package);
     }
 
     // Adds child parts and generates content of the specified part.
@@ -1365,10 +1363,8 @@ public class ConnectionGeneratedDocument
     // Generates content of extendedPart1.
     void GenerateExtendedPart1Content(ExtendedPart extendedPart1)
     {
-        using (Stream data = GetBinaryDataStream(extendedPart1Data))
-        {
-            extendedPart1.FeedData(data);
-        }
+        using Stream data = GetBinaryDataStream(extendedPart1Data);
+        extendedPart1.FeedData(data);
     }
 
     // Generates content of pivotTableCacheDefinitionPart1.
@@ -3553,10 +3549,8 @@ public class ConnectionGeneratedDocument
     // Generates content of spreadsheetPrinterSettingsPart1.
     void GenerateSpreadsheetPrinterSettingsPart1Content(SpreadsheetPrinterSettingsPart spreadsheetPrinterSettingsPart1)
     {
-        using (Stream data = GetBinaryDataStream(spreadsheetPrinterSettingsPart1Data))
-        {
-            spreadsheetPrinterSettingsPart1.FeedData(data);
-        }
+        using Stream data = GetBinaryDataStream(spreadsheetPrinterSettingsPart1Data);
+        spreadsheetPrinterSettingsPart1.FeedData(data);
     }
 
     // Generates content of pivotTablePart1.
