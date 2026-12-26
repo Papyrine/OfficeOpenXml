@@ -382,6 +382,10 @@ public class SemanticRuleTests
             Tint = 0.5
         });
 
+        // Read from XML, so the attributes only have their text
+        Validate(new S.SheetProperties("""<x:sheetPr xmlns:x="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><x:tabColor indexed="1" theme="1" /></x:sheetPr>""").TabColor!);
+        Validate(new S.SheetProperties("""<x:sheetPr xmlns:x="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><x:tabColor theme="1" /></x:sheetPr>""").TabColor!);
+
         await Verify(log.ToString());
     }
 

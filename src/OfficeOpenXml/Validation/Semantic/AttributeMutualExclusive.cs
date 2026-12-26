@@ -52,43 +52,52 @@ class AttributeMutualExclusive : SemanticConstraint
             return null;
         }
 
-        var attributesSb = new StringBuilder();
-        var existAttributeSb = new StringBuilder();
-        string? existAttribute2 = null;
+        // Nearly always there is no error, and then nothing has to be put into text. An attribute that was loaded
+        // counts without its value being created.
+        var present = 0;
 
         foreach (var attribute in attributes)
         {
-            if (attributesSb.Length > 0)
+            if (TryFindAttribute(element, attribute, out var found) && found.HasValue)
             {
-                attributesSb.Append(',');
+                present++;
+            }
+        }
+
+        if (present < 2)
+        {
+            return null;
+        }
+
+        var allNames = new StringBuilder();
+        var presentNames = new StringBuilder();
+        string? lastPresentName = null;
+
+        foreach (var attribute in attributes)
+        {
+            if (allNames.Length > 0)
+            {
+                allNames.Append(',');
             }
 
-            attributesSb.Append(attribute);
+            allNames.Append(attribute);
 
-            if (!TryFindAttribute(element, attribute, out var found))
+            if (!TryFindAttribute(element, attribute, out var found) || !found.HasValue)
             {
                 continue;
             }
 
-            if (found.Value is not null)
+            if (lastPresentName is not null)
             {
-                if (existAttribute2 is not null)
+                if (presentNames.Length > 0)
                 {
-                    if (existAttributeSb.Length > 0)
-                    {
-                        existAttributeSb.Append(',');
-                    }
-
-                    existAttributeSb.Append(existAttribute2);
+                    presentNames.Append(',');
                 }
 
-                existAttribute2 = found.Property.QName.ToString();
+                presentNames.Append(lastPresentName);
             }
-        }
 
-        if (existAttributeSb.Length == 0)
-        {
-            return null;
+            lastPresentName = found.Property.QName.ToString();
         }
 
         return new()
@@ -98,9 +107,9 @@ class AttributeMutualExclusive : SemanticConstraint
             Node = element,
             Description = SR.Format(
                 ValidationResources.Sem_AttributeMutualExclusive,
-                existAttributeSb.ToString(),
-                existAttribute2,
-                attributesSb.ToString()),
+                presentNames.ToString(),
+                lastPresentName,
+                allNames.ToString()),
         };
     }
 }

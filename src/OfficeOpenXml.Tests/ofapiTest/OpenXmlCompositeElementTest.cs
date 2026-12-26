@@ -12,6 +12,37 @@ namespace OfficeOpenXml.Tests;
 /// </summary>
 public class OpenXmlCompositeElementTest
 {
+    [Test]
+    public async Task InnerTextOfNoneOneAndSeveralChildren()
+    {
+        const string main = "http://schemas.openxmlformats.org/wordprocessingml/2006/main";
+
+        await Assert.That(new Paragraph().InnerText).IsEqualTo(string.Empty);
+        await Assert.That(new Paragraph(new Run()).InnerText).IsEqualTo(string.Empty);
+        await Assert.That(new Paragraph(new Run(new Text("one"))).InnerText).IsEqualTo("one");
+        await Assert.That(new Paragraph(new Run(new Text("one")), new Run(new Text("two"), new Text("three"))).InnerText).IsEqualTo("onetwothree");
+
+        // Read from XML and not parsed yet, with a comment and an element that isn't known
+        var read = new Paragraph($"""<w:p xmlns:w="{main}"><!--comment--><w:r><w:t>one</w:t></w:r><other xmlns="urn:other">two</other></w:p>""");
+        var onlyUnknown = new Paragraph($"""<w:p xmlns:w="{main}"><other xmlns="urn:other">two</other></w:p>""");
+        var onlyComment = new Paragraph($"""<w:p xmlns:w="{main}"><!--comment--></w:p>""");
+
+        await Assert.That(read.InnerText).IsEqualTo("onetwo");
+        await Assert.That(onlyUnknown.InnerText).IsEqualTo("two");
+        await Assert.That(onlyComment.InnerText).IsEqualTo(string.Empty);
+
+        // Removing a child leaves one, and adding it again makes two
+        var run = new Run(new Text("one"), new Text("two"));
+        var last = run.LastChild!;
+        last.Remove();
+
+        await Assert.That(run.InnerText).IsEqualTo("one");
+
+        run.Append(last);
+
+        await Assert.That(run.InnerText).IsEqualTo("onetwo");
+    }
+
     /// <summary>
     /// Test the GetElement() / SetElement() in class OpenXmlCompositeElement
     /// </summary>

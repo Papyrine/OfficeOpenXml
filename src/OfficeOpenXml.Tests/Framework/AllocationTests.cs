@@ -175,6 +175,39 @@ public class AllocationTests
         await Assert.That(run.HasChildren).IsFalse();
     }
 
+    [Test]
+    public async Task InnerTextOfAnElementWithOneChildIsThatOfTheChild()
+    {
+        // A run with its text, and a paragraph with one run. The text was copied through a StringBuilder for each of
+        // them, which took 144 bytes for the run and 288 for the paragraph.
+        var text = new Text("some text");
+        var paragraph = new Paragraph(new Run(text));
+        var empty = new Run();
+
+        await Assert.That(paragraph.InnerText).IsSameReferenceAs(text.Text);
+        await Assert.That(empty.InnerText).IsSameReferenceAs(string.Empty);
+        await Assert.That(Allocated(() => _ = paragraph.InnerText)).IsEqualTo(0);
+        await Assert.That(Allocated(() => _ = empty.InnerText)).IsEqualTo(0);
+    }
+
+    [Test]
+    public async Task AttributesThatExcludeEachOtherAreOnlyNamedForAnError()
+    {
+        // A tab colour can have one of four attributes. Their names were put together each time one was validated,
+        // which took about 2 KB, and they are only needed for an error.
+        var properties = new Spreadsheet.SheetProperties("""<x:sheetPr xmlns:x="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><x:tabColor rgb="FF000000" /></x:sheetPr>""");
+        var tabColor = properties.TabColor!;
+        var constraint = tabColor.Metadata.Constraints.OfType<AttributeMutualExclusive>().Single();
+        var context = new ValidationContext(new OpenXmlNamespaceResolver());
+        context.Stack.Push(element: tabColor);
+
+        await Assert.That(Allocated(() => constraint.Validate(context))).IsEqualTo(0);
+        await Assert.That(context.Errors).IsEmpty();
+
+        // The attribute was counted without creating its value
+        await Assert.That(tabColor.ParsedState.Attributes.GetProperty(nameof(Spreadsheet.TabColor.Rgb)).RawValue).IsTypeOf<string>();
+    }
+
     // More cells than Allocated makes calls, so that each call gets a cell that wasn't used yet
     static Cell[] ReadCells(string cell)
     {

@@ -76,9 +76,6 @@ The items:
 - [ ] **Don't copy every document that is only read.** Opening for reading first copies the whole package to a temporary file, in case a relationship has a target that .NET can't read as a URI. `EnableUriHandling` does it for every file, and for every stream that can seek but not be written, by calling `EnableWriteableStream`. Copy only once such a target is found.
   - Rough numbers on net10.0, from a stopwatch and not a benchmark: opening and closing a workbook of 40 MB took 18 ms for reading and 2 ms for editing.
   - A file is then read from the copy and not kept open, so something else can change or delete it while the document is open. Decide whether that should stay.
-- [ ] **Two ideas from the comments on [#2074].** Skip its pool of string builders.
-  - `OpenXmlCompositeElement.InnerText`: return early for zero or one child. One child allocates 136 bytes now.
-  - `AttributeMutualExclusive`: count the attributes first, and only build the text when there is an error.
 
 ## 5. Investigations
 
@@ -185,6 +182,7 @@ Do these in order.
 
 - Already here: [#2042], [#2148], [#2149], [#2150], [#2164], [#2168], [#2169], [#2172], [#2173], [#2174], [#2176], [#2177], [#2178].
 - [#2167]: the last namespace is remembered here too, but in a way that allocates nothing when it changes.
+- [#2074]: the two ideas from its comments are here, for `InnerText` and for attributes that exclude each other. Its pool of string builders was left out.
 - [#2094]: looking up child factories without allocating is here. [#2150] replaced the rest of it, and made [#1844] unnecessary.
 - [#2076] adds cancellation tokens that are only checked once, before opening.
 - [#1959] is a prototype for a single element.
@@ -390,7 +388,6 @@ The last commit of each pull request with something left to do. If one has newer
 | [#1941] | `d317f61f` |
 | [#2039] | `b460faee` |
 | [#2064] | `318fadb0` |
-| [#2074] | `84dad9ce` |
 | [#2075] | `7aa9cc01` |
 | [#2151] | `0d74d1bc` |
 | [#2158] | `84974905` |

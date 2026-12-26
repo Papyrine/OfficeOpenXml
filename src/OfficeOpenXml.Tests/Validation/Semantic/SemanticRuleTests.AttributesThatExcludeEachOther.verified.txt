@@ -10,3 +10,9 @@ Office2010: <x:tabColor auto="1" indexed="1" rgb="FF000000" theme="1" />
     Node: /x:tabColor[1]
 Office2010: <x:tabColor theme="1" tint="0.5" />
   Valid
+Office2010: <x:tabColor indexed="1" theme="1" />
+  Semantic Sem_AttributeMutualExclusive
+    Attribute 'indexed' and 'theme' cannot be present at the same time. Only one of these attributes 'http://schemas.openxmlformats.org/spreadsheetml/2006/main:auto,http://schemas.openxmlformats.org/spreadsheetml/2006/main:indexed,http://schemas.openxmlformats.org/spreadsheetml/2006/main:rgb,http://schemas.openxmlformats.org/spreadsheetml/2006/main:theme' can be present at a given time.
+    Node: /x:sheetPr[1]/x:tabColor[1]
+Office2010: <x:tabColor theme="1" />
+  Valid

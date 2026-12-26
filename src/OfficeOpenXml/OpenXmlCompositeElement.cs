@@ -108,9 +108,23 @@ public abstract class OpenXmlCompositeElement : OpenXmlElement
     {
         get
         {
+            // Most elements with text have one child that has it, such as a run with its text. That child's text is
+            // returned as it is, where it used to be copied through a StringBuilder.
+            var first = FirstChild;
+
+            if (first is null)
+            {
+                return string.Empty;
+            }
+
+            if (first.NextSibling() is null)
+            {
+                return first.InnerText;
+            }
+
             var innerText = new StringBuilder();
 
-            foreach (var child in ChildElements)
+            for (var child = first; child is not null; child = child.NextSibling())
             {
                 innerText.Append(child.InnerText);
             }
