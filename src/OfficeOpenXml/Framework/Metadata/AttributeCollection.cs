@@ -69,7 +69,7 @@ readonly struct AttributeCollection(ReadOnlyArray<AttributeMetadata> tags, objec
 
         public readonly AttributeEntry Current => collection[index];
 
-        object IEnumerator.Current => Current;
+        readonly object IEnumerator.Current => Current;
 
         public bool MoveNext() => ++index < collection.Length;
 

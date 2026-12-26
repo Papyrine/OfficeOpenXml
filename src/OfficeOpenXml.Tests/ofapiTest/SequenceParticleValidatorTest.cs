@@ -158,7 +158,6 @@ public class SequenceParticleValidatorTest
         var log = new ValidationLog();
         var validationContext = new ValidationContext(new OpenXmlNamespaceResolver());
         var ruby = new Ruby();
-        OpenXmlElement? errorChild;
 
         var particleConstraint = ruby.Metadata.Particle!.Particle!.Build(version);
         var target = (SequenceParticleValidator) particleConstraint!.ParticleValidator!;
@@ -198,7 +197,6 @@ public class SequenceParticleValidatorTest
 
         // No RubyContent child, incomplete error
         ruby.Append(new RubyProperties(), new RubyBase());
-        errorChild = ruby.LastChild;
         log.Validate(target, validationContext);
 
         validationContext.Clear();
@@ -206,20 +204,17 @@ public class SequenceParticleValidatorTest
         // No RubyProperties child, incomplete error
         ruby.RemoveAllChildren();
         ruby.Append(new RubyContent(), new RubyBase());
-        errorChild = ruby.FirstChild;
         log.Validate(target, validationContext);
 
         validationContext.Clear();
 
         // first should be RubyProperties()
         ruby.PrependChild(new RubyContent());
-        errorChild = ruby.FirstChild;
         log.Validate(target, validationContext);
 
         validationContext.Clear();
 
         // 2nd and 3rd are same element, error
-        errorChild = ruby.FirstChild!.NextSibling();
         ruby.PrependChild(new RubyProperties());
         log.Validate(target, validationContext);
 

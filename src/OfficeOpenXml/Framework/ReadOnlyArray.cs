@@ -29,9 +29,9 @@ readonly struct ReadOnlyArray<T> : IEnumerable<T>
 
         public readonly ref T Current => ref array![index];
 
-        T IEnumerator<T>.Current => Current;
+        readonly T IEnumerator<T>.Current => Current;
 
-        object IEnumerator.Current => Current!;
+        readonly object IEnumerator.Current => Current!;
 
         public bool MoveNext() => array is null ? false : ++index < array.Length;
 

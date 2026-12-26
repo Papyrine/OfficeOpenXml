@@ -89,8 +89,7 @@ public class OpenXmlSimpleTypeTest : OpenXmlDomTestBase
         await Assert.That(() => new EnumValue<HeaderFooterValues>(objA!)).Throws<ArgumentNullException>();
 
         objA = null;
-        var val = default(HeaderFooterValues);
-        await Assert.That(() => { val = objA!; }).Throws<InvalidOperationException>();
+        await Assert.That(() => { _ = (HeaderFooterValues) objA!; }).Throws<InvalidOperationException>();
 
         objA = new();
         objA.InnerText = invalidNum0;

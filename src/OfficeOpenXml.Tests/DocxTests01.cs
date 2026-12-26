@@ -476,14 +476,14 @@ public class DocxTests01
         using var doc = WordprocessingDocument.Open(stream, false);
         var mdp = doc.MainDocumentPart;
         var l = mdp!.Document!.Body!.LastChild;
-        var p = l!.PreviousSibling();
+        l!.PreviousSibling();
 
-        p = l.PreviousSibling<W.Paragraph>();
+        l.PreviousSibling<W.Paragraph>();
 
         var f = mdp.Document.Body.GetFirstChild<W.Paragraph>();
-        var n = f!.NextSibling();
+        f!.NextSibling();
 
-        n = f.NextSibling<W.Paragraph>();
+        f.NextSibling<W.Paragraph>();
     }
 
     [Test]

@@ -25,7 +25,6 @@ public class OpenXmlSimpleValueTest : OpenXmlDomTestBase
     [Test]
     public async Task BooleanValueTest()
     {
-        var defaultValue = default(bool);
         var maxValue = true;
         var minValue = false;
         var validValue = true;
@@ -95,8 +94,7 @@ public class OpenXmlSimpleValueTest : OpenXmlDomTestBase
         await Assert.That(() => new BooleanValue(objA!)).Throws<ArgumentNullException>();
 
         objA = null;
-        var val = defaultValue;
-        await Assert.That(() => { val = objA!; }).Throws<InvalidOperationException>();
+        await Assert.That(() => { _ = (bool) objA!; }).Throws<InvalidOperationException>();
 
         objA = new()
         {
@@ -191,8 +189,7 @@ public class OpenXmlSimpleValueTest : OpenXmlDomTestBase
         await Assert.That(() => new ByteValue(objA!)).Throws<ArgumentNullException>();
 
         objA = null;
-        var val = default(byte);
-        await Assert.That(() => { val = objA!; }).Throws<InvalidOperationException>();
+        await Assert.That(() => { _ = (byte) objA!; }).Throws<InvalidOperationException>();
 
         objA = new()
         {
@@ -251,8 +248,7 @@ public class OpenXmlSimpleValueTest : OpenXmlDomTestBase
         await Assert.That(() => new SByteValue(objA!)).Throws<ArgumentNullException>();
 
         objA = null;
-        var val = default(sbyte);
-        await Assert.That(() => { val = objA!; }).Throws<InvalidOperationException>();
+        await Assert.That(() => { _ = (sbyte) objA!; }).Throws<InvalidOperationException>();
 
         objA = new()
         {
@@ -311,8 +307,7 @@ public class OpenXmlSimpleValueTest : OpenXmlDomTestBase
         await Assert.That(() => new UInt16Value(objA!)).Throws<ArgumentNullException>();
 
         objA = null;
-        var val = default(ushort);
-        await Assert.That(() => { val = objA!; }).Throws<InvalidOperationException>();
+        await Assert.That(() => { _ = (ushort) objA!; }).Throws<InvalidOperationException>();
 
         objA = new()
         {
@@ -371,8 +366,7 @@ public class OpenXmlSimpleValueTest : OpenXmlDomTestBase
         await Assert.That(() => new UInt32Value(objA!)).Throws<ArgumentNullException>();
 
         objA = null;
-        var val = default(uint);
-        await Assert.That(() => { val = objA!; }).Throws<InvalidOperationException>();
+        await Assert.That(() => { _ = (uint) objA!; }).Throws<InvalidOperationException>();
 
         objA = new()
         {
@@ -431,8 +425,7 @@ public class OpenXmlSimpleValueTest : OpenXmlDomTestBase
         await Assert.That(() => new Int32Value(objA!)).Throws<ArgumentNullException>();
 
         objA = null;
-        var val = default(int);
-        await Assert.That(() => { val = objA!; }).Throws<InvalidOperationException>();
+        await Assert.That(() => { _ = (int) objA!; }).Throws<InvalidOperationException>();
 
         objA = new()
         {
@@ -491,8 +484,7 @@ public class OpenXmlSimpleValueTest : OpenXmlDomTestBase
         await Assert.That(() => new UInt64Value(objA!)).Throws<ArgumentNullException>();
 
         objA = null;
-        var val = default(ulong);
-        await Assert.That(() => { val = objA!; }).Throws<InvalidOperationException>();
+        await Assert.That(() => { _ = (ulong) objA!; }).Throws<InvalidOperationException>();
 
         objA = new()
         {
@@ -554,8 +546,7 @@ public class OpenXmlSimpleValueTest : OpenXmlDomTestBase
         await Assert.That(() => new Int64Value(objA!)).Throws<ArgumentNullException>();
 
         objA = null;
-        var val = default(long);
-        await Assert.That(() => { val = objA!; }).Throws<InvalidOperationException>();
+        await Assert.That(() => { _ = (long) objA!; }).Throws<InvalidOperationException>();
 
         objA = new()
         {
@@ -617,8 +608,7 @@ public class OpenXmlSimpleValueTest : OpenXmlDomTestBase
         await Assert.That(() => new IntegerValue(objA!)).Throws<ArgumentNullException>();
 
         objA = null;
-        var val = default(long);
-        await Assert.That(() => { val = objA!; }).Throws<InvalidOperationException>();
+        await Assert.That(() => { _ = (long) objA!; }).Throws<InvalidOperationException>();
 
         objA = new()
         {
@@ -688,8 +678,7 @@ public class OpenXmlSimpleValueTest : OpenXmlDomTestBase
         await Assert.That(() => new DecimalValue(objA!)).Throws<ArgumentNullException>();
 
         objA = null;
-        var val = default(decimal);
-        await Assert.That(() => { val = objA!; }).Throws<InvalidOperationException>();
+        await Assert.That(() => { _ = (decimal) objA!; }).Throws<InvalidOperationException>();
 
         objA = new()
         {
@@ -794,8 +783,7 @@ public class OpenXmlSimpleValueTest : OpenXmlDomTestBase
         await Assert.That(() => new SingleValue(objA!)).Throws<ArgumentNullException>();
 
         objA = null;
-        var val = default(float);
-        await Assert.That(() => { val = objA!; }).Throws<InvalidOperationException>();
+        await Assert.That(() => { _ = (float) objA!; }).Throws<InvalidOperationException>();
 
         objA = new()
         {
@@ -933,8 +921,7 @@ public class OpenXmlSimpleValueTest : OpenXmlDomTestBase
         await Assert.That(() => new DoubleValue(objA!)).Throws<ArgumentNullException>();
 
         objA = null;
-        var val = default(double);
-        await Assert.That(() => { val = objA!; }).Throws<InvalidOperationException>();
+        await Assert.That(() => { _ = (double) objA!; }).Throws<InvalidOperationException>();
 
         objA = new()
         {
@@ -1031,8 +1018,7 @@ public class OpenXmlSimpleValueTest : OpenXmlDomTestBase
         await Assert.That(() => new DateTimeValue(objA!)).Throws<ArgumentNullException>();
 
         objA = null;
-        var val = default(DateTime);
-        await Assert.That(() => { val = objA!; }).Throws<InvalidOperationException>();
+        await Assert.That(() => { _ = (DateTime) objA!; }).Throws<InvalidOperationException>();
 
         objA = new()
         {

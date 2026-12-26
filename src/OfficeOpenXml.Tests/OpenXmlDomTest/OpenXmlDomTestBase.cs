@@ -494,18 +494,17 @@ public class OpenXmlDomTestBase
                 var xBefore = ConvertToXElement(hostPart, hostElement);
 
                 int? childPosition = null;
-                OpenXmlElement? result = null;
                 var importElementOuterXml = importElement.OuterXml;
 
                 switch (operationType)
                 {
                     case PendType.Prepend:
                         childPosition = 0;
-                        result = await PendOperation(hostElement.PrependChild, (OpenXmlElement) importElement.Clone());
+                        await PendOperation(hostElement.PrependChild, (OpenXmlElement) importElement.Clone());
                         break;
                     case PendType.Append:
                         childPosition = hostElement.ChildElements.Count;
-                        result = await PendOperation(hostElement.AppendChild, (OpenXmlElement) importElement.Clone());
+                        await PendOperation(hostElement.AppendChild, (OpenXmlElement) importElement.Clone());
                         break;
                     default:
                         throw new InvalidOperationException("Invalid Operation Specified!");
@@ -598,7 +597,6 @@ public class OpenXmlDomTestBase
                 {
                     var xbefore = ConvertToXElement(hostPart, hostElement);
 
-                    OpenXmlElement? result = null;
                     int? expectPos = null;
                     var insertElement = importElement.OuterXml;
 
@@ -607,12 +605,12 @@ public class OpenXmlDomTestBase
                         case InsertType.Before:
                             expectPos =
                                 refElement is null ? hostElement.ChildElements.Count : refElement.Index();
-                            result = await InsertOperation(hostElement.InsertBefore, (OpenXmlElement) importElement.Clone(), refElement);
+                            await InsertOperation(hostElement.InsertBefore, (OpenXmlElement) importElement.Clone(), refElement);
                             break;
                         case InsertType.After:
                             expectPos =
                                 refElement is null ? 0 : refElement.Index() + 1;
-                            result = await InsertOperation(hostElement.InsertAfter, (OpenXmlElement) importElement.Clone(), refElement);
+                            await InsertOperation(hostElement.InsertAfter, (OpenXmlElement) importElement.Clone(), refElement);
                             break;
                         default:
                             throw new InvalidOperationException("Operation specified is invalid!!");

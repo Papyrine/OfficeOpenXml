@@ -147,28 +147,28 @@ public class OpenXmlValidatorTest
 
         // ***** good case ******
         element.Val = 2;
-        var actual = log.Validate(O12Validator, element);
+        log.Validate(O12Validator, element);
 
         element.Val = 1;
-        actual = log.Validate(O12Validator, element);
+        log.Validate(O12Validator, element);
 
         element.Val = 90;
-        actual = log.Validate(O12Validator, element);
+        log.Validate(O12Validator, element);
 
         // ***** error case ******
         element.Val.InnerText = "abc";
-        actual = log.Validate(O12Validator, element);
+        log.Validate(O12Validator, element);
 
         // byte overflow
         element.Val.InnerText = "256";
-        actual = log.Validate(O12Validator, element);
+        log.Validate(O12Validator, element);
 
         // byte overflow
         element.Val.InnerText = "-1";
-        actual = log.Validate(O12Validator, element);
+        log.Validate(O12Validator, element);
 
         element.Val = 0;
-        actual = log.Validate(O12Validator, element);
+        log.Validate(O12Validator, element);
 
         // element.Val = 9;
         // actual = O12Validator.Validate(element);
@@ -177,7 +177,7 @@ public class OpenXmlValidatorTest
         // Assert.Equal("Sch_AttributeValueDataTypeDetailed", actual.First().Id);
         // Assert.True(actual.First().Description.EndsWith(" The MinInclusive constraint failed."));
         element.Val = 91;
-        actual = log.Validate(O12Validator, element);
+        log.Validate(O12Validator, element);
 
         await Verify(log.ToString());
     }
@@ -2447,29 +2447,27 @@ public class OpenXmlValidatorTest
         using (var stream = GetStream(TestFiles._5Errors))
         using (var testDocument = WordprocessingDocument.Open(stream, false))
         {
-            IEnumerable<ValidationErrorInfo> actual;
-
             // validate the main document part only
-            actual = log.Validate(O12Validator, testDocument);
-            actual = log.Validate(O12Validator, testDocument.MainDocumentPart!);
-            actual = log.Validate(O12Validator, testDocument.MainDocumentPart!.Document!);
+            log.Validate(O12Validator, testDocument);
+            log.Validate(O12Validator, testDocument.MainDocumentPart!);
+            log.Validate(O12Validator, testDocument.MainDocumentPart!.Document!);
 
             var savedMaxErrors = O12Validator.MaxNumberOfErrors;
 
             O12Validator.MaxNumberOfErrors = 4;
-            actual = log.Validate(O12Validator, testDocument);
-            actual = log.Validate(O12Validator, testDocument.MainDocumentPart);
-            actual = log.Validate(O12Validator, testDocument.MainDocumentPart.Document!);
+            log.Validate(O12Validator, testDocument);
+            log.Validate(O12Validator, testDocument.MainDocumentPart);
+            log.Validate(O12Validator, testDocument.MainDocumentPart.Document!);
 
             O12Validator.MaxNumberOfErrors = 3;
-            actual = log.Validate(O12Validator, testDocument);
-            actual = log.Validate(O12Validator, testDocument.MainDocumentPart);
-            actual = log.Validate(O12Validator, testDocument.MainDocumentPart.Document!);
+            log.Validate(O12Validator, testDocument);
+            log.Validate(O12Validator, testDocument.MainDocumentPart);
+            log.Validate(O12Validator, testDocument.MainDocumentPart.Document!);
 
             O12Validator.MaxNumberOfErrors = 1;
-            actual = log.Validate(O12Validator, testDocument);
-            actual = log.Validate(O12Validator, testDocument.MainDocumentPart);
-            actual = log.Validate(O12Validator, testDocument.MainDocumentPart.Document!);
+            log.Validate(O12Validator, testDocument);
+            log.Validate(O12Validator, testDocument.MainDocumentPart);
+            log.Validate(O12Validator, testDocument.MainDocumentPart.Document!);
 
             O12Validator.MaxNumberOfErrors = savedMaxErrors;
         }
@@ -2615,60 +2613,60 @@ public class OpenXmlValidatorTest
 
         // the following values are valid in both Office2007 and Office2010.
         element.Val = BorderValues.Apples;
-        var actual = log.Validate(O12Validator, element);
+        log.Validate(O12Validator, element);
 
-        actual = log.Validate(O14Validator, element);
+        log.Validate(O14Validator, element);
 
         element.Val = BorderValues.BabyPacifier;
-        actual = log.Validate(O12Validator, element);
+        log.Validate(O12Validator, element);
 
-        actual = log.Validate(O14Validator, element);
+        log.Validate(O14Validator, element);
 
         element.Val = BorderValues.Cabins;
-        actual = log.Validate(O12Validator, element);
+        log.Validate(O12Validator, element);
 
-        actual = log.Validate(O14Validator, element);
+        log.Validate(O14Validator, element);
 
         element.Val = BorderValues.DashDotStroked;
-        actual = log.Validate(O12Validator, element);
+        log.Validate(O12Validator, element);
 
-        actual = log.Validate(O14Validator, element);
+        log.Validate(O14Validator, element);
 
         element.Val = BorderValues.Earth1;
-        actual = log.Validate(O12Validator, element);
+        log.Validate(O12Validator, element);
 
-        actual = log.Validate(O14Validator, element);
+        log.Validate(O14Validator, element);
 
         element.Val = BorderValues.Fans;
-        actual = log.Validate(O12Validator, element);
+        log.Validate(O12Validator, element);
 
-        actual = log.Validate(O14Validator, element);
+        log.Validate(O14Validator, element);
 
         // ***** error case ******
 
         // following are invalid for both Office2007 and Office2010
         element.Val.InnerText = string.Empty;
-        actual = log.Validate(O12Validator, element);
+        log.Validate(O12Validator, element);
 
-        actual = log.Validate(O14Validator, element);
+        log.Validate(O14Validator, element);
 
         element.Val.InnerText = "Noo";
-        actual = log.Validate(O12Validator, element);
+        log.Validate(O12Validator, element);
 
-        actual = log.Validate(O14Validator, element);
+        log.Validate(O14Validator, element);
 
         // Invalid character case.
         element.Val.InnerText = "Dashed"; // the correct value is "dashed"
-        actual = log.Validate(O12Validator, element);
+        log.Validate(O12Validator, element);
 
-        actual = log.Validate(O14Validator, element);
+        log.Validate(O14Validator, element);
 
         //// assign a value which is valid in Office2010, but not in Office2007
         element.Val = BorderValues.TriangleCircle1;
 
         // should report error in O12 validator.
         // In M5, the enum is also available in O12
-        actual = log.Validate(O12Validator, element);
+        log.Validate(O12Validator, element);
 
         // Assert.Equal(ValidationErrorType.Schema, actual.First().ErrorType);
         // Assert.Equal("Sch_AttributeValueDataTypeDetailed", actual.First().Id);
@@ -2676,7 +2674,7 @@ public class OpenXmlValidatorTest
         // Assert.True(actual.First().Description.EndsWith(" The Enumeration constraint failed."));
 
         // should not report error in O14 validator.
-        actual = log.Validate(O14Validator, element);
+        log.Validate(O14Validator, element);
 
         await Verify(log.ToString());
     }
@@ -2795,35 +2793,35 @@ public class OpenXmlValidatorTest
 
         // the following attributes are valid in both Office2007 and Office2010.
         element.Val = "FF00";
-        var actual = log.Validate(O12Validator, tblPr);
+        log.Validate(O12Validator, tblPr);
 
-        actual = log.Validate(O14Validator, tblPr);
+        log.Validate(O14Validator, tblPr);
 
         //// ***** error case ******
 
         //// following are invalid for both Office2007 and Office2010
         element.SetAttribute(new("foo", "bar", "http://foo", "egg"));
-        actual = log.Validate(O12Validator, tblPr);
+        log.Validate(O12Validator, tblPr);
 
-        actual = log.Validate(O14Validator, tblPr);
+        log.Validate(O14Validator, tblPr);
         element.RemoveAttribute("bar", "http://foo");
 
         // The w:firstRow only valid in Office2010.
         element.FirstRow = true;
 
         // should report error in Office2007 validator.
-        actual = log.Validate(O12Validator, tblPr);
+        log.Validate(O12Validator, tblPr);
 
         // should NOT report error in Office2010 validator.
-        actual = log.Validate(O14Validator, element);
+        log.Validate(O14Validator, element);
 
         // ***** good case ******
         var compat = new Compatibility();
 
         compat.AdjustLineHeightInTable = new();
-        actual = log.Validate(O12Validator, compat);
+        log.Validate(O12Validator, compat);
 
-        actual = log.Validate(O14Validator, compat);
+        log.Validate(O14Validator, compat);
 
         //// ***** error case ******
 
@@ -2834,7 +2832,7 @@ public class OpenXmlValidatorTest
             Uri = "foo",
             Val = "12"
         });
-        actual = log.Validate(O12Validator, compat);
+        log.Validate(O12Validator, compat);
 
         // should report error in O12
         // In M5, it is also avalilabe in O12, so disable this block
@@ -2845,17 +2843,17 @@ public class OpenXmlValidatorTest
         // Assert.Equal("Sch_UnexpectedElementContentExpectingComplex", actual.First().Id);
 
         // should not report error in O14
-        actual = log.Validate(O14Validator, compat);
+        log.Validate(O14Validator, compat);
 
         // append
         compat.AppendChild(new CachedColumnBalance());
 
-        actual = log.Validate(O12Validator, compat);
+        log.Validate(O12Validator, compat);
 
         // should report error in O12
 
         // should report error in O14 because the last element is our of order.
-        actual = log.Validate(O14Validator, compat);
+        log.Validate(O14Validator, compat);
 
         await Verify(log.ToString());
     }

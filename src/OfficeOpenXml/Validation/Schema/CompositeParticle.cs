@@ -126,7 +126,7 @@ class CompositeParticle : ParticleConstraint
 
         public readonly IEnumerator<ParticleConstraint> GetEnumerator() => children?.GetEnumerator() ?? Enumerable.Empty<ParticleConstraint>().GetEnumerator();
 
-        IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
+        readonly IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
 
         public readonly CompositeParticle Build()
             => new(particleType, minOccurs, maxOccurs, requireFilter, version, children?.ToArray());

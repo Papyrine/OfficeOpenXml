@@ -133,7 +133,7 @@ public readonly record struct OpenXmlElementList :
         /// </summary>
         public readonly OpenXmlElement Current => current!;
 
-        object IEnumerator.Current => Current;
+        readonly object IEnumerator.Current => Current;
 
         /// <summary>
         /// Moves the enumerator forward.

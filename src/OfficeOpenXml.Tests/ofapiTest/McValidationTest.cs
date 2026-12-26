@@ -232,7 +232,6 @@ public class McValidationTest
     public async Task AcbValidationTest()
     {
         ParagraphProperties pPr;
-        Run run1, run2;
         var p = new Paragraph(
             pPr = new()
             {
@@ -242,8 +241,8 @@ public class McValidationTest
                 }
             },
             new OpenXmlMiscNode(XmlNodeType.Comment, "<!-- comments -->"),
-            run1 = new(new Text("Text 1.")),
-            run2 = new(new Text("Text 2.")));
+            new Run(new Text("Text 1.")),
+            new Run(new Text("Text 2.")));
 
         p.AddNamespaceDeclaration("w14test", "http://w14.com");
 

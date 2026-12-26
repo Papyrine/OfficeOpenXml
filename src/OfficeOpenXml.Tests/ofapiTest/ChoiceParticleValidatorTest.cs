@@ -174,7 +174,6 @@ public class ChoiceParticleValidatorTest
     {
         var log = new ValidationLog();
         var validationContext = new ValidationContext(new OpenXmlNamespaceResolver());
-        OpenXmlElement? errorChild;
 
         var bldSub = new BuildSubElement();
         var particleConstraint = bldSub.Metadata.Particle!.Particle!.Build(version);
@@ -206,13 +205,12 @@ public class ChoiceParticleValidatorTest
 
         // both element are exist
         bldSub.Append(new Drawing.BuildChart(), new Drawing.BuildDiagram());
-        errorChild = bldSub.LastChild;
         log.Validate(target, validationContext);
 
         validationContext.Clear();
 
         // first is invalid
-        errorChild = bldSub.PrependChild(new Paragraph());
+        bldSub.PrependChild(new Paragraph());
         log.Validate(target, validationContext);
 
         await Verify(log.ToString());
