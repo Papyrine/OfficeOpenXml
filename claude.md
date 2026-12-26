@@ -62,6 +62,7 @@ dotnet run --project src/OfficeOpenXml.Benchmarks -c Release -- --filter "*Scena
 - For tests that validate something in several steps, record the results with `ValidationLog` and verify them once at the end.
 - `src/OfficeOpenXml.Generator.Tests` covers both generator projects. It runs the generator on the small made-up schema in `SampleData.cs`.
 - The benchmarks in `Scenarios` run the same code on this library and on the `DocumentFormat.OpenXml` package. `ComparisonConfig` builds the project a second time with `Upstream=true`, which leaves out everything else. So those files can only use what both libraries have.
+- BenchmarkDotNet reports what was allocated, not what stays in memory. `dotnet run --project src/OfficeOpenXml.Benchmarks -c Release -- retained` prints what a loaded worksheet keeps. For upstream's package, add `-p:Upstream=true --artifacts-path` with another folder, because the two builds can't share one.
 - The `Generator*` benchmarks run the generator on the real files in `data/`. A build with `-p:Regenerate=true` runs it once for each target framework, and every measurement starts with newly read models, so that caching in them isn't mistaken for a speedup.
 - Building needs the .NET 11 SDK, because the MarkdownSnippets build task only runs on it.
 - The solution has to stay in `src`: ProjectDefaults writes `.editorconfig` to the folder above the solution.
