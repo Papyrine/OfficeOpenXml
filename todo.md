@@ -74,9 +74,6 @@ How to measure:
 The items:
 
 - [ ] **Measure the streaming benchmarks here.** The numbers in `docs/Streaming.md` were measured in OpenXmlKit on .NET 10, and compare with upstream's package. The code is in `src/OfficeOpenXml.Benchmarks/Streaming`. Ask before starting this run too.
-- [ ] **Don't make room for every attribute.** Since [#2045], `OpenXmlElement.GetAttributes` creates its list with room for every attribute that the type of element can have, instead of those that are set. It allocates 472 bytes for a `Row` with one attribute and 248 for a `Cell` with two, where 3.5.1 allocates 184 for each (only checked on .NET 11).
-  - Count the attributes that have a value first.
-  - `WriteStartElement` no longer calls it, but `WriteStartElementAsync`, `OpenXmlDomReader` and apps still do.
 - [ ] **`Append(OpenXmlElement)` ([#2173]).** Avoids an array for each call. Depends on the decision in section 1.
 - [ ] **Parse qualified names without an array ([#2042]).** In `Framework/PrefixName.cs` and `MCContext.cs`. Small gain.
 - [ ] **Remember the last namespace ([#2167]).** In `XmlConvertingReader.cs` and `Features/OpenXmlNamespaceResolver.cs`. Claimed: worksheets load 15% faster. It only remembers one namespace and allocates each time that changes, so also measure documents that switch often, such as Word documents with drawings.
@@ -324,23 +321,6 @@ Console.WriteLine(new OpenXmlValidator(FileFormatVersions.Microsoft365).Validate
 // Should be: 2, or still 0 if the rules are left out
 ```
 
-### Room for every attribute
-
-```cs
-var row = new S.Row
-{
-    RowIndex = 1
-};
-
-// The first call allocates more
-row.GetAttributes();
-var before = GC.GetAllocatedBytesForCurrentThread();
-row.GetAttributes();
-Console.WriteLine(GC.GetAllocatedBytesForCurrentThread() - before);
-// Now: 472
-// Should be: at most 184, as in 3.5.1
-```
-
 ### Invalid XML characters
 
 ```cs
@@ -430,7 +410,6 @@ The last commit of each pull request with something left to do. If one has newer
 [#1959]: https://github.com/dotnet/Open-XML-SDK/pull/1959
 [#2039]: https://github.com/dotnet/Open-XML-SDK/pull/2039
 [#2042]: https://github.com/dotnet/Open-XML-SDK/pull/2042
-[#2045]: https://github.com/dotnet/Open-XML-SDK/pull/2045
 [#2058]: https://github.com/dotnet/Open-XML-SDK/pull/2058
 [#2059]: https://github.com/dotnet/Open-XML-SDK/pull/2059
 [#2064]: https://github.com/dotnet/Open-XML-SDK/pull/2064

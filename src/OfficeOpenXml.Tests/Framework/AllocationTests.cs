@@ -136,6 +136,29 @@ public class AllocationTests
         await Assert.That(allocated).IsEqualTo(0);
     }
 
+    [Test]
+    public async Task GetAttributesMakesRoomForTheAttributesThatAreSet()
+    {
+        // A row can have 13 attributes and a cell 6. A list with room for all of them took 472 and 248 bytes.
+        var row = new Row
+        {
+            RowIndex = 1,
+        };
+        var cell = new Cell
+        {
+            CellReference = "A1",
+            StyleIndex = 1,
+        };
+        cell.SetAttribute(new("x", "custom", "urn:custom", "value"));
+
+        await Assert.That(row.GetAttributes().Select(_ => _.LocalName)).IsEquivalentTo(["r"], CollectionOrdering.Matching);
+        await Assert.That(cell.GetAttributes().Select(_ => _.LocalName)).IsEquivalentTo(["r", "s", "custom"], CollectionOrdering.Matching);
+
+        // The list, and an array with 32 bytes for each attribute
+        await Assert.That(Allocated(() => row.GetAttributes()) / 50).IsEqualTo(88);
+        await Assert.That(Allocated(() => cell.GetAttributes()) / 50).IsEqualTo(152);
+    }
+
     // More cells than Allocated makes calls, so that each call gets a cell that wasn't used yet
     static Cell[] ReadCells(string cell)
     {

@@ -546,34 +546,55 @@ public abstract partial class OpenXmlElement : IEnumerable<OpenXmlElement>,
     /// <remarks>The returned list is a non-live copy.</remarks>
     public IList<OpenXmlAttribute> GetAttributes()
     {
-        if (HasAttributes)
+        MakeSureParsed();
+
+        // Counted first, so that the list has room for these and no more. An element can have many more attributes
+        // than are set: a row can have 13.
+        var count = MCAttributeCount();
+
+        if (ExtendedAttributesField is not null)
         {
-            var resolver = NamespaceResolver;
-            var attributes = new List<OpenXmlAttribute>(ParsedState.Attributes.Length);
-
-            foreach (var attribute in ParsedState.Attributes)
-            {
-                if (attribute.HasValue)
-                {
-                    var qname = attribute.Property.QName;
-                    var prefix = resolver.LookupPrefix(qname.Namespace.Uri) ?? string.Empty;
-                    attributes.Add(new(qname, prefix, attribute.InnerText));
-                }
-            }
-
-            attributes.AddRange(ExtendedAttributes);
-
-            if (MCAttributes is not null)
-            {
-                AddMCAttributes(attributes);
-            }
-
-            return attributes;
+            count += ExtendedAttributesField.Count;
         }
-        else
+
+        foreach (var attribute in StoredAttributes)
+        {
+            if (attribute.HasValue)
+            {
+                count++;
+            }
+        }
+
+        if (count == 0)
         {
             return Array.Empty<OpenXmlAttribute>();
         }
+
+        var attributes = new List<OpenXmlAttribute>(count);
+        IOpenXmlNamespaceResolver? resolver = null;
+
+        foreach (var attribute in StoredAttributes)
+        {
+            if (attribute.HasValue)
+            {
+                var qname = attribute.Property.QName;
+
+                resolver ??= NamespaceResolver;
+                attributes.Add(new(qname, resolver.LookupPrefix(qname.Namespace.Uri) ?? string.Empty, attribute.InnerText));
+            }
+        }
+
+        if (ExtendedAttributesField is not null)
+        {
+            attributes.AddRange(ExtendedAttributesField);
+        }
+
+        if (MCAttributes is not null)
+        {
+            AddMCAttributes(attributes);
+        }
+
+        return attributes;
     }
 
     /// <summary>
